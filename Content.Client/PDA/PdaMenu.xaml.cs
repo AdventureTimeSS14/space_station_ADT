@@ -165,7 +165,7 @@ namespace Content.Client.PDA
 
 
             HideAllViews();
-            ToHomeScreen();
+            HomeButton.IsCurrent = false;   //ADT-Tweak
         }
 
         public void UpdateState(PdaUpdateState state)
