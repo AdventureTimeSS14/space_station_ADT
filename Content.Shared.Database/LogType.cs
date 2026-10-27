@@ -500,4 +500,11 @@ public enum LogType
     /// Silicon law changes.
     /// </summary>
     SiliconLaw = 107,
+
+    // ADT-Tweak-Start
+    /// <summary>
+    /// Ship weapons fired from a gunnery console. Same value as on Monolith.
+    /// </summary>
+    ShipgunFired = 150,
+    // ADT-Tweak-End
 }
