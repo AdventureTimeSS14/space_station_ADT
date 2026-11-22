@@ -30,7 +30,7 @@
     # ADT-Tweak Start
     # proto: BulletCaselessRifle
     # ADT-Tweak End
-    proto: BulletCaselessRifleTraceSP # ADT tweak
+    proto: BulletCaselessRifleTrace # ADT tweak
 
 - type: entity
   parent: BaseCartridgeCaselessRifle
@@ -42,7 +42,7 @@
     # ADT-Tweak Start
     # proto: BulletCaselessRiflePractice
     # ADT-Tweak End
-    proto: BulletCaselessRifleTracePractice # ADT tweak
+    proto: BulletCaselessRiflePracticeTrace # ADT tweak
   - type: Sprite
     layers:
       - state: base

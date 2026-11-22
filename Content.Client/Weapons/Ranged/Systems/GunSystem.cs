@@ -703,6 +703,9 @@ public sealed partial class GunSystem : SharedGunSystem
                         RemoveShootable(ent.Value);
                     break;
                 case HitscanAmmoComponent:
+                    if (ent != null && mapDirection.LengthSquared() > 0.0001f)
+                        PredictHitscan(gun, ent.Value, GetHitscanSeed(gun, ammoIndex, 0), fromMap, mapDirection.Normalized(), mapDirection.Length(), user);
+
                     if (HasComp<MechComponent>(user)) // ADT-tweak
                     {
                         Audio.PlayPredicted(gun.Comp.SoundGunshotModified, gun, CompOrNull<VehicleComponent>(user)?.Operator);

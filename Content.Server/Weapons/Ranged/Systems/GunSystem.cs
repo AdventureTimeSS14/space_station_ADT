@@ -171,6 +171,13 @@ public sealed partial class GunSystem : SharedGunSystem
                 case AmmoComponent newAmmo:
                     if (ent == null)
                         break;
+
+                    if (HasComp<HitscanAmmoComponent>(ent.Value))
+                    {
+                        CreateAndFireHitscan(ent.Value);
+                        break;
+                    }
+
                     CreateAndFireProjectiles(ent.Value, newAmmo);
 
                     break;

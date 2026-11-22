@@ -151,7 +151,17 @@ public sealed partial class GunSystem
         var pending = _pendingHitscans[index];
         _pendingHitscans.RemoveAt(index);
 
-        if (seedMatched
+        var predictedStillVisible = false;
+        foreach (var effect in pending.Effects.Entities)
+        {
+            if (!TerminatingOrDeleted(effect))
+            {
+                predictedStillVisible = true;
+                break;
+            }
+        }
+        if (predictedStillVisible
+            && seedMatched
             && ev.Traces is { Count: > 0 } traces
             && traces.Count >= pending.Predicted.Count
             && (ev.Prototype == null || ev.Prototype == pending.Prototype)

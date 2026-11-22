@@ -11,7 +11,7 @@
     # ADT-Tweak Start
     # proto: BulletHeavyRifle
     # ADT-Tweak End
-    proto: BulletHeavyRifleTraceSP # ADT tweak
+    proto: BulletHeavyRifleTrace # ADT tweak
   - type: Sprite
     sprite: Objects/Weapons/Guns/Ammunition/Casings/ammo_casing.rsi
     layers:

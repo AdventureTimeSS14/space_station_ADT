@@ -2,11 +2,8 @@
   id: FillGunSafeRifleLecter
   table: !type:AllSelector
     children: !Clear
-    - id: BoxFiringPin
     - id: WeaponRifleLecter
       amount: 3
-    - id: WeaponRifleLawbringer
-      amount: 1
     - id: MagazineRifleHP
       amount: 4
     - id: MagazineRifleSP

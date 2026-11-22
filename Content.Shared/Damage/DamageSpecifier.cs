@@ -120,8 +120,9 @@ namespace Content.Shared.Damage
         ///     Reduce (or increase) damages by applying a damage modifier set.
         /// </summary>
         /// <remarks>
-        ///     Only applies resistance to a damage type if it is dealing damage, not healing.
-        ///     This will never convert damage into healing.
+        ///     Flat reductions apply only while the type is dealing damage, and cannot heal by themselves.
+        ///     A negative coefficient is intentional healing. Negative armor penetration cannot turn a
+        ///     reducing coefficient into healing.
         /// </remarks>
 // ADT-Tweak Start
 //         public static DamageSpecifier ApplyModifierSet(DamageSpecifier damageSpec, DamageModifierSet modifierSet)
@@ -155,21 +156,17 @@ namespace Content.Shared.Damage
                     newValue = Math.Max(0f, newValue - (reduction - reduction * armorPenetration));
 
                 if (modifierSet.Coefficients.TryGetValue(key, out var coefficient))
-// ADT-Tweak Start
-//                     newValue *= coefficient; // coefficients can heal you, e.g. cauterizing bleeding
-// ADT-Tweak End
                 {
-                    // Starlight: lerp armor coef toward 1 by AP (positive AP = more damage through armor).
-                    // Clamp multiplier to >= 0 so negative AP never turns damage into healing.
+                    // Lerp the coefficient toward 1 by armor penetration.
+                    // A negative coefficient is intentional healing and is kept when AP is 0.
+                    // A reducing coefficient is clamped so negative AP cannot turn it into healing.
                     var mult = coefficient + (1f - coefficient) * armorPenetration;
-                    newValue *= Math.Max(0f, mult);
+                    if (coefficient >= 0f)
+                        mult = Math.Max(0f, mult);
+                    newValue *= mult;
                 }
 
-// ADT-Tweak Start
-//                 if (newValue != 0)
-// ADT-Tweak End
-                // Incoming damage must stay non-negative (see remarks).
-                if (newValue > 0)
+                if (newValue != 0)
                     newDamage.DamageDict[key] = FixedPoint2.New(newValue);
             }
 
