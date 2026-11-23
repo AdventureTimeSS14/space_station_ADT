@@ -15,16 +15,16 @@ public sealed partial class HitscanCreateBloodSprayComponent : Component
     public string DecalTag = "BloodSplatter";
 
     /// <summary>
-    /// How far back along the shot the decal sits, in tiles.
+    /// How far past the body, along the shot, the exit splatter sits, in tiles.
     /// </summary>
     [DataField]
-    public float Offset = 0.2f;
+    public float Offset = 1.3f;
 
     /// <summary>
-    /// The splatter art streaks up-left. This is subtracted from the shot angle so the streak follows the bullet.
+    /// Added to the shot angle so the splatter streak points the way the bullet left.
     /// </summary>
     [DataField]
-    public Angle ArtAngle = Angle.FromDegrees(135);
+    public Angle ArtAngle = Angle.FromDegrees(-45);
 
     /// <summary>
     /// Wait before placing the decal, so it appears with the impact.
