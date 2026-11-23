@@ -14,7 +14,7 @@ using Robust.Shared.Timing;
 namespace Content.Server.ADT.Weapons.Hitscan.Systems;
 
 /// <summary>
-/// Starlight Shooting 2.0: leaves a blood-splatter decal at the hit point.
+/// Starlight Shooting 2.0: leaves a blood splatter past the body, where the bullet comes out.
 /// </summary>
 public sealed partial class HitscanCreateBloodSpraySystem : EntitySystem
 {
@@ -60,18 +60,18 @@ public sealed partial class HitscanCreateBloodSpraySystem : EntitySystem
             return;
 
         var data = args.Data;
-        var gridUid = Transform(data.Gun).GridUid;
-        if (gridUid is not { } grid || !TryComp(grid, out TransformComponent? gridXform))
+        if (!TryComp(Transform(data.Gun).GridUid, out TransformComponent? gridXform))
             return;
 
-        // Shot direction in grid space. ArtAngle is how the decal art is painted;
-        // subtracting it points that streak along the bullet, into the target.
-        var (_, gridRot, gridInv) = _transform.GetWorldPositionRotationInvMatrix(gridXform);
+        // Grid-space shot direction. The stain is placed past the body, on the side the bullet leaves.
+        var (_, gridRot, _) = _transform.GetWorldPositionRotationInvMatrix(gridXform);
         var shotAngle = data.ShotDirection.ToAngle() - gridRot;
-        var mapPos = data.HitPosition ?? _transform.GetWorldPosition(args.Target);
-        var gridPos = Vector2.Transform(mapPos, gridInv) - shotAngle.ToVec() * ent.Comp.Offset;
-        var coords = new EntityCoordinates(grid, gridPos);
-        var rotation = shotAngle - ent.Comp.ArtAngle;
+        var hit = Transform(args.Target);
+        var gun = Transform(data.Gun);
+        var distance = Math.Abs((hit.Coordinates.Position - gun.Coordinates.Position).Length());
+        var coords = hit.Coordinates.Offset(
+            shotAngle.ToVec() * (distance / 5000f + ent.Comp.Offset) + new Vector2(-0.5f, -0.5f));
+        var rotation = shotAngle + ent.Comp.ArtAngle;
         var color = _bloodstream.GetBloodColor(args.Target);
 
         var target = args.Target;
