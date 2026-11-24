@@ -1,13 +1,5 @@
 - type: entity
   parent: MagazineBoxPistol
-  id: MagazineBoxPistolSP
-  name: ammunition box (.35 auto SP)
-  components:
-  - type: BallisticAmmoProvider
-    proto: CartridgePistolSP
-
-- type: entity
-  parent: MagazineBoxPistol
   id: MagazineBoxPistolHP
   name: ammunition box (.35 auto HP)
   components:
@@ -32,14 +24,6 @@
 
 - type: entity
   parent: MagazineBoxMagnum
-  id: MagazineBoxMagnumSP
-  name: ammunition box (.45 magnum SP)
-  components:
-  - type: BallisticAmmoProvider
-    proto: CartridgeMagnumSP
-
-- type: entity
-  parent: MagazineBoxMagnum
   id: MagazineBoxMagnumHP
   name: ammunition box (.45 magnum HP)
   components:
@@ -53,14 +37,6 @@
   components:
   - type: BallisticAmmoProvider
     proto: CartridgeMagnumFMJ
-
-- type: entity
-  parent: MagazineBoxLightRifle
-  id: MagazineBoxLightRifleSP
-  name: ammunition box (.30 rifle SP)
-  components:
-  - type: BallisticAmmoProvider
-    proto: CartridgeLightRifleSP
 
 - type: entity
   parent: MagazineBoxLightRifle
@@ -85,14 +61,6 @@
   components:
   - type: BallisticAmmoProvider
     proto: CartridgeLightRifleAP
-
-- type: entity
-  parent: MagazineBoxRifle
-  id: MagazineBoxRifleSP
-  name: ammunition box (.20 rifle SP)
-  components:
-  - type: BallisticAmmoProvider
-    proto: CartridgeRifleSP
 
 - type: entity
   parent: MagazineBoxRifle

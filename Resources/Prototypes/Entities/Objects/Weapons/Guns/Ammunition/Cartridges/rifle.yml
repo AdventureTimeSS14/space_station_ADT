@@ -8,10 +8,7 @@
     tags:
       - CartridgeRifle
   - type: CartridgeAmmo
-    # ADT-Tweak Start
-    # proto: BulletRifle
-    # ADT-Tweak End
-    proto: BulletRifleTraceSP # ADT tweak
+    proto: BulletRifle
   - type: Sprite
     sprite: Objects/Weapons/Guns/Ammunition/Casings/ammo_casing.rsi
     layers:
@@ -27,10 +24,14 @@
   description: A modern intermediate cartridge for combat rifles. Standard kinetic ammunition is common and useful in most situations.
   components:
   - type: CartridgeAmmo
-    # ADT-Tweak Start
-    # proto: BulletRifle
-    # ADT-Tweak End
-    proto: BulletRifleTraceSP # ADT tweak
+    proto: BulletRifle
+  - type: Sprite
+    layers:
+    - state: base
+      map: ["enum.AmmoVisualLayers.Base"]
+    - state: tip
+      map: ["enum.AmmoVisualLayers.Tip"]
+      color: "#3F47DB"
 
 - type: entity
   parent: BaseCartridgeRifle

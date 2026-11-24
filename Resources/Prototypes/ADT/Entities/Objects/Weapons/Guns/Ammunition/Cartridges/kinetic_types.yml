@@ -1,21 +1,5 @@
 - type: entity
   parent: BaseCartridgePistol
-  id: CartridgePistolSP
-  name: cartridge (.35 auto SP)
-  description: Soft-point .35 auto. More damage against unarmored targets, poor penetration.
-  components:
-  - type: CartridgeAmmo
-    proto: BulletPistolTraceSP
-  - type: Sprite
-    layers:
-    - state: base
-      map: [ "enum.AmmoVisualLayers.Base" ]
-    - state: tip
-      map: [ "enum.AmmoVisualLayers.Tip" ]
-      color: "#e0c36a"
-
-- type: entity
-  parent: BaseCartridgePistol
   id: CartridgePistolHP
   name: cartridge (.35 auto HP)
   description: Hollow-point .35 auto. Expands in flesh, barely pierces armor or bodies.
@@ -28,7 +12,7 @@
       map: [ "enum.AmmoVisualLayers.Base" ]
     - state: tip
       map: [ "enum.AmmoVisualLayers.Tip" ]
-      color: "#ff4d4d"
+      color: "#000000"
 
 - type: entity
   parent: BaseCartridgePistol
@@ -44,7 +28,7 @@
       map: [ "enum.AmmoVisualLayers.Base" ]
     - state: tip
       map: [ "enum.AmmoVisualLayers.Tip" ]
-      color: "#c8c8c8"
+      color: "#B68F0E"
 
 - type: entity
   parent: BaseCartridgePistol
@@ -60,23 +44,7 @@
       map: [ "enum.AmmoVisualLayers.Base" ]
     - state: tip
       map: [ "enum.AmmoVisualLayers.Tip" ]
-      color: "#1a1a1a"
-
-- type: entity
-  parent: BaseCartridgeMagnum
-  id: CartridgeMagnumSP
-  name: cartridge (.45 magnum SP)
-  description: Soft-point .45 magnum. More damage against unarmored targets, poor penetration.
-  components:
-  - type: CartridgeAmmo
-    proto: BulletMagnumTraceSP
-  - type: Sprite
-    layers:
-    - state: base
-      map: [ "enum.AmmoVisualLayers.Base" ]
-    - state: tip
-      map: [ "enum.AmmoVisualLayers.Tip" ]
-      color: "#e0c36a"
+      color: "#1A8C1A"
 
 - type: entity
   parent: BaseCartridgeMagnum
@@ -92,7 +60,7 @@
       map: [ "enum.AmmoVisualLayers.Base" ]
     - state: tip
       map: [ "enum.AmmoVisualLayers.Tip" ]
-      color: "#ff4d4d"
+      color: "#000000"
 
 - type: entity
   parent: BaseCartridgeMagnum
@@ -108,23 +76,7 @@
       map: [ "enum.AmmoVisualLayers.Base" ]
     - state: tip
       map: [ "enum.AmmoVisualLayers.Tip" ]
-      color: "#c8c8c8"
-
-- type: entity
-  parent: BaseCartridgeLightRifle
-  id: CartridgeLightRifleSP
-  name: cartridge (.30 rifle SP)
-  description: Soft-point .30 rifle. More damage against unarmored targets, poor penetration.
-  components:
-  - type: CartridgeAmmo
-    proto: BulletLightRifleTraceSP
-  - type: Sprite
-    layers:
-    - state: base
-      map: [ "enum.AmmoVisualLayers.Base" ]
-    - state: tip
-      map: [ "enum.AmmoVisualLayers.Tip" ]
-      color: "#e0c36a"
+      color: "#B68F0E"
 
 - type: entity
   parent: BaseCartridgeLightRifle
@@ -140,7 +92,7 @@
       map: [ "enum.AmmoVisualLayers.Base" ]
     - state: tip
       map: [ "enum.AmmoVisualLayers.Tip" ]
-      color: "#ff4d4d"
+      color: "#000000"
 
 - type: entity
   parent: BaseCartridgeLightRifle
@@ -156,7 +108,7 @@
       map: [ "enum.AmmoVisualLayers.Base" ]
     - state: tip
       map: [ "enum.AmmoVisualLayers.Tip" ]
-      color: "#c8c8c8"
+      color: "#B68F0E"
 
 - type: entity
   parent: BaseCartridgeLightRifle
@@ -172,23 +124,7 @@
       map: [ "enum.AmmoVisualLayers.Base" ]
     - state: tip
       map: [ "enum.AmmoVisualLayers.Tip" ]
-      color: "#1a1a1a"
-
-- type: entity
-  parent: BaseCartridgeRifle
-  id: CartridgeRifleSP
-  name: cartridge (.20 rifle SP)
-  description: Soft-point .20 rifle. More damage against unarmored targets, poor penetration.
-  components:
-  - type: CartridgeAmmo
-    proto: BulletRifleTraceSP
-  - type: Sprite
-    layers:
-    - state: base
-      map: [ "enum.AmmoVisualLayers.Base" ]
-    - state: tip
-      map: [ "enum.AmmoVisualLayers.Tip" ]
-      color: "#e0c36a"
+      color: "#1A8C1A"
 
 - type: entity
   parent: BaseCartridgeRifle
@@ -204,7 +140,7 @@
       map: [ "enum.AmmoVisualLayers.Base" ]
     - state: tip
       map: [ "enum.AmmoVisualLayers.Tip" ]
-      color: "#ff4d4d"
+      color: "#000000"
 
 - type: entity
   parent: BaseCartridgeRifle
@@ -220,7 +156,7 @@
       map: [ "enum.AmmoVisualLayers.Base" ]
     - state: tip
       map: [ "enum.AmmoVisualLayers.Tip" ]
-      color: "#c8c8c8"
+      color: "#B68F0E"
 
 - type: entity
   parent: BaseCartridgeRifle
@@ -236,4 +172,4 @@
       map: [ "enum.AmmoVisualLayers.Base" ]
     - state: tip
       map: [ "enum.AmmoVisualLayers.Tip" ]
-      color: "#1a1a1a"
+      color: "#1A8C1A"

@@ -8,10 +8,7 @@
     tags:
       - CartridgePistol
   - type: CartridgeAmmo
-    # ADT-Tweak Start
-    # proto: BulletPistol
-    # ADT-Tweak End
-    proto: BulletPistolTraceSP # ADT tweak
+    proto: BulletPistol
   - type: Sprite
     sprite: Objects/Weapons/Guns/Ammunition/Casings/ammo_casing.rsi
     layers:
@@ -27,10 +24,14 @@
   description: Arguably the most popular caliber on the market, used by all manner of pistols and submachine guns. Standard kinetic ammunition is common and useful in most situations.
   components:
   - type: CartridgeAmmo
-    # ADT-Tweak Start
-    # proto: BulletPistol
-    # ADT-Tweak End
-    proto: BulletPistolTraceSP # ADT tweak
+    proto: BulletPistol
+  - type: Sprite
+    layers:
+      - state: base
+        map: [ "enum.AmmoVisualLayers.Base" ]
+      - state: tip
+        map: [ "enum.AmmoVisualLayers.Tip" ]
+        color: "#3F47DB"
 
 - type: entity
   parent: BaseCartridgePistol
@@ -102,10 +103,7 @@
       map: [ "enum.AmmoVisualLayers.Base" ]
   - type: SpentAmmoVisuals
   - type: CartridgeAmmo
-    # ADT-Tweak Start
-    # proto: BulletPistol
-    # ADT-Tweak End
-    proto: BulletPistolTraceSP # ADT tweak
+    proto: BulletPistol
     spent: true
   - type: Tag
     tags:
