@@ -1,14 +1,6 @@
-# SP / HP / FMJ / AP. Costs match the standard round of the same caliber.
+# HP / FMJ / AP. Costs match the standard round of the same caliber.
 
 # .35 auto magazines
-- type: latheRecipe
-  parent: BaseAmmoRecipe
-  id: MagazinePistolSP
-  result: MagazinePistolSP
-  materials:
-    Steel: 25
-    Lead: 145
-
 - type: latheRecipe
   parent: BaseAmmoRecipe
   id: MagazinePistolHP
@@ -36,14 +28,6 @@
 # .35 auto boxes
 - type: latheRecipe
   parent: BaseAmmoBoxRecipe
-  id: MagazineBoxPistolSP
-  result: MagazineBoxPistolSP
-  materials:
-    Steel: 300
-    Lead: 600
-
-- type: latheRecipe
-  parent: BaseAmmoBoxRecipe
   id: MagazineBoxPistolHP
   result: MagazineBoxPistolHP
   materials:
@@ -69,14 +53,6 @@
 # .45 magnum speed loaders
 - type: latheRecipe
   parent: BaseAmmoRecipe
-  id: SpeedLoaderMagnumSP
-  result: SpeedLoaderMagnumSP
-  materials:
-    Steel: 50
-    Lead: 190
-
-- type: latheRecipe
-  parent: BaseAmmoRecipe
   id: SpeedLoaderMagnumHP
   result: SpeedLoaderMagnumHP
   materials:
@@ -91,15 +67,15 @@
     Steel: 50
     Lead: 190
 
-# .45 magnum boxes
 - type: latheRecipe
-  parent: BaseAmmoBoxRecipe
-  id: MagazineBoxMagnumSP
-  result: MagazineBoxMagnumSP
+  parent: BaseAmmoRecipe
+  id: SpeedLoaderMagnumAP
+  result: SpeedLoaderMagnumAP
   materials:
-    Steel: 200
-    Lead: 240
+    Steel: 50
+    Lead: 190
 
+# .45 magnum boxes
 - type: latheRecipe
   parent: BaseAmmoBoxRecipe
   id: MagazineBoxMagnumHP
@@ -116,15 +92,15 @@
     Steel: 200
     Lead: 240
 
-# .30 rifle magazines
 - type: latheRecipe
-  parent: BaseAmmoRecipe
-  id: MagazineLightRifleSP
-  result: MagazineLightRifleSP
+  parent: BaseAmmoBoxRecipe
+  id: MagazineBoxMagnumAP
+  result: MagazineBoxMagnumAP
   materials:
     Steel: 200
-    Lead: 300
+    Lead: 240
 
+# .30 rifle magazines
 - type: latheRecipe
   parent: BaseAmmoRecipe
   id: MagazineLightRifleHP
@@ -152,14 +128,6 @@
 # .30 rifle boxes
 - type: latheRecipe
   parent: BaseAmmoBoxRecipe
-  id: MagazineBoxLightRifleSP
-  result: MagazineBoxLightRifleSP
-  materials:
-    Steel: 500
-    Lead: 550
-
-- type: latheRecipe
-  parent: BaseAmmoBoxRecipe
   id: MagazineBoxLightRifleHP
   result: MagazineBoxLightRifleHP
   materials:
@@ -185,14 +153,6 @@
 # .20 rifle magazines
 - type: latheRecipe
   parent: BaseAmmoRecipe
-  id: MagazineRifleSP
-  result: MagazineRifleSP
-  materials:
-    Steel: 25
-    Lead: 450
-
-- type: latheRecipe
-  parent: BaseAmmoRecipe
   id: MagazineRifleHP
   result: MagazineRifleHP
   materials:
@@ -216,14 +176,6 @@
     Lead: 450
 
 # .20 rifle boxes
-- type: latheRecipe
-  parent: BaseAmmoBoxRecipe
-  id: MagazineBoxRifleSP
-  result: MagazineBoxRifleSP
-  materials:
-    Steel: 25
-    Lead: 750
-
 - type: latheRecipe
   parent: BaseAmmoBoxRecipe
   id: MagazineBoxRifleHP
