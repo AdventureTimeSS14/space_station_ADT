@@ -1,13 +1,35 @@
 - type: entity
-  parent: BaseBullet
+  # ADT-Tweak Start
+  # parent: BaseBullet
+  # ADT-Tweak End
+  parent: BulletTrace
   id: BulletPistol
   categories: [ HideSpawnMenu ]
   name: bullet (.35 auto)
   components:
-  - type: Projectile
+  # ADT-Tweak Start
+  # - type: Projectile
+  #   damage:
+  #     types:
+  #       Piercing: 14 # ADT-Tweak 16 -> 14
+  # ADT-Tweak End
+  - type: HitscanBasicDamage
+    armorPenetration: -0.13
     damage:
       types:
-        Piercing: 14 # ADT-Tweak 16 -> 14
+        Piercing: 16
+  - type: HitscanStaminaDamage
+    staminaDamage: 2
+  - type: HitscanPierce
+    chance: 0.40
+    deviation: 0.2
+  - type: HitscanRicochet
+    chance: 0.30
+  - type: HitscanBasicVisuals
+    bullet:
+      sprite:
+        sprite: ADT/Objects/Weapons/Guns/Projectiles/projectiles2.rsi
+        state: sp
 
 - type: entity
   parent: BaseBulletPractice

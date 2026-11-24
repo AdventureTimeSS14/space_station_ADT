@@ -8,10 +8,7 @@
     tags:
     - CartridgeLightRifle
   - type: CartridgeAmmo
-    # ADT-Tweak Start
-    # proto: BulletLightRifle
-    # ADT-Tweak End
-    proto: BulletLightRifleTraceSP # ADT tweak
+    proto: BulletLightRifle
   - type: Sprite
     sprite: Objects/Weapons/Guns/Ammunition/Casings/ammo_casing.rsi
     layers:
@@ -27,10 +24,14 @@
   description: A classic intermediate cartridge used by many combat rifles and LMGs. Standard kinetic ammunition is common and useful in most situations.
   components:
   - type: CartridgeAmmo
-    # ADT-Tweak Start
-    # proto: BulletLightRifle
-    # ADT-Tweak End
-    proto: BulletLightRifleTraceSP # ADT tweak
+    proto: BulletLightRifle
+  - type: Sprite
+    layers:
+    - state: base
+      map: ["enum.AmmoVisualLayers.Base"]
+    - state: tip
+      map: ["enum.AmmoVisualLayers.Tip"]
+      color: "#3F47DB"
 
 - type: entity
   parent: BaseCartridgeLightRifle

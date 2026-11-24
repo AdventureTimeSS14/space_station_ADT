@@ -12,25 +12,6 @@
     chance: 0.30
 
 - type: entity
-  id: ADTBaseBulletSP
-  parent: ADTBaseBullet
-  abstract: true
-  categories: [ HideSpawnMenu ]
-  components:
-  - type: Projectile
-    armorPenetration: -0.13
-    damage:
-      types:
-        Piercing: 14
-  - type: StaminaDamageOnCollide
-    damage: 2
-  - type: HitscanPierce
-    chance: 0.4
-    deviation: 0.2
-  - type: HitscanRicochet
-    chance: 0.3
-
-- type: entity
   id: ADTBaseBulletHP
   parent: ADTBaseBullet
   abstract: true
