@@ -6,9 +6,9 @@
       amount: 3
     - id: MagazineRifleHP
       amount: 4
-    - id: MagazineRifleSP
+    - id: MagazineRifle
       amount: 4
-    - id: MagazineLightRifleSP
+    - id: MagazineLightRifle
       amount: 1
     - id: MagazineLightRifleHP
       amount: 1
