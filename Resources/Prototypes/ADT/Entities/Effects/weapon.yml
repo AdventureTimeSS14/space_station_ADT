@@ -20,7 +20,7 @@
   displacement:
     sizeMaps:
       32:
-        sprite: ADT/Effects/impact.rsi
+        sprite: ADT/Effects/bullet_impact.rsi
         state: impact
 
 - type: entity

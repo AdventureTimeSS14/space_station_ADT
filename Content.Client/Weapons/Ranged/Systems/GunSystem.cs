@@ -7,6 +7,7 @@ using Content.Client.DisplacementMap;
 using Content.Client.Items;
 using Content.Client.Weapons.Ranged.Components;
 using Content.Shared.ADT.CCVar;
+using Content.Shared.ADT.Combat.Ranged.Pierce;
 using Content.Shared.ADT.Effects;
 using Content.Shared.ADT.Hallucinations.Components;
 using Content.Shared.ADT.Utility;
@@ -41,6 +42,7 @@ using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Physics;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Random;
 using Robust.Shared.Timing;
 using Robust.Shared.Utility;
 using SharedGunSystem = Content.Shared.Weapons.Ranged.Systems.SharedGunSystem;
@@ -69,9 +71,12 @@ public sealed partial class GunSystem : SharedGunSystem
     [Dependency] private SpriteSystem _sprite = default!;
     [Dependency] private SpriteTreeSystem _spriteTree = default!;
     [Dependency] private DisplacementMapSystem _displacement = default!;
+    [Dependency] private IRobustRandom _random = default!;
 
     public static readonly EntProtoId HitscanProto = "HitscanEffect";
     public const string ImpactProto = "ImpactEffect";
+    public const string BulletHoleProto = "BulletHoleEffect";
+    public const string SparksProto = "ImpactSparksEffect";
     private DisplacementEffect _displacementEffect = null!;
     private GunTargetEntityComparer _comparer = default!;
 
@@ -105,6 +110,8 @@ public sealed partial class GunSystem : SharedGunSystem
 
     private bool _spreadOverlay;
     private bool _tracesEnabled = true;
+    private bool _holesEnabled = true;
+    private bool _sparksEnabled = true;
 
     public override void Initialize()
     {
@@ -159,6 +166,8 @@ public sealed partial class GunSystem : SharedGunSystem
         if (ev.Traces is { Count: > 0 } traces)
         {
             var skip = TryConsumePredictedHitscan(ev);
+            if (skip == 0 && IsOwnPredictedShot(ev))
+                PlayPredictedImpactSound(ev);
             var delay = 0f;
             for (var i = skip; i < traces.Count; i++)
                 delay = FireTraceEffect(ev, delay, traces[i]);
@@ -225,96 +234,83 @@ public sealed partial class GunSystem : SharedGunSystem
 //     public override void Update(float frameTime)
 // ADT-Tweak End
     /// <summary>
-    /// Starlight FireEffect — beam + impact as one visual beat.
-    /// Impact spawns when the stretch ends; first impact_laser frame is a line tip that
-    /// matches the beam (same angle, same Y scale), so the shot reads as one piece.
+    /// Starlight FireEffect. Beam, bullet head and impact use the same timings as upstream.
     /// </summary>
-    private float FireTraceEffect(HitscanEvent visuals, float delay, HitscanTrace trace)
+    private float FireTraceEffect(HitscanEvent visuals, float delay, HitscanTrace trace, PredictedHitscanEffects? predicted = null)
     {
-// ADT-Tweak Start
-//         base.Update(frameTime);
-// ADT-Tweak End
+        _recordingEffects = predicted;
         // The real bullet speed is so high that the bullet isn't visible at all. So, let's slow it down 5x.
-        var length = trace.Distance / (visuals.Speed / 5000f);
+        var length = trace.Distance / (visuals.Speed / 5000);
         if (trace.MuzzleCoordinates is { } muzzleCoordinates)
         {
             if (visuals.MuzzleFlash is { } muzzle && (_tracesEnabled || visuals.Bullet is null))
-                RenderFlash(muzzleCoordinates, trace.Angle, muzzle, 1f, false, false, length, delay, visuals);
+                RenderFlash(muzzleCoordinates, trace.Angle, muzzle, 1f, false, false, length, delay);
 
-// ADT-Tweak Start
-//         if (!Timing.IsFirstTimePredicted)
-// ADT-Tweak End
             if (visuals.Bullet is { } bullet)
-                RenderBullet(muzzleCoordinates, trace.Angle, bullet, trace.Distance, length, delay);
+                RenderBullet(muzzleCoordinates, trace.Angle, bullet, trace.Distance - 1.5f, length, delay);
         }
 
         if (visuals.TravelFlash is { } travel && trace.TravelCoordinates is { } travelCoordinates && (_tracesEnabled || visuals.Bullet is null))
-            RenderFlash(travelCoordinates, trace.Angle, travel, trace.Distance, true, false, length, delay, visuals);
+            RenderFlash(travelCoordinates, trace.Angle, travel, trace.Distance - 1.5f, true, false, length, delay);
 
         delay += length;
+        _recordingEffects = null;
 
         if ((visuals.ImpactFlash is not null || trace.ImpactedEnt is not null) && (_tracesEnabled || visuals.Bullet is null))
-        {
-            // Starlight waits for the beam, then spawns impact. Pass delay=0 here (not delay
-            // again) so the tip flash starts at arrival — their upstream double-delay made the
-            // burst nearly invisible, but the tip still looked "solid" via LayerSetRsiState.
-            var arrival = delay;
-            Timer.Spawn((int) arrival, () =>
+            Timer.Spawn((int) delay, () =>
             {
-                if (visuals.ImpactFlash is { } impact)
-                    RenderFlash(trace.ImpactCoordinates, trace.Angle, impact, 1f, false, true, length, 0f, visuals);
+                if (predicted?.Cancelled == true)
+                    return;
 
-                if (visuals.ImpactSparks is { } sparks)
-                    RenderImpactSparks(trace.ImpactCoordinates, trace.Angle, sparks);
+                _recordingEffects = predicted;
+                if (visuals.ImpactFlash is { } impact)
+                    RenderFlash(trace.ImpactCoordinates, trace.Angle, impact, 1f, false, true, length, delay);
 
                 if (trace.ImpactedEnt is { } netEnt && GetEntity(netEnt) is { Valid: true } ent)
-                    RenderDisplacementImpact(GetCoordinates(trace.ImpactCoordinates), trace.Angle, ent, visuals);
+                    RenderDisplacements(GetCoordinates(trace.ImpactCoordinates), trace.Angle, ent);
+                _recordingEffects = null;
             });
-        }
 
         return delay;
     }
 
-    private void RenderDisplacementImpact(EntityCoordinates coords, Angle angle, EntityUid target, HitscanEvent visuals)
+    private void RenderDisplacements(EntityCoordinates coords, Angle angle, EntityUid target)
     {
-        if (!TryComp(coords.EntityId, out TransformComponent? relativeXform))
+        if (!TryComp<SpriteComponent>(target, out var sprite)
+            || !TryComp(coords.EntityId, out TransformComponent? relativeXform))
             return;
 
-        // Walls and floors keep a hole. Mobs get the wound and blood on the tile.
-        if (!HasComp<MobStateComponent>(target) && visuals.BulletHole is { } hole)
-            SpawnBulletHole(coords, angle, relativeXform, hole, visuals.BulletHoleOffset);
-
-        if (!TryComp<SpriteComponent>(target, out var sprite))
+        if (!sprite.AllLayers.TryFirstOrDefault(x => (x.ActualRsi ?? x.Rsi) != null && x.RsiState != null, out var layer))
             return;
 
-        // Displacement map is authored for 32×32; pick the first matching layer (not merely the first RSI layer).
-        if (!sprite.AllLayers.TryFirstOrDefault(
-                x => (x.ActualRsi ?? x.Rsi) != null
-                     && x.RsiState.IsValid
-                     && x.PixelSize.X == 32
-                     && x.PixelSize.Y == 32,
-                out var layer))
+        if (layer.PixelSize.X != 32 || layer.PixelSize.Y != 32)
             return;
 
         var ent = Spawn(ImpactProto, coords);
+        RecordPredictedEffect(ent);
         var spriteComp = Comp<SpriteComponent>(ent);
-        var spriteEnt = (ent, spriteComp);
 
         var xform = Transform(ent);
         var targetWorldRot = angle + _xform.GetWorldRotation(relativeXform);
         var delta = targetWorldRot - _xform.GetWorldRotation(xform);
         _xform.SetLocalRotationNoLerp(ent, xform.LocalRotation + delta, xform);
 
-        // Directional layers counter-rotate, so the copied side stays upright and faces
-        // along the shot, into the target. The displacement streak rotates with the entity.
+        _sprite.LayerSetRsi((ent, spriteComp), "unshaded", (layer!.ActualRsi ?? layer.Rsi)!);
+        _sprite.LayerSetRsiState((ent, spriteComp), "unshaded", layer.RsiState);
+        spriteComp["unshaded"].Visible = true;
+        _displacement.TryAddDisplacement(_displacementEffect.Displacement, (ent, spriteComp), 0, "unshaded", out _);
 
-        // Layer map key must be the string "unshaded" (see ImpactEffect prototype) so
-        // DisplacementMapSystem can resolve CopyToShaderParameters.LayerKey.
-        const string impactLayer = "unshaded";
-        _sprite.LayerSetRsi(spriteEnt, impactLayer, (layer.ActualRsi ?? layer.Rsi)!);
-        _sprite.LayerSetRsiState(spriteEnt, impactLayer, layer.RsiState);
-        spriteComp[impactLayer].Visible = true;
-        _displacement.TryAddDisplacement(_displacementEffect.Displacement, spriteEnt, 0, impactLayer, out _);
+        if (_holesEnabled && !HasComp<MobStateComponent>(target))
+        {
+            var radians = MathF.PI / 180f * (float) angle.Degrees;
+            var holeCoords = coords.Offset(new Vector2(MathF.Cos(radians), MathF.Sin(radians)) * _random.NextFloat(0f, 0.5f));
+            RecordPredictedEffect(Spawn(BulletHoleProto, holeCoords));
+        }
+
+        if (_sparksEnabled
+            && TryComp<PierceableComponent>(target, out var pierceable)
+            && pierceable.Level >= PierceLevel.Metal)
+            RecordPredictedEffect(Spawn(SparksProto, coords));
     }
 
     private void RenderBullet(NetCoordinates coordinates, Angle angle, ExtendedSpriteSpecifier sprite, float distance, float length, float delay)
@@ -327,7 +323,7 @@ public sealed partial class GunSystem : SharedGunSystem
             return;
 
         var ent = Spawn(HitscanProto, coords);
-        RecordPredictedEffect(ent); // Starlight
+        RecordPredictedEffect(ent);
         var spriteComp = Comp<SpriteComponent>(ent);
         var spriteEnt = (ent, spriteComp);
 
@@ -347,8 +343,7 @@ public sealed partial class GunSystem : SharedGunSystem
 
         var time = delay + length;
         var despawn = Comp<TimedDespawnComponent>(ent);
-        // Lifetime in seconds; EffectVisuals also deletes on anim end. Do not add +1000s.
-        despawn.Lifetime = time / 1000f + 0.15f;
+        despawn.Lifetime = (time / 1000) + 1000;
 
         if (delay != 0)
             Timer.Spawn((int) delay, () =>
@@ -374,9 +369,9 @@ public sealed partial class GunSystem : SharedGunSystem
                     Property = nameof(SpriteComponent.Offset),
                     KeyFrames =
                     {
-                        new AnimationTrackProperty.KeyFrame(new Vector2(1f, 0f), delay / 1000f),
-                        new AnimationTrackProperty.KeyFrame(new Vector2(distance + 1.0f, 0f), length / 1000f),
-                        new AnimationTrackProperty.KeyFrame(new Vector2(distance + 1.0f, 0f), 0.15f),
+                        new AnimationTrackProperty.KeyFrame(new Vector2(1f, 0f), delay / 1000),
+                        new AnimationTrackProperty.KeyFrame(new Vector2(distance + 1.0f, 0f), time / 1000),
+                        new AnimationTrackProperty.KeyFrame(new Vector2(distance + 1.0f, 0f), (time + 1000) / 1000),
                     },
                     InterpolationMode = AnimationInterpolationMode.Linear
                 }
@@ -386,20 +381,12 @@ public sealed partial class GunSystem : SharedGunSystem
         _animPlayer.Play(ent, anim, "hitscan-effect");
     }
 
-    /// <summary>
-    /// Starlight-style flash with ADT thickness. Impact linger is longer than stock +100ms:
-    /// impact_laser needs ~0.6s to reach the burst frames; 100ms left it on the thin tip
-    /// frame so the hit looked random / missing. EffectVisuals deletes when this anim ends.
-    /// </summary>
-    private void RenderFlash(NetCoordinates coordinates, Angle angle, SpriteSpecifier sprite, float distance, bool travel, bool end, float length, float delay, HitscanEvent visuals)
+    private void RenderFlash(NetCoordinates coordinates, Angle angle, SpriteSpecifier sprite, float distance, bool travel, bool end, float length, float delay)
     {
         if (end)
             length = 0;
 
-        // Linger comes from the hitscan prototype. Firearm fades are about 0.5–0.7s;
-        // impact_laser starts its burst at 0.8s and holds the last frame for 0.5s.
-        var lingerMs = (end ? visuals.ImpactLinger : travel ? visuals.TravelLinger : visuals.MuzzleLinger) * 1000f;
-        var time = delay + length + lingerMs;
+        var time = delay + length + 100;
 
         if (sprite is not SpriteSpecifier.Rsi rsi)
             return;
@@ -408,60 +395,34 @@ public sealed partial class GunSystem : SharedGunSystem
         if (!TryComp(coords.EntityId, out TransformComponent? relativeXform))
             return;
 
-// ADT-Tweak Start
-//         var entityNull = _player.LocalEntity;
-// ADT-Tweak End
         var ent = Spawn(HitscanProto, coords);
-        var spriteComp = Comp<SpriteComponent>(ent);
-        var spriteEnt = (ent, spriteComp);
+        RecordPredictedEffect(ent);
+        var spriteEnt = (ent, Comp<SpriteComponent>(ent));
 
         var xform = Transform(ent);
         var targetWorldRot = angle + _xform.GetWorldRotation(relativeXform);
         var delta = targetWorldRot - _xform.GetWorldRotation(xform);
         _xform.SetLocalRotationNoLerp(ent, xform.LocalRotation + delta, xform);
 
+        if (_sprite.TryGetLayer(spriteEnt, EffectLayers.Unshaded, out var unshaded, false))
+            _sprite.LayerSetAutoAnimated(unshaded, false);
+
         _sprite.LayerSetSprite(spriteEnt, EffectLayers.Unshaded, rsi);
         _sprite.LayerSetRsiState(spriteEnt, EffectLayers.Unshaded, rsi.RsiState);
-        // Hold the first frame while the shot travels, then play the fade through to the last frame.
-        // A manual flick kept rewriting the same timestamp and froze the animation in the middle.
-        if (spriteComp[EffectLayers.Unshaded] is SpriteComponent.Layer flashLayer)
-        {
-            flashLayer.Loop = false;
-            flashLayer.AutoAnimated = false;
-            var fadeAt = (int) (delay + length);
-            if (fadeAt <= 0)
-                flashLayer.AutoAnimated = true;
-            else
-            {
-                Timer.Spawn(fadeAt, () =>
-                {
-                    if (Deleted(ent) || Comp<SpriteComponent>(ent)[EffectLayers.Unshaded] is not SpriteComponent.Layer layer)
-                        return;
-
-                    layer.Loop = false;
-                    layer.AutoAnimated = true;
-                });
-            }
-        }
-
-        var flashThickness = visuals.FlashThickness;
-        var beamStart = visuals.BeamStartScale;
-        // The travel entity sits on the midpoint. Keep the tail on the muzzle while the head
-        // reaches the impact exactly when the impact flash is spawned.
-        var beamStartOffset = travel ? -distance / 2f + beamStart / 2f : 0f;
         if (travel)
         {
-            _sprite.SetScale(spriteEnt, new Vector2(beamStart, flashThickness));
-            _sprite.SetOffset(spriteEnt, new Vector2(beamStartOffset, 0f));
+            _sprite.SetScale(spriteEnt, new Vector2(0.05f, 0.5f));
+            _sprite.SetOffset(spriteEnt, new Vector2(distance * -0.5f, 0f));
         }
         else
-            _sprite.SetScale(spriteEnt, new Vector2(1f, flashThickness));
+            _sprite.SetScale(spriteEnt, new Vector2(1f, 0.5f));
 
-        spriteComp[EffectLayers.Unshaded].Visible = true;
-        _sprite.SetVisible(spriteEnt, delay == 0);
+        _sprite.LayerSetVisible(spriteEnt, EffectLayers.Unshaded, true);
+
+        _sprite.SetVisible(spriteEnt, end || delay == 0);
 
         var despawn = Comp<TimedDespawnComponent>(ent);
-        despawn.Lifetime = time / 1000f + 0.15f;
+        despawn.Lifetime = (time / 1000) + 1000;
 
         if (delay != 0)
             Timer.Spawn((int) delay, () =>
@@ -479,29 +440,32 @@ public sealed partial class GunSystem : SharedGunSystem
         var anim = new Animation()
         {
             Length = TimeSpan.FromMilliseconds(time),
-            AnimationTracks = { }
+            AnimationTracks =
+            {
+                new AnimationTrackSpriteFlick()
+                {
+                    LayerKey = EffectLayers.Unshaded,
+                    KeyFrames =
+                    {
+                        new AnimationTrackSpriteFlick.KeyFrame(rsi.RsiState, (time - 100) / 1000),
+                    }
+                }
+            }
         };
 
-// ADT-Tweak Start
-//         if (entityNull == null || !TryComp<CombatModeComponent>(entityNull, out var combat) || !combat.IsInCombatMode)
-// ADT-Tweak End
         if (travel)
         {
-            // KeyTime is a gap after the previous frame, not a timestamp.
-            // Stretch lasts exactly the flight time, then the short linger. Impact is spawned at the same moment.
-            var stretch = length / 1000f;
-            var linger = lingerMs / 1000f;
             anim.AnimationTracks.Add(new AnimationTrackComponentProperty()
             {
                 ComponentType = typeof(SpriteComponent),
                 Property = nameof(SpriteComponent.Scale),
                 KeyFrames =
                 {
-                    new AnimationTrackProperty.KeyFrame(new Vector2(beamStart, flashThickness), delay / 1000f),
-                    new AnimationTrackProperty.KeyFrame(new Vector2(distance, flashThickness), stretch),
-                    new AnimationTrackProperty.KeyFrame(new Vector2(distance, flashThickness), linger),
+                    new AnimationTrackProperty.KeyFrame(new Vector2(0.05f, 0.5f), delay / 1000),
+                    new AnimationTrackProperty.KeyFrame(new Vector2(distance, 0.5f), (time - 100) / 1000),
+                    new AnimationTrackProperty.KeyFrame(new Vector2(distance, 0.5f), time / 1000),
                 },
-                InterpolationMode = AnimationInterpolationMode.Linear
+                InterpolationMode = AnimationInterpolationMode.Cubic
             });
             anim.AnimationTracks.Add(new AnimationTrackComponentProperty()
             {
@@ -509,41 +473,15 @@ public sealed partial class GunSystem : SharedGunSystem
                 Property = nameof(SpriteComponent.Offset),
                 KeyFrames =
                 {
-                    new AnimationTrackProperty.KeyFrame(new Vector2(beamStartOffset, 0f), delay / 1000f),
-                    new AnimationTrackProperty.KeyFrame(Vector2.Zero, stretch),
-                    new AnimationTrackProperty.KeyFrame(Vector2.Zero, linger),
+                    new AnimationTrackProperty.KeyFrame(new Vector2(distance * -0.5f, 0f), delay / 1000),
+                    new AnimationTrackProperty.KeyFrame(new Vector2(0, 0f), (time - 100) / 1000),
+                    new AnimationTrackProperty.KeyFrame(new Vector2(0, 0f), time / 1000),
                 },
-                InterpolationMode = AnimationInterpolationMode.Linear
+                InterpolationMode = AnimationInterpolationMode.Cubic
             });
         }
 
         _animPlayer.Play(ent, anim, "hitscan-effect");
-    }
-
-    private void RenderImpactSparks(NetCoordinates coordinates, Angle angle, string prototype)
-    {
-        var coords = GetCoordinates(coordinates);
-        if (!coords.IsValid(EntityManager) || !TryComp(coords.EntityId, out TransformComponent? relativeXform))
-            return;
-
-        var ent = Spawn(prototype, coords);
-        RecordPredictedEffect(ent);
-        FaceAlong(ent, angle, relativeXform);
-    }
-
-    private void SpawnBulletHole(EntityCoordinates coords, Angle angle, TransformComponent relativeXform, string prototype, float offset)
-    {
-        var hole = Spawn(prototype, coords.Offset(angle.ToVec() * offset));
-        RecordPredictedEffect(hole);
-        FaceAlong(hole, angle, relativeXform);
-    }
-
-    private void FaceAlong(EntityUid ent, Angle angle, TransformComponent relativeXform)
-    {
-        var xform = Transform(ent);
-        var targetWorldRot = angle + _xform.GetWorldRotation(relativeXform);
-        var delta = targetWorldRot - _xform.GetWorldRotation(xform);
-        _xform.SetLocalRotationNoLerp(ent, xform.LocalRotation + delta, xform);
     }
 
     public override void Update(float frameTime)

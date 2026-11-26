@@ -260,7 +260,7 @@ public sealed partial class HitscanBasicRaycastSystem : EntitySystem
             Distance = distance,
             MuzzleCoordinates = distance > 1f ? GetNetCoordinates(fromCoordinates.Offset(shotVec / 2)) : null,
             // Midpoint of the shot. The beam sprite is centered here and grows from the muzzle to the impact.
-            TravelCoordinates = distance > 1f ? GetNetCoordinates(fromCoordinates.Offset(shotVec * (distance / 2f))) : null,
+            TravelCoordinates = distance > 1f ? GetNetCoordinates(fromCoordinates.Offset(shotVec * (distance + 0.5f) / 2f)) : null,
             ImpactCoordinates = GetNetCoordinates(fromCoordinates.Offset(shotVec * distance)),
             ImpactedEnt = entity is { } uid ? GetNetEntity(uid) : null,
         };
