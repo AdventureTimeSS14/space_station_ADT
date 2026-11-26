@@ -28,5 +28,5 @@
   name: cartridge (.10 rifle)
   components:
   - type: CartridgeAmmo
-    proto: BulletMinigun
+    proto: BulletMinigunTrace
     deleteOnSpawn: true

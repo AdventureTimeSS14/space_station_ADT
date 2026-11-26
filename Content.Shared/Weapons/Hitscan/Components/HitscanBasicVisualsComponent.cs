@@ -79,9 +79,10 @@ public sealed partial class HitscanBasicVisualsComponent : Component
 
     /// <summary>
     /// Vertical scale of the muzzle, beam, and impact sprites.
+    /// Starlight draws these at 0.5 so the tracer stays a thin line.
     /// </summary>
     [DataField]
-    public float FlashThickness = 1f;
+    public float FlashThickness = 0.5f;
 
     /// <summary>
     /// Spawned on impact. Null skips it.

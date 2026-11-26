@@ -1077,3 +1077,187 @@
     impactFlash:
       sprite: ADT/Objects/Weapons/BSA.rsi
       state: impact_BSA
+
+- type: entity
+  id: PelletShotgunBeanbagTrace
+  parent: BulletTrace
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: HitscanBasicDamage
+    damage:
+      types:
+        Blunt: 10
+  - type: HitscanStaminaDamage
+    staminaDamage: 55
+  - type: HitscanBasicVisuals
+    bullet:
+      sprite:
+        sprite: Objects/Weapons/Guns/Projectiles/projectiles2.rsi
+        state: rubber
+
+- type: entity
+  id: PelletShotgunSlugTrace
+  parent: BulletTrace
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: HitscanBasicDamage
+    damage:
+      types:
+        Piercing: 15
+        Blunt: 25
+        Structural: 25
+  - type: HitscanBasicVisuals
+    bullet:
+      sprite:
+        sprite: Objects/Weapons/Guns/Projectiles/projectiles2.rsi
+        state: slug
+
+- type: entity
+  id: ADTPelletShotgunSlugImprovisedTrace
+  parent: BulletTrace
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: HitscanBasicDamage
+    damage:
+      types:
+        Piercing: 10
+        Blunt: 20
+        Structural: 20
+  - type: HitscanBasicVisuals
+    bullet:
+      sprite:
+        sprite: Objects/Weapons/Guns/Projectiles/projectiles2.rsi
+        state: ball
+
+- type: entity
+  id: PelletShotgunTrace
+  parent: BulletTrace
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: HitscanBasicDamage
+    damage:
+      types:
+        Piercing: 10
+        Structural: 15
+  - type: HitscanBasicVisuals
+    bullet:
+      sprite:
+        sprite: Objects/Weapons/Guns/Projectiles/projectiles2.rsi
+        state: buckshot
+
+- type: entity
+  id: PelletShotgunSpreadTrace
+  parent: PelletShotgunTrace
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: ProjectileSpread
+    proto: PelletShotgunTrace
+    count: 6
+    spread: 15
+
+- type: entity
+  id: PelletShotgunIncendiaryTrace
+  parent: BulletTrace
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: HitscanBasicDamage
+    damage:
+      types:
+        Piercing: 4
+        Structural: 15
+        Heat: 2
+  - type: HitscanIgnite
+    igniteChance: 1
+    fireStacks: 0.25
+  - type: HitscanBasicVisuals
+    bullet:
+      sprite:
+        sprite: ADT/Objects/Weapons/Guns/Projectiles/shotgun-ammo.rsi
+        state: buckshot-incendiary
+
+- type: entity
+  id: PelletShotgunIncendiarySpreadTrace
+  parent: PelletShotgunIncendiaryTrace
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: ProjectileSpread
+    proto: PelletShotgunIncendiaryTrace
+    count: 6
+    spread: 15
+
+- type: entity
+  id: PelletShotgunPracticeTrace
+  parent: BulletTrace
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: HitscanBasicDamage
+    damage:
+      types:
+        Blunt: 1
+  - type: HitscanBasicVisuals
+    bullet:
+      sprite:
+        sprite: Objects/Weapons/Guns/Projectiles/projectiles2.rsi
+        state: practice
+
+- type: entity
+  id: PelletShotgunPracticeSpreadTrace
+  parent: PelletShotgunPracticeTrace
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: ProjectileSpread
+    proto: PelletShotgunPracticeTrace
+    count: 6
+    spread: 15
+
+- type: entity
+  id: PelletShotgunImprovisedTrace
+  parent: BulletTrace
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: HitscanBasicDamage
+    damage:
+      types:
+        Piercing: 3
+        Slash: 3
+  - type: HitscanBasicVisuals
+    bullet:
+      sprite:
+        sprite: Objects/Weapons/Guns/Projectiles/projectiles2.rsi
+        state: shard
+
+- type: entity
+  id: PelletShotgunImprovisedSpreadTrace
+  parent: PelletShotgunImprovisedTrace
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: ProjectileSpread
+    proto: PelletShotgunImprovisedTrace
+    count: 10
+    spread: 45
+
+- type: entity
+  id: PelletShotgunUraniumTrace
+  parent: BulletTrace
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: HitscanBasicDamage
+    damage:
+      types:
+        Radiation: 5
+        Piercing: 5
+  - type: HitscanBasicVisuals
+    bullet:
+      sprite:
+        sprite: Objects/Weapons/Guns/Projectiles/projectiles2.rsi
+        state: uranium
+
+- type: entity
+  id: PelletShotgunUraniumSpreadTrace
+  parent: PelletShotgunUraniumTrace
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: ProjectileSpread
+    proto: PelletShotgunUraniumTrace
+    count: 5
+    spread: 6

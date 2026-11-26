@@ -918,7 +918,7 @@ public abstract partial class SharedGunSystem : EntitySystem
         public float TravelLinger = 0.8f;
         public float ImpactLinger = 1.3f;
         public float BeamStartScale = 0.05f;
-        public float FlashThickness = 1f;
+        public float FlashThickness = 0.5f;
         public string? ImpactSparks = "ImpactSparksEffect";
         public string? BulletHole = "BulletHoleEffect";
         public float BulletHoleOffset = 0.15f;
