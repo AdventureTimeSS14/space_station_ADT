@@ -7,6 +7,7 @@ using Content.Shared.Projectiles;
 using Content.Shared.Weapons.Hitscan.Components;
 using Content.Shared.Weapons.Hitscan.Systems;
 using Content.Shared.Weapons.Ranged.Components;
+using Robust.Client.GameObjects;
 using Robust.Shared.Audio;
 using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
@@ -83,17 +84,27 @@ public sealed partial class GunSystem
 
     private void PredictHitscan(Entity<GunComponent> gun, EntityUid shot, int seed, MapCoordinates from, Vector2 direction, float pointer, EntityUid? user)
     {
+        var effects = new PredictedHitscanEffects();
+        var traces = PredictHitscan(gun, shot, seed, from, direction, pointer, user, effects);
+        if (traces.Count > 0)
+            _pendingHitscans.Add(new PendingHitscan(GetNetEntity(gun), seed, Timing.RealTime + _pendingHitscanTimeout, traces, effects, MetaData(shot).EntityPrototype?.ID));
+    }
+
+    private List<HitscanTrace> PredictHitscan(Entity<GunComponent> gun, EntityUid shot, int seed, MapCoordinates from, Vector2 direction, float pointer, EntityUid? user, PredictedHitscanEffects effects)
+    {
         if (!CanPredictHitscan(user)
             || !TryComp<HitscanBasicRaycastComponent>(shot, out var raycast)
             || !TryComp<HitscanBasicVisualsComponent>(shot, out var visuals)
             || from.MapId == MapId.Nullspace)
-            return;
+            return [];
 
         var fromCoordinates = Maps.TryFindGridAt(from, out var gridUid, out _)
             ? TransformSystem.ToCoordinates(gridUid, from)
             : TransformSystem.ToCoordinates(from);
 
         var traces = _hitscan.PredictTrace((shot, raycast), user!.Value, fromCoordinates, direction, pointer, gun.Comp.Target, seed);
+        if (traces.Count == 0)
+            return traces;
 
         var ev = new HitscanEvent
         {
@@ -105,18 +116,14 @@ public sealed partial class GunSystem
             Traces = traces,
         };
 
-        var effects = new PredictedHitscanEffects();
-        _recordingEffects = effects;
         var delay = 0f;
         foreach (var trace in traces)
-            delay = FireTraceEffect(ev, delay, trace);
-        _recordingEffects = null;
+            delay = FireTraceEffect(ev, delay, trace, effects);
 
         if (TryComp<HitscanBasicEffectsComponent>(shot, out var impactEffects))
             PlayPredictedImpactSound(CompOrNull<HitscanBasicDamageComponent>(shot), impactEffects, traces[0]);
 
-        _pendingHitscans.Add(new PendingHitscan(GetNetEntity(gun), seed, Timing.RealTime + _pendingHitscanTimeout, traces, effects,
-            MetaData(shot).EntityPrototype?.ID));
+        return traces;
     }
 
     private MapCoordinates MuzzleFrom(MapCoordinates from, Vector2 direction, EntityUid? user)
@@ -151,17 +158,7 @@ public sealed partial class GunSystem
         var pending = _pendingHitscans[index];
         _pendingHitscans.RemoveAt(index);
 
-        var predictedStillVisible = false;
-        foreach (var effect in pending.Effects.Entities)
-        {
-            if (!TerminatingOrDeleted(effect))
-            {
-                predictedStillVisible = true;
-                break;
-            }
-        }
-        if (predictedStillVisible
-            && seedMatched
+        if (seedMatched
             && ev.Traces is { Count: > 0 } traces
             && traces.Count >= pending.Predicted.Count
             && (ev.Prototype == null || ev.Prototype == pending.Prototype)
@@ -190,8 +187,14 @@ public sealed partial class GunSystem
 
         foreach (var ent in effects.Entities)
         {
-            if (!TerminatingOrDeleted(ent))
-                QueueDel(ent);
+            if (TerminatingOrDeleted(ent))
+                continue;
+
+            // Hide before the delete is processed, or the predicted pellet keeps flying next to the server one.
+            if (TryComp<SpriteComponent>(ent, out var sprite))
+                _sprite.SetVisible((ent, sprite), false);
+
+            QueueDel(ent);
         }
 
         effects.Entities.Clear();
