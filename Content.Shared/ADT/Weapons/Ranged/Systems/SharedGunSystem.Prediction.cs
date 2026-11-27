@@ -12,7 +12,6 @@ namespace Content.Shared.Weapons.Ranged.Systems;
 public abstract partial class SharedGunSystem
 {
     private const int RecoilSalt = -1;
-    private const int PelletSalt = -2;
 
     private static readonly TimeSpan MaxShotTickLag = TimeSpan.FromSeconds(0.5);
 
@@ -60,6 +59,7 @@ public abstract partial class SharedGunSystem
 
     public Angle[] GetPelletAngles(Entity<GunComponent> gun, ProjectileSpreadComponent spread, Angle shotAngle, int ammoIndex)
     {
+        _ = ammoIndex;
         var spreadEvent = new GunGetAmmoSpreadEvent(spread.Spread);
         RaiseLocalEvent(gun, ref spreadEvent);
 
@@ -69,13 +69,10 @@ public abstract partial class SharedGunSystem
         if (spread.Count <= 1)
             return [new Angle((start + end) / 2)];
 
-        var random = GetShotRandom(gun, SharedRandomExtensions.HashCodeCombine(PelletSalt, ammoIndex));
+        // Even fan, the same as the guns on the repository before this branch.
         var angles = new Angle[spread.Count];
-        var sector = (end - start) / spread.Count;
-
-        // Every pellet strays up to Deviation either way, but never leaves the spread cone.
         for (var i = 0; i < spread.Count; i++)
-            angles[i] = new Angle(start + (sector * (i + random.NextDouble())));
+            angles[i] = new Angle(start + (end - start) * i / (spread.Count - 1));
 
         return angles;
     }

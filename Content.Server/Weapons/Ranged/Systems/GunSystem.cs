@@ -258,50 +258,39 @@ public sealed partial class GunSystem : SharedGunSystem
 
         void CreateAndFireHitscan(EntityUid ammoEnt)
         {
+            // Starlight: every pellet is its own hitscan, with its own seed.
+            // A spread pellet aims one tile along its angle, so the pointer length is 1.
             if (TryComp<ProjectileSpreadComponent>(ammoEnt, out var ammoSpreadComp) && ammoSpreadComp.Count > 1)
             {
-                var originalSpread = ammoSpreadComp.Spread;
-                ammoSpreadComp.Spread = (originalSpread + gun.Comp.Spread) / 2;
-                Angle[] angles;
-                try
-                {
-                    angles = GetPelletAngles(gun, ammoSpreadComp, mapAngle, ammoIndex);
-                }
-                finally
-                {
-                    ammoSpreadComp.Spread = originalSpread;
-                }
-
-                FireHitscanTrace(ammoEnt, angles[0].ToVec(), 0);
+                var angles = GetPelletAngles(gun, ammoSpreadComp, mapAngle, ammoIndex);
+                FireHitscanTrace(ammoEnt, angles[0].ToVec(), 0, true);
 
                 for (var i = 1; i < ammoSpreadComp.Count; i++)
                 {
                     var newuid = Spawn(ammoSpreadComp.Proto, fromEnt);
-                    FireHitscanTrace(newuid, angles[i].ToVec(), i);
+                    FireHitscanTrace(newuid, angles[i].ToVec(), i, true);
                 }
             }
             else
             {
-                FireHitscanTrace(ammoEnt, mapDirection, 0);
+                FireHitscanTrace(ammoEnt, mapDirection, 0, false);
             }
 
             PlayGunshot();
         }
 
-        void FireHitscanTrace(EntityUid hitscanEnt, Vector2 direction, int pelletIndex)
+        void FireHitscanTrace(EntityUid hitscanEnt, Vector2 direction, int pelletIndex, bool spread)
         {
-            var dir = direction == Vector2.Zero ? mapDirection : direction;
-            if (dir == Vector2.Zero)
-            {
-                Del(hitscanEnt);
+            if (direction == Vector2.Zero)
                 return;
-            }
 
+            var from = spread ? Transform(hitscanEnt).Coordinates : fromCoordinates;
+            var to = spread ? from.Offset(direction.Normalized()) : toCoordinates;
             var hitscanEv = new HitscanTraceEvent
             {
-                FromCoordinates = fromCoordinates,
-                ToCoordinates = toCoordinates,
-                ShotDirection = dir.Normalized(),
+                FromCoordinates = from,
+                ToCoordinates = to,
+                ShotDirection = direction.Normalized(),
                 Gun = gun,
                 Shooter = user,
                 Target = gun.Comp.Target,
