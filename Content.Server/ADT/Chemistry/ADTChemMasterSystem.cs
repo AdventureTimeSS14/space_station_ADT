@@ -1527,9 +1527,7 @@ namespace Content.Server.ADT.Chemistry
 
             if (!string.IsNullOrWhiteSpace(baseLabel))
             {
-                return baseLabel.Contains(compositionLabel, StringComparison.OrdinalIgnoreCase)
-                    ? baseLabel
-                    : $"{baseLabel} ({compositionLabel})";
+                return $"{baseLabel} ({compositionLabel})";
             }
 
             return compositionLabel;
