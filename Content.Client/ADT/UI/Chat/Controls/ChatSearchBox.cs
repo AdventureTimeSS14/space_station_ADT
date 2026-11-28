@@ -102,9 +102,14 @@ public class ChatSearchBox : PanelContainer
         SearchInput.SelectionStart = SearchInput.Text.Length;
     }
 
-    public void Close()
+    public void CancelPendingSearch()
     {
         _searchCancel?.Cancel();
+    }
+
+    public void Close()
+    {
+        CancelPendingSearch();
         SearchInput.ReleaseKeyboardFocus();
         OnSearchClosed?.Invoke();
     }
