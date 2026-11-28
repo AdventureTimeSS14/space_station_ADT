@@ -93,7 +93,7 @@
 - type: marking
   id: TailDuneAnimated
   bodyPart: Tail
-  groupWhitelist: [Reptilian, Kobalt]
+  groupWhitelist: []
   sprites:
     - sprite: ADT/Mobs/Customization/Reptilian/reptilian_tails.rsi
       state: dune_tail_wagging
