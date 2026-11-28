@@ -1,7 +1,11 @@
 {
   "version": 2,
   "license": "CC-BY-SA-3.0",
-  "copyright": "Sprited by orange6775 (discord)",
+  "copyright": "
+Sprited by discord:prazat911: rust_head, rust_l_arm, rust_l_foot, rust_l_hand, rust_l_leg, rust_r_arm, rust_r_foot, rust_r_hand, rust_r_leg, rust_torso
+
+Sprited by discord:orange6775: other
+",
   "size": {
     "x": 32,
     "y": 32
@@ -29,6 +33,46 @@
     {"name": "l_hand_line_prime", "directions": 4},
     {"name": "r_hand_line_prime", "directions": 4},
     {"name": "l_foot_line_prime", "directions": 4},
-    {"name": "r_foot_line_prime", "directions": 4}
+    {"name": "r_foot_line_prime", "directions": 4},
+    {
+      "name": "rust_head",
+      "directions": 4
+    },
+    {
+      "name": "rust_l_arm",
+      "directions": 4
+    },
+    {
+      "name": "rust_l_foot",
+      "directions": 4
+    },
+    {
+      "name": "rust_l_hand",
+      "directions": 4
+    },
+    {
+      "name": "rust_l_leg",
+      "directions": 4
+    },
+    {
+      "name": "rust_r_arm",
+      "directions": 4
+    },
+    {
+      "name": "rust_r_foot",
+      "directions": 4
+    },
+    {
+      "name": "rust_r_hand",
+      "directions": 4
+    },
+    {
+      "name": "rust_r_leg",
+      "directions": 4
+    },
+    {
+      "name": "rust_torso",
+      "directions": 4
+    }
   ]
 }

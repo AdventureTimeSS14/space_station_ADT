@@ -3,7 +3,7 @@
   bodyPart: HeadTop
   groupWhitelist: [Demon]
   sprites:
-  - sprite: ADT/Mobs/Customization/Demon/custom.rsi
+  - sprite: ADT/Mobs/Customization/Demon/demon_horns.rsi
     state: cow_horns
 
 - type: marking
@@ -11,7 +11,7 @@
   bodyPart: HeadTop
   groupWhitelist: [Demon]
   sprites:
-  - sprite: ADT/Mobs/Customization/Demon/custom.rsi
+  - sprite: ADT/Mobs/Customization/Demon/demon_horns.rsi
     state: deer_antlers_horns
 
 - type: marking
@@ -19,7 +19,7 @@
   bodyPart: HeadTop
   groupWhitelist: [Demon]
   sprites:
-  - sprite: ADT/Mobs/Customization/Demon/custom.rsi
+  - sprite: ADT/Mobs/Customization/Demon/demon_horns.rsi
     state: small_horns
 
 - type: marking
@@ -27,7 +27,7 @@
   bodyPart: HeadTop
   groupWhitelist: [Demon]
   sprites:
-  - sprite: ADT/Mobs/Customization/Demon/custom.rsi
+  - sprite: ADT/Mobs/Customization/Demon/demon_horns.rsi
     state: horns_buffalo
 
 - type: marking
@@ -35,7 +35,7 @@
   bodyPart: HeadTop
   groupWhitelist: [Demon]
   sprites:
-  - sprite: ADT/Mobs/Customization/Demon/custom.rsi
+  - sprite: ADT/Mobs/Customization/Demon/demon_horns.rsi
     state: horns_capricorn
 
 - type: marking
@@ -43,7 +43,7 @@
   bodyPart: HeadTop
   groupWhitelist: [Human, Demon]
   sprites:
-  - sprite: ADT/Mobs/Customization/Demon/custom.rsi
+  - sprite: ADT/Mobs/Customization/Demon/demon_horns.rsi
     state: horns_devil_one
 
 - type: marking
@@ -51,7 +51,7 @@
   bodyPart: HeadTop
   groupWhitelist: [Demon]
   sprites:
-  - sprite: ADT/Mobs/Customization/Demon/custom.rsi
+  - sprite: ADT/Mobs/Customization/Demon/demon_horns.rsi
     state: horns_devil
 
 - type: marking
@@ -59,7 +59,7 @@
   bodyPart: HeadTop
   groupWhitelist: [Demon]
   sprites:
-  - sprite: ADT/Mobs/Customization/Demon/custom.rsi
+  - sprite: ADT/Mobs/Customization/Demon/demon_horns.rsi
     state: horns_devil2
 
 - type: marking
@@ -67,7 +67,7 @@
   bodyPart: HeadTop
   groupWhitelist: [Demon]
   sprites:
-  - sprite: ADT/Mobs/Customization/Demon/custom.rsi
+  - sprite: ADT/Mobs/Customization/Demon/demon_horns.rsi
     state: horns_devil3
 
 - type: marking
@@ -75,7 +75,7 @@
   bodyPart: HeadTop
   groupWhitelist: [Demon]
   sprites:
-  - sprite: ADT/Mobs/Customization/Demon/custom.rsi
+  - sprite: ADT/Mobs/Customization/Demon/demon_horns.rsi
     state: horns_devil4
 
 - type: marking
@@ -83,7 +83,7 @@
   bodyPart: HeadTop
   groupWhitelist: [Demon]
   sprites:
-  - sprite: ADT/Mobs/Customization/Demon/custom.rsi
+  - sprite: ADT/Mobs/Customization/Demon/demon_horns.rsi
     state: horns_ram
 
 - type: marking
@@ -91,7 +91,7 @@
   bodyPart: HeadTop
   groupWhitelist: [Demon]
   sprites:
-  - sprite: ADT/Mobs/Customization/Demon/custom.rsi
+  - sprite: ADT/Mobs/Customization/Demon/demon_horns.rsi
     state: horns_unicorn
 
 #Start-Рога от Иллюми, 32x64
@@ -150,7 +150,7 @@
   groupWhitelist: [ Demon, Celecern ]
   sponsorOnly: false
   sprites:
-    - sprite: ADT/Mobs/Customization/Demon/horns.rsi
+    - sprite: ADT/Mobs/Customization/Demon/demon_horns.rsi
       state: durak
 
 - type: marking
@@ -159,7 +159,7 @@
   groupWhitelist: [ Demon, Celecern ]
   sponsorOnly: false
   sprites:
-    - sprite: ADT/Mobs/Customization/Demon/horns.rsi
+    - sprite: ADT/Mobs/Customization/Demon/demon_horns.rsi
       state: horn1
 
 - type: marking
@@ -168,7 +168,7 @@
   groupWhitelist: [ Demon, Celecern ]
   sponsorOnly: false
   sprites:
-    - sprite: ADT/Mobs/Customization/Demon/horns.rsi
+    - sprite: ADT/Mobs/Customization/Demon/demon_horns.rsi
       state: horn2
 
 - type: marking
@@ -177,7 +177,7 @@
   groupWhitelist: [ Demon, Celecern ]
   sponsorOnly: false
   sprites:
-    - sprite: ADT/Mobs/Customization/Demon/horns.rsi
+    - sprite: ADT/Mobs/Customization/Demon/demon_horns.rsi
       state: horn3
 
 - type: marking
@@ -186,7 +186,7 @@
   groupWhitelist: [ Demon, Celecern ]
   sponsorOnly: false
   sprites:
-    - sprite: ADT/Mobs/Customization/Demon/horns.rsi
+    - sprite: ADT/Mobs/Customization/Demon/demon_horns.rsi
       state: horn4
 
 - type: marking
@@ -195,7 +195,7 @@
   groupWhitelist: [ Demon, Celecern ]
   sponsorOnly: false
   sprites:
-    - sprite: ADT/Mobs/Customization/Demon/horns.rsi
+    - sprite: ADT/Mobs/Customization/Demon/demon_horns.rsi
       state: horn5
 
 - type: marking
@@ -204,7 +204,7 @@
   groupWhitelist: [ Demon, Celecern ]
   sponsorOnly: false
   sprites:
-    - sprite: ADT/Mobs/Customization/Demon/horns.rsi
+    - sprite: ADT/Mobs/Customization/Demon/demon_horns.rsi
       state: horn6
 
 - type: marking
@@ -213,7 +213,7 @@
   groupWhitelist: [ Demon, Celecern ]
   sponsorOnly: false
   sprites:
-    - sprite: ADT/Mobs/Customization/Demon/horns.rsi
+    - sprite: ADT/Mobs/Customization/Demon/demon_horns.rsi
       state: lord
 
 - type: marking
@@ -222,7 +222,7 @@
   groupWhitelist: [ Demon, Celecern ]
   sponsorOnly: false
   sprites:
-    - sprite: ADT/Mobs/Customization/Demon/horns.rsi
+    - sprite: ADT/Mobs/Customization/Demon/demon_horns.rsi
       state: oldpain
 
 - type: marking
@@ -231,7 +231,7 @@
   groupWhitelist: [ Demon, Celecern ]
   sponsorOnly: false
   sprites:
-    - sprite: ADT/Mobs/Customization/Demon/horns.rsi
+    - sprite: ADT/Mobs/Customization/Demon/demon_horns.rsi
       state: tavrhorn
 
 - type: marking
@@ -240,7 +240,7 @@
   groupWhitelist: [ Demon, Celecern ]
   sponsorOnly: false
   sprites:
-    - sprite: ADT/Mobs/Customization/Demon/horns.rsi
+    - sprite: ADT/Mobs/Customization/Demon/demon_horns.rsi
       state: telehorn
 
 - type: marking
@@ -249,6 +249,6 @@
   groupWhitelist: [ Demon, Celecern ]
   sponsorOnly: false
   sprites:
-    - sprite: ADT/Mobs/Customization/Demon/horns.rsi
+    - sprite: ADT/Mobs/Customization/Demon/demon_horns.rsi
       state: vampirehorn
 

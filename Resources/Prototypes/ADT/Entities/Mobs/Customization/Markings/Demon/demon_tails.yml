@@ -5,7 +5,7 @@
   sprites:
   - sprite: ADT/Mobs/Species/Demon/parts.rsi
     state: tail
-  - sprite: ADT/Mobs/Customization/Demon/tails_of_demons.rsi
+  - sprite: ADT/Mobs/Customization/Demon/demon_tails.rsi
     state: demon_tail
 
 - type: marking
@@ -15,7 +15,7 @@
   sprites:
   - sprite: ADT/Mobs/Species/Demon/parts.rsi
     state: tail
-  - sprite: ADT/Mobs/Customization/Demon/tails_of_demons.rsi
+  - sprite: ADT/Mobs/Customization/Demon/demon_tails.rsi
     state: long
 
 - type: marking
@@ -25,7 +25,7 @@
   sprites:
   - sprite: ADT/Mobs/Species/Demon/parts.rsi
     state: tail
-  - sprite: ADT/Mobs/Customization/Demon/tails_of_demons.rsi
+  - sprite: ADT/Mobs/Customization/Demon/demon_tails.rsi
     state: up
 
 - type: marking
@@ -44,7 +44,7 @@
   sprites:
   - sprite: ADT/Mobs/Species/Demon/parts.rsi
     state: tail_waggin
-  - sprite: ADT/Mobs/Customization/Demon/tails_of_demons.rsi
+  - sprite: ADT/Mobs/Customization/Demon/demon_tails.rsi
     state: demon_tail_waggin
 
 - type: marking
@@ -54,7 +54,7 @@
   sprites:
   - sprite: ADT/Mobs/Species/Demon/parts.rsi
     state: tail_waggin
-  - sprite: ADT/Mobs/Customization/Demon/tails_of_demons.rsi
+  - sprite: ADT/Mobs/Customization/Demon/demon_tails.rsi
     state: long_waggin
 
 - type: marking
@@ -64,7 +64,7 @@
   sprites:
   - sprite: ADT/Mobs/Species/Demon/parts.rsi
     state: tail_waggin
-  - sprite: ADT/Mobs/Customization/Demon/tails_of_demons.rsi
+  - sprite: ADT/Mobs/Customization/Demon/demon_tails.rsi
     state: up_waggin
 
 - type: marking

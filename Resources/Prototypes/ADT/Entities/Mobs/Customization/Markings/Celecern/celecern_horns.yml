@@ -1,0 +1,399 @@
+- type: marking
+  id: ADTCelecernHornsCow
+  bodyPart: HeadTop
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/celecern_horns.rsi
+    state: cow_horns
+
+- type: marking
+  id: ADTCelecernHornsCowBrokenL
+  bodyPart: HeadTop
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/celecern_horns.rsi
+    state: cow_horns_broken_l
+
+- type: marking
+  id: ADTCelecernHornsCowBrokenR
+  bodyPart: HeadTop
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/celecern_horns.rsi
+    state: cow_horns_broken_r
+
+- type: marking
+  id: ADTCelecernHornsDeerAntlers
+  bodyPart: HeadTop
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/celecern_horns.rsi
+    state: deer_antlers_horns
+
+- type: marking
+  id: ADTCelecernHornsDeerAntlersBrokenL
+  bodyPart: HeadTop
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/celecern_horns.rsi
+    state: deer_antlers_horns_broken_l
+
+- type: marking
+  id: ADTCelecernHornsDeerAntlersBrokenR
+  bodyPart: HeadTop
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/celecern_horns.rsi
+    state: deer_antlers_horns_broken_r
+
+- type: marking
+  id: ADTCelecernHornsBuffalo
+  bodyPart: HeadTop
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/celecern_horns.rsi
+    state: horns_buffalo
+
+- type: marking
+  id: ADTCelecernHornsBuffaloBrokenL
+  bodyPart: HeadTop
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/celecern_horns.rsi
+    state: horns_buffalo_broken_l
+
+- type: marking
+  id: ADTCelecernHornsBuffaloBrokenR
+  bodyPart: HeadTop
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/celecern_horns.rsi
+    state: horns_buffalo_broken_r
+
+- type: marking
+  id: ADTCelecernHornsCapricorn
+  bodyPart: HeadTop
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/celecern_horns.rsi
+    state: horns_capricorn
+
+- type: marking
+  id: ADTCelecernHornsCapricornBrokenL
+  bodyPart: HeadTop
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/celecern_horns.rsi
+    state: horns_capricorn_broken_l
+
+- type: marking
+  id: ADTCelecernHornsCapricornBrokenR
+  bodyPart: HeadTop
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/celecern_horns.rsi
+    state: horns_capricorn_broken_r
+
+- type: marking
+  id: ADTCelecernHornsDevil
+  bodyPart: HeadTop
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/celecern_horns.rsi
+    state: horns_devil
+
+- type: marking
+  id: ADTCelecernHornsDevilBrokenL
+  bodyPart: HeadTop
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/celecern_horns.rsi
+    state: horns_devil_broken_l
+
+- type: marking
+  id: ADTCelecernHornsDevilBrokenR
+  bodyPart: HeadTop
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/celecern_horns.rsi
+    state: horns_devil_broken_r
+
+- type: marking
+  id: ADTCelecernHornsDevil2
+  bodyPart: HeadTop
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/celecern_horns.rsi
+    state: horns_devil2
+
+- type: marking
+  id: ADTCelecernHornsDevil2BrokenL
+  bodyPart: HeadTop
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/celecern_horns.rsi
+    state: horns_devil2_broken_l
+
+- type: marking
+  id: ADTCelecernHornsDevil2BrokenR
+  bodyPart: HeadTop
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/celecern_horns.rsi
+    state: horns_devil2_broken_r
+
+- type: marking
+  id: ADTCelecernHornsDevil3
+  bodyPart: HeadTop
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/celecern_horns.rsi
+    state: horns_devil3
+
+- type: marking
+  id: ADTCelecernHornsDevil3BrokenL
+  bodyPart: HeadTop
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/celecern_horns.rsi
+    state: horns_devil3_broken_l
+
+- type: marking
+  id: ADTCelecernHornsDevil3BrokenR
+  bodyPart: HeadTop
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/celecern_horns.rsi
+    state: horns_devil3_broken_r
+
+- type: marking
+  id: ADTCelecernHornsDevil4
+  bodyPart: HeadTop
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/celecern_horns.rsi
+    state: horns_devil4
+
+- type: marking
+  id: ADTCelecernHornsDevil4BrokenL
+  bodyPart: HeadTop
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/celecern_horns.rsi
+    state: horns_devil4_broken_l
+
+- type: marking
+  id: ADTCelecernHornsDevil4BrokenR
+  bodyPart: HeadTop
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/celecern_horns.rsi
+    state: horns_devil4_broken_r
+
+- type: marking
+  id: ADTCelecernHornsRam
+  bodyPart: HeadTop
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/celecern_horns.rsi
+    state: horns_ram
+
+- type: marking
+  id: ADTCelecernHornsRamBrokenL
+  bodyPart: HeadTop
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/celecern_horns.rsi
+    state: horns_ram_broken_l
+
+- type: marking
+  id: ADTCelecernHornsRamBrokenR
+  bodyPart: HeadTop
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/celecern_horns.rsi
+    state: horns_ram_broken_r
+
+- type: marking
+  id: ADTCelecernHornsDevilOne
+  bodyPart: HeadTop
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/celecern_horns.rsi
+    state: horns_devil_one
+
+- type: marking
+  id: ADTCelecernHornsUnicorn
+  bodyPart: HeadTop
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/celecern_horns.rsi
+    state: horns_unicorn
+
+- type: marking
+  id: ADTCelecernHornsSmall
+  bodyPart: HeadTop
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/celecern_horns.rsi
+    state: small_horns
+
+- type: marking
+  id: ADTCelecernHornsCurled
+  bodyPart: HeadTop
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/celecern_horns.rsi
+    state: horns_celecern
+
+- type: marking
+  id: ADTCelecernHornsBackward
+  bodyPart: HeadTop
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/celecern_horns.rsi
+    state: backward_horns
+
+- type: marking
+  id: ADTCelecernHornsBackwardBrokenL
+  bodyPart: HeadTop
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/celecern_horns.rsi
+    state: backward_horns_broken_l
+
+- type: marking
+  id: ADTCelecernHornsBackwardBrokenR
+  bodyPart: HeadTop
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/celecern_horns.rsi
+    state: backward_horns_broken_r
+
+- type: marking
+  id: ADTCelecernHornsDarkCrown
+  bodyPart: HeadTop
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/celecern_horns.rsi
+    state: dark_crown
+
+- type: marking
+  id: ADTCelecernHornsDarkCrownBrokenL
+  bodyPart: HeadTop
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/celecern_horns.rsi
+    state: dark_crown_broken_l
+
+- type: marking
+  id: ADTCelecernHornsDarkCrownBrokenR
+  bodyPart: HeadTop
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/celecern_horns.rsi
+    state: dark_crown_broken_r
+
+- type: marking
+  id: ADTCelecernHornsDevilPrime1
+  bodyPart: HeadTop
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/celecern_horns.rsi
+    state: devil_prime1
+
+- type: marking
+  id: ADTCelecernHornsDevilPrime1BrokenL
+  bodyPart: HeadTop
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/celecern_horns.rsi
+    state: devil_prime1_broken_l
+
+- type: marking
+  id: ADTCelecernHornsDevilPrime1BrokenR
+  bodyPart: HeadTop
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/celecern_horns.rsi
+    state: devil_prime1_broken_r
+
+- type: marking
+  id: ADTCelecernHornsDevilPrime1S
+  bodyPart: HeadTop
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/celecern_horns.rsi
+    state: devil_prime1_s
+
+- type: marking
+  id: ADTCelecernHornsDevilPrime1SBrokenL
+  bodyPart: HeadTop
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/celecern_horns.rsi
+    state: devil_prime1_s_broken_l
+
+- type: marking
+  id: ADTCelecernHornsDevilPrime1SBrokenR
+  bodyPart: HeadTop
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/celecern_horns.rsi
+    state: devil_prime1_s_broken_r
+
+- type: marking
+  id: ADTCelecernHornsDevilPrime2
+  bodyPart: HeadTop
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/celecern_horns.rsi
+    state: devil_prime2
+
+- type: marking
+  id: ADTCelecernHornsDevilPrime2BrokenL
+  bodyPart: HeadTop
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/celecern_horns.rsi
+    state: devil_prime2_broken_l
+
+- type: marking
+  id: ADTCelecernHornsDevilPrime2BrokenR
+  bodyPart: HeadTop
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/celecern_horns.rsi
+    state: devil_prime2_broken_r
+
+- type: marking
+  id: ADTCelecernHornsFat
+  bodyPart: HeadTop
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/celecern_horns.rsi
+    state: fat_horn
+
+- type: marking
+  id: ADTCelecernHornsFatBrokenL
+  bodyPart: HeadTop
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/celecern_horns.rsi
+    state: fat_horn_broken_l
+
+- type: marking
+  id: ADTCelecernHornsFatBrokenR
+  bodyPart: HeadTop
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/celecern_horns.rsi
+    state: fat_horn_broken_r
+
+- type: marking
+  id: ADTCelecernHornsDeer
+  bodyPart: HeadTop
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/celecern_horns.rsi
+    state: horns_deer
