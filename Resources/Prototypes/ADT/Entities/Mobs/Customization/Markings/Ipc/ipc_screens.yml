@@ -668,3 +668,182 @@
   sprites:
     - sprite: ADT/Mobs/Customization/Ipc/ipc_screens.rsi
       state: ipc_screen_broken
+
+- type: marking
+  id: ADTIPCScreenAngry
+  groupWhitelist: [Ipc]
+  bodyPart: FacialHair
+  sprites:
+    - sprite: ADT/Mobs/Customization/Ipc/ipc_screens.rsi
+      state: ipc_screen_angry
+
+- type: marking
+  id: ADTIPCScreenBleh
+  groupWhitelist: [Ipc]
+  bodyPart: FacialHair
+  sprites:
+    - sprite: ADT/Mobs/Customization/Ipc/ipc_screens.rsi
+      state: ipc_screen_bleh
+
+- type: marking
+  id: ADTIPCScreenCry
+  groupWhitelist: [Ipc]
+  bodyPart: FacialHair
+  sprites:
+    - sprite: ADT/Mobs/Customization/Ipc/ipc_screens.rsi
+      state: ipc_screen_cry
+
+- type: marking
+  id: ADTIPCScreenFlushed
+  groupWhitelist: [Ipc]
+  bodyPart: FacialHair
+  sprites:
+    - sprite: ADT/Mobs/Customization/Ipc/ipc_screens.rsi
+      state: ipc_screen_flushed
+
+- type: marking
+  id: ADTIPCScreenHoldtears
+  groupWhitelist: [Ipc]
+  bodyPart: FacialHair
+  sprites:
+    - sprite: ADT/Mobs/Customization/Ipc/ipc_screens.rsi
+      state: ipc_screen_holdtears
+
+- type: marking
+  id: ADTIPCScreenPlead
+  groupWhitelist: [Ipc]
+  bodyPart: FacialHair
+  sprites:
+    - sprite: ADT/Mobs/Customization/Ipc/ipc_screens.rsi
+      state: ipc_screen_plead
+
+- type: marking
+  id: ADTIPCScreenXd
+  groupWhitelist: [Ipc]
+  bodyPart: FacialHair
+  sprites:
+    - sprite: ADT/Mobs/Customization/Ipc/ipc_screens.rsi
+      state: ipc_screen_xd
+
+- type: marking
+  id: ADTIPCScreenAce
+  groupWhitelist: [Ipc]
+  bodyPart: FacialHair
+  sprites:
+    - sprite: ADT/Mobs/Customization/Ipc/ipc_screens.rsi
+      state: ipc_screen_ace
+
+- type: marking
+  id: ADTIPCScreenBadware
+  groupWhitelist: [Ipc]
+  bodyPart: FacialHair
+  sprites:
+    - sprite: ADT/Mobs/Customization/Ipc/ipc_screens.rsi
+      state: ipc_screen_badware
+
+- type: marking
+  id: ADTIPCScreenBadwareAlt
+  groupWhitelist: [Ipc]
+  bodyPart: FacialHair
+  sprites:
+    - sprite: ADT/Mobs/Customization/Ipc/ipc_screens.rsi
+      state: ipc_screen_badware_alt
+
+- type: marking
+  id: ADTIPCScreenBigmouth
+  groupWhitelist: [Ipc]
+  bodyPart: FacialHair
+  sprites:
+    - sprite: ADT/Mobs/Customization/Ipc/ipc_screens.rsi
+      state: ipc_screen_bigmouth
+
+- type: marking
+  id: ADTIPCScreenHuman
+  groupWhitelist: [Ipc]
+  bodyPart: FacialHair
+  sprites:
+    - sprite: ADT/Mobs/Customization/Ipc/ipc_screens.rsi
+      state: ipc_screen_human
+
+- type: marking
+  id: ADTIPCScreenJaroma
+  groupWhitelist: [Ipc]
+  bodyPart: FacialHair
+  sprites:
+    - sprite: ADT/Mobs/Customization/Ipc/ipc_screens.rsi
+      state: ipc_screen_jaroma
+
+- type: marking
+  id: ADTIPCScreenNanotrasen
+  groupWhitelist: [Ipc]
+  bodyPart: FacialHair
+  sprites:
+    - sprite: ADT/Mobs/Customization/Ipc/ipc_screens.rsi
+      state: ipc_screen_nanotrasen
+
+- type: marking
+  id: ADTIPCScreenSmiley
+  groupWhitelist: [Ipc]
+  bodyPart: FacialHair
+  sprites:
+    - sprite: ADT/Mobs/Customization/Ipc/ipc_screens.rsi
+      state: ipc_screen_smiley
+
+- type: marking
+  id: ADTIPCScreenSunglasses
+  groupWhitelist: [Ipc]
+  bodyPart: FacialHair
+  sprites:
+    - sprite: ADT/Mobs/Customization/Ipc/ipc_screens.rsi
+      state: ipc_screen_sunglasses
+
+- type: marking
+  id: ADTIPCScreenSunglassesAlt
+  groupWhitelist: [Ipc]
+  bodyPart: FacialHair
+  sprites:
+    - sprite: ADT/Mobs/Customization/Ipc/ipc_screens.rsi
+      state: ipc_screen_sunglasses_alt
+
+- type: marking
+  id: ADTIPCScreenTroll
+  groupWhitelist: [Ipc]
+  bodyPart: FacialHair
+  sprites:
+    - sprite: ADT/Mobs/Customization/Ipc/ipc_screens.rsi
+      state: ipc_screen_troll
+
+- type: marking
+  id: ADTIPCScreenTvsmile
+  groupWhitelist: [Ipc]
+  bodyPart: FacialHair
+  sprites:
+    - sprite: ADT/Mobs/Customization/Ipc/ipc_screens.rsi
+      state: ipc_screen_tvsmile
+
+- type: marking
+  id: ADTIPCScreenNanotrasenAlt
+  groupWhitelist: [Ipc]
+  bodyPart: FacialHair
+  sponsorOnly: true
+  sprites:
+    - sprite: ADT/Mobs/Customization/Ipc/ipc_screens.rsi
+      state: ipc_screen_nanotrasen_alt
+
+- type: marking
+  id: ADTIPCScreenRainbowdiagsmile
+  groupWhitelist: [Ipc]
+  bodyPart: FacialHair
+  sponsorOnly: true
+  sprites:
+    - sprite: ADT/Mobs/Customization/Ipc/ipc_screens.rsi
+      state: ipc_screen_rainbowdiagsmile
+
+- type: marking
+  id: ADTIPCScreenWhitenoise
+  groupWhitelist: [Ipc]
+  bodyPart: FacialHair
+  sponsorOnly: true
+  sprites:
+    - sprite: ADT/Mobs/Customization/Ipc/ipc_screens.rsi
+      state: ipc_screen_whitenoise

@@ -1,11 +1,7 @@
 {
   "version": 2,
   "license": "CC-BY-SA-3.0",
-  "copyright": "
-Sprited by discord:prazat911: rust_head, rust_l_arm, rust_l_foot, rust_l_hand, rust_l_leg, rust_r_arm, rust_r_foot, rust_r_hand, rust_r_leg, rust_torso
-
-Sprited by discord:orange6775: other
-",
+  "copyright": "Sprited by discord:prazat911: rust_head, rust_l_arm, rust_l_foot, rust_l_hand, rust_l_leg, rust_r_arm, rust_r_foot, rust_r_hand, rust_r_leg, rust_torso. Sprited by discord:orange6775: other",
   "size": {
     "x": 32,
     "y": 32
