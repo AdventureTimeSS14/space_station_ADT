@@ -253,10 +253,7 @@ public sealed class CombatModeIndicatorsOverlay : Overlay
     {
         // Shots deviate up to half of the spread cone to either side.
         var halfAngleRad = spreadDegrees * 0.5f * MathF.PI / 180f;
-        var offset = MathF.Tan(halfAngleRad) * distance;
-        // So if slider is in center: 0.5 + 0.5 = 1, meaning no change. If slider is at minimum: 0 + 0.5 = 0.5, meaning offset is halved. If slider is at maximum: 1 + 0.5 = 1.5, meaning offset is increased by 50%.
-        offset *= (_offset ?? 0.5f) + 0.5f;
-        return offset;
+        return MathF.Tan(halfAngleRad) * distance;
     }
 
     private void DrawSightPartial(Texture sight, Texture bracket1, Texture bracket2, DrawingHandleScreen screen, float rotation, Vector2 centerPos, float scale, Color mainColor, Color strokeColor, float offset, bool rotate, Texture? bracket3 = null, Texture? bracket4 = null)
