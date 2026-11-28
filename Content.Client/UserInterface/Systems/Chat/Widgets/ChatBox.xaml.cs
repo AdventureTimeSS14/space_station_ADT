@@ -31,8 +31,6 @@ public partial class ChatBox : UIWidget
 
     public bool Main { get; set; }
 
-    public string SearchFilter { get; private set; } = string.Empty; // ADT-Tweak
-
     public ChatSelectChannel SelectedChannel => ChatInput.ChannelSelector.SelectedChannel;
 
     public ChatBox()
@@ -75,8 +73,7 @@ public partial class ChatBox : UIWidget
         }
 
         // ADT-Tweak start
-        if (!string.IsNullOrWhiteSpace(SearchFilter)
-            && !_searchController.MatchesQuery(msg, SearchFilter))
+        if (_searchController.SkipMessage(msg))
         {
             return;
         }
@@ -93,12 +90,6 @@ public partial class ChatBox : UIWidget
     }
 
     // ADT-Tweak start
-    public void SetSearchFilter(string filter)
-    {
-        SearchFilter = filter.Trim();
-        Repopulate();
-    }
-
     private void ToggleSearch()
     {
         if (SearchPanel.Visible)
@@ -156,30 +147,20 @@ public partial class ChatBox : UIWidget
         _controller.MessageAdded -= OnMessageAdded;
 
         Contents.Clear();
-        // ADT-Tweak end
 
-        foreach (var message in _controller.History)
+        foreach (var message in _searchController.GetDisplayHistory(this, _controller.History))
         {
-            OnMessageAdded(message.Item2);
+            OnMessageAdded(message);
         }
 
-        _controller.MessageAdded += OnMessageAdded; // ADT-Tweak 
+        _controller.MessageAdded += OnMessageAdded;
+        // ADT-Tweak end
     }
 
     private void OnChannelFilter(ChatChannel channel, bool active)
     {
         // ADT-Tweak start
-        _controller.MessageAdded -= OnMessageAdded;
-
-        Contents.Clear();
-        // ADT-Tweak end
-
-        foreach (var message in _controller.History)
-        {
-            OnMessageAdded(message.Item2);
-        }
-
-        _controller.MessageAdded += OnMessageAdded; // ADT-Tweak 
+        Repopulate();
 
         if (active)
         {
