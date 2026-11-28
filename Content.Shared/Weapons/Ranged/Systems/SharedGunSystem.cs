@@ -755,7 +755,9 @@ public abstract partial class SharedGunSystem : EntitySystem
 
     private static double GetNextShotTheta(GunComponent comp, TimeSpan curTime)
     {
-        var timeSinceLastFire = (curTime - comp.LastFire).TotalSeconds;
+        // LastFire is the next allowed shot, so it sits in the future while the gun cycles.
+        // Decay must not run backwards during that wait, or the cone opens on its own.
+        var timeSinceLastFire = Math.Max(0, (curTime - comp.LastFire).TotalSeconds);
         return MathHelper.Clamp(
             comp.CurrentAngle.Theta + comp.AngleIncreaseModified.Theta - comp.AngleDecayModified.Theta * timeSinceLastFire,
             comp.MinAngleModified.Theta,
@@ -827,6 +829,14 @@ public abstract partial class SharedGunSystem : EntitySystem
         );
 
         RaiseLocalEvent(gun, ref ev);
+
+        // Half the finished cone (after wield and other modifiers) so every gun
+        // stays in proportion and the sight, which reads these angles, matches.
+        const double spreadScale = 0.25;
+        ev.AngleIncrease = new Angle(ev.AngleIncrease.Theta * spreadScale);
+        ev.AngleDecay = new Angle(ev.AngleDecay.Theta * spreadScale);
+        ev.MaxAngle = new Angle(ev.MaxAngle.Theta * spreadScale);
+        ev.MinAngle = new Angle(ev.MinAngle.Theta * spreadScale);
 
         if (comp.SoundGunshotModified != ev.SoundGunshot)
         {
