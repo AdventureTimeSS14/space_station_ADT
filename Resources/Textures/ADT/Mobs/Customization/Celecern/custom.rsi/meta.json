@@ -1,24 +1,12 @@
 {
     "version": 1,
     "license": "CC-BY-SA-3.0",
-    "copyright": "Sprited by discord:prazat911: fat, fat_f, muscular, musculat_f, skinny, skinny_f. Created by discord:lunalita: other",
+    "copyright": "Created by discord:lunalita",
     "size": {
         "x": 32,
         "y": 32
     },
     "states": [
-        {
-            "name": "bat_ears",
-            "directions": 4
-        },
-        {
-            "name": "bat_ears_broken_l",
-            "directions": 4
-        },
-        {
-            "name": "bat_ears_broken_r",
-            "directions": 4
-        },
         {
             "name": "bint1-l-leg",
             "directions": 4
@@ -48,78 +36,6 @@
             "directions": 4
         },
         {
-            "name": "bobby_ears",
-            "directions": 4
-        },
-        {
-            "name": "bobby_ears_broken_l",
-            "directions": 4
-        },
-        {
-            "name": "bobby_ears_broken_r",
-            "directions": 4
-        },
-        {
-            "name": "butterfly_ears",
-            "directions": 4
-        },
-        {
-            "name": "butterfly_ears_broken_l",
-            "directions": 4
-        },
-        {
-            "name": "butterfly_ears_broken_r",
-            "directions": 4
-        },
-        {
-            "name": "butterfly_up_ears",
-            "directions": 4
-        },
-        {
-            "name": "butterfly_up_ears_broken_l",
-            "directions": 4
-        },
-        {
-            "name": "butterfly_up_ears_broken_r",
-            "directions": 4
-        },
-        {
-            "name": "celecern_ears",
-            "directions": 4
-        },
-        {
-            "name": "celecern_ears_broken_l",
-            "directions": 4
-        },
-        {
-            "name": "celecern_ears_broken_r",
-            "directions": 4
-        },
-        {
-            "name": "che_ears",
-            "directions": 4
-        },
-        {
-            "name": "che_ears_broken_l",
-            "directions": 4
-        },
-        {
-            "name": "che_ears_broken_r",
-            "directions": 4
-        },
-        {
-            "name": "chert_ears",
-            "directions": 4
-        },
-        {
-            "name": "chert_ears_broken_l",
-            "directions": 4
-        },
-        {
-            "name": "chert_ears_broken_r",
-            "directions": 4
-        },
-        {
             "name": "color_hooves",
             "directions": 4
         },
@@ -132,79 +48,7 @@
             "directions": 4
         },
         {
-            "name": "cow_ears",
-            "directions": 4
-        },
-        {
-            "name": "cow_ears_broken_l",
-            "directions": 4
-        },
-        {
-            "name": "cow_ears_broken_r",
-            "directions": 4
-        },
-        {
-            "name": "deer_down_ears",
-            "directions": 4
-        },
-        {
-            "name": "deer_down_ears_broken_l",
-            "directions": 4
-        },
-        {
-            "name": "deer_down_ears_broken_r",
-            "directions": 4
-        },
-        {
-            "name": "deer_medium_ears",
-            "directions": 4
-        },
-        {
-            "name": "deer_medium_ears_broken_l",
-            "directions": 4
-        },
-        {
-            "name": "deer_medium_ears_broken_r",
-            "directions": 4
-        },
-        {
-            "name": "deer_sad_ears",
-            "directions": 4
-        },
-        {
-            "name": "deer_sad_ears_broken_l",
-            "directions": 4
-        },
-        {
-            "name": "deer_sad_ears_broken_r",
-            "directions": 4
-        },
-        {
-            "name": "deer_up_ears",
-            "directions": 4
-        },
-        {
-            "name": "deer_up_ears_broken_l",
-            "directions": 4
-        },
-        {
-            "name": "deer_up_ears_broken_r",
-            "directions": 4
-        },
-        {
             "name": "double_shetka",
-            "directions": 4
-        },
-        {
-            "name": "ears_elf",
-            "directions": 4
-        },
-        {
-            "name": "ears_elf_broken_l",
-            "directions": 4
-        },
-        {
-            "name": "ears_elf_broken_r",
             "directions": 4
         },
         {
@@ -212,31 +56,7 @@
             "directions": 4
         },
         {
-            "name": "goat_ears",
-            "directions": 4
-        },
-        {
-            "name": "goat_ears_broken_l",
-            "directions": 4
-        },
-        {
-            "name": "goat_ears_broken_r",
-            "directions": 4
-        },
-        {
             "name": "goatee",
-            "directions": 4
-        },
-        {
-            "name": "gollu_ears",
-            "directions": 4
-        },
-        {
-            "name": "gollu_ears_broken_l",
-            "directions": 4
-        },
-        {
-            "name": "gollu_ears_broken_r",
             "directions": 4
         },
         {
@@ -245,18 +65,6 @@
         },
         {
             "name": "hair_celecern",
-            "directions": 4
-        },
-        {
-            "name": "hobbit_ears",
-            "directions": 4
-        },
-        {
-            "name": "hobbit_ears_broken_l",
-            "directions": 4
-        },
-        {
-            "name": "hobbit_ears_broken_r",
             "directions": 4
         },
         {
@@ -373,33 +181,6 @@
         },
         {
             "name": "uzor4-r-leg",
-            "directions": 4
-        }
-,
-        {
-            "name": "fat",
-            "directions": 4
-        },
-        {
-            "name": "fat_f",
-            "directions": 4
-        }
-,
-        {
-            "name": "muscular,
-            "directions": 4
-        },
-        {
-            "name": "muscular_f",
-            "directions": 4
-        },
-        {
-            "name": "skinny",
-            "directions": 4
-        }
-,
-        {
-            "name": "skinny_f",
             "directions": 4
         }
     ]

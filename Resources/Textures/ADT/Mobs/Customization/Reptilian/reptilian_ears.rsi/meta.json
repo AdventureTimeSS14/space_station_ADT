@@ -62,6 +62,10 @@
         {
             "name": "dune_fullhead_antenna",
             "directions": 4
+        },
+        {
+            "name": "dune_fullhead_antenna_marks",
+            "directions": 4
         }
     ]
 }
