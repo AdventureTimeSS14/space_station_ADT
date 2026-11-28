@@ -33,5 +33,5 @@ ent-ADTRNDInducerBattery = { ent-ADTEngiInducer }
     .suffix = Батарея, РНД
 
 ent-ADTFultonDeathSquad = Скоростной фултон
-    .desc = Фултон, быстро переносящий использующего в на маяк.
+    .desc = Фултон, быстро переносящий использующего на маяк.
     .suffix = Эскадрон Смерти
