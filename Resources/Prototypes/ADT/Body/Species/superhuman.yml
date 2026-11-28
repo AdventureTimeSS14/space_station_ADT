@@ -357,6 +357,12 @@
     voice: space_marines_2_dow
   - type: Puller
   - type: GrabIntent
+    suffocateGrabStaminaDamage: 15
+    grabThrowDamage: 20
+    grabThrowDamageModifier: 2.5
+    grabThrownSpeed: 11
+    throwingDistance: 7
+    tableSlamCooldown: 2.5
   - type: GrabModifier
     grabEscapeModifier: -0.2
     grabEscapeMultiplier: 0.5
@@ -397,6 +403,9 @@
     decay: 9
   - type: StunVisuals
   - type: ZombieImmune
+  - type: FootstepModifier
+    footstepSoundCollection:
+      collection: FootstepThud
 
 - type: entity
   parent: OrganBaseOrganic

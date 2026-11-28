@@ -319,35 +319,35 @@ entities:
     - type: Physics
       canCollide: False
     - type: InsideEntityStorage
-- proto: ADTRandomHumanoidSpawnerDeathSquadCommandos
+- proto: ADTMobDeathSquadCommandos
   entities:
   - uid: 466
     components:
     - type: Transform
       parent: 1
       pos: 9.52429,22.557205
-- proto: ADTRandomHumanoidSpawnerDeathSquadGrenader
+- proto: ADTMobDeathSquadGrenader
   entities:
   - uid: 39
     components:
     - type: Transform
       parent: 1
       pos: 9.789549,2.9873466
-- proto: ADTRandomHumanoidSpawnerDeathSquadMiniGunner
+- proto: ADTMobDeathSquadMiniGunner
   entities:
   - uid: 8
     components:
     - type: Transform
       parent: 1
       pos: 4.5265827,19.50709
-- proto: ADTRandomHumanoidSpawnerDeathSquadPaladine
+- proto: ADTMobDeathSquadPaladine
   entities:
   - uid: 465
     components:
     - type: Transform
       parent: 1
       pos: 13.4814005,19.44503
-- proto: ADTRandomHumanoidSpawnerDeathSquadPulseRifle
+- proto: ADTMobDeathSquadPulseRifle
   entities:
   - uid: 9
     components:

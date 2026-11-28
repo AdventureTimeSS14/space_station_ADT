@@ -978,5 +978,6 @@
           types:
             Cellular: -1.5
       - !type:CleanBloodstream
+        excluded: ADTStabilizide
         cleanseRate: 1
       - !type:ADTCureDiseases

@@ -30,7 +30,26 @@
   id: ADTERTLeader
   parent: EventHumanoidMindShielded
   randomizeName: false
-  species: Human
+  speciesBlacklist: # ADT-Tweak-start
+    - Diona
+    - Vox
+    - KoboltSpecies
+    - DemonSpecies
+    - CelecernSpecies
+    - NovakidSpecies
+    - TajaranSpecies
+    - UrsusSpecies
+    - Moth
+    - VulpkaninSpecies
+    - Shadekin
+    - Arachnid
+    - Reptilian
+    - SlimePerson
+    - Felinid
+    - Resomi
+    - Dwarf
+    - IPC
+    - DraskSpecies # ADT-Tweak-end
   components:
     - type: GhostRole
       name: ghost-role-information-ert-leader-name
@@ -110,7 +129,26 @@
 - type: randomHumanoidSettings
   id: ADTERTJanitor
   parent: ADTERTLeader
-  species: Human
+  speciesBlacklist: # ADT-Tweak-start
+    - Diona
+    - Vox
+    - KoboltSpecies
+    - DemonSpecies
+    - CelecernSpecies
+    - NovakidSpecies
+    - TajaranSpecies
+    - UrsusSpecies
+    - Moth
+    - VulpkaninSpecies
+    - Shadekin
+    - Arachnid
+    - Reptilian
+    - SlimePerson
+    - Felinid
+    - Resomi
+    - Dwarf
+    - IPC
+    - DraskSpecies # ADT-Tweak-end
   components:
     - type: GhostRole
       name: ghost-role-information-ert-janitor-name
@@ -201,7 +239,26 @@
 - type: randomHumanoidSettings
   id: ADTERTEngineer
   parent: ADTERTLeader
-  species: Human
+  speciesBlacklist: # ADT-Tweak-start
+    - Diona
+    - Vox
+    - KoboltSpecies
+    - DemonSpecies
+    - CelecernSpecies
+    - NovakidSpecies
+    - TajaranSpecies
+    - UrsusSpecies
+    - Moth
+    - VulpkaninSpecies
+    - Shadekin
+    - Arachnid
+    - Reptilian
+    - SlimePerson
+    - Felinid
+    - Resomi
+    - Dwarf
+    - IPC
+    - DraskSpecies # ADT-Tweak-end
   components:
     - type: GhostRole
       name: ghost-role-information-ert-engineer-name
@@ -291,7 +348,26 @@
 
 - type: randomHumanoidSettings
   id: ADTERTSecurity
-  species: Human
+  speciesBlacklist: # ADT-Tweak-start
+    - Diona
+    - Vox
+    - KoboltSpecies
+    - DemonSpecies
+    - CelecernSpecies
+    - NovakidSpecies
+    - TajaranSpecies
+    - UrsusSpecies
+    - Moth
+    - VulpkaninSpecies
+    - Shadekin
+    - Arachnid
+    - Reptilian
+    - SlimePerson
+    - Felinid
+    - Resomi
+    - Dwarf
+    - IPC
+    - DraskSpecies # ADT-Tweak-end
   parent: ADTERTLeader
   components:
     - type: GhostRole
@@ -379,7 +455,26 @@
 - type: randomHumanoidSettings
   id: ADTERTMedical
   parent: ADTERTLeader
-  species: Human
+  speciesBlacklist: # ADT-Tweak-start
+    - Diona
+    - Vox
+    - KoboltSpecies
+    - DemonSpecies
+    - CelecernSpecies
+    - NovakidSpecies
+    - TajaranSpecies
+    - UrsusSpecies
+    - Moth
+    - VulpkaninSpecies
+    - Shadekin
+    - Arachnid
+    - Reptilian
+    - SlimePerson
+    - Felinid
+    - Resomi
+    - Dwarf
+    - IPC
+    - DraskSpecies # ADT-Tweak-end
   components:
     - type: GhostRole
       name: ghost-role-information-ert-medical-name
@@ -464,7 +559,26 @@
       - MindShieldImplant
 
 - type: randomHumanoidSettings
-  species: Human
+  speciesBlacklist: # ADT-Tweak-start
+    - Diona
+    - Vox
+    - KoboltSpecies
+    - DemonSpecies
+    - CelecernSpecies
+    - NovakidSpecies
+    - TajaranSpecies
+    - UrsusSpecies
+    - Moth
+    - VulpkaninSpecies
+    - Shadekin
+    - Arachnid
+    - Reptilian
+    - SlimePerson
+    - Felinid
+    - Resomi
+    - Dwarf
+    - IPC
+    - DraskSpecies # ADT-Tweak-end
   id: ADTCmndCBURNAgent
   components:
     - type: MindShield
@@ -489,7 +603,26 @@
 - type: randomHumanoidSettings
   id: ADTCentcomInspectorSettings
   parent: EventHumanoidMindShielded
-  species: Human
+  speciesBlacklist: # ADT-Tweak-start
+    - Diona
+    - Vox
+    - KoboltSpecies
+    - DemonSpecies
+    - CelecernSpecies
+    - NovakidSpecies
+    - TajaranSpecies
+    - UrsusSpecies
+    - Moth
+    - VulpkaninSpecies
+    - Shadekin
+    - Arachnid
+    - Reptilian
+    - SlimePerson
+    - Felinid
+    - Resomi
+    - Dwarf
+    - IPC
+    - DraskSpecies # ADT-Tweak-end
   components:
     - type: Loadout
       prototypes: [ ADTCentComInspectorGear ]
@@ -508,7 +641,26 @@
 - type: randomHumanoidSettings
   id: ADTCentcomInquisitorSettings
   parent: EventHumanoidMindShielded
-  species: Human
+  speciesBlacklist: # ADT-Tweak-start
+    - Diona
+    - Vox
+    - KoboltSpecies
+    - DemonSpecies
+    - CelecernSpecies
+    - NovakidSpecies
+    - TajaranSpecies
+    - UrsusSpecies
+    - Moth
+    - VulpkaninSpecies
+    - Shadekin
+    - Arachnid
+    - Reptilian
+    - SlimePerson
+    - Felinid
+    - Resomi
+    - Dwarf
+    - IPC
+    - DraskSpecies # ADT-Tweak-end
   components:
     - type: Loadout
       prototypes: [ ADTInquisitorGear ]
@@ -559,7 +711,26 @@
 
 - type: randomHumanoidSettings
   id: ADTCentcomOfficial
-  species: Human
+  speciesBlacklist: # ADT-Tweak-start
+    - Diona
+    - Vox
+    - KoboltSpecies
+    - DemonSpecies
+    - CelecernSpecies
+    - NovakidSpecies
+    - TajaranSpecies
+    - UrsusSpecies
+    - Moth
+    - VulpkaninSpecies
+    - Shadekin
+    - Arachnid
+    - Reptilian
+    - SlimePerson
+    - Felinid
+    - Resomi
+    - Dwarf
+    - IPC
+    - DraskSpecies # ADT-Tweak-end
   parent: EventHumanoidMindShielded
   components: # ADT-Remove-Ghostrole
     - type: Loadout
@@ -579,7 +750,26 @@
 - type: randomHumanoidSettings
   id: ADTSODOfficerSettings
   parent: EventHumanoidMindShielded
-  species: Human
+  speciesBlacklist: # ADT-Tweak-start
+    - Diona
+    - Vox
+    - KoboltSpecies
+    - DemonSpecies
+    - CelecernSpecies
+    - NovakidSpecies
+    - TajaranSpecies
+    - UrsusSpecies
+    - Moth
+    - VulpkaninSpecies
+    - Shadekin
+    - Arachnid
+    - Reptilian
+    - SlimePerson
+    - Felinid
+    - Resomi
+    - Dwarf
+    - IPC
+    - DraskSpecies # ADT-Tweak-end
   components:
     - type: Loadout
       prototypes: [ ADTSODOfficerGear ]
