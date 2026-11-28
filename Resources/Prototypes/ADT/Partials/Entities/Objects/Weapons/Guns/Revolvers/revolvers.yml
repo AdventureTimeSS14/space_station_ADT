@@ -1,0 +1,5 @@
+- type: !PartialOnly entity
+  id: BaseWeaponRevolver
+  components:
+  - type: Wieldable
+    unwieldOnUse: false
