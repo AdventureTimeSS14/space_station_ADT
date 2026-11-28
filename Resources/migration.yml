@@ -1209,3 +1209,11 @@ VendingMachineMedicalBase: ADTVendingMachineCiviMed
 # ADT-Tweak 2026-11-27
 SyringeCase: ADTSyringeCase
 SyringeCaseAlt: ADTSyringeCaseAlt
+
+ADTRandomHarvesterTechnologyDisk: null
+ADTRandomHarvesterSeeds: null
+ADTBookPrinter: null
+ADTBookPrinterFilled: null
+ADTBookPrinterFlatpack: null
+ADTBookPrinterInkCartridge: null
+
