@@ -19,7 +19,7 @@
 - type: startingGear
   id: ADTVirologistGear
   equipment:
-    id: MedicalPDA
+    id: VirologistPDA
     ears: ClothingHeadsetMedical
     eyes: ADTClothingEyesHudVirology
     belt: ADTBioBag

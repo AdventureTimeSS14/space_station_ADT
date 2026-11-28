@@ -874,6 +874,40 @@
     state: pda-chemistry
 
 - type: entity
+  parent: BaseMedicalPDA
+  id: VirologistPDA
+  name: virologist PDA
+  description: The casing is sealed a little tighter than a normal medical PDA.
+  components:
+  - type: Pda
+    id: VirologistIDCard
+  - type: Appearance
+    appearanceDataInit:
+     enum.PdaVisuals.PdaType:
+       !type:String
+       pda-virology
+  - type: PdaBorderColor
+    borderColor: "#E2E2E2"
+    accentVColor: "#3C9A3C"
+  - type: Icon
+    state: pda-virology
+  - type: ADTDiseaseViewer
+  - type: UserInterface
+    interfaces:
+      enum.PdaUiKey.Key:
+        type: PdaBoundUserInterface
+      enum.StoreUiKey.Key:
+        type: StoreBoundUserInterface
+      enum.RingerUiKey.Key:
+        type: RingerBoundUserInterface
+      enum.InstrumentUiKey.Key:
+        type: InstrumentBoundUserInterface
+      enum.HealthAnalyzerUiKey.Key:
+        type: HealthAnalyzerBoundUserInterface
+      enum.ADTPandemicUiKey.Key:
+        type: ADTPandemicBoundUserInterface
+
+- type: entity
   parent: BasePDA
   id: RnDPDA
   name: research director PDA
