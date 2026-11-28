@@ -606,31 +606,52 @@ public sealed partial class ADTDiseaseSystem : EntitySystem
 
     public List<ADTDiseaseInfo>? GetScannerDiseases(EntityUid uid, bool ignoreStealth = false)
     {
-        if (!TryComp<ADTDiseaseCarrierComponent>(uid, out var carrier) || carrier.Diseases.Count == 0)
-            return null;
-
         var result = new List<ADTDiseaseInfo>();
-        foreach (var disease in carrier.Diseases)
+        var seen = new HashSet<string>();
+
+        if (TryComp<ADTDiseaseCarrierComponent>(uid, out var carrier))
         {
-            if (!ignoreStealth && (disease.Visibility & ADTDiseaseVisibility.HiddenScanner) != 0)
-                continue;
+            foreach (var disease in carrier.Diseases)
+                TryAddScannerDisease(disease, ignoreStealth, seen, result);
+        }
 
-            if (!_proto.TryIndex(disease.Prototype, out var proto))
-                continue;
-
-            result.Add(new ADTDiseaseInfo
+        if (TryComp<BloodstreamComponent>(uid, out var blood)
+            && _solution.ResolveSolution(uid, blood.BloodSolutionName, ref blood.BloodSolution, out var solution))
+        {
+            foreach (var reagent in solution.Contents)
             {
-                Name = GetDiseaseName(disease),
-                Form = Loc.GetString(proto.Form),
-                Cure = GetCureText(disease),
-                Route = GetSpreadText(disease),
-                Stage = disease.Stage,
-                MaxStages = disease.MaxStages,
-                Severity = disease.Severity,
-            });
+                if (GetVirusData(reagent) is not { } virus)
+                    continue;
+
+                foreach (var disease in virus.Diseases)
+                    TryAddScannerDisease(disease, ignoreStealth, seen, result);
+            }
         }
 
         return result.Count > 0 ? result : null;
+    }
+
+    private void TryAddScannerDisease(ADTDisease disease, bool ignoreStealth, HashSet<string> seen, List<ADTDiseaseInfo> result)
+    {
+        if (!ignoreStealth && (disease.Visibility & ADTDiseaseVisibility.HiddenScanner) != 0)
+            return;
+
+        if (!_proto.TryIndex(disease.Prototype, out var proto))
+            return;
+
+        if (!seen.Add(disease.GetId()))
+            return;
+
+        result.Add(new ADTDiseaseInfo
+        {
+            Name = GetDiseaseName(disease),
+            Form = Loc.GetString(proto.Form),
+            Cure = GetCureText(disease),
+            Route = GetSpreadText(disease),
+            Stage = disease.Stage,
+            MaxStages = disease.MaxStages,
+            Severity = disease.Severity,
+        });
     }
 
     public void PopupDisease(EntityUid uid, string message, PopupType type = PopupType.SmallCaution)
