@@ -1,4 +1,5 @@
-// Ported from RMC-14 (https://github.com/RMC-14/RMC-14), MIT License
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 RMC-14, https://github.com/RMC-14/RMC-14
 using Content.Shared._RMC14.Map;
 using Content.Shared._RMC14.OnCollide;
 using Content.Shared.Chemistry.EntitySystems;
@@ -286,8 +287,8 @@ public abstract class SharedRMCFlammableSystem : EntitySystem
             user == args.Target ||
             !TryComp(user, out FirePatterComponent? patter) ||
             _entityWhitelist.IsWhitelistPass(patter.Blacklist, ent) ||
-            !TryComp(ent, out FlammableComponent? flammable) ||
-            !flammable.OnFire)
+            !_flammableQuery.HasComp(ent) ||
+            !HasComp<OnFireComponent>(ent))
         {
             return;
         }
@@ -303,7 +304,7 @@ public abstract class SharedRMCFlammableSystem : EntitySystem
         Pat(ent.Owner, patter.Stacks);
 
         _audio.PlayPredicted(patter.Sound, user, user);
-        _popup.PopupClient(Loc.GetString("rmc-fire-pat-self", ("target", ent.Owner)), ent, user, PopupType.SmallCaution);
+        _popup.PopupEntity(Loc.GetString("rmc-fire-pat-self", ("target", ent.Owner)), ent, user, PopupType.SmallCaution);
         _popup.PopupEntity(Loc.GetString("rmc-fire-pat-target", ("user", user)), ent, ent, PopupType.SmallCaution);
 
         var others = Filter.PvsExcept(ent.Owner).RemoveWhereAttachedEntity(e => e == user || e == ent.Owner);
