@@ -2982,3 +2982,43 @@
   sprites:
   - sprite: ADT/Mobs/Customization/Hair/hair.rsi
     state: wilson
+
+- type: marking
+  id: ADTHumanHairClerk
+  bodyPart: Hair
+  groupWhitelist: [Human, Felinid]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Hair/hair.rsi
+    state: clerk
+
+- type: marking
+  id: ADTHumanHairNekoEars
+  bodyPart: Hair
+  groupWhitelist: [Human, Felinid]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Hair/hair.rsi
+    state: neko_ears
+
+- type: marking
+  id: ADTHumanHairTuftDown
+  bodyPart: Hair
+  groupWhitelist: [Human, Felinid]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Hair/hair.rsi
+    state: tuft_down
+
+- type: marking
+  id: ADTHumanHairTuftUp
+  bodyPart: Hair
+  groupWhitelist: [Human, Felinid]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Hair/hair.rsi
+    state: tuft_up
+
+- type: marking
+  id: ADTHumanHairTwoStrand
+  bodyPart: Hair
+  groupWhitelist: [Human, Felinid]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Hair/hair.rsi
+    state: two_strand

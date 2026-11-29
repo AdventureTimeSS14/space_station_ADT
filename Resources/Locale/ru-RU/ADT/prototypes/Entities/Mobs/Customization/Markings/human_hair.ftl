@@ -61,6 +61,11 @@ marking-ADTHumanHairClown = Клоун
 marking-ADTHumanHairMonk = Монах
 marking-ADTHumanHairScientist = Учёный
 marking-ADTHumanHairWilson = Уилсон
+marking-ADTHumanHairClerk = Клерк
+marking-ADTHumanHairNekoEars = Неко ушки
+marking-ADTHumanHairTuftDown = Пучок снизу
+marking-ADTHumanHairTuftUp = Пучок сверху
+marking-ADTHumanHairTwoStrand = Две пряди
 
 # Кастом
 marking-ADTHumanForeheadBindi = Бинди
