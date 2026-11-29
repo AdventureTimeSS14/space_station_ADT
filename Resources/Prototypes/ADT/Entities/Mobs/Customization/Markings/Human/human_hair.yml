@@ -3022,3 +3022,83 @@
   sprites:
   - sprite: ADT/Mobs/Customization/Hair/hair.rsi
     state: two_strand
+
+- type: marking
+  id: ADTHumanFacialHairMaster
+  bodyPart: FacialHair
+  groupWhitelist: [Human, Felinid]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Human/custom.rsi
+    state: master
+
+- type: marking
+  id: ADTHumanFacialHairEccentric
+  bodyPart: FacialHair
+  groupWhitelist: [Human, Felinid]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Human/custom.rsi
+    state: eccentric
+
+- type: marking
+  id: ADTHumanFacialHairCossack
+  bodyPart: FacialHair
+  groupWhitelist: [Human, Felinid]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Human/custom.rsi
+    state: cossack
+
+- type: marking
+  id: ADTHumanFacialHairDwarfWizard
+  bodyPart: FacialHair
+  groupWhitelist: [Human, Felinid]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Human/custom.rsi
+    state: dwarf_wizard
+
+- type: marking
+  id: ADTHumanFacialHairDwarfSage
+  bodyPart: FacialHair
+  groupWhitelist: [Human, Felinid]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Human/custom.rsi
+    state: dwarf_sage
+
+- type: marking
+  id: ADTHumanFacialHairDwarfLush
+  bodyPart: FacialHair
+  groupWhitelist: [Human, Felinid]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Human/custom.rsi
+    state: dwarf_lush
+
+- type: marking
+  id: ADTHumanFacialHairDwarfShort
+  bodyPart: FacialHair
+  groupWhitelist: [Human, Felinid]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Human/custom.rsi
+    state: dwarf_short
+
+- type: marking
+  id: ADTHumanFacialHairDwarfMiner
+  bodyPart: FacialHair
+  groupWhitelist: [Human, Felinid]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Human/custom.rsi
+    state: dwarf_miner
+
+- type: marking
+  id: ADTHumanFacialHairDwarfShaman
+  bodyPart: FacialHair
+  groupWhitelist: [Human, Felinid]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Human/custom.rsi
+    state: dwarf_shaman
+
+- type: marking
+  id: ADTHumanFacialHairDwarfSquare
+  bodyPart: FacialHair
+  groupWhitelist: [Human, Felinid]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Human/custom.rsi
+    state: dwarf_square

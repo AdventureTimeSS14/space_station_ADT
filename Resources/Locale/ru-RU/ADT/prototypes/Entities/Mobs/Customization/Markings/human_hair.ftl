@@ -67,6 +67,17 @@ marking-ADTHumanHairTuftDown = Пучок снизу
 marking-ADTHumanHairTuftUp = Пучок сверху
 marking-ADTHumanHairTwoStrand = Две пряди
 
+marking-ADTHumanFacialHairMaster = Мастер
+marking-ADTHumanFacialHairEccentric = Эксцентричный
+marking-ADTHumanFacialHairCossack = Козак
+marking-ADTHumanFacialHairDwarfWizard = Дварфийская (маг)
+marking-ADTHumanFacialHairDwarfSage = Дварфийская (мудрец)
+marking-ADTHumanFacialHairDwarfLush = Дварфийская (пышная)
+marking-ADTHumanFacialHairDwarfShort = Дварфийская (короткая)
+marking-ADTHumanFacialHairDwarfMiner = Дварфийская (шахтёр)
+marking-ADTHumanFacialHairDwarfShaman = Дварфийская (шаман)
+marking-ADTHumanFacialHairDwarfSquare = Дварфийская (квадратная)
+
 # Кастом
 marking-ADTHumanForeheadBindi = Бинди
 marking-ADTHumanForeheadBindi-forehead-Bindi = Бинди
