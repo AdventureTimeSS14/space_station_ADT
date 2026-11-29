@@ -1,5 +1,5 @@
 - type: entity
-  parent: GasTankBase
+  parent: GasTankRoundBase
   id: ADTBluespaceAirTank
   name: bluespace air tank
   description: A bluespace expanded gas tank. Holds 100L of gas
@@ -27,7 +27,7 @@
       temperature: 293.15
 
 - type: entity
-  parent: ExtendedEmergencyOxygenTank
+  parent: GasTankRoundBase
   id: ADTSmallBluespaceAirTank
   name: pocket bluespace air tank
   description: A pocket sized bluespace gas tank. Holds 50L of gas
@@ -46,7 +46,14 @@
       map: [ "enum.MaxPressureVisualLayers.Base" ]
       visible: false
   - type: Item
+    size: Small
     sprite: ADT/Objects/Tanks/bluespace_pocket_tank.rsi
+  - type: Clothing
+    sprite: ADT/Objects/Tanks/bluespace_pocket_tank.rsi
+    slots:
+    - Pocket
+    - Belt
+    - suitStorage
   - type: GasTank
     air:
       volume: 50
