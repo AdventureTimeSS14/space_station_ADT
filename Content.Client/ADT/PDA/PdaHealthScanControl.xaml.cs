@@ -404,14 +404,18 @@ public sealed partial class PdaHealthScanControl : BoxContainer
                 rows.Add(CreateSignalRow(
                     signal,
                     disease.Name,
-                    null,
+                    Loc.GetString("health-analyzer-window-disease-stage",
+                        ("stage", disease.Stage),
+                        ("maxStage", disease.MaxStages)),
                     Loc.GetString("health-analyzer-window-disease-form",
                         ("form", disease.Form),
                         ("severity", severity)),
                     Loc.GetString("health-analyzer-window-disease-route", ("route", disease.Route)),
                     Loc.GetString("health-analyzer-window-disease-cure", ("cure", disease.Cure)),
                     framed: true,
-                    icon: DiseaseIcon(disease.Severity)));
+                    icon: DiseaseIcon(disease.Severity),
+                    pipsFilled: disease.Stage,
+                    pipsMax: disease.MaxStages));
             }
         }
 
@@ -436,10 +440,12 @@ public sealed partial class PdaHealthScanControl : BoxContainer
                 rows.Add(CreateSignalRow(
                     signal,
                     Loc.GetString(kindProto.Name),
-                    null,
+                    Loc.GetString("health-analyzer-window-addiction-stage-short", ("stage", addiction.Stage)),
                     (addiction.Permanent ? "✕  " : "+  ") + note,
                     framed: true,
-                    icon: AddictionIcon(kindProto.ID)));
+                    icon: AddictionIcon(kindProto.ID),
+                    pipsFilled: addiction.Stage,
+                    pipsMax: 3));
             }
         }
 
