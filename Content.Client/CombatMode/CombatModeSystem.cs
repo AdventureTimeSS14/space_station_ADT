@@ -29,8 +29,6 @@ public sealed partial class CombatModeSystem : SharedCombatModeSystem
     private bool _rangedRotation = true;
     private bool _meleeRotation = true;
     private bool _showBoltIndicator = true;
-    private bool _showJamIndicator = true;
-    private bool _showHeatIndicator = true;
     private Color _main = Color.White.WithAlpha(0.3f);
     private Color _second = Color.Black.WithAlpha(0.5f);
     #endregion
@@ -57,8 +55,6 @@ public sealed partial class CombatModeSystem : SharedCombatModeSystem
         Subs.CVar(_cfg, ADTCCVars.RangedSightRotation, OnRangedRotationChanged, true);
         Subs.CVar(_cfg, ADTCCVars.MeleeSightRotation, OnMeleeRotationChanged, true);
         Subs.CVar(_cfg, ADTCCVars.SightShowBoltIndicator, OnShowBoltIndicatorChanged, true);
-        Subs.CVar(_cfg, ADTCCVars.SightShowJamIndicator, OnShowJamIndicatorChanged, true);
-        Subs.CVar(_cfg, ADTCCVars.SightShowHeatIndicator, OnShowHeatIndicatorChanged, true);
         // Starlight-end
     }
 
@@ -165,18 +161,6 @@ public sealed partial class CombatModeSystem : SharedCombatModeSystem
         UpdateCombatIndicators();
     }
 
-    private void OnShowJamIndicatorChanged(bool show)
-    {
-        _showJamIndicator = show;
-        UpdateCombatIndicators();
-    }
-
-    private void OnShowHeatIndicatorChanged(bool show)
-    {
-        _showHeatIndicator = show;
-        UpdateCombatIndicators();
-    }
-
     private void OnMeleeRotationChanged(bool rotation)
     {
         _meleeRotation = rotation;
@@ -215,9 +199,7 @@ public sealed partial class CombatModeSystem : SharedCombatModeSystem
                 _second,
                 _rangedRotation,
                 _meleeRotation,
-                _showBoltIndicator,
-                _showJamIndicator,
-                _showHeatIndicator));
+                _showBoltIndicator));
         }
     }
 

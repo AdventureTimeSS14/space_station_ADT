@@ -54,8 +54,6 @@
     steps: 1
     zeroVisible: true
   - type: Appearance
-  - type: GunHeat
-    muzzleFraction: 0.906
   - type: StaticPrice
     price: 900
 

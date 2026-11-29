@@ -8,12 +8,10 @@ using Robust.Client.UserInterface;
 using Robust.Shared.Enums;
 using Content.Shared.ADT.CombatMode;
 using Robust.Shared.Utility;
-using Content.Shared.ADT.Weapons.Ranged.Components;
 using Robust.Shared.Prototypes;
 using SixLabors.ImageSharp.PixelFormats;
 using Robust.Shared.Graphics.RSI;
 using Content.Client.Weapons.Ranged.Systems;
-using Content.Client.ADT.Weapons.Ranged;
 
 namespace Content.Client.CombatMode;
 
@@ -48,13 +46,9 @@ public sealed class CombatModeIndicatorsOverlay : Overlay
     private readonly bool _rangedRotation = true;
     private readonly bool _meleeRotation = true;
     private readonly bool _showBoltIndicator = true;
-    private readonly bool _showJamIndicator = true;
-    private readonly bool _showHeatIndicator = true;
     private Texture? _boltIndicator;
-    private Texture? _jamIndicator;
     private static readonly ResPath IndicatorRsi = new("/Textures/ADT/Interface/Misc/sight_indicators.rsi");
     private static readonly Color BoltIndicatorColor = Color.FromHex("#ffd34d").WithAlpha(0.9f);
-    private static readonly Color JamIndicatorColor = Color.FromHex("#ff4d4d").WithAlpha(0.9f);
     private ICursor? _blankCursor;
     private Control? _hiddenCursorViewport;
     #endregion
@@ -70,7 +64,7 @@ public sealed class CombatModeIndicatorsOverlay : Overlay
 //             IEyeManager eye, CombatModeSystem combatSys, HandsSystem hands)
 // ADT-Tweak End
     public CombatModeIndicatorsOverlay(IInputManager input, IEntityManager entMan, IPrototypeManager prototypes,
-            IEyeManager eye, CombatModeSystem combatSys, HandsSystem hands, IClyde clyde, SightPrototype gunSight, SightPrototype meleeSight, float scale, float offset, Color main, Color second, bool rangedRotation = true, bool meleeRotation = true, bool showBoltIndicator = true, bool showJamIndicator = true, bool showHeatIndicator = true) // Starlight-edit
+            IEyeManager eye, CombatModeSystem combatSys, HandsSystem hands, IClyde clyde, SightPrototype gunSight, SightPrototype meleeSight, float scale, float offset, Color main, Color second, bool rangedRotation = true, bool meleeRotation = true, bool showBoltIndicator = true) // Starlight-edit
     {
         _inputManager = input;
         _entMan = entMan;
@@ -88,8 +82,6 @@ public sealed class CombatModeIndicatorsOverlay : Overlay
         _rangedRotation = rangedRotation;
         _meleeRotation = meleeRotation;
         _showBoltIndicator = showBoltIndicator;
-        _showJamIndicator = showJamIndicator;
-        _showHeatIndicator = showHeatIndicator;
 
 // ADT-Tweak Start
 //         var spriteSys = _entMan.EntitySysManager.GetEntitySystem<SpriteSystem>();
@@ -190,10 +182,7 @@ public sealed class CombatModeIndicatorsOverlay : Overlay
         if (isHandGunItem && handEntity != null)
         {
             var indicatorsPos = mousePos + (new Vector2(14f, 12f) * limitedScale);
-            if (_showHeatIndicator)
-                indicatorsPos.Y += DrawHeatGauge(args.ScreenHandle, handEntity.Value, indicatorsPos, limitedScale);
-
-            DrawStatusIndicators(args.ScreenHandle, spriteSys, indicatorsPos, limitedScale, showOpenBolt, _showJamIndicator && IsJammed(handEntity.Value));
+            DrawStatusIndicators(args.ScreenHandle, spriteSys, indicatorsPos, limitedScale, showOpenBolt);
         }
 
         // Starlight-end
@@ -224,45 +213,17 @@ public sealed class CombatModeIndicatorsOverlay : Overlay
         return base.BeforeDraw(in args);
     }
 
-    private bool IsJammed(EntityUid gun)
-        => _entMan.TryGetComponent<GunHeatComponent>(gun, out var heat) && heat.Jammed;
-
-    private float DrawHeatGauge(DrawingHandleScreen screen, EntityUid gun, Vector2 position, float uiScale)
+    private void DrawStatusIndicators(DrawingHandleScreen screen, SpriteSystem sprites, Vector2 position, float uiScale, bool boltOpen)
     {
-        if (!_entMan.TryGetComponent<GunHeatComponent>(gun, out var heat))
-            return 0f;
-
-        var (fill, glow) = GunHeatStatusControl.GetFractions(heat);
-        if (fill <= 0.01f)
-            return 0f;
-
-        screen.SetTransform(Matrix3x2.Identity);
-
-        var size = new Vector2(30f, 5f) * uiScale;
-        GunHeatStatusControl.DrawGauge(screen, UIBox2.FromDimensions(position, size), fill, glow, MathF.Max(1f, uiScale));
-        return size.Y + (3f * uiScale);
-    }
-
-    private void DrawStatusIndicators(DrawingHandleScreen screen, SpriteSystem sprites, Vector2 position, float uiScale, bool boltOpen, bool jammed)
-    {
-        if (!boltOpen && !jammed)
+        if (!boltOpen)
             return;
 
         _boltIndicator ??= sprites.Frame0(new SpriteSpecifier.Rsi(IndicatorRsi, "bolt_open"));
-        _jamIndicator ??= sprites.Frame0(new SpriteSpecifier.Rsi(IndicatorRsi, "jammed"));
 
         screen.SetTransform(Matrix3x2.Identity);
 
         var size = _boltIndicator.Size * 1.5f * uiScale;
-
-        if (jammed)
-        {
-            screen.DrawTextureRect(_jamIndicator, UIBox2.FromDimensions(position, size), JamIndicatorColor);
-            position.X += size.X + (2f * uiScale);
-        }
-
-        if (boltOpen)
-            screen.DrawTextureRect(_boltIndicator, UIBox2.FromDimensions(position, size), BoltIndicatorColor);
+        screen.DrawTextureRect(_boltIndicator, UIBox2.FromDimensions(position, size), BoltIndicatorColor);
     }
 
     private void UpdateCursor(Control? viewport, bool hidden)

@@ -87,8 +87,6 @@ public sealed partial class UITab : Control
                 new OptionDropDownCVar<int>.ValueOption((int) HeldItemShowMode.Never, Loc.GetString("ui-options-held-item-show-never")),
             ]);
         Control.AddOptionCheckBox(ADTCCVars.SightShowBoltIndicator, SightBoltIndicatorCheckBox);
-        Control.AddOptionCheckBox(ADTCCVars.SightShowJamIndicator, SightJamIndicatorCheckBox);
-        Control.AddOptionCheckBox(ADTCCVars.SightShowHeatIndicator, SightHeatIndicatorCheckBox);
         Control.AddOptionColorSlider(ADTCCVars.SightMainColor, SightMainColorSlider);
         Control.AddOptionColorSlider(ADTCCVars.SightSecondColor, SightSecondColorSlider);
         Control.OptionsChanged += UpdateSightsOptionsHash;

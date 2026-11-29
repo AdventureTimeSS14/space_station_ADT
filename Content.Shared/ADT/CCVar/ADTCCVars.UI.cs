@@ -37,12 +37,6 @@ public sealed partial class ADTCCVars
     public static readonly CVarDef<bool> SightShowBoltIndicator =
         CVarDef.Create("ui.sight_show_bolt_indicator", true, CVar.CLIENTONLY | CVar.ARCHIVE);
 
-    public static readonly CVarDef<bool> SightShowHeatIndicator =
-        CVarDef.Create("ui.sight_show_heat_indicator", true, CVar.CLIENTONLY | CVar.ARCHIVE);
-
-    public static readonly CVarDef<bool> SightShowJamIndicator =
-        CVarDef.Create("ui.sight_show_jam_indicator", true, CVar.CLIENTONLY | CVar.ARCHIVE);
-
     public static readonly CVarDef<bool> MeleeSightRotation =
         CVarDef.Create("ui.melee_sight_rotation", true, CVar.CLIENTONLY | CVar.ARCHIVE);
 }
