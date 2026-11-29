@@ -347,7 +347,6 @@
     - MechBoards
     - ShuttleBoards
     # ADT-tweak-start
-    - ADTBluespaceHarvesterPack
     - ADTArcade
     # - ADTIndustrialCharger # ADT-Tweak
     - ADTAdvancedThruster
@@ -356,7 +355,7 @@
     - ADTAdvancedMedical
     - ADTCryoPodMachineCircuitboard
     - ADTVirologyBoards
-    - BluespaceArtilleryBoards
+    - BluespaceArtilleryBoards # Adventure Space MIT
     - ReactorCircuitboards
     # ADT-tweak-end
   - type: EmagLatheRecipes

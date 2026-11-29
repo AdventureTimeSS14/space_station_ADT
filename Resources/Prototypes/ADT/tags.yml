@@ -674,9 +674,6 @@
   id: ADTBSCrystal
 
 - type: Tag
-  id: ADTDoNotMakeOrigami
-
-- type: Tag
   id: YV2Pistol
 
 - type: Tag
@@ -922,11 +919,13 @@
 
 # XENOBIO - END
 
+# Adventure Space MIT
 - type: Tag
   id: BoardBSA
 
 - type: Tag
   id: BlueprintBSA
+# Adventure Space MIT
 
 - type: Tag
   id: ConstantTemperatureThresholds # make entity ignore parent temperature thresholds from TemperatureContainerComponent
@@ -1107,6 +1106,15 @@
 
 - type: Tag
   id: ADTCoaltreeLog
+
+- type: Tag
+  id: ADTMinigunAmmoBackpack # Used by ADTWeaponMinigun
+
+- type: Tag
+  id: ADTMagazine40mmGrenadeDrum
+
+- type: Tag
+  id: ADTCartridgeLightRifleCaseless
 
 - type: Tag
   id: LatheReagentContainer
