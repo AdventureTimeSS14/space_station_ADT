@@ -87,3 +87,19 @@ ent-ADTRandomHumanoidSpawnerCentcomOfficial = Представитель Цен�
 
 ent-ADTRandomHumanoidSpawnerSODOfficer = Офицер ДСО
     .desc = { "" }
+
+ent-ADTMobDeathSquadMiniGunner = Агент Эскадрона смерти
+    .suffix = Эскадрон смерти, Пулемётчик
+    .desc = { "" }
+ent-ADTMobDeathSquadPaladine = Агент Эскадрона смерти
+    .suffix = Эскадрон смерти, Паладин
+    .desc = { "" }
+ent-ADTMobDeathSquadPulseRifle = Агент Эскадрона смерти
+    .suffix = Эскадрон смерти, Скаут
+    .desc = { "" }
+ent-ADTMobDeathSquadGrenader = Агент Эскадрона смерти
+    .suffix = Эскадрон смерти, Гранатометчик
+    .desc = { "" }
+ent-ADTMobDeathSquadCommandos = Агент Эскадрона смерти
+    .suffix = Эскадрон смерти, Коммандос
+    .desc = { "" }
