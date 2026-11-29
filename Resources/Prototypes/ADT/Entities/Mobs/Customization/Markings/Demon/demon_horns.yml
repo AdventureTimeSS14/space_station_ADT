@@ -100,7 +100,7 @@
   bodyPart: HeadTop
   groupWhitelist: [Demon]
   sprites:
-  - sprite: ADT/Mobs/Customization/Demon/size_horns32x64.rsi
+  - sprite: ADT/Mobs/Customization/Demon/demon_horns32x64.rsi
     state: backward_horns
 
 - type: marking
@@ -108,7 +108,7 @@
   bodyPart: HeadTop
   groupWhitelist: [Demon]
   sprites:
-  - sprite: ADT/Mobs/Customization/Demon/size_horns32x64.rsi
+  - sprite: ADT/Mobs/Customization/Demon/demon_horns32x64.rsi
     state: dark_crown
 
 - type: marking
@@ -116,7 +116,7 @@
   bodyPart: HeadTop
   groupWhitelist: [Demon]
   sprites:
-  - sprite: ADT/Mobs/Customization/Demon/size_horns32x64.rsi
+  - sprite: ADT/Mobs/Customization/Demon/demon_horns32x64.rsi
     state: devil_prime1_s
 
 - type: marking
@@ -124,7 +124,7 @@
   bodyPart: HeadTop
   groupWhitelist: [Demon]
   sprites:
-  - sprite: ADT/Mobs/Customization/Demon/size_horns32x64.rsi
+  - sprite: ADT/Mobs/Customization/Demon/demon_horns32x64.rsi
     state: devil_prime1
 
 - type: marking
@@ -132,7 +132,7 @@
   bodyPart: HeadTop
   groupWhitelist: [Demon]
   sprites:
-  - sprite: ADT/Mobs/Customization/Demon/size_horns32x64.rsi
+  - sprite: ADT/Mobs/Customization/Demon/demon_horns32x64.rsi
     state: devil_prime2
 
 - type: marking
@@ -140,7 +140,7 @@
   bodyPart: HeadTop
   groupWhitelist: [Demon]
   sprites:
-  - sprite: ADT/Mobs/Customization/Demon/size_horns32x64.rsi
+  - sprite: ADT/Mobs/Customization/Demon/demon_horns32x64.rsi
     state: fat_horn
 #End-Рога от Иллюми, 32x64
 

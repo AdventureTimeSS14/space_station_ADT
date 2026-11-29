@@ -251,7 +251,7 @@
   bodyPart: HeadTop
   groupWhitelist: [Celecern]
   sprites:
-  - sprite: ADT/Mobs/Customization/Celecern/celecern_horns.rsi
+  - sprite: ADT/Mobs/Customization/Celecern/celecern_horns32x64.rsi
     state: backward_horns
 
 - type: marking
@@ -259,7 +259,7 @@
   bodyPart: HeadTop
   groupWhitelist: [Celecern]
   sprites:
-  - sprite: ADT/Mobs/Customization/Celecern/celecern_horns.rsi
+  - sprite: ADT/Mobs/Customization/Celecern/celecern_horns32x64.rsi
     state: backward_horns_broken_l
 
 - type: marking
@@ -267,7 +267,7 @@
   bodyPart: HeadTop
   groupWhitelist: [Celecern]
   sprites:
-  - sprite: ADT/Mobs/Customization/Celecern/celecern_horns.rsi
+  - sprite: ADT/Mobs/Customization/Celecern/celecern_horns32x64.rsi
     state: backward_horns_broken_r
 
 - type: marking
@@ -275,7 +275,7 @@
   bodyPart: HeadTop
   groupWhitelist: [Celecern]
   sprites:
-  - sprite: ADT/Mobs/Customization/Celecern/celecern_horns.rsi
+  - sprite: ADT/Mobs/Customization/Celecern/celecern_horns32x64.rsi
     state: dark_crown
 
 - type: marking
@@ -283,7 +283,7 @@
   bodyPart: HeadTop
   groupWhitelist: [Celecern]
   sprites:
-  - sprite: ADT/Mobs/Customization/Celecern/celecern_horns.rsi
+  - sprite: ADT/Mobs/Customization/Celecern/celecern_horns32x64.rsi
     state: dark_crown_broken_l
 
 - type: marking
@@ -291,7 +291,7 @@
   bodyPart: HeadTop
   groupWhitelist: [Celecern]
   sprites:
-  - sprite: ADT/Mobs/Customization/Celecern/celecern_horns.rsi
+  - sprite: ADT/Mobs/Customization/Celecern/celecern_horns32x64.rsi
     state: dark_crown_broken_r
 
 - type: marking
@@ -299,7 +299,7 @@
   bodyPart: HeadTop
   groupWhitelist: [Celecern]
   sprites:
-  - sprite: ADT/Mobs/Customization/Celecern/celecern_horns.rsi
+  - sprite: ADT/Mobs/Customization/Celecern/celecern_horns32x64.rsi
     state: devil_prime1
 
 - type: marking
@@ -307,7 +307,7 @@
   bodyPart: HeadTop
   groupWhitelist: [Celecern]
   sprites:
-  - sprite: ADT/Mobs/Customization/Celecern/celecern_horns.rsi
+  - sprite: ADT/Mobs/Customization/Celecern/celecern_horns32x64.rsi
     state: devil_prime1_broken_l
 
 - type: marking
@@ -315,7 +315,7 @@
   bodyPart: HeadTop
   groupWhitelist: [Celecern]
   sprites:
-  - sprite: ADT/Mobs/Customization/Celecern/celecern_horns.rsi
+  - sprite: ADT/Mobs/Customization/Celecern/celecern_horns32x64.rsi
     state: devil_prime1_broken_r
 
 - type: marking
@@ -323,7 +323,7 @@
   bodyPart: HeadTop
   groupWhitelist: [Celecern]
   sprites:
-  - sprite: ADT/Mobs/Customization/Celecern/celecern_horns.rsi
+  - sprite: ADT/Mobs/Customization/Celecern/celecern_horns32x64.rsi
     state: devil_prime1_s
 
 - type: marking
@@ -331,7 +331,7 @@
   bodyPart: HeadTop
   groupWhitelist: [Celecern]
   sprites:
-  - sprite: ADT/Mobs/Customization/Celecern/celecern_horns.rsi
+  - sprite: ADT/Mobs/Customization/Celecern/celecern_horns32x64.rsi
     state: devil_prime1_s_broken_l
 
 - type: marking
@@ -339,7 +339,7 @@
   bodyPart: HeadTop
   groupWhitelist: [Celecern]
   sprites:
-  - sprite: ADT/Mobs/Customization/Celecern/celecern_horns.rsi
+  - sprite: ADT/Mobs/Customization/Celecern/celecern_horns32x64.rsi
     state: devil_prime1_s_broken_r
 
 - type: marking
@@ -347,7 +347,7 @@
   bodyPart: HeadTop
   groupWhitelist: [Celecern]
   sprites:
-  - sprite: ADT/Mobs/Customization/Celecern/celecern_horns.rsi
+  - sprite: ADT/Mobs/Customization/Celecern/celecern_horns32x64.rsi
     state: devil_prime2
 
 - type: marking
@@ -355,7 +355,7 @@
   bodyPart: HeadTop
   groupWhitelist: [Celecern]
   sprites:
-  - sprite: ADT/Mobs/Customization/Celecern/celecern_horns.rsi
+  - sprite: ADT/Mobs/Customization/Celecern/celecern_horns32x64.rsi
     state: devil_prime2_broken_l
 
 - type: marking
@@ -363,7 +363,7 @@
   bodyPart: HeadTop
   groupWhitelist: [Celecern]
   sprites:
-  - sprite: ADT/Mobs/Customization/Celecern/celecern_horns.rsi
+  - sprite: ADT/Mobs/Customization/Celecern/celecern_horns32x64.rsi
     state: devil_prime2_broken_r
 
 - type: marking
@@ -371,7 +371,7 @@
   bodyPart: HeadTop
   groupWhitelist: [Celecern]
   sprites:
-  - sprite: ADT/Mobs/Customization/Celecern/celecern_horns.rsi
+  - sprite: ADT/Mobs/Customization/Celecern/celecern_horns32x64.rsi
     state: fat_horn
 
 - type: marking
@@ -379,7 +379,7 @@
   bodyPart: HeadTop
   groupWhitelist: [Celecern]
   sprites:
-  - sprite: ADT/Mobs/Customization/Celecern/celecern_horns.rsi
+  - sprite: ADT/Mobs/Customization/Celecern/celecern_horns32x64.rsi
     state: fat_horn_broken_l
 
 - type: marking
@@ -387,7 +387,7 @@
   bodyPart: HeadTop
   groupWhitelist: [Celecern]
   sprites:
-  - sprite: ADT/Mobs/Customization/Celecern/celecern_horns.rsi
+  - sprite: ADT/Mobs/Customization/Celecern/celecern_horns32x64.rsi
     state: fat_horn_broken_r
 
 - type: marking
