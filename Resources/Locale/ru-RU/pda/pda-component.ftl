@@ -8,6 +8,14 @@ comp-pda-ui-owner = Владелец: [color=white]{ $actualOwnerName }[/color]
 comp-pda-ui-health-scan-title = МедТек
 comp-pda-ui-health-scan-trauma = Травмы:
 comp-pda-ui-health-scan-fluids = Жидкости организма
+comp-pda-ui-health-scan-tab-scan = Скан
+comp-pda-ui-health-scan-tab-threats = Угрозы
+comp-pda-ui-health-scan-threats-clear = Угроз не обнаружено
+comp-pda-ui-health-scan-threats-viruses = Вирусы
+comp-pda-ui-health-scan-threats-addictions = Зависимости
+comp-pda-ui-health-scan-signal-green = Полезный эффект
+comp-pda-ui-health-scan-signal-yellow = Внимание
+comp-pda-ui-health-scan-signal-red = Опасно
 #ADT-Tweak end
 comp-pda-io-program-list-button = Программы
 comp-pda-io-settings-button = Настройки

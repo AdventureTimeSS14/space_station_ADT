@@ -10,18 +10,24 @@
         <pda:PdaNavigationButton Name="ProgramListButton" Access="Public" MinWidth="100" LabelText="{Loc 'comp-pda-io-program-list-button'}"/>
         <pda:PdaNavigationButton Name="SettingsButton" MinWidth="100" LabelText="{Loc 'comp-pda-io-settings-button'}"/>
 
-        <pda:PdaNavigationButton Name="ProgramTitle" Access="Public" BorderThickness="0 0 0 2" CurrentTabBorderThickness="2 0 0 2"
+        <pda:PdaNavigationButton Name="ProgramTitle" Access="Public" BorderThickness="0 0 0 2" CurrentTabBorderThickness="2 0 2 2"
                                  ActiveBgColor="#202023" Visible="False"/>
+        <pda:PdaNavigationButton Name="HealthScanTab" Access="Public" Visible="False" MinWidth="72"
+                                 BorderThickness="0 0 0 2" CurrentTabBorderThickness="0 0 2 0"
+                                 LabelText="{Loc 'comp-pda-ui-health-scan-tab-scan'}"/>
+        <pda:PdaNavigationButton Name="HealthThreatsTab" Access="Public" Visible="False" MinWidth="72"
+                                 BorderThickness="0 0 0 2" CurrentTabBorderThickness="2 0 2 0"
+                                 LabelText="{Loc 'comp-pda-ui-health-scan-tab-threats'}"/>
 
-        <pda:PdaNavigationButton HorizontalExpand="True"/>
+        <pda:PdaNavigationButton HorizontalExpand="True" BorderThickness="0 0 0 2"/>
 
         <pda:PdaNavigationButton Name="ProgramCloseButton" Access="Public" IconScale="0.5 0.5" BorderThickness="0 0 2 2"
                                  Visible="False" IsActive="False" SetWidth="32"/>
 
-        <pda:PdaNavigationButton Name="FlashLightToggleButton" Access="Public" ToggleMode="True" ActiveFgColor="#EAEFBB" SetWidth="32"/>
-        <pda:PdaNavigationButton Name="EjectPenButton" Access="Public" SetWidth="32"/>
-        <pda:PdaNavigationButton Name="EjectIdButton" Access="Public" SetWidth="32"/>
-        <pda:PdaNavigationButton Name="EjectPaiButton" Access="Public" SetWidth="32"/>
+        <pda:PdaNavigationButton Name="FlashLightToggleButton" Access="Public" ToggleMode="True" ActiveFgColor="#EAEFBB" SetWidth="32" BorderThickness="0 0 0 2"/>
+        <pda:PdaNavigationButton Name="EjectPenButton" Access="Public" SetWidth="32" BorderThickness="0 0 0 2"/>
+        <pda:PdaNavigationButton Name="EjectIdButton" Access="Public" SetWidth="32" BorderThickness="0 0 0 2"/>
+        <pda:PdaNavigationButton Name="EjectPaiButton" Access="Public" SetWidth="32" BorderThickness="0 0 0 2"/>
     </BoxContainer>
     <!-- ADT-Tweak: themed rule under the nav bar -->
     <PanelContainer Name="NavAccentLine" Access="Public" MinHeight="2" MaxHeight="2" HorizontalExpand="True"/>

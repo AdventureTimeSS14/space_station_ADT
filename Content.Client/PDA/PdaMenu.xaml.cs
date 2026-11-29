@@ -102,6 +102,9 @@ namespace Content.Client.PDA
                 ChangeView(SettingsView);
             };
 
+            HealthScanTab.OnPressed += _ => SetHealthSubTab(false);
+            HealthThreatsTab.OnPressed += _ => SetHealthSubTab(true);
+
             ProgramTitle.OnPressed += _ =>
             {
                 HomeButton.IsCurrent = false;
@@ -312,6 +315,7 @@ namespace Content.Client.PDA
             ProgramCloseButton.Visible = false;
             ProgramListButton.Visible = true;
             SettingsButton.Visible = true;
+            SetHealthSubTabsVisible(false);
         }
 
         /// <summary>
@@ -330,6 +334,7 @@ namespace Content.Client.PDA
             SettingsButton.Visible = false;
 
             ProgramTitle.LabelText = title;
+            SetHealthSubTabsVisible(false);
             ChangeView(ProgramContentView);
         }
 
@@ -366,7 +371,27 @@ namespace Content.Client.PDA
             ProgramListButton.Visible = false;
             SettingsButton.Visible = false;
             ProgramTitle.LabelText = Loc.GetString("comp-pda-ui-health-scan-title");
+            SetHealthSubTabsVisible(true);
+            SetHealthSubTab(false);
             ChangeView(HealthScanViewIndex);
+        }
+
+        private void SetHealthSubTabsVisible(bool visible)
+        {
+            HealthScanTab.Visible = visible;
+            HealthThreatsTab.Visible = visible;
+            if (!visible)
+            {
+                HealthScanTab.IsCurrent = false;
+                HealthThreatsTab.IsCurrent = false;
+            }
+        }
+
+        private void SetHealthSubTab(bool threats)
+        {
+            HealthScanView.ShowThreats(threats);
+            HealthScanTab.IsCurrent = !threats;
+            HealthThreatsTab.IsCurrent = threats;
         }
 
         /// Restores a non-MedTek view before the PDA becomes visible again.

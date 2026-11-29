@@ -4,9 +4,9 @@
               Orientation="Horizontal"
               HorizontalExpand="True"
               VerticalExpand="True"
-              SeparationOverride="6">
+              SeparationOverride="0">
     <BoxContainer Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True"
-                  SizeFlagsStretchRatio="15" Margin="-4 4 2 4" SeparationOverride="4">
+                  SizeFlagsStretchRatio="15" Margin="4" SeparationOverride="4">
         <BoxContainer Name="PatientDataContainer" Orientation="Vertical" Margin="0 0 0 4">
             <Label Name="NoPatientDataText"
                    Text="{Loc 'health-analyzer-window-no-patient-data-text'}" />
@@ -56,10 +56,11 @@
         </ScrollContainer>
     </BoxContainer>
 
-    <PanelContainer Name="PanelDivider" SetWidth="2" VerticalExpand="True" />
+    <PanelContainer Name="PanelDivider" SetWidth="2" VerticalExpand="True" Margin="0 4" />
 
     <BoxContainer Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True"
                   SizeFlagsStretchRatio="20" Margin="4" SeparationOverride="4">
+        <BoxContainer Name="ScanPage" Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True" SeparationOverride="4">
         <BoxContainer Orientation="Horizontal" Margin="0 0 0 2">
             <Label Name="TraumaHeaderLabel"
                    Text="{Loc 'comp-pda-ui-health-scan-trauma'}"
@@ -81,5 +82,13 @@
         <PanelContainer Name="AlertsDivider" Visible="False" MinHeight="1" Margin="0 4 0 0" />
         <BoxContainer Name="AlertsContainer" Visible="False" Margin="0 2" Orientation="Vertical"
                       HorizontalExpand="True" RectClipContent="True" />
+        </BoxContainer>
+        <ScrollContainer Name="ThreatsPage"
+                     Visible="False"
+                     HorizontalExpand="True"
+                     VerticalExpand="True"
+                     HScrollEnabled="False">
+        <BoxContainer Name="ThreatsContainer" Orientation="Vertical" HorizontalExpand="True" Margin="2 0 2 4" />
+        </ScrollContainer>
     </BoxContainer>
 </BoxContainer>

@@ -1,6 +1,8 @@
 using System.Linq;
 using System.Numerics;
+using Content.Shared.ADT.Addiction;
 using Content.Shared.ADT.Body.Allergies;
+using Content.Shared.ADT.Virology;
 using Content.Shared.Atmos;
 using Content.Shared.Chemistry.Reagent;
 using Content.Shared.Damage.Components;
@@ -29,6 +31,10 @@ public sealed partial class PdaHealthScanControl : BoxContainer
 {
     private static readonly Color Green = Color.FromHex("#00FF00");
     private static readonly Color Red = Color.FromHex("#FF0000");
+    private static readonly Color SignalGreen = Color.FromHex("#3DDC6A");
+    private static readonly Color SignalYellow = Color.FromHex("#E2C14A");
+    private static readonly Color SignalGray = Color.FromHex("#9AA0A6");
+    private static readonly Color SignalRed = Color.FromHex("#E24A4A");
 
     private readonly IEntityManager _entityManager;
     private readonly SpriteSystem _spriteSystem;
@@ -37,7 +43,6 @@ public sealed partial class PdaHealthScanControl : BoxContainer
     private readonly DamageableSystem _damageable;
     private Color _monitorFg = Color.White;
     private Color _dividerColor = Color.FromHex("#8A8A8A");
-
     public PdaHealthScanControl()
     {
         RobustXamlLoader.Load(this);
@@ -48,6 +53,12 @@ public sealed partial class PdaHealthScanControl : BoxContainer
         _prototypes = dependencies.Resolve<IPrototypeManager>();
         _cache = dependencies.Resolve<IResourceCache>();
         _damageable = _entityManager.System<DamageableSystem>();
+    }
+
+    public void ShowThreats(bool threats)
+    {
+        ScanPage.Visible = !threats;
+        ThreatsPage.Visible = threats;
     }
 
     public void ApplyDividerColor(Color color)
@@ -100,6 +111,7 @@ public sealed partial class PdaHealthScanControl : BoxContainer
             ChemicalsHeader.Visible = false;
             ChemicalsScroll.Visible = false;
             TraumaTotalLabel.Text = string.Empty;
+            DrawThreats(null);
             return;
         }
 
@@ -197,6 +209,7 @@ public sealed partial class PdaHealthScanControl : BoxContainer
 
         DrawDiagnosticGroups(sortedGroups, damagePerType);
         DrawMetabolizingChemicals(state.MetabolizingReagents);
+        DrawThreats(state);
         ApplyTextColor(GroupsContainer, _monitorFg);
         ApplyTextColor(ChemicalsContainer, _monitorFg);
         ApplyTextColor(VitalsStatusContainer, _monitorFg);
@@ -373,6 +386,297 @@ public sealed partial class PdaHealthScanControl : BoxContainer
             });
             ChemicalsContainer.AddChild(row);
         }
+    }
+
+    private void DrawThreats(HealthAnalyzerUiState? state)
+    {
+        ThreatsContainer.RemoveAllChildren();
+
+        var rows = new List<Control>();
+
+        if (state?.Diseases is { Count: > 0 } diseases)
+        {
+            rows.Add(CreateSectionLabel(Loc.GetString("comp-pda-ui-health-scan-threats-viruses")));
+            foreach (var disease in diseases)
+            {
+                var signal = DiseaseSignal(disease.Severity);
+                var severity = Loc.GetString($"adt-disease-severity-{disease.Severity.ToString().ToLower()}");
+                rows.Add(CreateSignalRow(
+                    signal,
+                    disease.Name,
+                    null,
+                    Loc.GetString("health-analyzer-window-disease-form",
+                        ("form", disease.Form),
+                        ("severity", severity)),
+                    Loc.GetString("health-analyzer-window-disease-route", ("route", disease.Route)),
+                    Loc.GetString("health-analyzer-window-disease-cure", ("cure", disease.Cure)),
+                    framed: true,
+                    icon: DiseaseIcon(disease.Severity)));
+            }
+        }
+
+        if (state?.Addictions is { Count: > 0 } addictions)
+        {
+            var headerAdded = false;
+            foreach (var addiction in addictions)
+            {
+                if (!_prototypes.TryIndex<AddictionPrototype>(addiction.Kind, out var kindProto))
+                    continue;
+
+                if (!headerAdded)
+                {
+                    rows.Add(CreateSectionLabel(Loc.GetString("comp-pda-ui-health-scan-threats-addictions")));
+                    headerAdded = true;
+                }
+
+                var signal = addiction.Permanent ? SignalRed : SignalYellow;
+                var note = addiction.Permanent
+                    ? Loc.GetString("health-analyzer-window-addiction-permanent-note")
+                    : Loc.GetString("health-analyzer-window-addiction-treatable-note");
+                rows.Add(CreateSignalRow(
+                    signal,
+                    Loc.GetString(kindProto.Name),
+                    null,
+                    (addiction.Permanent ? "✕  " : "+  ") + note,
+                    framed: true,
+                    icon: AddictionIcon(kindProto.ID)));
+            }
+        }
+
+        if (rows.Count == 0)
+        {
+            ThreatsContainer.AddChild(new Label
+            {
+                Text = Loc.GetString("comp-pda-ui-health-scan-threats-clear"),
+                Margin = new Thickness(0, 4, 0, 0),
+            });
+        }
+        else
+        {
+            foreach (var row in rows)
+                ThreatsContainer.AddChild(row);
+        }
+
+        ApplyTextColor(ThreatsContainer, _monitorFg);
+    }
+
+    private static Color DiseaseSignal(ADTDiseaseSeverity severity)
+    {
+        return severity switch
+        {
+            ADTDiseaseSeverity.Positive => SignalGreen,
+            ADTDiseaseSeverity.Nonthreat => SignalGray,
+            ADTDiseaseSeverity.Minor or ADTDiseaseSeverity.Medium => SignalYellow,
+            _ => SignalRed,
+        };
+    }
+
+    private Control CreateSectionLabel(string text, Texture? icon = null)
+    {
+        var row = new BoxContainer
+        {
+            Orientation = LayoutOrientation.Horizontal,
+            Margin = new Thickness(0, 8, 0, 2),
+        };
+
+        if (icon != null)
+        {
+            row.AddChild(new TextureRect
+            {
+                Texture = icon,
+                SetSize = new Vector2(16, 16),
+                Stretch = TextureRect.StretchMode.KeepAspectCentered,
+                Margin = new Thickness(0, 0, 6, 0),
+                VerticalAlignment = VAlignment.Center,
+            });
+        }
+
+        row.AddChild(new Label
+        {
+            Text = text,
+            StyleClasses = { "LabelHeading" },
+            VerticalAlignment = VAlignment.Center,
+        });
+        return row;
+    }
+
+    private Texture? DiseaseIcon(ADTDiseaseSeverity severity)
+    {
+        var state = severity.ToString().ToLowerInvariant();
+        return TryIcon("/Textures/ADT/Interface/Misc/disease_icons.rsi", state)
+               ?? TryIcon("/Textures/ADT/Interface/Misc/disease_icons.rsi", "biohazard");
+    }
+
+    private Texture? AddictionIcon(string id)
+    {
+        return id switch
+        {
+            "Alcohol" => TryIcon("/Textures/Objects/Consumable/Drinks/whiskeybottle.rsi", "icon"),
+            "Nicotine" => TryIcon("/Textures/Objects/Consumable/Smokeables/Cigarettes/paper.rsi", "cigpaper"),
+            "Medicine" or "Omnizine" => TryIcon("/Textures/Objects/Specific/Chemistry/pills.rsi", "pill"),
+            _ => TryIcon("/Textures/Objects/Specific/Chemistry/pills.rsi", "pill1"),
+        };
+    }
+
+    private Texture? TryIcon(string rsi, string state)
+    {
+        var path = new ResPath(rsi);
+        if (!_cache.TryGetResource<RSIResource>(path, out var resource) || !resource.RSI.TryGetState(state, out _))
+            return null;
+
+        return _spriteSystem.Frame0(new SpriteSpecifier.Rsi(path, state));
+    }
+
+    private static Control CreateSignalRow(
+        Color signal,
+        string title,
+        string? stage,
+        string? detail,
+        string? detail2 = null,
+        string? detail3 = null,
+        bool framed = false,
+        Texture? icon = null,
+        int pipsFilled = 0,
+        int pipsMax = 0)
+    {
+        var row = new BoxContainer
+        {
+            Orientation = LayoutOrientation.Horizontal,
+            HorizontalExpand = true,
+            Margin = framed ? new Thickness(0) : new Thickness(0, 2),
+        };
+
+        if (icon != null)
+        {
+            var badge = new PanelContainer
+            {
+                SetSize = new Vector2(28, 28),
+                MinSize = new Vector2(28, 28),
+                VerticalAlignment = VAlignment.Center,
+                Margin = new Thickness(0, 0, 8, 0),
+                PanelOverride = new StyleBoxFlat
+                {
+                    BackgroundColor = signal.WithAlpha(0.22f),
+                    BorderColor = signal,
+                    BorderThickness = new Thickness(1),
+                    ContentMarginLeftOverride = 2,
+                    ContentMarginRightOverride = 2,
+                    ContentMarginTopOverride = 2,
+                    ContentMarginBottomOverride = 2,
+                },
+            };
+            badge.AddChild(new TextureRect
+            {
+                Texture = icon,
+                SetSize = new Vector2(22, 22),
+                Stretch = TextureRect.StretchMode.KeepAspectCentered,
+                HorizontalAlignment = HAlignment.Center,
+                VerticalAlignment = VAlignment.Center,
+            });
+            row.AddChild(badge);
+        }
+        else
+        {
+            row.AddChild(new PanelContainer
+            {
+                MinWidth = 12,
+                MinHeight = 12,
+                SetSize = new Vector2(12, 12),
+                VerticalAlignment = VAlignment.Center,
+                Margin = new Thickness(0, 0, 8, 0),
+                PanelOverride = new StyleBoxFlat { BackgroundColor = signal },
+            });
+        }
+
+        var text = new BoxContainer
+        {
+            Orientation = LayoutOrientation.Vertical,
+            HorizontalExpand = true,
+        };
+
+        var header = new BoxContainer
+        {
+            Orientation = LayoutOrientation.Horizontal,
+            HorizontalExpand = true,
+        };
+        header.AddChild(new Label
+        {
+            Text = title,
+            HorizontalExpand = true,
+            ClipText = true,
+            FontColorOverride = signal,
+        });
+        if (!string.IsNullOrEmpty(stage))
+        {
+            header.AddChild(new Label
+            {
+                Text = stage,
+                HorizontalAlignment = HAlignment.Right,
+                FontColorOverride = signal,
+            });
+        }
+
+        text.AddChild(header);
+
+        if (pipsMax is > 0 and <= 6)
+        {
+            var pips = new BoxContainer
+            {
+                Orientation = LayoutOrientation.Horizontal,
+                SeparationOverride = 3,
+                Margin = new Thickness(0, 2, 0, 2),
+            };
+            var filled = Math.Clamp(pipsFilled, 0, pipsMax);
+            for (var i = 0; i < pipsMax; i++)
+            {
+                pips.AddChild(new PanelContainer
+                {
+                    SetSize = new Vector2(10, 6),
+                    MinSize = new Vector2(10, 6),
+                    PanelOverride = new StyleBoxFlat
+                    {
+                        BackgroundColor = i < filled ? signal : signal.WithAlpha(0.18f),
+                    },
+                });
+            }
+
+            text.AddChild(pips);
+        }
+
+        foreach (var line in new[] { detail, detail2, detail3 })
+        {
+            if (string.IsNullOrEmpty(line))
+                continue;
+
+            text.AddChild(new Label
+            {
+                Text = line,
+                ClipText = true,
+                FontColorOverride = signal,
+            });
+        }
+
+        row.AddChild(text);
+        if (!framed)
+            return row;
+
+        var card = new PanelContainer
+        {
+            Margin = new Thickness(0, 2),
+            HorizontalExpand = true,
+            PanelOverride = new StyleBoxFlat
+            {
+                BorderColor = signal,
+                BorderThickness = new Thickness(3, 1, 1, 1),
+                BackgroundColor = signal.WithAlpha(0.1f),
+                ContentMarginLeftOverride = 6,
+                ContentMarginRightOverride = 6,
+                ContentMarginTopOverride = 4,
+                ContentMarginBottomOverride = 4,
+            },
+        };
+        card.AddChild(row);
+        return card;
     }
 
     private Texture GetTexture(string texture)

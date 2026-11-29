@@ -8,6 +8,15 @@ comp-pda-ui-blank = ID:
 
 comp-pda-ui-owner = Owner: [color=white]{$actualOwnerName}[/color]
 
+comp-pda-ui-health-scan-tab-scan = Scan
+comp-pda-ui-health-scan-tab-threats = Threats
+comp-pda-ui-health-scan-threats-clear = No threats detected
+comp-pda-ui-health-scan-threats-viruses = Viruses
+comp-pda-ui-health-scan-threats-addictions = Addictions
+comp-pda-ui-health-scan-signal-green = Beneficial effect
+comp-pda-ui-health-scan-signal-yellow = Caution
+comp-pda-ui-health-scan-signal-red = Danger
+
 comp-pda-io-program-list-button = Programs
 
 comp-pda-io-settings-button = Settings
