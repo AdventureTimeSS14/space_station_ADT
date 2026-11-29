@@ -1212,8 +1212,6 @@ SyringeCaseAlt: ADTSyringeCaseAlt
 
 ADTRandomHarvesterTechnologyDisk: null
 ADTRandomHarvesterSeeds: null
-ADTBookPrinter: null
-ADTBookPrinterFilled: null
-ADTBookPrinterFlatpack: null
+ADTBookPrinterFilled: ADTBookPrinter
 ADTBookPrinterInkCartridge: null
 

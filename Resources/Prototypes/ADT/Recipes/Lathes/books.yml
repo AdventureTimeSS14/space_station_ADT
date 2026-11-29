@@ -1,0 +1,890 @@
+- type: latheRecipe
+  id: ADTBookRecipeBookSpaceEncyclopedia
+  result: BookSpaceEncyclopedia
+  categories:
+  - Books
+  completetime: 5
+  materials:
+    PrinterPaper: 200
+
+- type: latheRecipe
+  id: ADTBookRecipeBookTheBookOfControl
+  result: BookTheBookOfControl
+  categories:
+  - Books
+  completetime: 5
+  materials:
+    PrinterPaper: 200
+
+- type: latheRecipe
+  id: ADTBookRecipeBookBartendersManual
+  result: BookBartendersManual
+  categories:
+  - Books
+  completetime: 5
+  materials:
+    PrinterPaper: 200
+
+- type: latheRecipe
+  id: ADTBookRecipeBookHowToCookForFortySpaceman
+  result: BookHowToCookForFortySpaceman
+  categories:
+  - Books
+  completetime: 5
+  materials:
+    PrinterPaper: 200
+
+- type: latheRecipe
+  id: ADTBookRecipeBookLeafLoversSecret
+  result: BookLeafLoversSecret
+  categories:
+  - Books
+  completetime: 5
+  materials:
+    PrinterPaper: 200
+
+- type: latheRecipe
+  id: ADTBookRecipeBookEngineersHandbook
+  result: BookEngineersHandbook
+  categories:
+  - Books
+  completetime: 5
+  materials:
+    PrinterPaper: 200
+
+- type: latheRecipe
+  id: ADTBookRecipeBookScientistsGuidebook
+  result: BookScientistsGuidebook
+  categories:
+  - Books
+  completetime: 5
+  materials:
+    PrinterPaper: 200
+
+- type: latheRecipe
+  id: ADTBookRecipeBookSecurity
+  result: BookSecurity
+  categories:
+  - Books
+  completetime: 5
+  materials:
+    PrinterPaper: 200
+
+- type: latheRecipe
+  id: ADTBookRecipeBookHowToKeepStationClean
+  result: BookHowToKeepStationClean
+  categories:
+  - Books
+  completetime: 5
+  materials:
+    PrinterPaper: 200
+
+- type: latheRecipe
+  id: ADTBookRecipeBookHowToRockAndStone
+  result: BookHowToRockAndStone
+  categories:
+  - Books
+  completetime: 5
+  materials:
+    PrinterPaper: 200
+
+- type: latheRecipe
+  id: ADTBookRecipeBookMedicalReferenceBook
+  result: BookMedicalReferenceBook
+  categories:
+  - Books
+  completetime: 5
+  materials:
+    PrinterPaper: 200
+
+- type: latheRecipe
+  id: ADTBookRecipeBookHowToSurvive
+  result: BookHowToSurvive
+  categories:
+  - Books
+  completetime: 5
+  materials:
+    PrinterPaper: 200
+
+- type: latheRecipe
+  id: ADTBookRecipeBookChemicalCompendium
+  result: BookChemicalCompendium
+  categories:
+  - Books
+  completetime: 5
+  materials:
+    PrinterPaper: 200
+
+- type: latheRecipe
+  id: ADTBookRecipeBookAILawCompendium
+  result: BookAILawCompendium
+  categories:
+  - Books
+  completetime: 5
+  materials:
+    PrinterPaper: 200
+
+- type: latheRecipe
+  id: ADTBookRecipeBookSpaceLaw
+  result: BookSpaceLaw
+  categories:
+  - Books
+  completetime: 5
+  materials:
+    PrinterPaper: 200
+
+- type: latheRecipe
+  id: ADTBookRecipeBookRandom
+  result: BookRandom
+  categories:
+  - Books
+  completetime: 5
+  materials:
+    PrinterPaper: 200
+
+- type: latheRecipe
+  id: ADTBookRecipeBookRandomStory
+  result: BookRandomStory
+  categories:
+  - Books
+  completetime: 5
+  materials:
+    PrinterPaper: 200
+
+- type: latheRecipe
+  id: ADTBookRecipeBookAtmosDistro
+  result: BookAtmosDistro
+  categories:
+  - Books
+  completetime: 5
+  materials:
+    PrinterPaper: 200
+
+- type: latheRecipe
+  id: ADTBookRecipeBookAtmosWaste
+  result: BookAtmosWaste
+  categories:
+  - Books
+  completetime: 5
+  materials:
+    PrinterPaper: 200
+
+- type: latheRecipe
+  id: ADTBookRecipeBookAtmosAirAlarms
+  result: BookAtmosAirAlarms
+  categories:
+  - Books
+  completetime: 5
+  materials:
+    PrinterPaper: 200
+
+- type: latheRecipe
+  id: ADTBookRecipeBookAtmosVentsMore
+  result: BookAtmosVentsMore
+  categories:
+  - Books
+  completetime: 5
+  materials:
+    PrinterPaper: 200
+
+- type: latheRecipe
+  id: ADTBookRecipeBookNarsieLegend
+  result: BookNarsieLegend
+  categories:
+  - Books
+  completetime: 5
+  materials:
+    PrinterPaper: 200
+
+- type: latheRecipe
+  id: ADTBookRecipeBookTruth
+  result: BookTruth
+  categories:
+  - Books
+  completetime: 5
+  materials:
+    PrinterPaper: 200
+
+- type: latheRecipe
+  id: ADTBookRecipeBookWorld
+  result: BookWorld
+  categories:
+  - Books
+  completetime: 5
+  materials:
+    PrinterPaper: 200
+
+- type: latheRecipe
+  id: ADTBookRecipeBookIanAntarctica
+  result: BookIanAntarctica
+  categories:
+  - Books
+  completetime: 5
+  materials:
+    PrinterPaper: 200
+
+- type: latheRecipe
+  id: ADTBookRecipeBookSlothClownSSS
+  result: BookSlothClownSSS
+  categories:
+  - Books
+  completetime: 5
+  materials:
+    PrinterPaper: 200
+
+- type: latheRecipe
+  id: ADTBookRecipeBookSlothClownPranks
+  result: BookSlothClownPranks
+  categories:
+  - Books
+  completetime: 5
+  materials:
+    PrinterPaper: 200
+
+- type: latheRecipe
+  id: ADTBookRecipeBookSlothClownMMD
+  result: BookSlothClownMMD
+  categories:
+  - Books
+  completetime: 5
+  materials:
+    PrinterPaper: 200
+
+- type: latheRecipe
+  id: ADTBookRecipeBookStruck
+  result: BookStruck
+  categories:
+  - Books
+  completetime: 5
+  materials:
+    PrinterPaper: 200
+
+- type: latheRecipe
+  id: ADTBookRecipeBookSun
+  result: BookSun
+  categories:
+  - Books
+  completetime: 5
+  materials:
+    PrinterPaper: 200
+
+- type: latheRecipe
+  id: ADTBookRecipeBookPossum
+  result: BookPossum
+  categories:
+  - Books
+  completetime: 5
+  materials:
+    PrinterPaper: 200
+
+- type: latheRecipe
+  id: ADTBookRecipeBookCafe
+  result: BookCafe
+  categories:
+  - Books
+  completetime: 5
+  materials:
+    PrinterPaper: 200
+
+- type: latheRecipe
+  id: ADTBookRecipeBookFeather
+  result: BookFeather
+  categories:
+  - Books
+  completetime: 5
+  materials:
+    PrinterPaper: 200
+
+- type: latheRecipe
+  id: ADTBookRecipeBookIanLostWolfPup
+  result: BookIanLostWolfPup
+  categories:
+  - Books
+  completetime: 5
+  materials:
+    PrinterPaper: 200
+
+- type: latheRecipe
+  id: ADTBookRecipeBookIanRanch
+  result: BookIanRanch
+  categories:
+  - Books
+  completetime: 5
+  materials:
+    PrinterPaper: 200
+
+- type: latheRecipe
+  id: ADTBookRecipeBookIanOcean
+  result: BookIanOcean
+  categories:
+  - Books
+  completetime: 5
+  materials:
+    PrinterPaper: 200
+
+- type: latheRecipe
+  id: ADTBookRecipeBookIanMountain
+  result: BookIanMountain
+  categories:
+  - Books
+  completetime: 5
+  materials:
+    PrinterPaper: 200
+
+- type: latheRecipe
+  id: ADTBookRecipeBookIanCity
+  result: BookIanCity
+  categories:
+  - Books
+  completetime: 5
+  materials:
+    PrinterPaper: 200
+
+- type: latheRecipe
+  id: ADTBookRecipeBookIanArctic
+  result: BookIanArctic
+  categories:
+  - Books
+  completetime: 5
+  materials:
+    PrinterPaper: 200
+
+- type: latheRecipe
+  id: ADTBookRecipeBookIanDesert
+  result: BookIanDesert
+  categories:
+  - Books
+  completetime: 5
+  materials:
+    PrinterPaper: 200
+
+- type: latheRecipe
+  id: ADTBookRecipeBookNames
+  result: BookNames
+  categories:
+  - Books
+  completetime: 5
+  materials:
+    PrinterPaper: 200
+
+- type: latheRecipe
+  id: ADTBookRecipeBookEarth
+  result: BookEarth
+  categories:
+  - Books
+  completetime: 5
+  materials:
+    PrinterPaper: 200
+
+- type: latheRecipe
+  id: ADTBookRecipeBookAurora
+  result: BookAurora
+  categories:
+  - Books
+  completetime: 5
+  materials:
+    PrinterPaper: 200
+
+- type: latheRecipe
+  id: ADTBookRecipeBookTemple
+  result: BookTemple
+  categories:
+  - Books
+  completetime: 5
+  materials:
+    PrinterPaper: 200
+
+- type: latheRecipe
+  id: ADTBookRecipeBookWatched
+  result: BookWatched
+  categories:
+  - Books
+  completetime: 5
+  materials:
+    PrinterPaper: 200
+
+- type: latheRecipe
+  id: ADTBookRecipeBookMedicalOfficer
+  result: BookMedicalOfficer
+  categories:
+  - Books
+  completetime: 5
+  materials:
+    PrinterPaper: 200
+
+- type: latheRecipe
+  id: ADTBookRecipeBookMorgue
+  result: BookMorgue
+  categories:
+  - Books
+  completetime: 5
+  materials:
+    PrinterPaper: 200
+
+- type: latheRecipe
+  id: ADTBookRecipeBookRufus
+  result: BookRufus
+  categories:
+  - Books
+  completetime: 5
+  materials:
+    PrinterPaper: 200
+
+- type: latheRecipe
+  id: ADTBookRecipeBookMap
+  result: BookMap
+  categories:
+  - Books
+  completetime: 5
+  materials:
+    PrinterPaper: 200
+
+- type: latheRecipe
+  id: ADTBookRecipeBookJourney
+  result: BookJourney
+  categories:
+  - Books
+  completetime: 5
+  materials:
+    PrinterPaper: 200
+
+- type: latheRecipe
+  id: ADTBookRecipeBookInspiration
+  result: BookInspiration
+  categories:
+  - Books
+  completetime: 5
+  materials:
+    PrinterPaper: 200
+
+- type: latheRecipe
+  id: ADTBookRecipeBookJanitorTale
+  result: BookJanitorTale
+  categories:
+  - Books
+  completetime: 5
+  materials:
+    PrinterPaper: 200
+
+- type: latheRecipe
+  id: ADTBookRecipeADTBookSpaceLaw
+  result: ADTBookSpaceLaw
+  categories:
+  - Books
+  completetime: 5
+  materials:
+    PrinterPaper: 200
+
+- type: latheRecipe
+  id: ADTBookRecipeADTBookPCDsec
+  result: ADTBookPCDsec
+  categories:
+  - Books
+  completetime: 5
+  materials:
+    PrinterPaper: 200
+
+- type: latheRecipe
+  id: ADTBookRecipeADTBookPCDcmd
+  result: ADTBookPCDcmd
+  categories:
+  - Books
+  completetime: 5
+  materials:
+    PrinterPaper: 200
+
+- type: latheRecipe
+  id: ADTBookRecipeADTBookPCDjrd
+  result: ADTBookPCDjrd
+  categories:
+  - Books
+  completetime: 5
+  materials:
+    PrinterPaper: 200
+
+- type: latheRecipe
+  id: ADTBookRecipeADTBookSRPcmd
+  result: ADTBookSRPcmd
+  categories:
+  - Books
+  completetime: 5
+  materials:
+    PrinterPaper: 200
+
+- type: latheRecipe
+  id: ADTBookRecipeADTBookSRPcrg
+  result: ADTBookSRPcrg
+  categories:
+  - Books
+  completetime: 5
+  materials:
+    PrinterPaper: 200
+
+- type: latheRecipe
+  id: ADTBookRecipeADTBookSRPeng
+  result: ADTBookSRPeng
+  categories:
+  - Books
+  completetime: 5
+  materials:
+    PrinterPaper: 200
+
+- type: latheRecipe
+  id: ADTBookRecipeADTBookSRPjrd
+  result: ADTBookSRPjrd
+  categories:
+  - Books
+  completetime: 5
+  materials:
+    PrinterPaper: 200
+
+- type: latheRecipe
+  id: ADTBookRecipeADTBookSRPmed
+  result: ADTBookSRPmed
+  categories:
+  - Books
+  completetime: 5
+  materials:
+    PrinterPaper: 200
+
+- type: latheRecipe
+  id: ADTBookRecipeADTBookSRPrnd
+  result: ADTBookSRPrnd
+  categories:
+  - Books
+  completetime: 5
+  materials:
+    PrinterPaper: 200
+
+- type: latheRecipe
+  id: ADTBookRecipeADTBookSRPsec
+  result: ADTBookSRPsec
+  categories:
+  - Books
+  completetime: 5
+  materials:
+    PrinterPaper: 200
+
+- type: latheRecipe
+  id: ADTBookRecipeADTBookSRPsrv
+  result: ADTBookSRPsrv
+  categories:
+  - Books
+  completetime: 5
+  materials:
+    PrinterPaper: 200
+
+- type: latheRecipe
+  id: ADTBookRecipeADTBookADTCoctailsRecipe
+  result: ADTBookADTCoctailsRecipe
+  categories:
+  - Books
+  completetime: 5
+  materials:
+    PrinterPaper: 200
+
+- type: latheRecipe
+  id: ADTBookRecipeADTBookAtmosSupermatter
+  result: ADTBookAtmosSupermatter
+  categories:
+  - Books
+  completetime: 5
+  materials:
+    PrinterPaper: 200
+
+- type: latheRecipe
+  id: ADTBookRecipeBookMachineParts
+  result: BookMachineParts
+  categories:
+  - Books
+  completetime: 5
+  materials:
+    PrinterPaper: 200
+
+- type: latheRecipe
+  id: ADTBookRecipeADTBookAboutJail
+  result: ADTBookAboutJail
+  categories:
+  - Books
+  completetime: 5
+  materials:
+    PrinterPaper: 200
+
+- type: latheRecipe
+  id: ADTBookRecipeBookExpensiveCrystal
+  result: BookExpensiveCrystal
+  categories:
+  - Books
+  completetime: 5
+  materials:
+    PrinterPaper: 200
+
+- type: latheRecipe
+  id: ADTBookRecipeBookClones
+  result: BookClones
+  categories:
+  - Books
+  completetime: 5
+  materials:
+    PrinterPaper: 200
+
+- type: latheRecipe
+  id: ADTBookRecipeBookDAM
+  result: BookDAM
+  categories:
+  - Books
+  completetime: 5
+  materials:
+    PrinterPaper: 200
+
+- type: latheRecipe
+  id: ADTBookRecipeBookFaks
+  result: BookFaks
+  categories:
+  - Books
+  completetime: 5
+  materials:
+    PrinterPaper: 200
+
+- type: latheRecipe
+  id: ADTBookRecipeBookFamalis
+  result: BookFamalis
+  categories:
+  - Books
+  completetime: 5
+  materials:
+    PrinterPaper: 200
+
+- type: latheRecipe
+  id: ADTBookRecipeBookGrav
+  result: BookGrav
+  categories:
+  - Books
+  completetime: 5
+  materials:
+    PrinterPaper: 200
+
+- type: latheRecipe
+  id: ADTBookRecipeBookHalifat
+  result: BookHalifat
+  categories:
+  - Books
+  completetime: 5
+  materials:
+    PrinterPaper: 200
+
+- type: latheRecipe
+  id: ADTBookRecipeBookRedspace
+  result: BookRedspace
+  categories:
+  - Books
+  completetime: 5
+  materials:
+    PrinterPaper: 200
+
+- type: latheRecipe
+  id: ADTBookRecipeBookShips
+  result: BookShips
+  categories:
+  - Books
+  completetime: 5
+  materials:
+    PrinterPaper: 200
+
+- type: latheRecipe
+  id: ADTBookRecipeBookZP
+  result: BookZP
+  categories:
+  - Books
+  completetime: 5
+  materials:
+    PrinterPaper: 200
+
+- type: latheRecipe
+  id: ADTBookRecipeBookUSSP
+  result: BookUSSP
+  categories:
+  - Books
+  completetime: 5
+  materials:
+    PrinterPaper: 200
+
+- type: latheRecipe
+  id: ADTBookRecipeBookMirt
+  result: BookMirt
+  categories:
+  - Books
+  completetime: 5
+  materials:
+    PrinterPaper: 200
+
+- type: latheRecipe
+  id: ADTBookRecipeBookGior
+  result: BookGior
+  categories:
+  - Books
+  completetime: 5
+  materials:
+    PrinterPaper: 200
+
+- type: latheRecipe
+  id: ADTBookRecipeBookSNK
+  result: BookSNK
+  categories:
+  - Books
+  completetime: 5
+  materials:
+    PrinterPaper: 200
+
+- type: latheRecipe
+  id: ADTBookRecipeBookUmpor
+  result: BookUmpor
+  categories:
+  - Books
+  completetime: 5
+  materials:
+    PrinterPaper: 200
+
+- type: latheRecipe
+  id: ADTBookRecipeBookNooc
+  result: BookNooc
+  categories:
+  - Books
+  completetime: 5
+  materials:
+    PrinterPaper: 200
+
+- type: latheRecipe
+  id: ADTBookRecipeBookNakamura
+  result: BookNakamura
+  categories:
+  - Books
+  completetime: 5
+  materials:
+    PrinterPaper: 200
+
+- type: latheRecipe
+  id: ADTBookRecipeBookVitz
+  result: BookVitz
+  categories:
+  - Books
+  completetime: 5
+  materials:
+    PrinterPaper: 200
+
+- type: latheRecipe
+  id: ADTBookRecipeBookGefest
+  result: BookGefest
+  categories:
+  - Books
+  completetime: 5
+  materials:
+    PrinterPaper: 200
+
+- type: latheRecipe
+  id: ADTBookRecipeBookConarex
+  result: BookConarex
+  categories:
+  - Books
+  completetime: 5
+  materials:
+    PrinterPaper: 200
+
+- type: latheRecipe
+  id: ADTBookRecipeBookPetr
+  result: BookPetr
+  categories:
+  - Books
+  completetime: 5
+  materials:
+    PrinterPaper: 200
+
+- type: latheRecipe
+  id: ADTBookRecipeBookSaibasan
+  result: BookSaibasan
+  categories:
+  - Books
+  completetime: 5
+  materials:
+    PrinterPaper: 200
+
+- type: latheRecipe
+  id: ADTBookRecipeBookUnath1
+  result: BookUnath1
+  categories:
+  - Books
+  completetime: 5
+  materials:
+    PrinterPaper: 200
+
+- type: latheRecipe
+  id: ADTBookRecipeBookUnath2
+  result: BookUnath2
+  categories:
+  - Books
+  completetime: 5
+  materials:
+    PrinterPaper: 200
+
+- type: latheRecipe
+  id: ADTBookRecipeBookDione
+  result: BookDione
+  categories:
+  - Books
+  completetime: 5
+  materials:
+    PrinterPaper: 200
+
+- type: latheRecipe
+  id: ADTBookRecipeBookBSS
+  result: BookBSS
+  categories:
+  - Books
+  completetime: 5
+  materials:
+    PrinterPaper: 200
+
+- type: latheRecipe
+  id: ADTBookRecipeBookScaf
+  result: BookScaf
+  categories:
+  - Books
+  completetime: 5
+  materials:
+    PrinterPaper: 200
+
+- type: latheRecipe
+  id: ADTBookRecipeBookMBS1
+  result: BookMBS1
+  categories:
+  - Books
+  completetime: 5
+  materials:
+    PrinterPaper: 200
+
+- type: latheRecipe
+  id: ADTBookRecipeBookMBS2
+  result: BookMBS2
+  categories:
+  - Books
+  completetime: 5
+  materials:
+    PrinterPaper: 200
+
+- type: latheRecipe
+  id: ADTBookRecipeBookImplants
+  result: BookImplants
+  categories:
+  - Books
+  completetime: 5
+  materials:
+    PrinterPaper: 200
+
+- type: latheRecipe
+  id: ADTBookRecipeBookStationsAndAgents
+  result: BookStationsAndAgents
+  categories:
+  - Books
+  completetime: 5
+  materials:
+    PrinterPaper: 200
