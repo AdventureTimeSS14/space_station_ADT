@@ -5,7 +5,7 @@
         "y": 32
     },
     "license": "CC-BY-SA-3.0",
-    "copyright": "honor and shaved_female created by discord:JayJacobs#1187 other Sprited by Bloomyex and implemented by RobynTheWarcrime, FrizzyBraid by Renee - https://discord.com/channels/1202734573247795300/1288192265319223387/1288887697917607936, mistanas, Zeth's bild and RoughTown",
+    "copyright": "Created by discord:JayJacobs#1187: honor and shaved_female. Sprted by discord:prazat911: chub, clown, monk, scientist, wilson. Other sprited by Bloomyex and implemented by RobynTheWarcrime, FrizzyBraid by Renee - https://discord.com/channels/1202734573247795300/1288192265319223387/1288887697917607936, mistanas, Zeth's bild and RoughTown",
     "states": [
         {
             "name": "honor",
@@ -161,6 +161,26 @@
         },
         {
             "name": "shorttail",
+            "directions": 4
+        },
+        {
+            "name": "chub",
+            "directions": 4
+        },
+        {
+            "name": "clown",
+            "directions": 4
+        },
+        {
+            "name": "monk",
+            "directions": 4
+        },
+        {
+            "name": "scientist",
+            "directions": 4
+        },
+        {
+            "name": "wilson",
             "directions": 4
         }
     ]

@@ -56,6 +56,11 @@ marking-ADTHumanHairLongHairFringe = Длинная с челкой
 marking-ADTHumanHairSheaf = Пучок 5
 marking-ADTHumanHairShortTail = Короткий хвостик
 marking-ADTHumanHairMessySwept = Небрежный зачёс
+marking-ADTHumanHairChub = Челси
+marking-ADTHumanHairClown = Клоун
+marking-ADTHumanHairMonk = Монах
+marking-ADTHumanHairScientist = Учёный
+marking-ADTHumanHairWilson = Уилсон
 
 # Кастом
 marking-ADTHumanForeheadBindi = Бинди

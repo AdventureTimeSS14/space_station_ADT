@@ -2942,3 +2942,43 @@
       state: nitori_secondary_alt1
     - sprite: ADT/Mobs/Customization/human_hair.rsi
       state: nitori_secondary_alt2
+
+- type: marking
+  id: ADTHumanHairChub
+  bodyPart: Hair
+  groupWhitelist: [Human, Felinid]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Hair/hair.rsi
+    state: chub
+
+- type: marking
+  id: ADTHumanHairClown
+  bodyPart: Hair
+  groupWhitelist: [Human, Felinid]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Hair/hair.rsi
+    state: clown
+
+- type: marking
+  id: ADTHumanHairMonk
+  bodyPart: Hair
+  groupWhitelist: [Human, Felinid]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Hair/hair.rsi
+    state: monk
+
+- type: marking
+  id: ADTHumanHairScientist
+  bodyPart: Hair
+  groupWhitelist: [Human, Felinid]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Hair/hair.rsi
+    state: scientist
+
+- type: marking
+  id: ADTHumanHairWilson
+  bodyPart: Hair
+  groupWhitelist: [Human, Felinid]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Hair/hair.rsi
+    state: wilson
