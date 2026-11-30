@@ -1,4 +1,4 @@
-﻿ <cartridges:LogProbeUiFragment xmlns="https://spacestation14.io"
+ <cartridges:LogProbeUiFragment xmlns="https://spacestation14.io"
                                 xmlns:cartridges="clr-namespace:Content.Client.CartridgeLoader.Cartridges"
                                 xmlns:gfx="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client"
                                 Orientation="Vertical"
@@ -33,9 +33,27 @@
     <ScrollContainer VerticalExpand="True" HScrollEnabled="True">
         <BoxContainer Orientation="Vertical" Name="ProbedDeviceContainer"/>
     </ScrollContainer>
-    <BoxContainer Orientation="Horizontal" Margin="4 8">
-        <Button Name="PrintButton" HorizontalAlignment="Left" Text="{Loc 'log-probe-print-button'}" Disabled="True"/>
-        <BoxContainer HorizontalExpand="True"/>
-        <Label Name="EntityName" Align="Right"/>
-    </BoxContainer>
+    <PanelContainer>
+        <PanelContainer.PanelOverride>
+            <gfx:StyleBoxFlat BackgroundColor="#000000FF"
+                              BorderColor="#5a5a5a"
+                              BorderThickness="0 1 0 0"/>
+        </PanelContainer.PanelOverride>
+        <BoxContainer Orientation="Horizontal" Margin="8 6">
+            <Button Name="PrintButton"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Center"
+                    Text="{Loc 'log-probe-print-button'}"
+                    Disabled="True"/>
+            <Control HorizontalExpand="True"/>
+            <BoxContainer Orientation="Vertical" HorizontalAlignment="Right" VerticalAlignment="Center">
+                <Label Name="EntitySourceCaption"
+                       Text="{Loc 'log-probe-scanned-source'}"
+                       StyleClasses="LabelSubText"
+                       Align="Right"
+                       Visible="False"/>
+                <Label Name="EntityName" Align="Right" VerticalAlignment="Center"/>
+            </BoxContainer>
+        </BoxContainer>
+    </PanelContainer>
 </cartridges:LogProbeUiFragment>
