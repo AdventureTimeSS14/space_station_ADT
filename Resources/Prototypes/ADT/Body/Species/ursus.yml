@@ -213,11 +213,6 @@
     speedModifierThresholds:
       64: 0.8
       86: 0.7
-  - type: InteractionPopup
-    successChance: 1
-    interactSuccessString: hugging-success-generic
-    interactSuccessSound: /Audio/Effects/thudswoosh.ogg
-    messagePerceivedByOthers: hugging-success-generic-others
   - type: Sprite
     scale: 1.03, 1.03
   - type: SizeAttributeWhitelist # Frontier

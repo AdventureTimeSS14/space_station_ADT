@@ -213,13 +213,12 @@
     spawned:
       - id: FoodMeat
       - id: ClothingHeadHatCatEars
-  - type: InteractionPopup
-    successChance: 1
-    interactSuccessString: petting-success-generic
-    interactSuccessSound: /Audio/ADT/Felinid/cat_purr1.ogg
-    messagePerceivedByOthers: petting-success-soft-floofy-others
-    interactSuccessSpawn: EffectHearts
-    interactDelay: 4
+  - type: ADTPettable
+    selfMessage: petting-success-generic
+    othersMessage: petting-success-soft-floofy-others
+    sound: /Audio/ADT/Felinid/cat_purr1.ogg
+    effect: EffectHearts
+    delay: 4
   - type: NyaAccent
   - type: LanguageSpeaker
     languages:

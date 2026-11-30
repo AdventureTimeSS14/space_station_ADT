@@ -200,13 +200,12 @@
         240: 0.6
         210: 0.4
     - type: Wagging
-    - type: InteractionPopup
-      successChance: 1
-      interactSuccessString: petting-success-generic
-      interactSuccessSound: /Audio/ADT/Felinid/cat_purr1.ogg
-      messagePerceivedByOthers: petting-success-soft-floofy-others
-      interactSuccessSpawn: EffectHearts
-      interactDelay: 4
+    - type: ADTPettable
+      selfMessage: petting-success-generic
+      othersMessage: petting-success-soft-floofy-others
+      sound: /Audio/ADT/Felinid/cat_purr1.ogg
+      effect: EffectHearts
+      delay: 4
     - type: Vocal
       wilhelm: "/Audio/ADT/Felinid/cat_wilhelm.ogg"
       emoteSounds: ADTMaleTajaran

@@ -286,11 +286,9 @@
   - type: Shadekin
   - type: Vocal
     emoteSounds: MaleShadekin
-  - type: InteractionPopup
-    successChance: 1
-    interactSuccessString: petting-success-soft-floofy
-    interactSuccessSound: /Audio/Effects/thudswoosh.ogg
-    messagePerceivedByOthers: petting-success-soft-floofy-others
+  - type: ADTPettable
+    selfMessage: petting-success-soft-floofy
+    othersMessage: petting-success-soft-floofy-others
   - type: MovementSpeedModifier
     baseWalkSpeed : 2.5
     baseSprintSpeed : 4.5

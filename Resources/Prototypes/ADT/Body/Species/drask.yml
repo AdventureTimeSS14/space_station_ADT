@@ -229,11 +229,6 @@
         color: "#0091ff"
   - type: Speech
     speechSounds: Drask
-  - type: InteractionPopup
-    successChance: 1
-    interactSuccessString: hugging-success-generic
-    interactSuccessSound: /Audio/Effects/thudswoosh.ogg
-    messagePerceivedByOthers: hugging-success-generic-others
   - type: Vocal
     emoteSounds: MaleDrask
   - type: Damageable

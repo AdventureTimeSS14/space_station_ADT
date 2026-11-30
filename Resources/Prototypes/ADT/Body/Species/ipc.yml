@@ -147,11 +147,6 @@
     breakOnAccessBreaker: false
   - type: PickupHumans
     handsRequired: 1
-  - type: InteractionPopup
-    successChance: 1
-    interactSuccessString: hugging-success-generic
-    interactSuccessSound: /Audio/Effects/thudswoosh.ogg
-    messagePerceivedByOthers: hugging-success-generic-others
   - type: ZombieImmune
   - type: LightBehaviour
     behaviours:
