@@ -61,6 +61,7 @@ public abstract partial class SharedGunSystem : EntitySystem
     [Dependency] private ActionBlockerSystem _actionBlockerSystem = default!;
     [Dependency] private EntityWhitelistSystem _whitelistSystem = default!;
     [Dependency] private INetManager _netManager = default!;
+    [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] private ItemSlotsSystem _slots = default!;
     [Dependency] private RechargeBasicEntityAmmoSystem _recharge = default!;
     [Dependency] private SharedCombatModeSystem _combatMode = default!;
@@ -739,7 +740,80 @@ public abstract partial class SharedGunSystem : EntitySystem
         if (!Resolve(gun, ref gun.Comp, false))
             return Angle.Zero;
 
-        return new Angle(GetNextShotTheta(gun.Comp, curTime ?? Timing.CurTime));
+        var resolved = (gun.Owner, gun.Comp);
+        EnsureSpreadModifiers(resolved);
+        return new Angle(GetNextShotTheta(gun.Comp, curTime ?? Timing.CurTime) + GetAmmoSpread(resolved).Theta);
+    }
+
+    /// <summary>
+    /// Rebuilds the cone from the gun's own angles plus whatever is modifying them right now,
+    /// including a two-handed grip. The stored angles stay at zero until something asks.
+    /// </summary>
+    private void EnsureSpreadModifiers(Entity<GunComponent> gun)
+    {
+        RefreshModifiers((gun.Owner, gun.Comp));
+    }
+
+    /// <summary>
+    /// Full fan of the next cartridge, after this gun's own spread modifier.
+    /// A slug or a rifle round is zero, so only the recoil cone remains.
+    /// </summary>
+    private Angle GetAmmoSpread(Entity<GunComponent> gun)
+    {
+        if (!TryGetNextAmmoProto(gun, out var proto))
+            return Angle.Zero;
+
+        var spread = SpreadOf(proto);
+        if (spread == Angle.Zero)
+            return Angle.Zero;
+
+        var ev = new GunGetAmmoSpreadEvent(spread);
+        RaiseLocalEvent(gun, ref ev);
+        return ev.Spread;
+    }
+
+    private bool TryGetNextAmmoProto(Entity<GunComponent> gun, out EntProtoId proto)
+    {
+        proto = default;
+
+        var chamber = GetChamberEntity(gun);
+        if (chamber != null && TryComp<CartridgeAmmoComponent>(chamber.Value, out var cartridge) && !cartridge.Spent)
+        {
+            proto = cartridge.Prototype;
+            return true;
+        }
+
+        if (!TryComp<BallisticAmmoProviderComponent>(gun, out var ballistic))
+            return false;
+
+        if (ballistic.Entities.Count > 0
+            && TryComp<CartridgeAmmoComponent>(ballistic.Entities[^1], out var shell)
+            && !shell.Spent)
+        {
+            proto = shell.Prototype;
+            return true;
+        }
+
+        if (ballistic.UnspawnedCount <= 0 || ballistic.Proto is not { } unspawned)
+            return false;
+
+        proto = unspawned;
+        return true;
+    }
+
+    private Angle SpreadOf(EntProtoId id)
+    {
+        if (!_proto.TryIndex(id, out EntityPrototype? proto))
+            return Angle.Zero;
+
+        if (proto.TryGetComponent(out ProjectileSpreadComponent? spread))
+            return spread.Spread;
+
+        // The chamber holds a cartridge. The fan lives on the projectile it spawns.
+        if (proto.TryGetComponent(out CartridgeAmmoComponent? cartridge))
+            return SpreadOf(cartridge.Prototype);
+
+        return Angle.Zero;
     }
 
     /// <summary>
@@ -747,6 +821,7 @@ public abstract partial class SharedGunSystem : EntitySystem
     /// </summary>
     public Angle UpdateCurrentAngle(Entity<GunComponent> gun, TimeSpan? curTime = null)
     {
+        EnsureSpreadModifiers(gun);
         var theta = GetNextShotTheta(gun.Comp, curTime ?? Timing.CurTime);
         gun.Comp.CurrentAngle = new Angle(theta);
         DirtyField(gun.AsNullable(), nameof(GunComponent.CurrentAngle));
@@ -829,14 +904,6 @@ public abstract partial class SharedGunSystem : EntitySystem
         );
 
         RaiseLocalEvent(gun, ref ev);
-
-        // Half the finished cone (after wield and other modifiers) so every gun
-        // stays in proportion and the sight, which reads these angles, matches.
-        const double spreadScale = 0.25;
-        ev.AngleIncrease = new Angle(ev.AngleIncrease.Theta * spreadScale);
-        ev.AngleDecay = new Angle(ev.AngleDecay.Theta * spreadScale);
-        ev.MaxAngle = new Angle(ev.MaxAngle.Theta * spreadScale);
-        ev.MinAngle = new Angle(ev.MinAngle.Theta * spreadScale);
 
         if (comp.SoundGunshotModified != ev.SoundGunshot)
         {
