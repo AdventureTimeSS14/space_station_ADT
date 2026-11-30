@@ -511,7 +511,7 @@
       sprite: /Textures/ADT/Mobs/Silicon/ai-screen.rsi
       state: ai-hal9000
     Dead:
-      sprite: Mobs/Silicon/station_ai.rsi
+      sprite: /Textures/ADT/Mobs/Silicon/ai-screen.rsi
       state: ai-hal9000-crash
 
 - type: stationAiCustomization

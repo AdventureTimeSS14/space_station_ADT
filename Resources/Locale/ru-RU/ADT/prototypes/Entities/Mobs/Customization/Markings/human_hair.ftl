@@ -62,7 +62,7 @@ marking-ADTHumanHairMonk = Монах
 marking-ADTHumanHairScientist = Учёный
 marking-ADTHumanHairWilson = Уилсон
 marking-ADTHumanHairClerk = Клерк
-marking-ADTHumanHairNekoEars = Неко ушки
+marking-ADTHumanHairNekoEars = Неко-ушки
 marking-ADTHumanHairTuftDown = Пучок снизу
 marking-ADTHumanHairTuftUp = Пучок сверху
 marking-ADTHumanHairTwoStrand = Две пряди
@@ -367,7 +367,7 @@ marking-ADTHumanHairZieglerGradient = Циглер (Градиент)
 marking-ADTHumanHairMelissaGradient = Звёздный хвост (Градиент)
 marking-ADTHumanHairKaminaGradient = Спиральный бунтарь (Градиент)
 marking-ADTHumanHairScientistGradient = Учёный (Градиент)
-marking-ADTHumanHairNekoEarsGradient = Неко ушки (Градиент)
+marking-ADTHumanHairNekoEarsGradient = Неко-ушки (Градиент)
 marking-ADTHumanHairTuftDownGradient = Пучок снизу (Градиент)
 marking-ADTHumanHairTuftUpGradient = Пучок сверху (Градиент)
 
