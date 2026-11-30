@@ -258,6 +258,12 @@ public sealed partial class HealthAnalyzerSystem : EntitySystem
 
         var uiState = GetHealthAnalyzerUiState(target);
         uiState.ScanMode = scanMode;
+
+        // ADT-Tweak-Start
+        if (TryComp<ADTDiseaseViewerComponent>(healthAnalyzer, out var viewer) && viewer.IgnoreStealth)
+            uiState.Diseases = _disease.GetScannerDiseases(target, true);
+        // ADT-Tweak-End
+
         var message = new HealthAnalyzerScannedUserMessage(uiState, openUi); // ADT-Tweak
 
         // ADT-Tweak Start: scanner updates into the PDA interface
@@ -273,11 +279,6 @@ public sealed partial class HealthAnalyzerSystem : EntitySystem
         if (!_uiSystem.HasUi(healthAnalyzer, HealthAnalyzerUiKey.Key))
             return;
         // ADT-Tweak End
-
-        // ADT-Tweak-Start
-        if (TryComp<ADTDiseaseViewerComponent>(healthAnalyzer, out var viewer) && viewer.IgnoreStealth)
-            uiState.Diseases = _disease.GetScannerDiseases(target, true);
-        // ADT-Tweak-End
 
         _uiSystem.ServerSendUiMessage(
             healthAnalyzer,

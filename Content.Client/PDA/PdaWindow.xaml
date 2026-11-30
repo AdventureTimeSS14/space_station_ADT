@@ -1,6 +1,6 @@
 ﻿<pda:PdaWindow  xmlns="https://spacestation14.io"
                 xmlns:pda="clr-namespace:Content.Client.PDA"
-                xmlns:crew="clr-namespace:Content.Client.Medical.CrewMonitoring"
+                xmlns:crew="clr-namespace:Content.Client.ADT.Medical.CrewMonitoring"
                 MouseFilter="Stop">
     <PanelContainer Name="Background" Access="Public" StyleClasses="PdaBackgroundRect" />
     <!-- The negative markin fixes a gap between the window edges and the decorative panel -->

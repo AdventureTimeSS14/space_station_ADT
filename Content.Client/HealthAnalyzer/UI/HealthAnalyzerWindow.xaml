@@ -1,7 +1,7 @@
 <ui:HealthAnalyzerWindow xmlns="https://spacestation14.io"
                          xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                          xmlns:ui="clr-namespace:Content.Client.HealthAnalyzer.UI"
-                         xmlns:crew="clr-namespace:Content.Client.Medical.CrewMonitoring"
+                         xmlns:crew="clr-namespace:Content.Client.ADT.Medical.CrewMonitoring"
                          xmlns:adt="clr-namespace:Content.Client.ADT.PDA"
                          x:Class="Content.Client.HealthAnalyzer.UI.HealthAnalyzerWindow"
                          MouseFilter="Stop"
