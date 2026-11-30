@@ -217,7 +217,7 @@
        pda-interntech
   - type: PdaBorderColor
     borderColor: "#717059"
-    accentVColor: "#949137"
+    accentVColor: "#CECA2B"
   - type: Icon
     state: pda-interntech
 
@@ -506,6 +506,7 @@
   - type: PdaBorderColor
     borderColor: "#e39751"
     accentVColor: "#a23e3e"
+    interfaceColor: "#e39751"
   - type: Icon
     state: pda-qm
   - type: CartridgeLoader
@@ -537,6 +538,7 @@
        pda-cargo
   - type: PdaBorderColor
     borderColor: "#e39751"
+    interfaceColor: "#e39751"
   - type: Icon
     state: pda-cargo
 
@@ -556,6 +558,7 @@
   - type: PdaBorderColor
     borderColor: "#af9366"
     accentVColor: "#8900c9"
+    interfaceColor: "#af9366"
   - type: Icon
     state: pda-miner
   - type: CartridgeLoader
@@ -751,7 +754,7 @@
        !type:String
        pda-ce
   - type: PdaBorderColor
-    borderColor: "#949137"
+    borderColor: "#CECA2B"
     accentHColor: "#447987"
   - type: Icon
     state: pda-ce
@@ -770,7 +773,7 @@
        !type:String
        pda-engineer
   - type: PdaBorderColor
-    borderColor: "#949137"
+    borderColor: "#CECA2B"
     accentVColor: "#A32D26"
   - type: Icon
     state: pda-engineer
@@ -1052,6 +1055,7 @@
        pda-centcom
   - type: PdaBorderColor
     borderColor: "#00842e"
+    accentHColor: "#FFCE5B"
   - type: Icon
     state: pda-centcom
   - type: CartridgeLoader
@@ -1179,7 +1183,7 @@
        !type:String
        pda-atmos
   - type: PdaBorderColor
-    borderColor: "#949137"
+    borderColor: "#CECA2B"
     accentVColor: "#447987"
   - type: Icon
     state: pda-atmos
@@ -1198,7 +1202,8 @@
        !type:String
        pda-clear
   - type: PdaBorderColor
-    borderColor: "#288e4d"
+    borderColor: "#548DA5"
+    interfaceColor: "#288e4d"
   - type: Icon
     state: pda-clear
 
@@ -1227,6 +1232,7 @@
        pda-syndi
   - type: PdaBorderColor
     borderColor: "#891417"
+    accentVColor: "#854e1e"
   - type: Icon
     state: pda-syndi
   - type: CartridgeLoader
@@ -1254,6 +1260,10 @@
        pda-syndi-operative
   - type: Icon
     state: pda-syndi-operative
+  - type: PdaBorderColor
+    borderColor: "#891417"
+    accentVColor: ""
+    accentHColor: "#DBDBDB"
 
 - type: entity
   parent: [ SyndiOperativePDA, BaseSyndicateContraband ]
@@ -1270,6 +1280,10 @@
        pda-syndi-corpsman
   - type: Icon
     state: pda-syndi-corpsman
+  - type: PdaBorderColor
+    borderColor: "#891417"
+    accentHColor: ""
+    accentVColor: "#DBDBDB"
   - type: EntityTableContainerFill
     containers:
       preinstalled-program-container: !type:AllSelector
@@ -1293,6 +1307,11 @@
        pda-syndi-commander
   - type: Icon
     state: pda-syndi-commander
+  - type: PdaBorderColor
+    borderColor: "#891417"
+    accentHColor: "#DBDBDB"
+    accentVColor: ""
+    accentEdgeColor: ""
 
 - type: entity
   parent: BaseSecurityPDA
@@ -1482,7 +1501,7 @@
        !type:String
        pda-zookeeper
   - type: PdaBorderColor
-    borderColor: "#ffe685"
+    borderColor: "#EBD478"
   - type: Icon
     state: pda-zookeeper
 
@@ -1520,6 +1539,7 @@
        pda-detective
   - type: PdaBorderColor
     borderColor: "#774705"
+    interfaceColor: "#774705"
   - type: Icon
     state: pda-detective
   - type: EntityTableContainerFill
@@ -1608,7 +1628,7 @@
        !type:String
        pda-seniorengineer
   - type: PdaBorderColor
-    borderColor: "#949137"
+    borderColor: "#CECA2B"
     accentVColor: "#CD6900"
   - type: Icon
     state: pda-seniorengineer
@@ -1688,6 +1708,7 @@
   - type: PdaBorderColor
     borderColor: "#e39751"
     accentVColor: "#DFDFDF"
+    interfaceColor: "#e39751"
   - type: Icon
     state: pda-seniorcourier
 
@@ -1788,6 +1809,7 @@
        pda-wizard
   - type: PdaBorderColor
     borderColor: "#7F3300"
+    interfaceColor: "#7F3300"
   - type: Icon
     state: pda-wizard
 

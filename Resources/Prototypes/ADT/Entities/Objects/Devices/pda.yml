@@ -302,6 +302,7 @@
     id: ADTInvestigatorIDCard
   - type: PdaBorderColor
     borderColor: "#774705"
+    interfaceColor: "#774705"
   - type: Icon
     sprite: ADT/Objects/Devices/pda.rsi
     state: pda-investigator
@@ -363,7 +364,10 @@
   - type: Pda
     id: ADTCorrectionsOfficerIDCard
   - type: PdaBorderColor
-    borderColor: "#774705"
+    borderColor: "#2D2D33"
+    accentVColor: "#88242D"
+    accentHColor: "#E1E4EB"
+    interfaceColor: "#2D2D33"
   - type: Icon
     state: pda-correctionsofficer
   - type: Appearance
