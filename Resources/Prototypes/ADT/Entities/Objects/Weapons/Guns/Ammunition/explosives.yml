@@ -145,7 +145,7 @@
 
 - type: entity
   id: ADTCartridgeBaseImprovisedShell
-  parent: [BaseItem, BaseMajorContraband]
+  parent: [BaseItem, BaseMinorContraband]
   abstract: true
   components:
   - type: Tag
@@ -196,7 +196,7 @@
 - type: entity
   id: ADTCartridgeFlameUnfinished
   name: improvised shell unfinished
-  parent: DrinkBase
+  parent: [ DrinkBase, BaseMinorContraband ]
   components:
    - type: Sprite
      sprite: ADT/Objects/Weapons/Guns/Ammunition/Explosives/makeshift.rsi
@@ -206,10 +206,10 @@
    - type: Construction
      node: ADTCartridgeFlameUnfinished
      graph: ADTCartridgeFlameImprovisedShell
-   - type: SolutionContainerManager
-     solutions:
-       drink:
-         maxVol: 30
+   - type: Solution
+     solution:
+       maxVol: 30
+       reagents: []
 
 - type: entity
   id: ADTCartridgeSmokeImprovisedShell
@@ -233,7 +233,7 @@
 - type: entity
   id: ADTCartridgeSmokeUnfinished
   name: improvised shell unfinished
-  parent: DrinkBase
+  parent: [ DrinkBase, BaseMinorContraband ]
   components:
    - type: Sprite
      sprite: ADT/Objects/Weapons/Guns/Ammunition/Explosives/makeshift.rsi
@@ -243,7 +243,7 @@
    - type: Construction
      node: ADTCartridgeSmokeUnfinished
      graph: ADTCartridgeSmokeImprovisedShell
-   - type: SolutionContainerManager
-     solutions:
-       drink:
-         maxVol: 10
+   - type: Solution
+     solution:
+       maxVol: 10
+       reagents: []
