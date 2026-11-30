@@ -65,6 +65,8 @@
   sprites:
   - sprite: ADT/Mobs/Customization/Reptilian/reptilian_ears.rsi
     state: dune_antenna
+  - sprite: ADT/Mobs/Customization/Reptilian/reptilian_ears.rsi
+    state: dune_antenna_marks
 
 - type: marking
   id: ADTReptilianAntennaFullheadDune
