@@ -249,6 +249,7 @@
       types:
         Asphyxiation: -4
   - type: FireVisuals
+    sprite: Mobs/Effects/onfire.rsi
     alternateState: Standing
   - type: Flammable
     fireSpread: true
