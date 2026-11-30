@@ -149,6 +149,7 @@ namespace Content.Client.PDA
                 _menu.AccentHColor = borderColorComponent.AccentHColor;
                 _menu.AccentVColor = borderColorComponent.AccentVColor;
                 _menu.AccentEdgeColor = borderColorComponent.AccentEdgeColor;
+                _menu.SetAccentOverlays(borderColorComponent.AccentOverlays);
             }
 
             var secondary = ResolveSecondaryColor(borderColorComponent);

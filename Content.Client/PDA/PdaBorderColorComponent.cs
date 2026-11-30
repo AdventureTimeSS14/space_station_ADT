@@ -32,4 +32,32 @@ public sealed partial class PdaBorderColorComponent : Component
     /// </summary>
     [DataField("textColor")]
     public string? TextColor;
+
+    [DataField("accentOverlays")]
+    public List<PdaAccentOverlay> AccentOverlays = new();
+}
+
+[DataDefinition]
+public sealed partial class PdaAccentOverlay
+{
+    [DataField(required: true)]
+    public string Color = string.Empty;
+
+    [DataField]
+    public PdaAccentAxis Axis = PdaAccentAxis.Horizontal;
+
+    [DataField]
+    public float Start;
+
+    [DataField]
+    public float End = 0.5f;
+
+    [DataField]
+    public float? BandInset;
+}
+
+public enum PdaAccentAxis
+{
+    Horizontal,
+    Vertical,
 }
