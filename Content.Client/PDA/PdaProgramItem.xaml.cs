@@ -81,7 +81,22 @@ public sealed partial class PdaProgramItem : ContainerButton
                           || HasStylePseudoClass(StylePseudoClassPressed);
             BackgroundColor = hovered ? ThemeHoverBg.Value : ThemeNormalBg.Value;
             if (ThemeFg != null)
+            {
                 ProgramName.FontColorOverride = ThemeFg;
+                var buttonHovered = InstallButton.HasStylePseudoClass(StylePseudoClassHover)
+                                    || InstallButton.HasStylePseudoClass(StylePseudoClassPressed);
+                var box = new StyleBoxFlat
+                {
+                    BackgroundColor = ThemeFg.Value.WithAlpha(buttonHovered ? 0.34f : 0.14f),
+                    BorderColor = ThemeFg.Value,
+                    BorderThickness = new Thickness(1),
+                };
+                box.SetContentMarginOverride(StyleBox.Margin.Horizontal, 6);
+                box.SetContentMarginOverride(StyleBox.Margin.Vertical, 2);
+                InstallButton.StyleBoxOverride = box;
+                InstallButton.ModulateSelfOverride = null;
+                InstallButton.Label.FontColorOverride = ThemeFg;
+            }
             return;
         }
         // ADT-Tweak End
