@@ -35,11 +35,18 @@ public static class PdaInteriorTheme
             : Color.FromHex("#1A1A1A");
     }
 
-    public static PdaInteriorPalette FromSecondary(Color secondary)
+    public static PdaInteriorPalette FromSecondary(Color secondary, bool literal = false, Color? text = null)
     {
+        if (text is { } ink)
+            return Terminal(secondary, ink);
+
         var hsv = Color.ToHsv(secondary);
         var h = hsv.X;
         var s = Math.Clamp(Math.Max(hsv.Y, 0.12f), 0.12f, 0.90f);
+
+        // An explicit bright interface color is painted as written in the prototype.
+        if (literal && hsv.Z >= 0.50f && hsv.Y >= 0.75f)
+            return Vivid(secondary, h, hsv.Y, hsv.Z);
 
         const float scanDarkV = 0.10f;
         const float scanLightV = 0.16f;
@@ -61,6 +68,58 @@ public static class PdaInteriorTheme
             PanelBg: Color.FromHsv(new Vector4(h, s * 0.40f, 0.14f, 0.90f)),
             ButtonBorder: Color.FromHsv(new Vector4(h, Math.Clamp(s * 0.55f, 0.25f, 0.70f), 0.72f, 1f))
         );
+    }
+
+    private static PdaInteriorPalette Vivid(Color source, float h, float s, float v)
+    {
+        var ink = Color.FromHex("#10140A");
+        var scanDark = Color.FromHsv(new Vector4(h, s, v * 0.86f, 1f));
+        var line = Color.FromHsv(new Vector4(h, s, Math.Clamp(v * 0.55f, 0.28f, 0.70f), 1f));
+
+        return new PdaInteriorPalette(
+            ScanLight: source,
+            ScanDark: scanDark,
+            Chrome: source,
+            NavInactive: scanDark,
+            NavActive: source,
+            NavBorder: line,
+            Fg: ink,
+            FgMuted: Color.FromHsv(new Vector4(h, s, 0.28f, 1f)),
+            ItemBg: scanDark,
+            ItemHover: source,
+            Divider: line,
+            FooterFg: ink,
+            FooterStripe: source,
+            PanelBg: source.WithAlpha(0.92f),
+            ButtonBorder: line);
+    }
+
+    /// Dark screen in the interface color, phosphor text in the given ink.
+    private static PdaInteriorPalette Terminal(Color screen, Color ink)
+    {
+        var bg = Color.ToHsv(screen);
+        var fg = Color.ToHsv(ink);
+        var scanLight = Color.FromHsv(new Vector4(bg.X, bg.Y, Math.Clamp(bg.Z + 0.045f, 0.06f, 0.22f), 1f));
+        var nav = Color.FromHsv(new Vector4(bg.X, bg.Y, Math.Clamp(bg.Z + 0.03f, 0.05f, 0.18f), 1f));
+        var muted = Color.FromHsv(new Vector4(fg.X, fg.Y, Math.Clamp(fg.Z * 0.55f, 0.35f, 0.75f), 1f));
+        var line = Color.FromHsv(new Vector4(fg.X, Math.Clamp(fg.Y, 0.45f, 0.95f), Math.Clamp(fg.Z * 0.32f, 0.20f, 0.42f), 1f));
+
+        return new PdaInteriorPalette(
+            ScanLight: scanLight,
+            ScanDark: screen,
+            Chrome: line,
+            NavInactive: screen,
+            NavActive: nav,
+            NavBorder: line,
+            Fg: ink,
+            FgMuted: muted,
+            ItemBg: screen,
+            ItemHover: nav,
+            Divider: line,
+            FooterFg: ink,
+            FooterStripe: line,
+            PanelBg: screen.WithAlpha(0.94f),
+            ButtonBorder: line);
     }
 
     public static void ApplyTo(Control root, in PdaInteriorPalette palette)

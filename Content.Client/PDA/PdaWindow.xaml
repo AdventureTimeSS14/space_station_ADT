@@ -6,6 +6,9 @@
     <!-- The negative markin fixes a gap between the window edges and the decorative panel -->
     <PanelContainer Name="AccentH" Margin="-1 170 -2 170" Access="Public" StyleClasses="PdaBackground" />
     <PanelContainer Name="AccentV" Margin="220 -1 220 -1" Access="Public" StyleClasses="PdaBackground" />
+    <!-- ADT-Tweak: top and bottom bezel caps, used by the syndicate commander PDA -->
+    <PanelContainer Name="AccentTop" Visible="False" VerticalAlignment="Top" SetHeight="18" Margin="14 6 16 0" Access="Public" StyleClasses="PdaBackground" />
+    <PanelContainer Name="AccentBottom" Visible="False" VerticalAlignment="Bottom" SetHeight="18" Margin="14 0 16 6" Access="Public" StyleClasses="PdaBackground" />
     <PanelContainer Name="Border" StyleClasses="PdaBorderRect" />
     <BoxContainer Orientation="Vertical" HorizontalExpand="True">
         <!--Heading-->

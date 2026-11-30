@@ -148,11 +148,16 @@ namespace Content.Client.PDA
                 _menu.BorderColor = borderColorComponent.BorderColor;
                 _menu.AccentHColor = borderColorComponent.AccentHColor;
                 _menu.AccentVColor = borderColorComponent.AccentVColor;
+                _menu.AccentEdgeColor = borderColorComponent.AccentEdgeColor;
             }
 
+            var secondary = ResolveSecondaryColor(borderColorComponent);
+            var text = ResolveTextColor(borderColorComponent);
             _menu.ApplyInteriorTheme(
-                ResolveSecondaryColor(borderColorComponent),
-                ResolveMainFrameColor(borderColorComponent));
+                secondary,
+                ResolveMainFrameColor(borderColorComponent),
+                text == null && IsLiteralInterface(borderColorComponent, secondary),
+                text);
 
             // ADT-Tweak Start - Statements for menu
             ApplyPreferredView();
@@ -217,10 +222,46 @@ namespace Content.Client.PDA
                 _menu.UpdateHealthScanData(scanMessage.State);
         }
 
+        private static Color? ResolveTextColor(PdaBorderColorComponent? border)
+        {
+            if (string.IsNullOrWhiteSpace(border?.TextColor))
+                return null;
+
+            return Color.FromHex(border.TextColor, Color.White);
+        }
+
+        private static bool IsLiteralInterface(PdaBorderColorComponent? border, Color secondary)
+        {
+            if (string.IsNullOrWhiteSpace(border?.InterfaceColor))
+                return false;
+
+            var hsv = Color.ToHsv(secondary);
+            return hsv.Z >= 0.50f && hsv.Y >= 0.75f;
+        }
+
         private static Color ResolveSecondaryColor(PdaBorderColorComponent? border)
         {
-            var hex = border?.AccentVColor ?? border?.AccentHColor ?? border?.BorderColor ?? "#B0B0B8";
+            if (!string.IsNullOrWhiteSpace(border?.InterfaceColor))
+                return Color.FromHex(border.InterfaceColor, Color.FromHex("#B0B0B8"));
+
+            var hex = FirstSaturated(border?.AccentVColor, border?.AccentHColor)
+                      ?? border?.BorderColor
+                      ?? "#B0B0B8";
             return Color.FromHex(hex, Color.FromHex("#B0B0B8"));
+        }
+
+        private static string? FirstSaturated(params string?[] colors)
+        {
+            foreach (var hex in colors)
+            {
+                if (string.IsNullOrWhiteSpace(hex))
+                    continue;
+
+                if (Color.ToHsv(Color.FromHex(hex)).Y >= 0.2f)
+                    return hex;
+            }
+
+            return null;
         }
 
         private static Color ResolveMainFrameColor(PdaBorderColorComponent? border)

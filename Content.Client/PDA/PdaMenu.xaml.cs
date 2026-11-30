@@ -439,10 +439,19 @@ namespace Content.Client.PDA
             HealthScanView.ApplyDividerColor(color);
         }
 
-        /// Paints everything inside the PDA content frame from the secondary accent.
-        public void ApplyInteriorTheme(Color secondary, Color _)
+        private void ApplyHomeText(Color? text)
         {
-            var palette = PdaInteriorTheme.FromSecondary(secondary);
+            PdaOwnerLabel.ModulateSelfOverride = text;
+            IdInfoLabel.ModulateSelfOverride = text;
+            StationNameLabel.ModulateSelfOverride = text;
+            StationTimeLabel.ModulateSelfOverride = text;
+            StationAlertLevelInstructions.ModulateSelfOverride = text;
+        }
+
+        /// Paints everything inside the PDA content frame from the secondary accent.
+        public void ApplyInteriorTheme(Color secondary, Color _, bool literal = false, Color? text = null)
+        {
+            var palette = PdaInteriorTheme.FromSecondary(secondary, literal, text);
             _interiorPalette = palette;
 
             ApplyMonitorTheme(palette);
@@ -457,7 +466,7 @@ namespace Content.Client.PDA
                 nav.InactiveBgColor = palette.NavInactive.ToHex();
                 nav.ActiveBgColor = palette.NavActive.ToHex();
                 nav.InactiveFgColor = palette.FgMuted.ToHex();
-                if (nav != FlashLightToggleButton)
+                if (nav != FlashLightToggleButton || text != null)
                     nav.ActiveFgColor = palette.Fg.ToHex();
                 else
                     nav.ActiveFgColor = "#EAEFBB";
@@ -471,6 +480,8 @@ namespace Content.Client.PDA
             ApplySettingsButtonTheme(ActivateMusicButton, palette);
             ApplySettingsButtonTheme(ShowUplinkButton, palette);
             ApplySettingsButtonTheme(LockUplinkButton, palette);
+
+            ApplyHomeText(text);
 
             OsLabel.FontColorOverride = palette.FooterFg;
             ProductLabel.FontColorOverride = palette.FooterFg;
@@ -511,7 +522,7 @@ namespace Content.Client.PDA
             item.ThemeNormalBg = palette.ItemBg;
             item.ThemeHoverBg = palette.ItemHover;
             item.ThemeFg = palette.Fg;
-            item.InstallButton.ModulateSelfOverride = palette.ItemHover;
+            item.InstallButton.ModulateSelfOverride = null;
         }
 
         private static void ApplySettingsButtonTheme(PdaSettingsButton button, in PdaInteriorPalette palette)
