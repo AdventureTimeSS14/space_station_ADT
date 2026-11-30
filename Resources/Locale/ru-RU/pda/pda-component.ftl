@@ -16,6 +16,7 @@ comp-pda-ui-health-scan-threats-addictions = Зависимости
 comp-pda-ui-health-scan-signal-green = Полезный эффект
 comp-pda-ui-health-scan-signal-yellow = Внимание
 comp-pda-ui-health-scan-signal-red = Опасно
+comp-pda-ui-health-scan-disease-severity = Тяжесть: { $severity }
 #ADT-Tweak end
 comp-pda-io-program-list-button = Программы
 comp-pda-io-settings-button = Настройки

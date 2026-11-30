@@ -16,6 +16,7 @@ comp-pda-ui-health-scan-threats-addictions = Addictions
 comp-pda-ui-health-scan-signal-green = Beneficial effect
 comp-pda-ui-health-scan-signal-yellow = Caution
 comp-pda-ui-health-scan-signal-red = Danger
+comp-pda-ui-health-scan-disease-severity = Severity: { $severity }
 
 comp-pda-io-program-list-button = Programs
 
