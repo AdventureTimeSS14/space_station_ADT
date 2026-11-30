@@ -149,14 +149,16 @@ public sealed class CombatModeIndicatorsOverlay : Overlay
         var originScreen = _eye.MapToScreen(originMap).Position;
         var rot = MathF.Atan2(originScreen.Y - mousePos.Y, originScreen.X - mousePos.X);
         rot -= MathF.PI / 2f;
+        var currentAngle = 0f;
+        if (isHandGunItem && handEntity != null)
+            currentAngle = (float)_entMan.System<GunSystem>().PeekSpread(handEntity.Value).Degrees;
+
+        var spreadOffset = CalculateOffset(currentAngle, (originScreen - mousePos).Length());
+        var sightColor = _main ?? sight.MainColor;
+
         var rsiState = spriteSys.RsiStateLike(sight.Sprite);
         if (rsiState.IsAnimated && rsiState.AnimationFrameCount >= 3)
         {
-
-            var currentAngle = 0f;
-            if (isHandGunItem && handEntity != null)
-                currentAngle = (float)_entMan.System<GunSystem>().PeekSpread(handEntity.Value).Degrees;
-
             var bracket1 = rsiState.GetFrame(RsiDirection.South, 0); // Left
             var sightTexture = rsiState.GetFrame(RsiDirection.South, 1); // Center
             var bracket2 = rsiState.GetFrame(RsiDirection.South, 2); // Right
@@ -170,13 +172,14 @@ public sealed class CombatModeIndicatorsOverlay : Overlay
             if (rsiState.AnimationFrameCount >= 5)
                 bracket4 = rsiState.GetFrame(RsiDirection.South, 4);
 
-            var offset = CalculateOffset(currentAngle, (originScreen - mousePos).Length());
-            DrawSightPartial(sightTexture, bracket1, bracket2, args.ScreenHandle, rot, mousePos, scale,_main ?? sight.MainColor,_second ?? sight.StrokeColor, offset, isHandGunItem ? _rangedRotation : _meleeRotation, bracket3, bracket4);
+            DrawSightPartial(sightTexture, bracket1, bracket2, args.ScreenHandle, rot, mousePos, scale, sightColor, _second ?? sight.StrokeColor, spreadOffset, isHandGunItem ? _rangedRotation : _meleeRotation, bracket3, bracket4);
         }
         else
         {
             var sightTexture = spriteSys.Frame0(sight.Sprite);
-            DrawOverlayPart(sightTexture, args.ScreenHandle, mousePos, scale, _main ?? sight.MainColor, _second ?? sight.StrokeColor);
+            DrawOverlayPart(sightTexture, args.ScreenHandle, mousePos, scale, sightColor, _second ?? sight.StrokeColor);
+            // This sight has no bracket frames, so the cone has to be drawn on top of the circle.
+            DrawSpreadMarks(args.ScreenHandle, mousePos, rot, spreadOffset, sightColor);
         }
 
         if (isHandGunItem && handEntity != null)
@@ -247,6 +250,18 @@ public sealed class CombatModeIndicatorsOverlay : Overlay
         UpdateCursor(null, false);
         _blankCursor?.Dispose();
         base.DisposeBehavior();
+    }
+
+    private static void DrawSpreadMarks(DrawingHandleScreen screen, Vector2 center, float rotation, float offset, Color color)
+    {
+        if (offset < 1f)
+            return;
+
+        screen.SetTransform(Matrix3x2.CreateRotation(rotation, center));
+        const float mark = 8f;
+        screen.DrawLine(center + new Vector2(-offset, -mark), center + new Vector2(-offset, mark), color);
+        screen.DrawLine(center + new Vector2(offset, -mark), center + new Vector2(offset, mark), color);
+        screen.SetTransform(Matrix3x2.Identity);
     }
 
     private float CalculateOffset(float spreadDegrees, float distance)
