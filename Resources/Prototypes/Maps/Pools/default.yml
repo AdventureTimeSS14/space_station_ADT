@@ -16,7 +16,7 @@
 
 # ADT Maps Базовые Актуальные
 # Highpop 60+
-  - ADT_Fland
+ # - ADT_Fland
   - ADT_Kerberos
   - ADT_Origin
   - ADT_Avrit
@@ -60,6 +60,7 @@
   - ADT_Sphere_New_Year
   - ADT_Pump_New_Year
   - ADT_Saltern_New_Year
+  - ADT_Fland_New_Year
   # - ADT_AspidNewYear
   # - ADT_BagelNewYear
   # - ADT_BoxNewYear
