@@ -520,7 +520,7 @@ namespace Content.Client.PDA
                 return;
 
             item.ThemeNormalBg = palette.ItemBg;
-            item.ThemeHoverBg = palette.ItemHover;
+            item.ThemeHoverBg = Color.InterpolateBetween(palette.ItemBg, palette.Fg, 0.32f);
             item.ThemeFg = palette.Fg;
             item.InstallButton.ModulateSelfOverride = null;
         }
