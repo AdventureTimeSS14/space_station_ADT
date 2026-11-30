@@ -19,6 +19,7 @@ log-probe-label-time = Время
 log-probe-label-accessor = Использовано:
 log-probe-label-number = #
 log-probe-print-button = Распечатать логи
+log-probe-scanned-source = Источник
 log-probe-printout-device = Сканированное устройство: { $name }
 log-probe-printout-header = Последние логи:
 log-probe-printout-entry = #{ $number } / { $time } / { $accessor }
