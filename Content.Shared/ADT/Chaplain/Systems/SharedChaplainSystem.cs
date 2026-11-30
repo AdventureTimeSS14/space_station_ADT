@@ -213,7 +213,7 @@ public abstract partial class SharedChaplainSystem : EntitySystem
         if (!HasComp<HumanoidProfileComponent>(target))
             return;
 
-        if (HasComp<MindShieldComponent>(target))
+        if (TryComp<MindShieldStatusComponent>(target, out var mindShieldStatus) && mindShieldStatus.IsMindshielded == true)
         {
             _popup.PopupClient(Loc.GetString("chaplain-believer-mindshield", ("target", Identity.Entity(target, EntityManager))), ent, ent);
             return;
@@ -270,7 +270,7 @@ public abstract partial class SharedChaplainSystem : EntitySystem
 
     public void MakeFollower(Entity<ChaplainComponent> ent, EntityUid target)
     {
-        if (HasComp<ChaplainComponent>(target) || HasComp<ChaplainFollowerComponent>(target) || HasComp<MindShieldComponent>(target))
+        if (HasComp<ChaplainComponent>(target) || HasComp<ChaplainFollowerComponent>(target) || TryComp<MindShieldStatusComponent>(target, out var mindShieldStatus) && mindShieldStatus.IsMindshielded == true)
             return;
 
         var follower = EnsureComp<ChaplainFollowerComponent>(target);
