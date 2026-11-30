@@ -1706,6 +1706,11 @@
         pda-ninja
   - type: Icon
     state: pda-ninja
+  - type: PdaBorderColor
+    borderColor: "#0C0D0B"
+    accentVColor: ""
+    interfaceColor: "#1E2A0C"
+    textColor: "#7BFF30"
 
 - type: entity
   parent: [ BaseMajorContraband, SyndiPDA ]
