@@ -4,7 +4,7 @@
         "x": 32,
         "y": 32
     },
-    "copyright": "https://github.com/Skyrat-SS13/Skyrat-tg/tree/40e3cdbb15b8bc0d5ef2fb46133adf805bda5297, secondary semi-transparent sprites created by svarshiksatanist, messy_swept sprited by mironium_adt (discord)",
+    "copyright": "https://github.com/Skyrat-SS13/Skyrat-tg/tree/40e3cdbb15b8bc0d5ef2fb46133adf805bda5297, secondary semi-transparent sprites created by svarshiksatanist, messy_swept sprited by mironium_adt (discord). Sptited by discord:prazat911: neko_ears_secondary, scientist_secondary, tuft_down_secondary, tuft_up_secondary",
     "license": "CC-BY-SA-3.0",
     "states": [
         {
@@ -1121,6 +1121,22 @@
         },
         {
             "name": "messy_swept",
+            "directions": 4
+        },
+        {
+            "name": "neko_ears_secondary",
+            "directions": 4
+        },
+        {
+            "name": "scientist_secondary",
+            "directions": 4
+        },
+        {
+            "name": "tuft_down_secondary",
+            "directions": 4
+        },
+        {
+            "name": "tuft_up_secondary",
             "directions": 4
         }
     ]

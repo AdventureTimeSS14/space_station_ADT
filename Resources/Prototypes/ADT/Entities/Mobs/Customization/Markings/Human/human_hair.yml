@@ -195,7 +195,7 @@
   bodyPart: Hair
   groupWhitelist: [Human, Felinid, Slime, Demon, Celecern]
   sprites:
-  - sprite: ADT/Mobs/Customization/human_hair.rsi
+  - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
     state: messy_swept
 
 # Я не захотел создавать отдельный файл для двух ушек. Чмок.
@@ -502,50 +502,50 @@
   id: ADTHumanHairMelissa
   bodyPart: Hair
   sprites:
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: melissa
 
 - type: marking
   id: ADTHumanHairCuteHair
   bodyPart: Hair
   sprites:
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: cute_hair
 
 - type: marking
   id: ADTHumanHairKamina
   bodyPart: Hair
   sprites:
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: kamina
 
 - type: marking
   id: ADTHumanHairMelissaGradient
   bodyPart: Hair
   sprites:
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: melissa
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: melissa_secondary
 
 - type: marking
   id: ADTHumanHairCuteHairGradient
   bodyPart: Hair
   sprites:
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: cute_hair
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: cute_hair_secondary1
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: cute_hair_secondary2
 
 - type: marking
   id: ADTHumanHairKaminaGradient
   bodyPart: Hair
   sprites:
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: kamina
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: kamina_secondary
 
 # Gradient
@@ -555,7 +555,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: afro
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: afro_secondary
 
 - type: marking
@@ -564,7 +564,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: afro2
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: afro2_secondary
 
 - type: marking
@@ -573,7 +573,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: bigafro
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: bigafro_secondary
 
 - type: marking
@@ -582,21 +582,21 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: antenna
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: antenna_secondary
 
 - type: marking
   id: ADTHumanHairBaldingGradient
   bodyPart: Hair
   sprites:
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: e_secondary
 
 - type: marking
   id: ADTHumanHairBedheadGradient
   bodyPart: Hair
   sprites:
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: bedhead_secondary
 
 - type: marking
@@ -605,7 +605,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: bedheadv2
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: bedheadv2_secondary
 
 - type: marking
@@ -614,7 +614,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: bedheadv3
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: bedheadv3_secondary
 
 - type: marking
@@ -623,7 +623,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: pulato
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: pulato_secondary
 
 - type: marking
@@ -632,7 +632,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: long_bedhead
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: long_bedhead_secondary
 
 - type: marking
@@ -641,7 +641,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: long_bedhead2
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: long_bedhead2_secondary
 
 - type: marking
@@ -650,7 +650,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: floorlength_bedhead
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: floorlength_bedhead_secondary
 
 - type: marking
@@ -659,7 +659,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: beehive
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: beehive_secondary
 
 - type: marking
@@ -668,7 +668,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: beehivev2
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: beehivev2_secondary
 
 - type: marking
@@ -677,7 +677,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: bob
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: bob_secondary
 
 - type: marking
@@ -686,7 +686,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: bob2
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: bob2_secondary
 
 - type: marking
@@ -695,7 +695,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: bobcut
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: bobcut_secondary
 
 - type: marking
@@ -704,7 +704,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: bob4
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: bob4_secondary
 
 - type: marking
@@ -713,7 +713,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: bob5
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: bob5_secondary
 
 - type: marking
@@ -722,7 +722,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: bobcurl
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: bobcurl_secondary
 
 - type: marking
@@ -731,7 +731,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: boddicker
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: boddicker_secondary
 
 - type: marking
@@ -740,7 +740,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: bowlcut
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: bowlcut_secondary
 
 - type: marking
@@ -749,7 +749,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: bowlcut2
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: bowlcut2_secondary
 
 - type: marking
@@ -758,7 +758,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: braid
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: braid_secondary
 
 - type: marking
@@ -767,7 +767,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: braided
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: braided_secondary
 
 - type: marking
@@ -776,7 +776,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: braidfront
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: braidfront_secondary
 
 - type: marking
@@ -785,7 +785,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: braid2
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: braid2_secondary
 
 - type: marking
@@ -794,7 +794,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: hbraid
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: hbraid_secondary
 
 - type: marking
@@ -803,7 +803,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: shortbraid
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: shortbraid_secondary
 
 - type: marking
@@ -812,7 +812,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: braidtail
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: braidtail_secondary
 
 - type: marking
@@ -821,7 +821,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: bun
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: bun_secondary
 
 - type: marking
@@ -830,7 +830,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: bunhead2
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: bunhead2_secondary
 
 - type: marking
@@ -839,7 +839,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: bun3
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: bun3_secondary
 
 - type: marking
@@ -848,7 +848,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: largebun
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: largebun_secondary
 
 - type: marking
@@ -857,7 +857,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: manbun
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: manbun_secondary
 
 - type: marking
@@ -866,7 +866,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: tightbun
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: tightbun_secondary
 
 - type: marking
@@ -875,7 +875,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: business
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: business_secondary
 
 - type: marking
@@ -884,7 +884,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: business2
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: business2_secondary
 
 - type: marking
@@ -893,7 +893,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: business3
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: business3_secondary
 
 - type: marking
@@ -902,7 +902,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: business4
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: business4_secondary
 
 - type: marking
@@ -911,7 +911,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: buzzcut
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: buzzcut_secondary
 
 - type: marking
@@ -920,7 +920,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: cia
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: cia_secondary
 
 - type: marking
@@ -929,7 +929,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: classicafro
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: classicafro_secondary
 
 - type: marking
@@ -938,7 +938,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: classicbigafro
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: classicbigafro_secondary
 
 - type: marking
@@ -947,7 +947,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: classicbusiness
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: classicbusiness_secondary
 
 - type: marking
@@ -956,7 +956,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: classiccia
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: classiccia_secondary
 
 - type: marking
@@ -965,7 +965,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: classiccornrows2
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: classiccornrows2_secondary
 
 - type: marking
@@ -974,7 +974,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: classicfloorlength_bedhead
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: classicfloorlength_bedhead_secondary
 
 - type: marking
@@ -983,7 +983,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: classicmodern
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: classicmodern_secondary
 
 - type: marking
@@ -992,7 +992,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: classicmulder
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: classicmulder_secondary
 
 - type: marking
@@ -1001,7 +1001,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: classicwisp
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: classicwisp_secondary
 
 - type: marking
@@ -1010,7 +1010,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: coffeehouse
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: coffeehouse_secondary
 
 - type: marking
@@ -1019,7 +1019,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: combover
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: combover_secondary
 
 - type: marking
@@ -1028,7 +1028,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: cornrows
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: cornrows_secondary
 
 - type: marking
@@ -1037,7 +1037,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: cornrows2
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: cornrows2_secondary
 
 - type: marking
@@ -1046,7 +1046,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: cornrowbun
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: cornrowbun_secondary
 
 - type: marking
@@ -1055,7 +1055,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: cornrowbraid
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: cornrowbraid_secondary
 
 - type: marking
@@ -1064,7 +1064,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: cornrowtail
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: cornrowtail_secondary
 
 - type: marking
@@ -1073,7 +1073,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: crewcut
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: crewcut_secondary
 
 - type: marking
@@ -1082,7 +1082,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: crewcut2
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: crewcut2_secondary
 
 - type: marking
@@ -1091,7 +1091,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: curls
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: curls_secondary
 
 - type: marking
@@ -1100,7 +1100,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: c
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: c_secondary
 
 - type: marking
@@ -1109,7 +1109,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: dandypompadour
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: dandypompadour_secondary
 
 - type: marking
@@ -1118,7 +1118,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: devilock
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: devilock_secondary
 
 - type: marking
@@ -1127,7 +1127,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: doublebun
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: doublebun_secondary
 
 - type: marking
@@ -1136,7 +1136,7 @@
   sprites:
   - sprite: Mobs/Customization/human_hair.rsi
     state: doublebun_long
-  - sprite: ADT/Mobs/Customization/human_hair.rsi
+  - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
     state: doublebun_long_secondary
 
 - type: marking
@@ -1145,7 +1145,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: dreads
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: dreads_secondary
 
 - type: marking
@@ -1154,7 +1154,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: drillruru
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: drillruru_secondary
 
 - type: marking
@@ -1163,7 +1163,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: drillhairextended
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: drillhairextended_secondary
 
 - type: marking
@@ -1172,7 +1172,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: emo
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: emo_secondary
 
 - type: marking
@@ -1181,7 +1181,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: emofringe
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: emofringe_secondary
 
 - type: marking
@@ -1190,7 +1190,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: nofade
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: nofade_secondary
 
 - type: marking
@@ -1199,7 +1199,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: highfade
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: highfade_secondary
 
 - type: marking
@@ -1208,7 +1208,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: medfade
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: medfade_secondary
 
 - type: marking
@@ -1217,7 +1217,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: lowfade
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: lowfade_secondary
 
 - type: marking
@@ -1226,7 +1226,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: baldfade
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: baldfade_secondary
 
 - type: marking
@@ -1235,7 +1235,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: feather
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: feather_secondary
 
 - type: marking
@@ -1244,7 +1244,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: father
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: father_secondary
 
 - type: marking
@@ -1253,7 +1253,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: sargeant
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: sargeant_secondary
 
 - type: marking
@@ -1262,7 +1262,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: flair
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: flair_secondary
 
 - type: marking
@@ -1271,7 +1271,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: bigflattop
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: bigflattop_secondary
 
 - type: marking
@@ -1280,7 +1280,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: f
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: f_secondary
 
 - type: marking
@@ -1289,7 +1289,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: gelled
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: gelled_secondary
 
 - type: marking
@@ -1298,7 +1298,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: gentle
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: gentle_secondary
 
 - type: marking
@@ -1307,7 +1307,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: halfbang
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: halfbang_secondary
 
 - type: marking
@@ -1316,7 +1316,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: halfbang2
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: halfbang2_secondary
 
 - type: marking
@@ -1325,7 +1325,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: halfshaved
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: halfshaved_secondary
 
 - type: marking
@@ -1334,7 +1334,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: hedgehog
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: hedgehog_secondary
 
 - type: marking
@@ -1343,7 +1343,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: himecut
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: himecut_secondary
 
 - type: marking
@@ -1352,7 +1352,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: himecut2
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: himecut2_secondary
 
 - type: marking
@@ -1361,7 +1361,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: shorthime
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: shorthime_secondary
 
 - type: marking
@@ -1370,7 +1370,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: himeup
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: himeup_secondary
 
 - type: marking
@@ -1379,7 +1379,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: hitop
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: hitop_secondary
 
 - type: marking
@@ -1388,7 +1388,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: jade
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: jade_secondary
 
 - type: marking
@@ -1397,7 +1397,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: jensen
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: jensen_secondary
 
 - type: marking
@@ -1406,7 +1406,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: joestar
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: joestar_secondary
 
 - type: marking
@@ -1415,7 +1415,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: keanu
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: keanu_secondary
 
 - type: marking
@@ -1424,7 +1424,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: kusanagi
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: kusanagi_secondary
 
 - type: marking
@@ -1433,7 +1433,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: long
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: long_secondary
 
 - type: marking
@@ -1442,7 +1442,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: long2
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: long2_secondary
 
 - type: marking
@@ -1451,7 +1451,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: long3
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: long3_secondary
 
 - type: marking
@@ -1460,7 +1460,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: longbundled
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: longbundled_secondary
 
 - type: marking
@@ -1469,7 +1469,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: longovereye
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: longovereye_secondary
 
 - type: marking
@@ -1478,7 +1478,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: lbangs
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: lbangs_secondary
 
 - type: marking
@@ -1487,7 +1487,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: longemo
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: longemo_secondary
 
 - type: marking
@@ -1496,7 +1496,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: longfringe
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: longfringe_secondary
 
 - type: marking
@@ -1505,7 +1505,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: longsidepart
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: longsidepart_secondary
 
 - type: marking
@@ -1514,7 +1514,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: megaeyebrows
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: megaeyebrows_secondary
 
 - type: marking
@@ -1523,7 +1523,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: messy
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: messy_secondary
 
 - type: marking
@@ -1532,7 +1532,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: modern
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: modern_secondary
 
 
@@ -1542,7 +1542,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: nitori
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: nitori_secondary
 
 - type: marking
@@ -1551,7 +1551,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: mulder
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: mulder_secondary
 
 - type: marking
@@ -1560,7 +1560,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: odango
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: odango_secondary
 
 - type: marking
@@ -1569,7 +1569,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: ombre
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: ombre_secondary
 
 - type: marking
@@ -1578,7 +1578,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: oneshoulder
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: oneshoulder_secondary
 
 - type: marking
@@ -1587,7 +1587,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: shortovereye
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: shortovereye_secondary
 
 - type: marking
@@ -1596,7 +1596,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: oxton
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: oxton_secondary
 
 - type: marking
@@ -1605,7 +1605,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: parted
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: parted_secondary
 
 - type: marking
@@ -1614,7 +1614,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: part
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: part_secondary
 
 - type: marking
@@ -1623,7 +1623,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: kagami
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: kagami_secondary
 
 - type: marking
@@ -1632,7 +1632,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: pigtails
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: pigtails_secondary
 
 - type: marking
@@ -1641,7 +1641,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: pigtails2
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: pigtails2_secondary
 
 - type: marking
@@ -1650,7 +1650,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: pixie
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: pixie_secondary
 
 - type: marking
@@ -1659,7 +1659,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: pompadour
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: pompadour_secondary
 
 - type: marking
@@ -1668,7 +1668,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: bigpompadour
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: bigpompadour_secondary
 
 - type: marking
@@ -1677,7 +1677,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: ponytail
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: ponytail_secondary
 
 - type: marking
@@ -1686,7 +1686,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: ponytail2
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: ponytail2_secondary
 
 - type: marking
@@ -1695,7 +1695,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: ponytail3
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: ponytail3_secondary
 
 - type: marking
@@ -1704,7 +1704,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: ponytail4
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: ponytail4_secondary
 
 - type: marking
@@ -1713,7 +1713,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: ponytail5
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: ponytail5_secondary
 
 - type: marking
@@ -1722,7 +1722,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: ponytail6
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: ponytail6_secondary
 
 - type: marking
@@ -1731,7 +1731,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: ponytail7
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: ponytail7_secondary
 
 - type: marking
@@ -1740,7 +1740,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: highponytail
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: highponytail_secondary
 
 - type: marking
@@ -1749,7 +1749,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: stail
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: stail_secondary
 
 - type: marking
@@ -1758,7 +1758,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: longstraightponytail
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: longstraightponytail_secondary
 
 - type: marking
@@ -1767,7 +1767,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: country
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: country_secondary
 
 - type: marking
@@ -1776,7 +1776,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: fringetail
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: fringetail_secondary
 
 - type: marking
@@ -1785,7 +1785,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: sidetail
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: sidetail_secondary
 
 - type: marking
@@ -1794,7 +1794,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: sidetail2
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: sidetail2_secondary
 
 - type: marking
@@ -1803,7 +1803,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: sidetail3
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: sidetail3_secondary
 
 - type: marking
@@ -1812,7 +1812,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: sidetail4
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: sidetail4_secondary
 
 - type: marking
@@ -1821,7 +1821,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: spikyponytail
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: spikyponytail_secondary
 
 - type: marking
@@ -1830,7 +1830,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: poofy
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: poofy_secondary
 
 - type: marking
@@ -1839,7 +1839,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: quiff
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: quiff_secondary
 
 - type: marking
@@ -1848,7 +1848,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: ronin
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: ronin_secondary
 
 - type: marking
@@ -1857,7 +1857,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: shaved
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: shaved_secondary
 
 - type: marking
@@ -1866,7 +1866,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: shavedpart
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: shavedpart_secondary
 
 - type: marking
@@ -1875,7 +1875,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: shortbangs
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: shortbangs_secondary
 
 - type: marking
@@ -1884,7 +1884,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: a
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: a_secondary
 
 - type: marking
@@ -1893,7 +1893,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: shorthair2
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: shorthair2_secondary
 
 - type: marking
@@ -1902,7 +1902,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: shorthair3
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: shorthair3_secondary
 
 - type: marking
@@ -1911,7 +1911,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: d
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: d_secondary
 
 - type: marking
@@ -1920,7 +1920,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: e
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: e_secondary
 
 - type: marking
@@ -1929,7 +1929,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: f
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: f_secondary
 
 - type: marking
@@ -1938,7 +1938,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: shorthairg
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: shorthairg_secondary
 
 - type: marking
@@ -1947,7 +1947,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: 80s
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: 80s_secondary
 
 - type: marking
@@ -1956,7 +1956,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: rosa
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: rosa_secondary
 
 - type: marking
@@ -1965,7 +1965,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: b
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: b_secondary
 
 - type: marking
@@ -1974,7 +1974,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: sidecut
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: sidecut_secondary
 
 - type: marking
@@ -1983,7 +1983,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: skinhead
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: skinhead_secondary
 
 - type: marking
@@ -1992,7 +1992,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: protagonist
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: protagonist_secondary
 
 - type: marking
@@ -2001,7 +2001,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: spikey
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: spikey_secondary
 
 - type: marking
@@ -2010,7 +2010,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: spiky
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: spiky_secondary
 
 - type: marking
@@ -2019,7 +2019,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: spiky2
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: spiky2_secondary
 
 - type: marking
@@ -2028,7 +2028,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: spookylong
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: spookylong_secondary
 
 - type: marking
@@ -2037,7 +2037,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: swept
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: swept_secondary
 
 - type: marking
@@ -2046,7 +2046,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: swept2
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: swept2_secondary
 
 - type: marking
@@ -2055,7 +2055,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: thinning
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: thinning_secondary
 
 - type: marking
@@ -2064,7 +2064,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: thinningfront
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: thinningfront_secondary
 
 - type: marking
@@ -2073,7 +2073,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: thinningrear
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: thinningrear_secondary
 
 - type: marking
@@ -2082,7 +2082,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: topknot
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: topknot_secondary
 
 - type: marking
@@ -2091,7 +2091,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: tressshoulder
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: tressshoulder_secondary
 
 - type: marking
@@ -2100,7 +2100,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: trimmed
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: trimmed_secondary
 
 - type: marking
@@ -2109,7 +2109,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: trimflat
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: trimflat_secondary
 
 - type: marking
@@ -2118,7 +2118,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: twintail
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: twintail_secondary
 
 - type: marking
@@ -2127,7 +2127,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: twostrands
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: twostrands_secondary
 
 - type: marking
@@ -2136,7 +2136,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: undercut
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: undercut_secondary
 
 - type: marking
@@ -2145,7 +2145,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: undercutleft
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: undercutleft_secondary
 
 - type: marking
@@ -2154,7 +2154,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: undercutright
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: undercutright_secondary
 
 - type: marking
@@ -2163,7 +2163,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: unkept
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: unkept_secondary
 
 - type: marking
@@ -2172,7 +2172,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: updo
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: updo_secondary
 
 - type: marking
@@ -2181,7 +2181,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: vlong
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: vlong_secondary
 
 - type: marking
@@ -2190,7 +2190,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: longest
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: longest_secondary
 
 - type: marking
@@ -2199,7 +2199,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: longest2
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: longest2_secondary
 
 - type: marking
@@ -2208,7 +2208,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: veryshortovereyealternate
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: veryshortovereyealternate_secondary
 
 - type: marking
@@ -2217,7 +2217,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: vlongfringe
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: vlongfringe_secondary
 
 - type: marking
@@ -2226,7 +2226,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: volaju
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: volaju_secondary
 
 - type: marking
@@ -2235,7 +2235,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: wisp
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: wisp_secondary
 
 - type: marking
@@ -2244,7 +2244,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: uneven
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: uneven_secondary
 
 - type: marking
@@ -2253,7 +2253,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: tailed
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: tailed_secondary
 
 - type: marking
@@ -2262,7 +2262,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: classiclong2
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: classiclong2_secondary
 
 - type: marking
@@ -2271,7 +2271,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: classiclong3
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: classiclong3_secondary
 
 - type: marking
@@ -2280,7 +2280,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: shaped
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: shaped_secondary
 
 - type: marking
@@ -2289,7 +2289,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: longbow
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: longbow_secondary
 
 - type: marking
@@ -2298,7 +2298,7 @@
   sprites:
     - sprite: Corvax/Mobs/Customization/human_hair.rsi
       state: africanpigtails
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: africanpigtails_secondary
 
 - type: marking
@@ -2307,7 +2307,7 @@
   sprites:
     - sprite: Corvax/Mobs/Customization/human_hair.rsi
       state: afropuffdouble
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: afropuffdouble_secondary
 
 - type: marking
@@ -2316,7 +2316,7 @@
   sprites:
     - sprite: Corvax/Mobs/Customization/human_hair.rsi
       state: afropuffleft
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: afropuffleft_secondary
 
 - type: marking
@@ -2325,7 +2325,7 @@
   sprites:
     - sprite: Corvax/Mobs/Customization/human_hair.rsi
       state: afropuffright
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: afropuffright_secondary
 
 - type: marking
@@ -2334,7 +2334,7 @@
   sprites:
     - sprite: Corvax/Mobs/Customization/human_hair.rsi
       state: amazon
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: amazon_secondary
 
 - type: marking
@@ -2343,7 +2343,7 @@
   sprites:
     - sprite: Corvax/Mobs/Customization/human_hair.rsi
       state: astolfo
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: astolfo_secondary
 
 - type: marking
@@ -2352,7 +2352,7 @@
   sprites:
     - sprite: Corvax/Mobs/Customization/human_hair.rsi
       state: baum
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: baum_secondary
 
 - type: marking
@@ -2361,7 +2361,7 @@
   sprites:
     - sprite: Corvax/Mobs/Customization/human_hair.rsi
       state: beachwave
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: beachwave_secondary
 
 - type: marking
@@ -2370,7 +2370,7 @@
   sprites:
     - sprite: Corvax/Mobs/Customization/human_hair.rsi
       state: bluntbangs
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: bluntbangs_secondary
 
 - type: marking
@@ -2379,7 +2379,7 @@
   sprites:
     - sprite: Corvax/Mobs/Customization/human_hair.rsi
       state: bluntbangs_alt
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: bluntbangs_alt_secondary
 
 - type: marking
@@ -2388,7 +2388,7 @@
   sprites:
     - sprite: Corvax/Mobs/Customization/human_hair.rsi
       state: bobcutalt
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: bobcutalt_secondary
 
 - type: marking
@@ -2397,7 +2397,7 @@
   sprites:
     - sprite: Corvax/Mobs/Customization/human_hair.rsi
       state: bunhead4
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: bunhead4_secondary
 
 - type: marking
@@ -2406,7 +2406,7 @@
   sprites:
     - sprite: Corvax/Mobs/Customization/human_hair.rsi
       state: combed
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: combed_secondary
 
 - type: marking
@@ -2415,7 +2415,7 @@
   sprites:
     - sprite: Corvax/Mobs/Customization/human_hair.rsi
       state: combedbob
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: combedbob_secondary
 
 - type: marking
@@ -2424,7 +2424,7 @@
   sprites:
     - sprite: Corvax/Mobs/Customization/human_hair.rsi
       state: cotton
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: cotton_secondary
 
 - type: marking
@@ -2433,7 +2433,7 @@
   sprites:
     - sprite: Corvax/Mobs/Customization/human_hair.rsi
       state: curly
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: curly_secondary
 
 - type: marking
@@ -2442,7 +2442,7 @@
   sprites:
     - sprite: Corvax/Mobs/Customization/human_hair.rsi
       state: dave
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: dave_secondary
 
 - type: marking
@@ -2451,7 +2451,7 @@
   sprites:
     - sprite: Corvax/Mobs/Customization/human_hair.rsi
       state: diagonal_bangs
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: diagonal_bangs_secondary
 
 - type: marking
@@ -2460,7 +2460,7 @@
   sprites:
     - sprite: Corvax/Mobs/Customization/human_hair.rsi
       state: emoshort
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: emoshort_secondary
 
 - type: marking
@@ -2469,7 +2469,7 @@
   sprites:
     - sprite: Corvax/Mobs/Customization/human_hair.rsi
       state: fingerwave
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: fingerwave_secondary
 
 - type: marking
@@ -2478,7 +2478,7 @@
   sprites:
     - sprite: Corvax/Mobs/Customization/human_hair.rsi
       state: fluffy_short
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: fluffy_short_secondary
 
 - type: marking
@@ -2487,7 +2487,7 @@
   sprites:
     - sprite: Corvax/Mobs/Customization/human_hair.rsi
       state: fortuneteller
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: fortuneteller_secondary
 
 - type: marking
@@ -2496,7 +2496,7 @@
   sprites:
     - sprite: Corvax/Mobs/Customization/human_hair.rsi
       state: fortuneteller_alt
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: fortuneteller_alt_secondary
 
 - type: marking
@@ -2505,7 +2505,7 @@
   sprites:
     - sprite: Corvax/Mobs/Customization/human_hair.rsi
       state: froofylong
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: froofylong_secondary
 
 - type: marking
@@ -2514,7 +2514,7 @@
   sprites:
     - sprite: Corvax/Mobs/Customization/human_hair.rsi
       state: geisha
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: geisha_secondary
 
 - type: marking
@@ -2523,7 +2523,7 @@
   sprites:
     - sprite: Corvax/Mobs/Customization/human_hair.rsi
       state: gentle21
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: gentle21_secondary
 
 - type: marking
@@ -2532,7 +2532,7 @@
   sprites:
     - sprite: Corvax/Mobs/Customization/human_hair.rsi
       state: glammetal
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: glammetal_secondary
 
 - type: marking
@@ -2541,7 +2541,7 @@
   sprites:
     - sprite: Corvax/Mobs/Customization/human_hair.rsi
       state: gloomy_long
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: gloomy_long_secondary
 
 - type: marking
@@ -2550,7 +2550,7 @@
   sprites:
     - sprite: Corvax/Mobs/Customization/human_hair.rsi
       state: gloomy_medium
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: gloomy_medium_secondary
 
 - type: marking
@@ -2559,7 +2559,7 @@
   sprites:
     - sprite: Corvax/Mobs/Customization/human_hair.rsi
       state: grande
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: grande_secondary
 
 - type: marking
@@ -2568,7 +2568,7 @@
   sprites:
     - sprite: Corvax/Mobs/Customization/human_hair.rsi
       state: halfshave
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: halfshave_secondary
 
 - type: marking
@@ -2577,7 +2577,7 @@
   sprites:
     - sprite: Corvax/Mobs/Customization/human_hair.rsi
       state: halfshave_glamorous
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: halfshave_glamorous_secondary
 
 - type: marking
@@ -2586,7 +2586,7 @@
   sprites:
     - sprite: Corvax/Mobs/Customization/human_hair.rsi
       state: halfshave_long
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: halfshave_long_secondary
 
 - type: marking
@@ -2595,7 +2595,7 @@
   sprites:
     - sprite: Corvax/Mobs/Customization/human_hair.rsi
       state: halfshave_messy
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: halfshave_messy_secondary
 
 - type: marking
@@ -2604,7 +2604,7 @@
   sprites:
     - sprite: Corvax/Mobs/Customization/human_hair.rsi
       state: halfshave_messylong
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: halfshave_messylong_secondary
 
 - type: marking
@@ -2613,7 +2613,7 @@
   sprites:
     - sprite: Corvax/Mobs/Customization/human_hair.rsi
       state: halfshave_snout
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: halfshave_snout_secondary
 
 - type: marking
@@ -2622,7 +2622,7 @@
   sprites:
     - sprite: Corvax/Mobs/Customization/human_hair.rsi
       state: hightight
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: hightight_secondary
 
 - type: marking
@@ -2631,7 +2631,7 @@
   sprites:
     - sprite: Corvax/Mobs/Customization/human_hair.rsi
       state: hyenamane
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: hyenamane_secondary
 
 - type: marking
@@ -2640,7 +2640,7 @@
   sprites:
     - sprite: Corvax/Mobs/Customization/human_hair.rsi
       state: jessica
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: jessica_secondary
 
 - type: marking
@@ -2649,7 +2649,7 @@
   sprites:
     - sprite: Corvax/Mobs/Customization/human_hair.rsi
       state: long4
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: long4_secondary
 
 - type: marking
@@ -2658,7 +2658,7 @@
   sprites:
     - sprite: Corvax/Mobs/Customization/human_hair.rsi
       state: longdtails
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: longdtails_secondary
 
 - type: marking
@@ -2667,7 +2667,7 @@
   sprites:
     - sprite: Corvax/Mobs/Customization/human_hair.rsi
       state: longeralt
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: longeralt_secondary
 
 - type: marking
@@ -2676,7 +2676,7 @@
   sprites:
     - sprite: Corvax/Mobs/Customization/human_hair.rsi
       state: longovereye_alt
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: longovereye_alt_secondary
 
 - type: marking
@@ -2685,7 +2685,7 @@
   sprites:
     - sprite: Corvax/Mobs/Customization/human_hair.rsi
       state: longsidepartstraight
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: longsidepartstraight_secondary
 
 - type: marking
@@ -2694,7 +2694,7 @@
   sprites:
     - sprite: Corvax/Mobs/Customization/human_hair.rsi
       state: loose_slicked
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: loose_slicked_secondary
 
 - type: marking
@@ -2703,7 +2703,7 @@
   sprites:
     - sprite: Corvax/Mobs/Customization/human_hair.rsi
       state: mediumbraid
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: mediumbraid_secondary
 
 - type: marking
@@ -2712,7 +2712,7 @@
   sprites:
     - sprite: Corvax/Mobs/Customization/human_hair.rsi
       state: newyou
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: newyou_secondary
 
 - type: marking
@@ -2721,7 +2721,7 @@
   sprites:
     - sprite: Corvax/Mobs/Customization/human_hair.rsi
       state: ponytailalt
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: ponytailalt_secondary
 
 - type: marking
@@ -2730,7 +2730,7 @@
   sprites:
     - sprite: Corvax/Mobs/Customization/human_hair.rsi
       state: ponytailf
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: ponytailf_secondary
 
 - type: marking
@@ -2739,7 +2739,7 @@
   sprites:
     - sprite: Corvax/Mobs/Customization/human_hair.rsi
       state: poofy2
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: poofy2_secondary
 
 - type: marking
@@ -2748,7 +2748,7 @@
   sprites:
     - sprite: Corvax/Mobs/Customization/human_hair.rsi
       state: quadcurls
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: quadcurls_secondary
 
 - type: marking
@@ -2757,7 +2757,7 @@
   sprites:
     - sprite: Corvax/Mobs/Customization/human_hair.rsi
       state: sabitsuki
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: sabitsuki_secondary
 
 - type: marking
@@ -2766,7 +2766,7 @@
   sprites:
     - sprite: Corvax/Mobs/Customization/human_hair.rsi
       state: scully
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: scully_secondary
 
 - type: marking
@@ -2775,7 +2775,7 @@
   sprites:
     - sprite: Corvax/Mobs/Customization/human_hair.rsi
       state: shorthair4
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: shorthair4_secondary
 
 - type: marking
@@ -2784,7 +2784,7 @@
   sprites:
     - sprite: Corvax/Mobs/Customization/human_hair.rsi
       state: shy
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: shy_secondary
 
 - type: marking
@@ -2793,7 +2793,7 @@
   sprites:
     - sprite: Corvax/Mobs/Customization/human_hair.rsi
       state: simple_ponytail
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: simple_ponytail_secondary
 
 - type: marking
@@ -2802,7 +2802,7 @@
   sprites:
     - sprite: Corvax/Mobs/Customization/human_hair.rsi
       state: sleaze
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: sleaze_secondary
 
 - type: marking
@@ -2811,7 +2811,7 @@
   sprites:
     - sprite: Corvax/Mobs/Customization/human_hair.rsi
       state: slightlymessy
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: slightlymessy_secondary
 
 - type: marking
@@ -2820,7 +2820,7 @@
   sprites:
     - sprite: Corvax/Mobs/Customization/human_hair.rsi
       state: slimedroplet
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: slimedroplet_secondary
 
 - type: marking
@@ -2829,7 +2829,7 @@
   sprites:
     - sprite: Corvax/Mobs/Customization/human_hair.rsi
       state: slimedroplet_alt
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: slimedroplet_alt_secondary
 
 - type: marking
@@ -2838,7 +2838,7 @@
   sprites:
     - sprite: Corvax/Mobs/Customization/human_hair.rsi
       state: slimespikes
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: slimespikes_secondary
 
 - type: marking
@@ -2847,7 +2847,7 @@
   sprites:
     - sprite: Corvax/Mobs/Customization/human_hair.rsi
       state: slimetendrils
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: slimetendrils_secondary
 
 - type: marking
@@ -2856,7 +2856,7 @@
   sprites:
     - sprite: Corvax/Mobs/Customization/human_hair.rsi
       state: slimetendrils_alt
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: slimetendrils_alt_secondary
 
 - type: marking
@@ -2865,7 +2865,7 @@
   sprites:
     - sprite: Corvax/Mobs/Customization/human_hair.rsi
       state: spicy
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: spicy_secondary
 
 - type: marking
@@ -2874,7 +2874,7 @@
   sprites:
     - sprite: Corvax/Mobs/Customization/human_hair.rsi
       state: twintail_floor
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: twintail_floor_secondary
 
 - type: marking
@@ -2883,7 +2883,7 @@
   sprites:
     - sprite: Corvax/Mobs/Customization/human_hair.rsi
       state: veryshortovereye
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: veryshortovereye_secondary
 
 - type: marking
@@ -2892,7 +2892,7 @@
   sprites:
     - sprite: Corvax/Mobs/Customization/human_hair.rsi
       state: victory
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: victory_secondary
 
 - type: marking
@@ -2901,7 +2901,7 @@
   sprites:
     - sprite: Corvax/Mobs/Customization/human_hair.rsi
       state: viper
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: viper_secondary
 
 - type: marking
@@ -2910,7 +2910,7 @@
   sprites:
     - sprite: Corvax/Mobs/Customization/human_hair.rsi
       state: wife
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: wife_secondary
 
 - type: marking
@@ -2919,7 +2919,7 @@
   sprites:
     - sprite: Corvax/Mobs/Customization/human_hair.rsi
       state: ziegler
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: ziegler_secondary
 
 # Mixed Color
@@ -2929,7 +2929,7 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: nitori
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: nitori_secondary_alt
 
 - type: marking
@@ -2938,9 +2938,9 @@
   sprites:
     - sprite: Mobs/Customization/human_hair.rsi
       state: nitori
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: nitori_secondary_alt1
-    - sprite: ADT/Mobs/Customization/human_hair.rsi
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
       state: nitori_secondary_alt2
 
 - type: marking
@@ -3102,3 +3102,47 @@
   sprites:
   - sprite: ADT/Mobs/Customization/Human/custom.rsi
     state: dwarf_square
+
+- type: marking
+  id: ADTHumanHairNekoEarsGradient
+  bodyPart: Hair
+  groupWhitelist: [Human, Felinid]
+  sponsorOnly: true
+  sprites:
+    - sprite: ADT/Mobs/Customization/Hair/hair.rsi
+      state: neko_ears
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
+      state: neko_ears_secondary
+
+- type: marking
+  id: ADTHumanHairScientistGradient
+  bodyPart: Hair
+  groupWhitelist: [Human, Felinid]
+  sponsorOnly: true
+  sprites:
+    - sprite: ADT/Mobs/Customization/Hair/hair.rsi
+      state: scientist
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
+      state: scientist_secondary
+
+- type: marking
+  id: ADTHumanHairTuftDownGradient
+  bodyPart: Hair
+  groupWhitelist: [Human, Felinid]
+  sponsorOnly: true
+  sprites:
+    - sprite: ADT/Mobs/Customization/Hair/hair.rsi
+      state: tuft_down
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
+      state: tuft_down_secondary
+
+- type: marking
+  id: ADTHumanHairTuftUpGradient
+  bodyPart: Hair
+  groupWhitelist: [Human, Felinid]
+  sponsorOnly: true
+  sprites:
+    - sprite: ADT/Mobs/Customization/Hair/hair.rsi
+      state: tuft_up
+    - sprite: ADT/Mobs/Customization/Hair/gradients.rsi
+      state: tuft_up_secondary

@@ -366,6 +366,10 @@ marking-ADTHumanHairWifeGradient = Жена (Градиент)
 marking-ADTHumanHairZieglerGradient = Циглер (Градиент)
 marking-ADTHumanHairMelissaGradient = Звёздный хвост (Градиент)
 marking-ADTHumanHairKaminaGradient = Спиральный бунтарь (Градиент)
+marking-ADTHumanHairScientistGradient = Учёный (Градиент)
+marking-ADTHumanHairNekoEarsGradient = Неко ушки (Градиент)
+marking-ADTHumanHairTuftDownGradient = Пучок снизу (Градиент)
+marking-ADTHumanHairTuftUpGradient = Пучок сверху (Градиент)
 
 # Mixed Color
 marking-ADTHumanHairNitoriTwo = Нитори (Градиент, Кончики)
