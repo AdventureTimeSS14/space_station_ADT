@@ -24,7 +24,9 @@ public sealed partial class CrewManifestUiFragment : BoxContainer
         CrewManifestListing.RemoveAllChildren();
 
         StationNameContainer.Visible = entries != null;
-        StationName.Text = stationName;
+        StationName.Text = entries == null
+            ? stationName
+            : Loc.GetString("crew-manifest-station-count", ("station", stationName), ("count", entries.Entries.Length));
 
         if (entries == null)
             return;
