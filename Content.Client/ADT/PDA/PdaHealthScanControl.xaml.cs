@@ -395,10 +395,11 @@ public sealed partial class PdaHealthScanControl : BoxContainer
 
     private void DrawThreats(HealthAnalyzerUiState? state)
     {
-        if (state == null || state.TargetEntity != _threatsTarget)
+        var target = state?.TargetEntity;
+        if (target != _threatsTarget)
         {
             _openDiseases.Clear();
-            _threatsTarget = state?.TargetEntity;
+            _threatsTarget = target;
         }
 
         var scroll = ThreatsPage.VScroll;
