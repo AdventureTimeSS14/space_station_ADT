@@ -15,13 +15,13 @@ namespace Content.Server.Ninja.Systems;
 /// Handles power cell upgrading and actions.
 /// TODO: Move all of this to shared and predict it
 /// </summary>
-public sealed class NinjaSuitSystem : SharedNinjaSuitSystem
+public sealed partial class NinjaSuitSystem : SharedNinjaSuitSystem
 {
-    [Dependency] private readonly SharedEmpSystem _emp = default!;
-    [Dependency] private readonly SharedHandsSystem _hands = default!;
-    [Dependency] private readonly SpaceNinjaSystem _ninja = default!;
-    [Dependency] private readonly PowerCellSystem _powerCell = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
+    [Dependency] private SharedEmpSystem _emp = default!;
+    [Dependency] private SharedHandsSystem _hands = default!;
+    [Dependency] private SpaceNinjaSystem _ninja = default!;
+    [Dependency] private PowerCellSystem _powerCell = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
 
     // How much the cell score should be increased per 1 AutoRechargeRate.
     private const int AutoRechargeValue = 100;
@@ -78,11 +78,6 @@ public sealed class NinjaSuitSystem : SharedNinjaSuitSystem
             Popup.PopupEntity(Loc.GetString("ninja-cell-downgrade"), user, user);
             return;
         }
-
-        // ADT TWEAK START
-        RemCompDeferred<EmpProtectionComponent>(battery.Value.Owner);
-        EnsureComp<EmpProtectionComponent>(inserting.Owner);
-        // ADT TWEAK END
 
         // tell ninja abilities that use battery to update it so they don't use charge from the old one
         if (!_ninja.IsNinja(user))

@@ -72,3 +72,34 @@ ent-ADTSpaceSecService = сотрудник SPACE SEC
 ent-ADTRandomHumanoidSpawnerSpaceSecService = сотрудник SPACE SEC
     .suffix = Space Sec, Случайный
     .desc = { "" }
+
+ent-ADTRandomHumanoidSpawnerCentcomInspector = Ревизор Центком
+    .desc = { "" }
+
+ent-ADTRandomHumanoidSpawnerCentcomInquisitor = Инквизитор Центком
+    .desc = { "" }
+
+ent-ADTRandomHumanoidSpawnerCentcomOfficer = Офицер Центком
+    .desc = { "" }
+
+ent-ADTRandomHumanoidSpawnerCentcomOfficial = Представитель Центком
+    .desc = { "" }
+
+ent-ADTRandomHumanoidSpawnerSODOfficer = Офицер ДСО
+    .desc = { "" }
+
+ent-ADTMobDeathSquadMiniGunner = Агент Эскадрона смерти
+    .suffix = Эскадрон Смерти, Пулемётчик
+    .desc = { "" }
+ent-ADTMobDeathSquadPaladine = Агент Эскадрона смерти
+    .suffix = Эскадрон Смерти, Паладин
+    .desc = { "" }
+ent-ADTMobDeathSquadPulseRifle = Агент Эскадрона смерти
+    .suffix = Эскадрон Смерти, Скаут
+    .desc = { "" }
+ent-ADTMobDeathSquadGrenader = Агент Эскадрона смерти
+    .suffix = Эскадрон Смерти, Гранатометчик
+    .desc = { "" }
+ent-ADTMobDeathSquadCommandos = Агент Эскадрона смерти
+    .suffix = Эскадрон Смерти, Коммандос
+    .desc = { "" }

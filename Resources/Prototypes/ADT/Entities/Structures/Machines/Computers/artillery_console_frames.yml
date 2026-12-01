@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Adventure Space
+
 - type: entity
   categories: [ HideSpawnMenu ]
   id: BaseArtilleryConsoleFrame
@@ -16,17 +19,15 @@
           frame1: { state: build_1 }
           frame2: { state: build_2 }
   - type: Destructible
-    thresholds:
+    thresholdsOverride:
     - trigger:
         !type:DamageTrigger
         damage: 3000
       behaviors:
       - !type:DoActsBehavior
         acts: [ "Destruction" ]
-    - trigger:
-        !type:DamageTrigger
-        damage: 3000
-      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
       - !type:PlaySoundBehavior
         sound:
           collection: MetalBreak
@@ -37,8 +38,6 @@
           SheetSteel1:
             min: 1
             max: 1
-      - !type:DoActsBehavior
-        acts: [ "Destruction" ]
 
 - type: entity
   parent: BaseArtilleryConsoleFrame

@@ -22,7 +22,7 @@ namespace Content.Server.GameTicking
     [UsedImplicitly]
     public sealed partial class GameTicker
     {
-        [Dependency] private readonly IPlayerManager _playerManager = default!;
+        [Dependency] private IPlayerManager _playerManager = default!;
 
         private void InitializePlayer()
         {
@@ -120,10 +120,18 @@ namespace Content.Server.GameTicking
                     }
                     // ADT-Tweak-end
 
-                    // ADT-Tweak-start: Постит в дис админчата, о заходе новых игроков
-                    if (!string.IsNullOrEmpty(_cfg.GetCVar(ADTDiscordWebhookCCVars.DiscordAdminchatWebhook)) && firstConnection)
+                    // ADT-Tweak-Start
+                    if (LobbyEnabled && _roundStartCountdownHasNotStartedYetDueToNoPlayers && !HandleLobbyWarmupConnect())
                     {
-                        var webhookUrl = _cfg.GetCVar(ADTDiscordWebhookCCVars.DiscordAdminchatWebhook);
+                        _roundStartCountdownHasNotStartedYetDueToNoPlayers = false;
+                        _roundStartTime = _gameTiming.CurTime + LobbyDuration;
+                    }
+                    // ADT-Tweak-End
+
+                    // ADT-Tweak-start: Постит в дис админчата, о заходе новых игроков
+                    if (!string.IsNullOrEmpty(_cfg.GetCVar(ADTCCVars.DiscordAdminchatWebhook)) && firstConnection)
+                    {
+                        var webhookUrl = _cfg.GetCVar(ADTCCVars.DiscordAdminchatWebhook);
 
                         if (webhookUrl == null)
                             return;
@@ -144,12 +152,6 @@ namespace Content.Server.GameTicking
                         _audio.PlayGlobal(new SoundPathSpecifier("/Audio/Effects/newplayerping.ogg"),
                             Filter.Empty().AddPlayers(_adminManager.ActiveAdmins), false,
                             audioParams: new AudioParams { Volume = -5f });
-
-                    if (LobbyEnabled && _roundStartCountdownHasNotStartedYetDueToNoPlayers)
-                    {
-                        _roundStartCountdownHasNotStartedYetDueToNoPlayers = false;
-                        _roundStartTime = _gameTiming.CurTime + LobbyDuration;
-                    }
 
                     // ADT-Tweak start
                     if (session.Channel.IsConnected)

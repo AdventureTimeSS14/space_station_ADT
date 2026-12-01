@@ -22,10 +22,15 @@
   - ADTBottomCMO
   - ADTSocks
   # ADT underwear tweak end
+  - Glasses
+  - AssistiveItems
   - SurvivalMedical
   - Trinkets
+  - ADTRacialItems # ADT-Tweak
  # - ChiefMedicalOfficerJobTrinkets
   - GroupSpeciesBreathToolMedical
+  - ADTPersonalLoadoutCivilian # ADT-Tweak personal
+  - ADTPersonalLoadoutPlushie # ADT-Tweak personal
 
 - type: roleLoadout
   id: JobMedicalDoctor
@@ -39,6 +44,7 @@
   - MedicalBackpack
   - ADTMedicalBelt # ADT tweak
   - MedicalDoctorOuterClothing
+  - ADTMedicalDoctorNeck # ADT tweak
   - MedicalShoes
   - MedicalDoctorPDA
   - MedicalEyewear
@@ -47,11 +53,16 @@
   - ADTBottom
   - ADTSocks
   # ADT underwear tweak end
+  - Glasses
+  - AssistiveItems
   - SurvivalMedical
   - Trinkets
   - ADTSprayPaints # ADT-Tweak
+  - ADTRacialItems # ADT-Tweak
  # - MedicalDoctorJobTrinkets
   - GroupSpeciesBreathToolMedical
+  - ADTPersonalLoadoutCivilian # ADT-Tweak personal
+  - ADTPersonalLoadoutPlushie # ADT-Tweak personal
 
 - type: roleLoadout
   id: JobMedicalIntern
@@ -68,11 +79,16 @@
   - ADTBottom
   - ADTSocks
   # ADT underwear tweak end
+  - Glasses
+  - AssistiveItems
   - SurvivalMedical
   - Trinkets
   - ADTSprayPaints # ADT-Tweak
+  - ADTRacialItems # ADT-Tweak
   # - MedicalInternJobTrinkets
   - GroupSpeciesBreathToolMedical
+  - ADTPersonalLoadoutCivilian # ADT-Tweak personal
+  - ADTPersonalLoadoutPlushie # ADT-Tweak personal
 
 - type: roleLoadout
   id: JobChemist
@@ -90,11 +106,16 @@
   - ADTBottom
   - ADTSocks
   # ADT underwear tweak end
+  - Glasses
+  - AssistiveItems
   - SurvivalMedical
   - Trinkets
   - ADTSprayPaints # ADT-Tweak
+  - ADTRacialItems # ADT-Tweak
  # - ChemistJobTrinkets
   - GroupSpeciesBreathToolMedical
+  - ADTPersonalLoadoutCivilian # ADT-Tweak personal
+  - ADTPersonalLoadoutPlushie # ADT-Tweak personal
 
 - type: roleLoadout
   id: JobParamedic
@@ -118,8 +139,13 @@
   - ADTBottom
   - ADTSocks
   # ADT underwear tweak end
+  - Glasses
+  - AssistiveItems
   - SurvivalMedical
   - Trinkets
   - ADTSprayPaints # ADT-Tweak
+  - ADTRacialItems # ADT-Tweak
  # - ParamedicJobTrinkets
   - GroupSpeciesBreathToolMedical
+  - ADTPersonalLoadoutCivilian # ADT-Tweak personal
+  - ADTPersonalLoadoutPlushie # ADT-Tweak personal

@@ -65,6 +65,9 @@
   id: ADTOldRadio  # ADT Радио Апдейт
 
 - type: Tag
+  id: ADTMicrophoneInstrument
+
+- type: Tag
   id: ADTBorgUse
 
 - type: Tag
@@ -141,9 +144,6 @@
 
 - type: Tag
   id: Storage
-
-- type: Tag
-  id: Stunbaton
 
 - type: Tag
   id: Table
@@ -268,9 +268,6 @@
 
 - type: Tag
   id: VehicleKey
-
-- type: Tag
-  id: JanicartKeys
 
 - type: Tag
   id: LegCuffs
@@ -617,12 +614,6 @@
   id: ADTMinerArmor
 
 - type: Tag
-  id: ADTMinerArmorOne
-
-- type: Tag
-  id: ADTMinerArmorTwo
-
-- type: Tag
   id: ADTBsoWeapon
 
 - type: Tag
@@ -678,9 +669,6 @@
 
 - type: Tag
   id: ADTBSCrystal
-
-- type: Tag
-  id: ADTDoNotMakeOrigami
 
 - type: Tag
   id: YV2Pistol
@@ -847,6 +835,9 @@
 - type: Tag
   id: ADTArchimedesPeripheralsControlModule
 
+- type: Tag
+  id: FiringPin
+
 # XENOBIO - START
 - type: Tag
   id: XenobiologyGreyExtract
@@ -925,11 +916,13 @@
 
 # XENOBIO - END
 
+# Adventure Space MIT
 - type: Tag
   id: BoardBSA
 
 - type: Tag
   id: BlueprintBSA
+# Adventure Space MIT
 
 - type: Tag
   id: ConstantTemperatureThresholds # make entity ignore parent temperature thresholds from TemperatureContainerComponent
@@ -947,10 +940,25 @@
   id: ADTAshFloraShavings
 
 - type: Tag
+  id: ADTSlidingPuzzle
+
+- type: Tag
   id: ADTMagmaGem
 
 - type: Tag
   id: ADTGem
+
+- type: Tag
+  id: ADTGemAmber
+
+- type: Tag
+  id: ADTGemSimple
+
+- type: Tag
+  id: ADTReishi
+
+- type: Tag
+  id: ADTThaliPortion
 
 - type: Tag
   id: ADTAshDrakeHide
@@ -1010,7 +1018,19 @@
   id: ADTMagazineMagnumLesser
 
 - type: Tag
+  id: ADTCelecernEmotes
+
+- type: Tag
   id: RMCTankFlamerFmW60
+
+- type: Tag
+  id: ReactorPart
+
+- type: Tag
+  id: GasTurbineBlade
+
+- type: Tag
+  id: GasTurbineStator
 
 - type: Tag
   id: RMCTankFlamerM560
@@ -1023,6 +1043,9 @@
 
 - type: Tag
   id: LavaDungeonAshVillage
+
+- type: Tag
+  id: LavaDungeonHeliosEntrance
 
 - type: Tag
   id: ADTCartilagePads
@@ -1062,3 +1085,30 @@
 
 - type: Tag
   id: ADTBow
+
+- type: Tag
+  id: ADTJanicartUpgradeBuffer
+
+- type: Tag
+  id: ADTJanicartUpgradeVacuum
+
+- type: Tag
+  id: ADTJanicartUpgradeSpeed
+
+- type: Tag
+  id: ADTMagicStaff
+
+- type: Tag
+  id: ADTOar
+
+- type: Tag
+  id: ADTCoaltreeLog
+
+- type: Tag
+  id: ADTMinigunAmmoBackpack # Used by ADTWeaponMinigun
+
+- type: Tag
+  id: ADTMagazine40mmGrenadeDrum
+
+- type: Tag
+  id: ADTCartridgeLightRifleCaseless

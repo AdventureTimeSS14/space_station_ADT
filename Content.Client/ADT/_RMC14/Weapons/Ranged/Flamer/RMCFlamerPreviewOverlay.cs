@@ -25,7 +25,6 @@ public sealed class RMCFlamerPreviewOverlay : Overlay
     private readonly IEyeManager _eye;
     private readonly IPlayerManager _player;
     private readonly GunSystem _guns;
-    private readonly IMapManager _mapManager;
     private readonly SharedMapSystem _mapSystem;
     private readonly SharedTransformSystem _transform;
     private readonly SharedRMCFlamerSystem _flamer;
@@ -39,7 +38,6 @@ public sealed class RMCFlamerPreviewOverlay : Overlay
         _input = IoCManager.Resolve<IInputManager>();
         _eye = IoCManager.Resolve<IEyeManager>();
         _player = IoCManager.Resolve<IPlayerManager>();
-        _mapManager = IoCManager.Resolve<IMapManager>();
         _guns = ents.System<GunSystem>();
         _mapSystem = ents.System<SharedMapSystem>();
         _transform = ents.System<SharedTransformSystem>();
@@ -87,7 +85,7 @@ public sealed class RMCFlamerPreviewOverlay : Overlay
         var fromCoordinates = xform.Coordinates;
         var toCoordinates = _transform.ToCoordinates(player.Value, mousePos);
 
-        if (!_flamer.TryGetPreviewTiles((gunUid, flamer), fromCoordinates, toCoordinates, out var tiles))
+        if (!_flamer.TryGetPreviewTiles((gunUid, flamer), player.Value, fromCoordinates, toCoordinates, out var tiles))
             return;
 
         var baseColor = _flamer.TryGetFuelColor((gunUid, flamer), out var fuelColor) ? fuelColor : FallbackColor;
@@ -100,7 +98,7 @@ public sealed class RMCFlamerPreviewOverlay : Overlay
             if (tileMap.MapId != args.MapId)
                 continue;
 
-            if (!_mapManager.TryFindGridAt(tileMap, out var gridUid, out var grid))
+            if (!_mapSystem.TryFindGridAt(tileMap, out var gridUid, out var grid))
                 continue;
 
             var indices = _mapSystem.CoordinatesToTile(gridUid, grid, tileMap);

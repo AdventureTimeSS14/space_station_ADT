@@ -6,7 +6,7 @@ namespace Content.Shared.ADT.Silicons.Borgs;
 
 public abstract class SharedBorgSwitchableSubtypeSystem : EntitySystem
 {
-    [Dependency] protected readonly IPrototypeManager Prototypes = default!;
+    [Dependency] protected IPrototypeManager Prototypes = default!;
 
     public override void Initialize()
     {
@@ -29,6 +29,16 @@ public abstract class SharedBorgSwitchableSubtypeSystem : EntitySystem
 
     private void OnBorgTypeSelect(Entity<BorgSwitchableSubtypeComponent> ent, ref AfterBorgTypeSelectEvent args)
     {
+        if (ent.Comp.BorgSubtype is { } pendingSubtype
+            && TryComp<BorgSwitchableTypeComponent>(ent, out var typeComp)
+            && typeComp.SelectedBorgType is { } selected
+            && Prototypes.TryIndex(pendingSubtype, out var pendingProto)
+            && pendingProto.ParentBorgType != selected)
+        {
+            ent.Comp.BorgSubtype = null;
+            Dirty(ent);
+        }
+
         if (ent.Comp.BorgSubtype == null)
             return;
 

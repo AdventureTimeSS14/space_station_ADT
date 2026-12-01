@@ -1,0 +1,74 @@
+- type: entity
+  id: ADTKineticTrophyBlasterTubes
+  name: blaster tubes
+  description: The blaster tubes from a colossus's arm. Suitable as a trophy for a kinetic crusher.
+  parent: BaseItem
+  components:
+  - type: Sprite
+    sprite: ADT/Objects/Specific/Lavaland/colossus_loot.rsi
+    state: blaster_tubes
+  - type: Trophy
+    effects:
+    - !type:DeadlyShotTrophyEffect
+      bonusDamage:
+        types:
+          Blunt: 15
+    examineText: adt-kinetic-trophy-blaster-tubes
+    trophyTag: ADTKineticTrophyBlasterTubes
+  - type: Tag
+    tags:
+    - ADTKineticTrophyBlasterTubes
+
+- type: Tag
+  id: ADTKineticTrophyBlasterTubes
+
+- type: entity
+  id: ADTOrganVoiceOfGod
+  parent: OrganBase
+  name: divine vocal cords
+  description: They carry the voice of an ancient god.
+  components:
+  - type: Sprite
+    sprite: ADT/Objects/Specific/Lavaland/colossus_loot.rsi
+    state: voice_of_god
+  - type: Item
+    size: Small
+  - type: Tag
+    tags: []
+  - type: ADTVoiceOfGod
+    powerModifiers:
+    - multiplier: 2
+      anyOf:
+      - !type:HasComponentCondition
+        components: [ BibleUser ]
+        guidebookComponentName: BibleUser
+    - multiplier: 0.5
+      anyOf:
+      - !type:HasComponentCondition
+        components: [ MimePowers ]
+        guidebookComponentName: MimePowers
+    - multiplier: 1.4
+      anyOf:
+      - !type:ADTDepartmentCondition
+        department: Command
+
+- type: entity
+  id: ActionADTVoiceOfGod
+  name: Voice of God
+  description: Toggle the divine voice. While it is active, your speech becomes a command that the listeners cannot disobey.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Action
+    itemIconStyle: NoItem
+    useDelay: 5
+  - type: Sprite
+    sprite: ADT/Objects/Specific/Lavaland/colossus_loot.rsi
+    layers:
+    - state: voice_of_god
+  - type: InstantAction
+    event: !type:ADTVoiceOfGodActionEvent
+
+- type: entity
+  parent: ADTCrateNecropolis
+  id: ADTCrateColossusLoot
+  name: colossus chest

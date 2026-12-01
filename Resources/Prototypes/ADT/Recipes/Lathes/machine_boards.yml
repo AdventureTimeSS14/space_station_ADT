@@ -5,7 +5,7 @@
   parent: ThrusterMachineCircuitboard
   abstract: true
   id: ADTBaseThrusterCircuitboard
-  result: ADTMediumThruster
+  result: ADTThrusterMedium
   completetime: 10
   materials:
     Steel: 500
@@ -34,3 +34,8 @@
   parent: [ BaseCircuitboardRecipe, BaseGeneralMachineRecipeCategory ]
   id: ADTColormatMachineCircuitboard
   result: ADTColormatMachineCircuitboard
+
+- type: latheRecipe
+  parent: [ BaseCircuitboardRecipe, BaseServiceMachineRecipeCategory ]
+  id: ADTBookPrinterMachineCircuitboard
+  result: ADTBookPrinterMachineCircuitboard

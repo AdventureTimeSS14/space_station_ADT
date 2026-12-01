@@ -1,7 +1,7 @@
-- type: latheRecipePack
-  id: ADTBluespaceCrystalTech
-  recipes:
-  - ADTMaterialBScrystalArt
+#- type: latheRecipePack
+#  id: ADTBluespaceCrystalTech
+#  recipes:
+#  - ADTMaterialBScrystalArt
 
 - type: latheRecipePack
   id: ADTRCDPack
@@ -76,8 +76,3 @@
 #  - PsiShield
 #  - PhantomHud
 #  - EctoShield
-
-- type: latheRecipePack
-  id: ADTBluespaceHarvesterPack
-  recipes:
-  - ADTMachineBluespaceHarvesterCircuitboard

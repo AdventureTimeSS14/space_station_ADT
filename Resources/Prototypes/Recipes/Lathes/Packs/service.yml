@@ -46,6 +46,7 @@
   - SmartFridgeCircuitboard
   - PrinterDocMachineCircuitboard # Corvax-Printer
   - ADTCoffeeMachineCircuitboard # ADT Tweak
+  - ADTBookPrinterMachineCircuitboard # ADT Tweak
 
 ## Dynamic
 
@@ -58,6 +59,7 @@
   - MegaSprayBottle
   - ADTBluespaceTrashCan # ADT tweak
   - ADTAdvancedWateringCan #ADT-Tweak
+  # - TrashBagHolding # ADT-Tweak
 
 - type: latheRecipePack
   id: Instruments

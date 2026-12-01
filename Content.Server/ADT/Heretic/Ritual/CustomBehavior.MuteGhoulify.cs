@@ -1,5 +1,6 @@
 //
 
+using Content.Shared.ADT.Chaplain.Components;
 using Content.Shared.ADT.Heretic.Components;
 using Content.Shared.Heretic;
 using Content.Shared.Heretic.Prototypes;
@@ -17,6 +18,8 @@ public sealed partial class RitualMuteGhoulifyBehavior : RitualSacrificeBehavior
         for (var i = 0; i < Math.Min(uids.Count, Max); i++)
         {
             var uid = uids[i];
+            if (args.EntityManager.HasComponent<ChaplainComponent>(uid))
+                continue;
 
             var minion = args.EntityManager.EnsureComponent<HereticMinionComponent>(uid);
             minion.BoundHeretic = args.Performer;
@@ -27,7 +30,7 @@ public sealed partial class RitualMuteGhoulifyBehavior : RitualSacrificeBehavior
                 GiveBlade = true,
             };
             args.EntityManager.AddComponent(uid, ghoul, overwrite: true);
-            args.EntityManager.EnsureComponent<MutedComponent>(uid);
+            args.EntityManager.System<Content.Shared.StatusEffectNew.StatusEffectsSystem>().TrySetStatusEffectDuration(uid, "StatusEffectMuted");
             args.EntityManager.EnsureComponent<HereticBladeUserBonusDamageComponent>(uid);
 
             if (args.Limited == null)

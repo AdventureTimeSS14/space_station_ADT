@@ -1,5 +1,6 @@
 // Ported from RMC-14 (https://github.com/RMC-14/RMC-14), MIT License
 using System.Diagnostics.CodeAnalysis;
+using System.Numerics;
 using Content.Shared._RMC14.Atmos;
 using Content.Shared._RMC14.Line;
 using Content.Shared._RMC14.Map;
@@ -29,22 +30,24 @@ namespace Content.Shared._RMC14.Weapons.Ranged.Flamer;
 
 public abstract class SharedRMCFlamerSystem : EntitySystem
 {
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedContainerSystem _container = default!;
-    [Dependency] private readonly SharedRMCOnCollideSystem _onCollide = default!;
-    [Dependency] private readonly LineSystem _line = default!;
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly SharedRMCFlammableSystem _rmcFlammable = default!;
-    [Dependency] private readonly SharedSolutionContainerSystem _solution = default!;
-    [Dependency] private readonly SolutionTransferSystem _solutionTransfer = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly RMCMapSystem _rmcMap = default!;
-    [Dependency] private readonly IPrototypeManager _prototypes = default!;
-    [Dependency] private readonly IMapManager _mapManager = default!;
-    [Dependency] private readonly SharedMapSystem _map = default!;
+    [Dependency] private SharedAppearanceSystem _appearance = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private SharedContainerSystem _container = default!;
+    [Dependency] private SharedRMCOnCollideSystem _onCollide = default!;
+    [Dependency] private LineSystem _line = default!;
+    [Dependency] private INetManager _net = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private SharedRMCFlammableSystem _rmcFlammable = default!;
+    [Dependency] private SharedSolutionContainerSystem _solution = default!;
+    [Dependency] private SolutionTransferSystem _solutionTransfer = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private RMCMapSystem _rmcMap = default!;
+    [Dependency] private IPrototypeManager _prototypes = default!;
+    [Dependency] private SharedMapSystem _map = default!;
+    [Dependency] private EntityLookupSystem _lookup = default!;
+
+    private const float FireHalfExtent = 0.35f;
 
     public override void Initialize()
     {
@@ -57,7 +60,7 @@ public abstract class SharedRMCFlamerSystem : EntitySystem
 
         SubscribeLocalEvent<RMCFlamerTankComponent, BeforeRangedInteractEvent>(OnFlamerTankBeforeRangedInteract);
         SubscribeLocalEvent<RMCFlamerTankComponent, ExaminedEvent>(OnFlamerTankExamined);
-        SubscribeLocalEvent<RMCFlamerTankComponent, SolutionContainerChangedEvent>(OnFlamerTankSolutionChanged);
+        SubscribeLocalEvent<RMCFlamerTankComponent, SolutionChangedEvent>(OnFlamerTankSolutionChanged);
 
         SubscribeLocalEvent<RMCIgniterComponent, MapInitEvent>(OnIgniterMapInit, after: new[] { typeof(SharedSolutionContainerSystem) });
         SubscribeLocalEvent<RMCIgniterComponent, UniqueActionEvent>(OnIgniterUniqueAction);
@@ -180,9 +183,9 @@ public abstract class SharedRMCFlamerSystem : EntitySystem
         }
     }
 
-    private void OnFlamerTankSolutionChanged(Entity<RMCFlamerTankComponent> tank, ref SolutionContainerChangedEvent args)
+    private void OnFlamerTankSolutionChanged(Entity<RMCFlamerTankComponent> tank, ref SolutionChangedEvent args)
     {
-        if (args.SolutionId != tank.Comp.SolutionId)
+        if (args.Solution.Comp.Id != tank.Comp.SolutionId)
             return;
 
         UpdateTankHolderAppearance(tank);
@@ -278,7 +281,7 @@ public abstract class SharedRMCFlamerSystem : EntitySystem
         if (user != null && IsInContainer(user.Value))
             return;
 
-        if (!CanShootFlamer(flamer, fromCoordinates, toCoordinates, out var tiles, out var solution, out var reagent, out var tank))
+        if (!CanShootFlamer(flamer, user, fromCoordinates, toCoordinates, out var tiles, out var solution, out var reagent, out var tank))
             return;
 
         _audio.PlayPredicted(gun.Comp.SoundGunshotModified, gun, user);
@@ -306,11 +309,12 @@ public abstract class SharedRMCFlamerSystem : EntitySystem
 
     public bool TryGetPreviewTiles(
         Entity<RMCFlamerAmmoProviderComponent> flamer,
+        EntityUid? user,
         EntityCoordinates fromCoordinates,
         EntityCoordinates toCoordinates,
         [NotNullWhen(true)] out List<LineTile>? tiles)
     {
-        return CanShootFlamer(flamer, fromCoordinates, toCoordinates, out tiles, out _, out _, out _);
+        return CanShootFlamer(flamer, user, fromCoordinates, toCoordinates, out tiles, out _, out _, out _);
     }
 
     public bool IsInContainer(EntityUid user)
@@ -330,6 +334,7 @@ public abstract class SharedRMCFlamerSystem : EntitySystem
 
     private bool CanShootFlamer(
         Entity<RMCFlamerAmmoProviderComponent> flamer,
+        EntityUid? user,
         EntityCoordinates fromCoordinates,
         EntityCoordinates toCoordinates,
         [NotNullWhen(true)] out List<LineTile>? tiles,
@@ -387,6 +392,16 @@ public abstract class SharedRMCFlamerSystem : EntitySystem
 
         tiles.RemoveAll(tile => !HasFloor(tile.Coordinates));
 
+        if (user != null)
+        {
+            var userBounds = _lookup.GetWorldAABB(user.Value);
+            tiles.RemoveAll(tile =>
+            {
+                var tileBounds = Box2.CenteredAround(_transform.ToMapCoordinates(tile.Coordinates).Position, new Vector2(FireHalfExtent * 2));
+                return tileBounds.Intersects(userBounds);
+            });
+        }
+
         if (tiles.Count == 0)
         {
             tiles = null;
@@ -399,7 +414,7 @@ public abstract class SharedRMCFlamerSystem : EntitySystem
     private bool HasFloor(EntityCoordinates coordinates)
     {
         var mapCoordinates = _transform.ToMapCoordinates(coordinates);
-        if (!_mapManager.TryFindGridAt(mapCoordinates, out var gridUid, out var grid))
+        if (!_map.TryFindGridAt(mapCoordinates, out var gridUid, out var grid))
             return false;
 
         var indices = _map.WorldToTile(gridUid, grid, mapCoordinates.Position);

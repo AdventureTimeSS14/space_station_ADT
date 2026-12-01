@@ -60,9 +60,6 @@ construction-graph-tag-bluespace-anomaly-core = ядро блюспейс ано
 construction-graph-tag-paper = бумага
 
 # Одежда
-construction-graph-tag-miner-armor = костюм исследователя
-construction-graph-tag-reinforced-explorer-suit =  частично усиленный костюм исследователя
-construction-graph-tag-reinforced-explorer-suit-two = усиленный костюм исследователя
 construction-graph-gas-mask = противогаз
 
 # Тайлы
@@ -114,3 +111,7 @@ construction-graph-tag-welder = сварочный аппарат
 construction-graph-tag-archimedes-central-control-module = центральный модуль управления Архимеда
 construction-graph-tag-archimedes-peripherals-control-module = модуль управления периферией Архимеда
 
+construction-graph-tag-microphone = микрофон
+adt-construction-graph-tag-emergency-toolbox = аварийный ящик
+adt-construction-graph-tag-emergency-crowbar = аварийный лом
+adt-construction-graph-tag-crowbar = лом

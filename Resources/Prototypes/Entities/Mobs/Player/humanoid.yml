@@ -30,64 +30,52 @@
 
 ## Death Squad
 
-- type: entity
-  id: RandomHumanoidSpawnerDeathSquad
-  name: Death Squad Agent
-  suffix: ERTRole, Death Squad
-  components:
-    - type: Sprite
-      sprite: Clothing/OuterClothing/Hardsuits/deathsquad.rsi
-      state: icon
-    - type: RandomMetadata
-      nameSegments:
-      - NamesFirstDeadSquad
-      - NamesLastDeadSquadCallsign
-      nameFormat: name-format-standard
-    - type: RandomHumanoidSpawner
-      settings: DeathSquad
+# - type: entity
+#   id: RandomHumanoidSpawnerDeathSquad
+#   name: Death Squad Agent
+#   suffix: ERTRole, Death Squad
+#   components:
+#     - type: Sprite
+#       sprite: Clothing/OuterClothing/Hardsuits/deathsquad.rsi
+#       state: icon
+#     - type: RandomMetadata
+#       nameSegments:
+#       - NamesFirstDeadSquad
+#       - NamesLastDeadSquadCallsign
+#       nameFormat: name-format-standard
+#     - type: RandomHumanoidSpawner
+#       settings: DeathSquad
 
-- type: randomHumanoidSettings
-  id: DeathSquad
-  parent: EventHumanoidCentcomm
-  randomizeName: false
-  speciesBlacklist: # ADT-Tweak-start
-    - Diona
-    - Vox
-    - KoboltSpecies
-    - DemonSpecies
-    - NovakidSpecies
-    - TajaranSpecies
-    - UrsusSpecies
-    - Moth
-    - VulpkaninSpecies
-    - Shadekin
-    - Arachnid
-    - Reptilian
-    - SlimePerson
-    - Felinid
-    - Resomi
-    - Dwarf
-    - IPC
-    - DraskSpecies # ADT-Tweak-end
-  components:
-    - type: GhostRole
-      name: ghost-role-information-Death-Squad-name
-      description: ghost-role-information-Death-Squad-description
-      rules: ghost-role-information-Death-Squad-rules
-      raffle:
-        settings: short
-      mindRoles:
-      - MindRoleGhostRoleFamiliar
-      job: DeathSquad
-    - type: Loadout
-      prototypes: [ DeathSquadGear ]
-      roleLoadout: [ RoleSurvivalEVA ]
-    - type: GrantHellRip
-    - type: RandomMetadata
-      nameSegments:
-      - NamesFirstDeadSquad
-      - NamesLastDeadSquadCallsign
-      nameFormat: name-format-standard
+# - type: randomHumanoidSettings
+#   id: DeathSquad
+#   parent: EventHumanoidCentcomm
+#   randomizeName: false
+#   species: ADTSuperHuman
+#   components:
+#     - type: GhostRole
+#       name: ghost-role-information-Death-Squad-name
+#       description: ghost-role-information-Death-Squad-description
+#       rules: ghost-role-information-Death-Squad-rules
+#       raffle:
+#         settings: short
+#       mindRoles:
+#       - MindRoleGhostRoleFamiliar
+#       job: DeathSquad
+#     - type: Loadout
+#       prototypes: [ DeathSquadGear ]
+#       roleLoadout: [ RoleSurvivalEVA ]
+#     - type: AutoImplant
+#       implants:
+#       - MindShieldImplant
+#       - DeathRattleImplantCentcomm
+#       - FreedomImplant
+#       - DeathAcidifierImplant
+#     - type: GrantHellRip
+#     - type: RandomMetadata
+#       nameSegments:
+#       - NamesFirstDeadSquad
+#       - NamesLastDeadSquadCallsign
+#       nameFormat: name-format-standard
 
 
 # ## ERT Leader
@@ -526,6 +514,7 @@
     - Vox
     - KoboltSpecies
     - DemonSpecies
+    - CelecernSpecies
     - NovakidSpecies
     - TajaranSpecies
     - UrsusSpecies
@@ -578,6 +567,7 @@
     - Vox
     - KoboltSpecies
     - DemonSpecies
+    - CelecernSpecies
     - NovakidSpecies
     - TajaranSpecies
     - UrsusSpecies
@@ -594,15 +584,15 @@
     - DraskSpecies # ADT-Tweak-end
   parent: EventHumanoidMindShielded
   components:
-    - type: GhostRole
-      name: ghost-role-information-centcom-official-name
-      description: ghost-role-information-centcom-official-description
-      rules: ghost-role-information-nonantagonist-rules
-      raffle:
-        settings: default
-      job: CentralCommandOfficial
+    # - type: GhostRole # ADT tweak start
+    #   name: ghost-role-information-centcom-official-name
+    #   description: ghost-role-information-centcom-official-description
+    #   rules: ghost-role-information-nonantagonist-rules
+    #   raffle:
+    #     settings: default
+    #   job: CentralCommandOfficial # ADT tweak end
     - type: Loadout
-      prototypes: [ CentcommGear ]
+      prototypes: [ ADTCentcommGear ] # ADT tweak
       roleLoadout: [ RoleSurvivalStandard ]
 
 ## Syndicate
@@ -615,7 +605,10 @@
       sprite: Mobs/Species/Human/parts.rsi
       state: full
     - type: RandomMetadata
-      nameSegments: [ NamesDeathCommando ]
+      nameSegments:
+      - NamesDeathCommandoFirst
+      - NamesDeathCommandoLast
+      nameFormat: name-format-standard
     - type: RandomHumanoidSpawner
       settings: SyndicateAgent
 

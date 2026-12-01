@@ -1,4 +1,5 @@
 using System.Threading.Tasks;
+using Content.Server.ADT.Chat;
 using Content.Server.ADT.Deafness;
 using Content.Server.ADT.Language;
 using Content.Server.Chat.Systems;
@@ -9,6 +10,7 @@ using Content.Shared.ADT.TTS;
 using Content.Shared.Chat;
 using Content.Shared.GameTicking;
 using Content.Shared.Ghost;
+using Content.Shared.Ghost.Components;
 using Content.Shared.Players.RateLimiting;
 using Content.Shared.Radio;
 using Robust.Shared.Configuration;
@@ -21,14 +23,14 @@ namespace Content.Server.ADT.TTS;
 
 public sealed partial class TTSSystem : EntitySystem
 {
-    [Dependency] private readonly IConfigurationManager _cfg = default!;
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-    [Dependency] private readonly IRobustRandom _rng = default!;
-    [Dependency] private readonly ADTDeafnessSystem _deafness = default!;
-    [Dependency] private readonly ExamineSystem _examineSystem = default!;
-    [Dependency] private readonly LanguageSystem _language = default!;
-    [Dependency] private readonly SharedTransformSystem _xforms = default!;
-    [Dependency] private readonly TTSManager _ttsManager = default!;
+    [Dependency] private IConfigurationManager _cfg = default!;
+    [Dependency] private IPrototypeManager _prototypeManager = default!;
+    [Dependency] private IRobustRandom _rng = default!;
+    [Dependency] private ADTDeafnessSystem _deafness = default!;
+    [Dependency] private ExamineSystem _examineSystem = default!;
+    [Dependency] private LanguageSystem _language = default!;
+    [Dependency] private SharedTransformSystem _xforms = default!;
+    [Dependency] private TTSManager _ttsManager = default!;
 
     /// <summary>
     /// What a specific listener should hear.
@@ -80,7 +82,7 @@ public sealed partial class TTSSystem : EntitySystem
 
     public override void Initialize()
     {
-        _cfg.OnValueChanged(ADTTTSCVars.TTSEnabled, v => _isEnabled = v, true);
+        _cfg.OnValueChanged(ADTCCVars.TTSEnabled, v => _isEnabled = v, true);
 
         SubscribeLocalEvent<TTSComponent, EntitySpokeEvent>(OnEntitySpoke);
         SubscribeLocalEvent<RoundRestartCleanupEvent>(OnRoundRestartCleanup);
@@ -161,6 +163,11 @@ public sealed partial class TTSSystem : EntitySystem
             if (listener != uid && _deafness.IsDeafened(listener))
                 continue;
 
+            var hearEv = new CanHearVoiceEvent(uid, false);
+            RaiseLocalEvent(listener, ref hearEv);
+            if (hearEv.Cancelled)
+                continue;
+
             var variant = _language.CanUnderstand(listener, language)
                 ? TTSVariant.Clear
                 : TTSVariant.Foreign;
@@ -207,6 +214,11 @@ public sealed partial class TTSSystem : EntitySystem
 
             if (!HasComp<GhostHearingComponent>(listener) &&
                 !_examineSystem.InRangeUnOccluded(listener, uid, ChatSystem.WhisperMuffledRange))
+                continue;
+
+            var hearEv = new CanHearVoiceEvent(uid, true);
+            RaiseLocalEvent(listener, ref hearEv);
+            if (hearEv.Cancelled)
                 continue;
 
             bool muffled;

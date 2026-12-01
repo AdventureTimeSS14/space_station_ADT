@@ -24,11 +24,12 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared.Emoting;
 using System.Linq;
 using Content.Shared.ADT.Areas;
 using Content.Shared.ADT.Grab;
 using Content.Shared.ADT.MartialArts;
-using Content.Goobstation.Shared.Changeling.Components; // ADT-Tweak
+using Content.Shared.Changeling.Components;
 using Content.Shared.Stealth.Components;
 using Content.Shared.Heretic;
 using Content.Shared.ADT.BackStab;
@@ -117,6 +118,7 @@ public abstract partial class SharedMartialArtsSystem : EntitySystem
     [Dependency] private readonly ThrowingSystem _throwing = default!;
     [Dependency] private readonly SharedGravitySystem _gravity = default!;
     [Dependency] private readonly AreaSystem _area = default!;
+    [Dependency] private readonly SharedAnimatedEmotesSystem _emotes = default!;
 
     public static readonly EntProtoId MartsGenericSlow = "MartialArtsGenericSlowdownEffect";
 
@@ -132,7 +134,6 @@ public abstract partial class SharedMartialArtsSystem : EntitySystem
         InitializeNinjutsu();
         InitializeHellRip();
         InitializePtsd();
-        InitializeCookbookTechnique();
         InitializeCanPerformCombo();
         InitializeWeaponCombos();
         InitializeTonfa();
@@ -171,7 +172,10 @@ public abstract partial class SharedMartialArtsSystem : EntitySystem
         while (query.MoveNext(out var ent, out var comp))
         {
             if (comp.CurrentTarget != null && TerminatingOrDeleted(comp.CurrentTarget.Value))
+            {
                 comp.CurrentTarget = null;
+                Dirty(ent, comp);
+            }
 
             if (_timing.CurTime < comp.ResetTime
                 || comp.LastAttacks.Count == 0
@@ -329,9 +333,9 @@ public abstract partial class SharedMartialArtsSystem : EntitySystem
         return new()
         {
             Coefficients = specifier.DamageDict
-                .ToDictionary(x => x.Key.Id, _ => multiplier),
-            FlatReduction = specifier.DamageDict
-                .ToDictionary(x => x.Key.Id, _ => -modifier), // Minus mod because it subtracts values from damage
+                .ToDictionary(x => x.Key, _ => multiplier),
+            FlatReductions = specifier.DamageDict
+                .ToDictionary(x => x.Key, _ => -modifier),
         };
     }
 
@@ -486,7 +490,7 @@ public abstract partial class SharedMartialArtsSystem : EntitySystem
         if (!_netManager.IsServer || MetaData(user).EntityLifeStage >= EntityLifeStage.Terminating)
             return false;
 
-        if (HasComp<ChangelingComponent>(user))
+        if (HasComp<ChangelingIdentityComponent>(user))
         {
             _popupSystem.PopupEntity(Loc.GetString("cqc-fail-changeling"), user, user);
             return false;

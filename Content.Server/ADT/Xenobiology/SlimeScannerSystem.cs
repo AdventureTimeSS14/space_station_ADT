@@ -16,12 +16,12 @@ namespace Content.Server.ADT.Xenobiology;
 
 public sealed partial class SlimeScannerSystem : EntitySystem
 {
-    [Dependency] private readonly IPrototypeManager _prot = default!;
-    [Dependency] private readonly UserInterfaceSystem _uiSystem = default!;
-    [Dependency] private readonly SharedDoAfterSystem _doAfterSystem = default!;
-    [Dependency] private readonly SharedAudioSystem _audioSystem = default!;
-    [Dependency] private readonly XenobiologySystem _xenobio = default!;
-    [Dependency] private readonly IConfigurationManager _cfg = default!;
+    [Dependency] private IPrototypeManager _prot = default!;
+    [Dependency] private UserInterfaceSystem _uiSystem = default!;
+    [Dependency] private SharedDoAfterSystem _doAfterSystem = default!;
+    [Dependency] private SharedAudioSystem _audioSystem = default!;
+    [Dependency] private XenobiologySystem _xenobio = default!;
+    [Dependency] private IConfigurationManager _cfg = default!;
 
     public override void Initialize()
     {
@@ -102,7 +102,7 @@ public sealed partial class SlimeScannerSystem : EntitySystem
             var slimeEnt = new Entity<SlimeComponent>(target, slime);
             var density = _xenobio.GetLocalSlimeDensity(slimeEnt);
             var slowdown = _xenobio.GetBreedingSlowdown(slimeEnt);
-            var maxSlimes = _cfg.GetCVar(SimpleStationCCVars.XenobiologyMaxSlimesPerGrid);
+            var maxSlimes = _cfg.GetCVar(ADTCCVars.XenobiologyMaxSlimesPerGrid);
 
             return new SlimeScannerScannedMessage(
                 GetNetEntity(target),

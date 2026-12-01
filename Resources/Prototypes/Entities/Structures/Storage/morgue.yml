@@ -20,6 +20,7 @@
       visible: false
       map: ["enum.MorgueVisualLayers.Light"]
       shader: unshaded
+    drawdepth: FloorObjects
   - type: Clickable
   - type: InteractionOutline
   - type: Physics
@@ -34,7 +35,7 @@
         mask:
         - MachineMask
         layer:
-        - HalfWallLayer
+        - MachineLayer
   - type: EntityStorage
     isCollidableWhenOpen: true
     showContents: false
@@ -161,3 +162,4 @@
           False: { visible: false }
   - type: Transform
     anchored: true
+  - type: RequireProjectileTarget
