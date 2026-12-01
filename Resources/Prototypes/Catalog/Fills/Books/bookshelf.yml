@@ -36,7 +36,7 @@
         - id: BookClones
         - id: BookDAM
         - id: BookFaks
-        - id: BookFamalis
+        # - id: BookFamalis # ADT-Tweak
         - id: BookGrav
         - id: BookHalifat
         - id: BookRedspace
@@ -44,16 +44,16 @@
         - id: BookZP
         - id: BookUSSP
         - id: BookMirt
-        - id: BookGior
-        - id: BookSNK
-        - id: BookUmpor
-        - id: BookNooc
+        # - id: BookGior # ADT-Tweak
+        # - id: BookSNK # ADT-Tweak
+        # - id: BookUmpor # ADT-Tweak
+        # - id: BookNooc # ADT-Tweak
         - id: BookNakamura
         - id: BookVitz
-        - id: BookGefest
-        - id: BookConarex
+        # - id: BookGefest # ADT-Tweak
+        # - id: BookConarex # ADT-Tweak
         - id: BookPetr
-        - id: BookSaibasan
+        # - id: BookSaibasan # ADT-Tweak
         - id: BookUnath1
         - id: BookUnath2
         - id: BookDione

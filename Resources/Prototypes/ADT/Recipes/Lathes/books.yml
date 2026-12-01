@@ -369,11 +369,6 @@
 
 - type: latheRecipe
   parent: ADTBaseBookRecipe
-  id: ADTBookRecipeBookFamalis
-  result: BookFamalis
-
-- type: latheRecipe
-  parent: ADTBaseBookRecipe
   id: ADTBookRecipeBookGrav
   result: BookGrav
 
@@ -409,26 +404,6 @@
 
 - type: latheRecipe
   parent: ADTBaseBookRecipe
-  id: ADTBookRecipeBookGior
-  result: BookGior
-
-- type: latheRecipe
-  parent: ADTBaseBookRecipe
-  id: ADTBookRecipeBookSNK
-  result: BookSNK
-
-- type: latheRecipe
-  parent: ADTBaseBookRecipe
-  id: ADTBookRecipeBookUmpor
-  result: BookUmpor
-
-- type: latheRecipe
-  parent: ADTBaseBookRecipe
-  id: ADTBookRecipeBookNooc
-  result: BookNooc
-
-- type: latheRecipe
-  parent: ADTBaseBookRecipe
   id: ADTBookRecipeBookNakamura
   result: BookNakamura
 
@@ -439,23 +414,8 @@
 
 - type: latheRecipe
   parent: ADTBaseBookRecipe
-  id: ADTBookRecipeBookGefest
-  result: BookGefest
-
-- type: latheRecipe
-  parent: ADTBaseBookRecipe
-  id: ADTBookRecipeBookConarex
-  result: BookConarex
-
-- type: latheRecipe
-  parent: ADTBaseBookRecipe
   id: ADTBookRecipeBookPetr
   result: BookPetr
-
-- type: latheRecipe
-  parent: ADTBaseBookRecipe
-  id: ADTBookRecipeBookSaibasan
-  result: BookSaibasan
 
 - type: latheRecipe
   parent: ADTBaseBookRecipe
