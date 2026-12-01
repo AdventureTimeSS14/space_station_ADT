@@ -1,6 +1,6 @@
 - type: entity
   parent: MarkerBase
-  id: WoodenSupportSpawner
+  id: ADTWoodenSupportSpawner
   name: wooden support spawner
   components:
   - type: Sprite
