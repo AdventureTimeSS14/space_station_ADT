@@ -1,3 +1,4 @@
+using Content.Shared.ADT.Prediction; // ADT-Tweak
 using Content.Shared.Audio;
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Database;
@@ -27,6 +28,7 @@ namespace Content.Shared.Fluids.EntitySystems;
 public sealed partial class DrainSystem : EntitySystem
 {
     [Dependency] private EntityLookupSystem _lookup = default!;
+    [Dependency] private SharedPredictionScopeSystem _predictionScope = default!; // ADT-Tweak
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private SharedAmbientSoundSystem _ambientSound = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
@@ -129,10 +131,13 @@ public sealed partial class DrainSystem : EntitySystem
     {
         base.Update(frameTime);
 
-        var query = EntityQueryEnumerator<DrainComponent>();
+        var query = _predictionScope.Query<DrainComponent>(); // ADT-Tweak
         var curTime = _timing.CurTime;
         while (query.MoveNext(out var uid, out var drain))
         {
+            if (_predictionScope.SkipStale(ref drain.NextUpdate, drain.DrainInterval)) // ADT-Tweak
+                continue; // ADT-Tweak
+
             if (curTime < drain.NextUpdate)
                 continue;
 

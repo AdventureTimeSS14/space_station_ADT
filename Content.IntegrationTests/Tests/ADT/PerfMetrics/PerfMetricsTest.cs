@@ -1,0 +1,211 @@
+using System.Collections.Generic;
+using System.Linq;
+using System.Text.Json;
+using Content.IntegrationTests.Pair;
+using Content.Server.ADT.PerfMetrics;
+using Content.Server.Administration.Managers;
+using Content.Server.EUI;
+using Content.Shared.ADT.CCVar;
+using Content.Shared.ADT.PerfMetrics;
+
+namespace Content.IntegrationTests.Tests.ADT.PerfMetrics;
+
+[TestFixture]
+public sealed class PerfMetricsTest
+{
+    private const int CsvColumns = 30;
+
+    private static async Task<bool> WaitForRows(TestPair pair, PerfMetricsSystem metrics, int clientRows, int serverRows)
+    {
+        var deadline = DateTime.UtcNow + TimeSpan.FromSeconds(30);
+        while (DateTime.UtcNow < deadline)
+        {
+            await pair.RunTicksSync(5);
+            await Task.Delay(50);
+            var done = false;
+            await pair.Server.WaitPost(() => done = metrics.ClientRows.Count >= clientRows && metrics.ServerRows.Count >= serverRows);
+            if (done)
+                return true;
+        }
+
+        return false;
+    }
+
+    private static List<string> ParseCsvLine(string line)
+    {
+        var fields = new List<string>();
+        var current = new System.Text.StringBuilder();
+        var quoted = false;
+        for (var i = 0; i < line.Length; i++)
+        {
+            var c = line[i];
+            if (quoted)
+            {
+                if (c == '"' && i + 1 < line.Length && line[i + 1] == '"')
+                {
+                    current.Append('"');
+                    i++;
+                }
+                else if (c == '"')
+                {
+                    quoted = false;
+                }
+                else
+                {
+                    current.Append(c);
+                }
+            }
+            else if (c == '"')
+            {
+                quoted = true;
+            }
+            else if (c == ',')
+            {
+                fields.Add(current.ToString());
+                current.Clear();
+            }
+            else
+            {
+                current.Append(c);
+            }
+        }
+
+        fields.Add(current.ToString());
+        return fields;
+    }
+
+    [Test]
+    public async Task ReportsAreCollectedAndExported()
+    {
+        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Connected = true });
+        var metrics = pair.Server.System<PerfMetricsSystem>();
+
+        await pair.Server.WaitPost(() =>
+        {
+            pair.Server.CfgMan.SetCVar(ADTCCVars.PerfMetricsInterval, 2f);
+            pair.Server.CfgMan.SetCVar(ADTCCVars.PerfMetricsEnabled, true);
+            metrics.Clear();
+        });
+
+        Assert.That(await WaitForRows(pair, metrics, 2, 1), Is.True, "Отчёты клиента не дошли до сервера");
+
+        await pair.Server.WaitPost(() =>
+        {
+            var row = metrics.ClientRows.First();
+            Assert.That(row.Report.Frames, Is.GreaterThan(0));
+            Assert.That(row.Report.P95FrameMs, Is.GreaterThanOrEqualTo(row.Report.P50FrameMs));
+            Assert.That(row.Report.MaxFrameMs, Is.GreaterThanOrEqualTo(row.Report.P99FrameMs));
+            Assert.That(row.Player, Is.Not.Empty);
+
+            using var json = JsonDocument.Parse(metrics.ExportJson());
+            Assert.That(json.RootElement.GetProperty("client").GetArrayLength(), Is.EqualTo(metrics.ClientRows.Count));
+            Assert.That(json.RootElement.GetProperty("server").GetArrayLength(), Is.EqualTo(metrics.ServerRows.Count));
+
+            var lines = metrics.ExportCsv().Split('\n', StringSplitOptions.RemoveEmptyEntries).Select(l => l.TrimEnd('\r')).ToList();
+            Assert.That(lines.Count, Is.EqualTo(1 + metrics.ClientRows.Count + metrics.ServerRows.Count));
+            foreach (var line in lines)
+            {
+                Assert.That(ParseCsvLine(line).Count, Is.EqualTo(CsvColumns), line);
+            }
+
+            var state = metrics.BuildState();
+            Assert.That(state.ClientRows, Is.EqualTo(metrics.ClientRows.Count));
+            Assert.That(state.Groups.Sum(g => g.Samples), Is.EqualTo(metrics.ClientRows.Count));
+
+            pair.Server.CfgMan.SetCVar(ADTCCVars.PerfMetricsInterval, ADTCCVars.PerfMetricsInterval.DefaultValue);
+            metrics.Clear();
+        });
+
+        await pair.CleanReturnAsync();
+    }
+
+    [Test]
+    public async Task InvalidReportsAreRejected()
+    {
+        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Connected = true });
+        var metrics = pair.Server.System<PerfMetricsSystem>();
+
+        await pair.Server.WaitPost(() =>
+        {
+            pair.Server.CfgMan.SetCVar(ADTCCVars.PerfMetricsInterval, 600f);
+            pair.Server.CfgMan.SetCVar(ADTCCVars.PerfMetricsEnabled, false);
+        });
+        await pair.RunTicksSync(5);
+        await pair.Server.WaitPost(() =>
+        {
+            pair.Server.CfgMan.SetCVar(ADTCCVars.PerfMetricsEnabled, true);
+            metrics.Clear();
+        });
+        await pair.RunTicksSync(5);
+
+        await pair.Client.WaitPost(() =>
+        {
+            pair.Client.EntMan.EntityNetManager.SendSystemNetworkMessage(new ClientPerfReportEvent
+            {
+                WindowSeconds = 10,
+                Frames = 100,
+                AvgFrameMs = float.NaN,
+                P50FrameMs = 1,
+                P95FrameMs = 1,
+                P99FrameMs = 1,
+                MaxFrameMs = 1,
+            });
+            pair.Client.EntMan.EntityNetManager.SendSystemNetworkMessage(new ClientPerfReportEvent
+            {
+                WindowSeconds = 10,
+                Frames = 10,
+                SlowFrames33 = 50,
+            });
+        });
+        await pair.RunTicksSync(5);
+
+        await pair.Server.WaitPost(() =>
+        {
+            Assert.That(metrics.ClientRows.Any(r => !float.IsFinite(r.Report.AvgFrameMs) || r.Report.SlowFrames33 > r.Report.Frames), Is.False);
+            pair.Server.CfgMan.SetCVar(ADTCCVars.PerfMetricsInterval, ADTCCVars.PerfMetricsInterval.DefaultValue);
+        });
+        await pair.CleanReturnAsync();
+    }
+
+    [Test]
+    public async Task OnlyHostCanUsePanel()
+    {
+        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Connected = true });
+        var admin = pair.Server.ResolveDependency<IAdminManager>();
+        var euiManager = pair.Server.ResolveDependency<EuiManager>();
+
+        PerfMetricsEui? eui = null;
+        await pair.Server.WaitPost(() =>
+        {
+            var session = pair.Server.PlayerMan.Sessions.First();
+            Assert.That(PerfMetricsEui.CanUse(admin, session), Is.True, "Тестовый клиент должен быть хостом");
+            eui = new PerfMetricsEui();
+            euiManager.OpenEui(eui, session);
+        });
+        await pair.RunTicksSync(5);
+        Assert.That(eui!.IsShutDown, Is.False);
+
+        await pair.Server.WaitPost(() =>
+        {
+            var session = pair.Server.PlayerMan.Sessions.First();
+            admin.DeAdmin(session);
+            Assert.That(PerfMetricsEui.CanUse(admin, session), Is.False);
+        });
+        await pair.RunTicksSync(5);
+        Assert.That(eui.IsShutDown, Is.True, "Окно должно закрыться после потери прав");
+
+        PerfMetricsEui? second = null;
+        await pair.Server.WaitPost(() =>
+        {
+            var session = pair.Server.PlayerMan.Sessions.First();
+            second = new PerfMetricsEui();
+            euiManager.OpenEui(second, session);
+        });
+        await pair.RunTicksSync(5);
+        Assert.That(second!.IsShutDown, Is.True, "Окно не должно открываться без прав хоста");
+
+        await pair.Server.WaitPost(() => admin.ReAdmin(pair.Server.PlayerMan.Sessions.First()));
+        await pair.RunTicksSync(5);
+        await pair.CleanReturnAsync();
+    }
+}
