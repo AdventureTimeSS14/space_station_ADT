@@ -259,8 +259,12 @@
     - type: SizeAttributeWhitelist # Frontier
       tall: true
       tallscale: 1
+      high: true
+      highscale: 0.95
+      low: true
+      lowscale: 0.85
       short: true
-      shortscale: 0.82
+      shortscale: 0.8
     - type: NightVision
       innate: true
       shader: ADTModernNightVisionShaderMedium
