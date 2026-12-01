@@ -38,8 +38,8 @@
     #   prob: 0.1
     - id: SubXenoborgs
       prob: 0.05
-    # - id: Changeling # ADT-Tweak генокрады не в подрежимах
-    #   prob: 0.25
+    - id: Changeling # ADT-Tweak генокрады
+      prob: 0.25
 
 - type: entity
   parent: BaseGameRule
@@ -51,8 +51,8 @@
       prob: 0.5
     - id: SubXenoborgs
       prob: 0.05
-    # - id: Changeling # ADT-Tweak генокрады не в подрежимах
-    #   prob: 0.25
+    - id: Changeling # ADT-Tweak генокрады
+      prob: 0.25
 
 - type: entity
   parent: BaseGameRule
@@ -66,8 +66,8 @@
     #- id: SubWizard
     #  prob: 0.05
     #ADT-Tweak-End
-    # - id: Changeling # ADT-Tweak генокрады не в подрежимах
-    #   prob: 0.25
+    - id: Changeling # ADT-Tweak генокрады
+      prob: 0.25
 
 - type: entity
   parent: BaseGameRule
@@ -77,8 +77,8 @@
     rules:
     - id: Thief
       prob: 0.5
-    # - id: Changeling # ADT-Tweak генокрады не в подрежимах
-    #   prob: 0.25
+    - id: Changeling # ADT-Tweak генокрады
+      prob: 0.25
 
 - type: entity
   parent: BaseGameRule

@@ -2,7 +2,7 @@
   id: ADT_Saltern
   mapName: 'Saltern'
   mapPath: /Maps/ADTMaps/ADTStations/adt_saltern.yml
-  minPlayers: 20
+  minPlayers: 0
   maxPlayers: 35
   fallback: true
   stations:

@@ -61,7 +61,6 @@
         Structural: 20
     soundHit:
       collection: MetalThud
-  - type: ADTNoWideAttack # ADT-Tweak
   - type: Puller
     needsHands: false
   - type: InputMover
@@ -122,6 +121,8 @@
       - !type:DoActsBehavior
         acts: ["Destruction"]
   # ADT-tweak-Start
+  - type: ADTNoWideAttack
+  - type: Grabbable
   - type: ADTMech
   - type: PointLight
     enabled: false
