@@ -1,2 +1,2 @@
-ent-WoodenSupportSpawner = спавнер деревянная опора
+ent-ADTWoodenSupportSpawner = спавнер деревянная опора
     .desc = { ent-MarkerBase.desc }
