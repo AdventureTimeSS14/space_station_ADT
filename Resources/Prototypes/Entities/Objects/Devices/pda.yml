@@ -856,6 +856,11 @@
     borderColor: "#d7d7d0"
     accentHColor: "#447987"
     accentVColor: "#447987"
+    accentOverlays:
+    - color: "#CCCC00"
+      bandInset: 170
+      start: 0.5
+      end: 1
   - type: Icon
     state: pda-cmo
 

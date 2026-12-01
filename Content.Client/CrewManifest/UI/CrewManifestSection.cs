@@ -101,15 +101,16 @@ public sealed class CrewManifestSection : BoxContainer
         };
         text.AddChild(new Label
         {
-            Text = entry.Name,
+            Text = entry.JobTitle,
             StyleClasses = { "LabelKeyText" },
             VerticalAlignment = VAlignment.Center,
         });
         text.AddChild(new Label
         {
-            Text = entry.JobTitle,
+            Text = entry.Name,
             StyleClasses = { "LabelSubText" },
             VerticalAlignment = VAlignment.Center,
+            HorizontalAlignment = HAlignment.Right,
             Margin = new Thickness(8, 0, 0, 0),
             ClipText = true,
             HorizontalExpand = true,

@@ -17,6 +17,8 @@ public sealed partial class HealthAnalyzerWindow : BaseWindow   //ADT-Tweak - Ne
         RobustXamlLoader.Load(this);
         //ADT-Tweak Start
         CloseButton.OnPressed += _ => Close();
+        ScanTab.OnPressed += _ => ShowPage(false);
+        ThreatsTab.OnPressed += _ => ShowPage(true);
         ApplyMonitorTheme(DefaultSecondary);
         //ADT-Tweak End
     }
@@ -24,6 +26,13 @@ public sealed partial class HealthAnalyzerWindow : BaseWindow   //ADT-Tweak - Ne
     public void Populate(HealthAnalyzerScannedUserMessage msg)
     {
         HealthAnalyzer.Populate(msg.State);
+    }
+
+    private void ShowPage(bool threats)
+    {
+        HealthAnalyzer.ShowThreats(threats);
+        ScanTab.IsCurrent = !threats;
+        ThreatsTab.IsCurrent = threats;
     }
 
     //ADT-Tweak Start: New UI Theme

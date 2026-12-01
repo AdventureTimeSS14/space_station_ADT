@@ -49,6 +49,9 @@ namespace Content.Client.PDA
         public event Action<EntityUid>? OnInstallButtonPressed;
         // ADT-Tweak Start
         public event Action? OnLeftMedTekView;
+        public event Action? OnHistoryTabSelected;
+        public event Action? OnHistoryCloseRequested;
+        public event Action? OnProgramTitleSelected;
         public event Action<int>? OnViewChanged;
 
         private PdaInteriorPalette? _interiorPalette;
@@ -69,6 +72,7 @@ namespace Content.Client.PDA
             EjectIdButton.IconTexture = new SpriteSpecifier.Texture(new("/Textures/Interface/eject.png"));
             EjectPaiButton.IconTexture = new SpriteSpecifier.Texture(new("/Textures/Interface/pai.png"));
             ProgramCloseButton.IconTexture = new SpriteSpecifier.Texture(new("/Textures/Interface/Nano/cross.svg.png"));
+            HistoryCloseButton.IconTexture = new SpriteSpecifier.Texture(new("/Textures/Interface/Nano/cross.svg.png"));
 
 
             /// Переменная для получения <see cref="SharedPopupSystem"/>
@@ -76,6 +80,8 @@ namespace Content.Client.PDA
             HomeButton.OnPressed += _ =>
             {
                 NotifyLeftMedTek(); // ADT-Tweak
+                if (_currentView == HealthScanViewIndex)
+                    HideProgramHeader();
                 ToHomeScreen();
             };
 
@@ -102,6 +108,16 @@ namespace Content.Client.PDA
                 ChangeView(SettingsView);
             };
 
+            HistoryTab.OnPressed += _ =>
+            {
+                if (!HistoryTab.Visible)
+                    return;
+
+                ShowHistoryTab();
+            };
+
+            HistoryCloseButton.OnPressed += _ => CloseHistoryTab();
+
             HealthScanTab.OnPressed += _ => SetHealthSubTab(false);
             HealthThreatsTab.OnPressed += _ => SetHealthSubTab(true);
 
@@ -111,6 +127,8 @@ namespace Content.Client.PDA
                 ProgramListButton.IsCurrent = false;
                 SettingsButton.IsCurrent = false;
                 ProgramTitle.IsCurrent = true;
+                HistoryTab.IsCurrent = false;
+                OnProgramTitleSelected?.Invoke();
 
                 // ADT-Tweak Start: MedTek uses the program title tab
                 if (_currentView == HealthScanViewIndex)
@@ -315,7 +333,32 @@ namespace Content.Client.PDA
             ProgramCloseButton.Visible = false;
             ProgramListButton.Visible = true;
             SettingsButton.Visible = true;
+            CloseHistoryTab();
             SetHealthSubTabsVisible(false);
+        }
+
+        /// Opens the crime-history tab beside the current program. The program tab stays.
+        public void ShowHistoryTab()
+        {
+            HistoryTab.Visible = true;
+            HistoryTab.IsCurrent = true;
+            HistoryCloseButton.Visible = true;
+            ProgramTitle.IsCurrent = false;
+            OnHistoryTabSelected?.Invoke();
+        }
+
+        /// Closes the crime-history tab and returns to the program.
+        public void CloseHistoryTab()
+        {
+            if (!HistoryTab.Visible && !HistoryCloseButton.Visible)
+                return;
+
+            HistoryTab.Visible = false;
+            HistoryTab.IsCurrent = false;
+            HistoryCloseButton.Visible = false;
+            if (ProgramTitle.Visible)
+                ProgramTitle.IsCurrent = true;
+            OnHistoryCloseRequested?.Invoke();
         }
 
         /// <summary>
@@ -323,6 +366,7 @@ namespace Content.Client.PDA
         /// </summary>
         public void ToProgramView(string title)
         {
+            CloseHistoryTab();
             HomeButton.IsCurrent = false;
             ProgramListButton.IsCurrent = false;
             SettingsButton.IsCurrent = false;

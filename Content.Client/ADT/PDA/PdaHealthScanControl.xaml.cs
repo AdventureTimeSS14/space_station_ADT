@@ -114,7 +114,6 @@ public sealed partial class PdaHealthScanControl : BoxContainer
             ChemicalsDivider.Visible = false;
             ChemicalsContainer.Visible = false;
             ChemicalsHeader.Visible = false;
-            ChemicalsScroll.Visible = false;
             TraumaTotalLabel.Text = string.Empty;
             DrawThreats(null);
             return;
@@ -345,7 +344,6 @@ public sealed partial class PdaHealthScanControl : BoxContainer
         ChemicalsDivider.Visible = hasChemicals;
         ChemicalsContainer.Visible = hasChemicals;
         ChemicalsHeader.Visible = hasChemicals;
-        ChemicalsScroll.Visible = hasChemicals;
 
         if (!hasChemicals || reagents == null)
             return;

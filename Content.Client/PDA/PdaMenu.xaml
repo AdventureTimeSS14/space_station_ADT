@@ -11,6 +11,9 @@
 
         <pda:PdaNavigationButton Name="ProgramTitle" Access="Public" BorderThickness="0 0 0 2" CurrentTabBorderThickness="2 0 2 2"
                                  ActiveBgColor="#202023" Visible="False"/>
+        <pda:PdaNavigationButton Name="HistoryTab" Access="Public" Visible="False" MinWidth="100"
+                                 BorderThickness="0 0 0 2" CurrentTabBorderThickness="2 0 2 0"
+                                 LabelText="{Loc 'wanted-list-history-label'}"/>
         <pda:PdaNavigationButton Name="HealthScanTab" Access="Public" Visible="False" MinWidth="72"
                                  BorderThickness="0 0 0 2" CurrentTabBorderThickness="0 0 2 0"
                                  LabelText="{Loc 'comp-pda-ui-health-scan-tab-scan'}"/>
@@ -20,6 +23,8 @@
 
         <pda:PdaNavigationButton HorizontalExpand="True" BorderThickness="0 0 0 2"/>
 
+        <pda:PdaNavigationButton Name="HistoryCloseButton" Access="Public" IconScale="0.5 0.5" BorderThickness="0 0 2 2"
+                                 Visible="False" IsActive="False" SetWidth="32"/>
         <pda:PdaNavigationButton Name="ProgramCloseButton" Access="Public" IconScale="0.5 0.5" BorderThickness="0 0 2 2"
                                  Visible="False" IsActive="False" SetWidth="32"/>
 

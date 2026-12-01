@@ -3,6 +3,7 @@
                          xmlns:ui="clr-namespace:Content.Client.HealthAnalyzer.UI"
                          xmlns:crew="clr-namespace:Content.Client.ADT.Medical.CrewMonitoring"
                          xmlns:adt="clr-namespace:Content.Client.ADT.PDA"
+                         xmlns:pda="clr-namespace:Content.Client.PDA"
                          x:Class="Content.Client.HealthAnalyzer.UI.HealthAnalyzerWindow"
                          MouseFilter="Stop"
                          MinSize="700 500"
@@ -10,14 +11,20 @@
     <PanelContainer Name="Background" StyleClasses="PdaBackgroundRect" />
     <PanelContainer Name="Border" StyleClasses="PdaBorderRect" />
     <BoxContainer Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True">
-        <BoxContainer SetHeight="26" Margin="4 2 8 0" Orientation="Horizontal">
+        <BoxContainer SetHeight="32" Margin="4 2 8 0" Orientation="Horizontal">
             <Label Text="{Loc 'comp-pda-ui-health-scan-title'}"
                    StyleClasses="FancyWindowTitle"
                    VerticalAlignment="Center"
-                   Margin="8 0 0 0"
-                   HorizontalExpand="True" />
+                   Margin="8 0 8 0" />
+            <Control HorizontalExpand="True"/>
+            <pda:PdaNavigationButton Name="ScanTab" Access="Public" MinWidth="72" IsCurrent="True"
+                                     BorderThickness="0 0 0 2" CurrentTabBorderThickness="0 0 2 0"
+                                     LabelText="{Loc 'comp-pda-ui-health-scan-tab-scan'}"/>
+            <pda:PdaNavigationButton Name="ThreatsTab" Access="Public" MinWidth="72"
+                                     BorderThickness="0 0 0 2" CurrentTabBorderThickness="2 0 2 0"
+                                     LabelText="{Loc 'comp-pda-ui-health-scan-tab-threats'}"/>
             <TextureButton Name="CloseButton" StyleClasses="windowCloseButton"
-                           VerticalAlignment="Center" Margin="0 4 4 0"/>
+                           VerticalAlignment="Center" Margin="8 4 4 0"/>
         </BoxContainer>
         <Control Margin="18 0" RectClipContent="True" VerticalExpand="True" HorizontalExpand="True">
             <PanelContainer Name="ContentBorder" StyleClasses="PdaBackground"/>

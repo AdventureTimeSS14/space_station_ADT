@@ -3,6 +3,7 @@ using Content.Server.ADT.Addiction; // ADT-Tweak
 using Content.Server.ADT.Virology;
 using Content.Shared.ADT.Virology.Components;
 using Content.Shared.Body.Components;
+using Content.Shared.Chemistry.Components;
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Damage.Components;
 using Content.Shared.DoAfter;
@@ -307,10 +308,11 @@ public sealed partial class HealthAnalyzerSystem : EntitySystem
         var bloodAmount = float.NaN;
         var bleeding = false;
         var unrevivable = false;
+        Solution? bloodSolution = null;
 
         if (TryComp<BloodstreamComponent>(entity, out var bloodstream) &&
             _solutionContainerSystem.ResolveSolution(entity, bloodstream.BloodSolutionName,
-                ref bloodstream.BloodSolution, out var bloodSolution))
+                ref bloodstream.BloodSolution, out bloodSolution))
         {
             bloodAmount = _bloodstreamSystem.GetBloodLevel(entity);
             bleeding = bloodstream.BleedAmount > 0;
@@ -321,14 +323,11 @@ public sealed partial class HealthAnalyzerSystem : EntitySystem
 
         // ADT-Tweak start: - Get a list of metabolizing chemicals
         List<(string ReagentId, FixedPoint2 Quantity)>? metabolizingReagents = null;
-        if (TryComp<BloodstreamComponent>(target, out var bloodstreamComp) &&
-            _solutionContainerSystem.TryGetSolution(target.Value, BloodstreamComponent.DefaultBloodSolutionName, out _, out var chemicalsSolution))
+        if (bloodSolution != null)
         {
             metabolizingReagents = new List<(string, FixedPoint2)>();
-            foreach (var (reagent, quantity) in chemicalsSolution.Contents)
-            {
+            foreach (var (reagent, quantity) in bloodSolution.Contents)
                 metabolizingReagents.Add((reagent.Prototype, quantity));
-            }
         }
         // ADT-Tweak end
 

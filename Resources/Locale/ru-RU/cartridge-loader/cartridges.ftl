@@ -74,9 +74,12 @@ wanted-list-program-name = Список разыскиваемых
 wanted-list-label-no-records = Всё спокойно, ковбой.
 wanted-list-search-placeholder = Поиск по имени и статусу
 wanted-list-age-label = [color=darkgray]Возраст:[/color] [color=white]{ $age }[/color]
-wanted-list-job-label = [color=darkgray]Должность:[/color] [color=white]{ $job }[/color]
+wanted-list-job-label = [color=darkgray]Должность:[/color]
+wanted-list-job-name = [color=white]{ $job }[/color]
 wanted-list-species-label = [color=darkgray]Вид:[/color] [color=white]{ $species }[/color]
 wanted-list-gender-label = [color=darkgray]Гендер:[/color] [color=white]{ $gender }[/color]
+wanted-list-fingerprint-label = [color=darkgray]Отпечатки:[/color] [color=white]{ $fingerprint }[/color]
+wanted-list-dna-label = [color=darkgray]ДНК:[/color] [color=white]{ $dna }[/color]
 wanted-list-reason-label = [color=darkgray]Причина:[/color] [color=white]{ $reason }[/color]
 wanted-list-unknown-reason-label = неизвестная причина
 wanted-list-initiator-label = [color=darkgray]Инициатор:[/color] [color=white]{ $initiator }[/color]
@@ -91,6 +94,7 @@ wanted-list-status-label = [color=darkgray]статус:[/color] { $status ->
         [eliminated] [color=gray]ликвидирован[/color]
        *[other] нет
     }
+wanted-list-history-label = История
 wanted-list-history-table-time-col = Время
 wanted-list-history-table-reason-col = Преступление
 wanted-list-history-table-initiator-col = Инициатор
