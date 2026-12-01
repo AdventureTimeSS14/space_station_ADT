@@ -93,3 +93,8 @@ adt-figurines-plushie-erich-stohl-1 = Не трогай руку.
 adt-figurines-plushie-erich-stohl-2 = Скрипит? Это протез, не я.
 adt-figurines-plushie-erich-stohl-3 = Где тут бар?
 adt-figurines-plushie-erich-stohl-4 = Мне и одной руки хватит.
+
+adt-figurines-plushie-flaio-1 = И если ты долго смотришь в бездну, то бездна тоже смотрит в тебя
+adt-figurines-plushie-flaio-2 = Какой сегодня красивый космос, не так ли?
+adt-figurines-plushie-flaio-3 = Еще одна дверь, еще один вопрос..
+adt-figurines-plushie-flaio-4 = Руки прочь!
