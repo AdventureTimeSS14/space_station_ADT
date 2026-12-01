@@ -18024,3 +18024,12 @@ Entries:
     id: 2156
     pr_number: 3732
     time: '2026-12-01T13:26:03Z'
+  - author: Cethet
+    changes:
+      - {message: что добавили, type: Add}
+      - {message: что убрали, type: Remove}
+      - {message: что подправили, type: Tweak}
+      - {message: что исправили, type: Fix}
+    id: 2157
+    pr_number: 3748
+    time: '2026-12-01T13:27:51Z'
