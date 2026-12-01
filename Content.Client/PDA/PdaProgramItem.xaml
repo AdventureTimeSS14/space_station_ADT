@@ -1,4 +1,4 @@
-<ContainerButton HorizontalExpand="True" MinHeight="68" Margin="4 2"
+<ContainerButton HorizontalExpand="True" MinHeight="58" Margin="4 2"
                  xmlns:pda="clr-namespace:Content.Client.PDA"
                  xmlns="https://spacestation14.io">
     <PanelContainer Name="Panel"/>

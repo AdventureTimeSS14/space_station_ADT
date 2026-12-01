@@ -237,7 +237,8 @@ namespace Content.Client.PDA
                 return false;
 
             var hsv = Color.ToHsv(secondary);
-            return hsv.Z >= 0.50f && hsv.Y >= 0.75f;
+            // Pale explicit colors are painted as written. Mid saturation stays a dark screen.
+            return hsv.Z >= 0.50f && (hsv.Y >= 0.75f || hsv.Y <= 0.36f);
         }
 
         private static Color ResolveSecondaryColor(PdaBorderColorComponent? border)
