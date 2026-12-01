@@ -777,7 +777,12 @@
   name: adt-tiles-floor-dark-corner
   sprite: /Textures/ADT/Tiles/floors/dark-corner.png
   parent: BaseStationTile
-  variants: 1
+  variants: 4
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
   itemDrop: ADTFloorTileItemDarkCorner
   allowRotationMirror: true
 
@@ -786,7 +791,12 @@
   name: adt-tiles-floor-dark-edge
   sprite: /Textures/ADT/Tiles/floors/dark-edge.png
   parent: BaseStationTile
-  variants: 1
+  variants: 4
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
   itemDrop: ADTFloorTileItemDarkEdge
   allowRotationMirror: true
 
@@ -821,7 +831,12 @@
   name: adt-tiles-floor-dark-plastic-corner
   sprite: /Textures/ADT/Tiles/floors/dark-plastic-corner.png
   parent: BaseStationTile
-  variants: 1
+  variants: 4
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
   itemDrop: ADTFloorTileItemDarkPlasticCorner
   allowRotationMirror: true
 
@@ -830,7 +845,12 @@
   name: adt-tiles-floor-dark-plastic-edge
   sprite: /Textures/ADT/Tiles/floors/dark-plastic-edge.png
   parent: BaseStationTile
-  variants: 1
+  variants: 4
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
   itemDrop: ADTFloorTileItemDarkPlasticEdge
   allowRotationMirror: true
 
@@ -857,7 +877,12 @@
   name: adt-tiles-floor-steel-corner
   sprite: /Textures/ADT/Tiles/floors/steel-corner.png
   parent: BaseStationTile
-  variants: 1
+  variants: 4
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
   itemDrop: ADTFloorTileItemSteelCorner
   allowRotationMirror: true
 
@@ -866,7 +891,12 @@
   name: adt-tiles-floor-steel-edge
   sprite: /Textures/ADT/Tiles/floors/steel-edge.png
   parent: BaseStationTile
-  variants: 1
+  variants: 4
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
   itemDrop: ADTFloorTileItemSteelEdge
   allowRotationMirror: true
 
@@ -893,7 +923,12 @@
   name: adt-tiles-floor-white-corner
   sprite: /Textures/ADT/Tiles/floors/white-corner.png
   parent: BaseStationTile
-  variants: 1
+  variants: 4
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
   itemDrop: ADTFloorTileItemWhiteCorner
   allowRotationMirror: true
 
@@ -902,7 +937,12 @@
   name: adt-tiles-floor-white-edge
   sprite: /Textures/ADT/Tiles/floors/white-edge.png
   parent: BaseStationTile
-  variants: 1
+  variants: 4
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
   itemDrop: ADTFloorTileItemWhiteEdge
   allowRotationMirror: true
 
