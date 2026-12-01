@@ -71,6 +71,8 @@ public partial class PdaWindow : BaseWindow
 
     private readonly List<PanelContainer> _accentOverlays = new();
     private readonly List<PdaAccentOverlay> _accentOverlaySpecs = new();
+    private readonly List<PanelContainer?> _accentSideLeft = new();
+    private readonly List<PanelContainer?> _accentSideRight = new();
 
     /// <summary>
     /// Side stripes drawn over the main accents. They do not affect the screen color.
@@ -80,8 +82,16 @@ public partial class PdaWindow : BaseWindow
         foreach (var stripe in _accentOverlays)
             stripe.Orphan();
 
+        foreach (var stripe in _accentSideLeft)
+            stripe?.Orphan();
+
+        foreach (var stripe in _accentSideRight)
+            stripe?.Orphan();
+
         _accentOverlays.Clear();
         _accentOverlaySpecs.Clear();
+        _accentSideLeft.Clear();
+        _accentSideRight.Clear();
 
         if (overlays == null)
             return;
@@ -102,6 +112,21 @@ public partial class PdaWindow : BaseWindow
             stripe.SetPositionInParent(insertAt + _accentOverlays.Count);
             _accentOverlays.Add(stripe);
             _accentOverlaySpecs.Add(spec);
+
+            if (spec.Axis == PdaAccentAxis.Horizontal)
+            {
+                var left = NewAccentStripe(spec.Color);
+                var right = NewAccentStripe(spec.Color);
+                AddChild(left);
+                AddChild(right);
+                _accentSideLeft.Add(left);
+                _accentSideRight.Add(right);
+            }
+            else
+            {
+                _accentSideLeft.Add(null);
+                _accentSideRight.Add(null);
+            }
         }
 
         LayoutAccentOverlays();
@@ -134,14 +159,33 @@ public partial class PdaWindow : BaseWindow
             }
             else
             {
-                var horizontalTop = inset ?? 170f;
-                var horizontalBottom = inset ?? 170f;
+                // Full side, not the central accent band, so a stripe can sit above or below it.
+                var horizontalTop = inset ?? 0f;
+                var horizontalBottom = inset ?? 0f;
                 var band = Math.Max(0f, size.Y - horizontalTop - horizontalBottom);
                 var top = horizontalTop + band * start;
                 var bottom = horizontalTop + band * end;
                 stripe.Margin = new Thickness(-1f, top, -2f, Math.Max(0f, size.Y - bottom));
+
+                // The title and the bottom cap are drawn later and would hide the ends.
+                const float bezel = 16f;
+                var sideBottom = Math.Max(0f, size.Y - bottom);
+                if (_accentSideLeft[i] is { } left)
+                    left.Margin = new Thickness(0f, top, Math.Max(0f, size.X - bezel), sideBottom);
+                if (_accentSideRight[i] is { } right)
+                    right.Margin = new Thickness(Math.Max(0f, size.X - bezel), top, 0f, sideBottom);
             }
         }
+    }
+
+    private static PanelContainer NewAccentStripe(string color)
+    {
+        return new PanelContainer
+        {
+            StyleClasses = { "PdaBackground" },
+            MouseFilter = MouseFilterMode.Ignore,
+            ModulateSelfOverride = Color.FromHex(color, Color.White),
+        };
     }
 
     /// ADT-Tweak Start: Dark scanlines
