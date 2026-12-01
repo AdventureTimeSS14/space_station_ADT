@@ -167,7 +167,7 @@
   - type: Speech
     speechVerb: Plant
     allowedEmotes: ['Chirp']
-  # ADT-Tweak end
+  # ADT-Tweak start
   - type: LanguageSpeaker
     languages:
       GalacticCommon: Speak
