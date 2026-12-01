@@ -2,7 +2,7 @@
   id: ADT_Packed_New_Year
   mapName: 'Packed'
   mapPath: /Maps/ADT/Season/NewYear/adt_packed_new_year.yml
-  minPlayers: 20
+  minPlayers: 0
   maxPlayers: 35
   stations:
     ADT_Packed:

@@ -2,7 +2,7 @@
   id: ADT_Saltern_New_Year
   mapName: 'Saltern'
   mapPath: /Maps/ADT/Season/NewYear/adt_saltern_new_year.yml
-  minPlayers: 20
+  minPlayers: 0
   maxPlayers: 35
   fallback: true
   stations:
