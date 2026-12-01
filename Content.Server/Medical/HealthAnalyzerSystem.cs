@@ -261,8 +261,7 @@ public sealed partial class HealthAnalyzerSystem : EntitySystem
         uiState.ScanMode = scanMode;
 
         // ADT-Tweak-Start
-        if (HasComp<PdaComponent>(healthAnalyzer)
-            || TryComp<ADTDiseaseViewerComponent>(healthAnalyzer, out var viewer) && viewer.IgnoreStealth)
+        if (TryComp<ADTDiseaseViewerComponent>(healthAnalyzer, out var viewer) && viewer.IgnoreStealth)
             uiState.Diseases = _disease.GetScannerDiseases(target, true);
         // ADT-Tweak-End
 

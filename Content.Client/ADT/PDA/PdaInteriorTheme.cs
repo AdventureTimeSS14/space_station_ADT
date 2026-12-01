@@ -35,6 +35,9 @@ public static class PdaInteriorTheme
             : Color.FromHex("#1A1A1A");
     }
 
+    /// <summary>
+    /// Builds a palette from the interface color. An explicit <paramref name="text"/> ink wins over <paramref name="literal"/>.
+    /// </summary>
     public static PdaInteriorPalette FromSecondary(Color secondary, bool literal = false, Color? text = null)
     {
         if (text is { } ink)
@@ -122,6 +125,9 @@ public static class PdaInteriorTheme
             ButtonBorder: line);
     }
 
+    /// <summary>
+    /// Recursively restyles <paramref name="root"/> and its children. It does not only recolor the root.
+    /// </summary>
     public static void ApplyTo(Control root, in PdaInteriorPalette palette)
     {
         ApplyRecursive(root, palette);

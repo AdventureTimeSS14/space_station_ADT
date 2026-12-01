@@ -74,6 +74,7 @@ public sealed partial class WantedListUiFragment : BoxContainer
                 _wantedRecords.Clear();
 
             RecordsList.PopulateList(new List<ListData>());
+            CloseOpenHistory();
 
             return;
         }
@@ -93,6 +94,9 @@ public sealed partial class WantedListUiFragment : BoxContainer
 
         if (refresh)
             _wantedRecords = records;
+
+        if (_selectedTargetName == null || !records.Exists(record => record.TargetInfo.Name == _selectedTargetName))
+            CloseOpenHistory();
     }
 
     private void OnItemSelected(BaseButton.ButtonEventArgs args, ListData data)
@@ -236,6 +240,18 @@ public sealed partial class WantedListUiFragment : BoxContainer
         HistoryPage.Visible = true;
     }
 
+    private void CloseOpenHistory()
+    {
+        if (!HistoryPage.Visible)
+            return;
+
+        HookPda();
+        if (_pda != null)
+            _pda.CloseHistoryTab();
+        else
+            HideHistoryPage();
+    }
+
     private void HideHistoryPage()
     {
         HistoryPage.Visible = false;
@@ -321,7 +337,7 @@ public sealed partial class WantedListUiFragment : BoxContainer
 
     private static string SexName(WantedRecord record)
     {
-        var key = "station-records-sex-" + record.TargetInfo.Profile.Sex.ToString().ToLowerInvariant();
+        var key = "station-records-gender-" + record.TargetInfo.Gender.ToString().ToLowerInvariant();
         return Loc.TryGetString(key, out var name) ? name : record.TargetInfo.Gender.ToString();
     }
 
@@ -410,7 +426,7 @@ public sealed partial class WantedListUiFragment : BoxContainer
 
     private void ApplyRecordButtonChrome(ListContainerButton button)
     {
-        var fg = SearchBar.FontColorOverride ?? Color.White;
+        var fg = SearchBar.TryGetStyleProperty("font-color", out Color styled) ? styled : Color.White;
         var border = fg.WithAlpha(0.45f);
         var background = Color.FromHex("#1E1E24");
         if (SearchBar.StyleBoxOverride is StyleBoxFlat search && search.BackgroundColor.A > 0)

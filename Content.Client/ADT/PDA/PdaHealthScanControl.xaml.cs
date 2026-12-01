@@ -114,6 +114,8 @@ public sealed partial class PdaHealthScanControl : BoxContainer
             ChemicalsDivider.Visible = false;
             ChemicalsContainer.Visible = false;
             ChemicalsHeader.Visible = false;
+            AlertsDivider.Visible = false;
+            AlertsContainer.Visible = false;
             TraumaTotalLabel.Text = string.Empty;
             DrawThreats(null);
             return;
@@ -224,6 +226,7 @@ public sealed partial class PdaHealthScanControl : BoxContainer
         return mobState switch
         {
             MobState.Alive => Loc.GetString("health-analyzer-window-entity-alive-text"),
+            MobState.SoftCritical => Loc.GetString("health-analyzer-window-entity-soft-critical-text"),
             MobState.Critical => Loc.GetString("health-analyzer-window-entity-critical-text"),
             MobState.Dead => Loc.GetString("health-analyzer-window-entity-dead-text"),
             _ => Loc.GetString("health-analyzer-window-entity-unknown-text"),

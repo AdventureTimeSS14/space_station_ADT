@@ -94,7 +94,6 @@ public sealed partial class PdaProgramItem : ContainerButton
                     BackgroundColor = ThemeFg.Value.WithAlpha(buttonHovered ? 0.42f : 0.12f),
                     BorderColor = ThemeFg.Value,
                     BorderThickness = new Thickness(1),
-                    CornerRadius = 11,
                 };
                 box.SetContentMarginOverride(StyleBox.Margin.Horizontal, 12);
                 box.SetContentMarginOverride(StyleBox.Margin.Vertical, 4);

@@ -8,6 +8,7 @@ comp-pda-ui-blank = ID:
 
 comp-pda-ui-owner = Owner: [color=white]{$actualOwnerName}[/color]
 
+comp-pda-ui-health-scan-title = MedTek
 comp-pda-ui-health-scan-tab-scan = Scan
 comp-pda-ui-health-scan-tab-threats = Threats
 comp-pda-ui-health-scan-threats-clear = No threats detected

@@ -150,11 +150,11 @@ public sealed partial class NanoChatUiFragment : BoxContainer
 
     private void SelectChat(uint number)
     {
+        NewChatView.Close();
+
         // Don't reselect the same chat
         if (_currentChat == number && _pendingChat == null)
             return;
-
-        NewChatView.Close();
         _pendingChat = number;
 
         // Predict marking messages as read

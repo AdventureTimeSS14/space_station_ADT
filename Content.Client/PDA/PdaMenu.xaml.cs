@@ -406,6 +406,7 @@ namespace Content.Client.PDA
             if (_currentView == HealthScanViewIndex)
                 return;
 
+            CloseHistoryTab();
             HomeButton.IsCurrent = false;
             ProgramListButton.IsCurrent = false;
             SettingsButton.IsCurrent = false;

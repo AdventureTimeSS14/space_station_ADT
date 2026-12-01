@@ -189,9 +189,8 @@ namespace Content.Client.PDA
                 return false;
 
             EnsureMenu();
+            _menu?.ShowHealthScan(ClientUiState.LastHealthScan ?? default);
             ClientUiState.MedTekSessionActive = true;
-            if (ClientUiState.LastHealthScan is { } scan)
-                _menu?.ShowHealthScan(scan);
             return true;
         }
 
