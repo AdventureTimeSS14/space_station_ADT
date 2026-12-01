@@ -28,10 +28,10 @@
   # - ADT_Train
   - ADT_Bagel
   - ADT_Barratry
-# Lowpop 20 - 35
+  - ADT_Aspid
+# Lowpop 0 - 35
   - ADT_Packed
   - ADT_Saltern
-  - ADT_Aspid
   - ADT_Cluster
 # Micropop 0 - 20
   - ADT_Reach
