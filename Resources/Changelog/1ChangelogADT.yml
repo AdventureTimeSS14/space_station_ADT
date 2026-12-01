@@ -18012,3 +18012,15 @@ Entries:
     id: 2155
     pr_number: 3751
     time: '2026-12-01T08:42:30Z'
+  - author: Vepayn и отдел мапперов
+    changes:
+      - {message: 'добавлены и включены новогодние версии станций Sphere, Saltern,
+          Fland и Pump. Дополнительно включена в пул новогодняя версия станции Packed',
+        type: Add}
+      - {message: 'временно выключены из пула обычные версии Packed, Sphere, Saltern,
+          Fland и Pump', type: Remove}
+      - {message: 'поправлены вирусологии на станциях: Sphere, Saltern, Triumph',
+        type: Fix}
+    id: 2156
+    pr_number: 3732
+    time: '2026-12-01T13:26:03Z'
