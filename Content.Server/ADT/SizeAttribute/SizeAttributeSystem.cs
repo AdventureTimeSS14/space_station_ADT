@@ -30,6 +30,16 @@ namespace Content.Server.ADT.SizeAttribute
                 Scale(uid, component, whitelist.TallScale, whitelist.TallDensity, whitelist.TallCosmeticOnly);
                 PseudoItem(uid, component, whitelist.TallPseudoItem);
             }
+            if (whitelist.High && component.High)
+            {
+                Scale(uid, component, whitelist.HighScale, whitelist.HighDensity, whitelist.HighCosmeticOnly);
+                PseudoItem(uid, component, whitelist.HighPseudoItem);
+            }
+            if (whitelist.Low && component.Low)
+            {
+                Scale(uid, component, whitelist.LowScale, whitelist.LowDensity, whitelist.LowCosmeticOnly);
+                PseudoItem(uid, component, whitelist.LowPseudoItem);
+            }
             else if (whitelist.Short && component.Short)
             {
                 Scale(uid, component, whitelist.ShortScale, whitelist.ShortDensity, whitelist.ShortCosmeticOnly);

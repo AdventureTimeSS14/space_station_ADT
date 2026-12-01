@@ -21,6 +21,38 @@ namespace Content.Server.ADT.SizeAttribute
         [DataField("shortCosmeticOnly")]
         public bool ShortCosmeticOnly = true;
 
+        // Low
+        [DataField("low")]
+        public bool Low = false;
+
+        [DataField("lowscale")]
+        public float LowScale = 0f;
+
+        [DataField("lowDensity")]
+        public float LowDensity = 0f;
+
+        [DataField("lowPseudoItem")]
+        public bool LowPseudoItem = false;
+
+        [DataField("lowCosmeticOnly")]
+        public bool LowCosmeticOnly = true;
+
+        // High
+        [DataField("high")]
+        public bool High = false;
+
+        [DataField("highscale")]
+        public float HighScale = 0f;
+
+        [DataField("highDensity")]
+        public float HighDensity = 0f;
+
+        [DataField("highPseudoItem")]
+        public bool HighPseudoItem = false;
+
+        [DataField("highCosmeticOnly")]
+        public bool HighCosmeticOnly = true;
+
         // Tall
         [DataField("tall")]
         public bool Tall = false;

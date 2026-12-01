@@ -175,9 +175,13 @@
       Arkane: Speak
   - type: SizeAttributeWhitelist # Frontier
     tall: true
-    tallscale: 1.08
+    tallscale: 1.1
+    high: true
+    highscale: 1.05
+    low: true
+    lowscale: 0.95
     short: true
-    shortscale: 0.92
+    shortscale: 0.9
 
 - type: entity
   parent: OrganBaseOrganic

@@ -168,23 +168,6 @@
           modifier: 1.3
 
 - type: trait
-  id: Short
-  name: trait-short-name
-  description: trait-short-desc
-  category: Quirks
-  cost: 0
-  whitelist:
-    components:
-      - SizeAttributeWhitelist
-  conflicts:
-    - Tall
-  effects:
-    - !type:OverrideCompsEffect
-      components:
-        - type: SizeAttribute
-          short: true
-
-- type: trait
   id: Snoring
   name: trait-snoring-name
   description: trait-snoring-desc
@@ -234,12 +217,89 @@
     components:
       - SizeAttributeWhitelist
   conflicts:
+    - High
+    - Low
     - Short
   effects:
     - !type:OverrideCompsEffect
       components:
         - type: SizeAttribute
           tall: true
+
+- type: trait
+  id: High
+  name: trait-high-name
+  description: trait-high-desc
+  category: Quirks
+  cost: 0
+  speciesWhitelist:
+    - Human
+    - CelecernSpecies
+    - DemonSpecies
+    - Felinid
+    - IPC
+    - NovakidSpecies
+    - Diona
+    - SlimePerson
+  whitelist:
+    components:
+      - SizeAttributeWhitelist
+  conflicts:
+    - Tall
+    - Low
+    - Short
+  effects:
+    - !type:OverrideCompsEffect
+      components:
+        - type: SizeAttribute
+          high: true
+
+- type: trait
+  id: Low
+  name: trait-low-name
+  description: trait-low-desc
+  category: Quirks
+  cost: 0
+  speciesWhitelist:
+    - Human
+    - CelecernSpecies
+    - DemonSpecies
+    - Felinid
+    - IPC
+    - NovakidSpecies
+    - Diona
+    - SlimePerson
+  whitelist:
+    components:
+      - SizeAttributeWhitelist
+  conflicts:
+    - Tall
+    - High
+    - Short
+  effects:
+    - !type:OverrideCompsEffect
+      components:
+        - type: SizeAttribute
+          low: true
+
+- type: trait
+  id: Short
+  name: trait-short-name
+  description: trait-short-desc
+  category: Quirks
+  cost: 0
+  whitelist:
+    components:
+      - SizeAttributeWhitelist
+  conflicts:
+    - Tall
+    - High
+    - Low
+  effects:
+    - !type:OverrideCompsEffect
+      components:
+        - type: SizeAttribute
+          short: true
 
 - type: trait
   id: Voracious

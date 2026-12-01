@@ -8,6 +8,12 @@ namespace Content.Server.ADT.SizeAttribute
         [DataField("short")]
         public bool Short = false;
 
+        [DataField("low")]
+        public bool Low = false;
+
+        [DataField("high")]
+        public bool High = false;
+
         [DataField("tall")]
         public bool Tall = false;
     }
