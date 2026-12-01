@@ -343,7 +343,7 @@ public sealed partial class GunSystem : SharedGunSystem
 
         var time = delay + length;
         var despawn = Comp<TimedDespawnComponent>(ent);
-        despawn.Lifetime = (time / 1000) + 1000;
+        despawn.Lifetime = (time / 1000) + 1;
 
         if (delay != 0)
             Timer.Spawn((int) delay, () =>
@@ -422,7 +422,7 @@ public sealed partial class GunSystem : SharedGunSystem
         _sprite.SetVisible(spriteEnt, end || delay == 0);
 
         var despawn = Comp<TimedDespawnComponent>(ent);
-        despawn.Lifetime = (time / 1000) + 1000;
+        despawn.Lifetime = (time / 1000) + 1;
 
         if (delay != 0)
             Timer.Spawn((int) delay, () =>
@@ -487,6 +487,7 @@ public sealed partial class GunSystem : SharedGunSystem
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
+        ExpirePendingHitscans(Timing.RealTime);
 
         if (_player.LocalEntity is not EntityUid entity)
             return;

@@ -136,15 +136,14 @@ public sealed partial class GunSystem
 
     private int TryConsumePredictedHitscan(HitscanEvent ev)
     {
+        ExpirePendingHitscans(Timing.RealTime);
+
         if (_pendingHitscans.Count == 0
             || ev.Shooter is not { } shooter
             || ev.Gun is not { } gun
             || ev.PredictionSeed is not { } seed
             || GetEntity(shooter) != _player.LocalEntity)
             return 0;
-
-        var now = Timing.RealTime;
-        _pendingHitscans.RemoveAll(pending => pending.Expires < now);
 
         var index = _pendingHitscans.FindIndex(pending => pending.Gun == gun && pending.Seed == seed);
         var seedMatched = index >= 0;
@@ -168,6 +167,19 @@ public sealed partial class GunSystem
         // The server disagrees: drop what we drew and let the authoritative trace render instead.
         CancelPredictedEffects(pending.Effects);
         return 0;
+    }
+
+    private void ExpirePendingHitscans(TimeSpan now)
+    {
+        for (var i = _pendingHitscans.Count - 1; i >= 0; i--)
+        {
+            var pending = _pendingHitscans[i];
+            if (pending.Expires >= now)
+                continue;
+
+            _pendingHitscans.RemoveAt(i);
+            CancelPredictedEffects(pending.Effects);
+        }
     }
 
     private bool IsPredictedCorrectly(NetEntity gun, List<HitscanTrace> predicted, List<HitscanTrace> actual)
