@@ -18033,3 +18033,15 @@ Entries:
     id: 2157
     pr_number: 3748
     time: '2026-12-01T13:27:51Z'
+  - author: Minokaa
+    changes:
+      - {message: что добавили, type: Add}
+      - {message: что убрали, type: Remove}
+      - {message: что подправили, type: Tweak}
+      - {message: что исправили, type: Fix}
+      - {message: 'Возвращен принтер книг! Теперь он печатает уже существующие в игре
+          книги, а не те, что написали игроки.', type: Add}
+      - {message: 'Удалены некоторые книги, противоречащие лору проекта.', type: Remove}
+    id: 2158
+    pr_number: 3741
+    time: '2026-12-01T18:17:31Z'
