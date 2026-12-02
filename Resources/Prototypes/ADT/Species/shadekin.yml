@@ -4,7 +4,7 @@
   roundStart: true
   prototype: MobShadekin
   minHeight: 0.85
-  maxHeight: 1
+  maxHeight: 1.0504
   baseHeight: 140
   defaultSkinTone: "#FFFFFF"
   dollPrototype: ADTAppearanceShadekin
