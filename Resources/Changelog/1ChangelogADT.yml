@@ -18053,3 +18053,13 @@ Entries:
     id: 2159
     pr_number: 3745
     time: '2026-12-02T01:07:01Z'
+  - author: (NSFW)
+    changes:
+      - {message: что добавили, type: Add}
+      - {message: что убрали, type: Remove}
+      - {message: что подправили, type: Tweak}
+      - {message: что исправили, type: Fix}
+      - {message: Исправил спавнер деревянной опоры, type: Fix}
+    id: 2160
+    pr_number: 3744
+    time: '2026-12-02T08:49:21Z'
