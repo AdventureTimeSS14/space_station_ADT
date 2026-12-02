@@ -10,6 +10,9 @@
   femaleFirstNames: NamesReptilianFemale
   naming: FirstDashFirst
   # ADT start
+  minHeight: 0.98
+  maxHeight: 1.12
+  baseHeight: 180
   shortDesc: species-short-desc-reptilian
   description: "/ServerInfo/ADT/SpeciesDescriptions/Unath.xml"
   pros:

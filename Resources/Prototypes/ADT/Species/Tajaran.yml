@@ -3,6 +3,9 @@
   name: species-name-tajaran
   roundStart: true
   prototype: MobTajaran
+  minHeight: 0.85
+  maxHeight: 1
+  baseHeight: 165
   dollPrototype: ADTAppearanceTajaran
   skinColoration: Hues
   shortDesc: species-short-desc-tajaran

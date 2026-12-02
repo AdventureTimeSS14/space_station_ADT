@@ -3,6 +3,9 @@
   name: species-name-ipc
   roundStart: true # закомментировано для теста
   prototype: MobIPC
+  minHeight: 0.9
+  maxHeight: 1.1
+  baseHeight: 175
   dollPrototype: ADTAppearanceIPC
   skinColoration: Hues
   shortDesc: species-short-desc-ipc
