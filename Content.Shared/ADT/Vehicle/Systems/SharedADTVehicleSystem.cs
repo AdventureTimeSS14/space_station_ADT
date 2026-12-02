@@ -60,7 +60,6 @@ public abstract class SharedADTVehicleSystem : EntitySystem
         SubscribeLocalEvent<ADTVehicleComponent, HonkActionEvent>(OnHonkAction);
         SubscribeLocalEvent<ADTVehicleComponent, EntInsertedIntoContainerMessage>(OnEntInserted);
         SubscribeLocalEvent<ADTVehicleComponent, EntRemovedFromContainerMessage>(OnEntRemoved);
-        SubscribeLocalEvent<ADTVehicleComponent, MoveEvent>(OnMove);
         SubscribeLocalEvent<ADTVehicleComponent, MoveInputEvent>(OnMoveInput);
         SubscribeLocalEvent<ADTVehicleComponent, FoldedEvent>(OnVehicleFolded);
         SubscribeLocalEvent<ADTVehicleComponent, RefreshFrictionModifiersEvent>(OnRefreshFriction);
@@ -80,22 +79,6 @@ public abstract class SharedADTVehicleSystem : EntitySystem
         base.Shutdown();
 
         CommandBinds.Unregister<SharedADTVehicleSystem>();
-    }
-
-    protected virtual void OnVehicleRotated(Entity<ADTVehicleComponent> ent)
-    {
-    }
-
-    private Vector2 GetRiderOffset(Entity<ADTVehicleComponent> ent, StrapComponent strap, Angle rotation)
-    {
-        var baseOffset = strap.BuckleOffset;
-        return rotation.GetCardinalDir() switch
-        {
-            Direction.North => new Vector2(0, ent.Comp.NorthOverride),
-            Direction.East => baseOffset,
-            Direction.West => new Vector2(-baseOffset.X, baseOffset.Y),
-            _ => new Vector2(0, ent.Comp.SouthOverride),
-        };
     }
 
     private void OnStrapAttempt(Entity<ADTVehicleComponent> ent, ref StrapAttemptEvent args)
@@ -127,7 +110,7 @@ public abstract class SharedADTVehicleSystem : EntitySystem
         riderComp.Vehicle = ent;
         Dirty(rider, riderComp);
 
-        UpdateRiderOffset(ent, Transform(ent));
+        _transform.SetLocalPositionNoLerp(rider, Vector2.Zero);
 
         if (TryComp<EyeComponent>(rider, out var eye) && eye.Target == null)
             _eye.SetTarget(rider, ent, eye);
@@ -160,27 +143,6 @@ public abstract class SharedADTVehicleSystem : EntitySystem
 
         _actions.RemoveProvidedActions(rider, ent);
         RemComp<ADTVehicleRiderComponent>(rider);
-    }
-
-    private void OnMove(Entity<ADTVehicleComponent> ent, ref MoveEvent args)
-    {
-        if (args.NewRotation.GetCardinalDir() == args.OldRotation.GetCardinalDir())
-            return;
-
-        UpdateRiderOffset(ent, args.Component);
-        OnVehicleRotated(ent);
-    }
-
-    private void UpdateRiderOffset(Entity<ADTVehicleComponent> ent, TransformComponent xform)
-    {
-        if (_vehicle.GetOperatorOrNull(ent.Owner) is not { } rider
-            || !HasComp<ADTVehicleRiderComponent>(rider)
-            || !TryComp<StrapComponent>(ent, out var strap))
-        {
-            return;
-        }
-
-        _transform.SetLocalPositionNoLerp(rider, GetRiderOffset(ent, strap, xform.LocalRotation));
     }
 
     private void OnMoveInput(Entity<ADTVehicleComponent> ent, ref MoveInputEvent args)

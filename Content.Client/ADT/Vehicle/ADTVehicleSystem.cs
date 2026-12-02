@@ -1,5 +1,8 @@
+using System.Numerics;
+using Content.Client.ADT.PixelSnap;
 using Content.Shared.ADT.Vehicle.Components;
 using Content.Shared.ADT.Vehicle.Systems;
+using Content.Shared.Buckle.Components;
 using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
 using DrawDepthTag = Content.Shared.DrawDepth.DrawDepth;
@@ -12,31 +15,110 @@ public sealed class ADTVehicleSystem : SharedADTVehicleSystem
     [Dependency] private SpriteSystem _sprite = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
 
+    private Dictionary<EntityUid, RiderVisualState> _riders = new();
+    private Dictionary<EntityUid, RiderVisualState> _nextRiders = new();
+
     public override void Initialize()
     {
         base.Initialize();
 
+        UpdatesAfter.Add(typeof(ADTScaledSpritePixelSnapSystem));
+
         SubscribeLocalEvent<ADTVehicleComponent, ComponentStartup>(OnVehicleStartup);
         SubscribeLocalEvent<ADTVehicleComponent, AppearanceChangeEvent>(OnVehicleAppearanceChange);
+        SubscribeLocalEvent<ADTVehicleRiderComponent, ComponentShutdown>(OnRiderShutdown);
+    }
+
+    public override void FrameUpdate(float frameTime)
+    {
+        base.FrameUpdate(frameTime);
+
+        _nextRiders.Clear();
+
+        var eyeRotation = _eyeManager.CurrentEye.Rotation;
+        var query = EntityQueryEnumerator<ADTVehicleRiderComponent, SpriteComponent>();
+        while (query.MoveNext(out var rider, out var riderComp, out var riderSprite))
+        {
+            if (riderComp.Vehicle is not { } vehicle
+                || !TryComp<ADTVehicleComponent>(vehicle, out var vehicleComp)
+                || !TryComp<StrapComponent>(vehicle, out var strap))
+            {
+                continue;
+            }
+
+            var dir = (_transform.GetWorldRotation(vehicle) + eyeRotation).GetCardinalDir();
+            var hadState = _riders.Remove(rider, out var state);
+            var untouched = hadState && riderSprite.Offset == state.Applied;
+
+            if (untouched && state.Vehicle == vehicle && state.Dir == dir)
+            {
+                _nextRiders[rider] = state;
+                continue;
+            }
+
+            var baseOffset = untouched ? state.Base : riderSprite.Offset;
+            var applied = baseOffset + GetRiderOffset((vehicle, vehicleComp), strap, dir);
+
+            _sprite.SetOffset((rider, riderSprite), applied);
+            SetVehicleDrawDepth((vehicle, vehicleComp), dir);
+
+            _nextRiders[rider] = new RiderVisualState(vehicle, dir, baseOffset, applied);
+        }
+
+        RestoreAll();
+        (_riders, _nextRiders) = (_nextRiders, _riders);
     }
 
     private void OnVehicleStartup(Entity<ADTVehicleComponent> ent, ref ComponentStartup args)
     {
-        UpdateDrawDepth(ent);
+        var dir = (_transform.GetWorldRotation(ent) + _eyeManager.CurrentEye.Rotation).GetCardinalDir();
+        SetVehicleDrawDepth(ent, dir);
     }
 
-    protected override void OnVehicleRotated(Entity<ADTVehicleComponent> ent)
+    private void OnRiderShutdown(Entity<ADTVehicleRiderComponent> ent, ref ComponentShutdown args)
     {
-        UpdateDrawDepth(ent);
+        if (!_riders.Remove(ent, out var state))
+            return;
+
+        RestoreOffset(ent, state);
     }
 
-    private void UpdateDrawDepth(Entity<ADTVehicleComponent> ent)
+    private void RestoreAll()
+    {
+        foreach (var (rider, state) in _riders)
+        {
+            RestoreOffset(rider, state);
+        }
+
+        _riders.Clear();
+    }
+
+    private void RestoreOffset(EntityUid rider, RiderVisualState state)
+    {
+        if (TryComp<SpriteComponent>(rider, out var sprite) && sprite.Offset == state.Applied)
+            _sprite.SetOffset((rider, sprite), state.Base);
+    }
+
+    private static Vector2 GetRiderOffset(Entity<ADTVehicleComponent> ent, StrapComponent strap, Direction dir)
+    {
+        var baseOffset = strap.BuckleOffset;
+        var offset = dir switch
+        {
+            Direction.North => new Vector2(0, ent.Comp.NorthOverride),
+            Direction.East => baseOffset,
+            Direction.West => new Vector2(-baseOffset.X, baseOffset.Y),
+            _ => new Vector2(0, ent.Comp.SouthOverride),
+        };
+
+        return dir.ToAngle().RotateVec(offset);
+    }
+
+    private void SetVehicleDrawDepth(Entity<ADTVehicleComponent> ent, Direction dir)
     {
         if (!TryComp<SpriteComponent>(ent, out var sprite))
             return;
 
-        var screenAngle = _transform.GetWorldRotation(ent) + _eyeManager.CurrentEye.Rotation;
-        var over = screenAngle.GetCardinalDir() switch
+        var over = dir switch
         {
             Direction.North => ent.Comp.NorthOver,
             Direction.East => ent.Comp.EastOver,
@@ -56,6 +138,8 @@ public sealed class ADTVehicleSystem : SharedADTVehicleSystem
         if (Appearance.TryGetData<bool>(ent, ADTVehicleVisuals.AutoAnimate, out var autoAnimate, args.Component))
             _sprite.LayerSetAutoAnimated((ent, args.Sprite), VehicleVisualLayers.AutoAnimate, autoAnimate);
     }
+
+    private readonly record struct RiderVisualState(EntityUid Vehicle, Direction Dir, Vector2 Base, Vector2 Applied);
 }
 
 public enum VehicleVisualLayers : byte
