@@ -245,6 +245,7 @@ namespace Content.Server.Database
             profile.HeadshotUrl = humanoid.HeadshotUrl;
             profile.OOCNotes = humanoid.OOCNotes;
             profile.ExploitableInfo = humanoid.ExploitableInfo;
+            profile.Height = humanoid.Height;
             profile.Languages.Clear();
             foreach (var langId in humanoid.Languages)
             {

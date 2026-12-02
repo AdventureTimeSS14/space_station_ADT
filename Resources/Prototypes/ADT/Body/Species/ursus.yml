@@ -215,12 +215,6 @@
       86: 0.7
   - type: Sprite
     scale: 1.03, 1.03
-  - type: SizeAttributeWhitelist # Frontier
-    tall: true
-    tallscale: 1.12
-    short: true
-    shortscale: 0.98
-    shortDensity: 0.7
   - type: UrsusSleep
 
 - type: entity

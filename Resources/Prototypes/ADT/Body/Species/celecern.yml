@@ -209,11 +209,6 @@
       GalacticCommon: Speak
       SolCommon: Speak
       Sondelun: Speak
-  - type: SizeAttributeWhitelist
-    tall: true
-    tallscale: 1.08
-    short: true
-    shortscale: 0.92
   - type: Puller
     needsHands: false
 

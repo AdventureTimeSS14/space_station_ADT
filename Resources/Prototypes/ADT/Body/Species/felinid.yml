@@ -136,11 +136,6 @@
     speedModifier: 0.45
   - type: TryCatchBreath
     doAfterTime: 5
-  - type: SizeAttributeWhitelist
-    tall: true
-    tallscale: 1.1
-    short: true
-    shortscale: 0.9
   - type: WoundLicking
   - type: Destructible #процесс разрушения на органы
     thresholdsOverride:

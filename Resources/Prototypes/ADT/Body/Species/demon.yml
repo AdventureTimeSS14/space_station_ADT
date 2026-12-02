@@ -168,11 +168,6 @@
       GalacticCommon: Speak
       SolCommon: Speak
       Arkane: Speak
-  - type: SizeAttributeWhitelist # Frontier
-    tall: true
-    tallscale: 1.08
-    short: true
-    shortscale: 0.92
 
 - type: entity
   parent: OrganBaseOrganic

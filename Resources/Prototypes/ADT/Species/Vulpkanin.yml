@@ -3,6 +3,9 @@
   name: species-name-vulpkanin
   roundStart: true
   prototype: MobVulpkanin
+  minHeight: 0.9
+  maxHeight: 1
+  baseHeight: 170
   dollPrototype: ADTAppearanceVulpkanin
   skinColoration: Hues
   shortDesc: species-short-desc-vulpakin

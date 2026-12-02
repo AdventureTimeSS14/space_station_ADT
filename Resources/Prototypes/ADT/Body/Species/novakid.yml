@@ -266,11 +266,6 @@
     languages:
       GalacticCommon: Speak
       Fire: Speak
-  - type: SizeAttributeWhitelist # Frontier
-    tall: true
-    tallscale: 1.1
-    short: true
-    shortscale: 0.9
   - type: BloodCough
     postingSayDamage: blood-cough-novakid
   - type: Tag

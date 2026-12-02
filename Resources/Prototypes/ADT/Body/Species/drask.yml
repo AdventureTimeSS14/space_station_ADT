@@ -241,11 +241,6 @@
       Drask: Speak
   - type: TypingIndicator
     proto: ADTdrask
-  - type: SizeAttributeWhitelist # Frontier
-    tall: true
-    tallscale: 1.15
-    short: true
-    shortscale: 1
   - type: Uncloneable
   - type: Tag
     tags:
