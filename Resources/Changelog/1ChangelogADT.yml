@@ -18138,3 +18138,11 @@ Entries:
     id: 2161
     pr_number: 3740
     time: '2026-12-02T09:49:09Z'
+  - author: CrimeMoot
+    changes:
+      - {message: 'Теперь функция поиска по чату сохраняет фильтры самого чата, а
+          не сбрасывает их.', type: Tweak}
+      - {message: Оптимизирован поисковая функция чата, type: Tweak}
+    id: 2162
+    pr_number: 3738
+    time: '2026-12-02T09:55:46Z'
