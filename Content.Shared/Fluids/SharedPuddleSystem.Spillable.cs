@@ -123,7 +123,10 @@ public abstract partial class SharedPuddleSystem
         args.Verbs.Add(verb);
     }
 
-    private static readonly SoundSpecifier MeleeSplashSound = new SoundPathSpecifier("/Audio/Effects/Fluids/splash.ogg"); // ADT-Tweak
+    // ADT-Tweak-Start
+    private static readonly SoundSpecifier MeleeSplashSound = new SoundPathSpecifier("/Audio/Effects/Fluids/splat.ogg");
+    private static readonly SoundSpecifier MeleeEmptyHitSound = new SoundPathSpecifier("/Audio/Effects/glass_knock.ogg");
+    // ADT-Tweak-End
 
     private void SplashOnMeleeHit(Entity<SpillableComponent> entity, ref MeleeHitEvent args)
     {
@@ -136,7 +139,10 @@ public abstract partial class SharedPuddleSystem
         // Otherwise let's say they want to spill a quarter of its max volume.
 
         if (!_solutionContainerSystem.TryGetDrainableSolution(entity.Owner, out var soln, out var solution))
+        {
+            args.HitSoundOverride ??= MeleeEmptyHitSound; // ADT-Tweak
             return;
+        }
 
         var hitCount = args.HitEntities.Count;
 
@@ -149,23 +155,21 @@ public abstract partial class SharedPuddleSystem
         totalSplit = FixedPoint2.Min(totalSplit, entity.Comp.MaxMeleeSpillAmount);
 
         if (totalSplit == 0)
+        {
+            args.HitSoundOverride ??= MeleeEmptyHitSound; // ADT-Tweak
             return;
+        }
 
-        // ADT-Tweak-Start
+        // Optionally allow further melee handling occur
+        args.Handled = entity.Comp.PreventMelee;
+        Audio.PlayPredicted(MeleeSplashSound, entity.Owner, args.User); // ADT-Tweak
+
         // First update the hit count so anything that is not reactive wont count towards the total!
         foreach (var hit in args.HitEntities)
         {
             if (!_reactiveQuery.HasComp(hit))
                 hitCount -= 1;
         }
-
-        if (hitCount <= 0)
-            return;
-
-        // Optionally allow further melee handling occur
-        args.Handled = entity.Comp.PreventMelee;
-        Audio.PlayPredicted(MeleeSplashSound, entity.Owner, args.User);
-        // ADT-Tweak-End
 
         foreach (var hit in args.HitEntities)
         {
