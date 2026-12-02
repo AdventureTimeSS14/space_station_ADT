@@ -132,6 +132,10 @@
   - HeadRevolutionary
   - Revolutionary
   - NukeOperative
+  # ADT-Tweak-Start
+  eventComponents:
+  - ADTShadowlingThrall
+  # ADT-Tweak-End
 
 - type: cloningSettings
   abstract: true

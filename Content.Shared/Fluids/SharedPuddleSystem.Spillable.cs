@@ -15,6 +15,7 @@ using Content.Shared.Spillable;
 using Content.Shared.Verbs;
 using Content.Shared.Weapons.Melee;
 using Content.Shared.Weapons.Melee.Events;
+using Robust.Shared.Audio;
 using Robust.Shared.Player;
 
 namespace Content.Shared.Fluids;
@@ -122,6 +123,8 @@ public abstract partial class SharedPuddleSystem
         args.Verbs.Add(verb);
     }
 
+    private static readonly SoundSpecifier MeleeSplashSound = new SoundPathSpecifier("/Audio/Effects/Fluids/splash.ogg"); // ADT-Tweak
+
     private void SplashOnMeleeHit(Entity<SpillableComponent> entity, ref MeleeHitEvent args)
     {
         if (args.Handled)
@@ -148,15 +151,21 @@ public abstract partial class SharedPuddleSystem
         if (totalSplit == 0)
             return;
 
-        // Optionally allow further melee handling occur
-        args.Handled = entity.Comp.PreventMelee;
-
+        // ADT-Tweak-Start
         // First update the hit count so anything that is not reactive wont count towards the total!
         foreach (var hit in args.HitEntities)
         {
             if (!_reactiveQuery.HasComp(hit))
                 hitCount -= 1;
         }
+
+        if (hitCount <= 0)
+            return;
+
+        // Optionally allow further melee handling occur
+        args.Handled = entity.Comp.PreventMelee;
+        Audio.PlayPredicted(MeleeSplashSound, entity.Owner, args.User);
+        // ADT-Tweak-End
 
         foreach (var hit in args.HitEntities)
         {

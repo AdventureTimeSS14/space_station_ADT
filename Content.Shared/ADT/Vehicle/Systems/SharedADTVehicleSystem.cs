@@ -13,6 +13,7 @@ using Content.Shared.Input;
 using Content.Shared.Item;
 using Content.Shared.Light.Components;
 using Content.Shared.Movement.Events;
+using Content.Shared.Movement.Systems;
 using Content.Shared.Popups;
 using Content.Shared.Tag;
 using Content.Shared.Vehicle;
@@ -43,6 +44,7 @@ public abstract class SharedADTVehicleSystem : EntitySystem
     [Dependency] private VehicleSystem _vehicle = default!;
     [Dependency] private ActionBlockerSystem _blocker = default!;
     [Dependency] private SharedHandsSystem _hands = default!;
+    [Dependency] private MovementSpeedModifierSystem _movementSpeed = default!;
 
     private const string KeySlot = "key_slot";
 
@@ -61,6 +63,7 @@ public abstract class SharedADTVehicleSystem : EntitySystem
         SubscribeLocalEvent<ADTVehicleComponent, MoveEvent>(OnMove);
         SubscribeLocalEvent<ADTVehicleComponent, MoveInputEvent>(OnMoveInput);
         SubscribeLocalEvent<ADTVehicleComponent, FoldedEvent>(OnVehicleFolded);
+        SubscribeLocalEvent<ADTVehicleComponent, RefreshFrictionModifiersEvent>(OnRefreshFriction);
 
         SubscribeLocalEvent<ADTInVehicleComponent, GettingPickedUpAttemptEvent>(OnGettingPickedUpAttempt);
 
@@ -136,6 +139,12 @@ public abstract class SharedADTVehicleSystem : EntitySystem
             _actions.AddAction(rider, ref ent.Comp.HornActionEntity, ent.Comp.HornAction, ent);
 
         _tag.AddTag(ent, DoorBumpTag);
+        _movementSpeed.RefreshFrictionModifiers(ent.Owner);
+    }
+
+    private void OnRefreshFriction(Entity<ADTVehicleComponent> ent, ref RefreshFrictionModifiersEvent args)
+    {
+        args.Friction = MathF.Max(args.Friction, args.Acceleration);
     }
 
     private void RemoveRider(Entity<ADTVehicleComponent> ent, EntityUid rider)

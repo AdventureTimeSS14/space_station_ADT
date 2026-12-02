@@ -155,14 +155,14 @@ public sealed partial class MegafaunaSystem
             if (now < ai.NextRangedAt)
                 continue;
 
+            if (htn.Blackboard.TryGetValue<EntityUid>(TargetKey, out var stale, EntityManager)
+                && !IsTargetReachable(uid, stale))
+            {
+                htn.Blackboard.Remove<EntityUid>(TargetKey);
+            }
+
             if (!TryGetTarget(uid, out var found) || found is not { } target)
             {
-                if (htn.Blackboard.TryGetValue<EntityUid>(TargetKey, out var stale, EntityManager)
-                    && !IsTargetReachable(uid, stale))
-                {
-                    htn.Blackboard.Remove<EntityUid>(TargetKey);
-                }
-
                 ai.LastTarget = null;
                 continue;
             }

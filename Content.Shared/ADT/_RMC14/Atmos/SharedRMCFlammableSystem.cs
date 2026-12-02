@@ -288,7 +288,8 @@ public abstract class SharedRMCFlammableSystem : EntitySystem
             !TryComp(user, out FirePatterComponent? patter) ||
             _entityWhitelist.IsWhitelistPass(patter.Blacklist, ent) ||
             !_flammableQuery.HasComp(ent) ||
-            !HasComp<OnFireComponent>(ent))
+            !TryComp(ent, out OnFireComponent? onFire) ||
+            onFire.LifeStage >= ComponentLifeStage.Stopping)
         {
             return;
         }
