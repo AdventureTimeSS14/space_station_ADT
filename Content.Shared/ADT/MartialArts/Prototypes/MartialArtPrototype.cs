@@ -55,4 +55,7 @@ public sealed partial class MartialArtPrototype : IPrototype
 
     [DataField]
     public GrabStage StartingStage = GrabStage.Soft;
+
+    [DataField]
+    public ADTProjectileParryData? ProjectileParry;
 }
