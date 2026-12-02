@@ -23,6 +23,7 @@
     - state: unlit
       shader: unshaded
       map: ["unlit"]
+    drawdepth: FloorObjects
   - type: GenericVisualizer
     visuals:
       enum.PowerDeviceVisuals.Powered:
