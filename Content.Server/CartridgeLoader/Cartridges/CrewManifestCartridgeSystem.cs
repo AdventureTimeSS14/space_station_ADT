@@ -4,6 +4,8 @@ using Content.Shared.CartridgeLoader;
 using Content.Shared.CartridgeLoader.Cartridges;
 using Content.Shared.CCVar;
 using Content.Shared.CrewManifest;
+using Content.Shared.Station.Components;
+using Content.Shared.StationRecords.Components;
 using Robust.Shared.Configuration;
 using Robust.Shared.Prototypes;
 
@@ -57,7 +59,10 @@ public sealed partial class CrewManifestCartridgeSystem : EntitySystem
         if (!Resolve(uid, ref component))
             return;
 
-        var owningStation = _stationSystem.GetOwningStation(uid);
+        // The cartridge sits in a container and often has no grid. The PDA itself is on the station.
+        var owningStation = _stationSystem.GetOwningStation(loaderUid)
+                            ?? _stationSystem.GetOwningStation(uid)
+                            ?? FindStationWithRecords();
 
         if (owningStation is null)
         {
@@ -69,9 +74,19 @@ public sealed partial class CrewManifestCartridgeSystem : EntitySystem
         }
 
         var (stationName, entries) = _crewManifest.GetCrewManifest(owningStation.Value);
+        entries ??= new CrewManifestEntries();
 
         var state = new CrewManifestUiState(stationName, entries);
         _cartridgeLoader.UpdateCartridgeUiState(loaderUid, state);
+    }
+
+    private EntityUid? FindStationWithRecords()
+    {
+        var query = EntityQueryEnumerator<StationRecordsComponent, StationDataComponent>();
+        if (!query.MoveNext(out var uid, out _, out _))
+            return null;
+
+        return uid;
     }
 
     private void OnInstallationAttempt(ref ProgramInstallationAttempt args)
