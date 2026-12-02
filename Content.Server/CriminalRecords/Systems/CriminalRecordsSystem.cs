@@ -1,12 +1,13 @@
-using System.Linq;
 using Content.Shared.CriminalRecords;
 using Content.Shared.CriminalRecords.Systems;
 using Content.Shared.Security;
 using Content.Shared.StationRecords;
+using Content.Shared.StationRecords.Components;
 using Content.Server.GameTicking;
 using Content.Server.Station.Systems;
 using Content.Shared.CartridgeLoader;
 using Content.Shared.CartridgeLoader.Cartridges;
+using Robust.Shared.GameObjects;
 using Content.Shared.StationRecords.Events;
 using Content.Shared.StationRecords.Systems;
 
@@ -26,6 +27,7 @@ public sealed partial class CriminalRecordsSystem : SharedCriminalRecordsSystem
     [Dependency] private StationRecordsSystem _records = default!;
     [Dependency] private StationSystem _station = default!;
     [Dependency] private CartridgeLoaderSystem _cartridge = default!;
+    [Dependency] private SharedUserInterfaceSystem _ui = default!;
 
     public override void Initialize()
     {
@@ -163,21 +165,40 @@ public sealed partial class CriminalRecordsSystem : SharedCriminalRecordsSystem
 
     private void UpdateReaderUi(Entity<WantedListCartridgeComponent> ent, EntityUid loaderUid)
     {
-        if (_station.GetOwningStation(ent) is not { } station)
+        // The cartridge is inside the PDA, so its own grid is often empty.
+        // The console finds the station because it stands on the grid.
+        if (!TryComp(loaderUid, out CartridgeLoaderComponent? loader) || !_ui.IsUiOpen(loaderUid, loader.UiKey))
             return;
 
-        var records = _records.GetRecordsOfType<CriminalRecord>(station)
-            .Where(cr => cr.Item2.Status is not SecurityStatus.None || cr.Item2.History.Count > 0)
-            .Select(cr =>
-            {
-                var (i, r) = cr;
-                var key = new StationRecordKey(i, station);
-                // Hopefully it will work smoothly.....
-                _records.TryGetRecord(key, out GeneralStationRecord? generalRecord);
-                return new WantedRecord(generalRecord!, r.Status, r.Reason, r.InitiatorName, r.History);
-            });
-        var state = new WantedListUiState(records.ToList());
+        if (ResolveStation(loaderUid, ent.Owner) is not { } station)
+            return;
 
-        _cartridge.UpdateCartridgeUiState(loaderUid, state);
+        var records = new List<WantedRecord>();
+        foreach (var (id, record) in _records.GetRecordsOfType<CriminalRecord>(station))
+        {
+            if (record.Status is SecurityStatus.None && record.History.Count == 0)
+                continue;
+
+            var key = new StationRecordKey(id, station);
+            if (!_records.TryGetRecord(key, out GeneralStationRecord? general) || general == null)
+                continue;
+
+            records.Add(new WantedRecord(general, record.Status, record.Reason, record.InitiatorName, record.History));
+        }
+
+        _cartridge.UpdateCartridgeUiState(loaderUid, new WantedListUiState(records));
+    }
+
+    private EntityUid? ResolveStation(EntityUid loaderUid, EntityUid cartridgeUid)
+    {
+        var station = _station.GetOwningStation(loaderUid) ?? _station.GetOwningStation(cartridgeUid);
+        if (station != null && HasComp<StationRecordsComponent>(station.Value))
+            return station;
+
+        var query = EntityQueryEnumerator<StationRecordsComponent>();
+        if (query.MoveNext(out var uid, out _))
+            return uid;
+
+        return station;
     }
 }
