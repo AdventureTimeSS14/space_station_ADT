@@ -3,6 +3,9 @@
   name: species-name-kobolt
   roundStart: true
   prototype: MobKobolt
+  minHeight: 0.8
+  maxHeight: 1
+  baseHeight: 120
   defaultSkinTone: "#34a223"
   shortDesc: species-short-desc-kobalt
   dollPrototype: ADTAppearanceKobolt
