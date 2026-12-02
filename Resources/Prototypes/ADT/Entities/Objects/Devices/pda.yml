@@ -262,7 +262,14 @@
          pda-boxer
     - type: PdaBorderColor
       borderColor: "#333333"
-      accentVColor: "#390504"
+      accentHColor: ""
+      accentVColor: ""
+      interfaceColor: "#4C3E1C"
+      accentOverlays:
+      - color: "#390504"
+        axis: Vertical
+        start: 0.04
+        end: 0.48
     - type: Icon
       state: pda-boxer
 

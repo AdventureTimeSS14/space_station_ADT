@@ -750,8 +750,25 @@
        !type:String
        pda-captain
   - type: PdaBorderColor
-    borderColor: "#1C3E58"
-    accentVColor: "#D4A046"
+    borderColor: "#163246"
+    accentHColor: ""
+    accentVColor: ""
+    interfaceColor: "#D4A046"
+    accentOverlays:
+    - color: "#D4A046"
+      axis: Vertical
+      start: 0.1
+      end: 0.47
+    - color: "#D4A046"
+      axis: Horizontal
+      bandInset: 138
+      start: 0
+      end: 0.26
+    - color: "#D4A046"
+      axis: Horizontal
+      bandInset: 138
+      start: 0.74
+      end: 1
   - type: Icon
     state: pda-captain
 
@@ -1156,17 +1173,17 @@
     accentOverlays:
     - color: "#FFCE5B"
       axis: Vertical
-      start: 0.15
-      end: 0.42
+      start: 0.1
+      end: 0.47
     - color: "#FFCE5B"
       axis: Horizontal
       bandInset: 138
       start: 0
-      end: 0.2
+      end: 0.26
     - color: "#FFCE5B"
       axis: Horizontal
       bandInset: 138
-      start: 0.8
+      start: 0.74
       end: 1
   - type: Icon
     state: pda-centcom
@@ -1901,8 +1918,10 @@
        !type:String
        pda-pirate
   - type: PdaBorderColor
-    borderColor: "#891417"
-    accentVColor: "#854e1e"
+    borderColor: "#292929"
+    accentHColor: ""
+    accentVColor: ""
+    interfaceColor: "#4A5840"
   - type: Icon
     state: pda-pirate
 
