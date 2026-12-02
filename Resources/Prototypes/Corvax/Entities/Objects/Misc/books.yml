@@ -60,18 +60,6 @@
 
 - type: entity
   parent: BookLoreBase
-  id: BookFamalis
-  name: Семьи Межпланетарного Братства
-  description: Данная книга рассказывает о самых крупных мафиозных кланах Галактики.
-  components:
-    - type: Sprite
-      layers:
-      - state: book_famalis
-    - type: Paper
-      content: book-famalis-contents
-
-- type: entity
-  parent: BookLoreBase
   id: BookGrav
   name: Генератор искуственной Гравитации
   description: Данная книга рассказывает о принципе работы Генераторов искусственной гравитации.
@@ -157,54 +145,6 @@
 
 - type: entity
   parent: BookLoreBase
-  id: BookGior
-  name: ГИОР
-  description: Что такое Глобальная инициатива Объединённых Рас
-  components:
-    - type: Sprite
-      layers:
-      - state: book_gior
-    - type: Paper
-      content: book-gior-contents
-
-- type: entity
-  parent: BookLoreBase
-  id: BookSNK
-  name: Внешняя политика СНК
-  description: Да, они наши враги, но стоит осознавать, кто за, а кто против них
-  components:
-    - type: Sprite
-      layers:
-      - state: book_snk
-    - type: Paper
-      content: book-snk-contents
-
-- type: entity
-  parent: BookLoreBase
-  id: BookUmpor
-  name: Внешняя политика Умпорской Федерации
-  description: Наши соседи, что стараются улучшить взаимоотношения с нами. А как к ним относятся другие?
-  components:
-    - type: Sprite
-      layers:
-      - state: book_umpor
-    - type: Paper
-      content: book-umpor-contents
-
-- type: entity
-  parent: BookLoreBase
-  id: BookNooc
-  name: Классовая структура Ноократии Эранта
-  description: Она наши соседи. Они наши коллги. Нужно понимать что там у них и как устроено... А то ещё оскорбишь кого...
-  components:
-    - type: Sprite
-      layers:
-      - state: book_nooc
-    - type: Paper
-      content: book-nooc-contents
-
-- type: entity
-  parent: BookLoreBase
   id: BookNakamura
   name: Накамура Инжениринг
   description: Чем занимаются в корпорации Большой Пятёрки накамура Инжениринг
@@ -229,30 +169,6 @@
 
 - type: entity
   parent: BookLoreBase
-  id: BookGefest
-  name: Компания Гефест
-  description: Немного фактов о корпорации Большой Пятёрки Гефест
-  components:
-    - type: Sprite
-      layers:
-      - state: book_gefest
-    - type: Paper
-      content: book-gefest-contents
-
-- type: entity
-  parent: BookLoreBase
-  id: BookConarex
-  name: История компании Конарекс
-  description: Она и есть. История главного конкурента Космологистики в отрасли
-  components:
-    - type: Sprite
-      layers:
-      - state: book_conarex
-    - type: Paper
-      content: book-conarex-contents
-
-- type: entity
-  parent: BookLoreBase
   id: BookPetr
   name: Идеи, цели и культруа Петрищевцев
   description: Стоит прочитать дабы понять какими же глупыми идеалистами являются эти экстремисты-революционеры
@@ -262,18 +178,6 @@
       - state: book_petr
     - type: Paper
       content: book-petr-contents
-
-- type: entity
-  parent: BookLoreBase
-  id: BookSaibasan
-  name: Активы компании Саибасан
-  description: рассказывается о том, где можно поработать в известнейшем поставщике электронных компонентов
-  components:
-    - type: Sprite
-      layers:
-      - state: book_saibasan
-    - type: Paper
-      content: book-saibasan-contents
 
 - type: entity
   parent: BookLoreBase

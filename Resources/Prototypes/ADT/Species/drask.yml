@@ -3,6 +3,9 @@
   name: species-name-drask
   roundStart: true
   prototype: MobDrask
+  minHeight: 1
+  maxHeight: 1.15
+  baseHeight: 215
   defaultSkinTone: "#a3d4eb"
   dollPrototype: ADTAppearanceDrask
   skinColoration: Hues

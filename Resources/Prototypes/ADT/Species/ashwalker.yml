@@ -3,6 +3,9 @@
   name: species-name-adt-ashwalker
   roundStart: false
   prototype: ADTMobAshWalker
+  minHeight: 0.98
+  maxHeight: 1.12
+  baseHeight: 180
   dollPrototype: ADTAppearanceAshWalker
   defaultSkinTone: "#7a5c3a"
   skinColoration: Hues
@@ -41,6 +44,9 @@
   name: species-name-adt-ashwalker-shaman
   roundStart: false
   prototype: ADTMobAshWalkerShaman
+  minHeight: 0.98
+  maxHeight: 1.12
+  baseHeight: 180
   dollPrototype: ADTAppearanceAshWalkerShaman
   defaultSkinTone: "#6b6a4a"
   skinColoration: Hues

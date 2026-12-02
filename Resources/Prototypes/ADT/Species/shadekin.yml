@@ -3,6 +3,9 @@
   name: species-name-shadekin
   roundStart: true
   prototype: MobShadekin
+  minHeight: 0.85
+  maxHeight: 1
+  baseHeight: 140
   defaultSkinTone: "#FFFFFF"
   dollPrototype: ADTAppearanceShadekin
   skinColoration: Hues

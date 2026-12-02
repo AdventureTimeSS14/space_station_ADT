@@ -1205,3 +1205,23 @@ ADTBigThruster: ADTThrusterBig
 ADTVendingMachineCiviMedVend: ADTVendingMachineCiviMed
 ADTVendingMachinePill: ADTVendingMachineCiviMed
 VendingMachineMedicalBase: ADTVendingMachineCiviMed
+
+# ADT-Tweak 2026-11-27
+SyringeCase: ADTSyringeCase
+SyringeCaseAlt: ADTSyringeCaseAlt
+
+ADTRandomHarvesterTechnologyDisk: null
+ADTRandomHarvesterSeeds: null
+ADTBookPrinterFilled: ADTBookPrinter
+ADTBookPrinterInkCartridge: null
+
+# ADT-Tweak 2026-12-01
+BookFamalis: BookRandomStory
+BookGior: BookRandomStory
+BookSNK: BookRandomStory
+BookUmpor: BookRandomStory
+BookNooc: BookRandomStory
+BookConarex: BookRandomStory
+BookGefest: BookRandomStory
+BookSaibasan: BookRandomStory
+
