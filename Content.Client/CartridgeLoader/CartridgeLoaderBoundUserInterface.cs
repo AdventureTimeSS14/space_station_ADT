@@ -1,6 +1,8 @@
 using Content.Client.UserInterface.Fragments;
 using Content.Shared.CartridgeLoader;
+using Content.Shared.CartridgeLoader.Cartridges;
 using Robust.Client.UserInterface;
+using Robust.Shared.Timing;
 
 namespace Content.Client.CartridgeLoader;
 
@@ -16,11 +18,22 @@ public abstract class CartridgeLoaderBoundUserInterface : BoundUserInterface
     [ViewVariables]
     private Control? _activeUiFragment;
 
-    private IEntityManager _entManager;
+
+    private bool _awaitingProgramState;
+
+    private BoundUserInterfaceState? _lastCartridgeState;
+
+    private BoundUserInterfaceState? _appliedCartridgeState;
+
+    private TimeSpan _uiReadyAt = TimeSpan.MinValue;
+
+    private readonly IEntityManager _entManager;
+    private readonly IGameTiming _timing;
 
     protected CartridgeLoaderBoundUserInterface(EntityUid owner, Enum uiKey) : base(owner, uiKey)
     {
         _entManager = IoCManager.Resolve<IEntityManager>();
+        _timing = IoCManager.Resolve<IGameTiming>();
     }
 
     protected override void UpdateState(BoundUserInterfaceState state)
@@ -29,7 +42,15 @@ public abstract class CartridgeLoaderBoundUserInterface : BoundUserInterface
 
         if (state is not CartridgeLoaderUiState loaderUiState)
         {
-            _activeCartridgeUI?.UpdateState(state);
+            if (state is CrewManifestUiState { Entries: null })
+            {
+                _activeCartridgeUI?.UpdateState(state);
+                return;
+            }
+
+            _lastCartridgeState = state;
+            _awaitingProgramState = false;
+            ApplyCartridgeState(state);
             return;
         }
 
@@ -38,30 +59,94 @@ public abstract class CartridgeLoaderBoundUserInterface : BoundUserInterface
         UpdateAvailablePrograms(programs);
 
         var activeUI = _entManager.GetEntity(loaderUiState.ActiveUI);
+        var activeMissing = true;
+        if (activeUI is { } resolved)
+            activeMissing = !resolved.IsValid();
 
-        _activeProgram = activeUI;
 
-        var ui = RetrieveCartridgeUI(activeUI);
-        var comp = RetrieveCartridgeComponent(activeUI);
-        var control = ui?.GetUIFragmentRoot();
-
-        //Prevent the same UI fragment from getting disposed and attached multiple times
-        if (_activeUiFragment?.GetType() == control?.GetType())
-            return;
-
-        if (_activeUiFragment is not null)
-            DetachCartridgeUI(_activeUiFragment);
-
-        if (control is not null && _activeProgram.HasValue)
+        if (_activeUiFragment != null && _activeProgram is { } current && current.IsValid()
+            && (activeUI == current || activeMissing))
         {
-            AttachCartridgeUI(control, Loc.GetString(comp?.ProgramName ?? "default-program-name"));
-            SendCartridgeUiReadyEvent(_activeProgram.Value);
+            if (_awaitingProgramState)
+                SendCartridgeUiReadyEvent(current);
+
+            return;
         }
 
+        if (activeUI is not { } program || !program.IsValid())
+            return;
+
+        _activeProgram = program;
+        _lastCartridgeState = null;
+        _appliedCartridgeState = null;
+
+        var ui = RetrieveCartridgeUI(program);
+        var comp = RetrieveCartridgeComponent(program);
+        var control = ui?.GetUIFragmentRoot();
+        if (control == null)
+            return;
+
+        SwapCartridgeFragment(control);
         _activeCartridgeUI = ui;
-        _activeUiFragment?.Dispose();
         _activeUiFragment = control;
+        _awaitingProgramState = true;
+
+        AttachCartridgeUI(control, Loc.GetString(comp?.ProgramName ?? "default-program-name"));
+        SendCartridgeUiReadyEvent(program);
     }
+
+    protected bool TryRestoreCartridge(EntityUid cartridge, BoundUserInterfaceState? replay)
+    {
+        var comp = RetrieveCartridgeComponent(cartridge);
+        if (comp == null)
+            return false;
+
+        if (_activeProgram == cartridge && _activeCartridgeUI != null && _activeUiFragment is { Disposed: false } existing)
+        {
+            if (existing.Parent == null)
+                AttachCartridgeUI(existing, Loc.GetString(comp.ProgramName));
+
+            if (replay != null)
+            {
+                _lastCartridgeState = replay;
+                ApplyCartridgeState(replay);
+                _awaitingProgramState = replay is CrewManifestUiState { Entries: null };
+            }
+            else if (_awaitingProgramState)
+            {
+                SendCartridgeUiReadyEvent(cartridge);
+            }
+
+            return true;
+        }
+
+        var ui = RetrieveCartridgeUI(cartridge);
+        var control = ui?.GetUIFragmentRoot();
+        if (ui == null || control == null)
+            return false;
+
+        SwapCartridgeFragment(control);
+        _activeProgram = cartridge;
+        _activeCartridgeUI = ui;
+        _activeUiFragment = control;
+
+        _lastCartridgeState = replay;
+        if (replay != null)
+        {
+            ApplyCartridgeState(replay);
+            _awaitingProgramState = replay is CrewManifestUiState { Entries: null };
+        }
+        else
+        {
+            _awaitingProgramState = true;
+        }
+
+        AttachCartridgeUI(control, Loc.GetString(comp.ProgramName));
+        SendCartridgeUiReadyEvent(cartridge);
+        return true;
+    }
+
+    protected EntityUid? RunningProgram => _activeProgram;
 
     protected void ActivateCartridge(EntityUid cartridgeUid)
     {
@@ -104,24 +189,26 @@ public abstract class CartridgeLoaderBoundUserInterface : BoundUserInterface
         return components;
     }
 
-    /// <summary>
-    /// The implementing ui needs to add the passed ui fragment as a child to itself
-    /// </summary>
     protected abstract void AttachCartridgeUI(Control cartridgeUIFragment, string? title);
 
-    /// <summary>
-    /// The implementing ui needs to remove the passed ui from itself
-    /// </summary>
     protected abstract void DetachCartridgeUI(Control cartridgeUIFragment);
 
     protected abstract void UpdateAvailablePrograms(List<(EntityUid, CartridgeComponent)> programs);
 
+    protected void ReleaseProgramView()
+    {
+        if (_activeUiFragment is not { Disposed: false, Parent: not null })
+            return;
+
+        _activeUiFragment.Orphan();
+    }
+
     protected override void Dispose(bool disposing)
     {
-        base.Dispose(disposing);
-
         if (disposing)
-            _activeUiFragment?.Dispose();
+            ReleaseProgramView();
+
+        base.Dispose(disposing);
     }
 
     protected CartridgeComponent? RetrieveCartridgeComponent(EntityUid? cartridgeUid)
@@ -129,8 +216,41 @@ public abstract class CartridgeLoaderBoundUserInterface : BoundUserInterface
         return EntMan.GetComponentOrNull<CartridgeComponent>(cartridgeUid);
     }
 
+    private void SwapCartridgeFragment(Control replacement)
+    {
+        if (_activeUiFragment == null || ReferenceEquals(_activeUiFragment, replacement))
+            return;
+
+        if (_activeUiFragment.Disposed)
+        {
+            _activeUiFragment = null;
+            return;
+        }
+
+        DetachCartridgeUI(_activeUiFragment);
+        _activeUiFragment.Dispose();
+        _activeUiFragment = null;
+    }
+
+    private void ApplyCartridgeState(BoundUserInterfaceState state)
+    {
+        if (ReferenceEquals(_appliedCartridgeState, state))
+            return;
+
+        _appliedCartridgeState = state;
+        _activeCartridgeUI?.UpdateState(state);
+    }
+
     private void SendCartridgeUiReadyEvent(EntityUid cartridgeUid)
     {
+        if (!IsOpened)
+            return;
+
+        var now = _timing.CurTime;
+        if (now == _uiReadyAt)
+            return;
+
+        _uiReadyAt = now;
         var message = new CartridgeLoaderUiMessage(_entManager.GetNetEntity(cartridgeUid), CartridgeUiMessageAction.UIReady);
         SendMessage(message);
     }
