@@ -286,9 +286,6 @@
   - type: Shadekin
   - type: Vocal
     emoteSounds: MaleShadekin
-  - type: ADTPettable
-    selfMessage: petting-success-soft-floofy
-    othersMessage: petting-success-soft-floofy-others
   - type: MovementSpeedModifier
     baseWalkSpeed : 2.5
     baseSprintSpeed : 4.5
