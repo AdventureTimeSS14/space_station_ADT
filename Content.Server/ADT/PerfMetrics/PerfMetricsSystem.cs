@@ -56,6 +56,7 @@ public sealed partial class PerfMetricsSystem : EntitySystem
     private int _windowTicks;
     private double _windowTickSum;
     private double _windowTickMax;
+    private TimeSpan _featuresChangedAt;
 
     public IReadOnlyCollection<ClientRow> ClientRows => _clientRows;
     public IReadOnlyCollection<ServerRow> ServerRows => _serverRows;
@@ -69,6 +70,11 @@ public sealed partial class PerfMetricsSystem : EntitySystem
         Subs.CVar(_cfg, ADTCCVars.PerfMetricsEnabled, value => _enabled = value, true);
         Subs.CVar(_cfg, ADTCCVars.PerfMetricsInterval, value => _interval = Math.Clamp(value, 2f, 600f), true);
         Subs.CVar(_cfg, ADTCCVars.PerfMetricsMaxRows, value => _maxRows = Math.Max(100, value), true);
+        Subs.CVar(_cfg, ADTCCVars.PredictionScope, _ => OnFeaturesChanged());
+        Subs.CVar(_cfg, ADTCCVars.PredictionScopeNetGate, _ => OnFeaturesChanged());
+        Subs.CVar(_cfg, PvsLodCVars.LodEnabled, _ => OnFeaturesChanged());
+        Subs.CVar(_cfg, ADTCCVars.AdaptiveNetBuffer, _ => OnFeaturesChanged());
+        Subs.CVar(_cfg, ADTCCVars.ContactCulling, _ => OnFeaturesChanged());
         SubscribeNetworkEvent<ClientPerfReportEvent>(OnClientReport);
         _player.PlayerStatusChanged += OnPlayerStatusChanged;
     }
@@ -78,6 +84,20 @@ public sealed partial class PerfMetricsSystem : EntitySystem
         base.Shutdown();
 
         _player.PlayerStatusChanged -= OnPlayerStatusChanged;
+    }
+
+    private void OnFeaturesChanged()
+    {
+        _featuresChangedAt = _timing.RealTime;
+        ResetServerWindow();
+    }
+
+    private void ResetServerWindow()
+    {
+        _tickWatch.Reset();
+        _windowTicks = 0;
+        _windowTickSum = 0;
+        _windowTickMax = 0;
     }
 
     private void OnPlayerStatusChanged(object? sender, SessionStatusEventArgs args)
@@ -141,6 +161,9 @@ public sealed partial class PerfMetricsSystem : EntitySystem
             return;
 
         var now = _timing.RealTime;
+        if (now - TimeSpan.FromSeconds(ev.WindowSeconds) < _featuresChangedAt)
+            return;
+
         var userId = args.SenderSession.UserId;
         if (_lastReport.TryGetValue(userId, out var last) && (now - last).TotalSeconds < _interval * 0.5f)
             return;
@@ -160,7 +183,7 @@ public sealed partial class PerfMetricsSystem : EntitySystem
         });
     }
 
-    private static bool IsSane(ClientPerfReportEvent ev)
+    public static bool IsSane(ClientPerfReportEvent ev)
     {
         return ev.Frames is > 0 and < 1_000_000
                && Finite(ev.WindowSeconds, 0f, 3600f)
@@ -171,6 +194,12 @@ public sealed partial class PerfMetricsSystem : EntitySystem
                && Finite(ev.MaxFrameMs, 0f, 600_000f)
                && Finite(ev.AvgPredictedTicks, 0f, 10_000f)
                && Finite(ev.AvgBufferedStates, 0f, 10_000f)
+               && ev.P50FrameMs <= ev.P95FrameMs
+               && ev.P95FrameMs <= ev.P99FrameMs
+               && ev.P99FrameMs <= ev.MaxFrameMs
+               && ev.MaxPredictedTicks is >= 0 and <= 10_000
+               && ev.BufferSize is >= 0 and <= 256
+               && ev.TickBias is >= 0 and <= 256
                && ev.SlowFrames33 >= 0 && ev.SlowFrames33 <= ev.Frames
                && ev.SlowFrames50 >= 0 && ev.SlowFrames50 <= ev.Frames
                && ev.Ticks >= 0 && ev.StarvedTicks >= 0 && ev.StarvedTicks <= ev.Ticks
@@ -198,7 +227,7 @@ public sealed partial class PerfMetricsSystem : EntitySystem
 
         if (!_enabled)
         {
-            _tickWatch.Reset();
+            ResetServerWindow();
             return;
         }
 

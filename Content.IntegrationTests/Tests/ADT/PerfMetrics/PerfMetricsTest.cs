@@ -156,15 +156,66 @@ public sealed class PerfMetricsTest
                 Frames = 10,
                 SlowFrames33 = 50,
             });
+            pair.Client.EntMan.EntityNetManager.SendSystemNetworkMessage(new ClientPerfReportEvent
+            {
+                WindowSeconds = 10,
+                Frames = 10,
+                AvgFrameMs = 5,
+                P50FrameMs = 9,
+                P95FrameMs = 2,
+                P99FrameMs = 3,
+                MaxFrameMs = 4,
+            });
         });
         await pair.RunTicksSync(5);
 
         await pair.Server.WaitPost(() =>
         {
-            Assert.That(metrics.ClientRows.Any(r => !float.IsFinite(r.Report.AvgFrameMs) || r.Report.SlowFrames33 > r.Report.Frames), Is.False);
+            Assert.That(metrics.ClientRows.Any(r => !PerfMetricsSystem.IsSane(r.Report)), Is.False);
             pair.Server.CfgMan.SetCVar(ADTCCVars.PerfMetricsInterval, ADTCCVars.PerfMetricsInterval.DefaultValue);
         });
         await pair.CleanReturnAsync();
+    }
+
+    [Test]
+    public void SanityCheckRejectsBrokenReports()
+    {
+        ClientPerfReportEvent Valid() => new()
+        {
+            WindowSeconds = 10,
+            Frames = 100,
+            AvgFrameMs = 5,
+            P50FrameMs = 4,
+            P95FrameMs = 8,
+            P99FrameMs = 12,
+            MaxFrameMs = 20,
+            SlowFrames33 = 1,
+            BufferSize = 2,
+            TickBias = 1,
+            MaxPredictedTicks = 5,
+        };
+
+        Assert.That(PerfMetricsSystem.IsSane(Valid()), Is.True);
+
+        var nan = Valid();
+        nan.AvgFrameMs = float.NaN;
+        var slow = Valid();
+        slow.SlowFrames33 = 101;
+        var order = Valid();
+        order.P95FrameMs = 2;
+        var max = Valid();
+        max.MaxFrameMs = 10;
+        var buffer = Valid();
+        buffer.BufferSize = -1;
+        var bias = Valid();
+        bias.TickBias = 100_000;
+        var predicted = Valid();
+        predicted.MaxPredictedTicks = -3;
+
+        foreach (var report in new[] { nan, slow, order, max, buffer, bias, predicted })
+        {
+            Assert.That(PerfMetricsSystem.IsSane(report), Is.False);
+        }
     }
 
     [Test]

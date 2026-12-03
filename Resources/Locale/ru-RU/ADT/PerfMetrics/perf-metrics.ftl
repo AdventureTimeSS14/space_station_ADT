@@ -29,3 +29,4 @@ perf-metrics-col-p99 = Кадр p99, мс
 perf-metrics-col-slow = Кадров >33 мс
 perf-metrics-col-predicted = Тиков вперёд
 perf-metrics-col-ping = Пинг, мс
+perf-metrics-export-write-failed = Не удалось сохранить экспорт: { $error }

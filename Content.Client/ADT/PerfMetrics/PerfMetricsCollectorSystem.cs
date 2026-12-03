@@ -43,6 +43,9 @@ public sealed partial class PerfMetricsCollectorSystem : EntitySystem
 
         Subs.CVar(_cfg, ADTCCVars.PerfMetricsEnabled, OnEnabledChanged, true);
         Subs.CVar(_cfg, ADTCCVars.PerfMetricsInterval, value => _interval = TimeSpan.FromSeconds(Math.Clamp(value, 2f, 600f)), true);
+        Subs.CVar(_cfg, ADTCCVars.PredictionScope, _ => ResetWindow());
+        Subs.CVar(_cfg, ADTCCVars.AdaptiveNetBuffer, _ => ResetWindow());
+        Subs.CVar(_cfg, ADTCCVars.ContactCulling, _ => ResetWindow());
     }
 
     private void OnEnabledChanged(bool value)

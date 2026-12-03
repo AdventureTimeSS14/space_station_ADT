@@ -1,5 +1,6 @@
 using Content.Shared.ADT.CCVar;
 using Content.Shared.ADT.Prediction;
+using Content.Shared.Movement.Components;
 using Robust.Client.Player;
 using Robust.Client.Timing;
 using Robust.Shared.Configuration;
@@ -18,6 +19,7 @@ public sealed partial class PredictionScopeSystem : SharedPredictionScopeSystem
     private List<EntityUid> _back = new();
     private GameTick _builtForTick;
     private EntityUid? _builtForEntity;
+    private EntityUid _builtForRelay;
     private bool _built;
     private bool _enabled;
 
@@ -40,7 +42,8 @@ public sealed partial class PredictionScopeSystem : SharedPredictionScopeSystem
             return null;
 
         var local = _player.LocalEntity;
-        if (_built && _builtForTick == _timing.LastRealTick && _builtForEntity == local)
+        var relay = CompOrNull<RelayInputMoverComponent>(local)?.RelayEntity ?? EntityUid.Invalid;
+        if (_built && _builtForTick == _timing.LastRealTick && _builtForEntity == local && _builtForRelay == relay)
             return _front;
 
         (_front, _back) = (_back, _front);
@@ -52,6 +55,7 @@ public sealed partial class PredictionScopeSystem : SharedPredictionScopeSystem
 
         _builtForTick = _timing.LastRealTick;
         _builtForEntity = local;
+        _builtForRelay = relay;
         _built = true;
         return _front;
     }

@@ -13,6 +13,7 @@ public sealed class PerfMetricsEui : BaseEui
 {
     [Dependency] private IClientAdminManager _admin = default!;
     [Dependency] private IResourceManager _resources = default!;
+    [Dependency] private ILogManager _log = default!;
 
     private static readonly ResPath ExportDir = new("/perf_metrics");
 
@@ -89,15 +90,23 @@ public sealed class PerfMetricsEui : BaseEui
             return;
 
         var path = ExportDir / SanitizeFileName(chunk.FileName);
-        _resources.UserData.CreateDir(ExportDir);
-        using (var writer = _resources.UserData.OpenWriteText(path))
+        try
         {
+            _resources.UserData.CreateDir(ExportDir);
+            using var writer = _resources.UserData.OpenWriteText(path);
             writer.Write(_export.ToString());
+            _window.SetExportStatus(Loc.GetString("perf-metrics-export-done", ("path", path.ToString())));
         }
-
-        _window.SetExportStatus(Loc.GetString("perf-metrics-export-done", ("path", path.ToString())));
-        _export.Clear();
-        _exportName = null;
+        catch (Exception e)
+        {
+            _log.GetSawmill("perf_metrics").Error($"Failed to write {path}: {e}");
+            _window.SetExportStatus(Loc.GetString("perf-metrics-export-write-failed", ("error", e.Message)));
+        }
+        finally
+        {
+            _export.Clear();
+            _exportName = null;
+        }
     }
 
     private static string SanitizeFileName(string name)
