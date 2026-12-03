@@ -18152,3 +18152,9 @@ Entries:
     id: 2163
     pr_number: 3766
     time: '2026-12-03T16:22:41Z'
+  - author: FriendlyOne
+    changes:
+      - {message: Моли не могут есть органы, type: Fix}
+    id: 2164
+    pr_number: 3763
+    time: '2026-12-03T16:24:09Z'
