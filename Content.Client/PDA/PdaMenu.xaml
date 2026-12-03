@@ -8,8 +8,11 @@
         <pda:PdaNavigationButton Name="HomeButton" SetWidth="32" CurrentTabBorderThickness="0 0 2 0" IsCurrent="True"/>
         <pda:PdaNavigationButton Name="ProgramListButton" Access="Public" MinWidth="100" LabelText="{Loc 'comp-pda-io-program-list-button'}"/>
         <pda:PdaNavigationButton Name="SettingsButton" MinWidth="100" LabelText="{Loc 'comp-pda-io-settings-button'}"/>
+        <pda:PdaNavigationButton Name="RingtoneTab" Access="Public" Visible="False" MinWidth="100"
+                                 BorderThickness="0 0 0 2" CurrentTabBorderThickness="2 0 2 0"
+                                 LabelText="{Loc 'comp-pda-ui-ringtone-button'}"/>
 
-        <pda:PdaNavigationButton Name="ProgramTitle" Access="Public" BorderThickness="0 0 0 2" CurrentTabBorderThickness="2 0 2 2"
+        <pda:PdaNavigationButton Name="ProgramTitle" Access="Public" BorderThickness="0 0 0 2" CurrentTabBorderThickness="2 0 2 0"
                                  ActiveBgColor="#202023" Visible="False"/>
         <pda:PdaNavigationButton Name="HistoryTab" Access="Public" Visible="False" MinWidth="100"
                                  BorderThickness="0 0 0 2" CurrentTabBorderThickness="2 0 2 0"
@@ -21,9 +24,11 @@
                                  BorderThickness="0 0 0 2" CurrentTabBorderThickness="2 0 2 0"
                                  LabelText="{Loc 'comp-pda-ui-health-scan-tab-threats'}"/>
 
-        <pda:PdaNavigationButton HorizontalExpand="True" BorderThickness="0 0 0 2"/>
+        <pda:PdaNavigationButton HorizontalExpand="True" BorderThickness="0 0 0 2" MouseFilter="Ignore"/>
 
         <pda:PdaNavigationButton Name="HistoryCloseButton" Access="Public" IconScale="0.5 0.5" BorderThickness="0 0 2 2"
+                                 Visible="False" IsActive="False" SetWidth="32"/>
+        <pda:PdaNavigationButton Name="RingtoneCloseButton" Access="Public" IconScale="0.5 0.5" BorderThickness="0 0 2 2"
                                  Visible="False" IsActive="False" SetWidth="32"/>
         <pda:PdaNavigationButton Name="ProgramCloseButton" Access="Public" IconScale="0.5 0.5" BorderThickness="0 0 2 2"
                                  Visible="False" IsActive="False" SetWidth="32"/>
@@ -74,31 +79,41 @@
                           VerticalExpand="True"
                           HorizontalExpand="True"
                           MinSize="50 50"
+                          Margin="4"
                           Name="Settings">
-                <pda:PdaSettingsButton Name="AccessRingtoneButton"
-                                       Access="Public"
-                                       Text="{Loc 'comp-pda-ui-ringtone-button'}"
-                                       Description="{Loc 'comp-pda-ui-ringtone-button-description'}"/>
-                <pda:PdaSettingsButton Name="ActivateMusicButton"
-                                       Access="Public"
-                                       Visible="False"
-                                       Text="{Loc 'pda-bound-user-interface-music-button'}"
-                                       Description="{Loc 'pda-bound-user-interface-music-button-description'}"/>
-                <pda:PdaSettingsButton Name="ShowUplinkButton"
-                                       Access="Public"
-                                       Visible="False"
-                                       Text="{Loc 'pda-bound-user-interface-show-uplink-title'}"
-                                       Description="{Loc 'pda-bound-user-interface-show-uplink-description'}"/>
-                <pda:PdaSettingsButton Name="LockUplinkButton"
-                                       Access="Public"
-                                       Visible="False"
-                                       Text="{Loc 'pda-bound-user-interface-lock-uplink-title'}"
-                                       Description="{Loc 'pda-bound-user-interface-lock-uplink-description'}"/>
+                <BoxContainer Orientation="Horizontal">
+                    <pda:PdaSettingsButton Name="AccessRingtoneButton"
+                                           Access="Public"
+                                           Text="{Loc 'comp-pda-ui-ringtone-button'}"
+                                           Description="{Loc 'comp-pda-ui-ringtone-button-description'}"/>
+                </BoxContainer>
+                <BoxContainer Orientation="Horizontal">
+                    <pda:PdaSettingsButton Name="ActivateMusicButton"
+                                           Access="Public"
+                                           Visible="False"
+                                           Text="{Loc 'pda-bound-user-interface-music-button'}"
+                                           Description="{Loc 'pda-bound-user-interface-music-button-description'}"/>
+                </BoxContainer>
+                <BoxContainer Orientation="Horizontal">
+                    <pda:PdaSettingsButton Name="ShowUplinkButton"
+                                           Access="Public"
+                                           Visible="False"
+                                           Text="{Loc 'pda-bound-user-interface-show-uplink-title'}"
+                                           Description="{Loc 'pda-bound-user-interface-show-uplink-description'}"/>
+                </BoxContainer>
+                <BoxContainer Orientation="Horizontal">
+                    <pda:PdaSettingsButton Name="LockUplinkButton"
+                                           Access="Public"
+                                           Visible="False"
+                                           Text="{Loc 'pda-bound-user-interface-lock-uplink-title'}"
+                                           Description="{Loc 'pda-bound-user-interface-lock-uplink-description'}"/>
+                </BoxContainer>
             </BoxContainer>
         </ScrollContainer>
         <BoxContainer Orientation="Vertical"
                       VerticalExpand="True"
                       HorizontalExpand="True"
+                      Margin="4"
                       Name="ProgramView"
                       Access="Public">
         </BoxContainer>
@@ -108,6 +123,8 @@
                                   HorizontalExpand="True"
                                   VerticalExpand="True"
                                   Margin="4"/>
+        <BoxContainer Name="RingtoneView" Access="Public" Orientation="Vertical"
+                      HorizontalExpand="True" VerticalExpand="True"/>
     <!-- ADT-Tweak End -->
 
     </BoxContainer>

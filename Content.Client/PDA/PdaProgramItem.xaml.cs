@@ -18,6 +18,10 @@ public sealed partial class PdaProgramItem : ContainerButton
 
     private Entity<CartridgeComponent> _cartridge;
 
+    public string CartridgeProgramName => _cartridge.Comp.ProgramName;
+
+    public EntityUid CartridgeUid => _cartridge.Owner;
+
     public event Action<EntityUid>? OnProgramItemPressed;
     public event Action<EntityUid>? OnUninstallButtonPressed;
     public event Action<EntityUid>? OnInstallButtonPressed;

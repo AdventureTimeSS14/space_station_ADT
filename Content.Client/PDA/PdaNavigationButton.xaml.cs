@@ -113,4 +113,31 @@ public sealed partial class PdaNavigationButton : ContainerButton
         RobustXamlLoader.Load(this);
         Background.PanelOverride = _styleBox;
     }
+
+    protected override void Draw(DrawingHandleScreen handle)
+    {
+        var pressed = HasStylePseudoClass(StylePseudoClassPressed);
+        var hovered = HasStylePseudoClass(StylePseudoClassHover);
+        var bg = Color.FromHex(_isCurrent ? ActiveBgColor : InactiveBgColor);
+        var fg = Color.FromHex(_isActive ? ActiveFgColor : InactiveFgColor);
+        var activeFg = Color.FromHex(ActiveFgColor);
+
+        if (pressed)
+            bg = Color.InterpolateBetween(bg, activeFg, 0.28f);
+        else if (_isCurrent)
+            bg = Color.InterpolateBetween(bg, activeFg, 0.22f);
+        else if (hovered)
+            bg = Color.InterpolateBetween(bg, activeFg, 0.12f);
+
+        _styleBox.BackgroundColor = bg;
+        _styleBox.BorderThickness = _isCurrent ? CurrentTabBorderThickness : BorderThickness;
+
+        var ink = pressed
+            ? Color.InterpolateBetween(activeFg, Color.White, 0.18f)
+            : _isCurrent || hovered ? activeFg : fg;
+        Icon.Modulate = ink;
+        Label.FontColorOverride = ink;
+
+        base.Draw(handle);
+    }
 }

@@ -3,6 +3,7 @@ using Content.Shared.CartridgeLoader;
 using Content.Shared.Containers.ItemSlots;
 using Content.Shared.MedicalScanner;    // ADT-Tweak
 using Content.Shared.PDA;
+using Robust.Shared.GameObjects;
 using JetBrains.Annotations;
 using Robust.Client.UserInterface;
 
@@ -12,11 +13,16 @@ namespace Content.Client.PDA
     public sealed class PdaBoundUserInterface : CartridgeLoaderBoundUserInterface
     {
         private const string MedTekProgramName = "med-tek-program-name"; // ADT-Tweak
+        private const string WantedListProgramName = "wanted-list-program-name";
 
         private readonly PdaSystem _pdaSystem;
 
         [ViewVariables]
         private PdaMenu? _menu;
+
+        public PdaMenu? Menu => _menu is { Disposed: false } menu ? menu : null;
+
+        private Action? _closeRingtone;
 
         private bool _creatingMenu;
 
@@ -48,16 +54,28 @@ namespace Content.Client.PDA
                 return;
             }
 
+            if (_menu.IsOnRingtoneView)
+                return;
+
+            if (ClientUiState.WantedListSessionActive && _menu.CurrentView != PdaMenu.HomeView)
+            {
+                if (_menu.IsProgramOpen(WantedListProgramName))
+                    return;
+
+                if (_menu.TryGetProgram(WantedListProgramName, out var program))
+                {
+                    TryRestoreCartridge(program, ClientUiState.LastProgramState);
+                    return;
+                }
+            }
+
             _menu.RestoreView(ClientUiState.LastView);  // ADT-Tweak
         }
 
         private void EnsureMenu()
         {
             if (_menu is { Disposed: false })
-            {
-                ApplyPreferredView();   // ADT-Tweak
                 return;
-            }
 
             if (_creatingMenu)
                 return;
@@ -80,15 +98,25 @@ namespace Content.Client.PDA
 
             _menu.OnViewChanged += view =>
             {
-                if (view != PdaMenu.HealthScanViewIndex)
+                if (view != PdaMenu.HealthScanViewIndex && view != PdaMenu.RingtoneViewIndex)
                     ClientUiState.LastView = view;
+
+                if (view != PdaMenu.ProgramContentView)
+                    ClientUiState.WantedListSessionActive = false;
             };
+
+            _menu.OnRingtoneCloseRequested += () => _closeRingtone?.Invoke();
 
             _menu.OnClose += () =>
             {
+                ReleaseProgramView();
+
                 if (_menu is { Disposed: false, IsOnHealthScanView: true } &&
                     ClientUiState.LastHealthScan != null)
                     ClientUiState.MedTekSessionActive = true;
+
+                if (_menu is { Disposed: false } menu && menu.IsProgramOpen(WantedListProgramName))
+                    ClientUiState.WantedListSessionActive = true;
             };
 
             _menu.FlashLightToggleButton.OnToggled += _ =>
@@ -140,6 +168,13 @@ namespace Content.Client.PDA
                 DeactivateActiveCartridge();
             };
 
+            _menu.OnHomePressed += () =>
+            {
+                EndMedTekSession();
+                ClientUiState.WantedListSessionActive = false;
+                DeactivateActiveCartridge();
+            };
+
             _menu.OnLeftMedTekView += EndMedTekSession;
 
             var borderColorComponent = GetBorderColorComponent();
@@ -161,14 +196,66 @@ namespace Content.Client.PDA
                 text);
 
             // ADT-Tweak Start - Statements for menu
-            ApplyPreferredView();
+            if (!TryShowRememberedProgram())
+                ApplyPreferredView();
             _menu.Visible = true;
             // ADT-Tweak End
+        }
+
+        private bool TryShowRememberedProgram()
+        {
+            if (ClientUiState.MedTekSessionActive && ClientUiState.LastHealthScan is { } scan)
+            {
+                _menu?.ShowHealthScan(scan);
+                return true;
+            }
+
+            if (ClientUiState.LastView != PdaMenu.ProgramContentView
+                || ClientUiState.LastProgram is not { } program)
+                return false;
+
+            var replay = ClientUiState.LastProgramName is { } savedName
+                         && EntMan.TryGetComponent(program, out CartridgeComponent? cartridge)
+                         && cartridge.ProgramName == savedName
+                ? ClientUiState.LastProgramState
+                : null;
+
+            return TryRestoreCartridge(program, replay);
+        }
+
+        private void RememberRunningProgram(BoundUserInterfaceState? programState)
+        {
+            if (RunningProgram is not { } program)
+                return;
+
+            if (!EntMan.TryGetComponent(program, out CartridgeComponent? cartridge))
+                return;
+
+            ClientUiState.LastProgram = program;
+            ClientUiState.LastProgramName = cartridge.ProgramName;
+            if (programState != null)
+                ClientUiState.LastProgramState = programState;
         }
 
         private void EndMedTekSession()
         {
             ClientUiState.MedTekSessionActive = false;
+        }
+
+        /// Hosts the ringtone editor as a tab next to Settings.
+        public void AttachRingtone(Control ringtone, Action close)
+        {
+            EnsureMenu();
+            _closeRingtone = close;
+            _menu?.ShowRingtone(ringtone);
+        }
+
+        /// Removes the ringtone tab and returns to Settings.
+        public void DetachRingtone()
+        {
+            _closeRingtone = null;
+            if (_menu is { Disposed: false })
+                _menu.HideRingtone();
         }
 
         private void OnProgramItemPressed(EntityUid uid)
@@ -302,19 +389,24 @@ namespace Content.Client.PDA
 
             base.UpdateState(state);
 
-            _menu.ThemeProgramView();
-
             if (state is PdaUpdateState updateState)
                 _menu.UpdateState(updateState);
 
-            ApplyPreferredView();
+            RememberRunningProgram(state is CartridgeLoaderUiState ? null : state);
             _menu.Visible = true;
             // ADT-Tweak End
         }
 
         protected override void AttachCartridgeUI(Control cartridgeUIFragment, string? title)
         {
-            _menu?.ProgramView.AddChild(cartridgeUIFragment);
+            if (cartridgeUIFragment.Disposed || _menu == null)
+                return;
+
+            if (cartridgeUIFragment.Parent != _menu.ProgramView)
+            {
+                cartridgeUIFragment.Orphan();
+                _menu.ProgramView.AddChild(cartridgeUIFragment);
+            }
 
             if (ClientUiState.MedTekSessionActive && ClientUiState.LastHealthScan is { } scan)
             {
@@ -322,6 +414,15 @@ namespace Content.Client.PDA
                 return;
             }
 
+            if (title == Loc.GetString(WantedListProgramName))
+            {
+                ClientUiState.WantedListSessionActive = true;
+                _menu?.ToProgramView(title);
+                _menu?.ThemeProgramView();
+                return;
+            }
+
+            ClientUiState.WantedListSessionActive = false;
             EndMedTekSession();
             _menu?.ToProgramView(title ?? Loc.GetString("comp-pda-io-program-fallback-title"));
             _menu?.ThemeProgramView();

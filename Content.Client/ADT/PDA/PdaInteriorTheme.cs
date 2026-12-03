@@ -140,7 +140,7 @@ public static class PdaInteriorTheme
             case PanelContainer panel:
                 ThemePanel(panel, palette);
                 break;
-            case Label label:
+            case Label label when !OwnedByButton(label):
                 ThemeLabel(label, palette);
                 break;
             case RichTextLabel rich:
@@ -190,6 +190,17 @@ public static class PdaInteriorTheme
         }
     }
 
+    private static bool OwnedByButton(Control control)
+    {
+        for (var parent = control.Parent; parent != null; parent = parent.Parent)
+        {
+            if (parent is Button or ListContainerButton)
+                return true;
+        }
+
+        return false;
+    }
+
     private static void ThemeLabel(Label label, in PdaInteriorPalette palette)
     {
         if (label.FontColorOverride is not { } current || IsDark(current) || current == Color.Black)
@@ -198,23 +209,90 @@ public static class PdaInteriorTheme
             label.FontColorOverride = palette.FgMuted;
     }
 
+    private sealed class ThemedButton
+    {
+        public Color Background;
+        public Color Hover;
+        public Color Pressed;
+        public Color Border;
+        public Color Foreground;
+        public bool Hovered;
+        public bool Down;
+    }
+
+    private static readonly Dictionary<Button, ThemedButton> ButtonThemes = new();
+
     private static void ThemeButton(Button button, in PdaInteriorPalette palette)
     {
+        if (ButtonThemes.Count > 64)
+        {
+            List<Button>? stale = null;
+            foreach (var (existing, _) in ButtonThemes)
+            {
+                if (!existing.Disposed)
+                    continue;
+
+                stale ??= new List<Button>();
+                stale.Add(existing);
+            }
+
+            if (stale != null)
+            {
+                foreach (var existing in stale)
+                    ButtonThemes.Remove(existing);
+            }
+        }
+
+        if (!ButtonThemes.TryGetValue(button, out var theme))
+        {
+            theme = new ThemedButton();
+            ButtonThemes.Add(button, theme);
+            button.OnMouseEntered += _ =>
+            {
+                theme.Hovered = true;
+                PaintThemedButton(button, theme);
+            };
+            button.OnMouseExited += _ =>
+            {
+                theme.Hovered = false;
+                theme.Down = false;
+                PaintThemedButton(button, theme);
+            };
+            button.OnButtonDown += _ =>
+            {
+                theme.Down = true;
+                PaintThemedButton(button, theme);
+            };
+            button.OnButtonUp += _ =>
+            {
+                theme.Down = false;
+                PaintThemedButton(button, theme);
+            };
+            button.OnToggled += _ => PaintThemedButton(button, theme);
+        }
+
+        theme.Background = palette.ItemBg;
+        theme.Hover = Color.InterpolateBetween(palette.ItemBg, palette.ItemHover, 0.28f);
+        theme.Pressed = Color.InterpolateBetween(palette.ItemBg, palette.ItemHover, 0.45f);
+        theme.Border = palette.ButtonBorder;
+        theme.Foreground = palette.Fg;
+        PaintThemedButton(button, theme);
+    }
+
+    private static void PaintThemedButton(Button button, ThemedButton theme)
+    {
+        var marked = theme.Down || button.Pressed;
         var box = new StyleBoxFlat
         {
-            BackgroundColor = palette.ItemBg,
-            BorderColor = palette.ButtonBorder,
+            BackgroundColor = marked ? theme.Pressed : theme.Hovered ? theme.Hover : theme.Background,
+            BorderColor = marked || theme.Hovered ? theme.Foreground : theme.Border,
             BorderThickness = new Thickness(1),
         };
         box.SetContentMarginOverride(StyleBox.Margin.Horizontal, 8);
         box.SetContentMarginOverride(StyleBox.Margin.Vertical, 4);
         button.StyleBoxOverride = box;
-
-        foreach (var child in button.Children)
-        {
-            if (child is Label label)
-                label.FontColorOverride = palette.Fg;
-        }
+        button.ModulateSelfOverride = Color.White;
+        button.Label.FontColorOverride = theme.Foreground;
     }
 
     private static void ThemeLineEdit(LineEdit lineEdit, in PdaInteriorPalette palette)
