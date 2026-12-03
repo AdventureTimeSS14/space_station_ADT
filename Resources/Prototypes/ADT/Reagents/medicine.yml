@@ -932,6 +932,7 @@
       effects:
       - !type:CleanBloodstream
         cleanseRate: 5.0
+        excluded: ADTCalomel
       - !type:HealthChange
         damage:
           types:

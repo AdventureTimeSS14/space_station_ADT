@@ -206,7 +206,7 @@
   description: The future of transportation. Popularized by St. James, the patron saint of security officers and internet forum moderators.
   components:
   - type: ADTVehicle
-    northOver: true
+    southOver: true
     westOver: true
     eastOver: true
     northOverride: -0.1
