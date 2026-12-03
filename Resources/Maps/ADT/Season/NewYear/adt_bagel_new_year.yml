@@ -2,9 +2,9 @@ meta:
   format: 7
   category: Map
   engineVersion: 294.0.3
-  forkId: SS14_DEV
-  forkVersion: 6d0c28b49b36c86b5fef8cca424498d543aa3757
-  time: 12/02/2026 11:31:47
+  forkId: ""
+  forkVersion: ""
+  time: 12/03/2026 12:15:02
   entityCount: 29051
 maps:
 - 1
@@ -7565,6 +7565,13 @@ entities:
     - type: Transform
       parent: 2
       pos: -8.5,-28.5
+- proto: ADTSpawnPointRoboticist
+  entities:
+  - uid: 326
+    components:
+    - type: Transform
+      parent: 2
+      pos: -33.5,3.5
 - proto: ADTSpawnVehicleJanicart
   entities:
   - uid: 522
@@ -10380,7 +10387,7 @@ entities:
       pos: -17.5,-15.5
     - type: Door
       state: Opening
-      secondsUntilStateChange: -33346.48
+      secondsUntilStateChange: -33565.87
     - type: DeviceLinkSource
       lastSignals:
         DoorStatus: True
@@ -10498,7 +10505,7 @@ entities:
       pos: 18.5,18.5
     - type: Door
       state: Opening
-      secondsUntilStateChange: -53719.094
+      secondsUntilStateChange: -53938.484
     - type: DeviceLinkSource
       lastSignals:
         DoorStatus: True
@@ -11131,7 +11138,7 @@ entities:
       pos: 67.5,2.5
     - type: Door
       state: Opening
-      secondsUntilStateChange: -69717.35
+      secondsUntilStateChange: -69936.74
     - type: DeviceLinkSource
       lastSignals:
         DoorStatus: True
@@ -11225,7 +11232,7 @@ entities:
       pos: -1.5,-38.5
     - type: Door
       state: Opening
-      secondsUntilStateChange: -93260.54
+      secondsUntilStateChange: -93479.93
     - type: DeviceLinkSource
       lastSignals:
         DoorStatus: True
@@ -11421,7 +11428,7 @@ entities:
       pos: 18.5,9.5
     - type: Door
       state: Opening
-      secondsUntilStateChange: -95906.14
+      secondsUntilStateChange: -96125.53
     - type: DeviceLinkSource
       lastSignals:
         DoorStatus: True
@@ -11437,7 +11444,7 @@ entities:
       pos: -12.5,-23.5
     - type: Door
       state: Opening
-      secondsUntilStateChange: -84257.12
+      secondsUntilStateChange: -84476.51
     - type: DeviceLinkSource
       lastSignals:
         DoorStatus: True
@@ -11828,7 +11835,7 @@ entities:
       pos: -48.5,-0.5
     - type: Door
       state: Opening
-      secondsUntilStateChange: -18977.064
+      secondsUntilStateChange: -19196.453
     - type: DeviceLinkSource
       lastSignals:
         DoorStatus: True
@@ -12390,7 +12397,7 @@ entities:
       pos: 10.5,-20.5
     - type: Door
       state: Opening
-      secondsUntilStateChange: -118037.95
+      secondsUntilStateChange: -118257.34
     - type: DeviceLinkSource
       lastSignals:
         DoorStatus: True
@@ -83992,7 +83999,7 @@ entities:
       pos: -2.5,-36.5
     - type: Door
       state: Closing
-      secondsUntilStateChange: -56779.496
+      secondsUntilStateChange: -56998.887
   - uid: 10652
     components:
     - type: Transform
@@ -84027,7 +84034,7 @@ entities:
       pos: 17.5,-37.5
     - type: Door
       state: Opening
-      secondsUntilStateChange: -32253.162
+      secondsUntilStateChange: -32472.55
   - uid: 10658
     components:
     - type: Transform
@@ -96664,7 +96671,7 @@ entities:
       pos: 23.5,-51.5
     - type: Door
       state: Closing
-      secondsUntilStateChange: -10570.658
+      secondsUntilStateChange: -10790.048
   - uid: 12516
     components:
     - type: Transform
@@ -96964,7 +96971,7 @@ entities:
       pos: 27.5,-9.5
     - type: Door
       state: Closing
-      secondsUntilStateChange: -102281.94
+      secondsUntilStateChange: -102501.33
   - uid: 12573
     components:
     - type: Transform
@@ -171676,6 +171683,18 @@ entities:
     - type: Transform
       parent: 2
       pos: 38.5,-9.5
+- proto: SpawnPointADTVirologist
+  entities:
+  - uid: 330
+    components:
+    - type: Transform
+      parent: 2
+      pos: 51.5,-27.5
+  - uid: 331
+    components:
+    - type: Transform
+      parent: 2
+      pos: 51.5,-30.5
 - proto: SpawnPointAtmos
   entities:
   - uid: 23555
@@ -171858,6 +171877,13 @@ entities:
     - type: Transform
       parent: 2
       pos: -62.5,-54.5
+- proto: SpawnPointIAA
+  entities:
+  - uid: 329
+    components:
+    - type: Transform
+      parent: 2
+      pos: -54.5,-27.5
 - proto: SpawnPointJanitor
   entities:
   - uid: 23585
@@ -171875,6 +171901,13 @@ entities:
     - type: Transform
       parent: 2
       pos: -9.5,-27.5
+- proto: SpawnPointLawyer
+  entities:
+  - uid: 328
+    components:
+    - type: Transform
+      parent: 2
+      pos: -40.5,-23.5
 - proto: SpawnPointLibrarian
   entities:
   - uid: 23588
@@ -172014,6 +172047,28 @@ entities:
     - type: Transform
       parent: 2
       pos: 35.5,14.5
+- proto: SpawnPointResearchAssistant
+  entities:
+  - uid: 322
+    components:
+    - type: Transform
+      parent: 2
+      pos: -41.5,-1.5
+  - uid: 323
+    components:
+    - type: Transform
+      parent: 2
+      pos: -21.5,-8.5
+  - uid: 324
+    components:
+    - type: Transform
+      parent: 2
+      pos: -39.5,-7.5
+  - uid: 325
+    components:
+    - type: Transform
+      parent: 2
+      pos: -30.5,-0.5
 - proto: SpawnPointResearchDirector
   entities:
   - uid: 17478
@@ -172200,6 +172255,25 @@ entities:
     - type: Transform
       parent: 2
       pos: 47.5,-10.5
+- proto: SpawnPointSeniorResearcher
+  entities:
+  - uid: 327
+    components:
+    - type: Transform
+      parent: 2
+      pos: -36.5,-6.5
+- proto: SpawnPointServiceWorker
+  entities:
+  - uid: 320
+    components:
+    - type: Transform
+      parent: 2
+      pos: 13.5,-31.5
+  - uid: 321
+    components:
+    - type: Transform
+      parent: 2
+      pos: 23.5,-33.5
 - proto: SpawnPointStationEngineer
   entities:
   - uid: 23639
