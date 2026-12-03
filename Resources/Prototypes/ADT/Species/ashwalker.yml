@@ -3,7 +3,7 @@
   name: species-name-adt-ashwalker
   roundStart: false
   prototype: ADTMobAshWalker
-  minHeight: 0.98
+  minHeight: 0.9329
   maxHeight: 1.12
   baseHeight: 180
   dollPrototype: ADTAppearanceAshWalker
@@ -44,7 +44,7 @@
   name: species-name-adt-ashwalker-shaman
   roundStart: false
   prototype: ADTMobAshWalkerShaman
-  minHeight: 0.98
+  minHeight: 0.9329
   maxHeight: 1.12
   baseHeight: 180
   dollPrototype: ADTAppearanceAshWalkerShaman

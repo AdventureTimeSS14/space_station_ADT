@@ -3,7 +3,7 @@
   name: species-name-drask
   roundStart: true
   prototype: MobDrask
-  minHeight: 1
+  minHeight: 0.9345
   maxHeight: 1.15
   baseHeight: 215
   defaultSkinTone: "#a3d4eb"
