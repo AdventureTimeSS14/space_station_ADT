@@ -18146,3 +18146,9 @@ Entries:
     id: 2162
     pr_number: 3738
     time: '2026-12-02T09:55:46Z'
+  - author: Inconnu
+    changes:
+      - {message: Исправлена смерть клиента из-за загрузки прототипов., type: Fix}
+    id: 2163
+    pr_number: 3766
+    time: '2026-12-03T16:22:41Z'
