@@ -80,20 +80,21 @@ public sealed class SupermatterKudzuOnCollideSystem : EntitySystem
             _container.IsEntityInContainer(uid))
             return;
 
-        if (!HasComp<ProjectileComponent>(target))
-        {
-            if (HasComp<MobStateComponent>(target))
-            {
-                EntityManager.SpawnEntity(sm.CollisionResultPrototype, Transform(target).Coordinates);
-            }
+        if (HasComp<ProjectileComponent>(target))
+            return;
 
-            var targetProto = MetaData(target).EntityPrototype;
-            if (targetProto != null && targetProto.ID != sm.CollisionResultPrototype)
-            {
-                _popup.PopupEntity(Loc.GetString("supermatter-collide-mob", ("sm", uid), ("target", target)), uid, PopupType.LargeCaution);
-                _audio.PlayPvs(sm.DustSound, uid);
-            }
-        }
+        if (MetaData(target).EntityPrototype?.ID == sm.CollisionResultPrototype)
+            return;
+
+        _popup.PopupEntity(Loc.GetString("supermatter-collide-mob", ("sm", uid), ("target", target)), uid, PopupType.LargeCaution);
+        _audio.PlayPvs(sm.DustSound, uid);
+
+        AddComp<SupermatterImmuneComponent>(target);
+
+        if (HasComp<MobStateComponent>(target))
+            EntityManager.SpawnEntity(sm.CollisionResultPrototype, Transform(target).Coordinates);
+
+        EntityManager.QueueDeleteEntity(target);
     }
 
     private void OnHandInteract(EntityUid uid, SupermatterKudzuCollideComponent sm, ref InteractHandEvent args)
