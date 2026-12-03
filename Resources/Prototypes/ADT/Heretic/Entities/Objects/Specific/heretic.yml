@@ -519,9 +519,7 @@
         Piercing: 3
   - type: ADTNoWideAttack
   - type: BackStab
-    damageMultiplier: 2
     tolerance: 1.0471976
-  - type: BackstabDamageMultipilier
     bonusDamage:
       types:
         Slash: 10
