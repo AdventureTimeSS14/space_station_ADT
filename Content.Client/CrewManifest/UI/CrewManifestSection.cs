@@ -1,11 +1,14 @@
 using System.Numerics;
+using Content.Client.Resources;
 using Content.Shared.CrewManifest;
 using Content.Shared.Roles;
 using Content.Shared.StatusIcon;
 using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
+using Robust.Client.ResourceManagement;
 using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controls;
+using Robust.Shared.IoC;
 using Robust.Shared.Prototypes;
 
 namespace Content.Client.CrewManifest.UI;
@@ -82,40 +85,44 @@ public sealed class CrewManifestSection : BoxContainer
             PanelOverride = new StyleBoxFlat(departmentColor),
         });
 
-        if (prototypeManager.TryIndex<JobIconPrototype>(entry.JobIcon, out var jobIcon))
-        {
-            row.AddChild(new TextureRect
-            {
-                TextureScale = new Vector2(2, 2),
-                VerticalAlignment = VAlignment.Center,
-                Texture = spriteSystem.Frame0(jobIcon.Icon),
-                Margin = new Thickness(0, 0, 8, 0),
-            });
-        }
-
-        var text = new BoxContainer
+        var jobColumn = new BoxContainer
         {
             Orientation = LayoutOrientation.Horizontal,
             HorizontalExpand = true,
+            SizeFlagsStretchRatio = 1.2f,
             VerticalAlignment = VAlignment.Center,
         };
-        text.AddChild(new Label
+        var icon = new TextureRect
+        {
+            TextureScale = new Vector2(2, 2),
+            VerticalAlignment = VAlignment.Center,
+            MinWidth = 16,
+            Margin = new Thickness(0, 0, 8, 0),
+        };
+        if (prototypeManager.TryIndex<JobIconPrototype>(entry.JobIcon, out var jobIcon))
+            icon.Texture = spriteSystem.Frame0(jobIcon.Icon);
+        jobColumn.AddChild(icon);
+        jobColumn.AddChild(new Label
         {
             Text = entry.JobTitle,
             StyleClasses = { "LabelKeyText" },
             VerticalAlignment = VAlignment.Center,
-        });
-        text.AddChild(new Label
-        {
-            Text = entry.Name,
-            StyleClasses = { "LabelSubText" },
-            VerticalAlignment = VAlignment.Center,
-            HorizontalAlignment = HAlignment.Right,
-            Margin = new Thickness(8, 0, 0, 0),
             ClipText = true,
             HorizontalExpand = true,
         });
-        row.AddChild(text);
+        row.AddChild(jobColumn);
+        row.AddChild(new Label
+        {
+            Text = entry.Name,
+            FontOverride = IoCManager.Resolve<IResourceCache>().GetFont("/Fonts/NotoSans/NotoSans-Regular.ttf", 14),
+            StyleClasses = { "LabelSubText" },
+            Align = Label.AlignMode.Left,
+            VerticalAlignment = VAlignment.Center,
+            Margin = new Thickness(12, 0, 0, 0),
+            ClipText = true,
+            HorizontalExpand = true,
+            SizeFlagsStretchRatio = 1f,
+        });
         card.AddChild(row);
         return card;
     }

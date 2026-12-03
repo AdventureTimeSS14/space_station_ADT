@@ -21,16 +21,22 @@ public sealed partial class CrewManifestUiFragment : BoxContainer
 
     public void UpdateState(string stationName, CrewManifestEntries? entries)
     {
-        CrewManifestListing.RemoveAllChildren();
-
-        StationNameContainer.Visible = entries != null;
-        StationName.Text = entries == null
-            ? stationName
-            : Loc.GetString("crew-manifest-station-count", ("station", stationName), ("count", entries.Entries.Length));
-
+        // A loader refresh can deliver a state with no entries after the list was filled.
         if (entries == null)
-            return;
+        {
+            if (CrewManifestListing.ChildCount > 0)
+                return;
 
+            StationNameContainer.Visible = true;
+            StationName.Text = string.IsNullOrEmpty(stationName)
+                ? Loc.GetString("crew-manifest-cartridge-loading")
+                : stationName;
+            return;
+        }
+
+        CrewManifestListing.RemoveAllChildren();
+        StationNameContainer.Visible = true;
+        StationName.Text = Loc.GetString("crew-manifest-station-count", ("station", stationName), ("count", entries.Entries.Length));
         CrewManifestListing.AddCrewManifestEntries(entries);
     }
 }

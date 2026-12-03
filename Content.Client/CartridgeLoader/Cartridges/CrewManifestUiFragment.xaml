@@ -6,7 +6,8 @@
     <BoxContainer Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True">
         <!-- ADT-Tweak: station header matches PDA content -->
         <controls:StripeBack Name="StationNameContainer"
-                             HasBottomEdge="False"
+                             HasTopEdge="False"
+                             HasBottomEdge="True"
                              HasMargins="False"
                              HorizontalExpand="True"
                              MinHeight="28"
