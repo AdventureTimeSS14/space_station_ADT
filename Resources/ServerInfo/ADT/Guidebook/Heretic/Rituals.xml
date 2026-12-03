@@ -42,7 +42,7 @@
 
   # Побочные ритуалы
 
-  <GuideHereticRitualEmbed Ritual="ArmorerRitual" CycleOutput="ClothingOuterArmorHeretic, ADTClothingOuterArmorHereticAsh, ADTClothingOuterArmorHereticBlade, ADTClothingOuterArmorHereticFlesh, ADTClothingOuterArmorHereticVoid, ADTClothingOuterArmorHereticRust, ADTClothingOuterArmorHereticCosmos, ADTClothingOuterArmorHereticLock, ADTClothingOuterArmorHereticMoon"/>
+  <GuideHereticRitualEmbed Ritual="ArmorerRitual" CycleOutput="ClothingOuterArmorHeretic, ADTClothingOuterArmorHereticAsh, ADTClothingOuterArmorHereticBlade, ADTClothingOuterArmorHereticFlesh, ADTClothingOuterArmorHereticVoid, ADTClothingOuterArmorHereticRust, ADTClothingOuterArmorHereticCosmos, ADTClothingOuterArmorHereticLock, ADTClothingOuterArmorHereticMoon, ADTClothingOuterArmorHereticSand"/>
   <GuideHereticRitualEmbed Ritual="AshenEyesRitual"/>
   <GuideHereticRitualEmbed Ritual="PriestRitual"/>
   <GuideHereticRitualEmbed Ritual="VoidCloak"/>
@@ -69,8 +69,11 @@
   <GuideHereticRitualEmbed Ritual="RitualPaintingRust"/>
   <GuideHereticRitualEmbed Ritual="RitualUnwrapMinds"/>
   <GuideHereticRitualEmbed Ritual="RitualAshenRitual"/>
-  <GuideHereticRitualEmbed Ritual="RitualShatteredRitual"/>
+  <GuideHereticRitualEmbed Ritual="RitualShatteredRitual" ExtraOutput="MobShatteredRisen"/>
+
   <GuideHereticRitualEmbed Ritual="RitualMansusGate"/>
+
+  Характеристики призванных существ, их оружие и лимиты смотрите в [textlink="Снаряжение и слуги" link="ADTHereticGear"].
 
   # Побочные умения
 
@@ -82,5 +85,5 @@
 
   # Ритуалы путей
 
-  Ритуалы конкретных путей лежат на страницах самих путей: [textlink="Пепел" link="ADTHereticPathAsh"], [textlink="Клинок" link="ADTHereticPathBlade"], [textlink="Плоть" link="ADTHereticPathFlesh"], [textlink="Пустота" link="ADTHereticPathVoid"], [textlink="Ржавчина" link="ADTHereticPathRust"], [textlink="Космос" link="ADTHereticPathCosmos"], [textlink="Замок" link="ADTHereticPathLock"], [textlink="Луна" link="ADTHereticPathMoon"].
+  Ритуалы конкретных путей лежат на страницах самих путей: [textlink="Пепел" link="ADTHereticPathAsh"], [textlink="Клинок" link="ADTHereticPathBlade"], [textlink="Плоть" link="ADTHereticPathFlesh"], [textlink="Пустота" link="ADTHereticPathVoid"], [textlink="Ржавчина" link="ADTHereticPathRust"], [textlink="Космос" link="ADTHereticPathCosmos"], [textlink="Замок" link="ADTHereticPathLock"], [textlink="Луна" link="ADTHereticPathMoon"], [textlink="Песок" link="ADTHereticPathSand"].
 </Document>

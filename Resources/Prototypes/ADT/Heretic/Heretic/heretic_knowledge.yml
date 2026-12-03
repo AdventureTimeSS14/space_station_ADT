@@ -489,6 +489,14 @@
   - ArmorerRitualRust
 
 - type: hereticKnowledge
+  id: ArmorerRitualSand
+  path: Sand
+  sideKnowledge: true
+  stage: 3
+  ritualPrototypes:
+  - ArmorerRitualSand
+
+- type: hereticKnowledge
   id: PriestRitual
   sideKnowledge: true
   stage: 3

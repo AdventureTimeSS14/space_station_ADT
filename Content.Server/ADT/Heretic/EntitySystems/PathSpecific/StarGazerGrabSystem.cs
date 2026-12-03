@@ -169,7 +169,7 @@ public sealed partial class StarGazerGrabSystem : EntitySystem
             return;
 
         args.Handled = true;
-        SmashAgainstWall(args.User, args.Used, wall.Owner, 50f, 0.25f);
+        SmashAgainstWall(args.User, args.Used, 50f, 0.25f);
     }
 
     private void OnHeldMeleeHit(Entity<StarGazerHeldComponent> held, ref MeleeHitEvent args)
@@ -184,7 +184,7 @@ public sealed partial class StarGazerGrabSystem : EntitySystem
         {
             if (HasComp<WallComponent>(hit))
             {
-                SmashAgainstWall(args.User, held.Owner, hit, 50f, 0.25f);
+                SmashAgainstWall(args.User, held.Owner, 50f, 0.25f);
                 return;
             }
         }
@@ -197,13 +197,25 @@ public sealed partial class StarGazerGrabSystem : EntitySystem
             if (!HasComp<MobStateComponent>(hit))
                 continue;
 
+            if (IsMaster(args.User, hit))
+                continue;
+
             SmashAgainstMob(args.User, held.Owner, hit, 50f, 0.25f);
             args.Handled = true;
             return;
         }
     }
 
-    private void SmashAgainstWall(EntityUid gazer, EntityUid victim, EntityUid wall, float baseDamage, float penetration)
+    private bool IsMaster(EntityUid gazer, EntityUid target)
+    {
+        if (!TryComp<HereticMinionComponent>(gazer, out var minion) || minion.BoundHeretic is not { } master)
+            return false;
+
+        return target == master ||
+               HasComp<ShadowCloakEntityComponent>(target) && Transform(target).ParentUid == master;
+    }
+
+    private void SmashAgainstWall(EntityUid gazer, EntityUid victim, float baseDamage, float penetration)
     {
         var damage = new DamageSpecifier();
         damage.DamageDict.Add("Blunt", baseDamage);
@@ -214,14 +226,13 @@ public sealed partial class StarGazerGrabSystem : EntitySystem
         _damageable.TryChangeDamage(victim, damage, origin: gazer);
         _stun.TryKnockdown((victim, null), TimeSpan.FromSeconds(2), true);
         _audio.PlayPvs(SmashSound, victim);
-
-        var wallDamage = new DamageSpecifier();
-        wallDamage.DamageDict.Add("Structural", baseDamage);
-        _damageable.TryChangeDamage(wall, wallDamage, origin: gazer);
     }
 
     private void SmashAgainstMob(EntityUid gazer, EntityUid victim, EntityUid target, float baseDamage, float penetration)
     {
+        if (IsMaster(gazer, target))
+            return;
+
         var damage = new DamageSpecifier();
         damage.DamageDict.Add("Blunt", baseDamage);
 
@@ -318,7 +329,7 @@ public sealed partial class StarGazerGrabSystem : EntitySystem
         if (!HasComp<WallComponent>(args.OtherEntity))
             return;
 
-        HitWall(ent.Owner, ent.Comp, args.OtherEntity);
+        HitWall(ent.Owner, ent.Comp);
     }
 
     private void OnThrownDoHit(Entity<StarGazerThrownComponent> ent, ref ThrowDoHitEvent args)
@@ -326,10 +337,10 @@ public sealed partial class StarGazerGrabSystem : EntitySystem
         if (!HasComp<WallComponent>(args.Target))
             return;
 
-        HitWall(ent.Owner, ent.Comp, args.Target);
+        HitWall(ent.Owner, ent.Comp);
     }
 
-    private void HitWall(EntityUid victim, StarGazerThrownComponent comp, EntityUid wall)
+    private void HitWall(EntityUid victim, StarGazerThrownComponent comp)
     {
         if (comp.HitWall)
             return;
@@ -344,10 +355,6 @@ public sealed partial class StarGazerGrabSystem : EntitySystem
 
         _damageable.TryChangeDamage(victim, damage, origin: comp.Thrower);
         _audio.PlayPvs(SmashSound, victim);
-
-        var wallDamage = new DamageSpecifier();
-        wallDamage.DamageDict.Add("Structural", comp.WallDamage);
-        _damageable.TryChangeDamage(wall, wallDamage, origin: comp.Thrower);
     }
 
     private void OnThrownStopThrow(Entity<StarGazerThrownComponent> ent, ref StopThrowEvent args)

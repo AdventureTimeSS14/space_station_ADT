@@ -1,6 +1,3 @@
-ent-HereticBladeMoon = лунный клинок
-    .desc = Железный клинок, отражающий правду земли.
-    .suffix = Moon
 ent-HereticMoonAmulet = лунный амулет
     .desc = Кусочек разума, души и луны.
 ent-ADTClothingOuterArmorHereticMoon = блистательная роба еретика

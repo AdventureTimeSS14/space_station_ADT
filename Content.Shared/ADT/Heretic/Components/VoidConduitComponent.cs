@@ -11,6 +11,9 @@ namespace Content.Shared.ADT.Heretic.Components;
 public sealed partial class VoidConduitComponent : Component
 {
     [DataField, AutoNetworkedField]
+    public EntityUid Owner;
+
+    [DataField, AutoNetworkedField]
     public int Range;
 
     [DataField]

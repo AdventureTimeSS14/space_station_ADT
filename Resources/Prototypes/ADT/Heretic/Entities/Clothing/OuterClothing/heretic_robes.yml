@@ -87,3 +87,21 @@
   - type: ToggleableClothing
     clothingPrototype: ADTClothingHeadHatHoodHereticRust
     slot: head
+
+- type: entity
+  id: ADTClothingOuterArmorHereticSand
+  parent: ClothingOuterArmorHeretic
+  name: sand heretic robe
+  description: A dust-caked set of robes favored by heretics of the Sand path. Strange eyes line the inside. The fabric crumbles at the edges.
+  components:
+  - type: Sprite
+    sprite: ADT/Heretic/HereticRobes/sand_armor.rsi
+    layers:
+    - state: icon
+      map: [ "base" ]
+  - type: Clothing
+    sprite: ADT/Heretic/HereticRobes/sand_armor.rsi
+  - type: SandArmor
+  - type: ToggleableClothing
+    clothingPrototype: ADTClothingHeadHatHoodHereticSand
+    slot: head

@@ -62,7 +62,7 @@ public sealed partial class MirrorMaidSystem : EntitySystem
             },
         };
 
-        if (!_damageable.TryChangeDamage(ent.Owner, dmg, origin: args.Examiner))
+        if (!_damageable.TryChangeDamage(args.Examiner, dmg, origin: ent.Owner))
             return;
 
         _status.TryAddStatusEffectDuration(args.Examiner, ExamineStatus, ent.Comp.ExamineDelay);

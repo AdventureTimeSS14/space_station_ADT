@@ -5,7 +5,18 @@
   description: A floating and flowing wisp of chilled air. Glancing at it causes it to shimmer slightly.
   components:
   - type: Ghoul
-    totalHealth: 80
+    totalHealth: 110
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.35
+        density: 250
+        mask:
+        - GhostImpassable
+        layer:
+        - MobLayer
   - type: Sprite
     noRot: true
     sprite: ADT/Heretic/eldritch_mobs.rsi

@@ -26,6 +26,10 @@
           0.2
         ]
       ]
+    },
+    {
+      "name": "equipped-HELMET",
+      "directions": 4
     }
   ]
 }

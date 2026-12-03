@@ -1,0 +1,187 @@
+- type: listing
+  id: HereticSandPath1
+  name: knowledge-path-sand-s1-name
+  description: knowledge-path-sand-s1-desc
+  icon: { sprite: ADT/Heretic/Blades/blade_sand.rsi, state: icon }
+  productHereticKnowledge: GlimmerOfSand
+  cost:
+    KnowledgePoint: 1
+  categories:
+  - HereticPathSand
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
+  - !type:HereticPathCondition
+    stage: 0
+    blacklist:
+    - Ash
+    - Blade
+    - Flesh
+    - Lock
+    - Void
+    - Rust
+    - Cosmos
+    - Moon
+    - Sand
+
+- type: listing
+  id: HereticSandPath2
+  name: knowledge-path-sand-s2-name
+  description: knowledge-path-sand-s2-desc
+  icon: { sprite: ADT/Heretic/mansus_grasp.rsi, state: icon }
+  productHereticKnowledge: GraspOfSand
+  cost:
+    KnowledgePoint: 2
+  categories:
+  - HereticPathSand
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
+  - !type:HereticPathCondition
+    stage: 1
+    whitelist:
+    - Sand
+
+- type: listing
+  id: HereticSandPath3
+  name: knowledge-path-sand-s3-name
+  description: knowledge-path-sand-s3-desc
+  icon: { sprite: ADT/Heretic/abilities_heretic.rsi, state: sand_stasis }
+  productHereticKnowledge: SandStasis
+  cost:
+    KnowledgePoint: 2
+  categories:
+  - HereticPathSand
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
+  - !type:HereticPathCondition
+    stage: 2
+    whitelist:
+    - Sand
+
+- type: listing
+  id: HereticSandPath4
+  name: knowledge-path-sand-s4-name
+  description: knowledge-path-sand-s4-desc
+  icon: { sprite: ADT/Heretic/Blades/blade_sand.rsi, state: icon }
+  productHereticKnowledge: MarkOfSand
+  cost:
+    KnowledgePoint: 2
+  categories:
+  - HereticPathSand
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
+  - !type:HereticPathCondition
+    stage: 3
+    whitelist:
+    - Sand
+
+- type: listing
+  id: HereticSandPath5
+  name: knowledge-path-sand-s5-name
+  description: knowledge-path-sand-s5-desc
+  icon: { sprite: ADT/Heretic/Sand/relic.rsi, state: icon }
+  productHereticKnowledge: SandRelic
+  cost:
+    KnowledgePoint: 1
+  categories:
+  - HereticPathSand
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
+  - !type:HereticPathCondition
+    stage: 4
+    whitelist:
+    - Sand
+
+- type: listing
+  id: HereticSandPath6
+  name: knowledge-path-sand-s6-name
+  description: knowledge-path-sand-s6-desc
+  icon: { sprite: ADT/Heretic/Sand/sand.rsi, state: sand_anchor }
+  productHereticKnowledge: SandHaste
+  cost:
+    KnowledgePoint: 1
+  categories:
+  - HereticPathSand
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
+  - !type:HereticPathCondition
+    stage: 5
+    whitelist:
+    - Sand
+
+- type: listing
+  id: HereticSandPath7
+  name: knowledge-path-sand-s7-name
+  description: knowledge-path-sand-s7-desc
+  icon: { sprite: ADT/Heretic/abilities_heretic.rsi, state: sand_step }
+  productHereticKnowledge: SandStep
+  cost:
+    KnowledgePoint: 2
+  categories:
+  - HereticPathSand
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
+  - !type:HereticPathCondition
+    stage: 6
+    whitelist:
+    - Sand
+
+- type: listing
+  id: HereticSandPath8
+  name: knowledge-path-sand-s8-name
+  description: knowledge-path-sand-s8-desc
+  icon: { sprite: ADT/Heretic/abilities_heretic.rsi, state: sand_burial }
+  productHereticKnowledge: SandBurial
+  cost:
+    KnowledgePoint: 2
+  categories:
+  - HereticPathSand
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
+  - !type:HereticPathCondition
+    stage: 7
+    whitelist:
+    - Sand
+
+- type: listing
+  id: HereticSandPathSustain
+  name: knowledge-path-sand-sustain-name
+  description: knowledge-path-sand-sustain-desc
+  icon: { sprite: ADT/Heretic/Interface/Alerts/sand_resource.rsi, state: sand_hud_8 }
+  productHereticKnowledge: SandSustain
+  cost:
+    KnowledgePoint: 2
+  categories:
+  - HereticPathSand
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 3
+  - !type:HereticPathCondition
+    stage: 7
+    whitelist:
+    - Sand
+
+- type: listing
+  id: HereticSandPath9
+  name: knowledge-path-sand-s9-name
+  description: knowledge-path-sand-s9-desc
+  icon: { sprite: ADT/Heretic/abilities_heretic.rsi, state: sand_noon }
+  productHereticKnowledge: AscensionSand
+  cost:
+    KnowledgePoint: 3
+  categories:
+  - HereticPathSand
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
+  - !type:HereticPathCondition
+    stage: 8
+    whitelist:
+    - Sand

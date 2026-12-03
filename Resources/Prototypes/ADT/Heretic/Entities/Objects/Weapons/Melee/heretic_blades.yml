@@ -224,3 +224,21 @@
     sprite: ADT/Heretic/Blades/blade_cosmos.rsi
     slots:
     - belt
+- type: entity
+  parent: HereticBladeBase
+  id: HereticBladeSand
+  name: last-hour blade
+  description: A torn sector of a clock face with sharpened hour teeth. The hand darts inside the broken rim, cutting off seconds yet to come.
+  suffix: Sand
+  components:
+  - type: HereticBlade
+    path: Sand
+  - type: Sprite
+    sprite: ADT/Heretic/Blades/blade_sand.rsi
+    state: icon
+  - type: Item
+    sprite: ADT/Heretic/Blades/blade_sand-inhand.rsi
+  - type: Clothing
+    sprite: ADT/Heretic/Blades/blade_sand.rsi
+    slots:
+    - belt

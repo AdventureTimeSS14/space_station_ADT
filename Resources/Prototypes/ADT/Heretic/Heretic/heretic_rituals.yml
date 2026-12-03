@@ -346,6 +346,19 @@
     ADTClothingOuterArmorHereticRust: 1
 
 - type: hereticRitual
+  id: ArmorerRitualSand
+  locName: knowledge-path-side-s3-armor-name
+  locDesc: knowledge-path-side-s3-armor-desc
+  icon:
+    sprite: ADT/Heretic/HereticRobes/sand_armor.rsi
+    state: icon
+  requiredTags:
+    Table: 1
+    GasMask: 1
+  output:
+    ADTClothingOuterArmorHereticSand: 1
+
+- type: hereticRitual
   id: AshenEyesRitual
   locName: knowledge-path-side-s3-ashen-eyes-name
   locDesc: knowledge-path-side-s3-ashen-eyes-desc
@@ -904,8 +917,8 @@
   locName: knowledge-path-side-t3-shattered-name
   locDesc: knowledge-path-side-t3-shattered-desc
   icon:
-    sprite: ADT/Heretic/eldritch_mobs.rsi
-    state: stalker
+    sprite: ADT/Heretic/Mobs/Shattered/parts.rsi
+    state: full
   limit: 1
   requiredTags:
     WinterCoat: 1

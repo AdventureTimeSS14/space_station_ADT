@@ -1,0 +1,62 @@
+- type: alert
+  id: SandResource
+  icons:
+  - sprite: /Textures/ADT/Heretic/Interface/Alerts/sand_resource.rsi
+    state: sand_hud_1
+  - sprite: /Textures/ADT/Heretic/Interface/Alerts/sand_resource.rsi
+    state: sand_hud_2
+  - sprite: /Textures/ADT/Heretic/Interface/Alerts/sand_resource.rsi
+    state: sand_hud_3
+  - sprite: /Textures/ADT/Heretic/Interface/Alerts/sand_resource.rsi
+    state: sand_hud_4
+  - sprite: /Textures/ADT/Heretic/Interface/Alerts/sand_resource.rsi
+    state: sand_hud_5
+  - sprite: /Textures/ADT/Heretic/Interface/Alerts/sand_resource.rsi
+    state: sand_hud_6
+  - sprite: /Textures/ADT/Heretic/Interface/Alerts/sand_resource.rsi
+    state: sand_hud_7
+  - sprite: /Textures/ADT/Heretic/Interface/Alerts/sand_resource.rsi
+    state: sand_hud_8
+  name: alerts-sand-resource-name
+  description: alerts-sand-resource-desc
+  maxSeverity: 8
+
+- type: alert
+  id: SandDrought
+  icons:
+  - sprite: /Textures/ADT/Heretic/Interface/Alerts/sand_alerts.rsi
+    state: sand_drought
+  name: alerts-sand-drought-name
+  description: alerts-sand-drought-desc
+
+- type: alert
+  id: SandStasis
+  icons:
+  - sprite: /Textures/ADT/Heretic/Interface/Alerts/sand_alerts.rsi
+    state: sand_stopped
+  name: alerts-sand-stasis-name
+  description: alerts-sand-stasis-desc
+
+- type: alert
+  id: SandMired
+  icons:
+  - sprite: /Textures/ADT/Heretic/Interface/Alerts/sand_alerts.rsi
+    state: sand_mired
+  name: alerts-sand-mired-name
+  description: alerts-sand-mired-desc
+
+- type: alert
+  id: SandRecall
+  icons:
+  - sprite: /Textures/ADT/Heretic/Interface/Alerts/sand_alerts.rsi
+    state: sand_recall
+  name: alerts-sand-recall-name
+  description: alerts-sand-recall-desc
+
+- type: alert
+  id: SandRewind
+  icons:
+  - sprite: /Textures/ADT/Heretic/Interface/Alerts/sand_alerts.rsi
+    state: sand_rewind
+  name: alerts-sand-rewind-name
+  description: alerts-sand-rewind-desc

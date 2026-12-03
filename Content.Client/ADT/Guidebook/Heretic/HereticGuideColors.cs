@@ -24,6 +24,10 @@ public static class HereticGuideColors
                 return Color.FromHex("#a3844e");
             case "Cosmos":
                 return Color.FromHex("#b48ead");
+            case "Sand":
+                return Color.FromHex("#e0c06a");
+            case "Moon":
+                return Color.FromHex("#9fb0e0");
             default:
                 return Accent;
         }

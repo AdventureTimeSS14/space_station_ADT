@@ -47,6 +47,8 @@ public sealed class HereticCombatMarkSystem : SharedHereticCombatMarkSystem
     [Dependency] private readonly HereticSystem _heretic = default!;
     [Dependency] private readonly Content.Shared.StatusEffectNew.StatusEffectsSystem _statusNew = default!;
     [Dependency] private readonly Content.Shared.StatusEffect.StatusEffectsSystem _statusEffect = default!;
+    [Dependency] private readonly Content.Server.ADT.Heretic.Systems.SandSystem _sand = default!;
+    [Dependency] private readonly SharedSandSystem _sandShared = default!;
 
     public override void Initialize()
     {
@@ -150,6 +152,15 @@ public sealed class HereticCombatMarkSystem : SharedHereticCombatMarkSystem
                         },
                     },
                     origin: user);
+                break;
+
+            case "Sand":
+                _stamina.TakeStaminaDamage(target, 20f);
+                var glass = _sand.SpawnHourglass(Transform(target).Coordinates, user, 32f, "SandHourglass");
+                if (TryComp(glass, out SandHourglassComponent? glassComp))
+                    _sand.RecordTarget((glass, glassComp), target);
+                if (TryComp(user, out SandComponent? sandMark))
+                    _sandShared.GainSand((user, sandMark), 1);
                 break;
 
             default:

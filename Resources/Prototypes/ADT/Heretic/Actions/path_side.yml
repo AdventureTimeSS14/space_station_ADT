@@ -77,7 +77,7 @@
   - type: HereticAction
     requireMagicItem: true
   - type: SpeakOnAction
-    sentence: heretic-speech-cleave
+    sentence: heretic-speech-desperation
 
 - type: entity
   parent: BaseAction

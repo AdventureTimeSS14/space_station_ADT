@@ -1,6 +1,3 @@
-ent-HereticBladeMoon = moon blade
-    .desc = A blade of iron, reflecting the truth of the earth.
-    .suffix = Moon
 ent-HereticMoonAmulet = moonlight amulet
     .desc = A piece of the mind, the soul and the moon.
 ent-ADTClothingOuterArmorHereticMoon = resplendent heretic robe

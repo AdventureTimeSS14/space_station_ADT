@@ -115,6 +115,7 @@ heretic-speech-stargaze = SH''P D' W''P
 heretic-speech-bulglar-finesse = Y'O'K!
 
 heretic-speech-cleave = CL'VE!
+heretic-speech-desperation = D'SP'R'T'N!!
 heretic-speech-bloodsiphon = FL'MS O'ET'RN'ITY!
 heretic-speech-mansuslink = PI'RC' TH' M'ND!
 heretic-speech-realignment = R'S'T!
@@ -123,6 +124,7 @@ heretic-speech-ice-spear = D'WN 'F TH'CE!
 heretic-speech-shapeshft = SH'PE
 
 heretic-grasp-fail-invalid-target = The grasp finds nothing worth touching here.
+heretic-grasp-fail-armor-worn = Take the robe off to change its form.
 
 mansus-grasp-drain = Mansus's Grasp drains energy from the target!
 

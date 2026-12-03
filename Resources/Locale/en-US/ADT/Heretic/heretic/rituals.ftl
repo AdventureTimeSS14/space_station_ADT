@@ -70,6 +70,7 @@ heretic-ritual-fail-no-lost-blades = No lost blades can be found.
 heretic-ritual-fail-already-ascended = You are already ascended.
 heretic-ritual-fail-cannot-ascend = You cannot ascend.
 heretic-ritual-fail-cannot-ascend-objectives = You must complete your objectives in order to ascend.
+heretic-ritual-fail-ascended-exists = Another heretic has already ascended. You can only ascend while nobody has.
 heretic-ritual-fail-lookup-empty = There's nothing on the rune.
 heretic-ritual-fail-ghoulify = There is no corpse to ghoulify.
 heretic-ritual-fail-ghoul-limit = At ghoul limit!

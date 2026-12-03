@@ -39,3 +39,8 @@
   id: HereticPathRust
   name: store-heretic-path-rust
   priority: 0
+
+- type: storeCategory
+  id: HereticPathSand
+  name: store-heretic-path-sand
+  priority: 0

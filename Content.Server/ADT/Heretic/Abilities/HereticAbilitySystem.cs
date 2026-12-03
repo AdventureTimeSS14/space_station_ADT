@@ -260,6 +260,9 @@ public sealed partial class HereticAbilitySystem : SharedHereticAbilitySystem
         if (ent.Comp is { CurrentPath: "Rust", PathStage: >= 2 })
             return "TouchSpellMansusRust";
 
+        if (ent.Comp is { CurrentPath: "Sand", PathStage: >= 2 })
+            return "TouchSpellMansusSand";
+
         return "TouchSpellMansus";
     }
 
@@ -382,6 +385,7 @@ public sealed partial class HereticAbilitySystem : SharedHereticAbilitySystem
 
         var dargs = new DoAfterArgs(EntityManager, ent, 5f, new HereticMansusLinkDoAfter(args.Target), ent, args.Target)
         {
+            Broadcast = true,
             BreakOnDamage = true,
             BreakOnMove = true,
             BreakOnWeightlessMove = true,

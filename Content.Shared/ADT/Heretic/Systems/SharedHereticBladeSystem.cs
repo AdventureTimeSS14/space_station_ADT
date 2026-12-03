@@ -61,6 +61,7 @@ public abstract class SharedHereticBladeSystem : EntitySystem
     [Dependency] private BloodstreamSystem _bloodstream = default!;
     [Dependency] private StatusEffectsSystem _status = default!;
     [Dependency] private InventorySystem _inventory = default!;
+    [Dependency] private SharedSandSystem _sand = default!;
 
     private bool AmuletEquipped(EntityUid user)
         => _inventory.TryGetSlotEntity(user, "neck", out var neck) && HasComp<MoonAmuletComponent>(neck.Value);
@@ -259,6 +260,10 @@ public abstract class SharedHereticBladeSystem : EntitySystem
                 break;
             }
 
+            case "Sand":
+                _sand.ApplyDrought(target, TimeSpan.FromSeconds(8));
+                break;
+
             default:
                 return;
         }
@@ -416,6 +421,9 @@ public abstract class SharedHereticBladeSystem : EntitySystem
 
             if (TryComp<HereticCombatMarkComponent>(hit, out var mark))
                 _combatMark.ApplyMarkEffect(hit, mark, ent.Comp.Path, args.User, hereticComp);
+
+            if (ent.Comp.Path == "Sand")
+                _sand.Harvest(args.User);
 
             if (hereticComp.PathStage >= 7)
                 ApplySpecialEffect(args.User, hit, args);

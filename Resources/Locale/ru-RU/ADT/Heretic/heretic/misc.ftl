@@ -48,8 +48,8 @@ mawed-crucible-flask-full-message = фляга полна!
 mawed-crucible-ui-title = Размозженный тигель
 mawed-crucible-ui-prompt = Выберите зелье для варки:
 
-mirror-maid-examine-message-user = {$ent} слегка мерцает и расплывается.
-mirror-maid-examine-message-maid = Взгляд {$user} пронзает всё ваше естество!
+mirror-maid-examine-message-user = Взгляд {$ent} пронзает всё ваше естество!
+mirror-maid-examine-message-maid = {$user} встречается с вами взглядом.
 
 ui-options-special-volume = Громкость особенных звуков:
 
@@ -63,6 +63,9 @@ lionhunter-rifle-examine-message =
 lionhunter-rifle-aim-message = прицеливание...
 
 nullrod-spelldenial-popup = СИЛА БОЖЬЯ ПЕРЕПОЛНЯЕТ ВАС!
+sand-stasis-holy-dispel = Священный удар осыпает застывший песок.
+sand-stasis-shake-dispel = Вы расшатываете застывший песок, освобождая пленника.
+sand-stasis-immune = Цель ещё приходит в себя после прошлого Стазиса: осталось { $seconds } с.
 ice-cube-break-free-start = Вы пытаетесь вырваться из ледяной глыбы...
 ice-cube-melt = Лёд тает!
 trap-triggered-message = Вы наступили на { $trap }!

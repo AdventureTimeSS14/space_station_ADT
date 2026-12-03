@@ -66,8 +66,8 @@ mawed-crucible-flask-full-message = flask is full!
 mawed-crucible-ui-title = Mawed Crucible
 mawed-crucible-ui-prompt = Choose a potion to brew:
 
-mirror-maid-examine-message-user = {$ent} seems to fade in and out slightly.
-mirror-maid-examine-message-maid = {$user}'s gaze pierces your every being!
+mirror-maid-examine-message-user = {$ent}'s gaze pierces your every being!
+mirror-maid-examine-message-maid = {$user} meets your gaze.
 
 ui-options-special-volume = Special volume:
 
@@ -85,3 +85,7 @@ phylactery-no-blood = The target has no blood to draw!
 phylactery-full = The phylactery is full!
 phylactery-spill = You spill {$amount} units of blood onto the floor.
 phylactery-empty = The phylactery is empty!
+
+sand-stasis-holy-dispel = The holy strike scatters the frozen sand.
+sand-stasis-shake-dispel = You shake the frozen sand loose, freeing the trapped soul.
+sand-stasis-immune = The target is still recovering from the last Stasis: { $seconds }s left.

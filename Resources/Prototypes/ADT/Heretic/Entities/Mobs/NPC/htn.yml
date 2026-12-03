@@ -8,16 +8,6 @@
           operator: !type:ADTStandUpOperator
 
     - preconditions:
-        - !type:ADTNeedHealPrecondition
-          minDamage: 0.3
-        - !type:ADTHostileNearPrecondition
-          range: 12
-          invert: true
-      tasks:
-        - !type:HTNPrimitiveTask
-          operator: !type:ADTHealSelfOperator
-
-    - preconditions:
         - !type:ADTWeaponPrecondition
           role: Melee
           check: Exists
@@ -163,6 +153,15 @@
             rangeKey: InteractRange
         - !type:HTNPrimitiveTask
           operator: !type:ADTPickupWeaponOperator
+
+    - preconditions:
+        - !type:ADTNeedHealPrecondition
+          minDamage: 0.3
+          medipenOnly: true
+      tasks:
+        - !type:HTNPrimitiveTask
+          operator: !type:ADTHealSelfOperator
+            medipenOnly: true
 
     - tasks:
         - !type:HTNCompoundTask

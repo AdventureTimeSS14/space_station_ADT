@@ -17,3 +17,8 @@
   license: "CC-BY-SA-3.0"
   copyright: "made by Armok"
   source: "https://knowyourmeme.com/memes/source-i-made-it-up"
+
+- files: ["sand_countdown_1.ogg", "sand_countdown_2.ogg", "sand_countdown_3.ogg", "sand_impact.ogg"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Taken from BlueMoon Station"
+  source: "https://github.com/BlueMoon-Labs/BlueMoon-Station/tree/master/modular_bluemoon/sound/heretic"

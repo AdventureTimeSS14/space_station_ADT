@@ -52,6 +52,7 @@ using Content.Shared.Eye;
 using Content.Shared.Roles;
 using Content.Shared.Species.Components;
 using Robust.Shared.Audio;
+using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
 
 namespace Content.Server.Heretic.EntitySystems;
@@ -95,6 +96,7 @@ public sealed class GhoulSystem : EntitySystem
 
         SubscribeLocalEvent<HereticMinionComponent, AttackAttemptEvent>(OnTryAttack);
         SubscribeLocalEvent<HereticMinionComponent, TakeGhostRoleEvent>(OnTakeGhostRole);
+        SubscribeLocalEvent<HereticMinionComponent, PlayerDetachedEvent>(OnMinionPlayerDetached);
 
         SubscribeLocalEvent<GhoulComponent, GetVisMaskEvent>(OnGhoulGetVis);
     }
@@ -200,7 +202,8 @@ public sealed class GhoulSystem : EntitySystem
                 _role.MindAddRole(mindId, GhoulRole, mind);
             }
         }
-        else
+
+        if (!HasComp<ActorComponent>(ent))
         {
             var htn = EnsureComp<HTNComponent>(ent);
             htn.RootTask = new HTNCompoundTask { Task = Compound };
@@ -236,7 +239,7 @@ public sealed class GhoulSystem : EntitySystem
             ghostRole.MindRoles = [GhoulRole];
         }
 
-        if (!HasComp<GhostRoleMobSpawnerComponent>(ent) && !hasMind)
+        if (!HasComp<GhostRoleMobSpawnerComponent>(ent) && !HasComp<ActorComponent>(ent))
             EnsureComp<GhostTakeoverAvailableComponent>(ent);
 
         if (TryComp(ent, out FleshMimickedComponent? mimicked))
@@ -301,6 +304,17 @@ public sealed class GhoulSystem : EntitySystem
     private void OnTakeGhostRole(Entity<HereticMinionComponent> ent, ref TakeGhostRoleEvent args)
     {
         SendBriefing(ent.AsNullable());
+    }
+
+    private void OnMinionPlayerDetached(Entity<HereticMinionComponent> ent, ref PlayerDetachedEvent args)
+    {
+        if (TerminatingOrDeleted(ent) || !TryComp<HTNComponent>(ent, out var htn))
+            return;
+
+        if (TryComp<MobStateComponent>(ent, out var mobState) && mobState.CurrentState != MobState.Alive)
+            return;
+
+        _npc.WakeNPC(ent, htn);
     }
 
     private void OnTryAttack(Entity<HereticMinionComponent> ent, ref AttackAttemptEvent args)

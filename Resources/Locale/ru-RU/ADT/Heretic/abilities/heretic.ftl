@@ -49,6 +49,7 @@ heretic-speech-void-blast = F'RZ'E!
 heretic-speech-void-phase = RE'L'T' PH'S'E!
 heretic-speech-void-pull = BR'NG F'RTH TH'M T' M'!!
 heretic-speech-cleave = CL'VE
+heretic-speech-desperation = D'SP'R'T'N!!
 heretic-speech-bloodsiphon = FL'MS O'ET'RN'ITY
 heretic-speech-mansuslink = PI'RC' TH' M'ND
 heretic-speech-realignment = R'S'T
@@ -112,6 +113,7 @@ heretic-blade-break-spell-recharge-message = Вы успешно перезар�
 heretic-blade-break-ability-lost-message = Вы обрели великую силу, Мансус больше не позволит вам ломать клинки.
 
 heretic-grasp-fail-invalid-target = Хватке здесь не за что ухватиться.
+heretic-grasp-fail-armor-worn = Снимите робу, чтобы сменить её форму.
 
 mansus-grasp-drain = Хватка Мансуса высасывает энергию из цели!
 

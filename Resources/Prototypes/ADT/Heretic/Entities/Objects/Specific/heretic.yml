@@ -450,7 +450,7 @@
     attackRate: 1.25
     damage:
       types:
-        Slash: 20
+        Slash: 15
     soundHit:
       path: /Audio/Weapons/bladeslice.ogg
   - type: ADTNoWideAttack
@@ -484,6 +484,7 @@
     component:
     - type: FleshGhoulLimit
       limit: 5
+  - type: HereticMagicItem
   - type: Tag
     tags:
     - HereticItem

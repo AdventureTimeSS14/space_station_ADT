@@ -64,6 +64,7 @@ public abstract class SharedMansusGraspSystem : EntitySystem
     [Dependency] private Content.Shared.Power.EntitySystems.SharedBatterySystem _battery = default!;
     [Dependency] private Content.Shared.Lock.LockSystem _lock = default!;
     [Dependency] private SharedHereticSystem _heretic = default!;
+    [Dependency] private SharedSandSystem _sand = default!;
     public bool TryApplyGraspEffectAndMark(EntityUid user,
         HereticComponent hereticComp,
         EntityUid target,
@@ -224,6 +225,7 @@ public abstract class SharedMansusGraspSystem : EntitySystem
                     EnsureComp<HereticMinionComponent>(target).BoundHeretic = performer;
 
                     var ghoul = _compFactory.GetComponent<GhoulComponent>();
+                    ghoul.TotalHealth = 85;
                     ghoul.GiveBlade = true;
 
                     AddComp(target, ghoul);
@@ -298,6 +300,12 @@ public abstract class SharedMansusGraspSystem : EntitySystem
                     _statusNew.TryAddStatusEffectDuration(target, "MoonConfusedStatusEffect", TimeSpan.FromSeconds(30));
                     EntityManager.System<SharedMoonHallucinationSystem>().CauseHallucinations(target, 2, 15f, false);
                 }
+                break;
+            }
+            case "Sand":
+            {
+                _sand.ApplyDrought(target, TimeSpan.FromSeconds(8));
+                _sand.GraspHarvest(performer);
                 break;
             }
             default:

@@ -23,3 +23,5 @@ ent-ClothingOuterArmorCloakVoid = плащ пустоты
 ent-ClothingOuterArmorHereticLock = { ent-ClothingOuterArmorHeretic }
     .suffix = Замок
     .desc = { ent-ClothingOuterArmorHeretic.desc }
+ent-ADTClothingOuterArmorHereticSand = песочная роба еретика
+    .desc = Пыльная роба, которую носят еретики пути Песка. Внутри выстроились странные глаза, а по краям ткань осыпается.

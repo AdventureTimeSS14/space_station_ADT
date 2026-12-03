@@ -1,0 +1,82 @@
+### sand path
+- type: hereticKnowledge
+  id: GlimmerOfSand
+  path: Sand
+  stage: 1
+  ritualPrototypes:
+  - BladeSand
+  actionPrototypes:
+  - ActionHereticSandRelease
+  event: !type:HereticKnowledgeEvent
+    addedComponents:
+    - type: Sand
+
+- type: hereticKnowledge
+  id: GraspOfSand
+  path: Sand
+  stage: 2
+
+- type: hereticKnowledge
+  id: SandStasis
+  path: Sand
+  stage: 3
+  actionPrototypes:
+  - ActionHereticSandStasis
+
+- type: hereticKnowledge
+  id: MarkOfSand
+  path: Sand
+  stage: 4
+
+- type: hereticKnowledge
+  id: SandRelic
+  path: Sand
+  stage: 5
+  ritualPrototypes:
+  - SandRelic
+
+- type: hereticKnowledge
+  id: SandHaste
+  path: Sand
+  stage: 6
+  event: !type:HereticSandHasteEvent
+    addedComponents:
+    - type: SandHaste
+
+- type: hereticKnowledge
+  id: SandStep
+  path: Sand
+  stage: 7
+  actionPrototypes:
+  - ActionHereticSandStep
+
+- type: hereticKnowledge
+  id: SandBurial
+  path: Sand
+  stage: 8
+  actionPrototypes:
+  - ActionHereticSandBurial
+
+- type: hereticKnowledge
+  id: SandSustain
+  path: Sand
+  sideKnowledge: true
+  stage: 8
+  event: !type:HereticSandSustainEvent
+
+- type: hereticKnowledge
+  id: AscensionSand
+  path: Sand
+  stage: 9
+  ritualPrototypes:
+  - AscensionSand
+
+- type: hereticKnowledge
+  id: LastNoon
+  path: Sand
+  stage: 10
+  actionPrototypes:
+  - ActionHereticSandFinal
+  event: !type:HereticAscensionSandEvent
+    addedComponents:
+    - type: SandSlowtime

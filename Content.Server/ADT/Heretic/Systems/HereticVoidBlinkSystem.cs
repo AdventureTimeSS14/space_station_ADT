@@ -1,8 +1,8 @@
 using Content.Shared.ADT.Heretic;
+using Content.Shared.ADT.Heretic.Common;
 using Content.Shared.ADT.Heretic.Components;
 using Content.Shared.ADT.Heretic.Systems;
 using Content.Shared.Damage;
-using Content.Shared.Damage.Components;
 using Content.Shared.Damage.Prototypes;
 using Content.Shared.Damage.Systems;
 using Content.Shared.Hands.Components;
@@ -12,6 +12,7 @@ using Content.Shared.Heretic.Components;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Popups;
+using Content.Shared.StatusEffect;
 using Content.Shared.Stunnable;
 using Content.Shared.Verbs;
 using Robust.Shared.Audio;
@@ -42,8 +43,10 @@ public sealed partial class HereticVoidBlinkSystem : EntitySystem
     private static readonly SoundSpecifier BlinkSound = new SoundPathSpecifier("/Audio/ADT/Heretic/voidblink.ogg");
 
     private const float BlinkDamage = 15f;
+    private const float BlinkRadius = 1.5f;
     private const float KnockdownTime = 2f;
     private static readonly TimeSpan BlinkCooldown = TimeSpan.FromSeconds(10);
+    private static readonly TimeSpan ConduitBlinkCooldown = TimeSpan.FromSeconds(30);
 
     private readonly Dictionary<EntityUid, Dictionary<EntityUid, TimeSpan>> _blinkCooldowns = new();
 
@@ -52,6 +55,7 @@ public sealed partial class HereticVoidBlinkSystem : EntitySystem
         base.Initialize();
 
         SubscribeLocalEvent<HereticCombatMarkComponent, GetVerbsEvent<AlternativeVerb>>(OnAltVerbs);
+        SubscribeLocalEvent<VoidConduitComponent, GetVerbsEvent<AlternativeVerb>>(OnConduitAltVerbs);
         SubscribeNetworkEvent<HereticVoidBlinkRequestEvent>(OnBlinkRequest);
     }
 
@@ -75,6 +79,28 @@ public sealed partial class HereticVoidBlinkSystem : EntitySystem
             return;
 
         if (ent.Comp.Path != VoidPath)
+            return;
+
+        var user = args.User;
+        var target = args.Target;
+
+        if (!CanBlink(user))
+            return;
+
+        args.Verbs.Add(new AlternativeVerb
+        {
+            Text = Loc.GetString("heretic-void-blink-verb"),
+            Priority = 2,
+            Act = () => BlinkTarget(user, target),
+        });
+    }
+
+    private void OnConduitAltVerbs(Entity<VoidConduitComponent> ent, ref GetVerbsEvent<AlternativeVerb> args)
+    {
+        if (!args.CanInteract || !args.CanAccess)
+            return;
+
+        if (ent.Comp.Owner != args.User)
             return;
 
         var user = args.User;
@@ -121,7 +147,7 @@ public sealed partial class HereticVoidBlinkSystem : EntitySystem
 
     public void BlinkToBestTarget(EntityUid user, EntityUid target, EntityCoordinates coords)
     {
-        if (IsValidBlinkTarget(target) && !IsOnCooldown(user, target))
+        if (IsValidBlinkTarget(user, target) && !IsOnCooldown(user, target))
         {
             BlinkTarget(user, target);
             return;
@@ -143,7 +169,7 @@ public sealed partial class HereticVoidBlinkSystem : EntitySystem
 
         foreach (var entity in _lookup.GetEntitiesInRange(searchMapCoords, 3.0f))
         {
-            if (!IsValidBlinkTarget(entity) || IsOnCooldown(user, entity))
+            if (!IsValidBlinkTarget(user, entity) || IsOnCooldown(user, entity))
                 continue;
 
             var dist = (_xform.ToMapCoordinates(Transform(entity).Coordinates).Position - searchMapCoords.Position).LengthSquared();
@@ -159,7 +185,7 @@ public sealed partial class HereticVoidBlinkSystem : EntitySystem
             bestDist = float.MaxValue;
             foreach (var entity in _lookup.GetEntitiesInRange(searchMapCoords, 16.0f))
             {
-                if (!IsValidBlinkTarget(entity) || IsOnCooldown(user, entity))
+                if (!IsValidBlinkTarget(user, entity) || IsOnCooldown(user, entity))
                     continue;
 
                 var dist = (_xform.ToMapCoordinates(Transform(entity).Coordinates).Position - searchMapCoords.Position).LengthSquared();
@@ -183,7 +209,7 @@ public sealed partial class HereticVoidBlinkSystem : EntitySystem
 
     public void BlinkTarget(EntityUid user, EntityUid target)
     {
-        if (!IsValidBlinkTarget(target))
+        if (!IsValidBlinkTarget(user, target))
         {
             _popup.PopupEntity(Loc.GetString("heretic-void-blink-none"), user, user);
             return;
@@ -204,16 +230,30 @@ public sealed partial class HereticVoidBlinkSystem : EntitySystem
         if (!_blinkCooldowns.TryGetValue(user, out var targets))
             _blinkCooldowns[user] = targets = new Dictionary<EntityUid, TimeSpan>();
 
-        targets[target] = _timing.CurTime + BlinkCooldown;
+        targets[target] = _timing.CurTime + (HasComp<VoidConduitComponent>(target) ? ConduitBlinkCooldown : BlinkCooldown);
 
-        if (TryComp<DamageableComponent>(target, out var damageable))
+        var spec = new DamageSpecifier();
+        spec.DamageDict.Add(_proto.Index<DamageTypePrototype>(ColdDamageType), BlinkDamage);
+
+        foreach (var mob in _lookup.GetEntitiesInRange<MobStateComponent>(dest, BlinkRadius))
         {
-            var spec = new DamageSpecifier();
-            spec.DamageDict.Add(_proto.Index<DamageTypePrototype>(ColdDamageType), BlinkDamage);
-            _damage.TryChangeDamage((target, damageable), spec, ignoreResistances: true, origin: user);
-        }
+            if (mob.Owner == user)
+                continue;
 
-        _stun.TryKnockdown((target, null), TimeSpan.FromSeconds(KnockdownTime), true);
+            if (_heretic.TryGetHereticComponent(mob.Owner, out var heretic, out _) && heretic.CurrentPath == VoidPath)
+                continue;
+
+            if (HasComp<GhoulComponent>(mob.Owner) || !HasComp<StatusEffectsComponent>(mob.Owner))
+                continue;
+
+            var touch = new BeforeCastTouchSpellEvent(mob.Owner, false);
+            RaiseLocalEvent(mob.Owner, touch, true);
+            if (touch.Cancelled)
+                continue;
+
+            _damage.TryChangeDamage(mob.Owner, spec, ignoreResistances: true, origin: user);
+            _stun.TryKnockdown((mob.Owner, null), TimeSpan.FromSeconds(KnockdownTime), true, drop: false);
+        }
     }
 
     private bool IsOnCooldown(EntityUid user, EntityUid target)
@@ -234,10 +274,13 @@ public sealed partial class HereticVoidBlinkSystem : EntitySystem
         return false;
     }
 
-    private bool IsValidBlinkTarget(EntityUid uid)
+    private bool IsValidBlinkTarget(EntityUid user, EntityUid uid)
     {
         if (!uid.IsValid() || TerminatingOrDeleted(uid))
             return false;
+
+        if (TryComp<VoidConduitComponent>(uid, out var conduit))
+            return conduit.Owner == user;
 
         if (!HasMark(uid))
             return false;

@@ -8,7 +8,7 @@ knowledge-path-moon-s1-desc =
 
 knowledge-path-moon-s2-name = Хватка Луны
 knowledge-path-moon-s2-desc =
-    Ваша хватка Мансуса скрывает личность на 15 секунд и сеет confusion.
+    Ваша хватка Мансуса скрывает личность на 15 секунд и вызывает спутанность.
     Жертвы теряют рассудок.
 
 knowledge-path-moon-s3-name = Метка Луны

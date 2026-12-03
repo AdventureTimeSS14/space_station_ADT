@@ -16,3 +16,5 @@ ent-ClothingHeadHatHoodVoidCloakHeretic = пустой капюшон
     .desc = Черные, как смола, они не отражают свет. Снаружи они покрыты руническими символами. С каждой вспышкой вы перестаете понимать, что видите.
     .desc = { ent-ClothingHeadHatHoodHeretic.desc }
 ent-ClothingHeadHatHoodHereticLock = { ent-ClothingHeadHatHoodHeretic }
+ent-ADTClothingHeadHatHoodHereticSand = капюшон еретика песка
+    .desc = Пыльный капюшон, который носят еретики пути Песка. Внутри выстроились странные глаза.

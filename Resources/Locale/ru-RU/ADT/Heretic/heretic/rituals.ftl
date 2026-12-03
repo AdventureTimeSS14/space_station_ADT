@@ -50,6 +50,7 @@ heretic-ritual-fail-no-lost-blades = Потерянные лезвия не мо
 heretic-ritual-fail-already-ascended = Вы уже вознесены.
 heretic-ritual-fail-cannot-ascend = Вы не можете вознестись.
 heretic-ritual-fail-cannot-ascend-objectives = Вы должны выполнить свои цели для вознесения.
+heretic-ritual-fail-ascended-exists = Другой еретик уже вознесён. Возвыситься можно, только пока вознесённых нет.
 heretic-ritual-fail-lookup-empty = На руне ничего нет.
 heretic-ritual-fail-ghoulify = Нет трупа для обращения в гуля.
 heretic-ritual-fail-ghoul-limit = Достигнут лимит гулей!

@@ -34,6 +34,9 @@
   id: SheetGlass
 
 - type: Tag
+  id: GlassBottle
+
+- type: Tag
   id: Steel
 
 - type: Tag

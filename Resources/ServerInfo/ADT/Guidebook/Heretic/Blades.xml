@@ -22,6 +22,7 @@
   <GuideHereticBladeEmbed Blade="HereticBladeCosmos" Path="Cosmos" Bonus="heretic-guide-blade-bonus-cosmos"/>
   <GuideHereticBladeEmbed Blade="HereticBladeLock" Path="Lock" Bonus="heretic-guide-blade-bonus-lock"/>
   <GuideHereticBladeEmbed Blade="HereticBladeMoon" Path="Moon" Bonus="heretic-guide-blade-bonus-moon"/>
+  <GuideHereticBladeEmbed Blade="HereticBladeSand" Path="Sand" Bonus="heretic-guide-blade-bonus-sand"/>
 
   # Клинок упыря
 

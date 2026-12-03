@@ -1,0 +1,55 @@
+- type: entity
+  parent: StatusEffectSlowdown
+  id: StatusEffectSandDrought
+  name: drought
+  components:
+  - type: MovementModStatusEffect
+    sprintSpeedModifier: 0.75
+    walkSpeedModifier: 0.75
+  - type: StatusEffectAlert
+    alert: SandDrought
+  - type: GrantComponentsStatusEffect
+    components:
+    - type: SandDrought
+
+- type: entity
+  parent: MobStatusEffectBase
+  id: StatusEffectSandStasis
+  name: sand stasis
+  components:
+  - type: SandStasisStatusEffect
+  - type: StatusEffectAlert
+    alert: SandStasis
+  - type: GrantComponentsStatusEffect
+    components:
+    - type: SandStasis
+
+- type: entity
+  parent: StatusEffectSlowdown
+  id: StatusEffectSandMired
+  name: mired
+  components:
+  - type: MovementModStatusEffect
+    sprintSpeedModifier: 0
+    walkSpeedModifier: 0
+  - type: StatusEffectAlert
+    alert: SandMired
+
+- type: entity
+  parent: MobStatusEffectBase
+  id: StatusEffectSandRecall
+  name: sand recall
+  components:
+  - type: StatusEffectAlert
+    alert: SandRecall
+
+- type: entity
+  parent: StatusEffectSlowdown
+  id: StatusEffectSandRewind
+  name: sand rewind
+  components:
+  - type: MovementModStatusEffect
+    sprintSpeedModifier: 0.5
+    walkSpeedModifier: 0.5
+  - type: StatusEffectAlert
+    alert: SandRewind

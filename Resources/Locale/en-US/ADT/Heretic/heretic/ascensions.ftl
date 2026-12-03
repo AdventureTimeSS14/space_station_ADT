@@ -74,3 +74,14 @@ heretic-ascension-moon =
     The truth at last devours the lie,
     No shuttered mind, no tearless eye!
     WITNESS MY ASCENSION, THE MOON SMILES ONCE MORE AND FOREVER MORE IT SHALL!
+
+heretic-ascension-sand =
+    All the hourglasses stopped at once,
+    The station breathed without their permission.
+    I turned the final circle round -
+    And became the Keeper of the Last Hour.
+
+    The sand now flows for me alone,
+    Enemy bullets sink in the mire.
+    The Last Noon has come, ringing loud -
+    WITNESS MY ASCENSION!
