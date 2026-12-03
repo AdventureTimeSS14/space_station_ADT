@@ -1,8 +1,11 @@
 using System.Linq;
+using Content.Client.ADT.PDA;
 using Content.Client.Lobby;
 using Content.Client.PDA;
 using Content.Client.UserInterface.Controls;
+using Content.Shared.CriminalRecords;
 using Content.Shared.CriminalRecords.Systems;
+using Content.Shared.PDA;
 using Content.Shared.Roles;
 using Content.Shared.Security;
 using Content.Shared.StatusIcon;
@@ -31,9 +34,22 @@ public sealed partial class WantedListUiFragment : BoxContainer
     private readonly LobbyUIController _lobby;
 
     private string? _selectedTargetName;
+    private string? _portraitName;
     private List<WantedRecord> _wantedRecords = new();
+    private List<WantedRecord>? _drawnRecords;
     private EntityUid? _portrait;
     private PdaMenu? _pda;
+    private EntityUid? _pdaEntity;
+    private bool _sessionApplied;
+    private bool _restoreHistory;
+    private bool _suppressSearch;
+    private readonly Dictionary<ListContainerButton, HoverFlag> _rowHover = new();
+    private PdaInteriorPalette? _palette;
+
+    private sealed class HoverFlag
+    {
+        public bool Hovered;
+    }
 
     public WantedListUiFragment()
     {
@@ -47,8 +63,32 @@ public sealed partial class WantedListUiFragment : BoxContainer
         HistoryButton.OnPressed += _ => OpenHistoryTab();
     }
 
+    public void BindPda(EntityUid pda)
+    {
+        _pdaEntity = pda;
+    }
+
+    private PdaClientUiStateComponent? Session =>
+        _pdaEntity is { } pda && _entities.TryGetComponent(pda, out PdaClientUiStateComponent? session)
+            ? session
+            : null;
+
+    private void Remember()
+    {
+        if (Session is not { } session)
+            return;
+
+        session.WantedListSelection = _selectedTargetName;
+        session.WantedListHistoryOpen = HistoryPage.Visible;
+        session.WantedListSearch = SearchBar.Text;
+    }
+
     private void OnSearchBarTextChanged(LineEdit.LineEditEventArgs args)
     {
+        if (_suppressSearch)
+            return;
+
+        Remember();
         var found = !String.IsNullOrWhiteSpace(args.Text)
             ? _wantedRecords.FindAll(r =>
                 r.TargetInfo.Name.Contains(args.Text) ||
@@ -60,6 +100,34 @@ public sealed partial class WantedListUiFragment : BoxContainer
 
     public void UpdateState(List<WantedRecord> records, bool refresh = true)
     {
+        if (!_sessionApplied && Session is { } session)
+        {
+            _sessionApplied = true;
+            _selectedTargetName ??= session.WantedListSelection;
+            _restoreHistory = session.WantedListHistoryOpen;
+            if (!string.IsNullOrEmpty(session.WantedListSearch))
+            {
+                _suppressSearch = true;
+                SearchBar.Text = session.WantedListSearch;
+                _suppressSearch = false;
+            }
+        }
+
+        if (refresh)
+            _wantedRecords = records;
+
+        if (!string.IsNullOrWhiteSpace(SearchBar.Text))
+        {
+            records = records.FindAll(r =>
+                r.TargetInfo.Name.Contains(SearchBar.Text) ||
+                r.Status.ToString().Contains(SearchBar.Text, StringComparison.OrdinalIgnoreCase));
+        }
+
+        if (SameRecords(_drawnRecords, records))
+            return;
+
+        _drawnRecords = records;
+
         if (records.Count == 0)
         {
             NoRecords.Visible = true;
@@ -69,9 +137,12 @@ public sealed partial class WantedListUiFragment : BoxContainer
             PersonContainer.Visible = false;
             ClearPortrait();
 
-            _selectedTargetName = null;
-            if (refresh)
-                _wantedRecords.Clear();
+            if (string.IsNullOrWhiteSpace(SearchBar.Text))
+            {
+                _selectedTargetName = null;
+                if (refresh)
+                    _wantedRecords.Clear();
+            }
 
             RecordsList.PopulateList(new List<ListData>());
             CloseOpenHistory();
@@ -84,16 +155,14 @@ public sealed partial class WantedListUiFragment : BoxContainer
         ListDivider.Visible = true;
         RecordUnselected.Visible = true;
         PersonContainer.Visible = false;
-        ClearPortrait();
+        if (_selectedTargetName == null || !ContainsName(records, _selectedTargetName))
+            ClearPortrait();
 
         var dataList = records.Select(r => new StatusListData(r)).ToList();
 
         RecordsList.GenerateItem = GenerateItem;
         RecordsList.ItemPressed = OnItemSelected;
         RecordsList.PopulateList(dataList);
-
-        if (refresh)
-            _wantedRecords = records;
 
         if (_selectedTargetName == null || !records.Exists(record => record.TargetInfo.Name == _selectedTargetName))
             CloseOpenHistory();
@@ -107,7 +176,13 @@ public sealed partial class WantedListUiFragment : BoxContainer
         FormattedMessage GetLoc(string fluentId, params (string,object)[] args)
         {
             var msg = new FormattedMessage();
-            var fluent = Loc.GetString(fluentId, args);
+            var label = (_palette?.FgMuted ?? Color.FromHex("#A0A0A0")).ToHex();
+            var value = (_palette?.Fg ?? Color.White).ToHex();
+            var fluentArgs = new (string, object)[args.Length + 2];
+            fluentArgs[0] = ("label", label);
+            fluentArgs[1] = ("value", value);
+            args.CopyTo(fluentArgs, 2);
+            var fluent = Loc.GetString(fluentId, fluentArgs);
             msg.AddMarkupPermissive(fluent);
             return msg;
         }
@@ -160,61 +235,24 @@ public sealed partial class WantedListUiFragment : BoxContainer
             ("initiator", record.Initiator ?? Loc.GetString("wanted-list-unknown-initiator-label"))
         ));
 
-        // History table
-        // Clear table if it exists
         HistoryTable.RemoveAllChildren();
+        HistoryTable.AddChild(MakeHistoryRow(
+            Loc.GetString("wanted-list-history-table-time-col"),
+            Loc.GetString("wanted-list-history-table-reason-col"),
+            Loc.GetString("wanted-list-history-table-initiator-col"),
+            header: true));
 
-        HistoryTable.AddChild(new Label()
-        {
-            Text = Loc.GetString("wanted-list-history-table-time-col"),
-            StyleClasses = { "LabelSmall" },
-            HorizontalAlignment = HAlignment.Center,
-        });
-        HistoryTable.AddChild(new Label()
-        {
-            Text = Loc.GetString("wanted-list-history-table-reason-col"),
-            StyleClasses = { "LabelSmall" },
-            HorizontalAlignment = HAlignment.Center,
-            HorizontalExpand = true,
-        });
+        HistoryButton.Disabled = false;
 
-        HistoryTable.AddChild(new Label()
-        {
-            Text = Loc.GetString("wanted-list-history-table-initiator-col"),
-            StyleClasses = { "LabelSmall" },
-            HorizontalAlignment = HAlignment.Center,
-        });
-
-        HistoryButton.Disabled = record.History.Count == 0;
-
-        if (record.History.Count > 0)
-        {
-            foreach (var history in record.History.OrderByDescending(h => h.AddTime))
+        var historyRows = record.History.Count > 0
+            ? record.History
+            : new List<CrimeHistory>
             {
-                HistoryTable.AddChild(new Label()
-                {
-                    Text = $"{history.AddTime.Hours:00}:{history.AddTime.Minutes:00}:{history.AddTime.Seconds:00}",
-                    StyleClasses = { "LabelSmall" },
-                    VerticalAlignment = VAlignment.Top,
-                });
+                new(TimeSpan.Zero, record.Reason ?? Loc.GetString("wanted-list-unknown-reason-label"), record.Initiator),
+            };
 
-                HistoryTable.AddChild(new RichTextLabel()
-                {
-                    Text = $"[color=white]{history.Crime}[/color]",
-                    HorizontalExpand = true,
-                    VerticalAlignment = VAlignment.Top,
-                    StyleClasses = { "LabelSubText" },
-                    Margin = new(10f, 0f),
-                });
-
-                HistoryTable.AddChild(new RichTextLabel()
-                {
-                    Text = $"[color=white]{history.InitiatorName}[/color]",
-                    StyleClasses = { "LabelSubText" },
-                    VerticalAlignment = VAlignment.Top,
-                });
-            }
-        }
+        foreach (var history in historyRows.OrderByDescending(h => h.AddTime))
+            AddHistoryRow(history);
 
         RecordUnselected.Visible = false;
         PersonContainer.Visible = true;
@@ -222,11 +260,81 @@ public sealed partial class WantedListUiFragment : BoxContainer
 
         // Save selected item
         _selectedTargetName = record.TargetInfo.Name;
+        if (_restoreHistory && record.History.Count > 0)
+        {
+            _restoreHistory = false;
+            OpenHistoryTab();
+        }
+
+        Remember();
+    }
+
+    private void AddHistoryRow(CrimeHistory history)
+    {
+        var time = history.AddTime == TimeSpan.Zero
+            ? "—"
+            : $"{history.AddTime.Hours:00}:{history.AddTime.Minutes:00}:{history.AddTime.Seconds:00}";
+
+        HistoryTable.AddChild(MakeHistoryRow(time, history.Crime, history.InitiatorName ?? "—", header: false));
+    }
+
+    private Control MakeHistoryRow(string time, string crime, string initiator, bool header)
+    {
+        var palette = _palette;
+        var ink = palette?.Fg ?? Color.White;
+        var background = header
+            ? palette?.ItemHover ?? Color.FromHex("#3A3A3A")
+            : palette?.ItemBg ?? Color.FromHex("#2A2A2A");
+        var border = palette?.ButtonBorder ?? palette?.Divider ?? Color.FromHex("#5A5A5A");
+
+        var row = new BoxContainer
+        {
+            Orientation = LayoutOrientation.Horizontal,
+            HorizontalExpand = true,
+            SeparationOverride = 12,
+        };
+        row.AddChild(HistoryCell(time, ink, expand: false, ratio: 0f));
+        row.AddChild(HistoryCell(crime, ink, expand: true, ratio: 1.5f));
+        row.AddChild(HistoryCell(initiator, ink, expand: true, ratio: 1.2f));
+
+        var card = new PanelContainer
+        {
+            HorizontalExpand = true,
+            PanelOverride = new StyleBoxFlat(background)
+            {
+                BorderColor = border,
+                BorderThickness = new Thickness(1),
+                ContentMarginLeftOverride = 8,
+                ContentMarginRightOverride = 8,
+                ContentMarginTopOverride = 6,
+                ContentMarginBottomOverride = 6,
+            },
+        };
+        card.AddChild(row);
+        return card;
+    }
+
+    private static Label HistoryCell(string text, Color color, bool expand, float ratio)
+    {
+        var label = new Label
+        {
+            Text = text,
+            FontColorOverride = color,
+            HorizontalExpand = expand,
+            HorizontalAlignment = HAlignment.Left,
+            VerticalAlignment = VAlignment.Center,
+            MinWidth = expand ? 0 : 72,
+        };
+
+        if (expand)
+            label.SizeFlagsStretchRatio = ratio;
+
+        return label;
     }
 
     private void OpenHistoryTab()
     {
-        HookPda();
+        EnsurePdaHooks();
         if (_pda != null)
             _pda.ShowHistoryTab();
         else
@@ -238,6 +346,7 @@ public sealed partial class WantedListUiFragment : BoxContainer
         SearchBar.Visible = false;
         MainContainer.Visible = false;
         HistoryPage.Visible = true;
+        Remember();
     }
 
     private void CloseOpenHistory()
@@ -245,7 +354,7 @@ public sealed partial class WantedListUiFragment : BoxContainer
         if (!HistoryPage.Visible)
             return;
 
-        HookPda();
+        EnsurePdaHooks();
         if (_pda != null)
             _pda.CloseHistoryTab();
         else
@@ -257,11 +366,12 @@ public sealed partial class WantedListUiFragment : BoxContainer
         HistoryPage.Visible = false;
         SearchBar.Visible = true;
         MainContainer.Visible = true;
+        Remember();
     }
 
-    private void HookPda()
+    private void EnsurePdaHooks()
     {
-        var pda = FindPda();
+        var pda = FindPda() ?? FindOpenMenu();
         if (pda == null || pda == _pda)
             return;
 
@@ -270,6 +380,24 @@ public sealed partial class WantedListUiFragment : BoxContainer
         _pda.OnHistoryTabSelected += ShowHistoryPage;
         _pda.OnHistoryCloseRequested += HideHistoryPage;
         _pda.OnProgramTitleSelected += HideHistoryPage;
+    }
+
+    public void DetachMenu()
+    {
+        UnhookPda();
+        _sessionApplied = false;
+    }
+
+    protected override void EnteredTree()
+    {
+        base.EnteredTree();
+        EnsurePdaHooks();
+    }
+
+    protected override void ExitedTree()
+    {
+        DetachMenu();
+        base.ExitedTree();
     }
 
     private void UnhookPda()
@@ -294,8 +422,24 @@ public sealed partial class WantedListUiFragment : BoxContainer
         return null;
     }
 
+    private PdaMenu? FindOpenMenu()
+    {
+        if (_pdaEntity is not { } pda)
+            return null;
+
+        return _entities.System<SharedUserInterfaceSystem>()
+            .TryGetOpenUi<PdaBoundUserInterface>(pda, PdaUiKey.Key, out var ui)
+            ? ui.Menu
+            : null;
+    }
+
     private void SetPortrait(Content.Shared.StationRecords.GeneralStationRecord info)
     {
+        if (_portrait is { } existing
+            && _portraitName == info.Name
+            && _entities.EntityExists(existing))
+            return;
+
         ClearPortrait();
 
         JobPrototype? job = null;
@@ -303,6 +447,7 @@ public sealed partial class WantedListUiFragment : BoxContainer
             _prototypeManager.TryIndex(info.JobPrototype, out job);
 
         _portrait = _lobby.LoadProfileEntity(info.Profile, job, true);
+        _portraitName = info.Name;
         PersonSprite.SetEntity(_portrait.Value);
     }
 
@@ -327,6 +472,38 @@ public sealed partial class WantedListUiFragment : BoxContainer
 
         _entities.DeleteEntity(portrait);
         _portrait = null;
+        _portraitName = null;
+    }
+
+    private static bool SameRecords(List<WantedRecord>? drawn, List<WantedRecord> records)
+    {
+        if (drawn == null || drawn.Count != records.Count)
+            return false;
+
+        for (var i = 0; i < records.Count; i++)
+        {
+            var previous = drawn[i];
+            var current = records[i];
+            if (previous.Status != current.Status
+                || previous.Reason != current.Reason
+                || previous.Initiator != current.Initiator
+                || previous.History.Count != current.History.Count
+                || previous.TargetInfo.Name != current.TargetInfo.Name)
+                return false;
+        }
+
+        return true;
+    }
+
+    private static bool ContainsName(List<WantedRecord> records, string name)
+    {
+        for (var i = 0; i < records.Count; i++)
+        {
+            if (records[i].TargetInfo.Name == name)
+                return true;
+        }
+
+        return false;
     }
 
     private static string SpeciesName(string species)
@@ -337,7 +514,7 @@ public sealed partial class WantedListUiFragment : BoxContainer
 
     private static string SexName(WantedRecord record)
     {
-        var key = "station-records-gender-" + record.TargetInfo.Gender.ToString().ToLowerInvariant();
+        var key = "station-records-sex-" + record.TargetInfo.Profile.Sex.ToString().ToLowerInvariant();
         return Loc.TryGetString(key, out var name) ? name : record.TargetInfo.Gender.ToString();
     }
 
@@ -402,11 +579,23 @@ public sealed partial class WantedListUiFragment : BoxContainer
         button.AddChild(box);
         button.HorizontalExpand = true;
         button.AddStyleClass(ListContainer.StyleClassListContainerButton);
+        var hover = new HoverFlag();
+        _rowHover[button] = hover;
+        button.OnMouseEntered += _ =>
+        {
+            hover.Hovered = true;
+            ApplyRecordButtonChrome(button);
+        };
+        button.OnMouseExited += _ =>
+        {
+            hover.Hovered = false;
+            ApplyRecordButtonChrome(button);
+        };
+        button.OnToggled += _ => StyleRecordButtons();
 
         if (record.TargetInfo.Name.Equals(_selectedTargetName))
         {
             button.Pressed = true;
-            // For some reason the event is not called when `Pressed` changed, call it manually.
             OnItemSelected(
                 new(button, new(new(), BoundKeyState.Down, new(), false, new(), new())),
                 data);
@@ -424,31 +613,84 @@ public sealed partial class WantedListUiFragment : BoxContainer
         }
     }
 
+    public void ApplyInteriorPalette(in PdaInteriorPalette palette)
+    {
+        _palette = palette;
+        ListDivider.PanelOverride = new StyleBoxFlat(palette.Divider);
+        NoRecords.FontColorOverride = palette.FgMuted;
+        RecordUnselected.FontColorOverride = palette.FgMuted;
+        PersonName.FontColorOverride = palette.Fg;
+        PaintHistoryButton(palette);
+        TintDividers(this, palette.Divider);
+        StyleRecordButtons();
+    }
+
+    private void PaintHistoryButton(in PdaInteriorPalette palette)
+    {
+        var box = new StyleBoxFlat
+        {
+            BackgroundColor = palette.ItemBg,
+            BorderColor = palette.ButtonBorder,
+            BorderThickness = new Thickness(1),
+        };
+        box.SetContentMarginOverride(StyleBox.Margin.Horizontal, 10);
+        box.SetContentMarginOverride(StyleBox.Margin.Vertical, 4);
+        HistoryButton.StyleBoxOverride = box;
+        HistoryButton.ModulateSelfOverride = Color.White;
+        HistoryButton.Label.FontColorOverride = palette.Fg;
+    }
+
+    private static void TintDividers(Control control, Color color)
+    {
+        if (control is PanelContainer panel && panel.HasStyleClass("LowDivider"))
+            panel.PanelOverride = new StyleBoxFlat(color) { ContentMarginTopOverride = 1 };
+
+        foreach (var child in control.Children)
+            TintDividers(child, color);
+    }
+
     private void ApplyRecordButtonChrome(ListContainerButton button)
     {
         var fg = SearchBar.TryGetStyleProperty("font-color", out Color styled) ? styled : Color.White;
         var border = fg.WithAlpha(0.45f);
         var background = Color.FromHex("#1E1E24");
-        if (SearchBar.StyleBoxOverride is StyleBoxFlat search && search.BackgroundColor.A > 0)
+        var hoverMix = fg;
+        if (_palette is { } palette)
+        {
+            background = palette.ItemBg;
+            fg = palette.Fg;
+            border = palette.ButtonBorder;
+            hoverMix = palette.ItemHover;
+        }
+        else if (SearchBar.StyleBoxOverride is StyleBoxFlat search && search.BackgroundColor.A > 0)
         {
             background = search.BackgroundColor;
             if (search.BorderColor.A > 0)
                 border = search.BorderColor;
+            hoverMix = fg;
         }
+
+        var hovered = _rowHover.TryGetValue(button, out var hover) && hover.Hovered;
+        var marked = button.Pressed;
+        if (marked)
+            background = Color.InterpolateBetween(background, hoverMix, 0.45f);
+        else if (hovered)
+            background = Color.InterpolateBetween(background, hoverMix, 0.28f);
 
         var box = new StyleBoxFlat
         {
-            BackgroundColor = button.Pressed ? Color.InterpolateBetween(background, fg, 0.22f) : background,
-            BorderColor = button.Pressed ? fg : border,
-            BorderThickness = new Thickness(1),
+            BackgroundColor = background,
+            BorderColor = marked || hovered ? fg : border,
+            BorderThickness = new Thickness(marked ? 2 : 1),
         };
         box.SetContentMarginOverride(StyleBox.Margin.Horizontal, 4);
         box.SetContentMarginOverride(StyleBox.Margin.Vertical, 4);
         button.StyleBoxOverride = box;
         button.ModulateSelfOverride = Color.White;
 
+        var text = fg;
         foreach (var child in button.Children)
-            TintRecordLabels(child, fg);
+            TintRecordLabels(child, text);
     }
 
     private static void TintRecordLabels(Control control, Color color)

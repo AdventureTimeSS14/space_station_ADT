@@ -39,6 +39,7 @@
                     <Label Name="PersonName" StyleClasses="LabelBig" />
                     <RichTextLabel Name="PersonState" />
                 </BoxContainer>
+                <Button Name="HistoryButton" Text="{Loc 'wanted-list-history-label'}" VerticalAlignment="Top" Margin="8 0 0 0" />
             </BoxContainer>
             <PanelContainer StyleClasses="LowDivider" Margin="0 2 0 4"/>
             <ScrollContainer VerticalExpand="True" HorizontalExpand="True" HScrollEnabled="False">
@@ -64,15 +65,11 @@
                     <RichTextLabel Name="WantedReason" />
                 </BoxContainer>
             </ScrollContainer>
-            <BoxContainer Orientation="Horizontal" HorizontalExpand="True" Margin="0 4 0 0">
-                <Control HorizontalExpand="True"/>
-                <Button Name="HistoryButton" Text="{Loc 'wanted-list-history-label'}" />
-            </BoxContainer>
         </BoxContainer>
     </BoxContainer>
-    <BoxContainer Name="HistoryPage" Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True" Visible="False" Margin="4">
+    <BoxContainer Name="HistoryPage" Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True" Visible="False" Margin="6 4 6 4">
         <ScrollContainer VerticalExpand="True" HorizontalExpand="True" HScrollEnabled="False">
-            <TableContainer Name="HistoryTable" Columns="3" HorizontalAlignment="Stretch" HorizontalExpand="True" />
+            <BoxContainer Name="HistoryTable" Orientation="Vertical" HorizontalExpand="True" SeparationOverride="4" />
         </ScrollContainer>
     </BoxContainer>
 </cartridges:WantedListUiFragment>
