@@ -67,7 +67,13 @@ public abstract class CartridgeLoaderBoundUserInterface : BoundUserInterface
         if (_activeUiFragment != null && _activeProgram is { } current && current.IsValid()
             && (activeUI == current || activeMissing))
         {
-            if (_awaitingProgramState)
+            if (!activeMissing && _activeUiFragment.Parent == null)
+            {
+                AttachCartridgeUI(_activeUiFragment,
+                    Loc.GetString(RetrieveCartridgeComponent(current)?.ProgramName ?? "default-program-name"));
+            }
+
+            if (!activeMissing && _awaitingProgramState)
                 SendCartridgeUiReadyEvent(current);
 
             return;
@@ -103,20 +109,16 @@ public abstract class CartridgeLoaderBoundUserInterface : BoundUserInterface
 
         if (_activeProgram == cartridge && _activeCartridgeUI != null && _activeUiFragment is { Disposed: false } existing)
         {
-            if (existing.Parent == null)
-                AttachCartridgeUI(existing, Loc.GetString(comp.ProgramName));
+            AttachCartridgeUI(existing, Loc.GetString(comp.ProgramName));
 
             if (replay != null)
             {
                 _lastCartridgeState = replay;
                 ApplyCartridgeState(replay);
-                _awaitingProgramState = replay is CrewManifestUiState { Entries: null };
-            }
-            else if (_awaitingProgramState)
-            {
-                SendCartridgeUiReadyEvent(cartridge);
             }
 
+            _awaitingProgramState = true;
+            SendCartridgeUiReadyEvent(cartridge);
             return true;
         }
 
@@ -147,6 +149,15 @@ public abstract class CartridgeLoaderBoundUserInterface : BoundUserInterface
     }
 
     protected EntityUid? RunningProgram => _activeProgram;
+
+    /// The loader state replaces whatever the open program last sent, so ask for it again.
+    protected void RequestRunningProgramState()
+    {
+        if (_activeProgram is not { } program || !program.IsValid())
+            return;
+
+        SendCartridgeUiReadyEvent(program);
+    }
 
     protected void ActivateCartridge(EntityUid cartridgeUid)
     {

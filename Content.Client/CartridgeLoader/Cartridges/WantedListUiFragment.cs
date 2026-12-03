@@ -164,6 +164,18 @@ public sealed partial class WantedListUiFragment : BoxContainer
         RecordsList.ItemPressed = OnItemSelected;
         RecordsList.PopulateList(dataList);
 
+        if (_selectedTargetName != null)
+        {
+            for (var i = 0; i < records.Count; i++)
+            {
+                if (records[i].TargetInfo.Name != _selectedTargetName)
+                    continue;
+
+                ShowRecord(records[i]);
+                break;
+            }
+        }
+
         if (_selectedTargetName == null || !records.Exists(record => record.TargetInfo.Name == _selectedTargetName))
             CloseOpenHistory();
     }
@@ -173,6 +185,11 @@ public sealed partial class WantedListUiFragment : BoxContainer
         if (data is not StatusListData(var record))
             return;
 
+        ShowRecord(record);
+    }
+
+    private void ShowRecord(WantedRecord record)
+    {
         FormattedMessage GetLoc(string fluentId, params (string,object)[] args)
         {
             var msg = new FormattedMessage();
@@ -488,7 +505,22 @@ public sealed partial class WantedListUiFragment : BoxContainer
                 || previous.Reason != current.Reason
                 || previous.Initiator != current.Initiator
                 || previous.History.Count != current.History.Count
-                || previous.TargetInfo.Name != current.TargetInfo.Name)
+                || previous.TargetInfo.Name != current.TargetInfo.Name
+                || !SameHistory(previous.History, current.History))
+                return false;
+        }
+
+        return true;
+    }
+
+    private static bool SameHistory(List<CrimeHistory> previous, List<CrimeHistory> current)
+    {
+        if (previous.Count != current.Count)
+            return false;
+
+        for (var i = 0; i < current.Count; i++)
+        {
+            if (previous[i].Crime != current[i].Crime || previous[i].InitiatorName != current[i].InitiatorName)
                 return false;
         }
 

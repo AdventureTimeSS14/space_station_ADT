@@ -10,6 +10,7 @@ using Content.Shared.CartridgeLoader.Cartridges;
 using Robust.Shared.GameObjects;
 using Content.Shared.StationRecords.Events;
 using Content.Shared.StationRecords.Systems;
+using Robust.Shared.Containers;
 
 namespace Content.Server.CriminalRecords.Systems;
 
@@ -27,7 +28,7 @@ public sealed partial class CriminalRecordsSystem : SharedCriminalRecordsSystem
     [Dependency] private StationRecordsSystem _records = default!;
     [Dependency] private StationSystem _station = default!;
     [Dependency] private CartridgeLoaderSystem _cartridge = default!;
-    [Dependency] private SharedUserInterfaceSystem _ui = default!;
+    [Dependency] private SharedContainerSystem _containers = default!;
 
     public override void Initialize()
     {
@@ -79,11 +80,7 @@ public sealed partial class CriminalRecordsSystem : SharedCriminalRecordsSystem
         _records.Synchronize(key);
 
         var args = new CriminalRecordChangedEvent(record);
-        var query = EntityQueryEnumerator<WantedListCartridgeComponent>();
-        while (query.MoveNext(out var readerUid, out _))
-        {
-            RaiseLocalEvent(readerUid, ref args);
-        }
+        NotifyReaders(ref args);
     }
 
     /// <summary>
@@ -98,11 +95,7 @@ public sealed partial class CriminalRecordsSystem : SharedCriminalRecordsSystem
         record.History.Add(entry);
 
         var args = new CriminalHistoryAddedEvent(entry);
-        var query = EntityQueryEnumerator<WantedListCartridgeComponent>();
-        while (query.MoveNext(out var readerUid, out _))
-        {
-            RaiseLocalEvent(readerUid, ref args);
-        }
+        NotifyReaders(ref args);
 
         return true;
     }
@@ -132,11 +125,7 @@ public sealed partial class CriminalRecordsSystem : SharedCriminalRecordsSystem
         record.History.RemoveAt((int) index);
 
         var args = new CriminalHistoryRemovedEvent(history);
-        var query = EntityQueryEnumerator<WantedListCartridgeComponent>();
-        while (query.MoveNext(out var readerUid, out _))
-        {
-            RaiseLocalEvent(readerUid, ref args);
-        }
+        NotifyReaders(ref args);
 
         return true;
     }
@@ -150,9 +139,33 @@ public sealed partial class CriminalRecordsSystem : SharedCriminalRecordsSystem
     private void OnHistoryRemoved(Entity<WantedListCartridgeComponent> ent, ref CriminalHistoryRemovedEvent args) =>
         StateChanged(ent);
 
+    private void NotifyReaders<TEvent>(ref TEvent args) where TEvent : notnull
+    {
+        
+        using var readers = AllEntityQuery<WantedListCartridgeComponent, CartridgeComponent>();
+        while (readers.MoveNext(out var readerUid, out _, out var cartridge))
+        {
+            RaiseLocalEvent(readerUid, ref args);
+            if (LoaderOf(readerUid, cartridge) is { } loader)
+                UpdateReaderUi((readerUid, default!), loader);
+        }
+    }
+
+    private EntityUid? LoaderOf(EntityUid cartridgeUid, CartridgeComponent cartridge)
+    {
+        if (cartridge.LoaderUid is { } loader)
+            return loader;
+
+        if (_containers.TryGetContainingContainer(cartridgeUid, out var container)
+            && HasComp<CartridgeLoaderComponent>(container.Owner))
+            return container.Owner;
+
+        return null;
+    }
+
     private void StateChanged(Entity<WantedListCartridgeComponent> ent)
     {
-        if (Comp<CartridgeComponent>(ent).LoaderUid is not { } loaderUid)
+        if (LoaderOf(ent, Comp<CartridgeComponent>(ent)) is not { } loaderUid)
             return;
 
         UpdateReaderUi(ent, loaderUid);
@@ -167,7 +180,7 @@ public sealed partial class CriminalRecordsSystem : SharedCriminalRecordsSystem
     {
         // The cartridge is inside the PDA, so its own grid is often empty.
         // The console finds the station because it stands on the grid.
-        if (!TryComp(loaderUid, out CartridgeLoaderComponent? loader) || !_ui.IsUiOpen(loaderUid, loader.UiKey))
+        if (!TryComp(loaderUid, out CartridgeLoaderComponent? _))
             return;
 
         if (ResolveStation(loaderUid, ent.Owner) is not { } station)

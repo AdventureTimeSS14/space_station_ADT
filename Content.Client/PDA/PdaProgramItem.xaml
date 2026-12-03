@@ -6,7 +6,7 @@
         <BoxContainer Orientation="Vertical" VerticalExpand="True" MinWidth="48" Margin="4 0 0 0">
             <AnimatedTextureRect HorizontalAlignment="Center" VerticalAlignment="Center" VerticalExpand="True" Name="Icon" />
         </BoxContainer>
-        <Label Name="ProgramName" VerticalAlignment="Center" HorizontalExpand="True" Margin="6 0" />
+        <Label Name="ProgramName" VerticalAlignment="Center" HorizontalExpand="True" ClipText="True" Margin="6 0" />
         <Button Name="InstallButton" Access="Public" Visible="False" VerticalAlignment="Center" Margin="0 0 8 0" />
     </BoxContainer>
 </ContainerButton>

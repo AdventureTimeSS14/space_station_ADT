@@ -1,4 +1,7 @@
 {
     "dotnet.defaultSolution": "SpaceStation14.slnx",
-    "dotnet.preferCSharpExtension": true
+    "dotnet.preferCSharpExtension": true,
+    "csharp-dev-tools.solutionViewer.selectedWorkspaceSolutions": [
+        "SpaceStation14.slnx"
+    ]
 }

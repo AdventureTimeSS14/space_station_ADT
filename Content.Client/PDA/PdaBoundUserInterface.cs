@@ -264,6 +264,8 @@ namespace Content.Client.PDA
                 return;
 
             EndMedTekSession();
+            var replay = ClientUiState.LastProgram == uid ? ClientUiState.LastProgramState : null;
+            TryRestoreCartridge(uid, replay);
             ActivateCartridge(uid);
         }
 
@@ -393,6 +395,10 @@ namespace Content.Client.PDA
                 _menu.UpdateState(updateState);
 
             RememberRunningProgram(state is CartridgeLoaderUiState ? null : state);
+            if (state is not CartridgeLoaderUiState)
+                _menu.ThemeProgramView();
+            if (state is CartridgeLoaderUiState && _menu.CurrentView == PdaMenu.ProgramContentView)
+                RequestRunningProgramState();
             _menu.Visible = true;
             // ADT-Tweak End
         }

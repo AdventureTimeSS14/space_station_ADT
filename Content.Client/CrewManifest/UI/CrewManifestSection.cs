@@ -126,4 +126,21 @@ public sealed class CrewManifestSection : BoxContainer
         card.AddChild(row);
         return card;
     }
+
+    public void ApplyPalette(Color ink, Color muted)
+    {
+        Paint(this, ink, muted);
+    }
+
+    private static void Paint(Control control, Color ink, Color muted)
+    {
+        if (control is Label label)
+        {
+            var count = label.HasStyleClass("LabelSubText") && !label.HorizontalExpand;
+            label.FontColorOverride = count ? muted : ink;
+        }
+
+        foreach (var child in control.Children)
+            Paint(child, ink, muted);
+    }
 }

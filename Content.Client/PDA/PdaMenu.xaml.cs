@@ -338,9 +338,8 @@ namespace Content.Client.PDA
                 ProgramList.AddChild(item);
             }
 
-            //Add a filler item to the last row when it only contains one item
-            if (programs.Count % 2 == 0)
-                 ProgramList.AddChild(new Control() { HorizontalExpand = true });
+            if (programs.Count % 2 == 1)
+                ProgramList.AddChild(new Control { HorizontalExpand = true });
         }
 
         /// <summary>
@@ -680,6 +679,8 @@ namespace Content.Client.PDA
                 PdaInteriorTheme.ApplyTo(child, palette);
                 if (child is WantedListUiFragment wanted)
                     wanted.ApplyInteriorPalette(palette);
+                if (child is CrewManifestUiFragment manifest)
+                    manifest.ApplyInteriorPalette(palette);
             }
         }
 
