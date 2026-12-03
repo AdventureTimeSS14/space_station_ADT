@@ -208,12 +208,6 @@
     spawned:
       - id: FoodMeat
       - id: ClothingHeadHatCatEars
-  - type: ADTPettable
-    selfMessage: petting-success-generic
-    othersMessage: petting-success-soft-floofy-others
-    sound: /Audio/ADT/Felinid/cat_purr1.ogg
-    effect: EffectHearts
-    delay: 4
   - type: NyaAccent
   - type: LanguageSpeaker
     languages:

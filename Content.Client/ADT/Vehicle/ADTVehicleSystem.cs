@@ -57,7 +57,7 @@ public sealed class ADTVehicleSystem : SharedADTVehicleSystem
             }
 
             var baseOffset = untouched ? state.Base : riderSprite.Offset;
-            var applied = baseOffset + GetRiderOffset((vehicle, vehicleComp), strap, dir);
+            var applied = SnapToPixels(baseOffset + GetRiderOffset((vehicle, vehicleComp), strap, dir));
 
             _sprite.SetOffset((rider, riderSprite), applied);
             SetVehicleDrawDepth((vehicle, vehicleComp), dir);
@@ -97,6 +97,11 @@ public sealed class ADTVehicleSystem : SharedADTVehicleSystem
     {
         if (TryComp<SpriteComponent>(rider, out var sprite) && sprite.Offset == state.Applied)
             _sprite.SetOffset((rider, sprite), state.Base);
+    }
+
+    private static Vector2 SnapToPixels(Vector2 offset)
+    {
+        return (offset * EyeManager.PixelsPerMeter).Rounded() / EyeManager.PixelsPerMeter;
     }
 
     private static Vector2 GetRiderOffset(Entity<ADTVehicleComponent> ent, StrapComponent strap, Direction dir)
