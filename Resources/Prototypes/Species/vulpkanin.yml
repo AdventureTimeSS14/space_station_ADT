@@ -5,7 +5,7 @@
   prototype: MobVulpkanin
   # ADT-Tweak-Start
   minHeight: 0.9
-  maxHeight: 1
+  maxHeight: 1.0533
   baseHeight: 170
   # ADT-Tweak-End
   defaultSkinTone: "#5a3f2d"

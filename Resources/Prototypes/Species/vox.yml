@@ -13,7 +13,7 @@
   - Unsexed
   # ADT start
   minHeight: 0.87
-  maxHeight: 1.02
+  maxHeight: 1.0754
   baseHeight: 160
   shortDesc: species-short-desc-vox
   description: "/ServerInfo/ADT/SpeciesDescriptions/Vox.xml"
