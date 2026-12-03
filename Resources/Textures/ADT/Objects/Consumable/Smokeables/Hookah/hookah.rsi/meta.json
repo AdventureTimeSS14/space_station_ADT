@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Ported from BlueMoon Station via frontier-Radiant (https://github.com/TetrisZz/frontier-Radiant), liquid levels, tobacco and coal overlays, mouthpiece inhands made by Inconnu(discord:inconnu1337)",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "kalik"
+    },
+    {
+      "name": "kalik_truba"
+    },
+    {
+      "name": "hookah_liquid1"
+    },
+    {
+      "name": "hookah_liquid2"
+    },
+    {
+      "name": "hookah_liquid3"
+    },
+    {
+      "name": "hookah_liquid_active",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "hookah_fire",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "hookah_hose"
+    },
+    {
+      "name": "hookah_tobacco"
+    },
+    {
+      "name": "hookah_coals"
+    },
+    {
+      "name": "hookah_coals_ash"
+    },
+    {
+      "name": "hookah_coals_lit",
+      "delays": [
+        [
+          0.25,
+          0.25,
+          0.25
+        ]
+      ]
+    },
+    {
+      "name": "inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "inhand-right",
+      "directions": 4
+    }
+  ]
+}

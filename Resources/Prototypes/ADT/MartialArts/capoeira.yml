@@ -2,6 +2,8 @@
   id: Capoeira
   martialArtsForm: Capoeira
   roundstartCombos: CapoeiraMoves
+  projectileParry:
+    deflectChance: 0.3
 
 - type: comboList
   id: CapoeiraMoves

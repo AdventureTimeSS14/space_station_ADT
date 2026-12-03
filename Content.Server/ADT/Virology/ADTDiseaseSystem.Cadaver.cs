@@ -50,7 +50,11 @@ public sealed partial class ADTDiseaseSystem
                 if (target.Owner == uid)
                     continue;
 
-                Contract(target, ADTDisease.FromPrototype(proto), ADTDiseaseSpread.Contact, protectionCheck: true);
+                var disease = ADTDisease.FromPrototype(proto);
+                if (CheckVirusProtection(target, disease, ADTDiseaseSpread.Contact, null))
+                    continue;
+
+                Contract(target, disease);
             }
         }
     }

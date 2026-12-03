@@ -147,11 +147,6 @@
     breakOnAccessBreaker: false
   - type: PickupHumans
     handsRequired: 1
-  - type: InteractionPopup
-    successChance: 1
-    interactSuccessString: hugging-success-generic
-    interactSuccessSound: /Audio/Effects/thudswoosh.ogg
-    messagePerceivedByOthers: hugging-success-generic-others
   - type: ZombieImmune
   - type: LightBehaviour
     behaviours:
@@ -284,11 +279,6 @@
           32:
             sprite: Mobs/Species/Human/displacement.rsi
             state: jumpsuit-female
-  - type: SizeAttributeWhitelist
-    tall: true
-    tallscale: 1.1
-    short: true
-    shortscale: 0.9
   - type: CanEnterCryostorage
   - type: BloodCough
     postingSayDamage: blood-cough-ipc

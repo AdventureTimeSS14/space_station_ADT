@@ -13,6 +13,9 @@
   sexes:
   - Unsexed
   # ADT start
+  minHeight: 0.98
+  maxHeight: 1.15
+  baseHeight: 170
   shortDesc: species-short-desc-spider
   pros:
   - Наносят 7 проникающего урона в ближнем бою.
