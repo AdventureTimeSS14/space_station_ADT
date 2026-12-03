@@ -48,6 +48,7 @@ public sealed partial class LogProbeUiFragment : BoxContainer
     private void SetupNanoChatView(NanoChatData data)
     {
         TitleLabel.Text = Loc.GetString("log-probe-header-nanochat");
+        TitleLabel.Visible = true;
         ContentLabel.Text = Loc.GetString("log-probe-label-message");
 
         // Show card info if available

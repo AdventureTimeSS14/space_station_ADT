@@ -12,10 +12,10 @@
         <BoxContainer Orientation="Vertical" Margin="4 8">
             <!-- ADT-tweak-start: добавки и переписи УИ для наночата -->
             <Label Name="TitleLabel"
-                   Text="{Loc 'log-probe-header-access'}"
                    StyleClasses="LabelHeading"
                    HorizontalAlignment="Center"
-                   Margin="0 0 0 8"/>
+                   Margin="0 0 0 8"
+                   Visible="False"/>
 
             <Label Name="CardNumberLabel"
                    StyleClasses="LabelSubText"
