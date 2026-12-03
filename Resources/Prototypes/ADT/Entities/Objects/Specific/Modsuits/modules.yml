@@ -796,6 +796,8 @@
     complexity: 5
     energyUsing: 0.5
     requiresFullEquip: true
+    incompatibleModules:
+    - ADTModsuitModEnergyShield
     components:
       MODcore:
       - type: ModSuitEnergyShield
