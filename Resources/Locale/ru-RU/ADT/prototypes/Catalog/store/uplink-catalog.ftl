@@ -304,3 +304,5 @@ adt-uplink-modsuit-energy-shield-desc = Модуль скафандра, окр�
 
 uplink-adt-antiviral-medipen-name = Антивирусный медипен
 uplink-adt-antiviral-medipen-desc = Одноразовый медипен, который излечивает носителя от всех вирусов сразу.
+uplink-dexterous-combat-gloves-name = Ловкие боевые перчатки
+uplink-dexterous-combat-gloves-description = Перчатки-хамелеон, неотличимые от боевых. Если держать Ctrl и иметь свободную руку, позволяют с высоким шансом ловить брошенные в вас болы, пироги и ножи.
