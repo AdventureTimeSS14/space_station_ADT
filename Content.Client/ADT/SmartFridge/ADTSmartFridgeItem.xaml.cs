@@ -27,7 +27,7 @@ public sealed partial class ADTSmartFridgeItem : PanelContainer
         if (uid.IsValid())
             ItemIcon.SetEntity(uid);
 
-        NameLabel.Text = name;
+        NameLabel.SetMarkup(name);
 
         var deleteBox = new StyleBoxFlat
         {
