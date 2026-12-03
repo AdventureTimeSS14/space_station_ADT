@@ -83,7 +83,8 @@ public sealed class SupermatterKudzuOnCollideSystem : EntitySystem
         if (HasComp<ProjectileComponent>(target))
             return;
 
-        if (MetaData(target).EntityPrototype?.ID == sm.CollisionResultPrototype)
+        var targetProto = MetaData(target).EntityPrototype;
+        if (targetProto != null && targetProto.ID == sm.CollisionResultPrototype.Id)
             return;
 
         _popup.PopupEntity(Loc.GetString("supermatter-collide-mob", ("sm", uid), ("target", target)), uid, PopupType.LargeCaution);
