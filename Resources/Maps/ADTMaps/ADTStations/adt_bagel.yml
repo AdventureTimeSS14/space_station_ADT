@@ -167749,7 +167749,7 @@ entities:
       pos: 46.5,-30.5
 - proto: SpawnPointADTVirologist
   entities:
-  - uid: 28784
+  - uid: 50000
     components:
     - type: Transform
       parent: 2
