@@ -2,9 +2,9 @@
 
 using Content.Shared.ADT.Heretic.Components.Moon;
 using Content.Shared.ADT.Chaplain.Components;
+using Content.Shared.ADT.IPC;
 using Content.Shared.Damage.Components;
 using Content.Server.Heretic.Components.PathSpecific;
-using Content.Shared.ADT.Silicon.Components;
 using Content.Shared.ADT.Heretic.Systems;
 using Content.Shared.ADT.Heretic.Systems.Moon;
 using Content.Shared.ADT.Heretic.Components;

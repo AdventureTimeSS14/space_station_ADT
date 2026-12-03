@@ -78,7 +78,7 @@
   - BurrinessAccent
   - LanguageSpeaker
   - SpeechBarks
-  - SizeAttribute
+  - ADTCharacterHeight
   - Hemophilia
   - DeafTrait
   - Monochromacy
@@ -132,6 +132,10 @@
   - HeadRevolutionary
   - Revolutionary
   - NukeOperative
+  # ADT-Tweak-Start
+  eventComponents:
+  - ADTShadowlingThrall
+  # ADT-Tweak-End
 
 - type: cloningSettings
   abstract: true

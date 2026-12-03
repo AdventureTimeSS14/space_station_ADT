@@ -49,6 +49,7 @@
   components:
   - type: Strap
     buckleOffset: "0.10, 0.36"
+    modifyBuckleDrawDepth: false
     #maxBuckleDistance: 1
   - type: InputMover
   - type: InteractionOutline

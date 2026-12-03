@@ -38,6 +38,7 @@
                                 <ui:RandomizeLockButton For="Skin" LabelText="{Loc 'humanoid-profile-editor-randomize-skin-button'}"/>
                                 <ui:RandomizeLockButton For="Eyes" LabelText="{Loc 'humanoid-profile-editor-randomize-eye-button'}"/>
                                 <ui:RandomizeLockButton For="Markings" LabelText="{Loc 'humanoid-profile-editor-randomize-markings-button'}"/>
+                                <ui:RandomizeLockButton For="Height" LabelText="{Loc 'humanoid-profile-editor-randomize-height-button'}"/> <!-- ADT-Tweak -->
                             </GridContainer>
                             <Button
                                 Name="RandomizeUnlockedButton"
@@ -137,6 +138,16 @@
                                 <Slider HorizontalExpand="True" Name="Skin" MinValue="0" MaxValue="100" Value="20" />
                                 <BoxContainer Name="RgbSkinColorContainer" Visible="False" Orientation="Vertical" HorizontalExpand="True"></BoxContainer>
                             </BoxContainer>
+                            <!-- ADT-Tweak-Start -->
+                            <BoxContainer Name="HeightContainer" Margin="10" HorizontalExpand="True" Orientation="Vertical">
+                                <BoxContainer HorizontalExpand="True">
+                                    <Label Text="{Loc 'humanoid-profile-editor-height-label'}" />
+                                    <Control HorizontalExpand="True"/>
+                                    <Label Name="HeightLabel" HorizontalAlignment="Right" />
+                                </BoxContainer>
+                                <Slider HorizontalExpand="True" Name="HeightSlider" Rounded="True" MinValue="0" MaxValue="1" />
+                            </BoxContainer>
+                            <!-- ADT-Tweak-End -->
                             <!-- Eyes -->
                             <BoxContainer Margin="10" Orientation="Vertical">
                                 <Label Text="{Loc 'humanoid-profile-editor-eyes-label'}" />
