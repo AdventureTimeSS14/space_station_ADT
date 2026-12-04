@@ -34,6 +34,12 @@ public sealed class VampireDevourOrganSelectedMessage(BestiaOrganType organ) : B
 }
 
 [Serializable, NetSerializable]
+public sealed class VampireDevourBoundUserInterfaceState(HashSet<BestiaOrganType> available) : BoundUserInterfaceState
+{
+    public HashSet<BestiaOrganType> Available = available;
+}
+
+[Serializable, NetSerializable]
 public sealed class TrophiesBoundUserInterfaceState(
     List<OrganDisplayInfo> organs,
     List<PassiveBonusInfo> passiveBonuses,

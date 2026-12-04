@@ -11,6 +11,7 @@ namespace Content.Client.ADT.Vampire.Ui;
 public sealed class VampireDevourBoundUserInterface(EntityUid owner, Enum uiKey) : BoundUserInterface(owner, uiKey)
 {
     private SimpleRadialMenu? _menu;
+    private HashSet<BestiaOrganType> _available = new();
 
     protected override void Open()
     {
@@ -22,13 +23,23 @@ public sealed class VampireDevourBoundUserInterface(EntityUid owner, Enum uiKey)
         _menu.OpenOverMouseScreenPosition();
     }
 
+    protected override void UpdateState(BoundUserInterfaceState state)
+    {
+        base.UpdateState(state);
+
+        if (state is not VampireDevourBoundUserInterfaceState devour)
+            return;
+
+        _available = devour.Available;
+        Update();
+    }
+
     public override void Update()
     {
         if (_menu == null || !EntMan.TryGetComponent<BestiaComponent>(Owner, out var bestia))
             return;
 
         var vampires = EntMan.System<SharedVampireSystem>();
-        var available = bestia.DevourTarget is { } target ? vampires.GetDevourableOrgans(bestia, target) : new HashSet<BestiaOrganType>();
         var buttons = new List<RadialMenuOptionBase>();
 
         foreach (var (type, icon) in bestia.OrganIcons)
@@ -36,9 +47,9 @@ public sealed class VampireDevourBoundUserInterface(EntityUid owner, Enum uiKey)
             var count = bestia.Trophies.GetValueOrDefault(type);
             var max = vampires.GetMaxTrophies(bestia, type);
             var name = Loc.GetString($"vampire-bestia-{type.ToString().ToLowerInvariant()}");
-            var enabled = count < max && (bestia.DevourTarget == null || available.Contains(type));
+            var enabled = count < max && _available.Contains(type);
 
-            buttons.Add(new RadialMenuActionOption<BestiaOrganType>(Select, type)
+            buttons.Add(new RadialMenuActionOption<BestiaOrganType>(enabled ? Select : Ignore, type)
             {
                 IconSpecifier = RadialMenuIconSpecifier.With(icon),
                 ToolTip = Loc.GetString("vampire-bestia-devour-option", ("organ", name), ("count", count), ("max", max)),
@@ -47,6 +58,10 @@ public sealed class VampireDevourBoundUserInterface(EntityUid owner, Enum uiKey)
         }
 
         _menu.SetButtons(buttons);
+    }
+
+    private static void Ignore(BestiaOrganType organ)
+    {
     }
 
     private void Select(BestiaOrganType organ)
