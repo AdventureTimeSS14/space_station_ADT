@@ -11,9 +11,6 @@ using Robust.Shared.GameStates;
 
 namespace Content.Shared.ADT.Vampire.Components;
 
-/// <summary>
-/// Determines whether an entity is the owner of the tralls and allows them to be manipulated.
-/// </summary>
 [Access(typeof(SharedVampireSystem))]
 [RegisterComponent, NetworkedComponent, AutoGenerateComponentState(true)]
 public sealed partial class ThrallOwnerComponent : Component
@@ -28,13 +25,13 @@ public sealed partial class ThrallOwnerComponent : Component
     public bool DamageSharing = false;
 
     [ViewVariables(VVAccess.ReadOnly)]
-    public List<float> UnlockedThresholds = new();
+    public HashSet<int> UnlockedThresholds = new();
 
     [DataField, ViewVariables(VVAccess.ReadOnly)]
-    public Dictionary<float, int> ThrallCountThresholds { get; set; } = new()
+    public Dictionary<int, int> ThrallCountThresholds { get; set; } = new()
     {
-        { 400f, 1 },
-        { 600f, 1 },
-        { 1000f, 1 }
+        { 300, 1 },
+        { 400, 1 },
+        { 800, 1 }
     };
 }

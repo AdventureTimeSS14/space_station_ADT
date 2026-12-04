@@ -8,16 +8,20 @@
 // Modified by Adventure Time SS14 in 2026
 
 using Robust.Shared.GameStates;
+using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
 
 namespace Content.Shared.ADT.Vampire.Components;
 
-/// <summary>
-/// The target is a supreme vampire.
-/// </summary>
 [Access(typeof(SharedVampireSystem))]
-[RegisterComponent, NetworkedComponent, AutoGenerateComponentState(true)]
+[RegisterComponent, NetworkedComponent, AutoGenerateComponentState, AutoGenerateComponentPause]
 public sealed partial class SupremeVampireComponent : Component
 {
-    [ViewVariables(VVAccess.ReadOnly), AutoNetworkedField]
-    public bool Active = false;
+    [DataField, AutoNetworkedField]
+    public bool Active;
+
+    [DataField, AutoNetworkedField]
+    public EntityUid? ActiveAction;
+
+    [DataField(customTypeSerializer: typeof(TimeOffsetSerializer)), AutoNetworkedField, AutoPausedField]
+    public TimeSpan NextTick;
 }

@@ -16,28 +16,25 @@ using Robust.Shared.Serialization;
 namespace Content.Shared.ADT.Vampire;
 
 [Serializable, NetSerializable]
-public sealed partial class VampireDrinkingBloodDoAfterEvent : SimpleDoAfterEvent
-{
-    public float Volume = 5;
-    public float AbsorptionRatio = 0.33f;
-}
+public sealed partial class VampireBiteDoAfterEvent : SimpleDoAfterEvent;
 
 [Serializable, NetSerializable]
 public sealed partial class SoulAnchorDoAfterEvent : SimpleDoAfterEvent
 {
-    public EntProtoId EntityId = "BeaconSoul";
-    public FixedPoint2 BloodCost { get; }
+    public FixedPoint2 BloodCost;
+    public EntProtoId Beacon;
 
-    public SoulAnchorDoAfterEvent(FixedPoint2 cost)
+    public SoulAnchorDoAfterEvent(FixedPoint2 cost, EntProtoId beacon)
     {
         BloodCost = cost;
+        Beacon = beacon;
     }
 }
 
 [Serializable, NetSerializable]
 public sealed partial class EnthrallDoAfterEvent : SimpleDoAfterEvent
 {
-    public FixedPoint2 BloodCost { get; }
+    public FixedPoint2 BloodCost;
 
     public EnthrallDoAfterEvent(FixedPoint2 cost)
     {
@@ -46,13 +43,14 @@ public sealed partial class EnthrallDoAfterEvent : SimpleDoAfterEvent
 }
 
 [Serializable, NetSerializable]
-public sealed partial class VampireDissectDoAfterEvent : SimpleDoAfterEvent
+public sealed partial class VampireDevourDoAfterEvent : SimpleDoAfterEvent
 {
+    public BestiaOrganType Organ;
     public FixedPoint2 BloodCost;
-    public SoundSpecifier DissectSound = new SoundCollectionSpecifier("Organ");
 
-    public VampireDissectDoAfterEvent(FixedPoint2 cost)
+    public VampireDevourDoAfterEvent(BestiaOrganType organ, FixedPoint2 cost)
     {
+        Organ = organ;
         BloodCost = cost;
     }
 }
@@ -62,10 +60,12 @@ public sealed partial class VampireHypnotiseDoAfterEvent : SimpleDoAfterEvent
 {
     public FixedPoint2 BloodCost;
     public TimeSpan SleepTime;
+    public EntProtoId SleepStatusEffect;
 
-    public VampireHypnotiseDoAfterEvent(FixedPoint2 cost, TimeSpan sleepTime)
+    public VampireHypnotiseDoAfterEvent(FixedPoint2 cost, TimeSpan sleepTime, EntProtoId sleepStatusEffect)
     {
         BloodCost = cost;
         SleepTime = sleepTime;
+        SleepStatusEffect = sleepStatusEffect;
     }
 }

@@ -7,11 +7,9 @@
 // Ported from Wega (https://github.com/wega-team/ss14-wega).
 // Modified by Adventure Time SS14 in 2026
 
+using Content.Shared.ADT.Vampire.Prototypes;
 using Content.Shared.Alert;
-using Content.Shared.Damage;
-using Content.Shared.Damage.Prototypes;
 using Content.Shared.FixedPoint;
-using Content.Shared.Metabolism;
 using Content.Shared.StatusIcon;
 using Robust.Shared.Audio;
 using Robust.Shared.GameStates;
@@ -19,185 +17,96 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Shared.ADT.Vampire.Components;
 
-/// <summary>
-/// The basic component that defines a vampire.
-/// </summary>
 [Access(typeof(SharedVampireSystem))]
 [RegisterComponent, NetworkedComponent, AutoGenerateComponentState(true)]
 public sealed partial class VampireComponent : Component
 {
-    public static readonly ProtoId<DamageModifierSetPrototype> VampireDamageModifier = "Vampire";
-    public static readonly ProtoId<MetabolizerTypePrototype> MetabolizerVampire = "Vampire";
+    [DataField, AutoNetworkedField]
+    public ProtoId<VampireClassPrototype>? Class;
 
-    public static readonly EntProtoId DrinkActionPrototype = "ActionDrinkBlood";
-    public static readonly EntProtoId SelectClassActionPrototype = "ActionVampireSelectClass";
-    public static readonly EntProtoId RejuvenateActionPrototype = "ActionVampireRejuvenate";
-    public static readonly EntProtoId GlareActionPrototype = "ActionVampireGlare";
+    [DataField, AutoNetworkedField]
+    public FixedPoint2 Blood = 50;
 
-    public EntityUid? DrinkActionEntity;
-    public EntityUid? SelectClassActionEntity;
-    public EntityUid? RejuvenateActionEntity;
-    public EntityUid? GlareActionEntity;
+    [DataField, AutoNetworkedField]
+    public FixedPoint2 Vitae = FixedPoint2.Zero;
 
-    [ViewVariables(VVAccess.ReadOnly)]
-    public float NextSpaceDamageTick { get; set; }
+    [DataField, AutoNetworkedField]
+    public int UniqueVictims;
 
-    [DataField, AutoNetworkedField, ViewVariables(VVAccess.ReadOnly)]
-    public VampireClassEnum CurrentEvolution { get; set; } = VampireClassEnum.NonSelected;
+    [DataField, AutoNetworkedField]
+    public int RequiredVictims = 6;
 
-    [ViewVariables]
-    public TimeSpan NextGunPopup;
+    [DataField]
+    public FixedPoint2 BaseMaxBlood = 100;
 
-    [DataField, ViewVariables(VVAccess.ReadWrite)]
-    public VampireVariant Variant = VampireVariant.Classic;
+    [DataField]
+    public float MaxBloodPerVitae = 0.5f;
 
-    [ViewVariables(VVAccess.ReadOnly)]
-    public HashSet<EntityUid> DrainedVictims = new();
+    [DataField]
+    public int ClassSelectionVitae = 50;
 
-    [ViewVariables(VVAccess.ReadOnly)]
-    public Dictionary<EntityUid, TimeSpan> BaseActionDelays = new();
+    [DataField]
+    public int MinFullPowerVictims = 3;
 
-    [ViewVariables(VVAccess.ReadOnly)]
-    public bool CloakActive;
+    [DataField]
+    public int MaxFullPowerVictims = 6;
 
-    [ViewVariables(VVAccess.ReadOnly)]
-    public bool CloakInDarkness;
+    [DataField]
+    public int PlayersPerFullPowerVictim = 5;
 
-    [ViewVariables(VVAccess.ReadOnly)]
-    public float CloakWalkSpeed;
-
-    [ViewVariables(VVAccess.ReadOnly)]
-    public float CloakSprintSpeed;
-
-    [ViewVariables(VVAccess.ReadOnly)]
-    public float NextCloakCheck;
-
-    [ViewVariables(VVAccess.ReadWrite), AutoNetworkedField]
-    public FixedPoint2 CurrentBlood = 0;
-
-    [ViewVariables(VVAccess.ReadOnly)]
-    public float TotalBloodDrank = 0;
-
-    [ViewVariables(VVAccess.ReadOnly)]
-    public Dictionary<EntityUid, FixedPoint2> BloodConsumedFromVictim = new();
-
-    [ViewVariables(VVAccess.ReadOnly)]
-    public Dictionary<EntProtoId, EntityUid?> AcquiredSkills = new();
-
-    [DataField, ViewVariables(VVAccess.ReadOnly)]
-    public Dictionary<VampireClassEnum, Dictionary<float, List<EntProtoId>>> ClassThresholds { get; set; } = new()
+    [DataField]
+    public List<EntProtoId> BaseActions = new()
     {
-        [VampireClassEnum.Hemomancer] = new()
-        {
-            { 150f, new() { "ActionVampireClaws" } },
-            { 250f, new() { "ActionVampireBloodTendrils", "ActionVampireBloodBarrier" } },
-            { 400f, new() { "ActionVampireSanguinePool" } },
-            { 600f, new() { "ActionVampirePredatorSenses" } },
-            { 800f, new() { "ActionVampireBloodEruption" } },
-            { 1000f, new() { "ActionVampireBloodBringersRite" } }
-        },
-        [VampireClassEnum.Umbrae] = new()
-        {
-            { 150f, new() { "ActionVampireCloakOfDarkness" } },
-            { 250f, new() { "ActionVampireShadowSnare", "ActionVampireSoulAnchor" } },
-            { 400f, new() { "ActionVampireDarkPassage" } },
-            { 600f, new() { "ActionVampireExtinguish" } },
-            { 800f, new() { "ActionVampireShadowBoxing" } },
-            { 1000f, new() { "ActionVampireEternalDarkness" } }
-        },
-        [VampireClassEnum.Gargantua] = new()
-        {
-            { 150f, new() { "ActionVampireBloodSwell" } },
-            { 250f, new() { "ActionVampireBloodRush" } },
-            { 400f, new() { "ActionVampireBloodSwellAdvanced", "ActionVampireSeismicStomp" } },
-            { 600f, new() { "ActionVampireOverwhelmingForce" } },
-            { 800f, new() { "ActionDemonicGrasp" } },
-            { 1000f, new() { "ActionVampireCharge" } }
-        },
-        [VampireClassEnum.Dantalion] = new()
-        {
-            { 150f, new() { "ActionEnthrall", "ActionCommune" } },
-            { 250f, new() { "ActionPacify", "ActionSubspaceSwap" } },
-            { 400f, new() { "ActionDeployDecoy" } },
-            { 600f, new() { "ActionRallyThralls", "ActionVampirePacifyNearby" } },
-            { 800f, new() { "ActionBloodBond", "ActionVampireThrallHeal" } },
-            { 1000f, new() { "ActionMassHysteria" } }
-        },
-        [VampireClassEnum.Bestia] = new()
-        {
-            { 150f, new() { "ActionVampireCheckTrophies", "ActionVampireDissect", "ActionVampireInfectedTrophy" } },
-            { 250f, new() { "ActionVampireLunge", "ActionVampireMarkPrey" } },
-            { 400f, new() { "ActionVampireMetamorphosisBats" } },
-            { 600f, new() { "ActionVampireAnabiosis" } },
-            { 800f, new() { "ActionVampireSummonBats" } },
-            { 1000f, new() { "ActionVampireMetamorphosisHound" } }
-        },
-        [VampireClassEnum.Ancient] = new()
-        {
-            { 0f, new()
-                {
-                    "ActionVampireClaws", "ActionVampireBloodTendrils", "ActionVampireBloodBarrier",
-                    "ActionVampireSanguinePool", "ActionVampirePredatorSenses", "ActionVampireBloodEruption",
-                    "ActionVampireBloodBringersRite",
-                    "ActionVampireCloakOfDarkness", "ActionVampireShadowSnare", "ActionVampireSoulAnchor",
-                    "ActionVampireDarkPassage", "ActionVampireExtinguish", "ActionVampireShadowBoxing",
-                    "ActionVampireEternalDarkness",
-                    "ActionVampireBloodSwell", "ActionVampireBloodRush", "ActionVampireSeismicStomp",
-                    "ActionVampireBloodSwellAdvanced", "ActionVampireOverwhelmingForce", "ActionDemonicGrasp",
-                    "ActionVampireCharge",
-                    "ActionEnthrall", "ActionCommune", "ActionPacify", "ActionSubspaceSwap", "ActionDeployDecoy",
-                    "ActionRallyThralls", "ActionVampirePacifyNearby", "ActionBloodBond", "ActionVampireThrallHeal",
-                    "ActionMassHysteria",
-                    "ActionVampireCheckTrophies", "ActionVampireDissect", "ActionVampireInfectedTrophy",
-                    "ActionVampireLunge", "ActionVampireMarkPrey", "ActionVampireMetamorphosisBats",
-                    "ActionVampireAnabiosis", "ActionVampireSummonBats", "ActionVampireMetamorphosisHound"
-                }
-            }
-        }
+        "ActionDrinkBlood",
+        "ActionVampireRejuvenate",
+        "ActionVampireGlare",
     };
 
-    [DataField, ViewVariables(VVAccess.ReadOnly)]
-    public Dictionary<VampireVariant, Dictionary<float, List<EntProtoId>>> VariantThresholds { get; set; } = new()
+    [DataField]
+    public List<EntProtoId> ClasslessActions = new()
     {
-        [VampireVariant.Goon] = new()
-        {
-            { 0f, new() { "ActionVampireHypnotise" } },
-            { 100f, new() { "ActionVampireMetamorphosisBats" } },
-            { 150f, new() { "ActionVampireCloakOfDarkness", "ActionVampireGoonDisease" } },
-            { 200f, new() { "ActionVampireSummonBats", "ActionVampireScreech" } },
-            { 250f, new() { "ActionVampireBlink" } },
-            { 300f, new() { "ActionPolymorphJaunt", "ActionEnthrall" } }
-        },
-        [VampireVariant.Devil] = new()
-        {
-            { 100f, new() { "ActionVampireMetamorphosisBats" } },
-            { 150f, new() { "ActionVampireCloakOfDarkness", "ActionVampireShadowSnare" } },
-            { 200f, new() { "ActionVampireExtinguish", "ActionVampireScreech" } },
-            { 250f, new() { "ActionVampireBlink" } },
-            { 300f, new() { "ActionPolymorphJaunt" } }
-        }
+        "ActionVampireSelectClass",
+    };
+
+    [DataField]
+    public List<EntProtoId> FormExcludedActions = new()
+    {
+        "ActionDrinkBlood",
+        "ActionVampireSelectClass",
+    };
+
+    [DataField, AutoNetworkedField]
+    public List<EntityUid> ActionEntities = new();
+
+    [ViewVariables]
+    public Dictionary<EntityUid, TimeSpan> BaseActionDelays = new();
+
+    [DataField]
+    public Dictionary<VampireUiKey, string> Interfaces = new()
+    {
+        { VampireUiKey.ClassSelection, "VampireClassSelectionBoundUserInterface" },
+        { VampireUiKey.Trophies, "VampireTrophiesBoundUserInterface" },
+        { VampireUiKey.Devour, "VampireDevourBoundUserInterface" },
     };
 
     [DataField]
     public ProtoId<AlertPrototype> BloodAlert = "BloodAlert";
 
     [DataField]
-    public ProtoId<FactionIconPrototype> StatusIcon { get; set; } = "VampireFaction";
+    public ProtoId<AlertPrototype> VitaeAlert = "VampireVitaeAlert";
 
     [DataField]
-    public DamageSpecifier HolyDamage = new()
-    {
-        DamageDict = { { "Heat", 10 } }
-    };
+    public ProtoId<AlertPrototype> VictimsAlert = "VampireVictimsAlert";
 
     [DataField]
-    public DamageSpecifier SpaceDamage = new()
-    {
-        DamageDict = { { "Heat", 2.5 } }
-    };
+    public ProtoId<FactionIconPrototype> StatusIcon = "VampireFaction";
 
     [DataField]
-    public SoundSpecifier BloodDrainSound = new SoundPathSpecifier("/Audio/Items/drink.ogg",
-        new AudioParams { Volume = -3f, MaxDistance = 3f }
-    );
+    public SoundSpecifier ConversionSound = new SoundPathSpecifier("/Audio/ADT/Vampire/Ambience/Antag/vampare_start.ogg");
+
+    [DataField]
+    public TimeSpan GunPopupDelay = TimeSpan.FromSeconds(1);
+
+    [ViewVariables]
+    public TimeSpan NextGunPopup;
 }

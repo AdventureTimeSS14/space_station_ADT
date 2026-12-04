@@ -13,9 +13,6 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Shared.ADT.Vampire.Components;
 
-/// <summary>
-/// Determines what the entity is and who it belongs to.
-/// </summary>
 [Access(typeof(SharedVampireSystem))]
 [RegisterComponent, NetworkedComponent, AutoGenerateComponentState(true)]
 public sealed partial class ThrallComponent : Component
@@ -23,7 +20,14 @@ public sealed partial class ThrallComponent : Component
     [ViewVariables(VVAccess.ReadOnly), AutoNetworkedField]
     public EntityUid? VampireOwner = default!;
 
-    public EntityUid? CommuneActionEntity;
+    [DataField]
+    public List<EntProtoId> Actions = new()
+    {
+        "ActionThrallCommune"
+    };
+
+    [DataField, AutoNetworkedField]
+    public List<EntityUid> ActionEntities = new();
 
     [DataField]
     public ProtoId<FactionIconPrototype> StatusIcon = "ThrallFaction";

@@ -1,0 +1,108 @@
+// SPDX-FileCopyrightText: 2021-2026 Corvax
+// SPDX-FileCopyrightText: 2024-2026 Wega Team
+// SPDX-FileCopyrightText: 2026 Adventure Time SS14 contributors
+//
+// SPDX-License-Identifier: GPL-3.0-only
+//
+// Ported from Wega (https://github.com/wega-team/ss14-wega).
+// Modified by Adventure Time SS14 in 2026
+
+using Content.Shared.ADT.HolyDamage;
+using Content.Shared.ADT.Vampire.Components;
+using Content.Shared.Damage;
+using Content.Shared.Damage.Components;
+using Content.Shared.Damage.Systems;
+using Content.Shared.IdentityManagement;
+using Content.Shared.Mindshield.Components;
+
+namespace Content.Shared.ADT.Vampire;
+
+public abstract partial class SharedVampireSystem
+{
+    private bool _sharingDamage;
+
+    private void InitializeThralls()
+    {
+        SubscribeLocalEvent<ThrallOwnerComponent, DamageModifyEvent>(OnOwnerDamaged);
+        SubscribeLocalEvent<ThrallComponent, DamageModifyEvent>(OnThrallDamaged);
+        SubscribeLocalEvent<MindShieldComponent, ComponentStartup>(OnMindShieldImplanted);
+        SubscribeLocalEvent<ThrallComponent, ComponentShutdown>(OnThrallShutdown);
+    }
+
+    private void OnThrallShutdown(Entity<ThrallComponent> ent, ref ComponentShutdown args)
+    {
+        if (Net.IsClient)
+            return;
+
+        foreach (var action in ent.Comp.ActionEntities)
+            Actions.RemoveAction(ent.Owner, action);
+
+        ent.Comp.ActionEntities.Clear();
+
+        if (ent.Comp.VampireOwner is { } vampire && TryComp<ThrallOwnerComponent>(vampire, out var owner) && TryRemoveThrall(owner, ent))
+            Dirty(vampire, owner);
+    }
+
+    private void OnOwnerDamaged(Entity<ThrallOwnerComponent> ent, ref DamageModifyEvent args)
+    {
+        if (Net.IsClient || !ent.Comp.DamageSharing)
+            return;
+
+        args.Damage = ShareDamage(ent, ent.Owner, args.Damage);
+    }
+
+    private void OnThrallDamaged(Entity<ThrallComponent> ent, ref DamageModifyEvent args)
+    {
+        if (Net.IsClient || ent.Comp.VampireOwner is not { } vampire)
+            return;
+
+        if (!TryComp<ThrallOwnerComponent>(vampire, out var owner) || !owner.DamageSharing)
+            return;
+
+        args.Damage = ShareDamage((vampire, owner), ent.Owner, args.Damage);
+    }
+
+    private DamageSpecifier ShareDamage(Entity<ThrallOwnerComponent> owner, EntityUid damaged, DamageSpecifier damage)
+    {
+        if (_sharingDamage || damage.GetTotal() <= 0)
+            return damage;
+
+        var participants = GetAliveThralls(owner.Comp);
+        participants.Add(owner.Owner);
+        if (participants.Count <= 1)
+            return damage;
+
+        var shared = damage / participants.Count;
+
+        _sharingDamage = true;
+        try
+        {
+            foreach (var participant in participants)
+            {
+                if (participant != damaged && HasComp<DamageableComponent>(participant))
+                    Damage.TryChangeDamage(participant, shared, true, false);
+            }
+        }
+        finally
+        {
+            _sharingDamage = false;
+        }
+
+        return shared;
+    }
+
+    private void OnMindShieldImplanted(Entity<MindShieldComponent> ent, ref ComponentStartup args)
+    {
+        if (Net.IsClient || !TryComp<ThrallComponent>(ent, out var thrall) || thrall.VampireOwner is not { } vampire)
+            return;
+
+        if (TryComp<ThrallOwnerComponent>(vampire, out var owner) && TryRemoveThrall(owner, ent))
+            Dirty(vampire, owner);
+
+        RemComp<ThrallComponent>(ent);
+        RemComp<HolyAffectedComponent>(ent);
+        RemComp<HolySuppressionComponent>(ent);
+        Stun.TryUpdateParalyzeDuration(ent, TimeSpan.FromSeconds(4));
+        Popup.PopupEntity(Loc.GetString("thrall-break-control", ("name", Identity.Entity(ent, EntityManager))), ent);
+    }
+}

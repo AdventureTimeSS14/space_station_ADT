@@ -11,6 +11,7 @@ using Content.Shared.Actions;
 using Content.Shared.ADT.Damage;
 using Content.Shared.ADT.Virology.Prototypes;
 using Content.Shared.Alert;
+using Content.Shared.Chemistry.Reagent;
 using Content.Shared.Cloning;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Prototypes;
@@ -18,33 +19,17 @@ using Content.Shared.FixedPoint;
 using Content.Shared.Polymorph;
 using Content.Shared.Projectiles;
 using Content.Shared.Roles;
+using Content.Shared.Tag;
 using Robust.Shared.Audio;
 using Robust.Shared.Prototypes;
 
 namespace Content.Shared.ADT.Vampire;
 
-/// <summary>
-/// Interface for vampire action events that require blood costs.
-/// Allows you to unify the verification and deduction of blood costs through the <see cref="BloodCost"/>.
-/// </summary>
-public interface IVampireActionEvent
-{
-    FixedPoint2 BloodCost { get; }
-}
+public sealed partial class VampireDrinkingBloodActionEvent : EntityTargetActionEvent;
 
-// Base
-public sealed partial class VampireDrinkingBloodActionEvent : EntityTargetActionEvent
-{
-    [DataField]
-    public TimeSpan Delay = TimeSpan.FromSeconds(3);
-}
+public sealed partial class VampireSelectClassActionEvent : InstantActionEvent;
 
-public sealed partial class VampireSelectClassActionEvent : InstantActionEvent, IVampireActionEvent
-{
-    [DataField] public FixedPoint2 BloodCost { get; private set; }
-}
-
-public sealed partial class VampireRejuvenateActionEvent : InstantActionEvent, IVampireActionEvent
+public sealed partial class VampireRejuvenateActionEvent : InstantActionEvent
 {
     [DataField]
     public bool Advanced = false;
@@ -64,27 +49,25 @@ public sealed partial class VampireRejuvenateActionEvent : InstantActionEvent, I
     [DataField]
     public TimeSpan TimeInterval = TimeSpan.FromSeconds(3.5);
 
-    [DataField] public FixedPoint2 BloodCost { get; private set; }
+    [DataField]
+    public int HealRequiredVitae = 200;
 }
 
-public sealed partial class VampireGlareActionEvent : EntityTargetActionEvent { }
-
-// Diablerie
-public sealed partial class VampireSacramentInitiationActionEvent : EntityTargetActionEvent, IVampireActionEvent
+public sealed partial class VampireGlareActionEvent : EntityTargetActionEvent
 {
-    [DataField] public FixedPoint2 BloodCost { get; private set; }
+    [DataField]
+    public EntProtoId MutedStatusEffect = "StatusEffectMuted";
 }
 
-// Hemomancer Abilities
-public sealed partial class VampireClawsActionEvent : InstantActionEvent, IVampireActionEvent
+public sealed partial class VampireSacramentInitiationActionEvent : EntityTargetActionEvent;
+
+public sealed partial class VampireClawsActionEvent : InstantActionEvent
 {
     [DataField]
     public ProtoId<StartingGearPrototype> ProtoId = "VampireClawsGear";
-
-    [DataField] public FixedPoint2 BloodCost { get; private set; }
 }
 
-public sealed partial class VampireBloodTentacleAction : WorldTargetActionEvent, IVampireActionEvent
+public sealed partial class VampireBloodTentacleAction : WorldTargetActionEvent
 {
     [DataField]
     public EntProtoId EntityId = "EffectBloodTentacleSpawn";
@@ -104,24 +87,18 @@ public sealed partial class VampireBloodTentacleAction : WorldTargetActionEvent,
 
     [DataField]
     public int ExtraSpawns = 8;
-
-    [DataField] public FixedPoint2 BloodCost { get; private set; }
 }
 
-public sealed partial class VampireBloodBarrierActionEvent : WorldTargetActionEvent, IVampireActionEvent
+public sealed partial class VampireBloodBarrierActionEvent : WorldTargetActionEvent
 {
     [DataField]
     public EntProtoId EntityId = "BloodBarrier";
-
-    [DataField] public FixedPoint2 BloodCost { get; private set; }
 }
 
-public sealed partial class VampireSanguinePoolActionEvent : InstantActionEvent, IVampireActionEvent
+public sealed partial class VampireSanguinePoolActionEvent : InstantActionEvent
 {
     [DataField]
     public ProtoId<PolymorphPrototype> PolymorphProto = "VampireBlood";
-
-    [DataField] public FixedPoint2 BloodCost { get; private set; }
 }
 
 public sealed partial class VampirePredatorSensesActionEvent : InstantActionEvent
@@ -133,15 +110,24 @@ public sealed partial class VampirePredatorSensesActionEvent : InstantActionEven
     public SoundSpecifier Sound;
 }
 
-public sealed partial class VampireBloodEruptionActionEvent : InstantActionEvent, IVampireActionEvent
+public sealed partial class VampireBloodEruptionActionEvent : InstantActionEvent
 {
     [DataField]
     public DamageSpecifier Damage = default!;
 
-    [DataField] public FixedPoint2 BloodCost { get; private set; }
+    [DataField]
+    public List<ProtoId<ReagentPrototype>> Reagents = new()
+    {
+        "Blood",
+        "CopperBlood",
+        "InsectBlood",
+        "SulfurBlood",
+        "AmmoniaBlood",
+        "ResomiBlood",
+    };
 }
 
-public sealed partial class VampireBloodBringersRiteActionEvent : InstantActionEvent, IVampireActionEvent
+public sealed partial class VampireBloodBringersRiteActionEvent : InstantActionEvent
 {
     [DataField]
     public ProtoId<AlertPrototype> Alert = "AlertBloodRite";
@@ -160,52 +146,55 @@ public sealed partial class VampireBloodBringersRiteActionEvent : InstantActionE
 
     [DataField]
     public TimeSpan TimeInterval = TimeSpan.FromSeconds(1);
-
-    [DataField] public FixedPoint2 BloodCost { get; private set; }
 }
 
-// Umbrae Abilities
-public sealed partial class VampireCloakOfDarknessActionEvent : InstantActionEvent, IVampireActionEvent
+public sealed partial class VampireCloakOfDarknessActionEvent : InstantActionEvent
 {
     [DataField]
     public float SpeedMod = 1.3f;
 
-    [DataField] public FixedPoint2 BloodCost { get; private set; }
+    [DataField]
+    public float LightCheckRange = 4f;
+
+    [DataField]
+    public DamageModifierSet Vulnerability = new()
+    {
+        Coefficients = new()
+        {
+            { "Heat", 1.3f },
+            { "Shock", 1.3f },
+        },
+    };
 }
 
-public sealed partial class VampireShadowSnareActionEvent : WorldTargetActionEvent, IVampireActionEvent
+public sealed partial class VampireShadowSnareActionEvent : WorldTargetActionEvent
 {
     [DataField]
     public EntProtoId EntityId = "ShadowTrap";
-
-    [DataField] public FixedPoint2 BloodCost { get; private set; }
 }
 
-public sealed partial class VampireSoulAnchorActionEvent : InstantActionEvent, IVampireActionEvent
+public sealed partial class VampireSoulAnchorActionEvent : InstantActionEvent
 {
-    [DataField] public FixedPoint2 BloodCost { get; private set; }
+    [DataField]
+    public EntProtoId Beacon = "BeaconSoul";
 }
 
-public sealed partial class VampireDarkPassageActionEvent : WorldTargetActionEvent, IVampireActionEvent
+public sealed partial class VampireDarkPassageActionEvent : WorldTargetActionEvent
 {
     [DataField]
     public EntProtoId MistEffect = "VampireMistEffect";
 
     [DataField]
     public EntProtoId MistReappearEffect = "VampireMistReappearEffect";
-
-    [DataField] public FixedPoint2 BloodCost { get; private set; }
 }
 
-public sealed partial class VampireExtinguishActionEvent : InstantActionEvent, IVampireActionEvent
+public sealed partial class VampireExtinguishActionEvent : InstantActionEvent
 {
     [DataField]
     public DamageSpecifier Damage = default!;
-
-    [DataField] public FixedPoint2 BloodCost { get; private set; }
 }
 
-public sealed partial class VampireShadowBoxingActionEvent : EntityTargetActionEvent, IVampireActionEvent
+public sealed partial class VampireShadowBoxingActionEvent : EntityTargetActionEvent
 {
     [DataField]
     public EntProtoId EntityId = "MobFollowerShadow";
@@ -215,11 +204,9 @@ public sealed partial class VampireShadowBoxingActionEvent : EntityTargetActionE
 
     [DataField]
     public TimeSpan TimeInterval = TimeSpan.FromSeconds(1);
-
-    [DataField] public FixedPoint2 BloodCost { get; private set; }
 }
 
-public sealed partial class VampireEternalDarknessActionEvent : InstantActionEvent, IVampireActionEvent
+public sealed partial class VampireEternalDarknessActionEvent : InstantActionEvent
 {
     [DataField]
     public ProtoId<AlertPrototype> Alert = "AlertEternalDarkness";
@@ -230,11 +217,14 @@ public sealed partial class VampireEternalDarknessActionEvent : InstantActionEve
     [DataField]
     public TimeSpan TimeInterval = TimeSpan.FromSeconds(1);
 
-    [DataField] public FixedPoint2 BloodCost { get; private set; }
+    [DataField]
+    public float TargetTemperature = 233.15f;
+
+    [DataField]
+    public float CoolingRate = 20000f;
 }
 
-// Gargantua Abilities
-public sealed partial class VampireBloodSwellActionEvent : InstantActionEvent, IVampireActionEvent
+public sealed partial class VampireBloodSwellActionEvent : InstantActionEvent
 {
     [DataField]
     public TimeSpan Time = TimeSpan.FromSeconds(30);
@@ -251,68 +241,58 @@ public sealed partial class VampireBloodSwellActionEvent : InstantActionEvent, I
     [DataField]
     public float BonusDamageAmount = 20f;
 
-    [DataField] public FixedPoint2 BloodCost { get; private set; }
+    [DataField]
+    public ProtoId<DamageModifierSetPrototype> AdvancedModifierSet = "VampireBloodSwell";
 }
 
-public sealed partial class VampireBloodRushActionEvent : InstantActionEvent, IVampireActionEvent
+public sealed partial class VampireBloodRushActionEvent : InstantActionEvent
 {
     [DataField]
     public TimeSpan Time = TimeSpan.FromSeconds(10);
-
-    [DataField] public FixedPoint2 BloodCost { get; private set; }
 }
 
-public sealed partial class VampireSeismicStompActionEvent : InstantActionEvent, IVampireActionEvent
+public sealed partial class VampireSeismicStompActionEvent : InstantActionEvent
 {
     [DataField]
     public SoundSpecifier Sound;
-
-    [DataField] public FixedPoint2 BloodCost { get; private set; }
 }
 
-public sealed partial class VampireOverwhelmingForceActionEvent : InstantActionEvent, IVampireActionEvent
-{
-    [DataField] public FixedPoint2 BloodCost { get; private set; }
-}
+public sealed partial class VampireOverwhelmingForceActionEvent : InstantActionEvent;
 
-public sealed partial class VampireDemonicGraspActionEvent : EntityTargetActionEvent, IVampireActionEvent
-{
-    [DataField] public FixedPoint2 BloodCost { get; private set; }
-}
+public sealed partial class VampireDemonicGraspActionEvent : EntityTargetActionEvent;
 
-public sealed partial class VampireChargeActionEvent : WorldTargetActionEvent, IVampireActionEvent
+public sealed partial class VampireChargeActionEvent : WorldTargetActionEvent
 {
     [DataField("components")]
     public ComponentRegistry EnsurableComponents;
 
     [DataField]
     public SoundSpecifier Sound;
-
-    [DataField] public FixedPoint2 BloodCost { get; private set; }
 }
 
-// Dantalion Abilities
-public sealed partial class VampireEnthrallActionEvent : EntityTargetActionEvent, IVampireActionEvent
-{
-    [DataField] public FixedPoint2 BloodCost { get; private set; }
-}
+public sealed partial class VampireEnthrallActionEvent : EntityTargetActionEvent;
 
 public sealed partial class VampireCommuneActionEvent : InstantActionEvent { }
 
-public sealed partial class VampirePacifyActionEvent : EntityTargetActionEvent, IVampireActionEvent
+public sealed partial class VampirePacifyActionEvent : EntityTargetActionEvent
 {
     [DataField]
     public TimeSpan Time = TimeSpan.FromSeconds(20);
 
-    [DataField] public FixedPoint2 BloodCost { get; private set; }
+    [DataField]
+    public EntProtoId PacifiedStatusEffect = "StatusEffectVampirePacified";
 }
 
-public sealed partial class VampireSubspaceSwapActionEvent : EntityTargetActionEvent, IVampireActionEvent
+public sealed partial class VampireSubspaceSwapActionEvent : EntityTargetActionEvent
 {
-    [DataField] public FixedPoint2 BloodCost { get; private set; }
+    [DataField]
+    public EntProtoId SlowdownStatusEffect = "BasicSlowdownStatusEffect";
+
+    [DataField]
+    public string Hallucination = "Vampire";
 }
 
-public sealed partial class VampireDeployDecoyActionEvent : InstantActionEvent, IVampireActionEvent
+public sealed partial class VampireDeployDecoyActionEvent : InstantActionEvent
 {
     [DataField("components")]
     public ComponentRegistry EnsurableComponents;
@@ -322,29 +302,30 @@ public sealed partial class VampireDeployDecoyActionEvent : InstantActionEvent, 
 
     [DataField]
     public TimeSpan Time = TimeSpan.FromSeconds(6);
-
-    [DataField] public FixedPoint2 BloodCost { get; private set; }
 }
 
-public sealed partial class VampireRallyThrallsActionEvent : InstantActionEvent, IVampireActionEvent
+public sealed partial class VampireRallyThrallsActionEvent : InstantActionEvent
 {
-    [DataField] public FixedPoint2 BloodCost { get; private set; }
+    [DataField]
+    public List<EntProtoId> RemovedStatusEffects = new()
+    {
+        "StatusEffectForcedSleeping",
+    };
 }
 
-public sealed partial class VampireBloodBondActionEvent : InstantActionEvent, IVampireActionEvent
+public sealed partial class VampireBloodBondActionEvent : InstantActionEvent
 {
     [DataField]
     public TimeSpan TimeInterval = TimeSpan.FromSeconds(1);
-
-    [DataField] public FixedPoint2 BloodCost { get; private set; }
 }
 
-public sealed partial class VampireMassHysteriaActionEvent : InstantActionEvent, IVampireActionEvent
+public sealed partial class VampireMassHysteriaActionEvent : InstantActionEvent
 {
-    [DataField] public FixedPoint2 BloodCost { get; private set; }
+    [DataField]
+    public string Hallucination = "VampireUlt";
 }
 
-public sealed partial class VampireThrallHealActionEvent : InstantActionEvent, IVampireActionEvent
+public sealed partial class VampireThrallHealActionEvent : InstantActionEvent
 {
     [DataField]
     public int Repeats = 3;
@@ -357,48 +338,39 @@ public sealed partial class VampireThrallHealActionEvent : InstantActionEvent, I
 
     [DataField]
     public TimeSpan TimeInterval = TimeSpan.FromSeconds(4);
-
-    [DataField] public FixedPoint2 BloodCost { get; private set; }
 }
 
-public sealed partial class VampirePacifyNearbyActionEvent : InstantActionEvent, IVampireActionEvent
+public sealed partial class VampirePacifyNearbyActionEvent : InstantActionEvent
 {
     [DataField]
     public TimeSpan Time = TimeSpan.FromSeconds(8);
 
-    [DataField] public FixedPoint2 BloodCost { get; private set; }
+    [DataField]
+    public EntProtoId PacifiedStatusEffect = "StatusEffectVampirePacified";
 }
 
-// Bestia Abilities
 public sealed partial class VampireCheckTrophiesActionEvent : InstantActionEvent { }
 
-public sealed partial class VampireDissectActionEvent : EntityTargetActionEvent, IVampireActionEvent
-{
-    [DataField] public FixedPoint2 BloodCost { get; private set; }
-}
+public sealed partial class VampireDevourActionEvent : EntityTargetActionEvent;
 
-public sealed partial class VampireInfectedTrophyActionEvent : EntityTargetActionEvent, IVampireActionEvent
+public sealed partial class VampireInfectedTrophyActionEvent : EntityTargetActionEvent
 {
     [DataField]
     public EntProtoId<ProjectileComponent> ProjectileId = "ProjectileInfectedTrophy";
-
-    [DataField] public FixedPoint2 BloodCost { get; private set; }
 }
 
-public sealed partial class VampireLungeActionEvent : WorldTargetActionEvent, IVampireActionEvent
-{
-    [DataField] public FixedPoint2 BloodCost { get; private set; }
-}
+public sealed partial class VampireLungeActionEvent : WorldTargetActionEvent;
 
-public sealed partial class VampireMarkPreyActionEvent : EntityTargetActionEvent, IVampireActionEvent
+public sealed partial class VampireMarkPreyActionEvent : EntityTargetActionEvent
 {
     [DataField]
     public ProtoId<DamageTypePrototype> DamageType = "Heat";
 
-    [DataField] public FixedPoint2 BloodCost { get; private set; }
+    [DataField]
+    public EntProtoId SlowdownStatusEffect = "BasicSlowdownStatusEffect";
 }
 
-public sealed partial class VampireMetamorphosisBatsActionEvent : InstantActionEvent, IVampireActionEvent
+public sealed partial class VampireMetamorphosisBatsActionEvent : InstantActionEvent
 {
     [DataField]
     public ProtoId<PolymorphPrototype> PolymorphProto = "VampireBats";
@@ -411,22 +383,18 @@ public sealed partial class VampireMetamorphosisBatsActionEvent : InstantActionE
 
     [DataField]
     public EntProtoId MistReappearEffect = "VampireMistReappearEffect";
-
-    [DataField] public FixedPoint2 BloodCost { get; private set; }
 }
 
-public sealed partial class VampireAnabiosisActionEvent : InstantActionEvent, IVampireActionEvent
+public sealed partial class VampireAnabiosisActionEvent : InstantActionEvent
 {
     [DataField]
     public EntProtoId CoffinProto = "CrateCoffinVampire";
 
     [DataField]
     public TimeSpan Duration = TimeSpan.FromSeconds(30);
-
-    [DataField] public FixedPoint2 BloodCost { get; private set; }
 }
 
-public sealed partial class VampireSummonBatsActionEvent : InstantActionEvent, IVampireActionEvent
+public sealed partial class VampireSummonBatsActionEvent : InstantActionEvent
 {
     [DataField]
     public EntProtoId BatsProto = "MobBats";
@@ -436,11 +404,9 @@ public sealed partial class VampireSummonBatsActionEvent : InstantActionEvent, I
 
     [DataField]
     public SoundSpecifier Sound;
-
-    [DataField] public FixedPoint2 BloodCost { get; private set; }
 }
 
-public sealed partial class VampireMetamorphosisHoundActionEvent : InstantActionEvent, IVampireActionEvent
+public sealed partial class VampireMetamorphosisHoundActionEvent : InstantActionEvent
 {
     [DataField]
     public ProtoId<PolymorphPrototype> PolymorphProto = "VampireHound";
@@ -453,40 +419,28 @@ public sealed partial class VampireMetamorphosisHoundActionEvent : InstantAction
 
     [DataField]
     public EntProtoId MistReappearEffect = "VampireMistReappearEffect";
-
-    [DataField] public FixedPoint2 BloodCost { get; private set; }
 }
 
-// Polymorph Abilities
-public sealed partial class VampireResonantShriekActionEvent : InstantActionEvent, IVampireActionEvent
+public sealed partial class VampireResonantShriekActionEvent : InstantActionEvent
 {
     [DataField]
     public DamageSpecifier Damage = default!;
 
     [DataField]
     public SoundSpecifier Sound;
-
-    [DataField] public FixedPoint2 BloodCost { get; private set; }
 }
 
-public sealed partial class VampireLungeFinaleActionEvent : InstantActionEvent, IVampireActionEvent
-{
-    [DataField] public FixedPoint2 BloodCost { get; private set; }
-}
+public sealed partial class VampireLungeFinaleActionEvent : InstantActionEvent;
 
-// Thrall Abilities
 public sealed partial class VampireThrallCommuneActionEvent : InstantActionEvent { }
 
-// Variant Abilities
-public sealed partial class VampireGoonDiseaseActionEvent : EntityTargetActionEvent, IVampireActionEvent
+public sealed partial class VampireGoonDiseaseActionEvent : EntityTargetActionEvent
 {
     [DataField]
     public ProtoId<ADTDiseasePrototype> Disease = "VampireGraveFever";
-
-    [DataField] public FixedPoint2 BloodCost { get; private set; }
 }
 
-public sealed partial class VampireBlinkActionEvent : InstantActionEvent, IVampireActionEvent
+public sealed partial class VampireBlinkActionEvent : InstantActionEvent
 {
     [DataField]
     public float InnerRadius = 2f;
@@ -496,11 +450,9 @@ public sealed partial class VampireBlinkActionEvent : InstantActionEvent, IVampi
 
     [DataField]
     public int Attempts = 12;
-
-    [DataField] public FixedPoint2 BloodCost { get; private set; }
 }
 
-public sealed partial class VampireHypnotiseActionEvent : EntityTargetActionEvent, IVampireActionEvent
+public sealed partial class VampireHypnotiseActionEvent : EntityTargetActionEvent
 {
     [DataField]
     public TimeSpan Delay = TimeSpan.FromSeconds(6);
@@ -508,13 +460,29 @@ public sealed partial class VampireHypnotiseActionEvent : EntityTargetActionEven
     [DataField]
     public TimeSpan SleepTime = TimeSpan.FromSeconds(40);
 
-    [DataField] public FixedPoint2 BloodCost { get; private set; }
+    [DataField]
+    public EntProtoId SleepStatusEffect = "StatusEffectForcedSleeping";
 }
 
-public sealed partial class VampireScreechActionEvent : InstantActionEvent, IVampireActionEvent
+public sealed partial class VampireScreechActionEvent : InstantActionEvent
 {
     [DataField]
     public float Range = 4f;
+
+    [DataField]
+    public ProtoId<TagPrototype> WindowTag = "Window";
+
+    [DataField]
+    public DamageSpecifier WindowDamage = new()
+    {
+        DamageDict =
+        {
+            { "Structural", 60 },
+        },
+    };
+
+    [DataField]
+    public EntProtoId StutterStatusEffect = "StatusEffectStutter";
 
     [DataField]
     public float StaminaDamage = 60f;
@@ -530,6 +498,4 @@ public sealed partial class VampireScreechActionEvent : InstantActionEvent, IVam
 
     [DataField]
     public SoundSpecifier Sound = new SoundPathSpecifier("/Audio/ADT/Vampire/Effects/Vampire/creepyshriek.ogg");
-
-    [DataField] public FixedPoint2 BloodCost { get; private set; }
 }
