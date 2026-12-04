@@ -1,0 +1,11 @@
+- type: !PartialOnly entity
+  id: WeaponSubMachineGunAtreides
+  components:
+  - type: Wieldable
+    unwieldOnUse: false
+
+- type: !PartialOnly entity
+  id: WeaponSubMachineGunWt550
+  components:
+  - type: Wieldable
+    unwieldOnUse: false

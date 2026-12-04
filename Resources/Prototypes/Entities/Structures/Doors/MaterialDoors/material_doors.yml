@@ -1,4 +1,4 @@
-﻿- type: entity
+- type: entity
   abstract: true
   parent: BaseStructure
   id: BaseMaterialDoor
@@ -204,6 +204,8 @@
   id: WoodDoor
   name: wooden door
   components:
+  - type: Pierceable
+    level: Wood
   - type: Sprite
     sprite: Structures/Doors/MineralDoors/wood_door.rsi
   - type: Door
@@ -239,6 +241,8 @@
   id: PaperDoor
   name: paper door
   components:
+  - type: Pierceable
+    level: Wood
   - type: Sprite
     sprite: Structures/Doors/MineralDoors/paper_door.rsi
   - type: Door
@@ -275,6 +279,8 @@
   name: web door
   description: A door, leading to the lands of the spiders... or a spaced room.
   components:
+  - type: Pierceable
+    level: Wood
   - type: Sprite
     sprite: Structures/Doors/web_door.rsi
   - type: Door

@@ -12,3 +12,23 @@
   license: "CC-BY-SA-3.0"
   copyright: "smg.ogg from Space Station 14 (taken from tgstation), pitched down by Etvy for Adventure Time project"
   source: "https://github.com/AdventureTimeSS14/space_station_ADT"
+
+- files: ["sp8ar.ogg"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Taken from RU Paradise Station"
+  source: "https://github.com/ss220-space/Paradise/commit/d600c49dd51aef587fd448d69553ba1015999395"
+
+- files: ["l6.ogg"]
+  license: "CC-BY-NC-4.0"
+  copyright: "Starch70 on Monolith"
+  source: "https://github.com/Monolith-Station/Monolith/pull/2369/changes/ff9584192f8d63d21d4ef30b3473209ff771bcaf"
+
+- files: ["gun_shotgun_automatic.ogg"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Taken from cmss13"
+  source: "https://github.com/cmss13-devs/cmss13/blob/07455a5f3986b610e7ccdc3096cad1d914fca2f9/sound/weapons/gun_shotgun_automatic.ogg"
+
+- files: ["shotgun.ogg"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Taken from tgstation. Starlight replaces this file and does not list a separate attribution."
+  source: "https://github.com/ss14Starlight/space-station-14/blob/master/Resources/Audio/Weapons/Guns/Gunshots/shotgun.ogg"

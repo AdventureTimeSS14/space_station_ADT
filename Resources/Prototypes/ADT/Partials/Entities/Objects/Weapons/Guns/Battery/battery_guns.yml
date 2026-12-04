@@ -1,0 +1,20 @@
+- type: !PartialOnly entity
+  id: BaseWeaponBatterySmall
+  components:
+  - type: Wieldable
+    unwieldOnUse: false
+  - type: UseBeforeWield
+
+- type: !PartialOnly entity
+  id: BaseWeaponPowerCellSmall
+  components:
+  - type: Wieldable
+    unwieldOnUse: false
+  - type: UseBeforeWield
+
+- type: !PartialOnly entity
+  id: WeaponDisablerSMG
+  components:
+  - type: Wieldable
+    unwieldOnUse: false
+  - type: UseBeforeWield

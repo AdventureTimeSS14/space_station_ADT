@@ -9,6 +9,7 @@ using Robust.Shared.Utility;
 using System;
 using System.Linq;
 using Content.Shared.Interaction.Events;
+using Content.Shared.Weapons.Hitscan.Components;
 using Content.Shared.Wieldable;
 using Content.Shared.Wieldable.Components;
 using JetBrains.Annotations;
@@ -397,7 +398,10 @@ public partial class SharedGunSystem
                 // Mark cartridge as spent and if it's caseless delete from the chamber slot.
                 SetCartridgeSpent(ammoEnt.Value, cartridge, true);
                 var spawned = SpawnAtPosition(cartridge.Prototype, args.Coordinates);
-                args.Ammo.Add((spawned, EnsureComp<AmmoComponent>(spawned)));
+                if (TryComp<HitscanAmmoComponent>(spawned, out var hitscan))
+                    args.Ammo.Add((spawned, hitscan));
+                else
+                    args.Ammo.Add((spawned, EnsureComp<AmmoComponent>(spawned)));
 
                 if (cartridge.DeleteOnSpawn)
                 {

@@ -15,6 +15,6 @@
     graph: ADTShellShotgunSlugImprovised
     node: shell
   - type: CartridgeAmmo
-    proto: ADTPelletShotgunSlugImprovised
+    proto: ADTPelletShotgunSlugImprovisedTrace
   - type: SpentAmmoVisuals
     state: "improvised"

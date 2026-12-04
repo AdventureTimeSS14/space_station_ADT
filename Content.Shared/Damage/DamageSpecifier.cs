@@ -120,10 +120,14 @@ namespace Content.Shared.Damage
         ///     Reduce (or increase) damages by applying a damage modifier set.
         /// </summary>
         /// <remarks>
-        ///     Only applies resistance to a damage type if it is dealing damage, not healing.
-        ///     This will never convert damage into healing.
+        ///     Flat reductions apply only while the type is dealing damage, and cannot heal by themselves.
+        ///     A negative coefficient is intentional healing. Negative armor penetration cannot turn a
+        ///     reducing coefficient into healing.
         /// </remarks>
-        public static DamageSpecifier ApplyModifierSet(DamageSpecifier damageSpec, DamageModifierSet modifierSet)
+// ADT-Tweak Start
+//         public static DamageSpecifier ApplyModifierSet(DamageSpecifier damageSpec, DamageModifierSet modifierSet)
+// ADT-Tweak End
+        public static DamageSpecifier ApplyModifierSet(DamageSpecifier damageSpec, DamageModifierSet modifierSet, float armorPenetration = 0f)
         {
             // Make a copy of the given data. Don't modify the one passed to this function. I did this before, and weapons became
             // duller as you hit walls. Neat, but not FixedPoint2ended. And confusing, when you realize your fists don't work no
@@ -145,10 +149,22 @@ namespace Content.Shared.Damage
                 float newValue = value.Float();
 
                 if (modifierSet.FlatReductions.TryGetValue(key, out var reduction))
-                    newValue = Math.Max(0f, newValue - reduction); // flat reductions can't heal you
+// ADT-Tweak Start
+//                     newValue = Math.Max(0f, newValue - reduction); // flat reductions can't heal you
+// ADT-Tweak End
+                    // Starlight Hollow Point: AP reduces flat armor; negative AP strengthens it.
+                    newValue = Math.Max(0f, newValue - (reduction - reduction * armorPenetration));
 
                 if (modifierSet.Coefficients.TryGetValue(key, out var coefficient))
-                    newValue *= coefficient; // coefficients can heal you, e.g. cauterizing bleeding
+                {
+                    // Lerp the coefficient toward 1 by armor penetration.
+                    // A negative coefficient is intentional healing and is kept when AP is 0.
+                    // A reducing coefficient is clamped so negative AP cannot turn it into healing.
+                    var mult = coefficient + (1f - coefficient) * armorPenetration;
+                    if (coefficient >= 0f)
+                        mult = Math.Max(0f, mult);
+                    newValue *= mult;
+                }
 
                 if (newValue != 0)
                     newDamage.DamageDict[key] = FixedPoint2.New(newValue);
