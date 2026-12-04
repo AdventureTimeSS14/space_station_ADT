@@ -486,6 +486,8 @@
     Structural: 0.8
     Holy: 0.8
     Ballistic: 0.8
+
+- type: damageModifierSet
   id: ADTSuperHuman
   coefficients:
     Blunt: 0.9
