@@ -8,14 +8,7 @@
   },
   "states": [
     {
-      "name": "icon",
-      "delays": [
-        [
-
-
-
-        ]
-      ]
+      "name": "icon"
     },
     {
       "name": "equipped-BELT",
