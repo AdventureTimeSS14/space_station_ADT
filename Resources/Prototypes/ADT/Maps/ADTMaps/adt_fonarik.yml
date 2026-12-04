@@ -5,7 +5,7 @@
   maxRandomOffset: 0
   minPlayers: 55
   stations:
-    Fonarik:
+    ADT_Fonarik:
       stationProto: StandardNanotrasenStation
       components:
         - type: StationNameSetup
