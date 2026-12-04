@@ -24,59 +24,67 @@ public sealed partial class AiRemoteControllerComponent : Component
 
     [ViewVariables]
     public string[]? PreviouslyActiveRadioChannels;
+
+    [DataField]
+    public bool Transient;
 }
 
 [Serializable, NetSerializable]
 public sealed class RemoteDeviceActionMessage : BoundUserInterfaceMessage
 {
-    public readonly RemoteDeviceActionEvent? RemoteAction;
+    public readonly RemoteDeviceActionType ActionType;
 
-    public RemoteDeviceActionMessage(RemoteDeviceActionEvent remoteDeviceAction)
-    {
-        RemoteAction = remoteDeviceAction;
-    }
-}
+    public readonly NetEntity Target;
 
-[Serializable, NetSerializable]
-public sealed class RemoteDeviceActionEvent : EntityEventArgs
-{
-    public RemoteDeviceActionType ActionType;
-    public NetEntity Target;
+    public readonly string? Name;
 
-    public RemoteDeviceActionEvent(RemoteDeviceActionType actionType, NetEntity target)
+    public RemoteDeviceActionMessage(RemoteDeviceActionType actionType, NetEntity target, string? name = null)
     {
         ActionType = actionType;
         Target = target;
+        Name = name;
     }
 }
 
 [Serializable, NetSerializable]
-public record struct RemoteDevicesData()
+public enum RemoteDeviceActionType : byte
 {
-    public string DisplayName = string.Empty;
-
-    public NetEntity NetEntityUid = NetEntity.Invalid;
-
-    public SpriteSpecifier? Sprite;
-
-    public bool IsIncapacitated;
-
-    public bool IsOccupied;
+    MoveToDevice,
+    TakeControl,
+    Rename
 }
+
+[Serializable, NetSerializable]
+public enum RemoteDeviceStatus : byte
+{
+    Ready,
+    Occupied,
+    LinkSevered,
+    Incapacitated,
+    BrainOccupied,
+    Hacked,
+    NoBrain,
+    NotControllable,
+}
+
+[Serializable, NetSerializable]
+public readonly record struct RemoteDevicesData(
+    NetEntity Device,
+    string Name,
+    SpriteSpecifier? Sprite,
+    RemoteDeviceStatus Status,
+    bool HasBattery,
+    float ChargeRatio,
+    bool CanRename,
+    string? AwayOwner);
 
 [Serializable, NetSerializable]
 public sealed class RemoteDevicesBuiState : BoundUserInterfaceState
 {
-    public List<RemoteDevicesData> DeviceList;
+    public readonly List<RemoteDevicesData> Devices;
 
-    public RemoteDevicesBuiState(List<RemoteDevicesData> deviceList)
+    public RemoteDevicesBuiState(List<RemoteDevicesData> devices)
     {
-        DeviceList = deviceList;
+        Devices = devices;
     }
-}
-
-public enum RemoteDeviceActionType
-{
-    MoveToDevice,
-    TakeControl
 }

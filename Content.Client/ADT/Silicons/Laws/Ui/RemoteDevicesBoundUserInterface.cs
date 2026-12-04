@@ -1,36 +1,36 @@
 using Content.Client.ADT.Silicons.Laws.Ui;
 using Content.Shared.ADT.Silicons.Borgs.Components;
 using Robust.Client.UserInterface;
-using static Content.Shared.ADT.Silicons.Borgs.Components.AiRemoteControllerComponent;
 
 namespace Content.Client.ADT.Silicons.Laws.Ui;
 
 public sealed class RemoteDevicesBoundUserInterface : BoundUserInterface
 {
     private RemoteDevicesMenu? _menu;
-    private EntityUid _owner;
-    public RemoteDevicesBoundUserInterface(EntityUid owner, Enum uiKey) : base(owner, uiKey)
-    {
-        _owner = owner;
-    }
+
+    public RemoteDevicesBoundUserInterface(EntityUid owner, Enum uiKey) : base(owner, uiKey) { }
+
     protected override void Open()
     {
         base.Open();
 
         _menu = this.CreateWindow<RemoteDevicesMenu>();
-        _menu.OnRemoteDeviceAction += SendAction;
+        _menu.OnRemoteDeviceAction += OnRemoteDeviceAction;
     }
+
     protected override void UpdateState(BoundUserInterfaceState state)
     {
         base.UpdateState(state);
 
-        if (state is not RemoteDevicesBuiState msg)
-            return;
-
-        _menu?.Update(_owner, msg);
+        if (state is RemoteDevicesBuiState devices)
+            _menu?.Update(devices);
     }
-    public void SendAction(RemoteDeviceActionEvent action)
+
+    private void OnRemoteDeviceAction(RemoteDeviceActionMessage message)
     {
-        SendMessage(new RemoteDeviceActionMessage(action));
+        SendMessage(message);
+
+        if (message.ActionType == RemoteDeviceActionType.TakeControl)
+            Close();
     }
 }

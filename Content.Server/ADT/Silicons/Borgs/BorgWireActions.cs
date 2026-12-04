@@ -105,7 +105,7 @@ public sealed partial class ADTBorgAiLinkWireAction : ComponentWireAction<ADTBor
         if (current != null)
             EntityManager.EventBus.RaiseLocalEvent(borg, new ReturnMindIntoAiEvent { Key = RemoteDevicesUiKey.Key }, true);
 
-        if (!_remote.AiTakeControl(next.Value, borg))
+        if (!_remote.TryTakeControl(next.Value, borg))
         {
             _popup.PopupEntity(Loc.GetString("adt-borg-wires-popup-ai-none"), borg, user);
             return;
