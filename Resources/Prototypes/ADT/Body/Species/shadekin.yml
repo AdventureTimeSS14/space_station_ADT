@@ -286,11 +286,6 @@
   - type: Shadekin
   - type: Vocal
     emoteSounds: MaleShadekin
-  - type: InteractionPopup
-    successChance: 1
-    interactSuccessString: petting-success-soft-floofy
-    interactSuccessSound: /Audio/Effects/thudswoosh.ogg
-    messagePerceivedByOthers: petting-success-soft-floofy-others
   - type: MovementSpeedModifier
     baseWalkSpeed : 2.5
     baseSprintSpeed : 4.5
@@ -309,11 +304,6 @@
     languages:
       GalacticCommon: Speak
       Mar: Speak
-  - type: SizeAttributeWhitelist # Frontier
-    tall: true
-    tallscale: 1
-    short: true
-    shortscale: 0.85
   - type: Tag
     tags:
     - CanPilot
