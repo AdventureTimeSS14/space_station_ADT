@@ -18158,3 +18158,9 @@ Entries:
     id: 2164
     pr_number: 3763
     time: '2026-12-03T16:24:09Z'
+  - author: Vepayn и мапперский отдел
+    changes:
+      - {message: Керберос и Багель заменены на свои новогодние версии, type: Tweak}
+    id: 2165
+    pr_number: 3760
+    time: '2026-12-04T04:08:07Z'
