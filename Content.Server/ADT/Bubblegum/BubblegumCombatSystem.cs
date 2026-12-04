@@ -102,7 +102,6 @@ public sealed class BubblegumCombatSystem : EntitySystem
             && _warp.TryBloodWarp((ent.Owner, warp), targetCoords))
         {
             _megafauna.Say(ent, "bubblegum-blood-warp", 3);
-            return;
         }
 
         // if(!BUBBLEGUM_SMASH) triple_charge()

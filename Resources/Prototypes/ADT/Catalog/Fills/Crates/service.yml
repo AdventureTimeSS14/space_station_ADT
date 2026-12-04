@@ -1,18 +1,4 @@
-﻿# Оригинал данного прототипа был сделан @temporaldarkness (discord). Прототип был взят с https://github.com/ss14-ganimed/ENT14-Master.
-# Ganimed-Proto-Start
-
-- type: entity
-  id: ADTCrateServicePrinterInkCartridge
-  parent: CratePlastic
-  components:
-  - type: EntityTableContainerFill
-    containers:
-      entity_storage: !type:AllSelector
-        children:
-        - id: ADTBookPrinterInkCartridge
-# Ganimed-Proto-End
-
-- type: entity
+﻿- type: entity
   id: ADTCrateFishingGoodies
   parent: CratePlastic
   name: fishing goodies crate
@@ -29,3 +15,23 @@
         - id: ADTFishingBaitGoldgrubLarva
         - id: ClothingHeadFishCap
         - id: ADTDrinkBeerCanPack
+
+- type: entity
+  id: ADTCrateHookah
+  parent: CratePlastic
+  name: hookah crate
+  description: An Inconnu Lounge hookah set from Schrodinger Entertainment. Everything needed for an evening the company considers flawless.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: ADTHookahFlatpack
+        - id: ADTHookahCoalBox
+          amount: 2
+        - id: ADTHookahTobaccoPackApple
+        - id: ADTHookahTobaccoPackDoubleApple
+        - id: ADTHookahTobaccoPackMint
+        - id: ADTHookahTobaccoPackBerry
+        - id: ADTHookahTobaccoPackWatermelon
+        - id: ADTHookahTobaccoPackStrong

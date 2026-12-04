@@ -126,6 +126,18 @@
         #  tags:
         #  - ADTMegaCell
       # ADT-tweak-end
+  - type: EmpContainerProtection
+    strengthMultiplier: 1
+    capEnergyConsumption: true
+    capRelativeToMaxCharge: false
+    capPercentage: 0.5
+  - type: EmpGlitch
+    durationMultiplier: 0.4
+    smear: 1.2
+  - type: EmpSpeech
+    durationMultiplier: 0.55
+  - type: EmpSlowdown
+    durationMultiplier: 0.35
   - type: Lock
     locked: true
     lockOnClick: false
@@ -133,22 +145,8 @@
     lockTime: 5
     unlockTime: 5
     breakOnAccessBreaker: false
-  - type: BatterySlotRequiresLock
-    itemSlot: cell_slot
   - type: PickupHumans
     handsRequired: 1
-  - type: MobIpc
-    disablePointLightOnDeath: true
-  - type: InteractionPopup
-    successChance: 1
-    interactSuccessString: hugging-success-generic
-    interactSuccessSound: /Audio/Effects/thudswoosh.ogg
-    messagePerceivedByOthers: hugging-success-generic-others
-  - type: SiliconEmitSoundOnDrained
-    sound: "/Audio/Weapons/Guns/EmptyAlarm/smg_empty_alarm.ogg"
-    minInterval: 8
-    maxInterval: 12
-    popUp: silicon-power-low
   - type: ZombieImmune
   - type: LightBehaviour
     behaviours:
@@ -204,23 +202,27 @@
       60: 0.6
       80: 0.4
       100: 0.3
-  - type: SiliconDownOnDead
   - type: EyeProtection
     protectionTime: 12
   - type: Silicon
-    entityType: enum.SiliconType.Player
     batteryPowered: true
-    drainPerSecond: 1.3
+    drainPerSecond: 0.325
     idleDrainReduction: 0.6
-    chargeThresholdMid: 0.80
-    chargeThresholdLow: 0.35
-    chargeThresholdCritical: 0.10
+    lockBatterySlot: true
+    disableLightOnDeath: true
+    downOnDrained: true
+    drainedSound: /Audio/Weapons/Guns/EmptyAlarm/smg_empty_alarm.ogg
+    drainedSoundMinInterval: 8
+    drainedSoundMaxInterval: 12
     speedModifierThresholds:
       4: 1
       3: 1
       2: 0.80
       1: 0.45
       0: 0.00
+  - type: ShowEnergyAlarm
+    powerAlert: AiBattery
+    noBatteryAlert: ADTSiliconBatteryNone
   - type: BatteryDrinker
   - type: UnpoweredFlashlight
   - type: PointLight
@@ -277,11 +279,6 @@
           32:
             sprite: Mobs/Species/Human/displacement.rsi
             state: jumpsuit-female
-  - type: SizeAttributeWhitelist
-    tall: true
-    tallscale: 1.1
-    short: true
-    shortscale: 0.9
   - type: CanEnterCryostorage
   - type: BloodCough
     postingSayDamage: blood-cough-ipc

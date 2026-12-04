@@ -296,3 +296,8 @@
     state: icon
   name: alerts-borg-jetpack-name
   description: alerts-borg-jetpack-desc
+
+- type: alert
+  parent: BorgBatteryNone
+  id: ADTSiliconBatteryNone
+  clientHandled: false
