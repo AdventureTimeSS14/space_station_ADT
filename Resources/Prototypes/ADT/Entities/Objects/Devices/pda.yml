@@ -76,6 +76,10 @@
       whitelist:
         tags:
         - Write
+  - type: PdaBorderColor
+    borderColor: "#6F6192"
+    accentHColor: ""
+    interfaceColor: "#849B6C"
   - type: Icon
     sprite: ADT/Objects/Devices/pda.rsi
     state: pda-lawyer
@@ -140,7 +144,7 @@
     id: ADTPathologistIDCard
   - type: PdaBorderColor
     borderColor: "#d7d7d0"
-    accentVColor: "#15616b"
+    accentVColor: "#000000"
   - type: Icon
     state: pda-pathologist
   - type: Appearance
@@ -171,9 +175,26 @@
     - type: Pda
       id: ADTBlueShieldOfficerIDCard
     - type: PdaBorderColor
-      borderColor: "#424248"
-      accentHColor: "#2851a4"
-      accentVColor: "#e1e1e1"
+      borderColor: "#1F1F35"
+      accentHColor: "#EEEEEE"
+      accentVColor: "#EEEEEE"
+      accentOverlays:
+      - color: "#113378"
+        bandInset: 170
+        start: 0
+        end: 0.2
+      - color: "#113378"
+        bandInset: 170
+        start: 0.8
+        end: 1
+      - color: "#113378"
+        axis: Vertical
+        start: 0
+        end: 0.2
+      - color: "#113378"
+        axis: Vertical
+        start: 0.8
+        end: 1
     - type: Icon
       state: pda-blueshield
     - type: Appearance
@@ -302,6 +323,26 @@
     id: ADTInvestigatorIDCard
   - type: PdaBorderColor
     borderColor: "#774705"
+    accentHColor: ""
+    accentVColor: "#FFFFFF"
+    interfaceColor: "#774705"
+    accentOverlays:
+    - color: "#91040E"
+      axis: Vertical
+      start: 0
+      end: 0.35
+    - color: "#91040E"
+      axis: Vertical
+      start: 0.65
+      end: 1
+    - color: "#6B050E"
+      axis: Vertical
+      start: 0.35
+      end: 0.42
+    - color: "#6B050E"
+      axis: Vertical
+      start: 0.58
+      end: 0.65
   - type: Icon
     sprite: ADT/Objects/Devices/pda.rsi
     state: pda-investigator
@@ -363,7 +404,34 @@
   - type: Pda
     id: ADTCorrectionsOfficerIDCard
   - type: PdaBorderColor
-    borderColor: "#774705"
+    borderColor: "#2D2D33"
+    accentHColor: ""
+    accentVColor: "#88242D"
+    interfaceColor: "#2D2D33"
+    accentOverlays:
+    - color: "#E1E4EB"
+      axis: Horizontal
+      bandInset: 0
+      start: 0.275
+      end: 0.355
+    - color: "#E1E4EB"
+      axis: Horizontal
+      bandInset: 0
+      start: 0.41
+      end: 0.59
+    - color: "#E1E4EB"
+      axis: Horizontal
+      bandInset: 0
+      start: 0.645
+      end: 0.725
+    - color: "#1F2026"
+      axis: Vertical
+      start: 0.2
+      end: 0.4
+    - color: "#1F2026"
+      axis: Vertical
+      start: 0.6
+      end: 0.8
   - type: Icon
     state: pda-correctionsofficer
   - type: Appearance
@@ -681,6 +749,9 @@
   components:
   - type: Pda
     id: ADTInventoryAssociateIDCard
+  - type: PdaBorderColor
+    borderColor: "#E8883A"
+    interfaceColor: "#e39751"
 
 # Salvage Technician
 

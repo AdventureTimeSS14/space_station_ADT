@@ -4,6 +4,20 @@
 comp-pda-ui = ID: [color=white]{ $owner }[/color], [color=yellow]{ CAPITALIZE($jobTitle) }[/color]
 comp-pda-ui-blank = ID:
 comp-pda-ui-owner = Владелец: [color=white]{ $actualOwnerName }[/color]
+#ADT-Tweak Start: New Titles
+comp-pda-ui-health-scan-title = МедТек
+comp-pda-ui-health-scan-trauma = Травмы:
+comp-pda-ui-health-scan-fluids = Жидкости организма
+comp-pda-ui-health-scan-tab-scan = Скан
+comp-pda-ui-health-scan-tab-threats = Угрозы
+comp-pda-ui-health-scan-threats-clear = Угроз не обнаружено
+comp-pda-ui-health-scan-threats-viruses = Вирусы
+comp-pda-ui-health-scan-threats-addictions = Зависимости
+comp-pda-ui-health-scan-signal-green = Полезный эффект
+comp-pda-ui-health-scan-signal-yellow = Внимание
+comp-pda-ui-health-scan-signal-red = Опасно
+comp-pda-ui-health-scan-disease-severity = Тяжесть: { $severity }
+#ADT-Tweak end
 comp-pda-io-program-list-button = Программы
 comp-pda-io-settings-button = Настройки
 comp-pda-io-program-fallback-title = Программа

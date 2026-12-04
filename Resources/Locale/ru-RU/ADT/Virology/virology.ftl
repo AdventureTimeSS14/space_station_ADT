@@ -13,10 +13,10 @@ adt-disease-cure-and = { " и " }
 adt-disease-cure-or = { " или " }
 
 adt-disease-spread-none = Не заразный
-adt-disease-spread-bites = Распространяемый через укусы
-adt-disease-spread-blood = Распространяемый через кровь
-adt-disease-spread-contact = Контактный
-adt-disease-spread-airborne = Воздушно-капельный
+adt-disease-spread-bites = укусы
+adt-disease-spread-blood = кровь
+adt-disease-spread-contact = контакт
+adt-disease-spread-airborne = воздух
 
 adt-disease-severity-positive = Положительная
 adt-disease-severity-nonthreat = Угрозы нет
