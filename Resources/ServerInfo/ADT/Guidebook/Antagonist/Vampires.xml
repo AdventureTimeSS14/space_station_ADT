@@ -1,250 +1,1051 @@
 <Document>
-  # Вампиры
+# Вампиры
+
+[color=#b82e2e]Птицей Гермеса меня называют, крылья свои пожирая, сам я себя укрощаю.[/color]
+
+Вы вампир. Когда-то вы были обычным членом экипажа, но редспейс изменил вас, и теперь голод утоляет только свежая кровь. Вы не взрываете станцию и не крадёте документы. Вы охотитесь на людей, становитесь сильнее с каждой новой жертвой и стараетесь, чтобы вас не раскрыли раньше времени.
 
   <Box>
-    [color=#999999][italic]Птицей Гермеса меня называют, крылья свои пожирая, сам я себя укрощаю.[/italic][/color]
+    <GuideEntityEmbed Entity="GuidebookVampireSelectClass" Caption="Выбор пути"/>
+    <GuideEntityEmbed Entity="GuidebookVampireClaws" Caption="Гемомансер"/>
+    <GuideEntityEmbed Entity="GuidebookVampireCloakOfDarkness" Caption="Умбра"/>
+    <GuideEntityEmbed Entity="GuidebookVampireBloodSwell" Caption="Гаргантюа"/>
+    <GuideEntityEmbed Entity="GuidebookVampireEnthrall" Caption="Данталион"/>
+    <GuideEntityEmbed Entity="GuidebookVampireCheckTrophies" Caption="Бестия"/>
   </Box>
 
+## Два ресурса
+
+У вампира есть два ресурса, и их легко перепутать. Справа на экране для каждого из них есть свой счётчик.
+
+<Table Columns="3">
+  <ColorBox Color="#2B1416" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      [bold]Счётчик[/bold]
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#2B1416" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      [bold]Что он значит[/bold]
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#2B1416" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      [bold]Как его пополнить[/bold]
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      [color=#e04848]Кровь[/color] на красном табло
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      Это ваша мана. Её тратят почти все способности.
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      Кусайте кого угодно или пейте донорскую кровь из пакетов.
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      [color=#c060f0]Жизненная сила[/color] на фиолетовом табло с клыками
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      Это ваш опыт. Она никогда не тратится и открывает класс и способности.
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      Кусайте живых членов экипажа, которыми управляют игроки.
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      [color=#e0d8c0]Жертвы[/color] на костяном табло с черепом
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      Это число разных людей, которые уже дали вам жизненную силу, и число людей, которые нужны для полной силы.
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      Каждый новый игрок, давший вам жизненную силу, добавляет одну жертву.
+    </Box>
+  </ColorBox>
+</Table>
+
+Запас крови растёт вместе с жизненной силой. В начале в нём помещается [color=#e04848]100[/color] крови, и каждые 2 единицы жизненной силы добавляют к нему ещё одну.
+
+[color=#ff3838]Жизненную силу дают только живые гуманоиды, за которыми сидит игрок.[/color] Куклы, манекены, мартышки, существа без игрока и трупы дают только кровь, причём вдвое меньше обычного. Поэтому вампир растёт только тогда, когда охотится на настоящих людей.
+
+## Укус
+
+Укус работает циклом. Вы впиваетесь в шею и пьёте кровь глоток за глотком, пока не отпустите жертву или пока кровь в ней не закончится. Каждый глоток длится [color=#e0a03c]2 секунды[/color], и цикл прерывается, если вы или жертва сдвинетесь с места. Чтобы отпустить жертву раньше, используйте укус ещё раз.
+
+Пока вы пьёте, жертва может вырываться, поэтому её стоит сначала схватить, оглушить Взглядом или застать спящей.
+
+<Table Columns="2">
+  <ColorBox Color="#2B1416" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      [bold]Состояние жертвы[/bold]
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#2B1416" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      [bold]Жизненная сила за глоток[/bold]
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      В сознании или спит
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      [color=#48e068]20[/color]
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      В критическом состоянии
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      [color=#ffbe28]10[/color]
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      Мёртв, без игрока или в чужом облике
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      [color=#ff3838]0[/color]
+    </Box>
+  </ColorBox>
+</Table>
+
+- Каждый глоток даёт вам [color=#e04848]20 крови[/color] и немного лечит вас.
+- Один человек может дать вам не больше [color=#c060f0]100 жизненной силы[/color], а это 5 глотков в сознании. После этого он даёт только кровь, причём вдвое меньше, поэтому держать одного заложника бессмысленно.
+- Каждый глоток забирает у жертвы 15 единиц крови. Пять глотков не убивают человека, но если пить дальше, жертва начнёт слабеть от кровопотери.
+- После укуса на шее жертвы 10 минут видны следы клыков, и их замечает любой, кто её осмотрит.
+
+Вы не можете укусить спящего игрока, который вышел из игры, своего раба, гниющее тело и существо без крови. Если на вас маска или закрытый шлем, сначала снимите их. Кровь священника обжигает вас, поэтому его лучше не кусать.
+
+## Пороги силы
+
+Чем больше жизненной силы вы накопили, тем больше способностей вам доступно. Новые способности появляются сами, как только вы дошли до нужного порога, а осмотр самого себя показывает, сколько силы осталось до следующего.
+
+<Table Columns="2">
+  <ColorBox Color="#2B1416" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      [bold]Жизненная сила[/bold]
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#2B1416" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      [bold]Что открывается[/bold]
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      50
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      Выбор класса.
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      100
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      Ночное зрение и первая способность класса.
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      200, 300, 400 и 600
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      Следующие способности класса.
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      800 и нужное число жертв
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      Полная сила, последняя способность класса и иммунитет к свету звёзд и святости.
+    </Box>
+  </ColorBox>
+</Table>
+
+[bold]Жертвы[/bold] нужны только для полной силы. Каждый игрок, который дал вам хотя бы немного жизненной силы, засчитывается как одна жертва, а повторные укусы того же человека число жертв не меняют. Сколько жертв нужно, зависит от числа игроков на сервере, и это от [color=#e0a03c]3[/color] до [color=#e0a03c]6[/color] человек. Если вы накопили 800 жизненной силы, но жертв не хватает, полная сила придёт, как только вы укусите недостающих людей.
+
+## Слабости
+
+- [color=#ff3838]Свет звёзд.[/color] В открытом космосе, на решётках и на стеклянном полу звёздный свет жжёт вас каждую секунду. Пока у вас есть кровь, он сжигает по 10 крови за раз, а когда кровь закончится, он начнёт сжигать вас самих.
+- [color=#ff3838]Святость.[/color] Святая вода ранит вас при касании, библия в руках священника бьёт больнее обычного, а святые места опасны. Если вы попытаетесь ослепить священника Взглядом, вы сами упадёте с криком.
+- [color=#ff3838]Огонь.[/color] Пламя срывает с Умбры Плащ тьмы.
+- [color=#ff3838]Огнестрел.[/color] Гемомансер и Гаргантюа не могут стрелять из огнестрельного оружия.
+
+Удары священным оружием подавляют ваши силы, и пока подавление действует, способности стоят больше крови.
+
+## Начальные способности
+
   <Box>
-    <GuideEntityEmbed Entity="PlushieCarp" Caption=""/>
-  </Box>
-
-  Ваши силы пробудились, жажда крови растёт. [bold][color=red]Вы - вампир![/color][/bold]
-  Бывший гуманоид, подвергшийся влиянию редспейса.
-  Теперь единственное, что может утолить ваш голод - свежая кровь.
-  Прилетели ли вы на станцию в поисках лёгкой добычи, исполняете ли поручения Синдиката ради обещанного исцеления - не важно.
-  Вы знаете лишь, что вам здесь явно придётся туго. Пейте кровь, возвышайтесь, эволюционируйте.
-
-  [bold][color=red]НЕ ВЫХОДИТЕ В ОТКРЫТЫЙ КОСМОС И НЕ СТОЙТЕ НА ДЫРЯВЫХ ПОВЕРХНОСТЯХ, СОЛНЦЕ СОЖЖЕТ ВАС ЗАЖИВО![/color][/bold]
-
-  ## Священник и Обнуление
-  <Box>
-    <GuideEntityEmbed Entity="Bible" Caption="библия"/>
-    <GuideEntityEmbed Entity="BibleNecronomicon" Caption="священный древний фолиант"/>
-    <GuideEntityEmbed Entity="ADTEctoSword" State="icon" Caption="священный меч"/>
-  </Box>
-  Библия и Некрономикон священника имеют возможность нанести большой урон вампирам при взаимодействии в руках священника.
-  Святая вода при контакте так же имеет способность наносить урон вампирам. Святые места также являются угрозой, не приближайтесь к ним.
-  Помимо этого удары святым оружием священника подавляют ваши силы: навыки стоят больше крови. Без веры оружие действует слабее. Под святым щитом священник неуязвим к вашим способностям.
-  - Так называемое "Обнуление", что может практически лишить вампира способностей. Однако каждые 2 секунды обнуление будет спадать.
-
-  ## Ваши начальные способности
-
-  <Box>
-    <GuideEntityEmbed Entity="GuidebookVampireSelectClass" State="icon" Caption="Выбрать класс"/>
+    <GuideEntityEmbed Entity="GuidebookVampireSelectClass" Caption="Выбрать класс"/>
     <GuideEntityEmbed Entity="GuidebookVampireRejuvenate" Caption="Восстановление"/>
     <GuideEntityEmbed Entity="GuidebookVampireGlare" Caption="Взгляд"/>
   </Box>
 
-  - [bold]Выбрать класс:[/bold] Возможность эволюционировать в один из классов вампира. Требует 150 крови.
+- [color=#b82e2e]Выбрать класс.[/color] Эта способность открывает меню путей, когда вы накопите 50 жизненной силы. Класс выбирается один раз и до конца раунда.
+- [color=#b82e2e]Восстановление.[/color] Оно бесплатно снимает оглушение и восстанавливает выносливость, а когда вы накопите 200 жизненной силы, оно вдобавок постепенно лечит вас.
+- [color=#b82e2e]Взгляд.[/color] Он бесплатно оглушает жертву перед вами и лишает её голоса, а заряд восстанавливается за 20 секунд. Это ваш главный способ начать охоту.
 
-  - [bold]Восстановление:[/bold] Снимает оглушение и восстанавливает 100 стамины. При 200 единицах крови лечит вас 5 раз с промежутком в 3.5 секунды.
+## Диаблери
 
-  - [bold]Взгляд:[/bold] Оглушает жертву, стоящую перед вами. Имеет 2 заряда с интервалом 2-3 секунды.
+Беспомощного вампира можно укусить, как обычную жертву. Каждый глоток выпивает его кровь, и когда она закончится, сородич рассыпается в пепел, а вы забираете часть его силы. Для этого вы оба должны уже выбрать класс.
 
-  ## Диаблери
-  Вы можете выпивать кровь у других вампиров. Это не даёт активной крови, пока у жертвы не останется 0 крови в теле. Вы можете поглотить жертву и получить некоторые силы при определённых условиях.
+Каждый уровень диаблери добавляет 5 крови к каждому глотку. На первом уровне вокруг вас появляется аура, которую видят другие вампиры, на втором ваши глаза начинают светиться красным, а на третьем ауру видят уже все. На четвёртом уровне вы получаете Таинство посвящения, которое воскрешает мёртвых свободными вампирами, но об этом узнаёт вся станция.
 
-  [bold]Условия диаблери:[/bold]
-  - У жертвы должно быть выбран класс вампира
-  - Вы должны выбрать класс
-  - При успехе жертва превращается в пыль
+# Классы
 
-  [bold]Награда за уровень:[/bold]
-  - Увеличивает количество высасываемой крови на 5 ед.
+Класс определяет, как вы будете охотиться. Наведите курсор на путь в меню выбора, чтобы прочитать его описание. Способности класса открываются по мере роста жизненной силы, а последняя открывается только с полной силой.
 
-  [bold]1 уровень:[/bold]
-  - Восстановление имеет два использования
-  - Получаете чёрную ауру вокруг себя, которую видят только другие вампиры
+## Гемомансер
 
-  [bold]2 уровень:[/bold]
-  - Взгляд имеет три использования
-  - Получаете красные глаза, заметные при осмотре
-
-  [bold]3 уровень:[/bold]
-  - Восстановление лечит внутреннее кровотечение
-  - Ваша чёрная аура теперь видна всем людям
-
-  [bold]4 уровень:[/bold]
-  - Получаете «Таинство посвящения» - за 50 крови воскрешаете мёртвых без импланта «Щит разума» как свободных вампиров
-  - Глобальное оповещение станции и гамма-код
-
-  # Вампирские классы
-
-  - [bold]Гемомансер[/bold] - Специализируется на кровавой магии и манипуляции крови.
-  - [bold]Умбра[/bold] - Специализируется на тенях и мобильности.
-  - [bold]Гаргантюа[/bold] - Специализируется на выживаемости и боях.
-  - [bold]Данталион[/bold] - Специализируется на рабах и иллюзиях.
-  - [bold]Бестия[/bold] - Специализируется на трофеях-органах жертв.
-
-  [color=red]Вы не можете выбрать класс вампира, не утолив свой голод в 150 единиц крови.[/color]
-
-  ## Гемомансер
-  Специализируется на кровавой магии и манипуляции крови.
+[color=#b82e2e]Гемомансер[/color] сражается самой кровью. Он лучше всех дерётся вблизи и получает на 5 крови больше за каждый глоток, но не может стрелять. Его Восстановление никогда не лечит, потому что он лечится когтями и укусами.
 
   <Box>
-    <GuideEntityEmbed Entity="GuidebookVampireClaws" Caption="Когти вампира"/>
-    <GuideEntityEmbed Entity="GuidebookVampireBloodTendrils" Caption="Щупальца из крови"/>
-    <GuideEntityEmbed Entity="GuidebookVampireBloodBarrier" Caption="Кровавый барьер"/>
-    <GuideEntityEmbed Entity="GuidebookVampireSanguinePool" Caption="Кровавый бассейн"/>
-  </Box>
-  <Box>
-    <GuideEntityEmbed Entity="GuidebookVampirePredatorSenses" Caption="Чутьё охотника"/>
-    <GuideEntityEmbed Entity="GuidebookVampireBloodEruption" Caption="Извержение крови"/>
-    <GuideEntityEmbed Entity="GuidebookVampireBloodBringersRite" Caption="Обряд крови"/>
+    <GuideEntityEmbed Entity="GuidebookVampireClaws" Caption="Когти"/>
+    <GuideEntityEmbed Entity="GuidebookVampireBloodTendrils" Caption="Щупальца"/>
+    <GuideEntityEmbed Entity="GuidebookVampireBloodBarrier" Caption="Барьер"/>
+    <GuideEntityEmbed Entity="GuidebookVampireSanguinePool" Caption="Бассейн"/>
+    <GuideEntityEmbed Entity="GuidebookVampirePredatorSenses" Caption="Чутьё"/>
+    <GuideEntityEmbed Entity="GuidebookVampireBloodEruption" Caption="Извержение"/>
+    <GuideEntityEmbed Entity="GuidebookVampireBloodBringersRite" Caption="Обряд"/>
   </Box>
 
-  - [bold]Когти вампира:[/bold] Даёт в руки живую кровь в виде острых когтей. Имеют урон в 15 единиц и 40% бронепробития. После 15 ударов ломаются. При ударе пополняют 5 крови вампира и лечат травмы/ожоги. Стоимость: 20 крови.
+<Table Columns="3">
+  <ColorBox Color="#521414" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      [bold]Способность[/bold]
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#521414" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      [bold]Жизненная сила[/bold]
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#521414" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      [bold]Цена в крови[/bold]
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      Когти вампира
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      100
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      20
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      Щупальца из крови
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      200
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      10
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      Кровавый барьер
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      200
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      20
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      Кровавый бассейн
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      300
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      30
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      Чутьё охотника
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      400
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      бесплатно
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      Извержение крови
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      600
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      50
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      Обряд крови
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      полная сила
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      5
+    </Box>
+  </ColorBox>
+</Table>
 
-  - [bold]Щупальца из крови:[/bold] Приготавливает щупальца для нападения. После нажатия на жертву в радиусе 3x3 появляются щупальца. Через секунду они захватывают жертв, замедляя на шесть секунд. Стоимость: 10 крови.
+- [color=#b82e2e]Когти вампира.[/color] Кровь превращается в когти, которые пробивают броню. Каждый удар когтями возвращает вам немного крови и лечит вас, а после 15 ударов когти рассыпаются.
+- [color=#b82e2e]Щупальца из крови.[/color] В выбранной области на мгновение появляются щупальца, которые хватают и замедляют всех, кто в неё попал.
+- [color=#b82e2e]Кровавый барьер.[/color] Поперёк вашего взгляда вырастает стена, сквозь которую можете пройти только вы.
+- [color=#b82e2e]Кровавый бассейн.[/color] Вы ненадолго становитесь лужей крови и проскальзываете под дверями.
+- [color=#b82e2e]Чутьё охотника.[/color] Вы узнаёте, в какой стороне ближайший человек.
+- [color=#b82e2e]Извержение крови.[/color] Каждая лужа крови рядом с вами ранит и сбивает с ног того, кто на ней стоит.
+- [color=#b82e2e]Обряд крови.[/color] Пока обряд включён, у всех живых вокруг вас течёт кровь, а каждая жертва лечит вас. Обряд продолжает тратить кровь, пока работает.
 
-  - [bold]Кровавый барьер:[/bold] Создаёт барьер в 3 клетки в указанной точке перпендикулярно вашему взгляду. Через барьер может пройти только гемомансер. Стоимость: 20 крови.
+## Умбра
 
-  - [bold]Кровавый бассейн:[/bold] Превращает вас в лужу крови на 8 секунд, позволяя проходить под дверьми и окнами. Стоимость: 30 крови.
-
-  - [bold]Чутьё охотника:[/bold] Позволяет узнать, где находится ближайший человек в том же секторе. Если жертва в поле зрения - она оставит лужу крови под собой. Без стоимости.
-
-  - [bold]Извержение крови:[/bold] После применения каждая лужа крови в радиусе 4 тайлов наносит повреждения и оглушает на 3 секунды цель на этой луже. Стоимость: 50 крови.
-
-  - [bold]Обряд крови:[/bold] В радиусе 7 тайлов у живых с кровью 10 и меньше она выливается наружу. От каждой жертвы вы лечите здоровье. Потребляет 10 крови в секунду.
-
-  ## Умбра
-  Специализируется на тенях и мобильности.
+[color=#9a3ee0]Умбра[/color] охотится из темноты. Она получает ночное зрение сразу при выборе класса, а с 300 жизненной силы видит сквозь стены.
 
   <Box>
-    <GuideEntityEmbed Entity="GuidebookVampireCloakOfDarkness" Caption="Плащ тьмы"/>
-    <GuideEntityEmbed Entity="GuidebookVampireShadowSnare" Caption="Теневая ловушка"/>
-    <GuideEntityEmbed Entity="GuidebookVampireSoulAnchor" Caption="Маяк души"/>
-    <GuideEntityEmbed Entity="GuidebookVampireDarkPassage" Caption="Теневой проход"/>
-  </Box>
-  <Box>
+    <GuideEntityEmbed Entity="GuidebookVampireCloakOfDarkness" Caption="Плащ"/>
+    <GuideEntityEmbed Entity="GuidebookVampireShadowSnare" Caption="Ловушка"/>
+    <GuideEntityEmbed Entity="GuidebookVampireSoulAnchor" Caption="Маяк"/>
+    <GuideEntityEmbed Entity="GuidebookVampireDarkPassage" Caption="Проход"/>
     <GuideEntityEmbed Entity="GuidebookVampireExtinguish" Caption="Потушить"/>
     <GuideEntityEmbed Entity="GuidebookVampireShadowBoxing" Caption="Бой с тенью"/>
-    <GuideEntityEmbed Entity="GuidebookVampireEternalDarkness" Caption="Вечная темнота"/>
+    <GuideEntityEmbed Entity="GuidebookVampireEternalDarkness" Caption="Темнота"/>
   </Box>
 
-  - [bold]Плащ тьмы:[/bold] Скрывает вас во тьме до почти невидимки, давая небольшой плюс к скорости, но +30% к урону от огня. Стоимость: 10 крови.
+<Table Columns="3">
+  <ColorBox Color="#2E044C" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      [bold]Способность[/bold]
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#2E044C" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      [bold]Жизненная сила[/bold]
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#2E044C" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      [bold]Цена в крови[/bold]
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      Плащ тьмы
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      100
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      10
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      Теневая ловушка
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      200
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      20
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      Маяк души
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      200
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      30
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      Теневой проход
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      300
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      30
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      Потушить
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      400
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      20
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      Бой с тенью
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      600
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      50
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      Вечная темнота
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      полная сила
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      5
+    </Box>
+  </ColorBox>
+</Table>
 
-  - [bold]Теневая ловушка:[/bold] Создаёт полу-видимый капкан. Вспышка хорошо убирает капкан. При попадании жертве наносится 20 травм ноги. Стоимость: 20 крови.
+- [color=#9a3ee0]Плащ тьмы.[/color] В темноте вы становитесь почти невидимым и бегаете быстрее, а на свету плащ скрывает вас хуже. Пока плащ надет, огонь и электричество ранят вас сильнее.
+- [color=#9a3ee0]Теневая ловушка.[/color] Вы ставите едва заметный капкан, который ранит и сковывает того, кто в него наступит. Вспышка уничтожает ловушку.
+- [color=#9a3ee0]Маяк души.[/color] Первое применение ставит маяк, а второе возвращает вас к нему, где бы вы ни были.
+- [color=#9a3ee0]Теневой проход.[/color] Вы мгновенно переноситесь в указанное место.
+- [color=#9a3ee0]Потушить.[/color] Вы гасите весь свет в помещении, где стоите.
+- [color=#9a3ee0]Бой с тенью.[/color] Тени несколько секунд избивают выбранную жертву.
+- [color=#9a3ee0]Вечная темнота.[/color] Пока способность включена, воздух вокруг вас остывает, и жертвы замерзают. Она продолжает тратить кровь, пока работает.
 
-  - [bold]Маяк души:[/bold] При активации создаёт маяк на 2 минуты. При повторной активации вы возвращаетесь к маяку. Стоимость: 30 крови.
+## Гаргантюа
 
-  - [bold]Теневой проход:[/bold] Телепортирует туда, куда нажмёте ЛКМ. Стоимость: 30 крови.
-
-  - [bold]Потушить:[/bold] Тушит весь свет в зоне, где вы находитесь. Без стоимости.
-
-  - [bold]Бой с тенью:[/bold] Жертву бьют тени в течение 10 секунд, каждую секунду нанося 20 урона. Стоимость: 50 крови.
-
-  - [bold]Вечная темнота:[/bold] Атмосфера вокруг вас охлаждается. Вы начинаете видеть через стены. Потребляет 5 крови в секунду.
-
-  ## Гаргантюа
-  Специализируется на выживаемости и боях.
+[color=#e05a28]Гаргантюа[/color] берёт силой. Он выдерживает больше всех, сам навязывает бой и не может стрелять. Его Восстановление лечит сразу после выбора класса, и чем сильнее вы ранены, тем сильнее оно лечит.
 
   <Box>
-    <GuideEntityEmbed Entity="GuidebookVampireRejuvenate" Caption="Восстановление"/>
-    <GuideEntityEmbed Entity="GuidebookVampireBloodSwell" Caption="Нарастание крови"/>
-    <GuideEntityEmbed Entity="GuidebookVampireBloodRush" Caption="Прилив крови"/>
-    <GuideEntityEmbed Entity="GuidebookVampireSeismicStomp" Caption="Сейсмический топот"/>
-  </Box>
-  <Box>
-    <GuideEntityEmbed Entity="GuidebookVampireOverwhelmingForce" Caption="Ошеломляющая сила"/>
-    <GuideEntityEmbed Entity="GuidebookVampireDemonicGrasp" Caption="Демоническая хватка"/>
+    <GuideEntityEmbed Entity="GuidebookVampireBloodSwell" Caption="Нарастание"/>
+    <GuideEntityEmbed Entity="GuidebookVampireBloodRush" Caption="Прилив"/>
+    <GuideEntityEmbed Entity="GuidebookVampireSeismicStomp" Caption="Топот"/>
+    <GuideEntityEmbed Entity="GuidebookVampireOverwhelmingForce" Caption="Сила"/>
+    <GuideEntityEmbed Entity="GuidebookVampireDemonicGrasp" Caption="Хватка"/>
     <GuideEntityEmbed Entity="GuidebookVampireCharge" Caption="Рывок"/>
   </Box>
 
-  - [bold]Восстановление:[/bold] Улучшенное восстановление - работает как прежде, но не требует наличия крови для восстановления.
+<Table Columns="3">
+  <ColorBox Color="#501C0B" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      [bold]Способность[/bold]
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#501C0B" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      [bold]Жизненная сила[/bold]
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#501C0B" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      [bold]Цена в крови[/bold]
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      Нарастание крови
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      100
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      30
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      Прилив крови
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      200
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      15
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      Нарастание крови
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      300
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      30
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      Сейсмический топот
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      300
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      25
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      Ошеломляющая сила
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      400
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      80
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      Демоническая хватка
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      600
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      10
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      Рывок
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      полная сила
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      30
+    </Box>
+  </ColorBox>
+</Table>
 
-  - [bold]Нарастание крови:[/bold] Уменьшает входящие травмы, ожоги и урон по стамине в два раза на 30 секунд. Стоимость: 30 крови.
+- [color=#e05a28]Нарастание крови.[/color] На полминуты вы получаете вдвое меньше травм, ожогов и урона по выносливости. С 300 жизненной силы оно заменяется улучшенной версией, которая вдобавок усиливает удары кулаками.
+- [color=#e05a28]Прилив крови.[/color] Вы ненадолго становитесь вдвое быстрее.
+- [color=#e05a28]Сейсмический топот.[/color] Вы бьёте по полу, чтобы отбросить и ослабить всех вокруг.
+- [color=#e05a28]Ошеломляющая сила.[/color] Пока способность включена, вас нельзя сдвинуть, а запертые двери поддаются вам за немного крови.
+- [color=#e05a28]Демоническая хватка.[/color] Призрачная рука ненадолго обездвиживает жертву. В режиме борьбы она притягивает жертву к вам, а в режиме разоружения отталкивает.
+- [color=#e05a28]Рывок.[/color] Вы бросаетесь вперёд, проламываете стены и сбиваете с ног всех, в кого врезались.
 
-  - [bold]Прилив крови:[/bold] Увеличивает скорость в два раза на 10 секунд. Стоимость: 15 крови.
+## Данталион
 
-  - [bold]Сейсмический топот:[/bold] Разрушает землю под ногами, ослабляя и откидывая всех стоящих. Стоимость: 25 крови.
-
-  - [bold]Нарастание крови+:[/bold] При активации наносите на 14 урона больше голыми руками. Сохраняет эффект обычного нарастания крови.
-
-  - [bold]Ошеломляющая сила:[/bold] Переключаемая способность - вас невозможно сдвинуть, открываете двери (5 крови) и отражаете брошенные болы (10 крови). Стоимость активации: 10 крови.
-
-  - [bold]Демоническая хватка:[/bold] Выпускаете руку, обездвиживающую жертву на 3 секунды. В режиме борьбы - притягивает к вам, в режиме разоружения - отталкивает. Стоимость: 10 крови.
-
-  - [bold]Рывок:[/bold] Бросаетесь на выбранный тайл. При попадании в стену - разрушаете её. При попадании в живого - 60 урона и оглушение. Стоимость: 30 крови.
-
-  ## Данталион
-  Специализируется на рабах и иллюзиях. Количество рабов изначально ограничено 1.
+[color=#38c048]Данталион[/color] действует чужими руками. Он порабощает людей, путает врагов и держит толпу под контролем. Сначала у него может быть только один раб, а на 300, 400 и 800 жизненной силы этот предел растёт.
 
   <Box>
     <GuideEntityEmbed Entity="GuidebookVampireEnthrall" Caption="Порабощение"/>
     <GuideEntityEmbed Entity="GuidebookVampireCommune" Caption="Общение"/>
     <GuideEntityEmbed Entity="GuidebookVampirePacify" Caption="Умиротворение"/>
-    <GuideEntityEmbed Entity="GuidebookVampireSubspaceSwap" Caption="Подпространственный обмен"/>
-    <GuideEntityEmbed Entity="GuidebookVampireDeployDecoy" Caption="Поставить приманку"/>
+    <GuideEntityEmbed Entity="GuidebookVampireSubspaceSwap" Caption="Обмен"/>
+    <GuideEntityEmbed Entity="GuidebookVampireDeployDecoy" Caption="Приманка"/>
   </Box>
   <Box>
-    <GuideEntityEmbed Entity="GuidebookVampireRallyThralls" Caption="Сплотить рабов"/>
-    <GuideEntityEmbed Entity="GuidebookVampireBloodBond" Caption="Кровавая связь"/>
-    <GuideEntityEmbed Entity="GuidebookVampireMassHysteria" Caption="Массовая истерия"/>
-    <GuideEntityEmbed Entity="GuidebookVampirePacifyNearby" Caption="Псионические волны"/>
-    <GuideEntityEmbed Entity="GuidebookVampireThrallHeal" Caption="Поддержка Лидера"/>
+    <GuideEntityEmbed Entity="GuidebookVampireRallyThralls" Caption="Сплочение"/>
+    <GuideEntityEmbed Entity="GuidebookVampirePacifyNearby" Caption="Волны"/>
+    <GuideEntityEmbed Entity="GuidebookVampireBloodBond" Caption="Связь"/>
+    <GuideEntityEmbed Entity="GuidebookVampireThrallHeal" Caption="Поддержка"/>
+    <GuideEntityEmbed Entity="GuidebookVampireMassHysteria" Caption="Истерия"/>
   </Box>
 
-  - [bold]Порабощение:[/bold] После укуса в шею и ожидания 15 секунд жертва становится рабом. Невозможно поработить других вампиров, рабов и гуманоидов с защитой разума. Стоимость: 150 крови.
+<Table Columns="3">
+  <ColorBox Color="#124316" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      [bold]Способность[/bold]
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#124316" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      [bold]Жизненная сила[/bold]
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#124316" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      [bold]Цена в крови[/bold]
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      Порабощение
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      100
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      100
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      Общение
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      100
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      бесплатно
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      Умиротворение
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      200
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      30
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      Подпространственный обмен
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      200
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      5
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      Поставить приманку
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      300
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      30
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      Сплотить рабов
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      400
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      40
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      Псионические волны
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      400
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      50
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      Кровавая связь
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      600
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      5
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      Поддержка лидера
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      600
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      50
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      Массовая истерия
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      полная сила
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      40
+    </Box>
+  </ColorBox>
+</Table>
 
-  - [bold]Общение:[/bold] Позволяет общаться с рабами где бы они ни были. Без стоимости.
+- [color=#38c048]Порабощение.[/color] Вы кусаете жертву, и через 15 секунд она становится вашим рабом. Вампиров, чужих рабов и людей с защитой разума поработить нельзя.
+- [color=#38c048]Общение.[/color] Вы говорите со всеми рабами, где бы они ни были.
+- [color=#38c048]Умиротворение.[/color] Выбранный человек на время теряет желание драться.
+- [color=#38c048]Подпространственный обмен.[/color] Вы меняетесь местами с жертвой, после чего она замедляется и видит галлюцинации.
+- [color=#38c048]Поставить приманку.[/color] Вы оставляете свою копию, а сами ненадолго становитесь невидимым.
+- [color=#38c048]Сплотить рабов.[/color] С ваших рабов поблизости снимаются оглушение и сон.
+- [color=#38c048]Псионические волны.[/color] Все враги вокруг вас ненадолго теряют желание драться.
+- [color=#38c048]Кровавая связь.[/color] Пока связь включена, вы и ваши рабы делите весь урон поровну. Она продолжает тратить кровь, пока работает.
+- [color=#38c048]Поддержка лидера.[/color] Ваши рабы поблизости лечатся и получают бодрящие вещества.
+- [color=#38c048]Массовая истерия.[/color] Все вокруг вас видят галлюцинации и теряют ориентацию.
 
-  - [bold]Умиротворение:[/bold] В радиусе 7 тайлов успокаивает человека на 40 секунд - он не может причинять вред. Стоимость: 10 крови.
+## Бестия
 
-  - [bold]Подпространственный обмен:[/bold] Меняетесь местами с жертвой в радиусе 7 тайлов. Жертва замедляется на 4 секунды и видит галлюцинации 15 секунд. Стоимость: 15 крови.
-
-  - [bold]Поставить приманку:[/bold] Создаёт вашу копию, а вы становитесь невидимы на 6 секунд. Стоимость: 30 крови.
-
-  - [bold]Сплотить рабов:[/bold] У всех рабов в радиусе 7 тайлов снимаются отрицательные эффекты. Стоимость: 40 крови.
-
-  - [bold]Кровавая связь:[/bold] Вы и ваши рабы делите весь получаемый урон. Потребляет 5 крови в секунду.
-
-  - [bold]Массовая истерия:[/bold] В радиусе 8 тайлов замедляет жертв на 4 секунды и даёт галлюцинации на 30 секунд. Стоимость: 40 крови.
-
-  - [bold]Псионические волны:[/bold] Создаёт псионическую волну, успокаивающую врагов в радиусе 6 тайлов. Стоимость: 50 крови.
-
-  - [bold]Поддержка Лидера:[/bold] Восстанавливает траллов в радиусе 5 тайлов и вводит стимулирующие реагенты. Стоимость: 5 крови на тралла.
-
-  ## Бестия
-  Специализируется на трофеях-органах жертв. Вы можете собирать органы у живых жертв, получая пассивные и активные бонусы.
+[color=#3a8ae0]Бестия[/color] собирает трофеи. Пожирание поглощает эссенцию органа беспомощной или мёртвой жертвы, и каждый трофей даёт пассивный бонус и усиливает способности. Сам орган остаётся на месте, поэтому жертву потом можно вылечить. Окно трофеев показывает, что вы уже собрали и что это даёт.
 
   <Box>
-    <GuideEntityEmbed Entity="GuidebookVampireCheckTrophies" Caption="Проверить трофеи"/>
-    <GuideEntityEmbed Entity="GuidebookVampireDissect" Caption="Вскрытие"/>
-    <GuideEntityEmbed Entity="GuidebookVampireInfectedTrophy" Caption="Зараженный трофей"/>
+    <GuideEntityEmbed Entity="GuidebookVampireCheckTrophies" Caption="Трофеи"/>
+    <GuideEntityEmbed Entity="GuidebookVampireDissect" Caption="Пожирание"/>
+    <GuideEntityEmbed Entity="GuidebookVampireInfectedTrophy" Caption="Трофей"/>
     <GuideEntityEmbed Entity="GuidebookVampireLunge" Caption="Выпад"/>
-    <GuideEntityEmbed Entity="GuidebookVampireMarkPrey" Caption="Отметить добычу"/>
-    <GuideEntityEmbed Entity="GuidebookVampireMetamorphosisBats" Caption="Метаморфоз Летучие Мыши"/>
+    <GuideEntityEmbed Entity="GuidebookVampireMarkPrey" Caption="Метка"/>
   </Box>
   <Box>
+    <GuideEntityEmbed Entity="GuidebookVampireMetamorphosisBats" Caption="Рой"/>
     <GuideEntityEmbed Entity="GuidebookVampireAnabiosis" Caption="Анабиоз"/>
-    <GuideEntityEmbed Entity="GuidebookVampireSummonBats" Caption="Призвать летучих мышей"/>
-    <GuideEntityEmbed Entity="GuidebookVampireMetamorphosisHound" Caption="Метаморфоз Гончая"/>
-    <GuideEntityEmbed Entity="GuidebookVampireResonantShriek" Caption="Резонансный визг"/>
-    <GuideEntityEmbed Entity="GuidebookVampireLungeFinale" Caption="Финальный рывок"/>
+    <GuideEntityEmbed Entity="GuidebookVampireSummonBats" Caption="Мыши"/>
+    <GuideEntityEmbed Entity="GuidebookVampireMetamorphosisHound" Caption="Гончая"/>
   </Box>
 
-  - [bold]Проверить трофеи:[/bold] Открывает интерфейс с информацией о собранных органах и бонусах к способностям. Без стоимости.
+<Table Columns="3">
+  <ColorBox Color="#113258" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      [bold]Способность[/bold]
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#113258" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      [bold]Жизненная сила[/bold]
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#113258" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      [bold]Цена в крови[/bold]
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      Проверить трофеи
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      100
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      бесплатно
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      Пожирание
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      100
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      10
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      Инфицированный трофей
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      100
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      30
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      Выпад
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      200
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      25
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      Отметить жертву
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      200
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      25
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      Метаморфоз в летучих мышей
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      300
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      45
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      Анабиоз
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      400
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      70
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      Призвать летучих мышей
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      600
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      50
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      Метаморфоз в гончую
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      полная сила
+    </Box>
+  </ColorBox>
+  <ColorBox Color="#1E1E22" OutlineColor="#202020">
+    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
+      60
+    </Box>
+  </ColorBox>
+</Table>
 
-  - [bold]Вскрытие:[/bold] Пока вы держите кого-то за шею, можете вырезать орган. Жертва должна быть жива. Операция длится 15 секунд. Стоимость: 10 крови.
+- [color=#3a8ae0]Проверить трофеи.[/color] Эта способность открывает окно с трофеями, пассивными бонусами и усилениями способностей.
+- [color=#3a8ae0]Пожирание.[/color] Вы выбираете орган и за несколько секунд поглощаете его эссенцию. Жертва при этом получает раны и теряет кровь.
+- [color=#3a8ae0]Инфицированный трофей.[/color] Вы бросаете череп, который ранит, заражает и взрывается.
+- [color=#3a8ae0]Выпад.[/color] Вы бросаетесь на жертву и оглушаете всех вокруг места приземления.
+- [color=#3a8ae0]Отметить жертву.[/color] Метка замедляет цель и постепенно обжигает её.
+- [color=#3a8ae0]Метаморфоз в летучих мышей.[/color] Вы превращаетесь в рой, который может Резонирующим криком бить окна, лампы и людей вокруг.
+- [color=#3a8ae0]Анабиоз.[/color] Вы ложитесь в гроб и спите в нём, чтобы восстановиться. Если гроб разобьют, вы закричите и оглушите всех вокруг.
+- [color=#3a8ae0]Призвать летучих мышей.[/color] Вы призываете от одной до четырёх мышей, которые сражаются за вас.
+- [color=#3a8ae0]Метаморфоз в гончую.[/color] Вы превращаетесь в огромного пса, который может Финальным выпадом прыгать по нескольким жертвам подряд.
 
-  - [bold]Зараженный трофей:[/bold] Запускает череп в сторону жертвы. Урон, шанс заражения и радиус зависят от органов. Стоимость: 30 крови.
+Чем больше трофеев вы собрали, тем сильнее урон, дальность и время действия этих способностей.
 
-  - [bold]Выпад:[/bold] Накидываетесь на жертву, оглушая и вызывая кровотечение у всех в радиусе. Дальность, оглушение и радиус зависят от органов. Стоимость: 25 крови.
+## Особые классы
 
-  - [bold]Отметить добычу:[/bold] Замедляет цель и наносит периодический урон ожогами. Длительность, шанс и урон зависят от органов. Стоимость: 25 крови.
-
-  - [bold]Метаморфоз Летучие Мыши:[/bold] Превращаетесь в летучую мышь. Характеристики зависят от органов. Стоимость: 45 крови.
-
-  - [bold]Анабиоз:[/bold] Создаёт гроб, в котором вы спите 30 секунд, восстанавливая здоровье и очищая организм. При разрушении гроба - оглушающий крик. Стоимость: 70 крови.
-
-  - [bold]Призвать летучих мышей:[/bold] Призывает 1-4 летучих мышей. Вампиры и рабы могут меняться с ними местами. Характеристики мышей зависят от органов. Стоимость: 50 крови.
-
-  - [bold]Метаморфоз Гончая:[/bold] Превращает вас в гончую, подходящую для атаки и разрушения объектов. Характеристики зависят от органов. Стоимость: 60 крови.
-
-  - [bold]Резонансный визг:[/bold] (доступен в форме мыши) Крик, ломающий окна и лампы, оглушающий всех в радиусе. Дальность и оглушение зависят от органов. Стоимость: 40 крови.
-
-  - [bold]Финальный рывок:[/bold] (доступен в форме гончей) Серия прыжков на случайные жертвы. Каждые 10 трофеев дают дополнительный прыжок. Стоимость: 80 крови.
-
+Древний, Вампир старой школы и Дьявольский вампир не появляются в меню выбора, потому что их выдаёт только администрация. Древний владеет силами всех классов сразу, а два других получают свой собственный набор способностей по мере роста.
 </Document>
