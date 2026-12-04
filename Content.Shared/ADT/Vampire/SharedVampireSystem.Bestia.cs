@@ -12,6 +12,7 @@ using System.Numerics;
 using Content.Shared.ADT.Damage.Components;
 using Content.Shared.ADT.Projectiles;
 using Content.Shared.ADT.Vampire.Components;
+using Content.Shared.ADT.Vampire.Prototypes;
 using Content.Shared.Bed.Sleep;
 using Content.Shared.Body;
 using Content.Shared.Body.Components;
@@ -85,7 +86,7 @@ public abstract partial class SharedVampireSystem
         return TryComp<BestiaComponent>(uid, out var bestia) ? bestia.Trophies.GetValueOrDefault(type) : 0;
     }
 
-    public int GetTotalTrophies(EntityUid uid) // todo fix that SHIT
+    public int GetTotalTrophies(EntityUid uid)
     {
         return TryComp<BestiaComponent>(uid, out var bestia) ? bestia.Trophies.Values.Sum() : 0;
     }
@@ -102,24 +103,15 @@ public abstract partial class SharedVampireSystem
 
     private FixedPoint2 GetTrophyAdjustedCost(EntityUid uid, FixedPoint2 cost)
     {
-        var reduction = Math.Min(GetTrophyCount(uid, BestiaOrganType.Liver) * 2, 50);
-        return cost * (1f - reduction / 100f);
+        if (!TryComp<BestiaComponent>(uid, out var bestia))
+            return cost;
+
+        return cost * (1f - Scale(uid, bestia.BloodCostReduction) / 100f);
     }
 
-    private static float CalculateValue(float baseValue, int count, float increment, float maxValue)
+    private float Scale(EntityUid uid, BestiaTrophyScaling scaling)
     {
-        return Math.Min(maxValue, baseValue + count * increment);
-    }
-
-    private static int CalculateCountFromTrophies(int trophies, int baseCount, int step, int maxCount)
-    {
-        return Math.Clamp(baseCount + trophies / step, 1, maxCount);
-    }
-
-    private static float CalculateBonusMultiplier(int count, int max, float percentPerOrgan)
-    {
-        var bonus = Math.Clamp(count * percentPerOrgan, 0, max * percentPerOrgan);
-        return 1f - bonus / 100f;
+        return scaling.Get(GetTrophyCount(uid, scaling.Organ));
     }
 
     private void UpdateBestiaLimits(Entity<VampireComponent> vampire)
@@ -152,31 +144,47 @@ public abstract partial class SharedVampireSystem
 
     private void UpdateTrophyProtections(Entity<VampireComponent> vampire)
     {
-        var eyes = GetTrophyCount(vampire, BestiaOrganType.Eyes);
-        var ears = GetTrophyCount(vampire, BestiaOrganType.Ears);
+        if (!TryComp<BestiaComponent>(vampire, out var bestia))
+            return;
 
-        if (eyes >= 2 || ears >= 4)
-            EnsureComp<FlashImmunityComponent>(vampire);
-
-        if (eyes >= 4)
-            EnsureComp<EyeProtectionComponent>(vampire);
+        foreach (var unlock in bestia.Unlocks)
+        {
+            if (GetTrophyCount(vampire, unlock.Organ) >= unlock.Required)
+                EntityManager.AddComponents(vampire, unlock.Components, false);
+        }
 
         UpdateXrayVision(vampire);
+    }
+
+    public bool HasBestiaXray(EntityUid uid)
+    {
+        if (!TryComp<BestiaComponent>(uid, out var bestia))
+            return false;
+
+        foreach (var unlock in bestia.Unlocks)
+        {
+            if (unlock.Xray && bestia.Trophies.GetValueOrDefault(unlock.Organ) >= unlock.Required)
+                return true;
+        }
+
+        return false;
     }
 
     private void OnBestiaDamageModify(Entity<BestiaComponent> ent, ref DamageModifyEvent args)
     {
         var modifiers = new Dictionary<ProtoId<DamageTypePrototype>, float>();
 
-        foreach (var (organ, types) in ent.Comp.ProtectedDamageTypes)
+        foreach (var protection in ent.Comp.Protections)
         {
-            var percent = ent.Comp.ProtectionPerTrophy.GetValueOrDefault(organ);
-            var multiplier = CalculateBonusMultiplier(ent.Comp.Trophies.GetValueOrDefault(organ), GetMaxTrophies(ent.Comp, organ), percent);
+            var percent = protection.Percent.Get(ent.Comp.Trophies.GetValueOrDefault(protection.Percent.Organ));
+            var multiplier = 1f - Math.Clamp(percent, 0f, 100f) / 100f;
             if (multiplier >= 1f)
                 continue;
 
-            foreach (var type in types)
+            foreach (var type in protection.Types)
+            {
                 modifiers[type] = modifiers.TryGetValue(type, out var existing) ? existing * multiplier : multiplier;
+            }
         }
 
         if (modifiers.Count == 0)
@@ -191,8 +199,8 @@ public abstract partial class SharedVampireSystem
 
     private void OnBestiaStaminaModify(Entity<BestiaComponent> ent, ref BeforeStaminaDamageEvent args)
     {
-        var lungs = ent.Comp.Trophies.GetValueOrDefault(BestiaOrganType.Lungs);
-        args.Value *= CalculateBonusMultiplier(lungs, ent.Comp.MaxCriticalTrophies, 5f);
+        var percent = ent.Comp.StaminaProtection.Get(ent.Comp.Trophies.GetValueOrDefault(ent.Comp.StaminaProtection.Organ));
+        args.Value *= 1f - Math.Clamp(percent, 0f, 100f) / 100f;
     }
 
     private void OnAbsorptionHit(Entity<VampireBloodAbsorptionComponent> ent, ref MeleeHitEvent args)
@@ -209,9 +217,6 @@ public abstract partial class SharedVampireSystem
                 continue;
 
             if (TryComp<SSDIndicatorComponent>(hit, out var ssd) && ssd.IsSSD)
-                continue;
-
-            if (IsNonPlayerHumanoid(hit))
                 continue;
 
             AddBlood((ent.Comp.VampireOwner, vampire), ent.Comp.BloodStealAmount);
@@ -322,56 +327,48 @@ public abstract partial class SharedVampireSystem
         return (Color.InterpolateBetween(Color.Orange, Color.YellowGreen, (float) current / max), false);
     }
 
-    private void AddPassive(List<PassiveBonusInfo> list, string key, double value, int count, int max)
+    private void AddPassive(List<PassiveBonusInfo> list, BestiaComponent bestia, BestiaTrophyScaling scaling)
     {
-        var (color, maxed) = GetOrganProgressColor(count, max);
-        list.Add(new PassiveBonusInfo
-        {
-            Text = Loc.GetString(key, ("value", Math.Round(value, 2))),
-            Color = color,
-            IsMaxed = maxed,
-        });
-    }
+        if (scaling.Description is not { } description)
+            return;
 
-    private void AddUnlockPassive(List<PassiveBonusInfo> list, string key, int count, int required, int max)
-    {
-        var unlocked = count >= required;
-        var (color, maxed) = GetOrganProgressColor(count, max);
+        var count = bestia.Trophies.GetValueOrDefault(scaling.Organ);
+        var (color, maxed) = GetOrganProgressColor(count, GetMaxTrophies(bestia, scaling.Organ));
         list.Add(new PassiveBonusInfo
         {
-            Text = Loc.GetString(key, ("unlocked", unlocked ? "yes" : "no"), ("required", required)),
-            Color = unlocked ? color : Color.Orange,
+            Text = Loc.GetString(description, ("value", Math.Round(scaling.Get(count), 2))),
+            Color = color,
             IsMaxed = maxed,
         });
     }
 
     private List<PassiveBonusInfo> GetPassiveBonuses(BestiaComponent bestia)
     {
-        var heart = bestia.Trophies.GetValueOrDefault(BestiaOrganType.Heart);
-        var lungs = bestia.Trophies.GetValueOrDefault(BestiaOrganType.Lungs);
-        var liver = bestia.Trophies.GetValueOrDefault(BestiaOrganType.Liver);
-        var kidneys = bestia.Trophies.GetValueOrDefault(BestiaOrganType.Kidneys);
-        var eyes = bestia.Trophies.GetValueOrDefault(BestiaOrganType.Eyes);
-        var stomach = bestia.Trophies.GetValueOrDefault(BestiaOrganType.Stomach);
-        var ears = bestia.Trophies.GetValueOrDefault(BestiaOrganType.Ears);
-        var critical = bestia.MaxCriticalTrophies;
-        var regular = bestia.MaxRegularTrophies;
+        var list = new List<PassiveBonusInfo>();
+        foreach (var protection in bestia.Protections)
+        {
+            AddPassive(list, bestia, protection.Percent);
+        }
 
-        var list = new List<PassiveBonusInfo>(); // TOFO REFACTOR THAT SHIT
-        AddPassive(list, "vampire-bestia-passive-brute-protection", heart * 5, heart, critical);
-        AddPassive(list, "vampire-bestia-passive-burn-protection", heart * 5, heart, critical);
-        AddPassive(list, "vampire-bestia-passive-oxy-protection", lungs * 5, lungs, critical);
-        AddPassive(list, "vampire-bestia-passive-stamina", lungs * 5, lungs, critical);
-        AddPassive(list, "vampire-bestia-passive-toxin-protection", liver * 3, liver, regular);
-        AddPassive(list, "vampire-bestia-passive-blood-cost-reduction", Math.Min(liver * 2, 50), liver, regular);
-        AddPassive(list, "vampire-bestia-passive-suck-rate", kidneys * 0.1, kidneys, regular);
-        AddPassive(list, "vampire-bestia-passive-cellular-protection", kidneys * 3, kidneys, regular);
-        AddUnlockPassive(list, "vampire-bestia-passive-flash-protection", eyes, 2, regular);
-        AddUnlockPassive(list, "vampire-bestia-passive-welding-protection", eyes, 4, regular);
-        AddUnlockPassive(list, "vampire-bestia-passive-xray-vision", eyes, 8, regular);
-        AddUnlockPassive(list, "vampire-bestia-passive-bang-protection", ears, 4, regular);
-        AddPassive(list, "vampire-bestia-passive-blood-gain", stomach * 0.5, stomach, regular);
-        AddPassive(list, "vampire-bestia-passive-healing-efficiency", stomach * 3, stomach, regular);
+        AddPassive(list, bestia, bestia.StaminaProtection);
+        AddPassive(list, bestia, bestia.BloodCostReduction);
+        AddPassive(list, bestia, bestia.BiteDelayReduction);
+        AddPassive(list, bestia, bestia.BiteBloodBonus);
+        AddPassive(list, bestia, bestia.HealingBonus);
+
+        foreach (var unlock in bestia.Unlocks)
+        {
+            var count = bestia.Trophies.GetValueOrDefault(unlock.Organ);
+            var unlocked = count >= unlock.Required;
+            var (color, maxed) = GetOrganProgressColor(count, GetMaxTrophies(bestia, unlock.Organ));
+            list.Add(new PassiveBonusInfo
+            {
+                Text = Loc.GetString(unlock.Description, ("unlocked", unlocked ? "yes" : "no"), ("required", unlock.Required)),
+                Color = unlocked ? color : Color.Orange,
+                IsMaxed = maxed,
+            });
+        }
+
         return list;
     }
 
@@ -386,53 +383,18 @@ public abstract partial class SharedVampireSystem
 
     private List<OrganBonusDetail> GetBonusesForAbility(BestiaComponent bestia, EntityUid action)
     {
-        var heart = bestia.Trophies.GetValueOrDefault(BestiaOrganType.Heart);
-        var lungs = bestia.Trophies.GetValueOrDefault(BestiaOrganType.Lungs);
-        var liver = bestia.Trophies.GetValueOrDefault(BestiaOrganType.Liver);
-        var kidneys = bestia.Trophies.GetValueOrDefault(BestiaOrganType.Kidneys);
-        var eyes = bestia.Trophies.GetValueOrDefault(BestiaOrganType.Eyes);
-        var stomach = bestia.Trophies.GetValueOrDefault(BestiaOrganType.Stomach);
-        var critical = bestia.MaxCriticalTrophies;
-        var regular = bestia.MaxRegularTrophies;
         var list = new List<OrganBonusDetail>();
+        if (Actions.GetEvent(action) is not IBestiaScaledAction scaled)
+            return list;
 
-        switch (Actions.GetEvent(action))
+        foreach (var scaling in scaled.Scalings)
         {
-            case VampireInfectedTrophyActionEvent:
-                AddBonus(list, Loc.GetString("vampire-bestia-bonus-infected-trophy-heart", ("value", heart * 0.5f)), heart, critical);
-                AddBonus(list, Loc.GetString("vampire-bestia-bonus-infected-trophy-liver", ("value", Math.Min(40, liver * 3))), liver, regular);
-                AddBonus(list, Loc.GetString("vampire-bestia-bonus-infected-trophy-eyes", ("value", Math.Min(0.525f, eyes * 0.035f))), eyes, regular);
-                AddBonus(list, Loc.GetString("vampire-bestia-bonus-infected-trophy-stomach", ("value", Math.Min(5, stomach))), stomach, regular);
-                break;
-            case VampireLungeActionEvent:
-                AddBonus(list, Loc.GetString("vampire-bestia-bonus-lunge-heart", ("value", heart * 0.5f)), heart, critical);
-                AddBonus(list, Loc.GetString("vampire-bestia-bonus-lunge-lungs", ("value", Math.Min(11, 5 + lungs))), lungs, critical);
-                AddBonus(list, Loc.GetString("vampire-bestia-bonus-lunge-kidneys", ("value", Math.Min(50, 5 + kidneys * 5))), kidneys, regular);
-                AddBonus(list, Loc.GetString("vampire-bestia-bonus-lunge-stomach", ("value", Math.Min(1.5f, 0.5f + stomach * 0.5f))), stomach, regular);
-                break;
-            case VampireMarkPreyActionEvent:
-                AddBonus(list, Loc.GetString("vampire-bestia-bonus-mark-prey-heart", ("damage", Math.Min(6, heart)), ("chance", Math.Min(60, heart * 10))), heart, critical);
-                AddBonus(list, Loc.GetString("vampire-bestia-bonus-mark-prey-eyes", ("value", Math.Min(8f, 3f + eyes * 0.5f))), eyes, regular);
-                AddBonus(list, Loc.GetString("vampire-bestia-bonus-mark-prey-kidneys", ("value", Math.Min(15, 5 + kidneys))), kidneys, regular);
-                break;
-            case VampireMetamorphosisBatsActionEvent:
-                AddBonus(list, Loc.GetString("vampire-bestia-bonus-metamorphosis-bats-heart", ("health", Math.Min(250f, 130f + heart * 20f)), ("damage", Math.Min(8f, heart * 0.75f))), heart, critical);
-                AddBonus(list, Loc.GetString("vampire-bestia-bonus-metamorphosis-bats-lungs", ("value", Math.Min(30, lungs * 5))), lungs, critical);
-                AddBonus(list, Loc.GetString("vampire-bestia-bonus-metamorphosis-bats-liver", ("value", Math.Min(3f, liver * 0.5f))), liver, regular);
-                AddBonus(list, Loc.GetString("vampire-bestia-bonus-metamorphosis-bats-kidneys", ("value", Math.Min(10, 1 + kidneys))), kidneys, regular);
-                break;
-            case VampireSummonBatsActionEvent:
-                AddBonus(list, Loc.GetString("vampire-bestia-bonus-summon-bats-heart", ("health", Math.Min(140f, 80f + heart * 10f)), ("damage", Math.Min(6f, heart * 0.75f))), heart, critical);
-                AddBonus(list, Loc.GetString("vampire-bestia-bonus-summon-bats-lungs", ("value", Math.Min(60, lungs * 10))), lungs, critical);
-                AddBonus(list, Loc.GetString("vampire-bestia-bonus-summon-bats-liver", ("value", Math.Min(10f, liver * 0.5f))), liver, regular);
-                AddBonus(list, Loc.GetString("vampire-bestia-bonus-summon-bats-kidneys", ("value", kidneys)), kidneys, regular);
-                break;
-            case VampireMetamorphosisHoundActionEvent:
-                AddBonus(list, Loc.GetString("vampire-bestia-bonus-metamorphosis-hound-heart", ("health", Math.Min(320f, 140f + heart * 30f)), ("damage", Math.Min(6, heart))), heart, critical);
-                AddBonus(list, Loc.GetString("vampire-bestia-bonus-metamorphosis-hound-lungs", ("value", Math.Min(30, lungs * 5))), lungs, critical);
-                AddBonus(list, Loc.GetString("vampire-bestia-bonus-metamorphosis-hound-kidneys", ("value", kidneys)), kidneys, regular);
-                AddBonus(list, Loc.GetString("vampire-bestia-bonus-metamorphosis-hound-liver", ("value", Math.Min(10f, liver * 0.5f))), liver, regular);
-                break;
+            if (scaling.Description is not { } description)
+                continue;
+
+            var count = bestia.Trophies.GetValueOrDefault(scaling.Organ);
+            var value = Math.Round(scaling.Get(count), 2);
+            AddBonus(list, Loc.GetString(description, ("value", value)), count, GetMaxTrophies(bestia, scaling.Organ));
         }
 
         return list;
@@ -524,6 +486,9 @@ public abstract partial class SharedVampireSystem
         bestia.DevourTarget = args.Target;
         Dirty(ent, bestia);
         Ui.TryOpenUi(ent.Owner, VampireUiKey.Devour, args.Performer, true);
+
+        if (Net.IsServer)
+            Ui.SetUiState(ent.Owner, VampireUiKey.Devour, new VampireDevourBoundUserInterfaceState(GetDevourableOrgans(bestia, args.Target)));
     }
 
     private void OnDevourOrganSelected(Entity<VampireComponent> ent, ref VampireDevourOrganSelectedMessage args)
@@ -632,26 +597,21 @@ public abstract partial class SharedVampireSystem
 
         args.Handled = true;
 
-        var heart = GetTrophyCount(ent, BestiaOrganType.Heart);
-        var liver = GetTrophyCount(ent, BestiaOrganType.Liver);
-        var eyes = GetTrophyCount(ent, BestiaOrganType.Eyes);
-        var stomach = GetTrophyCount(ent, BestiaOrganType.Stomach);
-
         var shooterPos = TransformSys.GetMapCoordinates(args.Performer).Position;
         var direction = (TransformSys.GetMapCoordinates(args.Target).Position - shooterPos).Normalized();
         var projectile = PredictedSpawnAtPosition(args.ProjectileId, Transform(args.Performer).Coordinates);
 
         if (TryComp<ProjectileComponent>(projectile, out var projectileComp))
-            projectileComp.Damage *= 1f + heart * 0.5f;
+            projectileComp.Damage *= Scale(ent, args.DamageMultiplier);
 
         if (TryComp<ProjectileAoEComponent>(projectile, out var aoe))
-            aoe.DamageRadius += CalculateValue(0f, stomach, 1f, 5f);
+            aoe.DamageRadius += Scale(ent, args.ExtraRadius);
 
         if (TryComp<ProjectileInfectComponent>(projectile, out var infect))
-            infect.Prob = CalculateValue(0f, liver, 0.03f, 0.4f);
+            infect.Prob = Scale(ent, args.InfectChance);
 
         if (TryComp<TimedDespawnComponent>(projectile, out var despawn))
-            despawn.Lifetime = CalculateValue(0f, eyes, 0.035f, 0.525f);
+            despawn.Lifetime = Scale(ent, args.Lifetime);
 
         _gun.ShootProjectile(projectile, direction, Vector2.Zero, null, args.Performer, SharedGunSystem.ProjectileSpeed / 2);
     }
@@ -661,18 +621,14 @@ public abstract partial class SharedVampireSystem
         if (args.Handled)
             return;
 
-        var heart = GetTrophyCount(ent, BestiaOrganType.Heart);
-        var lungs = GetTrophyCount(ent, BestiaOrganType.Lungs);
-        var kidneys = GetTrophyCount(ent, BestiaOrganType.Kidneys);
-        var stomach = GetTrophyCount(ent, BestiaOrganType.Stomach);
-
         var lunge = new VampireLungeComponent
         {
             Body = ent,
-            Radius = CalculateValue(0.5f, stomach, 0.5f, 1.5f),
-            StunSeconds = CalculateValue(0.5f, heart, 0.5f, float.MaxValue),
-            BloodAmount = CalculateValue(5, kidneys, 5f, 50f),
-            MaxRange = CalculateValue(5f, lungs, 1f, 11f)
+            Radius = Scale(ent, args.Radius),
+            StunSeconds = Scale(ent, args.Stun),
+            BloodAmount = Scale(ent, args.BloodSteal),
+            MaxRange = Scale(ent, args.Range),
+            Impact = args.Impact,
         };
 
         LaunchLunge(args.Performer, TransformSys.ToMapCoordinates(args.Target).Position, lunge);
@@ -687,8 +643,8 @@ public abstract partial class SharedVampireSystem
         if (distance <= 0.01f)
             return;
 
-        var speed = Math.Max(5f, distance / 0.5f);
-        Throwing.TryThrow(performer, raw.Normalized() * distance, speed, compensateFriction: true);
+        var speed = settings.Speed;
+        Dash(performer, targetPos, distance, speed);
 
         if (Net.IsClient)
             return;
@@ -701,6 +657,8 @@ public abstract partial class SharedVampireSystem
         lunge.StealBlood = settings.StealBlood;
         lunge.JumpsLeft = settings.JumpsLeft;
         lunge.MaxRange = settings.MaxRange;
+        lunge.Speed = settings.Speed;
+        lunge.Impact = settings.Impact;
         lunge.ImpactTime = Timing.CurTime + TimeSpan.FromSeconds(distance / speed);
     }
 
@@ -712,6 +670,8 @@ public abstract partial class SharedVampireSystem
         {
             if (now < lunge.ImpactTime)
                 continue;
+
+            PlayImpact(uid, lunge.Impact, false);
 
             foreach (var body in Lookup.GetEntitiesInRange<BodyComponent>(Transform(uid).Coordinates, lunge.Radius))
             {
@@ -742,8 +702,8 @@ public abstract partial class SharedVampireSystem
             var next = Random.Pick(victims);
             var targetPos = TransformSys.GetWorldPosition(next);
             var distance = Math.Min(lunge.MaxRange, (targetPos - TransformSys.GetWorldPosition(uid)).Length());
-            var speed = Math.Max(5f, distance / 0.5f);
-            Throwing.TryThrow(uid, (targetPos - TransformSys.GetWorldPosition(uid)).Normalized() * distance, speed, compensateFriction: true);
+            var speed = lunge.Speed;
+            Dash(uid, targetPos, distance, speed);
             lunge.ImpactTime = now + lunge.JumpInterval + TimeSpan.FromSeconds(distance / speed);
         }
     }
@@ -761,18 +721,14 @@ public abstract partial class SharedVampireSystem
         if (args.Handled || ent.Owner == args.Target)
             return;
 
-        var heart = GetTrophyCount(ent, BestiaOrganType.Heart);
-        var kidneys = GetTrophyCount(ent, BestiaOrganType.Kidneys);
-        var eyes = GetTrophyCount(ent, BestiaOrganType.Eyes);
-
-        var maxRange = CalculateValue(3f, eyes, 0.5f, 8f);
+        var maxRange = Scale(ent, args.Range);
         if ((TransformSys.GetWorldPosition(args.Target) - TransformSys.GetWorldPosition(ent)).Length() > maxRange)
         {
             Popup.PopupEntity(Loc.GetString("vampire-bestia-mark-too-far"), ent, ent, PopupType.SmallCaution);
             return;
         }
 
-        var duration = TimeSpan.FromSeconds(CalculateValue(5f, kidneys, 1f, 15f));
+        var duration = TimeSpan.FromSeconds(Scale(ent, args.Duration));
         MovementMod.TryUpdateMovementSpeedModDuration(args.Target, args.SlowdownStatusEffect, duration, 0.5f);
 
         if (Net.IsServer)
@@ -781,12 +737,12 @@ public abstract partial class SharedVampireSystem
             mark.Vampire = ent;
             mark.EndTime = Timing.CurTime + duration;
             mark.NextTick = Timing.CurTime + TimeSpan.FromSeconds(1);
-            mark.Chance = CalculateValue(0f, heart, 0.1f, 0.6f);
+            mark.Chance = Scale(ent, args.BurnChance);
             mark.Damage = new DamageSpecifier
             {
                 DamageDict =
                 {
-                    { args.DamageType, CalculateValue(0f, heart, 1f, 6f) },
+                    { args.DamageType, Scale(ent, args.BurnDamage) },
                 },
             };
         }
@@ -815,14 +771,16 @@ public abstract partial class SharedVampireSystem
         }
     }
 
-    private bool TryRevertForm(EntityUid performer, EntProtoId reappearEffect)
+    private bool TryRevertForm(EntityUid performer, EntProtoId? reappearEffect)
     {
         if (!HasComp<VampirePolymorphComponent>(performer))
             return false;
 
         if (Net.IsServer)
         {
-            SpawnAtPosition(reappearEffect, Transform(performer).Coordinates);
+            if (reappearEffect is { } effect)
+                SpawnAtPosition(effect, Transform(performer).Coordinates);
+
             RevertPolymorph(performer);
         }
 
@@ -896,14 +854,15 @@ public abstract partial class SharedVampireSystem
             return;
         }
 
-        var heart = GetTrophyCount(ent, BestiaOrganType.Heart);
+        SetFormActionActive(args.Action, true);
+
         ApplyFormStats(bats,
-            CalculateValue(130f, heart, 20f, 250f),
-            CalculateValue(0f, heart, 0.75f, 8f),
+            Scale(ent, args.Health),
+            Scale(ent, args.BonusDamage),
             args.BonusDamageType,
-            CalculateValue(1f, GetTrophyCount(ent, BestiaOrganType.Lungs), 0.05f, 1.3f),
-            CalculateValue(1f, GetTrophyCount(ent, BestiaOrganType.Kidneys), 1f, 10f),
-            CalculateValue(0f, GetTrophyCount(ent, BestiaOrganType.Liver), 0.5f, 3f),
+            Scale(ent, args.SpeedMultiplier),
+            Scale(ent, args.HealMultiplier),
+            Scale(ent, args.BloodSteal),
             ent);
     }
 
@@ -929,14 +888,15 @@ public abstract partial class SharedVampireSystem
             return;
         }
 
-        var heart = GetTrophyCount(ent, BestiaOrganType.Heart);
+        SetFormActionActive(args.Action, true);
+
         ApplyFormStats(hound,
-            CalculateValue(140f, heart, 30f, 320f),
-            CalculateValue(0f, heart, 1f, 6f),
+            Scale(ent, args.Health),
+            Scale(ent, args.BonusDamage),
             args.BonusDamageType,
-            CalculateValue(1f, GetTrophyCount(ent, BestiaOrganType.Lungs), 0.05f, 1.3f),
-            CalculateValue(1f, GetTrophyCount(ent, BestiaOrganType.Kidneys), 1f, 10f),
-            CalculateValue(0f, GetTrophyCount(ent, BestiaOrganType.Liver), 0.5f, 10f),
+            Scale(ent, args.SpeedMultiplier),
+            Scale(ent, args.HealMultiplier),
+            Scale(ent, args.BloodSteal),
             ent);
     }
 
@@ -980,11 +940,7 @@ public abstract partial class SharedVampireSystem
         if (Net.IsClient)
             return;
 
-        var heart = GetTrophyCount(ent, BestiaOrganType.Heart);
-        var lungs = GetTrophyCount(ent, BestiaOrganType.Lungs);
-        var liver = GetTrophyCount(ent, BestiaOrganType.Liver);
-        var kidneys = GetTrophyCount(ent, BestiaOrganType.Kidneys);
-        var count = CalculateCountFromTrophies(GetTotalTrophies(ent), 1, 20, 4);
+        var count = Math.Min(args.MaxBats, 1 + GetTotalTrophies(ent) / args.TrophiesPerBat);
 
         for (var i = 0; i < count; i++)
         {
@@ -992,12 +948,12 @@ public abstract partial class SharedVampireSystem
             var bat = SpawnAtPosition(args.BatsProto, Transform(args.Performer).Coordinates.Offset(offset));
 
             ApplyFormStats(bat,
-                CalculateValue(80f, heart, 10f, 140f),
-                CalculateValue(0f, heart, 0.75f, 6f),
+                Scale(ent, args.Health),
+                Scale(ent, args.BonusDamage),
                 args.BonusDamageType,
-                CalculateValue(1f, lungs, 0.1f, 1.6f),
-                Math.Max(1, kidneys),
-                CalculateValue(0f, liver, 0.5f, 10f),
+                Scale(ent, args.SpeedMultiplier),
+                Scale(ent, args.HealMultiplier),
+                Scale(ent, args.BloodSteal),
                 ent);
         }
     }
@@ -1010,21 +966,21 @@ public abstract partial class SharedVampireSystem
         args.Handled = true;
 
         var vampire = ent.Comp.Body;
-        var range = CalculateValue(2f, GetTrophyCount(vampire, BestiaOrganType.Stomach), 0.33f, 5f);
-        var stun = CalculateValue(0.5f, GetTrophyCount(vampire, BestiaOrganType.Heart), 0.33f, 2f);
+        var range = Scale(vampire, args.Range);
+        var stun = Scale(vampire, args.Stun);
 
         Audio.PlayPredicted(args.Sound, ent, ent);
+        PlayImpact(ent, args.Impact);
 
         foreach (var target in Lookup.GetEntitiesInRange<DamageableComponent>(Transform(ent).Coordinates, range))
         {
             if (HasComp<MobStateComponent>(target))
                 continue;
 
-            var isGlass = TryComp<PhysicsComponent>(target, out var physics) && physics.CollisionLayer == (int) Content.Shared.Physics.CollisionGroup.GlassLayer;
-            if (!isGlass && !IsLightSource(target))
+            if (!_tag.HasTag(target.Owner, args.WindowTag) && !IsLightSource(target))
                 continue;
 
-            Damage.TryChangeDamage(target.Owner, args.Damage, true);
+            Damage.TryChangeDamage(target.Owner, args.Damage, true, origin: ent);
         }
 
         foreach (var mob in Lookup.GetEntitiesInRange<MobStateComponent>(Transform(ent).Coordinates, range))
@@ -1034,18 +990,13 @@ public abstract partial class SharedVampireSystem
         }
     }
 
-    protected virtual bool IsLightSource(EntityUid uid)
-    {
-        return false;
-    }
-
     private void OnLungeFinale(Entity<VampirePolymorphComponent> ent, ref VampireLungeFinaleActionEvent args)
     {
         if (args.Handled || !HasComp<VampireComponent>(ent.Comp.Body))
             return;
 
         var vampire = ent.Comp.Body;
-        var range = CalculateValue(5f, GetTrophyCount(vampire, BestiaOrganType.Lungs), 0.5f, 8f);
+        var range = Scale(vampire, args.Range);
         var victims = GetLungeVictims(ent, range);
         if (victims.Count == 0)
         {
@@ -1061,12 +1012,13 @@ public abstract partial class SharedVampireSystem
         var settings = new VampireLungeComponent
         {
             Body = vampire,
-            Radius = CalculateValue(0.5f, GetTrophyCount(vampire, BestiaOrganType.Stomach), 0.5f, 1.5f),
-            StunSeconds = CalculateValue(0.5f, GetTrophyCount(vampire, BestiaOrganType.Heart), 0.5f, float.MaxValue),
-            BloodAmount = CalculateValue(5, GetTrophyCount(vampire, BestiaOrganType.Kidneys), 5f, 50f),
+            Radius = Scale(vampire, args.Radius),
+            StunSeconds = Scale(vampire, args.Stun),
+            BloodAmount = Scale(vampire, args.BloodSteal),
             StealBlood = true,
-            JumpsLeft = CalculateCountFromTrophies(GetTotalTrophies(vampire), 1, 10, 5) - 1,
-            MaxRange = range
+            Impact = args.Impact,
+            JumpsLeft = Math.Min(args.MaxJumps, 1 + GetTotalTrophies(vampire) / args.TrophiesPerJump) - 1,
+            MaxRange = range,
         };
 
         LaunchLunge(ent, TransformSys.GetWorldPosition(Random.Pick(victims)), settings);

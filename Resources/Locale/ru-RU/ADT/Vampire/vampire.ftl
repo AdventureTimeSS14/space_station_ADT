@@ -95,13 +95,7 @@ vampire-enthall-already = Эта цель уже служит вам.
 vampire-enthall-success = { CAPITALIZE($target) } теперь ваш раб.
 vampire-enthrall-target-warning = Чужая воля проникает в ваш разум.
 vampire-no-thrall = У вас нет рабов.
-vampire-commune-title = Связь с рабами
-vampire-commune-prompt = Сообщение
-vampire-commune-default-message = Вы слышите голос у себя в голове.
 vampire-pacify-failed = Эту цель нельзя умиротворить.
-vampire-thrall-commune-title = Связь с хозяином
-vampire-thrall-commune-prompt = Что вы хотите передать хозяину и другим слугам?
-vampire-thrall-commune-message = { $name } шепчет в вашем разуме «{ $message }».
 
 # Variants
 vampire-disease-success = Вы заразили жертву могильной лихорадкой.
@@ -142,8 +136,7 @@ vampire-bestia-anabiosis-polymorphed = Вы не можете впасть в а
 vampire-bestia-mark-too-far = Добыча находится слишком далеко.
 vampire-bestia-lunge-no-targets = Рядом нет добычи, на которую можно броситься.
 
-vampire-bestia-passive-brute-protection = Травмы ранят вас на { $value }% слабее.
-vampire-bestia-passive-burn-protection = Ожоги ранят вас на { $value }% слабее.
+vampire-bestia-passive-physical-protection = Травмы, ожоги и электричество ранят вас на { $value }% слабее.
 vampire-bestia-passive-oxy-protection = Удушье вредит вам на { $value }% слабее.
 vampire-bestia-passive-stamina = Вы теряете выносливость на { $value }% медленнее.
 vampire-bestia-passive-toxin-protection = Токсины вредят вам на { $value }% слабее.
@@ -173,34 +166,11 @@ vampire-bestia-passive-bang-protection =
        *[other] Защита от светошумовых гранат откроется, когда число трофеев ушей дойдёт до { $required }.
     }
 
-vampire-bestia-bonus-infected-trophy-heart = Трофеи сердца увеличивают урон снаряда на { $value }.
-vampire-bestia-bonus-infected-trophy-liver = Трофеи печени повышают шанс заражения на { $value }%.
-vampire-bestia-bonus-infected-trophy-eyes = Трофеи глаз продлевают полёт снаряда на { $value } секунды.
-vampire-bestia-bonus-infected-trophy-stomach = Трофеи желудка расширяют радиус взрыва до { $value } тайлов.
 
-vampire-bestia-bonus-lunge-heart = Трофеи сердца продлевают оглушение на { $value } секунды.
-vampire-bestia-bonus-lunge-lungs = Трофеи лёгких увеличивают дальность рывка до { $value } тайлов.
-vampire-bestia-bonus-lunge-kidneys = Трофеи почек позволяют красть до { $value } крови за удар.
-vampire-bestia-bonus-lunge-stomach = Трофеи желудка расширяют радиус удара до { $value } тайлов.
 
-vampire-bestia-bonus-mark-prey-heart = Трофеи сердца дают метке шанс { $chance }% обжечь цель на { $damage } урона.
-vampire-bestia-bonus-mark-prey-eyes = Трофеи глаз увеличивают дальность метки до { $value } тайлов.
-vampire-bestia-bonus-mark-prey-kidneys = Трофеи почек продлевают метку до { $value } секунд.
 
-vampire-bestia-bonus-metamorphosis-bats-heart = Трофеи сердца дают рою { $health } здоровья и { $damage } дополнительного урона.
-vampire-bestia-bonus-metamorphosis-bats-lungs = Трофеи лёгких ускоряют рой на { $value }%.
-vampire-bestia-bonus-metamorphosis-bats-liver = Трофеи печени приносят вам { $value } крови за каждый укус роя.
-vampire-bestia-bonus-metamorphosis-bats-kidneys = Трофеи почек умножают самолечение роя на { $value }.
 
-vampire-bestia-bonus-summon-bats-heart = Трофеи сердца дают каждой мыши { $health } здоровья и { $damage } дополнительного урона.
-vampire-bestia-bonus-summon-bats-lungs = Трофеи лёгких ускоряют мышей на { $value }%.
-vampire-bestia-bonus-summon-bats-liver = Трофеи печени приносят вам { $value } крови за каждый укус мыши.
-vampire-bestia-bonus-summon-bats-kidneys = Трофеи почек умножают самолечение мышей на { $value }.
 
-vampire-bestia-bonus-metamorphosis-hound-heart = Трофеи сердца дают гончей { $health } здоровья и { $damage } дополнительного урона.
-vampire-bestia-bonus-metamorphosis-hound-lungs = Трофеи лёгких ускоряют гончую на { $value }%.
-vampire-bestia-bonus-metamorphosis-hound-kidneys = Трофеи почек умножают самолечение гончей на { $value }.
-vampire-bestia-bonus-metamorphosis-hound-liver = Трофеи печени приносят вам { $value } крови за каждый укус гончей.
 
 # Effects
 reagent-effect-guidebook-vampire-blood-restore =
@@ -224,3 +194,40 @@ cmd-vampire_vitae-error-args = Команде нужны два аргумент
 cmd-vampire_vitae-error-amount = Количество должно быть положительным целым числом.
 cmd-vampire_vitae-success = Сущность { $entity } получила { $amount } жизненной силы.
 cmd-vampire_vitae-hint-amount = <количество>
+
+language-ADTVampireCollectiveMind-name = Кровная связь
+language-ADTVampireCollectiveMind-description = Это телепатическая связь вампира-Данталиона с его рабами, и слышат её только они сами.
+
+vampire-form-revert-name = [color=purple]Вернуть облик[/color]
+vampire-form-revert-desc = Вы покидаете эту форму и возвращаетесь в своё обычное тело.
+
+vampire-bestia-bonus-infected-trophy-heart = Трофеи сердца умножают урон снаряда на { $value }.
+vampire-bestia-bonus-infected-trophy-liver = Трофеи печени дают снаряду шанс { $value } заразить цель.
+vampire-bestia-bonus-infected-trophy-eyes = Трофеи глаз продлевают полёт снаряда до { $value } секунды.
+vampire-bestia-bonus-infected-trophy-stomach = Трофеи желудка расширяют радиус взрыва на { $value } тайла.
+vampire-bestia-bonus-lunge-heart = Трофеи сердца продлевают оглушение до { $value } секунды.
+vampire-bestia-bonus-lunge-lungs = Трофеи лёгких увеличивают дальность выпада до { $value } тайлов.
+vampire-bestia-bonus-lunge-finale-lungs = Трофеи лёгких позволяют искать жертв в { $value } тайлах.
+vampire-bestia-bonus-lunge-kidneys = Трофеи почек выпускают у каждой жертвы до { $value } крови.
+vampire-bestia-bonus-lunge-stomach = Трофеи желудка расширяют радиус удара до { $value } тайла.
+vampire-bestia-bonus-mark-prey-chance = Трофеи сердца дают метке шанс { $value } обжечь цель.
+vampire-bestia-bonus-mark-prey-heart = Трофеи сердца усиливают ожог метки до { $value } урона.
+vampire-bestia-bonus-mark-prey-eyes = Трофеи глаз увеличивают дальность метки до { $value } тайлов.
+vampire-bestia-bonus-mark-prey-kidneys = Трофеи почек продлевают метку до { $value } секунд.
+vampire-bestia-bonus-metamorphosis-bats-health = Трофеи сердца дают рою { $value } здоровья.
+vampire-bestia-bonus-metamorphosis-bats-heart = Трофеи сердца дают рою { $value } дополнительного урона.
+vampire-bestia-bonus-metamorphosis-bats-lungs = Трофеи лёгких умножают скорость роя на { $value }.
+vampire-bestia-bonus-metamorphosis-bats-kidneys = Трофеи почек умножают самолечение роя на { $value }.
+vampire-bestia-bonus-metamorphosis-bats-liver = Трофеи печени приносят вам { $value } крови за каждый укус роя.
+vampire-bestia-bonus-metamorphosis-hound-health = Трофеи сердца дают гончей { $value } здоровья.
+vampire-bestia-bonus-metamorphosis-hound-heart = Трофеи сердца дают гончей { $value } дополнительного урона.
+vampire-bestia-bonus-metamorphosis-hound-lungs = Трофеи лёгких умножают скорость гончей на { $value }.
+vampire-bestia-bonus-metamorphosis-hound-kidneys = Трофеи почек умножают самолечение гончей на { $value }.
+vampire-bestia-bonus-metamorphosis-hound-liver = Трофеи печени приносят вам { $value } крови за каждый укус гончей.
+vampire-bestia-bonus-summon-bats-health = Трофеи сердца дают каждой мыши { $value } здоровья.
+vampire-bestia-bonus-summon-bats-heart = Трофеи сердца дают каждой мыши { $value } дополнительного урона.
+vampire-bestia-bonus-summon-bats-lungs = Трофеи лёгких умножают скорость мышей на { $value }.
+vampire-bestia-bonus-summon-bats-kidneys = Трофеи почек умножают самолечение мышей на { $value }.
+vampire-bestia-bonus-summon-bats-liver = Трофеи печени приносят вам { $value } крови за каждый укус мыши.
+vampire-bestia-bonus-shriek-range = Трофеи желудка расширяют радиус крика до { $value } тайла.
+vampire-bestia-bonus-shriek-stun = Трофеи сердца продлевают оглушение от крика до { $value } секунды.

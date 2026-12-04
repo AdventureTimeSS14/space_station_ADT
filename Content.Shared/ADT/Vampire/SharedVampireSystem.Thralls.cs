@@ -27,6 +27,24 @@ public abstract partial class SharedVampireSystem
         SubscribeLocalEvent<ThrallComponent, DamageModifyEvent>(OnThrallDamaged);
         SubscribeLocalEvent<MindShieldComponent, ComponentStartup>(OnMindShieldImplanted);
         SubscribeLocalEvent<ThrallComponent, ComponentShutdown>(OnThrallShutdown);
+        SubscribeLocalEvent<ThrallOwnerComponent, MapInitEvent>(OnThrallOwnerMapInit);
+        SubscribeLocalEvent<ThrallOwnerComponent, ComponentShutdown>(OnThrallOwnerShutdown);
+    }
+
+    private void OnThrallOwnerMapInit(Entity<ThrallOwnerComponent> ent, ref MapInitEvent args)
+    {
+        if (Net.IsClient)
+            return;
+
+        Language.AddSpokenLanguage(ent, ent.Comp.CollectiveMind);
+    }
+
+    private void OnThrallOwnerShutdown(Entity<ThrallOwnerComponent> ent, ref ComponentShutdown args)
+    {
+        if (Net.IsClient || TerminatingOrDeleted(ent))
+            return;
+
+        Language.RemoveLanguage(ent, ent.Comp.CollectiveMind);
     }
 
     private void OnThrallShutdown(Entity<ThrallComponent> ent, ref ComponentShutdown args)
@@ -34,10 +52,8 @@ public abstract partial class SharedVampireSystem
         if (Net.IsClient)
             return;
 
-        foreach (var action in ent.Comp.ActionEntities)
-            Actions.RemoveAction(ent.Owner, action);
-
-        ent.Comp.ActionEntities.Clear();
+        if (ent.Comp.CollectiveMind is { } collectiveMind && !TerminatingOrDeleted(ent))
+            Language.RemoveLanguage(ent, collectiveMind);
 
         if (ent.Comp.VampireOwner is { } vampire && TryComp<ThrallOwnerComponent>(vampire, out var owner) && TryRemoveThrall(owner, ent))
             Dirty(vampire, owner);

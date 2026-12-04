@@ -195,6 +195,7 @@ public abstract partial class SharedVampireSystem
 
         args.Handled = true;
         Audio.PlayPredicted(args.Sound, ent, ent);
+        PlayImpact(ent, args.Impact);
 
         var position = TransformSys.GetWorldPosition(ent);
 
@@ -274,16 +275,18 @@ public abstract partial class SharedVampireSystem
         var position = TransformSys.GetWorldPosition(ent);
         var target = TransformSys.ToMapCoordinates(args.Target).Position;
         var direction = (target - position).Normalized();
+        var distance = args.Distance;
 
         if (Net.IsServer)
         {
             var charging = EnsureComp<VampireChargingComponent>(ent);
             charging.Added = args.EnsurableComponents;
-            charging.EndTime = Timing.CurTime + TimeSpan.FromSeconds(3);
+            charging.Impact = args.Impact;
+            charging.EndTime = Timing.CurTime + TimeSpan.FromSeconds(distance / args.Speed + 0.5f);
             EntityManager.AddComponents(ent, args.EnsurableComponents, false);
         }
 
-        Throwing.TryThrow(ent, direction * 3);
+        Dash(ent, position + direction * distance, distance, args.Speed);
         Audio.PlayPredicted(args.Sound, ent, ent);
         args.Handled = true;
     }
@@ -298,6 +301,7 @@ public abstract partial class SharedVampireSystem
         if (Net.IsClient)
             return;
 
+        PlayImpact(ent, ent.Comp.Impact, false);
         EntityManager.RemoveComponents(ent, ent.Comp.Added);
         RemCompDeferred<VampireChargingComponent>(ent);
     }

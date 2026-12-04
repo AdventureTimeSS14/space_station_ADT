@@ -7,6 +7,7 @@
 // Ported from Wega (https://github.com/wega-team/ss14-wega).
 // Modified by Adventure Time SS14 in 2026
 
+using Content.Shared.ADT.Vampire.Prototypes;
 using Content.Shared.Actions;
 using Content.Shared.ADT.Damage;
 using Content.Shared.ADT.Virology.Prototypes;
@@ -113,6 +114,9 @@ public sealed partial class VampirePredatorSensesActionEvent : InstantActionEven
 public sealed partial class VampireBloodEruptionActionEvent : InstantActionEvent
 {
     [DataField]
+    public VampireImpact? Impact;
+
+    [DataField]
     public DamageSpecifier Damage = default!;
 
     [DataField]
@@ -181,6 +185,9 @@ public sealed partial class VampireSoulAnchorActionEvent : InstantActionEvent
 
 public sealed partial class VampireDarkPassageActionEvent : WorldTargetActionEvent
 {
+    [DataField]
+    public VampireImpact? Impact;
+
     [DataField]
     public EntProtoId MistEffect = "VampireMistEffect";
 
@@ -254,6 +261,9 @@ public sealed partial class VampireBloodRushActionEvent : InstantActionEvent
 public sealed partial class VampireSeismicStompActionEvent : InstantActionEvent
 {
     [DataField]
+    public VampireImpact? Impact;
+
+    [DataField]
     public SoundSpecifier Sound;
 }
 
@@ -263,16 +273,24 @@ public sealed partial class VampireDemonicGraspActionEvent : EntityTargetActionE
 
 public sealed partial class VampireChargeActionEvent : WorldTargetActionEvent
 {
+    [DataField]
+    public VampireImpact? Impact;
+
     [DataField("components")]
     public ComponentRegistry EnsurableComponents;
 
     [DataField]
     public SoundSpecifier Sound;
+
+    [DataField]
+    public float Distance = 8f;
+
+    [DataField]
+    public float Speed = 22f;
 }
 
 public sealed partial class VampireEnthrallActionEvent : EntityTargetActionEvent;
 
-public sealed partial class VampireCommuneActionEvent : InstantActionEvent { }
 
 public sealed partial class VampirePacifyActionEvent : EntityTargetActionEvent
 {
@@ -353,24 +371,88 @@ public sealed partial class VampireCheckTrophiesActionEvent : InstantActionEvent
 
 public sealed partial class VampireDevourActionEvent : EntityTargetActionEvent;
 
-public sealed partial class VampireInfectedTrophyActionEvent : EntityTargetActionEvent
+public sealed partial class VampireInfectedTrophyActionEvent : EntityTargetActionEvent, IBestiaScaledAction
 {
     [DataField]
     public EntProtoId<ProjectileComponent> ProjectileId = "ProjectileInfectedTrophy";
+
+    [DataField]
+    public BestiaTrophyScaling DamageMultiplier = new(BestiaOrganType.Heart, 1f, 0.5f, float.MaxValue, "vampire-bestia-bonus-infected-trophy-heart");
+
+    [DataField]
+    public BestiaTrophyScaling InfectChance = new(BestiaOrganType.Liver, 0f, 0.03f, 0.4f, "vampire-bestia-bonus-infected-trophy-liver");
+
+    [DataField]
+    public BestiaTrophyScaling Lifetime = new(BestiaOrganType.Eyes, 0f, 0.035f, 0.525f, "vampire-bestia-bonus-infected-trophy-eyes");
+
+    [DataField]
+    public BestiaTrophyScaling ExtraRadius = new(BestiaOrganType.Stomach, 0f, 1f, 5f, "vampire-bestia-bonus-infected-trophy-stomach");
+
+    public IEnumerable<BestiaTrophyScaling> Scalings => new[]
+    {
+        DamageMultiplier,
+        InfectChance,
+        Lifetime,
+        ExtraRadius,
+    };
 }
 
-public sealed partial class VampireLungeActionEvent : WorldTargetActionEvent;
+public sealed partial class VampireLungeActionEvent : WorldTargetActionEvent, IBestiaScaledAction
+{
+    [DataField]
+    public VampireImpact? Impact;
 
-public sealed partial class VampireMarkPreyActionEvent : EntityTargetActionEvent
+    [DataField]
+    public BestiaTrophyScaling Radius = new(BestiaOrganType.Stomach, 0.5f, 0.5f, 1.5f, "vampire-bestia-bonus-lunge-stomach");
+
+    [DataField]
+    public BestiaTrophyScaling Stun = new(BestiaOrganType.Heart, 0.5f, 0.5f, float.MaxValue, "vampire-bestia-bonus-lunge-heart");
+
+    [DataField]
+    public BestiaTrophyScaling BloodSteal = new(BestiaOrganType.Kidneys, 5f, 5f, 50f, "vampire-bestia-bonus-lunge-kidneys");
+
+    [DataField]
+    public BestiaTrophyScaling Range = new(BestiaOrganType.Lungs, 5f, 1f, 11f, "vampire-bestia-bonus-lunge-lungs");
+
+    public IEnumerable<BestiaTrophyScaling> Scalings => new[]
+    {
+        Radius,
+        Stun,
+        BloodSteal,
+        Range,
+    };
+}
+
+public sealed partial class VampireMarkPreyActionEvent : EntityTargetActionEvent, IBestiaScaledAction
 {
     [DataField]
     public ProtoId<DamageTypePrototype> DamageType = "Heat";
 
     [DataField]
     public EntProtoId SlowdownStatusEffect = "BasicSlowdownStatusEffect";
+
+    [DataField]
+    public BestiaTrophyScaling BurnChance = new(BestiaOrganType.Heart, 0f, 0.1f, 0.6f, "vampire-bestia-bonus-mark-prey-chance");
+
+    [DataField]
+    public BestiaTrophyScaling BurnDamage = new(BestiaOrganType.Heart, 0f, 1f, 6f, "vampire-bestia-bonus-mark-prey-heart");
+
+    [DataField]
+    public BestiaTrophyScaling Range = new(BestiaOrganType.Eyes, 3f, 0.5f, 8f, "vampire-bestia-bonus-mark-prey-eyes");
+
+    [DataField]
+    public BestiaTrophyScaling Duration = new(BestiaOrganType.Kidneys, 5f, 1f, 15f, "vampire-bestia-bonus-mark-prey-kidneys");
+
+    public IEnumerable<BestiaTrophyScaling> Scalings => new[]
+    {
+        BurnChance,
+        BurnDamage,
+        Range,
+        Duration,
+    };
 }
 
-public sealed partial class VampireMetamorphosisBatsActionEvent : InstantActionEvent
+public sealed partial class VampireMetamorphosisBatsActionEvent : InstantActionEvent, IBestiaScaledAction
 {
     [DataField]
     public ProtoId<PolymorphPrototype> PolymorphProto = "VampireBats";
@@ -383,6 +465,30 @@ public sealed partial class VampireMetamorphosisBatsActionEvent : InstantActionE
 
     [DataField]
     public EntProtoId MistReappearEffect = "VampireMistReappearEffect";
+
+    [DataField]
+    public BestiaTrophyScaling Health = new(BestiaOrganType.Heart, 130f, 20f, 250f, "vampire-bestia-bonus-metamorphosis-bats-health");
+
+    [DataField]
+    public BestiaTrophyScaling BonusDamage = new(BestiaOrganType.Heart, 0f, 0.75f, 8f, "vampire-bestia-bonus-metamorphosis-bats-heart");
+
+    [DataField]
+    public BestiaTrophyScaling SpeedMultiplier = new(BestiaOrganType.Lungs, 1f, 0.05f, 1.3f, "vampire-bestia-bonus-metamorphosis-bats-lungs");
+
+    [DataField]
+    public BestiaTrophyScaling HealMultiplier = new(BestiaOrganType.Kidneys, 1f, 1f, 10f, "vampire-bestia-bonus-metamorphosis-bats-kidneys");
+
+    [DataField]
+    public BestiaTrophyScaling BloodSteal = new(BestiaOrganType.Liver, 0f, 0.5f, 3f, "vampire-bestia-bonus-metamorphosis-bats-liver");
+
+    public IEnumerable<BestiaTrophyScaling> Scalings => new[]
+    {
+        Health,
+        BonusDamage,
+        SpeedMultiplier,
+        HealMultiplier,
+        BloodSteal,
+    };
 }
 
 public sealed partial class VampireAnabiosisActionEvent : InstantActionEvent
@@ -394,8 +500,14 @@ public sealed partial class VampireAnabiosisActionEvent : InstantActionEvent
     public TimeSpan Duration = TimeSpan.FromSeconds(30);
 }
 
-public sealed partial class VampireSummonBatsActionEvent : InstantActionEvent
+public sealed partial class VampireSummonBatsActionEvent : InstantActionEvent, IBestiaScaledAction
 {
+    [DataField]
+    public int TrophiesPerBat = 20;
+
+    [DataField]
+    public int MaxBats = 4;
+
     [DataField]
     public EntProtoId BatsProto = "MobBats";
 
@@ -404,9 +516,33 @@ public sealed partial class VampireSummonBatsActionEvent : InstantActionEvent
 
     [DataField]
     public SoundSpecifier Sound;
+
+    [DataField]
+    public BestiaTrophyScaling Health = new(BestiaOrganType.Heart, 80f, 10f, 140f, "vampire-bestia-bonus-summon-bats-health");
+
+    [DataField]
+    public BestiaTrophyScaling BonusDamage = new(BestiaOrganType.Heart, 0f, 0.75f, 6f, "vampire-bestia-bonus-summon-bats-heart");
+
+    [DataField]
+    public BestiaTrophyScaling SpeedMultiplier = new(BestiaOrganType.Lungs, 1f, 0.1f, 1.6f, "vampire-bestia-bonus-summon-bats-lungs");
+
+    [DataField]
+    public BestiaTrophyScaling HealMultiplier = new(BestiaOrganType.Kidneys, 1f, 1f, 10f, "vampire-bestia-bonus-summon-bats-kidneys");
+
+    [DataField]
+    public BestiaTrophyScaling BloodSteal = new(BestiaOrganType.Liver, 0f, 0.5f, 10f, "vampire-bestia-bonus-summon-bats-liver");
+
+    public IEnumerable<BestiaTrophyScaling> Scalings => new[]
+    {
+        Health,
+        BonusDamage,
+        SpeedMultiplier,
+        HealMultiplier,
+        BloodSteal,
+    };
 }
 
-public sealed partial class VampireMetamorphosisHoundActionEvent : InstantActionEvent
+public sealed partial class VampireMetamorphosisHoundActionEvent : InstantActionEvent, IBestiaScaledAction
 {
     [DataField]
     public ProtoId<PolymorphPrototype> PolymorphProto = "VampireHound";
@@ -419,20 +555,91 @@ public sealed partial class VampireMetamorphosisHoundActionEvent : InstantAction
 
     [DataField]
     public EntProtoId MistReappearEffect = "VampireMistReappearEffect";
+
+    [DataField]
+    public BestiaTrophyScaling Health = new(BestiaOrganType.Heart, 140f, 30f, 320f, "vampire-bestia-bonus-metamorphosis-hound-health");
+
+    [DataField]
+    public BestiaTrophyScaling BonusDamage = new(BestiaOrganType.Heart, 0f, 1f, 6f, "vampire-bestia-bonus-metamorphosis-hound-heart");
+
+    [DataField]
+    public BestiaTrophyScaling SpeedMultiplier = new(BestiaOrganType.Lungs, 1f, 0.05f, 1.3f, "vampire-bestia-bonus-metamorphosis-hound-lungs");
+
+    [DataField]
+    public BestiaTrophyScaling HealMultiplier = new(BestiaOrganType.Kidneys, 1f, 1f, 10f, "vampire-bestia-bonus-metamorphosis-hound-kidneys");
+
+    [DataField]
+    public BestiaTrophyScaling BloodSteal = new(BestiaOrganType.Liver, 0f, 0.5f, 10f, "vampire-bestia-bonus-metamorphosis-hound-liver");
+
+    public IEnumerable<BestiaTrophyScaling> Scalings => new[]
+    {
+        Health,
+        BonusDamage,
+        SpeedMultiplier,
+        HealMultiplier,
+        BloodSteal,
+    };
 }
 
-public sealed partial class VampireResonantShriekActionEvent : InstantActionEvent
+public sealed partial class VampireResonantShriekActionEvent : InstantActionEvent, IBestiaScaledAction
 {
+    [DataField]
+    public ProtoId<TagPrototype> WindowTag = "Window";
+
+    [DataField]
+    public VampireImpact? Impact;
+
     [DataField]
     public DamageSpecifier Damage = default!;
 
     [DataField]
     public SoundSpecifier Sound;
+
+    [DataField]
+    public BestiaTrophyScaling Range = new(BestiaOrganType.Stomach, 2f, 0.33f, 5f, "vampire-bestia-bonus-shriek-range");
+
+    [DataField]
+    public BestiaTrophyScaling Stun = new(BestiaOrganType.Heart, 0.5f, 0.33f, 2f, "vampire-bestia-bonus-shriek-stun");
+
+    public IEnumerable<BestiaTrophyScaling> Scalings => new[]
+    {
+        Range,
+        Stun,
+    };
 }
 
-public sealed partial class VampireLungeFinaleActionEvent : InstantActionEvent;
+public sealed partial class VampireLungeFinaleActionEvent : InstantActionEvent, IBestiaScaledAction
+{
+    [DataField]
+    public VampireImpact? Impact;
 
-public sealed partial class VampireThrallCommuneActionEvent : InstantActionEvent { }
+    [DataField]
+    public int TrophiesPerJump = 10;
+
+    [DataField]
+    public int MaxJumps = 5;
+
+    [DataField]
+    public BestiaTrophyScaling Radius = new(BestiaOrganType.Stomach, 0.5f, 0.5f, 1.5f, "vampire-bestia-bonus-lunge-stomach");
+
+    [DataField]
+    public BestiaTrophyScaling Stun = new(BestiaOrganType.Heart, 0.5f, 0.5f, float.MaxValue, "vampire-bestia-bonus-lunge-heart");
+
+    [DataField]
+    public BestiaTrophyScaling BloodSteal = new(BestiaOrganType.Kidneys, 5f, 5f, 50f, "vampire-bestia-bonus-lunge-kidneys");
+
+    [DataField]
+    public BestiaTrophyScaling Range = new(BestiaOrganType.Lungs, 5f, 0.5f, 8f, "vampire-bestia-bonus-lunge-finale-lungs");
+
+    public IEnumerable<BestiaTrophyScaling> Scalings => new[]
+    {
+        Radius,
+        Stun,
+        BloodSteal,
+        Range,
+    };
+}
+
 
 public sealed partial class VampireGoonDiseaseActionEvent : EntityTargetActionEvent
 {
@@ -442,6 +649,9 @@ public sealed partial class VampireGoonDiseaseActionEvent : EntityTargetActionEv
 
 public sealed partial class VampireBlinkActionEvent : InstantActionEvent
 {
+    [DataField]
+    public VampireImpact? Impact;
+
     [DataField]
     public float InnerRadius = 2f;
 
@@ -467,6 +677,9 @@ public sealed partial class VampireHypnotiseActionEvent : EntityTargetActionEven
 public sealed partial class VampireScreechActionEvent : InstantActionEvent
 {
     [DataField]
+    public VampireImpact? Impact;
+
+    [DataField]
     public float Range = 4f;
 
     [DataField]
@@ -477,7 +690,7 @@ public sealed partial class VampireScreechActionEvent : InstantActionEvent
     {
         DamageDict =
         {
-            { "Structural", 60 },
+            { "Blunt", 90 },
         },
     };
 

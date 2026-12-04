@@ -27,50 +27,18 @@ public abstract partial class SharedVampireSystem
 
     private void InitializeVariants()
     {
-        SubscribeLocalEvent<VampireComponent, VampireGoonDiseaseActionEvent>(OnGoonDisease);
         SubscribeLocalEvent<VampireComponent, VampireBlinkActionEvent>(OnBlink);
         SubscribeLocalEvent<VampireComponent, VampireHypnotiseActionEvent>(OnHypnotise);
         SubscribeLocalEvent<VampireComponent, VampireHypnotiseDoAfterEvent>(OnHypnotiseDoAfter);
         SubscribeLocalEvent<VampireComponent, VampireScreechActionEvent>(OnScreech);
     }
 
-    private bool IsValidVariantTarget(EntityUid target)
+    protected bool IsValidVariantTarget(EntityUid target)
     {
         return HasComp<HumanoidProfileComponent>(target)
             && !MobState.IsDead(target)
             && !HasComp<VampireComponent>(target)
             && !HasComp<ThrallComponent>(target);
-    }
-
-    private void OnGoonDisease(Entity<VampireComponent> ent, ref VampireGoonDiseaseActionEvent args)
-    {
-        if (args.Handled)
-            return;
-
-        if (!IsValidVariantTarget(args.Target))
-        {
-            Popup.PopupEntity(Loc.GetString("vampire-disease-failed"), ent, ent, PopupType.SmallCaution);
-            return;
-        }
-
-        args.Handled = true;
-
-        if (Net.IsClient)
-            return;
-
-        if (!TryContractDisease(args.Target, args.Disease))
-        {
-            SkipCharge(args.Action);
-            Popup.PopupEntity(Loc.GetString("vampire-disease-failed"), ent, ent, PopupType.SmallCaution);
-            return;
-        }
-
-        Popup.PopupEntity(Loc.GetString("vampire-disease-success"), ent, ent, PopupType.Small);
-    }
-
-    protected virtual bool TryContractDisease(EntityUid target, ProtoId<Content.Shared.ADT.Virology.Prototypes.ADTDiseasePrototype> disease)
-    {
-        return false;
     }
 
     private void OnBlink(Entity<VampireComponent> ent, ref VampireBlinkActionEvent args)
@@ -96,6 +64,7 @@ public abstract partial class SharedVampireSystem
                 continue;
 
             TransformSys.SetCoordinates(ent, target);
+            PlayImpact(ent, args.Impact);
             args.Handled = true;
             return;
         }
@@ -157,11 +126,12 @@ public abstract partial class SharedVampireSystem
 
         var coords = Transform(ent).Coordinates;
         Audio.PlayPredicted(args.Sound, ent, ent);
+        PlayImpact(ent, args.Impact);
 
         foreach (var window in Lookup.GetEntitiesInRange<DamageableComponent>(coords, args.Range))
         {
             if (_tag.HasTag(window.Owner, args.WindowTag))
-                Damage.TryChangeDamage(window.Owner, args.WindowDamage, origin: ent);
+                Damage.TryChangeDamage(window.Owner, args.WindowDamage, true, origin: ent);
         }
 
         foreach (var victim in Lookup.GetEntitiesInRange<MobStateComponent>(coords, args.Range))

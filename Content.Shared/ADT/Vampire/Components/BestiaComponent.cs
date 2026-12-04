@@ -7,6 +7,7 @@
 // Ported from Wega (https://github.com/wega-team/ss14-wega).
 // Modified by Adventure Time SS14 in 2026
 
+using Content.Shared.ADT.Vampire.Prototypes;
 using Content.Shared.Chat.Prototypes;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Prototypes;
@@ -78,22 +79,47 @@ public sealed partial class BestiaComponent : Component
     };
 
     [DataField]
-    public Dictionary<BestiaOrganType, float> ProtectionPerTrophy = new()
+    public List<BestiaDamageProtection> Protections = new()
     {
-        { BestiaOrganType.Heart, 5f },
-        { BestiaOrganType.Lungs, 5f },
-        { BestiaOrganType.Liver, 3f },
-        { BestiaOrganType.Kidneys, 3f }
+        new BestiaDamageProtection
+        {
+            Percent = new(BestiaOrganType.Heart, 0f, 5f, float.MaxValue, "vampire-bestia-passive-physical-protection"),
+            Types = new() { "Blunt", "Slash", "Piercing", "Heat", "Shock" },
+        },
+        new BestiaDamageProtection
+        {
+            Percent = new(BestiaOrganType.Lungs, 0f, 5f, float.MaxValue, "vampire-bestia-passive-oxy-protection"),
+            Types = new() { "Asphyxiation" },
+        },
+        new BestiaDamageProtection
+        {
+            Percent = new(BestiaOrganType.Liver, 0f, 3f, float.MaxValue, "vampire-bestia-passive-toxin-protection"),
+            Types = new() { "Poison" },
+        },
+        new BestiaDamageProtection
+        {
+            Percent = new(BestiaOrganType.Kidneys, 0f, 3f, float.MaxValue, "vampire-bestia-passive-cellular-protection"),
+            Types = new() { "Cellular" },
+        },
     };
 
     [DataField]
-    public Dictionary<BestiaOrganType, List<ProtoId<DamageTypePrototype>>> ProtectedDamageTypes = new()
-    {
-        { BestiaOrganType.Heart, new() { "Blunt", "Slash", "Piercing", "Heat", "Shock" } },
-        { BestiaOrganType.Lungs, new() { "Asphyxiation" } },
-        { BestiaOrganType.Liver, new() { "Poison" } },
-        { BestiaOrganType.Kidneys, new() { "Cellular" } }
-    };
+    public BestiaTrophyScaling StaminaProtection = new(BestiaOrganType.Lungs, 0f, 5f, float.MaxValue, "vampire-bestia-passive-stamina");
+
+    [DataField]
+    public BestiaTrophyScaling BloodCostReduction = new(BestiaOrganType.Liver, 0f, 2f, 50f, "vampire-bestia-passive-blood-cost-reduction");
+
+    [DataField]
+    public BestiaTrophyScaling BiteDelayReduction = new(BestiaOrganType.Kidneys, 0f, 0.1f, float.MaxValue, "vampire-bestia-passive-suck-rate");
+
+    [DataField]
+    public BestiaTrophyScaling BiteBloodBonus = new(BestiaOrganType.Stomach, 0f, 0.5f, float.MaxValue, "vampire-bestia-passive-blood-gain");
+
+    [DataField]
+    public BestiaTrophyScaling HealingBonus = new(BestiaOrganType.Stomach, 0f, 3f, float.MaxValue, "vampire-bestia-passive-healing-efficiency");
+
+    [DataField]
+    public List<BestiaTrophyUnlock> Unlocks = new();
 
     [DataField]
     public List<EntProtoId> TrophyActions = new()

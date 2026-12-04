@@ -666,11 +666,10 @@
 
 ## Данталион
 
-[color=#38c048]Данталион[/color] действует чужими руками. Он порабощает людей, путает врагов и держит толпу под контролем. Сначала у него может быть только один раб, а на 300, 400 и 800 жизненной силы этот предел растёт.
+[color=#38c048]Данталион[/color] действует чужими руками. Он порабощает людей, путает врагов и держит толпу под контролем. Со своими рабами он говорит через кровную связь, которую выбирают в меню языков. Сначала у него может быть только один раб, а на 300, 400 и 800 жизненной силы этот предел растёт.
 
   <Box>
     <GuideEntityEmbed Entity="GuidebookVampireEnthrall" Caption="Порабощение"/>
-    <GuideEntityEmbed Entity="GuidebookVampireCommune" Caption="Общение"/>
     <GuideEntityEmbed Entity="GuidebookVampirePacify" Caption="Умиротворение"/>
     <GuideEntityEmbed Entity="GuidebookVampireSubspaceSwap" Caption="Обмен"/>
     <GuideEntityEmbed Entity="GuidebookVampireDeployDecoy" Caption="Приманка"/>
@@ -712,21 +711,6 @@
   <ColorBox Color="#1E1E22" OutlineColor="#202020">
     <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
       100
-    </Box>
-  </ColorBox>
-  <ColorBox Color="#1E1E22" OutlineColor="#202020">
-    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
-      Общение
-    </Box>
-  </ColorBox>
-  <ColorBox Color="#1E1E22" OutlineColor="#202020">
-    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
-      100
-    </Box>
-  </ColorBox>
-  <ColorBox Color="#1E1E22" OutlineColor="#202020">
-    <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="4">
-      бесплатно
     </Box>
   </ColorBox>
   <ColorBox Color="#1E1E22" OutlineColor="#202020">
@@ -852,7 +836,6 @@
 </Table>
 
 - [color=#38c048]Порабощение.[/color] Вы кусаете жертву, и через 15 секунд она становится вашим рабом. Вампиров, чужих рабов и людей с защитой разума поработить нельзя.
-- [color=#38c048]Общение.[/color] Вы говорите со всеми рабами, где бы они ни были.
 - [color=#38c048]Умиротворение.[/color] Выбранный человек на время теряет желание драться.
 - [color=#38c048]Подпространственный обмен.[/color] Вы меняетесь местами с жертвой, после чего она замедляется и видит галлюцинации.
 - [color=#38c048]Поставить приманку.[/color] Вы оставляете свою копию, а сами ненадолго становитесь невидимым.

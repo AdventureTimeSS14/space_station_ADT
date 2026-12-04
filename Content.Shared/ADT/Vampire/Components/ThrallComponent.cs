@@ -7,6 +7,7 @@
 // Ported from Wega (https://github.com/wega-team/ss14-wega).
 // Modified by Adventure Time SS14 in 2026
 
+using Content.Shared.ADT.Language;
 using Content.Shared.StatusIcon;
 using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
@@ -21,13 +22,7 @@ public sealed partial class ThrallComponent : Component
     public EntityUid? VampireOwner = default!;
 
     [DataField]
-    public List<EntProtoId> Actions = new()
-    {
-        "ActionThrallCommune"
-    };
-
-    [DataField, AutoNetworkedField]
-    public List<EntityUid> ActionEntities = new();
+    public ProtoId<LanguagePrototype>? CollectiveMind;
 
     [DataField]
     public ProtoId<FactionIconPrototype> StatusIcon = "ThrallFaction";

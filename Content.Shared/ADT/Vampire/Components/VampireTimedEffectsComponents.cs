@@ -1,3 +1,4 @@
+using Content.Shared.ADT.Vampire.Prototypes;
 using Content.Shared.ADT.Damage;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Prototypes;
@@ -130,6 +131,12 @@ public sealed partial class VampireLungeComponent : Component
     public float MaxRange;
 
     [DataField]
+    public float Speed = 20f;
+
+    [DataField]
+    public VampireImpact? Impact;
+
+    [DataField]
     public TimeSpan JumpInterval = TimeSpan.FromSeconds(1);
 }
 
@@ -146,6 +153,9 @@ public sealed partial class VampireDecoyComponent : Component
 [RegisterComponent, AutoGenerateComponentPause]
 public sealed partial class VampireChargingComponent : Component
 {
+    [DataField]
+    public VampireImpact? Impact;
+
     [DataField]
     public ComponentRegistry Added = new();
 

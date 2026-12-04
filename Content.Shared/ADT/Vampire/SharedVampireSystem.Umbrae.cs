@@ -9,14 +9,16 @@
 
 using Content.Shared.ADT.Vampire.Components;
 using Content.Shared.Atmos.Components;
-using Content.Shared.Damage;
-using Content.Shared.Damage.Systems;
+using Content.Shared.Damage.Components;
 using Content.Shared.Damage.Prototypes;
+using Content.Shared.Damage.Systems;
+using Content.Shared.Damage;
 using Content.Shared.DoAfter;
+using Content.Shared.Mobs.Components;
 using Content.Shared.Movement.Systems;
 using Content.Shared.Popups;
-using Content.Shared.Stealth;
 using Content.Shared.Stealth.Components;
+using Content.Shared.Stealth;
 using Robust.Shared.Prototypes;
 
 namespace Content.Shared.ADT.Vampire;
@@ -144,13 +146,31 @@ public abstract partial class SharedVampireSystem
         args.Damage = DamageSpecifier.ApplyModifierSet(args.Damage, ent.Comp.Vulnerability);
     }
 
-    protected virtual bool IsLit(EntityUid uid, float range)
+    private bool IsLit(EntityUid uid, float range)
     {
-        return true;
+        foreach (var other in Lookup.GetEntitiesInRange(Transform(uid).Coordinates, range))
+        {
+            if (other != uid && PointLight.TryGetLight(other, out var light) && light.Enabled && light.Energy > 0f)
+                return true;
+        }
+
+        return false;
     }
 
-    protected virtual void DamageLightsInRange(EntityUid uid, float radius, DamageSpecifier damage)
+    protected bool IsLightSource(EntityUid uid)
     {
+        return PointLight.TryGetLight(uid, out _);
+    }
+
+    protected void DamageLightsInRange(EntityUid uid, float radius, DamageSpecifier damage)
+    {
+        foreach (var other in Lookup.GetEntitiesInRange(Transform(uid).Coordinates, radius))
+        {
+            if (!PointLight.TryGetLight(other, out _) || !HasComp<DamageableComponent>(other) || HasComp<MobStateComponent>(other))
+                continue;
+
+            Damage.TryChangeDamage(other, damage, true, origin: uid);
+        }
     }
 
     protected virtual void CoolSurroundingAtmosphere(EntityUid uid, float targetTemperature, float coolingRate)
@@ -235,6 +255,7 @@ public abstract partial class SharedVampireSystem
 
         var current = Transform(ent).Coordinates;
         TransformSys.SetCoordinates(ent, args.Target);
+        PlayImpact(ent, args.Impact);
         PredictedSpawnAtPosition(args.MistEffect, current);
         PredictedSpawnAtPosition(args.MistReappearEffect, args.Target);
         args.Handled = true;

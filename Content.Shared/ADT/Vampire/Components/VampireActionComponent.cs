@@ -26,4 +26,7 @@ public sealed partial class VampireActionComponent : Component
 
     [ViewVariables]
     public FixedPoint2? CostOverride;
+
+    [ViewVariables]
+    public TimeSpan? CooldownOverride;
 }

@@ -6,8 +6,6 @@
 #
 # Ported from Wega (https://github.com/wega-team/ss14-wega).
 # Modified by Adventure Time SS14 in 2026
-
-#region Basic
 - type: entity
   id: ActionVampireSelectClass
   parent: BaseAction
@@ -125,9 +123,6 @@
   - type: TargetAction
   - type: EntityTargetAction
     event: !type:VampireSacramentInitiationActionEvent
-#endregion
-
-#region Hemomancer
   - type: VampireAction
     bloodCost: 50
 - type: entity
@@ -236,6 +231,7 @@
   description: "Turn into a puddle."
   categories: [ HideSpawnMenu ]
   components:
+  - type: VampireFormAction
   - type: Action
     itemIconStyle: BigAction
     useDelay: 45
@@ -286,6 +282,12 @@
       map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:VampireBloodEruptionActionEvent
+      impact:
+        sound:
+          path: /Audio/Effects/gib1.ogg
+        effect: EffectGravityPulse
+        range: 4
+        cameraKick: 1
       damage:
         types:
           Blunt: 20
@@ -317,9 +319,6 @@
           Brute: -3
       sound:
         path: "/Audio/Effects/Fluids/splat.ogg"
-#endregion
-
-#region Umbrae
   - type: VampireAction
     bloodCost: 5
     requiresFullPower: true
@@ -406,6 +405,11 @@
     checkCanAccess: false
   - type: WorldTargetAction
     event: !type:VampireDarkPassageActionEvent
+      impact:
+        sound:
+          path: /Audio/Magic/ethereal_exit.ogg
+        range: 2
+        cameraKick: 0
   - type: VampireAction
     bloodCost: 30
 
@@ -474,9 +478,6 @@
       damage:
         types:
           Blunt: 5
-#endregion
-
-#region Gargantua
   - type: VampireAction
     bloodCost: 5
     requiresFullPower: true
@@ -570,6 +571,12 @@
       map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:VampireSeismicStompActionEvent
+      impact:
+        sound:
+          path: /Audio/Effects/explosion_small1.ogg
+        effect: EffectGravityPulse
+        range: 6
+        cameraKick: 3
       sound:
         path: "/Audio/Effects/Footsteps/largethud.ogg"
   - type: VampireAction
@@ -658,6 +665,11 @@
     range: 16
   - type: WorldTargetAction
     event: !type:VampireChargeActionEvent
+      impact:
+        sound:
+          path: /Audio/Effects/metal_slam1.ogg
+        range: 3
+        cameraKick: 1.5
       components:
       - type: DamageOtherOnHit
         damage:
@@ -668,9 +680,6 @@
         duration: 3
       sound:
         path: "/Audio/Effects/Footsteps/largethud.ogg"
-#endregion
-
-#region Dantalion
   - type: VampireAction
     bloodCost: 30
 - type: entity
@@ -693,24 +702,6 @@
     event: !type:VampireEnthrallActionEvent
   - type: VampireAction
     bloodCost: 100
-
-- type: entity
-  id: ActionCommune
-  parent: BaseAction
-  name: "[color=purple]Commune[/color]"
-  description: "Communication with your subordinates."
-  categories: [ HideSpawnMenu ]
-  components:
-  - type: Action
-    itemIconStyle: BigAction
-    useDelay: 2
-  - type: Sprite
-    sprite: ADT/Vampire/Interface/Actions/actions_vampire.rsi
-    layers:
-    - state: communication
-      map: ["enum.ActionVisuals.Icon"]
-  - type: InstantAction
-    event: !type:VampireCommuneActionEvent
 
 - type: entity
   id: ActionPacify
@@ -897,9 +888,6 @@
       map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:VampirePacifyNearbyActionEvent
-#endregion
-
-#region Bestia
   - type: VampireAction
     bloodCost: 50
 - type: entity
@@ -984,6 +972,11 @@
     range: 11
   - type: WorldTargetAction
     event: !type:VampireLungeActionEvent
+      impact:
+        sound:
+          path: /Audio/Effects/hit_kick.ogg
+        range: 3
+        cameraKick: 1
   - type: VampireAction
     bloodCost: 25
     affectedByTrophies: true
@@ -1018,6 +1011,7 @@
   description: "Transform into a swarm of bats. In this form, your health, damage, speed, leeching, and self-healing scale with your collected organs."
   categories: [ HideSpawnMenu ]
   components:
+  - type: VampireFormAction
   - type: Action
     useDelay: 30
   - type: Sprite
@@ -1080,6 +1074,7 @@
   description: "Transform into a powerful hound. In this form, your health, damage, speed, and self-healing scale with your collected organs."
   categories: [ HideSpawnMenu ]
   components:
+  - type: VampireFormAction
   - type: Action
     useDelay: 30
   - type: Sprite
@@ -1110,11 +1105,15 @@
       map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:VampireResonantShriekActionEvent
+      impact:
+        effect: EffectGravityPulse
+        range: 5
+        cameraKick: 2
       damage:
         types:
-          Structural: 200
+          Blunt: 90
       sound:
-        path: /Audio/ADT/Vampire/Effects/Vampire/creepyshriek.ogg
+        path: /Audio/ADT/Shadowling/screech.ogg
   - type: VampireAction
     bloodCost: 40
     affectedByTrophies: true
@@ -1135,30 +1134,14 @@
       map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:VampireLungeFinaleActionEvent
-#endregion
-
-#region Variants
+      impact:
+        sound:
+          path: /Audio/Effects/hit_kick.ogg
+        range: 3
+        cameraKick: 1
   - type: VampireAction
     bloodCost: 80
     affectedByTrophies: true
-- type: entity
-  id: ActionThrallCommune
-  parent: BaseAction
-  name: "[color=purple]Commune[/color]"
-  description: "Speak into the minds of your master and fellow thralls."
-  categories: [ HideSpawnMenu ]
-  components:
-  - type: Action
-    itemIconStyle: BigAction
-    useDelay: 2
-  - type: Sprite
-    sprite: ADT/Vampire/Interface/Actions/actions_vampire.rsi
-    layers:
-    - state: communication
-      map: ["enum.ActionVisuals.Icon"]
-  - type: InstantAction
-    event: !type:VampireThrallCommuneActionEvent
-
 - type: entity
   id: ActionVampireGoonDisease
   parent: BaseAction
@@ -1199,6 +1182,11 @@
       map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:VampireBlinkActionEvent
+      impact:
+        sound:
+          path: /Audio/Magic/blink.ogg
+        range: 2
+        cameraKick: 0
   - type: VampireAction
     bloodCost: 50
 
@@ -1242,6 +1230,12 @@
       map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:VampireScreechActionEvent
-#endregion
+      impact:
+        effect: EffectGravityPulse
+        range: 5
+        cameraKick: 2
+      sound:
+        path: /Audio/ADT/Shadowling/screech.ogg
   - type: VampireAction
     bloodCost: 100
+

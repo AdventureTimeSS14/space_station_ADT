@@ -7,7 +7,9 @@
 // Ported from Wega (https://github.com/wega-team/ss14-wega).
 // Modified by Adventure Time SS14 in 2026
 
+using Content.Shared.ADT.Language;
 using Robust.Shared.GameStates;
+using Robust.Shared.Prototypes;
 
 namespace Content.Shared.ADT.Vampire.Components;
 
@@ -17,6 +19,9 @@ public sealed partial class ThrallOwnerComponent : Component
 {
     [DataField, ViewVariables(VVAccess.ReadOnly), AutoNetworkedField]
     public int MaxThrallCount = 1;
+
+    [DataField]
+    public ProtoId<LanguagePrototype> CollectiveMind = "ADTVampireCollectiveMind";
 
     [ViewVariables(VVAccess.ReadOnly), AutoNetworkedField]
     public List<EntityUid> ThrallOwned = new();

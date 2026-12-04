@@ -96,7 +96,7 @@
       Heat: -1.5
       Shock: -1.5
   tiers:
-    100: [ ActionEnthrall, ActionCommune ]
+    100: [ ActionEnthrall ]
     200: [ ActionPacify, ActionSubspaceSwap ]
     300: [ ActionDeployDecoy ]
     400: [ ActionRallyThralls, ActionVampirePacifyNearby ]
@@ -115,6 +115,26 @@
     state: meta_bats
   components:
   - type: Bestia
+    unlocks:
+    - organ: Eyes
+      required: 2
+      description: vampire-bestia-passive-flash-protection
+      components:
+      - type: FlashImmunity
+    - organ: Eyes
+      required: 4
+      description: vampire-bestia-passive-welding-protection
+      components:
+      - type: EyeProtection
+    - organ: Eyes
+      required: 8
+      description: vampire-bestia-passive-xray-vision
+      xray: true
+    - organ: Ears
+      required: 4
+      description: vampire-bestia-passive-bang-protection
+      components:
+      - type: FlashImmunity
   biteHeal:
     types:
       Blunt: -1
@@ -187,7 +207,6 @@
     - ActionVampireOverwhelmingForce
     - ActionDemonicGrasp
     - ActionEnthrall
-    - ActionCommune
     - ActionPacify
     - ActionSubspaceSwap
     - ActionDeployDecoy

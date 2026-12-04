@@ -7,14 +7,17 @@
 // Ported from Wega (https://github.com/wega-team/ss14-wega).
 // Modified by Adventure Time SS14 in 2026
 
+using System.Numerics;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
+using Content.Shared.Camera;
 using Content.Shared.Actions;
 using Content.Shared.Actions.Components;
 using Content.Shared.Actions.Events;
 using Content.Shared.ADT.Chaplain.Systems;
 using Content.Shared.ADT.Damage.Systems;
 using Content.Shared.ADT.NightVision;
+using Content.Shared.ADT.Language;
 using Content.Shared.ADT.Vampire.Components;
 using Content.Shared.ADT.Vampire.Prototypes;
 using Content.Shared.Administration.Logs;
@@ -57,6 +60,7 @@ public abstract partial class SharedVampireSystem : EntitySystem
 {
     [Dependency] protected IGameTiming Timing = default!;
     [Dependency] protected INetManager Net = default!;
+    [Dependency] protected SharedLanguageSystem Language = default!;
     [Dependency] protected IRobustRandom Random = default!;
     [Dependency] protected ISharedAdminLogManager AdminLog = default!;
     [Dependency] protected ISharedPlayerManager PlayerManager = default!;
@@ -88,6 +92,9 @@ public abstract partial class SharedVampireSystem : EntitySystem
     [Dependency] protected StatusEffectsSystem Status = default!;
     [Dependency] protected SharedStunSystem Stun = default!;
     [Dependency] protected ThrowingSystem Throwing = default!;
+    [Dependency] protected MetaDataSystem MetaDataSys = default!;
+    [Dependency] protected SharedPointLightSystem PointLight = default!;
+    [Dependency] protected SharedCameraRecoilSystem CameraRecoil = default!;
     [Dependency] protected TileSystem Tile = default!;
     [Dependency] protected SharedTransformSystem TransformSys = default!;
     [Dependency] protected TurfSystem Turf = default!;
@@ -256,12 +263,9 @@ public abstract partial class SharedVampireSystem : EntitySystem
         Dirty(vampire);
         Alerts.UpdateAlert(vampire.Owner, vampire.Comp.BloodAlert);
 
-        OnVitaeGained(vampire, amount);
+        var ev = new VampireVitaeGainedEvent(amount);
+        RaiseLocalEvent(vampire, ref ev);
         UpdatePowers(vampire);
-    }
-
-    protected virtual void OnVitaeGained(Entity<VampireComponent> vampire, FixedPoint2 amount)
-    {
     }
 
     public FixedPoint2 GetVitaeFromMind(VampireBiteComponent bite, EntityUid mind)
@@ -320,6 +324,12 @@ public abstract partial class SharedVampireSystem : EntitySystem
 
     private void OnActionPerformed(Entity<VampireActionComponent> ent, ref ActionPerformedEvent args)
     {
+        if (ent.Comp.CooldownOverride is { } cooldown)
+        {
+            ent.Comp.CooldownOverride = null;
+            Actions.SetCooldown(ent.Owner, cooldown);
+        }
+
         if (ent.Comp.SkipCharge)
         {
             ent.Comp.SkipCharge = false;
@@ -344,6 +354,83 @@ public abstract partial class SharedVampireSystem : EntitySystem
     private bool IsToggleAction(EntityUid action)
     {
         return Actions.GetEvent(action) is { Toggle: true };
+    }
+
+    protected void SetFormActionActive(EntityUid? action, bool active)
+    {
+        if (!TryComp<VampireFormActionComponent>(action, out var form))
+            return;
+
+        var uid = action.Value;
+        var meta = MetaData(uid);
+        if (active)
+        {
+            form.OriginalName ??= meta.EntityName;
+            form.OriginalDescription ??= meta.EntityDescription;
+            MetaDataSys.SetEntityName(uid, Loc.GetString(form.RevertName), meta);
+            MetaDataSys.SetEntityDescription(uid, Loc.GetString(form.RevertDescription), meta);
+
+            if (TryComp<VampireActionComponent>(uid, out var vampireAction))
+                vampireAction.CooldownOverride = form.RevertDelay;
+
+            return;
+        }
+
+        if (form.OriginalName is { } name)
+            MetaDataSys.SetEntityName(uid, name, meta);
+
+        if (form.OriginalDescription is { } description)
+            MetaDataSys.SetEntityDescription(uid, description, meta);
+
+        form.OriginalName = null;
+        form.OriginalDescription = null;
+    }
+
+    protected void PlayImpact(EntityUid source, VampireImpact? impact, bool predicted = true)
+    {
+        if (impact == null)
+            return;
+
+        if (predicted)
+            Audio.PlayPredicted(impact.Sound, source, source);
+        else if (Net.IsServer)
+            Audio.PlayPvs(impact.Sound, source);
+
+        if (impact.Effect is { } effect)
+        {
+            if (predicted)
+                PredictedSpawnAtPosition(effect, Transform(source).Coordinates);
+            else if (Net.IsServer)
+                SpawnAtPosition(effect, Transform(source).Coordinates);
+        }
+
+        if (impact.CameraKick <= 0f || Net.IsClient)
+            return;
+
+        var origin = TransformSys.GetWorldPosition(source);
+        foreach (var mob in Lookup.GetEntitiesInRange<CameraRecoilComponent>(Transform(source).Coordinates, impact.Range))
+        {
+            var offset = TransformSys.GetWorldPosition(mob) - origin;
+            var falloff = 1f - Math.Clamp(offset.Length() / impact.Range, 0f, 1f);
+            var direction = offset.LengthSquared() > 0.01f ? offset.Normalized() : Random.NextAngle().ToVec();
+            CameraRecoil.KickCamera(mob, direction * impact.CameraKick * (0.3f + falloff));
+        }
+    }
+
+    protected void Dash(EntityUid uid, Vector2 target, float maxDistance, float speed)
+    {
+        var offset = target - TransformSys.GetWorldPosition(uid);
+        var distance = Math.Min(maxDistance, offset.Length());
+        if (distance <= 0.01f)
+            return;
+
+        Throwing.TryThrow(uid,
+            offset.Normalized() * distance,
+            speed,
+            compensateFriction: true,
+            recoil: false,
+            playSound: false,
+            doSpin: false);
     }
 
     protected void SkipCharge(EntityUid? action)
@@ -588,15 +675,12 @@ public abstract partial class SharedVampireSystem : EntitySystem
         if (vampireClass.StrongHolyResistance)
             MakeUnholy(vampire);
 
-        OnClassSelected(vampire, vampireClass);
+        var selected = new VampireClassSelectedEvent(vampireClass.ID);
+        RaiseLocalEvent(vampire, ref selected);
         Dirty(vampire);
         UpdateVictimsAlert(vampire);
         UpdatePowers(vampire);
         return true;
-    }
-
-    protected virtual void OnClassSelected(Entity<VampireComponent> vampire, VampireClassPrototype vampireClass)
-    {
     }
 
     private void ClearClass(Entity<VampireComponent> vampire)

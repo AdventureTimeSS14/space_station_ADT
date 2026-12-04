@@ -45,7 +45,7 @@ public abstract partial class SharedVampireSystem
         if (Net.IsClient)
             return;
 
-        if (HasComp<VampirePolymorphComponent>(vampire) || IsPolymorphedForm(vampire))
+        if (IsPolymorphedForm(vampire))
             return;
 
         MakeVampire(vampire, HasComp<VampireInferiorComponent>(vampire));
@@ -67,9 +67,9 @@ public abstract partial class SharedVampireSystem
         RemCompDeferred<VampireNightVisionComponent>(uid);
     }
 
-    protected virtual bool IsPolymorphedForm(EntityUid uid)
+    protected bool IsPolymorphedForm(EntityUid uid)
     {
-        return false;
+        return HasComp<VampirePolymorphComponent>(uid);
     }
 
     private void OnVampireShutdown(Entity<VampireComponent> vampire, ref ComponentShutdown args)
@@ -173,11 +173,8 @@ public abstract partial class SharedVampireSystem
         }
 
         Dirty(vampire);
-        OnVampireCreated(vampire);
-    }
-
-    protected virtual void OnVampireCreated(Entity<VampireComponent> vampire)
-    {
+        var ev = new VampireCreatedEvent(inferior);
+        RaiseLocalEvent(vampire, ref ev);
     }
 
     private void CleanupVampire(Entity<VampireComponent> vampire)
@@ -262,11 +259,6 @@ public abstract partial class SharedVampireSystem
             AddVampireAction(vampire, vampireClass, action);
 
         Popup.PopupEntity(Loc.GetString("vampire-true-power"), vampire, vampire, PopupType.Medium);
-        OnTruePowerGranted(vampire);
-    }
-
-    protected virtual void OnTruePowerGranted(Entity<VampireComponent> vampire)
-    {
     }
 
     protected bool HasVampireNightVision(EntityUid uid)
@@ -304,7 +296,7 @@ public abstract partial class SharedVampireSystem
 
         var vampireClass = GetClass(vampire.Comp);
         var shouldXray = vampireClass?.XrayVitae is { } xray && vampire.Comp.Vitae >= xray
-            || GetTrophyCount(vampire, BestiaOrganType.Eyes) >= 8;
+            || HasBestiaXray(vampire);
 
         if (shouldXray && vision.OriginalDrawFov == null)
         {

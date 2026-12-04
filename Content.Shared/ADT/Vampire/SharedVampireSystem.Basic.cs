@@ -79,7 +79,7 @@ public abstract partial class SharedVampireSystem
             heal.Heal = args.Heal;
             heal.HealGroups = args.HealGroups;
             heal.ScaleWithDamage = args.Advanced;
-            heal.Multiplier = 1f + GetTrophyCount(ent, BestiaOrganType.Stomach) * 0.03f;
+            heal.Multiplier = 1f + (TryComp<BestiaComponent>(ent, out var bestia) ? Scale(ent, bestia.HealingBonus) / 100f : 0f);
         }
 
         Popup.PopupEntity(Loc.GetString("vampire-rejuvenate-used"), args.Performer, args.Performer, PopupType.Small);

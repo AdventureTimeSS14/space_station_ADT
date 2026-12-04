@@ -31,7 +31,6 @@ public abstract partial class SharedVampireSystem
     {
         SubscribeLocalEvent<VampireComponent, VampireEnthrallActionEvent>(OnEnthrall);
         SubscribeLocalEvent<VampireComponent, EnthrallDoAfterEvent>(OnEnthrallDoAfter);
-        SubscribeLocalEvent<VampireComponent, VampireCommuneActionEvent>(OnCommune);
         SubscribeLocalEvent<VampireComponent, VampirePacifyActionEvent>(OnPacify);
         SubscribeLocalEvent<VampireComponent, VampireSubspaceSwapActionEvent>(OnSubspaceSwap);
         SubscribeLocalEvent<VampireComponent, VampireDeployDecoyActionEvent>(OnDeployDecoy);
@@ -40,7 +39,6 @@ public abstract partial class SharedVampireSystem
         SubscribeLocalEvent<VampireComponent, VampireMassHysteriaActionEvent>(OnMassHysteria);
         SubscribeLocalEvent<VampireComponent, VampireThrallHealActionEvent>(OnThrallHeal);
         SubscribeLocalEvent<VampireComponent, VampirePacifyNearbyActionEvent>(OnPacifyNearby);
-        SubscribeLocalEvent<ThrallComponent, VampireThrallCommuneActionEvent>(OnThrallCommune);
         SubscribeLocalEvent<VampirePacifiedStatusEffectComponent, StatusEffectAppliedEvent>(OnPacifyApplied);
         SubscribeLocalEvent<VampirePacifiedStatusEffectComponent, StatusEffectRemovedEvent>(OnPacifyRemoved);
     }
@@ -119,55 +117,16 @@ public abstract partial class SharedVampireSystem
         MakeUnholy(target);
         var thrall = EnsureComp<ThrallComponent>(target);
         thrall.VampireOwner = ent.Owner;
-        foreach (var proto in thrall.Actions)
-        {
-            if (Actions.AddAction(target, proto) is { } action)
-                thrall.ActionEntities.Add(action);
-        }
-
+        thrall.CollectiveMind = owner.CollectiveMind;
+        Language.AddSpokenLanguage(target, owner.CollectiveMind);
         Dirty(target, thrall);
 
         if (TryAddThrall(owner, target))
             Dirty(ent, owner);
 
         Popup.PopupEntity(Loc.GetString("vampire-enthall-success", ("target", Identity.Name(target, EntityManager))), ent, ent);
-        OnThrallEnslaved(ent, target);
-    }
-
-    protected virtual void OnThrallEnslaved(Entity<VampireComponent> vampire, EntityUid thrall)
-    {
-    }
-
-    private void OnCommune(Entity<VampireComponent> ent, ref VampireCommuneActionEvent args)
-    {
-        if (args.Handled)
-            return;
-
-        if (!TryComp<ThrallOwnerComponent>(ent, out var owner) || owner.ThrallOwned.Count == 0)
-        {
-            Popup.PopupEntity(Loc.GetString("vampire-no-thrall"), ent, ent, PopupType.Medium);
-            return;
-        }
-
-        args.Handled = true;
-        OpenVampireCommune(ent, owner);
-    }
-
-    protected virtual void OpenVampireCommune(EntityUid vampire, ThrallOwnerComponent owner)
-    {
-    }
-
-    private void OnThrallCommune(Entity<ThrallComponent> ent, ref VampireThrallCommuneActionEvent args)
-    {
-        if (args.Handled || ent.Comp.VampireOwner is not { } vampire || !TryComp<ThrallOwnerComponent>(vampire, out var owner))
-            return;
-
-        args.Handled = true;
-        OpenThrallCommune(ent, vampire, owner);
-    }
-
-    protected virtual void OpenThrallCommune(EntityUid thrall, EntityUid vampire, ThrallOwnerComponent owner)
-    {
+        var enslaved = new VampireThrallEnslavedEvent(target);
+        RaiseLocalEvent(ent, ref enslaved);
     }
 
     private void OnPacify(Entity<VampireComponent> ent, ref VampirePacifyActionEvent args)
@@ -240,23 +199,18 @@ public abstract partial class SharedVampireSystem
 
         args.Handled = true;
 
-        if (Net.IsClient)
-            return;
-
-        if (!TrySpawnDecoy(ent, args, out var clone))
-        {
-            SkipCharge(args.Action);
-            return;
-        }
-
-        EntityManager.AddComponents(clone.Value, args.EnsurableComponents);
-
         var stealth = EnsureComp<StealthComponent>(ent);
-        _stealth.SetVisibility(ent, 0f, stealth);
+        _stealth.SetEnabled(ent, true, stealth);
+        _stealth.SetVisibility(ent, stealth.MinVisibility, stealth);
 
         var decoy = EnsureComp<VampireDecoyComponent>(ent);
-        decoy.Clone = clone;
         decoy.EndTime = Timing.CurTime + args.Time;
+
+        if (Net.IsClient || !TrySpawnDecoy(ent, args, out var clone))
+            return;
+
+        EntityManager.AddComponents(clone.Value, args.EnsurableComponents);
+        decoy.Clone = clone;
     }
 
     protected virtual bool TrySpawnDecoy(EntityUid vampire, VampireDeployDecoyActionEvent args, [System.Diagnostics.CodeAnalysis.NotNullWhen(true)] out EntityUid? clone)

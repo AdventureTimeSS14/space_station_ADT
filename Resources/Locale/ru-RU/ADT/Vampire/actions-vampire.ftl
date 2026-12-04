@@ -67,8 +67,6 @@ ent-ActionVampireCharge = [color=purple]Рывок[/color]
 # Dantalion
 ent-ActionEnthrall = [color=purple]Порабощение[/color]
     .desc = Подчиняет волю жертвы, обращая её в раба вампира.
-ent-ActionCommune = [color=purple]Общение[/color]
-    .desc = Позволяет мысленно общаться со всеми своими рабами.
 ent-ActionPacify = [color=purple]Умиротворение[/color]
     .desc = Подавляет агрессию жертвы, лишая её возможности сражаться.
 ent-ActionSubspaceSwap = [color=purple]Подпространственный обмен[/color]
@@ -113,8 +111,6 @@ ent-ActionVampireLungeFinale = [color=purple]Финальный выпад[/colo
     .desc = Серия прыжков к случайным жертвам поблизости. Каждые 10 трофеев добавляют один прыжок. Дальность, длительность оглушения, кража крови и радиус зависят от собранных трофеев.
 
 # Variants
-ent-ActionThrallCommune = [color=purple]Общение[/color]
-    .desc = Позволяет мысленно общаться с хозяином и другими слугами.
 ent-ActionVampireGoonDisease = [color=purple]Болезнь[/color]
     .desc = Заражает гуманоида могильной лихорадкой.
 ent-ActionVampireBlink = [color=purple]Мерцание[/color]

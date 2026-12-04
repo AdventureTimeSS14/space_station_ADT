@@ -73,8 +73,8 @@ public abstract partial class SharedVampireSystem
 
     private TimeSpan GetBiteDelay(Entity<VampireComponent> ent, VampireBiteComponent bite)
     {
-        var kidneys = GetTrophyCount(ent, BestiaOrganType.Kidneys);
-        var seconds = Math.Max(0.5, bite.Delay.TotalSeconds - kidneys * 0.1);
+        var reduction = TryComp<BestiaComponent>(ent, out var bestia) ? Scale(ent, bestia.BiteDelayReduction) : 0f;
+        var seconds = Math.Max(0.5, bite.Delay.TotalSeconds - reduction);
         return TimeSpan.FromSeconds(seconds);
     }
 
@@ -129,18 +129,7 @@ public abstract partial class SharedVampireSystem
             return false;
         }
 
-        if (IsNonPlayerHumanoid(target))
-        {
-            reason = Loc.GetString("vampire-blooddrink-not-sentient");
-            return false;
-        }
-
         return true;
-    }
-
-    protected virtual bool IsNonPlayerHumanoid(EntityUid target)
-    {
-        return false;
     }
 
     private void OnBiteDoAfter(Entity<VampireComponent> ent, ref VampireBiteDoAfterEvent args)
@@ -203,7 +192,8 @@ public abstract partial class SharedVampireSystem
         Bloodstream.TryModifyBloodLevel((target, bloodstream), -(bite.Volume - toStomach));
 
         var vitae = CalculateBiteVitae(bite, target, out var mind);
-        var blood = bite.Blood + diablerieBonus + GetTrophyCount(ent, BestiaOrganType.Stomach) * 0.5f;
+        var trophyBlood = TryComp<BestiaComponent>(ent, out var bestia) ? Scale(ent, bestia.BiteBloodBonus) : 0f;
+        var blood = bite.Blood + diablerieBonus + trophyBlood;
         if (GetClass(ent.Comp) is { } vampireClass)
             blood += vampireClass.BiteBloodBonus;
 

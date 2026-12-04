@@ -169,7 +169,7 @@ public abstract partial class SharedVampireSystem
         OnUltimateToggled((vampire.Owner, vampire.Comp2), false);
     }
 
-    protected virtual void OnUltimateToggled(Entity<VampireComponent> vampire, bool active)
+    private void OnUltimateToggled(Entity<VampireComponent> vampire, bool active)
     {
         if (TryComp<ThrallOwnerComponent>(vampire, out var owner))
             owner.DamageSharing = active && GetTruePower(vampire)?.ActiveAction is { } action

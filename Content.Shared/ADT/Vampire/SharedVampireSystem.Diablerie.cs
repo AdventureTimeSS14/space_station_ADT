@@ -194,10 +194,7 @@ public abstract partial class SharedVampireSystem
 
         _rejuvenate.PerformRejuvenate(target);
         EnsureComp<VampireInferiorComponent>(target);
-        OnInferiorVampireCreated((target, EnsureComp<VampireComponent>(target)));
+        EnsureComp<VampireComponent>(target);
     }
 
-    protected virtual void OnInferiorVampireCreated(Entity<VampireComponent> target)
-    {
-    }
 }

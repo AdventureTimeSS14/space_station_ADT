@@ -151,6 +151,12 @@ public abstract partial class SharedVampireSystem
 
         args.Handled = true;
 
+        if (TryRevertForm(args.Performer, null))
+        {
+            SkipCharge(args.Action);
+            return;
+        }
+
         if (Net.IsClient)
             return;
 
@@ -159,6 +165,8 @@ public abstract partial class SharedVampireSystem
             SkipCharge(args.Action);
             return;
         }
+
+        SetFormActionActive(args.Action, true);
 
         Bloodstream.TryModifyBloodLevel(ent.Owner, -100f);
     }
@@ -228,6 +236,7 @@ public abstract partial class SharedVampireSystem
 
         args.Handled = true;
 
+        PlayImpact(ent, args.Impact);
         var reagents = args.Reagents;
         foreach (var puddle in Lookup.GetEntitiesInRange<PuddleComponent>(Transform(ent).Coordinates, 4f))
         {
