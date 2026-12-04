@@ -10,7 +10,7 @@
   femaleFirstNames: NamesReptilianFemale
   naming: FirstDashFirst
   # ADT start
-  minHeight: 0.98
+  minHeight: 0.9329
   maxHeight: 1.12
   baseHeight: 180
   shortDesc: species-short-desc-reptilian

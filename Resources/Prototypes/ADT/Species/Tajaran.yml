@@ -4,7 +4,7 @@
   roundStart: true
   prototype: MobTajaran
   minHeight: 0.85
-  maxHeight: 1
+  maxHeight: 1.0549
   baseHeight: 165
   dollPrototype: ADTAppearanceTajaran
   skinColoration: Hues

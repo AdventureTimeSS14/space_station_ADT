@@ -4,19 +4,45 @@ on:
   pull_request_target:
     types: [closed]
     branches: [master]
+  workflow_dispatch:
+    inputs:
+      pr_number:
+        description: 'Merged PR number'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  pull-requests: read
 
 jobs:
   notify-discord:
-    if: github.event.pull_request.merged == true
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.merged == true
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout repo
         uses: actions/checkout@v4
+        with:
+          ref: master
+          persist-credentials: false
+
+      - name: Prepare PR event
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ inputs.pr_number || github.event.pull_request.number }}
+        run: |
+          set -euo pipefail
+          if [[ ! "$PR_NUMBER" =~ ^[1-9][0-9]*$ ]]; then
+            echo '::error::Invalid PR number'
+            exit 1
+          fi
+          gh api "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER" > "$RUNNER_TEMP/pr.json"
+          jq -e '.merged == true and .base.ref == "master"' "$RUNNER_TEMP/pr.json" > /dev/null
+          jq '{pull_request: (.body = (.body // ""))}' "$RUNNER_TEMP/pr.json" > "$RUNNER_TEMP/pr-event.json"
 
       - name: Notify Discord about merged PR
         run: python3 Tools/ADT/pr_to_discord.py
         env:
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
-          GITHUB_EVENT_PATH: ${{ github.event_path }}
+          GITHUB_EVENT_PATH: ${{ runner.temp }}/pr-event.json
           DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
