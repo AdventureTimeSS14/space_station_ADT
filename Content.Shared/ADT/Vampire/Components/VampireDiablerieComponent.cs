@@ -7,6 +7,7 @@
 // Ported from Wega (https://github.com/wega-team/ss14-wega).
 // Modified by Adventure Time SS14 in 2026
 
+using Content.Shared.Damage;
 using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
 
@@ -16,9 +17,14 @@ namespace Content.Shared.ADT.Vampire.Components;
 [RegisterComponent, NetworkedComponent, AutoGenerateComponentState(true)]
 public sealed partial class VampireDiablerieComponent : Component
 {
-    public static readonly EntProtoId SacramentInitiationActionPrototype = "ActionVampireSacramentInitiation";
+    [DataField]
+    public Dictionary<int, List<EntProtoId>> LevelActions = new()
+    {
+        { 3, new() { "ActionVampireSacramentInitiation" } }
+    };
 
-    public EntityUid? SacramentInitiationActionEntity;
+    [DataField, AutoNetworkedField]
+    public List<EntityUid> ActionEntities = new();
 
     [ViewVariables(VVAccess.ReadOnly), AutoNetworkedField]
     public int DiablerieLevel = 0;
@@ -27,8 +33,23 @@ public sealed partial class VampireDiablerieComponent : Component
     public int MaxDiablerieLevel = 4;
 
     [DataField]
+    public EntProtoId Remains = "Ash";
+
+    [DataField]
     public float SuckingBonusPerLevel = 10f;
 
     [DataField]
     public float CooldownReductionPerLevel = 0.05f;
+
+    [DataField]
+    public int MeleeBonusLevel = 4;
+
+    [DataField]
+    public DamageSpecifier MeleeBonus = new()
+    {
+        DamageDict =
+        {
+            { "Blunt", 5 },
+        },
+    };
 }

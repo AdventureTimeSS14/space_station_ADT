@@ -41,6 +41,10 @@
     suppressible: true
     vulnerabilityPerPower: 0.001
     maxVulnerability: 2
+  - type: VampireBody
+  - type: VampireBite
+  - type: VampireWeakness
+  - type: VampireNightVision
   - type: Vampire
   - type: RevolutionaryImmune
   - type: ZombieImmune
