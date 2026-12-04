@@ -33,7 +33,10 @@ public sealed partial class SolutionPurgeSystem : EntitySystem
         while (query.MoveNext(out var uid, out var purge, out var solution))
         {
             if (_predictionScope.SkipStale(ref purge.NextPurgeTime, purge.Duration)) // ADT-Tweak
+            { // ADT-Tweak
+                Dirty(uid, purge); // ADT-Tweak
                 continue; // ADT-Tweak
+            } // ADT-Tweak
 
             if (_timing.CurTime < purge.NextPurgeTime)
                 continue;

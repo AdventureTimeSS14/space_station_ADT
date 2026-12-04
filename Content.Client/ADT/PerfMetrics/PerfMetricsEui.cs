@@ -89,10 +89,9 @@ public sealed class PerfMetricsEui : BaseEui
         if (_exportNext < chunk.Total)
             return;
 
-        var path = ExportDir / SanitizeFileName(chunk.FileName);
+        var path = UniquePath(SanitizeFileName(chunk.FileName));
         try
         {
-            _resources.UserData.CreateDir(ExportDir);
             using var writer = _resources.UserData.OpenWriteText(path);
             writer.Write(_export.ToString());
             _window.SetExportStatus(Loc.GetString("perf-metrics-export-done", ("path", path.ToString())));
@@ -107,6 +106,21 @@ public sealed class PerfMetricsEui : BaseEui
             _export.Clear();
             _exportName = null;
         }
+    }
+
+    private ResPath UniquePath(string fileName)
+    {
+        _resources.UserData.CreateDir(ExportDir);
+
+        var path = ExportDir / fileName;
+        var stem = path.FilenameWithoutExtension;
+        var extension = path.Extension;
+        for (var i = 2; _resources.UserData.Exists(path); i++)
+        {
+            path = ExportDir / $"{stem}_{i}.{extension}";
+        }
+
+        return path;
     }
 
     private static string SanitizeFileName(string name)

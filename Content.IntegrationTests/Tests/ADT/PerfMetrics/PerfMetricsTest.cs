@@ -13,7 +13,7 @@ namespace Content.IntegrationTests.Tests.ADT.PerfMetrics;
 [TestFixture]
 public sealed class PerfMetricsTest
 {
-    private const int CsvColumns = 30;
+    private const int CsvColumns = 32;
 
     private static async Task<bool> WaitForRows(TestPair pair, PerfMetricsSystem metrics, int clientRows, int serverRows)
     {
@@ -96,6 +96,10 @@ public sealed class PerfMetricsTest
             Assert.That(row.Report.P95FrameMs, Is.GreaterThanOrEqualTo(row.Report.P50FrameMs));
             Assert.That(row.Report.MaxFrameMs, Is.GreaterThanOrEqualTo(row.Report.P99FrameMs));
             Assert.That(row.Player, Is.Not.Empty);
+
+            var server = metrics.ServerRows.First();
+            Assert.That(server.AvgTickUpdateMs, Is.GreaterThan(0f));
+            Assert.That(server.MaxTickUpdateMs, Is.GreaterThanOrEqualTo(server.AvgTickUpdateMs));
 
             using var json = JsonDocument.Parse(metrics.ExportJson());
             Assert.That(json.RootElement.GetProperty("client").GetArrayLength(), Is.EqualTo(metrics.ClientRows.Count));

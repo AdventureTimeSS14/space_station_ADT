@@ -69,7 +69,10 @@ public sealed partial class MetabolizerSystem : EntitySystem
         while (query.MoveNext(out var uid, out var comp))
         {
             if (_predictionScope.SkipStale(ref comp.NextUpdate, comp.AdjustedUpdateInterval)) // ADT-Tweak
+            { // ADT-Tweak
+                Dirty(uid, comp); // ADT-Tweak
                 continue; // ADT-Tweak
+            } // ADT-Tweak
 
             // Only update as frequently as it should
             if (_gameTiming.CurTime < comp.NextUpdate)

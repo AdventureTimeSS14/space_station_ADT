@@ -53,7 +53,7 @@ public sealed partial class ContactCullingSystem : EntitySystem
             return;
 
         _enabled = value;
-        if (_initialized)
+        if (_initialized && !value)
             RefilterAll();
     }
 

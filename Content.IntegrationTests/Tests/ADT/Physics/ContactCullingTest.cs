@@ -107,7 +107,10 @@ public sealed class ContactCullingTest
 
         await SetCulling(pair, true);
         await pair.RunTicksSync(5);
-        await pair.Client.WaitPost(() => Assert.That(ClientContact(pair, a, b), Is.False));
+        await pair.Client.WaitPost(() => Assert.That(ClientContact(pair, a, b), Is.True, "Включение отсечения не должно рвать уже существующие контакты"));
+
+        var (c, d, _) = await SpawnOverlappingPair(pair);
+        await pair.Client.WaitPost(() => Assert.That(ClientContact(pair, c, d), Is.False));
 
         await pair.CleanReturnAsync();
     }

@@ -36,7 +36,10 @@ public sealed partial class SolutionRegenerationSystem : EntitySystem
         while (query.MoveNext(out var uid, out var regen, out var solution))
         {
             if (_predictionScope.SkipStale(ref regen.NextRegenTime, regen.Duration)) // ADT-Tweak
+            { // ADT-Tweak
+                Dirty(uid, regen); // ADT-Tweak
                 continue; // ADT-Tweak
+            } // ADT-Tweak
 
             if (_timing.CurTime < regen.NextRegenTime)
                 continue;

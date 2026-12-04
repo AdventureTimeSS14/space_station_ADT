@@ -108,4 +108,77 @@ public sealed class PredictionScopeNetGateTest
         });
         await pair.CleanReturnAsync();
     }
+
+    [Test]
+    public async Task DisablingScopeReleasesHiddenState()
+    {
+        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Connected = true });
+        var server = pair.Server;
+        var client = pair.Client;
+        var map = await pair.CreateTestMap();
+
+        await server.WaitPost(() =>
+        {
+            server.CfgMan.SetCVar(ADTCCVars.PredictionScopeNetGate, true);
+            server.CfgMan.SetCVar(ADTCCVars.PredictionScope, true);
+        });
+
+        EntityUid mob = default;
+        List<EntityUid> organs = new();
+        await server.WaitPost(() =>
+        {
+            mob = server.EntMan.SpawnAtPosition("MobHuman", map.GridCoords);
+            organs = Metabolizers(server.EntMan, mob);
+            var meta = server.EntMan.System<MetaDataSystem>();
+            foreach (var organ in organs)
+            {
+                meta.SetEntityPaused(organ, true);
+            }
+        });
+        await pair.RunTicksSync(10);
+
+        Assert.That(organs, Is.Not.Empty);
+
+        var expected = new List<(NetEntity Net, TimeSpan Next)>();
+        await server.WaitPost(() =>
+        {
+            foreach (var organ in organs)
+            {
+                expected.Add((server.EntMan.GetNetEntity(organ), server.EntMan.GetComponent<MetabolizerComponent>(organ).NextUpdate));
+            }
+        });
+
+        await client.WaitPost(() =>
+        {
+            foreach (var (net, _) in expected)
+            {
+                Assert.That(client.EntMan.GetComponent<MetabolizerComponent>(client.EntMan.GetEntity(net)).NextUpdate, Is.EqualTo(TimeSpan.Zero));
+            }
+        });
+
+        await server.WaitPost(() => server.CfgMan.SetCVar(ADTCCVars.PredictionScope, false));
+        await pair.RunTicksSync(3);
+
+        await client.WaitPost(() =>
+        {
+            foreach (var (net, next) in expected)
+            {
+                Assert.That(next, Is.Not.EqualTo(TimeSpan.Zero));
+                Assert.That(client.EntMan.GetComponent<MetabolizerComponent>(client.EntMan.GetEntity(net)).NextUpdate, Is.EqualTo(next), "Без области предсказания состояние должно приходить всем");
+            }
+        });
+
+        await server.WaitPost(() =>
+        {
+            server.CfgMan.SetCVar(ADTCCVars.PredictionScope, true);
+            var meta = server.EntMan.System<MetaDataSystem>();
+            foreach (var organ in organs)
+            {
+                meta.SetEntityPaused(organ, false);
+            }
+
+            server.EntMan.DeleteEntity(mob);
+        });
+        await pair.CleanReturnAsync();
+    }
 }

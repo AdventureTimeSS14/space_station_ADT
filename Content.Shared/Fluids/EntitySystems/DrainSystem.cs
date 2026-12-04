@@ -136,7 +136,10 @@ public sealed partial class DrainSystem : EntitySystem
         while (query.MoveNext(out var uid, out var drain))
         {
             if (_predictionScope.SkipStale(ref drain.NextUpdate, drain.DrainInterval)) // ADT-Tweak
+            { // ADT-Tweak
+                Dirty(uid, drain); // ADT-Tweak
                 continue; // ADT-Tweak
+            } // ADT-Tweak
 
             if (curTime < drain.NextUpdate)
                 continue;

@@ -39,8 +39,10 @@ public sealed partial class PerfMetricsSystem : EntitySystem
         public int Players;
         public int Entities;
         public int Ticks;
-        public float AvgTickMs;
-        public float MaxTickMs;
+        public float AvgTickIntervalMs;
+        public float MaxTickIntervalMs;
+        public float AvgTickUpdateMs;
+        public float MaxTickUpdateMs;
         public float Tps;
     }
 
@@ -48,6 +50,7 @@ public sealed partial class PerfMetricsSystem : EntitySystem
     private readonly LinkedList<ServerRow> _serverRows = new();
     private readonly Dictionary<NetUserId, TimeSpan> _lastReport = new();
     private readonly System.Diagnostics.Stopwatch _tickWatch = new();
+    private readonly System.Diagnostics.Stopwatch _updateWatch = new();
 
     private bool _enabled;
     private float _interval;
@@ -56,6 +59,9 @@ public sealed partial class PerfMetricsSystem : EntitySystem
     private int _windowTicks;
     private double _windowTickSum;
     private double _windowTickMax;
+    private int _windowUpdates;
+    private double _windowUpdateSum;
+    private double _windowUpdateMax;
     private TimeSpan _featuresChangedAt;
 
     public IReadOnlyCollection<ClientRow> ClientRows => _clientRows;
@@ -98,6 +104,29 @@ public sealed partial class PerfMetricsSystem : EntitySystem
         _windowTicks = 0;
         _windowTickSum = 0;
         _windowTickMax = 0;
+        _updateWatch.Reset();
+        _windowUpdates = 0;
+        _windowUpdateSum = 0;
+        _windowUpdateMax = 0;
+    }
+
+    public void BeginTick()
+    {
+        if (_enabled)
+            _updateWatch.Restart();
+    }
+
+    public void EndTick()
+    {
+        if (!_updateWatch.IsRunning)
+            return;
+
+        var ms = _updateWatch.Elapsed.TotalMilliseconds;
+        _updateWatch.Reset();
+        _windowUpdates++;
+        _windowUpdateSum += ms;
+        if (ms > _windowUpdateMax)
+            _windowUpdateMax = ms;
     }
 
     private void OnPlayerStatusChanged(object? sender, SessionStatusEventArgs args)
@@ -111,7 +140,7 @@ public sealed partial class PerfMetricsSystem : EntitySystem
         var features = PerfFeatureFlags.None;
         if (_cfg.GetCVar(ADTCCVars.PredictionScope))
             features |= PerfFeatureFlags.PredictionScope;
-        if (_cfg.GetCVar(ADTCCVars.PredictionScopeNetGate))
+        if (_cfg.GetCVar(ADTCCVars.PredictionScope) && _cfg.GetCVar(ADTCCVars.PredictionScopeNetGate))
             features |= PerfFeatureFlags.NetGate;
         if (_cfg.GetCVar(PvsLodCVars.LodEnabled))
             features |= PerfFeatureFlags.PvsLod;
@@ -199,7 +228,7 @@ public sealed partial class PerfMetricsSystem : EntitySystem
                && ev.P99FrameMs <= ev.MaxFrameMs
                && ev.MaxPredictedTicks is >= 0 and <= 10_000
                && ev.BufferSize is >= 0 and <= 256
-               && ev.TickBias is >= 0 and <= 256
+               && ev.TickBias is >= -256 and <= 256
                && ev.SlowFrames33 >= 0 && ev.SlowFrames33 <= ev.Frames
                && ev.SlowFrames50 >= 0 && ev.SlowFrames50 <= ev.Frames
                && ev.Ticks >= 0 && ev.StarvedTicks >= 0 && ev.StarvedTicks <= ev.Ticks
@@ -258,8 +287,10 @@ public sealed partial class PerfMetricsSystem : EntitySystem
             Players = _player.PlayerCount,
             Entities = EntityManager.EntityCount,
             Ticks = _windowTicks,
-            AvgTickMs = (float) (_windowTickSum / _windowTicks),
-            MaxTickMs = (float) _windowTickMax,
+            AvgTickIntervalMs = (float) (_windowTickSum / _windowTicks),
+            MaxTickIntervalMs = (float) _windowTickMax,
+            AvgTickUpdateMs = _windowUpdates > 0 ? (float) (_windowUpdateSum / _windowUpdates) : 0f,
+            MaxTickUpdateMs = (float) _windowUpdateMax,
             Tps = (float) (_windowTicks / elapsed),
         });
 
@@ -267,6 +298,9 @@ public sealed partial class PerfMetricsSystem : EntitySystem
         _windowTicks = 0;
         _windowTickSum = 0;
         _windowTickMax = 0;
+        _windowUpdates = 0;
+        _windowUpdateSum = 0;
+        _windowUpdateMax = 0;
     }
 
     public PerfMetricsEuiState BuildState()
@@ -279,8 +313,8 @@ public sealed partial class PerfMetricsSystem : EntitySystem
             ReportInterval = _interval,
             Collecting = _enabled,
             Features = ServerFeatures(),
-            AvgServerTickMs = _serverRows.Count > 0 ? _serverRows.Average(r => r.AvgTickMs) : 0f,
-            MaxServerTickMs = _serverRows.Count > 0 ? _serverRows.Max(r => r.MaxTickMs) : 0f,
+            AvgServerTickMs = _serverRows.Count > 0 ? _serverRows.Average(r => r.AvgTickUpdateMs) : 0f,
+            MaxServerTickMs = _serverRows.Count > 0 ? _serverRows.Max(r => r.MaxTickUpdateMs) : 0f,
         };
 
         foreach (var group in _clientRows.GroupBy(r => r.Features).OrderBy(g => g.Key))
@@ -351,8 +385,10 @@ public sealed partial class PerfMetricsSystem : EntitySystem
                 players = r.Players,
                 entities = r.Entities,
                 ticks = r.Ticks,
-                avgTickMs = r.AvgTickMs,
-                maxTickMs = r.MaxTickMs,
+                avgTickIntervalMs = r.AvgTickIntervalMs,
+                maxTickIntervalMs = r.MaxTickIntervalMs,
+                avgTickUpdateMs = r.AvgTickUpdateMs,
+                maxTickUpdateMs = r.MaxTickUpdateMs,
                 tps = r.Tps,
             }),
         };
@@ -364,7 +400,7 @@ public sealed partial class PerfMetricsSystem : EntitySystem
     {
         var inv = CultureInfo.InvariantCulture;
         var sb = new StringBuilder();
-        sb.AppendLine("kind,time_utc,round,player,features,window_s,frames,avg_frame_ms,p50_frame_ms,p95_frame_ms,p99_frame_ms,max_frame_ms,slow_frames_33,slow_frames_50,ticks,avg_predicted_ticks,max_predicted_ticks,starved_ticks,avg_buffered_states,ping_ms,entities,mobs,culled_contacts,predicting,buffer_size,tick_bias,players,avg_tick_ms,max_tick_ms,tps");
+        sb.AppendLine("kind,time_utc,round,player,features,window_s,frames,avg_frame_ms,p50_frame_ms,p95_frame_ms,p99_frame_ms,max_frame_ms,slow_frames_33,slow_frames_50,ticks,avg_predicted_ticks,max_predicted_ticks,starved_ticks,avg_buffered_states,ping_ms,entities,mobs,culled_contacts,predicting,buffer_size,tick_bias,players,avg_tick_interval_ms,max_tick_interval_ms,avg_tick_update_ms,max_tick_update_ms,tps");
 
         foreach (var r in _clientRows)
         {
@@ -395,7 +431,7 @@ public sealed partial class PerfMetricsSystem : EntitySystem
                 .Append(e.Predicting ? "1" : "0").Append(',')
                 .Append(e.BufferSize.ToString(inv)).Append(',')
                 .Append(e.TickBias.ToString(inv))
-                .AppendLine(",,,,");
+                .AppendLine(",,,,,,");
         }
 
         foreach (var r in _serverRows)
@@ -410,8 +446,10 @@ public sealed partial class PerfMetricsSystem : EntitySystem
                 .Append(r.Entities.ToString(inv))
                 .Append(",,,,,,")
                 .Append(r.Players.ToString(inv)).Append(',')
-                .Append(F(r.AvgTickMs)).Append(',')
-                .Append(F(r.MaxTickMs)).Append(',')
+                .Append(F(r.AvgTickIntervalMs)).Append(',')
+                .Append(F(r.MaxTickIntervalMs)).Append(',')
+                .Append(F(r.AvgTickUpdateMs)).Append(',')
+                .Append(F(r.MaxTickUpdateMs)).Append(',')
                 .Append(F(r.Tps))
                 .AppendLine();
         }

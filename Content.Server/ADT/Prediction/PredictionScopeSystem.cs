@@ -20,12 +20,15 @@ public sealed partial class PredictionScopeSystem : SharedPredictionScopeSystem
     private readonly List<EntityUid> _scope = new();
     private readonly HashSet<EntityUid> _seen = new();
     private bool _gate;
+    private bool _gateCvar;
+    private bool _scopeCvar;
 
     public override void Initialize()
     {
         base.Initialize();
 
-        Subs.CVar(_cfg, ADTCCVars.PredictionScopeNetGate, value => _gate = value, true);
+        Subs.CVar(_cfg, ADTCCVars.PredictionScopeNetGate, OnGateCvarChanged, true);
+        Subs.CVar(_cfg, ADTCCVars.PredictionScope, OnScopeCvarChanged, true);
 
         SubscribeLocalEvent<MetabolizerComponent, ComponentGetStateAttemptEvent>(OnGetStateAttempt);
         SubscribeLocalEvent<SolutionRegenerationComponent, ComponentGetStateAttemptEvent>(OnGetStateAttempt);
@@ -43,6 +46,41 @@ public sealed partial class PredictionScopeSystem : SharedPredictionScopeSystem
         _pvsOverride.KeepHiddenComponentPresence<SolutionRegenerationComponent>();
         _pvsOverride.KeepHiddenComponentPresence<SolutionPurgeComponent>();
         _pvsOverride.KeepHiddenComponentPresence<DrainComponent>();
+    }
+
+    private void OnGateCvarChanged(bool value)
+    {
+        _gateCvar = value;
+        UpdateGate();
+    }
+
+    private void OnScopeCvarChanged(bool value)
+    {
+        _scopeCvar = value;
+        UpdateGate();
+    }
+
+    private void UpdateGate()
+    {
+        var wasGated = _gate;
+        _gate = _gateCvar && _scopeCvar;
+
+        if (wasGated && !_gate)
+        {
+            DirtyAll<MetabolizerComponent>();
+            DirtyAll<SolutionRegenerationComponent>();
+            DirtyAll<SolutionPurgeComponent>();
+            DirtyAll<DrainComponent>();
+        }
+    }
+
+    private void DirtyAll<T>() where T : IComponent
+    {
+        var query = AllEntityQuery<T>();
+        while (query.MoveNext(out var uid, out var comp))
+        {
+            Dirty(uid, comp);
+        }
     }
 
     private void OnParentChanged<T>(Entity<T> ent, ref EntParentChangedMessage args) where T : IComponent
