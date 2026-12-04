@@ -212,6 +212,7 @@
     scale: 0.95, 0.95
   - type: Tag
     tags:
+    - ADTMakeupFaceVulpkanin ## adt-tweak
     - CanPilot
     - FootstepSound
     - DoorBumpOpener
