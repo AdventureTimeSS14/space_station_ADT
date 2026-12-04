@@ -18,7 +18,6 @@
                               VerticalExpand="True"
                               Margin="8 0 5 0">
                     <Label Name="NameLabel" ClipText="True"/>
-                    <Label Name="StatusLabel" StyleClasses="LabelSubText" Visible="False"/>
                     <BoxContainer Name="ChargeBox" Orientation="Horizontal" HorizontalExpand="True" Margin="0 4 0 0">
                         <ProgressBar Name="ChargeBar" HorizontalExpand="True" MinValue="0" MaxValue="1" MinHeight="14"/>
                         <Label Name="ChargeLabel" Margin="6 0 0 0"/>

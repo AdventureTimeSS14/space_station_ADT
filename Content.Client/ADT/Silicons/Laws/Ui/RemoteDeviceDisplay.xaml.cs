@@ -4,15 +4,12 @@ using Robust.Client.GameObjects;
 using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.XAML;
 using Robust.Shared.Localization;
-using Robust.Shared.Maths;
 
 namespace Content.Client.ADT.Silicons.Laws.Ui;
 
 [GenerateTypedNameReferences]
 public sealed partial class RemoteDeviceDisplay : Control
 {
-    private static readonly Color StatusColor = new(240, 168, 84);
-
     public event Action<RemoteDeviceActionMessage>? OnRemoteDeviceAction;
 
     public NetEntity DeviceId { get; }
@@ -44,17 +41,13 @@ public sealed partial class RemoteDeviceDisplay : Control
             DeviceSprite.Texture = sprites.Frame0(device.Sprite);
         }
 
-        var note = DescribeStatus(device);
-
-        StatusLabel.Visible = note != null;
-        StatusLabel.Text = note?.Text;
-        StatusLabel.Modulate = note is { Warning: true } ? StatusColor : Color.White;
         TakeControlButton.Disabled = device.Status != RemoteDeviceStatus.Ready;
-        TakeControlButton.ToolTip = note is { Warning: true } ? note.Value.Text : null;
+        TakeControlButton.ToolTip = DescribeStatus(device);
 
-        RenameButton.Visible = device.CanRename;
+        RenameButton.Disabled = !device.CanRename;
+        RenameButton.ToolTip = device.CanRename ? null : Loc.GetString("ai-remote-ui-menu-rename-unavailable");
 
-        if (!device.CanRename)
+        if (RenameButton.Disabled)
             RenameBox.Visible = false;
 
         ChargeBox.Visible = device.HasBattery;
@@ -106,16 +99,15 @@ public sealed partial class RemoteDeviceDisplay : Control
             NameEdit.Text = name;
     }
 
-    private static (string Text, bool Warning)? DescribeStatus(RemoteDevicesData device) => device.Status switch
+    private static string? DescribeStatus(RemoteDevicesData device) => device.Status switch
     {
         RemoteDeviceStatus.Ready when device.AwayOwner != null =>
-            (Loc.GetString("ai-remote-device-owner-away", ("owner", device.AwayOwner)), false),
+            Loc.GetString("ai-remote-device-owner-away", ("owner", device.AwayOwner)),
         RemoteDeviceStatus.Ready => null,
-        RemoteDeviceStatus.Occupied => (Loc.GetString("ai-remote-device-occupied"), true),
-        RemoteDeviceStatus.BrainOccupied => (Loc.GetString("ai-remote-device-brain-occupied"), true),
-        RemoteDeviceStatus.LinkSevered => (Loc.GetString("ai-remote-control-link-severed"), true),
-        RemoteDeviceStatus.Hacked => (Loc.GetString("ai-remote-device-no-connection"), true),
-        RemoteDeviceStatus.NoBrain => (Loc.GetString("ai-remote-device-no-brain"), true),
-        _ => (Loc.GetString("ai-remote-device-incapacitated"), true),
+        RemoteDeviceStatus.Occupied => Loc.GetString("ai-remote-device-occupied"),
+        RemoteDeviceStatus.BrainOccupied => Loc.GetString("ai-remote-device-brain-occupied"),
+        RemoteDeviceStatus.LinkSevered or RemoteDeviceStatus.Hacked => Loc.GetString("ai-remote-control-link-severed"),
+        RemoteDeviceStatus.NoBrain => Loc.GetString("ai-remote-device-no-brain"),
+        _ => Loc.GetString("ai-remote-device-incapacitated"),
     };
 }

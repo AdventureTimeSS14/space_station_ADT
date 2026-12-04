@@ -216,9 +216,8 @@ public sealed class AiRemoteControlSystem : SharedAiRemoteControlSystem
     private string GetStatusPopup(RemoteDeviceStatus status) => status switch
     {
         RemoteDeviceStatus.Occupied => Loc.GetString("ai-remote-control-occupied"),
-        RemoteDeviceStatus.LinkSevered => Loc.GetString("ai-remote-control-link-severed"),
         RemoteDeviceStatus.BrainOccupied => Loc.GetString("ai-remote-control-brain-occupied"),
-        RemoteDeviceStatus.Hacked => Loc.GetString("ai-remote-control-no-connection"),
+        RemoteDeviceStatus.LinkSevered or RemoteDeviceStatus.Hacked => Loc.GetString("ai-remote-control-link-severed"),
         RemoteDeviceStatus.NoBrain => Loc.GetString("ai-remote-control-no-brain"),
         _ => Loc.GetString("ai-remote-control-incapacitated"),
     };
