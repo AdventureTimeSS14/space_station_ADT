@@ -4,7 +4,7 @@
   roundStart: true
   prototype: MobKobolt
   minHeight: 0.8
-  maxHeight: 1
+  maxHeight: 1.0587
   baseHeight: 120
   defaultSkinTone: "#34a223"
   shortDesc: species-short-desc-kobalt

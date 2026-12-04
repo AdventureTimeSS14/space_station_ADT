@@ -12,9 +12,9 @@
   maleLastNames: last_moth
   femaleLastNames: last_moth
   # ADT start
-  minHeight: 0.82
-  maxHeight: 1
-  baseHeight: 165
+  minHeight: 0.8888
+  maxHeight: 1.1112
+  baseHeight: 153
   shortDesc: species-short-desc-moth
   description: "/ServerInfo/ADT/SpeciesDescriptions/Nian.xml"
   pros:

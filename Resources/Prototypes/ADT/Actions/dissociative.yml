@@ -9,7 +9,11 @@
     sprite: ADT/Interface/Actions/dissociative.rsi
     layers:
     - state: mirage
-  - type: InstantAction
+  - type: TargetAction
+    checkCanAccess: false
+    range: 0
+    repeat: false
+  - type: WorldTargetAction
     event: !type:DissociativeManifestActionEvent
 
 - type: entity

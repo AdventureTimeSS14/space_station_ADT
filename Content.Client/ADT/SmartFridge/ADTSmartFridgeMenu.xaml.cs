@@ -6,6 +6,7 @@ using Robust.Client.Graphics;
 using Robust.Client.UserInterface.Controls;
 using Robust.Client.UserInterface.XAML;
 using Robust.Shared.Timing;
+using Robust.Shared.Utility;
 
 namespace Content.Client.ADT.SmartFridge;
 
@@ -78,7 +79,7 @@ public sealed partial class ADTSmartFridgeMenu : FancyWindow
             return;
 
         button.StyleBoxOverride = ItemButtonBox;
-        button.ToolTip = itemData.Entry.Name;
+        button.ToolTip = FormattedMessage.RemoveMarkupPermissive(itemData.Entry.Name);
 
         var item = new ADTSmartFridgeItem(itemData.Representative, itemData.Entry.Name, itemData.Amount,
             button.Index % 2 == 1);
@@ -142,7 +143,7 @@ public sealed partial class ADTSmartFridgeMenu : FancyWindow
         var filter = SearchBar.Text;
         VendingContents.PopulateList(_cachedItems
             .Where(item => string.IsNullOrEmpty(filter)
-                || item.Entry.Name.Contains(filter, StringComparison.CurrentCultureIgnoreCase))
+                || FormattedMessage.RemoveMarkupPermissive(item.Entry.Name).Contains(filter, StringComparison.CurrentCultureIgnoreCase))
             .ToList());
     }
 }

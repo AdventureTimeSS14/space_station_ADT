@@ -4,7 +4,7 @@
   roundStart: true
   prototype: MobVulpkanin
   minHeight: 0.9
-  maxHeight: 1
+  maxHeight: 1.0533
   baseHeight: 170
   dollPrototype: ADTAppearanceVulpkanin
   skinColoration: Hues

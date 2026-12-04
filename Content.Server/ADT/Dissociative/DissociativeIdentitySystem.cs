@@ -17,6 +17,7 @@ using Content.Shared.Humanoid;
 using Content.Shared.Humanoid.Prototypes;
 using Content.Shared.Implants;
 using Content.Shared.Implants.Components;
+using Content.Shared.Interaction;
 using Content.Shared.Interaction.Components;
 using Content.Shared.Inventory;
 using Content.Shared.Popups;
@@ -38,6 +39,7 @@ public sealed partial class DissociativeIdentitySystem : EntitySystem
     [Dependency] private SharedActionsSystem _actions = default!;
     [Dependency] private SharedContainerSystem _container = default!;
     [Dependency] private SharedEyeSystem _eye = default!;
+    [Dependency] private SharedInteractionSystem _interaction = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private SharedVisualBodySystem _visualBody = default!;
     [Dependency] private HumanoidProfileSystem _humanoidProfile = default!;
@@ -217,7 +219,13 @@ public sealed partial class DissociativeIdentitySystem : EntitySystem
             return;
         }
 
-        _container.Remove(ent.Owner, host.Value.Comp.Container);
+        if (!_interaction.InRangeUnobstructed(host.Value.Owner, args.Target, host.Value.Comp.LeashRange))
+        {
+            _popup.PopupEntity(Loc.GetString("dissociative-manifest-too-far"), ent, ent);
+            return;
+        }
+
+        _container.Remove(ent.Owner, host.Value.Comp.Container, destination: args.Target);
         ent.Comp.Manifested = true;
 
         EnsureChameleonClothing(host.Value, ent);

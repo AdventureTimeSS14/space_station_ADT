@@ -2,20 +2,20 @@
 // Copyright (c) 2026 RMC-14, https://github.com/RMC-14/RMC-14
 
 using System.Numerics;
-using Content.Shared.Bed.Sleep;
 using Content.Shared.Coordinates;
+using Content.Shared.Humanoid;
 using Content.Shared.IdentityManagement;
 using Content.Shared.Interaction;
-using Content.Shared.Mobs.Systems;
 using Content.Shared.Movement.Events;
 using Content.Shared.Popups;
 using Content.Shared.Verbs;
 using Content.Shared.Weapons.Melee;
+using Content.Shared.Whitelist;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Network;
 using Robust.Shared.Player;
+using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
-using Robust.Shared.Utility;
 
 namespace Content.Shared.ADT.Emoting;
 
@@ -23,7 +23,8 @@ public sealed class HandEmotesSystem : EntitySystem
 {
     [Dependency] private INetManager _net = default!;
     [Dependency] private IGameTiming _timing = default!;
-    [Dependency] private MobStateSystem _mobState = default!;
+    [Dependency] private IPrototypeManager _prototype = default!;
+    [Dependency] private EntityWhitelistSystem _whitelist = default!;
     [Dependency] private RotateToFaceSystem _rotate = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private SharedInteractionSystem _interaction = default!;
@@ -32,8 +33,6 @@ public sealed class HandEmotesSystem : EntitySystem
     [Dependency] private SharedTransformSystem _transform = default!;
 
     private static readonly VerbCategory HandEmotesCategory = new("adt-verb-categories-hand-emotes", null);
-
-    private static readonly ResPath EmotesRsi = new("ADT/Effects/hand_emotes.rsi");
 
     private const float InteractRange = 1f;
 
@@ -45,8 +44,6 @@ public sealed class HandEmotesSystem : EntitySystem
         SubscribeLocalEvent<HandEmotesComponent, GetVerbsEvent<InteractionVerb>>(OnGetEmoteVerbs);
         SubscribeLocalEvent<HandEmotesComponent, MoveInputEvent>(OnMoveInput);
         SubscribeLocalEvent<HandEmotesComponent, ComponentShutdown>(OnShutdown);
-
-        SubscribeLocalEvent<ADTPettableComponent, GetVerbsEvent<InteractionVerb>>(OnGetPetVerbs);
     }
 
     private void OnInteractHand(Entity<HandEmotesComponent> ent, ref InteractHandEvent args)
@@ -84,48 +81,36 @@ public sealed class HandEmotesSystem : EntitySystem
         if (ent.Comp.Active || userComp.Active)
             return;
 
-        AddEmoteVerb(ref args, (user, userComp), ent, ADTHandEmoteState.Hug, "adt-hand-emotes-hug-perform", "emote_hug", 4);
-        AddEmoteVerb(ref args, (user, userComp), ent, ADTHandEmoteState.Handshake, "adt-hand-emotes-handshake-perform", "emote_handshake", 3);
-        AddEmoteVerb(ref args, (user, userComp), ent, ADTHandEmoteState.Highfive, "adt-hand-emotes-highfive-perform", "emote_highfive", 2);
-        AddEmoteVerb(ref args, (user, userComp), ent, ADTHandEmoteState.Fistbump, "adt-hand-emotes-fistbump-perform", "emote_fistbump", 1);
+        foreach (var emote in _prototype.EnumeratePrototypes<HandEmotePrototype>())
+        {
+            if (!CanTarget(emote, ent.Owner))
+                continue;
+
+            var emoteId = emote.ID;
+            var target = ent;
+            Entity<HandEmotesComponent> performer = (user, userComp);
+
+            args.Verbs.Add(new InteractionVerb
+            {
+                Act = () => AttemptEmote(performer, target, emoteId),
+                Text = Loc.GetString(emote.Name),
+                Category = HandEmotesCategory,
+                Priority = emote.Priority,
+                Icon = emote.Icon,
+            });
+        }
     }
 
-    private void AddEmoteVerb(
-        ref GetVerbsEvent<InteractionVerb> args,
-        Entity<HandEmotesComponent> user,
-        Entity<HandEmotesComponent> target,
-        ADTHandEmoteState state,
-        string text,
-        string icon,
-        int priority)
+    private bool CanTarget(HandEmotePrototype emote, EntityUid target)
     {
-        args.Verbs.Add(new InteractionVerb
-        {
-            Act = () => AttemptEmote(user, target, state),
-            Text = Loc.GetString(text),
-            Category = HandEmotesCategory,
-            Priority = priority,
-            Icon = new SpriteSpecifier.Rsi(EmotesRsi, icon),
-        });
-    }
+        if (!_whitelist.IsWhitelistPassOrNull(emote.TargetWhitelist, target))
+            return false;
 
-    private void OnGetPetVerbs(Entity<ADTPettableComponent> ent, ref GetVerbsEvent<InteractionVerb> args)
-    {
-        if (!args.CanAccess || !args.CanInteract || args.Hands == null)
-            return;
+        if (emote.TargetSpecies == null)
+            return true;
 
-        var user = args.User;
-        if (user == ent.Owner || !CanBePetted(ent))
-            return;
-
-        args.Verbs.Add(new InteractionVerb
-        {
-            Act = () => Pet(user, ent),
-            Text = Loc.GetString("adt-hand-emotes-pet-perform"),
-            Category = HandEmotesCategory,
-            Priority = 5,
-            Icon = new SpriteSpecifier.Rsi(new ResPath("Effects/hearts.rsi"), "hearts"),
-        });
+        return TryComp<HumanoidProfileComponent>(target, out var profile)
+               && emote.TargetSpecies.Contains(profile.Species);
     }
 
     private void OnMoveInput(Entity<HandEmotesComponent> ent, ref MoveInputEvent args)
@@ -142,33 +127,29 @@ public sealed class HandEmotesSystem : EntitySystem
             QueueDel(ent.Comp.SpawnedEffect);
     }
 
-    public void AttemptEmote(Entity<HandEmotesComponent> ent, Entity<HandEmotesComponent> target, ADTHandEmoteState state)
+    public void AttemptEmote(Entity<HandEmotesComponent> ent, Entity<HandEmotesComponent> target, ProtoId<HandEmotePrototype> emoteId)
     {
         if (ent.Comp.Active || target.Comp.Active)
             return;
 
-        var (effect, key) = state switch
-        {
-            ADTHandEmoteState.Fistbump => (ent.Comp.FistBumpEffect, "fistbump"),
-            ADTHandEmoteState.Highfive => (ent.Comp.HighFiveEffect, "highfive"),
-            ADTHandEmoteState.Hug => (ent.Comp.HugEffect, "hug"),
-            ADTHandEmoteState.Handshake => (ent.Comp.HandshakeEffect, "handshake"),
-            _ => throw new ArgumentOutOfRangeException(nameof(state)),
-        };
+        if (!_prototype.TryIndex(emoteId, out var emote) || !CanTarget(emote, target.Owner))
+            return;
 
         var user = Identity.Entity(ent.Owner, EntityManager);
         var other = Identity.Entity(target.Owner, EntityManager);
-        var popupSelf = Loc.GetString($"adt-hand-emotes-{key}-attempt-self", ("ent", user), ("target", other));
-        var popupOthers = Loc.GetString($"adt-hand-emotes-{key}-attempt", ("ent", user), ("target", other));
+        var popupSelf = Loc.GetString(emote.AttemptSelfMessage, ("ent", user), ("user", user), ("target", other));
+        var popupOthers = Loc.GetString(emote.AttemptOthersMessage, ("ent", user), ("user", user), ("target", other));
 
         ent.Comp.Active = true;
         ent.Comp.Target = target.Owner;
         ent.Comp.LeaveHangingAt = _timing.CurTime + ent.Comp.LeftHangingDelay;
-        ent.Comp.State = state;
+        ent.Comp.Emote = emoteId;
 
         if (_net.IsServer)
         {
-            ent.Comp.SpawnedEffect = SpawnAttachedTo(effect, ent.Owner.ToCoordinates());
+            if (emote.Effect is { } effect)
+                ent.Comp.SpawnedEffect = SpawnAttachedTo(effect, ent.Owner.ToCoordinates());
+
             EnsureComp<ADTActiveHandEmoteComponent>(ent);
         }
 
@@ -187,6 +168,7 @@ public sealed class HandEmotesSystem : EntitySystem
 
         ent.Comp.Active = false;
         ent.Comp.Target = null;
+        ent.Comp.Emote = null;
 
         if (_net.IsServer)
         {
@@ -202,77 +184,55 @@ public sealed class HandEmotesSystem : EntitySystem
 
     private void PerformEmote(Entity<HandEmotesComponent> ent, Entity<HandEmotesComponent> user)
     {
-        var (sound, key) = ent.Comp.State switch
+        if (ent.Comp.Emote is not { } emoteId || !_prototype.TryIndex(emoteId, out var emote))
         {
-            ADTHandEmoteState.Fistbump => (ent.Comp.FistBumpSound, "fistbump"),
-            ADTHandEmoteState.Highfive => (ent.Comp.HighFiveSound, "highfive"),
-            ADTHandEmoteState.Hug => (ent.Comp.HugSound, "hug"),
-            ADTHandEmoteState.Handshake => (ent.Comp.HandshakeSound, "handshake"),
-            _ => throw new ArgumentOutOfRangeException(),
-        };
+            CancelHandEmotes(ent);
+            return;
+        }
 
         var initiator = ent.Owner;
         var responder = user.Owner;
         var initiatorName = Identity.Entity(initiator, EntityManager);
         var responderName = Identity.Entity(responder, EntityManager);
 
-        _popup.PopupEntity(Loc.GetString($"adt-hand-emotes-{key}-self", ("target", initiatorName)), responder, responder, PopupType.Medium);
-        _audio.PlayPredicted(sound, responder, responder);
+        var responderMessage = Loc.GetString(emote.ResponderMessage,
+            ("ent", initiatorName),
+            ("user", initiatorName),
+            ("target", initiatorName));
+
+        _popup.PopupEntity(responderMessage, responder, responder, PopupType.Medium);
+        _audio.PlayPredicted(emote.Sound, responder, responder);
 
         FaceEachOther(responder, initiator);
-        Lunge(responder, initiator, true);
+
+        if (emote.ResponderLunge)
+            Lunge(responder, initiator, true);
 
         if (_net.IsServer)
         {
-            _popup.PopupEntity(Loc.GetString($"adt-hand-emotes-{key}-self", ("target", responderName)), initiator, initiator, PopupType.Medium);
+            var initiatorMessage = Loc.GetString(emote.InitiatorMessage,
+                ("ent", initiatorName),
+                ("user", initiatorName),
+                ("target", responderName));
+
+            _popup.PopupEntity(initiatorMessage, initiator, initiator, PopupType.Medium);
+
+            var othersMessage = Loc.GetString(emote.OthersMessage,
+                ("ent", initiatorName),
+                ("user", initiatorName),
+                ("target", responderName));
 
             var others = Filter.PvsExcept(responder).RemovePlayerByAttachedEntity(initiator);
-            _popup.PopupEntity(Loc.GetString($"adt-hand-emotes-{key}", ("ent", initiatorName), ("target", responderName)), initiator, others, true, PopupType.Medium);
+            _popup.PopupEntity(othersMessage, initiator, others, true, PopupType.Medium);
 
             Lunge(initiator, responder, false);
+
+            if (emote.PerformEffect is { } performEffect)
+                Spawn(performEffect, _transform.GetMapCoordinates(responder));
         }
 
         CancelHandEmotes(ent);
         CancelHandEmotes(user);
-    }
-
-    private bool CanBePetted(EntityUid uid)
-    {
-        if (HasComp<SleepingComponent>(uid))
-            return false;
-
-        return _mobState.IsAlive(uid);
-    }
-
-    private void Pet(EntityUid user, Entity<ADTPettableComponent> target)
-    {
-        if (!CanBePetted(target))
-            return;
-
-        var time = _timing.CurTime;
-        if (time < target.Comp.NextPet)
-            return;
-
-        target.Comp.NextPet = time + target.Comp.Delay;
-        Dirty(target);
-
-        var userName = Identity.Entity(user, EntityManager);
-        var targetName = Identity.Entity(target.Owner, EntityManager);
-
-        _popup.PopupEntity(Loc.GetString(target.Comp.SelfMessage, ("target", targetName)), target, user);
-        _audio.PlayPredicted(target.Comp.Sound, target, user);
-        _rotate.TryFaceCoordinates(user, _transform.GetMapCoordinates(target.Owner).Position);
-
-        if (!_net.IsServer)
-            return;
-
-        _popup.PopupEntity(Loc.GetString(target.Comp.TargetMessage, ("user", userName)), target, target);
-
-        var others = Filter.PvsExcept(user).RemovePlayerByAttachedEntity(target);
-        _popup.PopupEntity(Loc.GetString(target.Comp.OthersMessage, ("user", userName), ("target", targetName)), target, others, true);
-
-        if (target.Comp.Effect is { } effect)
-            Spawn(effect, _transform.GetMapCoordinates(target.Owner));
     }
 
     private void FaceEachOther(EntityUid first, EntityUid second)
