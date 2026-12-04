@@ -9,6 +9,7 @@
 
 using Content.Shared.Actions;
 using Content.Shared.ADT.Vampire.Components;
+using Content.Shared.Coordinates;
 using Content.Shared.Alert;
 using Content.Shared.Popups;
 using Robust.Shared.Prototypes;
@@ -19,6 +20,7 @@ public abstract partial class SharedVampireSystem
 {
     private void InitializeEnvironment()
     {
+        SubscribeLocalEvent<SupremeVampireComponent, ComponentShutdown>(OnSupremeShutdown);
     }
 
     private void UpdateEnvironment()
@@ -135,6 +137,16 @@ public abstract partial class SharedVampireSystem
         supreme.NextTick = Timing.CurTime + TimeSpan.FromSeconds(1);
         Dirty(vampire, supreme);
 
+        EntProtoId? effect = Actions.GetEvent(action.Value) switch
+        {
+            VampireBloodBringersRiteActionEvent rite => rite.Effect,
+            VampireEternalDarknessActionEvent darkness => darkness.Effect,
+            VampireBloodBondActionEvent bond => bond.Effect,
+            _ => (EntProtoId?) null,
+        };
+        if (effect is { } prototype)
+            supreme.EffectUid = PredictedSpawnAttachedTo(prototype, vampire.Owner.ToCoordinates());
+
         if (alert is { } alertId)
             Alerts.ShowAlert(vampire.Owner, alertId, severity);
 
@@ -147,6 +159,9 @@ public abstract partial class SharedVampireSystem
     {
         if (!vampire.Comp1.Active)
             return;
+
+        PredictedQueueDel(vampire.Comp1.EffectUid);
+        vampire.Comp1.EffectUid = null;
 
         if (vampire.Comp1.ActiveAction is { } action)
         {
@@ -174,5 +189,10 @@ public abstract partial class SharedVampireSystem
         if (TryComp<ThrallOwnerComponent>(vampire, out var owner))
             owner.DamageSharing = active && GetTruePower(vampire)?.ActiveAction is { } action
                 && Actions.GetEvent(action) is VampireBloodBondActionEvent;
+    }
+
+    private void OnSupremeShutdown(Entity<SupremeVampireComponent> ent, ref ComponentShutdown args)
+    {
+        PredictedQueueDel(ent.Comp.EffectUid);
     }
 }

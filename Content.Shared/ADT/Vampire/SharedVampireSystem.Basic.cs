@@ -10,6 +10,7 @@
 using Content.Shared.ADT.Vampire.Components;
 using Content.Shared.Bible.Components;
 using Content.Shared.Chat.Prototypes;
+using Content.Shared.Coordinates;
 using Content.Shared.Damage.Components;
 using Content.Shared.Damage.Systems;
 using Content.Shared.Ensnaring;
@@ -80,6 +81,7 @@ public abstract partial class SharedVampireSystem
             heal.HealGroups = args.HealGroups;
             heal.ScaleWithDamage = args.Advanced;
             heal.Multiplier = 1f + (TryComp<BestiaComponent>(ent, out var bestia) ? Scale(ent, bestia.HealingBonus) / 100f : 0f);
+            heal.Effect = null;
         }
 
         Popup.PopupEntity(Loc.GetString("vampire-rejuvenate-used"), args.Performer, args.Performer, PopupType.Small);
@@ -110,18 +112,18 @@ public abstract partial class SharedVampireSystem
                 if (victim.Owner == ent.Owner || HasComp<ThrallComponent>(victim.Owner))
                     continue;
 
-                TryGlare(ent, victim.Owner, true, args.MutedStatusEffect);
+                TryGlare(ent, victim.Owner, true, args.MutedStatusEffect, args.Effect);
             }
 
             args.Handled = true;
             return;
         }
 
-        if (TryGlare(ent, args.Target, false, args.MutedStatusEffect))
+        if (TryGlare(ent, args.Target, false, args.MutedStatusEffect, args.Effect))
             args.Handled = true;
     }
 
-    private bool TryGlare(Entity<VampireComponent> ent, EntityUid target, bool area, EntProtoId mutedEffect)
+    private bool TryGlare(Entity<VampireComponent> ent, EntityUid target, bool area, EntProtoId mutedEffect, EntProtoId? effect)
     {
         if (HasComp<VampireComponent>(target)
             || HasComp<FlashImmunityComponent>(target) && !HasComp<BorgChassisComponent>(target))
@@ -147,6 +149,8 @@ public abstract partial class SharedVampireSystem
         Stun.TryUpdateParalyzeDuration(target, TimeSpan.FromSeconds(4));
         _flash.Flash(target, ent.Owner, null, TimeSpan.FromSeconds(3), 0.8f, displayPopup: false);
         Status.TryAddStatusEffectDuration(target, mutedEffect, TimeSpan.FromSeconds(8));
+        if (effect is { } effectPrototype)
+            PredictedSpawnAttachedTo(effectPrototype, target.ToCoordinates());
         return true;
     }
 
@@ -173,6 +177,8 @@ public abstract partial class SharedVampireSystem
                 multiplier *= GetScaledHealModifier(uid);
 
             GroupHeal.Heal(uid, heal.Heal, heal.HealGroups, multiplier, origin: heal.Origin);
+            if (heal.Effect is { } effect)
+                PredictedSpawnAttachedTo(effect, uid.ToCoordinates());
         }
     }
 

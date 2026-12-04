@@ -21,6 +21,9 @@ namespace Content.Shared.ADT.Vampire.Components;
 [RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
 public sealed partial class BestiaComponent : Component
 {
+    [DataField]
+    public EntProtoId? DevourEffect;
+
     [DataField, AutoNetworkedField]
     public Dictionary<BestiaOrganType, int> Trophies = new();
 

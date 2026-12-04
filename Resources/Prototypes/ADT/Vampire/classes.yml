@@ -115,6 +115,7 @@
     state: meta_bats
   components:
   - type: Bestia
+    devourEffect: EffectVampireDevour
     unlocks:
     - organ: Eyes
       required: 2
@@ -184,6 +185,7 @@
     maxThrallCount: 150
     thrallCountThresholds: {}
   - type: Bestia
+    devourEffect: EffectVampireDevour
   replaces:
     ActionVampireBloodSwellAdvanced: ActionVampireBloodSwell
   tiers:

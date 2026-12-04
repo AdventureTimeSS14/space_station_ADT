@@ -17,6 +17,7 @@ using Content.Shared.Bed.Sleep;
 using Content.Shared.Body;
 using Content.Shared.Body.Components;
 using Content.Shared.Cuffs;
+using Content.Shared.Coordinates;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Systems;
 using Content.Shared.Damage.Components;
@@ -39,6 +40,7 @@ using Content.Shared.Weapons.Melee;
 using Content.Shared.Weapons.Melee.Events;
 using Content.Shared.Weapons.Ranged.Systems;
 using Robust.Shared.Audio;
+using Robust.Shared.Containers;
 using Robust.Shared.Physics.Components;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
@@ -60,6 +62,8 @@ public abstract partial class SharedVampireSystem
         SubscribeLocalEvent<VampireBloodAbsorptionComponent, MeleeHitEvent>(OnAbsorptionHit);
         SubscribeLocalEvent<VampireCoffinComponent, DestructionAttemptEvent>(OnCoffinDestruction);
         SubscribeLocalEvent<VampireCoffinComponent, EntityTerminatingEvent>(OnCoffinTerminating);
+        SubscribeLocalEvent<VampireCoffinComponent, EntRemovedFromContainerMessage>(OnCoffinContentsRemoved);
+        SubscribeLocalEvent<VampireMarkedPreyComponent, ComponentShutdown>(OnMarkedPreyShutdown);
 
         SubscribeLocalEvent<VampireComponent, VampireCheckTrophiesActionEvent>(OnCheckTrophies);
         SubscribeLocalEvent<VampireComponent, VampireDevourActionEvent>(OnDevour);
@@ -523,13 +527,21 @@ public abstract partial class SharedVampireSystem
             return;
         }
 
-        DoAfter.TryStartDoAfter(new DoAfterArgs(EntityManager, ent, bestia.DevourTime, new VampireDevourDoAfterEvent(args.Organ, cost), ent, target)
+        var completion = new VampireDevourDoAfterEvent(args.Organ, cost);
+        var doAfter = new DoAfterArgs(EntityManager, ent, bestia.DevourTime, completion, ent, target)
         {
             BreakOnMove = true,
             BreakOnDamage = true,
             MovementThreshold = 0.05f,
             DistanceThreshold = 1.5f
-        });
+        };
+        if (DoAfter.TryStartDoAfter(doAfter, out var id) && DoAfter.IsRunning(id)
+            && bestia.DevourEffect is { } effectPrototype)
+        {
+            var effect = PredictedSpawnAttachedTo(effectPrototype, target.ToCoordinates());
+            Comp<TimedDespawnComponent>(effect).Lifetime = (float) doAfter.Delay.TotalSeconds;
+            completion.Effect = GetNetEntity(effect);
+        }
     }
 
     private FixedPoint2 GetDevourCost(Entity<VampireComponent> ent)
@@ -541,6 +553,9 @@ public abstract partial class SharedVampireSystem
 
     private void OnDevourDoAfter(Entity<VampireComponent> ent, ref VampireDevourDoAfterEvent args)
     {
+        if (TryGetEntity(args.Effect, out var effect))
+            PredictedQueueDel(effect);
+
         if (args.Cancelled || args.Handled || args.Target is not { } target)
             return;
 
@@ -745,6 +760,8 @@ public abstract partial class SharedVampireSystem
                     { args.DamageType, Scale(ent, args.BurnDamage) },
                 },
             };
+            if (!Exists(mark.EffectUid) && args.Effect is { } effectPrototype)
+                mark.EffectUid = PredictedSpawnAttachedTo(effectPrototype, args.Target.ToCoordinates());
         }
 
         args.Handled = true;
@@ -924,9 +941,14 @@ public abstract partial class SharedVampireSystem
             return;
         }
 
-        Container.Insert(ent.Owner, storage.Contents, force: true);
+        var inserted = Container.Insert(ent.Owner, storage.Contents, force: true);
         if (TryComp<VampireCoffinComponent>(coffin, out var coffinComp))
+        {
+            if (inserted && coffinComp.Effect is { } effectPrototype)
+                coffinComp.EffectUid = PredictedSpawnAttachedTo(effectPrototype, coffin.ToCoordinates());
+
             Status.TryAddStatusEffectDuration(ent.Owner, coffinComp.SleepStatusEffect, args.Duration);
+        }
     }
 
     private void OnSummonBats(Entity<VampireComponent> ent, ref VampireSummonBatsActionEvent args)
@@ -1022,5 +1044,20 @@ public abstract partial class SharedVampireSystem
         };
 
         LaunchLunge(ent, TransformSys.GetWorldPosition(Random.Pick(victims)), settings);
+    }
+
+    private void OnMarkedPreyShutdown(Entity<VampireMarkedPreyComponent> ent, ref ComponentShutdown args)
+    {
+        PredictedQueueDel(ent.Comp.EffectUid);
+    }
+
+    private void OnCoffinContentsRemoved(Entity<VampireCoffinComponent> ent, ref EntRemovedFromContainerMessage args)
+    {
+        if (!TryComp<EntityStorageComponent>(ent, out var storage)
+            || storage.Contents.ContainedEntities.Any(uid => HasComp<VampireComponent>(uid)))
+            return;
+
+        PredictedQueueDel(ent.Comp.EffectUid);
+        ent.Comp.EffectUid = null;
     }
 }

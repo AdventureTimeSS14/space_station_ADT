@@ -57,6 +57,9 @@ public sealed partial class VampireRejuvenateActionEvent : InstantActionEvent
 public sealed partial class VampireGlareActionEvent : EntityTargetActionEvent
 {
     [DataField]
+    public EntProtoId? Effect;
+
+    [DataField]
     public EntProtoId MutedStatusEffect = "StatusEffectMuted";
 }
 
@@ -114,6 +117,9 @@ public sealed partial class VampirePredatorSensesActionEvent : InstantActionEven
 public sealed partial class VampireBloodEruptionActionEvent : InstantActionEvent
 {
     [DataField]
+    public EntProtoId? Effect;
+
+    [DataField]
     public VampireImpact? Impact;
 
     [DataField]
@@ -133,6 +139,9 @@ public sealed partial class VampireBloodEruptionActionEvent : InstantActionEvent
 
 public sealed partial class VampireBloodBringersRiteActionEvent : InstantActionEvent
 {
+    [DataField]
+    public EntProtoId? Effect;
+
     [DataField]
     public ProtoId<AlertPrototype> Alert = "AlertBloodRite";
 
@@ -180,6 +189,12 @@ public sealed partial class VampireShadowSnareActionEvent : WorldTargetActionEve
 public sealed partial class VampireSoulAnchorActionEvent : InstantActionEvent
 {
     [DataField]
+    public EntProtoId? DepartureEffect;
+
+    [DataField]
+    public EntProtoId? ArrivalEffect;
+
+    [DataField]
     public EntProtoId Beacon = "BeaconSoul";
 }
 
@@ -204,6 +219,9 @@ public sealed partial class VampireExtinguishActionEvent : InstantActionEvent
 public sealed partial class VampireShadowBoxingActionEvent : EntityTargetActionEvent
 {
     [DataField]
+    public EntProtoId? Effect;
+
+    [DataField]
     public EntProtoId EntityId = "MobFollowerShadow";
 
     [DataField]
@@ -215,6 +233,9 @@ public sealed partial class VampireShadowBoxingActionEvent : EntityTargetActionE
 
 public sealed partial class VampireEternalDarknessActionEvent : InstantActionEvent
 {
+    [DataField]
+    public EntProtoId? Effect;
+
     [DataField]
     public ProtoId<AlertPrototype> Alert = "AlertEternalDarkness";
 
@@ -233,6 +254,9 @@ public sealed partial class VampireEternalDarknessActionEvent : InstantActionEve
 
 public sealed partial class VampireBloodSwellActionEvent : InstantActionEvent
 {
+    [DataField]
+    public EntProtoId? Effect;
+
     [DataField]
     public TimeSpan Time = TimeSpan.FromSeconds(30);
 
@@ -267,7 +291,11 @@ public sealed partial class VampireSeismicStompActionEvent : InstantActionEvent
     public SoundSpecifier Sound;
 }
 
-public sealed partial class VampireOverwhelmingForceActionEvent : InstantActionEvent;
+public sealed partial class VampireOverwhelmingForceActionEvent : InstantActionEvent
+{
+    [DataField]
+    public EntProtoId? Effect;
+}
 
 public sealed partial class VampireDemonicGraspActionEvent : EntityTargetActionEvent;
 
@@ -289,7 +317,11 @@ public sealed partial class VampireChargeActionEvent : WorldTargetActionEvent
     public float Speed = 22f;
 }
 
-public sealed partial class VampireEnthrallActionEvent : EntityTargetActionEvent;
+public sealed partial class VampireEnthrallActionEvent : EntityTargetActionEvent
+{
+    [DataField]
+    public EntProtoId? Effect;
+}
 
 
 public sealed partial class VampirePacifyActionEvent : EntityTargetActionEvent
@@ -304,6 +336,12 @@ public sealed partial class VampirePacifyActionEvent : EntityTargetActionEvent
 public sealed partial class VampireSubspaceSwapActionEvent : EntityTargetActionEvent
 {
     [DataField]
+    public EntProtoId? DepartureEffect;
+
+    [DataField]
+    public EntProtoId? ArrivalEffect;
+
+    [DataField]
     public EntProtoId SlowdownStatusEffect = "BasicSlowdownStatusEffect";
 
     [DataField]
@@ -312,6 +350,9 @@ public sealed partial class VampireSubspaceSwapActionEvent : EntityTargetActionE
 
 public sealed partial class VampireDeployDecoyActionEvent : InstantActionEvent
 {
+    [DataField]
+    public EntProtoId? Effect;
+
     [DataField("components")]
     public ComponentRegistry EnsurableComponents;
 
@@ -325,6 +366,9 @@ public sealed partial class VampireDeployDecoyActionEvent : InstantActionEvent
 public sealed partial class VampireRallyThrallsActionEvent : InstantActionEvent
 {
     [DataField]
+    public EntProtoId? Effect;
+
+    [DataField]
     public List<EntProtoId> RemovedStatusEffects = new()
     {
         "StatusEffectForcedSleeping",
@@ -334,17 +378,26 @@ public sealed partial class VampireRallyThrallsActionEvent : InstantActionEvent
 public sealed partial class VampireBloodBondActionEvent : InstantActionEvent
 {
     [DataField]
+    public EntProtoId? Effect;
+
+    [DataField]
     public TimeSpan TimeInterval = TimeSpan.FromSeconds(1);
 }
 
 public sealed partial class VampireMassHysteriaActionEvent : InstantActionEvent
 {
     [DataField]
+    public EntProtoId? Effect;
+
+    [DataField]
     public string Hallucination = "VampireUlt";
 }
 
 public sealed partial class VampireThrallHealActionEvent : InstantActionEvent
 {
+    [DataField]
+    public EntProtoId? Effect;
+
     [DataField]
     public int Repeats = 3;
 
@@ -425,6 +478,9 @@ public sealed partial class VampireLungeActionEvent : WorldTargetActionEvent, IB
 
 public sealed partial class VampireMarkPreyActionEvent : EntityTargetActionEvent, IBestiaScaledAction
 {
+    [DataField]
+    public EntProtoId? Effect;
+
     [DataField]
     public ProtoId<DamageTypePrototype> DamageType = "Heat";
 
@@ -650,6 +706,12 @@ public sealed partial class VampireGoonDiseaseActionEvent : EntityTargetActionEv
 public sealed partial class VampireBlinkActionEvent : InstantActionEvent
 {
     [DataField]
+    public EntProtoId? DepartureEffect;
+
+    [DataField]
+    public EntProtoId? ArrivalEffect;
+
+    [DataField]
     public VampireImpact? Impact;
 
     [DataField]
@@ -664,6 +726,9 @@ public sealed partial class VampireBlinkActionEvent : InstantActionEvent
 
 public sealed partial class VampireHypnotiseActionEvent : EntityTargetActionEvent
 {
+    [DataField]
+    public EntProtoId? Effect;
+
     [DataField]
     public TimeSpan Delay = TimeSpan.FromSeconds(6);
 

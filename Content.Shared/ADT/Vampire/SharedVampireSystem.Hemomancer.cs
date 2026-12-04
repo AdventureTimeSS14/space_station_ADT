@@ -244,6 +244,9 @@ public abstract partial class SharedVampireSystem
                 || !solution.Solution.Contents.Any(r => reagents.Contains(r.Reagent.Prototype)))
                 continue;
 
+            if (args.Effect is { } effectPrototype)
+                PredictedSpawnAtPosition(effectPrototype, Transform(puddle).Coordinates);
+
             foreach (var target in Lookup.GetEntitiesInRange<DamageableComponent>(Transform(puddle).Coordinates, 0.1f))
             {
                 if (target.Owner == ent.Owner || IsProtectedByFaith(target, ent))

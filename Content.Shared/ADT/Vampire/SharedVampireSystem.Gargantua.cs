@@ -12,6 +12,7 @@ using Content.Shared.ADT.Interaction.Components;
 using Content.Shared.ADT.Vampire.Components;
 using Content.Shared.Body;
 using Content.Shared.CombatMode;
+using Content.Shared.Coordinates;
 using Content.Shared.Damage.Components;
 using Content.Shared.Damage.Prototypes;
 using Content.Shared.Ensnaring.Components;
@@ -39,6 +40,7 @@ public abstract partial class SharedVampireSystem
         SubscribeLocalEvent<VampireComponent, VampireDemonicGraspActionEvent>(OnDemonicGrasp);
         SubscribeLocalEvent<VampireComponent, VampireChargeActionEvent>(OnCharge);
         SubscribeLocalEvent<VampireChargingComponent, StopThrowEvent>(OnChargeStopped);
+        SubscribeLocalEvent<VampireBloodSwellComponent, ComponentShutdown>(OnBloodSwellShutdown);
     }
 
     private bool CheckLegsFree(EntityUid uid)
@@ -104,6 +106,8 @@ public abstract partial class SharedVampireSystem
         }
 
         Dirty(ent, swell);
+        if (args.Effect is { } effectPrototype)
+            swell.EffectUid = PredictedSpawnAttachedTo(effectPrototype, ent.Owner.ToCoordinates());
     }
 
     private void UpdateBloodSwell()
@@ -233,6 +237,8 @@ public abstract partial class SharedVampireSystem
 
         if (HasComp<PryingComponent>(ent))
         {
+            PredictedQueueDel(ent.Comp.ForceEffectUid);
+            ent.Comp.ForceEffectUid = null;
             RemComp<PryingComponent>(ent);
             EnsureComp<EnsnareableComponent>(ent);
             EnsureComp<PullableComponent>(ent);
@@ -247,6 +253,8 @@ public abstract partial class SharedVampireSystem
 
         RemComp<EnsnareableComponent>(ent);
         RemComp<PullableComponent>(ent);
+        if (args.Effect is { } effectPrototype)
+            ent.Comp.ForceEffectUid = PredictedSpawnAttachedTo(effectPrototype, ent.Owner.ToCoordinates());
     }
 
     private void OnDemonicGrasp(Entity<VampireComponent> ent, ref VampireDemonicGraspActionEvent args)
@@ -280,10 +288,15 @@ public abstract partial class SharedVampireSystem
         if (Net.IsServer)
         {
             var charging = EnsureComp<VampireChargingComponent>(ent);
-            charging.Added = args.EnsurableComponents;
+            charging.Added = new ComponentRegistry();
+            foreach (var (name, entry) in args.EnsurableComponents)
+            {
+                if (!EntityManager.HasComponent(ent, entry.Component.GetType()))
+                    charging.Added.Add(name, entry);
+            }
             charging.Impact = args.Impact;
             charging.EndTime = Timing.CurTime + TimeSpan.FromSeconds(distance / args.Speed + 0.5f);
-            EntityManager.AddComponents(ent, args.EnsurableComponents, false);
+            EntityManager.AddComponents(ent, charging.Added, false);
         }
 
         Dash(ent, position + direction * distance, distance, args.Speed);
@@ -315,5 +328,10 @@ public abstract partial class SharedVampireSystem
             if (now >= charging.EndTime)
                 EndCharge((uid, charging));
         }
+    }
+
+    private void OnBloodSwellShutdown(Entity<VampireBloodSwellComponent> ent, ref ComponentShutdown args)
+    {
+        PredictedQueueDel(ent.Comp.EffectUid);
     }
 }

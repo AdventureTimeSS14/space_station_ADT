@@ -12,6 +12,9 @@ namespace Content.Shared.ADT.Vampire.Components;
 [RegisterComponent, NetworkedComponent, AutoGenerateComponentState, AutoGenerateComponentPause]
 public sealed partial class VampireBloodSwellComponent : Component
 {
+    [ViewVariables]
+    public EntityUid? EffectUid;
+
     [DataField(customTypeSerializer: typeof(TimeOffsetSerializer)), AutoNetworkedField, AutoPausedField]
     public TimeSpan EndTime;
 
@@ -72,6 +75,9 @@ public sealed partial class VampireBloodRushComponent : Component
 public sealed partial class VampireShadowBoxingComponent : Component
 {
     [DataField]
+    public EntProtoId? Effect;
+
+    [DataField]
     public EntProtoId Proto = "MobFollowerShadow";
 
     [DataField]
@@ -87,6 +93,9 @@ public sealed partial class VampireShadowBoxingComponent : Component
 [RegisterComponent, AutoGenerateComponentPause]
 public sealed partial class VampireMarkedPreyComponent : Component
 {
+    [ViewVariables]
+    public EntityUid? EffectUid;
+
     [DataField]
     public EntityUid? Vampire;
 
@@ -167,6 +176,9 @@ public sealed partial class VampireChargingComponent : Component
 public sealed partial class VampireHealOverTimeComponent : Component
 {
     [DataField]
+    public EntProtoId? Effect;
+
+    [DataField]
     public EntityUid? Origin;
 
     [DataField]
@@ -194,6 +206,12 @@ public sealed partial class VampireHealOverTimeComponent : Component
 [RegisterComponent, NetworkedComponent]
 public sealed partial class VampirePacifiedStatusEffectComponent : Component
 {
+    [DataField]
+    public EntProtoId? Effect;
+
+    [ViewVariables]
+    public EntityUid? EffectUid;
+
     [DataField]
     public bool AddedPacified;
 }

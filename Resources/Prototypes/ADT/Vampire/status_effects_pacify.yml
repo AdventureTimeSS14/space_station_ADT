@@ -4,3 +4,4 @@
   name: vampire pacification
   components:
   - type: VampirePacifiedStatusEffect
+    effect: EffectVampirePacify

@@ -21,6 +21,9 @@ namespace Content.Shared.ADT.Vampire.Components;
 [RegisterComponent, NetworkedComponent, AutoGenerateComponentState(true)]
 public sealed partial class VampireComponent : Component
 {
+    [ViewVariables]
+    public EntityUid? ForceEffectUid;
+
     [DataField, AutoNetworkedField]
     public ProtoId<VampireClassPrototype>? Class;
 

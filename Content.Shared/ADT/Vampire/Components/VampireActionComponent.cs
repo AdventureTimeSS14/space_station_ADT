@@ -1,11 +1,18 @@
 using Content.Shared.FixedPoint;
 using Robust.Shared.GameStates;
+using Robust.Shared.Prototypes;
 
 namespace Content.Shared.ADT.Vampire.Components;
 
 [RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
 public sealed partial class VampireActionComponent : Component
 {
+    [DataField]
+    public EntProtoId? Effect;
+
+    [DataField]
+    public EntProtoId? TargetEffect;
+
     [DataField, AutoNetworkedField]
     public FixedPoint2 BloodCost = FixedPoint2.Zero;
 

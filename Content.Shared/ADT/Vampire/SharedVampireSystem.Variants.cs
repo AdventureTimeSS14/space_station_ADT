@@ -11,12 +11,14 @@ using Content.Shared.ADT.Vampire.Components;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Components;
 using Content.Shared.DoAfter;
+using Content.Shared.Coordinates;
 using Content.Shared.Humanoid;
 using Content.Shared.Jittering;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Popups;
 using Content.Shared.Tag;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Spawners;
 
 namespace Content.Shared.ADT.Vampire;
 
@@ -63,7 +65,11 @@ public abstract partial class SharedVampireSystem
                 || IsStarlightTile(ent, tileRef))
                 continue;
 
+            if (args.DepartureEffect is { } departureEffect)
+                PredictedSpawnAtPosition(departureEffect, coords);
             TransformSys.SetCoordinates(ent, target);
+            if (args.ArrivalEffect is { } arrivalEffect)
+                PredictedSpawnAtPosition(arrivalEffect, target);
             PlayImpact(ent, args.Impact);
             args.Handled = true;
             return;
@@ -86,7 +92,8 @@ public abstract partial class SharedVampireSystem
         var cost = GetBaseCost(args.Action);
         SkipCharge(args.Action);
 
-        var doAfter = new DoAfterArgs(EntityManager, ent, args.Delay, new VampireHypnotiseDoAfterEvent(cost, args.SleepTime, args.SleepStatusEffect), ent, args.Target)
+        var completion = new VampireHypnotiseDoAfterEvent(cost, args.SleepTime, args.SleepStatusEffect);
+        var doAfter = new DoAfterArgs(EntityManager, ent, args.Delay, completion, ent, args.Target)
         {
             BreakOnMove = true,
             BreakOnDamage = true,
@@ -95,12 +102,24 @@ public abstract partial class SharedVampireSystem
             NeedHand = true
         };
 
-        if (DoAfter.TryStartDoAfter(doAfter))
+        if (DoAfter.TryStartDoAfter(doAfter, out var id))
+        {
+            if (DoAfter.IsRunning(id) && args.Effect is { } effectPrototype)
+            {
+                var effect = PredictedSpawnAttachedTo(effectPrototype, args.Target.ToCoordinates());
+                Comp<TimedDespawnComponent>(effect).Lifetime = (float) doAfter.Delay.TotalSeconds;
+                completion.Effect = GetNetEntity(effect);
+            }
+
             args.Handled = true;
+        }
     }
 
     private void OnHypnotiseDoAfter(Entity<VampireComponent> ent, ref VampireHypnotiseDoAfterEvent args)
     {
+        if (TryGetEntity(args.Effect, out var effect))
+            PredictedQueueDel(effect);
+
         if (args.Cancelled || args.Handled || args.Args.Target is not { } target)
             return;
 

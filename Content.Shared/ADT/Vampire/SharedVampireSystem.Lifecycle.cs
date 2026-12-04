@@ -179,6 +179,9 @@ public abstract partial class SharedVampireSystem
 
     private void CleanupVampire(Entity<VampireComponent> vampire)
     {
+        PredictedQueueDel(vampire.Comp.ForceEffectUid);
+        vampire.Comp.ForceEffectUid = null;
+
         if (GetClass(vampire.Comp) is { } vampireClass)
             EntityManager.RemoveComponents(vampire, vampireClass.Components);
 

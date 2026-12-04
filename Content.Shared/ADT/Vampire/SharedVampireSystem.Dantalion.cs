@@ -13,6 +13,7 @@ using Content.Shared.Bible.Components;
 using Content.Shared.Body;
 using Content.Shared.CombatMode.Pacification;
 using Content.Shared.DoAfter;
+using Content.Shared.Coordinates;
 using Content.Shared.FixedPoint;
 using Content.Shared.Humanoid;
 using Content.Shared.IdentityManagement;
@@ -22,6 +23,7 @@ using Content.Shared.Stealth.Components;
 using Content.Shared.StatusEffectNew;
 using Content.Shared.Stunnable;
 using Robust.Shared.Player;
+using Robust.Shared.Spawners;
 
 namespace Content.Shared.ADT.Vampire;
 
@@ -82,7 +84,8 @@ public abstract partial class SharedVampireSystem
         var cost = GetBaseCost(args.Action);
         SkipCharge(args.Action);
 
-        var doAfter = new DoAfterArgs(EntityManager, ent, TimeSpan.FromSeconds(15), new EnthrallDoAfterEvent(cost), ent, target)
+        var completion = new EnthrallDoAfterEvent(cost);
+        var doAfter = new DoAfterArgs(EntityManager, ent, TimeSpan.FromSeconds(15), completion, ent, target)
         {
             BreakOnMove = true,
             BreakOnDamage = true,
@@ -91,8 +94,15 @@ public abstract partial class SharedVampireSystem
             NeedHand = true
         };
 
-        if (!DoAfter.TryStartDoAfter(doAfter))
+        if (!DoAfter.TryStartDoAfter(doAfter, out var id))
             return;
+
+        if (DoAfter.IsRunning(id) && args.Effect is { } effectPrototype)
+        {
+            var effect = PredictedSpawnAttachedTo(effectPrototype, target.ToCoordinates());
+            Comp<TimedDespawnComponent>(effect).Lifetime = (float) doAfter.Delay.TotalSeconds;
+            completion.Effect = GetNetEntity(effect);
+        }
 
         Popup.PopupEntity(Loc.GetString("vampire-enthrall-target-warning"), target, target, PopupType.MediumCaution);
         args.Handled = true;
@@ -100,6 +110,9 @@ public abstract partial class SharedVampireSystem
 
     private void OnEnthrallDoAfter(Entity<VampireComponent> ent, ref EnthrallDoAfterEvent args)
     {
+        if (TryGetEntity(args.Effect, out var effect))
+            PredictedQueueDel(effect);
+
         if (args.Cancelled || args.Handled || args.Args.Target is not { } target)
             return;
 
@@ -150,6 +163,9 @@ public abstract partial class SharedVampireSystem
 
     private void OnPacifyApplied(Entity<VampirePacifiedStatusEffectComponent> ent, ref StatusEffectAppliedEvent args)
     {
+        if (!Exists(ent.Comp.EffectUid) && ent.Comp.Effect is { } effectPrototype)
+            ent.Comp.EffectUid = PredictedSpawnAttachedTo(effectPrototype, args.Target.ToCoordinates());
+
         if (HasComp<PacifiedComponent>(args.Target))
             return;
 
@@ -159,6 +175,9 @@ public abstract partial class SharedVampireSystem
 
     private void OnPacifyRemoved(Entity<VampirePacifiedStatusEffectComponent> ent, ref StatusEffectRemovedEvent args)
     {
+        PredictedQueueDel(ent.Comp.EffectUid);
+        ent.Comp.EffectUid = null;
+
         if (ent.Comp.AddedPacified)
             RemComp<PacifiedComponent>(args.Target);
     }
@@ -180,8 +199,12 @@ public abstract partial class SharedVampireSystem
 
         var vampireCoords = Transform(ent).Coordinates;
         var targetCoords = Transform(target).Coordinates;
+        if (args.DepartureEffect is { } departureEffect)
+            PredictedSpawnAtPosition(departureEffect, vampireCoords);
         TransformSys.SetCoordinates(ent, targetCoords);
         TransformSys.SetCoordinates(target, vampireCoords);
+        if (args.ArrivalEffect is { } arrivalEffect)
+            PredictedSpawnAtPosition(arrivalEffect, targetCoords);
 
         MovementMod.TryUpdateMovementSpeedModDuration(target, args.SlowdownStatusEffect, TimeSpan.FromSeconds(4), 0.5f);
         AddVampireHallucinations(target, args.Hallucination, 15f);
@@ -211,6 +234,8 @@ public abstract partial class SharedVampireSystem
 
         EntityManager.AddComponents(clone.Value, args.EnsurableComponents);
         decoy.Clone = clone;
+        if (args.Effect is { } effectPrototype)
+            PredictedSpawnAttachedTo(effectPrototype, clone.Value.ToCoordinates());
     }
 
     protected virtual bool TrySpawnDecoy(EntityUid vampire, VampireDeployDecoyActionEvent args, [System.Diagnostics.CodeAnalysis.NotNullWhen(true)] out EntityUid? clone)
@@ -253,6 +278,8 @@ public abstract partial class SharedVampireSystem
             Status.TryRemoveStatusEffect(thrall, SharedStunSystem.StunId);
             Stun.ForceStandUp(thrall.Owner);
             ResetStamina(thrall);
+            if (args.Effect is { } effectPrototype)
+                PredictedSpawnAttachedTo(effectPrototype, thrall.Owner.ToCoordinates());
             foreach (var effect in args.RemovedStatusEffects)
             {
                 Status.TryRemoveStatusEffect(thrall, effect);
@@ -312,6 +339,7 @@ public abstract partial class SharedVampireSystem
             heal.HealGroups = args.HealGroups;
             heal.ScaleWithDamage = true;
             heal.Multiplier = 1f;
+            heal.Effect = args.Effect;
         }
 
         args.Handled = true;
@@ -350,6 +378,8 @@ public abstract partial class SharedVampireSystem
 
             _flash.Flash(body, ent, null, TimeSpan.FromSeconds(4), 0.5f);
             AddVampireHallucinations(body, hallucination, 30f);
+            if (args.Effect is { } effectPrototype)
+                PredictedSpawnAttachedTo(effectPrototype, body.Owner.ToCoordinates());
         }
 
         args.Handled = true;

@@ -14,6 +14,7 @@ using Content.Shared.Damage.Prototypes;
 using Content.Shared.Damage.Systems;
 using Content.Shared.Damage;
 using Content.Shared.DoAfter;
+using Content.Shared.Coordinates;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Movement.Systems;
 using Content.Shared.Popups;
@@ -214,7 +215,11 @@ public abstract partial class SharedVampireSystem
             if (!TryUseBlood(ent, cost))
                 return;
 
+            if (args.DepartureEffect is { } departureEffect)
+                PredictedSpawnAtPosition(departureEffect, Transform(ent).Coordinates);
             TransformSys.SetCoordinates(ent, Transform(beacon).Coordinates);
+            if (args.ArrivalEffect is { } arrivalEffect)
+                PredictedSpawnAtPosition(arrivalEffect, Transform(ent).Coordinates);
             QueueDel(beacon);
             return;
         }
@@ -277,6 +282,7 @@ public abstract partial class SharedVampireSystem
 
         var boxing = EnsureComp<VampireShadowBoxingComponent>(ent);
         boxing.Proto = args.EntityId;
+        boxing.Effect = args.Effect;
         boxing.Remaining = args.Repeats;
         boxing.Interval = args.TimeInterval;
         boxing.NextSpawn = Timing.CurTime;
@@ -300,7 +306,9 @@ public abstract partial class SharedVampireSystem
 
             boxing.Remaining--;
             boxing.NextSpawn = now + boxing.Interval;
-            SpawnAtPosition(boxing.Proto, Transform(uid).Coordinates);
+            var shadow = SpawnAtPosition(boxing.Proto, Transform(uid).Coordinates);
+            if (boxing.Effect is { } effectPrototype)
+                PredictedSpawnAttachedTo(effectPrototype, shadow.ToCoordinates());
         }
     }
 

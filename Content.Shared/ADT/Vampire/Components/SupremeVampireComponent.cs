@@ -16,6 +16,9 @@ namespace Content.Shared.ADT.Vampire.Components;
 [RegisterComponent, NetworkedComponent, AutoGenerateComponentState, AutoGenerateComponentPause]
 public sealed partial class SupremeVampireComponent : Component
 {
+    [ViewVariables]
+    public EntityUid? EffectUid;
+
     [DataField, AutoNetworkedField]
     public bool Active;
 

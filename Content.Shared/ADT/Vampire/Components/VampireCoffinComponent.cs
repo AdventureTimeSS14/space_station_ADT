@@ -16,6 +16,12 @@ namespace Content.Shared.ADT.Vampire.Components;
 public sealed partial class VampireCoffinComponent : Component
 {
     [DataField]
+    public EntProtoId? Effect;
+
+    [ViewVariables]
+    public EntityUid? EffectUid;
+
+    [DataField]
     public SoundSpecifier DestroySound = new SoundPathSpecifier("/Audio/ADT/Vampire/Effects/Vampire/creepyshriek.ogg");
 
     [DataField]

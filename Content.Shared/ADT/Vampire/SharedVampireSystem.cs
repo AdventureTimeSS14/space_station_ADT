@@ -349,6 +349,12 @@ public abstract partial class SharedVampireSystem : EntitySystem
         var cost = GetActionCost(vampire.Value, ent.Comp);
         ent.Comp.CostOverride = null;
         TryUseBlood(vampire.Value, cost, false);
+
+        if (ent.Comp.Effect is { } effect)
+            PredictedSpawnAtPosition(effect, Transform(args.Performer).Coordinates);
+
+        if (args.Target is { } target && ent.Comp.TargetEffect is { } targetEffect)
+            PredictedSpawnAttachedTo(targetEffect, new EntityCoordinates(target, Vector2.Zero));
     }
 
     private bool IsToggleAction(EntityUid action)

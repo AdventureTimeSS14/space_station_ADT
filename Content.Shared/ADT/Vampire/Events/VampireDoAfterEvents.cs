@@ -34,6 +34,9 @@ public sealed partial class SoulAnchorDoAfterEvent : SimpleDoAfterEvent
 [Serializable, NetSerializable]
 public sealed partial class EnthrallDoAfterEvent : SimpleDoAfterEvent
 {
+    [DataField]
+    public NetEntity? Effect;
+
     public FixedPoint2 BloodCost;
 
     public EnthrallDoAfterEvent(FixedPoint2 cost)
@@ -45,6 +48,9 @@ public sealed partial class EnthrallDoAfterEvent : SimpleDoAfterEvent
 [Serializable, NetSerializable]
 public sealed partial class VampireDevourDoAfterEvent : SimpleDoAfterEvent
 {
+    [DataField]
+    public NetEntity? Effect;
+
     public BestiaOrganType Organ;
     public FixedPoint2 BloodCost;
 
@@ -58,6 +64,9 @@ public sealed partial class VampireDevourDoAfterEvent : SimpleDoAfterEvent
 [Serializable, NetSerializable]
 public sealed partial class VampireHypnotiseDoAfterEvent : SimpleDoAfterEvent
 {
+    [DataField]
+    public NetEntity? Effect;
+
     public FixedPoint2 BloodCost;
     public TimeSpan SleepTime;
     public EntProtoId SleepStatusEffect;
