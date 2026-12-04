@@ -8,41 +8,28 @@
 // Modified by Adventure Time SS14 in 2026
 
 using System.Diagnostics.CodeAnalysis;
-using System.Linq;
 using Content.Server.ADT.Hallucinations.Systems;
 using Content.Server.ADT.Stunnable.Components;
 using Content.Server.ADT.Virology;
-using Content.Server.Administration;
 using Content.Server.Antag;
 using Content.Server.Atmos.Components;
 using Content.Server.Atmos.EntitySystems;
-using Content.Server.Chat.Managers;
 using Content.Server.Cloning;
 using Content.Server.GameTicking.Rules;
-using Content.Server.Humanoid.Components;
-using Content.Server.NPC.HTN;
-using Content.Server.Polymorph.Components;
 using Content.Server.Polymorph.Systems;
-using Content.Server.Prayer;
 using Content.Shared.ADT.NightVision;
 using Content.Shared.ADT.Vampire;
 using Content.Shared.ADT.Vampire.Components;
 using Content.Shared.ADT.Vampire.Prototypes;
-using Content.Shared.ADT.Virology.Prototypes;
-using Content.Shared.Chat;
-using Content.Shared.Damage;
-using Content.Shared.Damage.Components;
 using Content.Shared.EntityEffects.Effects.StatusEffects;
 using Content.Shared.FixedPoint;
-using Content.Shared.IdentityManagement;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Polymorph;
+using Content.Shared.Popups;
 using Content.Shared.Throwing;
 using Robust.Server.GameObjects;
 using Robust.Shared.Audio;
-using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
-using Robust.Shared.Utility;
 
 namespace Content.Server.ADT.Vampire;
 
@@ -50,13 +37,10 @@ public sealed partial class VampireSystem : SharedVampireSystem
 {
     [Dependency] private AntagSelectionSystem _antag = default!;
     [Dependency] private AtmosphereSystem _atmosphere = default!;
-    [Dependency] private IChatManager _chatManager = default!;
     [Dependency] private CloningSystem _cloning = default!;
     [Dependency] private ADTDiseaseSystem _disease = default!;
     [Dependency] private SchizophreniaSystem _hallucinations = default!;
     [Dependency] private PolymorphSystem _polymorph = default!;
-    [Dependency] private PrayerSystem _prayer = default!;
-    [Dependency] private QuickDialogSystem _quickDialog = default!;
     [Dependency] private VampireRuleSystem _vampireRule = default!;
 
     public override void Initialize()
@@ -66,31 +50,49 @@ public sealed partial class VampireSystem : SharedVampireSystem
         SubscribeLocalEvent<VampireComponent, PolymorphedEvent>(OnVampirePolymorphed);
         SubscribeLocalEvent<VampirePolymorphComponent, PolymorphedEvent>(OnFormReverted);
         SubscribeLocalEvent<StunOtherOnHitComponent, ThrowDoHitEvent>(OnStunOtherOnHit);
+        SubscribeLocalEvent<VampireComponent, VampireCreatedEvent>(OnVampireCreated);
+        SubscribeLocalEvent<VampireComponent, VampireVitaeGainedEvent>(OnVitaeGained);
+        SubscribeLocalEvent<VampireComponent, VampireClassSelectedEvent>(OnClassSelected);
+        SubscribeLocalEvent<VampireComponent, VampireThrallEnslavedEvent>(OnThrallEnslaved);
+        SubscribeLocalEvent<VampireComponent, VampireGoonDiseaseActionEvent>(OnGoonDisease);
     }
 
-    protected override bool IsPolymorphedForm(EntityUid uid)
-    {
-        return HasComp<PolymorphedEntityComponent>(uid);
-    }
-
-    protected override void OnVampireCreated(Entity<VampireComponent> vampire)
+    private void OnVampireCreated(Entity<VampireComponent> vampire, ref VampireCreatedEvent args)
     {
         _vampireRule.InitVampireRecord(vampire);
+
+        if (args.Inferior)
+            _antag.SendBriefing(vampire, Loc.GetString("free-vampire-greeting"), Color.Purple, vampire.Comp.ConversionSound);
     }
 
-    protected override void OnVitaeGained(Entity<VampireComponent> vampire, FixedPoint2 amount)
+    private void OnVitaeGained(Entity<VampireComponent> vampire, ref VampireVitaeGainedEvent args)
     {
-        _vampireRule.RecordBloodDrank(vampire, amount);
+        _vampireRule.RecordBloodDrank(vampire, args.Amount);
     }
 
-    protected override void OnClassSelected(Entity<VampireComponent> vampire, VampireClassPrototype vampireClass)
+    private void OnClassSelected(Entity<VampireComponent> vampire, ref VampireClassSelectedEvent args)
     {
-        _vampireRule.RecordClassSelected(vampire, vampireClass.ID);
+        _vampireRule.RecordClassSelected(vampire, args.Class);
     }
 
-    protected override bool IsNonPlayerHumanoid(EntityUid target)
+    private void OnThrallEnslaved(Entity<VampireComponent> vampire, ref VampireThrallEnslavedEvent args)
     {
-        return HasComp<HTNComponent>(target) || HasComp<RandomHumanoidAppearanceComponent>(target); // TODO FIX SHITASS
+        _antag.SendBriefing(args.Thrall, Loc.GetString("thrall-greeting"), Color.Red, vampire.Comp.ConversionSound);
+    }
+
+    private void OnGoonDisease(Entity<VampireComponent> ent, ref VampireGoonDiseaseActionEvent args)
+    {
+        if (args.Handled)
+            return;
+
+        if (!IsValidVariantTarget(args.Target) || _disease.Contract(args.Target, args.Disease) == null)
+        {
+            Popup.PopupEntity(Loc.GetString("vampire-disease-failed"), ent, ent, PopupType.SmallCaution);
+            return;
+        }
+
+        args.Handled = true;
+        Popup.PopupEntity(Loc.GetString("vampire-disease-success"), ent, ent, PopupType.Small);
     }
 
     protected override bool TryPolymorphVampire(EntityUid uid, ProtoId<PolymorphPrototype> proto, out EntityUid? polymorphed)
@@ -149,38 +151,14 @@ public sealed partial class VampireSystem : SharedVampireSystem
         if (TryComp<VampireComponent>(args.NewEntity, out var vampire))
         {
             foreach (var action in vampire.ActionEntities)
+            {
+                SetFormActionActive(action, false);
                 Actions.AddActionDirect(args.NewEntity, action);
+            }
         }
 
         if (TryComp<NightVisionComponent>(ent, out var formVision) && TryComp<NightVisionComponent>(args.NewEntity, out var bodyVision))
             NightVision.SetActive((args.NewEntity, bodyVision), formVision.State == NightVisionState.Full, bodyVision.Overlay);
-    }
-
-    protected override bool IsLit(EntityUid uid, float range) // SKULL 
-    {
-        foreach (var light in Lookup.GetEntitiesInRange<PointLightComponent>(Transform(uid).Coordinates, range))
-        {
-            if (light.Owner != uid && light.Comp.Enabled && light.Comp.Energy > 0f)
-                return true;
-        }
-
-        return false;
-    }
-
-    protected override bool IsLightSource(EntityUid uid)
-    {
-        return HasComp<PointLightComponent>(uid); // What aa fuuuckkk shiiiiiiiiiiiiiiiiiiiiiiit
-    }
-
-    protected override void DamageLightsInRange(EntityUid uid, float radius, DamageSpecifier damage)
-    {
-        foreach (var light in Lookup.GetEntitiesInRange<PointLightComponent>(Transform(uid).Coordinates, radius))
-        {
-            if (!HasComp<DamageableComponent>(light) || HasComp<MobStateComponent>(light))
-                continue;
-
-            Damage.TryChangeDamage(light.Owner, damage, true, origin: uid);
-        }
     }
 
     protected override void CoolSurroundingAtmosphere(EntityUid uid, float targetTemperature, float coolingRate)
@@ -202,16 +180,6 @@ public sealed partial class VampireSystem : SharedVampireSystem
             Stun.TryAddStunDuration(args.Target, ent.Comp.Duration, visualized: true);
     }
 
-    protected override void OnThrallEnslaved(Entity<VampireComponent> vampire, EntityUid thrall)
-    {
-        _antag.SendBriefing(thrall, Loc.GetString("thrall-greeting"), Color.Red, vampire.Comp.ConversionSound);
-    }
-
-    protected override void OnInferiorVampireCreated(Entity<VampireComponent> target)
-    {
-        _antag.SendBriefing(target, Loc.GetString("free-vampire-greeting"), Color.Purple, target.Comp.ConversionSound);
-    }
-
     protected override void AddVampireHallucinations(EntityUid target, string key, float time)
     {
         _hallucinations.AddOrAdjustHallucinations(target, key, time, StatusEffectMetabolismType.Set);
@@ -220,55 +188,6 @@ public sealed partial class VampireSystem : SharedVampireSystem
     protected override bool TrySpawnDecoy(EntityUid vampire, VampireDeployDecoyActionEvent args, [NotNullWhen(true)] out EntityUid? clone)
     {
         return _cloning.TryCloning(vampire, TransformSys.GetMapCoordinates(vampire), args.Settings, out clone);
-    }
-
-    protected override void OpenVampireCommune(EntityUid vampire, ThrallOwnerComponent owner)
-    {
-        if (!TryComp<ActorComponent>(vampire, out var actor))
-            return;
-
-        _quickDialog.OpenDialog(actor.PlayerSession, Loc.GetString("vampire-commune-title"), Loc.GetString("vampire-commune-prompt"),
-            (string message) =>
-            {
-                var finalMessage = string.IsNullOrWhiteSpace(message)
-                    ? Loc.GetString("vampire-commune-default-message")
-                    : FormattedMessage.EscapeText(message);
-
-                foreach (var thrall in owner.ThrallOwned)
-                {
-                    if (TryComp<ActorComponent>(thrall, out var thrallActor))
-                        _prayer.SendSubtleMessage(thrallActor.PlayerSession, thrallActor.PlayerSession, finalMessage, Loc.GetString("vampire-commune-default-message"));
-                }
-
-                var recipients = Filter.Entities([.. owner.ThrallOwned, vampire]);
-                _chatManager.ChatMessageToManyFiltered(recipients, ChatChannel.Server, finalMessage, finalMessage, vampire, false, true, null);
-            });
-    }
-
-    protected override void OpenThrallCommune(EntityUid thrall, EntityUid vampire, ThrallOwnerComponent owner)
-    {
-        if (!TryComp<ActorComponent>(thrall, out var actor))
-            return;
-
-        _quickDialog.OpenDialog(actor.PlayerSession, Loc.GetString("vampire-thrall-commune-title"), Loc.GetString("vampire-thrall-commune-prompt"),
-            (string message) =>
-            {
-                var finalMessage = string.IsNullOrWhiteSpace(message)
-                    ? Loc.GetString("vampire-commune-default-message")
-                    : FormattedMessage.EscapeText(message);
-
-                var formatted = Loc.GetString("vampire-thrall-commune-message",
-                    ("name", Identity.Name(thrall, EntityManager)), ("message", finalMessage));
-
-                var recipients = Filter.Entities([.. owner.ThrallOwned.Where(t => t != thrall), vampire]);
-                _chatManager.ChatMessageToManyFiltered(recipients, ChatChannel.Server, formatted, formatted, thrall, false, true, null);
-                _chatManager.ChatMessageToOne(ChatChannel.Server, finalMessage, finalMessage, thrall, false, actor.PlayerSession.Channel);
-            });
-    }
-
-    protected override bool TryContractDisease(EntityUid target, ProtoId<ADTDiseasePrototype> disease)
-    {
-        return _disease.Contract(target, disease) != null; // TODO DELETE FUCKIN SHIT
     }
 
     public bool SetClass(EntityUid uid, ProtoId<VampireClassPrototype> classId)
