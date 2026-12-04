@@ -985,4 +985,5 @@
     - state: icon-xenoborg-shield
   - type: ComponentBorgModule
     components:
-    - type: EmpProtection
+    - type: EmpResistance
+      strengthMultiplier: 0
