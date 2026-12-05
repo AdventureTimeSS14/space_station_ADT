@@ -93,7 +93,7 @@ public sealed class AnnouncementChatOutput : Control
 
     public void ScrollToBottom()
     {
-        _scroll.Following = true;
+        _scroll.FollowToBottom();
         _scroll.InvalidateArrange();
         UpdateScrollButton();
     }
@@ -113,8 +113,18 @@ public sealed class AnnouncementChatOutput : Control
 
     private sealed class FollowingScrollContainer : ScrollContainer
     {
+        private const float ScrollTolerance = 1f;
         private readonly Control _content;
-        public bool Following = true;
+        private bool _following = true;
+        private bool _forceFollow;
+        private float _previousMaxScroll;
+        private bool _hasPreviousLayout;
+
+        public bool Following
+        {
+            get => _following;
+            private set => _following = value;
+        }
 
         public FollowingScrollContainer(Control content)
         {
@@ -122,14 +132,30 @@ public sealed class AnnouncementChatOutput : Control
             HScrollEnabled = false;
             ReserveScrollbarSpace = true;
             AddChild(content);
-            OnScrolled += () => Following = VScrollTarget >= Math.Max(0, _content.Height - Height) - 1;
+            OnScrolled += () => Following = VScrollTarget >= Math.Max(0, _content.Height - Height) - ScrollTolerance;
+        }
+
+        public void FollowToBottom()
+        {
+            Following = true;
+            _forceFollow = true;
         }
 
         protected override Vector2 ArrangeOverride(Vector2 finalSize)
         {
+            if (Following && !_forceFollow && _hasPreviousLayout &&
+                VScrollTarget < _previousMaxScroll - ScrollTolerance)
+            {
+                Following = false;
+            }
+
+            _forceFollow = false;
             var size = base.ArrangeOverride(finalSize);
             if (Following)
                 VScroll = Math.Max(0, _content.DesiredSize.Y - finalSize.Y);
+
+            _previousMaxScroll = Math.Max(0, _content.Height - finalSize.Y);
+            _hasPreviousLayout = true;
             return size;
         }
     }

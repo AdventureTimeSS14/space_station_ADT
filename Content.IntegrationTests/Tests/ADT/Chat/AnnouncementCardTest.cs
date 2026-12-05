@@ -76,7 +76,7 @@ public sealed class AnnouncementCardTest : GameTest
             AssertText(bodyLabel, body);
             AssertText(card.FindControl<RichTextLabel>("TitleText"), title);
             AssertText(card.FindControl<RichTextLabel>("BadgeText"), badge);
-            AssertSourceFooter(card, source);
+            AssertSourceHeader(card, source);
         });
     }
 
@@ -152,7 +152,7 @@ public sealed class AnnouncementCardTest : GameTest
             var badge = Loc.GetString(badgeKey);
             Assert.That(badge, Is.Not.EqualTo(badgeKey), "The default badge must resolve to a localized label.");
             AssertText(card.FindControl<RichTextLabel>("BadgeText"), badge);
-            AssertSourceFooter(card, "Command");
+            AssertSourceHeader(card, "Command");
             AssertText(card.FindControl<RichTextLabel>("TitleText"), "Title");
             AssertText(card.FindControl<RichTextLabel>("BodyText"), "Announcement body");
         });
@@ -200,7 +200,7 @@ public sealed class AnnouncementCardTest : GameTest
             var badge = card.FindControl<RichTextLabel>("BadgeText");
             var title = card.FindControl<RichTextLabel>("TitleText");
             var body = card.FindControl<RichTextLabel>("BodyText");
-            AssertSourceFooter(card, hostile);
+            AssertSourceHeader(card, hostile);
             AssertText(badge, hostile);
             AssertText(title, hostile);
             AssertText(body, hostile);
@@ -248,7 +248,46 @@ public sealed class AnnouncementCardTest : GameTest
             AssertText(card.FindControl<RichTextLabel>("BadgeText"), Loc.GetString("adt-announcement-badge-station"));
             AssertText(card.FindControl<RichTextLabel>("TitleText"), "Evacuation Notice");
             AssertText(card.FindControl<RichTextLabel>("BodyText"), body);
-            AssertSourceFooter(card, source);
+            AssertSourceHeader(card, source);
+
+            for (var i = 0; i < 24; i++)
+            {
+                var longMessage = new FormattedMessage();
+                longMessage.AddText($"History line {i}: {new string('x', 100)}");
+                output.AddMessage(longMessage);
+            }
+
+            var scroll = output.Children.OfType<ScrollContainer>().Single();
+            var outputSize = new Vector2(465, 225);
+            scroll.Measure(outputSize);
+            scroll.Arrange(UIBox2.FromDimensions(Vector2.Zero, outputSize));
+            var content = scroll.Children.OfType<BoxContainer>().Single();
+            var bottom = Math.Max(0, content.Height - scroll.Height);
+            Assert.That(bottom, Is.GreaterThan(0), "The chat fixture must overflow vertically.");
+            Assert.That(scroll.VScrollTarget, Is.EqualTo(bottom).Within(LayoutTolerance));
+
+            scroll.VScroll = 0;
+            scroll.Arrange(UIBox2.FromDimensions(Vector2.Zero, outputSize));
+            Assert.That(scroll.VScrollTarget, Is.EqualTo(0).Within(LayoutTolerance),
+                "Manual scrolling must not be overwritten by automatic following.");
+            Assert.That(output.Children.OfType<Button>().Single().Visible, Is.True,
+                "The scroll-down button must appear after leaving the bottom.");
+
+            var appended = new FormattedMessage();
+            appended.AddText("Appended history after manual scroll");
+            output.AddMessage(appended);
+            scroll.Measure(outputSize);
+            scroll.Arrange(UIBox2.FromDimensions(Vector2.Zero, outputSize));
+            Assert.That(scroll.VScrollTarget, Is.EqualTo(0).Within(LayoutTolerance),
+                "New messages must not pull a manually scrolled chat back to the bottom.");
+
+            output.ScrollToBottom();
+            scroll.Arrange(UIBox2.FromDimensions(Vector2.Zero, outputSize));
+            content = scroll.Children.OfType<BoxContainer>().Single();
+            bottom = Math.Max(0, content.Height - scroll.Height);
+            Assert.That(scroll.VScrollTarget, Is.EqualTo(bottom).Within(LayoutTolerance));
+            Assert.That(output.Children.OfType<Button>().Single().Visible, Is.False,
+                "Returning to the bottom must hide the scroll-down button.");
         });
     }
 
@@ -307,14 +346,14 @@ public sealed class AnnouncementCardTest : GameTest
         Assert.That(Panel(card.FindControl<PanelContainer>("TopRule")).BackgroundColor.A, Is.GreaterThan(0f));
     }
 
-    private static void AssertSourceFooter(AnnouncementCard card, string source)
+    private static void AssertSourceHeader(AnnouncementCard card, string source)
     {
         var sourceLabel = card.FindControl<RichTextLabel>("SourceText");
         var bodyLabel = card.FindControl<RichTextLabel>("BodyText");
         AssertText(sourceLabel, source);
-        Assert.That(sourceLabel.GlobalPosition.Y,
-            Is.GreaterThanOrEqualTo(bodyLabel.GlobalPosition.Y + bodyLabel.Height - LayoutTolerance),
-            "The speaker name must appear below the announcement body.");
+        Assert.That(sourceLabel.GlobalPosition.Y + sourceLabel.Height,
+            Is.LessThanOrEqualTo(bodyLabel.GlobalPosition.Y + LayoutTolerance),
+            "The speaker name must appear above the announcement body.");
     }
 
     private static void AssertText(RichTextLabel label, string expected)

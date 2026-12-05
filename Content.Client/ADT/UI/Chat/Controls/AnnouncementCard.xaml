@@ -9,9 +9,9 @@
                 <RichTextLabel Name="BadgeText" Margin="8 3" />
             </PanelContainer>
             <RichTextLabel Name="TitleText" HorizontalExpand="True" Margin="0 4 0 0" Visible="False" />
+            <RichTextLabel Name="SourceText" HorizontalExpand="True" Margin="0 8 0 0" />
             <PanelContainer Name="Divider" MinHeight="1" Margin="0 12 0 12" />
             <RichTextLabel Name="BodyText" HorizontalExpand="True" LineHeightScale="1.2" />
-            <RichTextLabel Name="SourceText" HorizontalExpand="True" Margin="0 8 0 0" />
         </BoxContainer>
     </BoxContainer>
 </PanelContainer>
