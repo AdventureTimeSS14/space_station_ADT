@@ -16,8 +16,7 @@ namespace Content.Shared.Silicons.Borgs;
 /// <seealso cref="BorgSwitchableTypeComponent"/>
 public abstract partial class SharedBorgSwitchableTypeSystem : EntitySystem
 {
-    // TODO: Allow borgs to be reset to default configuration.
-
+    // ADT-Tweak: resetting is implemented server-side by BorgSwitchableTypeSystem.TryResetBorgType
     [Dependency] private SharedActionsSystem _actionsSystem = default!;
     [Dependency] private SharedUserInterfaceSystem _userInterface = default!;
     [Dependency] private InteractionPopupSystem _interactionPopup = default!;
@@ -163,4 +162,41 @@ public abstract partial class SharedBorgSwitchableTypeSystem : EntitySystem
             RemComp<SpriteMovementComponent>(entity);
         }
     }
+
+    // ADT-Tweak start
+    protected virtual void ResetEntityAppearance(Entity<BorgSwitchableTypeComponent> ent)
+    {
+        RemComp<SpriteMovementComponent>(ent);
+
+        if (MetaData(ent).EntityPrototype is not { } proto)
+            return;
+
+        if (TryComp(ent, out InteractionPopupComponent? popup)
+            && proto.Components.TryGetValue("InteractionPopup", out var popupReg)
+            && popupReg.Component is InteractionPopupComponent popupBase)
+        {
+            if (popupBase.InteractSuccessString is { } successString)
+                _interactionPopup.SetInteractSuccessString((ent.Owner, popup), successString);
+
+            if (popupBase.InteractFailureString is { } failureString)
+                _interactionPopup.SetInteractFailureString((ent.Owner, popup), failureString);
+        }
+
+        if (TryComp(ent, out FootstepModifierComponent? footstep)
+            && proto.Components.TryGetValue("FootstepModifier", out var footstepReg)
+            && footstepReg.Component is FootstepModifierComponent footstepBase)
+        {
+            footstep.FootstepSoundCollection = footstepBase.FootstepSoundCollection;
+            Dirty(ent, footstep);
+        }
+
+        if (TryComp(ent, out TTSComponent? tts)
+            && proto.Components.TryGetValue("TTS", out var ttsReg)
+            && ttsReg.Component is TTSComponent ttsBase)
+        {
+            tts.VoicePrototypeId = ttsBase.VoicePrototypeId;
+            Dirty(ent, tts);
+        }
+    }
+    // ADT-Tweak end
 }

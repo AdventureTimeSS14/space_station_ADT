@@ -1,4 +1,5 @@
 using System.Linq;
+using Content.Server.ADT.CrewManifest;
 using Content.Server.Administration;
 using Content.Server.EUI;
 using Content.Server.Station.Systems;
@@ -117,6 +118,17 @@ public sealed partial class CrewManifestSystem : EntitySystem
         return (valid ? MetaData(station).EntityName : string.Empty, valid ? manifest : null);
     }
 
+    // ADT-Tweak start
+    public void RefreshCrewManifests()
+    {
+        foreach (var station in _cachedEntries.Keys.ToArray())
+        {
+            BuildCrewManifest(station);
+            UpdateEuis(station);
+        }
+    }
+    // ADT-Tweak end
+
     private void UpdateEuis(EntityUid station)
     {
         if (_openEuis.TryGetValue(station, out var euis))
@@ -233,6 +245,11 @@ public sealed partial class CrewManifestSystem : EntitySystem
             ProtoMan.TryIndex(record.JobPrototype, out JobPrototype? job);
             entriesSort.Add((job, entry));
         }
+
+        // ADT-Tweak start
+        var crewEntriesCollectEv = new CrewManifestEntriesCollectEvent(station, entriesSort);
+        RaiseLocalEvent(crewEntriesCollectEv);
+        // ADT-Tweak end
 
         var jobWeights = Comp<StationDataComponent>(station).JobWeights;
         if (JobUIComparer.TryCreate(ProtoMan, jobWeights, out var comparer))
