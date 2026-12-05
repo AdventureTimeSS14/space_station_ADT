@@ -307,6 +307,9 @@ public sealed class SandSystem : SharedSandSystem
         var hourglasses = EntityQueryEnumerator<SandHourglassComponent, TransformComponent>();
         while (hourglasses.MoveNext(out var uid, out var comp, out var xform))
         {
+            if (comp.ResolveTime == TimeSpan.Zero)
+                continue;
+
             if (!comp.CountedDown && Timing.CurTime >= comp.ResolveTime - CountdownLead)
             {
                 comp.CountedDown = true;
@@ -329,6 +332,9 @@ public sealed class SandSystem : SharedSandSystem
         var mires = EntityQueryEnumerator<SandMireComponent, TransformComponent>();
         while (mires.MoveNext(out var uid, out var comp, out var xform))
         {
+            if (comp.Expiry == TimeSpan.Zero)
+                continue;
+
             if (Timing.CurTime >= comp.Expiry)
             {
                 QueueDel(uid);
