@@ -1,0 +1,10 @@
+ent-ActionHereticSandRelease = Scatter
+    .desc = Spend one sand to bruise adjacent heathens and raise four hourglasses on the neighbouring tiles.
+ent-ActionHereticSandStasis = Stasis
+    .desc = Spend two sand to stop the time of a downed, drought-stricken heathen for ten seconds.
+ent-ActionHereticSandStep = Sand Step
+    .desc = Spend one sand to shift to a free tile within four tiles, leaving an hourglass behind.
+ent-ActionHereticSandBurial = Burial
+    .desc = Spend two sand to strike a 3x3 area and scatter thirteen trapped hourglasses across a 5x5 field.
+ent-ActionHereticSandFinal = Last Noon
+    .desc = A free Burial of the ascended hourkeeper - the first strike bruises harder and the hourglasses hit for forty-four.

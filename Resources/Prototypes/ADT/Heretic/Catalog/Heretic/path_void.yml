@@ -22,6 +22,8 @@
     - Void
     - Rust # ADT
     - Cosmos # ADT
+    - Moon
+    - Sand
 
 - type: listing
   id: HereticVoidPath2
@@ -41,7 +43,6 @@
     whitelist:
     - Void
 
-# ADT: disabled, AristocratWay not implemented
 #- type: listing
 #  id: HereticVoidPath3
 #  name: knowledge-path-void-s3-name
@@ -78,8 +79,8 @@
 
 - type: listing
   id: HereticVoidPath5
-  name: knowledge-path-void-s5-name
-  description: knowledge-path-void-s5-desc
+  name: knowledge-path-void-blast-name
+  description: knowledge-path-void-blast-desc
   icon: { sprite: ADT/Heretic/abilities_heretic.rsi, state: void_blast }
   productHereticKnowledge: VoidBlast
   cost:
@@ -94,7 +95,6 @@
     whitelist:
     - Void
 
-# ADT: Void Prison, side stage 5
 - type: listing
   id: HereticVoidPathPrison
   name: knowledge-path-void-prison-name
@@ -185,7 +185,6 @@
     whitelist:
     - Void
 
-# ADT: Void Conduit
 
 - type: listing
   id: HereticVoidPathConduit

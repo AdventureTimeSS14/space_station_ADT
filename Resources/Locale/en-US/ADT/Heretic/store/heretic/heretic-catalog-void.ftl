@@ -36,33 +36,25 @@ knowledge-path-void-s2-desc =
     I saw the cold watcher who observes me. The chill mounts within me.
     They are quiet. This isn't the end of the mystery.
 
-    Your Mansus Grasp will temporarily mute and chill the victim.
+    Your Mansus Grasp will chill and slow the victim.
     You become immune to cold temperatures.
 
 
-knowledge-path-void-s3-name = Void Phase
+knowledge-path-void-s3-name = Aristocrat's Way
 knowledge-path-void-s3-desc =
-    The entity calls themself the Aristocrat. They effortlessly walk through air like nothing - leaving a harsh, cold breeze in their wake.
-    They disappear, and I am left in the blizzard.
+    I found a thread of cold breath. It lead me to a strange shrine, all made of crystals.
+    Translucent and white, a depiction of a nobleman stood before me.
 
-    Grants you Void Phase, a long range targeted teleport spell.
-    Additionally causes damage to heathens around your original and target destination.
-
-#knowledge-path-void-s3-name = Aristocrat's Way
-#knowledge-path-void-s3-desc =
-#    I found a thread of cold breath. It lead me to a strange shrine, all made of crystals.
-#    Translucent and white, a depiction of a nobleman stood before me.
-#
-#    Grants you immunity to cold temperatures, and removes your need to breathe.
-#    You can still take damage due to a lack of pressure.
+    Grants you immunity to cold temperatures, and removes your need to breathe.
+    You can still take damage due to a lack of pressure.
 
 knowledge-path-void-s4-name = Mark of Void
 knowledge-path-void-s4-desc =
     A gust of wind? A shimmer in the air? The presence is overwhelming, my senses began to betray me. My mind is my own enemy.
 
     Your Mansus Grasp now applies the Mark of Void. The mark is triggered from an attack with your Void Blade.
-    When triggered, gives the victim the Curse of Void, which will mute and slowly freeze them to death.
-    You no longer need to breathe/
+    When triggered, gives the victim the Curse of Void, which will slowly freeze them to death.
+    You no longer need to breathe.
 
 #knowledge-path-void-s5-name = Void Blast
 #knowledge-path-void-s5-desc =
@@ -71,6 +63,23 @@ knowledge-path-void-s4-desc =
 #
 #    Grants you Void Blast, a spell that shoots out a freezing blast in a cone in front of you,
 #    freezing the ground and cursing any victims within.
+
+knowledge-path-void-blast-name = Void Blast
+knowledge-path-void-blast-desc =
+    Every door I open racks my body. I am afraid of what is behind them. Someone is expecting me,
+    and my legs start to drag. Is that... snow?
+
+    Grants you Void Blast, a spell that fires a fan of five ice icicles in a cone in front of you,
+    chilling and wounding victims.
+
+knowledge-path-void-prison-name = Void Prison
+knowledge-path-void-prison-desc =
+    At first, I see myself, waltzing along a snow-laden street.
+    I try to yell, grab hold of this fool and tell them to run.
+    But the only welts made are on my own beating fist.
+    My smiling face turns to regard me, reflecting back in glassy eyes the empty path I have been lead down.
+
+    Grants you Void Prison, a spell that places your victim into a ball, making them unable to do anything or speak. Applies void chill afterwards.
 
 knowledge-path-void-s5-name = Void Prison
 knowledge-path-void-s5-desc =
@@ -81,21 +90,30 @@ knowledge-path-void-s5-desc =
 
     Grants you Void Prison, a spell that places your victim into a ball, making them unable to do anything or speak. Applies void chill afterwards.
 
-knowledge-path-void-s6-name = Void Pull
+knowledge-path-void-s6-name = Void Phase
 knowledge-path-void-s6-desc =
-    All is fleeting, but what else stays? I'm close to ending what was started.
-    The Aristocrat reveals themselves to me again. They tell me I am late. Their pull is immense, I cannot turn back.
+    The entity calls themself the Aristocrat. They effortlessly walk through air like nothing - leaving a harsh, cold breeze in their wake.
+    They disappear, and I am left in the blizzard.
 
-    Grants you Void Pull, a spell that pulls all nearby heathens towards you, stunning them briefly.
+    Grants you Void Phase, a long range targeted teleport spell.
+    Additionally causes damage to heathens around your original and target destination.
 
 knowledge-path-void-s7-name = Seeking Blade
 knowledge-path-void-s7-desc =
     Fleeting memories, fleeting feet. I mark my way with frozen blood upon the snow. Covered and forgotten.
 
     Your blade now freezes enemies. Additionally, you can now attack distant targets with your Void Blade, teleporting directly next to them.
+    You resist movement slowdown.
 
-knowledge-path-void-s8-name = Void Conduit
+knowledge-path-void-s8-name = Void Pull
 knowledge-path-void-s8-desc =
+    All is fleeting, but what else stays? I'm close to ending what was started.
+    The Aristocrat reveals themselves to me again. They tell me I am late. Their pull is immense, I cannot turn back.
+
+    Grants you Void Pull, a spell that pulls all nearby heathens towards you, stunning them briefly.
+
+knowledge-path-void-conduit-name = Void Conduit
+knowledge-path-void-conduit-desc =
     The hum in the still, cold air turns to a cacophonous rattle.
     Over the noise, there is no distinction to the clattering of window panes and the yawning knowledge that ricochets through my skull.
     The doors won't close. I can't keep the cold out now.

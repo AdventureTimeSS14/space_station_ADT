@@ -1,0 +1,32 @@
+ent-SandHourglass = borrowed second
+    .desc = Sand pours swiftly through an invisible neck: when the upper bulb empties, after 1.5 seconds, the hourglass strikes only this tile, and the sand on it briefly becomes quicksand. Half a second before the strike the brass glows hot. Step away, break the hourglass or strike it with a holy sword.
+ent-SandAnchor = rising hourglass
+    .desc = An hourglass grown into a mound of sand, its grains flowing upward. Fragile: it can be broken or struck with a holy sword.
+ent-SandTempAnchor = unspent hour
+    .desc = An hourglass in a mound of sand marks a point of return for five seconds, its grains flowing upward. Break it or strike it with a holy sword to close the way back.
+ent-SandMire = shifting sand
+    .desc = The sand on the floor slowly swirls into a funnel. Whoever steps here is stuck for one and a half seconds; the funnel will dry up soon.
+ent-SandRelic = unturned hourglass
+    .desc = An hourglass comfortable to hold in your palm. If your notch stands within 25 tiles on your map, using it begins Rewind: for 3 seconds sand swirls around you, you are slowed, then you transfer to the nearest notch; death, handcuffs and a mindshield break the transfer, cooldown 30 seconds. With no notch nearby the first use leaves a destructible point of return for five seconds, a second use returns to it if it is within 25 tiles on your map, even through a wall; cooldown 20 seconds. Wounds and effects are kept. Clicking your own combat hourglass within five tiles spends one sand to extend its countdown by 1.5 seconds once.
+
+ent-EffectSandCast = { "" }
+    .desc = { "" }
+ent-EffectSandStasis = { "" }
+    .desc = { "" }
+ent-EffectSandAscend = { "" }
+    .desc = { "" }
+ent-EffectSandSun = { "" }
+    .desc = { "" }
+ent-EffectSandImpact = { "" }
+    .desc = { "" }
+
+ent-StatusEffectSandDrought = drought
+    .desc = { "" }
+ent-StatusEffectSandStasis = stasis
+    .desc = { "" }
+ent-StatusEffectSandMired = mire
+    .desc = { "" }
+ent-StatusEffectSandRecall = stolen second
+    .desc = { "" }
+ent-StatusEffectSandRewind = rewind
+    .desc = { "" }

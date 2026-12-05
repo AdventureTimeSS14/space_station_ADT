@@ -1,0 +1,43 @@
+### sand path
+- type: hereticRitual
+  id: BladeSand
+  locName: knowledge-path-sand-s1-name
+  locDesc: knowledge-path-sand-s1-desc
+  icon:
+    sprite: ADT/Heretic/Blades/blade_sand.rsi
+    state: icon
+  requiredTags:
+    Knife: 1
+    GlassBottle: 2
+  output:
+    HereticBladeSand: 1
+  limit: 2
+
+- type: hereticRitual
+  id: SandRelic
+  locName: knowledge-path-sand-s5-name
+  locDesc: knowledge-path-sand-s5-desc
+  icon:
+    sprite: ADT/Heretic/Sand/relic.rsi
+    state: icon
+  requiredTags:
+    SheetGlass: 1
+    GoldBar: 1
+  output:
+    SandRelic: 1
+  limit: 1
+
+- type: hereticRitual
+  id: AscensionSand
+  locName: knowledge-path-sand-s9-name
+  locDesc: knowledge-path-sand-s9-desc
+  icon:
+    sprite: ADT/Heretic/abilities_heretic.rsi
+    state: sand_noon
+  customBehaviors:
+  - !type:RitualCanAscend
+  - !type:RitualSacrificeBehavior
+    min: 3
+    max: 3
+  outputKnowledge: LastNoon
+  outputEvent: !type:EventHereticAscension

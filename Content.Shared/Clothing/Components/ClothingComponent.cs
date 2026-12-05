@@ -70,7 +70,7 @@ public sealed partial class ClothingComponent : Component
     [DataField, AutoNetworkedField]
     public string? EquippedState;
 
-    [DataField("sprite")]
+    [DataField("sprite"), AutoNetworkedField] // ADT-Tweak
     public string? RsiPath;
 
     /// <summary>
