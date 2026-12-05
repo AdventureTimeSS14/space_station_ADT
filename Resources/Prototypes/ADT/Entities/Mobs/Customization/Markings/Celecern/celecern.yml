@@ -1,0 +1,343 @@
+- type: marking
+  id: ADTCelecernGoatee
+  bodyPart: FacialHair
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/custom.rsi
+    state: goatee
+
+- type: marking
+  id: ADTCelecernHaircut
+  bodyPart: Hair
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/custom.rsi
+    state: hair_celecern
+
+- type: marking
+  id: ADTCelecernBodyGuardStripes
+  bodyPart: Special
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/custom.rsi
+    state: guards_stripes
+
+- type: marking
+  id: ADTCelecernBodyLinesEmperos
+  bodyPart: Special
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/custom.rsi
+    state: lines_emperos
+
+- type: marking
+  id: ADTCelecernBodyQueenLines
+  bodyPart: Special
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/custom.rsi
+    state: queen_lines
+
+- type: marking
+  id: ADTCelecernBodyTreeLines
+  bodyPart: Special
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/custom.rsi
+    state: tree_lines
+
+- type: marking
+  id: ADTCelecernBodyTrinitySpots
+  bodyPart: Special
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/custom.rsi
+    state: trinity_spots
+
+- type: marking
+  id: ADTCelecernBodyBloodMoons
+  bodyPart: Special
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/custom.rsi
+    state: blood_moons
+
+- type: marking
+  id: ADTCelecernBodyFawnSpots
+  bodyPart: Special
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/custom.rsi
+    state: fawn_spots
+
+- type: marking
+  id: ADTCelecernBodyStars
+  bodyPart: Special
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/custom.rsi
+    state: stars
+
+- type: marking
+  id: ADTCelecernBodyStripes
+  bodyPart: Special
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/custom.rsi
+    state: stripes
+
+- type: marking
+  id: ADTCelecernBodyTattoo
+  bodyPart: Special
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/custom.rsi
+    state: tattoo
+
+- type: marking
+  id: ADTCelecernBodyTattooHandLeft
+  bodyPart: LHand
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/custom.rsi
+    state: tattoo
+
+- type: marking
+  id: ADTCelecernBodyTattooHandRight
+  bodyPart: RHand
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/custom.rsi
+    state: tattoo
+
+- type: marking
+  id: ADTCelecernBodyShetka
+  bodyPart: Special
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/custom.rsi
+    state: shetka
+
+- type: marking
+  id: ADTCelecernBodyShetkaMini
+  bodyPart: Special
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/custom.rsi
+    state: mini_shetka
+
+- type: marking
+  id: ADTCelecernBodyShetkaDouble
+  bodyPart: Special
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/custom.rsi
+    state: double_shetka
+
+- type: marking
+  id: ADTCelecernLegBandage1Left
+  bodyPart: LFoot
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/custom.rsi
+    state: bint1-l-leg
+
+- type: marking
+  id: ADTCelecernLegBandage1Right
+  bodyPart: RFoot
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/custom.rsi
+    state: bint1-r-leg
+
+- type: marking
+  id: ADTCelecernLegBandage2Left
+  bodyPart: LFoot
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/custom.rsi
+    state: bint2-l-leg
+
+- type: marking
+  id: ADTCelecernLegBandage2Right
+  bodyPart: RFoot
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/custom.rsi
+    state: bint2-r-leg
+
+- type: marking
+  id: ADTCelecernLegBandage3Left
+  bodyPart: LFoot
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/custom.rsi
+    state: bint3-l-leg
+
+- type: marking
+  id: ADTCelecernLegBandage3Right
+  bodyPart: RFoot
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/custom.rsi
+    state: bint3-r-leg
+
+- type: marking
+  id: ADTCelecernLegScar1Left
+  bodyPart: LFoot
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/custom.rsi
+    state: scar1-l-leg
+
+- type: marking
+  id: ADTCelecernLegScar1Right
+  bodyPart: RFoot
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/custom.rsi
+    state: scar1-r-leg
+
+- type: marking
+  id: ADTCelecernLegScar2Left
+  bodyPart: LFoot
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/custom.rsi
+    state: scar2-l-leg
+
+- type: marking
+  id: ADTCelecernLegScar2Right
+  bodyPart: RFoot
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/custom.rsi
+    state: scar2-r-leg
+
+- type: marking
+  id: ADTCelecernLegScar3Left
+  bodyPart: LFoot
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/custom.rsi
+    state: scar3-l-leg
+
+- type: marking
+  id: ADTCelecernLegScar3Right
+  bodyPart: RFoot
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/custom.rsi
+    state: scar3-r-leg
+
+- type: marking
+  id: ADTCelecernLegPattern1Left
+  bodyPart: LFoot
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/custom.rsi
+    state: uzor1-l-leg
+
+- type: marking
+  id: ADTCelecernLegPattern1Right
+  bodyPart: RFoot
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/custom.rsi
+    state: uzor1-r-leg
+
+- type: marking
+  id: ADTCelecernLegPattern2Left
+  bodyPart: LFoot
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/custom.rsi
+    state: uzor2-l-leg
+
+- type: marking
+  id: ADTCelecernLegPattern2Right
+  bodyPart: RFoot
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/custom.rsi
+    state: uzor2-r-leg
+
+- type: marking
+  id: ADTCelecernLegPattern3Left
+  bodyPart: LFoot
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/custom.rsi
+    state: uzor3-l-leg
+
+- type: marking
+  id: ADTCelecernLegPattern3Right
+  bodyPart: RFoot
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/custom.rsi
+    state: uzor3-r-leg
+
+- type: marking
+  id: ADTCelecernLegPattern4Left
+  bodyPart: LFoot
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/custom.rsi
+    state: uzor4-l-leg
+
+- type: marking
+  id: ADTCelecernLegPattern4Right
+  bodyPart: RFoot
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/custom.rsi
+    state: uzor4-r-leg
+
+- type: marking
+  id: ADTCelecernLegFurLeft
+  bodyPart: LFoot
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/custom.rsi
+    state: legs_fur_l
+
+- type: marking
+  id: ADTCelecernLegFurRight
+  bodyPart: RFoot
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/custom.rsi
+    state: legs_fur_r
+
+- type: marking
+  id: ADTCelecernLegGradientLeft
+  bodyPart: LFoot
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/custom.rsi
+    state: legs_gradient_l
+
+- type: marking
+  id: ADTCelecernLegGradientRight
+  bodyPart: RFoot
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/custom.rsi
+    state: legs_gradient_r
+
+- type: marking
+  id: ADTCelecernHoofColorLeft
+  bodyPart: LFoot
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/custom.rsi
+    state: color_hooves_l
+
+- type: marking
+  id: ADTCelecernHoofColorRight
+  bodyPart: RFoot
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/custom.rsi
+    state: color_hooves_r
