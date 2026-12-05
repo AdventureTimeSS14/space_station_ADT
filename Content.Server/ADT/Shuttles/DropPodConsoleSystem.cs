@@ -6,6 +6,7 @@ using Content.Server.Power.Components;
 using Content.Server.Shuttles.Events;
 using Content.Server.Shuttles.Systems;
 using Content.Server.Stack;
+using Content.Shared.ADT.Chat;
 using Content.Shared.ADT.Shuttles.Components;
 using Content.Shared.Containers.ItemSlots;
 using Content.Shared.Station.Components;
@@ -569,7 +570,9 @@ public sealed class DropPodConsoleSystem : EntitySystem
         _chat.DispatchGlobalAnnouncement(
             announcement,
             sender: Loc.GetString("drop-pod-console-sender"),
-            colorOverride: Color.Red);
+            colorOverride: Color.Red,
+            announcementStyle: AnnouncementStyle.Priority,
+            announcementTitle: Loc.GetString("adt-announcement-subtitle-highest-threat"));
 
         if (comp.LaunchAnnouncementSound != null)
         {

@@ -7,6 +7,7 @@ using Content.Server.Mind;
 using Content.Server.Objectives;
 using Content.Server.Objectives.Systems;
 using Content.Server.RoundEnd;
+using Content.Shared.ADT.Chat;
 using Content.Shared.ADT.Shadowling;
 using Content.Shared.GameTicking.Components;
 using Content.Shared.Roles;
@@ -87,7 +88,9 @@ public sealed class ADTShadowlingRuleSystem : GameRuleSystem<ADTShadowlingRuleCo
             comp.WarningAnnounced = true;
             _chat.DispatchGlobalAnnouncement(Loc.GetString(comp.WarningAnnouncement),
                 Loc.GetString(comp.WarningAnnouncer),
-                colorOverride: Color.MediumPurple);
+                colorOverride: Color.MediumPurple,
+                announcementStyle: AnnouncementStyle.Priority,
+                announcementTitle: Loc.GetString("adt-announcement-subtitle-highest-threat"));
         }
     }
 
@@ -111,7 +114,9 @@ public sealed class ADTShadowlingRuleSystem : GameRuleSystem<ADTShadowlingRuleCo
                 checkCooldown: false,
                 text: "shadowling-ascension-evacuation",
                 name: "shadowling-ascension-announcer",
-                cantRecall: true);
+                cantRecall: true,
+                announcementStyle: AnnouncementStyle.Priority,
+                announcementTitle: "adt-announcement-subtitle-highest-threat");
         }
     }
 

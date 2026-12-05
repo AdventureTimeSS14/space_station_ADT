@@ -190,7 +190,8 @@ public sealed partial class AlertLevelSystem : EntitySystem
                 announcementFull,
                 playDefaultSound: playDefault,
                 colorOverride: prototype.Color,
-                sender: stationName);
+                sender: stationName,
+                announcementTitle: Loc.GetString("adt-announcement-subtitle-alert-level")); // ADT-Tweak
         }
 
     }

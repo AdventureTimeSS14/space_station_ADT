@@ -6,6 +6,7 @@ using Content.Server.Explosion.EntitySystems;
 using Content.Server.Chat.Systems;
 using Content.Server.Power.Components;
 using Content.Shared.ADT.Artillery;
+using Content.Shared.ADT.Chat;
 using Content.Shared.Audio;
 using Content.Shared.Camera;
 using Content.Shared.Power;
@@ -164,7 +165,9 @@ public sealed class ArtilleryCannonSystem : EntitySystem
             _chat.DispatchGlobalAnnouncement(message,
                 Loc.GetString("artillery-announcement-sender"),
                 playSound: false,
-                colorOverride: Color.Red);
+                colorOverride: Color.Red,
+                announcementStyle: AnnouncementStyle.CentCom,
+                announcementTitle: Loc.GetString("adt-announcement-subtitle-highest-threat"));
             _audio.PlayGlobal("/Audio/Corvax/Adminbuse/artillery.ogg", Filter.Broadcast(), true);
         });
 

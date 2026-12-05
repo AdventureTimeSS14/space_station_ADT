@@ -8,6 +8,7 @@
 // Modified by Adventure Time SS14 in 2026
 
 using Content.Shared.Administration.Systems;
+using Content.Shared.ADT.Chat;
 using Content.Shared.ADT.Vampire;
 using Content.Shared.ADT.Vampire.Components;
 using Content.Shared.Bible.Components;
@@ -243,7 +244,9 @@ public sealed partial class VampireSystem
 
     private void AnnounceVampireAscended(Entity<VampireDiablerieComponent> ent)
     {
-        _chat.DispatchGlobalAnnouncement(Loc.GetString("vampire-ascended-announcement", ("name", Name(ent))), colorOverride: Color.Red);
+        _chat.DispatchGlobalAnnouncement(Loc.GetString("vampire-ascended-announcement", ("name", Name(ent))), colorOverride: Color.Red,
+            announcementStyle: AnnouncementStyle.Priority,
+            announcementTitle: Loc.GetString("adt-announcement-subtitle-highest-threat"));
         _admin.Add(LogType.Action, LogImpact.Extreme, $"{ToPrettyString(ent)} has reached maximum diablerie level ({ent.Comp.MaxDiablerieLevel})");
     }
 

@@ -2,6 +2,7 @@ using Content.Server.Chat.Systems;
 using Content.Server.NPC;
 using Content.Server.NPC.Systems;
 using Content.Server.Pinpointer;
+using Content.Shared.ADT.Chat; // ADT-Tweak
 using Content.Shared.Damage.Components;
 using Content.Shared.Dragon;
 using Content.Shared.Examine;
@@ -79,7 +80,11 @@ public sealed partial class DragonRiftSystem : EntitySystem
 
                 var msg = Loc.GetString("carp-rift-warning",
                     ("location", FormattedMessage.RemoveMarkupOrThrow(_navMap.GetNearestBeaconString((uid, xform)))));
-                _chat.DispatchGlobalAnnouncement(msg, playSound: false, colorOverride: Color.Red);
+                _chat.DispatchGlobalAnnouncement(msg, playSound: false, colorOverride: Color.Red,
+                    // ADT-Tweak start
+                    announcementStyle: AnnouncementStyle.Priority,
+                    announcementTitle: Loc.GetString("adt-announcement-subtitle-highest-threat"));
+                    // ADT-Tweak end
                 _audio.PlayGlobal("/Audio/Misc/notice1.ogg", Filter.Broadcast(), true);
                 _navMap.SetBeaconEnabled(uid, true);
             }

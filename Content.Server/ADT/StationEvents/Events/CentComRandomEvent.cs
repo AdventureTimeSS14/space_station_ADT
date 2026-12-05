@@ -8,6 +8,7 @@ using Content.Server.Chat.Systems;
 using System.Linq;
 using Content.Server.Fax;
 using Content.Shared.Fax.Components;
+using Content.Shared.ADT.Chat;
 using Robust.Shared.Random;
 
 namespace Content.Server.ADT.StationEvents.Events;
@@ -54,7 +55,9 @@ public sealed class CentComRandomEvent : StationEventSystem<CentComRandomEventCo
         _chatSystem.DispatchGlobalAnnouncement(
             message: announcement,
             sender: Loc.GetString("centcom-random-event-sender"),
-            colorOverride: Color.Crimson
+            colorOverride: Color.Crimson,
+            announcementStyle: AnnouncementStyle.CentCom,
+            announcementTitle: Loc.GetString("adt-announcement-subtitle-centcom-department")
         );
 
         string text = Loc.GetString("centcom-random-event-doc",

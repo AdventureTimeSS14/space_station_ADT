@@ -80,7 +80,8 @@ public sealed partial class RandomSentienceRule : StationEventSystem<RandomSenti
                 ("strength", _random.Pick(_prototype.Index(IntelligenceLevelNames)))
             ),
             playDefaultSound: false,
-            colorOverride: Color.Gold
+            colorOverride: Color.Gold,
+            announcementTitle: Loc.GetString("adt-announcement-subtitle-anomalistics") // ADT-Tweak
         );
     }
 }

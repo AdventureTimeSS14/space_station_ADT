@@ -5,6 +5,7 @@ using System.Linq;
 using Content.Shared.ADT.Blob;
 using Content.Server.ADT.Blob.Components;
 using Content.Shared.ADT.Blob.Components;
+using Content.Shared.ADT.Chat;
 using Content.Shared.ADT.Objectives;
 using Content.Shared.AlertLevel;
 using Content.Server.Antag;
@@ -131,7 +132,9 @@ public sealed class BlobRuleSystem : GameRuleSystem<BlobRuleComponent>
                 Loc.GetString("Station"),
                 false,
                 null,
-                Color.Red);
+                Color.Red,
+                announcementStyle: AnnouncementStyle.Priority,
+                announcementTitle: Loc.GetString("adt-announcement-subtitle-highest-threat"));
             blobRuleComp.ShuttleArrivedAnnounced = false;
         }
         else if (blobTilesCount >= beginThreshold
@@ -144,7 +147,9 @@ public sealed class BlobRuleSystem : GameRuleSystem<BlobRuleComponent>
                     Loc.GetString("Station"),
                     false,
                     null,
-                    Color.OrangeRed);
+                    Color.OrangeRed,
+                    announcementStyle: AnnouncementStyle.Priority,
+                    announcementTitle: Loc.GetString("adt-announcement-subtitle-highest-threat"));
                 blobRuleComp.ShuttleArrivedAnnounced = true;
             }
         }
@@ -159,7 +164,9 @@ public sealed class BlobRuleSystem : GameRuleSystem<BlobRuleComponent>
                     stationName,
                     true,
                     blobRuleComp.DetectedAudio,
-                    Color.Red);
+                    Color.Red,
+                    announcementStyle: AnnouncementStyle.Priority,
+                    announcementTitle: Loc.GetString("adt-announcement-subtitle-highest-threat"));
 
                 _alertLevelSystem.SetLevel(stationUid.Owner, StationAlertDetected, true, true, true, true);
 
@@ -181,7 +188,9 @@ public sealed class BlobRuleSystem : GameRuleSystem<BlobRuleComponent>
                     stationName,
                     true,
                     blobRuleComp.CriticalAudio,
-                    Color.Red);
+                    Color.Red,
+                    announcementStyle: AnnouncementStyle.Priority,
+                    announcementTitle: Loc.GetString("adt-announcement-subtitle-highest-threat"));
                 }
                 else
                 {
@@ -191,7 +200,9 @@ public sealed class BlobRuleSystem : GameRuleSystem<BlobRuleComponent>
                     stationName,
                     true,
                     blobRuleComp.CriticalAudio,
-                    Color.Red);
+                    Color.Red,
+                    announcementStyle: AnnouncementStyle.Priority,
+                    announcementTitle: Loc.GetString("adt-announcement-subtitle-highest-threat"));
                 }
 
                 _alertLevelSystem.SetLevel(stationUid.Owner, StationAlertCritical, true, true, true, true);

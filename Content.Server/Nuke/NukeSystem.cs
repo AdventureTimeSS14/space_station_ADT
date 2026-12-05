@@ -4,6 +4,7 @@ using Content.Server.Explosion.EntitySystems;
 using Content.Server.Pinpointer;
 using Content.Server.Popups;
 using Content.Server.Station.Systems;
+using Content.Shared.ADT.Chat; // ADT-Tweak
 using Content.Shared.Audio;
 using Content.Shared.AlertLevel;
 using Content.Shared.Containers.ItemSlots;
@@ -504,7 +505,11 @@ public sealed partial class NukeSystem : EntitySystem
             ("time", (int) component.RemainingTime),
             ("location", FormattedMessage.RemoveMarkupOrThrow(_navMap.GetNearestBeaconString((uid, nukeXform)))));
         var sender = Loc.GetString("nuke-component-announcement-sender");
-        _chatSystem.DispatchStationAnnouncement(stationUid ?? uid, announcement, sender, false, null, Color.Red);
+        // ADT-Tweak start
+        _chatSystem.DispatchStationAnnouncement(stationUid ?? uid, announcement, sender, false, null, Color.Red,
+            announcementStyle: AnnouncementStyle.Priority,
+            announcementTitle: Loc.GetString("adt-announcement-subtitle-imminent-threat"));
+        // ADT-Tweak End
 
         _sound.PlayGlobalOnStation(uid, _audio.ResolveSound(component.ArmSound));
         _nukeSongLength = (float) _audio.GetAudioLength(_selectedNukeSong).TotalSeconds;
@@ -544,7 +549,11 @@ public sealed partial class NukeSystem : EntitySystem
         // warn a crew
         var announcement = Loc.GetString("nuke-component-announcement-unarmed");
         var sender = Loc.GetString("nuke-component-announcement-sender");
-        _chatSystem.DispatchStationAnnouncement(uid, announcement, sender, false);
+        // ADT-Tweak start
+        _chatSystem.DispatchStationAnnouncement(uid, announcement, sender, false,
+            announcementStyle: AnnouncementStyle.Priority,
+            announcementTitle: Loc.GetString("adt-announcement-subtitle-imminent-threat"));
+        // ADT-Tweak end
 
         component.PlayedNukeSong = false;
         _sound.PlayGlobalOnStation(uid, _audio.ResolveSound(component.DisarmSound));

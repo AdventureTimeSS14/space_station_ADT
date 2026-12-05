@@ -70,7 +70,7 @@ namespace Content.Server.Communications
 
         /// <summary>
         /// Hides the sender identity (If they even have one).
-        /// In practise this removes the "Sent by ScugMcWawa (Slugcat Captain)" at the bottom of the announcement.
+        /// In practise this removes the "Sent by ScugMcWawa (Slugcat Captain)" announcement subtitle. // ADT-Tweak
         /// </summary>
         [DataField]
         public bool AnnounceSentBy = true;

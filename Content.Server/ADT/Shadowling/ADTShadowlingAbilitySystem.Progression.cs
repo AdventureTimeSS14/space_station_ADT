@@ -1,5 +1,6 @@
 using Content.Server.Power.Components;
 using Content.Shared.Power.Components;
+using Content.Shared.ADT.Chat;
 using Content.Shared.ADT.Shadowling;
 using Content.Shared.Chemistry.Components;
 using Content.Shared.Coordinates.Helpers;
@@ -379,7 +380,9 @@ public sealed partial class ADTShadowlingAbilitySystem
             checkCooldown: false,
             text: "shadowling-destroy-engines-announcement",
             name: "shadowling-destroy-engines-announcer",
-            cantRecall: true);
+            cantRecall: true,
+            announcementStyle: AnnouncementStyle.Priority,
+            announcementTitle: "adt-announcement-subtitle-highest-threat");
 
         var action = args.Args.Used;
         if (action != null)

@@ -6,6 +6,7 @@ using Content.Server.Roles;
 using Content.Server.RoundEnd;
 using Content.Server.Station.Systems;
 using Content.Server.Zombies;
+using Content.Shared.ADT.Chat; // ADT-Tweak
 using Content.Shared.GameTicking.Components;
 using Content.Shared.Humanoid;
 using Content.Shared.Mind;
@@ -124,7 +125,11 @@ public sealed partial class ZombieRuleSystem : GameRuleSystem<ZombieRuleComponen
         {
             foreach (var station in _station.GetStations())
             {
-                _chat.DispatchStationAnnouncement(station, Loc.GetString("zombie-shuttle-call"), colorOverride: Color.Crimson);
+                _chat.DispatchStationAnnouncement(station, Loc.GetString("zombie-shuttle-call"), colorOverride: Color.Crimson,
+                    // ADT-Tweak start
+                    announcementStyle: AnnouncementStyle.Priority,
+                    announcementTitle: Loc.GetString("adt-announcement-subtitle-highest-threat"));
+                    // ADT-Tweak end
             }
             _roundEnd.RequestRoundEnd(checkCooldown: false);
         }

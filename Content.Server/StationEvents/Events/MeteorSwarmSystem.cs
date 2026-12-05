@@ -31,7 +31,8 @@ public sealed partial class MeteorSwarmSystem : GameRuleSystem<MeteorSwarmCompon
         Filter allPlayersInGame = Filter.Empty().AddWhere(GameTicker.UserHasJoinedGame);
 
         if (component.Announcement is { } locId)
-            _chat.DispatchFilteredAnnouncement(allPlayersInGame, Loc.GetString(locId), playSound: false, colorOverride: Color.Gold);
+            _chat.DispatchFilteredAnnouncement(allPlayersInGame, Loc.GetString(locId), playSound: false, colorOverride: Color.Gold,
+                announcementTitle: Loc.GetString("adt-announcement-subtitle-astronomical-forecasts")); // ADT-Tweak
 
         _audio.PlayGlobal(component.AnnouncementSound, allPlayersInGame, true);
     }

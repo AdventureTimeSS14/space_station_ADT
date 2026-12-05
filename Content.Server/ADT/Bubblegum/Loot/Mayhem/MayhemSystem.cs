@@ -50,7 +50,8 @@ public sealed class MayhemSystem : EntitySystem
             Loc.GetString("adt-blood-frenzy-announcer"),
             true,
             new SoundPathSpecifier("/Audio/ADT/Phantom/Sounds/freedom-deathmatch.ogg"),
-            Color.FromHex("#FF3030"));
+            Color.FromHex("#FF3030"),
+            announcementTitle: Loc.GetString("adt-announcement-subtitle-unknown-threat"));
 
         QueueDel(ent.Owner);
     }

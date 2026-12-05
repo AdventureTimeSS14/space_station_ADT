@@ -2,6 +2,7 @@ using Content.Server.Chat.Systems;
 using Content.Server.GameTicking.Rules.Components;
 using Content.Server.Station.Systems;
 using Content.Server.StationEvents.Events;
+using Content.Shared.ADT.Chat;
 using Content.Shared.ADT.Virology;
 using Content.Shared.ADT.Virology.Components;
 using Content.Shared.ADT.Virology.Prototypes;
@@ -164,7 +165,9 @@ public sealed class ADTDiseaseOutbreakRule : StationEventSystem<ADTDiseaseOutbre
             Loc.GetString("adt-disease-alert-sender"),
             playDefaultSound: false,
             announcementSound: OutbreakSound,
-            colorOverride: AlertColor);
+            colorOverride: AlertColor,
+            announcementStyle: AnnouncementStyle.Priority,
+            announcementTitle: Loc.GetString("adt-announcement-subtitle-highest-threat"));
     }
 
     private ADTDisease? CreateDisease(ADTDiseaseOutbreakRuleComponent component)

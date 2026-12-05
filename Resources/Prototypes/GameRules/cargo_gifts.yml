@@ -27,6 +27,8 @@
       min: 10
       max: 10
   - type: StationEvent
+    announcementTitle: adt-announcement-subtitle-trade-event # ADT-Tweak
+    announcementStyle: CentCom # ADT-Tweak
     startColor: "#18abf5"
     startAudio:
       path: /Audio/ADT/Announcements/announce_dig.ogg #ADT tweak

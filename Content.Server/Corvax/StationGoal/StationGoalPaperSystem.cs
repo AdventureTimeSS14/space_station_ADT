@@ -1,6 +1,7 @@
 using Content.Server.Chat.Systems;
 using Content.Server.Fax;
 using Content.Server.Station.Systems;
+using Content.Shared.ADT.Chat; // ADT-Tweak
 using Content.Shared.Corvax.CCCVars;
 using Content.Shared.Fax.Components;
 using Content.Shared.GameTicking;
@@ -118,7 +119,8 @@ namespace Content.Server.Corvax.StationGoal
                 _chatSystem.DispatchGlobalAnnouncement(
                     Loc.GetString("adt-station-goal-sent-announcement", ("goal", Loc.GetString(goal.Name))),
                     Loc.GetString("centcom-random-event-sender"),
-                    colorOverride: Color.Gold);
+                    colorOverride: Color.Gold,
+                    announcementStyle: AnnouncementStyle.CentCom);
             }
             // ADT-Tweak end
 

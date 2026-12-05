@@ -1,0 +1,14 @@
+adt-announcement-subtitle-bureaucracy = Bureaucracy Department
+adt-announcement-subtitle-scrubbers = Scrubber Network
+adt-announcement-subtitle-electronic-network = Electronic Network
+adt-announcement-subtitle-enemy-transmission = Hostile Transmission
+adt-announcement-subtitle-unknown-threat = What the %uck is that
+adt-announcement-subtitle-anomalistics = Anomalistics
+adt-announcement-subtitle-door-malfunction = %DOOR%WTF
+adt-announcement-subtitle-trade-event = Trade Event
+adt-announcement-subtitle-astronomical-forecasts = Astronomical Forecasts
+adt-announcement-subtitle-centcom-department = Central Command Departmental Notice
+adt-announcement-subtitle-alert-level = Alert Level
+adt-announcement-subtitle-imminent-threat = Imminent Threat
+adt-announcement-subtitle-highest-threat = Highest Priority Station Threat
+adt-announcement-subtitle-evacuation-shuttle = Evacuation Shuttle

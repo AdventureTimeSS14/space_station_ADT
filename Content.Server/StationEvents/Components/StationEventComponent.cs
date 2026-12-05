@@ -1,3 +1,4 @@
+using Content.Shared.ADT.Chat; // ADT-Tweak
 using Robust.Shared.Audio;
 using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
 
@@ -23,6 +24,14 @@ public sealed partial class StationEventComponent : Component
 
     [DataField]
     public string? EndAnnouncement;
+
+    // ADT-Start
+    [DataField]
+    public LocId? AnnouncementTitle;
+
+    [DataField]
+    public AnnouncementStyle AnnouncementStyle = AnnouncementStyle.Event;
+    // ADT-End
 
     [DataField]
     public Color StartAnnouncementColor = Color.Gold;

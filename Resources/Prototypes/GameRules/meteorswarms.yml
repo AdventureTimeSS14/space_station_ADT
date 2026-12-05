@@ -205,6 +205,7 @@
   parent: BaseGameRule
   components:
   - type: StationEvent
+    announcementTitle: adt-announcement-subtitle-unknown-threat # ADT-Tweak
     startAnnouncement: station-event-immovable-rod-start-announcement
     startAudio:
       path: /Audio/ADT/Announcements/announce_dig.ogg #ADT-tweak

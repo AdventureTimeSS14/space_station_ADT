@@ -3,6 +3,7 @@
   parent: BaseStationEventShortDelay
   components:
   - type: StationEvent
+    announcementTitle: adt-announcement-subtitle-scrubbers
     startAnnouncement: station-event-vent-creatures-start-horde-announcement
     startAudio:
       path: /Audio/ADT/Announcements/announce_dig.ogg
@@ -138,6 +139,7 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: StationEvent
+    announcementTitle: adt-announcement-subtitle-anomalistics
     startAnnouncement: station-event-wormholes-spawn-announcement
     startAudio:
       path: /Audio/ADT/Announcements/announce_dig.ogg

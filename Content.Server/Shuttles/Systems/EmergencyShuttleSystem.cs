@@ -17,6 +17,7 @@ using Content.Server.Shuttles.Events;
 using Content.Server.Station.Events;
 using Content.Server.Station.Systems;
 using Content.Shared.Access.Systems;
+using Content.Shared.ADT.Chat; // ADT-Tweak
 using Content.Shared.CCVar;
 using Content.Shared.Database;
 using Content.Shared.DeviceNetwork;
@@ -335,7 +336,11 @@ public sealed partial class EmergencyShuttleSystem : SharedEmergencyShuttleSyste
             _chatSystem.DispatchStationAnnouncement(
                 result.Station,
                 Loc.GetString(stationShuttleComp.FailureAnnouncement),
-                playDefaultSound: false);
+                playDefaultSound: false,
+                // ADT-Tweak start
+                announcementStyle: AnnouncementStyle.CentCom,
+                announcementTitle: Loc.GetString("adt-announcement-subtitle-evacuation-shuttle"));
+                // ADT-Tweak end
 
             // TODO: Need filter extensions or something don't blame me.
             _audio.PlayGlobal(stationShuttleComp.FailureAudio, Filter.Broadcast(), true);
@@ -370,7 +375,11 @@ public sealed partial class EmergencyShuttleSystem : SharedEmergencyShuttleSyste
                 ("direction", direction),
                 ("location", location),
                 ("extended", extendedText)),
-            playDefaultSound: false);
+            playDefaultSound: false,
+            // ADT-Tweak start
+            announcementStyle: AnnouncementStyle.CentCom,
+            announcementTitle: Loc.GetString("adt-announcement-subtitle-evacuation-shuttle"));
+            // ADT-Tweak end
 
         // Trigger shuttle timers on the shuttle.
 

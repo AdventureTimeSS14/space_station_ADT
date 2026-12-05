@@ -3,6 +3,7 @@ using Content.Server.Cargo.Systems;
 using Content.Server.Chat.Systems;
 using Content.Server.StationEvents.Components;
 using Content.Server.StationEvents.Events;
+using Content.Shared.ADT.Chat;
 using Content.Shared.Cargo.Prototypes;
 using Content.Shared.Database;
 using Content.Shared.GameTicking.Components;
@@ -66,7 +67,9 @@ public sealed partial class CargoCategorySurgeRuleSystem : StationEventSystem<Ca
                 ("percent", percent),
                 ("minutes", (int) duration.TotalMinutes)),
             sender: Loc.GetString("cargo-surge-sender"),
-            colorOverride: Color.FromHex(expensive ? "#c8323c" : "#57c84d"));
+            colorOverride: Color.FromHex(expensive ? "#c8323c" : "#57c84d"),
+            announcementStyle: AnnouncementStyle.CentCom,
+            announcementTitle: Loc.GetString("adt-announcement-subtitle-trade-event"));
 
         AdtRefreshConsoles(station.Value);
     }
@@ -86,7 +89,9 @@ public sealed partial class CargoCategorySurgeRuleSystem : StationEventSystem<Ca
         _chat.DispatchGlobalAnnouncement(
             Loc.GetString("cargo-surge-ended", ("categories", names)),
             sender: Loc.GetString("cargo-surge-sender"),
-            colorOverride: Color.FromHex("#18abf5"));
+            colorOverride: Color.FromHex("#18abf5"),
+            announcementStyle: AnnouncementStyle.CentCom,
+            announcementTitle: Loc.GetString("adt-announcement-subtitle-trade-event"));
 
         AdtRefreshConsoles(component.Station.Value);
     }

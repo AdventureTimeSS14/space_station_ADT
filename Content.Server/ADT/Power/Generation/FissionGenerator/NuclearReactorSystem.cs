@@ -11,6 +11,7 @@ using Content.Server.NodeContainer.Nodes;
 using Content.Server.Popups;
 using Content.Server.Radio.EntitySystems;
 using Content.Server.Station.Systems;
+using Content.Shared.ADT.Chat;
 using Content.Shared.ADT.Power.Generation.FissionGenerator;
 using Content.Shared.Access.Components;
 using Content.Shared.Access.Systems;
@@ -528,7 +529,9 @@ public sealed partial class NuclearReactorSystem : EntitySystem
 
         var announcement = Loc.GetString("reactor-meltdown-announcement");
         var sender = Loc.GetString("reactor-meltdown-announcement-sender");
-        _chatSystem.DispatchStationAnnouncement(stationUid ?? uid, announcement, sender, false, null, Color.Orange);
+        _chatSystem.DispatchStationAnnouncement(stationUid ?? uid, announcement, sender, false, null, Color.Orange,
+            announcementStyle: AnnouncementStyle.Priority,
+            announcementTitle: Loc.GetString("adt-announcement-subtitle-imminent-threat"));
 
         _soundSystem.PlayGlobalOnStation(uid, _audio.ResolveSound(comp.MeltdownSound));
 
@@ -762,7 +765,9 @@ public sealed partial class NuclearReactorSystem : EntitySystem
             var stationUid = _station.GetOwningStation(uid); //Starlight-edit
             var announcement = Loc.GetString("reactor-melting-announcement");
             var sender = Loc.GetString("reactor-melting-announcement-sender");
-            _chatSystem.DispatchStationAnnouncement(stationUid ?? uid, announcement, sender, false, null, Color.Orange);
+            _chatSystem.DispatchStationAnnouncement(stationUid ?? uid, announcement, sender, false, null, Color.Orange,
+                announcementStyle: AnnouncementStyle.Priority,
+                announcementTitle: Loc.GetString("adt-announcement-subtitle-imminent-threat"));
             _soundSystem.PlayGlobalOnStation(uid, _audio.ResolveSound(new SoundPathSpecifier("/Audio/Misc/delta_alt.ogg")));
             comp.HasSentWarning = true;
         }

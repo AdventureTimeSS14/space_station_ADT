@@ -6,6 +6,7 @@ using Content.Server.Humanoid;
 using Content.Server.Stunnable;
 using Content.Shared.ActionBlocker;
 using Content.Shared.Actions;
+using Content.Shared.ADT.Chat;
 using Content.Shared.ADT.Morph;
 using Content.Shared.Body.Events;
 using Content.Shared.Damage;
@@ -371,7 +372,9 @@ public sealed class MorphSystem : SharedMorphSystem
 
             if (morphList.Count() == component.DetectableCount) //чтобы не спамило на всякий
             {
-                _chatSystem.DispatchFilteredAnnouncement(Filter.Broadcast(), Loc.GetString("morphs-announcement"), playSound: false, colorOverride: Color.Gold);
+                _chatSystem.DispatchFilteredAnnouncement(Filter.Broadcast(), Loc.GetString("morphs-announcement"), playSound: false, colorOverride: Color.Gold,
+                    announcementStyle: AnnouncementStyle.Priority,
+                    announcementTitle: Loc.GetString("adt-announcement-subtitle-highest-threat"));
                 _audioSystem.PlayGlobal(component.SoundReplication, Filter.Broadcast(), true);
             }
             _actions.StartUseDelay(component.ReplicationActionEntity);

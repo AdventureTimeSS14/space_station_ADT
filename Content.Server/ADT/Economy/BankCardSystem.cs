@@ -10,6 +10,7 @@ using Content.Server.GameTicking;
 using Content.Server.Roles.Jobs;
 using Content.Server.Station.Events;
 using Content.Server.Station.Systems;
+using Content.Shared.ADT.Chat;
 using Content.Shared.ADT.Economy;
 using Content.Shared.GameTicking;
 using Content.Shared.Inventory;
@@ -255,7 +256,9 @@ public sealed class BankCardSystem : EntitySystem
         }
 
         _chatSystem.DispatchGlobalAnnouncement(Loc.GetString("salary-pay-announcement"),
-            colorOverride: Color.FromHex("#18abf5"));
+            colorOverride: Color.FromHex("#18abf5"),
+            announcementStyle: AnnouncementStyle.CentCom,
+            announcementTitle: Loc.GetString("adt-announcement-subtitle-centcom-department"));
     }
 
     private sealed class SalaryGroup(EntityUid station, ProtoId<CargoAccountPrototype> funding)

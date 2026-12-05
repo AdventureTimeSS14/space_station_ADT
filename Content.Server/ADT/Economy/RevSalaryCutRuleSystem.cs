@@ -2,6 +2,7 @@ using System.Linq;
 using Content.Server.Chat.Systems;
 using Content.Server.StationEvents.Components;
 using Content.Server.StationEvents.Events;
+using Content.Shared.ADT.Chat;
 using Content.Shared.ADT.Economy;
 using Content.Shared.Cargo.Components;
 using Content.Shared.Database;
@@ -50,6 +51,8 @@ public sealed partial class RevSalaryCutRuleSystem : StationEventSystem<RevSalar
                 ("percent", percent),
                 ("total", totalPercent)),
             sender: Loc.GetString("rev-economy-sender"),
-            colorOverride: Color.FromHex("#c8323c"));
+            colorOverride: Color.FromHex("#c8323c"),
+            announcementStyle: AnnouncementStyle.CentCom,
+            announcementTitle: Loc.GetString("adt-announcement-subtitle-centcom-department"));
     }
 }

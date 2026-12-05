@@ -10,6 +10,7 @@ using Content.Server.Screens.Components;
 using Content.Server.Shuttles.Components;
 using Content.Server.Shuttles.Systems;
 using Content.Server.Station.Systems;
+using Content.Shared.ADT.Chat; // ADT-Tweak
 using Content.Shared.Database;
 using Content.Shared.DeviceNetwork;
 using Content.Shared.GameTicking;
@@ -139,7 +140,11 @@ namespace Content.Server.RoundEnd
         /// <param name="text">text in the announcement of shuttle calling</param>
         /// <param name="name">name in the announcement of shuttle calling</param>
         /// <param name="cantRecall">if the station shouldn't be able to recall the shuttle</param>
-        public void RequestRoundEnd(EntityUid? requester = null, EntityUid? machine = null, bool checkCooldown = true, string text = "round-end-system-shuttle-called-announcement", string name = "round-end-system-shuttle-sender-announcement", bool cantRecall = false)
+        public void RequestRoundEnd(EntityUid? requester = null, EntityUid? machine = null, bool checkCooldown = true, string text = "round-end-system-shuttle-called-announcement", string name = "round-end-system-shuttle-sender-announcement", bool cantRecall = false,
+            // ADT-Tweak start
+            AnnouncementStyle announcementStyle = AnnouncementStyle.CentCom,
+            string announcementTitle = "adt-announcement-subtitle-evacuation-shuttle")
+            // ADT-Tweak end
         {
             var duration = DefaultCountdownDuration;
 
@@ -154,7 +159,7 @@ namespace Content.Server.RoundEnd
                 }
             }
 
-            RequestRoundEnd(duration, requester, machine, checkCooldown, text, name, cantRecall);
+            RequestRoundEnd(duration, requester, machine, checkCooldown, text, name, cantRecall, announcementStyle, announcementTitle); // ADT-Tweak
         }
 
         /// <summary>
@@ -167,7 +172,11 @@ namespace Content.Server.RoundEnd
         /// <param name="text">text in the announcement of shuttle calling</param>
         /// <param name="name">name in the announcement of shuttle calling</param>
         /// <param name="cantRecall">if the station shouldn't be able to recall the shuttle</param>
-        public void RequestRoundEnd(TimeSpan countdownTime, EntityUid? requester = null, EntityUid? machine = null, bool checkCooldown = true, string text = "round-end-system-shuttle-called-announcement", string name = "round-end-system-shuttle-sender-announcement", bool cantRecall = false)
+        public void RequestRoundEnd(TimeSpan countdownTime, EntityUid? requester = null, EntityUid? machine = null, bool checkCooldown = true, string text = "round-end-system-shuttle-called-announcement", string name = "round-end-system-shuttle-sender-announcement", bool cantRecall = false,
+            // ADT-Tweak start
+            AnnouncementStyle announcementStyle = AnnouncementStyle.CentCom,
+            string announcementTitle = "adt-announcement-subtitle-evacuation-shuttle")
+            // ADT-Tweak end
         {
             if (_gameTicker.RunLevel != GameRunLevel.InRound)
                 return;
@@ -208,7 +217,11 @@ namespace Content.Server.RoundEnd
                 Loc.GetString(name),
                 false,
                 null,
-                Color.Gold);
+                Color.Gold,
+                // ADT-Tweak start
+                announcementStyle: announcementStyle,
+                announcementTitle: Loc.GetString(announcementTitle));
+                // ADT-Tweak end
 
             if (!_autoCalledBefore) _audio.PlayGlobal("/Audio/Announcements/shuttlecalled.ogg", Filter.Broadcast(), true, AudioParams.Default.AddVolume(-4)); // Corvax-Announcements: Custom sound for auto-called
             else _audio.PlayGlobal("/Audio/Corvax/Announcements/crew_s_called.ogg", Filter.Broadcast(), true, AudioParams.Default.AddVolume(-4)); // Corvax-Announcements
@@ -259,7 +272,11 @@ namespace Content.Server.RoundEnd
                 _adminLogger.Add(LogType.ShuttleRecalled, LogImpact.High, $"Shuttle recalled{what}");
 
             _chatSystem.DispatchGlobalAnnouncement(Loc.GetString("round-end-system-shuttle-recalled-announcement"),
-                Loc.GetString("round-end-system-shuttle-sender-announcement"), false, colorOverride: Color.Gold);
+                Loc.GetString("round-end-system-shuttle-sender-announcement"), false, colorOverride: Color.Gold,
+                // ADT-Tweak start
+                announcementStyle: AnnouncementStyle.CentCom,
+                announcementTitle: Loc.GetString("adt-announcement-subtitle-evacuation-shuttle"));
+                // ADT-Tweak end
 
             _audio.PlayGlobal("/Audio/Announcements/shuttlerecalled.ogg", Filter.Broadcast(), true, AudioParams.Default.AddVolume(-4)); // Corvax-Announcements: Decrease volume
 
@@ -329,7 +346,11 @@ namespace Content.Server.RoundEnd
             TimeSpan time,
             string sender = "comms-console-announcement-title-centcom",
             string textCall = "round-end-system-shuttle-called-announcement",
-            string textAnnounce = "round-end-system-shuttle-already-called-announcement")
+            string textAnnounce = "round-end-system-shuttle-already-called-announcement",
+            // ADT-Tweak start
+            AnnouncementStyle announcementStyle = AnnouncementStyle.CentCom,
+            string announcementTitle = "adt-announcement-subtitle-evacuation-shuttle")
+            // ADT-Tweak end
         {
             switch (behavior)
             {
@@ -342,12 +363,20 @@ namespace Content.Server.RoundEnd
                     {
                         _chatSystem.DispatchGlobalAnnouncement(Loc.GetString(textAnnounce),
                             Loc.GetString(sender),
-                            colorOverride: Color.Gold);
+                            colorOverride: Color.Gold,
+                            // ADT-Tweak start
+                            announcementStyle: announcementStyle,
+                            announcementTitle: Loc.GetString(announcementTitle));
+                            // ADT-Tweak end
                     }
                     else
                     {
                         RequestRoundEnd(time, checkCooldown: false, text: textCall,
-                            name: Loc.GetString(sender));
+                            name: Loc.GetString(sender),
+                            // ADT-Tweak start
+                            announcementStyle: announcementStyle,
+                            announcementTitle: announcementTitle);
+                            // ADT-Tweak end
                     }
                     break;
             }

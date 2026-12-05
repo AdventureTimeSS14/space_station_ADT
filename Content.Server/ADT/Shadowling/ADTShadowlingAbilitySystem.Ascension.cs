@@ -1,4 +1,5 @@
 using Content.Server.Chat.Systems;
+using Content.Shared.ADT.Chat;
 using Content.Shared.ADT.Shadowling;
 using Content.Shared.Gibbing;
 using Content.Shared.DoAfter;
@@ -108,7 +109,9 @@ public sealed partial class ADTShadowlingAbilitySystem
         _chat.DispatchGlobalAnnouncement(Loc.GetString(ascend.Announcement),
             Loc.GetString(ascend.AnnouncementSender),
             playSound: true,
-            colorOverride: Color.MediumPurple);
+            colorOverride: Color.MediumPurple,
+            announcementStyle: AnnouncementStyle.Priority,
+            announcementTitle: Loc.GetString("adt-announcement-subtitle-highest-threat"));
 
         var ev = new ADTShadowlingAscendedEvent(ascendant.Value);
         RaiseLocalEvent(ref ev);

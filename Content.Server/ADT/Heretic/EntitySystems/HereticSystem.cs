@@ -2,6 +2,7 @@
 
 using Content.Server.Store.Systems;
 using Content.Shared.ADT.Chaplain.Systems;
+using Content.Shared.ADT.Chat;
 using Content.Shared.FixedPoint;
 using Content.Shared.Eye;
 using Content.Shared.Heretic;
@@ -675,7 +676,9 @@ public sealed partial class HereticSystem : SharedHereticSystem
             Name(uid),
             true,
             ascendSound,
-            Color.Pink);
+            Color.Pink,
+            announcementStyle: AnnouncementStyle.Priority,
+            announcementTitle: Loc.GetString("adt-announcement-subtitle-highest-threat"));
     }
 
     #endregion

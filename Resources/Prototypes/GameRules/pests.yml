@@ -123,6 +123,7 @@
   id: RandomCritterHorde # My deepest apologies, Mr. Secoff. You just wasted your time :)
   components:
   - type: StationEvent
+    announcementTitle: adt-announcement-subtitle-scrubbers # ADT-Tweak
     startAnnouncement: station-event-vent-creatures-start-horde-announcement
     startAudio:
       path: /Audio/Announcements/attention.ogg

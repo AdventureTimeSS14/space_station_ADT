@@ -1,0 +1,14 @@
+adt-announcement-subtitle-bureaucracy = Отдел бюрократии
+adt-announcement-subtitle-scrubbers = Сеть скруберров
+adt-announcement-subtitle-electronic-network = Электронная сеть
+adt-announcement-subtitle-enemy-transmission = Вражеская передача
+adt-announcement-subtitle-unknown-threat = Что это за %уйня
+adt-announcement-subtitle-anomalistics = Аномалистика
+adt-announcement-subtitle-door-malfunction = %DOOR%WTF
+adt-announcement-subtitle-trade-event = Событие в сфере торговли
+adt-announcement-subtitle-astronomical-forecasts = Прогнозы астрономические
+adt-announcement-subtitle-centcom-department = Ведомственное Центрального Командование
+adt-announcement-subtitle-alert-level = Уровень тревоги
+adt-announcement-subtitle-imminent-threat = Неминуемая угроза
+adt-announcement-subtitle-highest-threat = Станционная угроза вышего приоритета
+adt-announcement-subtitle-evacuation-shuttle = Эвакационный шаттл

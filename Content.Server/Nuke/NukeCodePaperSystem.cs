@@ -3,6 +3,7 @@ using Content.Server.Chat.Systems;
 using Content.Server.Fax;
 using Content.Shared.Fax.Components;
 using Content.Server.Station.Systems;
+using Content.Shared.ADT.Chat; // ADT-Tweak
 using Content.Shared.Paper;
 using Content.Shared.Station.Components;
 using Robust.Shared.Random;
@@ -81,7 +82,11 @@ namespace Content.Server.Nuke
             if (wasSent)
             {
                 var msg = Loc.GetString("nuke-component-announcement-send-codes");
-                _chatSystem.DispatchStationAnnouncement(station, msg, colorOverride: Color.Red);
+                // ADT-Tweak start
+                _chatSystem.DispatchStationAnnouncement(station, msg, colorOverride: Color.Red,
+                    announcementStyle: AnnouncementStyle.CentCom,
+                    announcementTitle: Loc.GetString("adt-announcement-subtitle-centcom-department"));
+                // ADT-Tweak end
             }
 
             return wasSent;

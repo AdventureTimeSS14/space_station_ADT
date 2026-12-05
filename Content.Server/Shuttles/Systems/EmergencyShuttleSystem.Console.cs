@@ -3,6 +3,7 @@ using Content.Server.Screens.Components;
 using Content.Server.Shuttles.Components;
 using Content.Server.Shuttles.Events;
 using Content.Shared.Access;
+using Content.Shared.ADT.Chat; // ADT-Tweak
 using Content.Shared.CCVar;
 using Content.Shared.Database;
 using Content.Shared.Emag.Systems;
@@ -219,7 +220,11 @@ public sealed partial class EmergencyShuttleSystem
         if (!ShuttlesLeft && _consoleAccumulator <= 0f)
         {
             ShuttlesLeft = true;
-            _chatSystem.DispatchGlobalAnnouncement(Loc.GetString("emergency-shuttle-left", ("transitTime", $"{TransitTime:0}")));
+            _chatSystem.DispatchGlobalAnnouncement(Loc.GetString("emergency-shuttle-left", ("transitTime", $"{TransitTime:0}")),
+                // ADT-Tweak start
+                announcementStyle: AnnouncementStyle.CentCom,
+                announcementTitle: Loc.GetString("adt-announcement-subtitle-evacuation-shuttle"));
+                // ADT-Tweak end
 
             Timer.Spawn((int)(TransitTime * 1000) + _bufferTime.Milliseconds, () => _roundEnd.EndRound(), _roundEndCancelToken?.Token ?? default);
         }
@@ -257,7 +262,11 @@ public sealed partial class EmergencyShuttleSystem
             return;
 
         _logger.Add(LogType.EmergencyShuttle, LogImpact.High, $"Emergency shuttle early launch REPEAL ALL by {args.Actor:user}");
-        _chatSystem.DispatchGlobalAnnouncement(Loc.GetString("emergency-shuttle-console-auth-revoked", ("remaining", component.AuthorizationsRequired)));
+        _chatSystem.DispatchGlobalAnnouncement(Loc.GetString("emergency-shuttle-console-auth-revoked", ("remaining", component.AuthorizationsRequired)),
+            // ADT-Tweak start
+            announcementStyle: AnnouncementStyle.CentCom,
+            announcementTitle: Loc.GetString("adt-announcement-subtitle-evacuation-shuttle"));
+            // ADT-Tweak end
         component.AuthorizedEntities.Clear();
         UpdateAllEmergencyConsoles();
     }
@@ -277,7 +286,11 @@ public sealed partial class EmergencyShuttleSystem
 
         _logger.Add(LogType.EmergencyShuttle, LogImpact.High, $"Emergency shuttle early launch REPEAL by {args.Actor:user}");
         var remaining = component.AuthorizationsRequired - component.AuthorizedEntities.Count;
-        _chatSystem.DispatchGlobalAnnouncement(Loc.GetString("emergency-shuttle-console-auth-revoked", ("remaining", remaining)));
+        _chatSystem.DispatchGlobalAnnouncement(Loc.GetString("emergency-shuttle-console-auth-revoked", ("remaining", remaining)),
+            // ADT-Tweak start
+            announcementStyle: AnnouncementStyle.CentCom,
+            announcementTitle: Loc.GetString("adt-announcement-subtitle-evacuation-shuttle"));
+            // ADT-Tweak end
         CheckForLaunch(component);
         UpdateAllEmergencyConsoles();
     }
@@ -305,7 +318,11 @@ public sealed partial class EmergencyShuttleSystem
         if (remaining > 0)
             _chatSystem.DispatchGlobalAnnouncement(
                 Loc.GetString("emergency-shuttle-console-auth-left", ("remaining", remaining)),
-                playSound: false, colorOverride: DangerColor);
+                playSound: false, colorOverride: DangerColor,
+                // ADT-Tweak start
+                announcementStyle: AnnouncementStyle.CentCom,
+                announcementTitle: Loc.GetString("adt-announcement-subtitle-evacuation-shuttle"));
+                // ADT-Tweak end
 
         if (!CheckForLaunch(component))
             _audio.PlayGlobal(AnnounceStartSound, Filter.Broadcast(), recordReplay: true);
@@ -410,7 +427,11 @@ public sealed partial class EmergencyShuttleSystem
         _chatSystem.DispatchGlobalAnnouncement(
             Loc.GetString("emergency-shuttle-launch-time", ("consoleAccumulator", $"{_consoleAccumulator:0}")),
             playSound: false,
-            colorOverride: DangerColor);
+            colorOverride: DangerColor,
+            // ADT-Tweak start
+            announcementStyle: AnnouncementStyle.CentCom,
+            announcementTitle: Loc.GetString("adt-announcement-subtitle-evacuation-shuttle"));
+            // ADT-Tweak end
 
         _audio.PlayGlobal(AnnounceStartSound, Filter.Broadcast(), recordReplay: true);
     }
