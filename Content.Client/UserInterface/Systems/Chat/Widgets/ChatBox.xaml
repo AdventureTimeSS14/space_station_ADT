@@ -17,8 +17,8 @@
                     <adtcontrols:ChatSearchBox Name="ChatSearch" Access="Public" HorizontalExpand="True" />
                 </BoxContainer>
             </PanelContainer>
+            <adtcontrols:AnnouncementChatOutput Name="Contents" HorizontalExpand="True" VerticalExpand="True" Margin="8 8 8 4" ShowScrollDownButton="True" />
             <!-- ADT-Tweak end -->
-            <OutputPanel Name="Contents" HorizontalExpand="True" VerticalExpand="True" Margin="8 8 8 4" ShowScrollDownButton="True" />
             <controls:ChatInputBox HorizontalExpand="True" Name="ChatInput" Access="Public" Margin="2"/>
         </BoxContainer>
     </PanelContainer>

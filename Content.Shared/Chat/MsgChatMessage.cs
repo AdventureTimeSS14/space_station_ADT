@@ -2,6 +2,7 @@ using System.IO;
 using JetBrains.Annotations;
 using Lidgren.Network;
 using Robust.Shared.Network;
+using Content.Shared.ADT.Chat; // ADT-Tweak
 using Robust.Shared.Serialization;
 using Robust.Shared.Utility;
 
@@ -37,11 +38,12 @@ namespace Content.Shared.Chat
         public Color? MessageColorOverride;
         public string? AudioPath;
         public float AudioVolume;
+        public AnnouncementData? Announcement; // ADT-Tweak
 
         [NonSerialized]
         public bool Read;
 
-        public ChatMessage(ChatChannel channel, string message, string wrappedMessage, NetEntity source, int? senderKey, bool hideChat = false, Color? colorOverride = null, string? audioPath = null, float audioVolume = 0)
+        public ChatMessage(ChatChannel channel, string message, string wrappedMessage, NetEntity source, int? senderKey, bool hideChat = false, Color? colorOverride = null, string? audioPath = null, float audioVolume = 0, AnnouncementData? announcement = null) // ADT-Tweak
         {
             Channel = channel;
             Message = message;
@@ -52,6 +54,7 @@ namespace Content.Shared.Chat
             MessageColorOverride = colorOverride;
             AudioPath = audioPath;
             AudioVolume = audioVolume;
+            Announcement = announcement; // ADT-Tweak
         }
 
         public ChatMessage(ChatMessage copyFrom)
@@ -65,6 +68,7 @@ namespace Content.Shared.Chat
             MessageColorOverride = copyFrom.MessageColorOverride;
             AudioPath = copyFrom.AudioPath;
             AudioVolume = copyFrom.AudioVolume;
+            Announcement = copyFrom.Announcement; // ADT-Tweak
             Read = copyFrom.Read;
         }
     }

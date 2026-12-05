@@ -1,4 +1,5 @@
 using Content.Shared.Eui;
+using Content.Shared.ADT.Chat; // ADT-Tweak
 using Robust.Shared.Serialization;
 
 namespace Content.Shared.Administration
@@ -23,6 +24,21 @@ namespace Content.Shared.Administration
             public string Announcer = default!;
             public string Announcement = default!;
             public AdminAnnounceType AnnounceType;
+            // ADT-Tweak start: Announcement appearance
+            public AnnouncementStyle AnnouncementStyle;
+            public string? AnnouncementTitle;
+            public Color? AnnouncementColor;
+
+            public DoAnnounce(
+                AnnouncementStyle announcementStyle = AnnouncementStyle.CentCom,
+                string? announcementTitle = null,
+                Color? announcementColor = null)
+            {
+                AnnouncementStyle = announcementStyle;
+                AnnouncementTitle = announcementTitle;
+                AnnouncementColor = announcementColor;
+            }
+            // ADT-Tweak end
         }
     }
 }

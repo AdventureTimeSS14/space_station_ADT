@@ -8,6 +8,17 @@
             <Control HorizontalExpand="True" SizeFlagsStretchRatio="1" />
             <OptionButton Name="AnnounceMethod" Access="Public" HorizontalExpand="True" SizeFlagsStretchRatio="2"/>
         </BoxContainer>
+        <!-- ADT-Tweak start: Announcement appearance -->
+        <GridContainer Columns="2" HorizontalExpand="True" Margin="0 4">
+            <Label Text="{Loc 'adt-announcement-admin-style'}" Margin="0 0 8 0" />
+            <OptionButton Name="AppearanceStyle" HorizontalExpand="True" />
+            <Label Text="{Loc 'adt-announcement-admin-subtitle'}" Margin="0 0 8 0" />
+            <LineEdit Name="AnnouncementTitle" PlaceHolder="{Loc 'adt-announcement-admin-subtitle-placeholder'}" HorizontalExpand="True" />
+            <Label Text="{Loc 'adt-announcement-admin-color'}" Margin="0 0 8 0" />
+            <LineEdit Name="AnnouncementColor" PlaceHolder="{Loc 'adt-announcement-admin-color-placeholder'}" HorizontalExpand="True" />
+        </GridContainer>
+        <Label Name="ColorError" Text="{Loc 'adt-announcement-admin-color-invalid'}" FontColorOverride="#FF7777" Visible="False" />
+        <!-- ADT-Tweak end -->
         <TextEdit Name="Announcement" Access="Public" VerticalExpand="True" MinHeight="100" />
 
         <GridContainer Rows="1">

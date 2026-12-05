@@ -50,7 +50,18 @@ namespace Content.Server.Administration.UI
                             break;
                         // TODO: Per-station announcement support
                         case AdminAnnounceType.Station:
-                            _chatSystem.DispatchGlobalAnnouncement(doAnnounce.Announcement, doAnnounce.Announcer, colorOverride: Color.Gold);
+                            // ADT-Tweak start: Announcement appearance
+                            if (!Enum.IsDefined(doAnnounce.AnnouncementStyle)
+                                || doAnnounce.AnnouncementColor is { A: not 1f })
+                                break;
+
+                            _chatSystem.DispatchGlobalAnnouncement(
+                                doAnnounce.Announcement,
+                                doAnnounce.Announcer,
+                                colorOverride: doAnnounce.AnnouncementColor,
+                                announcementStyle: doAnnounce.AnnouncementStyle,
+                                announcementTitle: doAnnounce.AnnouncementTitle);
+                            // ADT-Tweak end
                             break;
                     }
 

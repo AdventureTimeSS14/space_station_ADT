@@ -19,7 +19,12 @@ namespace Content.Client.Administration.UI
 
         private void AnnounceButtonOnOnPressed(BaseButton.ButtonEventArgs obj)
         {
-            SendMessage(new AdminAnnounceEuiMsg.DoAnnounce
+            // ADT-Tweak start: Announcement appearance
+            if (!_window.TryGetAppearance(out var style, out var title, out var color))
+                return;
+            // ADT-Tweak end
+
+            SendMessage(new AdminAnnounceEuiMsg.DoAnnounce(style, title, color) // ADT-Tweak
             {
                 Announcement = Rope.Collapse(_window.Announcement.TextRope),
                 Announcer =  _window.Announcer.Text,

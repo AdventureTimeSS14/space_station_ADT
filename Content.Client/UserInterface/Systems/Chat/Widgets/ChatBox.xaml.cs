@@ -85,6 +85,14 @@ public partial class ChatBox : UIWidget
 
         msg.Read = true;
 
+        // ADT-Tweak start: Announcement appearance
+        if (msg.Announcement is { } announcement)
+        {
+            Contents.AddAnnouncement(announcement, msg.Message);
+            return;
+        }
+        // ADT-Tweak end
+
         var color = msg.MessageColorOverride ?? msg.Channel.TextColor();
 
         AddLine(msg.WrappedMessage, color);

@@ -1,3 +1,4 @@
+using Content.Shared.ADT.Chat; // ADT-Tweak
 using Content.Shared.Chat;
 using Content.Shared.Database;
 using Content.Shared.Station.Components;
@@ -15,13 +16,19 @@ public sealed partial class ChatSystem
         string? sender = null,
         bool playSound = true,
         SoundSpecifier? announcementSound = null,
-        Color? colorOverride = null
+        Color? colorOverride = null,
+        // ADT-Tweak start: Announcement appearance
+        AnnouncementStyle announcementStyle = AnnouncementStyle.Station,
+        string? announcementTitle = null,
+        string? announcementBadge = null
+        // ADT-Tweak end
         )
     {
         sender ??= Loc.GetString("chat-manager-sender-announcement");
 
         var wrappedMessage = Loc.GetString("chat-manager-sender-announcement-wrap-message", ("sender", sender), ("message", FormattedMessage.EscapeText(message)));
-        _chatManager.ChatMessageToAll(ChatChannel.Radio, message, wrappedMessage, default, false, true, colorOverride);
+        var announcement = new AnnouncementData(announcementStyle, sender, announcementTitle, announcementBadge, colorOverride); // ADT-Tweak
+        _chatManager.ChatMessageToAll(ChatChannel.Radio, message, wrappedMessage, default, false, true, colorOverride, announcement: announcement); // ADT-Tweak
         if (playSound)
         {
             if (sender == Loc.GetString("admin-announce-announcer-default"))
@@ -39,12 +46,19 @@ public sealed partial class ChatSystem
         string? sender = null,
         bool playSound = true,
         SoundSpecifier? announcementSound = null,
-        Color? colorOverride = null)
+        Color? colorOverride = null,
+        // ADT-Tweak start: Announcement appearance
+        AnnouncementStyle announcementStyle = AnnouncementStyle.Station,
+        string? announcementTitle = null,
+        string? announcementBadge = null
+        // ADT-Tweak end
+        )
     {
         sender ??= Loc.GetString("chat-manager-sender-announcement");
 
         var wrappedMessage = Loc.GetString("chat-manager-sender-announcement-wrap-message", ("sender", sender), ("message", FormattedMessage.EscapeText(message)));
-        _chatManager.ChatMessageToManyFiltered(filter, ChatChannel.Radio, message, wrappedMessage, source ?? default, false, true, colorOverride);
+        var announcement = new AnnouncementData(announcementStyle, sender, announcementTitle, announcementBadge, colorOverride); // ADT-Tweak
+        _chatManager.ChatMessageToManyFiltered(filter, ChatChannel.Radio, message, wrappedMessage, source ?? default, false, true, colorOverride, announcement: announcement); // ADT-Tweak
         if (playSound)
         {
             _audio.PlayGlobal(announcementSound ?? DefaultAnnouncementSound, filter, true, AudioParams.Default.WithVolume(-2f));
@@ -59,7 +73,12 @@ public sealed partial class ChatSystem
         string? sender = null,
         bool playDefaultSound = true,
         SoundSpecifier? announcementSound = null,
-        Color? colorOverride = null)
+        Color? colorOverride = null,
+        // ADT-Tweak start: Announcement appearance
+        AnnouncementStyle announcementStyle = AnnouncementStyle.Station,
+        string? announcementTitle = null,
+        string? announcementBadge = null)
+        // ADT-Tweak end
     {
         sender ??= Loc.GetString("chat-manager-sender-announcement");
 
@@ -76,7 +95,8 @@ public sealed partial class ChatSystem
 
         var filter = _stationSystem.GetInStation(stationDataComp);
 
-        _chatManager.ChatMessageToManyFiltered(filter, ChatChannel.Radio, message, wrappedMessage, source, false, true, colorOverride);
+        var announcement = new AnnouncementData(announcementStyle, sender, announcementTitle, announcementBadge, colorOverride); // ADT-Tweak
+        _chatManager.ChatMessageToManyFiltered(filter, ChatChannel.Radio, message, wrappedMessage, source, false, true, colorOverride, announcement: announcement); // ADT-Tweak
 
         if (playDefaultSound)
         {

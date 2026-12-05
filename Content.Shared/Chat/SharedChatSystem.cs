@@ -422,7 +422,12 @@ public abstract partial class SharedChatSystem : EntitySystem
         string? sender = null,
         bool playSound = true,
         SoundSpecifier? announcementSound = null,
-        Color? colorOverride = null
+        Color? colorOverride = null,
+        // ADT-Tweak start: Announcement appearance
+        AnnouncementStyle announcementStyle = AnnouncementStyle.Station,
+        string? announcementTitle = null,
+        string? announcementBadge = null
+        // ADT-Tweak end
         )
     { }
 
@@ -443,7 +448,13 @@ public abstract partial class SharedChatSystem : EntitySystem
         string? sender = null,
         bool playSound = true,
         SoundSpecifier? announcementSound = null,
-        Color? colorOverride = null)
+        Color? colorOverride = null,
+        // ADT-Tweak start: Announcement appearance
+        AnnouncementStyle announcementStyle = AnnouncementStyle.Station,
+        string? announcementTitle = null,
+        string? announcementBadge = null
+        // ADT-Tweak end
+        )
     { }
 
     /// <summary>
@@ -461,7 +472,12 @@ public abstract partial class SharedChatSystem : EntitySystem
         string? sender = null,
         bool playDefaultSound = true,
         SoundSpecifier? announcementSound = null,
-        Color? colorOverride = null)
+        Color? colorOverride = null,
+        // ADT-Tweak start: Announcement appearance
+        AnnouncementStyle announcementStyle = AnnouncementStyle.Station,
+        string? announcementTitle = null,
+        string? announcementBadge = null)
+        // ADT-Tweak end
     { }
 
     // ADT-Tweak-Start: возможность выделять сообщения в чате
