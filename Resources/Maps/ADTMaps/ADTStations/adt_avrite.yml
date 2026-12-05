@@ -294,7 +294,7 @@ entities:
   - uid: 2
     components:
     - type: MetaData
-      name: RSSNT-AVRIT_AT
+      name: RSSNT-AVRITE_AT
     - type: Transform
       parent: 1
       pos: -0.5,-0.4375
@@ -5965,7 +5965,7 @@ entities:
     - type: RadiationGridResistance
     - type: NavMap
     - type: BecomesStation
-      id: ADT_Avrit
+      id: ADT_Avrite
     - type: IFF
       color: '#D9D99BFF'
     - type: ImplicitRoof
