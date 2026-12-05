@@ -5,7 +5,7 @@
   maxRandomOffset: 0
   minPlayers: 60
   stations:
-    ADT_Avrit:
+    ADT_Avrite:
       stationProto: StandardNanotrasenStation
       components:
         - type: StationNameSetup
