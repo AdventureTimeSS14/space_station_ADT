@@ -1,17 +1,17 @@
 <PanelContainer xmlns="https://spacestation14.io"
-                HorizontalExpand="True" Margin="0 6 0 8">
+                HorizontalExpand="True" Margin="0 7 0 10">
     <BoxContainer Orientation="Horizontal" SeparationOverride="0" HorizontalExpand="True">
         <PanelContainer Name="Accent" MinWidth="3" />
         <BoxContainer Orientation="Vertical" SeparationOverride="0"
-                      HorizontalExpand="True" Margin="16 12 16 16">
-            <PanelContainer Name="TopRule" MinHeight="2" Margin="0 0 0 6" />
+                      HorizontalExpand="True" Margin="18 11 16 16">
+            <PanelContainer Name="TopRule" MinHeight="2" Margin="0 0 0 2" />
             <PanelContainer Name="BadgePanel" HorizontalAlignment="Left" Margin="0 0 0 10">
                 <RichTextLabel Name="BadgeText" Margin="8 3" />
             </PanelContainer>
+            <RichTextLabel Name="SourceText" HorizontalExpand="True" Margin="0 2 0 0" LineHeightScale="1.25" />
             <RichTextLabel Name="TitleText" HorizontalExpand="True" Margin="0 4 0 0" Visible="False" />
-            <RichTextLabel Name="SourceText" HorizontalExpand="True" Margin="0 8 0 0" />
             <PanelContainer Name="Divider" MinHeight="1" Margin="0 12 0 12" />
-            <RichTextLabel Name="BodyText" HorizontalExpand="True" LineHeightScale="1.2" />
+            <RichTextLabel Name="BodyText" HorizontalExpand="True" LineHeightScale="1.45" />
         </BoxContainer>
     </BoxContainer>
 </PanelContainer>

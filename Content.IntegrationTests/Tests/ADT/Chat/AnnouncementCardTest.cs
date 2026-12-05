@@ -196,18 +196,13 @@ public sealed class AnnouncementCardTest : GameTest
                 new AnnouncementData(AnnouncementStyle.Custom, hostile, hostile, hostile), hostile);
             ArrangeCard(card, 240);
 
-            var source = card.FindControl<RichTextLabel>("SourceText");
             var badge = card.FindControl<RichTextLabel>("BadgeText");
             var title = card.FindControl<RichTextLabel>("TitleText");
             var body = card.FindControl<RichTextLabel>("BodyText");
             AssertSourceHeader(card, hostile);
-            AssertText(badge, hostile);
-            AssertText(title, hostile);
-            AssertText(body, hostile);
-            Assert.That(source.Nodes.Where(node => !node.IsPlainText).Select(node => node.Name), Is.EqualTo(new[] { "head", "head" }));
-            Assert.That(badge.Nodes.Where(node => !node.IsPlainText).Select(node => node.Name), Is.EqualTo(new[] { "bold", "bold" }));
-            Assert.That(title.Nodes.All(node => node.IsPlainText), Is.True, "Title markup must not create formatting tags.");
-            Assert.That(body.Nodes.All(node => node.IsPlainText), Is.True, "Body markup must not create formatting tags.");
+            AssertStyledText(badge, hostile, 12);
+            AssertStyledText(title, hostile, 13);
+            AssertStyledText(body, hostile, 16);
         });
     }
 
@@ -216,6 +211,7 @@ public sealed class AnnouncementCardTest : GameTest
         await Client.WaitAssertion(() =>
         {
             using var output = new AnnouncementChatOutput();
+            output.ShowScrollDownButton = true;
 
             var before = new FormattedMessage();
             before.AddText("Before announcement");
@@ -348,12 +344,40 @@ public sealed class AnnouncementCardTest : GameTest
 
     private static void AssertSourceHeader(AnnouncementCard card, string source)
     {
+        var badgePanel = card.FindControl<PanelContainer>("BadgePanel");
         var sourceLabel = card.FindControl<RichTextLabel>("SourceText");
+        var titleLabel = card.FindControl<RichTextLabel>("TitleText");
         var bodyLabel = card.FindControl<RichTextLabel>("BodyText");
-        AssertText(sourceLabel, source);
-        Assert.That(sourceLabel.GlobalPosition.Y + sourceLabel.Height,
-            Is.LessThanOrEqualTo(bodyLabel.GlobalPosition.Y + LayoutTolerance),
-            "The speaker name must appear above the announcement body.");
+        AssertStyledText(sourceLabel, source, 18);
+        Assert.That(sourceLabel.GlobalPosition.Y,
+            Is.GreaterThanOrEqualTo(badgePanel.GlobalPosition.Y + badgePanel.Height - LayoutTolerance),
+            "The speaker name must appear below the badge.");
+
+        if (titleLabel.Visible)
+        {
+            Assert.That(sourceLabel.GlobalPosition.Y + sourceLabel.Height,
+                Is.LessThanOrEqualTo(titleLabel.GlobalPosition.Y + LayoutTolerance),
+                "The title must appear below the speaker name.");
+            Assert.That(titleLabel.GlobalPosition.Y + titleLabel.Height,
+                Is.LessThanOrEqualTo(bodyLabel.GlobalPosition.Y + LayoutTolerance),
+                "The announcement body must appear below the title.");
+        }
+        else
+        {
+            Assert.That(sourceLabel.GlobalPosition.Y + sourceLabel.Height,
+                Is.LessThanOrEqualTo(bodyLabel.GlobalPosition.Y + LayoutTolerance),
+                "The announcement body must appear below the speaker name.");
+        }
+    }
+
+    private static void AssertStyledText(RichTextLabel label, string expected, int fontSize)
+    {
+        AssertText(label, expected);
+        var formattingTags = label.Nodes.Where(node => !node.IsPlainText).ToArray();
+        Assert.That(formattingTags.Select(node => node.Name),
+            Is.EqualTo(new[] { "font", "bold", "bold", "font" }));
+        var fontTag = formattingTags.First(node => node.Name == "font" && node.Attributes.ContainsKey("size"));
+        Assert.That(fontTag.Attributes["size"].LongValue, Is.EqualTo((long) fontSize));
     }
 
     private static void AssertText(RichTextLabel label, string expected)
