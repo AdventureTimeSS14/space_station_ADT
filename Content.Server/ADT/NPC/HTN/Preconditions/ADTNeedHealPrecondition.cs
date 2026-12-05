@@ -12,6 +12,9 @@ public sealed partial class ADTNeedHealPrecondition : HTNPrecondition
     [DataField]
     public float MinDamage = 0.1f;
 
+    [DataField]
+    public bool MedipenOnly;
+
     public override void Initialize(IEntitySystemManager sysManager)
     {
         base.Initialize(sysManager);
@@ -26,6 +29,10 @@ public sealed partial class ADTNeedHealPrecondition : HTNPrecondition
             return false;
 
         var ignored = ADTNpcGearSystem.GetIgnored(blackboard, ADTNpcGearSystem.IgnoredHealItemsKey, _entManager);
+
+        if (MedipenOnly)
+            return _gear.FindSelfMedipen(owner, ignored) != null;
+
         return _gear.FindHealItem(owner, ignored, out _) != null;
     }
 }

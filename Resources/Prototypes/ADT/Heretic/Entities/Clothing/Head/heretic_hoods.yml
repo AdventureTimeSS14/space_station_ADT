@@ -46,7 +46,6 @@
   - type: Clothing
     sprite: ADT/Heretic/HereticHoods/ashen_hood.rsi
 
-# ADT: Cosmos/Rust hoods
 - type: entity
   id: ADTClothingHeadHatHoodHereticCosmos
   parent: ClothingHeadHatHoodHeretic
@@ -70,3 +69,15 @@
     state: icon
   - type: Clothing
     sprite: ADT/Heretic/Clothing/Head/rust_hood.rsi
+
+- type: entity
+  id: ADTClothingHeadHatHoodHereticSand
+  parent: ClothingHeadHatHoodHeretic
+  name: sand heretic hood
+  description: A dust-caked hood favored by heretics of the Sand path. Strange eyes line the inside.
+  components:
+  - type: Sprite
+    sprite: ADT/Heretic/HereticHoods/sand_hood.rsi
+    state: icon
+  - type: Clothing
+    sprite: ADT/Heretic/HereticHoods/sand_hood.rsi

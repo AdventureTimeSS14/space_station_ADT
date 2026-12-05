@@ -4,7 +4,9 @@ using Content.Shared.ADT.Heretic.Components;
 using Content.Shared.ADT.Heretic.Systems.Abilities;
 using Content.Shared.Coordinates;
 using Content.Shared.DoAfter;
+using Content.Shared.Hands;
 using Content.Shared.Heretic;
+using Content.Shared.Humanoid;
 using Content.Shared.Interaction.Events;
 using Content.Shared.Movement.Systems;
 using Content.Shared.Weapons.Melee.Events;
@@ -39,6 +41,7 @@ public abstract class SharedStarGazerSystem : EntitySystem
 
         SubscribeLocalEvent<StarGazerComponent, StarGazeEvent>(OnStarGaze);
         SubscribeLocalEvent<StarGazerComponent, MeleeHitEvent>(OnStarGazerHit);
+        SubscribeLocalEvent<StarGazerComponent, BeforeEquippingHandEvent>(OnBeforeEquippingHand);
 
         SubscribeLocalEvent<StarGazeComponent, StarGazeDoAfterEvent>(OnStarGazeDoAfter);
         SubscribeLocalEvent<StarGazeComponent, RefreshMovementSpeedModifiersEvent>(OnRefreshMovespeed);
@@ -55,6 +58,14 @@ public abstract class SharedStarGazerSystem : EntitySystem
         {
             _starMark.TryApplyStarMark(uid);
         }
+    }
+
+    private void OnBeforeEquippingHand(Entity<StarGazerComponent> ent, ref BeforeEquippingHandEvent args)
+    {
+        if (HasComp<HumanoidProfileComponent>(args.Item))
+            return;
+
+        args.Cancelled = true;
     }
 
     private void OnStarGazeAttackAttempt(Entity<StarGazeComponent> ent, ref AttackAttemptEvent args)

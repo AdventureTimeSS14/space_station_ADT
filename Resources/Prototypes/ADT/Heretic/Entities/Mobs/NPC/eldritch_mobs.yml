@@ -4,9 +4,10 @@
   abstract: true
   components:
   - type: Ghoul
+    totalHealth: 120
   - type: MovementSpeedModifier
-    baseWalkSpeed: 2.00
-    baseSprintSpeed: 3.00
+    baseWalkSpeed: 2.4
+    baseSprintSpeed: 3.6
   - type: InputMover
   - type: MobMover
   - type: Reactive
@@ -33,8 +34,8 @@
   - type: MobThresholds
     thresholds:
       0: Alive
-      90: Critical
-      100: Dead
+      115: Critical
+      120: Dead
   - type: MeleeWeapon
     altDisarm: false
     soundHit:
@@ -43,8 +44,8 @@
     animation: WeaponArcClaw
     damage:
       types:
-        Slash: 12
-        Piercing: 8
+        Slash: 15
+        Piercing: 10
   - type: NoSlip
   - type: Grammar
     attributes:
@@ -74,7 +75,19 @@
   description: An abomination cobbled together from varied remains. Its appearance changes slightly every time you blink.
   components:
   - type: Ghoul
-    totalHealth: 150
+    totalHealth: 260
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 2.8
+    baseSprintSpeed: 4.2
+  - type: MeleeWeapon
+    animation: WeaponArcBite
+    attackRate: 1.4
+    damage:
+      types:
+        Slash: 20
+        Piercing: 12
+    soundHit:
+      path: /Audio/Weapons/Xeno/alien_claw_flesh1.ogg
   - type: Sprite
     sprite: ADT/Heretic/eldritch_mobs.rsi
     state: stalker
@@ -99,7 +112,19 @@
   description: An abomination stitched together from a few severed arms and one swollen, orphaned eye.
   components:
   - type: Ghoul
-    totalHealth: 75
+    totalHealth: 160
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 2.6
+    baseSprintSpeed: 3.9
+  - type: MeleeWeapon
+    animation: WeaponArcBite
+    attackRate: 1.4
+    damage:
+      types:
+        Slash: 15
+        Piercing: 10
+    soundHit:
+      path: /Audio/Weapons/Xeno/alien_claw_flesh1.ogg
   - type: Sprite
     noRot: true
     sprite: ADT/Heretic/eldritch_mobs.rsi
@@ -129,7 +154,7 @@
   suffix: DO NOT MAP
   components:
   - type: Ghoul
-    totalHealth: 100
+    totalHealth: 130
     ghostRoleName: ghostrole-rustwalker-name
     ghostRoleDesc: ghostrole-rustwalker-desc
   - type: Sprite
@@ -188,7 +213,6 @@
     description: ghostrole-fire-shark-desc
     mindRoles:
     - MindRoleGhoul
-  # ADT: BodyComponent is organ container only
   - type: IgniteOnMeleeHit
     fireStacks: 2
   - type: MovementSpeedModifier
@@ -210,7 +234,6 @@
     damage:
       types:
         Heat: 0
-  # ADT: no heatDamage, use thresholds
   - type: Temperature
   - type: PointLight
     radius: 3
@@ -218,7 +241,6 @@
     color: "#ff8227"
   - type: Damageable
     damageModifierSet: FireShark
-  # ADT: bloodReferenceSolution instead
   - type: Bloodstream
     bloodReferenceSolution:
       reagents:
@@ -226,3 +248,22 @@
         Quantity: 10
     bleedReductionAmount: 0.1
     maxBleedAmount: 0.5
+
+
+- type: entity
+  id: MobMoonApparition
+  name: moon mass
+  suffix: Hallucination
+  categories:
+  - HideSpawnMenu
+  components:
+  - type: Sprite
+    color: "#B79CFF99"
+    noRot: true
+    sprite: ADT/Heretic/eldritch_mobs.rsi
+    state: moon_mass
+  - type: Tag
+    tags:
+    - HideContextMenu
+  - type: MoonHallucination
+    duration: 15

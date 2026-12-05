@@ -1,0 +1,268 @@
+- type: entity
+  id: SandHourglass
+  name: sand hourglass
+  description: A fragile hourglass of golden sand. It bursts in a moment, striking its tile and dragging a marked victim back.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Sprite
+    drawdepth: HighFloorObjects
+    sprite: ADT/Heretic/Sand/sand.rsi
+    layers:
+    - state: sand_hourglass
+      map: [ "base" ]
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.SandHourglassVisuals.Counted:
+        base:
+          True: { state: sand_hourglass_last }
+          False: { state: sand_hourglass }
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.40
+        hard: false
+        mask:
+        - ItemMask
+        - ThrownItem
+        - MidImpassable
+        - LowImpassable
+        layer:
+        - SlipLayer
+        - ThrownItem
+        - BulletImpassable
+  - type: Physics
+    bodyType: Static
+  - type: RequireProjectileTarget
+  - type: Transform
+    anchored: true
+  - type: Damageable
+  - type: Injurable
+    damageContainer: Inorganic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 15
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+      - !type:PlaySoundBehavior
+        sound:
+          path: /Audio/ADT/Heretic/runebreak.ogg
+  - type: SandHourglass
+  - type: Tag
+    tags:
+    - HideContextMenu
+
+- type: entity
+  id: SandAnchor
+  name: rising hourglass
+  description: An hourglass grown into a mound of sand, its grains flowing upward. The relic accepts you here when you rewind.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Sprite
+    drawdepth: HighFloorObjects
+    sprite: ADT/Heretic/Sand/sand.rsi
+    state: sand_anchor
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.40
+        hard: false
+        mask:
+        - ItemMask
+        - ThrownItem
+        - MidImpassable
+        - LowImpassable
+        layer:
+        - SlipLayer
+        - ThrownItem
+        - BulletImpassable
+  - type: Physics
+    bodyType: Static
+  - type: RequireProjectileTarget
+  - type: Transform
+    anchored: true
+  - type: Damageable
+  - type: Injurable
+    damageContainer: Inorganic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 30
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+      - !type:PlaySoundBehavior
+        sound:
+          path: /Audio/ADT/Heretic/runebreak.ogg
+  - type: SandAnchor
+  - type: Tag
+    tags:
+    - HideContextMenu
+
+- type: entity
+  id: SandTempAnchor
+  parent: SandAnchor
+  name: unspent hour
+  description: An hourglass in a mound of sand marks a point of return for five seconds, its grains flowing upward. Break it or strike it with a holy sword to close the way back.
+  components:
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 25
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+      - !type:PlaySoundBehavior
+        sound:
+          path: /Audio/ADT/Heretic/runebreak.ogg
+
+- type: entity
+  id: SandMire
+  name: sand mire
+  description: A funnel of grasping sand. It holds whoever steps in by the ankles for a moment.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    drawdepth: HighFloorObjects
+    sprite: ADT/Heretic/Sand/sand.rsi
+    state: sand_mire
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.40
+        hard: false
+        mask:
+        - ItemMask
+        - ThrownItem
+        - MidImpassable
+        - LowImpassable
+        layer:
+        - SlipLayer
+  - type: Physics
+    bodyType: Static
+  - type: Transform
+    anchored: true
+  - type: SandMire
+  - type: Tag
+    tags:
+    - HideContextMenu
+
+- type: entity
+  parent: [ BaseItem, BaseMagicContraband ]
+  id: SandRelic
+  name: unturned hourglass
+  description: A pocket hourglass left untouched by time. Rewind to a rising hourglass, or set a fleeting point of return.
+  components:
+  - type: Sprite
+    sprite: ADT/Heretic/Sand/relic.rsi
+    state: icon
+  - type: Item
+    size: Small
+    sprite: ADT/Heretic/Sand/relic.rsi
+  - type: SandRelic
+  - type: Tag
+    tags:
+    - HereticItem
+
+- type: entity
+  id: EffectSandCast
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: TimedDespawn
+    lifetime: 0.5
+  - type: Sprite
+    noRot: true
+    drawdepth: Effects
+    layers:
+    - shader: unshaded
+      sprite: ADT/Heretic/Effects/effects64x64.rsi
+      state: sand_cast
+  - type: Tag
+    tags:
+    - HideContextMenu
+
+- type: entity
+  id: EffectSandStasis
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: TimedDespawn
+    lifetime: 0.6
+  - type: Sprite
+    noRot: true
+    drawdepth: Effects
+    layers:
+    - shader: unshaded
+      sprite: ADT/Heretic/Effects/effects64x64.rsi
+      state: sand_stasis
+  - type: Tag
+    tags:
+    - HideContextMenu
+
+- type: entity
+  id: EffectSandAscend
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: TimedDespawn
+    lifetime: 0.8
+  - type: Sprite
+    noRot: true
+    drawdepth: Effects
+    layers:
+    - shader: unshaded
+      sprite: ADT/Heretic/Effects/effects64x64.rsi
+      state: sand_ascend
+  - type: Tag
+    tags:
+    - HideContextMenu
+
+- type: entity
+  id: EffectSandSun
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: TimedDespawn
+    lifetime: 2
+  - type: Sprite
+    noRot: true
+    drawdepth: Effects
+    layers:
+    - shader: unshaded
+      sprite: ADT/Heretic/Effects/effects160x160.rsi
+      state: sand_sun
+  - type: Tag
+    tags:
+    - HideContextMenu
+
+- type: entity
+  id: EffectSandImpact
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: TimedDespawn
+    lifetime: 0.5
+  - type: Sprite
+    noRot: true
+    drawdepth: Effects
+    layers:
+    - shader: unshaded
+      sprite: ADT/Heretic/Effects/effects64x64.rsi
+      state: sand_impact
+  - type: Tag
+    tags:
+    - HideContextMenu

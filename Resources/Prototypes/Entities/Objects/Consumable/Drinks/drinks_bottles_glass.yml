@@ -22,6 +22,7 @@
   - type: Tag
     tags:
     - DrinkBottle
+    - GlassBottle # ADT-Tweak
     - Trash
   - type: Destructible
     thresholds:
@@ -47,6 +48,7 @@
   - type: Tag
     tags:
     - DrinkBottle
+    - GlassBottle # ADT-Tweak
 
 - type: entity
   abstract: true
@@ -334,6 +336,7 @@
     tags:
     - Wine
     - DrinkBottle
+    - GlassBottle # ADT-Tweak
     - Trash
 
 - type: entity
@@ -351,6 +354,7 @@
     tags:
     - Wine
     - DrinkBottle
+    - GlassBottle # ADT-Tweak
 
 - type: entity
   parent: [DrinkVisualsAllFilled, DrinkBottleGlassBase]
@@ -476,6 +480,7 @@
     tags:
     - Wine
     - DrinkBottle
+    - GlassBottle # ADT-Tweak
     - Trash
 
 - type: entity
@@ -492,6 +497,7 @@
     tags:
     - Wine
     - DrinkBottle
+    - GlassBottle # ADT-Tweak
 
 - type: entity
   name: nt cahors bottle
@@ -504,6 +510,7 @@
     tags:
     - Wine
     - DrinkBottle
+    - GlassBottle # ADT-Tweak
     - Trash
 
 - type: entity
@@ -521,6 +528,7 @@
     tags:
     - Wine
     - DrinkBottle
+    - GlassBottle # ADT-Tweak
 
 # Large bottles
 
@@ -547,6 +555,7 @@
     tags:
     - Beer
     - DrinkBottle
+    - GlassBottle # ADT-Tweak
 
 - type: entity
   parent: [DrinkVisualsAllFilled, DrinkBottleGlassLargeBaseFull]
@@ -588,6 +597,7 @@
   - type: Tag
     tags:
     - Beer
+    - GlassBottle # ADT-Tweak
 
 - type: entity
   parent: DrinkBottleBeer

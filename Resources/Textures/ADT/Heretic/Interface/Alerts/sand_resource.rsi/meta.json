@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from BlueMoon Station(https://github.com/BlueMoon-Labs/BlueMoon-Station)",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "sand_hud_1"
+    },
+    {
+      "name": "sand_hud_2"
+    },
+    {
+      "name": "sand_hud_3"
+    },
+    {
+      "name": "sand_hud_4"
+    },
+    {
+      "name": "sand_hud_5"
+    },
+    {
+      "name": "sand_hud_6"
+    },
+    {
+      "name": "sand_hud_7"
+    },
+    {
+      "name": "sand_hud_8"
+    }
+  ]
+}

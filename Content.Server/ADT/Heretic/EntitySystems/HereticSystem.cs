@@ -42,6 +42,7 @@ using Robust.Shared.Network;
 using Content.Shared.Actions;
 using Content.Shared.Actions.Components;
 using Content.Shared.Mind.Components;
+using Content.Shared.Mobs;
 using Content.Shared.Mobs.Components;
 using Content.Shared.NPC.Prototypes;
 using Content.Shared.NPC.Systems;
@@ -105,6 +106,8 @@ public sealed partial class HereticSystem : SharedHereticSystem
 
         SubscribeLocalEvent<HereticComponent, MindGotRemovedEvent>(OnMindRemoved);
         SubscribeLocalEvent<HereticComponent, MindGotAddedEvent>(OnMindAdded);
+
+        SubscribeLocalEvent<MobStateChangedEvent>(OnMobStateChanged);
 
         SubscribeLocalEvent<GetVisMaskEvent>(OnGetVisMask);
 
@@ -338,6 +341,18 @@ public sealed partial class HereticSystem : SharedHereticSystem
         }
 
         return true;
+    }
+
+    public bool AnyOtherAscended(EntityUid mind)
+    {
+        var query = EntityQueryEnumerator<HereticComponent>();
+        while (query.MoveNext(out var uid, out var heretic))
+        {
+            if (uid != mind && heretic.Ascended)
+                return true;
+        }
+
+        return false;
     }
 
     public void UpdateMindKnowledge(Entity<HereticComponent, StoreComponent, MindComponent> ent,
@@ -676,6 +691,21 @@ public sealed partial class HereticSystem : SharedHereticSystem
             true,
             ascendSound,
             Color.Pink);
+    }
+
+    private void OnMobStateChanged(MobStateChangedEvent args)
+    {
+        if (args.NewMobState != MobState.Dead)
+            return;
+
+        if (!_mind.TryGetMind(args.Target, out var mindId, out _))
+            return;
+
+        if (!TryComp<HereticComponent>(mindId, out var heretic) || !heretic.Ascended)
+            return;
+
+        heretic.Ascended = false;
+        Dirty(mindId, heretic);
     }
 
     #endregion

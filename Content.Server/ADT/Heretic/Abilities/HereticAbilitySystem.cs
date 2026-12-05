@@ -2,6 +2,7 @@
 
 using Content.Shared.Body;
 using System.Linq;
+using Content.Shared.Bed.Sleep;
 using Content.Shared.Overlays;
 using Content.Server.Atmos.EntitySystems;
 using Content.Server.Chat.Systems;
@@ -35,6 +36,7 @@ using Robust.Shared.Audio;
 using Content.Shared.Mobs.Components;
 using Robust.Shared.Prototypes;
 using Content.Server.Heretic.EntitySystems;
+using Content.Server.ADT.Heretic.EntitySystems;
 using Content.Server.Actions;
 using Content.Server.Body.Components;
 using Content.Server.Body.Systems;
@@ -43,6 +45,7 @@ using Content.Shared.Chemistry.EntitySystems;
 using Content.Server.Heretic.Components;
 using Content.Shared.Temperature.Components;
 using Content.Server.Weapons.Ranged.Systems;
+using Content.Shared.ADT.Heretic;
 using Content.Shared.ADT.Heretic.Common;
 using Content.Shared.ADT.Heretic.Components;
 using Content.Shared.ADT.Heretic.Systems.Abilities;
@@ -108,10 +111,18 @@ public sealed partial class HereticAbilitySystem : SharedHereticAbilitySystem
     [Dependency] private CloningSystem _cloning = default!;
     [Dependency] private MovementSpeedModifierSystem _modifier = default!;
     [Dependency] private InventorySystem _inventory = default!;
+    [Dependency] private SleepingSystem _sleep = default!;
+    [Dependency] private HereticTrackTargetSystem _trackTarget = default!;
 
     private static readonly ProtoId<HereticRitualPrototype> BladeBladeRitual = "BladeBlade";
+    private static readonly SoundPathSpecifier LivingHeartBeatSound = new("/Audio/ADT/Heretic/heartbeat.ogg");
+    private static readonly TimeSpan LivingHeartArrowDuration = TimeSpan.FromSeconds(2);
 
+    private const float LivingHeartMaxSoundDistance = 50f;
+    private const float LivingHeartSoundDropoff = 0.5f;
+    private const float LivingHeartCasterVolume = -3f;
     private const float LeechingWalkUpdateInterval = 1f;
+    private const float AscendedRustHealMultiplier = 10f;
     private float _accumulator;
 
     public override void Initialize()
@@ -126,8 +137,6 @@ public sealed partial class HereticAbilitySystem : SharedHereticAbilitySystem
 
         SubscribeLocalEvent<EventHereticMansusLink>(OnMansusLink);
         SubscribeLocalEvent<HereticMansusLinkDoAfter>(OnMansusLinkDoafter);
-
-        SubscribeLock();
     }
 
     public override void InvokeTouchSpell<T>(Entity<T> ent, EntityUid user)
@@ -162,6 +171,7 @@ public sealed partial class HereticAbilitySystem : SharedHereticAbilitySystem
 
         _store.ToggleUi(args.Performer, ent, store);
     }
+
     private void OnMansusGrasp(EventHereticMansusGrasp args)
     {
         if (!TryUseAbility(args, false))
@@ -258,6 +268,9 @@ public sealed partial class HereticAbilitySystem : SharedHereticAbilitySystem
         if (ent.Comp is { CurrentPath: "Rust", PathStage: >= 2 })
             return "TouchSpellMansusRust";
 
+        if (ent.Comp is { CurrentPath: "Sand", PathStage: >= 2 })
+            return "TouchSpellMansusSand";
+
         return "TouchSpellMansus";
     }
 
@@ -282,6 +295,7 @@ public sealed partial class HereticAbilitySystem : SharedHereticAbilitySystem
 
         _ui.OpenUi((mind, uic), HereticLivingHeartKey.Key, uid);
     }
+
     private void OnLivingHeartActivate(EventHereticLivingHeartActivate args)
     {
         string loc;
@@ -327,12 +341,15 @@ public sealed partial class HereticAbilitySystem : SharedHereticAbilitySystem
 
             var distance = vector.Length();
 
-            if (isOnStation && distance <= 50f)
-                _aud.PlayGlobal(new SoundPathSpecifier("/Audio/ADT/Heretic/heartbeat.ogg"), target.Value, AudioParams.Default.WithVolume(-distance * 0.5f)); // steep dropoff so it's more impactful when they're close
+            if (isOnStation && distance <= LivingHeartMaxSoundDistance)
+                _aud.PlayGlobal(LivingHeartBeatSound, target.Value, AudioParams.Default.WithVolume(-distance * LivingHeartSoundDropoff)); // steep dropoff so it's more impactful when they're close
+
+            RaiseNetworkEvent(new LivingHeartArrowEvent(targetMapCoords, LivingHeartArrowDuration), uid);
+            _trackTarget.ShowBeam(uid, target.Value);
         }
 
         Popup.PopupEntity(loc, uid, uid, PopupType.Medium);
-        _aud.PlayGlobal(new SoundPathSpecifier("/Audio/ADT/Heretic/heartbeat.ogg"), uid, AudioParams.Default.WithVolume(-3f));
+        _aud.PlayGlobal(LivingHeartBeatSound, uid, AudioParams.Default.WithVolume(LivingHeartCasterVolume));
     }
 
     // ADT: radio channel instead of CollectiveMind
@@ -378,6 +395,7 @@ public sealed partial class HereticAbilitySystem : SharedHereticAbilitySystem
 
         var dargs = new DoAfterArgs(EntityManager, ent, 5f, new HereticMansusLinkDoAfter(args.Target), ent, args.Target)
         {
+            Broadcast = true,
             BreakOnDamage = true,
             BreakOnMove = true,
             BreakOnWeightlessMove = true,
@@ -387,6 +405,7 @@ public sealed partial class HereticAbilitySystem : SharedHereticAbilitySystem
         Popup.PopupEntity(Loc.GetString("heretic-manselink-start-target"), args.Target, args.Target, PopupType.MediumCaution);
         DoAfter.TryStartDoAfter(dargs);
     }
+
     private void OnMansusLinkDoafter(HereticMansusLinkDoAfter args)
     {
         if (args.Cancelled)
@@ -464,7 +483,7 @@ public sealed partial class HereticAbilitySystem : SharedHereticAbilitySystem
         }
 
         var rustBringerQuery = EntityQueryEnumerator<RustbringerComponent, TransformComponent>();
-        while (rustBringerQuery.MoveNext(out var rustBringer, out var xform))
+        while (rustBringerQuery.MoveNext(out var rustBringerUid, out var rustBringer, out var xform))
         {
             rustBringer.Accumulator += frameTime;
 
@@ -477,6 +496,7 @@ public sealed partial class HereticAbilitySystem : SharedHereticAbilitySystem
                 continue;
 
             Spawn(rustBringer.Effect, xform.Coordinates);
+            CleanseRustStatusEffects(rustBringerUid);
         }
 
         _accumulator += frameTime;
@@ -511,7 +531,7 @@ public sealed partial class HereticAbilitySystem : SharedHereticAbilitySystem
                 {
                     if (heretic.Ascended)
                     {
-                        multiplier = 5f;
+                        multiplier = AscendedRustHealMultiplier;
                         if (resiratorQuery.TryComp(uid, out var respirator))
                         {
                             _respirator.UpdateSaturation(uid,
