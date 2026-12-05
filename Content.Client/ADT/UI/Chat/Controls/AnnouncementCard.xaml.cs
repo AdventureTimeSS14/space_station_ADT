@@ -11,10 +11,10 @@ namespace Content.Client.ADT.UI.Chat.Controls;
 [GenerateTypedNameReferences]
 public sealed partial class AnnouncementCard : PanelContainer
 {
-    private const int BadgeFontSize = 12;
-    private const int SourceFontSize = 18;
-    private const int TitleFontSize = 13;
-    private const int BodyFontSize = 16;
+    private const int BadgeFontSize = 9;
+    private const int SourceFontSize = 13;
+    private const int TitleFontSize = 11;
+    private const int BodyFontSize = 12;
 
     private static readonly Type[] AnnouncementFormattingTags =
     [
@@ -51,9 +51,9 @@ public sealed partial class AnnouncementCard : PanelContainer
             AnnouncementStyle.Custom => "adt-announcement-badge-custom",
             _ => "adt-announcement-badge-station",
         });
-        BadgeText.SetMessage(FormatText(badge, BadgeFontSize), AnnouncementFormattingTags, palette.BadgeText);
+        BadgeText.SetMessage(FormatText(badge, BadgeFontSize, bold: true), AnnouncementFormattingTags, palette.BadgeText);
 
-        var source = FormatText(announcement.Source, SourceFontSize);
+        var source = FormatText(announcement.Source, SourceFontSize, bold: true);
         SourceText.SetMessage(source, AnnouncementFormattingTags, palette.HeaderText);
         if (!string.IsNullOrWhiteSpace(announcement.Title))
         {
@@ -67,10 +67,11 @@ public sealed partial class AnnouncementCard : PanelContainer
         BodyText.SetMessage(FormatText(message, BodyFontSize), AnnouncementFormattingTags, palette.BodyText);
     }
 
-    private static FormattedMessage FormatText(string text, int fontSize)
+    private static FormattedMessage FormatText(string text, int fontSize, bool bold = false)
     {
         var escaped = FormattedMessage.EscapeText(text);
-        return FormattedMessage.FromMarkupOrThrow($"[font size={fontSize}][bold]{escaped}[/bold][/font]");
+        var content = bold ? $"[bold]{escaped}[/bold]" : escaped;
+        return FormattedMessage.FromMarkupOrThrow($"[font size={fontSize}]{content}[/font]");
     }
 
     private static Palette GetPalette(AnnouncementData announcement)

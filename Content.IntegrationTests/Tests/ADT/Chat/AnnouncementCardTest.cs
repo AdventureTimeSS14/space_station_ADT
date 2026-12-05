@@ -200,9 +200,9 @@ public sealed class AnnouncementCardTest : GameTest
             var title = card.FindControl<RichTextLabel>("TitleText");
             var body = card.FindControl<RichTextLabel>("BodyText");
             AssertSourceHeader(card, hostile);
-            AssertStyledText(badge, hostile, 12);
-            AssertStyledText(title, hostile, 13);
-            AssertStyledText(body, hostile, 16);
+            AssertStyledText(badge, hostile, 9, bold: true);
+            AssertStyledText(title, hostile, 11);
+            AssertStyledText(body, hostile, 12);
         });
     }
 
@@ -348,7 +348,7 @@ public sealed class AnnouncementCardTest : GameTest
         var sourceLabel = card.FindControl<RichTextLabel>("SourceText");
         var titleLabel = card.FindControl<RichTextLabel>("TitleText");
         var bodyLabel = card.FindControl<RichTextLabel>("BodyText");
-        AssertStyledText(sourceLabel, source, 18);
+        AssertStyledText(sourceLabel, source, 13, bold: true);
         Assert.That(sourceLabel.GlobalPosition.Y,
             Is.GreaterThanOrEqualTo(badgePanel.GlobalPosition.Y + badgePanel.Height - LayoutTolerance),
             "The speaker name must appear below the badge.");
@@ -370,12 +370,12 @@ public sealed class AnnouncementCardTest : GameTest
         }
     }
 
-    private static void AssertStyledText(RichTextLabel label, string expected, int fontSize)
+    private static void AssertStyledText(RichTextLabel label, string expected, int fontSize, bool bold = false)
     {
         AssertText(label, expected);
         var formattingTags = label.Nodes.Where(node => !node.IsPlainText).ToArray();
-        Assert.That(formattingTags.Select(node => node.Name),
-            Is.EqualTo(new[] { "font", "bold", "bold", "font" }));
+        var expectedTags = bold ? new[] { "font", "bold", "bold", "font" } : new[] { "font", "font" };
+        Assert.That(formattingTags.Select(node => node.Name), Is.EqualTo(expectedTags));
         var fontTag = formattingTags.First(node => node.Name == "font" && node.Attributes.ContainsKey("size"));
         Assert.That(fontTag.Attributes["size"].LongValue, Is.EqualTo((long) fontSize));
     }
