@@ -1,4 +1,5 @@
 using Content.Server.ADT.Heretic.Components;
+using Content.Server.Polymorph.Components;
 using Content.Server.Polymorph.Systems;
 using Content.Server.Popups;
 using Content.Shared.ADT.Heretic.Abilities;
@@ -8,7 +9,6 @@ using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Item;
 using Content.Shared.Maps;
 using Content.Shared.Mobs.Components;
-using Content.Shared.Polymorph.Components;
 using Content.Shared.Weapons.Melee.Events;
 using Content.Shared.Weapons.Ranged.Events;
 using Robust.Shared.Containers;

@@ -275,6 +275,7 @@ knowledge-path-side-t4-phase-desc =
     You feel like your body can move through space as if you were dust.
 
     Grants Space Phase, a cooldown-based self-jaunt that lets you move through walls and space.
+    You can perform 4 actions total
 knowledge-path-side-t1-bottle-name = filled soul bottle
 knowledge-path-side-t1-bottle-desc =
     A crystalline bottle filled with a swirling, ethereal essence. The whispers within have gone silent.
