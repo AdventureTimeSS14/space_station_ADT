@@ -564,7 +564,7 @@
   - type: Speech
     speechVerb: Moth
     speechSounds: Squeak
-    allowedEmotes: ['Chitter', 'Squeak', 'Flap']
+    allowedEmotes: ['Chitter', 'Squeak', 'FlapWings'] # ADT-Tweak
   # ADT-Tweak Moth Roll start
   - type: DashAction
     actionProto: ADTActionDashMoth
