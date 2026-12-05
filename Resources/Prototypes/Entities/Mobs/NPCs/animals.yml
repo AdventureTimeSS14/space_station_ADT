@@ -647,7 +647,7 @@
   - type: ZombieAccentOverride
     accent: zombieMoth
   - type: Vocal
-    emoteSounds: UnisexMoth
+    emoteSounds: MaleMoth # ADT-Tweak
     wilhelmProbability: 0.001
   - type: BodyEmotes
     soundsId: MothBodyEmotes
