@@ -86,6 +86,11 @@ public sealed class AnnouncementChatOutput : Control
 
     public void AddAnnouncement(AnnouncementData announcement, string message)
     {
+        AddAnnouncement(announcement, FormattedMessage.FromUnformatted(message));
+    }
+
+    public void AddAnnouncement(AnnouncementData announcement, FormattedMessage message)
+    {
         _blockLabel = null;
         _blockCount = 0;
         _messages.AddChild(new AnnouncementCard(announcement, message));
@@ -152,7 +157,12 @@ public sealed class AnnouncementChatOutput : Control
             _forceFollow = false;
             var size = base.ArrangeOverride(finalSize);
             if (Following)
+            {
+                var previousScroll = VScroll;
                 VScroll = Math.Max(0, _content.DesiredSize.Y - finalSize.Y);
+                if (VScroll != previousScroll)
+                    size = base.ArrangeOverride(finalSize);
+            }
 
             _previousMaxScroll = Math.Max(0, _content.Height - finalSize.Y);
             _hasPreviousLayout = true;

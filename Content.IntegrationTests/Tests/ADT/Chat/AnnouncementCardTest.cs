@@ -1,13 +1,21 @@
 using System.Linq;
 using System.Numerics;
+using System.Reflection;
+using Content.Client.Administration.UI;
 using Content.Client.ADT.UI.Chat.Controls;
+using Content.Client.UserInterface.Systems.Chat;
 using Content.IntegrationTests.Fixtures;
+using Content.IntegrationTests.Fixtures.Attributes;
 using Content.Shared.ADT.Chat;
+using Content.Shared.CCVar;
+using Content.Shared.Chat;
 using Robust.Client.Graphics;
 using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controls;
+using Robust.Shared.Configuration;
 using Robust.Shared.Localization;
 using Robust.Shared.Maths;
+using Robust.Shared.Timing;
 using Robust.Shared.Utility;
 
 namespace Content.IntegrationTests.Tests.ADT.Chat;
@@ -17,6 +25,9 @@ namespace Content.IntegrationTests.Tests.ADT.Chat;
 public sealed class AnnouncementCardTest : GameTest
 {
     private const float LayoutTolerance = 0.5f;
+
+    [SidedDependency(Side.Client)] private readonly IConfigurationManager _configManager = null!;
+    [SidedDependency(Side.Client)] private readonly IUserInterfaceManager _uiManager = null!;
 
     [Test]
     public async Task AnnouncementCardsFitAndKeepTheirContentInChatOutput()
@@ -42,6 +53,8 @@ public sealed class AnnouncementCardTest : GameTest
         await CustomAccentOverridesEveryPresetWithoutMakingCardTransparent(0.25f);
         await CustomAccentOverridesEveryPresetWithoutMakingCardTransparent(1f);
         await UserSuppliedMarkupIsDisplayedLiterallyInEveryField();
+        await AnnouncementButtonTracksSilentTextChanges();
+        await AnnouncementBodyKeepsClientHighlightsWithoutAcceptingMarkup();
         await AnnouncementOutputKeepsCardBetweenRegularMessages();
     }
 
@@ -206,6 +219,91 @@ public sealed class AnnouncementCardTest : GameTest
         });
     }
 
+    private async Task AnnouncementButtonTracksSilentTextChanges()
+    {
+        await Client.WaitAssertion(() =>
+        {
+            using var window = new AdminAnnounceWindow();
+            var text = window.FindControl<TextEdit>("Announcement");
+            var button = window.FindControl<Button>("AnnounceButton");
+            var frameUpdate = typeof(AdminAnnounceWindow).GetMethod("FrameUpdate", BindingFlags.Instance | BindingFlags.NonPublic)!;
+            var frameArgs = new object[] { new FrameEventArgs(0) };
+            Assert.That(button.Disabled, Is.True);
+
+            text.TextRope = new Rope.Leaf("IME composition");
+            frameUpdate.Invoke(window, frameArgs);
+            Assert.That(button.Disabled, Is.False);
+
+            text.TextRope = new Rope.Leaf("");
+            frameUpdate.Invoke(window, frameArgs);
+            Assert.That(button.Disabled, Is.True);
+
+            text.TextRope = new Rope.Leaf(" \t\n");
+            frameUpdate.Invoke(window, frameArgs);
+            Assert.That(button.Disabled, Is.True);
+        });
+    }
+
+    private async Task AnnouncementBodyKeepsClientHighlightsWithoutAcceptingMarkup()
+    {
+        await Client.WaitAssertion(() =>
+        {
+            var controller = _uiManager.GetUIController<ChatUIController>();
+            var previousHighlights = _configManager.GetCVar(CCVars.ChatHighlights);
+            var previousColor = _configManager.GetCVar(CCVars.ChatHighlightsColor);
+            var previousAutoFill = _configManager.GetCVar(CCVars.ChatAutoFillHighlights);
+            try
+            {
+                _configManager.SetCVar(CCVars.ChatAutoFillHighlights, false);
+                _configManager.SetCVar(CCVars.ChatHighlights, "эвакуация\n@реактор");
+                _configManager.SetCVar(CCVars.ChatHighlightsColor, "#17FFC1FF");
+                controller.ReloadHighlights();
+
+                const string body = "Началась эвакуация. Проверьте реактор. [color=red]literal[/color] [bold]text[/bold] [img=Logo]";
+                const string wrapped = "Original chat wrapper";
+                var message = new ChatMessage(ChatChannel.Radio, body, wrapped, default, null);
+                var announcement = new AnnouncementData(AnnouncementStyle.Station, "Communications Officer");
+                var historyCount = controller.History.Count;
+                var prepared = controller.BuildAnnouncementBody(message);
+                var repeated = controller.BuildAnnouncementBody(message);
+                Assert.That(prepared.ToString(), Is.EqualTo(body));
+                Assert.That(repeated.ToMarkup(), Is.EqualTo(prepared.ToMarkup()),
+                    "Repopulating announcements must not accumulate highlight tags.");
+                Assert.That(message.Message, Is.EqualTo(body));
+                Assert.That(message.WrappedMessage, Is.EqualTo(wrapped));
+                Assert.That(controller.History, Has.Count.EqualTo(historyCount));
+
+                using var output = new AnnouncementChatOutput();
+                output.AddAnnouncement(announcement, prepared);
+                var content = output.Children.OfType<ScrollContainer>().Single()
+                    .Children.OfType<BoxContainer>().Single();
+                var card = content.Children.OfType<AnnouncementCard>().Single();
+                ArrangeCard(card, 465);
+                var label = card.FindControl<RichTextLabel>("BodyText");
+                AssertText(label, body);
+                var tags = label.Nodes.Where(node => !node.IsPlainText).ToArray();
+                Assert.That(tags.Select(node => node.Name), Is.EqualTo(new[] { "font", "color", "color", "color", "color", "font" }));
+                Assert.That(tags.Single(node => node.Name == "font" && node.Attributes.ContainsKey("size"))
+                    .Attributes["size"].LongValue, Is.EqualTo(12L));
+                var colorTag = tags.First(node => node.Name == "color");
+                Assert.That(colorTag.Value.TryGetColor(out var color), Is.True);
+                Assert.That(color, Is.EqualTo(Color.FromHex("#17FFC1FF")));
+
+                _configManager.SetCVar(CCVars.ChatHighlights, "\"\"");
+                controller.ReloadHighlights();
+                Assert.That(controller.BuildAnnouncementBody(message).ToString(), Is.EqualTo(body),
+                    "Zero-width highlights must preserve literal text and escaped markup.");
+            }
+            finally
+            {
+                _configManager.SetCVar(CCVars.ChatHighlights, previousHighlights);
+                _configManager.SetCVar(CCVars.ChatHighlightsColor, previousColor);
+                _configManager.SetCVar(CCVars.ChatAutoFillHighlights, previousAutoFill);
+                controller.ReloadHighlights();
+            }
+        });
+    }
+
     private async Task AnnouncementOutputKeepsCardBetweenRegularMessages()
     {
         await Client.WaitAssertion(() =>
@@ -261,27 +359,50 @@ public sealed class AnnouncementCardTest : GameTest
             var bottom = Math.Max(0, content.Height - scroll.Height);
             Assert.That(bottom, Is.GreaterThan(0), "The chat fixture must overflow vertically.");
             Assert.That(scroll.VScrollTarget, Is.EqualTo(bottom).Within(LayoutTolerance));
+            Assert.That(content.Position.Y, Is.EqualTo(-bottom).Within(LayoutTolerance));
 
-            scroll.VScroll = 0;
+            var previousBottom = bottom;
+            var followed = new FormattedMessage();
+            followed.AddText("Appended history while following");
+            output.AddMessage(followed);
+            content.InvalidateMeasure();
+            scroll.InvalidateMeasure();
+            scroll.Measure(outputSize);
+            scroll.InvalidateArrange();
             scroll.Arrange(UIBox2.FromDimensions(Vector2.Zero, outputSize));
-            Assert.That(scroll.VScrollTarget, Is.EqualTo(0).Within(LayoutTolerance),
+            bottom = Math.Max(0, content.Height - scroll.Height);
+            Assert.That(bottom, Is.GreaterThan(previousBottom));
+            Assert.That(scroll.VScrollTarget, Is.EqualTo(bottom).Within(LayoutTolerance));
+            Assert.That(content.Position.Y, Is.EqualTo(-bottom).Within(LayoutTolerance),
+                "Following must move the content, not only the scrollbar target.");
+
+            var manualScroll = bottom / 2;
+            scroll.VScroll = manualScroll;
+            scroll.Arrange(UIBox2.FromDimensions(Vector2.Zero, outputSize));
+            Assert.That(scroll.VScrollTarget, Is.EqualTo(manualScroll).Within(LayoutTolerance),
                 "Manual scrolling must not be overwritten by automatic following.");
+            Assert.That(content.Position.Y, Is.EqualTo(-manualScroll).Within(LayoutTolerance));
             Assert.That(output.Children.OfType<Button>().Single().Visible, Is.True,
                 "The scroll-down button must appear after leaving the bottom.");
 
             var appended = new FormattedMessage();
             appended.AddText("Appended history after manual scroll");
             output.AddMessage(appended);
+            content.InvalidateMeasure();
+            scroll.InvalidateMeasure();
             scroll.Measure(outputSize);
+            scroll.InvalidateArrange();
             scroll.Arrange(UIBox2.FromDimensions(Vector2.Zero, outputSize));
-            Assert.That(scroll.VScrollTarget, Is.EqualTo(0).Within(LayoutTolerance),
+            Assert.That(scroll.VScrollTarget, Is.EqualTo(manualScroll).Within(LayoutTolerance),
                 "New messages must not pull a manually scrolled chat back to the bottom.");
+            Assert.That(content.Position.Y, Is.EqualTo(-manualScroll).Within(LayoutTolerance));
 
             output.ScrollToBottom();
             scroll.Arrange(UIBox2.FromDimensions(Vector2.Zero, outputSize));
             content = scroll.Children.OfType<BoxContainer>().Single();
             bottom = Math.Max(0, content.Height - scroll.Height);
             Assert.That(scroll.VScrollTarget, Is.EqualTo(bottom).Within(LayoutTolerance));
+            Assert.That(content.Position.Y, Is.EqualTo(-bottom).Within(LayoutTolerance));
             Assert.That(output.Children.OfType<Button>().Single().Visible, Is.False,
                 "Returning to the bottom must hide the scroll-down button.");
         });

@@ -43,6 +43,11 @@ namespace Content.Server.Administration.UI
                         break;
                     }
 
+                    // ADT-Tweak start: Announcement appearance
+                    if (string.IsNullOrWhiteSpace(doAnnounce.Announcement))
+                        break;
+                    // ADT-Tweak end
+
                     switch (doAnnounce.AnnounceType)
                     {
                         case AdminAnnounceType.Server:

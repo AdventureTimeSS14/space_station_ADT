@@ -22,7 +22,19 @@ public sealed partial class AnnouncementCard : PanelContainer
         typeof(BoldTag),
     ];
 
+    private static readonly Type[] AnnouncementBodyFormattingTags =
+    [
+        typeof(FontTag),
+        typeof(BoldTag),
+        typeof(ColorTag),
+    ];
+
     public AnnouncementCard(AnnouncementData announcement, string message)
+        : this(announcement, FormattedMessage.FromUnformatted(message))
+    {
+    }
+
+    public AnnouncementCard(AnnouncementData announcement, FormattedMessage message)
     {
         RobustXamlLoader.Load(this);
 
@@ -64,7 +76,12 @@ public sealed partial class AnnouncementCard : PanelContainer
                 palette.TitleText);
         }
 
-        BodyText.SetMessage(FormatText(message, BodyFontSize), AnnouncementFormattingTags, palette.BodyText);
+        BodyText.SetMessage(FormatText(message, BodyFontSize), AnnouncementBodyFormattingTags, palette.BodyText);
+    }
+
+    private static FormattedMessage FormatText(FormattedMessage text, int fontSize)
+    {
+        return FormattedMessage.FromMarkupOrThrow($"[font size={fontSize}]{text.ToMarkup()}[/font]");
     }
 
     private static FormattedMessage FormatText(string text, int fontSize, bool bold = false)

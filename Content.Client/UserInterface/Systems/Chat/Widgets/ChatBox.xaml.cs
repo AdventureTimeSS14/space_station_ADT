@@ -88,7 +88,7 @@ public partial class ChatBox : UIWidget
         // ADT-Tweak start: Announcement appearance
         if (msg.Announcement is { } announcement)
         {
-            Contents.AddAnnouncement(announcement, msg.Message);
+            Contents.AddAnnouncement(announcement, _controller.BuildAnnouncementBody(msg));
             return;
         }
         // ADT-Tweak end

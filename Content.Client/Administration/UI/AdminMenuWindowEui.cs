@@ -20,13 +20,17 @@ namespace Content.Client.Administration.UI
         private void AnnounceButtonOnOnPressed(BaseButton.ButtonEventArgs obj)
         {
             // ADT-Tweak start: Announcement appearance
+            var announcement = Rope.Collapse(_window.Announcement.TextRope);
+            if (string.IsNullOrWhiteSpace(announcement))
+                return;
+
             if (!_window.TryGetAppearance(out var style, out var title, out var color))
                 return;
             // ADT-Tweak end
 
             SendMessage(new AdminAnnounceEuiMsg.DoAnnounce(style, title, color) // ADT-Tweak
             {
-                Announcement = Rope.Collapse(_window.Announcement.TextRope),
+                Announcement = announcement, // ADT-Tweak
                 Announcer =  _window.Announcer.Text,
                 AnnounceType =  (AdminAnnounceType) (_window.AnnounceMethod.SelectedMetadata ?? AdminAnnounceType.Station),
                 CloseAfter = !_window.KeepWindowOpen.Pressed,

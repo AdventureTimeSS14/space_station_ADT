@@ -845,44 +845,7 @@ public sealed partial class ChatUIController : UIController
                 msg.WrappedMessage = SharedChatSystem.InjectTagInsideTag(msg, "Name", "color", GetNameColor(SharedChatSystem.GetStringInsideTag(msg, "Name")));
         }
 
-        // Color any words chosen by the client.
-        foreach (var highlight in _highlights)
-        {
-            msg.WrappedMessage = SharedChatSystem.InjectTagAroundString(msg, highlight, "color", _highlightsColor);
-        }
-
-        // Color any codewords for minds that have roles that use them
-        if (_player.LocalUser != null && _mindSystem != null && _roleCodewordSystem != null)
-        {
-            if (_mindSystem.TryGetMind(_player.LocalUser.Value, out var mindId) && _ent.TryGetComponent(mindId, out RoleCodewordComponent? codewordComp))
-            {
-                foreach (var (_, codewordData) in codewordComp.RoleCodewords)
-                {
-                    foreach (string codeword in codewordData.Codewords)
-                        msg.WrappedMessage = SharedChatSystem.InjectTagAroundString(msg, codeword, "color", codewordData.Color.ToHex());
-                }
-            }
-        }
-
-        // Start-ADT-Tweak: возможность выделять сообщения в чате
-        if (
-            (msg.Channel == ChatChannel.Radio || msg.Channel == ChatChannel.Local || msg.Channel == ChatChannel.Whisper)
-            && _player.LocalEntity != null
-            && _ent.TryGetComponent<HighlightWordsInChatComponent>(_player.LocalEntity.Value, out var hlWords)
-        )
-        {
-            foreach (var (color, locStrings) in hlWords.HighlightWords)
-            {
-                foreach (var locString in locStrings)
-                {
-                    var message = Loc.GetString(locString);
-                    if (SharedChatSystem.MessageTextContains(msg, message)) {
-                        msg.WrappedMessage = SharedChatSystem.InjectTagAroundString(msg, message, "color", color);
-                    }
-                }
-            }
-        }
-        // End-ADT-Tweak
+        ApplyHighlights(msg); // ADT-Tweak
 
         // Log all incoming chat to repopulate when filter is un-toggled
         if (!msg.HideChat)
@@ -934,6 +897,59 @@ public sealed partial class ChatUIController : UIController
                 break;
         }
     }
+
+    // ADT-Tweak start
+    public FormattedMessage BuildAnnouncementBody(ChatMessage source)
+    {
+        var body = new ChatMessage(source)
+        {
+            // Give @-prefixed highlights a message-body context without including the chat wrapper.
+            WrappedMessage = "\n" + FormattedMessage.EscapeText(source.Message),
+        };
+        ApplyHighlights(body);
+        var markup = body.WrappedMessage;
+        var formatted = FormattedMessage.FromMarkupPermissive(markup.Remove(markup.IndexOf('\n'), 1), out _);
+        return formatted.ToString() == source.Message ? formatted : FormattedMessage.FromUnformatted(source.Message);
+    }
+
+    private void ApplyHighlights(ChatMessage msg)
+    {
+        foreach (var highlight in _highlights)
+        {
+            msg.WrappedMessage = SharedChatSystem.InjectTagAroundString(msg, highlight, "color", _highlightsColor);
+        }
+
+        if (_player.LocalUser != null && _mindSystem != null && _roleCodewordSystem != null)
+        {
+            if (_mindSystem.TryGetMind(_player.LocalUser.Value, out var mindId) && _ent.TryGetComponent(mindId, out RoleCodewordComponent? codewordComp))
+            {
+                foreach (var (_, codewordData) in codewordComp.RoleCodewords)
+                {
+                    foreach (string codeword in codewordData.Codewords)
+                        msg.WrappedMessage = SharedChatSystem.InjectTagAroundString(msg, codeword, "color", codewordData.Color.ToHex());
+                }
+            }
+        }
+
+        if (
+            (msg.Channel == ChatChannel.Radio || msg.Channel == ChatChannel.Local || msg.Channel == ChatChannel.Whisper)
+            && _player.LocalEntity != null
+            && _ent.TryGetComponent<HighlightWordsInChatComponent>(_player.LocalEntity.Value, out var hlWords)
+        )
+        {
+            foreach (var (color, locStrings) in hlWords.HighlightWords)
+            {
+                foreach (var locString in locStrings)
+                {
+                    var message = Loc.GetString(locString);
+                    if (SharedChatSystem.MessageTextContains(msg, message)) {
+                        msg.WrappedMessage = SharedChatSystem.InjectTagAroundString(msg, message, "color", color);
+                    }
+                }
+            }
+        }
+    }
+    // ADT-Tweak end
 
     public void OnDeleteChatMessagesBy(MsgDeleteChatMessagesBy msg)
     {
