@@ -658,7 +658,7 @@ entities:
     - type: Fixtures
       fixtures: {}
     - type: BecomesStation
-      id: ADT_Boxstation
+      id: ADT_Cyberiada
     - type: Gravity
       gravityShakeSound: !type:SoundPathSpecifier
         path: /Audio/Effects/alert.ogg
