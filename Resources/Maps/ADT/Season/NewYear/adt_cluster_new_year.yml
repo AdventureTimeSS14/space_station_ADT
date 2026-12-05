@@ -4,29 +4,14 @@ meta:
   engineVersion: 294.0.4
   forkId: ""
   forkVersion: ""
-  time: 12/05/2026 14:23:20
-  entityCount: 10019
+  time: 12/05/2026 14:38:23
+  entityCount: 10034
 maps:
 - 1
 grids:
 - 2
 orphans: []
 nullspace:
-- 6198
-- 6199
-- 6200
-- 6201
-- 6202
-- 6203
-- 6204
-- 6205
-- 6206
-- 6207
-- 6208
-- 6209
-- 6210
-- 6211
-- 6212
 - 6213
 - 6214
 - 6215
@@ -42,6 +27,21 @@ nullspace:
 - 6635
 - 10015
 - 10016
+- 10020
+- 10021
+- 10022
+- 10023
+- 10024
+- 10025
+- 10026
+- 10027
+- 10028
+- 10029
+- 10030
+- 10031
+- 10032
+- 10033
+- 10034
 tilemap:
   0: Space
   38: ADTLatticeLeftLower
@@ -1331,21 +1331,6 @@ entities:
     - type: GridSplitNode
     - type: ChunkContainer
       chunkEntities:
-      - 6198
-      - 6199
-      - 6200
-      - 6201
-      - 6202
-      - 6203
-      - 6204
-      - 6205
-      - 6206
-      - 6207
-      - 6208
-      - 6209
-      - 6210
-      - 6211
-      - 6212
       - 6213
       - 6214
       - 6215
@@ -1361,6 +1346,21 @@ entities:
       - 6635
       - 10015
       - 10016
+      - 10020
+      - 10021
+      - 10022
+      - 10023
+      - 10024
+      - 10025
+      - 10026
+      - 10027
+      - 10028
+      - 10029
+      - 10030
+      - 10031
+      - 10032
+      - 10033
+      - 10034
   - uid: 5
     components:
     - type: MetaData
@@ -2779,7 +2779,7 @@ entities:
       pos: 0.5,18.5
     - type: Door
       state: Opening
-      secondsUntilStateChange: -56084.28
+      secondsUntilStateChange: -56137.78
     - type: DeviceLinkSource
       lastSignals:
         DoorStatus: True
@@ -2897,7 +2897,7 @@ entities:
       pos: 13.5,4.5
     - type: Door
       state: Opening
-      secondsUntilStateChange: -102621.8
+      secondsUntilStateChange: -102675.3
     - type: DeviceLinkSource
       lastSignals:
         DoorStatus: True
@@ -2951,7 +2951,7 @@ entities:
       pos: 8.5,-12.5
     - type: Door
       state: Opening
-      secondsUntilStateChange: -145526.9
+      secondsUntilStateChange: -145580.4
     - type: DeviceLinkSource
       lastSignals:
         DoorStatus: True
@@ -3143,7 +3143,7 @@ entities:
       pos: 31.5,-9.5
     - type: Door
       state: Opening
-      secondsUntilStateChange: -142220.61
+      secondsUntilStateChange: -142274.11
     - type: DeviceLinkSink
       invokeCounter: 2
     - type: DeviceLinkSource
@@ -3220,7 +3220,7 @@ entities:
       pos: -27.5,-13.5
     - type: Door
       state: Opening
-      secondsUntilStateChange: -117340.98
+      secondsUntilStateChange: -117394.48
     - type: DeviceLinkSource
       lastSignals:
         DoorStatus: True
@@ -3345,7 +3345,7 @@ entities:
       pos: -10.5,-15.5
     - type: Door
       state: Opening
-      secondsUntilStateChange: -112203.38
+      secondsUntilStateChange: -112256.88
     - type: DeviceLinkSource
       lastSignals:
         DoorStatus: True
@@ -3591,7 +3591,7 @@ entities:
       pos: -8.5,-26.5
     - type: Door
       state: Opening
-      secondsUntilStateChange: -134107.08
+      secondsUntilStateChange: -134160.58
     - type: DeviceLinkSource
       lastSignals:
         DoorStatus: True
@@ -3617,7 +3617,7 @@ entities:
       pos: 18.5,-30.5
     - type: Door
       state: Opening
-      secondsUntilStateChange: -13140.057
+      secondsUntilStateChange: -13193.555
     - type: DeviceLinkSource
       lastSignals:
         DoorStatus: True
@@ -4172,6 +4172,83 @@ entities:
     - type: Transform
       parent: 2
       pos: 43.495396,-5.201139
+- proto: AreaKitchen
+  entities:
+  - uid: 6198
+    components:
+    - type: Transform
+      parent: 2
+      pos: 0.5,-6.5
+  - uid: 6199
+    components:
+    - type: Transform
+      parent: 2
+      pos: 1.5,-6.5
+  - uid: 6200
+    components:
+    - type: Transform
+      parent: 2
+      pos: 1.5,-7.5
+  - uid: 6201
+    components:
+    - type: Transform
+      parent: 2
+      pos: 0.5,-7.5
+  - uid: 6202
+    components:
+    - type: Transform
+      parent: 2
+      pos: 0.5,-8.5
+  - uid: 6203
+    components:
+    - type: Transform
+      parent: 2
+      pos: 1.5,-8.5
+  - uid: 6204
+    components:
+    - type: Transform
+      parent: 2
+      pos: 2.5,-8.5
+  - uid: 6205
+    components:
+    - type: Transform
+      parent: 2
+      pos: 2.5,-7.5
+  - uid: 6206
+    components:
+    - type: Transform
+      parent: 2
+      pos: 2.5,-6.5
+  - uid: 6207
+    components:
+    - type: Transform
+      parent: 2
+      pos: 3.5,-6.5
+  - uid: 6208
+    components:
+    - type: Transform
+      parent: 2
+      pos: 3.5,-7.5
+  - uid: 6209
+    components:
+    - type: Transform
+      parent: 2
+      pos: 3.5,-8.5
+  - uid: 6210
+    components:
+    - type: Transform
+      parent: 2
+      pos: 4.5,-8.5
+  - uid: 6211
+    components:
+    - type: Transform
+      parent: 2
+      pos: 4.5,-6.5
+  - uid: 6212
+    components:
+    - type: Transform
+      parent: 2
+      pos: 4.5,-7.5
 - proto: ArrivalsShuttleTimer
   entities:
   - uid: 428
@@ -18119,7 +18196,7 @@ entities:
       pos: 17.537773,-0.4467671
 - proto: ChunkEntity
   entities:
-  - uid: 6198
+  - uid: 6213
     components:
     - type: ChunkEntity
       root: 2
@@ -18398,7 +18475,7 @@ entities:
             color: '#EFB34196'
           decals:
             1993: 15,22
-  - uid: 6199
+  - uid: 6214
     components:
     - type: ChunkEntity
       root: 2
@@ -18622,7 +18699,7 @@ entities:
             color: '#F9801D93'
           decals:
             2536: 10,-20
-  - uid: 6200
+  - uid: 6215
     components:
     - type: ChunkEntity
       root: 2
@@ -19036,7 +19113,7 @@ entities:
             4245: 1,-5
             4246: 2,-5
             4247: 3,-5
-  - uid: 6201
+  - uid: 6216
     components:
     - type: ChunkEntity
       root: 2
@@ -19396,7 +19473,7 @@ entities:
             color: '#4B362BFF'
           decals:
             743: -16,-11
-  - uid: 6202
+  - uid: 6217
     components:
     - type: ChunkEntity
       root: 2
@@ -19541,7 +19618,7 @@ entities:
             1395: -8,-28
             1400: -9,-28
             1401: -9,-29
-  - uid: 6203
+  - uid: 6218
     components:
     - type: ChunkEntity
       root: 2
@@ -19824,7 +19901,7 @@ entities:
             color: '#FFFFFFFF'
           decals:
             3764: -38,4
-  - uid: 6204
+  - uid: 6219
     components:
     - type: ChunkEntity
       root: 2
@@ -20167,7 +20244,7 @@ entities:
             3954: -24,5
             3955: -23,5
             3956: -22,5
-  - uid: 6205
+  - uid: 6220
     components:
     - type: ChunkEntity
       root: 2
@@ -20505,7 +20582,7 @@ entities:
             color: '#FF0000FF'
           decals:
             4576: 21.290905,-20.618574
-  - uid: 6206
+  - uid: 6221
     components:
     - type: ChunkEntity
       root: 2
@@ -20569,7 +20646,7 @@ entities:
             4926: -39,16
             4927: -42,16
             4928: -45,16
-  - uid: 6207
+  - uid: 6222
     components:
     - type: ChunkEntity
       root: 2
@@ -20844,7 +20921,7 @@ entities:
             color: '#FFFF00FF'
           decals:
             4541: 28,14
-  - uid: 6208
+  - uid: 6223
     components:
     - type: ChunkEntity
       root: 2
@@ -21335,7 +21412,7 @@ entities:
             4596: -2,2
             4597: -1,3
             4604: -1,1
-  - uid: 6209
+  - uid: 6224
     components:
     - type: ChunkEntity
       root: 2
@@ -21561,7 +21638,7 @@ entities:
             3044: -18.882807,24.056295
             3045: -18.882807,23.743795
             3046: -19.101557,23.650045
-  - uid: 6210
+  - uid: 6635
     components:
     - type: ChunkEntity
       root: 2
@@ -21973,7 +22050,7 @@ entities:
             color: '#FF0000FF'
           decals:
             4571: 13.286813,14.022729
-  - uid: 6211
+  - uid: 10015
     components:
     - type: ChunkEntity
       root: 2
@@ -22288,7 +22365,7 @@ entities:
             angle: 6.283185307179586 rad
           decals:
             4581: 17,-11
-  - uid: 6212
+  - uid: 10016
     components:
     - type: ChunkEntity
       root: 2
@@ -22412,7 +22489,7 @@ entities:
             color: '#FFFFFFFF'
           decals:
             4338: 49,2
-  - uid: 6213
+  - uid: 10020
     components:
     - type: ChunkEntity
       root: 2
@@ -22594,7 +22671,7 @@ entities:
           decals:
             4342: 47,2
             4400: 42,0
-  - uid: 6214
+  - uid: 10021
     components:
     - type: ChunkEntity
       root: 2
@@ -22700,7 +22777,7 @@ entities:
             color: '#FFFFFFFF'
           decals:
             4339: 49,-2
-  - uid: 6215
+  - uid: 10022
     components:
     - type: ChunkEntity
       root: 2
@@ -22958,7 +23035,7 @@ entities:
             color: '#F9801D93'
           decals:
             2557: 36,-16
-  - uid: 6216
+  - uid: 10023
     components:
     - type: ChunkEntity
       root: 2
@@ -23175,7 +23252,7 @@ entities:
             cleanable: True
           decals:
             2998: -15.960836,23.215769
-  - uid: 6217
+  - uid: 10024
     components:
     - type: ChunkEntity
       root: 2
@@ -23296,7 +23373,7 @@ entities:
           decals:
             4542: 27,27
             4543: 27,27
-  - uid: 6218
+  - uid: 10025
     components:
     - type: ChunkEntity
       root: 2
@@ -23523,7 +23600,7 @@ entities:
             1535: 44.660545,-27.429514
             1536: 45.01992,-28.101389
             1537: 45.066795,-28.132639
-  - uid: 6219
+  - uid: 10026
     components:
     - type: ChunkEntity
       root: 2
@@ -23608,7 +23685,7 @@ entities:
             color: '#FFFFFFFF'
           decals:
             3828: -13,-33
-  - uid: 6220
+  - uid: 10027
     components:
     - type: ChunkEntity
       root: 2
@@ -23644,7 +23721,7 @@ entities:
             cleanable: True
           decals:
             1114: 11,-33
-  - uid: 6221
+  - uid: 10028
     components:
     - type: ChunkEntity
       root: 2
@@ -23802,7 +23879,7 @@ entities:
             color: '#A88661FF'
           decals:
             756: -19,-11
-  - uid: 6222
+  - uid: 10029
     components:
     - type: ChunkEntity
       root: 2
@@ -23869,7 +23946,7 @@ entities:
             1345: -18,-23
             1697: -26,-17
             1698: -24,-17
-  - uid: 6223
+  - uid: 10030
     components:
     - type: ChunkEntity
       root: 2
@@ -23933,7 +24010,7 @@ entities:
             1144: 45,-35
             1145: 46,-35
             1146: 41,-36
-  - uid: 6224
+  - uid: 10031
     components:
     - type: ChunkEntity
       root: 2
@@ -24024,7 +24101,7 @@ entities:
             color: '#FFFFFFFF'
           decals:
             4180: 22,-33
-  - uid: 6635
+  - uid: 10032
     components:
     - type: ChunkEntity
       root: 2
@@ -24048,7 +24125,7 @@ entities:
             3: -48,-6
             4: -45,-9
             5: -46,-8
-  - uid: 10015
+  - uid: 10033
     components:
     - type: ChunkEntity
       root: 2
@@ -24064,7 +24141,7 @@ entities:
             cleanable: True
           decals:
             1149: 49,-32
-  - uid: 10016
+  - uid: 10034
     components:
     - type: ChunkEntity
       root: 2
@@ -29338,7 +29415,7 @@ entities:
       pos: -8.5,21.5
     - type: Door
       state: Closing
-      secondsUntilStateChange: -26951.28
+      secondsUntilStateChange: -27004.777
   - uid: 3942
     components:
     - type: Transform
@@ -67772,7 +67849,7 @@ entities:
         DoorStatus: True
     - type: Door
       state: Opening
-      secondsUntilStateChange: -186772.81
+      secondsUntilStateChange: -186826.31
     - type: Airlock
       autoClose: False
   - uid: 9817
@@ -67791,7 +67868,7 @@ entities:
         DoorStatus: True
     - type: Door
       state: Opening
-      secondsUntilStateChange: -98561.17
+      secondsUntilStateChange: -98614.67
     - type: Airlock
       autoClose: False
   - uid: 9819
@@ -67846,7 +67923,7 @@ entities:
         DoorStatus: True
     - type: Door
       state: Opening
-      secondsUntilStateChange: -186770.81
+      secondsUntilStateChange: -186824.31
     - type: Airlock
       autoClose: False
   - uid: 9826
