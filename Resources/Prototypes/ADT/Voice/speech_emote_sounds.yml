@@ -112,8 +112,6 @@
       collection: HumanSpits
     Gasp:
       path: /Audio/ADT/Voice/Moth/moth_gasp.ogg
-    FlapWings:
-      path: /Audio/ADT/Voice/Moth/moth_flapwings.ogg
     DefaultDeathgasp:
       collection: MothDeathGasp
 
@@ -157,14 +155,14 @@
       collection: HumanSpits
     Gasp:
       path: /Audio/ADT/Voice/Moth/moth_gasp.ogg
-    FlapWings:
-      path: /Audio/ADT/Voice/Moth/moth_flapwings.ogg
     DefaultDeathgasp:
       collection: MothDeathGasp
 
 - type: emoteSounds
   id: MothBodyEmotes
   sounds:
+    FlapWings:
+      path: /Audio/ADT/Voice/Moth/moth_flapwings.ogg
     Clap:
       collection: Claps
     ClapSingle:
