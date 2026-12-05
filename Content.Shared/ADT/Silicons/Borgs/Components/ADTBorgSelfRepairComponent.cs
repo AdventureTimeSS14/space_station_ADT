@@ -1,7 +1,5 @@
 using Content.Shared.Alert;
-using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
-using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
 
 namespace Content.Shared.ADT.Silicons.Borgs.Components;
 
@@ -31,13 +29,6 @@ public sealed partial class ADTBorgSelfRepairComponent : Component
 
     [ViewVariables]
     public TimeSpan NextToggleTime;
-}
-
-[RegisterComponent]
-public sealed partial class ADTBorgSelfRepairActiveComponent : Component
-{
-    [ViewVariables]
-    public TimeSpan NextHealTime;
 }
 
 public sealed partial class ADTBorgSelfRepairToggleAlertEvent : BaseAlertEvent;

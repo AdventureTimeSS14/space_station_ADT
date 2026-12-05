@@ -1,5 +1,6 @@
 using Content.Shared.Actions;
 using Content.Shared.ADT.CCVar;
+using Content.Shared.Alert; // ADT-Tweak
 using Content.Shared.Gravity;
 using Content.Shared.Interaction.Events;
 using Content.Shared.Item;
@@ -22,6 +23,7 @@ public abstract partial class SharedJetpackSystem : EntitySystem
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private SharedPhysicsSystem _physics = default!;
     [Dependency] private ActionContainerSystem _actionContainer = default!;
+    [Dependency] private AlertsSystem _alerts = default!; // ADT-Tweak
 
     [Dependency] private EntityQuery<JetpackComponent> _jetpackQuery = default!;
 
@@ -55,6 +57,8 @@ public abstract partial class SharedJetpackSystem : EntitySystem
     private void OnComponentRemoved(EntityUid uid, JetpackComponent component, ComponentShutdown args)
     {
         SetEnabled(uid, component, false, component.JetpackUser);
+        if (component.Alert is { } alert)
+            _alerts.ClearAlert(uid, alert);
         Dirty(uid, component);
     }
     //ADT tweak end

@@ -27,6 +27,7 @@ public partial class JellyCoatingSystem : EntitySystem
         base.Initialize();
 
         SubscribeLocalEvent<JellyCoatingComponent, AfterInteractEvent>(OnAfterInteract);
+        SubscribeLocalEvent<SpeedBoostedComponent, ComponentStartup>(OnBoostAdded);
         SubscribeLocalEvent<SpeedBoostedComponent, RefreshMovementSpeedModifiersEvent>(OnRefreshSpeed);
         SubscribeLocalEvent<SpeedBoostedComponent, ComponentRemove>(OnBoostRemoved);
         SubscribeLocalEvent<MechPilotComponent, RefreshMovementSpeedModifiersEvent>(OnPilotRefreshSpeed);
@@ -92,6 +93,11 @@ public partial class JellyCoatingSystem : EntitySystem
 
         _entityManager.PredictedQueueDeleteEntity(ent.Owner);
         args.Handled = true;
+    }
+
+    private void OnBoostAdded(Entity<SpeedBoostedComponent> ent, ref ComponentStartup args)
+    {
+        RefreshSpeed(ent);
     }
 
     private void OnBoostRemoved(Entity<SpeedBoostedComponent> ent, ref ComponentRemove args)

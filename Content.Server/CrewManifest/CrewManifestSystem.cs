@@ -114,14 +114,20 @@ public sealed partial class CrewManifestSystem : EntitySystem
     /// <returns>The name and crew manifest entries (unordered) of the station.</returns>
     public (string name, CrewManifestEntries? entries) GetCrewManifest(EntityUid station)
     {
-        // ADT-Tweak start
-        if (HasComp<StationDataComponent>(station))
-            BuildCrewManifest(station);
-        // ADT-Tweak end
-
         var valid = _cachedEntries.TryGetValue(station, out var manifest);
         return (valid ? MetaData(station).EntityName : string.Empty, valid ? manifest : null);
     }
+
+    // ADT-Tweak start
+    public void RefreshCrewManifests()
+    {
+        foreach (var station in _cachedEntries.Keys.ToArray())
+        {
+            BuildCrewManifest(station);
+            UpdateEuis(station);
+        }
+    }
+    // ADT-Tweak end
 
     private void UpdateEuis(EntityUid station)
     {

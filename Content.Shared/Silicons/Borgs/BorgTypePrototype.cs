@@ -42,7 +42,7 @@ public sealed partial class BorgTypePrototype : IPrototype
     /// <remarks>
     /// This count is on top of the modules specified in <see cref="DefaultModules"/>.
     /// </remarks>
-    /// <seealso cref="SharedBorgSystem.CountOccupiedModuleSlots"/> # ADT-Tweak
+    /// <seealso cref="SharedBorgSystem.CountOccupiedModuleSlots"/> <!-- ADT-Tweak: was BorgChassisComponent.ModuleCount -->
     [DataField]
     public int ExtraModuleCount { get; set; } = 0;
 

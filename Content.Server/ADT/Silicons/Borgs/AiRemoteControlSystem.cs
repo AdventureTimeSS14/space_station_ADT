@@ -38,6 +38,7 @@ using Content.Shared.NPC.Prototypes;
 using Content.Shared.NPC.Systems;
 using Robust.Server.Player;
 using Robust.Shared.Enums;
+using Robust.Shared.Timing;
 
 namespace Content.Server.ADT.Silicons.Borgs;
 
@@ -56,8 +57,6 @@ public sealed class AiRemoteControlSystem : SharedAiRemoteControlSystem
     [Dependency] private SharedTransformSystem _xformSystem = default!;
     [Dependency] private MetaDataSystem _metaData = default!;
     [Dependency] private MobStateSystem _mobState = default!;
-    [Dependency] private IPrototypeManager _prototype = default!;
-    [Dependency] private SharedContainerSystem _containers = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private IAdminLogManager _adminLog = default!;
     [Dependency] private IConfigurationManager _cfg = default!;
@@ -66,8 +65,9 @@ public sealed class AiRemoteControlSystem : SharedAiRemoteControlSystem
     [Dependency] private EmagSystem _emag = default!;
     [Dependency] private NpcFactionSystem _npcFaction = default!;
     [Dependency] private IPlayerManager _players = default!;
+    [Dependency] private IGameTiming _timing = default!;
 
-    private TimeSpan _deviceListClock;
+    private TimeSpan _nextDeviceListRefresh;
 
     public override void Initialize()
     {
@@ -88,16 +88,13 @@ public sealed class AiRemoteControlSystem : SharedAiRemoteControlSystem
 
     public override void Update(float frameTime)
     {
-        base.Update(frameTime);
-
-        _deviceListClock += TimeSpan.FromSeconds(frameTime);
-        if (_deviceListClock < DeviceListInterval)
+        var now = _timing.CurTime;
+        if (now < _nextDeviceListRefresh)
             return;
 
-        _deviceListClock = TimeSpan.Zero;
+        _nextDeviceListRefresh = now + DeviceListInterval;
 
         var holders = EntityQueryEnumerator<StationAiHeldComponent>();
-
         while (holders.MoveNext(out var ai, out _))
         {
             if (_userInterface.IsUiOpen(ai, RemoteDevicesUiKey.Key))
@@ -126,8 +123,12 @@ public sealed class AiRemoteControlSystem : SharedAiRemoteControlSystem
         if (TryComp(entity, out ActiveRadioComponent? activeRadio) && entity.Comp.PreviouslyActiveRadioChannels != null)
             activeRadio.Channels = [.. entity.Comp.PreviouslyActiveRadioChannels, ];
 
-        var returnEvent = new ReturnMindIntoAiEvent { Key = RemoteDevicesUiKey.Key };
-        RaiseLocalEvent(entity.Owner, returnEvent, true);
+        ReturnToAi(entity.Owner);
+    }
+
+    public void ReturnToAi(EntityUid borg)
+    {
+        RaiseLocalEvent(borg, new ReturnMindIntoAiEvent { Key = RemoteDevicesUiKey.Key }, true);
     }
 
     private void OnGetVerbs(Entity<AiRemoteControllerComponent> entity, ref GetVerbsEvent<AlternativeVerb> args)
@@ -170,10 +171,7 @@ public sealed class AiRemoteControlSystem : SharedAiRemoteControlSystem
 
     public bool CanTakeControl(EntityUid ai, EntityUid device, bool quiet = false)
     {
-        if (!HasComp<StationAiHeldComponent>(ai))
-            return false;
-
-        if (!IsStationBorg(device) && !HasComp<AiRemoteControllerComponent>(device))
+        if (!HasComp<StationAiHeldComponent>(ai) || !IsRemoteDevice(device))
             return false;
 
         var status = GetDeviceStatus(device, CompOrNull<AiRemoteControllerComponent>(device));
@@ -195,7 +193,7 @@ public sealed class AiRemoteControlSystem : SharedAiRemoteControlSystem
         if (controller?.AiHolder != null)
             return RemoteDeviceStatus.Occupied;
 
-        if (TryComp(device, out ADTBorgAiLinkComponent? link) && !link.AiLinkEnabled)
+        if (CompOrNull<ADTBorgAiLinkComponent>(device) is { AiLinkEnabled: false })
             return RemoteDeviceStatus.LinkSevered;
 
         if (_mobState.IsIncapacitated(device))
@@ -222,10 +220,14 @@ public sealed class AiRemoteControlSystem : SharedAiRemoteControlSystem
         _ => Loc.GetString("ai-remote-control-incapacitated"),
     };
 
+    private bool IsRemoteDevice(EntityUid device)
+    {
+        return IsStationBorg(device) || HasComp<AiRemoteControllerComponent>(device);
+    }
+
     private bool IsStationBorg(EntityUid device)
     {
-        return HasComp<BorgChassisComponent>(device)
-            && _npcFaction.IsMember(device, StationBorgFaction.Id);
+        return HasComp<BorgChassisComponent>(device) && _npcFaction.IsMember(device, StationBorgFaction);
     }
 
     private bool IsHacked(EntityUid device)
@@ -269,17 +271,17 @@ public sealed class AiRemoteControlSystem : SharedAiRemoteControlSystem
     {
         (brain, mind) = (null, null);
 
-        if (_stationAiSystem.TryGetCore(ai, out var core)
-            && _stationAiSystem.TryGetHeld(core, out var held)
-            && held is { } holder
-            && _mind.TryGetMind(holder, out var mindId, out _))
+        if (!_stationAiSystem.TryGetCore(ai, out var core)
+            || !_stationAiSystem.TryGetHeld(core, out var held)
+            || held is not { } holder
+            || !_mind.TryGetMind(holder, out var mindId, out _))
         {
-            brain = holder;
-            mind = mindId;
-            return true;
+            return false;
         }
 
-        return false;
+        brain = holder;
+        mind = mindId;
+        return true;
     }
 
     private void DoTakeControl(EntityUid ai, EntityUid device)
@@ -298,11 +300,7 @@ public sealed class AiRemoteControlSystem : SharedAiRemoteControlSystem
         InheritRadioChannels(device, brain.Value, controller);
 
         if (controller.BackToAiActionEntity == null)
-        {
-            EntityUid? action = null;
-            _actions.AddAction(device, ref action, controller.BackToAiAction);
-            controller.BackToAiActionEntity = action;
-        }
+            _actions.AddAction(device, ref controller.BackToAiActionEntity, controller.BackToAiAction);
 
         _mind.ControlMob(brain.Value, device);
         controller.AiHolder = brain;
@@ -319,15 +317,12 @@ public sealed class AiRemoteControlSystem : SharedAiRemoteControlSystem
 
     private void ParkAbsentOwner(EntityUid device)
     {
-        if (!_borg.TryGetBorgBrain(device, out var brain)
-            || !_mind.TryGetMind(device, out var mindId, out var owner)
-            || owner.VisitingEntity != null
-            || IsOnline(owner))
+        if (!_borg.TryGetBorgBrain(device, out var brain) || !TryGetAbsentOwner(device, out var owner))
             return;
 
-        EnsureComp<AiRemoteBrainReserveComponent>(brain).MindId = mindId;
+        EnsureComp<AiRemoteBrainReserveComponent>(brain).MindId = owner.Owner;
 
-        _mind.TransferTo(mindId, brain, mind: owner);
+        _mind.TransferTo(owner.Owner, brain, mind: owner);
 
         _adminLog.Add(LogType.Action, LogImpact.Medium,
             $"{owner.UserId} left the game in {ToPrettyString(device)}: their mind waits on {ToPrettyString(brain)} while the station AI pilots the cyborg");
@@ -377,7 +372,7 @@ public sealed class AiRemoteControlSystem : SharedAiRemoteControlSystem
             _adminLog.Add(LogType.Action, LogImpact.Medium,
                 $"{args.Player.Name} returned to the game and takes {ToPrettyString(chassis)} back from {ToPrettyString(ai):player}");
 
-            ReturnMindIntoAi(chassis);
+            ReturnToAi(chassis);
             return;
         }
 
@@ -392,7 +387,7 @@ public sealed class AiRemoteControlSystem : SharedAiRemoteControlSystem
             || args.Container != chassis.BrainContainer)
             return;
 
-        ReturnMindIntoAi(ent.Owner);
+        ReturnToAi(ent.Owner);
     }
 
     private void InheritRadioChannels(EntityUid device, EntityUid brain, AiRemoteControllerComponent controller)
@@ -413,19 +408,13 @@ public sealed class AiRemoteControlSystem : SharedAiRemoteControlSystem
     private void OnBorgDestroyed(Entity<AiRemoteControllerComponent> entity, ref DestructionEventArgs args)
     {
         if (entity.Comp.AiHolder.HasValue)
-        {
-            var returnEvent = new ReturnMindIntoAiEvent { Key = RemoteDevicesUiKey.Key };
-            RaiseLocalEvent(entity.Owner, returnEvent, true);
-        }
+            ReturnToAi(entity.Owner);
     }
 
     private void OnBorgMobStateChanged(Entity<AiRemoteControllerComponent> entity, ref MobStateChangedEvent args)
     {
         if (entity.Comp.AiHolder.HasValue && _mobState.IsIncapacitated(entity.Owner, args.Component))
-        {
-            var returnEvent = new ReturnMindIntoAiEvent { Key = RemoteDevicesUiKey.Key };
-            RaiseLocalEvent(entity.Owner, returnEvent, true);
-        }
+            ReturnToAi(entity.Owner);
     }
 
     private void OnAiMobStateChanged(Entity<StationAiBrainComponent> ai, ref MobStateChangedEvent args)
@@ -433,14 +422,12 @@ public sealed class AiRemoteControlSystem : SharedAiRemoteControlSystem
         if (!_mobState.IsIncapacitated(ai.Owner, args.Component))
             return;
 
-        if (!TryComp<StationAiHeldComponent>(ai.Owner, out var heldComp) || heldComp.CurrentConnectedEntity == null)
+        if (!TryComp<StationAiHeldComponent>(ai.Owner, out var heldComp)
+            || heldComp.CurrentConnectedEntity is not { } borg
+            || !HasComp<AiRemoteControllerComponent>(borg))
             return;
 
-        var borg = heldComp.CurrentConnectedEntity.Value;
-        if (!TryComp<AiRemoteControllerComponent>(borg, out _))
-            return;
-
-        RaiseLocalEvent(borg, new ReturnMindIntoAiEvent { Key = RemoteDevicesUiKey.Key }, true);
+        ReturnToAi(borg);
     }
 
     private void OnToggleRemoteDevicesScreen(EntityUid uid, StationAiHeldComponent component, ToggleRemoteDevicesScreenEvent args)
@@ -459,9 +446,6 @@ public sealed class AiRemoteControlSystem : SharedAiRemoteControlSystem
     {
         var device = GetEntity(msg.Target);
 
-        if (!IsStationBorg(device) && !HasComp<AiRemoteControllerComponent>(device))
-            return;
-
         switch (msg.ActionType)
         {
             case RemoteDeviceActionType.MoveToDevice:
@@ -479,7 +463,7 @@ public sealed class AiRemoteControlSystem : SharedAiRemoteControlSystem
 
     private bool TryMoveEyeToDevice(EntityUid ai, EntityUid device)
     {
-        if (!_stationAiSystem.TryGetCore(ai, out var core) || core.Comp?.RemoteEntity == null)
+        if (!IsRemoteDevice(device) || !_stationAiSystem.TryGetCore(ai, out var core) || core.Comp?.RemoteEntity == null)
             return false;
 
         _xformSystem.SetCoordinates(core.Comp.RemoteEntity.Value, Transform(device).Coordinates);
@@ -499,7 +483,8 @@ public sealed class AiRemoteControlSystem : SharedAiRemoteControlSystem
     {
         var name = rawName.Trim();
 
-        return CanBeRenamed(device)
+        return IsRemoteDevice(device)
+            && CanBeRenamed(device)
             && name.Length != 0
             && name.Length <= _cfg.GetCVar(CCVars.MaxNameLength)
             && !Name(device).Equals(name, StringComparison.InvariantCulture);
@@ -521,15 +506,13 @@ public sealed class AiRemoteControlSystem : SharedAiRemoteControlSystem
         var listed = new HashSet<EntityUid>();
 
         var chassis = EntityQueryEnumerator<BorgChassisComponent>();
-
         while (chassis.MoveNext(out var uid, out _))
         {
-            if (IsStationBorg(uid) && listed.Add(uid))
+            if (_npcFaction.IsMember(uid, StationBorgFaction) && listed.Add(uid))
                 AddDevice(devices, uid);
         }
 
         var controllers = EntityQueryEnumerator<AiRemoteControllerComponent>();
-
         while (controllers.MoveNext(out var uid, out _))
         {
             if (listed.Add(uid))
@@ -580,12 +563,10 @@ public sealed class AiRemoteControlSystem : SharedAiRemoteControlSystem
     {
         ratio = 0f;
 
-        if (!_powerCell.TryGetBatteryFromSlot(device, out var battery) || battery is not { } cell)
+        if (!_powerCell.TryGetBatteryFromSlot(device, out var battery))
             return false;
 
-        if (cell.Comp.MaxCharge > 0f)
-            ratio = Math.Clamp(_battery.GetCharge(cell.Owner) / cell.Comp.MaxCharge, 0f, 1f);
-
+        ratio = _battery.GetChargeLevel(battery.Value.AsNullable());
         return true;
     }
 

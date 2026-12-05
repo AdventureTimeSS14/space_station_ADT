@@ -9,7 +9,6 @@ using Content.Shared.Silicons.Laws.Components;
 using Content.Shared.Stunnable;
 using Content.Shared.Wires;
 using Robust.Shared.Audio;
-using Robust.Shared.Audio.Systems;
 
 namespace Content.Shared.Silicons.Laws;
 
@@ -22,7 +21,6 @@ public abstract partial class SharedSiliconLawSystem : EntitySystem
     [Dependency] private SharedStunSystem _stunSystem = default!;
     [Dependency] private EmagSystem _emag = default!;
     [Dependency] private SharedMindSystem _mind = default!;
-    [Dependency] private SharedAudioSystem _audio = default!; // ADT-Tweak
     [Dependency] protected SharedBorgSystem _borg = default!; // ADT-Tweak
 
     /// <summary>
@@ -74,32 +72,22 @@ public abstract partial class SharedSiliconLawSystem : EntitySystem
 
         component.OwnerName = Name(args.UserUid);
 
-        if (!TryComp<SiliconLawProviderComponent>(uid, out var lawcomp))
         // ADT-Tweak start
+        var lawOwner = uid;
+        if (!TryComp<SiliconLawProviderComponent>(uid, out var lawcomp))
         {
-            if (!_borg.TryGetBorgBrain(uid, out var borgBrain)
-                || !HasComp<SiliconLawProviderComponent>(borgBrain))
+            if (!_borg.TryGetBorgBrain(uid, out lawOwner) || !TryComp<SiliconLawProviderComponent>(lawOwner, out lawcomp))
                 return;
 
             var brainEv = new SiliconEmaggedEvent(args.UserUid);
-            RaiseLocalEvent(borgBrain, ref brainEv);
-
-            _audio.PlayPredicted(component.EmaggedSound, uid, args.UserUid);
-            _popup.PopupEntity(Loc.GetString("laws-notify-subverted"), uid, uid);
-
-            if (_mind.TryGetMind(uid, out var borgMindId, out _)
-                || _mind.TryGetMind(borgBrain, out borgMindId, out _))
-                EnsureSubvertedSiliconRole(borgMindId);
-
-            _stunSystem.TryUpdateParalyzeDuration(uid, component.StunTime);
-
-            args.Handled = true;
-            return;
+            RaiseLocalEvent(lawOwner, ref brainEv);
         }
-        // ADT-Tweak end
 
-        NotifyLawsChanged((uid, lawcomp), component.EmaggedSound);
-        if(_mind.TryGetMind(uid, out var mindId, out _))
+        NotifyLawsChanged((lawOwner, lawcomp), component.EmaggedSound);
+        if (_mind.TryGetMind(uid, out var mindId, out _))
+            EnsureSubvertedSiliconRole(mindId);
+        else if (lawOwner != uid && _mind.TryGetMind(lawOwner, out mindId, out _))
+        // ADT-Tweak end
             EnsureSubvertedSiliconRole(mindId);
 
         _stunSystem.TryUpdateParalyzeDuration(uid, component.StunTime);

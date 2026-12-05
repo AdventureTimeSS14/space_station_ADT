@@ -1,12 +1,10 @@
 using Content.Shared.ADT.Silicons.Borgs.Components;
 using Content.Shared.Alert;
-using Content.Shared.Damage;
 using Content.Shared.Damage.Components;
 using Content.Shared.Damage.Systems;
 using Content.Shared.FixedPoint;
 using Content.Shared.Follower;
 using Content.Shared.Popups;
-using Content.Shared.Power.EntitySystems;
 using Content.Shared.PowerCell;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;

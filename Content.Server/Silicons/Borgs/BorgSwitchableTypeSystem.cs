@@ -1,18 +1,14 @@
 ﻿using Content.Server.Inventory;
+using Content.Shared.ADT.Silicons.Borgs;
+using Content.Shared.ADT.Silicons.Borgs.Components;
 using Content.Shared.Actions;
-using Content.Shared.Interaction;
 using Content.Shared.Inventory;
-using Content.Shared.Movement.Components;
 using Content.Shared.Popups;
 using Content.Shared.Radio.Components;
 using Content.Shared.Silicons.Borgs;
 using Content.Shared.Silicons.Borgs.Components;
-using Content.Shared.ADT.Silicons.Borgs;
-using Content.Shared.ADT.Silicons.Borgs.Components;
-using Content.Shared.ADT.TTS;
-using Content.Shared.Interaction.Components;
-using Robust.Shared.Prototypes;
 using Robust.Shared.Containers;
+using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
 
 namespace Content.Server.Silicons.Borgs;
@@ -28,7 +24,6 @@ public sealed partial class BorgSwitchableTypeSystem : SharedBorgSwitchableTypeS
     [Dependency] private SharedContainerSystem _container = default!;
     [Dependency] private SharedActionsSystem _actionsSystem = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
-    [Dependency] private InteractionPopupSystem _interactionPopup = default!;
     // ADT-Tweak end
 
     protected override void SelectBorgModule(Entity<BorgSwitchableTypeComponent> ent, ProtoId<BorgTypePrototype> borgType)
@@ -37,28 +32,7 @@ public sealed partial class BorgSwitchableTypeSystem : SharedBorgSwitchableTypeS
 
         // Assign radio channels
         string[] radioChannels = [.. ent.Comp.InherentRadioChannels, .. prototype.RadioChannels];
-        if (TryComp(ent, out IntrinsicRadioTransmitterComponent? transmitter))
-            transmitter.Channels = [.. radioChannels];
-
-        if (TryComp(ent, out ActiveRadioComponent? activeRadio))
-            activeRadio.Channels = [.. radioChannels];
-
-        // ADT-Tweak-AiRemoteControl-Start
-        if (TryComp(ent, out AiRemoteControllerComponent? aiRemoteComp))
-        {
-            if (TryComp(aiRemoteComp.AiHolder, out IntrinsicRadioTransmitterComponent? stationAiTransmitter) && transmitter != null)
-            {
-                aiRemoteComp.PreviouslyTransmitterChannels = [.. radioChannels, ];
-                transmitter.Channels = [.. stationAiTransmitter.Channels, ];
-            }
-
-            if (TryComp(aiRemoteComp.AiHolder, out ActiveRadioComponent? stationAiActiveRadio) && activeRadio != null)
-            {
-                aiRemoteComp.PreviouslyActiveRadioChannels = [.. radioChannels, ];
-                activeRadio.Channels = [.. stationAiActiveRadio.Channels, ];
-            }
-        }
-        // ADT-Tweak-AiRemoteControl-End
+        SetRadioChannels(ent, radioChannels); // ADT-Tweak-AiRemoteControl
 
         // Borg transponder for the robotics console
         if (TryComp(ent, out BorgTransponderComponent? transponder))
@@ -86,7 +60,12 @@ public sealed partial class BorgSwitchableTypeSystem : SharedBorgSwitchableTypeS
             {
                 var moduleEntity = Spawn(module);
                 var borgModule = Comp<BorgModuleComponent>(moduleEntity);
-                _borgSystem.SetBorgModuleDefault((moduleEntity, borgModule), !HasComp<ADTBorgStorageModuleComponent>(moduleEntity)); // ADT-Tweak
+
+                // ADT-Tweak start
+                var isDefault = !HasComp<ADTBorgStorageModuleComponent>(moduleEntity);
+                _borgSystem.SetBorgModuleDefault((moduleEntity, borgModule), isDefault);
+                // ADT-Tweak end
+
                 _borgSystem.InsertModule(chassisEnt, moduleEntity);
             }
         }
@@ -112,7 +91,37 @@ public sealed partial class BorgSwitchableTypeSystem : SharedBorgSwitchableTypeS
         base.SelectBorgModule(ent, borgType);
     }
 
-    // ADT-Tweak start
+    // ADT-Tweak-AiRemoteControl start
+    private void SetRadioChannels(Entity<BorgSwitchableTypeComponent> ent, string[] channels)
+    {
+        var controller = CompOrNull<AiRemoteControllerComponent>(ent);
+
+        if (controller?.AiHolder is { } ai)
+        {
+            if (TryComp(ai, out IntrinsicRadioTransmitterComponent? aiTransmitter)
+                && TryComp(ent, out IntrinsicRadioTransmitterComponent? transmitter))
+            {
+                controller.PreviouslyTransmitterChannels = [.. channels];
+                transmitter.Channels = [.. aiTransmitter.Channels];
+            }
+
+            if (TryComp(ai, out ActiveRadioComponent? aiRadio)
+                && TryComp(ent, out ActiveRadioComponent? activeRadio))
+            {
+                controller.PreviouslyActiveRadioChannels = [.. channels];
+                activeRadio.Channels = [.. aiRadio.Channels];
+            }
+
+            return;
+        }
+
+        if (TryComp(ent, out IntrinsicRadioTransmitterComponent? ownTransmitter))
+            ownTransmitter.Channels = [.. channels];
+
+        if (TryComp(ent, out ActiveRadioComponent? ownRadio))
+            ownRadio.Channels = [.. channels];
+    }
+
     public bool TryResetBorgType(Entity<BorgSwitchableTypeComponent> ent, EntityUid? user = null)
     {
         if (ent.Comp.SelectedBorgType is not { } selected || !ProtoMan.Resolve(selected, out var previousPrototype))
@@ -129,32 +138,9 @@ public sealed partial class BorgSwitchableTypeSystem : SharedBorgSwitchableTypeS
         if (previousPrototype.AddComponents is { } removeComponents)
             EntityManager.RemoveComponents(ent, removeComponents);
 
-        ResetBorgAppearance(ent);
+        ResetEntityAppearance(ent);
 
-        if (TryComp(ent, out AiRemoteControllerComponent? aiRemoteComp) && aiRemoteComp.AiHolder != null)
-        {
-            if (TryComp(aiRemoteComp.AiHolder, out IntrinsicRadioTransmitterComponent? aiTransmitter)
-                && TryComp(ent, out IntrinsicRadioTransmitterComponent? transmitter))
-            {
-                aiRemoteComp.PreviouslyTransmitterChannels = [.. ent.Comp.InherentRadioChannels];
-                transmitter.Channels = [.. aiTransmitter.Channels];
-            }
-
-            if (TryComp(aiRemoteComp.AiHolder, out ActiveRadioComponent? aiRadio)
-                && TryComp(ent, out ActiveRadioComponent? activeRadio))
-            {
-                aiRemoteComp.PreviouslyActiveRadioChannels = [.. ent.Comp.InherentRadioChannels];
-                activeRadio.Channels = [.. aiRadio.Channels];
-            }
-        }
-        else
-        {
-            if (TryComp(ent, out IntrinsicRadioTransmitterComponent? transmitter))
-                transmitter.Channels = [.. ent.Comp.InherentRadioChannels];
-
-            if (TryComp(ent, out ActiveRadioComponent? activeRadio))
-                activeRadio.Channels = [.. ent.Comp.InherentRadioChannels];
-        }
+        SetRadioChannels(ent, [.. ent.Comp.InherentRadioChannels]);
 
         if (TryComp(ent, out BorgTransponderComponent? transponder))
         {
@@ -167,8 +153,6 @@ public sealed partial class BorgSwitchableTypeSystem : SharedBorgSwitchableTypeS
 
         if (TryComp(ent, out InventoryComponent? inventory))
             _inventorySystem.SetTemplateId((ent.Owner, inventory), BorgChassisBaseVisuals.InventoryTemplate);
-
-        RemComp<SpriteMovementComponent>(ent);
 
         if (TryComp(ent, out BorgSwitchableSubtypeComponent? subtypeComp))
         {
@@ -183,40 +167,6 @@ public sealed partial class BorgSwitchableTypeSystem : SharedBorgSwitchableTypeS
         _popup.PopupEntity(Loc.GetString("adt-borg-wires-popup-reset-module"), ent.Owner, user ?? ent.Owner);
 
         return true;
-    }
-
-    private void ResetBorgAppearance(Entity<BorgSwitchableTypeComponent> ent)
-    {
-        var proto = MetaData(ent).EntityPrototype;
-        if (proto == null)
-            return;
-
-        if (TryComp(ent, out InteractionPopupComponent? popup)
-            && proto.Components.TryGetValue("InteractionPopup", out var popupReg)
-            && popupReg.Component is InteractionPopupComponent popupBase)
-        {
-            if (popupBase.InteractSuccessString is { } successString)
-                _interactionPopup.SetInteractSuccessString((ent.Owner, popup), successString);
-
-            if (popupBase.InteractFailureString is { } failureString)
-                _interactionPopup.SetInteractFailureString((ent.Owner, popup), failureString);
-        }
-
-        if (TryComp(ent, out FootstepModifierComponent? footstep)
-            && proto.Components.TryGetValue("FootstepModifier", out var footstepReg)
-            && footstepReg.Component is FootstepModifierComponent footstepBase)
-        {
-            footstep.FootstepSoundCollection = footstepBase.FootstepSoundCollection;
-            Dirty(ent, footstep);
-        }
-
-        if (TryComp(ent, out TTSComponent? tts)
-            && proto.Components.TryGetValue("TTS", out var ttsReg)
-            && ttsReg.Component is TTSComponent ttsBase)
-        {
-            tts.VoicePrototypeId = ttsBase.VoicePrototypeId;
-            Dirty(ent, tts);
-        }
     }
     // ADT-Tweak end
 }

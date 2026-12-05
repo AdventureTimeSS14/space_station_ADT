@@ -3,6 +3,9 @@
   id: BaseADTBorgStorageModule
   abstract: true
   components:
+  - type: BorgModule
+    countsTowardsCapacity: false
+    deactivatesWithBorg: false
   - type: ADTBorgStorageModule
   - type: Item
     size: Colossal

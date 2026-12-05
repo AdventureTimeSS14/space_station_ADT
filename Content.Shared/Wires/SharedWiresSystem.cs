@@ -106,10 +106,8 @@ public abstract partial class SharedWiresSystem : EntitySystem
         if (!IsPanelOpen(ent.Owner))
             return;
 
-        // ADT-Tweak start
-        if (args.User == ent.Owner && !ent.Comp.AllowSelfInteraction)
+        if (!CanInteractWithOwnPanel(ent.Owner, args.User)) // ADT-Tweak
             return;
-        // ADT-Tweak end
 
         var actor = args.User;
         var verb = new AlternativeVerb
@@ -124,14 +122,19 @@ public abstract partial class SharedWiresSystem : EntitySystem
 
     public void OpenUserInterface(EntityUid uid, EntityUid actor)
     {
-        // ADT-Tweak start
-        if (actor == uid &&
-            (!TryComp<WiresPanelComponent>(uid, out var panel) || !panel.AllowSelfInteraction))
+        if (!CanInteractWithOwnPanel(uid, actor)) // ADT-Tweak
             return;
-        // ADT-Tweak end
 
         UI.OpenUi(uid, WiresUiKey.Key, actor);
     }
+
+    // ADT-Tweak start
+    protected bool CanInteractWithOwnPanel(EntityUid uid, EntityUid user)
+    {
+        return user != uid
+            || (TryComp<WiresPanelComponent>(uid, out var panel) && panel.AllowSelfInteraction);
+    }
+    // ADT-Tweak end
 
     public void OpenUserInterface(EntityUid uid, ICommonSession player)
     {

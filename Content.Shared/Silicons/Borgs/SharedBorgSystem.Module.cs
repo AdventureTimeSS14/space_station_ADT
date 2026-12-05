@@ -87,16 +87,10 @@ public abstract partial class SharedBorgSystem
             args.Container != chassisComp.ModuleContainer)
             return;
 
-        // ADT-Tweak start
-        if (!chassisComp.Active && !ModuleStaysActiveOnShutdown(module))
+        if (!chassisComp.Active && module.Comp.DeactivatesWithBorg) // ADT-Tweak
             return;
-        // ADT-Tweak end
 
         InstallModule((chassis, chassisComp), module.AsNullable());
-
-        // ADT-Tweak start
-        _movementSpeedModifier.RefreshMovementSpeedModifiers(chassis);
-        // ADT-Tweak end
     }
 
     private void OnModuleGotRemoved(Entity<BorgModuleComponent> module, ref EntGotRemovedFromContainerMessage args)
@@ -131,11 +125,6 @@ public abstract partial class SharedBorgSystem
         }
 
         UninstallModule((chassis, chassisComp), module.AsNullable());
-
-        // ADT-Tweak start: модуль мог добавить компоненты скорости — обновляем модификаторы
-        if (!TerminatingOrDeleted(chassis))
-            _movementSpeedModifier.RefreshMovementSpeedModifiers(chassis);
-        // ADT-Tweak end
 
         // Default modules should not be dropped so let's remove them.
         if (TryComp<BorgModuleComponent>(module, out var moduleComp) && moduleComp.DefaultModule)
@@ -298,22 +287,18 @@ public abstract partial class SharedBorgSystem
         // ADT-Tweak start
         foreach (var slot in EnumerateModuleSlots(module))
         {
-            if (_hands.TryGetHeldItem((chassis.Owner, hands), slot.HandId, out var held))
+            if (_hands.TryGetHeldItem((chassis.Owner, hands), slot.HandId, out var held)
+                && !HasComp<HandPlaceholderComponent>(held.Value))
             {
-                if (HasComp<HandPlaceholderComponent>(held.Value))
-                {
-                    PredictedQueueDel(held.Value);
-                    module.Comp.StoredItems.Remove(slot.HandId);
-                }
-                else
-                {
-                    RemComp<UnremoveableComponent>(held.Value);
-                    _container.Insert(held.Value, container);
-                    module.Comp.StoredItems[slot.HandId] = held.Value;
-                }
+                RemComp<UnremoveableComponent>(held.Value);
+                _container.Insert(held.Value, container);
+                module.Comp.StoredItems[slot.HandId] = held.Value;
             }
             else
             {
+                if (held is not null)
+                    PredictedQueueDel(held.Value);
+
                 module.Comp.StoredItems.Remove(slot.HandId);
             }
 

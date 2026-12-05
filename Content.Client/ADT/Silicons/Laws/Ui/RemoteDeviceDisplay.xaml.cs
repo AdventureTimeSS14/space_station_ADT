@@ -16,6 +16,8 @@ public sealed partial class RemoteDeviceDisplay : Control
 
     private string _name = string.Empty;
 
+    private readonly SpriteSystem _sprites = IoCManager.Resolve<IEntityManager>().System<SpriteSystem>();
+
     public RemoteDeviceDisplay(RemoteDevicesData device)
     {
         RobustXamlLoader.Load(this);
@@ -36,10 +38,7 @@ public sealed partial class RemoteDeviceDisplay : Control
         NameLabel.Text = device.Name;
 
         if (device.Sprite != null)
-        {
-            var sprites = IoCManager.Resolve<IEntityManager>().System<SpriteSystem>();
-            DeviceSprite.Texture = sprites.Frame0(device.Sprite);
-        }
+            DeviceSprite.Texture = _sprites.Frame0(device.Sprite);
 
         TakeControlButton.Disabled = device.Status != RemoteDeviceStatus.Ready;
         TakeControlButton.ToolTip = DescribeStatus(device);

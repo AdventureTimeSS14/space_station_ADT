@@ -67,20 +67,12 @@ public sealed partial class ADTBorgStorageModuleSystem : EntitySystem
 
     private void OnInsertAttempt(Entity<ADTBorgStorageModuleComponent> ent, ref BorgModuleInsertAttemptEvent args)
     {
-        if (args.Cancelled)
-            return;
-
-        if (!TryComp<BorgChassisComponent>(args.ChassisEnt, out var chassis))
-            return;
-
-        foreach (var module in chassis.ModuleContainer.ContainedEntities)
+        if (!args.Cancelled
+            && _borg.TryGetStorageModule(args.ChassisEnt, out var installed)
+            && installed != ent.Owner)
         {
-            if (module != ent.Owner && HasComp<ADTBorgStorageModuleComponent>(module))
-            {
-                args.Cancelled = true;
-                args.Reason = Loc.GetString("adt-borg-storage-duplicate");
-                return;
-            }
+            args.Cancelled = true;
+            args.Reason = Loc.GetString("adt-borg-storage-duplicate");
         }
     }
 }

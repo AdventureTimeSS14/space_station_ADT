@@ -194,10 +194,8 @@ public abstract partial class SharedBorgSystem
             if (!_moduleQuery.TryGetComponent(moduleEnt, out var moduleComp))
                 continue;
 
-            // ADT-Tweak start
-            if (ModuleStaysActiveOnShutdown(moduleEnt))
+            if (!moduleComp.DeactivatesWithBorg) // ADT-Tweak
                 continue;
-            // ADT-Tweak end
 
             UninstallModule(borg, (moduleEnt, moduleComp));
         }
@@ -213,22 +211,6 @@ public abstract partial class SharedBorgSystem
     }
 
     // ADT-Tweak start
-    public bool ModuleCountsTowardsCapacity(EntityUid module)
-    {
-        if (HasComp<ADTBorgStorageModuleComponent>(module))
-            return false;
-
-        return !TryComp<ComponentBorgModuleComponent>(module, out var compModule) || compModule.CountsTowardsCapacity;
-    }
-
-    public bool ModuleStaysActiveOnShutdown(EntityUid module)
-    {
-        if (HasComp<ADTBorgStorageModuleComponent>(module))
-            return true;
-
-        return TryComp<ComponentBorgModuleComponent>(module, out var compModule) && !compModule.DeactivatesWithBorg;
-    }
-
     public int CountOccupiedModuleSlots(Entity<BorgChassisComponent?> chassis)
     {
         if (!Resolve(chassis, ref chassis.Comp))
@@ -237,10 +219,8 @@ public abstract partial class SharedBorgSystem
         var count = 0;
         foreach (var moduleEnt in chassis.Comp.ModuleContainer.ContainedEntities)
         {
-            if (!ModuleCountsTowardsCapacity(moduleEnt))
-                continue;
-
-            count++;
+            if (_moduleQuery.TryGetComponent(moduleEnt, out var module) && module.CountsTowardsCapacity)
+                count++;
         }
 
         return count;
@@ -258,7 +238,6 @@ public abstract partial class SharedBorgSystem
         return false;
     }
 
-    // ADT-Tweak start
     public bool TryGetStorageModule(Entity<BorgChassisComponent?> chassis, [NotNullWhen(true)] out EntityUid? module)
     {
         if (Resolve(chassis, ref chassis.Comp))
@@ -276,7 +255,6 @@ public abstract partial class SharedBorgSystem
         module = null;
         return false;
     }
-    // ADT-Tweak end
 
     public bool TryGetHostBorgChassis(EntityUid brain, out EntityUid chassis)
     {

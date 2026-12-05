@@ -818,15 +818,16 @@
     - state: generic
     - state: icon-jet
       sprite: ADT/Objects/Specific/Robotics/borgmodule.rsi
-  - type: ComponentBorgModule
+  - type: BorgModule
     countsTowardsCapacity: false
+  - type: ComponentBorgModule
     components:
     - type: Jetpack
       moleUsage: 0
       acceleration: 1
       friction: 0.25
       weightlessModifier: 1.2
-    - type: ADTBorgJetpack
+      alert: ADTBorgJetpack
 
 - type: entity
   id: BorgModuleMedgun
@@ -892,8 +893,9 @@
     layers:
     - state: generic
     - state: icon-xenoborg-shield
-  - type: ComponentBorgModule
+  - type: BorgModule
     countsTowardsCapacity: false
+  - type: ComponentBorgModule
     components:
     - type: FlashImmunity
 
@@ -907,9 +909,10 @@
     layers:
     - state: generic
     - state: icon-gps
-  - type: ComponentBorgModule
+  - type: BorgModule
     countsTowardsCapacity: false
     deactivatesWithBorg: false
+  - type: ComponentBorgModule
     components:
     - type: TriggerOnMobstateChange
       mobState:
@@ -947,9 +950,10 @@
     layers:
     - state: security
     - state: icon-tools
-  - type: ComponentBorgModule
+  - type: BorgModule
     countsTowardsCapacity: false
     deactivatesWithBorg: false
+  - type: ComponentBorgModule
     components:
     - type: ADTBorgSelfRepair
       wispProto: ADTBorgRepairOrb
