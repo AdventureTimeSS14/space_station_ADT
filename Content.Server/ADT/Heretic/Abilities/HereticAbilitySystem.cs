@@ -45,6 +45,7 @@ using Content.Shared.Chemistry.EntitySystems;
 using Content.Server.Heretic.Components;
 using Content.Shared.Temperature.Components;
 using Content.Server.Weapons.Ranged.Systems;
+using Content.Shared.ADT.Heretic;
 using Content.Shared.ADT.Heretic.Common;
 using Content.Shared.ADT.Heretic.Components;
 using Content.Shared.ADT.Heretic.Systems.Abilities;
@@ -111,9 +112,15 @@ public sealed partial class HereticAbilitySystem : SharedHereticAbilitySystem
     [Dependency] private MovementSpeedModifierSystem _modifier = default!;
     [Dependency] private InventorySystem _inventory = default!;
     [Dependency] private SleepingSystem _sleep = default!;
+    [Dependency] private HereticTrackTargetSystem _trackTarget = default!;
 
     private static readonly ProtoId<HereticRitualPrototype> BladeBladeRitual = "BladeBlade";
+    private static readonly SoundPathSpecifier LivingHeartBeatSound = new("/Audio/ADT/Heretic/heartbeat.ogg");
+    private static readonly TimeSpan LivingHeartArrowDuration = TimeSpan.FromSeconds(2);
 
+    private const float LivingHeartMaxSoundDistance = 50f;
+    private const float LivingHeartSoundDropoff = 0.5f;
+    private const float LivingHeartCasterVolume = -3f;
     private const float LeechingWalkUpdateInterval = 1f;
     private const float AscendedRustHealMultiplier = 10f;
     private float _accumulator;
@@ -164,6 +171,7 @@ public sealed partial class HereticAbilitySystem : SharedHereticAbilitySystem
 
         _store.ToggleUi(args.Performer, ent, store);
     }
+
     private void OnMansusGrasp(EventHereticMansusGrasp args)
     {
         if (!TryUseAbility(args, false))
@@ -287,6 +295,7 @@ public sealed partial class HereticAbilitySystem : SharedHereticAbilitySystem
 
         _ui.OpenUi((mind, uic), HereticLivingHeartKey.Key, uid);
     }
+
     private void OnLivingHeartActivate(EventHereticLivingHeartActivate args)
     {
         string loc;
@@ -332,14 +341,15 @@ public sealed partial class HereticAbilitySystem : SharedHereticAbilitySystem
 
             var distance = vector.Length();
 
-            if (isOnStation && distance <= 50f)
-                _aud.PlayGlobal(new SoundPathSpecifier("/Audio/ADT/Heretic/heartbeat.ogg"), target.Value, AudioParams.Default.WithVolume(-distance * 0.5f)); // steep dropoff so it's more impactful when they're close
+            if (isOnStation && distance <= LivingHeartMaxSoundDistance)
+                _aud.PlayGlobal(LivingHeartBeatSound, target.Value, AudioParams.Default.WithVolume(-distance * LivingHeartSoundDropoff)); // steep dropoff so it's more impactful when they're close
+
+            RaiseNetworkEvent(new LivingHeartArrowEvent(targetMapCoords, LivingHeartArrowDuration), uid);
+            _trackTarget.ShowBeam(uid, target.Value);
         }
 
         Popup.PopupEntity(loc, uid, uid, PopupType.Medium);
-        _aud.PlayGlobal(new SoundPathSpecifier("/Audio/ADT/Heretic/heartbeat.ogg"), uid, AudioParams.Default.WithVolume(-3f));
-
-        EntitySystem.Get<HereticTrackTargetSystem>().ShowBeam(uid, target.Value);
+        _aud.PlayGlobal(LivingHeartBeatSound, uid, AudioParams.Default.WithVolume(LivingHeartCasterVolume));
     }
 
     // ADT: radio channel instead of CollectiveMind
@@ -395,6 +405,7 @@ public sealed partial class HereticAbilitySystem : SharedHereticAbilitySystem
         Popup.PopupEntity(Loc.GetString("heretic-manselink-start-target"), args.Target, args.Target, PopupType.MediumCaution);
         DoAfter.TryStartDoAfter(dargs);
     }
+
     private void OnMansusLinkDoafter(HereticMansusLinkDoAfter args)
     {
         if (args.Cancelled)

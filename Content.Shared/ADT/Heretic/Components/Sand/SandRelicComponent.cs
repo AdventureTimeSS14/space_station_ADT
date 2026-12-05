@@ -31,7 +31,6 @@ public sealed partial class SandRelicComponent : Component
     [DataField]
     public TimeSpan NextReturn;
 
-    [DataField]
     public EntityUid? TempAnchor;
 
     [DataField]

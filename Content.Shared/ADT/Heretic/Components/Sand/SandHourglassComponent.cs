@@ -13,10 +13,10 @@ public enum SandHourglassVisuals : byte
 [RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
 public sealed partial class SandHourglassComponent : Component
 {
-    [DataField, AutoNetworkedField]
+    [AutoNetworkedField]
     public EntityUid Owner;
 
-    [DataField, AutoNetworkedField]
+    [AutoNetworkedField]
     public EntityUid? RecordedTarget;
 
     [DataField, AutoNetworkedField]

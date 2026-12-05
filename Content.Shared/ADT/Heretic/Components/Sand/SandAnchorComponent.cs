@@ -5,7 +5,7 @@ namespace Content.Shared.ADT.Heretic.Components;
 [RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
 public sealed partial class SandAnchorComponent : Component
 {
-    [DataField, AutoNetworkedField]
+    [AutoNetworkedField]
     public EntityUid Owner;
 
     [DataField, AutoNetworkedField]

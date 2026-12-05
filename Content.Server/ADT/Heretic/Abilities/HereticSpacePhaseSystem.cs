@@ -1,10 +1,16 @@
+using Content.Server.ADT.Heretic.Components;
 using Content.Server.Polymorph.Systems;
 using Content.Server.Popups;
 using Content.Shared.ADT.Heretic.Abilities;
 using Content.Shared.ADT.Heretic.Systems;
 using Content.Shared.Hands.Components;
 using Content.Shared.Hands.EntitySystems;
+using Content.Shared.Item;
 using Content.Shared.Maps;
+using Content.Shared.Mobs.Components;
+using Content.Shared.Polymorph.Components;
+using Content.Shared.Weapons.Melee.Events;
+using Content.Shared.Weapons.Ranged.Events;
 using Robust.Shared.Containers;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
@@ -26,6 +32,9 @@ public sealed partial class HereticSpacePhaseSystem : EntitySystem
     {
         base.Initialize();
         SubscribeLocalEvent<EventHereticSpacePhase>(OnPhase);
+        SubscribeLocalEvent<SpacePhaseComponent, PickupAttemptEvent>(OnPickupAttempt);
+        SubscribeLocalEvent<SpacePhaseComponent, MeleeAttackEvent>(OnMeleeAttack);
+        SubscribeLocalEvent<SpacePhaseComponent, ShotAttemptedEvent>(OnShotAttempted);
     }
 
     private void OnPhase(EventHereticSpacePhase args)
@@ -56,6 +65,8 @@ public sealed partial class HereticSpacePhaseSystem : EntitySystem
             return;
 
         var body = morphed.Value;
+        EnsureComp<SpacePhaseComponent>(body);
+
         if (TryComp<HandsComponent>(body, out var handsComp))
         {
             if (handsComp.Hands.Count == 0)
@@ -73,5 +84,43 @@ public sealed partial class HereticSpacePhaseSystem : EntitySystem
                 }
             }
         }
+    }
+
+    private void OnPickupAttempt(Entity<SpacePhaseComponent> ent, ref PickupAttemptEvent args)
+    {
+        if (HasComp<MobStateComponent>(args.Item))
+        {
+            args.Cancel();
+            return;
+        }
+
+        ConsumeAction(ent);
+    }
+
+    private void OnMeleeAttack(Entity<SpacePhaseComponent> ent, ref MeleeAttackEvent args)
+    {
+        ConsumeAction(ent);
+    }
+
+    private void OnShotAttempted(Entity<SpacePhaseComponent> ent, ref ShotAttemptedEvent args)
+    {
+        if (args.Cancelled)
+            return;
+
+        ConsumeAction(ent);
+    }
+
+    private void ConsumeAction(Entity<SpacePhaseComponent> ent)
+    {
+        if (ent.Comp.ActionsRemaining <= 0)
+            return;
+
+        ent.Comp.ActionsRemaining--;
+
+        if (ent.Comp.ActionsRemaining > 0)
+            return;
+
+        if (TryComp<PolymorphedEntityComponent>(ent.Owner, out var morphed))
+            _poly.Revert((ent.Owner, morphed));
     }
 }

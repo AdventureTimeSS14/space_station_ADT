@@ -10,7 +10,7 @@ namespace Content.Shared.ADT.Heretic.Components;
 [RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
 public sealed partial class VoidConduitComponent : Component
 {
-    [DataField, AutoNetworkedField]
+    [AutoNetworkedField]
     public EntityUid Owner;
 
     [DataField, AutoNetworkedField]
