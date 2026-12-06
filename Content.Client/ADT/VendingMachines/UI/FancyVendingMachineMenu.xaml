@@ -1,5 +1,6 @@
 <controls:FancyWindow
     xmlns="https://spacestation14.io"
+    xmlns:gfx="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client"
     xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
     MinSize="780 420"
     SetSize="850 520">
@@ -8,6 +9,7 @@
         Orientation="Vertical"
         VerticalExpand="True"
         HorizontalExpand="True"
+        Margin="4"
         SeparationOverride="5">
         <LineEdit
             Name="SearchBar"
@@ -19,9 +21,11 @@
             SeparationOverride="5">
             <PanelContainer
                 Name="CategoryBarPanel"
-                StyleClasses="PanelDeep"
                 SetWidth="152"
                 Visible="False">
+                <PanelContainer.PanelOverride>
+                    <gfx:StyleBoxFlat BackgroundColor="#1B1B1E"/>
+                </PanelContainer.PanelOverride>
                 <ScrollContainer
                     HScrollEnabled="False"
                     VerticalExpand="True">
@@ -33,12 +37,13 @@
                 </ScrollContainer>
             </PanelContainer>
             <PanelContainer
-                StyleClasses="PanelDeep"
                 VerticalExpand="True"
                 HorizontalExpand="True">
+                <PanelContainer.PanelOverride>
+                    <gfx:StyleBoxFlat BackgroundColor="#1B1B1E"/>
+                </PanelContainer.PanelOverride>
                 <controls:ListContainer
                     Name="VendingContents"
-                    Margin="4"
                     SeparationOverride="0"/>
                 <Label
                     Name="EmptyLabel"
