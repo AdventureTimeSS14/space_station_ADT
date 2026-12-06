@@ -28,6 +28,7 @@ adt-artillery-charging = Подготовка выстрела
 adt-artillery-insufficient-power = Недостаточно мощности
 adt-artillery-power = Питание: { $received } / { $required } кВт
 adt-artillery-map-heading = Карта наведения
+adt-artillery-map-name = Карта { $id }
 adt-artillery-no-map = MAP недоступна
 adt-artillery-no-map-data = Нет плана станции. Доступен ввод X/Y.
 adt-artillery-map-help = ЛКМ - цель · перетаскивание - обзор · колесо - масштаб

@@ -70,9 +70,26 @@ public sealed class ArtilleryConsoleSelectMapMessage : BoundUserInterfaceMessage
 public sealed class ArtilleryConsoleSelectTargetMessage : BoundUserInterfaceMessage
 {
     public readonly MapCoordinates? Target;
+    public readonly uint RequestId;
 
-    public ArtilleryConsoleSelectTargetMessage(MapCoordinates? target)
+    public ArtilleryConsoleSelectTargetMessage(MapCoordinates? target, uint requestId)
     {
+        Target = target;
+        RequestId = requestId;
+    }
+}
+
+[Serializable, NetSerializable]
+public sealed class ArtilleryConsoleTargetResultMessage : BoundUserInterfaceMessage
+{
+    public readonly uint RequestId;
+    public readonly MapId SelectedMap;
+    public readonly MapCoordinates? Target;
+
+    public ArtilleryConsoleTargetResultMessage(uint requestId, MapId selectedMap, MapCoordinates? target)
+    {
+        RequestId = requestId;
+        SelectedMap = selectedMap;
         Target = target;
     }
 }
@@ -80,6 +97,12 @@ public sealed class ArtilleryConsoleSelectTargetMessage : BoundUserInterfaceMess
 [Serializable, NetSerializable]
 public sealed class ArtilleryConsoleFireMessage : BoundUserInterfaceMessage
 {
+    public readonly MapCoordinates Target;
+
+    public ArtilleryConsoleFireMessage(MapCoordinates target)
+    {
+        Target = target;
+    }
 }
 
 [Serializable, NetSerializable]

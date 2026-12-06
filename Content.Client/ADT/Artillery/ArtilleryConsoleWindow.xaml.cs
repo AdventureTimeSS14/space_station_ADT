@@ -26,7 +26,7 @@ public sealed partial class ArtilleryConsoleWindow : FancyWindow, IComputerWindo
     private ArtilleryConsoleBoundUserInterfaceState? _state;
     private List<ArtilleryMapEntry> _maps = new();
     private MapId _selectedMap = MapId.Nullspace;
-    private MapCoordinates? _pendingTarget;
+    private uint _targetRequestId;
     private bool _hasPendingTarget;
     private bool _updatingCoordinates;
     private bool _editingCoordinates;
@@ -50,7 +50,6 @@ public sealed partial class ArtilleryConsoleWindow : FancyWindow, IComputerWindo
             if (args.Id < 0 || args.Id >= _maps.Count)
                 return;
 
-            MapSelector.SelectId(args.Id);
             _computerBoundUserInterface?.SendMessage(new ArtilleryConsoleSelectMapMessage(_maps[args.Id].MapId));
         };
         CenterTargetButton.OnPressed += _ => TargetMap.CenterOnTarget();
@@ -61,7 +60,7 @@ public sealed partial class ArtilleryConsoleWindow : FancyWindow, IComputerWindo
                 return;
 
             SetTarget(target, true);
-            _computerBoundUserInterface?.SendMessage(new ArtilleryConsoleFireMessage());
+            _computerBoundUserInterface?.SendMessage(new ArtilleryConsoleFireMessage(target));
         };
         ToggleButton.OnToggled += _ => _computerBoundUserInterface?.SendMessage(new ArtilleryConsoleToggleMessage());
     }
@@ -110,9 +109,6 @@ public sealed partial class ArtilleryConsoleWindow : FancyWindow, IComputerWindo
             _editingCoordinates = false;
         }
 
-        if (_hasPendingTarget && state.Target == _pendingTarget)
-            _hasPendingTarget = false;
-
         if (!_hasPendingTarget && !_editingCoordinates)
             SetTarget(state.Target);
 
@@ -134,6 +130,17 @@ public sealed partial class ArtilleryConsoleWindow : FancyWindow, IComputerWindo
             ? StyleClass.StatusGood
             : state.HasCannon ? StyleClass.StatusWarning : StyleClass.StatusBad);
         UpdateTargetControls();
+    }
+
+    public void ReceiveMessage(BoundUserInterfaceMessage message)
+    {
+        if (message is not ArtilleryConsoleTargetResultMessage result ||
+            !_hasPendingTarget || result.RequestId != _targetRequestId)
+            return;
+
+        _hasPendingTarget = false;
+        if (!_editingCoordinates && result.SelectedMap == _selectedMap)
+            SetTarget(result.Target);
     }
 
     private void OnCoordinatesChanged()
@@ -168,9 +175,8 @@ public sealed partial class ArtilleryConsoleWindow : FancyWindow, IComputerWindo
 
         if (send)
         {
-            _pendingTarget = target;
             _hasPendingTarget = true;
-            _computerBoundUserInterface?.SendMessage(new ArtilleryConsoleSelectTargetMessage(target));
+            _computerBoundUserInterface?.SendMessage(new ArtilleryConsoleSelectTargetMessage(target, ++_targetRequestId));
         }
 
         UpdateTargetControls();

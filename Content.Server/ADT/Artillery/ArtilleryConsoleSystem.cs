@@ -150,11 +150,13 @@ public sealed class ArtilleryConsoleSystem : EntitySystem
     {
         TrySelectTarget((uid, comp), msg.Actor, msg.Target);
         UpdateUi(uid, comp);
+        _ui.ServerSendUiMessage(uid, ArtilleryConsoleUiKey.Key,
+            new ArtilleryConsoleTargetResultMessage(msg.RequestId, comp.SelectedMap, comp.Target), msg.Actor);
     }
 
     private void OnFire(EntityUid uid, ArtilleryConsoleComponent comp, ArtilleryConsoleFireMessage msg)
     {
-        TryFire((uid, comp), msg.Actor);
+        TryFire((uid, comp), msg.Actor, msg.Target);
         UpdateUi(uid, comp);
     }
 
@@ -193,14 +195,14 @@ public sealed class ArtilleryConsoleSystem : EntitySystem
         return true;
     }
 
-    public bool TryFire(Entity<ArtilleryConsoleComponent> ent, EntityUid actor)
+    public bool TryFire(Entity<ArtilleryConsoleComponent> ent, EntityUid actor, MapCoordinates target)
     {
         if (!CanUse(actor, ent.Owner) ||
             !TryGetCannon(ent, out var cannonUid, out var cannon) ||
+            ent.Comp.Target != target ||
             !CanFire(ent.Comp, cannonUid, cannon))
             return false;
 
-        var target = ent.Comp.Target!.Value;
         cannon.NextFireTime = _timing.CurTime + TimeSpan.FromMinutes(cannon.CooldownMinutes);
         var fireEvent = new ArtilleryCannonFireEvent(target);
         RaiseLocalEvent(cannonUid, ref fireEvent);
@@ -489,7 +491,7 @@ public sealed class ArtilleryConsoleSystem : EntitySystem
             return true;
 
         if (!quiet)
-            _popup.PopupEntity(Loc.GetString("adt-artillery-permission-denied"), console, user);
+            _popup.PopupEntity(Loc.GetString("bluespace-artillery-permission-denied"), console, user);
         return false;
     }
 }
