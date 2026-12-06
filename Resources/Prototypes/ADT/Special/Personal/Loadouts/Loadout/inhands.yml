@@ -82,3 +82,39 @@
   id: ADTSatchelErichStohl
   inhand:
   - ADTClothingBackpackSatchelErichStohl
+
+- type: loadout
+  sponsorOnly: true
+  id: ADTBriefcaseArbitratorCapeIllumy
+  inhand:
+  - ADTBriefcaseBrownArbitratorCapeIllumy
+
+- type: loadout
+  sponsorOnly: true
+  id: ADTBriefcaseDeadLamentMarksman
+  inhand:
+  - ADTBriefcaseBrownDeadLamentMarksman
+
+- type: loadout
+  sponsorOnly: true
+  id: ADTBriefcaseDeadLamentIronLotus
+  inhand:
+  - ADTBriefcaseBrownDeadLamentIronLotus
+
+- type: loadout
+  sponsorOnly: true
+  id: ADTBriefcaseDerTropischeInselClimber
+  inhand:
+  - ADTBriefcaseBrownDerTropischeInselClimber
+
+- type: loadout
+  sponsorOnly: true
+  id: ADTBeltHolsterBarCow
+  inhand:
+  - ADTClothingBeltHolsterBarCow
+
+- type: loadout
+  sponsorOnly: true
+  id: ADTBeltBarCow
+  inhand:
+  - ADTClothingBeltBarCow
