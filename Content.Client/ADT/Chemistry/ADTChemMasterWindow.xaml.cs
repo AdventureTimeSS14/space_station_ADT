@@ -1331,7 +1331,7 @@ namespace Content.Client.ADT.Chemistry
             for (int i = 0; i < reagentList.Count - 1; i++)
             {
                 var (reagentId, selectedAmount) = reagentList[i];
-                var scaledAmount = FixedPoint2.New(selectedAmount * dosage / totalSelectedAmount.Double());
+                var scaledAmount = FixedPoint2.New((double)selectedAmount * dosage / totalSelectedAmount.Double());
                 reagentAmounts[reagentId] = scaledAmount;
                 totalForWithdrawal += scaledAmount;
             }
@@ -1363,15 +1363,18 @@ namespace Content.Client.ADT.Chemistry
                 }
             }
 
-            return string.Join("/", parts);
+            var label = string.Join("/", parts);
+            return label.Length > ADTADTChemMaster.LabelMaxLength
+                ? label[..(int)ADTADTChemMaster.LabelMaxLength]
+                : label;
         }
 
         private bool LabelIsAuto => LabelLine.Length == 0 || LabelLine == _lastAutoLabel;
 
         private void SetAutoLabel(string label)
         {
-            _lastAutoLabel = label;
             LabelLine = label;
+            _lastAutoLabel = LabelLine;
         }
 
         private void UpdateLabelFromState()
