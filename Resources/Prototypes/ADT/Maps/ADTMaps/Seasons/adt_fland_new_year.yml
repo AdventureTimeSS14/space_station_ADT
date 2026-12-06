@@ -1,7 +1,7 @@
 - type: gameMap
   id: ADT_Fland_New_Year
   mapName: 'Fland Installation'
-  mapPath: /Maps/ADTMaps/ADTStations/adt_fland.yml
+  mapPath: /Maps/ADT/Season/NewYear/adt_fland_new_year.yml
   minPlayers: 60
   stations:
     ADT_Fland:
