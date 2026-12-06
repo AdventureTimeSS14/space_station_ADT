@@ -775,6 +775,7 @@
 - type: tile
   id: ADTFloorDarkCorner
   name: adt-tiles-floor-dark-corner
+  suffix: право-низ
   sprite: /Textures/ADT/Tiles/floors/dark-corner.png
   parent: BaseStationTile
   variants: 4
@@ -788,24 +789,28 @@
 
 - type: tile
   id: ADTFloorDarkCorner1
+  suffix: право-верх
   sprite: /Textures/ADT/Tiles/floors/dark-corner-1.png
   parent: ADTFloorDarkCorner
   variants: 1
 
 - type: tile
   id: ADTFloorDarkCorner2
+  suffix: лево-верх
   sprite: /Textures/ADT/Tiles/floors/dark-corner-2.png
   parent: ADTFloorDarkCorner
   variants: 1
 
 - type: tile
   id: ADTFloorDarkCorner3
+  suffix: лево-низ
   sprite: /Textures/ADT/Tiles/floors/dark-corner-3.png
   parent: ADTFloorDarkCorner
   variants: 1
 
 - type: tile
   id: ADTFloorDarkEdge
+  suffix: лево
   name: adt-tiles-floor-dark-edge
   sprite: /Textures/ADT/Tiles/floors/dark-edge.png
   parent: BaseStationTile
@@ -820,18 +825,21 @@
 
 - type: tile
   id: ADTFloorDarkEdge1
+  suffix: низ
   sprite: /Textures/ADT/Tiles/floors/dark-edge-1.png
   parent: ADTFloorDarkEdge
   variants: 1
 
 - type: tile
   id: ADTFloorDarkEdge2
+  suffix: право
   sprite: /Textures/ADT/Tiles/floors/dark-edge-2.png
   parent: ADTFloorDarkEdge
   variants: 1
 
 - type: tile
   id: ADTFloorDarkEdge3
+  suffix: верх
   sprite: /Textures/ADT/Tiles/floors/dark-edge-3.png
   parent: ADTFloorDarkEdge
   variants: 1
@@ -860,6 +868,7 @@
 
 - type: tile
   id: ADTFloorDarkPlasticCorner
+  suffix: право-низ
   name: adt-tiles-floor-dark-plastic-corner
   sprite: /Textures/ADT/Tiles/floors/dark-plastic-corner.png
   parent: BaseStationTile
@@ -874,24 +883,28 @@
 
 - type: tile
   id: ADTFloorDarkPlasticCorner1
+  suffix: право-верх
   sprite: /Textures/ADT/Tiles/floors/dark-plastic-corner-1.png
   parent: ADTFloorDarkPlasticCorner
   variants: 1
 
 - type: tile
   id: ADTFloorDarkPlasticCorner2
+  suffix: лево-верх
   sprite: /Textures/ADT/Tiles/floors/dark-plastic-corner-2.png
   parent: ADTFloorDarkPlasticCorner
   variants: 1
 
 - type: tile
   id: ADTFloorDarkPlasticCorner3
+  suffix: лево-низ
   sprite: /Textures/ADT/Tiles/floors/dark-plastic-corner-3.png
   parent: ADTFloorDarkPlasticCorner
   variants: 1
 
 - type: tile
   id: ADTFloorDarkPlasticEdge
+  suffix: лево
   name: adt-tiles-floor-dark-plastic-edge
   sprite: /Textures/ADT/Tiles/floors/dark-plastic-edge.png
   parent: BaseStationTile
@@ -906,18 +919,21 @@
 
 - type: tile
   id: ADTFloorDarkPlasticEdge1
+  suffix: низ
   sprite: /Textures/ADT/Tiles/floors/dark-plastic-edge-1.png
   parent: ADTFloorDarkPlasticEdge
   variants: 1
 
 - type: tile
   id: ADTFloorDarkPlasticEdge2
+  suffix: право
   sprite: /Textures/ADT/Tiles/floors/dark-plastic-edge-2.png
   parent: ADTFloorDarkPlasticEdge
   variants: 1
 
 - type: tile
   id: ADTFloorDarkPlasticEdge3
+  suffix: верх
   sprite: /Textures/ADT/Tiles/floors/dark-plastic-edge-3.png
   parent: ADTFloorDarkPlasticEdge
   variants: 1
@@ -938,6 +954,7 @@
 
 - type: tile
   id: ADTFloorSteelCorner
+  suffix: право-низ
   name: adt-tiles-floor-steel-corner
   sprite: /Textures/ADT/Tiles/floors/steel-corner.png
   parent: BaseStationTile
@@ -952,24 +969,28 @@
 
 - type: tile
   id: ADTFloorSteelCorner1
+  suffix: право-верх
   sprite: /Textures/ADT/Tiles/floors/steel-corner-1.png
   parent: ADTFloorSteelCorner
   variants: 1
 
 - type: tile
   id: ADTFloorSteelCorner2
+  suffix: лево-верх
   sprite: /Textures/ADT/Tiles/floors/steel-corner-2.png
   parent: ADTFloorSteelCorner
   variants: 1
 
 - type: tile
   id: ADTFloorSteelCorner3
+  suffix: лево-низ
   sprite: /Textures/ADT/Tiles/floors/steel-corner-3.png
   parent: ADTFloorSteelCorner
   variants: 1
 
 - type: tile
   id: ADTFloorSteelEdge
+  suffix: лево
   name: adt-tiles-floor-steel-edge
   sprite: /Textures/ADT/Tiles/floors/steel-edge.png
   parent: BaseStationTile
@@ -984,18 +1005,21 @@
 
 - type: tile
   id: ADTFloorSteelEdge1
+  suffix: низ
   sprite: /Textures/ADT/Tiles/floors/steel-edge-1.png
   parent: ADTFloorSteelEdge
   variants: 1
 
 - type: tile
   id: ADTFloorSteelEdge2
+  suffix: право
   sprite: /Textures/ADT/Tiles/floors/steel-edge-2.png
   parent: ADTFloorSteelEdge
   variants: 1
 
 - type: tile
   id: ADTFloorSteelEdge3
+  suffix: верх
   sprite: /Textures/ADT/Tiles/floors/steel-edge-3.png
   parent: ADTFloorSteelEdge
   variants: 1
@@ -1016,6 +1040,7 @@
 
 - type: tile
   id: ADTFloorWhiteCorner
+  suffix: право-низ
   name: adt-tiles-floor-white-corner
   sprite: /Textures/ADT/Tiles/floors/white-corner.png
   parent: BaseStationTile
@@ -1030,24 +1055,28 @@
 
 - type: tile
   id: ADTFloorWhiteCorner1
+  suffix: право-верх
   sprite: /Textures/ADT/Tiles/floors/white-corner-1.png
   parent: ADTFloorWhiteCorner
   variants: 1
 
 - type: tile
   id: ADTFloorWhiteCorner2
+  suffix: лево-верх
   sprite: /Textures/ADT/Tiles/floors/white-corner-2.png
   parent: ADTFloorWhiteCorner
   variants: 1
 
 - type: tile
   id: ADTFloorWhiteCorner3
+  suffix: лево-низ
   sprite: /Textures/ADT/Tiles/floors/white-corner-3.png
   parent: ADTFloorWhiteCorner
   variants: 1
 
 - type: tile
   id: ADTFloorWhiteEdge
+  suffix: лево
   name: adt-tiles-floor-white-edge
   sprite: /Textures/ADT/Tiles/floors/white-edge.png
   parent: BaseStationTile
@@ -1062,18 +1091,21 @@
 
 - type: tile
   id: ADTFloorWhiteEdge1
+  suffix: низ
   sprite: /Textures/ADT/Tiles/floors/white-edge-1.png
   parent: ADTFloorWhiteEdge
   variants: 1
 
 - type: tile
   id: ADTFloorWhiteEdge2
+  suffix: право
   sprite: /Textures/ADT/Tiles/floors/white-edge-2.png
   parent: ADTFloorWhiteEdge
   variants: 1
 
 - type: tile
   id: ADTFloorWhiteEdge3
+  suffix: верх
   sprite: /Textures/ADT/Tiles/floors/white-edge-3.png
   parent: ADTFloorWhiteEdge
   variants: 1
