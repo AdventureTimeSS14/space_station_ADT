@@ -1,0 +1,105 @@
+- type: entity
+  abstract: true
+  parent: [FoodBaseTrash, FoodOpenableBase]
+  id: ADTFoodTinSmallBase
+  name: tin
+  description: A tin of something, sealed tight.
+  components:
+  - type: Solution
+    solution:
+      maxVol: 20 # about 400-450ml
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 15
+      - ReagentId: Sugar
+        Quantity: 3
+      - ReagentId: TableSalt
+        Quantity: 2
+  - type: Openable
+    openableByHand: false
+    sound:
+      path: /Audio/Items/can_open3.ogg
+  - type: Destructible
+    thresholds:
+    # if tinned food is nuked just delete it, no sound
+    - trigger:
+        !type:DamageTrigger
+        damage: 50
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+    - trigger:
+        !type:DamageTrigger
+        damage: 6
+      behaviors:
+      - !type:OpenBehavior
+  - type: Item
+    sprite: Objects/Consumable/Food/snacks.rsi
+    heldPrefix: packet
+    size: Tiny
+  - type: DamageOnLand
+    damage:
+      types:
+        Blunt: 3
+  - type: DamageOtherOnHit
+    damage:
+      types:
+        Blunt: 3
+  - type: Damageable
+  - type: Injurable
+    damageContainer: Inorganic
+  - type: StaticPrice
+    price: 50
+
+- type: entity
+  abstract: true
+  parent: BaseItem
+  id: ADTFoodTinSmallBaseTrash
+  name: empty tin
+  description: An empty tin. Could get a bit of metal from this.
+  components:
+  - type: Sprite
+    state: trash
+  - type: Item
+    sprite: Objects/Consumable/Food/snacks.rsi
+    heldPrefix: packet
+    size: Small
+  - type: PhysicalComposition
+    materialComposition:
+      Steel: 100
+  - type: Tag
+    tags:
+    - Trash
+
+- type: entity
+  parent: ADTFoodTinSmallBase
+  id: ADTFoodTinSmallPeaches
+  name: tinned peaches
+  description: Just a nice can of ripe peaches swimming in their own juices.
+  components:
+  - type: Item
+    storedOffset: 0,-3
+  - type: Sprite
+    sprite: ADT/Objects/Consumable/Food/Tins/small_peaches.rsi
+  - type: FlavorProfile
+    flavors:
+    - sweet
+    - funny
+  - type: Edible
+    trash:
+    - ADTFoodTinSmallPeachesTrash
+  - type: Tag
+    tags:
+    - Fruit
+  - type: Openable
+    openableByHand: true #ADT_Tweak - чтобы была возможность открыть консерву из аварийного набора ниан без ломика
+
+- type: entity
+  parent: ADTFoodTinSmallBaseTrash
+  id: ADTFoodTinSmallPeachesTrash
+  name: tinned peaches
+  components:
+  - type: Item
+    storedOffset: 0,-3
+  - type: Sprite
+    sprite: ADTObjects/Consumable/Food/Tins/peaches.rsi
