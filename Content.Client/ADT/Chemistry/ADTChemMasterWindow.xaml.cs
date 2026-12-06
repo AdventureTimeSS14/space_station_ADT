@@ -1322,8 +1322,6 @@ namespace Content.Client.ADT.Chemistry
             if (totalSelectedAmount <= 0)
                 return "";
 
-            var scale = FixedPoint2.New(dosage) / totalSelectedAmount;
-
             // Calculate amount per unit for each reagent
             var reagentAmounts = new Dictionary<ReagentId, FixedPoint2>();
             var totalForWithdrawal = FixedPoint2.Zero;
@@ -1333,7 +1331,7 @@ namespace Content.Client.ADT.Chemistry
             for (int i = 0; i < reagentList.Count - 1; i++)
             {
                 var (reagentId, selectedAmount) = reagentList[i];
-                var scaledAmount = FixedPoint2.New(selectedAmount) * scale;
+                var scaledAmount = FixedPoint2.New(selectedAmount * dosage / totalSelectedAmount.Double());
                 reagentAmounts[reagentId] = scaledAmount;
                 totalForWithdrawal += scaledAmount;
             }
