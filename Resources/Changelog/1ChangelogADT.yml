@@ -18185,3 +18185,10 @@ Entries:
     id: 2167
     pr_number: 3776
     time: '2026-12-06T20:09:50Z'
+  - author: FriendlyOne
+    changes:
+      - {message: Таракомоли снова имеют емоут "хлопать крыльями", type: Fix}
+      - {message: Таракомоли снова имеют мольский голос, type: Fix}
+    id: 2168
+    pr_number: 3771
+    time: '2026-12-06T21:19:07Z'
