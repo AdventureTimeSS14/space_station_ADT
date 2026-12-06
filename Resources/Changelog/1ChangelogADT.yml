@@ -18175,3 +18175,13 @@ Entries:
     id: 2166
     pr_number: 3765
     time: '2026-12-04T05:17:01Z'
+  - author: Filo
+    changes:
+      - {message: что добавили, type: Add}
+      - {message: что убрали, type: Remove}
+      - {message: что подправили, type: Tweak}
+      - {message: что исправили, type: Fix}
+      - {message: Добавил новые и обновил старые персональные лодауты, type: Add}
+    id: 2167
+    pr_number: 3776
+    time: '2026-12-06T20:09:50Z'
