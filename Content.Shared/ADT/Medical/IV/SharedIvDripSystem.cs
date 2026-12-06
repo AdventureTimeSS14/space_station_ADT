@@ -242,7 +242,7 @@ public abstract class SharedIvDripSystem : EntitySystem
         _popup.PopupClient(Loc.GetString("cm-iv-attach-self", ("target", to)), to, user);
 
         var others = Filter.PvsExcept(user);
-        _popup.PopupEntity(Loc.GetString("cm-iv-attach-self", ("target", others)), to, others, true);
+        _popup.PopupEntity(Loc.GetString("cm-iv-attach-self", ("target", to)), to, others, true);
     }
 
     protected void Detach(Entity<IVDripComponent> iv, bool rip, bool predict)
