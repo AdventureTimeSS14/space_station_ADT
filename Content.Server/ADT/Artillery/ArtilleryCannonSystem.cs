@@ -36,6 +36,7 @@ public sealed class ArtilleryCannonSystem : EntitySystem
     [Dependency] private ChatSystem _chat = default!;
     [Dependency] private SharedAppearanceSystem _appearance = default!;
     [Dependency] private AmbientSoundSystem _ambientSound = default!;
+    [Dependency] private MetaDataSystem _meta = default!;
 
     public override void Initialize()
     {
@@ -45,6 +46,8 @@ public sealed class ArtilleryCannonSystem : EntitySystem
 
     private void OnCannonInit(EntityUid uid, ArtilleryCannonComponent component, ComponentInit args)
     {
+        _meta.AddFlag(uid, MetaDataFlags.ExtraTransformEvents);
+
         if (TryComp<PowerConsumerComponent>(uid, out var powerConsumer))
         {
             powerConsumer.DrawRate = 0;
