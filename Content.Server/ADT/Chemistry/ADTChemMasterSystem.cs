@@ -835,8 +835,6 @@ namespace Content.Server.ADT.Chemistry
                 if (totalSelectedAmount <= 0)
                     return;
 
-                var scale = totalNeeded / totalSelectedAmount;
-
                 var perPillAmounts = new Dictionary<ReagentId, FixedPoint2>();
                 var proportionalAmounts = new Dictionary<ReagentId, FixedPoint2>();
                 var totalForWithdrawal = FixedPoint2.Zero;
@@ -846,7 +844,7 @@ namespace Content.Server.ADT.Chemistry
                 for (int i = 0; i < reagentList.Count - 1; i++)
                 {
                     var (reagent, selectedAmount) = reagentList[i];
-                    var scaledAmount = FixedPoint2.New(selectedAmount) * scale;
+                    var scaledAmount = FixedPoint2.New(selectedAmount * totalNeeded.Double() / totalSelectedAmount.Double());
                     proportionalAmounts[reagent] = scaledAmount;
                     perPillAmounts[reagent] = scaledAmount / actualPillsToCreate;
                     totalForWithdrawal += scaledAmount;
@@ -1154,9 +1152,6 @@ namespace Content.Server.ADT.Chemistry
                 if (totalSelectedAmount <= 0)
                     return;
 
-                // Scale selected amounts to match totalNeeded
-                var scale = totalNeeded / totalSelectedAmount;
-
                 // Calculate amount to withdraw for each reagent and amount per bottle
                 var perBottleAmounts = new Dictionary<ReagentId, FixedPoint2>();
                 var proportionalAmounts = new Dictionary<ReagentId, FixedPoint2>();
@@ -1167,7 +1162,7 @@ namespace Content.Server.ADT.Chemistry
                 for (int i = 0; i < reagentList.Count - 1; i++)
                 {
                     var (reagent, selectedAmount) = reagentList[i];
-                    var scaledAmount = FixedPoint2.New(selectedAmount) * scale;
+                    var scaledAmount = FixedPoint2.New(selectedAmount * totalNeeded.Double() / totalSelectedAmount.Double());
                     proportionalAmounts[reagent] = scaledAmount;
                     perBottleAmounts[reagent] = scaledAmount / actualBottlesToCreate;
                     totalForWithdrawal += scaledAmount;
