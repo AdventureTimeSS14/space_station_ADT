@@ -122,11 +122,14 @@
   - type: MindContainer
   - type: MindExaminable
   - type: CanEnterCryostorage
-  - type: InteractionPopup
-    successChance: 1
-    interactSuccessString: hugging-success-generic
-    interactSuccessSound: /Audio/Effects/thudswoosh.ogg
-    messagePerceivedByOthers: hugging-success-generic-others
+  # ADT-Tweak-Start
+  # - type: InteractionPopup
+  #   successChance: 1
+  #   interactSuccessString: hugging-success-generic
+  #   interactSuccessSound: /Audio/Effects/thudswoosh.ogg
+  #   messagePerceivedByOthers: hugging-success-generic-others
+  - type: HandEmotes
+  # ADT-Tweak-End
   - type: CanHostGuardian
   - type: NpcFactionMember
     factions:

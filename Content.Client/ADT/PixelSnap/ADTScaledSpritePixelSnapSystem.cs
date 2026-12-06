@@ -77,7 +77,8 @@ public sealed class ADTScaledSpritePixelSnapSystem : EntitySystem
                 ? state.Base
                 : sprite.Offset;
 
-            if (sprite.Scale == Vector2.One || xform.MapID != eye.Position.MapId)
+            var attachedToEntity = xform.ParentUid != xform.GridUid && xform.ParentUid != xform.MapUid;
+            if (sprite.Scale == Vector2.One || xform.MapID != eye.Position.MapId || attachedToEntity)
             {
                 if (hadState && sprite.Offset == state.Expected)
                     _sprite.SetOffset((uid, sprite), baseOffset);

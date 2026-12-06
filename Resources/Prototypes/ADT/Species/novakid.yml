@@ -3,6 +3,9 @@
   name: species-name-novakid
   roundStart: true
   prototype: MobNovakid
+  minHeight: 0.9
+  maxHeight: 1.1
+  baseHeight: 170
   defaultSkinTone: "#34a223"
   dollPrototype: ADTAppearanceNovakid
   shortDesc: species-short-desc-novakid

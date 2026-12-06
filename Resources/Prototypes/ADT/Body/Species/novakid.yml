@@ -260,22 +260,12 @@
         color: "#7e009e"
       Burn:
         sprite: Mobs/Effects/burn_damage.rsi
-  - type: InteractionPopup
-    successChance: 1
-    interactSuccessString: hugging-success-generic
-    interactSuccessSound: /Audio/Effects/thudswoosh.ogg
-    messagePerceivedByOthers: hugging-success-generic-others
   - type: TypingIndicator
     proto: ADTnovakid
   - type: LanguageSpeaker
     languages:
       GalacticCommon: Speak
       Fire: Speak
-  - type: SizeAttributeWhitelist # Frontier
-    tall: true
-    tallscale: 1.1
-    short: true
-    shortscale: 0.9
   - type: BloodCough
     postingSayDamage: blood-cough-novakid
   - type: Tag
