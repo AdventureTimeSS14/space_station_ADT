@@ -1,5 +1,5 @@
 mining-voucher-select-first = Выберите набор в начале!
-mining-voucher-unpowered = {CAPITALIZE(THE($vendor))} не запитан!
+mining-voucher-vendor-unpowered = {CAPITALIZE(THE($vendor))} не запитан!
 mining-voucher-selected = Выбран {$kit}!
 mining-voucher-crusher-name = Набор крушителя
 mining-voucher-crusher-description =
