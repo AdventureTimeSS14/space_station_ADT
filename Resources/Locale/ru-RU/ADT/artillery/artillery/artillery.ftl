@@ -13,7 +13,7 @@ artillery-console-toggle-on = ОРУДИЕ ВКЛЮЧЕНО
 artillery-console-toggle-off = ВКЛЮЧИТЬ ОРУДИЕ
 
 adt-artillery-target-heading = Целевые координаты
-adt-artillery-map-coordinates = Координаты MAP, м
+adt-artillery-map-coordinates = Координаты MAP
 adt-artillery-coordinate-x = X
 adt-artillery-coordinate-y = Y
 adt-artillery-coordinate-placeholder = 0.0
