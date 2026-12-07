@@ -18201,3 +18201,13 @@ Entries:
     id: 2169
     pr_number: 3746
     time: '2026-12-07T10:51:16Z'
+  - author: Filo
+    changes:
+      - {message: что добавили, type: Add}
+      - {message: что убрали, type: Remove}
+      - {message: что подправили, type: Tweak}
+      - {message: что исправили, type: Fix}
+      - {message: Аварийные ящики стали удобнее, type: Tweak}
+    id: 2170
+    pr_number: 3778
+    time: '2026-12-07T22:01:59Z'
