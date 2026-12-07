@@ -1,4 +1,4 @@
-using System.Linq;
+﻿using System.Linq;
 using Content.Client.UserInterface.Screens;
 using Content.Shared.ADT.CCVar; // ADT-Tweak
 using Content.Shared.CCVar;
@@ -54,6 +54,7 @@ public sealed partial class MiscTab : Control
         Control.AddOptionCheckBox(CCVars.ChatFancyNameBackground, FancyNameBackgroundsCheckBox);
         Control.AddOptionCheckBox(CCVars.StaticStorageUI, StaticStorageUI);
         Control.AddOptionCheckBox(ADTCCVars.OfferModeIndicatorsPointShow, ShowOfferModeIndicatorsCheckBox); // ADT-Tweak
+        // Job icon display is now configured at the telecommunications core. //adt-tweak
         Control.AddOptionCheckBox(ADTCCVars.EnableChatPointingIcons, ShowChatPointingIconsCheckBox); // ADT-Tweak
         Control.AddOptionCheckBox(CCVars.InterfaceChatFollowButton, ChatFollowButton);
         Control.Initialize();

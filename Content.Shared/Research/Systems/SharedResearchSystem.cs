@@ -3,7 +3,7 @@ using Content.Shared.Lathe;
 using Content.Shared.Research.Components;
 using Content.Shared.Research.Prototypes;
 using JetBrains.Annotations;
-using Robust.Shared.Configuration;
+using Robust.Shared.Configuration; //adt-tweak
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.Shared.Utility;
@@ -14,11 +14,13 @@ public abstract partial class SharedResearchSystem : EntitySystem
 {
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private SharedLatheSystem _lathe = default!;
+    //adt-tweak-start
     [Dependency] private IConfigurationManager _technologyConfig = default!;
 
     protected IConfigurationManager TechnologyConfig => _technologyConfig;
 
     public bool IsTechnologyEnabled(TechnologyPrototype tech) => tech.IsEnabled(_technologyConfig);
+    //adt-tweak-end
 
     public override void Initialize()
     {
@@ -58,18 +60,19 @@ public abstract partial class SharedResearchSystem : EntitySystem
             return new List<TechnologyPrototype>();
 
         var availableTechnologies = new List<TechnologyPrototype>();
+        // Availability now checks prototype prerequisites without calculating discipline tiers. //adt-tweak
         foreach (var tech in ProtoMan.EnumeratePrototypes<TechnologyPrototype>())
         {
-            if (IsTechnologyAvailable(component, tech))
+            if (IsTechnologyAvailable(component, tech)) //adt-tweak
                 availableTechnologies.Add(tech);
         }
 
         return availableTechnologies;
     }
 
-    public bool IsTechnologyAvailable(TechnologyDatabaseComponent component, TechnologyPrototype tech)
+    public bool IsTechnologyAvailable(TechnologyDatabaseComponent component, TechnologyPrototype tech) //adt-tweak
     {
-        if (tech.Hidden || !IsTechnologyEnabled(tech))
+        if (tech.Hidden || !IsTechnologyEnabled(tech)) //adt-tweak
             return false;
 
         if (!component.SupportedDisciplines.Contains(tech.Discipline))
@@ -108,20 +111,22 @@ public abstract partial class SharedResearchSystem : EntitySystem
     public int GetHighestDisciplineTier(TechnologyDatabaseComponent component, TechDisciplinePrototype techDiscipline)
     {
         var allTech = ProtoMan.EnumeratePrototypes<TechnologyPrototype>()
-            .Where(p => p.Discipline == techDiscipline.ID && !p.Hidden && IsTechnologyEnabled(p)).ToList();
+            .Where(p => p.Discipline == techDiscipline.ID && !p.Hidden && IsTechnologyEnabled(p)).ToList(); //adt-tweak
         var allUnlocked = new List<TechnologyPrototype>();
         foreach (var recipe in component.UnlockedTechnologies)
         {
             var proto = ProtoMan.Index<TechnologyPrototype>(recipe);
-            if (proto.Discipline != techDiscipline.ID || !IsTechnologyEnabled(proto))
+            if (proto.Discipline != techDiscipline.ID || !IsTechnologyEnabled(proto)) //adt-tweak
                 continue;
             allUnlocked.Add(proto);
         }
 
         // ADT Research Console Rework start
         var percentage = (float)component.UnlockedTechnologies
+            //adt-tweak-start
             .Select(x => ProtoMan.Index<TechnologyPrototype>(x))
             .Where(x => x.Discipline == techDiscipline.ID && IsTechnologyEnabled(x)) // ADT-Tweak
+            //adt-tweak-end
             .Count() / (float)allTech.Count * 100f;
 
         // var tier = 2; //tier 1 is always given

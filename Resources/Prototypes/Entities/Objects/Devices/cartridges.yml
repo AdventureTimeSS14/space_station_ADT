@@ -1,4 +1,4 @@
-- type: entity
+﻿- type: entity
   parent: BaseItem
   id: BasePDACartridge
   abstract: true
@@ -19,7 +19,7 @@
   - type: UIFragment
     ui: !type:NotekeeperUi
   - type: Cartridge
-    runsOffline: true
+    runsOffline: true ##adt-tweak
     programName: notekeeper-program-name
     icon:
       sprite:  Objects/Misc/books.rsi

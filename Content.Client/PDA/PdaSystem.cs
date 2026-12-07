@@ -1,8 +1,9 @@
 using Content.Shared.PDA;
-using Robust.Shared.Containers;
+using Robust.Shared.Containers; //adt-tweak
 
 namespace Content.Client.PDA;
 
+//adt-tweak-start
 public sealed partial class PdaSystem : SharedPdaSystem
 {
     [Dependency] private SharedUserInterfaceSystem _ui = default!;
@@ -25,3 +26,4 @@ public sealed partial class PdaSystem : SharedPdaSystem
             bui.RefreshIdSlot();
     }
 }
+//adt-tweak-end

@@ -28,6 +28,7 @@
                       HorizontalExpand="True"
                       MinSize="50 50"
                       Margin="8">
+            <!-- adt-tweak-start -->
             <Label Name="OfflineNotice" Text="{Loc 'adt-pda-server-unavailable'}" Visible="False"/>
             <BoxContainer Name="OnlineHomeData" Orientation="Vertical" HorizontalExpand="True">
                 <ContainerButton Name="PdaOwnerButton">
@@ -49,6 +50,7 @@
                     <RichTextLabel Name="StationAlertLevelInstructions" Access="Public"/>
                 </ContainerButton>
             </BoxContainer>
+            <!-- adt-tweak-end -->
         </BoxContainer>
         <ScrollContainer HorizontalExpand="True" VerticalExpand="True" HScrollEnabled="True">
             <GridContainer VerticalExpand="True"

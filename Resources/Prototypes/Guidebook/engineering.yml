@@ -8,7 +8,7 @@
   - Atmospherics
   - ShuttleCraft
   - Networking
-  - ADTTelecomSetup
+  - ADTTelecomSetup ##adt-tweak
 
 - type: guideEntry
   id: Construction

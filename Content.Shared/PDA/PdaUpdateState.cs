@@ -8,7 +8,7 @@ namespace Content.Shared.PDA
         // TODO purge this shit
         //AAAAAAAAAAAAAAAA
     {
-        public bool ServerAvailable;
+        public bool ServerAvailable; //adt-tweak
         public bool FlashlightEnabled;
         public bool HasPen;
         public bool HasPai;
@@ -28,11 +28,13 @@ namespace Content.Shared.PDA
             string? stationName,
             bool hasUplink = false,
             bool canPlayMusic = false,
+            //adt-tweak-start
             string? address = null,
             bool serverAvailable = true)
+            //adt-tweak-end
             : base(programs, activeUI)
         {
-            ServerAvailable = serverAvailable;
+            ServerAvailable = serverAvailable; //adt-tweak
             FlashlightEnabled = flashlightEnabled;
             HasPen = hasPen;
             HasPai = hasPai;

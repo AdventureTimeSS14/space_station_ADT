@@ -1,4 +1,4 @@
-using Robust.Shared.GameStates;
+﻿using Robust.Shared.GameStates;
 using Robust.Shared.Serialization;
 using Robust.Shared.Utility;
 
@@ -20,8 +20,10 @@ public sealed partial class CartridgeComponent : Component
     [DataField]
     public SpriteSpecifier? Icon;
 
+    //adt-tweak-start
     [DataField]
     public bool RunsOffline;
+    //adt-tweak-end
 
     [DataField, AutoNetworkedField]
     public InstallationStatus InstallationStatus = InstallationStatus.Cartridge;

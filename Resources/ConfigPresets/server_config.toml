@@ -43,10 +43,12 @@ ipintel_bad_rating = 0.95
 # Allows visibility and editing of flavor text (character descriptions)
 flavor_text = false
 
+##adt-tweak-start
 [adt]
 # true: require the telecommunications core for radio and the PDA server for PDA services;
 # false: use legacy radio/PDA service without the new machines and hide their research.
 telecom_core_required = false
+##adt-tweak-end
 
 [admin]
 # Should players be able to see their own notes?

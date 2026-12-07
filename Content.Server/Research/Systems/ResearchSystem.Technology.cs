@@ -109,7 +109,7 @@ public sealed partial class ResearchSystem
     /// </summary>
     public void AddTechnology(EntityUid uid, TechnologyPrototype technology, TechnologyDatabaseComponent? component = null)
     {
-        if (!IsTechnologyEnabled(technology) || !Resolve(uid, ref component))
+        if (!IsTechnologyEnabled(technology) || !Resolve(uid, ref component)) //adt-tweak
             return;
 
         //todo this needs to support some other stuff, too

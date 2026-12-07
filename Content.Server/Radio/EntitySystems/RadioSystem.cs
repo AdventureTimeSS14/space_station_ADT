@@ -1,10 +1,13 @@
 using Content.Server.Administration.Logs;
+//adt-tweak-start
 using Content.Server.ADT.Telecommunications;
 using Content.Shared.ADT.Telecommunications;
+//adt-tweak-end
 using Content.Server.ADT.StationAi; // ADT-Tweak
 using Content.Server.Chat.Managers;
 using Content.Server.Chat.Systems;
 using Content.Server.Ghost;
+// Radio infrastructure dependencies are handled by TelecomCoreSystem. //adt-tweak
 using Content.Shared.ADT.Radio.Components;
 using Content.Shared.ADT.Radio.EntitySystems;
 using Content.Shared.Chat;
@@ -32,8 +35,10 @@ namespace Content.Server.Radio.EntitySystems;
 /// <inheritdoc/>
 public sealed partial class RadioSystem : SharedRadioSystem
 {
+    //adt-tweak-start
     [Dependency] private TelecomCoreSystem _telecomCore = default!;
     [Dependency] private HeadsetLogSystem _headsetLogs = default!;
+    //adt-tweak-end
     [Dependency] private INetManager _netMan = default!;
     [Dependency] private IReplayRecordingManager _replay = default!;
     [Dependency] private IAdminLogManager _adminLogger = default!;
@@ -109,6 +114,7 @@ public sealed partial class RadioSystem : SharedRadioSystem
 /// <inheritdoc/>
     public override void SendRadioMessage(EntityUid messageSource, string message, RadioChannelPrototype channel, EntityUid radioSource, bool escapeMarkup = true)
     {
+        //adt-tweak-start
         // TODO if radios ever garble / modify messages, feedback-prevention needs to be handled better than this.
         if (!_messages.Add(message))
             return;
@@ -118,7 +124,8 @@ public sealed partial class RadioSystem : SharedRadioSystem
             // var name = TryComp(messageSource, out VoiceMaskComponent? mask) && mask.Enabled
             //     ? mask.VoiceName
             //     : MetaData(messageSource).EntityName;                                        // ADT Закоментировал чтобы не было ошибок
-            var evt = new TransformSpeakerNameEvent(messageSource, MetaData(messageSource).EntityName);
+            var originalName = MetaData(messageSource).EntityName;
+            var evt = new TransformSpeakerNameEvent(messageSource, originalName);
             RaiseLocalEvent(messageSource, evt);
 
             var sourceMapId = Transform(radioSource).MapID;
@@ -126,7 +133,7 @@ public sealed partial class RadioSystem : SharedRadioSystem
             var needsTelecom = !channel.LongRange && !sourceServerExempt;
             TelecomSettings? telecomSettings = null;
             var reachableMaps = needsTelecom
-                ? _telecomCore.GetRoute(sourceMapId, channel.ID, evt.VoiceName, out telecomSettings)
+                ? _telecomCore.GetRoute(sourceMapId, channel.ID, evt.VoiceName, out telecomSettings, originalName)
                 : null;
             var language = _language.GetCurrentLanguage(messageSource);
             var convertedByCore = false;
@@ -337,6 +344,7 @@ public sealed partial class RadioSystem : SharedRadioSystem
         {
             _messages.Remove(message);
         }
+        //adt-tweak-end
     }
 
     // ADT-Tweak start
@@ -344,7 +352,7 @@ public sealed partial class RadioSystem : SharedRadioSystem
     ///     Gets the wrapped name with job icon markup using cached <see cref="RadioJobIconComponent"/>.
     ///     This is much faster than the previous implementation which did inventory scans on every radio message.
     /// </summary>
-    private string GetWrappedNameWithJobIcon(EntityUid messageSource, string name, bool atEnd)
+    private string GetWrappedNameWithJobIcon(EntityUid messageSource, string name, bool atEnd) //adt-tweak
     {
         string iconId;
         string jobName;
@@ -360,7 +368,7 @@ public sealed partial class RadioSystem : SharedRadioSystem
         }
 
         jobName = FormattedMessage.EscapeText(jobName);
-        return Loc.GetString(atEnd ? "chat-radio-name-with-job-icon-after" : "chat-radio-name-with-job-icon",
+        return Loc.GetString(atEnd ? "chat-radio-name-with-job-icon-after" : "chat-radio-name-with-job-icon", //adt-tweak
             ("iconId", iconId),
             ("jobName", jobName),
             ("name", name));
@@ -376,4 +384,5 @@ public sealed partial class RadioSystem : SharedRadioSystem
     }
     // ADT-Tweak end
 
+    // Keyed server lookup is handled by TelecomCoreSystem. //adt-tweak
 }

@@ -65,5 +65,7 @@
   id: Cyborgs
   name: guide-entry-cyborgs
   text: "/ServerInfo/Guidebook/Science/Cyborgs.xml"
+  ##adt-tweak-start
   children:
   - ADTTelecomSetup
+  ##adt-tweak-end

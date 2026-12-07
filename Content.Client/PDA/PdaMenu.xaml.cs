@@ -40,7 +40,7 @@ namespace Content.Client.PDA
 
 
         private int _currentView;
-        private bool _serverAvailable;
+        private bool _serverAvailable; //adt-tweak
 
         public event Action<EntityUid>? OnProgramItemPressed;
         public event Action<EntityUid>? OnUninstallButtonPressed;
@@ -129,7 +129,7 @@ namespace Content.Client.PDA
 
             StationTimeButton.OnPressed += _ =>
             {
-                if (!_serverAvailable) return;
+                if (!_serverAvailable) return; //adt-tweak
                 var stationTime = _gameTiming.CurTime.Subtract(_gameTicker.RoundStartTimeSpan);
                 _clipboard.SetText((stationTime.ToString("hh\\:mm\\:ss")));
                 popupsystem.PopupCursor(Loc.GetString("ui-copy-text-in-pda"), IoCManager.Resolve<IPlayerManager>().LocalEntity); // ADT-Tweak
@@ -150,11 +150,13 @@ namespace Content.Client.PDA
 
         public void UpdateState(PdaUpdateState state)
         {
+            //adt-tweak-start
             _serverAvailable = state.ServerAvailable;
             OfflineNotice.Visible = !_serverAvailable;
             OnlineHomeData.Visible = _serverAvailable;
             AccessRingtoneButton.Disabled = !_serverAvailable;
             ActivateMusicButton.Disabled = !_serverAvailable;
+            //adt-tweak-end
             FlashLightToggleButton.IsActive = state.FlashlightEnabled;
 
             if (state.PdaOwnerInfo.ActualOwnerName != null)
@@ -180,7 +182,7 @@ namespace Content.Client.PDA
             }
             else
             {
-                ClearIdInfo();
+                ClearIdInfo(); //adt-tweak
             }
 
             _stationName = state.StationName ?? Loc.GetString("comp-pda-ui-unknown");
@@ -188,6 +190,7 @@ namespace Content.Client.PDA
                 ("station", _stationName)));
 
 
+            // The station clock is only refreshed while the online home page is visible. //adt-tweak
             var alertColor = state.PdaOwnerInfo.StationAlertColor;
             (_alertLevel, _, _instructions) = _alert.AlertLevelData(state.PdaOwnerInfo.StationAlertLevel);
 
@@ -201,7 +204,7 @@ namespace Content.Client.PDA
                 ("instructions", _instructions))
             );
 
-            AddressLabel.Text = state.Address?.ToUpper() ?? "";
+            AddressLabel.Text = state.Address?.ToUpper() ?? ""; //adt-tweak
 
             EjectIdButton.IsActive = state.PdaOwnerInfo.IdOwner != null || state.PdaOwnerInfo.JobTitle != null;
             EjectPenButton.IsActive = state.HasPen;
@@ -211,6 +214,7 @@ namespace Content.Client.PDA
             LockUplinkButton.Visible = state.HasUplink;
         }
 
+        //adt-tweak-start
         public void ClearIdInfo()
         {
             _owner = Loc.GetString("comp-pda-ui-unknown");
@@ -218,6 +222,7 @@ namespace Content.Client.PDA
             IdInfoLabel.SetMarkup(Loc.GetString("comp-pda-ui-blank"));
             EjectIdButton.IsActive = false;
         }
+        //adt-tweak-end
 
         public void UpdateAvailablePrograms(List<(EntityUid, CartridgeComponent)> programs)
         {
@@ -312,6 +317,7 @@ namespace Content.Client.PDA
             ProgramTitle.IsCurrent = true;
             ProgramTitle.Visible = true;
             ProgramCloseButton.Visible = true;
+            // Keep the program and settings tabs accessible from program view. //adt-tweak
 
             ProgramTitle.LabelText = title;
             ChangeView(ProgramContentView);
@@ -343,12 +349,14 @@ namespace Content.Client.PDA
         protected override void Draw(DrawingHandleScreen handle)
         {
             base.Draw(handle);
+            //adt-tweak-start
             if (!_serverAvailable || _currentView != HomeView)
                 return;
+            //adt-tweak-end
 
             var stationTime = _gameTiming.CurTime.Subtract(_gameTicker.RoundStartTimeSpan);
 
-            StationTimeLabel.SetMarkup(Loc.GetString("comp-pda-ui-station-time", ("time", stationTime.ToString("hh\\:mm\\:ss"))));
+            StationTimeLabel.SetMarkup(Loc.GetString("comp-pda-ui-station-time", ("time", stationTime.ToString("hh\\:mm\\:ss")))); //adt-tweak
         }
     }
 }

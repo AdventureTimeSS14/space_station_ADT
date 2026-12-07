@@ -1,6 +1,6 @@
 ﻿using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
-using Robust.Shared.Configuration;
+using Robust.Shared.Configuration; //adt-tweak
 
 namespace Content.Shared.Research.Prototypes;
 
@@ -47,12 +47,14 @@ public sealed partial class TechnologyPrototype : IPrototype
     [DataField]
     public bool Hidden;
 
+    //adt-tweak-start
     /// <summary>A server boolean that must be enabled for this technology to be available.</summary>
     [DataField]
     public string? RequiredCVar;
 
     public bool IsEnabled(IConfigurationManager config) =>
         RequiredCVar is not { } name || config.IsCVarRegistered(name) && config.GetCVar(name) is true;
+    //adt-tweak-end
 
     /// <summary>
     /// How much research is needed to unlock.

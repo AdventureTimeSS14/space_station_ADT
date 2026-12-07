@@ -93,7 +93,8 @@ public sealed partial class TelecomCoreSystem : EntitySystem
     }
 
     /// <summary>Select one eligible core once per transmission: no duplicate fanout or mixed NTTC settings.</summary>
-    public HashSet<MapId> GetRoute(MapId sourceMap, string channelId, string senderName, out TelecomSettings? settings)
+    public HashSet<MapId> GetRoute(MapId sourceMap, string channelId, string senderName, out TelecomSettings? settings,
+        string? originalName = null)
     {
         settings = null;
         if (sourceMap == MapId.Nullspace)
@@ -109,10 +110,29 @@ public sealed partial class TelecomCoreSystem : EntitySystem
             var coverage = GetCoverage(uid, core);
             if (!coverage.Contains(sourceMap))
                 continue;
+
+            if (IsBlockedSender(core, senderName, originalName))
+                return new();
+
             settings = EffectiveSettings(uid, core);
-            return core.BlockedSenders.Contains(senderName) ? new() : coverage;
+            return coverage;
         }
         return new();
+    }
+
+    private static bool IsBlockedSender(TelecomCoreComponent core, string senderName, string? originalName)
+    {
+        var voice = senderName.AsSpan().Trim();
+        var name = originalName.AsSpan().Trim();
+        foreach (var blockedSender in core.BlockedSenders)
+        {
+            var blocked = blockedSender.AsSpan().Trim();
+            if (blocked.Equals(voice, StringComparison.OrdinalIgnoreCase) ||
+                (!name.IsEmpty && blocked.Equals(name, StringComparison.OrdinalIgnoreCase)))
+                return true;
+        }
+
+        return false;
     }
 
     public bool TryLinkRelay(EntityUid relayUid, EntityUid coreUid, string password)
