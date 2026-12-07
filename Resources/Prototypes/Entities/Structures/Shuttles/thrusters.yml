@@ -45,6 +45,10 @@
   - type: GuideHelp
     guides:
     - ShuttleCraft
+  # ADT-Tweak start
+  - type: Anchorable
+    delay: 3
+  # ADT-Tweak end
 
 - type: entity
   id: Thruster

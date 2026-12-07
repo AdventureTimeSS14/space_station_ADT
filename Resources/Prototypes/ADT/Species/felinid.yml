@@ -3,6 +3,9 @@
   name: species-name-felinid
   roundStart: true
   prototype: MobFelinid
+  minHeight: 0.9
+  maxHeight: 1.1
+  baseHeight: 155
   dollPrototype: ADTAppearanceFelinid
   skinColoration: HumanToned
   category: Unusual

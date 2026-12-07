@@ -125,11 +125,6 @@
     languages:
       GalacticCommon: Speak
       Bubblish: Speak
-  - type: SizeAttributeWhitelist # Frontier
-    tall: true
-    tallscale: 1.05
-    short: true
-    shortscale: 0.95
   # ADT-Tweak end
   - type: Speech
     speechVerb: Slime

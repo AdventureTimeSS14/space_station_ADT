@@ -146,8 +146,10 @@ namespace Content.Shared.Localizations
             {
                 <= 0 => string.Empty,
                 1 => list[0],
-                2 => $"{list[0]} and {list[1]}",
-                _ => $"{string.Join(", ", list.GetRange(0, list.Count - 1))}, and {list[^1]}"
+                // ADT-Tweak-Start
+                2 => $"{list[0]}{ListWord("zzzz-fmt-list-and-pair", " and ")}{list[1]}",
+                _ => $"{string.Join(", ", list.GetRange(0, list.Count - 1))}{ListWord("zzzz-fmt-list-and-last", ", and ")}{list[^1]}"
+                // ADT-Tweak-End
             };
         }
 
@@ -160,10 +162,19 @@ namespace Content.Shared.Localizations
             {
                 <= 0 => string.Empty,
                 1 => list[0],
-                2 => $"{list[0]} or {list[1]}",
-                _ => $"{string.Join(", ", list.GetRange(0, list.Count - 1))}, or {list[^1]}"
+                // ADT-Tweak-Start
+                2 => $"{list[0]}{ListWord("zzzz-fmt-list-or-pair", " or ")}{list[1]}",
+                _ => $"{string.Join(", ", list.GetRange(0, list.Count - 1))}{ListWord("zzzz-fmt-list-or-last", ", or ")}{list[^1]}"
+                // ADT-Tweak-End
             };
         }
+
+        // ADT-Tweak-Start
+        private static string ListWord(string key, string fallback)
+        {
+            return Loc.TryGetString(key, out var word) ? word : fallback;
+        }
+        // ADT-Tweak-End
 
         /// <summary>
         /// Formats a direction struct as a human-readable string.

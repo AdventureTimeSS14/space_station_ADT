@@ -2,6 +2,8 @@
   id: Ninjutsu
   martialArtsForm: Ninjutsu
   roundstartCombos: NinjutsuMoves
+  projectileParry:
+    deflectChance: 0.35
 
 - type: comboList
   id: NinjutsuMoves

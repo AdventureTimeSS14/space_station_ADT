@@ -1,0 +1,383 @@
+- type: marking
+  id: ADTCelecernEarsBat
+  bodyPart: HeadSide
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/celecern_ears.rsi
+    state: bat_ears
+
+- type: marking
+  id: ADTCelecernEarsBatBrokenL
+  bodyPart: HeadSide
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/celecern_ears.rsi
+    state: bat_ears_broken_l
+
+- type: marking
+  id: ADTCelecernEarsBatBrokenR
+  bodyPart: HeadSide
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/celecern_ears.rsi
+    state: bat_ears_broken_r
+
+- type: marking
+  id: ADTCelecernEarsBobby
+  bodyPart: HeadSide
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/celecern_ears.rsi
+    state: bobby_ears
+
+- type: marking
+  id: ADTCelecernEarsBobbyBrokenL
+  bodyPart: HeadSide
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/celecern_ears.rsi
+    state: bobby_ears_broken_l
+
+- type: marking
+  id: ADTCelecernEarsBobbyBrokenR
+  bodyPart: HeadSide
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/celecern_ears.rsi
+    state: bobby_ears_broken_r
+
+- type: marking
+  id: ADTCelecernEarsButterfly
+  bodyPart: HeadSide
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/celecern_ears.rsi
+    state: butterfly_ears
+
+- type: marking
+  id: ADTCelecernEarsButterflyBrokenL
+  bodyPart: HeadSide
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/celecern_ears.rsi
+    state: butterfly_ears_broken_l
+
+- type: marking
+  id: ADTCelecernEarsButterflyBrokenR
+  bodyPart: HeadSide
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/celecern_ears.rsi
+    state: butterfly_ears_broken_r
+
+- type: marking
+  id: ADTCelecernEarsButterflyUp
+  bodyPart: HeadSide
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/celecern_ears.rsi
+    state: butterfly_up_ears
+
+- type: marking
+  id: ADTCelecernEarsButterflyUpBrokenL
+  bodyPart: HeadSide
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/celecern_ears.rsi
+    state: butterfly_up_ears_broken_l
+
+- type: marking
+  id: ADTCelecernEarsButterflyUpBrokenR
+  bodyPart: HeadSide
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/celecern_ears.rsi
+    state: butterfly_up_ears_broken_r
+
+- type: marking
+  id: ADTCelecernEarsCelecern
+  bodyPart: HeadSide
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/celecern_ears.rsi
+    state: celecern_ears
+
+- type: marking
+  id: ADTCelecernEarsCelecernBrokenL
+  bodyPart: HeadSide
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/celecern_ears.rsi
+    state: celecern_ears_broken_l
+
+- type: marking
+  id: ADTCelecernEarsCelecernBrokenR
+  bodyPart: HeadSide
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/celecern_ears.rsi
+    state: celecern_ears_broken_r
+
+- type: marking
+  id: ADTCelecernEarsChe
+  bodyPart: HeadSide
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/celecern_ears.rsi
+    state: che_ears
+
+- type: marking
+  id: ADTCelecernEarsCheBrokenL
+  bodyPart: HeadSide
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/celecern_ears.rsi
+    state: che_ears_broken_l
+
+- type: marking
+  id: ADTCelecernEarsCheBrokenR
+  bodyPart: HeadSide
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/celecern_ears.rsi
+    state: che_ears_broken_r
+
+- type: marking
+  id: ADTCelecernEarsChert
+  bodyPart: HeadSide
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/celecern_ears.rsi
+    state: chert_ears
+
+- type: marking
+  id: ADTCelecernEarsChertBrokenL
+  bodyPart: HeadSide
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/celecern_ears.rsi
+    state: chert_ears_broken_l
+
+- type: marking
+  id: ADTCelecernEarsChertBrokenR
+  bodyPart: HeadSide
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/celecern_ears.rsi
+    state: chert_ears_broken_r
+
+- type: marking
+  id: ADTCelecernEarsCow
+  bodyPart: HeadSide
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/celecern_ears.rsi
+    state: cow_ears
+
+- type: marking
+  id: ADTCelecernEarsCowBrokenL
+  bodyPart: HeadSide
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/celecern_ears.rsi
+    state: cow_ears_broken_l
+
+- type: marking
+  id: ADTCelecernEarsCowBrokenR
+  bodyPart: HeadSide
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/celecern_ears.rsi
+    state: cow_ears_broken_r
+
+- type: marking
+  id: ADTCelecernEarsDeerDown
+  bodyPart: HeadSide
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/celecern_ears.rsi
+    state: deer_down_ears
+
+- type: marking
+  id: ADTCelecernEarsDeerDownBrokenL
+  bodyPart: HeadSide
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/celecern_ears.rsi
+    state: deer_down_ears_broken_l
+
+- type: marking
+  id: ADTCelecernEarsDeerDownBrokenR
+  bodyPart: HeadSide
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/celecern_ears.rsi
+    state: deer_down_ears_broken_r
+
+- type: marking
+  id: ADTCelecernEarsDeerMedium
+  bodyPart: HeadSide
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/celecern_ears.rsi
+    state: deer_medium_ears
+
+- type: marking
+  id: ADTCelecernEarsDeerMediumBrokenL
+  bodyPart: HeadSide
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/celecern_ears.rsi
+    state: deer_medium_ears_broken_l
+
+- type: marking
+  id: ADTCelecernEarsDeerMediumBrokenR
+  bodyPart: HeadSide
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/celecern_ears.rsi
+    state: deer_medium_ears_broken_r
+
+- type: marking
+  id: ADTCelecernEarsDeerSad
+  bodyPart: HeadSide
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/celecern_ears.rsi
+    state: deer_sad_ears
+
+- type: marking
+  id: ADTCelecernEarsDeerSadBrokenL
+  bodyPart: HeadSide
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/celecern_ears.rsi
+    state: deer_sad_ears_broken_l
+
+- type: marking
+  id: ADTCelecernEarsDeerSadBrokenR
+  bodyPart: HeadSide
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/celecern_ears.rsi
+    state: deer_sad_ears_broken_r
+
+- type: marking
+  id: ADTCelecernEarsDeerUp
+  bodyPart: HeadSide
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/celecern_ears.rsi
+    state: deer_up_ears
+
+- type: marking
+  id: ADTCelecernEarsDeerUpBrokenL
+  bodyPart: HeadSide
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/celecern_ears.rsi
+    state: deer_up_ears_broken_l
+
+- type: marking
+  id: ADTCelecernEarsDeerUpBrokenR
+  bodyPart: HeadSide
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/celecern_ears.rsi
+    state: deer_up_ears_broken_r
+
+- type: marking
+  id: ADTCelecernEarsElf
+  bodyPart: HeadSide
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/celecern_ears.rsi
+    state: ears_elf
+
+- type: marking
+  id: ADTCelecernEarsElfBrokenL
+  bodyPart: HeadSide
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/celecern_ears.rsi
+    state: ears_elf_broken_l
+
+- type: marking
+  id: ADTCelecernEarsElfBrokenR
+  bodyPart: HeadSide
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/celecern_ears.rsi
+    state: ears_elf_broken_r
+
+- type: marking
+  id: ADTCelecernEarsGoat
+  bodyPart: HeadSide
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/celecern_ears.rsi
+    state: goat_ears
+
+- type: marking
+  id: ADTCelecernEarsGoatBrokenL
+  bodyPart: HeadSide
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/celecern_ears.rsi
+    state: goat_ears_broken_l
+
+- type: marking
+  id: ADTCelecernEarsGoatBrokenR
+  bodyPart: HeadSide
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/celecern_ears.rsi
+    state: goat_ears_broken_r
+
+- type: marking
+  id: ADTCelecernEarsGollu
+  bodyPart: HeadSide
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/celecern_ears.rsi
+    state: gollu_ears
+
+- type: marking
+  id: ADTCelecernEarsGolluBrokenL
+  bodyPart: HeadSide
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/celecern_ears.rsi
+    state: gollu_ears_broken_l
+
+- type: marking
+  id: ADTCelecernEarsGolluBrokenR
+  bodyPart: HeadSide
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/celecern_ears.rsi
+    state: gollu_ears_broken_r
+
+- type: marking
+  id: ADTCelecernEarsHobbit
+  bodyPart: HeadSide
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/celecern_ears.rsi
+    state: hobbit_ears
+
+- type: marking
+  id: ADTCelecernEarsHobbitBrokenL
+  bodyPart: HeadSide
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/celecern_ears.rsi
+    state: hobbit_ears_broken_l
+
+- type: marking
+  id: ADTCelecernEarsHobbitBrokenR
+  bodyPart: HeadSide
+  groupWhitelist: [Celecern]
+  sprites:
+  - sprite: ADT/Mobs/Customization/Celecern/celecern_ears.rsi
+    state: hobbit_ears_broken_r

@@ -1,0 +1,463 @@
+- type: latheRecipe
+  abstract: true
+  id: ADTBaseBookRecipe
+  categories:
+  - Books
+  completetime: 5
+  materials:
+    PrinterPaper: 200
+
+- type: latheRecipe
+  parent: ADTBaseBookRecipe
+  id: ADTBookRecipeBookSpaceEncyclopedia
+  result: BookSpaceEncyclopedia
+
+- type: latheRecipe
+  parent: ADTBaseBookRecipe
+  id: ADTBookRecipeBookTheBookOfControl
+  result: BookTheBookOfControl
+
+- type: latheRecipe
+  parent: ADTBaseBookRecipe
+  id: ADTBookRecipeBookBartendersManual
+  result: BookBartendersManual
+
+- type: latheRecipe
+  parent: ADTBaseBookRecipe
+  id: ADTBookRecipeBookHowToCookForFortySpaceman
+  result: BookHowToCookForFortySpaceman
+
+- type: latheRecipe
+  parent: ADTBaseBookRecipe
+  id: ADTBookRecipeBookLeafLoversSecret
+  result: BookLeafLoversSecret
+
+- type: latheRecipe
+  parent: ADTBaseBookRecipe
+  id: ADTBookRecipeBookEngineersHandbook
+  result: BookEngineersHandbook
+
+- type: latheRecipe
+  parent: ADTBaseBookRecipe
+  id: ADTBookRecipeBookScientistsGuidebook
+  result: BookScientistsGuidebook
+
+- type: latheRecipe
+  parent: ADTBaseBookRecipe
+  id: ADTBookRecipeBookSecurity
+  result: BookSecurity
+
+- type: latheRecipe
+  parent: ADTBaseBookRecipe
+  id: ADTBookRecipeBookHowToKeepStationClean
+  result: BookHowToKeepStationClean
+
+- type: latheRecipe
+  parent: ADTBaseBookRecipe
+  id: ADTBookRecipeBookHowToRockAndStone
+  result: BookHowToRockAndStone
+
+- type: latheRecipe
+  parent: ADTBaseBookRecipe
+  id: ADTBookRecipeBookMedicalReferenceBook
+  result: BookMedicalReferenceBook
+
+- type: latheRecipe
+  parent: ADTBaseBookRecipe
+  id: ADTBookRecipeBookHowToSurvive
+  result: BookHowToSurvive
+
+- type: latheRecipe
+  parent: ADTBaseBookRecipe
+  id: ADTBookRecipeBookChemicalCompendium
+  result: BookChemicalCompendium
+
+- type: latheRecipe
+  parent: ADTBaseBookRecipe
+  id: ADTBookRecipeBookAILawCompendium
+  result: BookAILawCompendium
+
+- type: latheRecipe
+  parent: ADTBaseBookRecipe
+  id: ADTBookRecipeBookSpaceLaw
+  result: BookSpaceLaw
+
+- type: latheRecipe
+  parent: ADTBaseBookRecipe
+  id: ADTBookRecipeBookRandom
+  result: BookRandom
+
+- type: latheRecipe
+  parent: ADTBaseBookRecipe
+  id: ADTBookRecipeBookRandomStory
+  result: BookRandomStory
+
+- type: latheRecipe
+  parent: ADTBaseBookRecipe
+  id: ADTBookRecipeBookAtmosDistro
+  result: BookAtmosDistro
+
+- type: latheRecipe
+  parent: ADTBaseBookRecipe
+  id: ADTBookRecipeBookAtmosWaste
+  result: BookAtmosWaste
+
+- type: latheRecipe
+  parent: ADTBaseBookRecipe
+  id: ADTBookRecipeBookAtmosAirAlarms
+  result: BookAtmosAirAlarms
+
+- type: latheRecipe
+  parent: ADTBaseBookRecipe
+  id: ADTBookRecipeBookAtmosVentsMore
+  result: BookAtmosVentsMore
+
+- type: latheRecipe
+  parent: ADTBaseBookRecipe
+  id: ADTBookRecipeBookNarsieLegend
+  result: BookNarsieLegend
+
+- type: latheRecipe
+  parent: ADTBaseBookRecipe
+  id: ADTBookRecipeBookTruth
+  result: BookTruth
+
+- type: latheRecipe
+  parent: ADTBaseBookRecipe
+  id: ADTBookRecipeBookWorld
+  result: BookWorld
+
+- type: latheRecipe
+  parent: ADTBaseBookRecipe
+  id: ADTBookRecipeBookIanAntarctica
+  result: BookIanAntarctica
+
+- type: latheRecipe
+  parent: ADTBaseBookRecipe
+  id: ADTBookRecipeBookSlothClownSSS
+  result: BookSlothClownSSS
+
+- type: latheRecipe
+  parent: ADTBaseBookRecipe
+  id: ADTBookRecipeBookSlothClownPranks
+  result: BookSlothClownPranks
+
+- type: latheRecipe
+  parent: ADTBaseBookRecipe
+  id: ADTBookRecipeBookSlothClownMMD
+  result: BookSlothClownMMD
+
+- type: latheRecipe
+  parent: ADTBaseBookRecipe
+  id: ADTBookRecipeBookStruck
+  result: BookStruck
+
+- type: latheRecipe
+  parent: ADTBaseBookRecipe
+  id: ADTBookRecipeBookSun
+  result: BookSun
+
+- type: latheRecipe
+  parent: ADTBaseBookRecipe
+  id: ADTBookRecipeBookPossum
+  result: BookPossum
+
+- type: latheRecipe
+  parent: ADTBaseBookRecipe
+  id: ADTBookRecipeBookCafe
+  result: BookCafe
+
+- type: latheRecipe
+  parent: ADTBaseBookRecipe
+  id: ADTBookRecipeBookFeather
+  result: BookFeather
+
+- type: latheRecipe
+  parent: ADTBaseBookRecipe
+  id: ADTBookRecipeBookIanLostWolfPup
+  result: BookIanLostWolfPup
+
+- type: latheRecipe
+  parent: ADTBaseBookRecipe
+  id: ADTBookRecipeBookIanRanch
+  result: BookIanRanch
+
+- type: latheRecipe
+  parent: ADTBaseBookRecipe
+  id: ADTBookRecipeBookIanOcean
+  result: BookIanOcean
+
+- type: latheRecipe
+  parent: ADTBaseBookRecipe
+  id: ADTBookRecipeBookIanMountain
+  result: BookIanMountain
+
+- type: latheRecipe
+  parent: ADTBaseBookRecipe
+  id: ADTBookRecipeBookIanCity
+  result: BookIanCity
+
+- type: latheRecipe
+  parent: ADTBaseBookRecipe
+  id: ADTBookRecipeBookIanArctic
+  result: BookIanArctic
+
+- type: latheRecipe
+  parent: ADTBaseBookRecipe
+  id: ADTBookRecipeBookIanDesert
+  result: BookIanDesert
+
+- type: latheRecipe
+  parent: ADTBaseBookRecipe
+  id: ADTBookRecipeBookNames
+  result: BookNames
+
+- type: latheRecipe
+  parent: ADTBaseBookRecipe
+  id: ADTBookRecipeBookEarth
+  result: BookEarth
+
+- type: latheRecipe
+  parent: ADTBaseBookRecipe
+  id: ADTBookRecipeBookAurora
+  result: BookAurora
+
+- type: latheRecipe
+  parent: ADTBaseBookRecipe
+  id: ADTBookRecipeBookTemple
+  result: BookTemple
+
+- type: latheRecipe
+  parent: ADTBaseBookRecipe
+  id: ADTBookRecipeBookWatched
+  result: BookWatched
+
+- type: latheRecipe
+  parent: ADTBaseBookRecipe
+  id: ADTBookRecipeBookMedicalOfficer
+  result: BookMedicalOfficer
+
+- type: latheRecipe
+  parent: ADTBaseBookRecipe
+  id: ADTBookRecipeBookMorgue
+  result: BookMorgue
+
+- type: latheRecipe
+  parent: ADTBaseBookRecipe
+  id: ADTBookRecipeBookRufus
+  result: BookRufus
+
+- type: latheRecipe
+  parent: ADTBaseBookRecipe
+  id: ADTBookRecipeBookMap
+  result: BookMap
+
+- type: latheRecipe
+  parent: ADTBaseBookRecipe
+  id: ADTBookRecipeBookJourney
+  result: BookJourney
+
+- type: latheRecipe
+  parent: ADTBaseBookRecipe
+  id: ADTBookRecipeBookInspiration
+  result: BookInspiration
+
+- type: latheRecipe
+  parent: ADTBaseBookRecipe
+  id: ADTBookRecipeBookJanitorTale
+  result: BookJanitorTale
+
+- type: latheRecipe
+  parent: ADTBaseBookRecipe
+  id: ADTBookRecipeADTBookSpaceLaw
+  result: ADTBookSpaceLaw
+
+- type: latheRecipe
+  parent: ADTBaseBookRecipe
+  id: ADTBookRecipeADTBookPCDsec
+  result: ADTBookPCDsec
+
+- type: latheRecipe
+  parent: ADTBaseBookRecipe
+  id: ADTBookRecipeADTBookPCDcmd
+  result: ADTBookPCDcmd
+
+- type: latheRecipe
+  parent: ADTBaseBookRecipe
+  id: ADTBookRecipeADTBookPCDjrd
+  result: ADTBookPCDjrd
+
+- type: latheRecipe
+  parent: ADTBaseBookRecipe
+  id: ADTBookRecipeADTBookSRPcmd
+  result: ADTBookSRPcmd
+
+- type: latheRecipe
+  parent: ADTBaseBookRecipe
+  id: ADTBookRecipeADTBookSRPcrg
+  result: ADTBookSRPcrg
+
+- type: latheRecipe
+  parent: ADTBaseBookRecipe
+  id: ADTBookRecipeADTBookSRPeng
+  result: ADTBookSRPeng
+
+- type: latheRecipe
+  parent: ADTBaseBookRecipe
+  id: ADTBookRecipeADTBookSRPjrd
+  result: ADTBookSRPjrd
+
+- type: latheRecipe
+  parent: ADTBaseBookRecipe
+  id: ADTBookRecipeADTBookSRPmed
+  result: ADTBookSRPmed
+
+- type: latheRecipe
+  parent: ADTBaseBookRecipe
+  id: ADTBookRecipeADTBookSRPrnd
+  result: ADTBookSRPrnd
+
+- type: latheRecipe
+  parent: ADTBaseBookRecipe
+  id: ADTBookRecipeADTBookSRPsec
+  result: ADTBookSRPsec
+
+- type: latheRecipe
+  parent: ADTBaseBookRecipe
+  id: ADTBookRecipeADTBookSRPsrv
+  result: ADTBookSRPsrv
+
+- type: latheRecipe
+  parent: ADTBaseBookRecipe
+  id: ADTBookRecipeADTBookADTCoctailsRecipe
+  result: ADTBookADTCoctailsRecipe
+
+- type: latheRecipe
+  parent: ADTBaseBookRecipe
+  id: ADTBookRecipeADTBookAtmosSupermatter
+  result: ADTBookAtmosSupermatter
+
+- type: latheRecipe
+  parent: ADTBaseBookRecipe
+  id: ADTBookRecipeBookMachineParts
+  result: BookMachineParts
+
+- type: latheRecipe
+  parent: ADTBaseBookRecipe
+  id: ADTBookRecipeADTBookAboutJail
+  result: ADTBookAboutJail
+
+- type: latheRecipe
+  parent: ADTBaseBookRecipe
+  id: ADTBookRecipeBookExpensiveCrystal
+  result: BookExpensiveCrystal
+
+- type: latheRecipe
+  parent: ADTBaseBookRecipe
+  id: ADTBookRecipeBookClones
+  result: BookClones
+
+- type: latheRecipe
+  parent: ADTBaseBookRecipe
+  id: ADTBookRecipeBookDAM
+  result: BookDAM
+
+- type: latheRecipe
+  parent: ADTBaseBookRecipe
+  id: ADTBookRecipeBookFaks
+  result: BookFaks
+
+- type: latheRecipe
+  parent: ADTBaseBookRecipe
+  id: ADTBookRecipeBookGrav
+  result: BookGrav
+
+- type: latheRecipe
+  parent: ADTBaseBookRecipe
+  id: ADTBookRecipeBookHalifat
+  result: BookHalifat
+
+- type: latheRecipe
+  parent: ADTBaseBookRecipe
+  id: ADTBookRecipeBookRedspace
+  result: BookRedspace
+
+- type: latheRecipe
+  parent: ADTBaseBookRecipe
+  id: ADTBookRecipeBookShips
+  result: BookShips
+
+- type: latheRecipe
+  parent: ADTBaseBookRecipe
+  id: ADTBookRecipeBookZP
+  result: BookZP
+
+- type: latheRecipe
+  parent: ADTBaseBookRecipe
+  id: ADTBookRecipeBookUSSP
+  result: BookUSSP
+
+- type: latheRecipe
+  parent: ADTBaseBookRecipe
+  id: ADTBookRecipeBookMirt
+  result: BookMirt
+
+- type: latheRecipe
+  parent: ADTBaseBookRecipe
+  id: ADTBookRecipeBookNakamura
+  result: BookNakamura
+
+- type: latheRecipe
+  parent: ADTBaseBookRecipe
+  id: ADTBookRecipeBookVitz
+  result: BookVitz
+
+- type: latheRecipe
+  parent: ADTBaseBookRecipe
+  id: ADTBookRecipeBookPetr
+  result: BookPetr
+
+- type: latheRecipe
+  parent: ADTBaseBookRecipe
+  id: ADTBookRecipeBookUnath1
+  result: BookUnath1
+
+- type: latheRecipe
+  parent: ADTBaseBookRecipe
+  id: ADTBookRecipeBookUnath2
+  result: BookUnath2
+
+- type: latheRecipe
+  parent: ADTBaseBookRecipe
+  id: ADTBookRecipeBookDione
+  result: BookDione
+
+- type: latheRecipe
+  parent: ADTBaseBookRecipe
+  id: ADTBookRecipeBookBSS
+  result: BookBSS
+
+- type: latheRecipe
+  parent: ADTBaseBookRecipe
+  id: ADTBookRecipeBookScaf
+  result: BookScaf
+
+- type: latheRecipe
+  parent: ADTBaseBookRecipe
+  id: ADTBookRecipeBookMBS1
+  result: BookMBS1
+
+- type: latheRecipe
+  parent: ADTBaseBookRecipe
+  id: ADTBookRecipeBookMBS2
+  result: BookMBS2
+
+- type: latheRecipe
+  parent: ADTBaseBookRecipe
+  id: ADTBookRecipeBookImplants
+  result: BookImplants
+
+- type: latheRecipe
+  parent: ADTBaseBookRecipe
+  id: ADTBookRecipeBookStationsAndAgents
+  result: BookStationsAndAgents

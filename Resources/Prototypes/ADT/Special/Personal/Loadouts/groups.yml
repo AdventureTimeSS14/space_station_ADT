@@ -48,6 +48,12 @@
   - ADTPlushieNaviCyrex5386
   - ADTPlushieTselka
   - ADTPlushieErichStohl
+  - ADTPlushieFlaio
+  - ADTPlushieMilkyWay
+  - ADTPlushieAyus
+  - ADTPlushieLya
+  - ADTPlushieRebecca
+  - ADTPlushieWinter
 
 - type: loadoutGroup
   id: ADTPersonalLoadoutSecurity
@@ -59,6 +65,7 @@
   - ADTElegantWhip
   - ADTFamilyBusiness
   - ADTBriefcaseUma
+  - ADTBriefcaseDerTropischeInselClimber
 
 - type: loadoutGroup
   id: ADTPersonalLoadoutLawyer
@@ -68,6 +75,7 @@
   loadouts:
   - ADTBriefcaseSaintMadman
   - ADTBriefcaseIllumy
+  - ADTBriefcaseArbitratorCapeIllumy
 
 - type: loadoutGroup
   id: ADTPersonalLoadoutCivilian
@@ -81,14 +89,18 @@
   - ADTBriefcaseNikLi
   - ADTBriefcaseHonelin111
   - ADTBriefcaseMoon_so_red
-  - ADTPirateSuitBarCow
-  - ADTGentleCoatBarCow
   - ADTBibleDescente
   - ADTSensorsSyrel
   - ADTBriefcaseSaintMadman
   - ADTHeadBandTudibideb
   - ADTPremiumCaseKimerk
+  - ADTUniformKimerK
   - ADTBriefcaseIllumy
+  - ADTBriefcaseArbitratorCapeIllumy
+  - ADTBriefcaseDeadLamentMarksman
+  - ADTBriefcaseDeadLamentIronLotus
+  - ADTBeltHolsterBarCow
+  - ADTBeltBarCow
 
 - type: loadoutGroup
   id: ADTPersonalLoadoutHeadOfSecurity

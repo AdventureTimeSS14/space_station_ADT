@@ -214,3 +214,45 @@
   storage:
     back:
     - ADTPlushieErichStohl
+
+- type: loadout
+  sponsorOnly: true
+  id: ADTPlushieFlaio
+  storage:
+    back:
+    - ADTPlushieFlaio
+
+- type: loadout
+  sponsorOnly: true
+  id: ADTPlushieWinter
+  storage:
+    back:
+    - ADTPlushieWinter
+
+- type: loadout
+  sponsorOnly: true
+  id: ADTPlushieRebecca
+  storage:
+    back:
+    - ADTPlushieRebecca
+
+- type: loadout
+  sponsorOnly: true
+  id: ADTPlushieLya
+  storage:
+    back:
+    - ADTPlushieLya
+
+- type: loadout
+  sponsorOnly: true
+  id: ADTPlushieAyus
+  storage:
+    back:
+    - ADTPlushieAyus
+
+- type: loadout
+  sponsorOnly: true
+  id: ADTPlushieMilkyWay
+  storage:
+    back:
+    - ADTPlushieMilkyWay
