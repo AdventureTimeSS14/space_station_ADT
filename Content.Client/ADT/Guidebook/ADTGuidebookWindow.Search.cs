@@ -8,6 +8,7 @@ using Content.Shared.Kitchen;
 using Content.Shared.Research.Prototypes;
 using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controls;
+using Robust.Shared.Configuration;
 using Robust.Shared.ContentPack;
 using Robust.Shared.Prototypes;
 using Timer = Robust.Shared.Timing.Timer;
@@ -16,6 +17,8 @@ namespace Content.Client.ADT.Guidebook;
 
 public sealed partial class ADTGuidebookWindow
 {
+    [Dependency] private IConfigurationManager _technologyConfig = default!;
+
     private const int SearchBatchSize = 8;
     private const int SearchResultLimit = 60;
     private static readonly Regex Comments = new(@"<!--[\s\S]*?-->");
@@ -315,11 +318,12 @@ public sealed partial class ADTGuidebookWindow
                 }
                 break;
             case "GuideTechnologyEmbed":
-                if (_prototype.TryIndex<TechnologyPrototype>(value, out var technology))
+                if (_prototype.TryIndex<TechnologyPrototype>(value, out var technology) && technology.IsEnabled(_technologyConfig))
                     text.Append(' ').Append(Loc.GetString(technology.Name));
                 break;
             case "GuideTechDisciplineEmbed":
-                foreach (var disciplineTechnology in _prototype.EnumeratePrototypes<TechnologyPrototype>().Where(p => p.Discipline.Id == value))
+                foreach (var disciplineTechnology in _prototype.EnumeratePrototypes<TechnologyPrototype>()
+                             .Where(p => p.Discipline.Id == value && p.IsEnabled(_technologyConfig)))
                 {
                     text.Append(' ').Append(Loc.GetString(disciplineTechnology.Name));
                 }

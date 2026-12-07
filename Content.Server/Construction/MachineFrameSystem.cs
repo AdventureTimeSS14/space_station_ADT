@@ -389,10 +389,9 @@ public sealed partial class MachineFrameSystem : EntitySystem
             }
 
             // ADT-Tweak-Start: machine parts with tiers
-            if (TryComp<MachinePartComponent>(part, out var machinePart))
+            if (TryComp<MachinePartComponent>(part, out var machinePart) &&
+                component.PartRequirements.ContainsKey(machinePart.Part))
             {
-                if (!component.PartRequirements.ContainsKey(machinePart.Part))
-                    continue;
 
                 var quantity = 1;
                 if (TryComp<StackComponent>(part, out var partStack))

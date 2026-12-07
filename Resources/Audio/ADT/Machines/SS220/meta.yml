@@ -1,0 +1,4 @@
+- files: ["ambicomp1.ogg", "ambicomp2.ogg", "ambicomp3.ogg"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Goonstation and Paradise/SS220 contributors; original computer_ambience sounds."
+  source: "https://github.com/ss220club/Paradise-SS220/blob/0fffca1f1f29a63aff49d9b56524813eedf82c6d/sound/goonstation/machines/"

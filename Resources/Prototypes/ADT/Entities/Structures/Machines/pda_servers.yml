@@ -1,0 +1,90 @@
+# One machine provides PDA operating services and NanoMax messaging/logging.
+- type: entity
+  id: ADTPdaServer
+  parent: ADTBaseTelecomDevice
+  name: personal digital assistant server
+  description: Provides PDA operating services and NanoMax messaging with an independent conversation log.
+  components:
+  - type: MessageServer
+    maxMessages: 2000
+  - type: Sprite
+    sprite: ADT/Structures/Machines/pda_servers.rsi
+    layers:
+    - state: message_server_off
+      map: ["telecom-closed"]
+    - state: message_server_o_off
+      map: ["telecom-open"]
+      visible: false
+  - type: GenericVisualizer
+    visuals:
+      enum.TelecomVisuals.Online:
+        telecom-closed:
+          True: { state: message_server }
+          False: { state: message_server_off }
+        telecom-open:
+          True: { state: message_server_o }
+          False: { state: message_server_o_off }
+      enum.WiresVisuals.MaintenancePanelState:
+        telecom-closed:
+          True: { visible: false }
+          False: { visible: true }
+        telecom-open:
+          True: { visible: true }
+          False: { visible: false }
+  - type: AmbientSound
+    volume: -9
+    range: 5
+    enabled: false
+    sound:
+      collection: ServerFans
+  - type: RandomChanceTriggerCondition
+    keys: ["adt-pda-ambience"]
+    successChance: 0.03
+  - type: EmitSoundOnTrigger
+    keysIn: ["adt-pda-ambience"]
+    sound:
+      collection: ADTSS220ComputerAmbience
+      params:
+        volume: -20
+  - type: ActivatableUI
+    key: enum.MessageServerUiKey.Key
+  - type: UserInterface
+    interfaces:
+      enum.MessageServerUiKey.Key:
+        type: MessageServerBoundUserInterface
+  - type: Machine
+    board: ADTPdaServerCircuitboard
+
+- type: entity
+  id: ADTPdaServerCircuitboard
+  parent: BaseMachineCircuitboard
+  name: personal digital assistant server machine board
+  components:
+  - type: Sprite
+    state: engineering
+  - type: MachineBoard
+    prototype: ADTPdaServer
+    noUpgrades: true
+    stackRequirements:
+      Cable: 20
+      CableMV: 10
+      Plasma: 10
+      Glass: 20
+    tagRequirements:
+      ADTBluespaceMatterBin:
+        amount: 4
+        defaultPrototype: BluespaceMatterBinStockPart
+      ADTBluespaceCapacitor:
+        amount: 4
+        defaultPrototype: BluespaceCapacitorStockPart
+      ADTBluespaceScanningModule:
+        amount: 1
+        defaultPrototype: TriphasicScanningModuleStockPart
+      ADTBluespaceMicroLaser:
+        amount: 1
+        defaultPrototype: QuadUltraMicroLaserStockPart
+
+- type: latheRecipe
+  id: ADTPdaServerCircuitboard
+  parent: ADTTelecomBoardRecipe
+  result: ADTPdaServerCircuitboard

@@ -1,4 +1,4 @@
-﻿using System.Linq;
+using System.Linq;
 using Content.Client.UserInterface.Screens;
 using Content.Shared.ADT.CCVar; // ADT-Tweak
 using Content.Shared.CCVar;
@@ -54,7 +54,6 @@ public sealed partial class MiscTab : Control
         Control.AddOptionCheckBox(CCVars.ChatFancyNameBackground, FancyNameBackgroundsCheckBox);
         Control.AddOptionCheckBox(CCVars.StaticStorageUI, StaticStorageUI);
         Control.AddOptionCheckBox(ADTCCVars.OfferModeIndicatorsPointShow, ShowOfferModeIndicatorsCheckBox); // ADT-Tweak
-        Control.AddOptionCheckBox(ADTCCVars.EnableChatJobIcons, ShowChatJobIconsCheckBox); // ADT-Tweak
         Control.AddOptionCheckBox(ADTCCVars.EnableChatPointingIcons, ShowChatPointingIconsCheckBox); // ADT-Tweak
         Control.AddOptionCheckBox(CCVars.InterfaceChatFollowButton, ChatFollowButton);
         Control.Initialize();

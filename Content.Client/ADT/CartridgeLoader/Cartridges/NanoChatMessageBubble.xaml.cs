@@ -23,6 +23,20 @@ public sealed partial class NanoChatMessageBubble : BoxContainer
 
     public void SetMessage(NanoChatMessage message, bool isOwnMessage)
     {
+        ConfigureBubble(isOwnMessage, message.DeliveryFailed);
+        MessageText.Text = FormattedMessage.EscapeText(message.Content);
+    }
+
+    public void SetLogMessage(string text, bool alignRight)
+    {
+        ConfigureBubble(alignRight, false);
+        var plain = new FormattedMessage();
+        plain.AddText(text);
+        MessageText.SetMessage(plain);
+    }
+
+    private void ConfigureBubble(bool isOwnMessage, bool deliveryFailed)
+    {
         if (MessagePanel.PanelOverride is not StyleBoxFlat)
             return;
 
@@ -32,11 +46,10 @@ public sealed partial class NanoChatMessageBubble : BoxContainer
         style.BorderColor = BorderColor;
 
         // Set message content
-        MessageText.Text = FormattedMessage.EscapeText(message.Content);;
         MessageText.Modulate = TextColor;
 
         // Show delivery failed text if needed (only for own messages)
-        DeliveryFailedLabel.Visible = isOwnMessage && message.DeliveryFailed;
+        DeliveryFailedLabel.Visible = isOwnMessage && deliveryFailed;
         if (DeliveryFailedLabel.Visible)
             DeliveryFailedLabel.Modulate = ErrorColor;
 

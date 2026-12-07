@@ -56,6 +56,7 @@
   - SupermatterGuideBook
   - ShuttleCraft
   - Networking
+  - ADTTelecomSetup
   - Engineering
 
 - type: adtGuidebookCategory
@@ -161,7 +162,7 @@
   icon:
     sprite: Interface/Misc/job_icons.rsi
     state: Syndicate
-  order: 10
+  order: 11
   entries:
   - Traitors
   - Changelings
@@ -184,7 +185,7 @@
   icon:
     sprite: Interface/Misc/job_icons.rsi
     state: ShaftMiner
-  order: 11
+  order: 12
   entries:
   - ADTAshwalkers
   - ADTWorldAnvil
@@ -196,5 +197,19 @@
   icon:
     sprite: Interface/Misc/job_icons.rsi
     state: Lawyer
-  order: 12
+  order: 13
   rules: true
+
+- type: adtGuidebookCategory
+  id: ADTSynthetics
+  name: adt-guidebook-category-synthetics
+  description: adt-guidebook-category-synthetics-description
+  icon:
+    sprite: Interface/Misc/job_icons.rsi
+    state: Borg
+  order: 10
+  entries:
+  - ADTSyntheticsGuide
+  - ADTTelecomSetup
+  - Cyborgs
+  - Lawsets

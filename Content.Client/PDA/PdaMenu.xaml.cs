@@ -40,6 +40,7 @@ namespace Content.Client.PDA
 
 
         private int _currentView;
+        private bool _serverAvailable;
 
         public event Action<EntityUid>? OnProgramItemPressed;
         public event Action<EntityUid>? OnUninstallButtonPressed;
@@ -128,6 +129,7 @@ namespace Content.Client.PDA
 
             StationTimeButton.OnPressed += _ =>
             {
+                if (!_serverAvailable) return;
                 var stationTime = _gameTiming.CurTime.Subtract(_gameTicker.RoundStartTimeSpan);
                 _clipboard.SetText((stationTime.ToString("hh\\:mm\\:ss")));
                 popupsystem.PopupCursor(Loc.GetString("ui-copy-text-in-pda"), IoCManager.Resolve<IPlayerManager>().LocalEntity); // ADT-Tweak
@@ -148,6 +150,11 @@ namespace Content.Client.PDA
 
         public void UpdateState(PdaUpdateState state)
         {
+            _serverAvailable = state.ServerAvailable;
+            OfflineNotice.Visible = !_serverAvailable;
+            OnlineHomeData.Visible = _serverAvailable;
+            AccessRingtoneButton.Disabled = !_serverAvailable;
+            ActivateMusicButton.Disabled = !_serverAvailable;
             FlashLightToggleButton.IsActive = state.FlashlightEnabled;
 
             if (state.PdaOwnerInfo.ActualOwnerName != null)
@@ -173,18 +180,13 @@ namespace Content.Client.PDA
             }
             else
             {
-                IdInfoLabel.SetMarkup(Loc.GetString("comp-pda-ui-blank"));
+                ClearIdInfo();
             }
 
             _stationName = state.StationName ?? Loc.GetString("comp-pda-ui-unknown");
             StationNameLabel.SetMarkup(Loc.GetString("comp-pda-ui-station",
                 ("station", _stationName)));
 
-
-            var stationTime = _gameTiming.CurTime.Subtract(_gameTicker.RoundStartTimeSpan);
-
-            StationTimeLabel.SetMarkup(Loc.GetString("comp-pda-ui-station-time",
-                ("time", stationTime.ToString("hh\\:mm\\:ss"))));
 
             var alertColor = state.PdaOwnerInfo.StationAlertColor;
             (_alertLevel, _, _instructions) = _alert.AlertLevelData(state.PdaOwnerInfo.StationAlertLevel);
@@ -199,7 +201,7 @@ namespace Content.Client.PDA
                 ("instructions", _instructions))
             );
 
-            AddressLabel.Text = state.Address?.ToUpper() ?? " - ";
+            AddressLabel.Text = state.Address?.ToUpper() ?? "";
 
             EjectIdButton.IsActive = state.PdaOwnerInfo.IdOwner != null || state.PdaOwnerInfo.JobTitle != null;
             EjectPenButton.IsActive = state.HasPen;
@@ -207,6 +209,14 @@ namespace Content.Client.PDA
             ActivateMusicButton.Visible = state.CanPlayMusic;
             ShowUplinkButton.Visible = state.HasUplink;
             LockUplinkButton.Visible = state.HasUplink;
+        }
+
+        public void ClearIdInfo()
+        {
+            _owner = Loc.GetString("comp-pda-ui-unknown");
+            _jobTitle = Loc.GetString("comp-pda-ui-unassigned");
+            IdInfoLabel.SetMarkup(Loc.GetString("comp-pda-ui-blank"));
+            EjectIdButton.IsActive = false;
         }
 
         public void UpdateAvailablePrograms(List<(EntityUid, CartridgeComponent)> programs)
@@ -302,8 +312,6 @@ namespace Content.Client.PDA
             ProgramTitle.IsCurrent = true;
             ProgramTitle.Visible = true;
             ProgramCloseButton.Visible = true;
-            ProgramListButton.Visible = false;
-            SettingsButton.Visible = false;
 
             ProgramTitle.LabelText = title;
             ChangeView(ProgramContentView);
@@ -335,11 +343,12 @@ namespace Content.Client.PDA
         protected override void Draw(DrawingHandleScreen handle)
         {
             base.Draw(handle);
+            if (!_serverAvailable || _currentView != HomeView)
+                return;
 
             var stationTime = _gameTiming.CurTime.Subtract(_gameTicker.RoundStartTimeSpan);
 
-            StationTimeLabel.SetMarkup(Loc.GetString("comp-pda-ui-station-time",
-                ("time", stationTime.ToString("hh\\:mm\\:ss"))));
+            StationTimeLabel.SetMarkup(Loc.GetString("comp-pda-ui-station-time", ("time", stationTime.ToString("hh\\:mm\\:ss"))));
         }
     }
 }

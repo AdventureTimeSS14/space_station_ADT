@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Paradise/SS220 and upstream SS13 contributors. Original pixels, alpha, animation frame order and DMI timings preserved; comm_server is used for the new PDA service, message_server for NanoMax. Source: https://github.com/ss220club/Paradise-SS220/blob/0fffca1f1f29a63aff49d9b56524813eedf82c6d/icons/obj/machines/telecomms.dmi",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "comm_server",
+      "directions": 1,
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "comm_server_off",
+      "directions": 1
+    },
+    {
+      "name": "comm_server_o",
+      "directions": 1,
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "comm_server_o_off",
+      "directions": 1
+    },
+    {
+      "name": "message_server_off",
+      "directions": 1
+    },
+    {
+      "name": "message_server_o_off",
+      "directions": 1
+    },
+    {
+      "name": "message_server",
+      "directions": 1,
+      "delays": [
+        [
+          0.075,
+          0.075,
+          0.075,
+          0.075,
+          0.075,
+          0.075
+        ]
+      ]
+    },
+    {
+      "name": "message_server_o",
+      "directions": 1,
+      "delays": [
+        [
+          0.075,
+          0.075,
+          0.075,
+          0.075,
+          0.075,
+          0.075
+        ]
+      ]
+    }
+  ]
+}

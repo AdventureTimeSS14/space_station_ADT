@@ -1,5 +1,6 @@
 ﻿using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
+using Robust.Shared.Configuration;
 
 namespace Content.Shared.Research.Prototypes;
 
@@ -45,6 +46,13 @@ public sealed partial class TechnologyPrototype : IPrototype
     /// </summary>
     [DataField]
     public bool Hidden;
+
+    /// <summary>A server boolean that must be enabled for this technology to be available.</summary>
+    [DataField]
+    public string? RequiredCVar;
+
+    public bool IsEnabled(IConfigurationManager config) =>
+        RequiredCVar is not { } name || config.IsCVarRegistered(name) && config.GetCVar(name) is true;
 
     /// <summary>
     /// How much research is needed to unlock.

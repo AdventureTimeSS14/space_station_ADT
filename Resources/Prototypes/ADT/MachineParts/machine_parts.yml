@@ -58,3 +58,9 @@
   stockPartPrototype: PowerCellSmall
   tierPrototypes: [PowerCellSmall, PowerCellMedium, PowerCellHigh, PowerCellHyper]
   sortPriority: 5
+
+- type: machinePart
+  id: SubspaceAmplifier
+  name: machine-part-name-subspace-amplifier
+  stockPartPrototype: SubspaceAmplifierStockPart
+  sortPriority: 6

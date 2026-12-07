@@ -182,6 +182,11 @@ public sealed partial class ResearchConsoleMenu : FancyWindow
         DisciplinesContainer.DisposeAllChildren();
         List = state.Researches;
         _localState = state;
+        if (CurrentTech is { } selected && !List.ContainsKey(selected.Id))
+        {
+            CurrentTech = null;
+            InfoContainer.DisposeAllChildren();
+        }
 
         // Добавляем к верхней панели все дисциплины
         var disciplines = _prototype.EnumeratePrototypes<TechDisciplinePrototype>()
@@ -208,10 +213,10 @@ public sealed partial class ResearchConsoleMenu : FancyWindow
 
         foreach (var tech in _prototype.EnumeratePrototypes<TechnologyPrototype>().Where(x => x.Discipline == CurrentDiscipline))
         {
-            if (!List.ContainsKey(tech.ID))
+            if (!List.TryGetValue(tech.ID, out var availability))
                 continue;
 
-            var control = new ResearchConsoleItem(tech, _sprite, List[tech.ID]);
+            var control = new ResearchConsoleItem(tech, _sprite, availability);
             DragContainer.AddChild(control);
 
             // Двигаем технологии по своим местам
@@ -220,7 +225,7 @@ public sealed partial class ResearchConsoleMenu : FancyWindow
 
             // Выбираем для "обновления" превью
             if (tech.ID == CurrentTech)
-                SelectTech(tech, List[tech.ID]);
+                SelectTech(tech, availability);
         }
     }
 

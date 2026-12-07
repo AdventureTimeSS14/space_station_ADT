@@ -77,3 +77,7 @@ ent-QuantumMicroLaserStockPart = квантовый микро-лазер
 ent-QuantumMatterBinStockPart = квантовая ёмкость материи
     .suffix = Уровень 5
     .desc = { ent-MatterBinStockPart.desc }
+
+machine-part-name-subspace-amplifier = подпространственный усилитель
+ent-SubspaceAmplifierStockPart = подпространственный усилитель
+    .desc = Усиливает сигнал, передаваемый через подпространство.

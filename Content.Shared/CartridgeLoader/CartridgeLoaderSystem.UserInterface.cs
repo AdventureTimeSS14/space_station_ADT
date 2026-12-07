@@ -17,13 +17,15 @@ public sealed partial class CartridgeLoaderSystem
                 DeactivateProgram(ent, cartridge);
                 break;
             case CartridgeUiMessageAction.Install:
-                InstallCartridge(ent, cartridge);
+                if (IsOperational(ent))
+                    InstallCartridge(ent, cartridge);
                 break;
             case CartridgeUiMessageAction.Uninstall:
-                UninstallProgram(ent, cartridge);
+                if (IsOperational(ent))
+                    UninstallProgram(ent, cartridge);
                 break;
             case CartridgeUiMessageAction.UIReady:
-                if (ent.Comp.ActiveProgram is { } foreground)
+                if (ent.Comp.ActiveProgram is { } foreground && foreground == cartridge && CanRunProgram(ent, foreground))
                 {
                     var evt = new CartridgeUiReadyEvent(ent);
                     RaiseLocalEvent(foreground, ref evt);
@@ -39,13 +41,14 @@ public sealed partial class CartridgeLoaderSystem
     /// </summary>
     private void OnUiMessage(Entity<CartridgeLoaderComponent> ent, ref CartridgeUiMessage args)
     {
+        if (ent.Comp.ActiveProgram is not { } foreground || !CanRunProgram(ent, foreground))
+            return;
         var cartridgeEvent = args.MessageEvent;
         cartridgeEvent.User = args.Actor;
         cartridgeEvent.LoaderUid = GetNetEntity(ent);
         cartridgeEvent.Actor = args.Actor;
 
-        if (ent.Comp.ActiveProgram is { } foreground)
-            RaiseLocalEvent(foreground, cartridgeEvent);
+        RaiseLocalEvent(foreground, cartridgeEvent);
     }
 
     /// <summary>
@@ -58,12 +61,14 @@ public sealed partial class CartridgeLoaderSystem
     /// This method is called "UpdateCartridgeUiState" but cartridges and a programs are the same. A cartridge is just a program as a visible item.
     /// </remarks>
     /// <seealso cref="Cartridges.NotekeeperCartridgeSystem.UpdateUiState"/>
-    public void UpdateCartridgeUiState(EntityUid loaderUid, BoundUserInterfaceState state, CartridgeLoaderComponent? loader = null)
+    public void UpdateCartridgeUiState(EntityUid loaderUid, BoundUserInterfaceState state, CartridgeLoaderComponent? loader = null, EntityUid? program = null)
     {
         if (!Resolve(loaderUid, ref loader))
             return;
 
-        if (_userInterface.HasUi(loaderUid, loader.UiKey))
+        var canUpdate = IsOperational(loaderUid) ||
+                        (program is { } source && loader.ActiveProgram == source && RunsOffline(source));
+        if (canUpdate && _userInterface.HasUi(loaderUid, loader.UiKey))
             _userInterface.SetUiState(loaderUid, loader.UiKey, state);
     }
 
@@ -84,8 +89,10 @@ public sealed partial class CartridgeLoaderSystem
         if (!_userInterface.HasUi(ent.Owner, ent.Comp.UiKey))
             return;
 
-        var programs = GetNetEntityList(GetAllPrograms(ent).ToList());
-        var state = new CartridgeLoaderUiState(programs, GetNetEntity(ent.Comp.ActiveProgram));
+        var online = IsOperational(ent);
+        var programs = GetNetEntityList(GetAvailablePrograms(ent, online).ToList());
+        var active = ent.Comp.ActiveProgram is { } program && (online || RunsOffline(program)) ? program : (EntityUid?) null;
+        var state = new CartridgeLoaderUiState(programs, GetNetEntity(active));
         _userInterface.SetUiState(ent.Owner, ent.Comp.UiKey, state);
     }
 }

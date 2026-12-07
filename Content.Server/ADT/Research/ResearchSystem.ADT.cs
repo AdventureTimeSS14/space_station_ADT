@@ -1,62 +1,48 @@
 using Content.Server.Research.Components;
 using Content.Shared.Research.Components;
 using Content.Shared.Research.Prototypes;
-using System.Linq;
 using Content.Shared.ADT.Research;
 
 namespace Content.Server.Research.Systems;
 
 public sealed partial class ResearchSystem
 {
+    private void RefreshTelecomResearch()
+    {
+        var servers = EntityQueryEnumerator<ResearchServerComponent, TechnologyDatabaseComponent>();
+        while (servers.MoveNext(out var server, out _, out var database))
+            UpdateTechnologyCards(server, database);
+
+        var consoles = EntityQueryEnumerator<ResearchConsoleComponent>();
+        while (consoles.MoveNext(out var console, out var component))
+            UpdateConsoleInterface(console, component);
+    }
+
     private void UpdateConsoleInterface(EntityUid uid, ResearchConsoleComponent? component = null, ResearchClientComponent? clientComponent = null)
     {
         if (!Resolve(uid, ref component, ref clientComponent, false))
             return;
 
-        ResearchConsoleBoundInterfaceState state;
-
-        Dictionary<string, ResearchAvailablity> list = new();
-        foreach (var proto in ProtoMan.EnumeratePrototypes<TechnologyPrototype>().ToList())
+        TryGetClientServer(uid, out var server, out var serverComponent, clientComponent);
+        var database = CompOrNull<TechnologyDatabaseComponent>(server);
+        var researches = new Dictionary<string, ResearchAvailablity>();
+        foreach (var tech in ProtoMan.EnumeratePrototypes<TechnologyPrototype>())
         {
-            list.Add(proto.ID, ResearchAvailablity.Unavailable);
-        }
+            if (!IsTechnologyEnabled(tech))
+                continue;
 
-        if (TryGetClientServer(uid, out var serverUid, out var serverComponent, clientComponent))
-        {
-            if (clientComponent.Server.HasValue && TryComp<TechnologyDatabaseComponent>(clientComponent.Server.Value, out var db))
+            var availability = ResearchAvailablity.Unavailable;
+            if (database != null && serverComponent != null)
             {
-                var toList = list.ToList();
-                for (var i = 0; i < toList.Count; i++)
-                {
-                    var item = ProtoMan.Index<TechnologyPrototype>(toList[i].Key);
-                    if (CompOrNull<TechnologyDatabaseComponent>(serverUid)?.UnlockedTechnologies.Contains(item.ID) ?? false)
-                        list[item.ID] = ResearchAvailablity.Researched;
-                    else if (item.RequiredTech.Count <= 0)
-                        list[item.ID] = serverComponent.Points >= item.Cost ? ResearchAvailablity.Available : ResearchAvailablity.Unavailable;
-                    else
-                    {
-                        var success = true;
-                        foreach (var required in item.RequiredTech)
-                        {
-                            if (!db.UnlockedTechnologies.Contains(required))
-                                success = false;
-                        }
-
-                        var available = success && serverComponent.Points >= item.Cost;
-                        if (success)
-                            list[item.ID] = available ? ResearchAvailablity.Available : ResearchAvailablity.Unavailable;
-                    }
-                }
+                if (database.UnlockedTechnologies.Contains(tech.ID))
+                    availability = ResearchAvailablity.Researched;
+                else if (tech.Cost <= serverComponent.Points && IsTechnologyAvailable(database, tech))
+                    availability = ResearchAvailablity.Available;
             }
-
-            var points = clientComponent.ConnectedToServer ? serverComponent.Points : 0;
-            state = new ResearchConsoleBoundInterfaceState(points, list);
-        }
-        else
-        {
-            state = new ResearchConsoleBoundInterfaceState(default, list);
+            researches.Add(tech.ID, availability);
         }
 
-        _uiSystem.SetUiState(uid, ResearchConsoleUiKey.Key, state);
+        var points = clientComponent.ConnectedToServer ? serverComponent?.Points ?? 0 : 0;
+        _uiSystem.SetUiState(uid, ResearchConsoleUiKey.Key, new ResearchConsoleBoundInterfaceState(points, researches));
     }
 }

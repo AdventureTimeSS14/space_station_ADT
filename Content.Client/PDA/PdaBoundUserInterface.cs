@@ -100,6 +100,9 @@ namespace Content.Client.PDA
             }
 
             _menu.UpdateState(updateState);
+            // A delayed server UI snapshot must not restore a removed card's identity.
+            if (EntMan.TryGetComponent<PdaComponent>(Owner, out var pda) && !pda.IdSlot.HasItem)
+                _menu.ClearIdInfo();
         }
 
         protected override void AttachCartridgeUI(Control cartridgeUIFragment, string? title)
@@ -121,6 +124,18 @@ namespace Content.Client.PDA
         protected override void UpdateAvailablePrograms(List<(EntityUid, CartridgeComponent)> programs)
         {
             _menu?.UpdateAvailablePrograms(programs);
+        }
+
+        public void RefreshIdSlot()
+        {
+            if (!EntMan.TryGetComponent<PdaComponent>(Owner, out var pda)) return;
+            if (!pda.IdSlot.HasItem)
+            {
+                _menu?.ClearIdInfo();
+                return;
+            }
+            // Also refresh after insertion or a rejected predicted ejection is rolled back.
+            SendMessage(new PdaRequestUpdateInterfaceMessage());
         }
 
         private PdaBorderColorComponent? GetBorderColorComponent()

@@ -90,6 +90,11 @@
   - PortableGeneratorJrPacmanMachineCircuitboard
   - EmitterCircuitboard
   - TelecomServerCircuitboard
+  - ADTTelecomCoreCircuitboard
+  - ADTTelecomRelayCircuitboard
+  - ADTPdaServerCircuitboard
+  - ADTHeadsetLogServerCircuitboard
+  - ADTHeadsetLogConsoleCircuitboard
   - SMESAdvancedMachineCircuitboard
   - HolopadMachineCircuitboard
   - CrystallizerMachineCircuitboard # ADT-Tweak

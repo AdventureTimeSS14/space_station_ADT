@@ -28,7 +28,7 @@ public sealed class IconTag : IMarkupTag
     {
         control = null;
 
-        if (!_cfg.GetCVar(ADTCCVars.EnableJobIconAnimation) || !_cfg.GetCVar(ADTCCVars.EnableChatJobIcons))
+        if (!_cfg.GetCVar(ADTCCVars.EnableJobIconAnimation))
             return false;
 
         if (!node.Attributes.TryGetValue("src", out var id) || id.StringValue == null)
