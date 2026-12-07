@@ -102,4 +102,4 @@
   - type: Item
     storedOffset: 0,-3
   - type: Sprite
-    sprite: ADT/Objects/Consumable/Food/Tins/peaches.rsi
+    sprite: ADT/Objects/Consumable/Food/Tins/small_peaches.rsi
