@@ -9,10 +9,11 @@
         HorizontalExpand="True"
         Margin="4"
         SeparationOverride="4">
-        <TextureButton
+        <Button
             Name="InfoButton"
-            StyleClasses="HelpButton"
-            SetSize="20 20"
+            Text="?"
+            ModulateSelfOverride="#00000000"
+            MinSize="20 20"
             VerticalAlignment="Center"/>
         <ven:VendingItemIcon
             Name="ItemIcon"
