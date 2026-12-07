@@ -4543,162 +4543,6 @@ entities:
     - type: Transform
       parent: 2
       pos: 6.5678005,-67.27491
-- proto: ActionToggleBlock
-  entities:
-  - uid: 11
-    mapInit: true
-    paused: true
-    components:
-    - type: Transform
-      parent: 10
-    - type: Action
-      container: 10
-- proto: ActionToggleInternals
-  entities:
-  - uid: 13
-    mapInit: true
-    paused: true
-    components:
-    - type: Transform
-      parent: 12
-    - type: Action
-      container: 12
-  - uid: 15
-    mapInit: true
-    paused: true
-    components:
-    - type: Transform
-      parent: 14
-    - type: Action
-      container: 14
-  - uid: 18
-    mapInit: true
-    paused: true
-    components:
-    - type: Transform
-      parent: 17
-    - type: Action
-      container: 17
-  - uid: 21
-    mapInit: true
-    paused: true
-    components:
-    - type: Transform
-      parent: 20
-    - type: Action
-      container: 20
-  - uid: 24
-    mapInit: true
-    paused: true
-    components:
-    - type: Transform
-      parent: 23
-    - type: Action
-      container: 23
-  - uid: 27
-    mapInit: true
-    paused: true
-    components:
-    - type: Transform
-      parent: 26
-    - type: Action
-      container: 26
-  - uid: 30
-    mapInit: true
-    paused: true
-    components:
-    - type: Transform
-      parent: 29
-    - type: Action
-      container: 29
-  - uid: 33
-    mapInit: true
-    paused: true
-    components:
-    - type: Transform
-      parent: 32
-    - type: Action
-      container: 32
-- proto: ActionToggleLight
-  entities:
-  - uid: 35
-    mapInit: true
-    paused: true
-    components:
-    - type: Transform
-      parent: 34
-  - uid: 36
-    mapInit: true
-    paused: true
-    components:
-    - type: Transform
-      parent: 34
-    - type: Action
-      container: 34
-  - uid: 38
-    mapInit: true
-    paused: true
-    components:
-    - type: Transform
-      parent: 37
-    - type: Action
-      container: 37
-  - uid: 40
-    mapInit: true
-    paused: true
-    components:
-    - type: Transform
-      parent: 39
-    - type: Action
-      container: 39
-  - uid: 42
-    mapInit: true
-    paused: true
-    components:
-    - type: Transform
-      parent: 41
-    - type: Action
-      container: 41
-  - uid: 44
-    mapInit: true
-    paused: true
-    components:
-    - type: Transform
-      parent: 43
-    - type: Action
-      container: 43
-  - uid: 46
-    mapInit: true
-    paused: true
-    components:
-    - type: Transform
-      parent: 45
-    - type: Action
-      container: 45
-  - uid: 48
-    mapInit: true
-    paused: true
-    components:
-    - type: Transform
-      parent: 47
-    - type: Action
-      container: 47
-  - uid: 50
-    mapInit: true
-    paused: true
-    components:
-    - type: Transform
-      parent: 49
-    - type: Action
-      container: 49
-  - uid: 52
-    mapInit: true
-    paused: true
-    components:
-    - type: Transform
-      parent: 51
-    - type: Action
-      container: 51
 - proto: ADTAltarClockwork
   entities:
   - uid: 53
@@ -9221,14 +9065,6 @@ entities:
     - type: Transform
       parent: 2
       pos: 17.244123,56.79237
-    - type: Blocking
-      blockingToggleActionEntity: 11
-    - type: ActionsContainer
-    - type: ContainerContainer
-      containers:
-        actions: !type:Container
-          ents:
-          - 11
 - proto: ADTRPD
   entities:
   - uid: 590
@@ -112488,20 +112324,6 @@ entities:
     - type: Transform
       parent: 2
       pos: 15.729741,-64.321205
-    - type: HandheldLight
-      toggleActionEntity: 38
-    - type: ContainerContainer
-      containers:
-        cell_slot: !type:ContainerSlot
-          ent: null
-          showEnts: False
-          occludes: True
-        actions: !type:Container
-          ents:
-          - 38
-          showEnts: False
-          occludes: True
-    - type: ActionsContainer
 - proto: ClothingHeadHatHardhatWhite
   entities:
   - uid: 51
@@ -112509,20 +112331,6 @@ entities:
     - type: Transform
       parent: 2
       pos: -48.27607,31.56081
-    - type: HandheldLight
-      toggleActionEntity: 52
-    - type: ContainerContainer
-      containers:
-        cell_slot: !type:ContainerSlot
-          ent: null
-          showEnts: False
-          occludes: True
-        actions: !type:Container
-          ents:
-          - 52
-          showEnts: False
-          occludes: True
-    - type: ActionsContainer
 - proto: ClothingHeadHatHardhatYellow
   entities:
   - uid: 49
@@ -112530,20 +112338,6 @@ entities:
     - type: Transform
       parent: 2
       pos: -48.57815,31.831642
-    - type: HandheldLight
-      toggleActionEntity: 50
-    - type: ContainerContainer
-      containers:
-        cell_slot: !type:ContainerSlot
-          ent: null
-          showEnts: False
-          occludes: True
-        actions: !type:Container
-          ents:
-          - 50
-          showEnts: False
-          occludes: True
-    - type: ActionsContainer
 - proto: ClothingHeadHatHetmanHat
   entities:
   - uid: 13883
@@ -126815,27 +126609,11 @@ entities:
     - type: Transform
       parent: 2
       pos: -41.479725,35.65606
-    - type: GasTank
-      toggleActionEntity: 13
-    - type: ActionsContainer
-    - type: ContainerContainer
-      containers:
-        actions: !type:Container
-          ents:
-          - 13
   - uid: 14
     components:
     - type: Transform
       parent: 2
       pos: 3.5636635,-75.2597
-    - type: GasTank
-      toggleActionEntity: 15
-    - type: ActionsContainer
-    - type: ContainerContainer
-      containers:
-        actions: !type:Container
-          ents:
-          - 15
   - uid: 16176
     components:
     - type: Transform
@@ -131754,20 +131532,6 @@ entities:
     - type: Transform
       parent: 2
       pos: 11.46416,-66.39062
-    - type: HandheldLight
-      toggleActionEntity: 40
-    - type: ContainerContainer
-      containers:
-        cell_slot: !type:ContainerSlot
-          ent: null
-          showEnts: False
-          occludes: True
-        actions: !type:Container
-          ents:
-          - 40
-          showEnts: False
-          occludes: True
-    - type: ActionsContainer
   - uid: 16875
     components:
     - type: Transform
@@ -131800,21 +131564,6 @@ entities:
     - type: Transform
       parent: 2
       pos: -1.526458,17.41264
-    - type: HandheldLight
-      toggleActionEntity: 36
-    - type: ContainerContainer
-      containers:
-        cell_slot: !type:ContainerSlot
-          ent: null
-          showEnts: False
-          occludes: True
-        actions: !type:Container
-          ents:
-          - 35
-          - 36
-          showEnts: False
-          occludes: True
-    - type: ActionsContainer
   - uid: 16880
     components:
     - type: Transform
@@ -131833,39 +131582,11 @@ entities:
     - type: Transform
       parent: 2
       pos: -46.671444,-19.52459
-    - type: HandheldLight
-      toggleActionEntity: 42
-    - type: ContainerContainer
-      containers:
-        cell_slot: !type:ContainerSlot
-          ent: null
-          showEnts: False
-          occludes: True
-        actions: !type:Container
-          ents:
-          - 42
-          showEnts: False
-          occludes: True
-    - type: ActionsContainer
   - uid: 43
     components:
     - type: Transform
       parent: 2
       pos: -46.29325,-19.52459
-    - type: HandheldLight
-      toggleActionEntity: 44
-    - type: ContainerContainer
-      containers:
-        cell_slot: !type:ContainerSlot
-          ent: null
-          showEnts: False
-          occludes: True
-        actions: !type:Container
-          ents:
-          - 44
-          showEnts: False
-          occludes: True
-    - type: ActionsContainer
   - uid: 16882
     components:
     - type: Transform
@@ -179796,43 +179517,11 @@ entities:
     - type: Transform
       parent: 2
       pos: 12.933561,-10.153121
-    - type: HandheldLight
-      toggleActionEntity: 46
-    - type: ContainerContainer
-      containers:
-        cell_slot: !type:ContainerSlot
-          ent: null
-          showEnts: False
-          occludes: True
-        actions: !type:Container
-          ents:
-          - 46
-          showEnts: False
-          occludes: True
-    - type: Physics
-      canCollide: True
-    - type: ActionsContainer
   - uid: 47
     components:
     - type: Transform
       parent: 2
       pos: -20.56003,-56.309124
-    - type: HandheldLight
-      toggleActionEntity: 48
-    - type: ContainerContainer
-      containers:
-        cell_slot: !type:ContainerSlot
-          ent: null
-          showEnts: False
-          occludes: True
-        actions: !type:Container
-          ents:
-          - 48
-          showEnts: False
-          occludes: True
-    - type: Physics
-      canCollide: True
-    - type: ActionsContainer
   - uid: 23654
     components:
     - type: Transform
@@ -185053,86 +184742,38 @@ entities:
     components:
     - type: Transform
       parent: 16
-    - type: GasTank
-      toggleActionEntity: 18
     - type: Physics
       canCollide: False
-    - type: ActionsContainer
-    - type: ContainerContainer
-      containers:
-        actions: !type:Container
-          ents:
-          - 18
   - uid: 20
     components:
     - type: Transform
       parent: 19
-    - type: GasTank
-      toggleActionEntity: 21
     - type: Physics
       canCollide: False
-    - type: ActionsContainer
-    - type: ContainerContainer
-      containers:
-        actions: !type:Container
-          ents:
-          - 21
   - uid: 23
     components:
     - type: Transform
       parent: 22
-    - type: GasTank
-      toggleActionEntity: 24
     - type: Physics
       canCollide: False
-    - type: ActionsContainer
-    - type: ContainerContainer
-      containers:
-        actions: !type:Container
-          ents:
-          - 24
   - uid: 26
     components:
     - type: Transform
       parent: 25
-    - type: GasTank
-      toggleActionEntity: 27
     - type: Physics
       canCollide: False
-    - type: ActionsContainer
-    - type: ContainerContainer
-      containers:
-        actions: !type:Container
-          ents:
-          - 27
   - uid: 29
     components:
     - type: Transform
       parent: 28
-    - type: GasTank
-      toggleActionEntity: 30
     - type: Physics
       canCollide: False
-    - type: ActionsContainer
-    - type: ContainerContainer
-      containers:
-        actions: !type:Container
-          ents:
-          - 30
   - uid: 32
     components:
     - type: Transform
       parent: 31
-    - type: GasTank
-      toggleActionEntity: 33
     - type: Physics
       canCollide: False
-    - type: ActionsContainer
-    - type: ContainerContainer
-      containers:
-        actions: !type:Container
-          ents:
-          - 33
 - proto: PlasmaWindoorSecureCommandLocked
   entities:
   - uid: 24344

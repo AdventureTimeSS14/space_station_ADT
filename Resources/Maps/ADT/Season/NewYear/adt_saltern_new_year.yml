@@ -1698,88 +1698,6 @@ entities:
     - type: Transform
       parent: 2
       pos: -37.568184,29.675117
-- proto: ActionToggleInternals
-  entities:
-  - uid: 7
-    mapInit: true
-    paused: true
-    components:
-    - type: Transform
-      parent: 6
-    - type: Action
-      container: 6
-  - uid: 10
-    mapInit: true
-    paused: true
-    components:
-    - type: Transform
-      parent: 9
-    - type: Action
-      container: 9
-  - uid: 12
-    mapInit: true
-    paused: true
-    components:
-    - type: Transform
-      parent: 11
-    - type: Action
-      container: 11
-- proto: ActionToggleJetpack
-  entities:
-  - uid: 8
-    mapInit: true
-    paused: true
-    components:
-    - type: Transform
-      parent: 6
-    - type: Action
-      container: 6
-  - uid: 13
-    mapInit: true
-    paused: true
-    components:
-    - type: Transform
-      parent: 11
-    - type: Action
-      container: 11
-- proto: ActionToggleLight
-  entities:
-  - uid: 15
-    mapInit: true
-    paused: true
-    components:
-    - type: Transform
-      parent: 14
-  - uid: 17
-    mapInit: true
-    paused: true
-    components:
-    - type: Transform
-      parent: 16
-    - type: Action
-      container: 16
-  - uid: 19
-    mapInit: true
-    paused: true
-    components:
-    - type: Transform
-      parent: 18
-    - type: Action
-      container: 18
-  - uid: 21
-    mapInit: true
-    paused: true
-    components:
-    - type: Transform
-      parent: 20
-  - uid: 23
-    mapInit: true
-    paused: true
-    components:
-    - type: Transform
-      parent: 22
-    - type: Action
-      container: 22
 - proto: ADTAntibioticOintment
   entities:
   - uid: 24
@@ -61181,33 +61099,11 @@ entities:
     - type: Transform
       parent: 2
       pos: 29.529009,16.782845
-    - type: GasTank
-      toggleActionEntity: 7
-    - type: Jetpack
-      toggleActionEntity: 8
-    - type: ActionsContainer
-    - type: ContainerContainer
-      containers:
-        actions: !type:Container
-          ents:
-          - 8
-          - 7
   - uid: 11
     components:
     - type: Transform
       parent: 2
       pos: 29.543753,16.473108
-    - type: GasTank
-      toggleActionEntity: 12
-    - type: Jetpack
-      toggleActionEntity: 13
-    - type: ActionsContainer
-    - type: ContainerContainer
-      containers:
-        actions: !type:Container
-          ents:
-          - 13
-          - 12
 - proto: JetpackSecurityFilled
   entities:
   - uid: 8793
@@ -61360,64 +61256,16 @@ entities:
     - type: Transform
       parent: 2
       pos: 14.389909,-5.653383
-    - type: HandheldLight
-      toggleActionEntity: 17
-    - type: ContainerContainer
-      containers:
-        cell_slot: !type:ContainerSlot
-          ent: null
-          showEnts: False
-          occludes: True
-        actions: !type:Container
-          ents:
-          - 17
-          showEnts: False
-          occludes: True
-    - type: Physics
-      canCollide: True
-    - type: ActionsContainer
   - uid: 18
     components:
     - type: Transform
       parent: 2
       pos: -11.00924,-31.138626
-    - type: HandheldLight
-      toggleActionEntity: 19
-    - type: ContainerContainer
-      containers:
-        cell_slot: !type:ContainerSlot
-          ent: null
-          showEnts: False
-          occludes: True
-        actions: !type:Container
-          ents:
-          - 19
-          showEnts: False
-          occludes: True
-    - type: Physics
-      canCollide: True
-    - type: ActionsContainer
   - uid: 22
     components:
     - type: Transform
       parent: 2
       pos: -11.610748,-8.169165
-    - type: HandheldLight
-      toggleActionEntity: 23
-    - type: ContainerContainer
-      containers:
-        cell_slot: !type:ContainerSlot
-          ent: null
-          showEnts: False
-          occludes: True
-        actions: !type:Container
-          ents:
-          - 23
-          showEnts: False
-          occludes: True
-    - type: Physics
-      canCollide: True
-    - type: ActionsContainer
   - uid: 8812
     components:
     - type: Transform
@@ -61451,19 +61299,6 @@ entities:
     - type: Transform
       parent: 2
       pos: 7.620697,-28.110237
-    - type: ContainerContainer
-      containers:
-        cell_slot: !type:ContainerSlot
-          ent: null
-          showEnts: False
-          occludes: True
-        actions: !type:Container
-          ents:
-          - 21
-          showEnts: False
-          occludes: True
-    - type: Physics
-      canCollide: True
   - uid: 8817
     components:
     - type: Transform
@@ -62898,14 +62733,6 @@ entities:
     - type: Transform
       parent: 2
       pos: 17.471228,-18.403994
-    - type: GasTank
-      toggleActionEntity: 10
-    - type: ActionsContainer
-    - type: ContainerContainer
-      containers:
-        actions: !type:Container
-          ents:
-          - 10
 - proto: NuclearBomb
   entities:
   - uid: 9042

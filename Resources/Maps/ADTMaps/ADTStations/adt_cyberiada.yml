@@ -4067,36 +4067,6 @@ entities:
     - type: Transform
       parent: 2
       pos: 5.561781,9.557592
-- proto: ActionToggleInternals
-  entities:
-  - uid: 10
-    mapInit: true
-    paused: true
-    components:
-    - type: Transform
-      parent: 9
-    - type: Action
-      container: 9
-- proto: ActionToggleJetpack
-  entities:
-  - uid: 11
-    mapInit: true
-    paused: true
-    components:
-    - type: Transform
-      parent: 9
-    - type: Action
-      container: 9
-- proto: ActionToggleLight
-  entities:
-  - uid: 13
-    mapInit: true
-    paused: true
-    components:
-    - type: Transform
-      parent: 12
-    - type: Action
-      container: 12
 - proto: ADTAirlockShuttleSpaceSecWhiteGlass
   entities:
   - uid: 14
@@ -95115,20 +95085,6 @@ entities:
     - type: Transform
       parent: 2
       pos: 42.775566,-2.6748886
-    - type: HandheldLight
-      toggleActionEntity: 13
-    - type: ContainerContainer
-      containers:
-        cell_slot: !type:ContainerSlot
-          ent: null
-          showEnts: False
-          occludes: True
-        actions: !type:Container
-          ents:
-          - 13
-          showEnts: False
-          occludes: True
-    - type: ActionsContainer
 - proto: ClothingHeadHatTrucker
   entities:
   - uid: 13407
@@ -153106,17 +153062,6 @@ entities:
     - type: Transform
       parent: 2
       pos: -40.49278,-9.412245
-    - type: GasTank
-      toggleActionEntity: 10
-    - type: Jetpack
-      toggleActionEntity: 11
-    - type: ActionsContainer
-    - type: ContainerContainer
-      containers:
-        actions: !type:Container
-          ents:
-          - 11
-          - 10
   - uid: 21838
     components:
     - type: Transform

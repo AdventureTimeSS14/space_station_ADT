@@ -32956,7 +32956,6 @@ entities:
       clothingUid: 6
     - type: Physics
       canCollide: False
-    - type: ActionsContainer
     - type: InsideEntityStorage
 - proto: ClothingShoesBootsJackFilled
   entities:

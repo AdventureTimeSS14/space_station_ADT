@@ -5684,16 +5684,6 @@ entities:
     - type: Transform
       parent: 2
       pos: 11.5172615,18.448057
-- proto: ActionToggleLight
-  entities:
-  - uid: 24
-    mapInit: true
-    paused: true
-    components:
-    - type: Transform
-      parent: 23
-    - type: Action
-      container: 23
 - proto: ADTAmatoxinChemistryBottle
   entities:
   - uid: 25
@@ -202481,20 +202471,6 @@ entities:
     - type: Transform
       parent: 2
       pos: 93.49197,22.49405
-    - type: HandheldLight
-      toggleActionEntity: 24
-    - type: ContainerContainer
-      containers:
-        cell_slot: !type:ContainerSlot
-          ent: null
-          showEnts: False
-          occludes: True
-        actions: !type:Container
-          ents:
-          - 24
-          showEnts: False
-          occludes: True
-    - type: ActionsContainer
   - uid: 30899
     components:
     - type: Transform
