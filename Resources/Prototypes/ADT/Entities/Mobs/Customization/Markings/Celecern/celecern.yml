@@ -86,29 +86,29 @@
   - sprite: ADT/Mobs/Customization/Celecern/custom.rsi
     state: stripes
 
-- type: marking
-  id: ADTCelecernBodyTattoo
-  bodyPart: Special
-  groupWhitelist: [Celecern]
-  sprites:
-  - sprite: ADT/Mobs/Customization/Celecern/custom.rsi
-    state: tattoo
+# - type: marking Какого хуя у нас были футы на арканах с копытами
+#   id: ADTCelecernBodyTattoo
+#   bodyPart: Special
+#   groupWhitelist: [Celecern]
+#   sprites:
+#   - sprite: ADT/Mobs/Customization/Celecern/custom.rsi
+#     state: tattoo
 
-- type: marking
-  id: ADTCelecernBodyTattooHandLeft
-  bodyPart: LHand
-  groupWhitelist: [Celecern]
-  sprites:
-  - sprite: ADT/Mobs/Customization/Celecern/custom.rsi
-    state: tattoo
+# - type: marking
+#   id: ADTCelecernBodyTattooHandLeft
+#   bodyPart: LHand
+#   groupWhitelist: [Celecern]
+#   sprites:
+#   - sprite: ADT/Mobs/Customization/Celecern/custom.rsi
+#     state: tattoo
 
-- type: marking
-  id: ADTCelecernBodyTattooHandRight
-  bodyPart: RHand
-  groupWhitelist: [Celecern]
-  sprites:
-  - sprite: ADT/Mobs/Customization/Celecern/custom.rsi
-    state: tattoo
+# - type: marking
+#   id: ADTCelecernBodyTattooHandRight
+#   bodyPart: RHand
+#   groupWhitelist: [Celecern]
+#   sprites:
+#   - sprite: ADT/Mobs/Customization/Celecern/custom.rsi
+#     state: tattoo
 
 - type: marking
   id: ADTCelecernBodyShetka
