@@ -1043,7 +1043,7 @@
     tags:
     - ClothMade
   - type: Item
-    size: Small
+    size: Tiny # ADT-Tweak
     storedOffset: -1,0
     heldPrefix: batard-cotton
   - type: Solution
