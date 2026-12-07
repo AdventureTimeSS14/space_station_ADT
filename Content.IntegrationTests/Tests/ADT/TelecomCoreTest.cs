@@ -30,6 +30,8 @@ using Content.IntegrationTests.Fixtures;
 using Content.IntegrationTests.Tests.Helpers;
 using Content.Server.Radio.EntitySystems;
 using Content.Server.Research.Systems;
+using Content.Server.Medical;
+using Content.Server.Medical.Components;
 using Content.Shared.ADT.Research;
 using Content.Shared.ADT.Language;
 using Content.Shared.ADT.CartridgeLoader.Cartridges;
@@ -40,6 +42,13 @@ using Content.Shared.Radio;
 using Content.Shared.Research.Prototypes;
 using Content.Shared.Research.Components;
 using Content.Shared.Roles;
+using Content.Shared.DoAfter;
+using Content.Shared.Hands.EntitySystems;
+using Content.Shared.Interaction;
+using Content.Shared.Interaction.Events;
+using Content.Shared.MedicalScanner;
+using Content.Shared.Silicons.StationAi;
+using Content.Shared.Tag;
 using Robust.Server.GameObjects;
 using Robust.Shared.Audio;
 using Robust.Shared.Prototypes;
@@ -741,6 +750,99 @@ public sealed class TelecomCoreTest : GameTest
         });
     }
 
+
+    [Test]
+    public async Task StationAiInteractionsAreAllowedForTelecomInterfaces()
+    {
+        var map = await Pair.CreateTestMap();
+        await Server.WaitAssertion(() =>
+        {
+            var em = Server.EntMan;
+            var ai = em.SpawnEntity(null, map.GridCoords);
+            em.AddComponent<StationAiHeldComponent>(ai);
+
+            foreach (var prototype in new[] { "ADTTelecomCore", "ADTTelecomRelay", "ADTPdaServer", "ADTHeadsetLogConsole" })
+            {
+                var target = em.SpawnEntity(prototype, map.GridCoords);
+                Assert.That(em.GetComponent<StationAiWhitelistComponent>(target).Enabled, Is.True, prototype);
+                var interaction = new InteractionAttemptEvent(ai, target);
+                em.EventBus.RaiseLocalEvent(ai, ref interaction);
+                Assert.That(interaction.Cancelled, Is.False, prototype);
+            }
+
+            var logServer = em.SpawnEntity("ADTHeadsetLogServer", map.GridCoords);
+            var blocked = new InteractionAttemptEvent(ai, logServer);
+            em.EventBus.RaiseLocalEvent(ai, ref blocked);
+            Assert.That(blocked.Cancelled, Is.True, "Use the console to access this server.");
+        });
+    }
+
+    [Test]
+    public async Task PdaHealthScannerRequiresServiceButHandheldDoesNot()
+    {
+        var map = await Pair.CreateTestMap();
+        await Server.WaitAssertion(() =>
+        {
+            var em = Server.EntMan;
+            var config = Server.ResolveDependency<IConfigurationManager>();
+            var scanner = em.System<HealthAnalyzerSystem>();
+            var doAfter = em.System<SharedDoAfterSystem>();
+            var ui = em.System<UserInterfaceSystem>();
+            var actor = em.SpawnEntity("MobHuman", map.GridCoords);
+            var patient = em.SpawnEntity("MobHuman", map.GridCoords);
+            var pda = em.SpawnEntity("MedicalPDA", map.GridCoords);
+            var handheld = em.SpawnEntity("HandheldHealthAnalyzer", map.GridCoords);
+            var pdaAnalyzer = em.GetComponent<HealthAnalyzerComponent>(pda);
+            var handheldAnalyzer = em.GetComponent<HealthAnalyzerComponent>(handheld);
+            Assert.That(em.System<SharedHandsSystem>().TryPickupAnyHand(actor, pda), Is.True);
+            em.System<TagSystem>().AddTag(actor, "InstantDoAfters");
+
+            void UsePda()
+            {
+                var args = new AfterInteractEvent(actor, pda, patient, map.GridCoords, true);
+                em.EventBus.RaiseLocalEvent(pda, args);
+            }
+
+            void FinishScan(EntityUid device)
+            {
+                Assert.That(doAfter.TryStartDoAfter(new DoAfterArgs(em, actor, TimeSpan.Zero,
+                    new HealthAnalyzerDoAfterEvent(), device, target: patient, used: device)), Is.True);
+            }
+
+            UsePda();
+            Assert.That(pdaAnalyzer.ScannedEntity, Is.Null, "Direct interaction must not scan without PDA service.");
+            FinishScan(pda);
+            Assert.That(pdaAnalyzer.ScannedEntity, Is.Null, "An in-progress scan must not finish offline.");
+            Assert.That(ui.IsUiOpen(pda, HealthAnalyzerUiKey.Key, actor), Is.False);
+
+            FinishScan(handheld);
+            Assert.That(handheldAnalyzer.ScannedEntity, Is.EqualTo(patient));
+
+            var pdaServer = em.SpawnEntity("ADTPdaServer", map.GridCoords);
+            var power = em.GetComponent<ApcPowerReceiverComponent>(pdaServer);
+            power.Powered = true;
+            UsePda();
+            Assert.That(pdaAnalyzer.ScannedEntity, Is.EqualTo(patient));
+            Assert.That(ui.IsUiOpen(pda, HealthAnalyzerUiKey.Key, actor), Is.True);
+
+            power.Powered = false;
+            scanner.Update(0f);
+            Assert.That(pdaAnalyzer.ScannedEntity, Is.Null);
+            Assert.That(ui.IsUiOpen(pda, HealthAnalyzerUiKey.Key, actor), Is.False);
+            Assert.That(handheldAnalyzer.ScannedEntity, Is.EqualTo(patient));
+
+            try
+            {
+                config.SetCVar(TelecomCCVars.InfrastructureRequired, false);
+                UsePda();
+                Assert.That(pdaAnalyzer.ScannedEntity, Is.EqualTo(patient));
+            }
+            finally
+            {
+                config.SetCVar(TelecomCCVars.InfrastructureRequired, true);
+            }
+        });
+    }
 
     [Test]
     public async Task EmagUnlocksAllowedLanguagePacketsAndCannotBeBypassed()

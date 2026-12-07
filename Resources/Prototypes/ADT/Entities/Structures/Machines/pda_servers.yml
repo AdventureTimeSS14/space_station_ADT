@@ -5,6 +5,7 @@
   name: personal digital assistant server
   description: Provides PDA operating services and NanoMax messaging with an independent conversation log.
   components:
+  - type: StationAiWhitelist
   - type: MessageServer
     maxMessages: 2000
   - type: Sprite

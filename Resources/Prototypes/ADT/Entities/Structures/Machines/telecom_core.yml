@@ -16,6 +16,7 @@
   id: ADTBaseTelecomRadioDevice
   parent: ADTBaseTelecomDevice
   components:
+  - type: StationAiWhitelist
   - type: ActivatableUI
     key: enum.TelecomUiKey.Key
   - type: ActivatableUIRequiresPower

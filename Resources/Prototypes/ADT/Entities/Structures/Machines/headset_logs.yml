@@ -26,6 +26,7 @@
   name: headset log console
   description: Displays the log of a selected headset log server.
   components:
+  - type: StationAiWhitelist
   - type: HeadsetLogConsole
   - type: Sprite
     sprite: ADT/Structures/Machines/headset_logs.rsi
