@@ -849,6 +849,8 @@ entities:
       bodyStatus: InAir
     - type: Fixtures
       fixtures: {}
+    - type: BecomesStation
+      id: ADT_Fonarik
     - type: GridSplitNode
     - type: ChunkContainer
       chunkEntities:
@@ -26036,7 +26038,7 @@ entities:
     - type: Transform
       parent: 2
       pos: -57.361736,88.66744
-- proto: BriefcaseBrownFilled
+- proto: BriefcaseBrown
   entities:
   - uid: 3001
     components:
