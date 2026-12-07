@@ -1331,7 +1331,8 @@ namespace Content.Client.ADT.Chemistry
             for (int i = 0; i < reagentList.Count - 1; i++)
             {
                 var (reagentId, selectedAmount) = reagentList[i];
-                var scaledAmount = FixedPoint2.New((double)selectedAmount * dosage / totalSelectedAmount.Double());
+                var normalized = FixedPoint2.New(selectedAmount).Double();
+                var scaledAmount = FixedPoint2.New(normalized * dosage / totalSelectedAmount.Double());
                 reagentAmounts[reagentId] = scaledAmount;
                 totalForWithdrawal += scaledAmount;
             }

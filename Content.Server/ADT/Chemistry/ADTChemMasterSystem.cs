@@ -843,7 +843,8 @@ namespace Content.Server.ADT.Chemistry
                 for (int i = 0; i < reagentList.Count - 1; i++)
                 {
                     var (reagent, selectedAmount) = reagentList[i];
-                    var scaledAmount = FixedPoint2.New(selectedAmount * totalNeeded.Double() / totalSelectedAmount.Double());
+                    var normalized = FixedPoint2.New(selectedAmount).Double();
+                    var scaledAmount = FixedPoint2.New(normalized * totalNeeded.Double() / totalSelectedAmount.Double());
                     proportionalAmounts[reagent] = scaledAmount;
                     totalForWithdrawal += scaledAmount;
                 }
@@ -1146,7 +1147,8 @@ namespace Content.Server.ADT.Chemistry
                 for (int i = 0; i < reagentList.Count - 1; i++)
                 {
                     var (reagent, selectedAmount) = reagentList[i];
-                    var scaledAmount = FixedPoint2.New(selectedAmount * totalNeeded.Double() / totalSelectedAmount.Double());
+                    var normalized = FixedPoint2.New(selectedAmount).Double();
+                    var scaledAmount = FixedPoint2.New(normalized * totalNeeded.Double() / totalSelectedAmount.Double());
                     proportionalAmounts[reagent] = scaledAmount;
                     totalForWithdrawal += scaledAmount;
                 }
@@ -1492,9 +1494,6 @@ namespace Content.Server.ADT.Chemistry
         }
         // ADT-Tweak End
 
-        // ADT-Tweak Start: доля одной единицы продукции. Остаток от деления раздаётся по
-        // сотым, иначе он целиком достаётся последней таблетке/бутылочке и та не влезает
-        // в дозировку - TryAddSolution её отвергает, а реагенты уже списаны.
         private Dictionary<ReagentId, FixedPoint2> TakeUnitShare(
             Dictionary<ReagentId, FixedPoint2> remaining,
             int remainingUnits,
@@ -1529,7 +1528,6 @@ namespace Content.Server.ADT.Chemistry
 
             return share;
         }
-        // ADT-Tweak End
 
         private void ClickSound(Entity<ADTChemMasterComponent> chemMaster)
         {
