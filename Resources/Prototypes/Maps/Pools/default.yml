@@ -23,7 +23,7 @@
   - ADT_Triumph
   #- ADT_Cyberiada
 # Midpop 35 - 60
-  - ADT_Marathon
+  #- ADT_Marathon
   - ADT_Meta
   #- ADT_Train
   #- ADT_Bagel
@@ -57,6 +57,7 @@
 
 # ADT NewYear (Не забудьте отключить обычные)
   - ADT_Avrite_New_Year
+  - ADT_Marathon_New_Year
   - ADT_Cyberiada_New_Year
   - ADT_Fland_New_Year
   - ADT_Kerberos_New_Year
