@@ -585,10 +585,6 @@ ent-ADTClothingHeadHelmetHardsuitKringe = шлем скафандра иссле
     .desc = Шлем из чёрного материала неизвестного происхождения.
     .suffix = { "Именное, kringe" }
 
-ent-ADTClothingBackpackDuffelKringeStuff = комплект вещей исследователя
-    .desc = Вещмешок с полным комплектом вещей исследователя - скафандром, комбинезоном, ботинками, перчатками и свистком.
-    .suffix = { "Именное, kringe" }
-
 ent-ADTClothingHeadBandMercAntillion = бандана наёмника
     .desc = Защитного цвета бандана, пропитанная потом и запахом джунглей.
     .suffix = { "Именное, antillion" }
@@ -1378,7 +1374,7 @@ ent-ADTClothingShoesSadBoiBangages = испорченные бинты
     .suffix = { "Именное, sad_boi1337" }
 
 ent-ADTClothingNeckScarfSadBoi = шарф Н.А.Е.М.Н.И.К.
-    .desc = Выглядит как высокотехнологичный шарф. Все что вы знаете о нём - он очень красиво развевается. 
+    .desc = Выглядит как высокотехнологичный шарф. Все что вы знаете о нём - он очень красиво развевается.
     .suffix = { "Именное, sad_boi1337" }
 
 ent-ADTClothingOuterSadBoiVest = списанный тактический жилет
