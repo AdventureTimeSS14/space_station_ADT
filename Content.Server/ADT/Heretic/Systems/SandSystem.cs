@@ -310,6 +310,12 @@ public sealed class SandSystem : SharedSandSystem
             if (comp.ResolveTime == TimeSpan.Zero)
                 continue;
 
+            if (comp.RecordedTarget is { } recorded && !Exists(recorded))
+            {
+                comp.RecordedTarget = null;
+                Dirty(uid, comp);
+            }
+
             if (!comp.CountedDown && Timing.CurTime >= comp.ResolveTime - CountdownLead)
             {
                 comp.CountedDown = true;
