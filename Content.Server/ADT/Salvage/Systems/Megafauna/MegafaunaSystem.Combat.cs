@@ -155,6 +155,12 @@ public sealed partial class MegafaunaSystem
             if (now < ai.NextRangedAt)
                 continue;
 
+            if (htn.Blackboard.TryGetValue<EntityUid>(TargetKey, out var stale, EntityManager)
+                && !IsTargetReachable(uid, stale))
+            {
+                htn.Blackboard.Remove<EntityUid>(TargetKey);
+            }
+
             if (!TryGetTarget(uid, out var found) || found is not { } target)
             {
                 ai.LastTarget = null;
@@ -217,7 +223,7 @@ public sealed partial class MegafaunaSystem
 
         TryComp<ADTMegafaunaAIComponent>(uid, out var ai);
 
-        if (ai?.ManualTarget is { } manual && !TerminatingOrDeleted(manual))
+        if (ai?.ManualTarget is { } manual && IsTargetReachable(uid, manual))
         {
             target = manual;
             return true;
@@ -225,7 +231,7 @@ public sealed partial class MegafaunaSystem
 
         if (TryComp<HTNComponent>(uid, out var htn)
             && htn.Blackboard.TryGetValue<EntityUid>(TargetKey, out var found, EntityManager)
-            && !TerminatingOrDeleted(found))
+            && IsTargetReachable(uid, found))
         {
             target = found;
             return true;
@@ -234,13 +240,18 @@ public sealed partial class MegafaunaSystem
         if (ai?.TargetAggressor != false
             && TryComp<MegafaunaComponent>(uid, out var megafauna)
             && megafauna.Aggressor is { } aggressor
-            && !TerminatingOrDeleted(aggressor))
+            && IsTargetReachable(uid, aggressor))
         {
             target = aggressor;
             return true;
         }
 
         return false;
+    }
+
+    public bool IsTargetReachable(EntityUid uid, EntityUid target)
+    {
+        return !TerminatingOrDeleted(target) && GetDistance(uid, target) != null;
     }
 
     public void RefreshBusy(EntityUid uid)

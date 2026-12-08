@@ -34,6 +34,7 @@
   id: MobHeadSlugBase
   abstract: true
   components:
+  - type: VentCrawler # ADT-Tweak
   - type: Fixtures
     fixtures:
       fix1:

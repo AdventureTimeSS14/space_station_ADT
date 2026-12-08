@@ -54,8 +54,8 @@
         layer:
         - BulletImpassable
   - type: MovementSpeedModifier
-    baseWalkSpeed: 2
-    baseSprintSpeed: 2
+    baseWalkSpeed: 2.5
+    baseSprintSpeed: 2.5
   - type: MovementIgnoreGravity
   - type: MobThresholds
     thresholds:
@@ -65,14 +65,14 @@
     attackRate: 1
     damage:
       types:
-        Heat: 20
+        Heat: 28
     range: 1.5
     angle: 0
     animation: WeaponArcPunch
     soundHit:
       path: /Audio/Items/Defib/defib_zap.ogg
   - type: ArmorPenetration
-    penetration: 0.4
+    penetration: 0.5
   - type: HTN
     blackboard:
       VisionRadius: !type:Single "5"
@@ -88,13 +88,21 @@
   - type: ADTMegafaunaAI
     decisionInterval: 2
     decisionJitterMin: 0.5
-    decisionJitterMax: 3
+    decisionJitterMax: 0.5
     meleeOncePerDecision: true
     angerDamageDivisor: 50
     maxAnger: 20
   - type: ExplosionResistance
     damageCoefficient: 0.01
   - type: ADTVetus
+    fluxMeleeDamage: 35
+    chargeDamage: 35
+    chargeArmorPenetration: 0.5
+    specialCount: 4
+    anomalyCount: 4
+    anomalyLifetime: 20
+    vortexChance: 0.25
+    lavaResetTime: 10
   - type: MobState
     allowedStates:
     - Alive
@@ -188,6 +196,10 @@
   - type: ExplosionResistance
     damageCoefficient: 0.01
   - type: ADTVetusLeg
+    thinkJitterMax: 1.5
+    meleeDamage: 20
+    armorPenetration: 0.3
+    chargeBumpDamage: 18
   - type: ADTSegmentTether
     sprite:
       sprite: /Textures/ADT/Effects/vetus_tether.rsi

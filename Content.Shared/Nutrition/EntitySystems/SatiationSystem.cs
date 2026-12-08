@@ -1,3 +1,4 @@
+using Content.Shared.ADT.Prediction; // ADT-Tweak
 using Content.Shared.Alert;
 using Content.Shared.Nutrition.Components;
 using Content.Shared.Nutrition.Prototypes;
@@ -15,6 +16,7 @@ namespace Content.Shared.Nutrition.EntitySystems;
 public abstract partial class SatiationSystem : EntitySystem
 {
     [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private SharedPredictionScopeSystem _predictionScope = default!; // ADT-Tweak
 
     [Dependency] private AlertsSystem _alerts = default!;
 
@@ -32,7 +34,7 @@ public abstract partial class SatiationSystem : EntitySystem
     public override void Update(float frameTime)
     {
         var curTime = _timing.CurTime; // ADT-Tweak
-        var query = EntityQueryEnumerator<SatiationComponent>();
+        var query = _predictionScope.Query<SatiationComponent>(); // ADT-Tweak
         while (query.MoveNext(out var uid, out var component))
         {
             var entity = new Entity<SatiationComponent>(uid, component);

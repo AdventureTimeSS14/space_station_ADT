@@ -1,6 +1,7 @@
 using System.Linq;
 using System.Text;
 using Content.Server.Popups;
+using Content.Server.Power.EntitySystems;
 using Content.Shared.ADT.Virology;
 using Content.Shared.ADT.Virology.Pandemic;
 using Content.Shared.ADT.Virology.Prototypes;
@@ -10,6 +11,7 @@ using Content.Shared.Chemistry.Reagent;
 using Content.Shared.Containers.ItemSlots;
 using Content.Shared.Labels.EntitySystems;
 using Content.Shared.Paper;
+using Content.Shared.Power;
 using Robust.Server.Audio;
 using Robust.Server.GameObjects;
 using Robust.Shared.Containers;
@@ -28,6 +30,7 @@ public sealed class ADTPandemicSystem : EntitySystem
     [Dependency] private LabelSystem _label = default!;
     [Dependency] private PaperSystem _paper = default!;
     [Dependency] private PopupSystem _popup = default!;
+    [Dependency] private PowerReceiverSystem _power = default!;
     [Dependency] private SharedAppearanceSystem _appearance = default!;
     [Dependency] private SharedSolutionContainerSystem _solution = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
@@ -48,6 +51,7 @@ public sealed class ADTPandemicSystem : EntitySystem
         SubscribeLocalEvent<ADTPandemicComponent, ADTPandemicRequestSymptomsMessage>(OnRequestSymptoms);
         SubscribeLocalEvent<ADTPandemicComponent, ADTPandemicAddSymptomMessage>(OnAddSymptom);
         SubscribeLocalEvent<ADTPandemicComponent, ADTPandemicRemoveSymptomMessage>(OnRemoveSymptom);
+        SubscribeLocalEvent<ADTPandemicComponent, PowerChangedEvent>(OnPowerChanged);
     }
 
     private void OnContainerModified(Entity<ADTPandemicComponent> ent, ref EntInsertedIntoContainerMessage args)
@@ -77,8 +81,20 @@ public sealed class ADTPandemicSystem : EntitySystem
                 _proto.TryIndex<ADTDiseasePrototype>(id, out var proto) && proto.NoVaccine);
         }
 
-        _appearance.SetData(ent, ADTPandemicVisuals.HasBeaker, TryGetBeaker(ent, out _));
+        UpdateLightVisuals(ent);
         UpdateUi(ent);
+    }
+
+    private void OnPowerChanged(Entity<ADTPandemicComponent> ent, ref PowerChangedEvent args)
+    {
+        UpdateLightVisuals(ent);
+    }
+
+    private void UpdateLightVisuals(Entity<ADTPandemicComponent> ent)
+    {
+        var powered = _power.IsPowered(ent.Owner);
+        _appearance.SetData(ent, ADTPandemicVisuals.HasBeaker, powered && TryGetBeaker(ent, out _));
+        _appearance.SetData(ent, ADTPandemicVisuals.Busy, powered && IsBusy(ent));
     }
 
     private void OnUiOpened(Entity<ADTPandemicComponent> ent, ref BoundUIOpenedEvent args)

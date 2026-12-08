@@ -295,19 +295,10 @@
     modifier: 2
   - type: Vocal
     emoteSounds: MaleResomi
-  - type: InteractionPopup
-    successChance: 1
-    interactSuccessString: petting-success-resomi
-    messagePerceivedByOthers: petting-success-resomi-others
   - type: LanguageSpeaker
     languages:
       GalacticCommon: Speak
       Scratches: Speak
-  - type: SizeAttributeWhitelist
-    tall: true
-    tallscale: 1.1
-    short: true
-    shortscale: 0.9
   - type: NightVision
     innate: true
     shader: ADTModernNightVisionShader

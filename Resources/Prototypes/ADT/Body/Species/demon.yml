@@ -161,11 +161,6 @@
       285: 0.8
       248: 0.6
       220: 0.4
-  - type: InteractionPopup
-    successChance: 1
-    interactSuccessString: hugging-success-generic
-    interactSuccessSound: /Audio/Effects/thudswoosh.ogg
-    messagePerceivedByOthers: hugging-success-generic-others
   - type: TypingIndicator
     proto: ADTdemon
   - type: LanguageSpeaker
@@ -173,11 +168,6 @@
       GalacticCommon: Speak
       SolCommon: Speak
       Arkane: Speak
-  - type: SizeAttributeWhitelist # Frontier
-    tall: true
-    tallscale: 1.08
-    short: true
-    shortscale: 0.92
 
 - type: entity
   parent: OrganBaseOrganic

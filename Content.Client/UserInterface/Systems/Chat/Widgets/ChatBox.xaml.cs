@@ -30,7 +30,6 @@ public partial class ChatBox : UIWidget
     private readonly ChatSearchController _searchController; // ADT-Tweak
 
     public bool Main { get; set; }
-
     public string SearchFilter { get; private set; } = string.Empty; // ADT-Tweak
 
     public ChatSelectChannel SelectedChannel => ChatInput.ChannelSelector.SelectedChannel;
@@ -75,8 +74,7 @@ public partial class ChatBox : UIWidget
         }
 
         // ADT-Tweak start
-        if (!string.IsNullOrWhiteSpace(SearchFilter)
-            && !_searchController.MatchesQuery(msg, SearchFilter))
+        if (_searchController.SkipMessage(SearchFilter, msg))
         {
             return;
         }
@@ -95,7 +93,12 @@ public partial class ChatBox : UIWidget
     // ADT-Tweak start
     public void SetSearchFilter(string filter)
     {
-        SearchFilter = filter.Trim();
+        var query = filter.Trim();
+
+        if (SearchFilter == query)
+            return;
+
+        SearchFilter = query;
         Repopulate();
     }
 
@@ -123,6 +126,7 @@ public partial class ChatBox : UIWidget
             return;
 
         SearchPanel.Visible = false;
+        ChatSearch.CancelPendingSearch();
         ChatSearch.SearchInput.Clear();
         _searchController.ClearSearch(this);
     }
@@ -156,30 +160,20 @@ public partial class ChatBox : UIWidget
         _controller.MessageAdded -= OnMessageAdded;
 
         Contents.Clear();
-        // ADT-Tweak end
 
-        foreach (var message in _controller.History)
+        foreach (var message in _searchController.GetDisplayHistory(this, _controller.History, SearchFilter))
         {
-            OnMessageAdded(message.Item2);
+            OnMessageAdded(message);
         }
 
-        _controller.MessageAdded += OnMessageAdded; // ADT-Tweak 
+        _controller.MessageAdded += OnMessageAdded;
+        // ADT-Tweak end
     }
 
     private void OnChannelFilter(ChatChannel channel, bool active)
     {
         // ADT-Tweak start
-        _controller.MessageAdded -= OnMessageAdded;
-
-        Contents.Clear();
-        // ADT-Tweak end
-
-        foreach (var message in _controller.History)
-        {
-            OnMessageAdded(message.Item2);
-        }
-
-        _controller.MessageAdded += OnMessageAdded; // ADT-Tweak 
+        Repopulate();
 
         if (active)
         {

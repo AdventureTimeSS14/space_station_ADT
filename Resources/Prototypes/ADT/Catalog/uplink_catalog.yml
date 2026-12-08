@@ -1124,6 +1124,17 @@
   categories:
   - UplinkWearables
 
+- type: listing
+  id: ADTUplinkDexterousCombatGloves
+  name: uplink-dexterous-combat-gloves-name
+  description: uplink-dexterous-combat-gloves-description
+  icon: { sprite: /Textures/Clothing/Hands/Gloves/combat.rsi, state: icon }
+  productEntity: ADTClothingHandsGlovesCombatDexterous
+  cost:
+    Telecrystal: 2
+  categories:
+  - UplinkWearables
+
 ## Disruption
 - type: listing
   id: UplinkNuclearPhysicistKit
