@@ -16,28 +16,29 @@
 
 # ADT Maps Базовые Актуальные
 # Highpop 60+
+  - ADT_Fonarik
  # - ADT_Fland
-  - ADT_Kerberos
+ # - ADT_Kerberos
   - ADT_Origin
-  - ADT_Avrit
+  #- ADT_Avrite
   - ADT_Triumph
-  - ADT_Box
+  #- ADT_Cyberiada
 # Midpop 35 - 60
-  - ADT_Marathon
+  #- ADT_Marathon
   - ADT_Meta
-  # - ADT_Train
-  - ADT_Bagel
-  - ADT_Barratry
+  #- ADT_Train
+  #- ADT_Bagel
+  #- ADT_Barratry
   - ADT_Aspid
 # Lowpop 0 - 35
-  # - ADT_Packed
-  # - ADT_Saltern
-  - ADT_Cluster
+  #- ADT_Packed
+  #- ADT_Saltern
+  #- ADT_Cluster
 # Micropop 0 - 20
   - ADT_Reach
-  - ADT_Silly
- # - ADT_Pump
- # - ADT_Sphere
+  #- ADT_Silly
+  #- ADT_Pump
+  #- ADT_Sphere
 
 # ADT Maps Выведенные на переработку
   # - ADT_Gate пока минока не начнёт нормально работать
@@ -46,7 +47,6 @@
   # - ADT_Core #В рамках уменьшения числа карт
   # - ADT_Moose #В рамках уменьшения числа карт
   # - ADT_Oasis удалён чтоб жизнь малиной не казалась
-  # - ADT_Delta Выведена из-за наличия Кербероса
   # - ADT_Gemini Пока Кэш не доделает
   # - ADT_Cluster_Legacy Пока Кэш не сделает
   # - ADT_Barratry Выведена по просьбе Жабича
@@ -56,16 +56,23 @@
   # - ADT_SalternHalloween
 
 # ADT NewYear (Не забудьте отключить обычные)
-  - ADT_Packed_New_Year
-  - ADT_Sphere_New_Year
-  - ADT_Pump_New_Year
-  - ADT_Saltern_New_Year
+  - ADT_Avrite_New_Year
+  - ADT_Marathon_New_Year
+  - ADT_Cyberiada_New_Year
   - ADT_Fland_New_Year
+  - ADT_Kerberos_New_Year
+  - ADT_Bagel_New_Year
+  - ADT_Packed_New_Year
+  - ADT_Saltern_New_Year
+  - ADT_Cluster_New_Year
+  - ADT_Pump_New_Year
+  - ADT_Sphere_New_Year
+  - ADT_Silly_New_Year
+# ADT NewYear Как понимаю устаревшее, пусть полежит так тогда
   # - ADT_AspidNewYear
   # - ADT_BagelNewYear
   # - ADT_BoxNewYear
   # - ADT_Cluster_LegacyNewYear
-  # - ADT_DeltaNewYear
   # - ADT_GeminiNewYear
   # - ADT_PieNewYear
   # - ADT_SalternNewYear

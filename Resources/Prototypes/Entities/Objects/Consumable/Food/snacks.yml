@@ -443,7 +443,7 @@
   description: A carefully synthesized brick designed to contain the highest ratio of nutriment to volume. Tastes like shit.
   components:
   - type: Item
-    size: Small
+    size: Tiny # ADT-Tweak
     storedOffset: -1,0
     heldPrefix: nutribrick
   - type: Tag
@@ -469,7 +469,7 @@
     flavors:
       - nutribrick
   - type: Item
-    size: Small
+    size: Tiny # ADT-Tweak
     storedOffset: -1,0
     heldPrefix: nutribrick-open
   - type: Tag
@@ -481,7 +481,7 @@
     solution:
       reagents:
       - ReagentId: Nutriment
-        Quantity: 20 # ADT-tweak end 10 -> 20
+        Quantity: 15 # ADT-tweak end 10 -> 15
 
 - type: entity
   parent: BaseItem
@@ -525,7 +525,7 @@
     solution:
       reagents:
       - ReagentId: Nutriment
-        Quantity: 15 # ADT-tweak 5 -> 15
+        Quantity: 12 # ADT-tweak 5 -> 12
       - ReagentId: Theobromine
         Quantity: 3 # ADT-tweak 1 -> 3
 

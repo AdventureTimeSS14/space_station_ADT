@@ -1130,3 +1130,6 @@
 
 - type: Tag
   id: ImprovisedShell
+
+- type: Tag
+  id: ADTFlareGun

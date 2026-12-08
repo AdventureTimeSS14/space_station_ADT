@@ -35,3 +35,8 @@ marking-ADTAllPonytail = Конский хвост
 marking-ADTAllPrinceCharming = Королевское очарование
 marking-ADTAllShavedFemale = Распущенные волосы (жен.)
 marking-ADTAllShavedFemaleUnisex = Распущенные волосы (унисекс)
+
+# IPC
+marking-ADTIPCScreenNanotrasenAlt = НаноТрейзен (альт.)
+marking-ADTIPCScreenRainbowdiagsmile = Радужная улыбка
+marking-ADTIPCScreenWhitenoise = Белый шум
