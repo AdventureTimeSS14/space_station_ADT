@@ -1,0 +1,307 @@
+- type: entity
+  parent: CrateGenericSteel
+  id: ADTCrateHephaestusReinforcedGlass
+  name: reinforced glass crate
+  description: 30 sheets of reinforced glass.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: SheetRGlass
+
+- type: entity
+  parent: CrateGenericSteel
+  id: ADTCrateHephaestusPlasmaGlass
+  name: plasma glass crate
+  description: 30 sheets of plasma glass.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: SheetPGlass
+
+- type: entity
+  parent: CrateGenericSteel
+  id: ADTCrateHephaestusReinforcedPlasmaGlass
+  name: reinforced plasma glass crate
+  description: 30 sheets of reinforced plasma glass.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: SheetRPGlass
+
+- type: entity
+  parent: CrateGenericSteel
+  id: ADTCrateHephaestusUraniumGlass
+  name: uranium glass crate
+  description: 30 sheets of uranium glass.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: SheetUGlass
+
+- type: entity
+  parent: CrateGenericSteel
+  id: ADTCrateHephaestusReinforcedUraniumGlass
+  name: reinforced uranium glass crate
+  description: 30 sheets of reinforced uranium glass.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: SheetRUGlass
+
+- type: entity
+  parent: CrateRadiation
+  id: ADTCrateHephaestusUranium
+  name: uranium crate
+  description: 30 sheets of uranium.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: SheetUranium
+
+- type: entity
+  parent: CrateGenericSteel
+  id: ADTCrateHephaestusDiamond
+  name: diamond crate
+  description: 30 processed diamonds for industrial use.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: MaterialDiamond
+
+- type: entity
+  parent: CrateGenericSteel
+  id: ADTCrateHephaestusMetalRods
+  name: metal rods crate
+  description: 30 metal rods.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: PartRodMetal
+
+- type: entity
+  parent: CrateGenericSteel
+  id: ADTCrateHephaestusDurathread
+  name: durathread crate
+  description: 30 sheets of durathread.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: MaterialDurathread
+
+- type: entity
+  parent: CrateGenericSteel
+  id: ADTCrateHephaestusCotton
+  name: cotton crate
+  description: 30 cotton bolls for textile production.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: MaterialCotton
+
+- type: entity
+  parent: CrateGenericSteel
+  id: ADTCrateHephaestusWebSilk
+  name: silk crate
+  description: 50 lengths of silk for textile production.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: MaterialWebSilk
+
+- type: entity
+  parent: CrateGenericSteel
+  id: ADTCrateHephaestusLeather
+  name: leather crate
+  description: 10 pieces of processed leather.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: ADTMaterialLeather
+
+- type: entity
+  parent: CrateGenericSteel
+  id: ADTCrateHephaestusSandstone
+  name: sandstone crate
+  description: 30 blocks of sandstone.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: ADTMaterialSandstone
+
+- type: entity
+  parent: CrateGenericSteel
+  id: ADTCrateHephaestusBananium
+  name: bananium crate
+  description: 10 units of refined bananium.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: MaterialBananium
+
+- type: entity
+  parent: CrateScience
+  id: ADTCrateHephaestusBluespaceCrystal
+  name: bluespace crystals crate
+  description: 10 bluespace crystals for research and manufacturing.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: ADTMaterialBScrystal
+
+- type: entity
+  parent: CrateGenericSteel
+  id: ADTCrateHephaestusIronOre
+  name: iron ore crate
+  description: 30 chunks of iron ore.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: SteelOre
+
+- type: entity
+  parent: CrateGenericSteel
+  id: ADTCrateHephaestusQuartz
+  name: space quartz crate
+  description: 30 chunks of space quartz.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: SpaceQuartz
+
+- type: entity
+  parent: CrateGenericSteel
+  id: ADTCrateHephaestusGoldOre
+  name: gold ore crate
+  description: 30 chunks of gold ore.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: GoldOre
+
+- type: entity
+  parent: CrateGenericSteel
+  id: ADTCrateHephaestusSilverOre
+  name: silver ore crate
+  description: 30 chunks of silver ore.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: SilverOre
+
+- type: entity
+  parent: CratePlasma
+  id: ADTCrateHephaestusPlasmaOre
+  name: plasma ore crate
+  description: 30 chunks of plasma ore.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: PlasmaOre
+
+- type: entity
+  parent: CrateRadiation
+  id: ADTCrateHephaestusUraniumOre
+  name: uranium ore crate
+  description: 30 chunks of uranium ore.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: UraniumOre
+
+- type: entity
+  parent: CrateGenericSteel
+  id: ADTCrateHephaestusDiamondOre
+  name: diamond ore crate
+  description: 30 rough diamonds for processing.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: DiamondOre
+
+- type: entity
+  parent: CrateGenericSteel
+  id: ADTCrateHephaestusBananiumOre
+  name: bananium ore crate
+  description: 30 chunks of bananium ore.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: BananiumOre
+
+- type: entity
+  parent: CrateGenericSteel
+  id: ADTCrateHephaestusCoal
+  name: coal crate
+  description: 30 chunks of coal.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: Coal
+
+- type: entity
+  parent: CrateGenericSteel
+  id: ADTCrateHephaestusCopperOre
+  name: copper ore crate
+  description: 30 chunks of copper ore.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: ADTCopperOre
+
+- type: entity
+  parent: CrateGenericSteel
+  id: ADTCrateHephaestusZincOre
+  name: zinc ore crate
+  description: 30 chunks of zinc ore.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: ADTZincOre
+
+- type: entity
+  parent: CrateGenericSteel
+  id: ADTCrateHephaestusLeadOre
+  name: lead ore crate
+  description: 30 chunks of lead ore.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: ADTLeadOre
+
+- type: entity
+  parent: CrateScience
+  id: ADTCrateHephaestusBluespaceOre
+  name: bluespace ore crate
+  description: 30 chunks of bluespace ore for processing.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: ADTBSore

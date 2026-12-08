@@ -1,0 +1,151 @@
+using System.Linq;
+using Content.Server.ADT.Cargo;
+using Content.Shared.Access.Components;
+using Content.Shared.ADT.Cargo;
+using Content.Shared.ADT.Cargo.Components;
+using Content.Shared.Cargo.Components;
+using Robust.Shared.Prototypes;
+
+namespace Content.Server.Cargo.Systems;
+
+public sealed partial class CargoSystem
+{
+    private static readonly EntProtoId AdtBountyManifestPrototype = "PaperCargoBountyManifest";
+
+    private ADTCargoBountyConsoleState AdtGetBountyConsoleState(ADTCargoBountyDatabaseComponent database)
+    {
+        return new ADTCargoBountyConsoleState(database.Bounties.ToList(), database.History.ToList(),
+            database.NextSkipTime);
+    }
+
+    private void AdtOnBountyConsoleOpened(EntityUid uid, ADTCargoBountyConsoleComponent component, BoundUIOpenedEvent args)
+    {
+        if (args.UiKey is not ADTCargoBountyConsoleUiKey.Key || _station.GetOwningStation(uid) is not { } station ||
+            !TryComp<ADTCargoBountyDatabaseComponent>(station, out var database))
+            return;
+
+        _uiSystem.SetUiState(uid, ADTCargoBountyConsoleUiKey.Key, AdtGetBountyConsoleState(database));
+    }
+
+    private void AdtOnAcceptBountyMessage(EntityUid uid, ADTCargoBountyConsoleComponent component, ADTBountyAcceptMessage args)
+    {
+        if (args.UiKey is not ADTCargoBountyConsoleUiKey.Key || !AdtCanUseBountyConsole(uid, args.Actor) ||
+            Timing.CurTime < component.NextPrintTime || _station.GetOwningStation(uid) is not { } station ||
+            !TryComp<ADTCargoBountyDatabaseComponent>(station, out var database))
+            return;
+
+        var index = database.Bounties.FindIndex(bounty => bounty.Id == args.BountyId && !bounty.Accepted);
+        if (index < 0)
+            return;
+
+        var accepted = database.Bounties[index] with
+        {
+            Accepted = true,
+            CompletionDeadline = Timing.CurTime + database.Bounties[index].TimeLimit,
+        };
+        if (!AdtTryPrintBountyLabel(uid, station, accepted, component.BountyLabelId))
+            return;
+
+        database.Bounties[index] = accepted;
+        component.NextPrintTime = Timing.CurTime + component.PrintDelay;
+        _audio.PlayPvs(component.PrintSound, uid);
+        AdtUpdateBountyConsoles(station);
+    }
+
+    private void AdtOnPrintBountyMessage(EntityUid uid, ADTCargoBountyConsoleComponent component, ADTBountyPrintLabelMessage args)
+    {
+        if (args.UiKey is not ADTCargoBountyConsoleUiKey.Key || !AdtCanUseBountyConsole(uid, args.Actor) ||
+            Timing.CurTime < component.NextPrintTime || _station.GetOwningStation(uid) is not { } station ||
+            !AdtTryGetBountyFromId(station, args.BountyId, out var bounty) || !bounty.Value.Accepted ||
+            AdtIsBountyExpired(bounty.Value) || !AdtTryPrintBountyLabel(uid, station, bounty.Value, component.BountyLabelId))
+            return;
+
+        component.NextPrintTime = Timing.CurTime + component.PrintDelay;
+        _audio.PlayPvs(component.PrintSound, uid);
+    }
+
+    private void AdtOnSkipBountyMessage(EntityUid uid, ADTCargoBountyConsoleComponent component, ADTBountySkipMessage args)
+    {
+        if (args.UiKey is not ADTCargoBountyConsoleUiKey.Key || !AdtCanUseBountyConsole(uid, args.Actor) ||
+            _station.GetOwningStation(uid) is not { } station ||
+            !TryComp<ADTCargoBountyDatabaseComponent>(station, out var database) || Timing.CurTime < database.NextSkipTime ||
+            !AdtTryGetBountyFromId(station, args.BountyId, out var bounty, database) ||
+            !AdtTryRemoveBounty((station, database), bounty.Value, true, args.Actor, false))
+            return;
+
+        database.NextSkipTime = Timing.CurTime + database.SkipDelay;
+        AdtFillBountyDatabase(station, database);
+        _audio.PlayPvs(component.SkipSound, uid);
+    }
+
+    private void AdtOnReprintSupplyBountyMessage(EntityUid uid, CargoOrderConsoleComponent component, ADTBountyPrintLabelMessage args)
+    {
+        if (args.UiKey is not ADTCargoOrderConsoleUiKey.Key || !HasComp<ADTCargoOrderConsoleComponent>(uid) ||
+            component.Mode != CargoOrderConsoleMode.DirectOrder || !AdtCanUseBountyConsole(uid, args.Actor) ||
+            Timing.CurTime < component.NextPrintTime || _station.GetOwningStation(uid) is not { } station ||
+            !AdtTryGetBountyFromId(station, args.BountyId, out var bounty) || !bounty.Value.Accepted ||
+            AdtIsBountyExpired(bounty.Value) || !AdtTryPrintBountyLabel(uid, station, bounty.Value, AdtBountyManifestPrototype))
+            return;
+
+        component.NextPrintTime = Timing.CurTime + component.PrintDelay;
+        _audio.PlayPvs(component.PrintSound, uid);
+    }
+
+    private void AdtOnSkipSupplyBountyMessage(EntityUid uid, CargoOrderConsoleComponent component, ADTBountySkipMessage args)
+    {
+        if (args.UiKey is not ADTCargoOrderConsoleUiKey.Key || !HasComp<ADTCargoOrderConsoleComponent>(uid) ||
+            component.Mode != CargoOrderConsoleMode.DirectOrder || !AdtCanUseBountyConsole(uid, args.Actor) ||
+            _station.GetOwningStation(uid) is not { } station ||
+            !TryComp<ADTCargoBountyDatabaseComponent>(station, out var database) || Timing.CurTime < database.NextSkipTime ||
+            !AdtTryGetBountyFromId(station, args.BountyId, out var bounty, database) || !bounty.Value.Accepted ||
+            !AdtTryRemoveBounty((station, database), bounty.Value, true, args.Actor, false))
+            return;
+
+        database.NextSkipTime = Timing.CurTime + database.SkipDelay;
+        AdtFillBountyDatabase(station, database);
+        _audio.PlayPvs(component.ScanSound, uid);
+    }
+
+    private bool AdtCanUseBountyConsole(EntityUid uid, EntityUid? actor)
+    {
+        if (actor is not { Valid: true } user)
+            return false;
+
+        if (!TryComp<AccessReaderComponent>(uid, out var access) || _accessReaderSystem.IsAllowed(user, uid, access))
+            return true;
+
+        if (TryComp<ADTCargoBountyConsoleComponent>(uid, out var bountyConsole))
+        {
+            if (Timing.CurTime >= bountyConsole.NextDenySoundTime)
+            {
+                bountyConsole.NextDenySoundTime = Timing.CurTime + bountyConsole.DenySoundDelay;
+                _audio.PlayPvs(bountyConsole.DenySound, uid);
+            }
+        }
+        else if (TryComp<CargoOrderConsoleComponent>(uid, out var orderConsole))
+        {
+            PlayDenySound(uid, orderConsole);
+        }
+
+        return false;
+    }
+
+    private void AdtUpdateBountyConsoles(EntityUid station)
+    {
+        if (!TryComp<ADTCargoBountyDatabaseComponent>(station, out var database))
+            return;
+
+        ADTCargoBountyConsoleState? state = null;
+        var query = EntityQueryEnumerator<ADTCargoBountyConsoleComponent, UserInterfaceComponent>();
+        while (query.MoveNext(out var uid, out _, out var ui))
+        {
+            if (_station.GetOwningStation(uid) != station || !_uiSystem.HasUi(uid, ADTCargoBountyConsoleUiKey.Key))
+                continue;
+
+            state ??= AdtGetBountyConsoleState(database);
+            _uiSystem.SetUiState((uid, ui), ADTCargoBountyConsoleUiKey.Key, state);
+        }
+
+        UpdateOrders(station);
+    }
+}

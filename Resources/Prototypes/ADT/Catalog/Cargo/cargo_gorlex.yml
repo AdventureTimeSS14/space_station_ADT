@@ -1,0 +1,11 @@
+- type: cargoProduct
+  id: ADTGorlexDisablerSMG
+  corporation: ADTGorlexSecurities
+  requiredReputationLevel: 2
+  icon:
+    sprite: Objects/Weapons/Guns/Battery/disabler_smg.rsi
+    state: base
+  product: ADTCrateGorlexDisablerSMG
+  cost: 10000
+  category: cargoproduct-category-name-armory
+  group: market

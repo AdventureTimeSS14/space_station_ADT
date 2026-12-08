@@ -1,4 +1,252 @@
 - type: entity
+  parent: BaseComputerAiAccess
+  id: ADTComputerCargoOrders
+  components:
+  - type: Sprite
+    layers:
+    - map: ["computerLayerBody"]
+      state: computer
+    - map: ["computerLayerKeyboard"]
+      state: generic_keyboard
+    - map: ["computerLayerScreen"]
+      state: request
+    - map: ["computerLayerKeys"]
+      state: generic_keys
+    - map: ["enum.WiresVisualLayers.MaintenancePanel"]
+      state: generic_panel_open
+  - type: CargoOrderConsole
+    removeLimitAccess: ["Quartermaster"]
+  - type: ADTCargoOrderConsole
+  - type: ActiveRadio
+    channels:
+    - Supply
+  - type: ActivatableUI
+    key: enum.ADTCargoOrderConsoleUiKey.Key
+  - type: UserInterface
+    interfaces:
+      enum.ADTCargoOrderConsoleUiKey.Key:
+        type: ADTCargoOrderConsoleBoundUserInterface
+      enum.WiresUiKey.Key:
+        type: WiresBoundUserInterface
+  - type: Computer
+    board: ADTCargoRequestComputerCircuitboard
+  - type: PointLight
+    radius: 1.5
+    energy: 4.0
+    color: "#b89f25"
+  - type: AccessReader
+    access: [["Cargo"]]
+  - type: DeviceNetwork
+    deviceNetId: Wireless
+    receiveFrequencyId: BasicDevice
+  - type: WirelessNetworkConnection
+    range: 200
+  - type: DeviceLinkSource
+    range: 200
+    ports:
+    - OrderSender
+  - type: GuideHelp
+    guides:
+    - Cargo
+  - type: RadioJobIconOverride
+    iconId: JobIconCargoniator
+
+- type: entity
+  parent: ADTComputerCargoOrders
+  id: ADTComputerCargoOrdersEngineering
+  components:
+  - type: Sprite
+    layers:
+    - map: ["computerLayerBody"]
+      state: computer
+    - map: ["computerLayerKeyboard"]
+      state: generic_keyboard
+    - map: ["computerLayerScreen"]
+      state: request-eng
+    - map: ["computerLayerKeys"]
+      state: generic_keys
+    - map: ["enum.WiresVisualLayers.MaintenancePanel"]
+      state: generic_panel_open
+  - type: CargoOrderConsole
+    account: Engineering
+    announcementChannel: Engineering
+    removeLimitAccess: ["ChiefEngineer"]
+    mode: SendToPrimary
+  - type: ActiveRadio
+    channels:
+    - Engineering
+  - type: Computer
+    board: ADTCargoRequestEngineeringComputerCircuitboard
+  - type: PointLight
+    color: "#c9c042"
+  - type: AccessReader
+    access: [["Engineering"]]
+  - type: AmbientMusicMarkerEngineering
+
+- type: entity
+  parent: ADTComputerCargoOrders
+  id: ADTComputerCargoOrdersMedical
+  components:
+  - type: Sprite
+    layers:
+    - map: ["computerLayerBody"]
+      state: computer
+    - map: ["computerLayerKeyboard"]
+      state: generic_keyboard
+    - map: ["computerLayerScreen"]
+      state: request-med
+    - map: ["computerLayerKeys"]
+      state: generic_keys
+    - map: ["enum.WiresVisualLayers.MaintenancePanel"]
+      state: generic_panel_open
+  - type: CargoOrderConsole
+    account: Medical
+    announcementChannel: Medical
+    removeLimitAccess: ["ChiefMedicalOfficer"]
+    mode: SendToPrimary
+  - type: ActiveRadio
+    channels:
+    - Medical
+  - type: Computer
+    board: ADTCargoRequestMedicalComputerCircuitboard
+  - type: PointLight
+    color: "#41e0fc"
+  - type: AccessReader
+    access: [["Medical"]]
+  - type: AmbientMusicMarkerMedical
+
+- type: entity
+  parent: ADTComputerCargoOrders
+  id: ADTComputerCargoOrdersScience
+  components:
+  - type: Sprite
+    layers:
+    - map: ["computerLayerBody"]
+      state: computer
+    - map: ["computerLayerKeyboard"]
+      state: generic_keyboard
+    - map: ["computerLayerScreen"]
+      state: request-sci
+    - map: ["computerLayerKeys"]
+      state: generic_keys
+    - map: ["enum.WiresVisualLayers.MaintenancePanel"]
+      state: generic_panel_open
+  - type: CargoOrderConsole
+    account: Science
+    announcementChannel: Science
+    removeLimitAccess: ["ResearchDirector"]
+    mode: SendToPrimary
+  - type: ActiveRadio
+    channels:
+    - Science
+  - type: Computer
+    board: ADTCargoRequestScienceComputerCircuitboard
+  - type: PointLight
+    color: "#b53ca1"
+  - type: AccessReader
+    access: [["Research"]]
+
+- type: entity
+  parent: ADTComputerCargoOrders
+  id: ADTComputerCargoOrdersSecurity
+  components:
+  - type: Sprite
+    layers:
+    - map: ["computerLayerBody"]
+      state: computer
+    - map: ["computerLayerKeyboard"]
+      state: generic_keyboard
+    - map: ["computerLayerScreen"]
+      state: request-sec
+    - map: ["computerLayerKeys"]
+      state: generic_keys
+    - map: ["enum.WiresVisualLayers.MaintenancePanel"]
+      state: generic_panel_open
+  - type: CargoOrderConsole
+    account: Security
+    announcementChannel: Security
+    removeLimitAccess: ["HeadOfSecurity"]
+    mode: SendToPrimary
+  - type: ActiveRadio
+    channels:
+    - Security
+  - type: Computer
+    board: ADTCargoRequestSecurityComputerCircuitboard
+  - type: PointLight
+    color: "#d11d00"
+  - type: AccessReader
+    access: [["Security"]]
+
+- type: entity
+  parent: ADTComputerCargoOrders
+  id: ADTComputerCargoOrdersService
+  components:
+  - type: Sprite
+    layers:
+    - map: ["computerLayerBody"]
+      state: computer
+    - map: ["computerLayerKeyboard"]
+      state: generic_keyboard
+    - map: ["computerLayerScreen"]
+      state: request-srv
+    - map: ["computerLayerKeys"]
+      state: generic_keys
+    - map: ["enum.WiresVisualLayers.MaintenancePanel"]
+      state: generic_panel_open
+  - type: CargoOrderConsole
+    account: Service
+    announcementChannel: Service
+    removeLimitAccess: ["HeadOfPersonnel"]
+    mode: SendToPrimary
+  - type: ActiveRadio
+    channels:
+    - Service
+  - type: Computer
+    board: ADTCargoRequestServiceComputerCircuitboard
+  - type: PointLight
+    color: "#afe837"
+  - type: AccessReader
+    access: [["Service"], ["Theatre"]]
+
+- type: entity
+  parent: BaseComputerAiAccess
+  id: ADTComputerCargoBounty
+  components:
+  - type: Sprite
+    layers:
+    - map: ["computerLayerBody"]
+      state: computer
+    - map: ["computerLayerKeyboard"]
+      state: generic_keyboard
+    - map: ["computerLayerScreen"]
+      state: bounty
+    - map: ["computerLayerKeys"]
+      state: tech_key
+    - map: ["enum.WiresVisualLayers.MaintenancePanel"]
+      state: generic_panel_open
+  - type: ADTCargoBountyConsole
+  - type: ActivatableUI
+    key: enum.ADTCargoBountyConsoleUiKey.Key
+  - type: UserInterface
+    interfaces:
+      enum.ADTCargoBountyConsoleUiKey.Key:
+        type: ADTCargoBountyConsoleBoundUserInterface
+      enum.WiresUiKey.Key:
+        type: WiresBoundUserInterface
+  - type: Computer
+    board: ADTCargoBountyComputerCircuitboard
+  - type: PointLight
+    radius: 1.5
+    energy: 4.0
+    color: "#b89f25"
+  - type: AccessReader
+    access: [["Quartermaster"]]
+  - type: GuideHelp
+    guides:
+    - CargoBounties
+    - Cargo
+
+- type: entity
   parent: BaseComputer
   id: ADTSpaceSecComputerId
   name: space sec ID card computer

@@ -41,6 +41,7 @@ public sealed partial class CargoSystem
         SubscribeLocalEvent<CargoBountyLabelComponent, PriceCalculationEvent>(OnGetBountyPrice);
         SubscribeLocalEvent<EntitySoldEvent>(OnSold);
         SubscribeLocalEvent<StationCargoBountyDatabaseComponent, MapInitEvent>(OnMapInit);
+        AdtInitializeCargoContracts(); // ADT-Tweak 
     }
 
     private void OnBountyConsoleOpened(EntityUid uid, CargoBountyConsoleComponent component, BoundUIOpenedEvent args)
@@ -164,6 +165,8 @@ public sealed partial class CargoSystem
 
     private void OnSold(ref EntitySoldEvent args)
     {
+        AdtOnBountySold(ref args); // ADT-Tweak 
+
         foreach (var sold in args.Sold)
         {
             if (!TryGetBountyLabel(sold, out _, out var component))
@@ -240,6 +243,11 @@ public sealed partial class CargoSystem
 
     public bool IsBountyComplete(EntityUid container, out HashSet<EntityUid> bountyEntities)
     {
+        // ADT-Tweak start
+        if (AdtIsBountyComplete(container, out bountyEntities))
+            return true;
+        // ADT-Tweak end
+
         if (!TryGetBountyLabel(container, out _, out var component))
         {
             bountyEntities = new();
@@ -359,32 +367,31 @@ public sealed partial class CargoSystem
         return true;
     }
 
+    // ADT-Tweak Start
     private HashSet<EntityUid> GetBountyEntities(EntityUid uid)
     {
-        var entities = new HashSet<EntityUid>
-        {
-            uid
-        };
-        if (!TryComp<ContainerManagerComponent>(uid, out var containers))
-            return entities;
+        var entities = new HashSet<EntityUid>();
+        AddBountyEntities(uid, entities);
+        return entities;
+    }
+
+    private void AddBountyEntities(EntityUid uid, HashSet<EntityUid> entities)
+    {
+        if (!entities.Add(uid) || !_containerManagerQuery.TryGetComponent(uid, out var containers))
+            return;
 
         foreach (var container in containers.Containers.Values)
         {
             foreach (var ent in container.ContainedEntities)
             {
-                if (_cargoBountyLabelQuery.HasComponent(ent))
+                if (_cargoBountyLabelQuery.HasComponent(ent) || AdtIsBountyLabel(ent))
                     continue;
 
-                var children = GetBountyEntities(ent);
-                foreach (var child in children)
-                {
-                    entities.Add(child);
-                }
+                AddBountyEntities(ent, entities);
             }
         }
-
-        return entities;
     }
+    // ADT-Tweak end
 
     [PublicAPI]
     public bool TryAddBounty(EntityUid uid, StationCargoBountyDatabaseComponent? component = null)
@@ -523,6 +530,8 @@ public sealed partial class CargoSystem
 
     private void UpdateBounty()
     {
+        AdtUpdateCargoContracts(); // ADT-Tweak 
+
         var query = EntityQueryEnumerator<StationCargoBountyDatabaseComponent>();
         while (query.MoveNext(out var bountyDatabase))
         {

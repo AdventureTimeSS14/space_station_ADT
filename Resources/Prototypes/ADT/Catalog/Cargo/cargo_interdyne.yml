@@ -1,0 +1,59 @@
+- type: cargoProduct
+  id: ADTInterdyneMedicalGlasses
+  corporation: ADTInterdyne
+  requiredReputationLevel: -3
+  icon:
+    sprite: ADT/Clothing/Eyes/Glasses/sunmed.rsi
+    state: icon
+  product: ADTCrateInterdyneMedicalGlasses
+  cost: 5000
+  category: cargoproduct-category-name-medical
+  group: market
+
+- type: cargoProduct
+  id: ADTInterdyneEMTBag
+  corporation: ADTInterdyne
+  requiredReputationLevel: -3
+  icon:
+    sprite: ADT/Clothing/Belt/medical_bag.rsi
+    state: icon
+  product: ADTCrateInterdyneEMTBag
+  cost: 7500
+  category: cargoproduct-category-name-medical
+  group: market
+
+- type: cargoProduct
+  id: ADTInterdyneCloningKit
+  corporation: ADTInterdyne
+  requiredReputationLevel: 2
+  icon:
+    sprite: Objects/Misc/module.rsi
+    state: medical
+  product: ADTCrateInterdyneCloningKit
+  cost: 30000
+  category: cargoproduct-category-name-medical
+  group: market
+
+- type: cargoProduct
+  id: ADTInterdyneAntiviralMedipen
+  corporation: ADTInterdyne
+  requiredReputationLevel: 3
+  icon:
+    sprite: Objects/Specific/Medical/medipen.rsi
+    state: penacid
+  product: ADTCrateInterdyneAntiviralMedipen
+  cost: 20000
+  category: cargoproduct-category-name-medical
+  group: market
+
+- type: cargoProduct
+  id: ADTInterdyneMedbeam
+  corporation: ADTInterdyne
+  requiredReputationLevel: 3
+  icon:
+    sprite: ADT/Objects/Weapons/Guns/Battery/healgun.rsi
+    state: icon
+  product: ADTCrateInterdyneMedbeam
+  cost: 30000
+  category: cargoproduct-category-name-medical
+  group: market

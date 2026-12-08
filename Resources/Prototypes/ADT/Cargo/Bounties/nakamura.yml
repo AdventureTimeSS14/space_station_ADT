@@ -1,0 +1,176 @@
+- type: cargoBounty
+  id: ADTBountyNakamuraCalibrationBenches
+  reward: 3500
+  description: adt-cargo-bounty-nakamura-calibration-benches-description
+  entries:
+  - name: adt-cargo-bounty-nakamura-item-multitool
+    amount: 2
+    whitelist:
+      tags:
+      - Multitool
+  - name: adt-cargo-bounty-nakamura-item-screwdriver
+    amount: 2
+    whitelist:
+      tags:
+      - Screwdriver
+    blacklist:
+      tags:
+      - Multitool
+
+- type: cargoBounty
+  id: ADTBountyNakamuraElectricalInstallation
+  reward: 1500
+  description: adt-cargo-bounty-nakamura-electrical-installation-description
+  entries:
+  - name: adt-cargo-bounty-nakamura-item-wirecutter
+    amount: 2
+    whitelist:
+      tags:
+      - Wirecutter
+  - name: adt-cargo-bounty-nakamura-item-cable
+    amount: 3
+    whitelist:
+      tags:
+      - CableCoil
+
+- type: cargoBounty
+  id: ADTBountyNakamuraMechanicalWorkshops
+  reward: 2000
+  description: adt-cargo-bounty-nakamura-mechanical-workshops-description
+  entries:
+  - name: adt-cargo-bounty-nakamura-item-wrench
+    amount: 2
+    whitelist:
+      tags:
+      - Wrench
+    blacklist:
+      tags:
+      - Crowbar
+      - CrowbarRed
+  - name: adt-cargo-bounty-nakamura-item-crowbar
+    amount: 2
+    whitelist:
+      tags:
+      - Crowbar
+      - CrowbarRed
+
+- type: cargoBounty
+  id: ADTBountyNakamuraAssemblyLineTools
+  reward: 6000
+  description: adt-cargo-bounty-nakamura-assembly-line-tools-description
+  entries:
+  - name: adt-cargo-bounty-nakamura-item-power-drill
+    amount: 2
+    whitelist:
+      tags:
+      - Powerdrill
+  - name: adt-cargo-bounty-nakamura-item-machine-part
+    amount: 3
+    whitelist:
+      tags:
+      - ADTMicroManipulatorStockPart
+
+- type: cargoBounty
+  id: ADTBountyNakamuraRapidConstruction
+  reward: 11000
+  description: adt-cargo-bounty-nakamura-rapid-construction-description
+  entries:
+  - name: adt-cargo-bounty-nakamura-item-rcd
+    amount: 2
+    whitelist:
+      requireAll: true
+      components:
+      - RCD
+      - Item
+  - name: adt-cargo-bounty-nakamura-item-rcd-ammo
+    amount: 2
+    whitelist:
+      components:
+      - RCDAmmo
+
+- type: cargoBounty
+  id: ADTBountyNakamuraSurfaceFinishing
+  reward: 1500
+  description: adt-cargo-bounty-nakamura-surface-finishing-description
+  entries:
+  - name: adt-cargo-bounty-nakamura-item-spray-painter
+    amount: 2
+    whitelist:
+      components:
+      - SprayPainter
+  - name: adt-cargo-bounty-nakamura-item-paint-cartridge
+    amount: 2
+    whitelist:
+      components:
+      - SprayPainterAmmo
+
+- type: cargoBounty
+  id: ADTBountyNakamuraConcealedServices
+  reward: 2500
+  description: adt-cargo-bounty-nakamura-concealed-services-description
+  entries:
+  - name: adt-cargo-bounty-nakamura-item-tray-scanner
+    amount: 2
+    whitelist:
+      components:
+      - TrayScanner
+  - name: adt-cargo-bounty-nakamura-item-multitool
+    amount: 2
+    whitelist:
+      tags:
+      - Multitool
+
+- type: cargoBounty
+  id: ADTBountyNakamuraWeldingStations
+  reward: 1500
+  description: adt-cargo-bounty-nakamura-welding-stations-description
+  entries:
+  - name: adt-cargo-bounty-nakamura-item-welder
+    amount: 2
+    whitelist:
+      requireAll: true
+      components:
+      - Welder
+      - Item
+    blacklist:
+      tags:
+      - Wrench
+  - name: adt-cargo-bounty-nakamura-item-wrench
+    amount: 2
+    whitelist:
+      tags:
+      - Wrench
+
+- type: cargoBounty
+  id: ADTBountyNakamuraMachineRefitting
+  reward: 5000
+  description: adt-cargo-bounty-nakamura-machine-refitting-description
+  entries:
+  - name: adt-cargo-bounty-nakamura-item-part-exchanger
+    amount: 2
+    whitelist:
+      requireAll: true
+      components:
+      - PartExchanger
+      - Item
+  - name: adt-cargo-bounty-nakamura-item-machine-part
+    amount: 3
+    whitelist:
+      tags:
+      - ADTMicroManipulatorStockPart
+
+- type: cargoBounty
+  id: ADTBountyNakamuraRescueFabrication
+  reward: 10000
+  description: adt-cargo-bounty-nakamura-rescue-fabrication-description
+  entries:
+  - name: adt-cargo-bounty-nakamura-item-jaws-of-life
+    amount: 2
+    whitelist:
+      tags:
+      - JawsOfLife
+  - name: adt-cargo-bounty-nakamura-item-power-drill
+    amount: 2
+    whitelist:
+      tags:
+      - Powerdrill

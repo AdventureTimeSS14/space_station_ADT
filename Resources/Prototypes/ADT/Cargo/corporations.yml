@@ -1,0 +1,109 @@
+- type: cargoCorporation
+  id: ADTNanotrasen
+  name: adt-cargo-corporation-nanotrasen-name
+  abbreviation: adt-cargo-supply-supplier-nt-short
+  description: adt-cargo-corporation-nanotrasen-description
+  contracts: adt-cargo-corporation-nanotrasen-contracts
+  initialReputation: 0
+  icon:
+    sprite: ADT/Interface/Cargo/corporations.rsi
+    state: nanotrasen
+
+- type: cargoCorporation
+  id: ADTInterdyne
+  name: adt-cargo-corporation-interdyne-name
+  abbreviation: adt-cargo-supply-supplier-interdyne-short
+  description: adt-cargo-corporation-interdyne-description
+  contracts: adt-cargo-corporation-interdyne-contracts
+  initialReputation: 0
+  icon:
+    sprite: ADT/Interface/Cargo/corporations.rsi
+    state: interdyne
+
+- type: cargoCorporation
+  id: ADTNakamura
+  name: adt-cargo-corporation-nakamura-name
+  abbreviation: adt-cargo-supply-supplier-nakamura-short
+  description: adt-cargo-corporation-nakamura-description
+  contracts: adt-cargo-corporation-nakamura-contracts
+  initialReputation: 0
+  icon:
+    sprite: ADT/Interface/Cargo/corporations.rsi
+    state: nakamura
+
+- type: cargoCorporation
+  id: ADTSirius
+  name: adt-cargo-corporation-sirius-name
+  abbreviation: adt-cargo-supply-supplier-sirius-short
+  description: adt-cargo-corporation-sirius-description
+  contracts: adt-cargo-corporation-sirius-contracts
+  initialReputation: 0
+  icon:
+    sprite: ADT/Interface/Cargo/corporations.rsi
+    state: sirius
+
+- type: cargoCorporation
+  id: ADTCybersun
+  name: adt-cargo-corporation-cybersun-name
+  abbreviation: adt-cargo-supply-supplier-cybersun-short
+  description: adt-cargo-corporation-cybersun-description
+  contracts: adt-cargo-corporation-cybersun-contracts
+  initialReputation: 0
+  icon:
+    sprite: ADT/Interface/Cargo/corporations.rsi
+    state: cybersun
+
+- type: cargoCorporation
+  id: ADTGorlexSecurities
+  name: adt-cargo-corporation-gorlex-name
+  abbreviation: adt-cargo-supply-supplier-gorlex-short
+  description: adt-cargo-corporation-gorlex-description
+  contracts: adt-cargo-corporation-gorlex-contracts
+  initialReputation: 0
+  icon:
+    sprite: ADT/Interface/Cargo/corporations.rsi
+    state: gorlex
+
+- type: cargoCorporation
+  id: ADTKosmologistika
+  name: adt-cargo-corporation-kosmologistika-name
+  abbreviation: adt-cargo-supply-supplier-kosmologistika-short
+  description: adt-cargo-corporation-kosmologistika-description
+  contracts: adt-cargo-corporation-kosmologistika-contracts
+  initialReputation: 0
+  icon:
+    sprite: ADT/Interface/Cargo/corporations.rsi
+    state: kosmologistika
+
+- type: cargoCorporation
+  id: ADTHephaestus
+  name: adt-cargo-corporation-hephaestus-name
+  abbreviation: adt-cargo-supply-supplier-hephaestus-short
+  description: adt-cargo-corporation-hephaestus-description
+  contracts: adt-cargo-corporation-hephaestus-contracts
+  initialReputation: 0
+  icon:
+    sprite: ADT/Interface/Cargo/corporations.rsi
+    state: hephaestus
+
+- type: cargoCorporation
+  id: ADTBioTech
+  name: adt-cargo-corporation-biotech-name
+  abbreviation: adt-cargo-supply-supplier-biotech-short
+  description: adt-cargo-corporation-biotech-description
+  contracts: adt-cargo-corporation-biotech-contracts
+  initialReputation: 0
+  icon:
+    sprite: ADT/Interface/Cargo/corporations.rsi
+    state: biotech
+
+- type: cargoCorporation
+  id: ADTSyndicate
+  name: adt-cargo-corporation-syndicate-name
+  abbreviation: adt-cargo-supply-supplier-syndicate-short
+  description: adt-cargo-corporation-syndicate-description
+  contracts: adt-cargo-corporation-syndicate-contracts
+  initialReputation: -500
+  icon:
+    sprite: ADT/Interface/Cargo/corporations.rsi
+    state: syndicate

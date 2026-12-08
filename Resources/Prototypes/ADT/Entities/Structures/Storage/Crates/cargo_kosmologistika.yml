@@ -1,0 +1,241 @@
+- type: entity
+  parent: CrateGenericSteel
+  id: ADTCrateJukeBoxPlayer
+  name: boombox crate
+  description: Contains a boombox.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: ADTJukeBoxPlayer
+
+- type: entity
+  parent: CrateGenericSteel
+  id: ADTCrateMinimoogInstrument
+  name: minimoog crate
+  description: Contains a minimoog synthesizer.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: MinimoogInstrument
+
+- type: entity
+  parent: CrateGenericSteel
+  id: ADTCrateJanitorialTrolley
+  name: janitorial trolley crate
+  description: Contains a janitorial trolley.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: JanitorialTrolley
+
+- type: entity
+  parent: CrateGenericSteel
+  id: ADTCrateVendingMachineRestockBoozeFilled
+  name: Booze-O-Mat restock crate
+  description: Contains one restock box for the Booze-O-Mat.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: VendingMachineRestockBooze
+
+- type: entity
+  parent: CrateGenericSteel
+  id: ADTCrateVendingMachineRestockChefvendFilled
+  name: ChefVend restock crate
+  description: Contains one restock box for the ChefVend.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: VendingMachineRestockChefvend
+
+- type: entity
+  parent: CrateGenericSteel
+  id: ADTCrateVendingMachineRestockClothesFilled
+  name: wardrobe restock crate
+  description: Contains one restock box for clothing vendors.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: VendingMachineRestockClothes
+
+- type: entity
+  parent: CrateGenericSteel
+  id: ADTCrateVendingMachineRestockCostumesFilled
+  name: AutoDrobe restock crate
+  description: Contains one restock box for the AutoDrobe.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: VendingMachineRestockCostumes
+
+- type: entity
+  parent: CrateGenericSteel
+  id: ADTCrateVendingMachineRestockDinnerwareFilled
+  name: Plasteel Chef restock crate
+  description: Contains one restock box for the Plasteel Chef.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: VendingMachineRestockDinnerware
+
+- type: entity
+  parent: CrateGenericSteel
+  id: ADTCrateVendingMachineRestockCondimentStationFilled
+  name: condiment station restock crate
+  description: Contains one restock box for the condiment station.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: VendingMachineRestockCondimentStation
+
+- type: entity
+  parent: CrateGenericSteel
+  id: ADTCrateVendingMachineRestockGamesFilled
+  name: Good Clean Fun restock crate
+  description: Contains one restock box for the Good Clean Fun.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: VendingMachineRestockGames
+
+- type: entity
+  parent: CrateGenericSteel
+  id: ADTCrateVendingMachineRestockHotDrinksFilled
+  name: Solar's Best restock crate
+  description: Contains one restock box for the Solar's Best Hot Drinks.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: VendingMachineRestockHotDrinks
+
+- type: entity
+  parent: CrateGenericSteel
+  id: ADTCrateVendingMachineRestockPTechFilled
+  name: PTech restock crate
+  description: Contains one restock box for the PTech.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: VendingMachineRestockPTech
+
+- type: entity
+  parent: CrateGenericSteel
+  id: ADTCrateVendingMachineRestockRobustSoftdrinksFilled
+  name: beverage restock crate
+  description: Contains one restock box for beverage vending machines.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: VendingMachineRestockRobustSoftdrinks
+
+- type: entity
+  parent: CrateGenericSteel
+  id: ADTCrateVendingMachineRestockSalvageEquipmentFilled
+  name: Salvage Vendor restock crate
+  description: Contains one restock box for the Salvage Vendor.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: VendingMachineRestockSalvageEquipment
+
+- type: entity
+  parent: CrateGenericSteel
+  id: ADTCrateVendingMachineRestockSmokesFilled
+  name: ShadyCigs restock crate
+  description: Contains one restock box for the ShadyCigs.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: VendingMachineRestockSmokes
+
+- type: entity
+  parent: CrateGenericSteel
+  id: ADTCrateVendingMachineRestockVendomatFilled
+  name: Vendomat restock crate
+  description: Contains one restock box for the Vendomat.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: VendingMachineRestockVendomat
+
+- type: entity
+  parent: CrateGenericSteel
+  id: ADTCrateVendingMachineRestockTankDispenserFilled
+  name: tank dispenser restock crate
+  description: Contains one tank dispenser restock box.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: VendingMachineRestockTankDispenser
+
+- type: entity
+  parent: CrateGenericSteel
+  id: ADTCrateVendingMachineRestockHappyHonkFilled
+  name: Happy Honk restock crate
+  description: Contains one restock box for the Happy Honk dispenser.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: VendingMachineRestockHappyHonk
+
+- type: entity
+  parent: CrateGenericSteel
+  id: ADTCrateVendingMachineRestockGetmoreChocolateCorpFilled
+  name: GetMore Chocolate restock crate
+  description: Contains one restock box for the GetMore Chocolate Corp.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: VendingMachineRestockGetmoreChocolateCorp
+
+- type: entity
+  parent: CrateGenericSteel
+  id: ADTCrateVendingMachineRestockChangFilled
+  name: Mr. Chang's restock crate
+  description: Contains one restock box for Mr. Chang's vending machine.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: VendingMachineRestockChang
+
+- type: entity
+  parent: CrateGenericSteel
+  id: ADTCrateVendingMachineRestockDiscountDansFilled
+  name: Discount Dan's restock crate
+  description: Contains one restock box for Discount Dan's vending machine.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: VendingMachineRestockDiscountDans
+
+- type: entity
+  parent: CrateGenericSteel
+  id: ADTCrateVendingMachineRestockDonutFilled
+  name: Robust Donuts restock crate
+  description: Contains one restock box for the Robust Donuts vending machine.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: VendingMachineRestockDonut

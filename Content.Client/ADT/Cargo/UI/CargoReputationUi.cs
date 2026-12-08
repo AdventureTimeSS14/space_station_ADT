@@ -1,0 +1,233 @@
+using System.Linq;
+using Content.Shared.Access;
+using Content.Shared.Access.Components;
+using Content.Shared.ADT.Cargo.Prototypes;
+using Content.Shared.Cargo.Prototypes;
+using Robust.Client.GameObjects;
+using Robust.Client.UserInterface.Controls;
+using Robust.Shared.GameObjects;
+using Robust.Shared.IoC;
+using Robust.Shared.Prototypes;
+using Robust.Shared.Utility;
+
+namespace Content.Client.ADT.Cargo.UI;
+
+public static class CargoReputationUi
+{
+    public static string GetSupplierName(CargoProductPrototype product, IPrototypeManager prototypes)
+    {
+        if (product.Corporation is not { } corporationId)
+            return Loc.GetString("adt-cargo-supply-supplier-neutral");
+
+        return prototypes.Resolve(corporationId, out var corporation)
+            ? Loc.GetString(corporation.Name)
+            : Loc.GetString("adt-cargo-supply-supplier-unspecified");
+    }
+
+    public static string GetSupplierAbbreviation(CargoProductPrototype product, IPrototypeManager prototypes)
+    {
+        if (product.Corporation is not { } corporationId)
+            return Loc.GetString("adt-cargo-supply-supplier-neutral-short");
+
+        return prototypes.Resolve(corporationId, out var corporation) && corporation.Abbreviation is { } abbreviation
+            ? Loc.GetString(abbreviation)
+            : Loc.GetString("adt-cargo-supply-supplier-unspecified-short");
+    }
+
+    public static string GetAccessText(CargoProductPrototype product, IPrototypeManager prototypes)
+    {
+        var deliveredId = product.Container is { } container ? (EntProtoId)container.Entity : product.Product;
+        if (!prototypes.Resolve(deliveredId, out var delivered))
+            return Loc.GetString("adt-cargo-supply-access-unspecified");
+
+        if (!delivered.TryComp<AccessReaderComponent>(out var reader, IoCManager.Resolve<IComponentFactory>()) ||
+            !reader.Enabled)
+        {
+            return Loc.GetString("adt-cargo-supply-access-none");
+        }
+
+        if (reader.ContainerAccessProvider != null)
+            return Loc.GetString("adt-cargo-supply-access-unspecified");
+
+        var unrestricted = reader.AccessLists.Count == 0 || reader.AccessLists.Any(group => group.Count == 0);
+        if (reader.AccessKeys.Count > 0 && (!unrestricted || reader.DenyTags.Count > 0))
+            return Loc.GetString("adt-cargo-supply-access-unspecified");
+
+        var groups = new List<string>();
+        if (!unrestricted)
+        {
+            foreach (var group in reader.AccessLists)
+            {
+                var names = GetAccessNames(group, prototypes);
+                if (names == null)
+                    return Loc.GetString("adt-cargo-supply-access-unspecified");
+
+                var groupText = JoinAccessNames(names);
+                groups.Add(names.Count == 1
+                    ? groupText
+                    : Loc.GetString("adt-cargo-supply-access-all-of", ("access", groupText)));
+            }
+        }
+
+        var requirement = groups.Count switch
+        {
+            0 => Loc.GetString("adt-cargo-supply-access-no-requirement"),
+            1 => groups[0],
+            _ => Loc.GetString("adt-cargo-supply-access-one-of", ("groups", JoinAccessNames(groups))),
+        };
+
+        if (reader.DenyTags.Count > 0)
+        {
+            var deniedNames = GetAccessNames(reader.DenyTags, prototypes);
+            if (deniedNames == null)
+                return Loc.GetString("adt-cargo-supply-access-unspecified");
+
+            var denied = Loc.GetString("adt-cargo-supply-access-denied", ("access", JoinAccessNames(deniedNames)));
+            requirement = unrestricted
+                ? denied
+                : Loc.GetString("adt-cargo-supply-access-restricted", ("required", requirement), ("denied", denied));
+        }
+
+        return Loc.GetString("adt-cargo-supply-access", ("access", requirement));
+    }
+
+    public static string GetReputationText(
+        CargoProductPrototype product,
+        IReadOnlyDictionary<ProtoId<CargoCorporationPrototype>, int> reputation,
+        IPrototypeManager prototypes)
+    {
+        return FormatReputationText(product, prototypes, reputation);
+    }
+
+    private static List<string>? GetAccessNames(
+        IEnumerable<ProtoId<AccessLevelPrototype>> access,
+        IPrototypeManager prototypes)
+    {
+        var names = new List<string>();
+        foreach (var id in access)
+        {
+            if (!prototypes.Resolve(id, out var prototype) || string.IsNullOrWhiteSpace(prototype.Name))
+                return null;
+
+            names.Add(prototype.GetAccessLevelName());
+        }
+
+        names.Sort(StringComparer.CurrentCulture);
+        return names;
+    }
+
+    private static string JoinAccessNames(IEnumerable<string> names)
+    {
+        return string.Join(Loc.GetString("adt-cargo-supply-list-separator"), names);
+    }
+
+    private static string FormatReputationText(
+        CargoProductPrototype product,
+        IPrototypeManager prototypes,
+        IReadOnlyDictionary<ProtoId<CargoCorporationPrototype>, int>? reputation = null)
+    {
+        if (product.Corporation is not { } corporationId)
+            return Loc.GetString("adt-cargo-supply-reputation-none");
+
+        if (!prototypes.Resolve(corporationId, out var corporation))
+            return Loc.GetString("adt-cargo-supply-reputation-unspecified");
+
+        if (reputation == null)
+            return Loc.GetString("adt-cargo-supply-reputation-required", ("required", product.RequiredReputationLevel));
+
+        var points = reputation.GetValueOrDefault(corporationId, corporation.InitialReputation);
+        return Loc.GetString("adt-cargo-supply-reputation-current",
+            ("current", corporation.GetLevel(points)),
+            ("required", product.RequiredReputationLevel));
+    }
+
+    public static string? GetLockReason(
+        CargoProductPrototype product,
+        IReadOnlyDictionary<ProtoId<CargoCorporationPrototype>, int> reputation,
+        IPrototypeManager prototypes)
+    {
+        if (product.Corporation is not { } corporationId)
+            return null;
+
+        if (!prototypes.Resolve(corporationId, out var corporation))
+            return Loc.GetString("adt-cargo-reputation-unavailable");
+
+        var points = reputation.GetValueOrDefault(corporationId, corporation.InitialReputation);
+        if (corporation.GetLevel(points) >= product.RequiredReputationLevel)
+            return null;
+
+        return Loc.GetString("adt-cargo-reputation-locked",
+            ("corporation", Loc.GetString(corporation.Name)),
+            ("level", product.RequiredReputationLevel),
+            ("reputation", corporation.GetThreshold(product.RequiredReputationLevel)));
+    }
+
+    private static bool HasCrateAccessRequirement(CargoProductPrototype product, IPrototypeManager prototypes)
+    {
+        var deliveredId = product.Container is { } container ? (EntProtoId) container.Entity : product.Product;
+        if (!prototypes.Resolve(deliveredId, out var delivered) ||
+            !delivered.TryComp<AccessReaderComponent>(out var reader, IoCManager.Resolve<IComponentFactory>()) ||
+            !reader.Enabled)
+            return false;
+
+        return reader.ContainerAccessProvider != null || reader.DenyTags.Count > 0 ||
+               reader.AccessLists.Count > 0 && reader.AccessLists.All(group => group.Count > 0);
+    }
+
+    public static BoxContainer CreateProductControl(
+        CargoProductPrototype product,
+        int cost,
+        SpriteSystem sprites,
+        string? lockReason,
+        out ADTCargoProductRow row)
+    {
+        var prototypes = IoCManager.Resolve<IPrototypeManager>();
+        var supplierCategory = Loc.GetString("adt-cargo-supply-supplier-category",
+            ("supplier", GetSupplierName(product, prototypes)),
+            ("category", string.IsNullOrWhiteSpace(product.Category)
+                ? Loc.GetString("adt-cargo-supply-category-unspecified")
+                : Loc.GetString(product.Category)));
+        var accessText = GetAccessText(product, prototypes);
+        var reputationText = FormatReputationText(product, prototypes);
+        var priceText = Loc.GetString("cargo-console-menu-points-amount", ("amount", cost));
+        var tooltip = string.Join("\n", new[]
+        {
+            product.Name,
+            product.Description,
+            supplierCategory,
+            accessText,
+            reputationText,
+            lockReason,
+        }.Where(text => !string.IsNullOrWhiteSpace(text)));
+        var icon = product.Icon.Equals(SpriteSpecifier.Invalid)
+            ? prototypes.Resolve(product.Product, out var entity) ? sprites.Frame0(entity) : null
+            : sprites.Frame0(product.Icon);
+
+        var supplier = GetSupplierName(product, prototypes);
+        row = new ADTCargoProductRow
+        {
+            Product = product,
+            ProductName = { Text = product.Name, ToolTip = tooltip },
+            Description = { Text = product.Description },
+            SupplierLabel = { Text = GetSupplierAbbreviation(product, prototypes), ToolTip = supplier },
+            SupplierCategory = { Text = supplierCategory, ToolTip = supplierCategory },
+            AccessBadge = { ToolTip = accessText, Visible = HasCrateAccessRequirement(product, prototypes) },
+            AccessText = { Text = accessText, ToolTip = accessText },
+            ReputationText = { Text = reputationText, ToolTip = reputationText },
+            ReputationBadge = { Visible = lockReason != null, ToolTip = lockReason },
+            ReputationBadgeText = { Text = Loc.GetString("adt-cargo-supply-locked-badge", ("level", product.RequiredReputationLevel)) },
+            PriceLabel = { Text = priceText },
+            MainButton = { Disabled = lockReason != null, ToolTip = lockReason ?? tooltip },
+            Icon = { Texture = icon },
+        };
+
+        if (lockReason != null)
+        {
+            row.LockReasonText.SetMessage(FormattedMessage.FromUnformatted(lockReason));
+            row.LockReasonText.ToolTip = lockReason;
+            row.LockReasonText.Visible = true;
+        }
+
+        return row;
+    }
+}

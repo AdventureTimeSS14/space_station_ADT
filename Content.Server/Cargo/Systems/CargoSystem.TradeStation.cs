@@ -152,6 +152,7 @@ public sealed partial class CargoSystem
 
     private void GetPalletGoods(EntityUid gridUid, out HashSet<EntityUid> toSell,  out HashSet<(EntityUid, OverrideSellComponent?, double)> goods)
     {
+        AdtResetBountyPricing(); // ADT-Tweak
         goods = new HashSet<(EntityUid, OverrideSellComponent?, double)>();
         toSell = new HashSet<EntityUid>();
 

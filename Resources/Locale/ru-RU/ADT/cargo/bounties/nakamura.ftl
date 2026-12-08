@@ -1,0 +1,27 @@
+adt-cargo-bounty-nakamura-calibration-benches-description = Приборная мастерская открывает дополнительные калибровочные посты. Поставьте мультитулы и отдельные отвёртки, чтобы техники могли регулировать механизм одновременно с измерением сигналов.
+adt-cargo-bounty-nakamura-electrical-installation-description = Строительная бригада готовит несколько групп для прокладки кабеля. Поставьте кусачки и отрезки кабеля любого напряжения; кабель учитывается по отдельным отрезкам, а не по целым моткам.
+adt-cargo-bounty-nakamura-mechanical-workshops-description = Новым механическим мастерским нужны отдельные инструменты для крепежа и вскрытия конструкций. Поставьте гаечные ключи и ломы; комбинированные инструменты, принятые как ломы, не засчитываются как ключи.
+adt-cargo-bounty-nakamura-assembly-line-tools-description = На линии точной сборки добавляют рабочие места. Поставьте электродрели и модульные детали машин для первого производственного цикла.
+adt-cargo-bounty-nakamura-rapid-construction-description = Бригада сборного строительства распределяет оборудование между своими группами. Поставьте ручные РСУ и картриджи со спрессованной материей.
+adt-cargo-bounty-nakamura-surface-finishing-description = Отделочная мастерская готовит партию сменных панелей. Поставьте распылители краски и запасные картриджи.
+adt-cargo-bounty-nakamura-concealed-services-description = Подрядчик оснащает группы обследования скрытой проводки и трубопроводов. Поставьте Т-лучевые сканеры и мультитулы для поиска коммуникаций перед вскрытием панелей.
+adt-cargo-bounty-nakamura-welding-stations-description = Производственный цех оснащает новые сварочные посты. Поставьте сварочные аппараты и отдельные гаечные ключи для закрепления деталей.
+adt-cargo-bounty-nakamura-machine-refitting-description = Бригаде переоснащения оборудования нужны устройства замены деталей и резерв модульных деталей машин. Поставьте переносные устройства замены деталей любого уровня и отдельно сменные детали.
+adt-cargo-bounty-nakamura-rescue-fabrication-description = Мастерская спасательного оснащения собирает комплекты инженерного реагирования. Поставьте челюсти жизни и электродрели для работы с повреждёнными механизмами и панелями доступа.
+
+adt-cargo-bounty-nakamura-item-multitool = мультитулы
+adt-cargo-bounty-nakamura-item-screwdriver = отдельные отвёртки
+adt-cargo-bounty-nakamura-item-wirecutter = кусачки
+adt-cargo-bounty-nakamura-item-cable = отрезки кабеля любого напряжения
+adt-cargo-bounty-nakamura-item-wrench = гаечные ключи
+adt-cargo-bounty-nakamura-item-crowbar = ломы
+adt-cargo-bounty-nakamura-item-power-drill = электродрели
+adt-cargo-bounty-nakamura-item-machine-part = модульные детали машин
+adt-cargo-bounty-nakamura-item-rcd = ручные РСУ
+adt-cargo-bounty-nakamura-item-rcd-ammo = картриджи со спрессованной материей
+adt-cargo-bounty-nakamura-item-spray-painter = распылители краски
+adt-cargo-bounty-nakamura-item-paint-cartridge = картриджи с краской
+adt-cargo-bounty-nakamura-item-tray-scanner = Т-лучевые сканеры
+adt-cargo-bounty-nakamura-item-welder = сварочные аппараты
+adt-cargo-bounty-nakamura-item-part-exchanger = переносные устройства замены деталей
+adt-cargo-bounty-nakamura-item-jaws-of-life = челюсти жизни

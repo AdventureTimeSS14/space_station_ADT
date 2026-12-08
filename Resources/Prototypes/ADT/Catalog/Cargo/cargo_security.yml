@@ -1,5 +1,7 @@
 - type: cargoProduct
   id: ADTSecurityReflecArmor
+  corporation: ADTGorlexSecurities
+  requiredReputationLevel: 1
   icon:
     sprite: Clothing/OuterClothing/Armor/armor_reflec.rsi
     state: icon

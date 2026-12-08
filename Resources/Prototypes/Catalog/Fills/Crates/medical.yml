@@ -140,7 +140,7 @@
   components:
   - type: EntityTableContainerFill
     containers:
-      entity_storage:
+      entity_storage: !type:EntSelector # ADT-Tweak
         id: MedkitAdvancedFilled
 
 - type: entity

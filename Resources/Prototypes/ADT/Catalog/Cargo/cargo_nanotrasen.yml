@@ -1,0 +1,143 @@
+- type: cargoProduct
+  id: ADTNanotrasenSvalinn
+  corporation: ADTNanotrasen
+  requiredReputationLevel: 1
+  icon:
+    sprite: Objects/Weapons/Guns/Battery/svalinn.rsi
+    state: icon
+  product: ADTCrateNanotrasenSvalinn
+  cost: 10000
+  category: cargoproduct-category-name-armory
+  group: market
+
+- type: cargoProduct
+  id: ADTNanotrasenMakeshiftLaser
+  corporation: ADTNanotrasen
+  requiredReputationLevel: 1
+  icon:
+    sprite: Objects/Weapons/Guns/Battery/makeshift.rsi
+    state: icon
+  product: ADTCrateNanotrasenMakeshiftLaser
+  cost: 10000
+  category: cargoproduct-category-name-armory
+  group: market
+
+- type: cargoProduct
+  id: ADTNanotrasenLaserGun
+  corporation: ADTNanotrasen
+  requiredReputationLevel: 1
+  icon:
+    sprite: Objects/Weapons/Guns/Battery/laser_retro.rsi
+    state: icon
+  product: ADTCrateNanotrasenLaserGun
+  cost: 10000
+  category: cargoproduct-category-name-armory
+  group: market
+
+- type: cargoProduct
+  id: ADTNanotrasenSvalinnRifle
+  corporation: ADTNanotrasen
+  requiredReputationLevel: 1
+  icon:
+    sprite: ADT/Objects/Weapons/Guns/Battery/svalinn.rsi
+    state: icon
+  product: ADTCrateNanotrasenSvalinnRifle
+  cost: 10000
+  category: cargoproduct-category-name-armory
+  group: market
+
+- type: cargoProduct
+  id: ADTNanotrasenAdvancedLaser
+  corporation: ADTNanotrasen
+  requiredReputationLevel: 2
+  icon:
+    sprite: Objects/Weapons/Guns/Battery/advancedlasergun.rsi
+    state: icon
+  product: ADTCrateNanotrasenAdvancedLaser
+  cost: 20000
+  category: cargoproduct-category-name-armory
+  group: market
+
+- type: cargoProduct
+  id: ADTNanotrasenXrayCannon
+  corporation: ADTNanotrasen
+  requiredReputationLevel: 2
+  icon:
+    sprite: Objects/Weapons/Guns/Battery/xray.rsi
+    state: icon
+  product: ADTCrateNanotrasenXrayCannon
+  cost: 20000
+  category: cargoproduct-category-name-armory
+  group: market
+
+- type: cargoProduct
+  id: ADTNanotrasenCC7Arbiter
+  corporation: ADTNanotrasen
+  requiredReputationLevel: 2
+  icon:
+    sprite: ADT/Objects/Weapons/Guns/Battery/cc-7_arbiter.rsi
+    state: base
+  product: ADTCrateNanotrasenCC7Arbiter
+  cost: 20000
+  category: cargoproduct-category-name-armory
+  group: market
+
+- type: cargoProduct
+  id: ADTNanotrasenIonRifle
+  corporation: ADTNanotrasen
+  requiredReputationLevel: 2
+  icon:
+    sprite: ADT/Objects/Weapons/Guns/Battery/ion_rifle.rsi
+    state: icon
+  product: ADTCrateNanotrasenIonRifle
+  cost: 20000
+  category: cargoproduct-category-name-armory
+  group: market
+
+- type: cargoProduct
+  id: ADTNanotrasenIonCarbine
+  corporation: ADTNanotrasen
+  requiredReputationLevel: 2
+  icon:
+    sprite: ADT/Objects/Weapons/Guns/Battery/ion_carbine.rsi
+    state: icon
+  product: ADTCrateNanotrasenIonCarbine
+  cost: 20000
+  category: cargoproduct-category-name-armory
+  group: market
+
+- type: cargoProduct
+  id: ADTNanotrasenEnergyShotgun
+  corporation: ADTNanotrasen
+  requiredReputationLevel: 3
+  icon:
+    sprite: Objects/Weapons/Guns/Battery/energy_shotgun.rsi
+    state: icon
+  product: ADTCrateNanotrasenEnergyShotgun
+  cost: 30000
+  category: cargoproduct-category-name-armory
+  group: market
+
+- type: cargoProduct
+  id: ADTNanotrasenEnergyMagnum
+  corporation: ADTNanotrasen
+  requiredReputationLevel: 3
+  icon:
+    sprite: Objects/Weapons/Guns/Battery/energy_magnum.rsi
+    state: icon
+  product: ADTCrateNanotrasenEnergyMagnum
+  cost: 30000
+  category: cargoproduct-category-name-armory
+  group: market
+
+- type: cargoProduct
+  id: ADTNanotrasenX01
+  corporation: ADTNanotrasen
+  requiredReputationLevel: 3
+  icon:
+    sprite: ADT/Objects/Weapons/Guns/Battery/multifazpistol.rsi
+    state: icon
+  product: ADTCrateNanotrasenX01
+  cost: 30000
+  category: cargoproduct-category-name-armory
+  group: market

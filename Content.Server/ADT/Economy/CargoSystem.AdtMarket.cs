@@ -136,6 +136,10 @@ public sealed partial class CargoSystem
         for (var i = 0; i < pending.Count; i++)
         {
             var (ent, sell, price) = pending[i];
+
+            if (AdtIsBountyComplete(ent, out _))
+                continue;
+
             pending[i] = (ent, sell, AdtDeflatePrice(ent, price, mults, topLevel));
         }
     }
@@ -197,15 +201,7 @@ public sealed partial class CargoSystem
 
     public void AdtRefreshOrderConsoles(EntityUid station)
     {
-        var query = AllEntityQuery<CargoOrderConsoleComponent>();
-
-        while (query.MoveNext(out var console, out _))
-        {
-            if (_station.GetOwningStation(console) != station)
-                continue;
-
-            UpdateOrderState(console, station);
-        }
+        UpdateOrders(station);
     }
 
     /// <summary>

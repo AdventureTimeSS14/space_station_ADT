@@ -1,0 +1,149 @@
+- type: cargoBounty
+  id: ADTBountyKosmologistikaNavigationBatch
+  reward: 1500
+  description: adt-cargo-bounty-kosmologistika-navigation-batch
+  entries:
+  - name: adt-cargo-bounty-kosmologistika-item-gps
+    amount: 2
+    whitelist:
+      tags: [GPS]
+  - name: adt-cargo-bounty-kosmologistika-item-geiger
+    amount: 2
+    whitelist:
+      tags: [GeigerCounter]
+
+- type: cargoBounty
+  id: ADTBountyKosmologistikaRouteLighting
+  reward: 1500
+  description: adt-cargo-bounty-kosmologistika-route-lighting
+  entries:
+  - name: adt-cargo-bounty-kosmologistika-item-gps
+    amount: 2
+    whitelist:
+      tags: [GPS]
+  - name: adt-cargo-bounty-kosmologistika-item-flashlight
+    amount: 2
+    whitelist:
+      tags: [Flashlight]
+
+- type: cargoBounty
+  id: ADTBountyKosmologistikaTrailMarkers
+  reward: 1500
+  description: adt-cargo-bounty-kosmologistika-trail-markers
+  entries:
+  - name: adt-cargo-bounty-kosmologistika-item-flare
+    amount: 2
+    whitelist:
+      tags: [Flare]
+  - name: adt-cargo-bounty-kosmologistika-item-pickaxe
+    amount: 2
+    whitelist:
+      tags: [Pickaxe]
+
+- type: cargoBounty
+  id: ADTBountyKosmologistikaVacuumSurvey
+  reward: 3000
+  description: adt-cargo-bounty-kosmologistika-vacuum-survey
+  entries:
+  - name: adt-cargo-bounty-kosmologistika-item-eva-helmet
+    amount: 2
+    whitelist:
+      tags: [HelmetEVA]
+  - name: adt-cargo-bounty-kosmologistika-item-geiger
+    amount: 2
+    whitelist:
+      tags: [GeigerCounter]
+
+- type: cargoBounty
+  id: ADTBountyKosmologistikaCampSupplies
+  reward: 2000
+  description: adt-cargo-bounty-kosmologistika-camp-supplies
+  entries:
+  - name: adt-cargo-bounty-kosmologistika-item-bedsheet
+    amount: 2
+    whitelist:
+      tags: [Bedsheet]
+  - name: adt-cargo-bounty-kosmologistika-item-torch
+    amount: 2
+    whitelist:
+      tags: [Torch]
+
+- type: cargoBounty
+  id: ADTBountyKosmologistikaCargoLabelling
+  reward: 1500
+  description: adt-cargo-bounty-kosmologistika-cargo-labelling
+  entries:
+  - name: adt-cargo-bounty-kosmologistika-item-labeler
+    amount: 2
+    whitelist:
+      components: [HandLabeler]
+  - name: adt-cargo-bounty-kosmologistika-item-cardboard-box
+    amount: 2
+    whitelist:
+      tags: [BoxCardboard]
+
+- type: cargoBounty
+  id: ADTBountyKosmologistikaFieldRepairs
+  reward: 1500
+  description: adt-cargo-bounty-kosmologistika-field-repairs
+  entries:
+  - name: adt-cargo-bounty-kosmologistika-item-wrench
+    amount: 2
+    whitelist:
+      tags: [Wrench]
+    blacklist:
+      tags: [Screwdriver]
+  - name: adt-cargo-bounty-kosmologistika-item-screwdriver
+    amount: 2
+    whitelist:
+      tags: [Screwdriver]
+
+- type: cargoBounty
+  id: ADTBountyKosmologistikaPreservedMeat
+  reward: 3000
+  description: adt-cargo-bounty-kosmologistika-preserved-meat
+  entries:
+  - name: adt-cargo-bounty-kosmologistika-item-tinned-meat
+    amount: 2
+    whitelist:
+      tags: [Meat]
+      components: [Edible, Openable, DamageOnLand]
+      requireAll: true
+    blacklist:
+      tags: [Trash]
+  - name: adt-cargo-bounty-kosmologistika-item-gps
+    amount: 2
+    whitelist:
+      tags: [GPS]
+
+- type: cargoBounty
+  id: ADTBountyKosmologistikaPreservedFruit
+  reward: 3500
+  description: adt-cargo-bounty-kosmologistika-preserved-fruit
+  entries:
+  - name: adt-cargo-bounty-kosmologistika-item-tinned-fruit
+    amount: 2
+    whitelist:
+      tags: [Fruit]
+      components: [Edible, Openable, DamageOnLand]
+      requireAll: true
+    blacklist:
+      tags: [Trash]
+  - name: adt-cargo-bounty-kosmologistika-item-geiger
+    amount: 2
+    whitelist:
+      tags: [GeigerCounter]
+
+- type: cargoBounty
+  id: ADTBountyKosmologistikaEmergencyWardrobe
+  reward: 4500
+  description: adt-cargo-bounty-kosmologistika-emergency-wardrobe
+  entries:
+  - name: adt-cargo-bounty-kosmologistika-item-visibility-vest
+    amount: 2
+    whitelist:
+      tags: [HiViz]
+  - name: adt-cargo-bounty-kosmologistika-item-eva-helmet
+    amount: 2
+    whitelist:
+      tags: [HelmetEVA]

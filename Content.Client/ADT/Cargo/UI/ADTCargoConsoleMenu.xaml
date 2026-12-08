@@ -1,0 +1,120 @@
+<controls:FancyWindow
+    xmlns="https://spacestation14.io"
+    xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+    MinSize="760 520"
+    SetSize="1000 680">
+
+    <BoxContainer Orientation="Vertical" VerticalExpand="True" SeparationOverride="4" Margin="6 2 6 4">
+        <PanelContainer StyleClasses="BackgroundPanel">
+            <BoxContainer Orientation="Vertical" Margin="6 4" SeparationOverride="2">
+                <BoxContainer SeparationOverride="16">
+                    <BoxContainer Orientation="Vertical" HorizontalExpand="True" SeparationOverride="0">
+                        <Label Text="{Loc 'adt-cargo-console-heading'}" StyleClasses="LabelHeading" />
+                        <RichTextLabel Name="AccountNameLabel" Text="{Loc 'cargo-console-menu-account-name-none-text'}" />
+                    </BoxContainer>
+                    <BoxContainer Orientation="Vertical" VerticalAlignment="Center" MinWidth="90" SeparationOverride="0">
+                        <Label Text="{Loc 'cargo-console-menu-points-label'}" StyleClasses="LabelSubText" />
+                        <RichTextLabel Name="PointsLabel" Text="$0" />
+                    </BoxContainer>
+                    <BoxContainer Orientation="Vertical" VerticalAlignment="Center" MinWidth="90" SeparationOverride="0">
+                        <Label Text="{Loc 'cargo-console-menu-order-capacity-label'}" StyleClasses="LabelSubText" />
+                        <Label Name="ShuttleCapacityLabel" Access="Public" Text="0/0" />
+                    </BoxContainer>
+                </BoxContainer>
+                <Label Name="ConsoleAccessLabel" StyleClasses="LabelSubText" ClipText="True" />
+            </BoxContainer>
+        </PanelContainer>
+
+        <TabContainer Name="TabContainer" VerticalExpand="True">
+            <BoxContainer Orientation="Vertical" Margin="0 4 0 0" VerticalExpand="True" SeparationOverride="4">
+                <BoxContainer Margin="4 0" SeparationOverride="8">
+                    <Label Text="{Loc 'adt-cargo-console-catalogue'}" StyleClasses="LabelHeading" HorizontalExpand="True" />
+                    <Label Name="ProductsCountLabel" StyleClasses="LabelSubText" VerticalAlignment="Center" />
+                </BoxContainer>
+                <BoxContainer SeparationOverride="4">
+                    <LineEdit Name="SearchBar" PlaceHolder="{Loc 'adt-cargo-console-search-placeholder'}" HorizontalExpand="True" />
+                    <OptionButton Name="Categories" Prefix="{Loc 'cargo-console-menu-categories-label'}" MinWidth="180" />
+                    <OptionButton Name="Suppliers" Prefix="{Loc 'adt-cargo-console-supplier-filter'}" MinWidth="200" />
+                </BoxContainer>
+                <PanelContainer StyleClasses="PanelDark" VerticalExpand="True">
+                    <ScrollContainer HScrollEnabled="False" VerticalExpand="True" Margin="2">
+                        <BoxContainer Orientation="Vertical" HorizontalExpand="True" SeparationOverride="0">
+                            <RichTextLabel Name="ProductsEmpty" Text="{Loc 'adt-cargo-console-catalogue-empty'}" Margin="8" Visible="False" />
+                            <BoxContainer Name="Products" Orientation="Vertical" HorizontalExpand="True" SeparationOverride="0" />
+                        </BoxContainer>
+                    </ScrollContainer>
+                </PanelContainer>
+            </BoxContainer>
+
+            <BoxContainer Orientation="Vertical" Margin="0 4 0 0" VerticalExpand="True" SeparationOverride="4">
+                <PanelContainer StyleClasses="PanelDark" VerticalExpand="True">
+                    <ScrollContainer HScrollEnabled="False" VerticalExpand="True" Margin="4">
+                        <BoxContainer Orientation="Vertical" HorizontalExpand="True" SeparationOverride="6">
+                            <BoxContainer Margin="4 0" SeparationOverride="8">
+                                <Label Text="{Loc 'adt-cargo-console-purchase-requests'}" StyleClasses="LabelHeading" HorizontalExpand="True" />
+                                <Label Name="RequestsCountLabel" StyleClasses="LabelSubText" VerticalAlignment="Center" />
+                            </BoxContainer>
+                            <RichTextLabel Name="RequestsEmpty" Text="{Loc 'adt-cargo-console-requests-empty'}" Margin="8" />
+                            <BoxContainer Name="Requests" Orientation="Vertical" HorizontalExpand="True" SeparationOverride="4" />
+                            <PanelContainer StyleClasses="LowDivider" />
+                            <BoxContainer Margin="4 0" SeparationOverride="8">
+                                <Label Text="{Loc 'adt-cargo-console-active-orders'}" StyleClasses="LabelHeading" HorizontalExpand="True" />
+                                <Label Name="DispatchesCountLabel" StyleClasses="LabelSubText" VerticalAlignment="Center" />
+                            </BoxContainer>
+                            <RichTextLabel Name="OrdersEmpty" Text="{Loc 'adt-cargo-console-orders-empty'}" Margin="8" />
+                            <BoxContainer Name="Orders" Orientation="Vertical" HorizontalExpand="True" SeparationOverride="4" />
+                        </BoxContainer>
+                    </ScrollContainer>
+                </PanelContainer>
+            </BoxContainer>
+
+            <BoxContainer Orientation="Vertical" Margin="0 4 0 0" VerticalExpand="True" SeparationOverride="4">
+                <BoxContainer Margin="4 0" SeparationOverride="8">
+                    <Label Text="{Loc 'adt-cargo-console-accepted-contracts'}" StyleClasses="LabelHeading" HorizontalExpand="True" />
+                    <Label Name="OrdersCountLabel" StyleClasses="LabelSubText" VerticalAlignment="Center" />
+                </BoxContainer>
+                <RichTextLabel Text="{Loc 'adt-cargo-console-accepted-contracts-description'}" HorizontalExpand="True" Margin="4 0" />
+                <PanelContainer StyleClasses="PanelDark" VerticalExpand="True">
+                    <ScrollContainer HScrollEnabled="False" VerticalExpand="True" Margin="4">
+                        <BoxContainer Orientation="Vertical" HorizontalExpand="True" SeparationOverride="4">
+                            <RichTextLabel Name="AcceptedBountiesEmpty" Text="{Loc 'adt-cargo-console-accepted-contracts-empty'}" Margin="8" />
+                            <BoxContainer Name="AcceptedBounties" Orientation="Vertical" HorizontalExpand="True" SeparationOverride="6" />
+                        </BoxContainer>
+                    </ScrollContainer>
+                </PanelContainer>
+            </BoxContainer>
+
+            <BoxContainer Orientation="Vertical" Margin="0 4 0 0" SeparationOverride="6">
+                <Label Text="{Loc 'adt-cargo-console-transfer-heading'}" StyleClasses="LabelHeading" Margin="4 0" />
+                <PanelContainer StyleClasses="PanelDark">
+                    <BoxContainer Orientation="Vertical" Margin="8" SeparationOverride="6">
+                        <RichTextLabel Text="{Loc 'adt-cargo-console-transfer-description'}" />
+                        <PanelContainer StyleClasses="LowDivider" />
+                        <BoxContainer SeparationOverride="8">
+                            <RichTextLabel Name="TransferLimitLabel" />
+                            <RichTextLabel Name="UnlimitedNotifier" Text="{Loc 'cargo-console-menu-account-action-transfer-limit-unlimited-notifier'}" />
+                        </BoxContainer>
+                        <GridContainer Columns="2" HSeparationOverride="12" VSeparationOverride="6">
+                            <RichTextLabel Text="{Loc 'cargo-console-menu-account-action-select'}" VerticalAlignment="Center" />
+                            <OptionButton Name="ActionOptions" HorizontalExpand="True" />
+                            <RichTextLabel Text="{Loc 'cargo-console-menu-account-action-amount'}" VerticalAlignment="Center" />
+                            <SpinBox Name="TransferSpinBox" MinWidth="220" Value="10" />
+                        </GridContainer>
+                        <Button Name="AccountActionButton" Text="{Loc 'cargo-console-menu-account-action-button'}" HorizontalAlignment="Right" MinWidth="180" />
+                    </BoxContainer>
+                </PanelContainer>
+                <Control VerticalExpand="True" />
+                <Button Name="AccountLimitToggleButton" Text="{Loc 'cargo-console-menu-toggle-account-lock-button'}" HorizontalAlignment="Right" />
+            </BoxContainer>
+
+            <BoxContainer Name="ReputationTab" Orientation="Vertical" Margin="0 4 0 0" VerticalExpand="True" />
+        </TabContainer>
+
+        <PanelContainer StyleClasses="LowDivider" />
+        <BoxContainer SeparationOverride="8" Margin="4 0">
+            <Label Text="{Loc 'adt-cargo-console-footer'}" StyleClasses="WindowFooterText" HorizontalExpand="True" />
+            <Label Text="{Loc 'cargo-console-menu-flavor-right'}" StyleClasses="WindowFooterText" />
+            <TextureRect StyleClasses="NTLogoDark" Stretch="KeepAspectCentered" VerticalAlignment="Center" SetSize="19 19" />
+        </BoxContainer>
+    </BoxContainer>
+</controls:FancyWindow>

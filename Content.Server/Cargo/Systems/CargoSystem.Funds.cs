@@ -25,6 +25,11 @@ public sealed partial class CargoSystem
 
     private void OnWithdrawFunds(Entity<CargoOrderConsoleComponent> ent, ref CargoConsoleWithdrawFundsMessage args)
     {
+        // ADT-Tweak start
+        if (!AdtIsOrderConsoleMessage(ent, args.UiKey))
+            return;
+        // ADT-Tweak end
+
         if (_station.GetOwningStation(ent) is not { } station ||
             !TryComp<StationBankAccountComponent>(station, out var bank))
             return;
@@ -95,6 +100,11 @@ public sealed partial class CargoSystem
 
     private void OnToggleLimit(Entity<CargoOrderConsoleComponent> ent, ref CargoConsoleToggleLimitMessage args)
     {
+        // ADT-Tweak start
+        if (!AdtIsOrderConsoleMessage(ent, args.UiKey))
+            return;
+        // ADT-Tweak end
+
         if (!_accessReaderSystem.FindAccessTags(args.Actor).Intersect(ent.Comp.RemoveLimitAccess).Any())
         {
             _popup.PopupCursor(Loc.GetString("cargo-console-order-not-allowed"), args.Actor);

@@ -1,6 +1,8 @@
 
 - type: cargoProduct
   id: EngineeringAMEShielding
+  corporation: ADTSirius
+  requiredReputationLevel: -3
   icon:
     sprite: Objects/Devices/flatpack.rsi
     state: ame-part
@@ -11,6 +13,8 @@
 
 - type: cargoProduct
   id: EngineeringAMEControl
+  corporation: ADTSirius
+  requiredReputationLevel: -3
   icon:
     sprite: Structures/Power/Generation/ame.rsi
     state: control
