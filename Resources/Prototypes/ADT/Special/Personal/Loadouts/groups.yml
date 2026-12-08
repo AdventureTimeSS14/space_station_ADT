@@ -48,6 +48,8 @@
   - ADTPlushieNaviCyrex5386
   - ADTPlushieTselka
   - ADTPlushieErichStohl
+  - ADTPlushieKindSovietBunny
+  - ADTPlushieEvilSovietBunny
 
 - type: loadoutGroup
   id: ADTPersonalLoadoutSecurity

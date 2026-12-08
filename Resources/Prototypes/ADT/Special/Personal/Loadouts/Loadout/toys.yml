@@ -214,3 +214,17 @@
   storage:
     back:
     - ADTPlushieErichStohl
+
+- type: loadout
+  sponsorOnly: true
+  id: ADTPlushieEvilSovietBunny
+  storage:
+    back:
+    - ADTPlushieEvilSovietBunny
+
+- type: loadout
+  sponsorOnly: true
+  id: ADTPlushieKindSovietBunny
+  storage:
+    back:
+    - ADTPlushieKindSovietBunny
