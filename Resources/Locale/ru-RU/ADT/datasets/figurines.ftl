@@ -93,3 +93,6 @@ adt-figurines-plushie-erich-stohl-1 = Не трогай руку.
 adt-figurines-plushie-erich-stohl-2 = Скрипит? Это протез, не я.
 adt-figurines-plushie-erich-stohl-3 = Где тут бар?
 adt-figurines-plushie-erich-stohl-4 = Мне и одной руки хватит.
+
+adt-figurines-plushie-kind-soviet-bunny-1 = Мы, большевики, в чудеса не верим.
+adt-figurines-plushie-evil-soviet-bunny-1 = РАССТРЕЛЯТЬ!

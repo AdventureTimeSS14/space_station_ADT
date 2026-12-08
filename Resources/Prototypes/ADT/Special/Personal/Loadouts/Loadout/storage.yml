@@ -105,3 +105,17 @@
   storage:
     back:
     - ADTClothingOuterCoatErichStohl
+
+- type: loadout
+  sponsorOnly: true
+  id: ADTFurOvercoatCethet
+  storage:
+    back:
+    - ADTClothingNeckFurOvercoatCethet
+
+- type: loadout
+  sponsorOnly: true
+  id: ADTHeadHatCamelotCethet
+  storage:
+    back:
+    - ADTClothingHeadHatCamelotCethet
