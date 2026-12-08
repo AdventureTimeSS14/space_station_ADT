@@ -229,7 +229,7 @@
     back:
     - ADTPlushieKindSovietBunny
 
- - type: loadout
+- type: loadout
   sponsorOnly: true
   id: ADTPlushieFlaio
   storage:
