@@ -18227,3 +18227,10 @@ Entries:
     id: 2172
     pr_number: 3770
     time: '2026-12-08T13:20:26Z'
+  - author: Vepayn
+    changes:
+      - {message: Карта Fonarik после плейтеста исключена из пула и отправлена на
+          исправление ошибок и переработку., type: Fix}
+    id: 2173
+    pr_number: 3788
+    time: '2026-12-08T15:25:56Z'
