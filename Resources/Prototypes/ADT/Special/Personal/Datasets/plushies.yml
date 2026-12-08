@@ -57,7 +57,8 @@
   values:
     prefix: adt-figurines-plushie-kind-soviet-bunny-
     count: 1
- 
+
+ - type: localizedDataset
   id: ADTFigurinesPlushieFlaio
   values:
     prefix: adt-figurines-plushie-flaio-
