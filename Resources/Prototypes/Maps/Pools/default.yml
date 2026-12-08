@@ -16,8 +16,9 @@
 
 # ADT Maps Базовые Актуальные
 # Highpop 60+
-  #- ADT_Fland
-  #- ADT_Kerberos
+  - ADT_Fonarik
+ # - ADT_Fland
+ # - ADT_Kerberos
   - ADT_Origin
   #- ADT_Avrite
   - ADT_Triumph
@@ -46,7 +47,6 @@
   # - ADT_Core #В рамках уменьшения числа карт
   # - ADT_Moose #В рамках уменьшения числа карт
   # - ADT_Oasis удалён чтоб жизнь малиной не казалась
-  # - ADT_Delta Выведена из-за наличия Кербероса
   # - ADT_Gemini Пока Кэш не доделает
   # - ADT_Cluster_Legacy Пока Кэш не сделает
   # - ADT_Barratry Выведена по просьбе Жабича
@@ -68,3 +68,11 @@
   - ADT_Pump_New_Year
   - ADT_Sphere_New_Year
   - ADT_Silly_New_Year
+# ADT NewYear Как понимаю устаревшее, пусть полежит так тогда
+  # - ADT_AspidNewYear
+  # - ADT_BagelNewYear
+  # - ADT_BoxNewYear
+  # - ADT_Cluster_LegacyNewYear
+  # - ADT_GeminiNewYear
+  # - ADT_PieNewYear
+  # - ADT_SalternNewYear

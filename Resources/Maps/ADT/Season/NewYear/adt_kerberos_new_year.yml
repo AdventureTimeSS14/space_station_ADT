@@ -130034,7 +130034,7 @@ entities:
     - type: Transform
       parent: 2
       pos: 26.459219,12.402003
-- proto: ClothingBeltMilitaryWebbingGrenadeFilled
+- proto: ClothingBeltMilitaryWebbing
   entities:
   - uid: 40564
     components:
