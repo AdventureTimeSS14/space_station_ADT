@@ -41,6 +41,7 @@ public sealed partial class FleshWormSystem : SharedFleshWormSystem
 
         SubscribeLocalEvent<FleshWormComponent, MapInitEvent>(OnMapInit);
         SubscribeLocalEvent<FleshWormComponent, ComponentShutdown>(OnComponentShutdown);
+        SubscribeLocalEvent<FleshWormComponent, EntParentChangedMessage>(OnParentChanged);
         SubscribeLocalEvent<FleshWormComponent, DamageChangedEvent>(OnDamageChanged);
         SubscribeLocalEvent<FleshWormComponent, MeleeHitEvent>(OnMeleeHit);
         SubscribeLocalEvent<FleshWormComponent, IngestingEvent>(OnIngesting);
@@ -84,12 +85,50 @@ public sealed partial class FleshWormSystem : SharedFleshWormSystem
         }
     }
 
+    private void OnParentChanged(Entity<FleshWormComponent> ent, ref EntParentChangedMessage args)
+    {
+        if (TerminatingOrDeleted(ent.Owner))
+            return;
+
+        var xform = args.Transform;
+        if (args.OldMapId == xform.MapUid ||
+            xform.MapID == MapId.Nullspace ||
+            xform.MapUid == null ||
+            TerminatingOrDeleted(xform.MapUid.Value) ||
+            !xform.Coordinates.IsValid(EntityManager))
+            return;
+
+        ent.Comp.PreventSegmentCollide = true;
+        var netCoords = GetNetCoordinates(xform.Coordinates);
+        foreach (var netSeg in ent.Comp.TailSegments)
+        {
+            if (!TryGetEntity(netSeg, out var seg) ||
+                TerminatingOrDeleted(seg.Value) ||
+                !SegmentQuery.TryComp(seg.Value, out var segComp))
+                continue;
+
+            segComp.Coords = netCoords;
+            TransformSystem.SetCoordinates(seg.Value, xform.Coordinates);
+            TransformSystem.AttachToGridOrMap(seg.Value);
+            Dirty(seg.Value, segComp);
+        }
+
+        ent.Comp.LastPos = null;
+        Dirty(ent);
+    }
+
     private void OnSegmentShutdown(Entity<FleshWormSegmentComponent> ent, ref ComponentShutdown args)
     {
         if (TerminatingOrDeleted(ent.Comp.Head) || !TryComp<FleshWormComponent>(ent.Comp.Head, out var comp))
             return;
 
         var head = ent.Comp.Head.Value;
+        var headXform = Transform(head);
+        if (headXform.MapID == MapId.Nullspace ||
+            headXform.MapUid == null ||
+            TerminatingOrDeleted(headXform.MapUid.Value))
+            return;
+
         var netEnt = GetNetEntity(ent);
         var index = comp.TailSegments.IndexOf(netEnt);
         if (index < 0)
@@ -99,7 +138,9 @@ public sealed partial class FleshWormSystem : SharedFleshWormSystem
 
         for (var i = 0; i < comp.TailSegments.Count; i++)
         {
-            if (!TryGetEntity(comp.TailSegments[i], out var seg) || !SegmentQuery.TryComp(seg.Value, out var segComp))
+            if (!TryGetEntity(comp.TailSegments[i], out var seg) ||
+                TerminatingOrDeleted(seg.Value) ||
+                !SegmentQuery.TryComp(seg.Value, out var segComp))
                 continue;
 
             segComp.Order = i;
@@ -109,11 +150,14 @@ public sealed partial class FleshWormSystem : SharedFleshWormSystem
 
         Dirty(head, comp);
         UpdateNoRotateOnMove((head, comp));
-        UpdateTailPositions((head, comp, Transform(head)));
+        UpdateTailPositions((head, comp, headXform));
     }
 
     private void OnDamageChanged(Entity<FleshWormComponent> ent, ref DamageChangedEvent args)
     {
+        if (TerminatingOrDeleted(ent.Owner))
+            return;
+
         var targetCount = GetSegmentCount((ent.Owner, args.Damageable, ent.Comp));
         var diff = targetCount - ent.Comp.TailSegments.Count;
 
@@ -175,10 +219,16 @@ public sealed partial class FleshWormSystem : SharedFleshWormSystem
 
     private void AddSegments(Entity<FleshWormComponent> ent, int count)
     {
-        if (count < 1)
+        if (count < 1 || TerminatingOrDeleted(ent.Owner))
             return;
 
         var xform = Transform(ent);
+        if (xform.MapID == MapId.Nullspace ||
+            xform.MapUid == null ||
+            TerminatingOrDeleted(xform.MapUid.Value) ||
+            !xform.Coordinates.IsValid(EntityManager))
+            return;
+
         var spawnCoords = xform.Coordinates;
         var netCoords = GetNetCoordinates(spawnCoords);
         var oldCount = ent.Comp.TailSegments.Count;

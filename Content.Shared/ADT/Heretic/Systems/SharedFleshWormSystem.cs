@@ -4,6 +4,7 @@ using Content.Shared.Interaction;
 using Content.Shared.Interaction.Events;
 using Content.Shared.Whitelist;
 using Robust.Shared.Map;
+using Robust.Shared.Network;
 using Robust.Shared.Physics.Events;
 using Robust.Shared.Physics.Systems;
 using Robust.Shared.Timing;
@@ -14,6 +15,7 @@ public abstract partial class SharedFleshWormSystem : EntitySystem
 {
     [Dependency] protected SharedTransformSystem TransformSystem = default!;
     [Dependency] protected IGameTiming Timing = default!;
+    [Dependency] private INetManager _net = default!;
     [Dependency] private EntityLookupSystem _lookup = default!;
     [Dependency] private EntityWhitelistSystem _whitelist = default!;
     [Dependency] private SharedPhysicsSystem _physics = default!;
@@ -39,20 +41,30 @@ public abstract partial class SharedFleshWormSystem : EntitySystem
 
     private void OnContract(Entity<FleshWormComponent> ent, ref FleshWormContractEvent args)
     {
+        if (TerminatingOrDeleted(ent.Owner))
+            return;
+
+        var xform = Transform(ent);
+        if (xform.MapID == MapId.Nullspace || !xform.Coordinates.IsValid(EntityManager))
+            return;
+
         args.Handled = true;
         ent.Comp.PreventSegmentCollide = true;
 
-        var coords = Transform(ent).Coordinates;
+        var coords = xform.Coordinates;
         var netCoords = GetNetCoordinates(coords);
 
         foreach (var netSeg in ent.Comp.TailSegments)
         {
-            if (!TryGetEntity(netSeg, out var seg) || !SegmentQuery.TryComp(seg.Value, out var segComp))
+            if (!TryGetEntity(netSeg, out var seg) ||
+                TerminatingOrDeleted(seg.Value) ||
+                !SegmentQuery.TryComp(seg.Value, out var segComp))
                 continue;
 
             segComp.Coords = netCoords;
             TransformSystem.SetCoordinates(seg.Value, coords);
-            TransformSystem.AttachToGridOrMap(seg.Value);
+            if (_net.IsServer)
+                TransformSystem.AttachToGridOrMap(seg.Value);
             Dirty(seg.Value, segComp);
         }
 
@@ -210,7 +222,10 @@ public abstract partial class SharedFleshWormSystem : EntitySystem
         var query = EntityQueryEnumerator<FleshWormComponent, TransformComponent>();
         while (query.MoveNext(out var uid, out var comp, out var xform))
         {
-            if (comp.TailSegments.Count == 0)
+            if (comp.TailSegments.Count == 0 ||
+                TerminatingOrDeleted(uid) ||
+                xform.MapID == MapId.Nullspace ||
+                !xform.Coordinates.IsValid(EntityManager))
                 continue;
 
             UpdateTailPositions((uid, comp, xform));
@@ -248,11 +263,25 @@ public abstract partial class SharedFleshWormSystem : EntitySystem
             return;
 
         var (uid, comp, xform) = ent;
-        var headPos = xform.Coordinates;
-        var lastPos = GetCoordinates(comp.LastPos);
-
-        if (headPos == lastPos)
+        if (TerminatingOrDeleted(uid) ||
+            xform.MapID == MapId.Nullspace ||
+            xform.MapUid == null ||
+            TerminatingOrDeleted(xform.MapUid.Value) ||
+            !xform.Coordinates.IsValid(EntityManager))
             return;
+
+        var headPos = xform.Coordinates;
+        var headMap = xform.MapID;
+
+        if (comp.LastPos is { } netLast)
+        {
+            var lastPos = GetCoordinates(netLast);
+            if (lastPos.IsValid(EntityManager) &&
+                !TerminatingOrDeleted(lastPos.EntityId) &&
+                TransformSystem.GetMapId(lastPos) == headMap &&
+                headPos == lastPos)
+                return;
+        }
 
         comp.LastPos = GetNetCoordinates(headPos);
 
@@ -262,15 +291,23 @@ public abstract partial class SharedFleshWormSystem : EntitySystem
         for (var i = 0; i < comp.TailSegments.Count; i++)
         {
             if (!TryGetEntity(comp.TailSegments[i], out var segment) ||
+                TerminatingOrDeleted(segment.Value) ||
                 !SegmentQuery.TryComp(segment.Value, out var segmentComp))
                 continue;
 
-            var segPos = GetCoordinates(segmentComp.Coords);
-            var toTarget = segPos is not { } pos
-                ? Vector2.Zero
-                : prevCoords.Position - TransformSystem.WithEntityId(pos, prevCoords.EntityId).Position;
-            var distance = toTarget.Length();
+            var toTarget = Vector2.Zero;
+            if (GetCoordinates(segmentComp.Coords) is { } pos &&
+                pos.IsValid(EntityManager) &&
+                !TerminatingOrDeleted(pos.EntityId) &&
+                TransformSystem.GetMapId(pos) == headMap &&
+                prevCoords.IsValid(EntityManager) &&
+                !TerminatingOrDeleted(prevCoords.EntityId) &&
+                TransformSystem.GetMapId(prevCoords) == headMap)
+            {
+                toTarget = prevCoords.Position - TransformSystem.WithEntityId(pos, prevCoords.EntityId).Position;
+            }
 
+            var distance = toTarget.Length();
             var nextRot = distance > 0.0001f ? Angle.FromWorldVec(toTarget) : Angle.Zero;
             headRot ??= nextRot;
 
@@ -285,6 +322,11 @@ public abstract partial class SharedFleshWormSystem : EntitySystem
                 desiredPos = prevCoords.Offset(-nextRot.ToWorldVec() * comp.Spacing);
             }
 
+            if (!desiredPos.IsValid(EntityManager) ||
+                TerminatingOrDeleted(desiredPos.EntityId) ||
+                TransformSystem.GetMapId(desiredPos) != headMap)
+                continue;
+
             var netDesired = GetNetCoordinates(desiredPos);
             segmentComp.Coords = netDesired;
             segmentComp.WorldRotation = nextRot;
@@ -296,18 +338,51 @@ public abstract partial class SharedFleshWormSystem : EntitySystem
         }
 
         if (headRot is { } rot)
-            TransformSystem.SetWorldRotation(uid, rot);
+            TransformSystem.SetWorldRotation(xform, rot);
 
         Dirty(uid, comp);
     }
 
     protected void ResetSegmentPosition(Entity<FleshWormSegmentComponent> segment)
     {
-        TransformSystem.SetWorldRotation(segment, segment.Comp.WorldRotation);
-        if (segment.Comp.Coords is not { } coords)
+        if (TerminatingOrDeleted(segment.Owner))
             return;
 
-        TransformSystem.SetCoordinates(segment, GetCoordinates(coords));
-        TransformSystem.AttachToGridOrMap(segment);
+        var segXform = Transform(segment.Owner);
+        if (segXform.MapID == MapId.Nullspace ||
+            segXform.MapUid == null ||
+            TerminatingOrDeleted(segXform.MapUid.Value))
+            return;
+
+        TransformSystem.SetWorldRotation(segXform, segment.Comp.WorldRotation);
+        if (segment.Comp.Coords is not { } netCoords)
+            return;
+
+        var coords = GetCoordinates(netCoords);
+        if (!coords.IsValid(EntityManager) || TerminatingOrDeleted(coords.EntityId))
+            return;
+
+        var targetMap = TransformSystem.GetMapId(coords);
+        if (targetMap == MapId.Nullspace)
+            return;
+
+        if (segment.Comp.Head is { } head)
+        {
+            if (TerminatingOrDeleted(head))
+                return;
+
+            var headXform = Transform(head);
+            if (headXform.MapID == MapId.Nullspace || headXform.MapID != targetMap)
+                return;
+        }
+
+        if (segXform.Coordinates != coords)
+        {
+            TransformSystem.SetCoordinates(segment.Owner, coords);
+            if (_net.IsServer &&
+                !TerminatingOrDeleted(segment.Owner) &&
+                Transform(segment.Owner).MapID != MapId.Nullspace)
+                TransformSystem.AttachToGridOrMap(segment.Owner);
+        }
     }
 }
