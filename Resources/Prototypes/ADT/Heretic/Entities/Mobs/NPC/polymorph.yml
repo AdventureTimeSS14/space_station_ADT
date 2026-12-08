@@ -164,24 +164,43 @@
     soundHit:
       collection: Punch
     animation: WeaponArcFist
+  - type: SolutionManager
+  - type: Bloodstream
+    bloodReferenceSolution:
+      reagents:
+      - ReagentId: Blood
+        Quantity: 650
+    bleedReductionAmount: 5
   - type: Devourer
+    devourAction: ActionHereticFleshDevour
     foodPreferenceWhitelist:
       components:
-      - HumanoidProfile
+      - MobState
     stomachStorageWhitelist:
       components:
       - MobState
+      - Item
     chemical: Ichor
     healRate: 25.0
+    soundDevour: /Audio/ADT/Heretic/eatfood.ogg
+    soundStructureDevour: /Audio/ADT/Heretic/goresplat.ogg
     whitelist:
       components:
       - MobState
       - Door
+      - Item
       - Wall
   - type: Metabolizer
     solutionOnBody: false
     updateInterval: 0.25
     metabolizerTypes: [ Dragon ]
+    stages: [ Bloodstream ]
+    solutions:
+      Bloodstream:
+        solutionName: bloodstream
+        solutionOnBody: false
+        transferSolutionName: metabolites
+        transferSolutionOnBody: false
   - type: ToolRefinable
     refineResult:
     - id: RandomAnomalySpawner

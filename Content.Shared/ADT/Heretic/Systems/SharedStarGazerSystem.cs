@@ -5,6 +5,8 @@ using Content.Shared.ADT.Heretic.Systems.Abilities;
 using Content.Shared.Coordinates;
 using Content.Shared.DoAfter;
 using Content.Shared.Hands;
+using Content.Shared.Hands.Components;
+using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Heretic;
 using Content.Shared.Humanoid;
 using Content.Shared.Interaction.Events;
@@ -32,6 +34,7 @@ public abstract class SharedStarGazerSystem : EntitySystem
     [Dependency] private MovementSpeedModifierSystem _movement = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private SharedStarMarkSystem _starMark = default!;
+    [Dependency] private SharedHandsSystem _hands = default!;
 
     protected const string JointId = "stargaze";
 
@@ -42,6 +45,7 @@ public abstract class SharedStarGazerSystem : EntitySystem
         SubscribeLocalEvent<StarGazerComponent, StarGazeEvent>(OnStarGaze);
         SubscribeLocalEvent<StarGazerComponent, MeleeHitEvent>(OnStarGazerHit);
         SubscribeLocalEvent<StarGazerComponent, BeforeEquippingHandEvent>(OnBeforeEquippingHand);
+        SubscribeLocalEvent<StarGazerComponent, AttackAttemptEvent>(OnStarGazerEntityAttackAttempt);
 
         SubscribeLocalEvent<StarGazeComponent, StarGazeDoAfterEvent>(OnStarGazeDoAfter);
         SubscribeLocalEvent<StarGazeComponent, RefreshMovementSpeedModifiersEvent>(OnRefreshMovespeed);
@@ -71,6 +75,24 @@ public abstract class SharedStarGazerSystem : EntitySystem
     private void OnStarGazeAttackAttempt(Entity<StarGazeComponent> ent, ref AttackAttemptEvent args)
     {
         args.Cancel();
+    }
+
+    private void OnStarGazerEntityAttackAttempt(Entity<StarGazerComponent> ent, ref AttackAttemptEvent args)
+    {
+        if (!TryComp<HereticMinionComponent>(ent, out var minion) || minion.BoundHeretic is not { } master)
+            return;
+
+        if (!TryComp<HandsComponent>(ent, out var hands))
+            return;
+
+        foreach (var held in _hands.EnumerateHeld((ent.Owner, hands)))
+        {
+            if (held == master)
+            {
+                args.Cancel();
+                return;
+            }
+        }
     }
 
     private void OnGetPosition(LaserBeamEndpointPositionEvent ev)

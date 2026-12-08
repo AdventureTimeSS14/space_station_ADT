@@ -272,6 +272,7 @@ public sealed class HereticMoonAbilitySystem : SharedHereticMoonSystem
         AdjustSanity(target, -20f);
         _stun.TryKnockdown(target, TimeSpan.FromSeconds(2), true);
         SpawnMadnessFog(target);
+        _hallucinations.CauseHallucinations(target, 1, 15f, false);
     }
 
     private void SpawnMadnessFog(EntityUid target)

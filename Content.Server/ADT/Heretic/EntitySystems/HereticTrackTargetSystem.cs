@@ -6,7 +6,7 @@ namespace Content.Server.ADT.Heretic.EntitySystems;
 public sealed partial class HereticTrackTargetSystem : EntitySystem
 {
     public static readonly SpriteSpecifier BeamSprite =
-        new SpriteSpecifier.Rsi(new("ADT/Heretic/Effects/effects.rsi"), "cosmic_beam");
+        new SpriteSpecifier.Rsi(new("/Textures/ADT/Heretic/Effects/effects.rsi"), "cosmic_beam");
 
     public void ShowBeam(EntityUid performer, EntityUid target)
     {

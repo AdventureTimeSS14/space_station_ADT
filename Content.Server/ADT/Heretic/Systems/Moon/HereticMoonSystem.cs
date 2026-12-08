@@ -1,5 +1,9 @@
+using Content.Server.ADT.Hallucinations.Components;
+using Content.Server.ADT.Hallucinations.Systems;
 using Content.Shared.ADT.Heretic.Components.Moon;
+using Content.Shared.ADT.Heretic.Moon;
 using Content.Shared.ADT.Heretic.Systems;
+using Content.Shared.EntityEffects.Effects.StatusEffects;
 using Robust.Shared.Audio;
 using Robust.Shared.Audio.Systems;
 using Content.Shared.Damage;
@@ -62,6 +66,7 @@ public sealed class HereticMoonSystem : EntitySystem
     [Dependency] private readonly SharedStationSystem _station = default!;
     [Dependency] private readonly IRobustRandom _random = default!;
     [Dependency] private readonly AlertsSystem _alerts = default!;
+    [Dependency] private readonly SchizophreniaSystem _schizophrenia = default!;
 
     private static readonly ProtoId<AlertPrototype> MoonBrain = "MoonBrain";
 
@@ -90,6 +95,15 @@ public sealed class HereticMoonSystem : EntitySystem
         SubscribeLocalEvent<HereticSanityComponent, ExaminedEvent>(OnSanityExamined);
         SubscribeLocalEvent<HereticSanityComponent, ComponentRemove>(OnSanityRemove);
         SubscribeLocalEvent<DamageableComponent, BeforeStatusEffectAddedEvent>(OnBeforeMoonDebuff);
+        SubscribeLocalEvent<CanHallucinateComponent, MoonHallucinationsEvent>(OnMoonHallucinations);
+    }
+
+    private void OnMoonHallucinations(Entity<CanHallucinateComponent> ent, ref MoonHallucinationsEvent args)
+    {
+        if (_heretic.IsHereticOrGhoul(ent))
+            return;
+
+        _schizophrenia.AddOrAdjustHallucinations(ent.Owner, "HereticMoonPack", args.Duration, StatusEffectMetabolismType.Update);
     }
 
     private static readonly HashSet<string> MoonDebuffs = new()

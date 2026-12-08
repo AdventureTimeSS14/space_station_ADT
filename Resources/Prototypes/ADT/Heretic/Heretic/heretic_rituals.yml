@@ -204,6 +204,38 @@
   outputKnowledge: PriestFinalHymn
   outputEvent: !type:EventHereticAscension
 
+- type: hereticRitual
+  id: AscensionFleshWorm
+  locName: knowledge-path-flesh-s9-worm-name
+  locDesc: knowledge-path-flesh-s9-worm-desc
+  icon:
+    sprite: ADT/Heretic/abilities_heretic.rsi
+    state: cleave
+  customBehaviors:
+  - !type:RitualCanAscend
+  - !type:RitualSacrificeBehavior
+    gibOnInvalid: true
+    min: 4
+    max: 4
+  outputKnowledge: PriestFinalHymnWorm
+  outputEvent: !type:EventHereticAscension
+
+- type: hereticRitual
+  id: AscensionFleshHorror
+  locName: knowledge-path-flesh-s9-horror-name
+  locDesc: knowledge-path-flesh-s9-horror-desc
+  icon:
+    sprite: ADT/Heretic/eldritch_horror.rsi
+    state: alive
+  customBehaviors:
+  - !type:RitualCanAscend
+  - !type:RitualSacrificeBehavior
+    gibOnInvalid: true
+    min: 4
+    max: 4
+  outputKnowledge: PriestFinalHymnHorror
+  outputEvent: !type:EventHereticAscension
+
 
 
 ### void path

@@ -38,3 +38,6 @@ public sealed partial class EventHereticTouchOfMadness : EntityTargetActionEvent
 public sealed partial class EventHereticMoonKnowledge : HereticKnowledgeEvent;
 
 public sealed partial class HereticAscensionMoonEvent : HereticKnowledgeEvent;
+
+[ByRefEvent]
+public readonly record struct MoonHallucinationsEvent(EntityUid Victim, float Duration);

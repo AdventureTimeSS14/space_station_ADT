@@ -42,7 +42,7 @@
   - type: Item
     sprite: ADT/Heretic/book_morbus.rsi
   - type: EldritchInfluenceDrainer
-    time: 2
+    time: 2.5
   - type: ComponentToggler
     components:
     - type: HereticMagicItem

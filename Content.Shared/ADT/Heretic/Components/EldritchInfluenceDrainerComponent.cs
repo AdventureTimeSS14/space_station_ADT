@@ -8,7 +8,7 @@ namespace Content.Shared.ADT.Heretic.Components;
 public sealed partial class EldritchInfluenceDrainerComponent : Component
 {
     [DataField]
-    public float Time = 8f;
+    public float Time = 5f;
 
     [DataField]
     public float KnowledgePerInfluence = 2f;

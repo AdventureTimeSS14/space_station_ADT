@@ -35,6 +35,9 @@ using Robust.Shared.Audio;
 using Robust.Shared.Containers;
 using Robust.Shared.Prototypes;
 
+using Content.Shared.Polymorph;
+using Content.Server.Polymorph.Components;
+
 namespace Content.Server.Heretic.Abilities;
 
 public sealed partial class HereticAbilitySystem
@@ -50,6 +53,23 @@ public sealed partial class HereticAbilitySystem
         SubscribeLocalEvent<FleshPassiveComponent, DamageChangedEvent>(OnDamageChanged);
         // ADT: no shitmed stomach, hook core ingest event
         SubscribeLocalEvent<FleshPassiveComponent, IngestingEvent>(OnConsumingFood);
+        SubscribeLocalEvent<EventHereticFleshPolymorph>(OnFleshPolymorph);
+    }
+
+    private void OnFleshPolymorph(EventHereticFleshPolymorph args)
+    {
+        if (HasComp<PolymorphedEntityComponent>(args.Performer))
+            return;
+
+        if (!TryUseAbility(args))
+            return;
+
+        var morphed = _poly.PolymorphEntity(args.Performer, args.ProtoId);
+        if (morphed != null)
+        {
+            _actions.RemoveAction(morphed.Value, args.Action.AsNullable());
+            QueueDel(args.Action);
+        }
     }
 
     private void OnConsumingFood(Entity<FleshPassiveComponent> ent, ref IngestingEvent args)
@@ -132,7 +152,7 @@ public sealed partial class HereticAbilitySystem
         if (damage <= 0)
             return;
 
-        if (!Heretic.TryGetHereticComponent(ent, out var heretic, out _) || !heretic.Ascended)
+        if (!Heretic.TryGetHereticComponent(ent, out var heretic, out _) || !heretic.Ascended || !heretic.LearnedKnowledge.Contains("PriestFinalHymn"))
             return;
 
         ent.Comp.TrackedDamage += damage;

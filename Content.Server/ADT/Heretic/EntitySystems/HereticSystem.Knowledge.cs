@@ -48,6 +48,15 @@ public sealed partial class HereticSystem
             && ent.Comp.CurrentPath != data.Path)
             return false;
 
+        if (data.IncompatibleKnowledge != null)
+        {
+            foreach (var incompatible in data.IncompatibleKnowledge)
+            {
+                if (ent.Comp.LearnedKnowledge.Contains(incompatible.Id))
+                    return false;
+            }
+        }
+
         if (data.Event != null && body != null)
         {
             RaiseKnowledgeEvent(body.Value, data.Event, false);
@@ -83,6 +92,8 @@ public sealed partial class HereticSystem
 
         if (body is { } holyBody)
             _chaplain.SetHolyPower(holyBody, ent.Comp.PathStage);
+
+        ent.Comp.LearnedKnowledge.Add(id.Id);
 
         // ADT: Dirty after CurrentPath/PathStage write, not before
         Dirty(ent);

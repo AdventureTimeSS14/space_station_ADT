@@ -1,19 +1,16 @@
-using Content.Shared.ADT.Heretic.Components;
-using Content.Shared.Heretic;
 using Content.Shared.ADT.Heretic.Systems;
 using Content.Shared.Body;
-using Content.Shared.Body.Components;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Components;
 using Content.Shared.Damage.Systems;
 using Content.Shared.FixedPoint;
+using Content.Shared.Heretic;
 using Content.Shared.Medical;
+using Content.Shared.Mind.Components;
 using Content.Shared.Movement.Systems;
 using Content.Shared.Nutrition;
-using Content.Shared.Nutrition.Components;
 using Content.Shared.Popups;
 using Content.Shared.StatusEffectNew;
-using Robust.Shared.GameObjects;
 
 namespace Content.Server.ADT.Heretic.Systems;
 
@@ -27,26 +24,28 @@ public sealed partial class FleshOrganFeastSystem : EntitySystem
     public override void Initialize()
     {
         base.Initialize();
-        SubscribeLocalEvent<HereticComponent, IngestingEvent>(OnIngesting);
-        SubscribeLocalEvent<HereticComponent, TryVomitEvent>(OnTryVomit);
+        SubscribeLocalEvent<MindContainerComponent, IngestingEvent>(OnIngesting);
+        SubscribeLocalEvent<MindContainerComponent, TryVomitEvent>(OnTryVomit);
         SubscribeLocalEvent<OrganComponent, IngestedEvent>(OnOrganEaten);
     }
 
-    private void OnIngesting(Entity<HereticComponent> ent, ref IngestingEvent args)
+    private void OnIngesting(Entity<MindContainerComponent> ent, ref IngestingEvent args)
     {
-        if (ent.Comp.CurrentPath != "Flesh")
+        if (!_heretic.TryGetHereticComponent(ent, out var heretic, out _) || heretic.CurrentPath != "Flesh")
             return;
 
         if (!HasComp<OrganComponent>(args.Food))
             return;
 
         args.Split.RemoveReagent("UncookedAnimalProteins", args.Split.GetTotalPrototypeQuantity("UncookedAnimalProteins"));
+        args.Split.RemoveReagent("GreyMatter", args.Split.GetTotalPrototypeQuantity("GreyMatter"));
         args.Split.RemoveReagent("Toxin", args.Split.GetTotalPrototypeQuantity("Toxin"));
+        args.Split.RemoveReagent("Poison", args.Split.GetTotalPrototypeQuantity("Poison"));
     }
 
-    private void OnTryVomit(Entity<HereticComponent> ent, ref TryVomitEvent args)
+    private void OnTryVomit(Entity<MindContainerComponent> ent, ref TryVomitEvent args)
     {
-        if (ent.Comp.CurrentPath != "Flesh" || args.Forced)
+        if (args.Forced || !_heretic.TryGetHereticComponent(ent, out var heretic, out _) || heretic.CurrentPath != "Flesh")
             return;
 
         args.Handled = false;
@@ -69,7 +68,7 @@ public sealed partial class FleshOrganFeastSystem : EntitySystem
                 healable += amount;
         }
 
-        var poisonHeal = new DamageSpecifier();
+        var sideHeal = new DamageSpecifier();
         if (healable > FixedPoint2.Zero)
         {
             var budget = FixedPoint2.New(15f);
@@ -80,18 +79,17 @@ public sealed partial class FleshOrganFeastSystem : EntitySystem
                 if (amount > FixedPoint2.Zero)
                 {
                     heal.DamageDict[type] = amount * -scale;
-                    if (type == "Poison" || type == "Caustic")
-                        poisonHeal.DamageDict[type] = -amount;
+                    if (type == "Poison" || type == "Caustic" || type == "Cellular")
+                        sideHeal.DamageDict[type] = -amount;
                 }
             }
 
             _damage.TryChangeDamage(eater, heal, true);
         }
 
-        if (poisonHeal.DamageDict.Count > 0)
-            _damage.TryChangeDamage(eater, poisonHeal, true);
+        if (sideHeal.DamageDict.Count > 0)
+            _damage.TryChangeDamage(eater, sideHeal, true);
 
-        // Remove nausea slowdown if present
         _status.TryRemoveStatusEffect(eater, MovementModStatusSystem.VomitingSlowdown);
 
         _popup.PopupEntity(Loc.GetString("heretic-flesh-eat-organ"), eater, eater);

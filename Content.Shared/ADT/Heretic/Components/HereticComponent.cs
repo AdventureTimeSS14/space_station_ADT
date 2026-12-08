@@ -14,7 +14,7 @@ using Robust.Shared.Serialization;
 
 namespace Content.Shared.Heretic;
 
-[RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
+[RegisterComponent, NetworkedComponent, AutoGenerateComponentState(true)]
 public sealed partial class HereticComponent : Component
 {
     public override bool SessionSpecific => true;
@@ -138,6 +138,12 @@ public sealed partial class HereticComponent : Component
     /// </summary>
     [DataField, AutoNetworkedField]
     public HashSet<EntityUid> Minions = new();
+
+    [DataField, AutoNetworkedField]
+    public HashSet<string> LearnedKnowledge = new();
+
+    [DataField, AutoNetworkedField]
+    public Dictionary<string, int> PurchasedListings = new();
 }
 
 [DataDefinition, Serializable, NetSerializable]

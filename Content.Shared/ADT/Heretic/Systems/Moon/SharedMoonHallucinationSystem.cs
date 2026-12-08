@@ -1,4 +1,5 @@
 using Content.Shared.ADT.Heretic.Components.Moon;
+using Content.Shared.ADT.Heretic.Moon;
 using Content.Shared.Chat;
 using Robust.Shared.Map;
 using Robust.Shared.Network;
@@ -44,6 +45,9 @@ public sealed class SharedMoonHallucinationSystem : EntitySystem
 
         if (emote)
             _chat.TryEmoteWithoutChat(victim, "Laugh");
+
+        var ev = new MoonHallucinationsEvent(victim, duration);
+        RaiseLocalEvent(victim, ref ev);
     }
 
     public override void Update(float frameTime)

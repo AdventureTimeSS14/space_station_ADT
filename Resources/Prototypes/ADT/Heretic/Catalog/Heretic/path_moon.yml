@@ -2,7 +2,7 @@
   id: KnowledgePathStartMoon
   name: knowledge-path-moon-s1-name
   description: knowledge-path-moon-s1-desc
-  icon: { sprite: ADT/Heretic/moon_knowledge.rsi, state: node_moon }
+  icon: { sprite: ADT/Heretic/Blades/blade_moon.rsi, state: icon }
   productHereticKnowledge: MoonlightTroupe
   cost:
     KnowledgePoint: 1
@@ -154,7 +154,7 @@
   id: HereticMoonPath9
   name: knowledge-path-moon-s9-name
   description: knowledge-path-moon-s9-desc
-  icon: { sprite: ADT/Heretic/moon_knowledge.rsi, state: node_moon }
+  icon: { sprite: ADT/Heretic/abilities_heretic.rsi, state: moon_ascension }
   productHereticKnowledge: AscensionMoon
   cost:
     KnowledgePoint: 3

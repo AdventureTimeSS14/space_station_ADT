@@ -20,7 +20,7 @@
     duration: 4
     fireStacks: 2
   - type: UseDelay
-    delay: 5
+    delay: 3
   - type: Tag
     tags:
     - HereticItem

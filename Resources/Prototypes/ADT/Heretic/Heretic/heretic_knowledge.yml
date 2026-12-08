@@ -311,11 +311,60 @@
   stage: 9
   ritualPrototypes:
   - AscensionFlesh
+  incompatibleKnowledge:
+  - AscensionFleshWorm
+  - AscensionFleshHorror
 
 - type: hereticKnowledge
   id: PriestFinalHymn
   path: Flesh
   stage: 10
+  event: !type:HereticAscensionFleshEvent
+    addedComponents:
+    - type: SpecialLowTempImmunity
+    - type: SpecialHighTempImmunity
+    - type: SpecialPressureImmunity
+    - type: FleshPassive
+
+- type: hereticKnowledge
+  id: AscensionFleshWorm
+  path: Flesh
+  stage: 9
+  ritualPrototypes:
+  - AscensionFleshWorm
+  incompatibleKnowledge:
+  - AscensionFlesh
+  - AscensionFleshHorror
+
+- type: hereticKnowledge
+  id: PriestFinalHymnWorm
+  path: Flesh
+  stage: 10
+  actionPrototypes:
+  - ActionHereticFleshWormTransform
+  event: !type:HereticAscensionFleshEvent
+    addedComponents:
+    - type: SpecialLowTempImmunity
+    - type: SpecialHighTempImmunity
+    - type: SpecialPressureImmunity
+    - type: FleshPassive
+
+- type: hereticKnowledge
+  id: AscensionFleshHorror
+  path: Flesh
+  stage: 9
+  ritualPrototypes:
+  - AscensionFleshHorror
+  incompatibleKnowledge:
+  - AscensionFlesh
+  - AscensionFleshWorm
+
+- type: hereticKnowledge
+  id: PriestFinalHymnHorror
+  path: Flesh
+  stage: 10
+  actionPrototypes:
+  - ActionHereticFleshHorrorTransform
   event: !type:HereticAscensionFleshEvent
     addedComponents:
     - type: SpecialLowTempImmunity

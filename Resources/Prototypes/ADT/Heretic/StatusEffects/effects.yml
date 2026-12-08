@@ -146,3 +146,12 @@
   - type: GrantComponentsStatusEffect
     components:
     - type: BlurryVision
+
+- type: entity
+  parent: StatusEffectSlowdown
+  id: CleaveSlowdownStatusEffect
+  name: bloody cleave slowdown
+  components:
+  - type: MovementModStatusEffect
+    sprintSpeedModifier: 0.85
+    walkSpeedModifier: 0.85

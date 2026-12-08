@@ -12,6 +12,6 @@ public sealed partial class SandMireComponent : Component
     [DataField]
     public TimeSpan Expiry;
 
-    [DataField]
+    [DataField, AutoNetworkedField]
     public float HoldTime = 1.5f;
 }

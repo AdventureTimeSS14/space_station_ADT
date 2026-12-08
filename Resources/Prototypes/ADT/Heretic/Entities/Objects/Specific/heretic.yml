@@ -25,6 +25,7 @@
   - type: Appearance
   - type: ItemToggle
   - type: EldritchInfluenceDrainer
+    time: 5
   - type: ComponentToggler
     components:
     - type: HereticMagicItem
@@ -496,6 +497,7 @@
   description: Their success will be yours.
   components:
   - type: HereticMagicItem
+  - type: EnvyKnife
   - type: Sprite
     sprite: ADT/Heretic/Entities/envy_knife.rsi
     state: icon

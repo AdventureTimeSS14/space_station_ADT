@@ -436,6 +436,18 @@ public sealed partial class EventHereticCleave : WorldTargetActionEvent
     public EntProtoId Effect = "EffectCleave";
 
     [DataField]
+    public EntProtoId SlowdownEffect = "CleaveSlowdownStatusEffect";
+
+    [DataField]
+    public TimeSpan SlowdownDuration = TimeSpan.FromSeconds(5);
+
+    [DataField]
+    public float SlowdownModifier = 0.85f;
+
+    [DataField]
+    public float SelfHealAmount = 5f;
+
+    [DataField]
     public SoundSpecifier Sound = new SoundPathSpecifier("/Audio/ADT/Heretic/blood3.ogg");
 }
 
@@ -597,6 +609,12 @@ public sealed partial class HereticAscensionAshEvent : HereticKnowledgeEvent;
 public sealed partial class HereticAscensionVoidEvent : HereticKnowledgeEvent;
 
 public sealed partial class HereticAscensionFleshEvent : HereticKnowledgeEvent;
+
+public sealed partial class EventHereticFleshPolymorph : InstantActionEvent
+{
+    [DataField(required: true)]
+    public ProtoId<PolymorphPrototype> ProtoId;
+}
 
 public sealed partial class HereticAscensionLockEvent : HereticKnowledgeEvent;
 

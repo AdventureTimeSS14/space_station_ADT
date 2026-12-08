@@ -91,10 +91,22 @@ knowledge-path-flesh-s8-desc =
     Allows you to transmute a heart, a stomach, lungs and a pen to create a Stalker.
     Stalkers can jaunt, release EMPs and are strong in combat.
 
-knowledge-path-flesh-s9-name = Priest’s Final Hymn
+knowledge-path-flesh-s9-name = Priest’s Final Hymn (Mimics)
 knowledge-path-flesh-s9-desc =
-    The ascension ritual of the Path of Flesh. Bring 4 corpses to a transmutation rune to complete the ritual.
+    An Ascension ritual of the Path of Flesh (choose 1 of 3 — only one Flesh ascension can be learned). Bring 4 corpses to a transmutation rune to complete the ritual.
     When completed, you will become even stronger from consuming flesh.
-    Additionally, upon taking damage, your body will split into flesh mimic. They will be given a Bloody Blade.
-    You can only sustain 10 flesh mimics at once, taking even more damage will instead heal existing mimics.
-    You will also become immune to extreme temperatures and pressure.
+    Additionally, upon taking damage, your body will split into flesh mimics carrying Bloody Blades.
+    You can sustain up to 10 flesh mimics; taking more damage heals existing mimics instead.
+    You also become immune to extreme temperatures and pressure.
+
+knowledge-path-flesh-s9-worm-name = Lord of the Night (Flesh Worm)
+knowledge-path-flesh-s9-worm-desc =
+    An Ascension ritual of the Path of Flesh (choose 1 of 3 — only one Flesh ascension can be learned). Bring 4 corpses to a transmutation rune to complete the ritual.
+    Grants the ability to shed your mortal body and transform into a massive segmented Flesh Worm (4000 HP).
+    Emerging blinds and paralyzes nearby mortals. You gain thermal vision, unanchor obstacles and smash structures on collision, strike foes from any segment, contract segments, lunge forward, devour creatures and walls, and heal on hits or eating organs.
+
+knowledge-path-flesh-s9-horror-name = Eldritch Horror (Flesh Abomination)
+knowledge-path-flesh-s9-horror-desc =
+    An Ascension ritual of the Path of Flesh (choose 1 of 3 — only one Flesh ascension can be learned). Bring 4 corpses to a transmutation rune to complete the ritual.
+    Grants the ability to transform into an Eldritch Horror (1500 HP) that crushes walls and enemies with devastating strikes.
+    Allows devouring humanoids, doors, and walls to heal rapidly, while granting immunity to extreme temperatures and pressure.

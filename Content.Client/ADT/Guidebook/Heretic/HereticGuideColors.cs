@@ -28,6 +28,8 @@ public static class HereticGuideColors
                 return Color.FromHex("#e0c06a");
             case "Moon":
                 return Color.FromHex("#9fb0e0");
+            case "Lock":
+                return Color.FromHex("#c9a949");
             default:
                 return Accent;
         }

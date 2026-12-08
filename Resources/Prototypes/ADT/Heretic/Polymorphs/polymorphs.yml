@@ -27,10 +27,24 @@
   configuration:
     entity: MobHereticFleshAscend
     forced: true
+    inventory: Drop
     transferName: true
     transferDamage: true
     revertOnCrit: false
     revertOnDeath: false
+    polymorphSound: /Audio/ADT/Heretic/goresplat.ogg
+
+- type: polymorph
+  id: EldritchWorm
+  configuration:
+    entity: MobHereticFleshWorm
+    forced: true
+    inventory: Drop
+    transferName: true
+    transferDamage: true
+    revertOnCrit: false
+    revertOnDeath: false
+    polymorphSound: /Audio/ADT/Heretic/doom.ogg
 
 - type: polymorph
   id: VoidPrison

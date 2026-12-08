@@ -8,9 +8,10 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 heretic-roundend-name = a heretic
+roundend-heretic-no-path = no path
 
-roundend-prepend-heretic-ascension-success = {$name}, [color=green] has Ascended![/color]
-roundend-prepend-heretic-ascension-fail = {$name}, [color=red] has failed![/color]
+roundend-prepend-heretic-ascension-success = {$name} ([color=yellow]{$path}[/color]) — [color=green]has Ascended![/color]
+roundend-prepend-heretic-ascension-fail = {$name} ([color=yellow]{$path}[/color], stage {$stage}) — [color=red]has failed![/color]
 roundend-prepend-heretic-ascension-fail-owls = {$name}, [color=red] has forsaken their Ascension and thus failed![/color]
 roundend-prepend-heretic-knowledge-named = [color=white]{$name}[/color] has researched a total of [color=purple]{$number}[/color] knowledge.
 

@@ -8,19 +8,19 @@ public sealed class HereticStatusIconSystem : EntitySystem
 {
     public static readonly StatusIconData HereticIcon = new()
     {
-        Icon = new SpriteSpecifier.Rsi(new("ADT/Heretic/Interface/Icons/heretic.rsi"), "heretic"),
+        Icon = new SpriteSpecifier.Rsi(new("/Textures/ADT/Heretic/Interface/Icons/heretic.rsi"), "heretic"),
         Priority = 5,
     };
 
     public static readonly StatusIconData GhoulIcon = new()
     {
-        Icon = new SpriteSpecifier.Rsi(new("ADT/Heretic/Interface/Icons/heretic.rsi"), "ghoul_voiceless"),
+        Icon = new SpriteSpecifier.Rsi(new("/Textures/ADT/Heretic/Interface/Icons/heretic.rsi"), "ghoul_voiceless"),
         Priority = 6,
     };
 
     public static readonly StatusIconData ShatteredIcon = new()
     {
-        Icon = new SpriteSpecifier.Rsi(new("ADT/Heretic/Interface/Icons/heretic.rsi"), "ghoul_shattered"),
+        Icon = new SpriteSpecifier.Rsi(new("/Textures/ADT/Heretic/Interface/Icons/heretic.rsi"), "ghoul_shattered"),
         Priority = 6,
     };
 }

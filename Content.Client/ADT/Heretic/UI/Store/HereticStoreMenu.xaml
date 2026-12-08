@@ -1,0 +1,176 @@
+<controls:FancyWindow
+    xmlns="https://spacestation14.io"
+    xmlns:gfx="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client"
+    xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+    xmlns:cc="clr-namespace:Content.Client.Administration.UI.CustomControls"
+    Title="{Loc 'heretic-store-window-title'}"
+    MinSize="840 580"
+    SetSize="940 660">
+    <BoxContainer Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True" Margin="8" SeparationOverride="6">
+        <controls:StripeBack>
+            <BoxContainer Orientation="Horizontal" HorizontalExpand="True" Margin="10 5" SeparationOverride="8">
+                <RichTextLabel Name="HeaderStatusLabel" HorizontalExpand="True" VerticalAlignment="Center"/>
+                <RichTextLabel Name="BalanceLabel" VerticalAlignment="Center"/>
+            </BoxContainer>
+        </controls:StripeBack>
+
+        <TabContainer Name="MainTabs" HorizontalExpand="True" VerticalExpand="True">
+            <BoxContainer Name="ResearchTab" Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True" Margin="2 6 2 0" SeparationOverride="6">
+                <BoxContainer Orientation="Horizontal" HorizontalExpand="True" SeparationOverride="8">
+                    <LineEdit Name="SearchBar"
+                              PlaceHolder="{Loc 'window-search-bar-placeholder'}"
+                              HorizontalExpand="True"/>
+                    <CheckBox Name="AvailableOnlyCheck"
+                              Text="{Loc 'heretic-store-filter-available'}"
+                              VerticalAlignment="Center"/>
+                </BoxContainer>
+
+                <BoxContainer Orientation="Horizontal" HorizontalExpand="True" VerticalExpand="True" SeparationOverride="8">
+                    <PanelContainer StyleClasses="PanelDark" HorizontalExpand="True" VerticalExpand="True" SizeFlagsStretchRatio="1.05">
+                        <BoxContainer Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True">
+                            <Label Name="TreeTitleLabel" StyleClasses="LabelHeading" Margin="10 7 10 4"/>
+                            <cc:HSeparator StyleClasses="LowDivider"/>
+                            <ScrollContainer HScrollEnabled="False" HorizontalExpand="True" VerticalExpand="True">
+                                <BoxContainer Name="TreeContainer" Orientation="Vertical" HorizontalExpand="True" Margin="8 6 14 8"/>
+                            </ScrollContainer>
+                        </BoxContainer>
+                    </PanelContainer>
+
+                    <BoxContainer Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True" SizeFlagsStretchRatio="1.15" SeparationOverride="8">
+                        <PanelContainer StyleClasses="PanelDark" HorizontalExpand="True" VerticalExpand="True" SizeFlagsStretchRatio="1.05">
+                            <BoxContainer Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True">
+                                <Label Text="{Loc 'heretic-store-section-shop'}" StyleClasses="LabelHeading" Margin="10 7 10 4"/>
+                                <cc:HSeparator StyleClasses="LowDivider"/>
+                                <ScrollContainer HScrollEnabled="False" HorizontalExpand="True" VerticalExpand="True">
+                                    <BoxContainer Name="ShopContainer" Orientation="Vertical" HorizontalExpand="True" Margin="8 6 14 8"/>
+                                </ScrollContainer>
+                            </BoxContainer>
+                        </PanelContainer>
+
+                        <PanelContainer StyleClasses="BackgroundPanelDark" HorizontalExpand="True" VerticalExpand="True" SizeFlagsStretchRatio="0.95">
+                            <BoxContainer Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True">
+                                <Label Text="{Loc 'heretic-store-section-details'}" StyleClasses="LabelHeading" Margin="10 7 10 4"/>
+                                <cc:HSeparator StyleClasses="LowDivider"/>
+                                <BoxContainer Name="InspectorEmptyBox" HorizontalExpand="True" VerticalExpand="True" Margin="10">
+                                    <Label Text="{Loc 'heretic-store-inspector-empty'}"
+                                           StyleClasses="LabelWeak"
+                                           HorizontalAlignment="Center"
+                                           VerticalAlignment="Center"
+                                           HorizontalExpand="True"/>
+                                </BoxContainer>
+                                <BoxContainer Name="InspectorBody" Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True" Margin="10 8" SeparationOverride="6" Visible="False">
+                                    <BoxContainer Orientation="Horizontal" HorizontalExpand="True" SeparationOverride="10">
+                                        <TextureRect Name="InspectorIcon"
+                                                     MinSize="44 44"
+                                                     MaxSize="44 44"
+                                                     Stretch="KeepAspectCentered"
+                                                     VerticalAlignment="Center"/>
+                                        <BoxContainer Orientation="Vertical" HorizontalExpand="True" VerticalAlignment="Center" RectClipContent="True" SeparationOverride="2">
+                                            <RichTextLabel Name="InspectorTitleLabel" HorizontalExpand="True"/>
+                                            <Label Name="InspectorMetaLabel" StyleClasses="LabelSubText" ClipText="True" HorizontalExpand="True"/>
+                                        </BoxContainer>
+                                        <Button Name="InspectorBuyButton" MinWidth="124" MinHeight="32" VerticalAlignment="Center"/>
+                                    </BoxContainer>
+                                    <cc:HSeparator StyleClasses="LowDivider"/>
+                                    <ScrollContainer HScrollEnabled="False" HorizontalExpand="True" VerticalExpand="True">
+                                        <BoxContainer Orientation="Vertical" HorizontalExpand="True" Margin="0 0 10 0" SeparationOverride="6">
+                                            <RichTextLabel Name="InspectorDescLabel" HorizontalExpand="True"/>
+                                            <BoxContainer Name="InspectorRecipeBox" Orientation="Vertical" HorizontalExpand="True" SeparationOverride="4" Visible="False">
+                                                <RichTextLabel Name="InspectorRecipeHeader" HorizontalExpand="True"/>
+                                                <GridContainer Name="InspectorIngredientsGrid" Columns="3" HorizontalExpand="True"/>
+                                                <RichTextLabel Name="InspectorConditionLabel" HorizontalExpand="True" Visible="False"/>
+                                            </BoxContainer>
+                                        </BoxContainer>
+                                    </ScrollContainer>
+                                </BoxContainer>
+                            </BoxContainer>
+                        </PanelContainer>
+                    </BoxContainer>
+                </BoxContainer>
+            </BoxContainer>
+
+            <BoxContainer Name="PathsTab" Orientation="Horizontal" HorizontalExpand="True" VerticalExpand="True" Margin="2 6 2 0" SeparationOverride="8">
+                <PanelContainer StyleClasses="PanelDark" MinWidth="205" MaxWidth="220" VerticalExpand="True">
+                    <ScrollContainer HScrollEnabled="False" HorizontalExpand="True" VerticalExpand="True">
+                        <BoxContainer Name="PathListContainer" Orientation="Vertical" HorizontalExpand="True" Margin="6" SeparationOverride="4"/>
+                    </ScrollContainer>
+                </PanelContainer>
+
+                <PanelContainer StyleClasses="BackgroundPanelDark" HorizontalExpand="True" VerticalExpand="True">
+                    <BoxContainer Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True" Margin="12 10" SeparationOverride="8">
+                        <BoxContainer Orientation="Horizontal" HorizontalExpand="True" SeparationOverride="10">
+                            <PanelContainer Name="PathDetailAccentBar" MinWidth="4" MaxWidth="4" VerticalExpand="True"/>
+                            <TextureRect Name="PathDetailIcon"
+                                         MinSize="40 40"
+                                         MaxSize="40 40"
+                                         Stretch="KeepAspectCentered"
+                                         VerticalAlignment="Center"/>
+                            <BoxContainer Orientation="Vertical" HorizontalExpand="True" VerticalAlignment="Center" SeparationOverride="2">
+                                <RichTextLabel Name="PathDetailTitle" HorizontalExpand="True"/>
+                                <RichTextLabel Name="PathDetailStatus" HorizontalExpand="True"/>
+                            </BoxContainer>
+                            <Button Name="PathSelectButton" MinWidth="150" MinHeight="32" VerticalAlignment="Center"/>
+                        </BoxContainer>
+                        <cc:HSeparator StyleClasses="LowDivider"/>
+                        <ScrollContainer HScrollEnabled="False" HorizontalExpand="True" VerticalExpand="True">
+                            <BoxContainer Orientation="Vertical" HorizontalExpand="True" Margin="0 0 12 0" SeparationOverride="8">
+                                <RichTextLabel Name="PathDetailDesc" HorizontalExpand="True"/>
+                                <BoxContainer Orientation="Vertical" HorizontalExpand="True" VerticalExpand="False" SeparationOverride="6">
+                                    <PanelContainer HorizontalExpand="True" VerticalExpand="False">
+                                        <PanelContainer.PanelOverride>
+                                            <gfx:StyleBoxFlat BackgroundColor="#1f1e26" BorderColor="#32303e" BorderThickness="1" ContentMarginLeftOverride="10" ContentMarginRightOverride="10" ContentMarginTopOverride="6" ContentMarginBottomOverride="6"/>
+                                        </PanelContainer.PanelOverride>
+                                        <RichTextLabel Name="PathDetailWeakness" HorizontalExpand="True"/>
+                                    </PanelContainer>
+                                    <PanelContainer HorizontalExpand="True" VerticalExpand="False">
+                                        <PanelContainer.PanelOverride>
+                                            <gfx:StyleBoxFlat BackgroundColor="#1f1e26" BorderColor="#32303e" BorderThickness="1" ContentMarginLeftOverride="10" ContentMarginRightOverride="10" ContentMarginTopOverride="6" ContentMarginBottomOverride="6"/>
+                                        </PanelContainer.PanelOverride>
+                                        <RichTextLabel Name="PathDetailAscension" HorizontalExpand="True"/>
+                                    </PanelContainer>
+                                </BoxContainer>
+                                <cc:HSeparator StyleClasses="LowDivider"/>
+                                <Label Text="{Loc 'heretic-store-path-abilities-title'}" StyleClasses="LabelSubHeading"/>
+                                <BoxContainer Name="PathAbilitiesContainer" Orientation="Vertical" HorizontalExpand="True"/>
+                            </BoxContainer>
+                        </ScrollContainer>
+                    </BoxContainer>
+                </PanelContainer>
+            </BoxContainer>
+
+            <BoxContainer Name="InfoTab" Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True" Margin="2 6 2 0">
+                <PanelContainer StyleClasses="BackgroundPanelDark" HorizontalExpand="True" VerticalExpand="True">
+                    <ScrollContainer HScrollEnabled="False" HorizontalExpand="True" VerticalExpand="True">
+                        <BoxContainer Orientation="Vertical" HorizontalExpand="True" Margin="14 12" SeparationOverride="10">
+                            <RichTextLabel Name="InfoFlavorLabel" HorizontalExpand="True"/>
+                            <BoxContainer Orientation="Vertical" HorizontalExpand="True" VerticalExpand="False" SeparationOverride="8">
+                                <PanelContainer HorizontalExpand="True" VerticalExpand="False">
+                                    <PanelContainer.PanelOverride>
+                                        <gfx:StyleBoxFlat BackgroundColor="#1f1e26" BorderColor="#32303e" BorderThickness="1" ContentMarginLeftOverride="10" ContentMarginRightOverride="10" ContentMarginTopOverride="8" ContentMarginBottomOverride="8"/>
+                                    </PanelContainer.PanelOverride>
+                                    <RichTextLabel Name="InfoStatusLabel" HorizontalExpand="True"/>
+                                </PanelContainer>
+                                <PanelContainer HorizontalExpand="True" VerticalExpand="False">
+                                    <PanelContainer.PanelOverride>
+                                        <gfx:StyleBoxFlat BackgroundColor="#1f1e26" BorderColor="#32303e" BorderThickness="1" ContentMarginLeftOverride="10" ContentMarginRightOverride="10" ContentMarginTopOverride="8" ContentMarginBottomOverride="8"/>
+                                    </PanelContainer.PanelOverride>
+                                    <RichTextLabel Name="InfoRewardsLabel" HorizontalExpand="True"/>
+                                </PanelContainer>
+                            </BoxContainer>
+                            <cc:HSeparator StyleClasses="LowDivider"/>
+                            <Label Text="{Loc 'heretic-store-info-targets-title'}" StyleClasses="LabelHeading"/>
+                            <GridContainer Name="TargetsGrid" Columns="2" HSeparationOverride="16" VSeparationOverride="4" HorizontalExpand="True"/>
+                            <Label Name="TargetsEmptyLabel" Text="{Loc 'heretic-store-info-targets-empty'}" StyleClasses="LabelWeak" Visible="False"/>
+                            <cc:HSeparator StyleClasses="LowDivider"/>
+                            <Label Text="{Loc 'heretic-store-info-guide-title'}" StyleClasses="LabelHeading"/>
+                            <BoxContainer Name="InfoGuideContainer" Orientation="Vertical" HorizontalExpand="True" SeparationOverride="4"/>
+                            <BoxContainer Orientation="Horizontal" HorizontalExpand="True" Margin="0 4 0 0">
+                                <Button Name="OpenGuidebookButton" Text="{Loc 'heretic-store-open-guidebook'}"/>
+                            </BoxContainer>
+                        </BoxContainer>
+                    </ScrollContainer>
+                </PanelContainer>
+            </BoxContainer>
+        </TabContainer>
+    </BoxContainer>
+</controls:FancyWindow>

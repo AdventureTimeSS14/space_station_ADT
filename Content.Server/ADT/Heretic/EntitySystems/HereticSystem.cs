@@ -48,6 +48,7 @@ using Content.Shared.NPC.Prototypes;
 using Content.Shared.NPC.Systems;
 using Content.Server.Hands.Systems;
 using Content.Shared.ADT.Bed.Cryostorage;
+using Content.Shared.ADT.ManifestListings;
 using Robust.Shared.Enums;
 using Content.Shared.Bed.Cryostorage;
 using Content.Shared.Store;
@@ -99,6 +100,7 @@ public sealed partial class HereticSystem : SharedHereticSystem
         SubscribeLocalEvent<HereticComponent, EventHereticUpdateTargets>(OnUpdateTargets);
         SubscribeLocalEvent<HereticComponent, EventHereticRerollTargets>(OnRerollTargets);
         SubscribeLocalEvent<HereticComponent, EventHereticAscension>(OnAscension);
+        SubscribeLocalEvent<HereticComponent, ListingPurchasedEvent>(OnListingPurchased);
 
         SubscribeLocalEvent<HereticSacrificeTargetComponent, EntityTerminatingEvent>(OnTargetTerminating);
         SubscribeLocalEvent<HereticSacrificeTargetComponent, EntityEnteredCryostorageEvent>(OnTargetEnteredCryostorage);
@@ -706,6 +708,12 @@ public sealed partial class HereticSystem : SharedHereticSystem
 
         heretic.Ascended = false;
         Dirty(mindId, heretic);
+    }
+
+    private void OnListingPurchased(Entity<HereticComponent> ent, ref ListingPurchasedEvent args)
+    {
+        ent.Comp.PurchasedListings[args.Data.ID] = ent.Comp.PurchasedListings.GetValueOrDefault(args.Data.ID) + 1;
+        Dirty(ent);
     }
 
     #endregion
