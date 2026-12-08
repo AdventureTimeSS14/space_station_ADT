@@ -3,7 +3,7 @@
   mapName: 'Fonarik Station'
   mapPath: /Maps/ADTMaps/ADTStations/adt_fonarik.yml
   maxRandomOffset: 0
-  minPlayers: 55
+  minPlayers: 60
   stations:
     ADT_Fonarik:
       stationProto: StandardNanotrasenStation
