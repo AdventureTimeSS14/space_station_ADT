@@ -262,6 +262,7 @@
     sprite: ADT/Special/Personal/tudibideb_bandana.rsi
   - type: BreathMask
 
+#Cethet
 - type: entity
   parent: ADTSponsorClothingHeadBase
   id: ADTClothingHeadHatCamelotCethet
