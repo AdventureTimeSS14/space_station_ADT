@@ -5,10 +5,10 @@ using System.Numerics;
 using Content.Shared.Coordinates;
 using Content.Shared.Humanoid;
 using Content.Shared.IdentityManagement;
+using Content.Shared.ActionBlocker;
 using Content.Shared.Interaction;
 using Content.Shared.Movement.Events;
 using Content.Shared.Popups;
-using Content.Shared.Verbs;
 using Content.Shared.Weapons.Melee;
 using Content.Shared.Whitelist;
 using Robust.Shared.Audio.Systems;
@@ -26,13 +26,12 @@ public sealed class HandEmotesSystem : EntitySystem
     [Dependency] private IPrototypeManager _prototype = default!;
     [Dependency] private EntityWhitelistSystem _whitelist = default!;
     [Dependency] private RotateToFaceSystem _rotate = default!;
+    [Dependency] private ActionBlockerSystem _actionBlocker = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private SharedInteractionSystem _interaction = default!;
     [Dependency] private SharedMeleeWeaponSystem _melee = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
-
-    private static readonly VerbCategory HandEmotesCategory = new("adt-verb-categories-hand-emotes", null);
 
     private const float InteractRange = 1f;
 
@@ -41,7 +40,7 @@ public sealed class HandEmotesSystem : EntitySystem
         base.Initialize();
 
         SubscribeLocalEvent<HandEmotesComponent, InteractHandEvent>(OnInteractHand);
-        SubscribeLocalEvent<HandEmotesComponent, GetVerbsEvent<InteractionVerb>>(OnGetEmoteVerbs);
+        SubscribeAllEvent<HandEmoteSelectedEvent>(OnEmoteSelected);
         SubscribeLocalEvent<HandEmotesComponent, MoveInputEvent>(OnMoveInput);
         SubscribeLocalEvent<HandEmotesComponent, ComponentShutdown>(OnShutdown);
     }
@@ -75,43 +74,69 @@ public sealed class HandEmotesSystem : EntitySystem
         PerformEmote(ent, (user, userComp), emote, user);
     }
 
-    private void OnGetEmoteVerbs(Entity<HandEmotesComponent> ent, ref GetVerbsEvent<InteractionVerb> args)
+    public bool CanOpenWheel(EntityUid user, EntityUid target)
     {
-        if (!args.CanAccess || !args.CanInteract || args.Hands == null)
-            return;
+        if (user == target)
+            return false;
 
-        var user = args.User;
-        if (user == ent.Owner || !TryComp(user, out HandEmotesComponent? userComp))
-            return;
+        if (!TryComp(user, out HandEmotesComponent? userComp) || userComp.Active)
+            return false;
 
-        if (ent.Comp.Active || userComp.Active)
-            return;
+        if (!TryComp(target, out HandEmotesComponent? targetComp) || targetComp.Active)
+            return false;
 
+        if (!_actionBlocker.CanInteract(user, target))
+            return false;
+
+        return GetAvailableEmotes(target).Count > 0;
+    }
+
+    public List<HandEmotePrototype> GetAvailableEmotes(EntityUid target)
+    {
         var matched = new List<HandEmotePrototype>();
         foreach (var emote in _prototype.EnumeratePrototypes<HandEmotePrototype>())
         {
-            if (CanTarget(emote, ent.Owner))
+            if (CanTarget(emote, target))
                 matched.Add(emote);
         }
 
+        var available = new List<HandEmotePrototype>();
         foreach (var emote in matched)
         {
             if (emote.Fallback && matched.Exists(other => !other.Fallback && other.Name == emote.Name))
                 continue;
 
-            var emoteId = emote.ID;
-            var target = ent;
-            Entity<HandEmotesComponent> performer = (user, userComp);
-
-            args.Verbs.Add(new InteractionVerb
-            {
-                Act = () => AttemptEmote(performer, target, emoteId),
-                Text = Loc.GetString(emote.Name),
-                Category = HandEmotesCategory,
-                Priority = emote.Priority,
-                Icon = emote.Icon,
-            });
+            available.Add(emote);
         }
+
+        return available;
+    }
+
+    private void OnEmoteSelected(HandEmoteSelectedEvent args, EntitySessionEventArgs session)
+    {
+        if (session.SenderSession.AttachedEntity is not { } user)
+            return;
+
+        if (!TryGetEntity(args.Target, out var target) || user == target)
+            return;
+
+        if (!TryComp(user, out HandEmotesComponent? userComp) ||
+            !TryComp(target, out HandEmotesComponent? targetComp))
+            return;
+
+        if (!_actionBlocker.CanInteract(user, target))
+            return;
+
+        if (!GetAvailableEmotes(target.Value).Exists(emote => emote.ID == args.Emote))
+            return;
+
+        if (!_interaction.InRangeUnobstructed(user, target.Value))
+        {
+            _popup.PopupEntity(Loc.GetString("adt-hand-emotes-get-closer"), user, user);
+            return;
+        }
+
+        AttemptEmote((user, userComp), (target.Value, targetComp), args.Emote);
     }
 
     private bool CanTarget(HandEmotePrototype emote, EntityUid target)
