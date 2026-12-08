@@ -18211,3 +18211,10 @@ Entries:
     id: 2170
     pr_number: 3778
     time: '2026-12-07T22:01:59Z'
+  - author: Vepayn и YUM1ch, wins_, Nikiforoid, Mel-ds, Zenit
+    changes:
+      - {message: Добавлена новая станция - Fonarik, type: Add}
+      - {message: Удалена станция Дельта (была копией Кербероса), type: Remove}
+    id: 2171
+    pr_number: 3769
+    time: '2026-12-08T11:36:33Z'
