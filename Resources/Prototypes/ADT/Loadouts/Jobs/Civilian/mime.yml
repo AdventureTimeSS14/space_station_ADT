@@ -2,3 +2,33 @@
   id: ADTMimeWintercoatLong
   equipment:
     outerClothing: ADTClothingOuterWinterLongMime
+
+- type: loadout
+  id: ADTMimeJumpsuitSexyWhite
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement: !type:RoleTimeRequirement
+      role: JobMime
+      time: 10800 # 3 hrs
+  equipment:
+    jumpsuit: ADTClothingUniformJumpsuitMimeSexyWhite
+
+- type: loadout
+  id: ADTMimeJumpsuitSexyBlack
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement: !type:RoleTimeRequirement
+      role: JobMime
+      time: 10800 # 3 hrs
+  equipment:
+    jumpsuit: ADTClothingUniformJumpsuitMimeSexyBlack
+
+- type: loadout
+  id: ADTMimeScarf
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement: !type:RoleTimeRequirement
+      role: JobMime
+      time: 10800 # 3 hrs
+  equipment:
+    neck: ADTClothingNeckMimeSexy
