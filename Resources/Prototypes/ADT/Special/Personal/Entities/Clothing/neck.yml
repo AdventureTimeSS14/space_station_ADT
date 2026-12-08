@@ -289,7 +289,7 @@
   id: ADTClothingNeckFurOvercoatCethet
   name: fur's overcoat
   description: A special family coat, designed to be worn over most spacesuits and outfits. Its synthetic fur will warm even a heart of stone.
-  suffix: Personal, Cethet
+  suffix: Personal, Cethet, Minokaa
   components:
   - type: Sprite
     sprite: ADT/Special/Personal/Cethet/neckovercoat.rsi
