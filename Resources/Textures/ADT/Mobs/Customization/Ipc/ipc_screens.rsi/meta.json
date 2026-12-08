@@ -1,7 +1,7 @@
 {
   "version": 7,
   "license": "CC-BY-SA-3.0",
-  "copyright": "Taken from Yogstation at https://github.com/yogstation13/Yogstation/commit/9c046aa5327c71f9e93e45a34283b3a4aff58bd1, resprite by discord:prazat911, ipc_screen_poxui, ipc_screen_absolute_poxui, ipc_screen_awesome, ipc_screen_best_friend, ipc_screen_bigsmile, ipc_screen_boredom, ipc_screen_clown, ipc_screen_creeper, ipc_screen_dealmaker, ipc_screen_mime, ipc_screen_monkey, ipc_screen_mr_gutsy, ipc_screen_nerd, ipc_screen_nya, ipc_screen_oko, ipc_screen_rock, ipc_screen_skull, ipc_screen_tenna created by prazat911 (discord), ipc_screen_cute_neutral, ipc_screen_cute_eyes, ipc_screen_cute_angry, ipc_screen_cute_suspicious, ipc_screen_cute_worried, ipc_screen_cute_smirking, ipc_screen_cute_cryed, ipc_screen_cute_laughing, ipc_screen_cute_questioningly, ipc_screen_cute_unsurprised, ipc_screen_monoeye_alt sprited by orange6775 (discord)",
+  "copyright": "Taken from Yogstation at https://github.com/yogstation13/Yogstation/commit/9c046aa5327c71f9e93e45a34283b3a4aff58bd1, resprite by discord:prazat911: ipc_screen_poxui, ipc_screen_absolute_poxui, ipc_screen_awesome, ipc_screen_best_friend, ipc_screen_bigsmile, ipc_screen_boredom, ipc_screen_clown, ipc_screen_creeper, ipc_screen_dealmaker, ipc_screen_mime, ipc_screen_monkey, ipc_screen_mr_gutsy, ipc_screen_nerd, ipc_screen_nya, ipc_screen_oko, ipc_screen_rock, ipc_screen_skull, ipc_screen_tenna. Created by discord:prazat911: ipc_screen_cute_neutral, ipc_screen_cute_eyes, ipc_screen_cute_angry, ipc_screen_cute_suspicious, ipc_screen_cute_worried, ipc_screen_cute_smirking, ipc_screen_cute_cryed, ipc_screen_cute_laughing, ipc_screen_cute_questioningly, ipc_screen_cute_unsurprised, ipc_screen_monoeye_alt, ipc_screen_angry, ipc_screen_bleh, ipc_screen_cry, ipc_screen_flushed, ipc_screen_holdtears, ipc_screen_plead, ipc_screen_xd, ipc_screen_tvsmile, ipc_screen_human, ipc_screen_ace, ipc_screen_badware, ipc_screen_badware_alt, ipc_screen_bigmouth, ipc_screen_jaroma, ipc_screen_smiley, ipc_screen_sunglasses, ipc_screen_sunglasses_alt, ipc_screen_troll, ipc_screen_nanotrasen_alt, ipc_screen_rainbowdiagsmile, ipc_screen_whitenoise. Sprited by discord:orange6775: ipc_screen_broken",
   "size": {
     "x": 32,
     "y": 32
@@ -278,6 +278,40 @@
     {"name": "ipc_screen_pacifist_1", "directions": 4},
     {"name": "ipc_screen_pacifist_2", "directions": 4},
     {"name": "ipc_screen_monoeye_alt", "directions": 4},
-    {"name": "ipc_screen_broken", "directions": 4}
+    {"name": "ipc_screen_broken", "directions": 4},
+    {"name": "ipc_screen_angry", "directions": 4},
+    {"name": "ipc_screen_bleh", "directions": 4},
+    {"name": "ipc_screen_cry", "directions": 4},
+    {"name": "ipc_screen_flushed", "directions": 4},
+    {"name": "ipc_screen_holdtears", "directions": 4},
+    {"name": "ipc_screen_plead", "directions": 4},
+    {"name": "ipc_screen_xd", "directions": 4},
+    {"name": "ipc_screen_tvsmile", "directions": 4},
+    {"name": "ipc_screen_human", "directions": 4},
+    {"name": "ipc_screen_nanotrasen", "directions": 4},
+    {"name": "ipc_screen_ace", "directions": 4},
+    {"name": "ipc_screen_badware", "directions": 4},
+    {"name": "ipc_screen_badware_alt", "directions": 4},
+    {"name": "ipc_screen_bigmouth", "directions": 4},
+    {"name": "ipc_screen_jaroma", "directions": 4},
+    {"name": "ipc_screen_smiley", "directions": 4},
+    {"name": "ipc_screen_sunglasses", "directions": 4},
+    {"name": "ipc_screen_sunglasses_alt", "directions": 4},
+    {"name": "ipc_screen_troll", "directions": 4},
+    {"name": "ipc_screen_nanotrasen_alt", "directions": 4, "delays": [
+        [1.5, 1.5, 1.5, 1.5],
+        [1.5, 1.5, 1.5, 1.5],
+        [1.5, 1.5, 1.5, 1.5],
+        [1.5, 1.5, 1.5, 1.5]]},
+    {"name": "ipc_screen_rainbowdiagsmile", "directions": 4, "delays": [
+        [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+        [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+        [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+        [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5]]},
+    {"name": "ipc_screen_whitenoise", "directions": 4, "delays": [
+        [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+        [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+        [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+        [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5]]}
   ]
 }
