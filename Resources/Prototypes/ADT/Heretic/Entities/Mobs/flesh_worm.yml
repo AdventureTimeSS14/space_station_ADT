@@ -77,7 +77,7 @@
   - type: Appearance
 
 - type: entity
-  parent: [MobHereticFleshWormSegmentBase, BaseMob, MobCombat]
+  parent: [MobHereticFleshWormSegmentBase, BaseMob, MobCombat, MobBloodstream]
   id: MobHereticFleshWorm
   name: lord of the night
   description: An abomination made from dozens and dozens of severed and malformed limbs grasping onto each other.
@@ -90,7 +90,6 @@
         - id: OrganHereticFleshWormStomach
         - id: OrganAnimalHeart
         - id: OrganAnimalLungs
-  - type: SolutionManager
   - type: Bloodstream
     bloodReferenceSolution:
       reagents:

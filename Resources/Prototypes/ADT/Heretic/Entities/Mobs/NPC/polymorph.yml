@@ -96,7 +96,7 @@
 
 # heretic ascend flesh form
 - type: entity
-  parent: [ BaseMob, BaseSlicingRefinable ]
+  parent: [ BaseMob, BaseSlicingRefinable, MobBloodstream ]
   id: MobHereticFleshAscend
   name: eldritch horror
   description: An incomprehensible mess of limbs and eyes. You can feel it's stare into your soul.
@@ -164,7 +164,6 @@
     soundHit:
       collection: Punch
     animation: WeaponArcFist
-  - type: SolutionManager
   - type: Bloodstream
     bloodReferenceSolution:
       reagents:
