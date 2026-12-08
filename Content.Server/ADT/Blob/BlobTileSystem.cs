@@ -19,12 +19,15 @@ using Content.Shared.Damage.Prototypes;
 using Content.Shared.Damage.Systems;
 using Content.Shared.Destructible;
 using Content.Shared.Emp;
+using Content.Shared.Explosion;
 using Content.Shared.FixedPoint;
+using Content.Shared.Fluids.Components;
 using Content.Shared.Interaction;
 using Content.Shared.Mobs.Components;
 using Content.Shared.NPC.Components;
 using Content.Shared.NPC.Prototypes;
 using Content.Shared.NPC.Systems;
+using Content.Shared.SubFloor;
 using Content.Shared.Throwing;
 using Robust.Server.Audio;
 using Robust.Server.GameObjects;
@@ -72,6 +75,8 @@ public sealed class BlobTileSystem : SharedBlobTileSystem
         SubscribeLocalEvent<BlobTileComponent, BlobTileGetPulseEvent>(OnPulsed);
         SubscribeLocalEvent<BlobTileComponent, EntityTerminatingEvent>(OnTerminate);
         SubscribeLocalEvent<BlobTileComponent, DamageModifyEvent>(OnDamageModify);
+        SubscribeLocalEvent<BlobTileComponent, DamageDealtEvent>(OnDamageDealt);
+        SubscribeLocalEvent<BlobTileComponent, GetExplosionResistanceEvent>(OnGetExplosionResistance);
         SubscribeLocalEvent<BlobTileComponent, EmpPulseEvent>(OnEmpPulse);
 
         _blobCoreQuery = GetEntityQuery<BlobCoreComponent>();
@@ -153,10 +158,28 @@ public sealed class BlobTileSystem : SharedBlobTileSystem
 
     private void OnDamageModify(Entity<BlobTileComponent> ent, ref DamageModifyEvent args)
     {
-        if (_isSplittingDamage)
+        if (_isSplittingDamage || args.Damage.Empty || !args.Damage.AnyPositive())
             return;
 
-        if (args.Damage.Empty || !args.Damage.AnyPositive())
+        if (ent.Comp.Core == null || !_blobCoreQuery.TryComp(ent.Comp.Core, out var core))
+            return;
+
+        if (core.CurrentChem == BlobChemType.SynchronousMesh)
+            HandleSynchronousMeshDamage(ent, ref args);
+    }
+
+    private void OnGetExplosionResistance(Entity<BlobTileComponent> ent, ref GetExplosionResistanceEvent args)
+    {
+        if (ent.Comp.Core == null || !_blobCoreQuery.TryComp(ent.Comp.Core, out var core))
+            return;
+
+        if (core.CurrentChem == BlobChemType.SynchronousMesh)
+            args.DamageCoefficient *= 1.25f;
+    }
+
+    private void OnDamageDealt(Entity<BlobTileComponent> ent, ref DamageDealtEvent args)
+    {
+        if (_isSplittingDamage || args.Damage.Empty || !args.Damage.AnyPositive())
             return;
 
         if (ent.Comp.Core == null || !_blobCoreQuery.TryComp(ent.Comp.Core, out var core))
@@ -164,32 +187,27 @@ public sealed class BlobTileSystem : SharedBlobTileSystem
 
         switch (core.CurrentChem)
         {
-            case BlobChemType.SynchronousMesh:
-                HandleSynchronousMeshDamage(ent, ref args);
-                break;
             case BlobChemType.BlobSorium:
-                if (args.Origin != null && _random.Prob(Math.Clamp(args.Damage.GetTotal().Float() / 100f, 0.05f, 0.5f)))
+                if (_random.Prob(Math.Clamp(args.Damage.GetTotal().Float() / 100f, 0.05f, 0.5f)))
                     TriggerSoriumVortex(Transform(ent.Owner).Coordinates);
                 break;
             case BlobChemType.PressurizedSlime:
-                if (args.Origin != null && _random.Prob(0.3f))
+                if (_random.Prob(0.3f))
                     ExtinguishAndSplash(Transform(ent.Owner).Coordinates, 15f, 3f);
                 break;
             case BlobChemType.RadioactiveGel:
-                if (args.Origin != null &&
-                    (args.Damage.DamageDict.GetValueOrDefault("Heat") > 0 || args.Damage.DamageDict.GetValueOrDefault("Shock") > 0) &&
+                if ((args.Damage.DamageDict.GetValueOrDefault("Heat") > 0 || args.Damage.DamageDict.GetValueOrDefault("Shock") > 0) &&
                     _random.Prob(0.4f))
                 {
                     Spawn("RadiationPulse", Transform(ent.Owner).Coordinates);
                 }
                 break;
             case BlobChemType.ReplicatingFoam:
-                if (args.Origin != null && args.Damage.DamageDict.GetValueOrDefault("Heat") > 0 && _random.Prob(0.5f))
+                if (args.Damage.DamageDict.GetValueOrDefault("Heat") > 0 && _random.Prob(0.5f))
                     TryExpandFreeFromTile(ent, (ent.Comp.Core.Value, core));
                 break;
             case BlobChemType.ShiftingFragments:
-                if (args.Origin != null &&
-                    ent.Comp.BlobTileType is BlobTileType.Normal or BlobTileType.Strong &&
+                if (ent.Comp.BlobTileType is BlobTileType.Normal or BlobTileType.Strong &&
                     _random.Prob(0.35f))
                 {
                     TryShiftOnDamage(ent);
@@ -202,12 +220,6 @@ public sealed class BlobTileSystem : SharedBlobTileSystem
     {
         if (HasComp<BlobCoreComponent>(ent.Owner) || HasComp<BlobNodeComponent>(ent.Owner))
             return;
-
-        if (args.Origin == null)
-        {
-            args.Damage *= 1.25f;
-            return;
-        }
 
         var neighbors = new List<EntityUid>();
         foreach (var tile in _entityLookup.GetEntitiesInRange<BlobTileComponent>(Transform(ent.Owner).Coordinates, 1.5f))
@@ -232,7 +244,7 @@ public sealed class BlobTileSystem : SharedBlobTileSystem
             _isSplittingDamage = true;
             foreach (var neighbor in neighbors)
             {
-                _damageableSystem.TryChangeDamage(neighbor, splitDamage, ignoreResistances: true);
+                _damageableSystem.TryChangeDamage(neighbor, new DamageSpecifier(splitDamage), ignoreResistances: true);
             }
         }
         finally
@@ -292,7 +304,26 @@ public sealed class BlobTileSystem : SharedBlobTileSystem
             if (!CheckTile((xform.GridUid.Value, grid), curTile + dir, out var targetCoords))
                 continue;
 
+            if (HasBlockingAnchoredEntity((xform.GridUid.Value, grid), targetCoords.Value))
+                continue;
+
             return _blobCoreSystem.TransformBlobTile(null, core, null, BlobTileType.Normal, targetCoords.Value);
+        }
+
+        return false;
+    }
+
+    private bool HasBlockingAnchoredEntity(Entity<MapGridComponent> grid, EntityCoordinates coords)
+    {
+        foreach (var uid in _mapSystem.GetAnchoredEntities(grid, grid, coords))
+        {
+            if (TryComp<PhysicsComponent>(uid, out var physics) &&
+                physics is { Hard: true, CanCollide: true } &&
+                !HasComp<SubFloorHideComponent>(uid) &&
+                !HasComp<PuddleComponent>(uid))
+            {
+                return true;
+            }
         }
 
         return false;

@@ -43,6 +43,7 @@
         - !type:HTNPrimitiveTask
           operator: !type:MeleeOperator
             targetKey: Target
+            targetState: SoftCritical
           preconditions:
             - !type:KeyExistsPrecondition
               key: Target
@@ -62,6 +63,8 @@
         - !type:HTNPrimitiveTask
           operator: !type:UtilityOperator
             proto: ADTBlobMeleeTargets
+        - !type:HTNCompoundTask
+          task: BeforeMeleeAttackTargetCompound
         - !type:HTNCompoundTask
           task: ADTBlobMeleeAttackTargetCompound
 

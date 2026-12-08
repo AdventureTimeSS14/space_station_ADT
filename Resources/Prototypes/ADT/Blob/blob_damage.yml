@@ -91,6 +91,14 @@
     Heat: 1.20
 
 - type: damageModifierSet
+  id: ADTSynchronousMeshBlob
+  coefficients:
+    Blunt: 0.35
+    Slash: 0.35
+    Piercing: 0.35
+    Heat: 1.75
+
+- type: damageModifierSet
   id: ADTBlobBlobbernautChainCoating
   coefficients:
     Blunt: 0.20

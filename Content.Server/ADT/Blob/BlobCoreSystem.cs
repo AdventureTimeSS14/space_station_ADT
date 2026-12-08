@@ -355,6 +355,9 @@ public sealed class BlobCoreSystem : EntitySystem
             case BlobChemType.ReplicatingFoam:
                 _damageable.SetDamageModifierSetId(uid, "ADTReplicatingFoamBlob");
                 break;
+            case BlobChemType.SynchronousMesh:
+                _damageable.SetDamageModifierSetId(uid, isBlobbernaut ? "ADTBlobBlobbernaut" : "ADTSynchronousMeshBlob");
+                break;
             default:
                 _damageable.SetDamageModifierSetId(uid, isBlobbernaut ? "ADTBlobBlobbernaut" : "ADTBaseBlob");
                 break;

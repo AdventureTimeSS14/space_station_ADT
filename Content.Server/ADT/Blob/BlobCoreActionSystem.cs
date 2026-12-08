@@ -127,7 +127,7 @@ public sealed class BlobCoreActionSystem : SharedBlobCoreActionSystem
         if (!TryComp<MapGridComponent>(gridUid, out var grid))
             return;
 
-        var fromTile = FindNearBlobTile(location, (gridUid.Value, grid));
+        var fromTile = FindNearBlobTile(location, (gridUid.Value, grid), core.Owner);
         if (fromTile == null)
             return;
 
@@ -360,7 +360,7 @@ public sealed class BlobCoreActionSystem : SharedBlobCoreActionSystem
         return null;
     }
 
-    private EntityUid? FindNearBlobTile(EntityCoordinates coords, Entity<MapGridComponent> grid)
+    private EntityUid? FindNearBlobTile(EntityCoordinates coords, Entity<MapGridComponent> grid, EntityUid coreOwner)
     {
         var mobTile = _mapSystem.GetTileRef(grid, grid, coords);
 
@@ -378,8 +378,8 @@ public sealed class BlobCoreActionSystem : SharedBlobCoreActionSystem
                 .Where(_tileQuery.HasComponent)
                 .FirstOrNull();
 
-            // Don't count dead tiles
-            if (uid == null || _tileQuery.Comp(uid.Value).Core == null)
+            // Don't count dead tiles or foreign cores
+            if (uid == null || _tileQuery.Comp(uid.Value).Core?.Owner != coreOwner)
                 continue;
 
             return uid;
