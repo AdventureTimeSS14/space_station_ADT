@@ -406,3 +406,49 @@
         - id: ADTClothingShoesArbitratorBootsIllumy
         - id: ADTClothingOuterArbitratorCapeIllumy
         - id: ADTClothingUniformArbitratorJumpsuitIllumy
+
+- type: entity
+  id: ADTBriefcaseBrownDeadLamentMarksman
+  name: marksman briefcase
+  parent: BriefcaseBrown
+  suffix: Filled
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: ADTWeaponRifleFoamMarksman
+        - id: ADTClothingOuterStorageCloakMarksman
+        - id: ADTClothingBootsMarksman
+        - id: ADTClothingUniformJumpsuitMarksman
+        - id: ADTClothingHandsGlovesMarksman
+
+- type: entity
+  id: ADTBriefcaseBrownDeadLamentIronLotus
+  name: iron lotus briefcase
+  parent: BriefcaseBrown
+  suffix: Filled
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: ADTClothingNeckCloakIronLotus
+        - id: ADTClothingShoesIronLotus
+        - id: ADTClothingHandsGlovesIronLotus
+        - id: ADTClothingUniformJumpsuitIronLotus
+
+- type: entity
+  id: ADTBriefcaseBrownDerTropischeInselClimber
+  name: climber briefcase
+  parent: BriefcaseBrown
+  suffix: Filled
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: ADTWeaponPistolMagnumClimber
+        - id: ADTMagazineMagnumLesser
+        - id: ADTMagazineMagnumLesserEmpty
+          amount: 3
