@@ -372,3 +372,17 @@
           - id: ClothingHeadsetChameleon
           - id: ADTSyndicateShoesVoucher
           - id: ChameleonControllerImplanter
+
+- type: entity
+  parent: ClothingBackpackDuffelSyndicateBundle
+  id: ADTClothingBackpackDuffelSyndicateShieldHardsuitBundle
+  name: syndicate shielded hardsuit bundle
+  description: "Contains the Syndicate's blood-red hardsuit equipped with a personal deflector shield."
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: ADTClothingOuterHardsuitSyndieShield
+        - !type:NestedSelector
+          tableId: SyndicateHardsuitExtrasEntityTable

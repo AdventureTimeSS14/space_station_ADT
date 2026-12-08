@@ -3,7 +3,6 @@ using Content.Shared.Clothing;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Systems;
 using Content.Shared.Inventory;
-using Content.Shared.Popups;
 using Robust.Shared.Containers;
 using Robust.Shared.Timing;
 
@@ -14,7 +13,6 @@ public sealed partial class ModSuitEnergyShieldSystem : EntitySystem
     public const string ShieldBubblePrototype = "ADTModsuitShieldBubble";
 
     [Dependency] private IGameTiming _timing = default!;
-    [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private SharedContainerSystem _container = default!;
     [Dependency] private MetaDataSystem _meta = default!;
@@ -32,9 +30,8 @@ public sealed partial class ModSuitEnergyShieldSystem : EntitySystem
         SubscribeLocalEvent<ModSuitEnergyShieldComponent, ComponentStartup>(OnShieldStartup);
         SubscribeLocalEvent<ModSuitEnergyShieldComponent, ComponentShutdown>(OnShieldShutdown);
         SubscribeLocalEvent<ModSuitEnergyShieldComponent, InventoryRelayedEvent<DamageModifyEvent>>(OnDamageModify);
-
-        SubscribeLocalEvent<ModSuitComponent, ClothingGotEquippedEvent>(OnSuitEquipped);
-        SubscribeLocalEvent<ModSuitComponent, ClothingGotUnequippedEvent>(OnSuitUnequipped);
+        SubscribeLocalEvent<ModSuitEnergyShieldComponent, ClothingGotEquippedEvent>(OnShieldEquipped);
+        SubscribeLocalEvent<ModSuitEnergyShieldComponent, ClothingGotUnequippedEvent>(OnShieldUnequipped);
     }
 
     private void OnStateStartup(Entity<ModSuitEnergyShieldStateComponent> ent, ref ComponentStartup args)
@@ -56,24 +53,25 @@ public sealed partial class ModSuitEnergyShieldSystem : EntitySystem
 
     private void OnShieldShutdown(Entity<ModSuitEnergyShieldComponent> ent, ref ComponentShutdown args)
     {
-        RemoveBubble(ent.Comp);
+        RemoveBubble(ent.Comp, true);
     }
 
-    private void OnSuitEquipped(Entity<ModSuitComponent> ent, ref ClothingGotEquippedEvent args)
+    private void OnShieldEquipped(Entity<ModSuitEnergyShieldComponent> ent, ref ClothingGotEquippedEvent args)
     {
-        if (!TryComp<ModSuitEnergyShieldComponent>(ent, out var shield) || !TryGetState(ent.Owner, out var state))
+        ent.Comp.Wearer = args.Wearer;
+
+        if (!TryGetState(ent.Owner, out var state))
             return;
 
         if ((state.Comp.Health ?? state.Comp.MaxHealth) <= 0f)
             return;
 
-        EnsureBubble(shield, args.Wearer);
+        EnsureBubble(ent.Comp, args.Wearer);
     }
 
-    private void OnSuitUnequipped(Entity<ModSuitComponent> ent, ref ClothingGotUnequippedEvent args)
+    private void OnShieldUnequipped(Entity<ModSuitEnergyShieldComponent> ent, ref ClothingGotUnequippedEvent args)
     {
-        if (TryComp<ModSuitEnergyShieldComponent>(ent, out var shield))
-            RemoveBubble(shield);
+        RemoveBubble(ent.Comp, true);
     }
 
     private void OnDamageModify(Entity<ModSuitEnergyShieldComponent> ent, ref InventoryRelayedEvent<DamageModifyEvent> args)
@@ -83,7 +81,7 @@ public sealed partial class ModSuitEnergyShieldSystem : EntitySystem
         if (damage.Empty || !damage.AnyPositive() || args.Args.Origin == null)
             return;
 
-        if (!TryComp<ModSuitComponent>(ent, out var suit) || suit.TempUser is not { } wearer)
+        if (!TryGetWearer(ent.Owner, ent.Comp, out var wearer))
             return;
 
         if (!TryGetState(ent.Owner, out var state))
@@ -109,7 +107,6 @@ public sealed partial class ModSuitEnergyShieldSystem : EntitySystem
         state.Comp.NextRechargeTime = _timing.CurTime + state.Comp.RechargeTime;
         _recharging.Add(state.Owner);
 
-        _popup.PopupEntity(Loc.GetString("modsuit-energy-shield-overload"), wearer, wearer, PopupType.Medium);
         RemoveBubble(ent.Comp);
     }
 
@@ -147,7 +144,11 @@ public sealed partial class ModSuitEnergyShieldSystem : EntitySystem
             state.NextRechargeTime = null;
             _finished.Add(uid);
 
-            if (_container.TryGetContainingContainer(uid, out var container)
+            if (TryComp<ModSuitEnergyShieldComponent>(uid, out var directShield))
+            {
+                RefreshShield(uid, directShield, state);
+            }
+            else if (_container.TryGetContainingContainer(uid, out var container)
                 && TryComp<ModSuitEnergyShieldComponent>(container.Owner, out var shield))
             {
                 RefreshShield(container.Owner, shield, state);
@@ -166,7 +167,6 @@ public sealed partial class ModSuitEnergyShieldSystem : EntitySystem
     {
         var max = state.MaxHealth;
         var health = Math.Clamp(state.Health ?? max, 0f, max);
-        var recharged = shield.MaxHealth > 0f && shield.CurrentHealth <= 0f && health > 0f;
 
         if (shield.CurrentHealth != health || shield.MaxHealth != max)
         {
@@ -175,14 +175,11 @@ public sealed partial class ModSuitEnergyShieldSystem : EntitySystem
             Dirty(uid, shield);
         }
 
-        if (!TryComp<ModSuitComponent>(uid, out var suit) || suit.TempUser is not { } wearer || !Exists(wearer))
+        if (!TryGetWearer(uid, shield, out var wearer))
         {
             RemoveBubble(shield);
             return;
         }
-
-        if (recharged)
-            _popup.PopupEntity(Loc.GetString("modsuit-energy-shield-recharged"), wearer, wearer, PopupType.Medium);
 
         if (health <= 0f)
         {
@@ -196,6 +193,12 @@ public sealed partial class ModSuitEnergyShieldSystem : EntitySystem
     private bool TryGetState(EntityUid suit, out Entity<ModSuitEnergyShieldStateComponent> state)
     {
         state = default;
+
+        if (TryComp<ModSuitEnergyShieldStateComponent>(suit, out var directState))
+        {
+            state = (suit, directState);
+            return true;
+        }
 
         if (!TryComp<ModSuitComponent>(suit, out var modSuit))
             return false;
@@ -212,15 +215,39 @@ public sealed partial class ModSuitEnergyShieldSystem : EntitySystem
         return false;
     }
 
+    private bool TryGetWearer(EntityUid uid, ModSuitEnergyShieldComponent shield, out EntityUid wearer)
+    {
+        if (TryComp<ModSuitComponent>(uid, out var suit))
+        {
+            if (suit.TempUser is { } modWearer && Exists(modWearer))
+            {
+                wearer = modWearer;
+                return true;
+            }
+
+            wearer = default;
+            return false;
+        }
+
+        if (shield.Wearer is { } clothingWearer && Exists(clothingWearer))
+        {
+            wearer = clothingWearer;
+            return true;
+        }
+
+        wearer = default;
+        return false;
+    }
+
     private void EnsureBubble(ModSuitEnergyShieldComponent shield, EntityUid wearer)
     {
         if (shield.Bubble is { } bubble && !TerminatingOrDeleted(bubble))
         {
-            if (shield.Wearer == wearer)
+            if (Transform(bubble).ParentUid == wearer)
                 return;
 
             _transform.SetParent(bubble, wearer);
-            shield.Wearer = wearer;
+            _transform.SetLocalRotation(bubble, Angle.Zero);
             return;
         }
 
@@ -229,15 +256,15 @@ public sealed partial class ModSuitEnergyShieldSystem : EntitySystem
         _transform.SetLocalRotation(bubble, Angle.Zero);
 
         shield.Bubble = bubble;
-        shield.Wearer = wearer;
     }
 
-    private void RemoveBubble(ModSuitEnergyShieldComponent shield)
+    private void RemoveBubble(ModSuitEnergyShieldComponent shield, bool clearWearer = false)
     {
         if (shield.Bubble is { } bubble && !TerminatingOrDeleted(bubble))
             QueueDel(bubble);
 
         shield.Bubble = null;
-        shield.Wearer = null;
+        if (clearWearer)
+            shield.Wearer = null;
     }
 }

@@ -573,3 +573,15 @@
   - type: ToggleableClothing
     clothingPrototype: ADTClothingHeadHelmetHardsuitIanHero
   - type: CargoSellBlacklist
+
+- type: entity
+  parent: [ClothingOuterHardsuitSyndie, BaseSyndicateContraband]
+  id: ADTClothingOuterHardsuitSyndieShield
+  name: blood-red shielded hardsuit
+  description: blood-red shielded hardsuit
+  components:
+  - type: ModSuitEnergyShield
+    damagePerBlock: 1
+  - type: ModSuitEnergyShieldState
+    maxHealth: 3
+    rechargeTime: 5

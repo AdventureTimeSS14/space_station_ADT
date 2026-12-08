@@ -1694,3 +1694,17 @@
     Telecrystal: 6
   categories:
   - UplinkWearables
+
+- type: listing
+  id: ADTUplinkHardsuitSyndieShield
+  name: adt-uplink-hardsuit-syndie-shield-name
+  description: adt-uplink-hardsuit-syndie-shield-desc
+  icon: { sprite: /Textures/Clothing/OuterClothing/Hardsuits/syndicate.rsi, state: icon }
+  productEntity: ADTClothingBackpackDuffelSyndicateShieldHardsuitBundle
+  discountCategory: rareDiscounts
+  discountDownTo:
+    Telecrystal: 7
+  cost:
+    Telecrystal: 10
+  categories:
+  - UplinkWearables
