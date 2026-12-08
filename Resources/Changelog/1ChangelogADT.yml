@@ -18218,3 +18218,12 @@ Entries:
     id: 2171
     pr_number: 3769
     time: '2026-12-08T11:36:33Z'
+  - author: Vepayn и отдел мапперов
+    changes:
+      - {message: 'Добавлены и включены в пул новогодние версии станций: Cyberiada,
+          Avrite, Silly, Cluster, Marathon', type: Add}
+      - {message: 'Временно убраны из пула обычные версии станций: Cyberiada, Avrite,
+          Silly, Cluster, Marathon', type: Remove}
+    id: 2172
+    pr_number: 3770
+    time: '2026-12-08T13:20:26Z'
