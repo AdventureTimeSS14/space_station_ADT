@@ -216,7 +216,10 @@ public sealed class HandEmotesSystem : EntitySystem
         _popup.PopupEntity(responderMessage, responder, responder, PopupType.Medium);
         _audio.PlayPredicted(emote.Sound, responder, predictedBy);
 
-        FaceEachOther(responder, initiator);
+        _rotate.TryFaceCoordinates(initiator, _transform.GetMapCoordinates(responder).Position);
+
+        if (emote.RequiresConsent)
+            _rotate.TryFaceCoordinates(responder, _transform.GetMapCoordinates(initiator).Position);
 
         if (emote.ResponderLunge)
             Lunge(responder, initiator, predictedBy == responder);
@@ -246,12 +249,6 @@ public sealed class HandEmotesSystem : EntitySystem
 
         CancelHandEmotes(ent);
         CancelHandEmotes(user);
-    }
-
-    private void FaceEachOther(EntityUid first, EntityUid second)
-    {
-        _rotate.TryFaceCoordinates(first, _transform.GetMapCoordinates(second).Position);
-        _rotate.TryFaceCoordinates(second, _transform.GetMapCoordinates(first).Position);
     }
 
     private void Lunge(EntityUid user, EntityUid target, bool predicted)
