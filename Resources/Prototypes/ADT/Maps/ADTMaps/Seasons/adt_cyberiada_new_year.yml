@@ -1,10 +1,10 @@
 - type: gameMap
-  id: ADT_Box
+  id: ADT_Cyberiada_New_Year
   mapName: 'Cyberiada'
-  mapPath: /Maps/ADTMaps/ADTStations/adt_cyberiada.yml
+  mapPath: /Maps/ADT/Season/NewYear/adt_cyberiada_new_year.yml
   minPlayers: 60
   stations:
-    ADT_Boxstation:
+    ADT_Cyberiada:
       stationProto: StandardNanotrasenStation
       components:
         - type: StationNameSetup
