@@ -6,10 +6,10 @@ namespace Content.Shared.ADT.ModSuits;
 public sealed partial class ModSuitEnergyShieldStateComponent : Component
 {
     [DataField]
-    public float MaxHealth = 15f;
+    public float MaxHealth = 10f;
 
     [DataField]
-    public TimeSpan RechargeTime = TimeSpan.FromMinutes(5);
+    public TimeSpan RechargeTime = TimeSpan.FromSeconds(15);
 
     [DataField]
     public float? Health;

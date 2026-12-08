@@ -790,8 +790,8 @@
   - type: Sprite
     state: energy_shield
   - type: ModSuitEnergyShieldState
-    maxHealth: 15
-    rechargeTime: 300
+    maxHealth: 10
+    rechargeTime: 15
   - type: ModSuitMod
     complexity: 5
     energyUsing: 0.5

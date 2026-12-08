@@ -300,7 +300,7 @@ adt-uplink-shrapnel-grenade-box-name = Коробка шрапнельных г�
 adt-uplink-shrapnel-grenade-box-desc = Четыре гранаты с осколками. Острая мотивация во все стороны.
 
 adt-uplink-modsuit-energy-shield-name = Модуль энергощита MOD
-adt-uplink-modsuit-energy-shield-desc = Модуль скафандра, окружающий носителя личным дефлекторным полем. Поле полностью гасит 15 любых попаданий, после чего схлопывается и перезаряжается пять минут.
+adt-uplink-modsuit-energy-shield-desc = Модуль МОДа, окружающий носителя личным дефлекторным полем. Поле полностью гасит 10 любых попаданий, после чего схлопывается и перезаряжается 15 секунд.
 
 uplink-adt-antiviral-medipen-name = Антивирусный медипен
 uplink-adt-antiviral-medipen-desc = Одноразовый медипен, который излечивает носителя от всех вирусов сразу.
