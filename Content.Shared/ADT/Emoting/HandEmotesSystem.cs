@@ -150,7 +150,7 @@ public sealed class HandEmotesSystem : EntitySystem
 
         if (!emote.RequiresConsent)
         {
-            PerformEmote(ent, target, emote);
+            PerformEmote(ent, target, emote, ent.Owner);
             return;
         }
 
@@ -201,7 +201,7 @@ public sealed class HandEmotesSystem : EntitySystem
         Dirty(ent);
     }
 
-    private void PerformEmote(Entity<HandEmotesComponent> ent, Entity<HandEmotesComponent> user, HandEmotePrototype emote, EntityUid? predicted = null)
+    private void PerformEmote(Entity<HandEmotesComponent> ent, Entity<HandEmotesComponent> user, HandEmotePrototype emote, EntityUid? predictedBy = null)
     {
         var initiator = ent.Owner;
         var responder = user.Owner;
@@ -214,12 +214,12 @@ public sealed class HandEmotesSystem : EntitySystem
             ("target", initiatorName));
 
         _popup.PopupEntity(responderMessage, responder, responder, PopupType.Medium);
-        _audio.PlayPredicted(emote.Sound, responder, predicted);
+        _audio.PlayPredicted(emote.Sound, responder, predictedBy);
 
         FaceEachOther(responder, initiator);
 
         if (emote.ResponderLunge)
-            Lunge(responder, initiator, predicted == responder);
+            Lunge(responder, initiator, predictedBy == responder);
 
         if (_net.IsServer)
         {
