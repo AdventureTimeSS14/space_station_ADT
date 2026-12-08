@@ -87,9 +87,16 @@ public sealed class HandEmotesSystem : EntitySystem
         if (ent.Comp.Active || userComp.Active)
             return;
 
+        var matched = new List<HandEmotePrototype>();
         foreach (var emote in _prototype.EnumeratePrototypes<HandEmotePrototype>())
         {
-            if (!CanTarget(emote, ent.Owner))
+            if (CanTarget(emote, ent.Owner))
+                matched.Add(emote);
+        }
+
+        foreach (var emote in matched)
+        {
+            if (emote.Fallback && matched.Exists(other => !other.Fallback && other.Name == emote.Name))
                 continue;
 
             var emoteId = emote.ID;

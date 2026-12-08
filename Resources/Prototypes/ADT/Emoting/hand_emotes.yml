@@ -125,3 +125,20 @@
   othersMessage: petting-success-resomi-others
   targetSpecies:
   - Resomi
+
+- type: handEmote
+  id: Pet
+  name: adt-hand-emotes-pet-perform
+  icon:
+    sprite: Effects/hearts.rsi
+    state: hearts
+  priority: 5
+  fallback: true
+  requiresConsent: false
+  responderLunge: false
+  sound: /Audio/Effects/thudswoosh.ogg
+  attemptSelfMessage: adt-hand-emotes-pet-attempt-self
+  attemptOthersMessage: adt-hand-emotes-pet-attempt
+  initiatorMessage: petting-success-generic
+  responderMessage: adt-hand-emotes-pet-target
+  othersMessage: adt-hand-emotes-pet-others

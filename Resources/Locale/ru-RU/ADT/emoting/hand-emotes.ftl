@@ -29,6 +29,7 @@ adt-hand-emotes-fistbump = { CAPITALIZE($ent) } и { $target } стукаютс�
 adt-hand-emotes-pet-attempt-self = Вы тянетесь погладить { $target }.
 adt-hand-emotes-pet-attempt = { CAPITALIZE($ent) } тянется погладить { $target }.
 adt-hand-emotes-pet-target = { CAPITALIZE($user) } гладит вас по голове.
+adt-hand-emotes-pet-others = { CAPITALIZE($user) } гладит { $target } по голове.
 
 adt-hand-emotes-left-hanging = Ваш жест остался без ответа!
 adt-hand-emotes-get-closer = Подойдите ближе.

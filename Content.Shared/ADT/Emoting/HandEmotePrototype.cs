@@ -52,6 +52,9 @@ public sealed partial class HandEmotePrototype : IPrototype
     public bool RequiresConsent = true;
 
     [DataField]
+    public bool Fallback;
+
+    [DataField]
     public EntityWhitelist? TargetWhitelist;
 
     [DataField]
