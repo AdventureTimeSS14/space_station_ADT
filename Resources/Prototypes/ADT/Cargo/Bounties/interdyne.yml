@@ -34,7 +34,7 @@
 
 - type: cargoBounty
   id: ADTBountyInterdyneTraumaDressings
-  reward: 1000
+  reward: 600
   description: adt-cargo-bounty-interdyne-trauma-dressings-description
   entries:
   - name: adt-cargo-bounty-interdyne-item-gauze

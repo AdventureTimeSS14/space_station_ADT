@@ -65,7 +65,7 @@
 
 - type: cargoBounty
   id: ADTBountyCybersunNonlethalEvaluation
-  reward: 6500
+  reward: 4000
   description: adt-cargo-bounty-cybersun-nonlethal-evaluation-description
   entries:
   - name: adt-cargo-bounty-cybersun-item-stunbaton
