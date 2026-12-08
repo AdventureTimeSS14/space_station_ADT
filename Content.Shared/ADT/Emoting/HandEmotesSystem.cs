@@ -60,13 +60,19 @@ public sealed class HandEmotesSystem : EntitySystem
 
         args.Handled = true;
 
+        if (ent.Comp.Emote is not { } emoteId || !_prototype.TryIndex(emoteId, out var emote))
+        {
+            CancelHandEmotes(ent);
+            return;
+        }
+
         if (!_interaction.InRangeUnobstructed(user, args.Target, InteractRange))
         {
             _popup.PopupEntity(Loc.GetString("adt-hand-emotes-get-closer"), user, user);
             return;
         }
 
-        PerformEmote(ent, (user, userComp));
+        PerformEmote(ent, (user, userComp), emote, user);
     }
 
     private void OnGetEmoteVerbs(Entity<HandEmotesComponent> ent, ref GetVerbsEvent<InteractionVerb> args)
@@ -135,6 +141,12 @@ public sealed class HandEmotesSystem : EntitySystem
         if (!_prototype.TryIndex(emoteId, out var emote) || !CanTarget(emote, target.Owner))
             return;
 
+        if (!emote.RequiresConsent)
+        {
+            PerformEmote(ent, target, emote);
+            return;
+        }
+
         var user = Identity.Entity(ent.Owner, EntityManager);
         var other = Identity.Entity(target.Owner, EntityManager);
         var popupSelf = Loc.GetString(emote.AttemptSelfMessage, ("ent", user), ("user", user), ("target", other));
@@ -182,14 +194,8 @@ public sealed class HandEmotesSystem : EntitySystem
         Dirty(ent);
     }
 
-    private void PerformEmote(Entity<HandEmotesComponent> ent, Entity<HandEmotesComponent> user)
+    private void PerformEmote(Entity<HandEmotesComponent> ent, Entity<HandEmotesComponent> user, HandEmotePrototype emote, EntityUid? predicted = null)
     {
-        if (ent.Comp.Emote is not { } emoteId || !_prototype.TryIndex(emoteId, out var emote))
-        {
-            CancelHandEmotes(ent);
-            return;
-        }
-
         var initiator = ent.Owner;
         var responder = user.Owner;
         var initiatorName = Identity.Entity(initiator, EntityManager);
@@ -201,12 +207,12 @@ public sealed class HandEmotesSystem : EntitySystem
             ("target", initiatorName));
 
         _popup.PopupEntity(responderMessage, responder, responder, PopupType.Medium);
-        _audio.PlayPredicted(emote.Sound, responder, responder);
+        _audio.PlayPredicted(emote.Sound, responder, predicted);
 
         FaceEachOther(responder, initiator);
 
         if (emote.ResponderLunge)
-            Lunge(responder, initiator, true);
+            Lunge(responder, initiator, predicted == responder);
 
         if (_net.IsServer)
         {

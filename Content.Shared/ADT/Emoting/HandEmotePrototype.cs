@@ -49,6 +49,9 @@ public sealed partial class HandEmotePrototype : IPrototype
     public bool ResponderLunge = true;
 
     [DataField]
+    public bool RequiresConsent = true;
+
+    [DataField]
     public EntityWhitelist? TargetWhitelist;
 
     [DataField]

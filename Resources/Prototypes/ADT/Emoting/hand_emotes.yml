@@ -5,16 +5,17 @@
     sprite: ADT/Effects/hand_emotes.rsi
     state: emote_hug
   priority: 4
-  effect: ADTEffectHug
+  requiresConsent: false
+  responderLunge: false
   sound:
     path: /Audio/Effects/thudswoosh.ogg
     params:
       variation: 0.5
   attemptSelfMessage: adt-hand-emotes-hug-attempt-self
   attemptOthersMessage: adt-hand-emotes-hug-attempt
-  initiatorMessage: adt-hand-emotes-hug-self
-  responderMessage: adt-hand-emotes-hug-self
-  othersMessage: adt-hand-emotes-hug
+  initiatorMessage: hugging-success-generic
+  responderMessage: hugging-success-generic-target
+  othersMessage: hugging-success-generic-others
 
 - type: handEmote
   id: Handshake
@@ -80,6 +81,7 @@
   sound: /Audio/ADT/Felinid/cat_purr1.ogg
   performEffect: EffectHearts
   responderLunge: false
+  requiresConsent: false
   attemptSelfMessage: adt-hand-emotes-pet-attempt-self
   attemptOthersMessage: adt-hand-emotes-pet-attempt
   initiatorMessage: petting-success-generic
@@ -98,6 +100,7 @@
   priority: 5
   sound: /Audio/Effects/thudswoosh.ogg
   responderLunge: false
+  requiresConsent: false
   attemptSelfMessage: adt-hand-emotes-pet-attempt-self
   attemptOthersMessage: adt-hand-emotes-pet-attempt
   initiatorMessage: petting-success-soft-floofy
@@ -114,6 +117,7 @@
     state: hearts
   priority: 5
   responderLunge: false
+  requiresConsent: false
   attemptSelfMessage: adt-hand-emotes-pet-attempt-self
   attemptOthersMessage: adt-hand-emotes-pet-attempt
   initiatorMessage: petting-success-resomi
