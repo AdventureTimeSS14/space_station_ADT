@@ -249,3 +249,16 @@
   components:
   - type: Sprite
     sprite: ADT/Clothing/Neck/Cloaks/centralcommandmantle_shoulder.rsi
+
+
+- type: entity
+  parent: ClothingNeckBase
+  id: ADTClothingAtmosianMantleShoulder
+  name: atmosian mantle shoulder
+  description: The mantle of a legendary Atmosian. Adds some flair while you burn tritium in the combustion chamber once again.
+  suffix: Sponsor, Elirat1, Wollfee, AlivePillow
+  components:
+  - type: Sprite
+    sprite: ADT/Clothing/Neck/Cloaks/atmosian_mantle_shoulder.rsi
+
+
