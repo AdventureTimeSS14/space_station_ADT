@@ -44,6 +44,9 @@ public sealed partial class AntagPrototype : IPrototype
     [DataField("setPreference")]
     public bool SetPreference { get; private set; }
 
+    [DataField]
+    public bool HideInCharacterEditor { get; private set; }
+
     /// <summary>
     ///     Requirements that must be met to opt in to this antag role.
     /// </summary>

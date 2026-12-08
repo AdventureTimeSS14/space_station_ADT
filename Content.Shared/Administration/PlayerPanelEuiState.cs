@@ -59,3 +59,6 @@ public sealed class PlayerPanelRejuvenationMessage: EuiMessageBase;
 
 [Serializable, NetSerializable]
 public sealed class PlayerPanelFollowMessage: EuiMessageBase;
+
+[Serializable, NetSerializable]
+public sealed class PlayerPanelMakeDevilMessage : EuiMessageBase;

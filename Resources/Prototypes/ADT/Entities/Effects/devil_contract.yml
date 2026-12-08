@@ -1,0 +1,84 @@
+- type: entity
+  id: ADTDevilContractSmoke
+  name: contract smoke
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Effects
+    sprite: Effects/chemsmoke.rsi
+    state: chemsmoke
+  - type: Transform
+    anchored: true
+  - type: Occluder
+  - type: TimedDespawn
+    lifetime: 6
+  - type: Tag
+    tags: [HideContextMenu]
+
+- type: entity
+  id: ADTDevilContractPuff
+  parent: NuclearReactorSmokeEffect
+  components:
+  - type: TimedDespawn
+    lifetime: 1.5
+
+- type: entity
+  id: ADTDevilContractFlare
+  name: infernal flash
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    noRot: true
+    drawdepth: Effects
+    layers:
+    - sprite: ADT/Interface/Devil/infernal_flash.rsi
+      state: burst
+      shader: unshaded
+  - type: PointLight
+    enabled: true
+    radius: 3.75
+    energy: 5.2
+    color: "#FF782F"
+  - type: LightFade
+    duration: 0.42
+  - type: TimedDespawn
+    lifetime: 0.66
+  - type: Tag
+    tags: [HideContextMenu]
+
+- type: Tag
+  id: ADTDevil
+
+- type: entity
+  id: ADTDevilContractPaper
+  parent: BaseItem
+  name: otherworldly contract
+  description: A scroll with the terms of a bargain for a soul.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: Objects/Magic/magicactions.rsi
+    layers:
+    - state: spell_default
+      color: "#FFD8C0"
+  - type: Item
+    size: Tiny
+  - type: Appearance
+  - type: Paper
+    allowGhostSignature: true
+  - type: PaperVisuals
+    backgroundImagePath: /Textures/ADT/Interface/Devil/scroll_frame.png
+    backgroundPatchMargin: 16, 16, 16, 16
+    contentMargin: 24, 24, 24, 24
+    defaultTextColor: "#FFE0B4"
+    fontDefaultColor: "#FFE0B4"
+  - type: ActivatableUI
+    key: enum.PaperUiKey.Key
+    requiresComplex: false
+  - type: UserInterface
+    interfaces:
+      enum.PaperUiKey.Key:
+        type: PaperBoundUserInterface
+  - type: ADTDevilContractPaper
+  - type: Tag
+    tags: [ Paper, ADTDevil ]

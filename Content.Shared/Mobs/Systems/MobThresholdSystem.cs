@@ -275,6 +275,17 @@ public sealed partial class MobThresholdSystem : EntitySystem
         return true;
     }
 
+    public void CopyHealthThresholds(EntityUid source, EntityUid destination)
+    {
+        if (!TryComp<MobThresholdsComponent>(source, out var original))
+            return;
+
+        var copy = EnsureComp<MobThresholdsComponent>(destination);
+        copy.Thresholds = new SortedDictionary<FixedPoint2, MobState>(original.Thresholds);
+        Dirty(destination, copy);
+        VerifyThresholds(destination, copy);
+    }
+
     /// <summary>
     /// Set a MobState Threshold or create a new one if it doesn't exist
     /// </summary>

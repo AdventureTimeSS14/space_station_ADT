@@ -48,12 +48,14 @@
         conditions:
         - !type:MetabolizerTypeCondition
           type: [ Human, Animal, Rat, Plant, Arachnid, Moth, Drask, Resomi, Novakid, Ursus ] # ADT-Tweak
+          contractRespirationGas: Oxygen
       # Convert Oxygen into CO2.
       - !type:ModifyLungGas
         conditions:
         - !type:MetabolizerTypeCondition
           type: [ Vox ]
           inverted: true
+          contractRespirationGas: Oxygen
         ratios:
           CarbonDioxide: 1.0
           Oxygen: -1.0
@@ -61,6 +63,7 @@
         conditions:
         - !type:MetabolizerTypeCondition
           type: [ Vox ]
+          ignoreForContractBreathing: true
         ignoreResistances: true
         damage:
           types:
@@ -71,6 +74,7 @@
         conditions:
           - !type:MetabolizerTypeCondition
             type: [ Vox ]
+            ignoreForContractBreathing: true
         clear: true
         time: 5
 
@@ -312,11 +316,14 @@
         conditions:
         - !type:MetabolizerTypeCondition
           type: [ Vox, Slime ]
+          contractRespirationGas: Nitrogen
       # Converts Nitrogen into Ammonia
       - !type:ModifyLungGas
         conditions:
         - !type:MetabolizerTypeCondition
           type: [ Vox ]
+          contractRespirationGas: Nitrogen
+          requireNativeType: true
         ratios:
           Ammonia: 1.0
           Nitrogen: -1.0
@@ -324,6 +331,19 @@
         conditions:
         - !type:MetabolizerTypeCondition
           type: [ Slime ]
+          contractRespirationGas: Nitrogen
+          requireNativeType: true
+        ratios:
+          NitrousOxide: 1.0
+          Nitrogen: -1.0
+      - !type:ModifyLungGas
+        conditions:
+        - !type:MetabolizerTypeCondition
+          type: []
+          contractRespirationGas: Nitrogen
+        - !type:MetabolizerTypeCondition
+          type: [ Vox, Slime ]
+          inverted: true
         ratios:
           NitrousOxide: 1.0
           Nitrogen: -1.0

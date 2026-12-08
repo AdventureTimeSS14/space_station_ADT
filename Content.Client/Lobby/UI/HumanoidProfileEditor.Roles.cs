@@ -307,7 +307,7 @@ public sealed partial class HumanoidProfileEditor
 
         foreach (var antag in _prototypeManager.EnumeratePrototypes<AntagPrototype>().OrderBy(a => Loc.GetString(a.Name)))
         {
-            if (!antag.SetPreference)
+            if (!antag.SetPreference || antag.HideInCharacterEditor)
                 continue;
 
             var antagContainer = new BoxContainer()

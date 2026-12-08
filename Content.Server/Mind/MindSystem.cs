@@ -1,11 +1,14 @@
 using Content.Server.Administration.Logs;
+using Content.Server.ADT.Devil;
 using Content.Server.GameTicking;
 using Content.Server.Ghost;
+using Content.Shared.ADT.Devil;
 using Content.Shared.Database;
 using Content.Shared.Ghost.Components;
 using Content.Shared.Mind;
 using Content.Shared.Mind.Components;
 using Content.Shared.Players;
+using Content.Shared.Roles;
 using Robust.Server.GameStates;
 using Robust.Server.Player;
 using Robust.Shared.Network;
@@ -115,6 +118,9 @@ public sealed partial class MindSystem : SharedMindSystem
         if (!Resolve(mindId, ref mind))
             return;
 
+        if (!HasComp<GhostComponent>(entity) && EntityManager.System<ADTDevilSystem>().IsSoulClaimed(mindId))
+            return;
+
         if (mind.VisitingEntity != null)
         {
             Log.Error($"Attempted to visit an entity ({ToPrettyString(entity)}) while already visiting another ({ToPrettyString(mind.VisitingEntity.Value)}).");
@@ -176,6 +182,9 @@ public sealed partial class MindSystem : SharedMindSystem
             return;
 
         if (entity == mind.OwnedEntity)
+            return;
+
+        if (entity != null && !HasComp<GhostComponent>(entity) && EntityManager.System<ADTDevilSystem>().IsSoulClaimed(mindId))
             return;
 
         Dirty(mindId, mind);
@@ -369,6 +378,22 @@ public sealed partial class MindSystem : SharedMindSystem
         if (mind.OwnedEntity == target)
         {
             UnVisit(mindId, mind);
+            return;
+        }
+
+        // Admin possession is temporary for a Devil. A normal mind transfer would grant the
+        // possessed body the role's abilities, immunities and resource alerts.
+        if (mind.OwnedEntity is { } owned && !TerminatingOrDeleted(owned) &&
+            EntityManager.System<SharedRoleSystem>().MindHasRole<ADTDevilRoleComponent>(mindId))
+        {
+            if (EntityManager.System<ADTDevilSystem>().IsSoulClaimed(mindId) ||
+                TerminatingOrDeleted(target) || HasComp<ActorComponent>(target) ||
+                HasComp<VisitingMindComponent>(target) || TryGetMind(target, out _, out _))
+                return;
+
+            UnVisit(mindId, mind);
+            MakeSentient(target);
+            Visit(mindId, target, mind);
             return;
         }
 

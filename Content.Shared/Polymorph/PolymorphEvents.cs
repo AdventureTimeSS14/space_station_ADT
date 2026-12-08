@@ -8,3 +8,9 @@ namespace Content.Shared.Polymorph;
 /// <param name="IsRevert">Whether this polymorph event was a revert back to the original entity</param>
 [ByRefEvent]
 public record struct PolymorphedEvent(EntityUid OldEntity, EntityUid NewEntity, bool IsRevert);
+
+/// <summary>
+/// Raised on the temporary form before the original body is returned to its location.
+/// </summary>
+[ByRefEvent]
+public readonly record struct BeforePolymorphRevertEvent;

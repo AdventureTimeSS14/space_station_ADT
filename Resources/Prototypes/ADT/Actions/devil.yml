@@ -1,0 +1,87 @@
+- type: entity
+  id: ADTActionDevilContract
+  parent: BaseAction
+  name: Soul contract
+  description: Select a nearby creature or ghost to draft a soul contract.
+  components:
+  - type: Action
+    itemIconStyle: BigAction
+  - type: Sprite
+    layers:
+    - texture: ADT/Interface/Devil/action_contract.png
+      map: ["enum.ActionVisuals.Icon"]
+  - type: TargetAction
+    range: 0
+    checkCanAccess: false
+  - type: EntityTargetAction
+    canTargetSelf: false
+    rotateOnUse: false
+    whitelist:
+      components: [MobState, Ghost]
+    event: !type:ADTDevilContractActionEvent
+
+- type: entity
+  id: ADTActionDevilDisguise
+  parent: BaseAction
+  name: Assume likeness
+  description: Take the form of a crewmember or a creature without a mind on the same grid, including its equipped clothing.
+  components:
+  - type: Action
+    itemIconStyle: BigAction
+  - type: Sprite
+    layers:
+    - texture: ADT/Interface/Devil/action_disguise.png
+      map: ["enum.ActionVisuals.Icon"]
+  - type: InstantAction
+    event: !type:ADTDevilDisguiseActionEvent
+
+- type: entity
+  id: ADTActionDevilPhase
+  parent: BaseAction
+  name: Become incorporeal
+  description: Become invisible and pass through walls for a short time.
+  components:
+  - type: Action
+    itemIconStyle: BigAction
+  - type: Sprite
+    layers:
+    - texture: ADT/Interface/Devil/action_phase.png
+      map: ["enum.ActionVisuals.Icon"]
+  - type: InstantAction
+    event: !type:ADTDevilPhaseActionEvent
+
+- type: entity
+  id: ADTActionDevilSight
+  parent: BaseAction
+  name: Spirit sight
+  description: Toggle vision of nearby ghosts.
+  components:
+  - type: Action
+    itemIconStyle: BigAction
+  - type: Sprite
+    layers:
+    - texture: ADT/Interface/Devil/action_sight.png
+      map: ["enum.ActionVisuals.Icon"]
+    - texture: ADT/Interface/Devil/action_sight_on.png
+      map: ["enum.ActionVisuals.IconToggled"]
+      visible: false
+  - type: InstantAction
+    event: !type:ADTDevilSightActionEvent
+
+- type: entity
+  id: ADTActionDevilHearing
+  parent: BaseAction
+  name: Spirit hearing
+  description: Toggle hearing of nearby ghosts.
+  components:
+  - type: Action
+    itemIconStyle: BigAction
+  - type: Sprite
+    layers:
+    - texture: ADT/Interface/Devil/action_hearing.png
+      map: ["enum.ActionVisuals.Icon"]
+    - texture: ADT/Interface/Devil/action_hearing_on.png
+      map: ["enum.ActionVisuals.IconToggled"]
+      visible: false
+  - type: InstantAction
+    event: !type:ADTDevilHearingActionEvent

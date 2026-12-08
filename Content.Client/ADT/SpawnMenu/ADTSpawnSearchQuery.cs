@@ -1,3 +1,4 @@
+using Content.Shared.ADT.SpawnMenu;
 namespace Content.Client.ADT.SpawnMenu;
 
 public sealed class ADTSpawnSearchQuery

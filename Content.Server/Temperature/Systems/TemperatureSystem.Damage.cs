@@ -97,8 +97,9 @@ public sealed partial class TemperatureSystem
         var y = entity.Comp.DamageCap;
         var c = y * 2;
 
-        var heatDamageThreshold = entity.Comp.ParentHeatDamageThreshold ?? entity.Comp.HeatDamageThreshold;
-        var coldDamageThreshold = entity.Comp.ParentColdDamageThreshold ?? entity.Comp.ColdDamageThreshold;
+        var thresholds = GetTemperatureThresholds(entity, entity.Comp);
+        var heatDamageThreshold = thresholds.Heat;
+        var coldDamageThreshold = thresholds.Cold;
 
         if (temperature.Temperature >= heatDamageThreshold &&
             !HasComp<Content.Goobstation.Common.Temperature.Components.SpecialHighTempImmunityComponent>(entity)) // ADT-Tweak
@@ -134,6 +135,14 @@ public sealed partial class TemperatureSystem
         }
     }
 
+    private TemperatureThresholdsEvent GetTemperatureThresholds(EntityUid uid, TemperatureDamageComponent component)
+    {
+        var ev = new TemperatureThresholdsEvent(component.ParentColdDamageThreshold ?? component.ColdDamageThreshold,
+            component.ParentHeatDamageThreshold ?? component.HeatDamageThreshold);
+        RaiseLocalEvent(uid, ref ev);
+        return ev;
+    }
+
     private void ServerAlert(Entity<AlertsComponent> entity, ref TemperatureChangedEvent args)
     {
         ProtoId<AlertPrototype> type;
@@ -146,26 +155,27 @@ public sealed partial class TemperatureSystem
             return;
         }
 
+        var effective = GetTemperatureThresholds(entity, thresholds);
         if (_thermalRegulatorQuery.TryComp(entity, out var regulator) &&
-            regulator.NormalBodyTemperature > thresholds.ColdDamageThreshold &&
-            regulator.NormalBodyTemperature < thresholds.HeatDamageThreshold)
+            regulator.NormalBodyTemperature > effective.Cold &&
+            regulator.NormalBodyTemperature < effective.Heat)
         {
             idealTemp = regulator.NormalBodyTemperature;
         }
         else
         {
-            idealTemp = (thresholds.ColdDamageThreshold + thresholds.HeatDamageThreshold) / 2;
+            idealTemp = (effective.Cold + effective.Heat) / 2;
         }
 
         if (args.CurrentTemperature <= idealTemp)
         {
             type = thresholds.ColdAlert;
-            threshold = thresholds.ColdDamageThreshold;
+            threshold = effective.Cold;
         }
         else
         {
             type = thresholds.HotAlert;
-            threshold = thresholds.HeatDamageThreshold;
+            threshold = effective.Heat;
         }
 
         // Calculates a scale where 0.0 is the ideal temperature and 1.0 is where temperature damage begins

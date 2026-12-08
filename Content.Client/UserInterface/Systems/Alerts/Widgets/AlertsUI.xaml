@@ -2,6 +2,9 @@
                   xmlns:widgets="clr-namespace:Content.Client.UserInterface.Systems.Alerts.Widgets"
                   MinSize="64 64">
     <PanelContainer HorizontalAlignment="Right" VerticalAlignment="Top">
-        <BoxContainer Name="AlertContainer" Access="Public" Orientation="Vertical" />
+        <BoxContainer Orientation="Vertical">
+            <BoxContainer Name="AlertContainer" Access="Public" Orientation="Vertical" />
+            <BoxContainer Name="ResourceContainer" Orientation="Vertical" Margin="0 12 0 0" Visible="False" />
+        </BoxContainer>
     </PanelContainer>
 </widgets:AlertsUI>

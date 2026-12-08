@@ -1,5 +1,9 @@
 ﻿using System.Linq;
 using Content.Shared.Localizations;
+using Content.Shared.ADT.Devil;
+using Content.Shared.Atmos;
+using Content.Shared.Body;
+using Robust.Shared.Timing;
 using Content.Shared.Metabolism;
 using Robust.Shared.Prototypes;
 
@@ -13,6 +17,11 @@ public sealed partial class MetabolizerTypeCondition : EntityConditionBase<Metab
     /// </summary>
     [DataField(required: true)]
     public ProtoId<MetabolizerTypePrototype>[] Type = default!;
+
+    // These options are used only by oxygen and nitrogen respiration reactions.
+    [DataField] public Gas? ContractRespirationGas;
+    [DataField] public bool RequireNativeType;
+    [DataField] public bool IgnoreForContractBreathing;
 
     public override string EntityConditionGuidebookText(IPrototypeManager prototype)
     {
@@ -40,11 +49,32 @@ public sealed partial class MetabolizerTypeCondition : EntityConditionBase<Metab
 /// <inheritdoc cref="EntityConditionSystem{T, TCondition}"/>
 public sealed partial class MetabolizerTypeEntityConditionSystem : EntityConditionSystem<MetabolizerComponent, MetabolizerTypeCondition>
 {
+    [Dependency] private IGameTiming _timing = default!;
+
     protected override void Condition(Entity<MetabolizerComponent> entity, ref EntityConditionEvent<MetabolizerTypeCondition> args)
     {
-        if (entity.Comp.MetabolizerTypes == null)
+        var condition = args.Condition;
+        var native = entity.Comp.MetabolizerTypes?.Overlaps(condition.Type) == true;
+        args.Result = native;
+        if ((condition.ContractRespirationGas == null && !condition.IgnoreForContractBreathing) ||
+            !TryComp<OrganComponent>(entity, out var organ) ||
+            !TryComp<ADTDevilBodyAdaptationComponent>(organ.Body, out var adaptation) ||
+            adaptation.Breathing is not { } mode || adaptation.BreathingUntil <= _timing.CurTime)
             return;
 
-        args.Result = entity.Comp.MetabolizerTypes.Overlaps(args.Condition.Type);
+        if (condition.IgnoreForContractBreathing)
+        {
+            args.Result = false;
+            return;
+        }
+
+        var gas = condition.ContractRespirationGas;
+        var canBreathe = mode == DevilBodyChangeKind.DualBreathing ||
+            (mode == DevilBodyChangeKind.Oxygen && gas == Gas.Oxygen) ||
+            (mode == DevilBodyChangeKind.Nitrogen && gas == Gas.Nitrogen);
+        // Inversion is applied by the condition framework after this method.
+        args.Result = condition.RequireNativeType
+            ? native && canBreathe
+            : condition.Inverted ? !canBreathe : canBreathe;
     }
 }

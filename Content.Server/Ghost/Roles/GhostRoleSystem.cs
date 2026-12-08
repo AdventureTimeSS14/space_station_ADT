@@ -568,6 +568,9 @@ public sealed partial class GhostRoleSystem : EntitySystem
     /// <returns>True if takeover was successful, otherwise false.</returns>
     public bool Takeover(ICommonSession player, uint identifier)
     {
+        if (EntityManager.System<Content.Server.ADT.Devil.ADTDevilSystem>().IsSoulClaimed(player))
+            return false;
+
         if (!_ghostRoles.TryGetValue(identifier, out var role))
             return false;
 

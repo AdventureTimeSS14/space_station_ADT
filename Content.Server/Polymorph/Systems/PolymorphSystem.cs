@@ -551,6 +551,9 @@ public sealed partial class PolymorphSystem : EntitySystem
         if (Deleted(parent))
             return null;
 
+        var beforeRevert = new BeforePolymorphRevertEvent();
+        RaiseLocalEvent(uid, ref beforeRevert);
+
         var uidXform = Transform(uid);
         var parentXform = Transform(parent);
 

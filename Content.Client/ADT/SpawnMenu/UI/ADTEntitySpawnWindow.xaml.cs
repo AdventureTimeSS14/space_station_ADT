@@ -1,3 +1,4 @@
+using Content.Shared.ADT.SpawnMenu;
 using System.Numerics;
 using System.Threading;
 using Content.Client.UserInterface.Controls.FancyTree;
@@ -65,6 +66,20 @@ public sealed partial class ADTEntitySpawnWindow : DefaultWindow
         SetGridMode(false);
     }
 
+    public void ConfigurePicker(Func<EntityPrototype, string> priceLabel)
+    {
+        PriceLabel = priceLabel;
+        GroupCheckBox.Visible = false;
+        ShowServiceCheckBox.Visible = false;
+        OldWindowButton.Visible = false;
+        ReplaceButton.Parent!.Visible = false;
+        RotationLabel.Visible = false;
+        ConfirmPickerButton.Visible = true;
+        ItemsView.SetItemSizes(ListItemSize, new Vector2(94, 92));
+    }
+
+    private Func<EntityPrototype, string>? PriceLabel { get; set; }
+
     protected override void Opened()
     {
         base.Opened();
@@ -90,6 +105,8 @@ public sealed partial class ADTEntitySpawnWindow : DefaultWindow
         ItemsView.SetCount(items.Count);
         UpdateDetails();
     }
+
+    public void ShowCatalogError() => CountLabel.Text = Loc.GetString("adt-devil-contract-catalog-error");
 
     public void ShowLoading()
     {
@@ -245,7 +262,7 @@ public sealed partial class ADTEntitySpawnWindow : DefaultWindow
     private Control CreateButton(int index, bool grid)
     {
         var item = _items[index];
-        var button = new ADTEntitySpawnButton(item, index, grid, BuildTooltip(item));
+        var button = new ADTEntitySpawnButton(item, index, grid, BuildTooltip(item), PriceLabel?.Invoke(item.Representative.Prototype));
 
         button.ActualButton.Pressed = item.Contains(SelectedPrototype);
         button.ActualButton.OnToggled += args =>

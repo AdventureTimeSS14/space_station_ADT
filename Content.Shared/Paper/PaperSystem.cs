@@ -164,6 +164,8 @@ public sealed partial class PaperSystem : EntitySystem
 
                 var ev = new PaperWriteAttemptEvent(entity.Owner);
                 RaiseLocalEvent(args.User, ref ev);
+                if (!ev.Cancelled)
+                    RaiseLocalEvent(entity, ref ev);
                 if (ev.Cancelled)
                 {
                     if (ev.FailReason is not null)
@@ -218,6 +220,8 @@ public sealed partial class PaperSystem : EntitySystem
     {
         var ev = new PaperWriteAttemptEvent(entity.Owner);
         RaiseLocalEvent(args.Actor, ref ev);
+        if (!ev.Cancelled)
+            RaiseLocalEvent(entity, ref ev);
         if (ev.Cancelled)
             return;
 
@@ -297,7 +301,7 @@ public sealed partial class PaperSystem : EntitySystem
     // Send paper signing alt verb to the client if applicable. Based on LockSystem.cs for alt-click behavior.
     private void AddSignVerb(Entity<PaperComponent> uid, ref GetVerbsEvent<AlternativeVerb> args)
     {
-        if (!args.CanAccess || !args.CanInteract)
+        if (!args.CanAccess || !args.CanInteract && !CanGhostSign(uid.Comp, args.User))
             return;
 
         // ADT-Tweak-Start
@@ -306,7 +310,8 @@ public sealed partial class PaperSystem : EntitySystem
         // ADT-Tweak-End
 
         // Pens have a `Write` tag.
-        if (!args.Using.HasValue || !_tagSystem.HasTag(args.Using.Value, "Write"))
+        if (!CanGhostSign(uid.Comp, args.User) &&
+            (!args.Using.HasValue || !_tagSystem.HasTag(args.Using.Value, "Write")))
             return;
 
         EntityUid user = args.User;
@@ -323,9 +328,17 @@ public sealed partial class PaperSystem : EntitySystem
         args.Verbs.Add(verb);
     }
 
+    private bool CanGhostSign(PaperComponent paper, EntityUid signer) =>
+        paper.AllowGhostSignature && HasComp<Content.Shared.Ghost.Components.GhostComponent>(signer);
+
     // Actual signature code.
     public bool TrySign(Entity<PaperComponent> paper, EntityUid signer)
     {
+        var attempt = new PaperSignAttemptEvent(signer);
+        RaiseLocalEvent(paper, ref attempt);
+        if (attempt.Cancelled)
+            return false;
+
         // Generate display information.
         StampDisplayInfo info = new StampDisplayInfo
         {
@@ -365,6 +378,8 @@ public sealed partial class PaperSystem : EntitySystem
                 $"{ToPrettyString(signer):player} has signed {ToPrettyString(paper):paper}.");
 
             UpdateUserInterface(paper);
+            var signed = new PaperSignedEvent(signer);
+            RaiseLocalEvent(paper, ref signed);
 
             return true;
         }
@@ -440,3 +455,9 @@ public record struct PaperWriteEvent(EntityUid User, EntityUid Paper);
 /// <param name="paper">The paper that the writing will take place on.</param>
 [ByRefEvent]
 public record struct PaperWriteAttemptEvent(EntityUid Paper, string? FailReason = null, bool Cancelled = false);
+
+[ByRefEvent]
+public record struct PaperSignAttemptEvent(EntityUid Signer, bool Cancelled = false);
+
+[ByRefEvent]
+public readonly record struct PaperSignedEvent(EntityUid Signer);

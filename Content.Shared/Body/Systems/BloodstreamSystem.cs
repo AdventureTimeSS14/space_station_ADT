@@ -1,3 +1,4 @@
+using Content.Shared.ADT.Devil;
 using Content.Shared.ADT.Prediction; // ADT-Tweak
 using Content.Shared.Alert;
 using Content.Shared.Body.Components;
@@ -31,6 +32,7 @@ namespace Content.Shared.Body.Systems;
 
 public sealed partial class BloodstreamSystem : EntitySystem
 {
+    [Dependency] private DevilBodyModifierSystem _bodyModifiers = default!;
     public static readonly EntProtoId Bloodloss = "StatusEffectBloodloss";
 
     [Dependency] protected readonly IPrototypeManager PrototypeManager = default!;
@@ -584,7 +586,7 @@ public sealed partial class BloodstreamSystem : EntitySystem
             || !SolutionContainer.ResolveSolution(ent.Owner, ent.Comp.BloodSolutionName, ref ent.Comp.BloodSolution, out var bloodSolution))
             return;
 
-        var amountToAdd = ent.Comp.BloodRefreshAmount;
+        var amountToAdd = ent.Comp.BloodRefreshAmount * _bodyModifiers.Get(ent.Owner, DevilBodyChangeKind.BloodRecovery);
         var currentVolume = bloodSolution.Volume;
         var referenceVolume = ent.Comp.BloodReferenceSolution.Volume;
 

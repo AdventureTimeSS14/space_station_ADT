@@ -57,6 +57,16 @@ public sealed partial class AdminVerbSystem
             return;
 
         var targetPlayer = targetActor.PlayerSession;
+        var target = args.Target;
+
+        args.Verbs.Add(new Verb
+        {
+            Text = Loc.GetString("player-panel-make-devil"),
+            Category = VerbCategory.Antag,
+            Icon = new SpriteSpecifier.Texture(new ResPath("/Textures/ADT/Interface/Devil/devil_menu.png")),
+            Act = () => _adminSystem.TryMakeDevil(player, targetPlayer.UserId, target),
+            Impact = LogImpact.High,
+        });
 
         var traitorName = Loc.GetString("admin-verb-text-make-traitor");
         Verb traitor = new()

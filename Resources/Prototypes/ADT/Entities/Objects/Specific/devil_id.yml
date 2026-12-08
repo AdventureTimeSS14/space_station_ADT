@@ -1,0 +1,20 @@
+- type: entity
+  id: ADTDevilImitationId
+  parent: IDCardStandard
+  name: ID card
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: IdCard
+    canMicrowave: false
+- type: entity
+  id: ADTDevilImitationPda
+  parent: BasePDA
+  name: imitation PDA
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Pda
+    penSlot:
+      startingItem: null
+      priority: -1
+      whitelist:
+        tags: [ Write ]

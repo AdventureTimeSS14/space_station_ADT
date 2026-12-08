@@ -366,6 +366,9 @@ namespace Content.Server.GameTicking
 
         public void Respawn(ICommonSession player)
         {
+            if (EntityManager.System<Content.Server.ADT.Devil.ADTDevilSystem>().IsSoulClaimed(player))
+                return;
+
             _mind.WipeMind(player);
             _adminLogger.Add(LogType.Respawn, LogImpact.Medium, $"Player {player} was respawned.");
 
@@ -384,6 +387,9 @@ namespace Content.Server.GameTicking
         /// <param name="silent">Whether or not the player should be greeted upon joining</param>
         public void MakeJoinGame(ICommonSession player, EntityUid station, string? jobId = null, bool silent = false)
         {
+            if (EntityManager.System<Content.Server.ADT.Devil.ADTDevilSystem>().IsSoulClaimed(player))
+                return;
+
             if (!_playerGameStatuses.ContainsKey(player.UserId))
                 return;
 

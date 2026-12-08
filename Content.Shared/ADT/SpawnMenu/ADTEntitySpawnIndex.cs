@@ -1,5 +1,4 @@
 using System.Linq;
-using Content.Shared.ADT.SpawnMenu;
 using Content.Shared.Clothing.Components;
 using Content.Shared.Inventory;
 using Content.Shared.Tag;
@@ -8,7 +7,7 @@ using Robust.Shared.ContentPack;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
 
-namespace Content.Client.ADT.SpawnMenu;
+namespace Content.Shared.ADT.SpawnMenu;
 
 public sealed class ADTSpawnCategoryNode
 {
@@ -403,7 +402,7 @@ public sealed class ADTEntitySpawnIndex
             if (_factory.GetComponentAvailability(name) == ComponentAvailability.Available)
                 continue;
 
-            _sawmill.Warning($"Spawn category {category.ID} uses component {name}, which is not available on the client");
+            _sawmill.Warning($"Spawn category {category.ID} uses component {name}, which is not available in this component registry");
         }
     }
 

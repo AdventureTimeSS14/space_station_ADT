@@ -32,6 +32,7 @@
     - alertType: Stealthy
     - alertType: Crawling #ADT crawling
     - alertType: Offer # ADT-Tweak
+    - alertType: ADTDevilSouls
 
 - type: entity
   id: AlertSpriteView
