@@ -28,5 +28,5 @@
     containers:
       entity_storage: !type:AllSelector
         children:
-        - id: ADTBodyBagBiohazard
+        - id: ADTBodyBagBiohazardFolded
           amount: 3

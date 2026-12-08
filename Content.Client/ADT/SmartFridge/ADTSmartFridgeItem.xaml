@@ -1,0 +1,30 @@
+<PanelContainer
+    xmlns="https://spacestation14.io"
+    xmlns:ui="clr-namespace:Content.Client.ADT.UserInterface.Controls"
+    xmlns:ven="clr-namespace:Content.Client.ADT.VendingMachines.UI"
+    Name="EntryPanel"
+    HorizontalExpand="True">
+    <BoxContainer
+        Orientation="Horizontal"
+        HorizontalExpand="True"
+        Margin="6 3 6 3"
+        SeparationOverride="6">
+        <ven:VendingItemIcon
+            Name="ItemIcon"
+            MinSize="42 42"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Center"/>
+        <ui:ADTMarqueeLabel
+            Name="NameLabel"
+            HorizontalExpand="True"
+            VerticalAlignment="Center"/>
+        <RichTextLabel
+            Name="CountLabel"
+            VerticalAlignment="Center"/>
+        <Button
+            Name="DeleteButton"
+            Text="✖"
+            MinSize="26 26"
+            VerticalAlignment="Center"/>
+    </BoxContainer>
+</PanelContainer>

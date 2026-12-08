@@ -1664,6 +1664,56 @@
   - type: MeleeWeapon
     soundHit: *PlushieVulpSound
 
+#flaio2105
+- type: entity
+  parent: BasePlushie
+  id: ADTPlushieFlaio
+  name: plush Flaio
+  description: A plush toy of some kind of Teyaran. It looks as if it’s the one looking at you, not you at it. A faded tag from one of the Martian industrial sectors is sewn onto the lining of the hat. If you shake it, something metallic inside makes a quiet clicking sound.
+  suffix: Personal, flaio2105
+  components:
+  - type: Sprite
+    sprite: ADT/Special/Personal/toys.rsi
+    state: plushie_flaio
+  - type: Item
+    sprite: ADT/Special/Personal/toys.rsi
+    inhandVisuals:
+      left:
+      - state: flaio-inhand-left
+      right:
+      - state: flaio-inhand-right
+  - type: EmitSoundOnUse
+    handle: false
+    sound: null
+  - type: EmitSoundOnLand
+    sound: &PlushieTajaranSound
+      collection: TajaranMaleScreams
+  - type: EmitSoundOnActivate
+    sound: *PlushieTajaranSound
+  - type: EmitSoundOnTrigger
+    sound: *PlushieTajaranSound
+  - type: EmitSoundOnCollide
+    sound: *PlushieTajaranSound
+  - type: Edible
+    useSound: *PlushieTajaranSound
+  - type: MeleeWeapon
+    soundHit: *PlushieTajaranMeleeWeaponSound
+  - type: TriggerOnUse
+  - type: Speech
+    speechSounds: Squeak
+  - type: SpeakOnTrigger
+    pack: ADTFigurinesPlushieFlaio
+  - type: Clothing
+    quickEquip: false
+    sprite: ADT/Special/Personal/toys.rsi
+    slots:
+    - HEAD
+    clothingVisuals:
+      head:
+      - state: flaio-equipped-HELMET
+        offset: "0, 0.0625"
+
+#sharpteeth
 - type: entity
   parent: BasePlushie
   id: ADTPlushieKindSovietBunny
