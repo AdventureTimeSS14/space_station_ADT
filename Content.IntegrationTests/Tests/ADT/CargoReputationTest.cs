@@ -60,18 +60,18 @@ public sealed class CargoReputationTest : InteractionTest
     private const string Prototypes = @"
 - type: cargoCorporation
   id: ADTCargoReputationFutureTestCorporation
-  name: ent-Paper
-  description: ent-Paper-desc
-  contracts: ent-Paper-desc
+  name: adt-cargo-corporation-biotech-name
+  description: adt-cargo-corporation-biotech-description
+  contracts: adt-cargo-corporation-biotech-contracts
   icon:
     sprite: Objects/Misc/bureaucracy.rsi
     state: paper
 
 - type: cargoCorporation
   id: ADTCargoReputationCustomThresholdTestCorporation
-  name: ent-Paper
-  description: ent-Paper-desc
-  contracts: ent-Paper-desc
+  name: adt-cargo-corporation-biotech-name
+  description: adt-cargo-corporation-biotech-description
+  contracts: adt-cargo-corporation-biotech-contracts
   icon:
     sprite: Objects/Misc/bureaucracy.rsi
     state: paper
@@ -85,6 +85,7 @@ public sealed class CargoReputationTest : InteractionTest
   id: ADTCargoReputationTestBounty
   group: ADTCargoReputationTestGroup
   reward: 100
+  description: adt-cargo-bounty-biotech-pico-servos-description
   corporation: ADTCargoReputationFutureTestCorporation
   entries:
   - name: ent-Paper
@@ -100,6 +101,7 @@ public sealed class CargoReputationTest : InteractionTest
   id: ADTCargoReputationRandomTestBounty
   group: ADTCargoReputationRandomTestGroup
   reward: 100
+  description: adt-cargo-bounty-biotech-pico-servos-description
   entries:
   - name: ent-Paper
     amount: 2
@@ -117,6 +119,7 @@ public sealed class CargoReputationTest : InteractionTest
   id: ADTCargoReputationTimedTestBounty
   group: ADTCargoReputationTimedTestGroup
   reward: 100
+  description: adt-cargo-bounty-biotech-pico-servos-description
   corporation: ADTCargoReputationFutureTestCorporation
   entries:
   - name: ent-Paper
