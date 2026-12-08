@@ -243,6 +243,7 @@
     sprite: Objects/Specific/Hydroponics/nettle.rsi
     heldPrefix: produce
   - type: MeleeWeapon
+    wideAnimationRotation: 160
     damage:
       types:
         Heat: 10
@@ -274,6 +275,7 @@
     sprite: Objects/Specific/Hydroponics/death_nettle.rsi
     heldPrefix: produce
   - type: MeleeWeapon
+    wideAnimationRotation: 160
     damage:
       types:
         Heat: 8
