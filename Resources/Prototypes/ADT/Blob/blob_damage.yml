@@ -66,6 +66,31 @@
     Heat: 5.00
 
 - type: damageModifierSet
+  id: ADTEnergizedJellyBlob
+  coefficients:
+    Blunt: 0.35
+    Slash: 0.35
+    Piercing: 0.35
+    Heat: 1.40
+    Shock: 0.0
+
+- type: damageModifierSet
+  id: ADTPressurizedSlimeBlob
+  coefficients:
+    Blunt: 0.20
+    Slash: 0.20
+    Piercing: 0.20
+    Heat: 1.40
+
+- type: damageModifierSet
+  id: ADTReplicatingFoamBlob
+  coefficients:
+    Blunt: 0.70
+    Slash: 0.70
+    Piercing: 0.70
+    Heat: 1.20
+
+- type: damageModifierSet
   id: ADTBlobBlobbernautChainCoating
   coefficients:
     Blunt: 0.20

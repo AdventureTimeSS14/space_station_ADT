@@ -1,12 +1,16 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
+using Content.Server.Atmos.EntitySystems;
+using Content.Server.Electrocution;
 using Content.Server.Emp;
 using Content.Server.Explosion.EntitySystems;
 using Content.Shared.ADT.Blob;
 using Content.Shared.ADT.Blob.Components;
+using Content.Shared.Atmos.Components;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Systems;
+using Content.Shared.Humanoid;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Popups;
@@ -14,8 +18,10 @@ using Content.Shared.Weapons.Melee.Events;
 using Content.Shared.Body.Components;
 using Content.Shared.Body.Systems;
 using Content.Shared.Chemistry.Components;
+using Content.Shared.Damage.Prototypes;
 using Content.Shared.FixedPoint;
 using Robust.Server.GameObjects;
+using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 
 namespace Content.Server.ADT.Blob;
@@ -32,6 +38,10 @@ public sealed class BlobbernautSystem : SharedBlobbernautSystem
     [Dependency] private MobStateSystem _mobStateSystem = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private TransformSystem _transform = default!;
+    [Dependency] private BlobTileSystem _blobTileSystem = default!;
+    [Dependency] private SharedStaminaSystem _stamina = default!;
+    [Dependency] private ElectrocutionSystem _electrocution = default!;
+    [Dependency] private FlammableSystem _flammable = default!;
     //private EntityQuery<MapGridComponent> _mapGridQuery;
     private EntityQuery<BlobTileComponent> _tileQuery;
     private EntityQuery<BlobCoreComponent> _coreQuery;
@@ -119,6 +129,96 @@ public sealed class BlobbernautSystem : SharedBlobbernautSystem
                     {
                         var sol = new Solution("Lexorin", FixedPoint2.New(2.5f));
                         _bloodstream.TryAddToBloodstream((hit, bloodstream), sol);
+                    }
+                }
+                break;
+            }
+            case BlobChemType.SynchronousMesh:
+            {
+                var bonusDamage = new DamageSpecifier
+                {
+                    DamageDict = new Dictionary<ProtoId<DamageTypePrototype>, FixedPoint2>
+                    {
+                        { "Blunt", 5 }
+                    }
+                };
+
+                foreach (var hit in args.HitEntities)
+                {
+                    if (!HasComp<MobStateComponent>(hit) || _mobStateSystem.IsDead(hit))
+                        continue;
+
+                    foreach (var nearbyTile in _entityLookupSystem.GetEntitiesInRange<BlobTileComponent>(Transform(hit).Coordinates, 1.5f))
+                    {
+                        if (nearbyTile.Comp.Core?.Owner != blobTileComponent.Core?.Owner)
+                            continue;
+
+                        if (TerminatingOrDeleted(hit))
+                            break;
+
+                        _blobTileSystem.DoLunge(nearbyTile.Owner, hit);
+                        _damageableSystem.TryChangeDamage(hit, bonusDamage);
+                    }
+                }
+                break;
+            }
+            case BlobChemType.BlobSorium:
+            {
+                if (_random.Prob(0.3f))
+                    _blobTileSystem.TriggerSoriumVortex(Transform(args.HitEntities.FirstOrDefault()).Coordinates);
+                break;
+            }
+            case BlobChemType.EnergizedJelly:
+            {
+                foreach (var hit in args.HitEntities)
+                {
+                    _stamina.TakeStaminaDamage(hit, 22f);
+                    if (_random.Prob(0.25f))
+                        _electrocution.TryDoElectrocution(hit, uid, 10, TimeSpan.FromSeconds(1.5), true);
+                }
+                break;
+            }
+            case BlobChemType.PressurizedSlime:
+            {
+                foreach (var hit in args.HitEntities)
+                {
+                    _stamina.TakeStaminaDamage(hit, 16f);
+                    if (TryComp<FlammableComponent>(hit, out var targetFlammable))
+                        _flammable.Extinguish(hit, targetFlammable);
+                    if (_random.Prob(0.5f))
+                        _blobTileSystem.ExtinguishAndSplash(Transform(hit).Coordinates, 15f, 5f);
+                }
+                break;
+            }
+            case BlobChemType.RadioactiveGel:
+            {
+                foreach (var hit in args.HitEntities)
+                {
+                    if (TryComp<BloodstreamComponent>(hit, out var radBlood))
+                    {
+                        var sol = new Solution("Uranium", FixedPoint2.New(3.5f));
+                        _bloodstream.TryAddToBloodstream((hit, radBlood), sol);
+                    }
+                }
+                break;
+            }
+            case BlobChemType.DistributedNeurons:
+            {
+                foreach (var hit in args.HitEntities)
+                {
+                    if (!HasComp<HumanoidProfileComponent>(hit))
+                        continue;
+
+                    if (_mobStateSystem.IsCritical(hit))
+                    {
+                        var finishDmg = new DamageSpecifier
+                        {
+                            DamageDict = new Dictionary<ProtoId<DamageTypePrototype>, FixedPoint2>
+                            {
+                                { "Poison", 200 }
+                            }
+                        };
+                        _damageableSystem.TryChangeDamage(hit, finishDmg);
                     }
                 }
                 break;

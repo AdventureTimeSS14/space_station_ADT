@@ -154,7 +154,7 @@
     - type: CombatMode
     - type: HTN
       rootTask:
-        task: SimpleHostileCompound
+        task: ADTBlobbernautCompound
       blackboard:
         NavSmash: !type:Bool
           true

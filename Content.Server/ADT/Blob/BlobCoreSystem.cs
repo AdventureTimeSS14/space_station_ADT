@@ -346,6 +346,15 @@ public sealed class BlobCoreSystem : EntitySystem
             case BlobChemType.RegenerativeMateria:
                 _damageable.SetDamageModifierSetId(uid, "ADTRegenerativeMateriaBlob");
                 break;
+            case BlobChemType.EnergizedJelly:
+                _damageable.SetDamageModifierSetId(uid, "ADTEnergizedJellyBlob");
+                break;
+            case BlobChemType.PressurizedSlime:
+                _damageable.SetDamageModifierSetId(uid, "ADTPressurizedSlimeBlob");
+                break;
+            case BlobChemType.ReplicatingFoam:
+                _damageable.SetDamageModifierSetId(uid, "ADTReplicatingFoamBlob");
+                break;
             default:
                 _damageable.SetDamageModifierSetId(uid, isBlobbernaut ? "ADTBlobBlobbernaut" : "ADTBaseBlob");
                 break;

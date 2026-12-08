@@ -3,63 +3,625 @@
 
   Блоб способен перестраивать свой биохимический состав на лету за 70 ресурсов через способность [color=#ebcb8b]Смена химии[/color]. Правильный подбор мутации под тактику экипажа решает исход сражения.
 
-  ## 1. Реактивные шипы (Reactive Spines)
-  - [bold]Цвет:[/bold] Оливковый
-  - [bold]Урон атаки:[/bold] 8 дробящего, 8 режущего, 8 колющего и 150 структурного.
-  - [bold]Свойства:[/bold] Сбалансированная базовая мутация со стабильным физическим уроном.
-  - [bold]Газ капель:[/bold] Распыляет споры плесени.
+  <Box>
+    <GuideEntityEmbed Entity="ADTCoreBlobTile" Caption="Ядро блоба"/>
+    <GuideEntityEmbed Entity="ADTMobBlobPod" Caption="Спора (газ при гибели)"/>
+    <GuideEntityEmbed Entity="ADTMobBlobBlobbernaut" Caption="Блобернаут"/>
+  </Box>
 
-  ## 2. Пылающее масло (Blazing Oil)
-  - [bold]Цвет:[/bold] Золотисто-коричневый
-  - [bold]Урон атаки:[/bold] 15 огненного и 150 структурного. Поджигает цели.
-  - [bold]Свойства:[/bold] [color=#98c379]Повышенная стойкость к огню, лазерам и сварке (всего 65% урона)![/color] Идеальный выбор против штурмовиков с лазерными карабинами и зажигалками. Однако блоб становится уязвим к холоду и воде.
-  - [bold]Газ капель:[/bold] Распыляет раскалённый флогистон (1000 K), устраивающий пожар.
+  ## Сводная таблица мутаций
 
-  ## 3. Регенеративная материя (Regenerative Materia)
-  - [bold]Цвет:[/bold] Тёмно-фиолетовый
-  - [bold]Урон атаки:[/bold] 15 токсичного и 120 структурного. При атаках впрыскивает небольшую дозу лексорина в кровоток жертвы.
-  - [bold]Свойства:[/bold] Ядро блоба восстанавливает здоровье в 10 раз быстрее нормы, а каждый ресурсный блок приносит +1 дополнительный ресурс.
-  - [bold]Газ капель:[/bold] Распыляет бикаридин.
+  <Table Columns="4">
+    <ColorBox Color="#25252A" OutlineColor="#3a3a42">
+      <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">
+        [bold]Мутация[/bold]
+      </Box>
+    </ColorBox>
+    <ColorBox Color="#25252A" OutlineColor="#3a3a42">
+      <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">
+        [bold]Урон атаки[/bold]
+      </Box>
+    </ColorBox>
+    <ColorBox Color="#25252A" OutlineColor="#3a3a42">
+      <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">
+        [bold]Ключевые свойства[/bold]
+      </Box>
+    </ColorBox>
+    <ColorBox Color="#25252A" OutlineColor="#3a3a42">
+      <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">
+        [bold]Газ спор[/bold]
+      </Box>
+    </ColorBox>
 
-  ## 4. Взрывчатая решётка (Explosive Lattice)
-  - [bold]Цвет:[/bold] Красно-оранжевый
-  - [bold]Урон атаки:[/bold] 5 огненного, 150 структурного и детонация взрыва в точке удара (10 физ. урона).
-  - [bold]Свойства:[/bold] Блоб полностью иммунен к взрывам. Склонен разрушать окружение взрывами. Имеет повышенную уязвимость к электричеству и огню.
-  - [bold]Газ капель:[/bold] Капли детонируют при смерти и выделяют смертоносный лексорин.
+    <ColorBox Color="#273114" OutlineColor="#637b19">
+      <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">
+        [bold]1. Реактивные шипы[/bold]
+      </Box>
+    </ColorBox>
+    <ColorBox Color="#1f2024" OutlineColor="#2e3038">
+      <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">
+        8 Ушибы, 8 Порезы, 8 Уколы, 150 Структурные
+      </Box>
+    </ColorBox>
+    <ColorBox Color="#1f2024" OutlineColor="#2e3038">
+      <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">
+        Сбалансированная стартовая мутация без штрафов
+      </Box>
+    </ColorBox>
+    <ColorBox Color="#1f2024" OutlineColor="#2e3038">
+      <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">
+        Плесень
+      </Box>
+    </ColorBox>
 
-  ## 5. Электромагнитная паутина (Electromagnetic Web)
-  - [bold]Цвет:[/bold] Циановый
-  - [bold]Урон атаки:[/bold] 18 урона электрошоком и 150 структурного, с 20% шансом вызывает ЭМИ-импульс.
-  - [bold]Свойства:[/bold] Тайлы создают импульс ЭМИ при разрушении, обесточивая оружие и выводя из строя киборгов и ИПК. Снижен входящий урон от шока.
-  - [bold]Газ капель:[/bold] Выпускает облако проводящей металлической взвеси.
+    <ColorBox Color="#3b2d00" OutlineColor="#937000">
+      <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">
+        [bold]2. Пылающее масло[/bold]
+      </Box>
+    </ColorBox>
+    <ColorBox Color="#1f2024" OutlineColor="#2e3038">
+      <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">
+        15 Термические + поджог, 150 Структурные
+      </Box>
+    </ColorBox>
+    <ColorBox Color="#1f2024" OutlineColor="#2e3038">
+      <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">
+        [color=#98c379]65% термического урона[/color]; [color=#e06c75]150% от обморожения и воды[/color]
+      </Box>
+    </ColorBox>
+    <ColorBox Color="#1f2024" OutlineColor="#2e3038">
+      <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">
+        Флогистон (1000 K)
+      </Box>
+    </ColorBox>
 
-  ## 6. Коматозные волокна (Comatose Fiber)
-  - [bold]Цвет:[/bold] Тёмно-синий
-  - [bold]Урон атаки:[/bold] 22 урона от удушья и 150 структурного.
-  - [bold]Свойства:[/bold] [color=#98c379]Отсутствует штраф на экспансию в открытый космос[/color] (тратит 6 очков вместо 15). Идеально для оплетения внешней обшивки станции.
-  - [bold]Газ капель:[/bold] Распыляет концентрированный ультрахлоральгидрат, моментально усыпляющий атакующих.
+    <ColorBox Color="#291236" OutlineColor="#441e59">
+      <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">
+        [bold]3. Регенеративная материя[/bold]
+      </Box>
+    </ColorBox>
+    <ColorBox Color="#1f2024" OutlineColor="#2e3038">
+      <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">
+        15 Яды + 2.5u лексорина, 120 Структурные
+      </Box>
+    </ColorBox>
+    <ColorBox Color="#1f2024" OutlineColor="#2e3038">
+      <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">
+        [color=#98c379]+1 ресурс за импульс[/color], ускоренное лечение ядра
+      </Box>
+    </ColorBox>
+    <ColorBox Color="#1f2024" OutlineColor="#2e3038">
+      <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">
+        Бикаридин
+      </Box>
+    </ColorBox>
 
-  ## 7. Кольчужное покрытие (Chain Coating)
-  - [bold]Цвет:[/bold] Стальной темно-серый
-  - [bold]Урон атаки:[/bold] 12 дробящего, 12 режущего и 150 структурного.
-  - [bold]Свойства:[/bold] [color=#98c379]Экстремальная броня[/color] (блоб получает всего 15% физического урона и сниженный урон от огня, блобернаут — 20% физического урона). Укреплённые и отражающие клетки дешевле (по 10 очков). Плата за броню: рост обычной клетки стоит на 50% дороже, фабрики и ресурсы дороже, добыча очков снижена, а пульс узлов замедлен до 6 секунд.
-  - [bold]Газ капель:[/bold] Распыляет микролезвия бритвиума, рассекающие тело при движении.
+    <ColorBox Color="#3d1700" OutlineColor="#6e2a00">
+      <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">
+        [bold]4. Взрывчатая решётка[/bold]
+      </Box>
+    </ColorBox>
+    <ColorBox Color="#1f2024" OutlineColor="#2e3038">
+      <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">
+        5 Термические + взрыв (10 Ушибы), 150 Структурные
+      </Box>
+    </ColorBox>
+    <ColorBox Color="#1f2024" OutlineColor="#2e3038">
+      <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">
+        [color=#98c379]Иммунитет к взрывам[/color]; [color=#e06c75]175% термических, 125% электрических[/color]
+      </Box>
+    </ColorBox>
+    <ColorBox Color="#1f2024" OutlineColor="#2e3038">
+      <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">
+        Лексорин (1000 K) + взрыв
+      </Box>
+    </ColorBox>
 
-  ## 8. Жилистые сухожилия (Sinewy Tendons)
-  - [bold]Цвет:[/bold] Малиново-бордовый
-  - [bold]Урон атаки:[/bold] Исцеляет живых гуманоидов на 8 единиц от всех видов урона при атаке, нанося 150 урона конструкциям.
-  - [bold]Свойства:[/bold] [color=#98c379]Сверхактивный рост и орда[/color]: узлы пульсируют каждые 2.5 сек (вместо 4), фабрики производят до 5 спор, а фабрики и ресурсы дешевле (60 и 40). Крайняя уязвимость к огню (множитель х5).
-  - [bold]Газ капель:[/bold] Распыляет ипекак, вызывающий спазмы желудка и неукротимую рвоту.
+    <ColorBox Color="#083b3b" OutlineColor="#0d7777">
+      <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">
+        [bold]5. Электромагнитная паутина[/bold]
+      </Box>
+    </ColorBox>
+    <ColorBox Color="#1f2024" OutlineColor="#2e3038">
+      <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">
+        18 Электрические + 20% ЭМИ, 150 Структурные
+      </Box>
+    </ColorBox>
+    <ColorBox Color="#1f2024" OutlineColor="#2e3038">
+      <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">
+        ЭМИ при смерти тайла, [color=#98c379]50% электрических[/color]; [color=#e06c75]160% термических[/color]
+      </Box>
+    </ColorBox>
+    <ColorBox Color="#1f2024" OutlineColor="#2e3038">
+      <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">
+        Алюминий, железо, уран
+      </Box>
+    </ColorBox>
 
-  ## 9. Едкая слизь (Corrosive Slime)
-  - [bold]Цвет:[/bold] Болотно-зелёный
-  - [bold]Урон атаки:[/bold] [color=#98c379]320 структурного урона[/color], 13 кислотного и 2 клеточного урона.
-  - [bold]Свойства:[/bold] Специализируется на мгновенном проламывании армированных стен, бронестекол и гермозатворов. Стоимость узлов повышена до 100.
-  - [bold]Газ капель:[/bold] Распыляет политриниковую кислоту, разъедающую плоть и костюмы.
+    <ColorBox Color="#12124a" OutlineColor="#191978">
+      <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">
+        [bold]6. Коматозные волокна[/bold]
+      </Box>
+    </ColorBox>
+    <ColorBox Color="#1f2024" OutlineColor="#2e3038">
+      <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">
+        22 Удушение, 150 Структурные
+      </Box>
+    </ColorBox>
+    <ColorBox Color="#1f2024" OutlineColor="#2e3038">
+      <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">
+        [color=#98c379]Рост в открытом космосе без штрафа (6 очков)[/color]
+      </Box>
+    </ColorBox>
+    <ColorBox Color="#1f2024" OutlineColor="#2e3038">
+      <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">
+        Ультрахлоральгидрат
+      </Box>
+    </ColorBox>
 
-  ## 10. Криогенный яд (Cryogenic Poison)
-  - [bold]Цвет:[/bold] Льдисто-голубой
-  - [bold]Урон атаки:[/bold] 16 урона от холода, 4 режущего и 100 структурного.
-  - [bold]Свойства:[/bold] Замораживает ткани противника, снижая его подвижность.
-  - [bold]Газ капель:[/bold] Распыляет фрезиум, мгновенно вызывая экстремальное переохлаждение.
+    <ColorBox Color="#262626" OutlineColor="#3b3b3b">
+      <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">
+        [bold]7. Кольчужное покрытие[/bold]
+      </Box>
+    </ColorBox>
+    <ColorBox Color="#1f2024" OutlineColor="#2e3038">
+      <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">
+        12 Ушибы, 12 Порезы, 150 Структурные
+      </Box>
+    </ColorBox>
+    <ColorBox Color="#1f2024" OutlineColor="#2e3038">
+      <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">
+        [color=#98c379]15-20% физ. урона[/color], [color=#e06c75]дорогой рост и медленные узлы[/color]
+      </Box>
+    </ColorBox>
+    <ColorBox Color="#1f2024" OutlineColor="#2e3038">
+      <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">
+        Бритвиум
+      </Box>
+    </ColorBox>
+
+    <ColorBox Color="#3d0930" OutlineColor="#690f53">
+      <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">
+        [bold]8. Жилистые сухожилия[/bold]
+      </Box>
+    </ColorBox>
+    <ColorBox Color="#1f2024" OutlineColor="#2e3038">
+      <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">
+        Лечит живых (-8), 150 Структурные
+      </Box>
+    </ColorBox>
+    <ColorBox Color="#1f2024" OutlineColor="#2e3038">
+      <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">
+        [color=#98c379]Узлы 3.2 сек, до 5 спор[/color]; [color=#e06c75]х5 термического урона[/color]
+      </Box>
+    </ColorBox>
+    <ColorBox Color="#1f2024" OutlineColor="#2e3038">
+      <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">
+        Ипекак
+      </Box>
+    </ColorBox>
+
+    <ColorBox Color="#3c4528" OutlineColor="#9cae6b">
+      <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">
+        [bold]9. Едкая слизь[/bold]
+      </Box>
+    </ColorBox>
+    <ColorBox Color="#1f2024" OutlineColor="#2e3038">
+      <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">
+        13 Химические, 2 Клеточные, [color=#98c379]320 Структурные[/color]
+      </Box>
+    </ColorBox>
+    <ColorBox Color="#1f2024" OutlineColor="#2e3038">
+      <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">
+        Моментально прогрызает стены; [color=#e06c75]узлы по 100 очков[/color]
+      </Box>
+    </ColorBox>
+    <ColorBox Color="#1f2024" OutlineColor="#2e3038">
+      <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">
+        Политриновая кислота
+      </Box>
+    </ColorBox>
+
+    <ColorBox Color="#233a4f" OutlineColor="#5282ae">
+      <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">
+        [bold]10. Криогенный яд[/bold]
+      </Box>
+    </ColorBox>
+    <ColorBox Color="#1f2024" OutlineColor="#2e3038">
+      <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">
+        16 Обморожение, 4 Порезы, 100 Структурные
+      </Box>
+    </ColorBox>
+    <ColorBox Color="#1f2024" OutlineColor="#2e3038">
+      <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">
+        Замораживает и замедляет противников при атаке
+      </Box>
+    </ColorBox>
+    <ColorBox Color="#1f2024" OutlineColor="#2e3038">
+      <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">
+        Фризиум
+      </Box>
+    </ColorBox>
+
+    <ColorBox Color="#264742" OutlineColor="#65ADA2">
+      <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">
+        [bold]11. Синхронная сетка[/bold]
+      </Box>
+    </ColorBox>
+    <ColorBox Color="#1f2024" OutlineColor="#2e3038">
+      <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">
+        5 Ушибы (+6 за каждый соседний тайл), 150 Структурные
+      </Box>
+    </ColorBox>
+    <ColorBox Color="#1f2024" OutlineColor="#2e3038">
+      <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">
+        [color=#98c379]Делит урон между тайлами[/color]; [color=#e06c75]+25% от огня и взрывов[/color]
+      </Box>
+    </ColorBox>
+    <ColorBox Color="#1f2024" OutlineColor="#2e3038">
+      <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">
+        Токсин
+      </Box>
+    </ColorBox>
+
+    <ColorBox Color="#2e2725" OutlineColor="#4F4441">
+      <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">
+        [bold]12. Сетевые волокна[/bold]
+      </Box>
+    </ColorBox>
+    <ColorBox Color="#1f2024" OutlineColor="#2e3038">
+      <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">
+        12 Ушибы, 12 Термические, 150 Структурные
+      </Box>
+    </ColorBox>
+    <ColorBox Color="#1f2024" OutlineColor="#2e3038">
+      <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">
+        [color=#98c379]+2 ресурса за импульс, сдвиг ядра по своим тайлам[/color]; [color=#e06c75]рост лишь сдвигом ядра или узла[/color]
+      </Box>
+    </ColorBox>
+    <ColorBox Color="#1f2024" OutlineColor="#2e3038">
+      <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">
+        Гистамин
+      </Box>
+    </ColorBox>
+
+    <ColorBox Color="#3b3b00" OutlineColor="#808000">
+      <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">
+        [bold]13. Сорий[/bold]
+      </Box>
+    </ColorBox>
+    <ColorBox Color="#1f2024" OutlineColor="#2e3038">
+      <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">
+        14 Ушибы, 4 Порезы, 150 Структурные
+      </Box>
+    </ColorBox>
+    <ColorBox Color="#1f2024" OutlineColor="#2e3038">
+      <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">
+        С 30% шансом при атаке и при уроне создаёт отбрасывающий вихрь
+      </Box>
+    </ColorBox>
+    <ColorBox Color="#1f2024" OutlineColor="#2e3038">
+      <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">
+        Вода и космическая смазка
+      </Box>
+    </ColorBox>
+
+    <ColorBox Color="#4f4619" OutlineColor="#EFD65A">
+      <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">
+        [bold]14. Энергетическое желе[/bold]
+      </Box>
+    </ColorBox>
+    <ColorBox Color="#1f2024" OutlineColor="#2e3038">
+      <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">
+        14 Удушение + стамина + 25% Электрические, 150 Структурные
+      </Box>
+    </ColorBox>
+    <ColorBox Color="#1f2024" OutlineColor="#2e3038">
+      <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">
+        [color=#98c379]Иммунитет к электричеству[/color]; [color=#e06c75]35 термических от ЭМИ[/color]
+      </Box>
+    </ColorBox>
+    <ColorBox Color="#1f2024" OutlineColor="#2e3038">
+      <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">
+        Немой токсин
+      </Box>
+    </ColorBox>
+
+    <ColorBox Color="#3c3c45" OutlineColor="#AAAABB">
+      <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">
+        [bold]15. Сжатая слизь[/bold]
+      </Box>
+    </ColorBox>
+    <ColorBox Color="#1f2024" OutlineColor="#2e3038">
+      <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">
+        8 Ушибы, 8 Удушение + стамина, 150 Структурные
+      </Box>
+    </ColorBox>
+    <ColorBox Color="#1f2024" OutlineColor="#2e3038">
+      <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">
+        [color=#98c379]20% физ. урона[/color], тушит пожары и заливает пол водой со смазкой
+      </Box>
+    </ColorBox>
+    <ColorBox Color="#1f2024" OutlineColor="#2e3038">
+      <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">
+        Уран
+      </Box>
+    </ColorBox>
+
+    <ColorBox Color="#113163" OutlineColor="#2476f0">
+      <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">
+        [bold]16. Радиоактивный гель[/bold]
+      </Box>
+    </ColorBox>
+    <ColorBox Color="#1f2024" OutlineColor="#2e3038">
+      <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">
+        8 Яды, 6 Ушибы, 6 Радиация + уран, 150 Структурные
+      </Box>
+    </ColorBox>
+    <ColorBox Color="#1f2024" OutlineColor="#2e3038">
+      <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">
+        40% шанс импульса радиации при термическом и электрическом уроне
+      </Box>
+    </ColorBox>
+    <ColorBox Color="#1f2024" OutlineColor="#2e3038">
+      <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">
+        Токсин майндбрейкер
+      </Box>
+    </ColorBox>
+
+    <ColorBox Color="#3d2c2b" OutlineColor="#7B5A57">
+      <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">
+        [bold]17. Репликационная пена[/bold]
+      </Box>
+    </ColorBox>
+    <ColorBox Color="#1f2024" OutlineColor="#2e3038">
+      <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">
+        14 Ушибы, 4 Порезы, 150 Структурные
+      </Box>
+    </ColorBox>
+    <ColorBox Color="#1f2024" OutlineColor="#2e3038">
+      <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">
+        [color=#98c379]Бонус-рост и рост от термического урона[/color]; [color=#e06c75]х2 физ. урон[/color]
+      </Box>
+    </ColorBox>
+    <ColorBox Color="#1f2024" OutlineColor="#2e3038">
+      <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">
+        Нестабильный мутаген
+      </Box>
+    </ColorBox>
+
+    <ColorBox Color="#4f3b16" OutlineColor="#C8963C">
+      <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">
+        [bold]18. Смещающиеся фрагменты[/bold]
+      </Box>
+    </ColorBox>
+    <ColorBox Color="#1f2024" OutlineColor="#2e3038">
+      <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">
+        14 Ушибы, 4 Порезы, 150 Структурные
+      </Box>
+    </ColorBox>
+    <ColorBox Color="#1f2024" OutlineColor="#2e3038">
+      <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">
+        Сдвиг при росте и 35% шанс перестановки при получении урона
+      </Box>
+    </ColorBox>
+    <ColorBox Color="#1f2024" OutlineColor="#2e3038">
+      <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">
+        Слезоточивый газ и токсин хартбрейкер
+      </Box>
+    </ColorBox>
+
+    <ColorBox Color="#543220" OutlineColor="#E88D5D">
+      <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">
+        [bold]19. Распределённые нейроны[/bold]
+      </Box>
+    </ColorBox>
+    <ColorBox Color="#1f2024" OutlineColor="#2e3038">
+      <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">
+        14 Яды, 150 Структурные
+      </Box>
+    </ColorBox>
+    <ColorBox Color="#1f2024" OutlineColor="#2e3038">
+      <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">
+        Добивает в крите и сразу зомбирует за 5 очков, 15% шанс появления споры при гибели тайла
+      </Box>
+    </ColorBox>
+    <ColorBox Color="#1f2024" OutlineColor="#2e3038">
+      <Box Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">
+        Слезоточивый газ и токсин хартбрейкер
+      </Box>
+    </ColorBox>
+  </Table>
+
+  ## Подробное описание химикатов
+
+  <ColorBox Color="#1e2214" OutlineColor="#637b19" Margin="2">
+    <Box Orientation="Vertical" Margin="6">
+      [color=#a3c930][bold]1. Реактивные шипы[/bold][/color]
+      - [bold]Цвет:[/bold] Оливковый
+      - [bold]Урон атаки:[/bold] 8 Ушибы, 8 Порезы, 8 Уколы и 150 Структурные.
+      - [bold]Свойства:[/bold] Сбалансированная базовая мутация со стабильным физическим уроном без штрафов к экономике.
+      - [bold]Газ капель:[/bold] [color=#ebcb8b]Плесень[/color] — вызывает токсическое отравление.
+    </Box>
+  </ColorBox>
+
+  <ColorBox Color="#261f08" OutlineColor="#937000" Margin="2">
+    <Box Orientation="Vertical" Margin="6">
+      [color=#e5c07b][bold]2. Пылающее масло[/bold][/color]
+      - [bold]Цвет:[/bold] Золотисто-коричневый
+      - [bold]Урон атаки:[/bold] 15 Термические и 150 Структурные. Поджигает цели.
+      - [bold]Свойства:[/bold] [color=#98c379]Повышенная стойкость к термическому урону, лазерам и сварке (всего 65% урона).[/color] Идеальный выбор против штурмовиков с лазерными карабинами. [color=#e06c75]Уязвим к обморожению (150% урона) и воде.[/color]
+      - [bold]Газ капель:[/bold] [color=#ebcb8b]Раскалённый флогистон (1000 K)[/color] — устраивает мгновенный пожар.
+    </Box>
+  </ColorBox>
+
+  <ColorBox Color="#21122b" OutlineColor="#441e59" Margin="2">
+    <Box Orientation="Vertical" Margin="6">
+      [color=#c678dd][bold]3. Регенеративная материя[/bold][/color]
+      - [bold]Цвет:[/bold] Тёмно-фиолетовый
+      - [bold]Урон атаки:[/bold] 15 Яды и 120 Структурные. Впрыскивает 2.5u лексорина в кровоток жертвы.
+      - [bold]Свойства:[/bold] [color=#98c379]Каждый ресурсный блок приносит +1 дополнительный ресурс,[/color] а ядро быстро восстанавливает здоровье.
+      - [bold]Газ капель:[/bold] [color=#ebcb8b]Бикаридин[/color] — нейтральное медицинское облако.
+    </Box>
+  </ColorBox>
+
+  <ColorBox Color="#291206" OutlineColor="#6e2a00" Margin="2">
+    <Box Orientation="Vertical" Margin="6">
+      [color=#d19a66][bold]4. Взрывчатая решётка[/bold][/color]
+      - [bold]Цвет:[/bold] Красно-оранжевый
+      - [bold]Урон атаки:[/bold] 5 Термические, 150 Структурные и детонация взрыва в точке удара (10 Ушибы).
+      - [bold]Свойства:[/bold] [color=#98c379]Полный иммунитет к взрывам.[/color] Склонен разрушать окружение взрывами. [color=#e06c75]Повышенная уязвимость к термическому (175%) и электрическому (125%) урону.[/color]
+      - [bold]Газ капель:[/bold] Капли детонируют при смерти и выделяют смертоносный [color=#ebcb8b]Лексорин (1000 K)[/color].
+    </Box>
+  </ColorBox>
+
+  <ColorBox Color="#092626" OutlineColor="#0d7777" Margin="2">
+    <Box Orientation="Vertical" Margin="6">
+      [color=#56b6c2][bold]5. Электромагнитная паутина[/bold][/color]
+      - [bold]Цвет:[/bold] Циановый
+      - [bold]Урон атаки:[/bold] 18 Электрические и 150 Структурные, с 20% шансом вызывает ЭМИ-импульс.
+      - [bold]Свойства:[/bold] Тайлы создают ЭМИ-импульс при разрушении, выводя из строя технику и ИПК. [color=#98c379]Снижен электрический урон (50%).[/color] [color=#e06c75]Повышен термический урон (160%) и урон от ушибов, порезов и уколов (40%).[/color]
+      - [bold]Газ капель:[/bold] Проводящая металлическая взвесь ([color=#ebcb8b]Алюминий, Железо, Уран[/color]).
+    </Box>
+  </ColorBox>
+
+  <ColorBox Color="#101036" OutlineColor="#191978" Margin="2">
+    <Box Orientation="Vertical" Margin="6">
+      [color=#61afef][bold]6. Коматозные волокна[/bold][/color]
+      - [bold]Цвет:[/bold] Тёмно-синий
+      - [bold]Урон атаки:[/bold] 22 Удушение и 150 Структурные.
+      - [bold]Свойства:[/bold] [color=#98c379]Отсутствует штраф на экспансию в открытый космос[/color] (6 очков вместо 15). Идеально для оплетения внешней обшивки станции.
+      - [bold]Газ капель:[/bold] [color=#ebcb8b]Ультрахлоральгидрат[/color] — моментально усыпляет атакующих.
+    </Box>
+  </ColorBox>
+
+  <ColorBox Color="#1d1e22" OutlineColor="#3b3b3b" Margin="2">
+    <Box Orientation="Vertical" Margin="6">
+      [color=#abb2bf][bold]7. Кольчужное покрытие[/bold][/color]
+      - [bold]Цвет:[/bold] Стальной темно-серый
+      - [bold]Урон атаки:[/bold] 12 Ушибы, 12 Порезы и 150 Структурные.
+      - [bold]Свойства:[/bold] [color=#98c379]Экстремальная броня[/color] (15% ушибов, порезов и уколов и 50% термического урона по блобу; 20% по блобернауту), укреплённые и отражающие тайлы дешевле (10 очков). [color=#e06c75]Рост обычных клеток дороже в 1.5 раза, фабрики и ресурсы дороже (100 и 85), добыча ресурсов ниже (-1), пульс узлов замедлен до 7.5 секунд.[/color]
+      - [bold]Газ капель:[/bold] [color=#ebcb8b]Бритвиум[/color] — микролезвия, наносящие порезы.
+    </Box>
+  </ColorBox>
+
+  <ColorBox Color="#2b0923" OutlineColor="#690f53" Margin="2">
+    <Box Orientation="Vertical" Margin="6">
+      [color=#e06c75][bold]8. Жилистые сухожилия[/bold][/color]
+      - [bold]Цвет:[/bold] Малиново-бордовый
+      - [bold]Урон атаки:[/bold] Исцеляет живых гуманоидов на 8 единиц по всем типам урона, но наносит 150 Структурные.
+      - [bold]Свойства:[/bold] [color=#98c379]Сверхактивный рост и орда[/color]: узлы пульсируют каждые 3.2 сек, фабрики производят до 5 спор, фабрики и ресурсы дешевле (60 и 40). [color=#e06c75]Крайняя уязвимость к термическому урону (х5) и дорогие укреплённые клетки.[/color]
+      - [bold]Газ капель:[/bold] [color=#ebcb8b]Ипекак[/color] — вызывает спазмы желудка и неукротимую рвоту.
+    </Box>
+  </ColorBox>
+
+  <ColorBox Color="#242919" OutlineColor="#9cae6b" Margin="2">
+    <Box Orientation="Vertical" Margin="6">
+      [color=#98c379][bold]9. Едкая слизь[/bold][/color]
+      - [bold]Цвет:[/bold] Болотно-зелёный
+      - [bold]Урон атаки:[/bold] [color=#98c379]320 Структурные[/color], 13 Химические и 2 Клеточные.
+      - [bold]Свойства:[/bold] Мгновенно проламывает армированные стены, бронестёкла и гермозатворы. [color=#e06c75]Стоимость размещения узлов повышена до 100.[/color]
+      - [bold]Газ капель:[/bold] [color=#ebcb8b]Политриниковая кислота[/color] — наносит химические повреждения плоти и костюмам.
+    </Box>
+  </ColorBox>
+
+  <ColorBox Color="#152433" OutlineColor="#5282ae" Margin="2">
+    <Box Orientation="Vertical" Margin="6">
+      [color=#7ec0ee][bold]10. Криогенный яд[/bold][/color]
+      - [bold]Цвет:[/bold] Льдисто-голубой
+      - [bold]Урон атаки:[/bold] 16 Обморожение, 4 Порезы и 100 Структурные.
+      - [bold]Свойства:[/bold] Замораживает ткани противника, снижая его подвижность.
+      - [bold]Газ капель:[/bold] [color=#ebcb8b]Фризиум[/color] — мгновенно вызывает экстремальное обморожение.
+    </Box>
+  </ColorBox>
+
+  <ColorBox Color="#152b27" OutlineColor="#65ADA2" Margin="2">
+    <Box Orientation="Vertical" Margin="6">
+      [color=#65ADA2][bold]11. Синхронная сетка[/bold][/color]
+      - [bold]Цвет:[/bold] Бирюзово-зелёный
+      - [bold]Урон атаки:[/bold] 5 Ушибы и 150 Структурные, плюс [color=#98c379]+6 Ушибы за каждый соседний с целью тайл блоба[/color] (все соседние тайлы атакуют синхронно).
+      - [bold]Свойства:[/bold] [color=#98c379]Распределяет получаемый боевой урон между соседними тайлами[/color], резко повышая живучесть плотной массы (ядро и узлы урон не делят). Не атакует уже мёртвых существ. [color=#e06c75]Получает на 25% больше термического урона и урона от взрывов.[/color]
+      - [bold]Газ капель:[/bold] [color=#ebcb8b]Токсин[/color] — базовый токсичный реагент (наносит яды в крови).
+    </Box>
+  </ColorBox>
+
+  <ColorBox Color="#211c1b" OutlineColor="#4F4441" Margin="2">
+    <Box Orientation="Vertical" Margin="6">
+      [color=#b89f98][bold]12. Сетевые волокна[/bold][/color]
+      - [bold]Цвет:[/bold] Тёмно-бурый
+      - [bold]Урон атаки:[/bold] [color=#98c379]12 Ушибы, 12 Термические[/color] и 150 Структурные.
+      - [bold]Свойства:[/bold] [color=#98c379]Ускоренная добыча ресурсов (+2 за импульс) и регенерация ядра.[/color] Также ядро можно перемещать по соседним своим тайлам (5 очков за шаг). [color=#e06c75]Автоматический рост отключён:[/color] ручное расширение возможно только рядом с ядром или узлом — оно перемещает ядро или узел на новую клетку, оставляя позади обычный тайл.
+      - [bold]Газ капель:[/bold] [color=#ebcb8b]Гистамин[/color] — вызывает ушибы, а при накоплении в крови добавляет удушение и яды.
+    </Box>
+  </ColorBox>
+
+  <ColorBox Color="#262608" OutlineColor="#808000" Margin="2">
+    <Box Orientation="Vertical" Margin="6">
+      [color=#bdb76b][bold]13. Сорий[/bold][/color]
+      - [bold]Цвет:[/bold] Оливково-жёлтый
+      - [bold]Урон атаки:[/bold] 14 Ушибы, 4 Порезы и 150 Структурные.
+      - [bold]Свойства:[/bold] [color=#98c379]Сориумный вихрь:[/color] с 30% шансом при атаке и при получении урона тайлами отбрасывает незакреплённые предметы и бойцов во все стороны.
+      - [bold]Газ капель:[/bold] [color=#ebcb8b]Вода и космическая смазка[/color] — заливает пол и сбивает противников с ног.
+    </Box>
+  </ColorBox>
+
+  <ColorBox Color="#2e2912" OutlineColor="#EFD65A" Margin="2">
+    <Box Orientation="Vertical" Margin="6">
+      [color=#EFD65A][bold]14. Энергетическое желе[/bold][/color]
+      - [bold]Цвет:[/bold] Ярко-жёлтый
+      - [bold]Урон атаки:[/bold] 14 Удушение, сильный урон выносливости и 150 Структурные; с 25% шансом бьёт цель электричеством.
+      - [bold]Свойства:[/bold] [color=#98c379]Полная невосприимчивость к электрическому урону.[/color] При разрушении тайлы с 30% шансом искрят. [color=#e06c75]Сильно уязвим к ЭМИ (35 термического урона от импульса).[/color]
+      - [bold]Газ капель:[/bold] [color=#ebcb8b]Немой токсин[/color] — лишает пострадавших речи.
+    </Box>
+  </ColorBox>
+
+  <ColorBox Color="#26262b" OutlineColor="#AAAABB" Margin="2">
+    <Box Orientation="Vertical" Margin="6">
+      [color=#d8d8e8][bold]15. Сжатая слизь[/bold][/color]
+      - [bold]Цвет:[/bold] Серебристо-серый
+      - [bold]Урон атаки:[/bold] 8 Ушибы, 8 Удушение, урон выносливости и 150 Структурные.
+      - [bold]Свойства:[/bold] [color=#98c379]Повышенная стойкость к ушибам, порезам и уколам (20% входящего урона).[/color] Тушит пожары и заливает пол водой и смазкой при атаках, повреждениях и разрушении.
+      - [bold]Газ капель:[/bold] [color=#ebcb8b]Уран[/color] — наносит радиационное поражение.
+    </Box>
+  </ColorBox>
+
+  <ColorBox Color="#0d1e3b" OutlineColor="#2476f0" Margin="2">
+    <Box Orientation="Vertical" Margin="6">
+      [color=#4d94ff][bold]16. Радиоактивный гель[/bold][/color]
+      - [bold]Цвет:[/bold] Ярко-синий
+      - [bold]Урон атаки:[/bold] 8 Яды, 6 Ушибы, 6 Радиация и 150 Структурные. Впрыскивает уран в кровоток цели.
+      - [bold]Свойства:[/bold] При получении термического или электрического урона с 40% шансом испускает [color=#98c379]импульс радиации[/color] вокруг тайла.
+      - [bold]Газ капель:[/bold] [color=#ebcb8b]Токсин майндбрейкер[/color] — вызывает сильные галлюцинации.
+    </Box>
+  </ColorBox>
+
+  <ColorBox Color="#261c1b" OutlineColor="#7B5A57" Margin="2">
+    <Box Orientation="Vertical" Margin="6">
+      [color=#b88d89][bold]17. Репликационная пена[/bold][/color]
+      - [bold]Цвет:[/bold] Коричнево-бурый
+      - [bold]Урон атаки:[/bold] 14 Ушибы, 4 Порезы и 150 Структурные.
+      - [bold]Свойства:[/bold] [color=#98c379]С 30% шансом бесплатно отращивает дополнительный тайл при росте[/color] и с 50% шансом мгновенно расширяется от термического урона. [color=#e06c75]Получает вдвое больше ушибов, порезов и уколов (70%).[/color]
+      - [bold]Газ капель:[/bold] [color=#ebcb8b]Нестабильный мутаген[/color] — вызывает мутации и генетические повреждения.
+    </Box>
+  </ColorBox>
+
+  <ColorBox Color="#2e2310" OutlineColor="#C8963C" Margin="2">
+    <Box Orientation="Vertical" Margin="6">
+      [color=#C8963C][bold]18. Смещающиеся фрагменты[/bold][/color]
+      - [bold]Цвет:[/bold] Золотисто-охристый
+      - [bold]Урон атаки:[/bold] 14 Ушибы, 4 Порезы и 150 Структурные.
+      - [bold]Свойства:[/bold] [color=#98c379]Подвижная структура:[/color] при расширении сдвигает обычный или укреплённый тайл вперёд, а при получении урона с 35% шансом меняет повреждённый тайл местами с соседним.
+      - [bold]Газ капель:[/bold] [color=#ebcb8b]Слезоточивый газ и токсин хартбрейкер[/color] — ослепляет и блокирует дыхание (удушение).
+    </Box>
+  </ColorBox>
+
+  <ColorBox Color="#301e14" OutlineColor="#E88D5D" Margin="2">
+    <Box Orientation="Vertical" Margin="6">
+      [color=#E88D5D][bold]19. Распределённые нейроны[/bold][/color]
+      - [bold]Цвет:[/bold] Персиково-оранжевый
+      - [bold]Урон атаки:[/bold] 14 Яды и 150 Структурные.
+      - [bold]Свойства:[/bold] [color=#98c379]Добивает гуманоидов в критическом состоянии[/color] и за 5 ресурсов сразу выпускает спору на голову мёртвой цели для моментального зомбирования. При разрушении тайла с 15% шансом выпускает спору.
+      - [bold]Газ капель:[/bold] [color=#ebcb8b]Слезоточивый газ и токсин хартбрейкер[/color] — ослепляет и блокирует дыхание (удушение).
+    </Box>
+  </ColorBox>
 </Document>
