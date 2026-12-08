@@ -150,7 +150,6 @@
     - SlowedDown
   - type: MeleeWeapon
     hidden: false
-    canWideSwing: false
     altDisarm: false
     autoAttack: true
     attackRate: 1.8
@@ -162,6 +161,7 @@
         Structural: 200
     soundHit: /Audio/ADT/Heretic/goresplat.ogg
     animation: WeaponArcSmash
+  - type: ADTNoWideAttack
   - type: Tag
     tags:
     - CannotSuicide
@@ -211,7 +211,6 @@
   - type: Puller
     needsHands: false
   - type: Pullable
-    canBeGrabbed: false
   - type: ThermalVision
     state: Full
     innate: true
