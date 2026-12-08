@@ -488,6 +488,18 @@
         },
         {
             "name": "evilsovietbunny-equipped-HELMET",
+            "name": "plushie_flaio"
+        },
+        {
+            "name": "flaio-inhand-left",
+            "directions": 4
+        },
+        {
+            "name": "flaio-inhand-right",
+            "directions": 4
+        },
+        {
+            "name": "flaio-equipped-HELMET",
             "directions": 4
         }
     ]

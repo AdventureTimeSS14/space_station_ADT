@@ -1,0 +1,51 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 RMC-14, https://github.com/RMC-14/RMC-14
+
+- type: entity
+  id: ADTEffectHandEmoteBase
+  abstract: true
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: TimedDespawn
+    lifetime: 20
+  - type: Sprite
+    offset: 0, 0.65
+    sprite: ADT/Effects/hand_emotes.rsi
+    noRot: true
+    drawdepth: Effects
+  - type: EffectVisuals
+  - type: Tag
+    tags:
+    - HideContextMenu
+
+- type: entity
+  parent: ADTEffectHandEmoteBase
+  id: ADTEffectFistbump
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    state: emote_fistbump
+
+- type: entity
+  parent: ADTEffectHandEmoteBase
+  id: ADTEffectHighfive
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    state: emote_highfive
+
+- type: entity
+  parent: ADTEffectHandEmoteBase
+  id: ADTEffectHug
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    state: emote_hug
+
+- type: entity
+  parent: ADTEffectHandEmoteBase
+  id: ADTEffectHandshake
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    state: emote_handshake

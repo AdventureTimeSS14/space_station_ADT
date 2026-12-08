@@ -1,4 +1,3 @@
-
 - type: entity
   id: ADTRandomHumanoidSpawnerERTLeader
   name: ERT leader
@@ -45,9 +44,9 @@
     - Shadekin
     - Arachnid
     - Reptilian
+    - SlimePerson
     - Felinid
     - Resomi
-    - SlimePerson
     - Dwarf
     - IPC
     - DraskSpecies # ADT-Tweak-end
@@ -468,11 +467,11 @@
     - Moth
     - VulpkaninSpecies
     - Shadekin
-    - Felinid
-    - Resomi
     - Arachnid
     - Reptilian
     - SlimePerson
+    - Felinid
+    - Resomi
     - Dwarf
     - IPC
     - DraskSpecies # ADT-Tweak-end
@@ -574,9 +573,9 @@
     - Shadekin
     - Arachnid
     - Reptilian
+    - SlimePerson
     - Felinid
     - Resomi
-    - SlimePerson
     - Dwarf
     - IPC
     - DraskSpecies # ADT-Tweak-end
@@ -604,7 +603,7 @@
 - type: randomHumanoidSettings
   id: ADTCentcomInspectorSettings
   parent: EventHumanoidMindShielded
-  speciesBlacklist:
+  speciesBlacklist: # ADT-Tweak-start
     - Diona
     - Vox
     - KoboltSpecies
@@ -623,7 +622,7 @@
     - Resomi
     - Dwarf
     - IPC
-    - DraskSpecies
+    - DraskSpecies # ADT-Tweak-end
   components:
     - type: Loadout
       prototypes: [ ADTCentComInspectorGear ]
@@ -642,7 +641,7 @@
 - type: randomHumanoidSettings
   id: ADTCentcomInquisitorSettings
   parent: EventHumanoidMindShielded
-  speciesBlacklist:
+  speciesBlacklist: # ADT-Tweak-start
     - Diona
     - Vox
     - KoboltSpecies
@@ -661,7 +660,7 @@
     - Resomi
     - Dwarf
     - IPC
-    - DraskSpecies
+    - DraskSpecies # ADT-Tweak-end
   components:
     - type: Loadout
       prototypes: [ ADTInquisitorGear ]
@@ -731,7 +730,7 @@
     - Resomi
     - Dwarf
     - IPC
-    - DraskSpecies
+    - DraskSpecies # ADT-Tweak-end
   parent: EventHumanoidMindShielded
   components: # ADT-Remove-Ghostrole
     - type: Loadout
@@ -751,7 +750,7 @@
 - type: randomHumanoidSettings
   id: ADTSODOfficerSettings
   parent: EventHumanoidMindShielded
-  speciesBlacklist:
+  speciesBlacklist: # ADT-Tweak-start
     - Diona
     - Vox
     - KoboltSpecies
@@ -770,7 +769,7 @@
     - Resomi
     - Dwarf
     - IPC
-    - DraskSpecies
+    - DraskSpecies # ADT-Tweak-end
   components:
     - type: Loadout
       prototypes: [ ADTSODOfficerGear ]

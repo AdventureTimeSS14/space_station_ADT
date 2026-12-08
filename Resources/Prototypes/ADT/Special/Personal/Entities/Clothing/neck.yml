@@ -284,6 +284,20 @@
   - type: Item
     size: Normal
 
+#sad_boi1337
+- type: entity
+  parent: ADTSponsorClothingNeckBase
+  id: ADTClothingNeckScarfSadBoi
+  name: M.E.R.C. scarf
+  description: M.E.R.C. scarf
+  suffix: Personal, sad_boi1337
+  components:
+  - type: Sprite
+    sprite: ADT/Special/Personal/SadBoi1337/scarf.rsi
+  - type: Clothing
+    sprite: ADT/Special/Personal/SadBoi1337/scarf.rsi
+
+#Cethet
 - type: entity
   parent: ADTSponsorClothingNeckBase
   id: ADTClothingNeckFurOvercoatCethet
