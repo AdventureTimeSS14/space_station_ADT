@@ -60,14 +60,18 @@ public sealed class HandEmotesUiSystem : EntitySystem
 
         _menuTarget = target;
         _menu = new SimpleRadialMenu();
-        _menu.Track(target);
         _menu.SetButtons(models);
         _menu.OnClose += CloseMenu;
 
         if (_cfg.GetCVar(ADTCCVars.CenterRadialMenu))
+        {
             _menu.OpenCentered();
+        }
         else
+        {
+            _menu.Track(target);
             _menu.OpenOverMouseScreenPosition();
+        }
     }
 
     private void Select(EntityUid target, HandEmotePrototype emote)
