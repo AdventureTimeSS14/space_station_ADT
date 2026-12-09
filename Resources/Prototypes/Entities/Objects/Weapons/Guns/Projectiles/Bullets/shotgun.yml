@@ -223,33 +223,35 @@
       types:
         Heat: 5
 
-- type: entity
-  parent: BaseBulletUranium
-  id: PelletShotgunUranium
-  categories: [ HideSpawnMenu ]
-  name: pellet (.50 uranium)
-  components:
-  #ADT-Tweak-Start
-  - type: Sprite
-    sprite: Objects/Weapons/Guns/Projectiles/projectiles2.rsi
-    layers:
-    - state: uranium
-  #ADT-Tweak-End
-  - type: Projectile
-    damage:
-      types:
-        Radiation: 5
-        Piercing: 5
-
-- type: entity
-  parent: PelletShotgunUranium
-  id: PelletShotgunUraniumSpread
-  categories: [ HideSpawnMenu ]
-  components:
-  - type: ProjectileSpread
-    proto: PelletShotgunUranium
-    count: 5
-    spread: 6
+# ADT-Tweak-Start
+# - type: entity
+#   parent: BaseBulletUranium
+#   id: PelletShotgunUranium
+#   categories: [ HideSpawnMenu ]
+#   name: pellet (.50 uranium)
+#   components:
+#   #ADT-Tweak-Start
+#   - type: Sprite
+#     sprite: Objects/Weapons/Guns/Projectiles/projectiles2.rsi
+#     layers:
+#     - state: uranium
+#   #ADT-Tweak-End
+#   - type: Projectile
+#     damage:
+#       types:
+#         Radiation: 5
+#         Piercing: 5
+#
+# - type: entity
+#   parent: PelletShotgunUranium
+#   id: PelletShotgunUraniumSpread
+#   categories: [ HideSpawnMenu ]
+#   components:
+#   - type: ProjectileSpread
+#     proto: PelletShotgunUranium
+#     count: 5
+#     spread: 6
+# ADT-Tweak-End
 
 - type: entity
   parent: BaseBullet

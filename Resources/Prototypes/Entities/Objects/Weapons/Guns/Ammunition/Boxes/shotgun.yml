@@ -126,25 +126,27 @@
         map: ["enum.GunVisualLayers.Mag"]
       - state: incendiary
 
-- type: entity
-  parent: AmmoProviderShotgunShell
-  id: BoxShotgunUranium
-  name: ammunition box (.50 uranium)
-  description: A cardboard box of .50 shotgun shells. Intended to hold exotic uranium-core ammunition.
-  components:
-    - type: BallisticAmmoProvider
-      proto: ShellShotgunUranium
-    - type: MagazineVisuals
-      magState: mag-alt  # ADT TWEAK - Откат кабинетных спрайтов
-      steps: 5
-      zeroVisible: false
-    - type: Sprite
-      layers:
-      - state: base
-        map: ["enum.GunVisualLayers.Base"]
-      - state: mag-alt-1  # ADT TWEAK - Откат кабинетных спрайтов
-        map: ["enum.GunVisualLayers.Mag"]
-      - state: uranium
+# ADT-Tweak-Start
+# - type: entity
+#   parent: AmmoProviderShotgunShell
+#   id: BoxShotgunUranium
+#   name: ammunition box (.50 uranium)
+#   description: A cardboard box of .50 shotgun shells. Intended to hold exotic uranium-core ammunition.
+#   components:
+#     - type: BallisticAmmoProvider
+#       proto: ShellShotgunUranium
+#     - type: MagazineVisuals
+#       magState: mag-alt  # ADT TWEAK - Откат кабинетных спрайтов
+#       steps: 5
+#       zeroVisible: false
+#     - type: Sprite
+#       layers:
+#       - state: base
+#         map: ["enum.GunVisualLayers.Base"]
+#       - state: mag-alt-1  # ADT TWEAK - Откат кабинетных спрайтов
+#         map: ["enum.GunVisualLayers.Mag"]
+#       - state: uranium
+# ADT-Tweak-End
 
 - type: entity
   parent: AmmoProviderShotgunShell

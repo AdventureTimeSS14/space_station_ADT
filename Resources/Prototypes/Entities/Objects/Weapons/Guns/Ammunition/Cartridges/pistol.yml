@@ -58,21 +58,23 @@
         map: [ "enum.AmmoVisualLayers.Tip" ]
         color: "#ff6e52"
 
-- type: entity
-  id: CartridgePistolUranium
-  name: cartridge (.35 auto uranium)
-  description: Arguably the most popular caliber on the market, used by all manner of pistols and submachine guns. Uranium ammunition replaces the lead core of the bullet with fissile material, irradiating targets from the inside.
-  parent: BaseCartridgePistol
-  components:
-  - type: CartridgeAmmo
-    proto: BulletPistolUranium
-  - type: Sprite
-    layers:
-      - state: base
-        map: [ "enum.AmmoVisualLayers.Base" ]
-      - state: tip
-        map: [ "enum.AmmoVisualLayers.Tip" ]
-        color: "#65fe08"
+# ADT-Tweak-Start
+# - type: entity
+#   id: CartridgePistolUranium
+#   name: cartridge (.35 auto uranium)
+#   description: Arguably the most popular caliber on the market, used by all manner of pistols and submachine guns. Uranium ammunition replaces the lead core of the bullet with fissile material, irradiating targets from the inside.
+#   parent: BaseCartridgePistol
+#   components:
+#   - type: CartridgeAmmo
+#     proto: BulletPistolUranium
+#   - type: Sprite
+#     layers:
+#       - state: base
+#         map: [ "enum.AmmoVisualLayers.Base" ]
+#       - state: tip
+#         map: [ "enum.AmmoVisualLayers.Tip" ]
+#         color: "#65fe08"
+# ADT-Tweak-End
 
 - type: entity
   parent: BaseCartridgePistol

@@ -34,14 +34,16 @@
         # Heat: 14
         Heat: 2 # ADT-Tweak
 
-- type: entity
-  parent: BaseBulletUranium
-  id: BulletPistolUranium
-  categories: [ HideSpawnMenu ]
-  name: bullet (.35 auto uranium)
-  components:
-  - type: Projectile
-    damage:
-      types:
-        Radiation: 6
-        Piercing: 8 # ADT-Tweak 10 -> 8
+# ADT-Tweak-Start
+# - type: entity
+#   parent: BaseBulletUranium
+#   id: BulletPistolUranium
+#   categories: [ HideSpawnMenu ]
+#   name: bullet (.35 auto uranium)
+#   components:
+#   - type: Projectile
+#     damage:
+#       types:
+#         Radiation: 6
+#         Piercing: 8 # ADT-Tweak 10 -> 8
+# ADT-Tweak-End

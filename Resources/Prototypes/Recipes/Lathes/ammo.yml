@@ -56,14 +56,16 @@
     Steel: 25 #ADT Tweak
     Lead: 150 #ADT-BFUU-Tweak
 
-- type: latheRecipe
-  parent: BaseAmmoRecipe
-  id: MagazineRifleUranium
-  result: MagazineRifleUranium
-  materials:
-    Steel: 25 #ADT-BFUU-Tweak
-    Plastic: 300
-    Uranium: 300
+# ADT-Tweak-Start
+# - type: latheRecipe
+#   parent: BaseAmmoRecipe
+#   id: MagazineRifleUranium
+#   result: MagazineRifleUranium
+#   materials:
+#     Steel: 25 #ADT-BFUU-Tweak
+#     Plastic: 300
+#     Uranium: 300
+# ADT-Tweak-End
 
 - type: latheRecipe
   parent: BaseAmmoBoxRecipe
@@ -89,14 +91,16 @@
     Steel: 25 #ADT-BFUU-Tweak-start
     Lead: 250 #ADT-BFUU-Tweak-end
 
-- type: latheRecipe
-  parent: BaseAmmoBoxRecipe
-  id: MagazineBoxRifleUranium
-  result: MagazineBoxRifleUranium
-  materials:
-    Steel: 25 #ADT-BFUU-Tweak
-    Plastic: 500
-    Uranium: 500
+# ADT-Tweak-Start
+# - type: latheRecipe
+#   parent: BaseAmmoBoxRecipe
+#   id: MagazineBoxRifleUranium
+#   result: MagazineBoxRifleUranium
+#   materials:
+#     Steel: 25 #ADT-BFUU-Tweak
+#     Plastic: 500
+#     Uranium: 500
+# ADT-Tweak-End
 
 # .25 Caseless
 - type: latheRecipe
@@ -139,15 +143,17 @@
     Steel: 200 #ADT-BFUU-Tweak-start
     Lead: 250 #ADT-BFUU-Tweak-end
 
-- type: latheRecipe
-  parent: BaseAmmoRecipe
-  id: MagazineLightRifleUranium
-  result: MagazineLightRifleUranium
-  materials:
-    Steel: 200 #ADT-BFUU-Tweak-start
-    Lead: 150 #ADT-BFUU-Tweak-end
-    Plastic: 360
-    Uranium: 360
+# ADT-Tweak-Start
+# - type: latheRecipe
+#   parent: BaseAmmoRecipe
+#   id: MagazineLightRifleUranium
+#   result: MagazineLightRifleUranium
+#   materials:
+#     Steel: 200 #ADT-BFUU-Tweak-start
+#     Lead: 150 #ADT-BFUU-Tweak-end
+#     Plastic: 360
+#     Uranium: 360
+# ADT-Tweak-End
 
 - type: latheRecipe
   parent: BaseAmmoBoxRecipe
@@ -174,15 +180,17 @@
     Steel: 500 #ADT-BFUU-Tweak-start
     Lead: 300 #ADT-BFUU-Tweak-end
 
-- type: latheRecipe
-  parent: BaseAmmoBoxRecipe
-  id: MagazineBoxLightRifleUranium
-  result: MagazineBoxLightRifleUranium
-  materials:
-    Steel: 500 #ADT-BFUU-Tweak-start
-    Lead: 200 #ADT-BFUU-Tweak-end
-    Plastic: 600
-    Uranium: 600
+# ADT-Tweak-Start
+# - type: latheRecipe
+#   parent: BaseAmmoBoxRecipe
+#   id: MagazineBoxLightRifleUranium
+#   result: MagazineBoxLightRifleUranium
+#   materials:
+#     Steel: 500 #ADT-BFUU-Tweak-start
+#     Lead: 200 #ADT-BFUU-Tweak-end
+#     Plastic: 600
+#     Uranium: 600
+# ADT-Tweak-End
 
 # .35 Auto
 - type: latheRecipe
@@ -217,15 +225,17 @@
     Steel: 25  #ADT-BFUU-Tweak-start
     Lead: 85 #ADT-BFUU-Tweak-end
 
-- type: latheRecipe
-  parent: BaseAmmoRecipe
-  id: MagazinePistolUranium
-  result: MagazinePistolUranium
-  materials:
-    Steel: 25  #ADT-BFUU-Tweak-start
-    Lead: 25 #ADT-BFUU-Tweak-end
-    Plastic: 65
-    Uranium: 120
+# ADT-Tweak-Start
+# - type: latheRecipe
+#   parent: BaseAmmoRecipe
+#   id: MagazinePistolUranium
+#   result: MagazinePistolUranium
+#   materials:
+#     Steel: 25  #ADT-BFUU-Tweak-start
+#     Lead: 25 #ADT-BFUU-Tweak-end
+#     Plastic: 65
+#     Uranium: 120
+# ADT-Tweak-End
 
 - type: latheRecipe
   parent: BaseEmptyAmmoRecipe
@@ -259,15 +269,17 @@
     Steel: 150
     Lead: 100 #ADT-BFUU-Tweak
 
-- type: latheRecipe
-  parent: BaseAmmoRecipe
-  id: MagazinePistolSubMachineGunUranium
-  result: MagazinePistolSubMachineGunUranium
-  materials:
-    Steel: 30 #ADT-BFUU-Tweak-start
-    Lead: 25 #ADT-BFUU-Tweak-end
-    Plastic: 250
-    Uranium: 250
+# ADT-Tweak-Start
+# - type: latheRecipe
+#   parent: BaseAmmoRecipe
+#   id: MagazinePistolSubMachineGunUranium
+#   result: MagazinePistolSubMachineGunUranium
+#   materials:
+#     Steel: 30 #ADT-BFUU-Tweak-start
+#     Lead: 25 #ADT-BFUU-Tweak-end
+#     Plastic: 250
+#     Uranium: 250
+# ADT-Tweak-End
 
 - type: latheRecipe
   parent: BaseEmptyAmmoRecipe
@@ -308,14 +320,16 @@
     Steel: 30 #ADT-BFUU-Tweak-start
     Lead: 300 #ADT-BFUU-Tweak-end
 
-- type: latheRecipe
-  parent: BaseAmmoBoxRecipe
-  id: MagazineBoxPistolUranium
-  result: MagazineBoxPistolUranium
-  materials:
-    Steel: 300 #ADT-BFUU-Tweak
-    Plastic: 300
-    Uranium: 600
+# ADT-Tweak-Start
+# - type: latheRecipe
+#   parent: BaseAmmoBoxRecipe
+#   id: MagazineBoxPistolUranium
+#   result: MagazineBoxPistolUranium
+#   materials:
+#     Steel: 300 #ADT-BFUU-Tweak
+#     Plastic: 300
+#     Uranium: 600
+# ADT-Tweak-End
 
 # .45 Magnum
 - type: latheRecipe
@@ -350,15 +364,17 @@
     Steel: 50
     Lead: 50 #ADT-BFUU-Tweak
 
-- type: latheRecipe
-  parent: BaseAmmoRecipe
-  id: SpeedLoaderMagnumUranium
-  result: SpeedLoaderMagnumUranium
-  materials:
-    Steel: 50 #ADT-BFUU-Tweak-start
-    Lead: 50 #ADT-BFUU-Tweak-end
-    Plastic: 150
-    Uranium: 110
+# ADT-Tweak-Start
+# - type: latheRecipe
+#   parent: BaseAmmoRecipe
+#   id: SpeedLoaderMagnumUranium
+#   result: SpeedLoaderMagnumUranium
+#   materials:
+#     Steel: 50 #ADT-BFUU-Tweak-start
+#     Lead: 50 #ADT-BFUU-Tweak-end
+#     Plastic: 150
+#     Uranium: 110
+# ADT-Tweak-End
 
 - type: latheRecipe
   parent: BaseAmmoBoxRecipe
@@ -384,14 +400,16 @@
     Steel: 200 #ADT-BFUU-Tweak-start
     Lead: 60 #ADT-BFUU-Tweak-end
 
-- type: latheRecipe
-  parent: BaseAmmoBoxRecipe
-  id: MagazineBoxMagnumUranium
-  result: MagazineBoxMagnumUranium
-  materials:
-    Steel: 200 #ADT-BFUU-Tweak
-    Plastic: 240
-    Uranium: 180
+# ADT-Tweak-Start
+# - type: latheRecipe
+#   parent: BaseAmmoBoxRecipe
+#   id: MagazineBoxMagnumUranium
+#   result: MagazineBoxMagnumUranium
+#   materials:
+#     Steel: 200 #ADT-BFUU-Tweak
+#     Plastic: 240
+#     Uranium: 180
+# ADT-Tweak-End
 
 # .50 Shell
 - type: latheRecipe
@@ -465,16 +483,18 @@
     Steel: 200 #ADT-BFUU-Tweak-start
     Lead: 80 #ADT-BFUU-Tweak-end
 
-- type: latheRecipe
-  parent: BaseAmmoBoxRecipe
-  id: BoxShotgunUranium
-  result: BoxShotgunUranium
-  materials:
-    Steel: 200 #ADT-BFUU-Tweak-start
-    Lead: 80
-    Copper: 100 #ADT-BFUU-Tweak-end
-    Plastic: 320
-    Uranium: 240
+# ADT-Tweak-Start
+# - type: latheRecipe
+#   parent: BaseAmmoBoxRecipe
+#   id: BoxShotgunUranium
+#   result: BoxShotgunUranium
+#   materials:
+#     Steel: 200 #ADT-BFUU-Tweak-start
+#     Lead: 80
+#     Copper: 100 #ADT-BFUU-Tweak-end
+#     Plastic: 320
+#     Uranium: 240
+# ADT-Tweak-End
 
 - type: latheRecipe
   parent: BaseAmmoBoxRecipe

@@ -1225,3 +1225,41 @@ BookConarex: BookRandomStory
 BookGefest: BookRandomStory
 BookSaibasan: BookRandomStory
 
+# ADT-Tweak 2026-12-09
+BaseBulletUranium: null
+BulletLightRifleUranium: null
+BulletMagnumUranium: null
+BulletPistolUranium: null
+BulletRifleUranium: null
+PelletShotgunUranium: null
+PelletShotgunUraniumSpread: null
+CartridgeLightRifleUranium: null
+CartridgeMagnumUranium: null
+CartridgePistolUranium: null
+CartridgeRifleUranium: null
+ShellShotgunUranium: null
+MagazineLightRifleUranium: null
+MagazineMagnumUranium: null
+MagazinePistolSubMachineGunUranium: null
+MagazinePistolUranium: null
+MagazineRifleUranium: null
+MagazineShotgunUranium: null
+SpeedLoaderMagnumUranium: null
+MagazineBoxLightRifleUranium: null
+MagazineBoxMagnumUranium: null
+MagazineBoxPistolUranium: null
+MagazineBoxRifleUranium: null
+BoxShotgunUranium: null
+ADTBulletMagnumLesserUranium: null
+ADTBulletReactive30Uranium: null
+ADTCartridgeMagnumLesserUranium: null
+ADTCartridgeReactive30Uranium: null
+ADTMagazineRifleAR12Uranium: null
+ADTMagazineReactive30Uranium: null
+ADTMagazineReactive30DrumUranium: null
+ADTMagazineReactive30DrumHeavyUranium: null
+ADTSpeedLoaderMagnumLesserUranium: null
+ADTMagazineBoxMagnumLesserUranium: null
+ADTMagazineBoxReactive30Uranium: null
+ADTMagazineBoxReactive30CanUranium: null
+

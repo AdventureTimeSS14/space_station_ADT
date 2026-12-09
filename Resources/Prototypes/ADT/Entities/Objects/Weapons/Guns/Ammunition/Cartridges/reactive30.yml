@@ -85,17 +85,17 @@
       map: ["enum.AmmoVisualLayers.Tip"]
       color: "#9b171a"
 
-- type: entity
-  parent: ADTBaseCartridgeReactive30
-  id: ADTCartridgeReactive30Uranium
-  name: cartridge (.30 reactive uranium)
-  components:
-  - type: CartridgeAmmo
-    proto: ADTBulletReactive30Uranium
-  - type: Sprite
-    layers:
-    - state: base
-      map: ["enum.AmmoVisualLayers.Base"]
-    - state: tip
-      map: ["enum.AmmoVisualLayers.Tip"]
-      color: "#65fe08"
+# - type: entity
+#   parent: ADTBaseCartridgeReactive30
+#   id: ADTCartridgeReactive30Uranium
+#   name: cartridge (.30 reactive uranium)
+#   components:
+#   - type: CartridgeAmmo
+#     proto: ADTBulletReactive30Uranium
+#   - type: Sprite
+#     layers:
+#     - state: base
+#       map: ["enum.AmmoVisualLayers.Base"]
+#     - state: tip
+#       map: ["enum.AmmoVisualLayers.Tip"]
+#       color: "#65fe08"

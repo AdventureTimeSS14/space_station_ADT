@@ -163,17 +163,19 @@
   - type: SpentAmmoVisuals
     state: "improvised"
 
-- type: entity
-  parent: [ BaseShellShotgun, BaseSecurityContraband ]
-  id: ShellShotgunUranium
-  name: uranium shotgun shell
-  description: The standard cartridge used by most modern shotguns. Uranium ammunition replaces the lead core of the pellets with fissile material, irradiating targets from the inside.
-  components:
-    - type: Sprite
-      layers:
-        - state: depleted-uranium
-          map: [ "enum.AmmoVisualLayers.Base" ]
-    - type: CartridgeAmmo
-      proto: PelletShotgunUraniumSpread
-    - type: SpentAmmoVisuals
-      state: "depleted-uranium"
+# ADT-Tweak-Start
+# - type: entity
+#   parent: [ BaseShellShotgun, BaseSecurityContraband ]
+#   id: ShellShotgunUranium
+#   name: uranium shotgun shell
+#   description: The standard cartridge used by most modern shotguns. Uranium ammunition replaces the lead core of the pellets with fissile material, irradiating targets from the inside.
+#   components:
+#     - type: Sprite
+#       layers:
+#         - state: depleted-uranium
+#           map: [ "enum.AmmoVisualLayers.Base" ]
+#     - type: CartridgeAmmo
+#       proto: PelletShotgunUraniumSpread
+#     - type: SpentAmmoVisuals
+#       state: "depleted-uranium"
+# ADT-Tweak-End
