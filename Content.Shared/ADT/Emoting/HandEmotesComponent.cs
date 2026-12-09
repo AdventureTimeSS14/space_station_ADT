@@ -47,3 +47,6 @@ public sealed class HandEmoteSelectedEvent : EntityEventArgs
         Emote = emote;
     }
 }
+
+[ByRefEvent]
+public readonly record struct HandEmoteWheelRequestEvent(EntityUid Target);

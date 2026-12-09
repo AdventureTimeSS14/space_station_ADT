@@ -55,7 +55,16 @@ public sealed class HandEmotesSystem : EntitySystem
             return;
 
         if (!ent.Comp.Active || userComp.Active || ent.Comp.Target != user)
+        {
+            if (!CanOpenWheel(user, ent.Owner))
+                return;
+
+            args.Handled = true;
+
+            var wheelEv = new HandEmoteWheelRequestEvent(ent.Owner);
+            RaiseLocalEvent(user, ref wheelEv);
             return;
+        }
 
         args.Handled = true;
 

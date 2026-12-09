@@ -1,4 +1,3 @@
-using Content.Client.Strip;
 using Content.Client.UserInterface.Controls;
 using Content.Shared.ADT.CCVar;
 using Content.Shared.ADT.Emoting;
@@ -22,24 +21,15 @@ public sealed class HandEmotesUiSystem : EntitySystem
     {
         base.Initialize();
 
-        SubscribeLocalEvent<HandEmotesComponent, ActivateInWorldEvent>(OnActivate,
-            before: new[] { typeof(StrippableSystem) });
+        SubscribeLocalEvent<HandEmotesComponent, HandEmoteWheelRequestEvent>(OnWheelRequest);
     }
 
-    private void OnActivate(Entity<HandEmotesComponent> ent, ref ActivateInWorldEvent args)
+    private void OnWheelRequest(Entity<HandEmotesComponent> ent, ref HandEmoteWheelRequestEvent args)
     {
-        if (args.Handled || !args.Complex)
+        if (_player.LocalEntity != ent.Owner)
             return;
 
-        if (!_handEmotes.CanOpenWheel(args.User, ent.Owner))
-            return;
-
-        args.Handled = true;
-
-        if (_player.LocalEntity != args.User)
-            return;
-
-        OpenWheel(ent.Owner);
+        OpenWheel(args.Target);
     }
 
     private void OpenWheel(EntityUid target)
