@@ -31,7 +31,7 @@
   objectType: Item
 
 - type: construction
-  id: SpearReinforcedPlasma
+  id: ADTSpearReinforcedPlasma
   graph: ADTPSpear
   startNode: start
   targetNode: ADTCompPlasmaSpear
