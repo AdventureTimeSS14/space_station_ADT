@@ -42,4 +42,17 @@ station-ai-icon-honey = Мёд
 station-ai-icon-hal9000 = HAL9000
 station-ai-icon-painter = ХудожнИИк
 station-ai-icon-painter2 = ХудожнИИк (альт.)
+station-ai-icon-badware = Вредоносное ПО
+station-ai-icon-brain = Мозг
+station-ai-icon-cookietap = Куки Кликер
+station-ai-icon-hamlet = Гамлет2004
+station-ai-icon-jobbot = РоБОТник
+station-ai-icon-jx1dx1 = JX1DX1
+station-ai-icon-navi = Н.А.В.И.
+station-ai-icon-old-ai = Старый ИИ
+station-ai-icon-p03 = П03
+station-ai-icon-potato = Картошка
+station-ai-icon-sail-human = К.С.И.И.
+station-ai-icon-you-idiot = ТЫ ИДИОТ
+
 
