@@ -35,12 +35,16 @@ public readonly partial record struct ADTCargoBountyHistoryData
     [DataField]
     public float RiskBonus { get; init; }
 
+    [DataField]
+    public string? PromotionId { get; init; }
+
     public ADTCargoBountyHistoryData(ADTCargoBountyData bounty, BountyResult result, TimeSpan timestamp, string? actorName)
     {
         Bounty = bounty.Bounty;
         Corporation = bounty.Corporation;
         Reward = bounty.Reward;
         RiskBonus = bounty.RiskBonus;
+        PromotionId = bounty.PromotionId;
         Result = result;
         Id = bounty.Id;
         ActorName = actorName;

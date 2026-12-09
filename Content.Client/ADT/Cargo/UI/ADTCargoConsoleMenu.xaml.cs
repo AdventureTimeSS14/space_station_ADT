@@ -3,6 +3,7 @@ using System.Linq;
 using Content.Client.ADT.Cargo.UI;
 using Content.Client.Cargo.Systems;
 using Content.Client.UserInterface.Controls;
+using Content.Shared.Access.Components;
 using Content.Shared.Access.Systems;
 using Content.Shared.ADT.Cargo.Prototypes;
 using Content.Shared.Cargo;
@@ -54,6 +55,7 @@ namespace Content.Client.ADT.Cargo.UI
         public List<ProtoId<CargoProductPrototype>> ProductCatalogue = new();
         public Dictionary<ProtoId<CargoProductPrototype>, int> ProductCosts = new();
         public Dictionary<ProtoId<CargoCorporationPrototype>, int> Reputation = new();
+        public HashSet<string> CompletedPromotions = new();
         public IEnumerable<CargoProductPrototype> VisibleProducts => ProductPrototypes;
 
         private readonly CargoReputationPanel _reputationPanel;
@@ -178,7 +180,7 @@ namespace Content.Client.ADT.Cargo.UI
 
         public void UpdateReputation()
         {
-            _reputationPanel.UpdateState(Reputation, VisibleProducts, ProductCosts);
+            _reputationPanel.UpdateState(Reputation, VisibleProducts, ProductCosts, CompletedPromotions);
         }
 
         public void PopulateProducts()
@@ -203,10 +205,10 @@ namespace Content.Client.ADT.Cargo.UI
                     !category.Contains(search, StringComparison.CurrentCultureIgnoreCase))
                     continue;
 
-                var lockReason = CargoReputationUi.GetLockReason(prototype, Reputation, _protoManager);
+                var lockReason = CargoReputationUi.GetLockReason(prototype, Reputation, _protoManager, CompletedPromotions);
                 var control = CargoReputationUi.CreateProductControl(prototype, GetProductCost(prototype),
-                    _spriteSystem, lockReason, out var row);
-                row.ReputationText.Text = CargoReputationUi.GetReputationText(prototype, Reputation, _protoManager);
+                    _spriteSystem, lockReason, _protoManager, out var row);
+                row.ReputationText.Text = CargoReputationUi.GetReputationText(prototype, Reputation, _protoManager, CompletedPromotions);
                 row.ReputationText.ToolTip = row.ReputationText.Text;
                 if (_expandedProduct == prototype.ID)
                 {
@@ -229,7 +231,7 @@ namespace Content.Client.ADT.Cargo.UI
                 };
                 row.MainButton.OnPressed += _ =>
                 {
-                    if (CargoReputationUi.GetLockReason(prototype, Reputation, _protoManager) == null)
+                    if (CargoReputationUi.GetLockReason(prototype, Reputation, _protoManager, CompletedPromotions) == null)
                         OnItemSelected?.Invoke(row);
                 };
                 Products.AddChild(control);
@@ -425,11 +427,22 @@ namespace Content.Client.ADT.Cargo.UI
                 return Loc.GetString("adt-cargo-console-approval-access-denied");
             if (!productAvailable)
                 return Loc.GetString("adt-cargo-reputation-product-unavailable");
-            if (CargoReputationUi.GetLockReason(product, Reputation, _protoManager) is { } requirement)
+            if (CargoReputationUi.GetLockReason(product, Reputation, _protoManager, CompletedPromotions) is { } requirement)
                 return requirement;
             if (order.Account == console.Account && _orderCount >= _orderCapacity)
                 return Loc.GetString("cargo-console-too-many");
             return null;
+        }
+
+        private bool HasConsoleAccess(EntityUid player)
+        {
+            if (!_entityManager.TryGetComponent<AccessReaderComponent>(_owner, out var reader) || !reader.Enabled)
+                return true;
+
+            var accessSources = _accessReader.FindPotentialAccessItems(player);
+            var access = _accessReader.FindAccessTags(player, accessSources);
+            _accessReader.FindStationRecordKeys(player, out var stationKeys, accessSources);
+            return _accessReader.IsAllowed(access, stationKeys, _owner, reader);
         }
 
         private void UpdateConsoleStatus()
@@ -437,7 +450,7 @@ namespace Content.Client.ADT.Cargo.UI
             if (!_orderConsoleQuery.TryComp(_owner, out var console))
                 return;
 
-            _hasConsoleAccess = _player.LocalEntity is { } player && _accessReader.IsAllowed(player, _owner);
+            _hasConsoleAccess = _player.LocalEntity is { } player && HasConsoleAccess(player);
             var status = console.Mode switch
             {
                 CargoOrderConsoleMode.PrintSlip => "adt-cargo-console-mode-print",

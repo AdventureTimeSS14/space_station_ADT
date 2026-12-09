@@ -2,7 +2,7 @@
               Margin="4 2 4 4"
               HorizontalExpand="True"
               Visible="True">
-    <PanelContainer StyleClasses="BackgroundPanel" HorizontalExpand="True">
+    <PanelContainer Name="CardPanel" StyleClasses="BackgroundPanel" HorizontalExpand="True">
         <BoxContainer Orientation="Vertical"
                       HorizontalExpand="True"
                       Margin="6 4"

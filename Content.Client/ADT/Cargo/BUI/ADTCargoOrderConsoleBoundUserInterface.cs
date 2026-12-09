@@ -31,6 +31,7 @@ namespace Content.Client.ADT.Cargo.BUI
         private IReadOnlyDictionary<ProtoId<CargoCorporationPrototype>, int> _reputation =
             new Dictionary<ProtoId<CargoCorporationPrototype>, int>();
         private string? _orderRequester;
+        private IReadOnlySet<string> _completedPromotions = new HashSet<string>();
 
         [ViewVariables]
         public string? AccountName { get; private set; }
@@ -101,7 +102,7 @@ namespace Content.Client.ADT.Cargo.BUI
 
             var product = row.Product;
             if (_menu == null || !_menu.VisibleProducts.Any(visible => visible.ID == product.ID) ||
-                CargoReputationUi.GetLockReason(product, _reputation, _prototypes) != null)
+                CargoReputationUi.GetLockReason(product, _reputation, _prototypes, _completedPromotions) != null)
                 return;
 
             _product = product;
@@ -122,7 +123,7 @@ namespace Content.Client.ADT.Cargo.BUI
                 return;
 
             var isVisible = _menu.VisibleProducts.Any(visible => visible.ID == _product.ID);
-            var requirement = CargoReputationUi.GetLockReason(_product, _reputation, _prototypes);
+            var requirement = CargoReputationUi.GetLockReason(_product, _reputation, _prototypes, _completedPromotions);
             var lockReason = !isVisible ? Loc.GetString("adt-cargo-reputation-product-unavailable") : requirement;
             var amount = _orderMenu.Amount.Value;
             if (lockReason == null && (amount < 1 || amount > OrderCapacity))
@@ -136,7 +137,7 @@ namespace Content.Client.ADT.Cargo.BUI
             _orderMenu.CategoryLabel.ToolTip = _orderMenu.CategoryLabel.Text;
             _orderMenu.AccessLabel.Text = CargoReputationUi.GetAccessText(_product, _prototypes);
             _orderMenu.AccessLabel.ToolTip = _orderMenu.AccessLabel.Text;
-            _orderMenu.ReputationLabel.Text = CargoReputationUi.GetReputationText(_product, _reputation, _prototypes);
+            _orderMenu.ReputationLabel.Text = CargoReputationUi.GetReputationText(_product, _reputation, _prototypes, _completedPromotions);
             _orderMenu.ReputationLabel.ToolTip = _orderMenu.ReputationLabel.Text;
             var cost = _menu.GetProductCost(_product);
             _orderMenu.PointCost.Text = Loc.GetString("cargo-console-menu-points-amount", ("amount", cost));
@@ -194,6 +195,8 @@ namespace Content.Client.ADT.Cargo.BUI
             _menu.ProductCosts = cState.ProductCosts;
             _menu.Reputation = cState.Reputation;
             _reputation = cState.Reputation;
+            _menu.CompletedPromotions = cState.CompletedPromotions;
+            _completedPromotions = cState.CompletedPromotions;
             _menu.ShuttleCapacityLabel.Text = Loc.GetString(
                 "cargo-console-menu-order-capacity-number",
                 ("count", OrderCount),
@@ -221,7 +224,7 @@ namespace Content.Client.ADT.Cargo.BUI
         {
             if (_product == null || _menu == null ||
                 !_menu.VisibleProducts.Any(visible => visible.ID == _product.ID) ||
-                CargoReputationUi.GetLockReason(_product, _reputation, _prototypes) != null)
+                CargoReputationUi.GetLockReason(_product, _reputation, _prototypes, _completedPromotions) != null)
             {
                 UpdateProductRequirement();
                 return false;

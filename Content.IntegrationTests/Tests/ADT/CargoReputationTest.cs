@@ -35,7 +35,7 @@ namespace Content.IntegrationTests.Tests.ADT;
 
 [TestFixture]
 [TestOf(typeof(CargoSystem))]
-public sealed class CargoReputationTest : InteractionTest
+public sealed partial class CargoReputationTest : InteractionTest
 {
     private const string StationPrototype = "ADTCargoReputationTestStation";
     private const string BountyPrototype = "ADTCargoReputationTestBounty";
@@ -111,6 +111,21 @@ public sealed class CargoReputationTest : InteractionTest
 
 - type: cargoBountyGroup
   id: ADTCargoReputationEmptyTestGroup
+
+- type: cargoBountyGroup
+  id: ADTCargoReputationMechTestGroup
+
+- type: cargoBounty
+  id: ADTCargoReputationMechTestBounty
+  group: ADTCargoReputationMechTestGroup
+  corporation: ADTCargoReputationFutureTestCorporation
+  reward: 1000
+  description: adt-cargo-promotion-biotech-3
+  entries:
+  - name: ent-MechRipley
+    amount: 1
+    whitelist:
+      components: [Mech]
 
 - type: cargoBountyGroup
   id: ADTCargoReputationTimedTestGroup
@@ -210,7 +225,7 @@ public sealed class CargoReputationTest : InteractionTest
                 var expected = corporation.InitialReputation;
                 foreach (var amount in new[] { -251, 120, int.MaxValue, int.MaxValue, int.MinValue, int.MinValue, -1 })
                 {
-                    var next = (int) Math.Clamp((long) expected + amount, corporation.MinReputation, corporation.MaxReputation);
+                    var next = ExpectedReputationAfter(first, corporation, expected, amount);
                     Assert.That(_cargo.TryAddCargoReputation(first, corporation.ID, amount), Is.EqualTo(next != expected), corporation.ID);
                     expected = next;
                     Assert.That(_cargo.GetCorporationReputation(first, corporation.ID), Is.EqualTo(expected), corporation.ID);
@@ -1078,7 +1093,7 @@ public sealed class CargoReputationTest : InteractionTest
                              (settings.PenalizeOtherCorporations || settings.PenalizedCorporations.Contains(prototype.ID)))
                         change = -penalty;
 
-                    return (int) Math.Clamp((long) before[prototype.ID] + change, prototype.MinReputation, prototype.MaxReputation);
+                    return ExpectedReputationAfter(station, prototype, before[prototype.ID], change);
                 });
                 var (crate, _) = CreateBountyCrate(station, bounty, attachLabel: true, papers: 2);
                 var database = SComp<ADTCargoBountyDatabaseComponent>(station);
@@ -1484,6 +1499,8 @@ public sealed class CargoReputationTest : InteractionTest
 
     private void SetReputation(EntityUid station, ProtoId<CargoCorporationPrototype> corporation, int value)
     {
+        var reputation = SEntMan.EnsureComponent<StationCargoReputationComponent>(station);
+        reputation.CompletedPromotions.UnionWith(SProtoMan.Index(corporation).Promotions.Select(promotion => promotion.Bounty.Id));
         var current = _cargo.GetCorporationReputation(station, corporation);
         while (current != value)
         {
@@ -1603,8 +1620,7 @@ public sealed class CargoReputationTest : InteractionTest
     {
         var corporation = product.Corporation!.Value;
         var threshold = SProtoMan.Index(corporation).GetThreshold(product.RequiredReputationLevel);
-        var current = _cargo.GetCorporationReputation(station, corporation);
-        Assert.That(_cargo.TryAddCargoReputation(station, corporation, threshold - current), Is.True);
+        SetReputation(station, corporation, threshold);
         Assert.That(_cargo.CanOrderCorporateProduct(station, product), Is.True);
     }
 

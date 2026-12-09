@@ -17,6 +17,7 @@ public sealed class ADTCargoConsoleInterfaceState : BoundUserInterfaceState
     public List<ProtoId<CargoProductPrototype>> Products;
     public Dictionary<ProtoId<CargoProductPrototype>, int> ProductCosts;
     public Dictionary<ProtoId<CargoCorporationPrototype>, int> Reputation;
+    public HashSet<string> CompletedPromotions;
     public List<ADTCargoBountyData> AcceptedBounties;
 
     public TimeSpan NextSkipTime;
@@ -31,7 +32,8 @@ public sealed class ADTCargoConsoleInterfaceState : BoundUserInterfaceState
         Dictionary<ProtoId<CargoProductPrototype>, int>? productCosts = null,
         Dictionary<ProtoId<CargoCorporationPrototype>, int>? reputation = null,
         List<ADTCargoBountyData>? acceptedBounties = null,
-        TimeSpan nextSkipTime = default)
+        TimeSpan nextSkipTime = default,
+        HashSet<string>? completedPromotions = null)
     {
         Name = name;
         Count = count;
@@ -41,6 +43,7 @@ public sealed class ADTCargoConsoleInterfaceState : BoundUserInterfaceState
         Products = products;
         ProductCosts = productCosts ?? new();
         Reputation = reputation ?? new();
+        CompletedPromotions = completedPromotions ?? new();
         AcceptedBounties = acceptedBounties ?? new();
         NextSkipTime = nextSkipTime;
     }

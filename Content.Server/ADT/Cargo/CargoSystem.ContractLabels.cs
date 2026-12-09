@@ -48,6 +48,11 @@ public sealed partial class CargoSystem
         message.PushNewline();
         message.AddMarkupOrThrow(Loc.GetString("bounty-manifest-list-start"));
         message.PushNewline();
+        if (bounty.IsPromotion)
+        {
+            message.AddMarkupOrThrow(Loc.GetString(prototype.Description));
+            message.PushNewline();
+        }
         foreach (var entry in prototype.Entries)
         {
             message.AddMarkupOrThrow($"- {Loc.GetString("bounty-console-manifest-entry",
@@ -90,6 +95,19 @@ public sealed partial class CargoSystem
     public bool AdtIsBountyComplete(EntityUid container, ADTCargoBountyData bounty, out HashSet<EntityUid> bountyEntities)
     {
         bountyEntities = new();
+        if (bounty.IsPromotion)
+        {
+            if (!AdtTryGetBountyLabel(container, out var label) || label.Id != bounty.Id ||
+                label.AssociatedStationId is not { } station || AdtContainsMechPilot(container))
+                return false;
+
+            var entities = _adtPalletStation == station && _adtPromotionDeliveries.TryGetValue(bounty.Id, out var delivery) &&
+                delivery.Contains(container)
+                ? AdtGetPromotionEntities(delivery)
+                : GetBountyEntities(container);
+            return AdtCheckPromotionRequirements(station, bounty, entities, out bountyEntities);
+        }
+
         return !AdtIsBountyExpired(bounty) && ProtoMan.Resolve(bounty.Bounty, out var prototype) &&
                IsBountyComplete(container, prototype.Entries, out bountyEntities);
     }
@@ -102,6 +120,7 @@ public sealed partial class CargoSystem
             !TryComp<ADTCargoBountyDatabaseComponent>(station, out var database) ||
             database.CheckedBounties.Contains(component.Id) ||
             !AdtTryGetBountyFromId(station, component.Id, out var bounty, database) ||
+            bounty.Value.IsPromotion ||
             !AdtIsBountyComplete(container.Owner, bounty.Value))
             return;
 
@@ -123,11 +142,37 @@ public sealed partial class CargoSystem
 
     private void AdtOnBountySold(ref EntitySoldEvent args)
     {
+        var soldStation = args.Station;
         var changedStations = new HashSet<EntityUid>();
+
+        var deliveries = new Dictionary<string, HashSet<EntityUid>>();
+        foreach (var sold in args.Sold)
+        {
+            if (!AdtTryGetBountyLabel(sold, out var label) || label.AssociatedStationId != args.Station)
+                continue;
+
+            if (!deliveries.TryGetValue(label.Id, out var delivery))
+                deliveries[label.Id] = delivery = new();
+            delivery.Add(sold);
+        }
+
+        foreach (var (id, delivery) in deliveries)
+        {
+            if (!AdtTryGetBountyFromId(args.Station, id, out var bounty) || !bounty.Value.IsPromotion ||
+                delivery.Any(entity => AdtContainsMechPilot(entity) || AdtContainsInvalidMechManifest(entity, soldStation)) ||
+                !AdtCheckPromotionRequirements(args.Station, bounty.Value, AdtGetPromotionEntities(delivery), out _) ||
+                !AdtTryRemoveBounty(args.Station, bounty.Value, false, null, false, true))
+                continue;
+
+            changedStations.Add(args.Station);
+        }
+
         foreach (var sold in args.Sold)
         {
             if (!AdtTryGetBountyLabel(sold, out var label) || label.AssociatedStationId is not { } station ||
-                !AdtTryGetBountyFromId(station, label.Id, out var bounty) || !AdtIsBountyComplete(sold, bounty.Value) ||
+                station != args.Station || !AdtTryGetBountyFromId(station, label.Id, out var bounty) ||
+                bounty.Value.IsPromotion || AdtContainsMechPilot(sold) || AdtContainsInvalidMechManifest(sold, station) ||
+                !AdtIsBountyComplete(sold, bounty.Value) ||
                 !AdtTryRemoveBounty(station, bounty.Value, false, null, false))
                 continue;
 

@@ -29,7 +29,8 @@ public sealed partial class ADTCargoBountyMenu : FancyWindow
 
     public void UpdateEntries(List<ADTCargoBountyData> bounties, List<ADTCargoBountyHistoryData> history, TimeSpan nextSkipTime)
     {
-        var available = bounties.Where(bounty => !bounty.Accepted).ToList();
+        var available = bounties.Where(bounty => !bounty.Accepted || bounty.IsPromotion)
+            .OrderByDescending(bounty => bounty.IsPromotion).ToList();
         BountyEntriesContainer.Children.Clear();
         _expandedBountyRow = null;
         if (available.All(bounty => bounty.Id != _expandedBountyId))

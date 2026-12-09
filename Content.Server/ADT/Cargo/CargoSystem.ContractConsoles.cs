@@ -41,12 +41,13 @@ public sealed partial class CargoSystem
         var accepted = database.Bounties[index] with
         {
             Accepted = true,
-            CompletionDeadline = Timing.CurTime + database.Bounties[index].TimeLimit,
+            CompletionDeadline = database.Bounties[index].IsPromotion ? null : Timing.CurTime + database.Bounties[index].TimeLimit,
         };
         if (!AdtTryPrintBountyLabel(uid, station, accepted, component.BountyLabelId))
             return;
 
         database.Bounties[index] = accepted;
+        AdtAcceptPromotion(station, accepted);
         component.NextPrintTime = Timing.CurTime + component.PrintDelay;
         _audio.PlayPvs(component.PrintSound, uid);
         AdtUpdateBountyConsoles(station);

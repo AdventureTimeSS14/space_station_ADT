@@ -1,5 +1,15 @@
 - type: cargoCorporation
   id: ADTNanotrasen
+  promotions:
+  - fromLevel: 0
+    toLevel: 1
+    bounty: PromotionNanotrasen1
+  - fromLevel: 1
+    toLevel: 2
+    bounty: PromotionNanotrasen2
+  - fromLevel: 2
+    toLevel: 3
+    bounty: PromotionNanotrasen3
   name: adt-cargo-corporation-nanotrasen-name
   abbreviation: adt-cargo-supply-supplier-nt-short
   description: adt-cargo-corporation-nanotrasen-description
@@ -11,6 +21,16 @@
 
 - type: cargoCorporation
   id: ADTInterdyne
+  promotions:
+  - fromLevel: 0
+    toLevel: 1
+    bounty: PromotionInterdyne1
+  - fromLevel: 1
+    toLevel: 2
+    bounty: PromotionInterdyne2
+  - fromLevel: 2
+    toLevel: 3
+    bounty: PromotionInterdyne3
   name: adt-cargo-corporation-interdyne-name
   abbreviation: adt-cargo-supply-supplier-interdyne-short
   description: adt-cargo-corporation-interdyne-description
@@ -44,6 +64,16 @@
 
 - type: cargoCorporation
   id: ADTCybersun
+  promotions:
+  - fromLevel: 0
+    toLevel: 1
+    bounty: PromotionCybersun1
+  - fromLevel: 1
+    toLevel: 2
+    bounty: PromotionCybersun2
+  - fromLevel: 2
+    toLevel: 3
+    bounty: PromotionCybersun3
   name: adt-cargo-corporation-cybersun-name
   abbreviation: adt-cargo-supply-supplier-cybersun-short
   description: adt-cargo-corporation-cybersun-description
@@ -55,6 +85,10 @@
 
 - type: cargoCorporation
   id: ADTGorlexSecurities
+  promotions:
+  - fromLevel: 0
+    toLevel: 1
+    bounty: PromotionGorlex1
   name: adt-cargo-corporation-gorlex-name
   abbreviation: adt-cargo-supply-supplier-gorlex-short
   description: adt-cargo-corporation-gorlex-description
@@ -88,6 +122,16 @@
 
 - type: cargoCorporation
   id: ADTBioTech
+  promotions:
+  - fromLevel: 0
+    toLevel: 1
+    bounty: PromotionBioTech1
+  - fromLevel: 1
+    toLevel: 2
+    bounty: PromotionBioTech2
+  - fromLevel: 2
+    toLevel: 3
+    bounty: PromotionBioTech3
   name: adt-cargo-corporation-biotech-name
   abbreviation: adt-cargo-supply-supplier-biotech-short
   description: adt-cargo-corporation-biotech-description
@@ -99,6 +143,25 @@
 
 - type: cargoCorporation
   id: ADTSyndicate
+  promotions:
+  - fromLevel: -3
+    toLevel: -2
+    bounty: PromotionSyndicateNegative2
+  - fromLevel: -2
+    toLevel: -1
+    bounty: PromotionSyndicateNegative1
+  - fromLevel: -1
+    toLevel: 0
+    bounty: PromotionSyndicate0
+  - fromLevel: 0
+    toLevel: 1
+    bounty: PromotionSyndicate1
+  - fromLevel: 1
+    toLevel: 2
+    bounty: PromotionSyndicate2
+  - fromLevel: 2
+    toLevel: 3
+    bounty: PromotionSyndicate3
   name: adt-cargo-corporation-syndicate-name
   abbreviation: adt-cargo-supply-supplier-syndicate-short
   description: adt-cargo-corporation-syndicate-description

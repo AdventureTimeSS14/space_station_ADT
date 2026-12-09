@@ -7,4 +7,7 @@ public sealed partial class CargoBountyPrototype
 {
     [DataField]
     public ProtoId<CargoCorporationPrototype>? Corporation;
+
+    [DataField]
+    public CargoPromotionRequirement? PromotionRequirement;
 }

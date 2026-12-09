@@ -73,7 +73,7 @@ public sealed partial class CargoSystem
         if (!TryChangeCargoReputation(station, corporation, amount))
             return false;
 
-        UpdateOrders(station);
+        AdtUpdateBountyConsoles(station);
         return true;
     }
 
@@ -84,12 +84,24 @@ public sealed partial class CargoSystem
             return false;
 
         var oldReputation = GetCorporationReputation(station, corporation);
-        var newReputation = (int) Math.Clamp((long) oldReputation + amount, prototype.MinReputation, prototype.MaxReputation);
+        var component = EnsureComp<StationCargoReputationComponent>(station);
+        var maximum = prototype.MaxReputation;
+        if (amount > 0)
+        {
+            foreach (var promotion in prototype.Promotions)
+            {
+                if (!component.CompletedPromotions.Contains(promotion.Bounty.Id))
+                    maximum = Math.Min(maximum, prototype.GetPromotionThreshold(promotion));
+            }
+        }
+
+        var newReputation = (int) Math.Clamp((long) oldReputation + amount, prototype.MinReputation,
+            amount > 0 ? Math.Max(oldReputation, maximum) : prototype.MaxReputation);
         if (oldReputation == newReputation)
             return false;
 
-        var component = EnsureComp<StationCargoReputationComponent>(station);
         component.Reputation[corporation] = newReputation;
+        AdtActivatePromotions(station, corporation, prototype, component);
         _adminLogger.Add(LogType.Action,
             LogImpact.Low,
             $"Cargo reputation with {corporation} on {ToPrettyString(station)} changed from {oldReputation} to {newReputation}");
@@ -102,7 +114,17 @@ public sealed partial class CargoSystem
             return true;
 
         return ProtoMan.Resolve(corporation, out var prototype) &&
-               prototype.GetLevel(GetCorporationReputation(station, corporation)) >= product.RequiredReputationLevel;
+               GetCorporationLevel(station, corporation, prototype) >= product.RequiredReputationLevel;
+    }
+
+    public int GetCorporationLevel(EntityUid station, ProtoId<CargoCorporationPrototype> corporation,
+        CargoCorporationPrototype? prototype = null)
+    {
+        if (prototype == null && !ProtoMan.Resolve(corporation, out prototype))
+            return 0;
+
+        return prototype.GetEffectiveLevel(GetCorporationReputation(station, corporation),
+            CompOrNull<StationCargoReputationComponent>(station)?.CompletedPromotions);
     }
 
     private string GetCorporateProductRequirement(CargoProductPrototype product)

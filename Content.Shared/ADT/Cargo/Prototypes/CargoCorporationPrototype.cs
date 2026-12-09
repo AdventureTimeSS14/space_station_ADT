@@ -31,6 +31,9 @@ public sealed partial class CargoCorporationPrototype : IPrototype
     public List<int> ReputationThresholds = new() { -500, -250, -125, 0, 250, 500, 1000 };
 
     [DataField]
+    public List<CargoPromotionDefinition> Promotions = new();
+
+    [DataField]
     public List<LocId> RelationshipNames = new()
     {
         "adt-cargo-reputation-relationship-negative-3",
@@ -72,6 +75,28 @@ public sealed partial class CargoCorporationPrototype : IPrototype
     public int GetThreshold(int level)
     {
         return ReputationThresholds[Math.Clamp(level, MinLevel, MaxLevel) - MinLevel];
+    }
+
+    public int GetPromotionThreshold(CargoPromotionDefinition promotion)
+    {
+        return promotion.ToLevel <= 0 ? GetThreshold(promotion.FromLevel) + 1 : GetThreshold(promotion.ToLevel);
+    }
+
+    public int GetEffectiveLevel(int reputation, IReadOnlySet<string>? completedPromotions = null)
+    {
+        var level = GetLevel(reputation);
+        foreach (var promotion in Promotions)
+        {
+            if (level >= promotion.ToLevel && completedPromotions?.Contains(promotion.Bounty.Id) != true)
+                level = Math.Min(level, promotion.FromLevel);
+        }
+
+        return level;
+    }
+
+    public LocId GetLevelRelationship(int level)
+    {
+        return RelationshipNames[Math.Clamp(level - MinLevel, 0, RelationshipNames.Count - 1)];
     }
 
     public LocId GetRelationship(int reputation)

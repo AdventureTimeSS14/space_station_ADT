@@ -63,7 +63,8 @@ public sealed partial class CargoSystem
                 AdtProductCosts(station, products),
                 GetCargoReputation(station),
                 acceptedBounties,
-                nextSkipTime));
+                nextSkipTime,
+                CompOrNull<StationCargoReputationComponent>(station)?.CompletedPromotions.ToHashSet()));
         return true;
     }
 }

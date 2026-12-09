@@ -28,9 +28,21 @@ public sealed partial class CargoReputationPanel : BoxContainer
     public void UpdateState(
         IReadOnlyDictionary<ProtoId<CargoCorporationPrototype>, int> reputation,
         IEnumerable<CargoProductPrototype> products,
-        IReadOnlyDictionary<ProtoId<CargoProductPrototype>, int> costs)
+        IReadOnlyDictionary<ProtoId<CargoProductPrototype>, int> costs,
+        IReadOnlySet<string> completedPromotions)
     {
         var catalogue = products.ToList();
+        var productsByCorporation = new Dictionary<ProtoId<CargoCorporationPrototype>, List<CargoProductPrototype>>();
+        foreach (var product in catalogue)
+        {
+            if (product.Corporation is not { } corporation)
+                continue;
+
+            if (!productsByCorporation.TryGetValue(corporation, out var corporationProducts))
+                productsByCorporation[corporation] = corporationProducts = new();
+
+            corporationProducts.Add(product);
+        }
         var corporations = _prototypes.EnumeratePrototypes<CargoCorporationPrototype>()
             .OrderBy(corporation => Loc.GetString(corporation.Name), StringComparer.CurrentCultureIgnoreCase)
             .ToList();
@@ -57,8 +69,9 @@ public sealed partial class CargoReputationPanel : BoxContainer
             }
 
             card.SetPositionInParent(i);
+            productsByCorporation.TryGetValue(corporation.ID, out var corporationProducts);
             card.UpdateState(corporation, reputation,
-                catalogue.Where(product => product.Corporation == corporation.ID), costs);
+                corporationProducts ?? [], costs, completedPromotions);
         }
 
         EmptyLabel.Visible = corporations.Count == 0;

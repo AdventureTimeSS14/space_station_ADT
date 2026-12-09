@@ -6,7 +6,6 @@ using Content.Shared.Cargo.Prototypes;
 using Robust.Client.GameObjects;
 using Robust.Client.UserInterface.Controls;
 using Robust.Shared.GameObjects;
-using Robust.Shared.IoC;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
 
@@ -94,9 +93,10 @@ public static class CargoReputationUi
     public static string GetReputationText(
         CargoProductPrototype product,
         IReadOnlyDictionary<ProtoId<CargoCorporationPrototype>, int> reputation,
-        IPrototypeManager prototypes)
+        IPrototypeManager prototypes,
+        IReadOnlySet<string>? completedPromotions = null)
     {
-        return FormatReputationText(product, prototypes, reputation);
+        return FormatReputationText(product, prototypes, reputation, completedPromotions);
     }
 
     private static List<string>? GetAccessNames(
@@ -124,7 +124,8 @@ public static class CargoReputationUi
     private static string FormatReputationText(
         CargoProductPrototype product,
         IPrototypeManager prototypes,
-        IReadOnlyDictionary<ProtoId<CargoCorporationPrototype>, int>? reputation = null)
+        IReadOnlyDictionary<ProtoId<CargoCorporationPrototype>, int>? reputation = null,
+        IReadOnlySet<string>? completedPromotions = null)
     {
         if (product.Corporation is not { } corporationId)
             return Loc.GetString("adt-cargo-supply-reputation-none");
@@ -137,14 +138,15 @@ public static class CargoReputationUi
 
         var points = reputation.GetValueOrDefault(corporationId, corporation.InitialReputation);
         return Loc.GetString("adt-cargo-supply-reputation-current",
-            ("current", corporation.GetLevel(points)),
+            ("current", corporation.GetEffectiveLevel(points, completedPromotions)),
             ("required", product.RequiredReputationLevel));
     }
 
     public static string? GetLockReason(
         CargoProductPrototype product,
         IReadOnlyDictionary<ProtoId<CargoCorporationPrototype>, int> reputation,
-        IPrototypeManager prototypes)
+        IPrototypeManager prototypes,
+        IReadOnlySet<string>? completedPromotions = null)
     {
         if (product.Corporation is not { } corporationId)
             return null;
@@ -153,7 +155,7 @@ public static class CargoReputationUi
             return Loc.GetString("adt-cargo-reputation-unavailable");
 
         var points = reputation.GetValueOrDefault(corporationId, corporation.InitialReputation);
-        if (corporation.GetLevel(points) >= product.RequiredReputationLevel)
+        if (corporation.GetEffectiveLevel(points, completedPromotions) >= product.RequiredReputationLevel)
             return null;
 
         return Loc.GetString("adt-cargo-reputation-locked",
@@ -179,9 +181,9 @@ public static class CargoReputationUi
         int cost,
         SpriteSystem sprites,
         string? lockReason,
+        IPrototypeManager prototypes,
         out ADTCargoProductRow row)
     {
-        var prototypes = IoCManager.Resolve<IPrototypeManager>();
         var supplierCategory = Loc.GetString("adt-cargo-supply-supplier-category",
             ("supplier", GetSupplierName(product, prototypes)),
             ("category", string.IsNullOrWhiteSpace(product.Category)

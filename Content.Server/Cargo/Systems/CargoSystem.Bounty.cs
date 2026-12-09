@@ -277,7 +277,7 @@ public sealed partial class CargoSystem
 
     public bool IsBountyComplete(EntityUid container, CargoBountyData data, out HashSet<EntityUid> bountyEntities)
     {
-        if (!ProtoMan.Resolve(data.Bounty, out var proto))
+        if (!ProtoMan.Resolve(data.Bounty, out var proto) || proto.PromotionRequirement != null) // ADT-Tweak
         {
             bountyEntities = new();
             return false;
@@ -288,7 +288,7 @@ public sealed partial class CargoSystem
 
     public bool IsBountyComplete(EntityUid container, string id)
     {
-        if (!ProtoMan.TryIndex<CargoBountyPrototype>(id, out var proto))
+        if (!ProtoMan.TryIndex<CargoBountyPrototype>(id, out var proto) || proto.PromotionRequirement != null) // ADT-Tweak
             return false;
 
         return IsBountyComplete(container, proto.Entries);
@@ -298,12 +298,12 @@ public sealed partial class CargoSystem
     {
         var prototype = ProtoMan.Index(prototypeId);
 
-        return IsBountyComplete(container, prototype.Entries);
+        return prototype.PromotionRequirement == null && IsBountyComplete(container, prototype.Entries); // ADT-Tweak
     }
 
     public bool IsBountyComplete(EntityUid container, CargoBountyPrototype prototype)
     {
-        return IsBountyComplete(container, prototype.Entries);
+        return prototype.PromotionRequirement == null && IsBountyComplete(container, prototype.Entries); // ADT-Tweak
     }
 
     public bool IsBountyComplete(EntityUid container, IEnumerable<CargoBountyItemEntry> entries)

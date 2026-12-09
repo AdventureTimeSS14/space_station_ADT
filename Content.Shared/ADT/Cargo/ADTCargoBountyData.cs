@@ -21,6 +21,14 @@ public readonly partial record struct ADTCargoBountyData
     public bool Accepted { get; init; }
 
     [DataField]
+    public string? PromotionId { get; init; }
+
+    public bool IsPromotion => PromotionId != null;
+
+    [DataField]
+    public int ContractProgress { get; init; }
+
+    [DataField]
     public TimeSpan? CompletionDeadline { get; init; }
 
     [DataField]

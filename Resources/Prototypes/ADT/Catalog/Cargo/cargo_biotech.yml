@@ -213,3 +213,99 @@
   cost: 30000
   category: cargoproduct-category-name-engineering
   group: market
+
+- type: cargoProduct
+  id: ADTBioTechMechArchimedes
+  corporation: ADTBioTech
+  requiredReputationLevel: 1
+  icon:
+    sprite: ADT/Objects/Specific/Mech/archimedes.rsi
+    state: archimedes
+  product: ADTMechArchimedesBattery
+  cost: 40000
+  category: cargoproduct-category-name-science
+  group: market
+
+- type: cargoProduct
+  id: ADTBioTechMechRipley
+  corporation: ADTBioTech
+  requiredReputationLevel: 1
+  icon:
+    sprite: Objects/Specific/Mech/mecha.rsi
+    state: ripley
+  product: MechRipleyBattery
+  cost: 40000
+  category: cargoproduct-category-name-science
+  group: market
+
+- type: cargoProduct
+  id: ADTBioTechMechHamtr
+  corporation: ADTBioTech
+  requiredReputationLevel: 1
+  icon:
+    sprite: Objects/Specific/Mech/mecha.rsi
+    state: hamtr
+  product: MechHamtrBattery
+  cost: 40000
+  category: cargoproduct-category-name-science
+  group: market
+
+- type: cargoProduct
+  id: ADTBioTechMechClarke
+  corporation: ADTBioTech
+  requiredReputationLevel: 1
+  icon:
+    sprite: Objects/Specific/Mech/mecha.rsi
+    state: clarke
+  product: ADTMechClarkeBattery
+  cost: 40000
+  category: cargoproduct-category-name-science
+  group: market
+
+- type: cargoProduct
+  id: ADTBioTechMechOdysseus
+  corporation: ADTBioTech
+  requiredReputationLevel: 1
+  icon:
+    sprite: Objects/Specific/Mech/mecha.rsi
+    state: odysseus
+  product: ADTMechOdysseusBattery
+  cost: 40000
+  category: cargoproduct-category-name-science
+  group: market
+
+- type: cargoProduct
+  id: ADTBioTechMechPaddy
+  corporation: ADTBioTech
+  requiredReputationLevel: 2
+  icon:
+    sprite: Objects/Specific/Mech/mecha.rsi
+    state: paddy
+  product: ADTMechpaddyBattery
+  cost: 30000
+  category: cargoproduct-category-name-science
+  group: market
+
+- type: cargoProduct
+  id: ADTBioTechMechPhazon
+  corporation: ADTBioTech
+  requiredReputationLevel: 3
+  icon:
+    sprite: Objects/Specific/Mech/mecha.rsi
+    state: phazon
+  product: ADTMechPhazonBattery
+  cost: 60000
+  category: cargoproduct-category-name-security
+  group: market
+
+- type: cargoProduct
+  id: ADTBioTechMechDurand
+  corporation: ADTBioTech
+  requiredReputationLevel: 3
+  icon:
+    sprite: Objects/Specific/Mech/mecha.rsi
+    state: durand
+  product: ADTMechDurandBattery
+  cost: 60000
+  category: cargoproduct-category-name-security
+  group: market

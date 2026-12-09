@@ -23,6 +23,7 @@ public sealed partial class CargoCorporationCard : PanelContainer
     private IReadOnlyDictionary<ProtoId<CargoCorporationPrototype>, int> _reputation =
         new Dictionary<ProtoId<CargoCorporationPrototype>, int>();
     private List<(ProtoId<CargoProductPrototype> Id, int Level)>? _catalogue;
+    private IReadOnlySet<string> _completedPromotions = new HashSet<string>();
 
     public event Action<ADTCargoProductRow>? OnProductSelected;
 
@@ -42,18 +43,20 @@ public sealed partial class CargoCorporationCard : PanelContainer
         CargoCorporationPrototype corporation,
         IReadOnlyDictionary<ProtoId<CargoCorporationPrototype>, int> reputation,
         IEnumerable<CargoProductPrototype> products,
-        IReadOnlyDictionary<ProtoId<CargoProductPrototype>, int> costs)
+        IReadOnlyDictionary<ProtoId<CargoProductPrototype>, int> costs,
+        IReadOnlySet<string> completedPromotions)
     {
         _reputation = reputation;
+        _completedPromotions = completedPromotions;
         var points = reputation.TryGetValue(corporation.ID, out var current) ? current : corporation.InitialReputation;
-        var level = corporation.GetLevel(points);
+        var level = corporation.GetEffectiveLevel(points, completedPromotions);
         var maxLevel = corporation.MaxLevel;
         CorporationIcon.Texture = _sprites.Frame0(corporation.Icon);
         CorporationName.Text = Loc.GetString(corporation.Name);
         CorporationName.ToolTip = CorporationName.Text;
         Description.Text = Loc.GetString(corporation.Description);
         LevelLabel.Text = Loc.GetString("adt-cargo-reputation-card-level",
-            ("relationship", Loc.GetString(corporation.GetRelationship(points))), ("level", level), ("max", maxLevel));
+            ("relationship", Loc.GetString(corporation.GetLevelRelationship(level))), ("level", level), ("max", maxLevel));
         LevelLabel.ToolTip = LevelLabel.Text;
 
         var nextThreshold = level < 0
@@ -72,7 +75,7 @@ public sealed partial class CargoCorporationCard : PanelContainer
             ReputationProgress.Value = Math.Clamp((points - threshold) / (float) Math.Max(1, nextThreshold - threshold), 0f, 1f);
             ProgressText.Text = Loc.GetString("adt-cargo-reputation-card-progress-next",
                 ("reputation", points),
-                ("relationship", Loc.GetString(corporation.GetRelationship(nextThreshold))),
+                ("relationship", Loc.GetString(corporation.GetLevelRelationship(level + 1))),
                 ("threshold", nextThreshold));
         }
         ReputationProgress.ToolTip = level >= maxLevel
@@ -83,7 +86,7 @@ public sealed partial class CargoCorporationCard : PanelContainer
                 ("reputation", nextThreshold));
 
         RelationshipLabel.Text = Loc.GetString("adt-cargo-reputation-card-relationship",
-            ("relationship", Loc.GetString(corporation.GetRelationship(points))));
+            ("relationship", Loc.GetString(corporation.GetLevelRelationship(level))));
         RelationshipLabel.ToolTip = RelationshipLabel.Text;
         ContractsLabel.Text = Loc.GetString("adt-cargo-reputation-card-contracts",
             ("contracts", Loc.GetString(corporation.Contracts)));
@@ -162,11 +165,11 @@ public sealed partial class CargoCorporationCard : PanelContainer
                 ProtoId<CargoProductPrototype> id = product.ID;
                 var cost = costs.TryGetValue(id, out var price) ? price : product.Cost;
                 var control = CargoReputationUi.CreateProductControl(product, cost, _sprites,
-                    CargoReputationUi.GetLockReason(product, _reputation, _prototypes), out var row);
+                    CargoReputationUi.GetLockReason(product, _reputation, _prototypes, _completedPromotions), _prototypes, out var row);
                 row.MainButton.OnPressed += _ =>
                 {
                     if (!_products.TryGetValue(id, out var currentProduct) ||
-                        CargoReputationUi.GetLockReason(currentProduct, _reputation, _prototypes) != null)
+                        CargoReputationUi.GetLockReason(currentProduct, _reputation, _prototypes, _completedPromotions) != null)
                         return;
 
                     row.Product = currentProduct;
@@ -185,8 +188,8 @@ public sealed partial class CargoCorporationCard : PanelContainer
             var product = _products[id];
             var row = entry.Row;
             var cost = costs.TryGetValue(id, out var price) ? price : product.Cost;
-            var lockReason = CargoReputationUi.GetLockReason(product, _reputation, _prototypes);
-            var reputationText = CargoReputationUi.GetReputationText(product, _reputation, _prototypes);
+            var lockReason = CargoReputationUi.GetLockReason(product, _reputation, _prototypes, _completedPromotions);
+            var reputationText = CargoReputationUi.GetReputationText(product, _reputation, _prototypes, _completedPromotions);
             var supplierCategory = Loc.GetString("adt-cargo-supply-supplier-category",
                 ("supplier", CargoReputationUi.GetSupplierName(product, _prototypes)),
                 ("category", string.IsNullOrWhiteSpace(product.Category)

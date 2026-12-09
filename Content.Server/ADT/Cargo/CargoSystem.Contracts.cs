@@ -43,11 +43,12 @@ public sealed partial class CargoSystem
 
     private void AdtFillBounties(Entity<ADTCargoBountyDatabaseComponent> station)
     {
-        if (station.Comp.Bounties.Count >= station.Comp.MaxBounties)
+        AdtRestorePromotions(station);
+        if (station.Comp.Bounties.Count(bounty => !bounty.IsPromotion) >= station.Comp.MaxBounties)
             return;
 
         var allBounties = AdtGetBountyPool(station.Comp);
-        while (station.Comp.Bounties.Count < station.Comp.MaxBounties && AdtTryAddBounty(station, allBounties))
+        while (station.Comp.Bounties.Count(bounty => !bounty.IsPromotion) < station.Comp.MaxBounties && AdtTryAddBounty(station, allBounties))
         {
         }
     }
@@ -55,7 +56,7 @@ public sealed partial class CargoSystem
     private List<CargoBountyPrototype> AdtGetBountyPool(ADTCargoBountyDatabaseComponent database)
     {
         return ProtoMan.EnumeratePrototypes<CargoBountyPrototype>()
-            .Where(prototype => prototype.Group == database.Group).ToList();
+            .Where(prototype => prototype.Group == database.Group && prototype.PromotionRequirement == null).ToList();
     }
 
     public void AdtRerollBountyDatabase(Entity<ADTCargoBountyDatabaseComponent?> station)
@@ -63,13 +64,13 @@ public sealed partial class CargoSystem
         if (!Resolve(station, ref station.Comp))
             return;
 
-        station.Comp.Bounties.Clear();
+        station.Comp.Bounties.RemoveAll(bounty => !bounty.IsPromotion);
         AdtFillBountyDatabase(station, station.Comp);
     }
 
     public bool AdtTryAddBounty(EntityUid station, ADTCargoBountyDatabaseComponent? database = null)
     {
-        if (!Resolve(station, ref database) || database.Bounties.Count >= database.MaxBounties ||
+        if (!Resolve(station, ref database) || database.Bounties.Count(bounty => !bounty.IsPromotion) >= database.MaxBounties ||
             !AdtTryAddBounty((station, database), AdtGetBountyPool(database)))
             return false;
 
@@ -101,7 +102,7 @@ public sealed partial class CargoSystem
     private bool AdtTryAddBounty(Entity<ADTCargoBountyDatabaseComponent> station, CargoBountyPrototype prototype)
     {
         var database = station.Comp;
-        if (database.Bounties.Count >= database.MaxBounties ||
+        if (prototype.PromotionRequirement != null || database.Bounties.Count(bounty => !bounty.IsPromotion) >= database.MaxBounties ||
             !TryPickBountyCorporation(prototype, database, out var corporation) ||
             !AdtTryCreateBounty(station, prototype, corporation, database, out var bounty))
             return false;
@@ -178,9 +179,13 @@ public sealed partial class CargoSystem
         ADTCargoBountyData data,
         bool skipped,
         EntityUid? actor,
-        bool updateConsoles)
+        bool updateConsoles,
+        bool promotionValidated = false)
     {
         if (!Resolve(station, ref station.Comp) || !AdtTryGetBountyFromId(station, data.Id, out var active, station.Comp))
+            return false;
+
+        if (active.Value.IsPromotion && (skipped || !promotionValidated))
             return false;
 
         var expired = AdtIsBountyExpired(active.Value);
@@ -200,7 +205,7 @@ public sealed partial class CargoSystem
 
     private bool AdtIsBountyExpired(ADTCargoBountyData bounty)
     {
-        return bounty.Accepted && bounty.CompletionDeadline is { } deadline && Timing.CurTime >= deadline;
+        return !bounty.IsPromotion && bounty.Accepted && bounty.CompletionDeadline is { } deadline && Timing.CurTime >= deadline;
     }
 
     private bool AdtTryFinishBounty(Entity<ADTCargoBountyDatabaseComponent> station,
@@ -213,13 +218,29 @@ public sealed partial class CargoSystem
             return false;
 
         var bounty = station.Comp.Bounties[index];
+        if (bounty.PromotionId is { } promotionId)
+        {
+            if (result != ADTCargoBountyHistoryData.BountyResult.Completed || !bounty.Accepted)
+                return false;
+
+            var reputation = EnsureComp<StationCargoReputationComponent>(station);
+            if (!reputation.CompletedPromotions.Add(promotionId))
+                return false;
+
+            reputation.ActivatedPromotions.Remove(promotionId);
+            reputation.PromotionContractBaselines.Remove(promotionId);
+        }
+
         var oldReputation = GetCorporationReputation(station.Owner, bounty.Corporation);
         station.Comp.Bounties.RemoveAt(index);
         var reward = Math.Max(0, bounty.ReputationReward);
         var change = result == ADTCargoBountyHistoryData.BountyResult.Completed ? reward : bounty.Accepted ? -reward : 0;
         TryChangeCargoReputation(station.Owner, bounty.Corporation, change);
-        if (result == ADTCargoBountyHistoryData.BountyResult.Completed)
+        if (result == ADTCargoBountyHistoryData.BountyResult.Completed && !bounty.IsPromotion)
+        {
             ApplyContractReputationPenalties(station.Owner, bounty.Corporation, reward);
+            AdtRecordCompletedContract(station.Owner, bounty);
+        }
 
         var actorName = actor is { } user ? _identity.GetIdentityShortInfo(user, station.Owner) : null;
         station.Comp.History.Add(new ADTCargoBountyHistoryData(bounty, result, Timing.CurTime, actorName)

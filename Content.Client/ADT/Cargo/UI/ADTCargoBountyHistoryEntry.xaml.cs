@@ -9,6 +9,7 @@ using Robust.Client.UserInterface.Controls;
 using Robust.Client.UserInterface.XAML;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
+using Robust.Shared.Utility;
 
 namespace Content.Client.ADT.Cargo.UI;
 
@@ -41,6 +42,12 @@ public sealed partial class ADTCargoBountyHistoryEntry : BoxContainer
             < 0 => Loc.GetString("adt-cargo-reputation-bounty-penalty", ("reputation", bounty.ReputationChange)),
             _ => Loc.GetString("adt-cargo-reputation-bounty-no-change"),
         });
+        if (bounty.PromotionId is { } promotionId && corporation != null &&
+            corporation.Promotions.Find(promotion => promotion.Bounty.Id == promotionId) is { } promotion)
+        {
+            ReputationLabel.SetMarkup(Loc.GetString("adt-cargo-promotion-level",
+                ("from", promotion.FromLevel), ("to", promotion.ToLevel)));
+        }
         RewardLabel.Visible = bounty.Result == ADTCargoBountyHistoryData.BountyResult.Completed;
 
         var items = new List<string>();
@@ -51,7 +58,10 @@ public sealed partial class ADTCargoBountyHistoryEntry : BoxContainer
                 ("item", Loc.GetString(entry.Name))));
         }
 
-        ManifestLabel.SetMarkup(Loc.GetString("bounty-console-manifest-label", ("item", string.Join(", ", items))));
+        var separator = Loc.GetString("adt-cargo-supply-list-separator");
+        ManifestLabel.SetMarkup(bounty.PromotionId != null
+            ? Loc.GetString(bountyPrototype.Description)
+            : Loc.GetString("bounty-console-manifest-label", ("item", string.Join(separator, items))));
 
         RewardLabel.SetMarkup(Loc.GetString("bounty-console-reward-label", ("reward", bounty.Reward)));
         RiskBonusLabel.Visible = RewardLabel.Visible && bounty.RiskBonus > 0;
@@ -73,7 +83,7 @@ public sealed partial class ADTCargoBountyHistoryEntry : BoxContainer
         else
         {
             NoticeLabel.SetMarkup(Loc.GetString("bounty-console-history-notice-skipped-label",
-                ("id", bounty.ActorName ?? "")));
+                ("id", FormattedMessage.EscapeText(bounty.ActorName ?? ""))));
         }
     }
 }
