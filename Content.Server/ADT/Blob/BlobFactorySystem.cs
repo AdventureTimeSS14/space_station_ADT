@@ -110,6 +110,14 @@ public sealed class BlobFactorySystem : EntitySystem
     private const string MuteToxin = "MuteToxin";
     private const string HeartbreakerToxin = "HeartbreakerToxin";
 
+    public BlobPodComponent SetupBlobPod(EntityUid pod, EntityUid coreUid, BlobChemType currentChem)
+    {
+        var blobPod = EnsureComp<BlobPodComponent>(pod);
+        blobPod.Core = coreUid;
+        FillSmokeGas((pod, blobPod), currentChem);
+        return blobPod;
+    }
+
     private void FillSmokeGas(Entity<BlobPodComponent> ent, BlobChemType currentChem)
     {
         var blobGas = EnsureComp<SmokeOnTriggerComponent>(ent).Solution;
@@ -214,9 +222,7 @@ public sealed class BlobFactorySystem : EntitySystem
 
         var pod = Spawn(component.Pod, xform.Coordinates);
         component.BlobPods.Add(pod);
-        var blobPod = EnsureComp<BlobPodComponent>(pod);
-        blobPod.Core = blobTileComponent.Core.Value;
-        FillSmokeGas((pod,blobPod), blobCoreComponent.CurrentChem);
+        SetupBlobPod(pod, blobTileComponent.Core.Value, blobCoreComponent.CurrentChem);
 
         //smokeOnTrigger.SmokeColor = blobCoreComponent.ChemСolors[blobCoreComponent.CurrentChem];
         component.Accumulator = 0;

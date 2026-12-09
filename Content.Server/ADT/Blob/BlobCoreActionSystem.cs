@@ -69,6 +69,7 @@ public sealed class BlobCoreActionSystem : SharedBlobCoreActionSystem
     [Dependency] private ElectrocutionSystem _electrocution = default!;
     [Dependency] private MobStateSystem _mobState = default!;
     [Dependency] private BlobPodSystem _blobPod = default!;
+    [Dependency] private BlobFactorySystem _blobFactory = default!;
     [Dependency] private InventorySystem _inventory = default!;
     //[Dependency] private GridFixtureSystem _gridFixture = default!;
 
@@ -467,7 +468,7 @@ public sealed class BlobCoreActionSystem : SharedBlobCoreActionSystem
                         break;
 
                     _blobTileSystem.DoLunge(nearbyTile.Owner, target);
-                    _damageableSystem.TryChangeDamage(target, bonusDamage);
+                    _damageableSystem.TryChangeDamage(target, new DamageSpecifier(bonusDamage));
                 }
                 break;
             }
@@ -527,12 +528,9 @@ public sealed class BlobCoreActionSystem : SharedBlobCoreActionSystem
                     _blobCoreSystem.TryUseAbility(ent, 5, Transform(target).Coordinates))
                 {
                     var pod = Spawn("ADTMobBlobPod", Transform(target).Coordinates);
-                    if (TryComp<BlobPodComponent>(pod, out var podComp))
-                    {
-                        podComp.Core = ent.Owner;
-                        if (!_blobPod.Zombify((pod, podComp), target))
-                            QueueDel(pod);
-                    }
+                    var podComp = _blobFactory.SetupBlobPod(pod, ent.Owner, ent.Comp.CurrentChem);
+                    if (!_blobPod.Zombify((pod, podComp), target))
+                        QueueDel(pod);
                 }
                 break;
             }

@@ -58,6 +58,7 @@ public sealed class BlobTileSystem : SharedBlobTileSystem
     [Dependency] private ThrowingSystem _throwing = default!;
     [Dependency] private PuddleSystem _puddle = default!;
     [Dependency] private FlammableSystem _flammable = default!;
+    [Dependency] private BlobFactorySystem _blobFactory = default!;
 
     private EntityQuery<BlobCoreComponent> _blobCoreQuery;
     private EntityQuery<BlobTileComponent> _tileQuery;
@@ -133,7 +134,10 @@ public sealed class BlobTileSystem : SharedBlobTileSystem
                 break;
             case BlobChemType.DistributedNeurons:
                 if (_random.Prob(0.15f))
-                    Spawn("ADTMobBlobPod", Transform(uid).Coordinates);
+                {
+                    var pod = Spawn("ADTMobBlobPod", Transform(uid).Coordinates);
+                    _blobFactory.SetupBlobPod(pod, component.Core!.Value.Owner, blobCoreComponent.CurrentChem);
+                }
                 break;
         }
     }

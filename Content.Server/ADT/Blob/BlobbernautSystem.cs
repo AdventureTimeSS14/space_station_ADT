@@ -157,7 +157,7 @@ public sealed class BlobbernautSystem : SharedBlobbernautSystem
                             break;
 
                         _blobTileSystem.DoLunge(nearbyTile.Owner, hit);
-                        _damageableSystem.TryChangeDamage(hit, bonusDamage);
+                        _damageableSystem.TryChangeDamage(hit, new DamageSpecifier(bonusDamage));
                     }
                 }
                 break;
