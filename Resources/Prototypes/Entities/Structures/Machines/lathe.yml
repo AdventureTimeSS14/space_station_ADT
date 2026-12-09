@@ -561,7 +561,7 @@
       unlitRunningState: unlit-building
       staticPacks:
       - SecurityAmmoStatic
-      # - AmmoTechFabUraniumStatic # ADT-Tweak # ADT-Tweak
+      # - AmmoTechFabUraniumStatic # ADT-Tweak
     - type: EmagLatheRecipes
       emagStaticPacks:
       - SyndicateAmmoStatic

@@ -34,16 +34,14 @@
         # Heat: 16 ADT tweak
         Heat: 3 # ADT-Tweak
 
-# ADT-Tweak-Start
-# - type: entity
-#   parent: BaseBulletUranium
-#   id: BulletLightRifleUranium
-#   categories: [ HideSpawnMenu ]
-#   name: bullet (.30 rifle uranium)
-#   components:
-#   - type: Projectile
-#     damage:
-#       types:
-#         Radiation: 9
-#         Piercing: 10
-# ADT-Tweak-End
+- type: entity
+  parent: BaseBulletUranium
+  id: BulletLightRifleUranium
+  categories: [ HideSpawnMenu ]
+  name: bullet (.30 rifle uranium)
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Radiation: 9
+        Piercing: 10

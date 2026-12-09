@@ -58,20 +58,18 @@
         map: [ "enum.AmmoVisualLayers.Tip" ]
         color: "#ff6e52"
 
-# ADT-Tweak-Start
-# - type: entity
-#   parent: BaseCartridgeRifle
-#   id: CartridgeRifleUranium
-#   name: cartridge (.20 rifle uranium)
-#   description: A modern intermediate cartridge for combat rifles. Uranium ammunition replaces the lead core of the bullet with fissile material, irradiating targets from the inside.
-#   components:
-#   - type: CartridgeAmmo
-#     proto: BulletRifleUranium
-#   - type: Sprite
-#     layers:
-#       - state: base
-#         map: [ "enum.AmmoVisualLayers.Base" ]
-#       - state: tip
-#         map: [ "enum.AmmoVisualLayers.Tip" ]
-#         color: "#65fe08"
-# ADT-Tweak-End
+- type: entity
+  parent: BaseCartridgeRifle
+  id: CartridgeRifleUranium
+  name: cartridge (.20 rifle uranium)
+  description: A modern intermediate cartridge for combat rifles. Uranium ammunition replaces the lead core of the bullet with fissile material, irradiating targets from the inside.
+  components:
+  - type: CartridgeAmmo
+    proto: BulletRifleUranium
+  - type: Sprite
+    layers:
+      - state: base
+        map: [ "enum.AmmoVisualLayers.Base" ]
+      - state: tip
+        map: [ "enum.AmmoVisualLayers.Tip" ]
+        color: "#65fe08"

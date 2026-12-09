@@ -132,34 +132,32 @@
       - state: inhand-right-stripe
         color: "#dbdbdb"
 
-# ADT-Tweak-Start
-# - type: entity
-#   parent: BaseMagazineMagnum
-#   id: MagazineMagnumUranium
-#   name: pistol magazine (.45 magnum uranium)
-#   description: 7-round single stack magazine for large-caliber pistols. Intended to hold exotic uranium-core ammunition.
-#   components:
-#   - type: BallisticAmmoProvider
-#     proto: CartridgeMagnumUranium
-#   - type: Sprite
-#     layers:
-#     - state: base
-#       map: ["enum.GunVisualLayers.Base"]
-#     - state: mag-1
-#       map: ["enum.GunVisualLayers.Mag"]
-#     - state: stripe
-#       color: "#00cd42"
-#   - type: Item
-#     inhandVisuals:
-#       left:
-#       - state: inhand-left-mag
-#       - state: inhand-left-stripe
-#         color: "#00cd42"
-#       right:
-#       - state: inhand-right-mag
-#       - state: inhand-right-stripe
-#         color: "#00cd42"
-# ADT-Tweak-End
+- type: entity
+  parent: BaseMagazineMagnum
+  id: MagazineMagnumUranium
+  name: pistol magazine (.45 magnum uranium)
+  description: 7-round single stack magazine for large-caliber pistols. Intended to hold exotic uranium-core ammunition.
+  components:
+  - type: BallisticAmmoProvider
+    proto: CartridgeMagnumUranium
+  - type: Sprite
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-1
+      map: ["enum.GunVisualLayers.Mag"]
+    - state: stripe
+      color: "#00cd42"
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left-mag
+      - state: inhand-left-stripe
+        color: "#00cd42"
+      right:
+      - state: inhand-right-mag
+      - state: inhand-right-stripe
+        color: "#00cd42"
 
 - type: entity
   parent: BaseMagazineMagnum
@@ -255,33 +253,31 @@
       - state: inhand-right-stripe
         color: "#dbdbdb"
 
-# ADT-Tweak-Start
-# - type: entity
-#   id: MagazineMagnumSubMachineGunUranium
-#   name: SMG magazine (.45 magnum uranium)
-#   parent: BaseMagazineMagnumSubMachineGun
-#   components:
-#   - type: BallisticAmmoProvider
-#     proto: CartridgeMagnumUranium
-#   - type: Sprite
-#     layers:
-#     - state: base
-#       map: ["enum.GunVisualLayers.Base"]
-#     - state: mag-1
-#       map: ["enum.GunVisualLayers.Mag"]
-#     - state: stripe
-#       color: "#00cd42"
-#   - type: Item
-#     inhandVisuals:
-#       left:
-#       - state: inhand-left-mag
-#       - state: inhand-left-stripe
-#         color: "#00cd42"
-#       right:
-#       - state: inhand-right-mag
-#       - state: inhand-right-stripe
-#         color: "#00cd42"
-# ADT-Tweak-End
+- type: entity
+  id: MagazineMagnumSubMachineGunUranium
+  name: SMG magazine (.45 magnum uranium)
+  parent: BaseMagazineMagnumSubMachineGun
+  components:
+  - type: BallisticAmmoProvider
+    proto: CartridgeMagnumUranium
+  - type: Sprite
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-1
+      map: ["enum.GunVisualLayers.Mag"]
+    - state: stripe
+      color: "#00cd42"
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left-mag
+      - state: inhand-left-stripe
+        color: "#00cd42"
+      right:
+      - state: inhand-right-mag
+      - state: inhand-right-stripe
+        color: "#00cd42"
 
 - type: entity
   id: MagazineMagnumSubMachineGunPiercing

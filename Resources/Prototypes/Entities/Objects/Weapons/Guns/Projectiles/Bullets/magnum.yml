@@ -46,16 +46,14 @@
         Piercing: 34 # 25% decrease # ADT tweak 26 > 34
     ignoreResistances: true
 
-# ADT-Tweak-Start
-# - type: entity
-#   parent: BaseBulletUranium
-#   id: BulletMagnumUranium
-#   categories: [ HideSpawnMenu ]
-#   name: bullet (.45 magnum uranium)
-#   components:
-#   - type: Projectile
-#     damage:
-#       types:
-#         Radiation: 18 # ADT tweak 15 > 18
-#         Piercing: 24 # ADT tweak 20 > 24
-# ADT-Tweak-End
+- type: entity
+  parent: BaseBulletUranium
+  id: BulletMagnumUranium
+  categories: [ HideSpawnMenu ]
+  name: bullet (.45 magnum uranium)
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Radiation: 18 # ADT tweak 15 > 18
+        Piercing: 24 # ADT tweak 20 > 24

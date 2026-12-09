@@ -120,24 +120,22 @@
         Piercing: 11 # 20% decrease
     ignoreResistances: true
 
-# ADT-Tweak-Start
-# - type: entity
-#   parent: BaseBullet
-#   id: BaseBulletUranium
-#   categories: [ HideSpawnMenu ]
-#   name: base bullet uranium
-#   components:
-#   - type: Sprite
-#     sprite: Objects/Weapons/Guns/Projectiles/projectiles2.rsi
-#     layers:
-#     - state: uranium
-#       shader: unshaded
-#   - type: PointLight
-#     enabled: true
-#     color: "#059919"
-#     radius: 2.0
-#   - type: Projectile
-#     damage:
-#       types:
-#         Radiation: 11
-# ADT-Tweak-End
+- type: entity
+  parent: BaseBullet
+  id: BaseBulletUranium
+  categories: [ HideSpawnMenu ]
+  name: base bullet uranium
+  components:
+  - type: Sprite
+    sprite: Objects/Weapons/Guns/Projectiles/projectiles2.rsi
+    layers:
+    - state: uranium
+      shader: unshaded
+  - type: PointLight
+    enabled: true
+    color: "#059919"
+    radius: 2.0
+  - type: Projectile
+    damage:
+      types:
+        Radiation: 11
