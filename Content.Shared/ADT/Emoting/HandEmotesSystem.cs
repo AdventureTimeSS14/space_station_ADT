@@ -80,7 +80,7 @@ public sealed class HandEmotesSystem : EntitySystem
             return;
         }
 
-        PerformEmote(ent, (user, userComp), emote, user);
+        PerformEmote(ent, (user, userComp), emote);
     }
 
     public bool CanOpenWheel(EntityUid user, EntityUid target)
@@ -184,7 +184,7 @@ public sealed class HandEmotesSystem : EntitySystem
 
         if (!emote.RequiresConsent)
         {
-            PerformEmote(ent, target, emote, ent.Owner);
+            PerformEmote(ent, target, emote);
             return;
         }
 
@@ -240,31 +240,28 @@ public sealed class HandEmotesSystem : EntitySystem
         Dirty(ent);
     }
 
-    private void PerformEmote(Entity<HandEmotesComponent> ent, Entity<HandEmotesComponent> user, HandEmotePrototype emote, EntityUid? predictedBy = null)
+    private void PerformEmote(Entity<HandEmotesComponent> ent, Entity<HandEmotesComponent> user, HandEmotePrototype emote)
     {
         var initiator = ent.Owner;
         var responder = user.Owner;
         var initiatorName = Identity.Entity(initiator, EntityManager);
         var responderName = Identity.Entity(responder, EntityManager);
 
-        var responderMessage = Loc.GetString(emote.ResponderMessage,
-            ("ent", initiatorName),
-            ("user", initiatorName),
-            ("target", initiatorName));
-
-        _popup.PopupEntity(responderMessage, responder, responder, PopupType.Medium);
-        _audio.PlayPredicted(emote.Sound, responder, predictedBy);
-
         _rotate.TryFaceCoordinates(initiator, _transform.GetMapCoordinates(responder).Position);
 
         if (emote.RequiresConsent)
             _rotate.TryFaceCoordinates(responder, _transform.GetMapCoordinates(initiator).Position);
 
-        if (emote.ResponderLunge)
-            Lunge(responder, initiator, predictedBy == responder);
-
         if (_net.IsServer)
         {
+            var responderMessage = Loc.GetString(emote.ResponderMessage,
+                ("ent", initiatorName),
+                ("user", initiatorName),
+                ("target", initiatorName));
+
+            _popup.PopupEntity(responderMessage, responder, responder, PopupType.Medium);
+            _audio.PlayPvs(emote.Sound, responder);
+
             var initiatorMessage = Loc.GetString(emote.InitiatorMessage,
                 ("ent", initiatorName),
                 ("user", initiatorName),
@@ -280,7 +277,10 @@ public sealed class HandEmotesSystem : EntitySystem
             var others = Filter.PvsExcept(responder).RemovePlayerByAttachedEntity(initiator);
             _popup.PopupEntity(othersMessage, initiator, others, true, PopupType.Medium);
 
-            Lunge(initiator, responder, false);
+            if (emote.ResponderLunge)
+                Lunge(responder, initiator);
+
+            Lunge(initiator, responder);
 
             if (emote.PerformEffect is { } performEffect)
                 Spawn(performEffect, _transform.GetMapCoordinates(responder));
@@ -290,13 +290,13 @@ public sealed class HandEmotesSystem : EntitySystem
         CancelHandEmotes(user);
     }
 
-    private void Lunge(EntityUid user, EntityUid target, bool predicted)
+    private void Lunge(EntityUid user, EntityUid target)
     {
         var userXform = Transform(user);
         var targetPos = _transform.GetWorldPosition(target);
         var localPos = Vector2.Transform(targetPos, _transform.GetInvWorldMatrix(userXform));
         localPos = userXform.LocalRotation.RotateVec(localPos);
-        _melee.DoLunge(user, target, Angle.Zero, localPos, null, predicted);
+        _melee.DoLunge(user, target, Angle.Zero, localPos, null, false);
     }
 
     public override void Update(float frameTime)
