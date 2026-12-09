@@ -1576,7 +1576,7 @@
   id: ADTUplinkAmmoRevolver
   name: adt-uplink-ammo-revolver-name
   description: adt-uplink-ammo-revolver-desc
-  productEntity: SpeedLoaderMagnum
+  productEntity: ADTSpeedLoaderMagnumLesser
   cost:
     Telecrystal: 2
   categories:
@@ -1591,7 +1591,7 @@
   id: ADTUplinkAmmoRevolverIncendiary
   name: adt-uplink-ammo-revolver-incendiary-name
   description: adt-uplink-ammo-revolver-incendiary-desc
-  productEntity: SpeedLoaderMagnumIncendiary
+  productEntity: ADTSpeedLoaderMagnumLesserIncendiary
   cost:
     Telecrystal: 3
   categories:
