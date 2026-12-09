@@ -4852,13 +4852,6 @@ entities:
     - type: Transform
       parent: 2
       pos: 4.5,10.5
-- proto: ADTPresentRandomInsaneSyndicate
-  entities:
-  - uid: 228
-    components:
-    - type: Transform
-      parent: 2
-      pos: 6.529172,13.481245
 - proto: ADTPunchingBag
   entities:
   - uid: 379
@@ -121778,6 +121771,11 @@ entities:
       pos: 29.5,33.5
 - proto: PresentRandom
   entities:
+  - uid: 228
+    components:
+    - type: Transform
+      parent: 2
+      pos: 6.529172,13.481245
   - uid: 24347
     components:
     - type: Transform
@@ -121850,20 +121848,6 @@ entities:
     - type: Transform
       parent: 2
       pos: -57.385094,-31.481218
-- proto: PresentRandomCoal
-  entities:
-  - uid: 24348
-    components:
-    - type: Transform
-      parent: 2
-      pos: -26.522001,48.652653
-  - uid: 24353
-    components:
-    - type: Transform
-      parent: 2
-      pos: -42.98568,32.79083
-- proto: PresentRandomUnsafe
-  entities:
   - uid: 93
     components:
     - type: Transform
@@ -121904,6 +121888,18 @@ entities:
     - type: Transform
       parent: 2
       pos: 53.52372,23.492338
+- proto: PresentRandomCoal
+  entities:
+  - uid: 24348
+    components:
+    - type: Transform
+      parent: 2
+      pos: -26.522001,48.652653
+  - uid: 24353
+    components:
+    - type: Transform
+      parent: 2
+      pos: -42.98568,32.79083
 - proto: PrinterDoc
   entities:
   - uid: 17722

@@ -224387,8 +224387,6 @@ entities:
     - type: CollisionWake
       enabled: False
     - type: Conveyed
-- proto: PresentRandomUnsafe
-  entities:
   - uid: 29470
     components:
     - type: Transform
