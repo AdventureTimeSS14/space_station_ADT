@@ -72,7 +72,26 @@
   othersMessage: adt-hand-emotes-fistbump
 
 - type: handEmote
-  id: PetFeline
+  id: PetTajaran
+  name: adt-hand-emotes-pet-perform
+  icon:
+    sprite: Effects/hearts.rsi
+    state: hearts
+  priority: 5
+  sound: /Audio/ADT/Felinid/cat_purr1.ogg
+  performEffect: EffectHearts
+  responderLunge: false
+  requiresConsent: false
+  attemptSelfMessage: adt-hand-emotes-pet-attempt-self
+  attemptOthersMessage: adt-hand-emotes-pet-attempt
+  initiatorMessage: petting-success-soft-floofy
+  responderMessage: adt-hand-emotes-pet-target
+  othersMessage: petting-success-soft-floofy-others
+  targetSpecies:
+  - TajaranSpecies
+
+- type: handEmote
+  id: PetFelinid
   name: adt-hand-emotes-pet-perform
   icon:
     sprite: Effects/hearts.rsi
@@ -86,13 +105,12 @@
   attemptOthersMessage: adt-hand-emotes-pet-attempt
   initiatorMessage: petting-success-generic
   responderMessage: adt-hand-emotes-pet-target
-  othersMessage: petting-success-soft-floofy-others
+  othersMessage: adt-hand-emotes-pet-others
   targetSpecies:
-  - TajaranSpecies
   - Felinid
 
 - type: handEmote
-  id: PetShadekin
+  id: PetFloofy
   name: adt-hand-emotes-pet-perform
   icon:
     sprite: Effects/hearts.rsi
@@ -108,6 +126,8 @@
   othersMessage: petting-success-soft-floofy-others
   targetSpecies:
   - Shadekin
+  - VulpkaninSpecies
+  - Moth
 
 - type: handEmote
   id: PetResomi
@@ -125,6 +145,114 @@
   othersMessage: petting-success-resomi-others
   targetSpecies:
   - Resomi
+
+- type: handEmote
+  id: PetIPC
+  name: adt-hand-emotes-pet-perform
+  icon:
+    sprite: Effects/hearts.rsi
+    state: hearts
+  priority: 5
+  sound: /Audio/Effects/thudswoosh.ogg
+  responderLunge: false
+  requiresConsent: false
+  attemptSelfMessage: adt-hand-emotes-pet-attempt-self
+  attemptOthersMessage: adt-hand-emotes-pet-attempt
+  initiatorMessage: petting-success-ipc
+  responderMessage: adt-hand-emotes-pet-target
+  othersMessage: petting-success-ipc-others
+  targetSpecies:
+  - IPC
+
+- type: handEmote
+  id: PetReptilian
+  name: adt-hand-emotes-pet-perform
+  icon:
+    sprite: Effects/hearts.rsi
+    state: hearts
+  priority: 5
+  sound: /Audio/Effects/thudswoosh.ogg
+  responderLunge: false
+  requiresConsent: false
+  attemptSelfMessage: adt-hand-emotes-pet-attempt-self
+  attemptOthersMessage: adt-hand-emotes-pet-attempt
+  initiatorMessage: petting-success-reptilian
+  responderMessage: adt-hand-emotes-pet-target
+  othersMessage: petting-success-reptilian-others
+  targetSpecies:
+  - Reptilian
+
+- type: handEmote
+  id: PetSlime
+  name: adt-hand-emotes-pet-perform
+  icon:
+    sprite: Effects/hearts.rsi
+    state: hearts
+  priority: 5
+  sound: /Audio/Effects/thudswoosh.ogg
+  responderLunge: false
+  requiresConsent: false
+  attemptSelfMessage: adt-hand-emotes-pet-attempt-self
+  attemptOthersMessage: adt-hand-emotes-pet-attempt
+  initiatorMessage: petting-success-slime-person
+  responderMessage: adt-hand-emotes-pet-target
+  othersMessage: petting-success-slime-person-others
+  targetSpecies:
+  - SlimePerson
+
+- type: handEmote
+  id: PetDiona
+  name: adt-hand-emotes-pet-perform
+  icon:
+    sprite: Effects/hearts.rsi
+    state: hearts
+  priority: 5
+  sound: /Audio/Effects/thudswoosh.ogg
+  responderLunge: false
+  requiresConsent: false
+  attemptSelfMessage: adt-hand-emotes-pet-attempt-self
+  attemptOthersMessage: adt-hand-emotes-pet-attempt
+  initiatorMessage: petting-success-diona
+  responderMessage: adt-hand-emotes-pet-target
+  othersMessage: petting-success-diona-others
+  targetSpecies:
+  - Diona
+
+- type: handEmote
+  id: PetVox
+  name: adt-hand-emotes-pet-perform
+  icon:
+    sprite: Effects/hearts.rsi
+    state: hearts
+  priority: 5
+  sound: /Audio/Effects/thudswoosh.ogg
+  responderLunge: false
+  requiresConsent: false
+  attemptSelfMessage: adt-hand-emotes-pet-attempt-self
+  attemptOthersMessage: adt-hand-emotes-pet-attempt
+  initiatorMessage: petting-success-vox
+  responderMessage: adt-hand-emotes-pet-target
+  othersMessage: petting-success-vox-others
+  targetSpecies:
+  - Vox
+
+- type: handEmote
+  id: PetNovakid
+  name: adt-hand-emotes-pet-perform
+  icon:
+    sprite: Effects/hearts.rsi
+    state: hearts
+  priority: 5
+  sound: /Audio/Effects/thudswoosh.ogg
+  responderLunge: false
+  requiresConsent: false
+  attemptSelfMessage: adt-hand-emotes-pet-attempt-self
+  attemptOthersMessage: adt-hand-emotes-pet-attempt
+  initiatorMessage: petting-success-novakid
+  responderMessage: adt-hand-emotes-pet-target
+  othersMessage: petting-success-novakid-others
+  targetSpecies:
+  - NovakidSpecies
 
 - type: handEmote
   id: Pet
