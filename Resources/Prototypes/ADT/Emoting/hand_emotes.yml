@@ -11,8 +11,6 @@
     path: /Audio/Effects/thudswoosh.ogg
     params:
       variation: 0.5
-  attemptSelfMessage: adt-hand-emotes-hug-attempt-self
-  attemptOthersMessage: adt-hand-emotes-hug-attempt
   initiatorMessage: hugging-success-generic
   responderMessage: hugging-success-generic-target
   othersMessage: hugging-success-generic-others
@@ -82,8 +80,6 @@
   performEffect: EffectHearts
   responderLunge: false
   requiresConsent: false
-  attemptSelfMessage: adt-hand-emotes-pet-attempt-self
-  attemptOthersMessage: adt-hand-emotes-pet-attempt
   initiatorMessage: petting-success-soft-floofy
   responderMessage: adt-hand-emotes-pet-target
   othersMessage: petting-success-soft-floofy-others
@@ -101,8 +97,6 @@
   performEffect: EffectHearts
   responderLunge: false
   requiresConsent: false
-  attemptSelfMessage: adt-hand-emotes-pet-attempt-self
-  attemptOthersMessage: adt-hand-emotes-pet-attempt
   initiatorMessage: petting-success-generic
   responderMessage: adt-hand-emotes-pet-target
   othersMessage: adt-hand-emotes-pet-others
@@ -119,8 +113,6 @@
   sound: /Audio/Effects/thudswoosh.ogg
   responderLunge: false
   requiresConsent: false
-  attemptSelfMessage: adt-hand-emotes-pet-attempt-self
-  attemptOthersMessage: adt-hand-emotes-pet-attempt
   initiatorMessage: petting-success-soft-floofy
   responderMessage: adt-hand-emotes-pet-target
   othersMessage: petting-success-soft-floofy-others
@@ -138,8 +130,6 @@
   priority: 5
   responderLunge: false
   requiresConsent: false
-  attemptSelfMessage: adt-hand-emotes-pet-attempt-self
-  attemptOthersMessage: adt-hand-emotes-pet-attempt
   initiatorMessage: petting-success-resomi
   responderMessage: adt-hand-emotes-pet-target
   othersMessage: petting-success-resomi-others
@@ -156,8 +146,6 @@
   sound: /Audio/Effects/thudswoosh.ogg
   responderLunge: false
   requiresConsent: false
-  attemptSelfMessage: adt-hand-emotes-pet-attempt-self
-  attemptOthersMessage: adt-hand-emotes-pet-attempt
   initiatorMessage: petting-success-ipc
   responderMessage: adt-hand-emotes-pet-target
   othersMessage: petting-success-ipc-others
@@ -174,8 +162,6 @@
   sound: /Audio/Effects/thudswoosh.ogg
   responderLunge: false
   requiresConsent: false
-  attemptSelfMessage: adt-hand-emotes-pet-attempt-self
-  attemptOthersMessage: adt-hand-emotes-pet-attempt
   initiatorMessage: petting-success-reptilian
   responderMessage: adt-hand-emotes-pet-target
   othersMessage: petting-success-reptilian-others
@@ -192,8 +178,6 @@
   sound: /Audio/Effects/thudswoosh.ogg
   responderLunge: false
   requiresConsent: false
-  attemptSelfMessage: adt-hand-emotes-pet-attempt-self
-  attemptOthersMessage: adt-hand-emotes-pet-attempt
   initiatorMessage: petting-success-slime-person
   responderMessage: adt-hand-emotes-pet-target
   othersMessage: petting-success-slime-person-others
@@ -210,8 +194,6 @@
   sound: /Audio/Effects/thudswoosh.ogg
   responderLunge: false
   requiresConsent: false
-  attemptSelfMessage: adt-hand-emotes-pet-attempt-self
-  attemptOthersMessage: adt-hand-emotes-pet-attempt
   initiatorMessage: petting-success-diona
   responderMessage: adt-hand-emotes-pet-target
   othersMessage: petting-success-diona-others
@@ -228,8 +210,6 @@
   sound: /Audio/Effects/thudswoosh.ogg
   responderLunge: false
   requiresConsent: false
-  attemptSelfMessage: adt-hand-emotes-pet-attempt-self
-  attemptOthersMessage: adt-hand-emotes-pet-attempt
   initiatorMessage: petting-success-vox
   responderMessage: adt-hand-emotes-pet-target
   othersMessage: petting-success-vox-others
@@ -246,8 +226,6 @@
   sound: /Audio/Effects/thudswoosh.ogg
   responderLunge: false
   requiresConsent: false
-  attemptSelfMessage: adt-hand-emotes-pet-attempt-self
-  attemptOthersMessage: adt-hand-emotes-pet-attempt
   initiatorMessage: petting-success-novakid
   responderMessage: adt-hand-emotes-pet-target
   othersMessage: petting-success-novakid-others
@@ -265,8 +243,6 @@
   requiresConsent: false
   responderLunge: false
   sound: /Audio/Effects/thudswoosh.ogg
-  attemptSelfMessage: adt-hand-emotes-pet-attempt-self
-  attemptOthersMessage: adt-hand-emotes-pet-attempt
   initiatorMessage: petting-success-generic
   responderMessage: adt-hand-emotes-pet-target
   othersMessage: adt-hand-emotes-pet-others

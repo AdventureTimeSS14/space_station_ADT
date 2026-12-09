@@ -181,8 +181,6 @@ public sealed class HandEmotesSystem : EntitySystem
 
         var user = Identity.Entity(ent.Owner, EntityManager);
         var other = Identity.Entity(target.Owner, EntityManager);
-        var popupSelf = Loc.GetString(emote.AttemptSelfMessage, ("ent", user), ("user", user), ("target", other));
-        var popupOthers = Loc.GetString(emote.AttemptOthersMessage, ("ent", user), ("user", user), ("target", other));
 
         ent.Comp.Active = true;
         ent.Comp.Target = target.Owner;
@@ -199,10 +197,17 @@ public sealed class HandEmotesSystem : EntitySystem
 
         Dirty(ent);
 
-        _popup.PopupEntity(popupSelf, ent.Owner, ent.Owner, PopupType.Medium);
+        if (emote.AttemptSelfMessage is { } selfMessage)
+        {
+            var popupSelf = Loc.GetString(selfMessage, ("ent", user), ("user", user), ("target", other));
+            _popup.PopupEntity(popupSelf, ent.Owner, ent.Owner, PopupType.Medium);
+        }
 
-        if (_net.IsServer)
+        if (_net.IsServer && emote.AttemptOthersMessage is { } othersMessage)
+        {
+            var popupOthers = Loc.GetString(othersMessage, ("ent", user), ("user", user), ("target", other));
             _popup.PopupEntity(popupOthers, ent.Owner, Filter.PvsExcept(ent.Owner), true, PopupType.Medium);
+        }
     }
 
     public void CancelHandEmotes(Entity<HandEmotesComponent> ent)

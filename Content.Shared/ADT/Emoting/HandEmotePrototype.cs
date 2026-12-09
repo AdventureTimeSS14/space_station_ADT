@@ -30,11 +30,11 @@ public sealed partial class HandEmotePrototype : IPrototype
     [DataField]
     public SoundSpecifier? Sound;
 
-    [DataField(required: true)]
-    public LocId AttemptSelfMessage;
+    [DataField]
+    public LocId? AttemptSelfMessage;
 
-    [DataField(required: true)]
-    public LocId AttemptOthersMessage;
+    [DataField]
+    public LocId? AttemptOthersMessage;
 
     [DataField(required: true)]
     public LocId InitiatorMessage;
