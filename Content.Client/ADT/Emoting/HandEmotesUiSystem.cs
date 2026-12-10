@@ -4,12 +4,14 @@ using Content.Shared.ADT.Emoting;
 using Content.Shared.Interaction;
 using Robust.Client.Player;
 using Robust.Shared.Configuration;
+using Robust.Shared.Timing;
 
 namespace Content.Client.ADT.Emoting;
 
 public sealed class HandEmotesUiSystem : EntitySystem
 {
     [Dependency] private readonly IConfigurationManager _cfg = default!;
+    [Dependency] private readonly IGameTiming _timing = default!;
     [Dependency] private readonly IPlayerManager _player = default!;
     [Dependency] private readonly HandEmotesSystem _handEmotes = default!;
     [Dependency] private readonly SharedInteractionSystem _interaction = default!;
@@ -26,7 +28,7 @@ public sealed class HandEmotesUiSystem : EntitySystem
 
     private void OnWheelRequest(Entity<HandEmotesComponent> ent, ref HandEmoteWheelRequestEvent args)
     {
-        if (_player.LocalEntity != ent.Owner)
+        if (!_timing.IsFirstTimePredicted || _player.LocalEntity != ent.Owner)
             return;
 
         OpenWheel(args.Target);
