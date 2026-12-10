@@ -16,25 +16,25 @@
 
 # ADT Maps Базовые Актуальные
 # Highpop 60+
- # - ADT_Fland
- # - ADT_Kerberos
+  #- ADT_Fland
+  #- ADT_Kerberos
   - ADT_Origin
   #- ADT_Avrite
-  - ADT_Triumph
+  #- ADT_Triumph
   #- ADT_Cyberiada
 # Midpop 35 - 60
   #- ADT_Marathon
-  - ADT_Meta
+  #- ADT_Meta
   #- ADT_Train
   #- ADT_Bagel
   #- ADT_Barratry
-  - ADT_Aspid
+  #- ADT_Aspid
 # Lowpop 0 - 35
   #- ADT_Packed
   #- ADT_Saltern
   #- ADT_Cluster
 # Micropop 0 - 20
-  - ADT_Reach
+  #- ADT_Reach
   #- ADT_Silly
   #- ADT_Pump
   #- ADT_Sphere
@@ -55,23 +55,19 @@
   # - ADT_SalternHalloween
 
 # ADT NewYear (Не забудьте отключить обычные)
-  - ADT_Avrite_New_Year
-  - ADT_Marathon_New_Year
-  - ADT_Cyberiada_New_Year
   - ADT_Fland_New_Year
   - ADT_Kerberos_New_Year
+  - ADT_Avrite_New_Year
+  - ADT_Triumph_New_Year
+  - ADT_Cyberiada_New_Year
+  - ADT_Marathon_New_Year
+  - ADT_Meta_New_Year
   - ADT_Bagel_New_Year
+  - ADT_Aspid_New_Year
   - ADT_Packed_New_Year
   - ADT_Saltern_New_Year
   - ADT_Cluster_New_Year
+  - ADT_Reach_New_Year
+  - ADT_Silly_New_Year
   - ADT_Pump_New_Year
   - ADT_Sphere_New_Year
-  - ADT_Silly_New_Year
-# ADT NewYear Как понимаю устаревшее, пусть полежит так тогда
-  # - ADT_AspidNewYear
-  # - ADT_BagelNewYear
-  # - ADT_BoxNewYear
-  # - ADT_Cluster_LegacyNewYear
-  # - ADT_GeminiNewYear
-  # - ADT_PieNewYear
-  # - ADT_SalternNewYear
