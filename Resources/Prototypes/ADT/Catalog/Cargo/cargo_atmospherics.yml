@@ -24,6 +24,7 @@
 
 - type: cargoProduct
   id: ADTTegCirculator
+  corporation: ADTSirius
   requiredReputationLevel: -3
   icon:
     sprite: Structures/Power/Generation/teg.rsi
