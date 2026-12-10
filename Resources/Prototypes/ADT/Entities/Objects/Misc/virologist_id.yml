@@ -1,0 +1,26 @@
+- type: entity
+  parent: IDCardStandard
+  id: ADTVirologistIDCard
+  name: virologist ID card
+  components:
+  - type: Sprite
+    layers:
+    - state: default
+    - state: stripe_top
+      color: "#68aed6"
+    - state: stripe_bottom
+      color: "#325f7a"
+    - sprite: Interface/Misc/job_icons.rsi
+      offset: -0.09375, 0.0625
+      state: Virologist
+  - type: PresetIdCard
+    job: ADTVirologist
+
+# ADT: ждёт спрайт ПДА, пока наследует медицинский
+- type: entity
+  parent: MedicalPDA
+  id: ADTVirologistPDA
+  name: virologist PDA
+  components:
+  - type: Pda
+    id: ADTVirologistIDCard
