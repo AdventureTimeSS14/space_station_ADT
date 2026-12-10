@@ -40,11 +40,9 @@
   reward: 30000
   description: adt-cargo-promotion-biotech-3
   entries: []
-  promotionRequirement: !type:CargoPromotionAll
-    requirements:
-    - !type:CargoPromotionItems
-      amount: 2
-      prototypes: [ADTMechDurand]
+  promotionRequirement: !type:CargoPromotionItems
+    amount: 2
+    prototypes: [ADTMechDurand]
 
 - type: cargoBounty
   id: PromotionCybersun1
