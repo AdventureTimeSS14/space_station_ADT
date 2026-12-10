@@ -34,7 +34,7 @@
 
 - type: cargoBounty
   id: ADTBountyInterdyneTraumaDressings
-  reward: 2000
+  reward: 600
   description: adt-cargo-bounty-interdyne-trauma-dressings-description
   entries:
   - name: adt-cargo-bounty-interdyne-item-gauze
@@ -114,7 +114,7 @@
 
 - type: cargoBounty
   id: ADTBountyInterdyneInjectionSupplies
-  reward: 2500
+  reward: 1750
   description: adt-cargo-bounty-interdyne-injection-supplies-description
   entries:
   - name: bounty-item-syringe

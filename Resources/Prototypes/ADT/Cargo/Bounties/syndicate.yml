@@ -44,7 +44,7 @@
 
 - type: cargoBounty
   id: ADTBountySyndicateWiringKits
-  reward: 5000
+  reward: 4500
   description: adt-cargo-bounty-syndicate-wiring-kits
   entries:
   - name: adt-cargo-bounty-syndicate-item-wirecutter
