@@ -1,5 +1,4 @@
 using Content.Server.Popups;
-using Content.Server.Station.Components;
 using Content.Shared.Humanoid;
 using Content.Shared.Mobs;
 using Content.Shared.Mobs.Components;
@@ -11,11 +10,13 @@ using Robust.Shared.Map.Components;
 using Robust.Shared.Timing;
 using Content.Shared.ADT.CCVar;
 using Content.Server.ADT.MobCaller;
-using System.Linq;
+using System.Numerics;
 using Robust.Shared.Spawners;
-using Content.Shared.Movement.Components;
 using Content.Shared.Movement.Systems;
 using Content.Shared.Station.Components;
+using Content.Server.Shuttles.Components;
+using Content.Server.Shuttles.Events;
+using Content.Shared.Shuttles.Components;
 
 namespace Content.Server.ADT.SpaceWhale.StationProximity;
 
@@ -27,20 +28,68 @@ public sealed class StationProximitySystem : EntitySystem
     [Dependency] private AudioSystem _audio = default!;
     [Dependency] private IConfigurationManager _cfg = default!;
     [Dependency] private MovementSpeedModifierSystem _moveSpeed = default!;
+    [Dependency] private MetaDataSystem _meta = default!;
 
     private const float CheckInterval = 60;
     private TimeSpan _nextCheck = TimeSpan.Zero;
 
     private EntityUid? _mobCaller;
-    private bool _spawned = false;
 
     public override void Initialize()
     {
         base.Initialize();
         _nextCheck = _timing.CurTime + TimeSpan.FromSeconds(CheckInterval);
 
+        SubscribeLocalEvent<SpaceWhaleTargetComponent, ComponentStartup>(OnTargetStartup);
         SubscribeLocalEvent<SpaceWhaleTargetComponent, MobStateChangedEvent>(OnTargetDeath);
         SubscribeLocalEvent<SpaceWhaleTargetComponent, ComponentShutdown>(OnTargetShutdown);
+        SubscribeLocalEvent<SpaceWhaleTargetComponent, MapUidChangedEvent>(OnTargetMapChanged);
+        SubscribeLocalEvent<SpaceWhaleTargetComponent, MetaFlagRemoveAttemptEvent>(OnTargetMetaFlagRemoveAttempt);
+        SubscribeLocalEvent<FTLComponent, FTLStartedEvent>(OnShuttleFtlStarted);
+    }
+
+    private void OnShuttleFtlStarted(Entity<FTLComponent> ent, ref FTLStartedEvent args)
+    {
+        if (!TryComp<TransformComponent>(_mobCaller, out var callerXform))
+            return;
+
+        var map = Transform(ent).MapUid;
+        if (map == null || callerXform.MapUid != map || map != GetEmergencyFtlMap())
+            return;
+
+        RemComp<SpaceWhaleTargetComponent>(callerXform.ParentUid);
+    }
+
+    private void OnTargetStartup(Entity<SpaceWhaleTargetComponent> ent, ref ComponentStartup args)
+    {
+        _meta.AddFlag(ent, MetaDataFlags.ExtraTransformEvents);
+    }
+
+    private void OnTargetMapChanged(Entity<SpaceWhaleTargetComponent> ent, ref MapUidChangedEvent args)
+    {
+        if (!HasComp<FTLMapComponent>(args.NewMap) || args.NewMap != GetEmergencyFtlMap())
+            return;
+
+        StopFollowing(ent);
+        RemCompDeferred<SpaceWhaleTargetComponent>(ent.Owner);
+    }
+
+    private void OnTargetMetaFlagRemoveAttempt(Entity<SpaceWhaleTargetComponent> ent, ref MetaFlagRemoveAttemptEvent args)
+    {
+        if (ent.Comp.LifeStage <= ComponentLifeStage.Running)
+            args.ToRemove &= ~MetaDataFlags.ExtraTransformEvents;
+    }
+
+    private EntityUid? GetEmergencyFtlMap()
+    {
+        var query = EntityQueryEnumerator<EmergencyShuttleComponent, TransformComponent>();
+        while (query.MoveNext(out _, out _, out var xform))
+        {
+            if (HasComp<FTLMapComponent>(xform.MapUid))
+                return xform.MapUid;
+        }
+
+        return null;
     }
 
     private void OnTargetDeath(Entity<SpaceWhaleTargetComponent> ent, ref MobStateChangedEvent args)
@@ -53,48 +102,38 @@ public sealed class StationProximitySystem : EntitySystem
 
     private void OnTargetShutdown(Entity<SpaceWhaleTargetComponent> ent, ref ComponentShutdown args)
     {
-        StopFollowing(ent.Owner);
+        StopFollowing(ent);
+        _meta.RemoveFlag(ent, MetaDataFlags.ExtraTransformEvents);
     }
 
-    private void StopFollowing(Entity<SpaceWhaleTargetComponent?> ent)
+    private void StopFollowing(Entity<SpaceWhaleTargetComponent> ent)
     {
-        if (!Resolve(ent.Owner, ref ent.Comp, false))
+        if (ent.Comp.MobCaller is not { } mobCaller)
             return;
 
-        if (TryComp<MobCallerComponent>(ent.Comp.MobCaller, out var caller))
+        ent.Comp.MobCaller = null;
+        if (TryComp<MobCallerComponent>(mobCaller, out var caller))
         {
             foreach (var item in caller.SpawnedEntities)
             {
+                if (TerminatingOrDeleted(item))
+                    continue;
+
                 EnsureComp<TimedDespawnComponent>(item).Lifetime = 15f;
                 _moveSpeed.ChangeBaseSpeed(item, 11, 30, 1);
                 _moveSpeed.RefreshMovementSpeedModifiers(item);
             }
         }
 
-        QueueDel(ent.Comp.MobCaller);
-        _spawned = false;
+        RemComp<MobCallerComponent>(mobCaller.Owner);
+        QueueDel(mobCaller.Owner);
+        if (_mobCaller == mobCaller.Owner)
+            _mobCaller = null;
     }
 
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
-
-        var query = EntityQueryEnumerator<SpaceWhaleTargetComponent>();
-        while (query.MoveNext(out var uid, out var comp))
-        {
-            if (!comp.MobCaller.HasValue)
-            {
-                RemCompDeferred(uid, comp);
-                continue;
-            }
-
-            var caller = comp.MobCaller.Value.Comp;
-            if (caller.SpawnedEntities.Count > 0)
-            {
-                _spawned = true;
-                break;
-            }
-        }
 
         if (_timing.CurTime < _nextCheck)
             return;
@@ -109,16 +148,18 @@ public sealed class StationProximitySystem : EntitySystem
             return;
 
         var stationQuery = EntityQueryEnumerator<BecomesStationComponent, MapGridComponent>();
-        var stations = new Dictionary<EntityUid, (MapGridComponent Grid, TransformComponent Xform)>();
+        var stations = new Dictionary<EntityUid, (Vector2 Position, float Radius, EntityUid? Map)>();
 
         while (stationQuery.MoveNext(out var uid, out _, out var grid))
         {
             var xform = Transform(uid);
-            stations.Add(uid, (grid, xform));
+            stations.Add(uid, (_transform.GetWorldPosition(xform), grid.LocalAABB.Size.Length() / 2f, xform.MapUid));
         }
 
         if (stations.Count == 0)
             return;
+
+        var emergencyFtlMap = GetEmergencyFtlMap();
 
         var humanoidQuery = EntityQueryEnumerator<HumanoidProfileComponent, MobStateComponent, TransformComponent>();
         while (humanoidQuery.MoveNext(out var uid, out _, out var mobState, out var humanoidXform))
@@ -126,17 +167,7 @@ public sealed class StationProximitySystem : EntitySystem
             if (mobState.CurrentState != MobState.Alive)
                 continue;
 
-            var sameMap = false;
-            foreach (var (_, (_, stationXform)) in stations)
-            {
-                if (stationXform.MapUid != humanoidXform.MapUid)
-                    continue;
-
-                sameMap = true;
-                break;
-            }
-
-            if (!sameMap)
+            if (emergencyFtlMap != null && humanoidXform.MapUid == emergencyFtlMap)
                 continue;
 
             CheckHumanoidProximity(uid, stations, humanoidXform);
@@ -144,10 +175,10 @@ public sealed class StationProximitySystem : EntitySystem
     }
 
     private void CheckHumanoidProximity(EntityUid humanoid,
-        Dictionary<EntityUid, (MapGridComponent Grid, TransformComponent Xform)> stations,
+        Dictionary<EntityUid, (Vector2 Position, float Radius, EntityUid? Map)> stations,
         TransformComponent humanoidTransform)
     {
-        if (humanoidTransform.GridUid.HasValue && stations.TryGetValue(humanoidTransform.GridUid.Value, out _))
+        if (humanoidTransform.GridUid is { } grid && stations.ContainsKey(grid))
         {
             RemComp<SpaceWhaleTargetComponent>(humanoid);
             return;
@@ -156,22 +187,17 @@ public sealed class StationProximitySystem : EntitySystem
         var humanoidWorldPos = _transform.GetWorldPosition(humanoidTransform);
         var closestDistance = float.MaxValue;
 
-        foreach (var (stationUid, (grid, stationXform)) in stations)
+        foreach (var (position, radius, map) in stations.Values)
         {
-            if (stationXform.MapUid != humanoidTransform.MapUid)
+            if (map != humanoidTransform.MapUid)
                 continue;
 
-            var stationWorldPos = _transform.GetWorldPosition(stationXform);
-            var distance = (humanoidWorldPos - stationWorldPos).Length();
-
-            if (grid.LocalAABB.Size.Length() > 0)
-            {
-                var gridRadius = grid.LocalAABB.Size.Length() / 2f; // it needs to be halved to get correct mesurements
-                distance = Math.Max(0, distance - gridRadius);
-            }
-
+            var distance = Math.Max(0f, (humanoidWorldPos - position).Length() - radius);
             closestDistance = Math.Min(closestDistance, distance);
         }
+
+        if (closestDistance == float.MaxValue)
+            return;
 
         if (closestDistance <= _cfg.GetCVar(ADTCCVars.SpaceWhaleSpawnDistance))
             RemCompDeferred<SpaceWhaleTargetComponent>(humanoid);
@@ -181,10 +207,7 @@ public sealed class StationProximitySystem : EntitySystem
 
     private void HandleFarFromStation(EntityUid entity) // basically handles space whale spawnings
     {
-        if (_spawned)
-            return;
-
-        if (_mobCaller.HasValue)
+        if (Exists(_mobCaller))
             return;
 
         _popup.PopupEntity(

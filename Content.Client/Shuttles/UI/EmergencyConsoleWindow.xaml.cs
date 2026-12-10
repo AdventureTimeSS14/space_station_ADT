@@ -15,7 +15,7 @@ public sealed partial class EmergencyConsoleWindow : FancyWindow,
     IComputerWindow<EmergencyConsoleBoundUserInterfaceState>
 {
     private readonly IGameTiming _timing;
-    private TimeSpan? _earlyLaunchTime;
+    private TimeSpan? _countdownTime; // ADT-Hijack
 
     public EmergencyConsoleWindow()
     {
@@ -57,11 +57,26 @@ public sealed partial class EmergencyConsoleWindow : FancyWindow,
     public void UpdateState(EmergencyConsoleBoundUserInterfaceState scc)
     {
         // TODO: Loc and cvar for this.
-        _earlyLaunchTime = scc.EarlyLaunchTime;
+        _countdownTime = scc.ArrivalTime ?? scc.EarlyLaunchTime; // ADT-Tweak
 
         AuthorizationsContainer.RemoveAllChildren();
         var remainingAuths = scc.AuthorizationsRequired - scc.Authorizations.Count;
         AuthorizationCount.Text = Loc.GetString("emergency-shuttle-ui-remaining", ("remaining", remainingAuths));
+
+        // ADT-Tweak start
+        HijackStatus.Visible = scc.HijackStage > 0;
+        if (scc.HijackStagesRequired > 0 && scc.HijackStage >= scc.HijackStagesRequired)
+        {
+            HijackStatus.Text = Loc.GetString("adt-shuttle-hijack-ui-complete");
+        }
+        else if (scc.HijackStage > 0)
+        {
+            HijackStatus.Text = Loc.GetString(
+                "adt-shuttle-hijack-ui-progress",
+                ("stage", scc.HijackStage),
+                ("max", scc.HijackStagesRequired));
+        }
+        // ADT-Tweak end
 
         foreach (var auth in scc.Authorizations)
         {
@@ -76,13 +91,13 @@ public sealed partial class EmergencyConsoleWindow : FancyWindow,
     protected override void Draw(DrawingHandleScreen handle)
     {
         base.Draw(handle);
-        if (_earlyLaunchTime == null)
+        if (_countdownTime == null) // ADT-Tweak
         {
             Countdown.Text = "00:10";
         }
         else
         {
-            var remaining = _earlyLaunchTime.Value - _timing.CurTime;
+            var remaining = _countdownTime.Value - _timing.CurTime; // ADT-Tweak
 
             if (remaining < TimeSpan.Zero)
                 remaining = TimeSpan.Zero;

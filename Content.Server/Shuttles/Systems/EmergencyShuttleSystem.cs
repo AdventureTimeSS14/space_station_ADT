@@ -37,6 +37,7 @@ using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
 using Robust.Shared.Utility;
+using Timer = Robust.Shared.Timing.Timer;
 
 namespace Content.Server.Shuttles.Systems;
 
@@ -102,6 +103,7 @@ public sealed partial class EmergencyShuttleSystem : SharedEmergencyShuttleSyste
 
     private void OnRoundCleanup(RoundRestartCleanupEvent ev)
     {
+        CleanupSyndicateBase(); // ADT-Tweak
         _roundEndCancelToken?.Cancel();
         _roundEndCancelToken = null;
     }
@@ -203,6 +205,10 @@ public sealed partial class EmergencyShuttleSystem : SharedEmergencyShuttleSyste
     /// </summary>
     private void OnEmergencyFTL(EntityUid uid, EmergencyShuttleComponent component, ref FTLStartedEvent args)
     {
+        // ADT-Tweak start
+        UpdateEmergencyFlightTimers(uid, args.FromMapUid);
+        UpdateAllEmergencyConsoles(uid);
+        /*
         var ftlTime = TimeSpan.FromSeconds
         (
             TryComp<FTLComponent>(uid, out var ftlComp) ? ftlComp.TravelTime : _shuttle.DefaultTravelTime
@@ -221,6 +227,8 @@ public sealed partial class EmergencyShuttleSystem : SharedEmergencyShuttleSyste
             };
             _deviceNetworkSystem.QueuePacket(uid, null, payload, netComp.TransmitFrequency);
         }
+        */
+        // ADT-Tweak end
     }
 
     /// <summary>
@@ -228,6 +236,11 @@ public sealed partial class EmergencyShuttleSystem : SharedEmergencyShuttleSyste
     /// </summary>
     private void OnEmergencyFTLComplete(EntityUid uid, EmergencyShuttleComponent component, ref FTLCompletedEvent args)
     {
+        // ADT-Tweak start
+        if (TryComp<ShuttleHijackComponent>(uid, out var hijack) && hijack.Hijacked && args.MapUid == _syndicateBaseMap)
+            HijackedShuttleArrived = true;
+        // ADT-Tweak end
+
         var countdownTime = TimeSpan.FromSeconds(ConfigManager.GetCVar(CCVars.RoundRestartTime));
         var shuttle = args.Entity;
         if (TryComp<DeviceNetworkComponent>(shuttle, out var net))
@@ -254,6 +267,22 @@ public sealed partial class EmergencyShuttleSystem : SharedEmergencyShuttleSyste
 
             _deviceNetworkSystem.QueuePacket(shuttle, null, payload, net.TransmitFrequency);
         }
+
+        // ADT-Tweak start
+        UpdateAllEmergencyConsoles(uid);
+
+        if (!ShuttlesLeft || _roundEndCancelToken == null)
+            return;
+
+        var query = AllEntityQuery<EmergencyShuttleComponent, FTLComponent>();
+        while (query.MoveNext(out _, out var ftl))
+        {
+            if (ftl.State is FTLState.Starting or FTLState.Travelling or FTLState.Arriving)
+                return;
+        }
+
+        Timer.Spawn(_bufferTime, () => _roundEnd.EndRound(), _roundEndCancelToken.Token);
+        // ADT-Hijack-End
     }
 
     /// <summary>

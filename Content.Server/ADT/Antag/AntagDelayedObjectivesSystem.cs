@@ -3,6 +3,7 @@ using Content.Server.Antag;
 using Content.Server.Chat.Managers;
 using Content.Server.GameTicking;
 using Content.Server.Objectives;
+using Content.Server.Objectives.Components;
 using Content.Shared.Chat;
 using Content.Shared.Mind;
 using Content.Shared.Objectives.Components;
@@ -34,7 +35,8 @@ public sealed class AntagDelayedObjectivesSystem : EntitySystem
     {
         base.Initialize();
 
-        SubscribeLocalEvent<AntagDelayedObjectivesComponent, AfterAntagEntitySelectedEvent>(OnAntagSelected);
+        SubscribeLocalEvent<AntagDelayedObjectivesComponent, AfterAntagEntitySelectedEvent>(OnAntagSelected,
+            after: new[] { typeof(AntagRandomObjectivesSystem) });
         SubscribeLocalEvent<AntagDelayedObjectivesComponent, ObjectiveGetProgressEvent>(OnPlaceholderGetProgress);
     }
 
@@ -50,6 +52,9 @@ public sealed class AntagDelayedObjectivesSystem : EntitySystem
             Log.Error($"Antag {ToPrettyString(args.EntityUid):player} was selected by {ToPrettyString(ent):rule} but had no mind attached!");
             return;
         }
+
+        if (_mind.TryGetObjectiveComp<HijackShuttleConditionComponent>(mindId, out _, mind))
+            return;
 
         var roundDuration = _gameTicker.RoundDuration();
         if (roundDuration >= ent.Comp.Delay)
@@ -82,6 +87,9 @@ public sealed class AntagDelayedObjectivesSystem : EntitySystem
 
     private void GiveObjectives(Entity<AntagDelayedObjectivesComponent> ent, EntityUid mindId, MindComponent mind)
     {
+        if (_mind.TryGetObjectiveComp<HijackShuttleConditionComponent>(mindId, out _, mind))
+            return;
+
         for (var i = mind.Objectives.Count - 1; i >= 0; i--)
         {
             var objective = mind.Objectives[i];

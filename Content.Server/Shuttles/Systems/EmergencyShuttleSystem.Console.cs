@@ -13,10 +13,10 @@ using Content.Shared.Shuttles.BUIStates;
 using Content.Shared.Shuttles.Components;
 using Content.Shared.Shuttles.Events;
 using Content.Shared.Shuttles.Systems;
+using Content.Shared.Timing; // ADT-Hijack
 using Robust.Shared.Map;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
-using Timer = Robust.Shared.Timing.Timer;
 using Robust.Shared.Audio;
 
 namespace Content.Server.Shuttles.Systems;
@@ -93,10 +93,12 @@ public sealed partial class EmergencyShuttleSystem
         Subs.CVar(ConfigManager, CCVars.EmergencyShuttleMaxTransitTime, SetMaxTransitTime, true);
         Subs.CVar(ConfigManager, CCVars.EmergencyShuttleAuthorizeTime, SetAuthorizeTime, true);
         SubscribeLocalEvent<EmergencyShuttleConsoleComponent, ComponentStartup>(OnEmergencyStartup);
+        SubscribeLocalEvent<EmergencyShuttleConsoleComponent, BoundUIOpenedEvent>(OnEmergencyUiOpened); // ADT-Tweak
         SubscribeLocalEvent<EmergencyShuttleConsoleComponent, EmergencyShuttleAuthorizeMessage>(OnEmergencyAuthorize);
         SubscribeLocalEvent<EmergencyShuttleConsoleComponent, EmergencyShuttleRepealMessage>(OnEmergencyRepeal);
         SubscribeLocalEvent<EmergencyShuttleConsoleComponent, EmergencyShuttleRepealAllMessage>(OnEmergencyRepealAll);
         SubscribeLocalEvent<EmergencyShuttleConsoleComponent, GotEmaggedEvent>(OnEmagged); // Corvax-Hijack
+        InitializeHijack(); // ADT-Tweak
     }
 
     // Corvax-Hijack-Start
@@ -127,6 +129,14 @@ public sealed partial class EmergencyShuttleSystem
     {
         UpdateConsoleState(uid, component);
     }
+
+    // ADT-Tweak start
+    private void OnEmergencyUiOpened(Entity<EmergencyShuttleConsoleComponent> ent, ref BoundUIOpenedEvent args)
+    {
+        if (args.UiKey.Equals(EmergencyConsoleUiKey.Key))
+            UpdateConsoleState(ent.Owner, ent.Comp);
+    }
+    // ADT-Tweak end
 
     private void UpdateEmergencyConsole(float frameTime)
     {
@@ -165,11 +175,26 @@ public sealed partial class EmergencyShuttleSystem
 
             while (dataQuery.MoveNext(out var stationUid, out var comp))
             {
-                if (!TryComp<ShuttleComponent>(comp.EmergencyShuttle, out var shuttle) ||
-                    !TryComp<StationCentcommComponent>(stationUid, out var centcomm))
-                {
+                if (!TryComp<ShuttleComponent>(comp.EmergencyShuttle, out var shuttle))
                     continue;
+
+                // ADT-Tweak start
+                if (comp.EmergencyShuttle is { } emergencyShuttle &&
+                    TryComp<ShuttleHijackComponent>(emergencyShuttle, out var hijack) &&
+                    hijack.Hijacked)
+                {
+                    if (EnsureSyndicateBase(hijack) is { } syndicateBase)
+                    {
+                        _shuttle.FTLToDock(emergencyShuttle, shuttle, syndicateBase, _consoleAccumulator, TransitTime);
+                        continue;
+                    }
+
+                    Log.Error($"Unable to send hijacked emergency shuttle {ToPrettyString(emergencyShuttle)} to the Syndicate base; falling back to CentComm.");
                 }
+
+                if (!TryComp<StationCentcommComponent>(stationUid, out var centcomm))
+                    continue;
+                // ADT-Tweak end
 
                 if (!Deleted(centcomm.Entity))
                 {
@@ -219,9 +244,14 @@ public sealed partial class EmergencyShuttleSystem
         if (!ShuttlesLeft && _consoleAccumulator <= 0f)
         {
             ShuttlesLeft = true;
-            _chatSystem.DispatchGlobalAnnouncement(Loc.GetString("emergency-shuttle-left", ("transitTime", $"{TransitTime:0}")));
+            // ADT-Tweak start
+            var hijacked = GetShuttle() is { } shuttleUid &&
+                           TryComp<ShuttleHijackComponent>(shuttleUid, out var hijackComp) &&
+                           hijackComp.Hijacked;
+            var leftMessage = hijacked ? "adt-shuttle-hijack-left" : "emergency-shuttle-left";
+            _chatSystem.DispatchGlobalAnnouncement(Loc.GetString(leftMessage, ("transitTime", $"{TransitTime:0}")));
 
-            Timer.Spawn((int)(TransitTime * 1000) + _bufferTime.Milliseconds, () => _roundEnd.EndRound(), _roundEndCancelToken?.Token ?? default);
+            // ADT-Tweak end
         }
 
         // All the others.
@@ -328,17 +358,43 @@ public sealed partial class EmergencyShuttleSystem
         TransitTime = MathF.Round(TransitTime / 10f) * 10f;
     }
 
-    private void UpdateAllEmergencyConsoles()
+    // ADT-Tweak start
+    private void UpdateAllEmergencyConsoles(EntityUid? shuttleFilter = null)
     {
-        var query = AllEntityQuery<EmergencyShuttleConsoleComponent>();
-        while (query.MoveNext(out var uid, out var comp))
+        var query = AllEntityQuery<EmergencyShuttleConsoleComponent, ActiveUserInterfaceComponent>();
+        while (query.MoveNext(out var uid, out var comp, out _))
         {
-            UpdateConsoleState(uid, comp);
+            if (!_uiSystem.IsUiOpen(uid, EmergencyConsoleUiKey.Key))
+                continue;
+
+            EntityUid? shuttle = TryGetShuttleForConsole(uid, out var foundShuttle) ? foundShuttle : null;
+            if (shuttleFilter != null && shuttle != shuttleFilter)
+                continue;
+
+            UpdateConsoleState(uid, comp, shuttle);
         }
     }
+    // ADT-Tweak end
 
-    private void UpdateConsoleState(EntityUid uid, EmergencyShuttleConsoleComponent component)
+    private void UpdateConsoleState(EntityUid uid, EmergencyShuttleConsoleComponent component, EntityUid? shuttle = null) // ADT-Hijack
     {
+        // ADT-Tweak start
+        if (!_uiSystem.HasUi(uid, EmergencyConsoleUiKey.Key))
+            return;
+
+        if (shuttle == null && TryGetShuttleForConsole(uid, out var foundShuttle))
+            shuttle = foundShuttle;
+
+        ShuttleHijackComponent? hijack = null;
+        TimeSpan? arrivalTime = null;
+        if (shuttle != null)
+        {
+            TryComp(shuttle, out hijack);
+            if (TryComp<FTLComponent>(shuttle, out var ftl))
+                arrivalTime = GetEmergencyArrivalTime(ftl);
+        }
+        // ADT-Tweak end
+
         var auths = new List<string>();
 
         foreach (var auth in component.AuthorizedEntities.Values)
@@ -346,17 +402,21 @@ public sealed partial class EmergencyShuttleSystem
             auths.Add(auth);
         }
 
-        if (_uiSystem.HasUi(uid, EmergencyConsoleUiKey.Key))
-            _uiSystem.SetUiState(
-                uid,
-                EmergencyConsoleUiKey.Key,
-                new EmergencyConsoleBoundUserInterfaceState()
-                {
-                    EarlyLaunchTime = EarlyLaunchAuthorized ? _timing.CurTime + TimeSpan.FromSeconds(_consoleAccumulator) : null,
-                    Authorizations = auths,
-                    AuthorizationsRequired = component.AuthorizationsRequired,
-                }
-            );
+        _uiSystem.SetUiState(
+            uid,
+            EmergencyConsoleUiKey.Key,
+            new EmergencyConsoleBoundUserInterfaceState()
+            {
+                EarlyLaunchTime = EarlyLaunchAuthorized ? _timing.CurTime + TimeSpan.FromSeconds(_consoleAccumulator) : null,
+                Authorizations = auths,
+                AuthorizationsRequired = component.AuthorizationsRequired,
+                // ADT-Tweak start
+                HijackStage = hijack?.Stage ?? 0,
+                HijackStagesRequired = hijack?.StageAnnouncements.Count ?? 0,
+                ArrivalTime = arrivalTime,
+                // ADT-Tweak end
+            }
+        );
     }
 
     private bool CheckForLaunch(EmergencyShuttleConsoleComponent component)
@@ -371,26 +431,63 @@ public sealed partial class EmergencyShuttleSystem
     /// <summary>
     /// Attempts to early launch the emergency shuttle if not already done.
     /// </summary>
-    public bool EarlyLaunch()
+    public bool EarlyLaunch(float? countdown = null) // ADT-Tweak start
     {
-        if (EarlyLaunchAuthorized || !EmergencyShuttleArrived || _consoleAccumulator <= _authorizeTime) return false;
+        // ADT-Tweak start
+        if (!EmergencyShuttleArrived || ShuttlesLeft ||
+            (countdown == null && (EarlyLaunchAuthorized || _consoleAccumulator <= _authorizeTime)))
+        {
+            return false;
+        }
+
+        var launchTime = countdown ?? _authorizeTime;
+        // ADT-Tweak end
 
         _logger.Add(LogType.EmergencyShuttle, LogImpact.High, $"Emergency shuttle launch authorized");
-        _consoleAccumulator = _authorizeTime;
-        EarlyLaunchAuthorized = true;
-        RaiseLocalEvent(new EmergencyShuttleAuthorizedEvent());
+        // ADT-Tweak start
+        _consoleAccumulator = launchTime;
+        if (!EarlyLaunchAuthorized)
+        {
+            EarlyLaunchAuthorized = true;
+            RaiseLocalEvent(new EmergencyShuttleAuthorizedEvent());
+        }
+
+        if (_launchedShuttles)
+        {
+            var query = AllEntityQuery<EmergencyShuttleComponent, FTLComponent>();
+            while (query.MoveNext(out var uid, out _, out var ftl))
+            {
+                if (ftl.State != FTLState.Starting)
+                    continue;
+
+                ftl.StartupTime = launchTime;
+                ftl.StateTime = StartEndTime.FromCurTime(_timing, launchTime);
+                Dirty(uid, ftl);
+                _shuttleConsoles.RefreshShuttleConsoles(uid);
+            }
+        }
+
+        if (countdown != null)
+            _announced = false;
+        // ADT-Tweak end
+
         AnnounceLaunch();
         UpdateAllEmergencyConsoles();
 
-        var time = TimeSpan.FromSeconds(_authorizeTime);
+        var time = TimeSpan.FromSeconds(launchTime); // ADT-Tweak
         var shuttle = GetShuttle();
         if (shuttle != null && TryComp<DeviceNetworkComponent>(shuttle, out var net))
         {
+            // ADT-Tweak start
+            var destination = TryComp<ShuttleHijackComponent>(shuttle, out var hijack) && hijack.Hijacked
+                ? _syndicateBaseMap
+                : _roundEnd.GetCentcomm();
+            // ADT-Tweak end
             var payload = new NetworkPayload
             {
                 [ShuttleTimerMasks.ShuttleMap] = shuttle,
                 [ShuttleTimerMasks.SourceMap] = _roundEnd.GetStation(),
-                [ShuttleTimerMasks.DestMap] = _roundEnd.GetCentcomm(),
+                [ShuttleTimerMasks.DestMap] = destination, // ADT-Tweak
                 [ShuttleTimerMasks.ShuttleTime] = time,
                 [ShuttleTimerMasks.SourceTime] = time,
                 [ShuttleTimerMasks.DestTime] = time + TimeSpan.FromSeconds(TransitTime),
