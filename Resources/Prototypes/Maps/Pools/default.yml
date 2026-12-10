@@ -18,7 +18,7 @@
 # Highpop 60+
   #- ADT_Fland
   #- ADT_Kerberos
-  - ADT_Origin
+  #- ADT_Origin
   #- ADT_Avrite
   #- ADT_Triumph
   #- ADT_Cyberiada
@@ -57,6 +57,7 @@
 # ADT NewYear (Не забудьте отключить обычные)
   - ADT_Fland_New_Year
   - ADT_Kerberos_New_Year
+  - ADT_Origin_New_Year
   - ADT_Avrite_New_Year
   - ADT_Triumph_New_Year
   - ADT_Cyberiada_New_Year
