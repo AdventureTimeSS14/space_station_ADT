@@ -303,7 +303,7 @@
 
 - type: entity
   parent: ADTClothingNeckScarfBase
-  id: ADTClothingNeckMimeSexy
+  id: ADTClothingNeckMimeShy
   name: shy mime's scarf
   description: ...
   components:

@@ -53,5 +53,5 @@ ent-ADTClothingNeckShawlRed = красный шейный платок
 ent-ADTClothingNeckShawlWhite = белый шейный платок
     .desc = Стильный платочек, прикрывающий шею. Французы, стюардессы и моряки одобряют.
 
-ent-ADTClothingNeckMimeSexy = шарф застенчивого мима
+ent-ADTClothingNeckMimeShy = шарф застенчивого мима
     .desc = ...

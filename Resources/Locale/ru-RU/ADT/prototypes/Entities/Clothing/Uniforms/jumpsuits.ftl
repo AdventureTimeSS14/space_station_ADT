@@ -541,8 +541,8 @@ ent-ADTGeneralArmyUSSPUniform = форма армейского генерала
     .desc = Парадный мундир генерала СССП с золотыми погонами, орденскими планками и лампасами.
     .suffix = СССП
 
-ent-ADTClothingUniformJumpsuitMimeSexyWhite = застенчивый костюм мима с белыми штанами
+ent-ADTClothingUniformJumpsuitMimeShyWhite = застенчивый костюм мима с белыми штанами
     .desc = ...
 
-ent-ADTClothingUniformJumpsuitMimeSexyBlack = застенчивый костюм мима с чёрными штанами
+ent-ADTClothingUniformJumpsuitMimeShyBlack = застенчивый костюм мима с чёрными штанами
     .desc = ...
