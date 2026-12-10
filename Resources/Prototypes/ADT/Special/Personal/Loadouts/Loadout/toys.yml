@@ -256,3 +256,10 @@
   storage:
     back:
     - ADTPlushieMilkyWay
+
+- type: loadout
+  sponsorOnly: true
+  id: ADTPlushieNiko
+  storage:
+    back:
+    - ADTPlushieNiko

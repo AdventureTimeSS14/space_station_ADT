@@ -167,3 +167,17 @@
   - type: Clothing
     sprite: ADT/Special/Personal/SadBoi1337/old_bandages.rsi
     slots: [FEET, gloves]
+
+#Glide
+- type: entity
+  parent: ADTSponsorClothingShoesBase
+  id: ADTClothingShoesGlide
+  name: superheroine’s red boots
+  description: Tall red boots with several fasteners. Judging by the scuffs on the soles, their wearer has to run much more often than fly.
+  suffix: Personal, Glide
+  components:
+  - type: Sprite
+    sprite: ADT/Special/Personal/Glide/Glide_shoes.rsi
+    state: icon
+  - type: Clothing
+    sprite: ADT/Special/Personal/Glide/Glide_shoes.rsi

@@ -452,3 +452,20 @@
         - id: ADTMagazineMagnumLesser
         - id: ADTMagazineMagnumLesserEmpty
           amount: 3
+
+- type: entity
+  id: ADTBriefcaseBrownSuperheroineGlide
+  name: superheroine’s briefcase
+  parent: BriefcaseBrown
+  suffix: Filled, Personal, Glide
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: ADTClothingUniformJumpsuitGlide
+        - id: ADTClothingHandsGlovesGlide
+        - id: ADTClothingNeckGlide
+        - id: ADTClothingShoesGlide
+        - id: ADTClothingUnderwearGlide
+        - id: ClothingBeltStorageGlide

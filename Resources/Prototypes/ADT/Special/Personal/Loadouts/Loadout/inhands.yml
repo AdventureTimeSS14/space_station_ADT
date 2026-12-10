@@ -118,3 +118,9 @@
   id: ADTBeltBarCow
   inhand:
   - ADTClothingBeltBarCow
+
+- type: loadout
+  sponsorOnly: true
+  id: ADTBriefcaseBrownSuperheroineGlide
+  inhand:
+  - ADTBriefcaseBrownSuperheroineGlide

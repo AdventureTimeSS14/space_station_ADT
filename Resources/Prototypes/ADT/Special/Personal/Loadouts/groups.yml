@@ -54,6 +54,7 @@
   - ADTPlushieLya
   - ADTPlushieRebecca
   - ADTPlushieWinter
+  - ADTPlushieNiko
 
 - type: loadoutGroup
   id: ADTPersonalLoadoutSecurity
@@ -101,6 +102,7 @@
   - ADTBriefcaseDeadLamentIronLotus
   - ADTBeltHolsterBarCow
   - ADTBeltBarCow
+  - ADTBriefcaseBrownSuperheroineGlide
 
 - type: loadoutGroup
   id: ADTPersonalLoadoutHeadOfSecurity

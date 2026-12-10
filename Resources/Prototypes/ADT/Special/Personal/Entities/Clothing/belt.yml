@@ -351,3 +351,21 @@
       - BallisticAmmoProvider
       - CartridgeAmmo
       - Explosive
+
+#Glide
+- type: entity
+  parent: ClothingBeltStorageWaistbag
+  id: ClothingBeltStorageGlide
+  name: superheroine's belt
+  description: A gray belt with several small pockets for all sorts of heroic accessories. However, their contents often hardly differ from the contents of the pockets of an ordinary passerby.
+  suffix: Personal, Glide
+  components:
+  - type: Sprite
+    sprite: ADT/Special/Personal/Glide/Glide_belt.rsi
+    state: icon
+  - type: Clothing
+    sprite: ADT/Special/Personal/Glide/Glide_belt.rsi
+  - type: Item
+    size: Normal
+    shape:
+    - 0,0,1,1
