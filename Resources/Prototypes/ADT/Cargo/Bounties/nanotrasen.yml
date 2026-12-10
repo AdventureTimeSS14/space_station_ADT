@@ -1,6 +1,6 @@
 - type: cargoBounty
   id: ADTBountyNanotrasenAnomalySurvey
-  reward: 1800
+  reward: 3000
   description: adt-cargo-bounty-nanotrasen-anomaly-survey-description
   entries:
   - name: adt-cargo-bounty-nanotrasen-item-anomaly-scanner
@@ -11,7 +11,7 @@
 
 - type: cargoBounty
   id: ADTBountyNanotrasenRadiationSurvey
-  reward: 1500
+  reward: 2500
   description: adt-cargo-bounty-nanotrasen-radiation-survey-description
   entries:
   - name: adt-cargo-bounty-nanotrasen-item-gas-analyzer
@@ -27,7 +27,7 @@
 
 - type: cargoBounty
   id: ADTBountyNanotrasenArtifactReplication
-  reward: 10000
+  reward: 13000
   description: adt-cargo-bounty-nanotrasen-artifact-replication-description
   entries:
   - name: bounty-item-artifact-fragment
@@ -43,7 +43,7 @@
 
 - type: cargoBounty
   id: ADTBountyNanotrasenPlasmaAssay
-  reward: 7500
+  reward: 10000
   description: adt-cargo-bounty-nanotrasen-plasma-assay-description
   entries:
   - name: bounty-item-ore-plasma
@@ -59,7 +59,7 @@
 
 - type: cargoBounty
   id: ADTBountyNanotrasenResearchAutomation
-  reward: 3500
+  reward: 5000
   description: adt-cargo-bounty-nanotrasen-research-automation-description
   entries:
   - name: adt-cargo-bounty-nanotrasen-item-machine-part
@@ -75,7 +75,7 @@
 
 - type: cargoBounty
   id: ADTBountyNanotrasenLaboratoryGlassware
-  reward: 2500
+  reward: 3500
   description: adt-cargo-bounty-nanotrasen-laboratory-glassware-description
   entries:
   - name: adt-cargo-bounty-nanotrasen-item-glass-beaker
@@ -91,7 +91,7 @@
 
 - type: cargoBounty
   id: ADTBountyNanotrasenStationMapping
-  reward: 3000
+  reward: 4000
   description: adt-cargo-bounty-nanotrasen-station-mapping-description
   entries:
   - name: adt-cargo-bounty-nanotrasen-item-station-map-electronics
@@ -102,7 +102,7 @@
 
 - type: cargoBounty
   id: ADTBountyNanotrasenLaboratoryAlarms
-  reward: 3000
+  reward: 4000
   description: adt-cargo-bounty-nanotrasen-laboratory-alarms-description
   entries:
   - name: adt-cargo-bounty-nanotrasen-item-air-alarm-electronics
@@ -118,7 +118,7 @@
 
 - type: cargoBounty
   id: ADTBountyNanotrasenContainmentControls
-  reward: 4000
+  reward: 5500
   description: adt-cargo-bounty-nanotrasen-containment-controls-description
   entries:
   - name: adt-cargo-bounty-nanotrasen-item-door-electronics
@@ -134,7 +134,7 @@
 
 - type: cargoBounty
   id: ADTBountyNanotrasenLaboratoryCommunications
-  reward: 5500
+  reward: 7500
   description: adt-cargo-bounty-nanotrasen-laboratory-communications-description
   entries:
   - name: adt-cargo-bounty-nanotrasen-item-intercom-electronics

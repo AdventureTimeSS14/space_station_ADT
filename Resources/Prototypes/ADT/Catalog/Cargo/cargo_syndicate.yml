@@ -78,7 +78,7 @@
     sprite: Clothing/Back/Duffels/syndicate.rsi
     state: icon
   product: ADTCrateSyndicateWeaponAttachments
-  cost: 20000
+  cost: 15000
   category: cargoproduct-category-name-armory
   group: market
 
@@ -90,7 +90,7 @@
     sprite: ADT/Objects/Devices/pin.rsi
     state: firing_pin_red
   product: ADTCrateSyndicateFiringPins
-  cost: 5000
+  cost: 4000
   category: cargoproduct-category-name-armory
   group: market
 
@@ -102,7 +102,7 @@
     sprite: ADT/Objects/Devices/pin.rsi
     state: firing_pin_pindi
   product: ADTCrateSyndicateGripModules
-  cost: 10000
+  cost: 6000
   category: cargoproduct-category-name-armory
   group: market
 
@@ -114,7 +114,7 @@
     sprite: Objects/Weapons/Guns/Pistols/cobra.rsi
     state: icon
   product: ADTCrateSyndicateCobra
-  cost: 20000
+  cost: 12000
   category: cargoproduct-category-name-armory
   group: market
 
@@ -126,7 +126,7 @@
     sprite: Objects/Weapons/Guns/Pistols/viper.rsi
     state: icon
   product: ADTCrateSyndicateViper
-  cost: 20000
+  cost: 12000
   category: cargoproduct-category-name-armory
   group: market
 
@@ -150,7 +150,7 @@
     sprite: Clothing/Back/Duffels/syndicate.rsi
     state: icon
   product: ADTCrateSyndicatePyjamas
-  cost: 5000
+  cost: 3000
   category: cargoproduct-category-name-service
   group: market
 
@@ -162,7 +162,7 @@
     sprite: Clothing/Back/Duffels/syndicate.rsi
     state: icon
   product: ADTCrateSyndicateDecoy
-  cost: 5000
+  cost: 4000
   category: cargoproduct-category-name-security
   group: market
 
@@ -174,7 +174,7 @@
     sprite: Objects/Storage/penbox.rsi
     state: e_dagger
   product: ADTCrateSyndicateEnergyDaggers
-  cost: 30000
+  cost: 24000
   category: cargoproduct-category-name-armory
   group: market
 
@@ -186,7 +186,7 @@
     sprite: Clothing/Hands/Gloves/KnuckleDusters/syndicateknuckleduster.rsi
     state: syndicateknuckleduster
   product: ADTCrateSyndicateKnuckleDusters
-  cost: 30000
+  cost: 18000
   category: cargoproduct-category-name-armory
   group: market
 
@@ -198,7 +198,7 @@
     sprite: Clothing/Back/Duffels/syndicate.rsi
     state: icon
   product: ADTCrateSyndicateHushpup
-  cost: 30000
+  cost: 22000
   category: cargoproduct-category-name-armory
   group: market
 
@@ -210,7 +210,7 @@
     sprite: Objects/Weapons/Melee/e_sword.rsi
     state: icon
   product: ADTCrateSyndicateEnergySword
-  cost: 30000
+  cost: 20000
   category: cargoproduct-category-name-armory
   group: market
 
@@ -222,7 +222,7 @@
     sprite: Objects/Weapons/Bombs/c4.rsi
     state: icon
   product: ADTCrateSyndicateC4
-  cost: 20000
+  cost: 10000
   category: cargoproduct-category-name-armory
   group: market
 
@@ -234,7 +234,7 @@
     sprite: Objects/Storage/Briefcases/weapon_case.rsi
     state: icon
   product: ADTCrateSyndicateC20r
-  cost: 70000
+  cost: 50000
   category: cargoproduct-category-name-armory
   group: market
 
@@ -246,7 +246,7 @@
     sprite: Objects/Storage/Briefcases/weapon_case.rsi
     state: icon
   product: ADTCrateSyndicateBulldog
-  cost: 70000
+  cost: 50000
   category: cargoproduct-category-name-armory
   group: market
 
@@ -258,7 +258,7 @@
     sprite: Clothing/Back/Duffels/syndicate.rsi
     state: icon
   product: ADTCrateSyndicateLMG
-  cost: 70000
+  cost: 50000
   category: cargoproduct-category-name-armory
   group: market
 
@@ -270,7 +270,7 @@
     sprite: ADT/Clothing/Back/Modsuit/syndicate_elite.rsi
     state: icon
   product: ADTCrateSyndicateEliteModsuit
-  cost: 70000
+  cost: 50000
   category: cargoproduct-category-name-armory
   group: market
 
@@ -282,7 +282,7 @@
     sprite: Clothing/Back/Duffels/syndicate.rsi
     state: icon
   product: ADTCrateSyndicateEliteHardsuit
-  cost: 70000
+  cost: 50000
   category: cargoproduct-category-name-armory
   group: market
 
@@ -294,7 +294,7 @@
     sprite: ADT/Clothing/Hands/Gloves/guerrilla.rsi
     state: icon
   product: ADTCrateSyndicateGuerrillaGloves
-  cost: 70000
+  cost: 50000
   category: cargoproduct-category-name-armory
   group: market
 
@@ -306,6 +306,6 @@
     sprite: ADT/Objects/Specific/Medical/auto_surgeon.rsi
     state: icon-syndie
   product: ADTCrateSyndicateMantisDaggers
-  cost: 70000
+  cost: 50000
   category: cargoproduct-category-name-armory
   group: market

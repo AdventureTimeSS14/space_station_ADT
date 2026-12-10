@@ -1,6 +1,6 @@
 - type: cargoBounty
   id: ADTBountyKosmologistikaNavigationBatch
-  reward: 1500
+  reward: 2500
   description: adt-cargo-bounty-kosmologistika-navigation-batch
   entries:
   - name: adt-cargo-bounty-kosmologistika-item-gps
@@ -14,7 +14,7 @@
 
 - type: cargoBounty
   id: ADTBountyKosmologistikaRouteLighting
-  reward: 1500
+  reward: 2500
   description: adt-cargo-bounty-kosmologistika-route-lighting
   entries:
   - name: adt-cargo-bounty-kosmologistika-item-gps
@@ -28,7 +28,7 @@
 
 - type: cargoBounty
   id: ADTBountyKosmologistikaTrailMarkers
-  reward: 1500
+  reward: 2500
   description: adt-cargo-bounty-kosmologistika-trail-markers
   entries:
   - name: adt-cargo-bounty-kosmologistika-item-flare
@@ -42,7 +42,7 @@
 
 - type: cargoBounty
   id: ADTBountyKosmologistikaVacuumSurvey
-  reward: 3000
+  reward: 4000
   description: adt-cargo-bounty-kosmologistika-vacuum-survey
   entries:
   - name: adt-cargo-bounty-kosmologistika-item-eva-helmet
@@ -56,7 +56,7 @@
 
 - type: cargoBounty
   id: ADTBountyKosmologistikaCampSupplies
-  reward: 2000
+  reward: 3000
   description: adt-cargo-bounty-kosmologistika-camp-supplies
   entries:
   - name: adt-cargo-bounty-kosmologistika-item-bedsheet
@@ -70,7 +70,7 @@
 
 - type: cargoBounty
   id: ADTBountyKosmologistikaCargoLabelling
-  reward: 1500
+  reward: 2500
   description: adt-cargo-bounty-kosmologistika-cargo-labelling
   entries:
   - name: adt-cargo-bounty-kosmologistika-item-labeler
@@ -84,7 +84,7 @@
 
 - type: cargoBounty
   id: ADTBountyKosmologistikaFieldRepairs
-  reward: 1500
+  reward: 2500
   description: adt-cargo-bounty-kosmologistika-field-repairs
   entries:
   - name: adt-cargo-bounty-kosmologistika-item-wrench
@@ -100,7 +100,7 @@
 
 - type: cargoBounty
   id: ADTBountyKosmologistikaPreservedMeat
-  reward: 3000
+  reward: 4000
   description: adt-cargo-bounty-kosmologistika-preserved-meat
   entries:
   - name: adt-cargo-bounty-kosmologistika-item-tinned-meat
@@ -118,7 +118,7 @@
 
 - type: cargoBounty
   id: ADTBountyKosmologistikaPreservedFruit
-  reward: 3500
+  reward: 5000
   description: adt-cargo-bounty-kosmologistika-preserved-fruit
   entries:
   - name: adt-cargo-bounty-kosmologistika-item-tinned-fruit
@@ -136,7 +136,7 @@
 
 - type: cargoBounty
   id: ADTBountyKosmologistikaEmergencyWardrobe
-  reward: 4500
+  reward: 6000
   description: adt-cargo-bounty-kosmologistika-emergency-wardrobe
   entries:
   - name: adt-cargo-bounty-kosmologistika-item-visibility-vest

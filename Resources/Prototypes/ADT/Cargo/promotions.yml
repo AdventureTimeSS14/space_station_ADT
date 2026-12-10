@@ -68,7 +68,7 @@
   id: PromotionCybersun2
   group: CargoPromotion
   corporation: ADTCybersun
-  reward: 25000
+  reward: 30000
   description: adt-cargo-promotion-cybersun-2
   entries: []
   promotionRequirement: !type:CargoPromotionAll
@@ -137,7 +137,7 @@
   id: PromotionInterdyne2
   group: CargoPromotion
   corporation: ADTInterdyne
-  reward: 25000
+  reward: 30000
   description: adt-cargo-promotion-interdyne-2
   entries: []
   promotionRequirement: !type:CargoPromotionAll
@@ -194,7 +194,7 @@
   id: PromotionNanotrasen2
   group: CargoPromotion
   corporation: ADTNanotrasen
-  reward: 25000
+  reward: 30000
   description: adt-cargo-promotion-nanotrasen-2
   entries: []
   promotionRequirement: !type:CargoPromotionAny
@@ -210,7 +210,7 @@
   id: PromotionNanotrasen3
   group: CargoPromotion
   corporation: ADTNanotrasen
-  reward: 35000
+  reward: 40000
   description: adt-cargo-promotion-nanotrasen-3
   entries: []
   promotionRequirement: !type:CargoPromotionAny

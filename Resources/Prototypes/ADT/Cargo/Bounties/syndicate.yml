@@ -1,6 +1,6 @@
 - type: cargoBounty
   id: ADTBountySyndicateCivilianCover
-  reward: 2000
+  reward: 5000
   description: adt-cargo-bounty-syndicate-civilian-cover
   entries:
   - name: adt-cargo-bounty-syndicate-item-bandana
@@ -16,7 +16,7 @@
 
 - type: cargoBounty
   id: ADTBountySyndicateWorkerCover
-  reward: 2000
+  reward: 5000
   description: adt-cargo-bounty-syndicate-worker-cover
   entries:
   - name: adt-cargo-bounty-syndicate-item-visibility-vest
@@ -30,7 +30,7 @@
 
 - type: cargoBounty
   id: ADTBountySyndicateEntertainerCover
-  reward: 2000
+  reward: 5000
   description: adt-cargo-bounty-syndicate-entertainer-cover
   entries:
   - name: adt-cargo-bounty-syndicate-item-clown-mask
@@ -44,7 +44,7 @@
 
 - type: cargoBounty
   id: ADTBountySyndicateWiringKits
-  reward: 2000
+  reward: 5000
   description: adt-cargo-bounty-syndicate-wiring-kits
   entries:
   - name: adt-cargo-bounty-syndicate-item-wirecutter
@@ -60,7 +60,7 @@
 
 - type: cargoBounty
   id: ADTBountySyndicateEntryKits
-  reward: 3500
+  reward: 8000
   description: adt-cargo-bounty-syndicate-entry-kits
   entries:
   - name: adt-cargo-bounty-syndicate-item-crowbar
@@ -76,7 +76,7 @@
 
 - type: cargoBounty
   id: ADTBountySyndicateSignalKits
-  reward: 2000
+  reward: 5000
   description: adt-cargo-bounty-syndicate-signal-kits
   entries:
   - name: adt-cargo-bounty-syndicate-item-signaller
@@ -92,7 +92,7 @@
 
 - type: cargoBounty
   id: ADTBountySyndicateImprovisedArms
-  reward: 4000
+  reward: 9000
   description: adt-cargo-bounty-syndicate-improvised-arms
   entries:
   - name: adt-cargo-bounty-syndicate-item-shiv
@@ -108,7 +108,7 @@
 
 - type: cargoBounty
   id: ADTBountySyndicateConcealedBlades
-  reward: 4000
+  reward: 9000
   description: adt-cargo-bounty-syndicate-concealed-blades
   entries:
   - name: adt-cargo-bounty-syndicate-item-knife
@@ -124,7 +124,7 @@
 
 - type: cargoBounty
   id: ADTBountySyndicateFragmentSupplies
-  reward: 1500
+  reward: 3500
   description: adt-cargo-bounty-syndicate-fragment-supplies
   entries:
   - name: adt-cargo-bounty-syndicate-item-glass-shard
@@ -140,7 +140,7 @@
 
 - type: cargoBounty
   id: ADTBountySyndicateFalseMaintenance
-  reward: 1000
+  reward: 2500
   description: adt-cargo-bounty-syndicate-false-maintenance
   entries:
   - name: adt-cargo-bounty-syndicate-item-welding-mask

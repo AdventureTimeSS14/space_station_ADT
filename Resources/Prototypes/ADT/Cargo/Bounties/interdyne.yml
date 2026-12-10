@@ -1,6 +1,6 @@
 - type: cargoBounty
   id: ADTBountyInterdyneTriageStations
-  reward: 2000
+  reward: 4500
   description: adt-cargo-bounty-interdyne-triage-stations-description
   entries:
   - name: adt-cargo-bounty-interdyne-item-health-analyzer
@@ -16,7 +16,7 @@
 
 - type: cargoBounty
   id: ADTBountyInterdyneResuscitationStations
-  reward: 3000
+  reward: 6000
   description: adt-cargo-bounty-interdyne-resuscitation-stations-description
   entries:
   - name: adt-cargo-bounty-interdyne-item-defibrillator
@@ -34,7 +34,7 @@
 
 - type: cargoBounty
   id: ADTBountyInterdyneTraumaDressings
-  reward: 600
+  reward: 2000
   description: adt-cargo-bounty-interdyne-trauma-dressings-description
   entries:
   - name: adt-cargo-bounty-interdyne-item-gauze
@@ -50,7 +50,7 @@
 
 - type: cargoBounty
   id: ADTBountyInterdyneBurnTreatment
-  reward: 1500
+  reward: 3500
   description: adt-cargo-bounty-interdyne-burn-treatment-description
   entries:
   - name: adt-cargo-bounty-interdyne-item-ointment
@@ -66,7 +66,7 @@
 
 - type: cargoBounty
   id: ADTBountyInterdyneSurgicalConsumables
-  reward: 3500
+  reward: 7000
   description: adt-cargo-bounty-interdyne-surgical-consumables-description
   entries:
   - name: adt-cargo-bounty-interdyne-item-surgical-tool
@@ -82,7 +82,7 @@
 
 - type: cargoBounty
   id: ADTBountyInterdyneDiagnosticTeams
-  reward: 1500
+  reward: 3500
   description: adt-cargo-bounty-interdyne-diagnostic-teams-description
   entries:
   - name: adt-cargo-bounty-interdyne-item-health-analyzer
@@ -98,7 +98,7 @@
 
 - type: cargoBounty
   id: ADTBountyInterdynePharmacyPackaging
-  reward: 1500
+  reward: 3500
   description: adt-cargo-bounty-interdyne-pharmacy-packaging-description
   entries:
   - name: adt-cargo-bounty-interdyne-item-pill-canister
@@ -114,7 +114,7 @@
 
 - type: cargoBounty
   id: ADTBountyInterdyneInjectionSupplies
-  reward: 1000
+  reward: 2500
   description: adt-cargo-bounty-interdyne-injection-supplies-description
   entries:
   - name: bounty-item-syringe
@@ -130,7 +130,7 @@
 
 - type: cargoBounty
   id: ADTBountyInterdyneFieldHospitalContainers
-  reward: 1500
+  reward: 4000
   description: adt-cargo-bounty-interdyne-field-hospital-containers-description
   entries:
   - name: adt-cargo-bounty-interdyne-item-body-bag
@@ -146,7 +146,7 @@
 
 - type: cargoBounty
   id: ADTBountyInterdyneWoundCareTraining
-  reward: 3000
+  reward: 6000
   description: adt-cargo-bounty-interdyne-wound-care-training-description
   entries:
   - name: adt-cargo-bounty-interdyne-item-surgical-tool

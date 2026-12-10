@@ -1,6 +1,6 @@
 - type: cargoBounty
   id: ADTBountyGorlexIntakeSupplies
-  reward: 300
+  reward: 3000
   description: adt-cargo-bounty-gorlex-intake-supplies
   entries:
   - name: adt-cargo-bounty-gorlex-item-prison-uniform
@@ -20,7 +20,7 @@
 
 - type: cargoBounty
   id: ADTBountyGorlexEscortProtection
-  reward: 400
+  reward: 3500
   description: adt-cargo-bounty-gorlex-escort-protection
   entries:
   - name: adt-cargo-bounty-gorlex-item-security-helmet
@@ -40,7 +40,7 @@
 
 - type: cargoBounty
   id: ADTBountyGorlexPatrolLighting
-  reward: 500
+  reward: 4000
   description: adt-cargo-bounty-gorlex-patrol-lighting
   entries:
   - name: adt-cargo-bounty-gorlex-item-security-helmet
@@ -54,7 +54,7 @@
 
 - type: cargoBounty
   id: ADTBountyGorlexFlashProtection
-  reward: 450
+  reward: 3500
   description: adt-cargo-bounty-gorlex-flash-protection
   entries:
   - name: adt-cargo-bounty-gorlex-item-handheld-flash
@@ -71,7 +71,7 @@
 
 - type: cargoBounty
   id: ADTBountyGorlexControlPractice
-  reward: 300
+  reward: 3000
   description: adt-cargo-bounty-gorlex-control-practice
   entries:
   - name: adt-cargo-bounty-gorlex-item-bola
@@ -91,7 +91,7 @@
 
 - type: cargoBounty
   id: ADTBountyGorlexGuardCommunications
-  reward: 300
+  reward: 3000
   description: adt-cargo-bounty-gorlex-guard-communications
   entries:
   - name: adt-cargo-bounty-gorlex-item-headset
@@ -111,7 +111,7 @@
 
 - type: cargoBounty
   id: ADTBountyGorlexHoldingBedding
-  reward: 300
+  reward: 2500
   description: adt-cargo-bounty-gorlex-holding-bedding
   entries:
   - name: adt-cargo-bounty-gorlex-item-bedsheet
@@ -125,7 +125,7 @@
 
 - type: cargoBounty
   id: ADTBountyGorlexPrisonHygiene
-  reward: 300
+  reward: 2500
   description: adt-cargo-bounty-gorlex-prison-hygiene
   entries:
   - name: adt-cargo-bounty-gorlex-item-soap
@@ -139,7 +139,7 @@
 
 - type: cargoBounty
   id: ADTBountyGorlexSearchEquipment
-  reward: 450
+  reward: 3000
   description: adt-cargo-bounty-gorlex-search-equipment
   entries:
   - name: adt-cargo-bounty-gorlex-item-handheld-flash
@@ -156,7 +156,7 @@
 
 - type: cargoBounty
   id: ADTBountyGorlexCheckpointVisibility
-  reward: 450
+  reward: 3500
   description: adt-cargo-bounty-gorlex-checkpoint-visibility
   entries:
   - name: adt-cargo-bounty-gorlex-item-visibility-vest

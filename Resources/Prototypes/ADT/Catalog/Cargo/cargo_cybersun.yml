@@ -6,7 +6,7 @@
     sprite: ADT/Objects/Weapons/Guns/StrikeBall/Bolt-Snipers/heavy_sniper.rsi
     state: base
   product: ADTCrateCybersunHristovBibis
-  cost: 5000
+  cost: 2500
   category: cargoproduct-category-name-armory
   group: market
 
@@ -18,7 +18,7 @@
     sprite: ADT/Objects/Weapons/Guns/StrikeBall/SMG/atreides.rsi
     state: icon
   product: ADTCrateCybersunAtreidesBibis
-  cost: 5000
+  cost: 2500
   category: cargoproduct-category-name-armory
   group: market
 
@@ -30,7 +30,7 @@
     sprite: ADT/Objects/Weapons/Guns/StrikeBall/Rifles/ak.rsi
     state: icon
   product: ADTCrateCybersunAKBibis
-  cost: 5000
+  cost: 2500
   category: cargoproduct-category-name-armory
   group: market
 
@@ -42,7 +42,7 @@
     sprite: ADT/Objects/Weapons/Guns/StrikeBall/SMG/wt550.rsi
     state: icon
   product: ADTCrateCybersunWT550Bibis
-  cost: 5000
+  cost: 2500
   category: cargoproduct-category-name-armory
   group: market
 
@@ -54,7 +54,7 @@
     sprite: ADT/Objects/Weapons/Guns/StrikeBall/SMG/c20r.rsi
     state: icon
   product: ADTCrateCybersunC20rBibis
-  cost: 5000
+  cost: 2500
   category: cargoproduct-category-name-armory
   group: market
 
@@ -66,7 +66,7 @@
     sprite: ADT/Objects/Weapons/Guns/StrikeBall/Rifles/carbine.rsi
     state: icon
   product: ADTCrateCybersunM90Bibis
-  cost: 5000
+  cost: 2500
   category: cargoproduct-category-name-armory
   group: market
 
@@ -78,7 +78,7 @@
     sprite: ADT/Objects/Weapons/Guns/StrikeBall/LMG/l6.rsi
     state: icon
   product: ADTCrateCybersunL6Bibis
-  cost: 5000
+  cost: 2500
   category: cargoproduct-category-name-armory
   group: market
 
@@ -102,7 +102,7 @@
     sprite: ADT/Objects/Weapons/Guns/Shotguns/db_shotgun.rsi
     state: icon
   product: ADTCrateCybersunDoubleBarreled
-  cost: 7000
+  cost: 5000
   category: cargoproduct-category-name-armory
   group: market
 
@@ -114,7 +114,7 @@
     sprite: ADT/Objects/Weapons/Guns/Shotguns/sawn.rsi
     state: icon
   product: ADTCrateCybersunSawn
-  cost: 7000
+  cost: 5000
   category: cargoproduct-category-name-armory
   group: market
 
@@ -126,7 +126,7 @@
     sprite: Objects/Weapons/Guns/Revolvers/deckard.rsi
     state: base
   product: ADTCrateCybersunDeckard
-  cost: 20000
+  cost: 18000
   category: cargoproduct-category-name-armory
   group: market
 
@@ -138,7 +138,7 @@
     sprite: ADT/Objects/Weapons/Guns/Revolvers/inspector.rsi
     state: icon
   product: ADTCrateCybersunInspector
-  cost: 20000
+  cost: 14000
   category: cargoproduct-category-name-armory
   group: market
 
@@ -150,7 +150,7 @@
     sprite: ADT/Objects/Weapons/Guns/Pistols/deser_eagle.rsi
     state: icon
   product: ADTCrateCybersunDesertEagle
-  cost: 20000
+  cost: 21000
   category: cargoproduct-category-name-armory
   group: market
 
@@ -162,7 +162,7 @@
     sprite: ADT/Objects/Weapons/Guns/Pistols/forged_pistol.rsi
     state: icon
   product: ADTCrateCybersunForged
-  cost: 20000
+  cost: 10000
   category: cargoproduct-category-name-armory
   group: market
 
@@ -174,7 +174,7 @@
     sprite: ADT/ADTGlobalEvents/WorldWar1/Objects/Weapons/Guns/Rifles/mosin.rsi
     state: base
   product: ADTCrateCybersunMosin
-  cost: 10000
+  cost: 18000
   category: cargoproduct-category-name-armory
   group: market
 
@@ -210,7 +210,7 @@
     sprite: ADT/Objects/Weapons/Guns/Revolvers/mateba.rsi
     state: icon
   product: ADTCrateCybersunMateba
-  cost: 30000
+  cost: 26000
   category: cargoproduct-category-name-armory
   group: market
 
@@ -270,7 +270,7 @@
     sprite: Objects/Weapons/Guns/Snipers/heavy_sniper.rsi
     state: base
   product: ADTCrateCybersunHristov
-  cost: 30000
+  cost: 35000
   category: cargoproduct-category-name-armory
   group: market
 
