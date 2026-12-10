@@ -1526,6 +1526,23 @@ public sealed partial class CargoReputationTest : InteractionTest
             Assert.That(_cargo.GetCorporationReputation(station, corporation.ID), Is.EqualTo(corporation.InitialReputation), corporation.ID);
     }
 
+    private int ExpectedReputationAfter(EntityUid station, CargoCorporationPrototype corporation, int current, int amount)
+    {
+        var maximum = corporation.MaxReputation;
+        if (amount > 0)
+        {
+            SEntMan.TryGetComponent<StationCargoReputationComponent>(station, out var reputation);
+            foreach (var promotion in corporation.Promotions)
+            {
+                if (reputation?.CompletedPromotions.Contains(promotion.Bounty.Id) != true)
+                    maximum = Math.Min(maximum, corporation.GetPromotionThreshold(promotion));
+            }
+        }
+
+        return (int) Math.Clamp((long) current + amount, corporation.MinReputation,
+            amount > 0 ? Math.Max(current, maximum) : corporation.MaxReputation);
+    }
+
     private async Task<NetEntity> SetupAdditionalConsole(string prototype, Enum key)
     {
         var console = await Spawn(prototype);
