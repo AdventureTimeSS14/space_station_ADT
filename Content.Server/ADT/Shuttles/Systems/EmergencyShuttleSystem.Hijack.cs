@@ -138,17 +138,21 @@ public sealed partial class EmergencyShuttleSystem
 
         AnnounceHijackStage(hijack);
 
-        var inFlight = TryComp<FTLComponent>(shuttle, out var ftl) &&
-                       ftl.State is FTLState.Travelling or FTLState.Arriving;
+        var arrivalTime = TryComp<FTLComponent>(shuttle, out var ftl) &&
+                          ftl.State is FTLState.Travelling or FTLState.Arriving
+            ? GetEmergencyArrivalTime(ftl)
+            : null;
+        var inFlight = arrivalTime != null;
         if (hijack.Hijacked && !inFlight)
             EarlyLaunch((float) hijack.ForceDelay.TotalSeconds);
         else
             UpdateAllEmergencyConsoles(shuttle);
 
+        var countdown = arrivalTime is { } arrival ? arrival - _timing.CurTime : hijack.ForceDelay;
         Popup.PopupEntity(
             hijack.Hijacked
                 ? Loc.GetString(inFlight ? "adt-shuttle-hijack-flight-complete" : "adt-shuttle-hijack-complete",
-                    ("seconds", (int) Math.Ceiling(hijack.ForceDelay.TotalSeconds)))
+                    ("seconds", (int) Math.Ceiling(countdown.TotalSeconds)))
                 : Loc.GetString("adt-shuttle-hijack-stage-complete"),
             uid,
             args.User,

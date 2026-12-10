@@ -270,7 +270,13 @@ public sealed partial class EmergencyShuttleSystem : SharedEmergencyShuttleSyste
 
         // ADT-Tweak start
         UpdateAllEmergencyConsoles(uid);
+        ScheduleEmergencyRoundEnd(_bufferTime);
+        // ADT-Tweak end
+    }
 
+    // ADT-Tweak start
+    private void ScheduleEmergencyRoundEnd(TimeSpan delay)
+    {
         if (!ShuttlesLeft || _roundEndCancelToken == null)
             return;
 
@@ -281,9 +287,9 @@ public sealed partial class EmergencyShuttleSystem : SharedEmergencyShuttleSyste
                 return;
         }
 
-        Timer.Spawn(_bufferTime, () => _roundEnd.EndRound(), _roundEndCancelToken.Token);
-        // ADT-Hijack-End
+        Timer.Spawn(delay, () => _roundEnd.EndRound(), _roundEndCancelToken.Token);
     }
+    // ADT-Tweak end
 
     /// <summary>
     ///     Attempts to dock a station's emergency shuttle.

@@ -251,6 +251,7 @@ public sealed partial class EmergencyShuttleSystem
             var leftMessage = hijacked ? "adt-shuttle-hijack-left" : "emergency-shuttle-left";
             _chatSystem.DispatchGlobalAnnouncement(Loc.GetString(leftMessage, ("transitTime", $"{TransitTime:0}")));
 
+            ScheduleEmergencyRoundEnd(TimeSpan.FromSeconds(TransitTime) + _bufferTime);
             // ADT-Tweak end
         }
 
@@ -390,7 +391,8 @@ public sealed partial class EmergencyShuttleSystem
         if (shuttle != null)
         {
             TryComp(shuttle, out hijack);
-            if (TryComp<FTLComponent>(shuttle, out var ftl))
+            if (TryComp<FTLComponent>(shuttle, out var ftl) &&
+                ftl.State is FTLState.Travelling or FTLState.Arriving)
                 arrivalTime = GetEmergencyArrivalTime(ftl);
         }
         // ADT-Tweak end
