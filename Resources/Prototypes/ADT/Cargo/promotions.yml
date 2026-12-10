@@ -40,7 +40,7 @@
   reward: 30000
   description: adt-cargo-promotion-biotech-3
   entries: []
-  promotionRequirement: !type:CargoPromotionItems
+  promotionRequirement: !type:CargoPromotionAll
     requirements:
     - !type:CargoPromotionItems
       amount: 2
