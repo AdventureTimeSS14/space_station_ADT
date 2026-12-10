@@ -41,16 +41,17 @@
     - state: core_o_off
       map: ["telecom-open"]
       visible: false
-  # Power chooses the RSI state; the panel chooses which layer is visible.
+    - state: core_glow
+      shader: unshaded
+      map: ["telecom-glow"]
+      visible: false
+  # Power only controls the glow; the maintenance panel chooses the housing and mask.
   - type: GenericVisualizer
     visuals:
       enum.TelecomVisuals.Online:
-        telecom-closed:
-          True: { state: core }
-          False: { state: core_off }
-        telecom-open:
-          True: { state: core_o }
-          False: { state: core_o_off }
+        telecom-glow:
+          True: { visible: true }
+          False: { visible: false }
       enum.WiresVisuals.MaintenancePanelState:
         telecom-closed:
           True: { visible: false }
@@ -58,6 +59,9 @@
         telecom-open:
           True: { visible: true }
           False: { visible: false }
+        telecom-glow:
+          True: { state: core_o_glow }
+          False: { state: core_glow }
   - type: AmbientSound
     volume: -9
     range: 5
@@ -83,15 +87,16 @@
     - state: relay_o_off
       map: ["telecom-open"]
       visible: false
+    - state: relay_glow
+      shader: unshaded
+      map: ["telecom-glow"]
+      visible: false
   - type: GenericVisualizer
     visuals:
       enum.TelecomVisuals.Online:
-        telecom-closed:
-          True: { state: relay }
-          False: { state: relay_off }
-        telecom-open:
-          True: { state: relay_o }
-          False: { state: relay_o_off }
+        telecom-glow:
+          True: { visible: true }
+          False: { visible: false }
       enum.WiresVisuals.MaintenancePanelState:
         telecom-closed:
           True: { visible: false }
@@ -99,6 +104,9 @@
         telecom-open:
           True: { visible: true }
           False: { visible: false }
+        telecom-glow:
+          True: { state: relay_o_glow }
+          False: { state: relay_glow }
   - type: Machine
     board: ADTTelecomRelayCircuitboard
 

@@ -16,7 +16,7 @@
       "directions": 1
     },
     {
-      "name": "message_server",
+      "name": "message_server_glow",
       "directions": 1,
       "delays": [
         [
@@ -30,7 +30,7 @@
       ]
     },
     {
-      "name": "message_server_o",
+      "name": "message_server_o_glow",
       "directions": 1,
       "delays": [
         [

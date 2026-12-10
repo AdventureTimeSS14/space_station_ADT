@@ -11,12 +11,16 @@
     layers:
     - state: blackbox_idle
       map: ["headsetLogServer"]
+    - state: blackbox_glow
+      shader: unshaded
+      map: ["headsetLogServerGlow"]
+      visible: false
   - type: GenericVisualizer
     visuals:
       enum.PowerDeviceVisuals.Powered:
-        headsetLogServer:
-          True: { state: blackbox }
-          False: { state: blackbox_idle }
+        headsetLogServerGlow:
+          True: { visible: true }
+          False: { visible: false }
   - type: Machine
     board: ADTHeadsetLogServerCircuitboard
 

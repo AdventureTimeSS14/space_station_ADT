@@ -42,6 +42,8 @@ using Content.Shared.Radio;
 using Content.Shared.Research.Prototypes;
 using Content.Shared.Research.Components;
 using Content.Shared.Roles;
+using Content.Shared.Computer;
+using Content.Shared.Power;
 using Content.Shared.VoiceMask;
 using Content.Shared.DoAfter;
 using Content.Shared.Hands.EntitySystems;
@@ -702,6 +704,8 @@ public sealed class TelecomCoreTest : GameTest
                 var sprite = em.GetComponent<Robust.Client.GameObjects.SpriteComponent>(uid);
                 Assert.That(sprites.LayerMapTryGet((uid, sprite), "telecom-closed", out var closed, true), Is.True);
                 Assert.That(sprites.LayerMapTryGet((uid, sprite), "telecom-open", out var open, true), Is.True);
+                Assert.That(sprites.LayerMapTryGet((uid, sprite), "telecom-glow", out var glow, true), Is.True);
+                Assert.That(sprite[glow].Visible, Is.False);
                 var rsi = sprites.LayerGetEffectiveRsi((uid, sprite), closed);
                 Assert.That(rsi, Is.Not.Null);
                 var component = em.GetComponent<AppearanceComponent>(uid);
@@ -713,8 +717,10 @@ public sealed class TelecomCoreTest : GameTest
                 foreach (var online in new[] { false, true })
                 foreach (var opened in new[] { false, true })
                 {
-                    var expected = prefix + (opened ? "_o" : "") + (online ? "" : "_off");
+                    var statePrefix = prefix + (opened ? "_o" : "");
+                    var expected = statePrefix + "_off";
                     Assert.That(rsi.TryGetState(expected, out _), Is.True);
+                    Assert.That(rsi.TryGetState(statePrefix, out _), Is.False);
                     data[TelecomVisuals.Online] = online;
                     data[WiresVisuals.MaintenancePanelState] = opened;
                     appearances.SetData(uid, TelecomVisuals.Online, online, component);
@@ -723,9 +729,52 @@ public sealed class TelecomCoreTest : GameTest
                     Assert.That(sprite[closed].Visible, Is.EqualTo(!opened));
                     Assert.That(sprite[open].Visible, Is.EqualTo(opened));
                     Assert.That(sprites.LayerGetRsiState((uid, sprite), opened ? open : closed).ToString(), Is.EqualTo(expected));
+                    Assert.That(sprite[glow].Visible, Is.EqualTo(online));
+                    var glowState = statePrefix + "_glow";
+                    Assert.That(rsi.TryGetState(glowState, out _), Is.True);
+                    Assert.That(sprites.LayerGetRsiState((uid, sprite), glow).ToString(),
+                        Is.EqualTo(glowState));
                 }
                 em.DeleteEntity(uid);
             }
+
+            var logServer = em.SpawnEntity("ADTHeadsetLogServer", MapCoordinates.Nullspace);
+            var logSprite = em.GetComponent<Robust.Client.GameObjects.SpriteComponent>(logServer);
+            Assert.That(sprites.LayerMapTryGet((logServer, logSprite), "headsetLogServer", out var logBody, true), Is.True);
+            Assert.That(sprites.LayerMapTryGet((logServer, logSprite), "headsetLogServerGlow", out var logGlow, true), Is.True);
+            Assert.That(logSprite[logGlow].Visible, Is.False);
+            var logAppearance = em.GetComponent<AppearanceComponent>(logServer);
+            foreach (var powered in new[] { true, false })
+            {
+                appearances.SetData(logServer, PowerDeviceVisuals.Powered, powered, logAppearance);
+                var change = new Robust.Client.GameObjects.AppearanceChangeEvent
+                {
+                    Component = logAppearance, Sprite = logSprite,
+                    AppearanceData = new Dictionary<Enum, object> { [PowerDeviceVisuals.Powered] = powered }
+                };
+                em.EventBus.RaiseLocalEvent(logServer, ref change);
+                Assert.That(sprites.LayerGetRsiState((logServer, logSprite), logBody).ToString(), Is.EqualTo("blackbox_idle"));
+                Assert.That(sprites.LayerGetRsiState((logServer, logSprite), logGlow).ToString(), Is.EqualTo("blackbox_glow"));
+                Assert.That(logSprite[logGlow].Visible, Is.EqualTo(powered));
+            }
+            em.DeleteEntity(logServer);
+
+            var console = em.SpawnEntity("ADTHeadsetLogConsole", MapCoordinates.Nullspace);
+            var consoleSprite = em.GetComponent<Robust.Client.GameObjects.SpriteComponent>(console);
+            Assert.That(sprites.LayerMapTryGet((console, consoleSprite), "computerLayerScreen", out var consoleGlow, true), Is.True);
+            var consoleAppearance = em.GetComponent<AppearanceComponent>(console);
+            foreach (var powered in new[] { true, false })
+            {
+                appearances.SetData(console, ComputerVisuals.Powered, powered, consoleAppearance);
+                var change = new Robust.Client.GameObjects.AppearanceChangeEvent
+                {
+                    Component = consoleAppearance, Sprite = consoleSprite,
+                    AppearanceData = new Dictionary<Enum, object> { [ComputerVisuals.Powered] = powered }
+                };
+                em.EventBus.RaiseLocalEvent(console, ref change);
+                Assert.That(consoleSprite[consoleGlow].Visible, Is.EqualTo(powered));
+            }
+            em.DeleteEntity(console);
         });
     }
 

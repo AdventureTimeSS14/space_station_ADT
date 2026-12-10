@@ -12,55 +12,19 @@
       "directions": 1
     },
     {
-      "name": "relay",
-      "directions": 1,
-      "delays": [
-        [
-          0.1,
-          0.1,
-          0.1,
-          0.1,
-          0.1,
-          0.1
-        ]
-      ]
-    },
-    {
-      "name": "relay_o",
-      "directions": 1,
-      "delays": [
-        [
-          0.1,
-          0.1,
-          0.1,
-          0.1,
-          0.1,
-          0.1
-        ]
-      ]
-    },
-    {
       "name": "relay_o_off",
       "directions": 1
-    },
-    {
-      "name": "core",
-      "directions": 1,
-      "delays": [
-        [
-          0.1,
-          0.1,
-          0.1,
-          0.1
-        ]
-      ]
     },
     {
       "name": "core_off",
       "directions": 1
     },
     {
-      "name": "core_o",
+      "name": "core_o_off",
+      "directions": 1
+    },
+    {
+      "name": "core_glow",
       "directions": 1,
       "delays": [
         [
@@ -72,8 +36,44 @@
       ]
     },
     {
-      "name": "core_o_off",
-      "directions": 1
+      "name": "core_o_glow",
+      "directions": 1,
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "relay_glow",
+      "directions": 1,
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "relay_o_glow",
+      "directions": 1,
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
     }
   ]
 }
