@@ -139,9 +139,12 @@
   components:
   - type: EntityTableContainerFill
     containers:
-      entity_storage:
-        id: ADTWeaponCaseCybersunDeckard
-        amount: 1
+      entity_storage: !type:AllSelector
+        children:
+        - id: WeaponRevolverDeckard
+          amount: 2
+        - id: SpeedLoaderMagnum
+          amount: 4
 
 - type: entity
   parent: CrateWeaponSecure
@@ -149,9 +152,12 @@
   components:
   - type: EntityTableContainerFill
     containers:
-      entity_storage:
-        id: ADTWeaponCaseCybersunInspector
-        amount: 1
+      entity_storage: !type:AllSelector
+        children:
+        - id: WeaponRevolverInspector
+          amount: 2
+        - id: ADTSpeedLoaderMagnumLesser
+          amount: 4
 
 - type: entity
   parent: CrateWeaponSecure
@@ -159,9 +165,12 @@
   components:
   - type: EntityTableContainerFill
     containers:
-      entity_storage:
-        id: ADTWeaponCaseCybersunDesertEagle
-        amount: 1
+      entity_storage: !type:AllSelector
+        children:
+        - id: ADTWeaponPistolDesertEagle
+          amount: 2
+        - id: MagazineMagnum
+          amount: 4
 
 - type: entity
   parent: CrateWeaponSecure
@@ -169,9 +178,12 @@
   components:
   - type: EntityTableContainerFill
     containers:
-      entity_storage:
-        id: ADTWeaponCaseCybersunForged
-        amount: 1
+      entity_storage: !type:AllSelector
+        children:
+        - id: ADTWeaponPistolForged
+          amount: 2
+        - id: MagazinePistol
+          amount: 4
 
 - type: entity
   parent: CrateWeaponSecure
@@ -179,9 +191,12 @@
   components:
   - type: EntityTableContainerFill
     containers:
-      entity_storage:
-        id: ADTWeaponCaseCybersunMosin
-        amount: 1
+      entity_storage: !type:AllSelector
+        children:
+        - id: WeaponSniperMosin
+          amount: 2
+        - id: SpeedLoaderLightRifle
+          amount: 4
 
 - type: entity
   parent: CrateWeaponSecure
@@ -189,9 +204,12 @@
   components:
   - type: EntityTableContainerFill
     containers:
-      entity_storage:
-        id: ADTWeaponCaseCybersunAK
-        amount: 1
+      entity_storage: !type:AllSelector
+        children:
+        - id: WeaponRifleAk
+          amount: 2
+        - id: MagazineLightRifle
+          amount: 4
 
 - type: entity
   parent: CrateWeaponSecure
@@ -199,9 +217,12 @@
   components:
   - type: EntityTableContainerFill
     containers:
-      entity_storage:
-        id: ADTWeaponCaseCybersunM90
-        amount: 1
+      entity_storage: !type:AllSelector
+        children:
+        - id: WeaponRifleM90GrenadeLauncher
+          amount: 2
+        - id: MagazineRifle
+          amount: 4
 
 - type: entity
   parent: CrateWeaponSecure
@@ -209,9 +230,12 @@
   components:
   - type: EntityTableContainerFill
     containers:
-      entity_storage:
-        id: ADTWeaponCaseCybersunMateba
-        amount: 1
+      entity_storage: !type:AllSelector
+        children:
+        - id: WeaponRevolverMateba
+          amount: 2
+        - id: SpeedLoaderMagnum
+          amount: 4
 
 - type: entity
   parent: CrateWeaponSecure
@@ -219,9 +243,12 @@
   components:
   - type: EntityTableContainerFill
     containers:
-      entity_storage:
-        id: ADTWeaponCaseCybersunAR12
-        amount: 1
+      entity_storage: !type:AllSelector
+        children:
+        - id: ADTWeaponRifleAR12
+          amount: 2
+        - id: ADTMagazineRifleAR12
+          amount: 4
 
 - type: entity
   parent: CrateWeaponSecure
@@ -229,9 +256,12 @@
   components:
   - type: EntityTableContainerFill
     containers:
-      entity_storage:
-        id: ADTWeaponCaseCybersunTAR60SF
-        amount: 1
+      entity_storage: !type:AllSelector
+        children:
+        - id: ADTWeaponRifleTAR60SF
+          amount: 2
+        - id: ADTMagazineRifleAR12
+          amount: 4
 
 - type: entity
   parent: CrateWeaponSecure
@@ -239,9 +269,12 @@
   components:
   - type: EntityTableContainerFill
     containers:
-      entity_storage:
-        id: ADTWeaponCaseCybersunAKTac
-        amount: 1
+      entity_storage: !type:AllSelector
+        children:
+        - id: ADTWeaponRifleAKTac
+          amount: 2
+        - id: MagazineLightRifle
+          amount: 4
 
 - type: entity
   parent: CrateWeaponSecure
@@ -249,9 +282,12 @@
   components:
   - type: EntityTableContainerFill
     containers:
-      entity_storage:
-        id: ADTWeaponCaseCybersunSTR55
-        amount: 1
+      entity_storage: !type:AllSelector
+        children:
+        - id: ADTWeaponRifleSTR55
+          amount: 2
+        - id: MagazineRifle
+          amount: 4
 
 - type: entity
   parent: CrateWeaponSecure
@@ -259,9 +295,12 @@
   components:
   - type: EntityTableContainerFill
     containers:
-      entity_storage:
-        id: ADTWeaponCaseCybersunHristov
-        amount: 1
+      entity_storage: !type:AllSelector
+        children:
+        - id: WeaponSniperHristov
+          amount: 1
+        - id: MagazineBoxAntiMateriel
+          amount: 2
 
 - type: entity
   parent: CrateWeaponSecure
@@ -269,9 +308,12 @@
   components:
   - type: EntityTableContainerFill
     containers:
-      entity_storage:
-        id: ADTWeaponCaseCybersunUnica
-        amount: 1
+      entity_storage: !type:AllSelector
+        children:
+        - id: ADTWeaponRevolverLesserUnica
+          amount: 1
+        - id: SpeedLoaderMagnum
+          amount: 2
 
 - type: entity
   parent: CrateWeaponSecure
