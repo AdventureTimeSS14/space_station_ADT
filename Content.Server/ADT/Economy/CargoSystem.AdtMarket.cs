@@ -1,6 +1,7 @@
 using Content.Server.ADT.Economy;
 using Content.Server.Cargo.Components;
 using Content.Server.Cargo.Systems;
+using Content.Shared.ADT.Cargo.Prototypes;
 using Content.Shared.ADT.CCVar;
 using Content.Shared.Cargo.Components;
 using Content.Shared.Cargo.Prototypes;
@@ -27,7 +28,7 @@ public sealed partial class CargoSystem
         if (market != null)
             cost *= market.GetSellMultiplier(product.ID, Timing.CurTime);
 
-        cost *= AdtCategoryMultiplier(station, product.Category);
+        cost *= AdtCorporationMultiplier(station, product.Corporation);
 
         return (int) Math.Round(cost);
     }
@@ -42,10 +43,11 @@ public sealed partial class CargoSystem
         return market;
     }
 
-    private double AdtCategoryMultiplier(EntityUid station, string category)
+    private double AdtCorporationMultiplier(EntityUid station, ProtoId<CargoCorporationPrototype>? corporation)
     {
-        if (TryComp<StationCategorySurgeComponent>(station, out var surge) &&
-            surge.Multipliers.TryGetValue(category, out var multiplier))
+        if (corporation is { } corporationId &&
+            TryComp<StationCorporationSurgeComponent>(station, out var surge) &&
+            surge.Multipliers.TryGetValue(corporationId, out var multiplier))
             return multiplier;
 
         return 1;
@@ -101,7 +103,7 @@ public sealed partial class CargoSystem
             if (market != null)
                 cost *= market.GetSellMultiplier(id, now);
 
-            cost *= AdtCategoryMultiplier(station, product.Category);
+            cost *= AdtCorporationMultiplier(station, product.Corporation);
 
             costs[id] = (int) Math.Round(cost);
         }

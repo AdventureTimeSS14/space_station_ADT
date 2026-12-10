@@ -1,4 +1,5 @@
 using System.Linq;
+using Content.Shared.ADT.Cargo.Prototypes;
 using Content.Server.Cargo.Systems;
 using Content.Server.Chat.Systems;
 using Content.Server.StationEvents.Components;
@@ -13,27 +14,25 @@ using Robust.Shared.Random;
 namespace Content.Server.ADT.Economy;
 
 [UsedImplicitly]
-public sealed partial class CargoCategorySurgeRuleSystem : StationEventSystem<CargoCategorySurgeRuleComponent>
+public sealed partial class CargoCorporationSurgeRuleSystem : StationEventSystem<CargoCorporationSurgeRuleComponent>
 {
     [Dependency] private ChatSystem _chat = default!;
     [Dependency] private CargoSystem _cargo = default!;
     [Dependency] private IPrototypeManager _protoMan = default!;
     [Dependency] private IRobustRandom _random = default!;
 
-    protected override void Started(EntityUid uid, CargoCategorySurgeRuleComponent component, GameRuleComponent gameRule, GameRuleStartedEvent args)
+    protected override void Started(EntityUid uid, CargoCorporationSurgeRuleComponent component, GameRuleComponent gameRule, GameRuleStartedEvent args)
     {
         if (!TryGetRandomStation(out var station))
             return;
 
-        var categories = CollectCategories();
-        if (categories.Count == 0)
+        var corporations = CollectCorporations();
+        if (corporations.Count == 0)
             return;
 
-        var count = Math.Min(component.MaxCategories, _random.Next(1, categories.Count + 1));
-        var pool = new List<string>(categories);
-        var picked = new List<string>(count);
-        for (var i = 0; i < count; i++)
-            picked.Add(_random.PickAndTake(pool));
+        var corporation = _random.Pick(corporations);
+        if (!_protoMan.Resolve(corporation, out var corporationPrototype))
+            return;
 
         var expensive = _random.Prob(Math.Clamp(component.ExpensiveProbability, 0f, 1f));
         var percent = expensive
@@ -49,20 +48,18 @@ public sealed partial class CargoCategorySurgeRuleSystem : StationEventSystem<Ca
             endTime > Timing.CurTime)
             duration = endTime - Timing.CurTime;
 
-        var surge = EnsureComp<StationCategorySurgeComponent>(station.Value);
+        var surge = EnsureComp<StationCorporationSurgeComponent>(station.Value);
         surge.Multipliers.Clear();
-        foreach (var category in picked)
-            surge.Multipliers[category] = multiplier;
+        surge.Multipliers[corporation] = multiplier;
 
         component.Station = station;
-        component.Categories.AddRange(picked);
+        component.Corporation = corporation;
         component.Percent = percent;
         component.Expensive = expensive;
 
-        var names = string.Join(", ", picked.Select(Loc.GetString));
         _chat.DispatchGlobalAnnouncement(
             Loc.GetString(expensive ? "cargo-surge-announced-expensive" : "cargo-surge-announced-cheap",
-                ("categories", names),
+                ("corporation", Loc.GetString(corporationPrototype.Name)),
                 ("percent", percent),
                 ("minutes", (int) duration.TotalMinutes)),
             sender: Loc.GetString("cargo-surge-sender"),
@@ -71,20 +68,19 @@ public sealed partial class CargoCategorySurgeRuleSystem : StationEventSystem<Ca
         AdtRefreshConsoles(station.Value);
     }
 
-    protected override void Ended(EntityUid uid, CargoCategorySurgeRuleComponent component, GameRuleComponent gameRule, GameRuleEndedEvent args)
+    protected override void Ended(EntityUid uid, CargoCorporationSurgeRuleComponent component, GameRuleComponent gameRule, GameRuleEndedEvent args)
     {
         base.Ended(uid, component, gameRule, args);
 
-        if (component.Station == null || component.Categories.Count == 0)
+        if (component.Station == null || component.Corporation is not { } corporation ||
+            !_protoMan.Resolve(corporation, out var corporationPrototype))
             return;
 
-        var names = string.Join(", ", component.Categories.Select(Loc.GetString));
-
-        if (TryComp<StationCategorySurgeComponent>(component.Station, out var surge))
-            RemComp<StationCategorySurgeComponent>(component.Station.Value);
+        if (TryComp<StationCorporationSurgeComponent>(component.Station, out _))
+            RemComp<StationCorporationSurgeComponent>(component.Station.Value);
 
         _chat.DispatchGlobalAnnouncement(
-            Loc.GetString("cargo-surge-ended", ("categories", names)),
+            Loc.GetString("cargo-surge-ended", ("corporation", Loc.GetString(corporationPrototype.Name))),
             sender: Loc.GetString("cargo-surge-sender"),
             colorOverride: Color.FromHex("#18abf5"));
 
@@ -96,14 +92,14 @@ public sealed partial class CargoCategorySurgeRuleSystem : StationEventSystem<Ca
         _cargo.AdtRefreshOrderConsoles(station);
     }
 
-    private List<string> CollectCategories()
+    private List<ProtoId<CargoCorporationPrototype>> CollectCorporations()
     {
-        var set = new HashSet<string>();
+        var set = new HashSet<ProtoId<CargoCorporationPrototype>>();
 
         foreach (var proto in _protoMan.EnumeratePrototypes<CargoProductPrototype>())
         {
-            if (!string.IsNullOrEmpty(proto.Category))
-                set.Add(proto.Category);
+            if (proto.Corporation is { } corporation && _protoMan.Resolve(corporation, out _))
+                set.Add(corporation);
         }
 
         return set.ToList();
