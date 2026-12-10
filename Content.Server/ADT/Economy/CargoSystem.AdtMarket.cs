@@ -112,6 +112,36 @@ public sealed partial class CargoSystem
     }
 
 
+    public double AdtGetSellPrice(EntityUid ent)
+    {
+        var price = _pricing.GetPrice(ent);
+
+        if (price <= 0 || !_cfg.GetCVar(ADTCCVars.MarketDeflation))
+            return price;
+
+        var market = AdtDeflationMarket();
+        if (market == null)
+            return price;
+
+        var topLevel = new HashSet<EntityUid> { ent };
+        var mults = AdtGetBatchMultipliers(topLevel, market, Timing.CurTime);
+
+        return AdtDeflatePrice(ent, price, mults, topLevel);
+    }
+
+    private Dictionary<string, double> AdtGetBatchMultipliers(HashSet<EntityUid> topLevel, StationMarketData market, TimeSpan now)
+    {
+        var batch = new Dictionary<string, int>();
+        foreach (var ent in topLevel)
+            AdtCountGoods(ent, batch, topLevel);
+
+        var mults = new Dictionary<string, double>();
+        foreach (var (protoId, units) in batch)
+            mults[protoId] = market.GetBatchMultiplier(protoId, units, now);
+
+        return mults;
+    }
+
     private void AdtAdjustMarketPrices(EntityUid gridUid, List<(EntityUid Ent, OverrideSellComponent? Sell, double Price)> pending)
     {
         if (!_cfg.GetCVar(ADTCCVars.MarketDeflation) || pending.Count == 0)
@@ -126,14 +156,7 @@ public sealed partial class CargoSystem
             topLevel.Add(ent);
 
         // размер партии по прототипам - чтобы скидка учитывала саму партию
-        var batch = new Dictionary<string, int>();
-        foreach (var (ent, _, _) in pending)
-            AdtCountGoods(ent, batch, topLevel);
-
-        var now = Timing.CurTime;
-        var mults = new Dictionary<string, double>();
-        foreach (var (protoId, units) in batch)
-            mults[protoId] = market.GetBatchMultiplier(protoId, units, now);
+        var mults = AdtGetBatchMultipliers(topLevel, market, Timing.CurTime);
 
         for (var i = 0; i < pending.Count; i++)
         {
