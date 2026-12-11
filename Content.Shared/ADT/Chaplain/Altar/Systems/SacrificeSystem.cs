@@ -1,6 +1,9 @@
+// todo needs to be completely refactore
+
 /// Updated Sacrifice System with guaranteed priority handling
 using Content.Shared.ADT.Chaplain.Components;
 using Content.Shared.ADT.Chaplain.Systems;
+using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Coordinates.Helpers;
 using Content.Shared.Interaction;
 using Content.Shared.Storage;
@@ -34,6 +37,11 @@ public sealed class SacrificeSystem : EntitySystem
     [Dependency] private SharedChaplainSystem _chaplain = default!;
     [Dependency] private SharedStackSystem _stack = default!;
     [Dependency] private SharedToolSystem _toolSystem = default!;
+    [Dependency] private SharedSolutionContainerSystem _solution = default!;
+
+    private const string HolyWater = "Holywater";
+    private const string BaseAltar = "AltarConvert";
+    private const int HolyWaterCost = 5;
 
     public override void Initialize()
     {
@@ -48,6 +56,12 @@ public sealed class SacrificeSystem : EntitySystem
 
         if (IsConstructionTool(args.Used))
             return;
+
+        if (TryHolyWaterConvert(altar, args.Used, args.User))
+        {
+            args.Handled = true;
+            return;
+        }
 
         if (!HasComp<ChaplainComponent>(args.User))
         {
@@ -72,6 +86,28 @@ public sealed class SacrificeSystem : EntitySystem
         }
 
         args.Handled = true;
+    }
+
+    /// <summary>
+    /// ЛКМ контейнером с 5 унциями святой воді конвертирует алтарь назад в базовый
+    /// </summary>
+    private bool TryHolyWaterConvert(EntityUid altar, EntityUid used, EntityUid user)
+    {
+        if (!TryComp<ChaplainComponent>(user, out var chaplain)
+            || !_solution.TryGetDrainableSolution(used, out var soln, out var solution)
+            || solution.GetTotalPrototypeQuantity(HolyWater) < HolyWaterCost)
+            return false;
+
+        _solution.RemoveReagent(soln.Value, HolyWater, HolyWaterCost);
+
+        var xform = Transform(altar);
+        var newAltar = Spawn(BaseAltar, xform.Coordinates);
+        Transform(newAltar).LocalRotation = xform.LocalRotation;
+
+        _audio.PlayPvs(chaplain.HolyWaterSoundPath, newAltar);
+        _popup.PopupEntity(Loc.GetString("altar-holy-water-convert"), newAltar, user);
+        QueueDel(altar);
+        return true;
     }
 
     private bool IsConstructionTool(EntityUid item)
@@ -217,31 +253,6 @@ public sealed class SacrificeSystem : EntitySystem
         {
             Spawn(transform.ResultProto, Transform(altar).Coordinates);
         }
-
-        ResetAltarToBase(altar);
-    }
-
-    private void ResetAltarToBase(EntityUid altar)
-    {
-        if (!TryComp<SacrificeComponent>(altar, out var sacrificeComp))
-            return;
-
-        if (string.IsNullOrEmpty(sacrificeComp.BaseAltarProto))
-            return;
-
-        var meta = MetaData(altar);
-        if (meta.EntityPrototype?.ID == sacrificeComp.BaseAltarProto)
-            return;
-
-        var xform = Transform(altar);
-        var coordinates = xform.Coordinates;
-        var rotation = xform.LocalRotation;
-
-        var newAltar = Spawn(sacrificeComp.BaseAltarProto, coordinates);
-        var newXform = Transform(newAltar);
-        newXform.LocalRotation = rotation;
-
-        QueueDel(altar);
     }
 
     private readonly struct SacrificeOption
