@@ -18270,3 +18270,10 @@ Entries:
     id: 2178
     pr_number: 3802
     time: '2026-12-11T18:21:39Z'
+  - author: Inconnu 😴
+    changes:
+      - {message: 'Исправлен баг, из-за которого можно было увидеть чужие способности.',
+        type: Fix}
+    id: 2179
+    pr_number: 3805
+    time: '2026-12-11T19:02:05Z'
