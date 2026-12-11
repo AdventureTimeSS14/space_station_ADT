@@ -54,6 +54,7 @@ public sealed class BlobCoreSystem : EntitySystem
     [Dependency] private RoundEndSystem _roundEndSystem = default!;
     [Dependency] private MetaDataSystem _metaDataSystem = default!;
     [Dependency] private ActionsSystem _action = default!;
+    [Dependency] private IComponentFactory _compFactory = default!;
     [Dependency] private MapSystem _mapSystem = default!;
     [Dependency] private StoreSystem _storeSystem = default!;
     [Dependency] private BlobTileSystem _blobTile = default!;
@@ -325,6 +326,9 @@ public sealed class BlobCoreSystem : EntitySystem
 
         var isBlobbernaut = HasComp<BlobbernautComponent>(uid);
 
+        if (newChem != BlobChemType.ExplosiveLattice)
+            ResetExplosionResistance(uid);
+
         switch (newChem)
         {
             case BlobChemType.ExplosiveLattice:
@@ -362,6 +366,19 @@ public sealed class BlobCoreSystem : EntitySystem
                 _damageable.SetDamageModifierSetId(uid, isBlobbernaut ? "ADTBlobBlobbernaut" : "ADTBaseBlob");
                 break;
         }
+    }
+
+    private void ResetExplosionResistance(EntityUid uid)
+    {
+        if (Prototype(uid) is { } proto &&
+            proto.TryGetComponent<ExplosionResistanceComponent>(out var protoResistance, _compFactory))
+        {
+            var resistance = EnsureComp<ExplosionResistanceComponent>(uid);
+            _explosionSystem.SetExplosionResistance(uid, protoResistance.DamageCoefficient, resistance);
+            return;
+        }
+
+        RemComp<ExplosionResistanceComponent>(uid);
     }
 
     /// <summary>
