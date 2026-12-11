@@ -86,9 +86,12 @@ public sealed class SacrificeSystem : EntitySystem
         args.Handled = true;
     }
 
+    /// <summary>
+    /// ЛКМ контейнером с 5 унциями святой воді конвертирует алтарь назад в базовый
+    /// </summary>
     private bool TryHolyWaterConvert(EntityUid altar, EntityUid used, EntityUid user)
     {
-        if (!HasComp<ChaplainComponent>(user)
+        if (!TryComp<ChaplainComponent>(user, out var chaplain)
             || !_solution.TryGetDrainableSolution(used, out var soln, out var solution)
             || solution.GetTotalPrototypeQuantity(HolyWater) < HolyWaterCost)
             return false;
@@ -99,7 +102,7 @@ public sealed class SacrificeSystem : EntitySystem
         var newAltar = Spawn(BaseAltar, xform.Coordinates);
         Transform(newAltar).LocalRotation = xform.LocalRotation;
 
-        _audio.PlayPvs(new SoundPathSpecifier("/Audio/Effects/holy.ogg"), newAltar);
+        _audio.PlayPvs(chaplain.HolyWaterSoundPath, newAltar);
         _popup.PopupEntity(Loc.GetString("altar-holy-water-convert"), newAltar, user);
         QueueDel(altar);
         return true;
