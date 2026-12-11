@@ -110,3 +110,10 @@
   storage:
     back:
     - ADTClothingHeadHatCamelotCethet
+
+- type: loadout
+  sponsorOnly: true
+  id: ADTNeckAtmosianMantleShoulder
+  storage:
+    back:
+    - ADTClothingNeckAtmosianMantleShoulder
