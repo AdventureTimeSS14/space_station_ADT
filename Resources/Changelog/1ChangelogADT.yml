@@ -18263,3 +18263,10 @@ Entries:
     id: 2177
     pr_number: 3783
     time: '2026-12-11T18:19:54Z'
+  - author: FriendlyOne
+    changes:
+      - {message: 'Мим нашкодил, и НТ больше не дает миму второй аварийный набор',
+        type: Tweak}
+    id: 2178
+    pr_number: 3802
+    time: '2026-12-11T18:21:39Z'
