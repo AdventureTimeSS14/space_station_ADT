@@ -378,7 +378,7 @@
   # ADT underwear tweak end
   - SurvivalMime
   - AssistiveItems
-  - Survival
+  # - Survival # ADT-Tweak
   - Trinkets
   - ADTSprayPaints # ADT-Tweak
   - ADTRacialItems # ADT-Tweak
