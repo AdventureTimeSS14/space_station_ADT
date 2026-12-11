@@ -1,3 +1,4 @@
+using Content.Shared.ADT.Prediction; // ADT-Tweak
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using Content.Shared.ADT.Body.Allergies;
@@ -26,6 +27,7 @@ public sealed partial class MetabolizerSystem : EntitySystem
 {
     [Dependency] private BodySystem _body = default!;
     [Dependency] private IGameTiming _gameTiming = default!;
+    [Dependency] private SharedPredictionScopeSystem _predictionScope = default!; // ADT-Tweak
     [Dependency] private MobStateSystem _mobStateSystem = default!;
     [Dependency] private SharedEntityConditionsSystem _entityConditions = default!;
     [Dependency] private SharedEntityEffectsSystem _entityEffects = default!;
@@ -62,10 +64,16 @@ public sealed partial class MetabolizerSystem : EntitySystem
     {
         base.Update(frameTime);
 
-        var query = EntityQueryEnumerator<MetabolizerComponent>();
+        var query = _predictionScope.Query<MetabolizerComponent>(); // ADT-Tweak
 
         while (query.MoveNext(out var uid, out var comp))
         {
+            if (_predictionScope.SkipStale(ref comp.NextUpdate, comp.AdjustedUpdateInterval)) // ADT-Tweak
+            { // ADT-Tweak
+                Dirty(uid, comp); // ADT-Tweak
+                continue; // ADT-Tweak
+            } // ADT-Tweak
+
             // Only update as frequently as it should
             if (_gameTiming.CurTime < comp.NextUpdate)
                 continue;
