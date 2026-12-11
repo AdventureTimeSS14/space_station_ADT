@@ -822,10 +822,12 @@
   - ADTEmergencyNovakidMime
   # ADT-Loadout-Species-End
   - LoadoutSpeciesVoxNitrogen
-  - EmergencyNitrogenMime
-  - EmergencyOxygenMime
-  - EmergencySpeciesMothMime
-  - LoadoutSpeciesVoxNitrogen
+  # ADT-Tweak start
+  # - EmergencyNitrogenMime
+  # - EmergencyOxygenMime
+  # - EmergencySpeciesMothMime
+  # - LoadoutSpeciesVoxNitrogen
+  # ADT-Tweak end
 
 #- type: loadoutGroup
 #  id: MimeJobTrinkets
