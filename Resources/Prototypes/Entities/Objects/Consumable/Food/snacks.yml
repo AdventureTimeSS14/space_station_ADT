@@ -97,7 +97,7 @@
     - FoodPacketChipsTrash
 
 - type: entity
-  parent: BaseItem
+  parent: [BaseItem, BaseItemDestructible] # ADT-Tweak add BaseItemDestructible
   id: FoodSnackChocolate
   name: chocolate bar
   description: Tastes like cardboard.
@@ -118,6 +118,24 @@
       - id: FoodSnackChocolateBar
     sound:
       path: /Audio/Effects/unwrap.ogg
+  # ADT-Tweak Start
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 12
+      behaviors:
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          FoodPacketChocolateTrash:
+            min: 1
+            max: 1
+          FoodSnackChocolateBar:
+            min: 1
+            max: 1
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  # ADT-Tweak End
 
 - type: entity
   parent: [FoodSnackBase, BaseSlicingRefinableFood] # ADT-Tweak
@@ -154,7 +172,7 @@
   # ADT-Tweak End
 
 - type: entity
-  parent: FoodSnackBase
+  parent: [FoodSnackBase, BaseItemDestructible] # ADT-Tweak add BaseItemDestructible
   id: FoodSnackEnergy
   name: energy bar
   description: An energy bar with a lot of punch.
@@ -170,6 +188,24 @@
       - id: FoodSnackEnergyBar
     sound:
       path: /Audio/Effects/unwrap.ogg
+  # ADT-Tweak Start
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 12
+      behaviors:
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          FoodPacketEnergyTrash:
+            min: 1
+            max: 1
+          FoodSnackEnergyBar:
+            min: 1
+            max: 1
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  # ADT-Tweak End
 
 - type: entity
   parent: FoodSnackBase
@@ -437,7 +473,7 @@
     - FoodCookieFortune
 
 - type: entity
-  parent: BaseItem
+  parent: [BaseItem, BaseItemDestructible] # ADT-Tweak add BaseItemDestructible
   id: FoodSnackNutribrick
   name: nutribrick
   description: A carefully synthesized brick designed to contain the highest ratio of nutriment to volume. Tastes like shit.
@@ -458,6 +494,24 @@
       - id: FoodSnackNutribrickOpen
     sound:
       path: /Audio/Effects/unwrap.ogg
+  # ADT-Tweak Start
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 12
+      behaviors:
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          FoodPacketMRETrash:
+            min: 1
+            max: 1
+          FoodSnackNutribrickOpen:
+            min: 1
+            max: 1
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+    # ADT-Tweak End
 
 - type: entity
   parent: FoodSnackBase
@@ -484,7 +538,7 @@
         Quantity: 15 # ADT-tweak end 10 -> 15
 
 - type: entity
-  parent: BaseItem
+  parent: [BaseItem, BaseItemDestructible] # ADT-Tweak add BaseItemDestructible
   id: FoodSnackMREBrownie
   name: brownie
   description: A precisely mixed brownie, made to withstand blunt trauma and harsh conditions. Tastes like shit.
@@ -505,6 +559,24 @@
       - id: FoodSnackMREBrownieOpen
     sound:
       path: /Audio/Effects/unwrap.ogg
+  # ADT-Tweak Start
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 12
+      behaviors:
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          FoodPacketMRETrash:
+            min: 1
+            max: 1
+          FoodSnackMREBrownieOpen:
+            min: 1
+            max: 1
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  # ADT-Tweak End
 
 - type: entity
   parent: [SolutionTiny, FoodSnackBase] # ADT-tweak VeryTiny -> Tiny

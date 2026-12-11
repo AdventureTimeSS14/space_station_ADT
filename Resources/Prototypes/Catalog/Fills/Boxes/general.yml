@@ -9,12 +9,6 @@
     node: boxcardboard
     containers:
       - storagebase
-  # ADT-Tweak start
-  - type: Storage
-    maxItemSize: Small
-    grid:
-    - 0,0,3,2
-  # ADT-Tweak end
   - type: PhysicalComposition
     materialComposition:
       Cardboard: 100
@@ -23,14 +17,30 @@
   - type: Tag
     tags:
     - BoxCardboard
-# ADT Start
+# ADT-Tweak Start
+  - type: Storage
+    maxItemSize: Small
+    grid:
+    - 0,0,3,2
+  - type: Damageable
+    damageModifierSet: Wood
+  - type: Injurable
+    damageContainer: Inorganic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 35
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
   - type: EmitSoundOnPickup
     sound:
       path: /Audio/ADT/Entities/cardboardbox_pickup.ogg
   - type: EmitSoundOnLand
     sound:
       path: /Audio/ADT/Entities/cardboardbox_drop.ogg
-  # ADT End
+  # ADT-Tweak End
 
 - type: entity
   parent: BoxBaseSmall
@@ -51,14 +61,28 @@
   - type: Tag
     tags:
     - BoxCardboard
-  # ADT Start
+  # ADT-Tweak Start
+  - type: Damageable
+    damageModifierSet: Wood
+  - type: Injurable
+    damageContainer: Inorganic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 25
+      behaviors:
+      - !type:EmptyAllContainersBehaviour
+        throwStrength: 1
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
   - type: EmitSoundOnPickup
     sound:
       path: /Audio/ADT/Entities/cardboardbox_pickup.ogg
   - type: EmitSoundOnLand
     sound:
       path: /Audio/ADT/Entities/cardboardbox_drop.ogg
-  # ADT End
+  # ADT-Tweak End
 
 - type: entity
   parent: BoxBaseHug
