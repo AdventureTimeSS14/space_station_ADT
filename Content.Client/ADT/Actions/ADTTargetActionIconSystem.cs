@@ -27,7 +27,9 @@ public sealed class ADTTargetActionIconSystem : EntitySystem
 
         if (!_sprite.LayerExists((ent.Owner, sprite), ActionVisuals.IconToggled))
         {
-            _sprite.LayerSetVisible((ent.Owner, sprite), ActionVisuals.Icon, true);
+            if (_sprite.LayerExists((ent.Owner, sprite), ActionVisuals.Icon))
+                _sprite.LayerSetVisible((ent.Owner, sprite), ActionVisuals.Icon, true);
+
             return;
         }
 
@@ -48,7 +50,9 @@ public sealed class ADTTargetActionIconSystem : EntitySystem
 
         if (!_sprite.LayerExists((action, sprite), ActionVisuals.IconToggled))
         {
-            _sprite.LayerSetVisible((action, sprite), ActionVisuals.Icon, true);
+            if (_sprite.LayerExists((action, sprite), ActionVisuals.Icon))
+                _sprite.LayerSetVisible((action, sprite), ActionVisuals.Icon, true);
+
             return;
         }
 
