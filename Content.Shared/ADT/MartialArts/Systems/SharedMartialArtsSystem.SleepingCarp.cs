@@ -61,6 +61,13 @@ public partial class SharedMartialArtsSystem
             return;
         }
 
+        if (TryComp<AddictionComponent>(args.User, out var addiction)
+            && HasCarpBlockingAddiction(addiction))
+        {
+            _popupSystem.PopupEntity(Loc.GetString("carp-scroll-addiction"), args.User, args.User);
+            return;
+        }
+
         if (!TryGrantMartialArt(args.User, ent.Comp))
             return;
 
@@ -199,8 +206,8 @@ public partial class SharedMartialArtsSystem
         ent.Comp.LastAttacks.Clear();
     }
 
-    private static readonly ProtoId<AddictionPrototype>[] CarpBlockingAddictions =
-        { "Alcohol", "Nicotine", "Drug", "Medicine", "Omnizine" };
+    private static readonly HashSet<ProtoId<AddictionPrototype>> CarpBlockingAddictions =
+        new() { "Alcohol", "Nicotine", "Drug", "Medicine", "Omnizine" };
 
     private const float CarpReflectProb = 1f;
     private static readonly Angle CarpReflectSpread = Angle.FromDegrees(60);
@@ -235,18 +242,7 @@ public partial class SharedMartialArtsSystem
         if (ent.Comp.MartialArtsForm != MartialArtsForms.SleepingCarp)
             return;
 
-        var blocked = false;
-        if (Resolve(ent, ref addiction, false))
-        {
-            foreach (var channel in addiction.Channels)
-            {
-                if (channel.WasAddicted && CarpBlockingAddictions.Contains(channel.Kind))
-                {
-                    blocked = true;
-                    break;
-                }
-            }
-        }
+        var blocked = Resolve(ent, ref addiction, false) && HasCarpBlockingAddiction(addiction);
 
         if (ent.Comp.Blocked != blocked)
         {
@@ -262,6 +258,20 @@ public partial class SharedMartialArtsSystem
             reflect.Spread = CarpReflectSpread;
             Dirty(ent, reflect);
         }
+    }
+
+    private static bool HasCarpBlockingAddiction(AddictionComponent? addiction)
+    {
+        if (addiction == null)
+            return false;
+
+        foreach (var channel in addiction.Channels)
+        {
+            if (channel.WasAddicted && CarpBlockingAddictions.Contains(channel.Kind))
+                return true;
+        }
+
+        return false;
     }
 
     private void OnSleepingCarpGrabHarm(Entity<CanPerformComboComponent> ent,
