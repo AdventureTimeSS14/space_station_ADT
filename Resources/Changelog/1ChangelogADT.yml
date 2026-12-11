@@ -18247,3 +18247,10 @@ Entries:
     id: 2175
     pr_number: 3792
     time: '2026-12-11T04:07:25Z'
+  - author: FriendlyOne
+    changes:
+      - {message: Ноду "Боевые пины" больше нельзя пропускать в ветке изучения арсенала,
+        type: Fix}
+    id: 2176
+    pr_number: 3784
+    time: '2026-12-11T04:12:08Z'
