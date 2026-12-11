@@ -11,7 +11,7 @@ ent-ADTClothingModsuitBackEngineering = МОД "Инженерный"
     .desc = Инженерный костюм с термо- и ударопрочностью. Классика от Nakamura Engineering.
 
 ent-ADTClothingModsuitBackMedical = МОД "Медицинский"
-    .desc = Легкий костюм от "DeForest Medical Corporation", позволяющий быстрее двигаться.
+    .desc = Легкий костюм от "DeForest Medical Corporation", позволяющий легче двигаться.
 
 ent-ADTClothingModsuitBackParamedic = МОД "Фельдшерский"
     .desc = Костюм быстрого реагирования от "DeForest Medical Corporation", созданный, чтобы добраться до пациента, где бы тот ни упал.
