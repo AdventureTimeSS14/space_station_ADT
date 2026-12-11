@@ -11,18 +11,6 @@
   group: market
 
 - type: cargoProduct
-  id: ADTSyndicateCigarettes
-  corporation: ADTSyndicate
-  requiredReputationLevel: 0
-  icon:
-    sprite: Objects/Consumable/Smokeables/Cigarettes/Packs/syndicate.rsi
-    state: closed
-  product: ADTCrateSyndicateCigarettes
-  cost: 2500
-  category: cargoproduct-category-name-service
-  group: market
-
-- type: cargoProduct
   id: ADTSyndicateBusinessCards
   corporation: ADTSyndicate
   requiredReputationLevel: 0
@@ -234,7 +222,7 @@
     sprite: Objects/Storage/Briefcases/weapon_case.rsi
     state: icon
   product: ADTCrateSyndicateC20r
-  cost: 50000
+  cost: 35000
   category: cargoproduct-category-name-armory
   group: market
 
@@ -246,7 +234,7 @@
     sprite: Objects/Storage/Briefcases/weapon_case.rsi
     state: icon
   product: ADTCrateSyndicateBulldog
-  cost: 50000
+  cost: 40000
   category: cargoproduct-category-name-armory
   group: market
 
@@ -282,7 +270,7 @@
     sprite: Clothing/Back/Duffels/syndicate.rsi
     state: icon
   product: ADTCrateSyndicateEliteHardsuit
-  cost: 50000
+  cost: 45000
   category: cargoproduct-category-name-armory
   group: market
 

@@ -65,7 +65,13 @@
   icon:
     sprite: Objects/Materials/Sheets/metal.rsi
     state: plasteel_3
-  product: CrateMaterialPlasteel # ADT-Tweak
+  # ADT-Tweak start
+  # product: SheetPlasteel
+  # container:
+  #   entity: WrappedParcel
+  #   containerId: contents
+  product: CrateMaterialPlasteel
+  # ADT-Tweak end
   cost: 1600
   category: cargoproduct-category-name-materials
   group: market
@@ -81,7 +87,13 @@
   icon:
     sprite: Objects/Materials/ingots.rsi
     state: gold_3
-  product: CrateMaterialGold # ADT-Tweak end
+  # ADT-Tweak start
+  # product: IngotGold
+  # container:
+  #   entity: WrappedParcel
+  #   containerId: contents
+  product: CrateMaterialGold
+  # ADT-Tweak end
   cost: 3225
   category: cargoproduct-category-name-materials
   group: market
@@ -97,7 +109,13 @@
   icon:
     sprite: Objects/Materials/ingots.rsi
     state: silver_3
-  product: CrateMaterialSilver # ADT-Tweak
+  # ADT-Tweak start
+  # product: IngotSilver
+  # container:
+  #   entity: WrappedParcel
+  #   containerId: contents
+  product: CrateMaterialSilver
+  # ADT-Tweak end
   cost: 2580
   category: cargoproduct-category-name-materials
   group: market

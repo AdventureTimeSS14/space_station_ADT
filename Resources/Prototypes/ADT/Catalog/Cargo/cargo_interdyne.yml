@@ -1,4 +1,16 @@
 - type: cargoProduct
+  id: ADTSyndicateCigarettes
+  corporation: ADTInterdyne
+  requiredReputationLevel: 1
+  icon:
+    sprite: Objects/Consumable/Smokeables/Cigarettes/Packs/syndicate.rsi
+    state: closed
+  product: ADTCrateSyndicateCigarettes
+  cost: 2500
+  category: cargoproduct-category-name-service
+  group: market
+
+- type: cargoProduct
   id: ADTInterdyneMedicalGlasses
   corporation: ADTInterdyne
   requiredReputationLevel: -3
