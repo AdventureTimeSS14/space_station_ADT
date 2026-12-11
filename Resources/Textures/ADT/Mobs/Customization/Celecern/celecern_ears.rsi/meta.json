@@ -1,0 +1,203 @@
+{
+    "version": 1,
+    "license": "CC-BY-SA-3.0",
+    "copyright": "Created by discord:lunalita",
+    "size": {
+        "x": 32,
+        "y": 32
+    },
+    "states": [
+        {
+            "name": "bat_ears",
+            "directions": 4
+        },
+        {
+            "name": "bat_ears_broken_l",
+            "directions": 4
+        },
+        {
+            "name": "bat_ears_broken_r",
+            "directions": 4
+        },
+        {
+            "name": "bobby_ears",
+            "directions": 4
+        },
+        {
+            "name": "bobby_ears_broken_l",
+            "directions": 4
+        },
+        {
+            "name": "bobby_ears_broken_r",
+            "directions": 4
+        },
+        {
+            "name": "butterfly_ears",
+            "directions": 4
+        },
+        {
+            "name": "butterfly_ears_broken_l",
+            "directions": 4
+        },
+        {
+            "name": "butterfly_ears_broken_r",
+            "directions": 4
+        },
+        {
+            "name": "butterfly_up_ears",
+            "directions": 4
+        },
+        {
+            "name": "butterfly_up_ears_broken_l",
+            "directions": 4
+        },
+        {
+            "name": "butterfly_up_ears_broken_r",
+            "directions": 4
+        },
+        {
+            "name": "celecern_ears",
+            "directions": 4
+        },
+        {
+            "name": "celecern_ears_broken_l",
+            "directions": 4
+        },
+        {
+            "name": "celecern_ears_broken_r",
+            "directions": 4
+        },
+        {
+            "name": "che_ears",
+            "directions": 4
+        },
+        {
+            "name": "che_ears_broken_l",
+            "directions": 4
+        },
+        {
+            "name": "che_ears_broken_r",
+            "directions": 4
+        },
+        {
+            "name": "chert_ears",
+            "directions": 4
+        },
+        {
+            "name": "chert_ears_broken_l",
+            "directions": 4
+        },
+        {
+            "name": "chert_ears_broken_r",
+            "directions": 4
+        },
+        {
+            "name": "cow_ears",
+            "directions": 4
+        },
+        {
+            "name": "cow_ears_broken_l",
+            "directions": 4
+        },
+        {
+            "name": "cow_ears_broken_r",
+            "directions": 4
+        },
+        {
+            "name": "deer_down_ears",
+            "directions": 4
+        },
+        {
+            "name": "deer_down_ears_broken_l",
+            "directions": 4
+        },
+        {
+            "name": "deer_down_ears_broken_r",
+            "directions": 4
+        },
+        {
+            "name": "deer_medium_ears",
+            "directions": 4
+        },
+        {
+            "name": "deer_medium_ears_broken_l",
+            "directions": 4
+        },
+        {
+            "name": "deer_medium_ears_broken_r",
+            "directions": 4
+        },
+        {
+            "name": "deer_sad_ears",
+            "directions": 4
+        },
+        {
+            "name": "deer_sad_ears_broken_l",
+            "directions": 4
+        },
+        {
+            "name": "deer_sad_ears_broken_r",
+            "directions": 4
+        },
+        {
+            "name": "deer_up_ears",
+            "directions": 4
+        },
+        {
+            "name": "deer_up_ears_broken_l",
+            "directions": 4
+        },
+        {
+            "name": "deer_up_ears_broken_r",
+            "directions": 4
+        },
+        {
+            "name": "ears_elf",
+            "directions": 4
+        },
+        {
+            "name": "ears_elf_broken_l",
+            "directions": 4
+        },
+        {
+            "name": "ears_elf_broken_r",
+            "directions": 4
+        },
+        {
+            "name": "goat_ears",
+            "directions": 4
+        },
+        {
+            "name": "goat_ears_broken_l",
+            "directions": 4
+        },
+        {
+            "name": "goat_ears_broken_r",
+            "directions": 4
+        },
+        {
+            "name": "gollu_ears",
+            "directions": 4
+        },
+        {
+            "name": "gollu_ears_broken_l",
+            "directions": 4
+        },
+        {
+            "name": "gollu_ears_broken_r",
+            "directions": 4
+        },
+        {
+            "name": "hobbit_ears",
+            "directions": 4
+        },
+        {
+            "name": "hobbit_ears_broken_l",
+            "directions": 4
+        },
+        {
+            "name": "hobbit_ears_broken_r",
+            "directions": 4
+        }
+    ]
+}

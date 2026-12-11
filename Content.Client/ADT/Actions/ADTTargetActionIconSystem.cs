@@ -25,10 +25,15 @@ public sealed class ADTTargetActionIconSystem : EntitySystem
         if (args.Sprite is not { } sprite)
             return;
 
-        if (_ui.GetUIController<ActionUIController>().SelectingTargetFor != ent.Owner)
-            return;
-
         if (!_sprite.LayerExists((ent.Owner, sprite), ActionVisuals.IconToggled))
+        {
+            if (_sprite.LayerExists((ent.Owner, sprite), ActionVisuals.Icon))
+                _sprite.LayerSetVisible((ent.Owner, sprite), ActionVisuals.Icon, true);
+
+            return;
+        }
+
+        if (_ui.GetUIController<ActionUIController>().SelectingTargetFor != ent.Owner)
             return;
 
         _sprite.LayerSetVisible((ent.Owner, sprite), ActionVisuals.Icon, false);
@@ -44,7 +49,12 @@ public sealed class ADTTargetActionIconSystem : EntitySystem
             return;
 
         if (!_sprite.LayerExists((action, sprite), ActionVisuals.IconToggled))
+        {
+            if (_sprite.LayerExists((action, sprite), ActionVisuals.Icon))
+                _sprite.LayerSetVisible((action, sprite), ActionVisuals.Icon, true);
+
             return;
+        }
 
         if (TryComp<ActionComponent>(action, out var comp) && comp.Toggled)
             return;

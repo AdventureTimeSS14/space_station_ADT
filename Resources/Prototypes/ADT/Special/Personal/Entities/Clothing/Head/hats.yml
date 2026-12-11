@@ -261,3 +261,16 @@
   - type: Clothing
     sprite: ADT/Special/Personal/tudibideb_bandana.rsi
   - type: BreathMask
+
+#Cethet
+- type: entity
+  parent: ADTSponsorClothingHeadBase
+  id: ADTClothingHeadHatCamelotCethet
+  name: Camelot's beret
+  description: A hat with a golden symbol, possibly belonging to a specific branch of the military.
+  suffix: Personal, Cethet, Minokaa
+  components:
+  - type: Sprite
+    sprite: ADT/Special/Personal/Cethet/beret_camelot.rsi
+  - type: Clothing
+    sprite: ADT/Special/Personal/Cethet/beret_camelot.rsi
