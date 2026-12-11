@@ -1,3 +1,5 @@
+// todo needs to be completely refactore
+
 /// Updated Sacrifice System with guaranteed priority handling
 using Content.Shared.ADT.Chaplain.Components;
 using Content.Shared.ADT.Chaplain.Systems;
