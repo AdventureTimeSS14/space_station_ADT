@@ -105,6 +105,8 @@
   - Hushed
   - Touchy
   - CharacterFlavor
+  - ADTVirusImmune
+  - ADTDiseaseCarrier
   # ADT-fix-clone-end
   eventComponents:
   - Damageable # Sprites and damage modifier
