@@ -1,6 +1,7 @@
 /// Updated Sacrifice System with guaranteed priority handling
 using Content.Shared.ADT.Chaplain.Components;
 using Content.Shared.ADT.Chaplain.Systems;
+using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Coordinates.Helpers;
 using Content.Shared.Interaction;
 using Content.Shared.Storage;
@@ -34,6 +35,11 @@ public sealed class SacrificeSystem : EntitySystem
     [Dependency] private SharedChaplainSystem _chaplain = default!;
     [Dependency] private SharedStackSystem _stack = default!;
     [Dependency] private SharedToolSystem _toolSystem = default!;
+    [Dependency] private SharedSolutionContainerSystem _solution = default!;
+
+    private const string HolyWater = "Holywater";
+    private const string BaseAltar = "AltarConvert";
+    private const int HolyWaterCost = 5;
 
     public override void Initialize()
     {
@@ -48,6 +54,12 @@ public sealed class SacrificeSystem : EntitySystem
 
         if (IsConstructionTool(args.Used))
             return;
+
+        if (TryHolyWaterConvert(altar, args.Used, args.User))
+        {
+            args.Handled = true;
+            return;
+        }
 
         if (!HasComp<ChaplainComponent>(args.User))
         {
@@ -72,6 +84,25 @@ public sealed class SacrificeSystem : EntitySystem
         }
 
         args.Handled = true;
+    }
+
+    private bool TryHolyWaterConvert(EntityUid altar, EntityUid used, EntityUid user)
+    {
+        if (!HasComp<ChaplainComponent>(user)
+            || !_solution.TryGetDrainableSolution(used, out var soln, out var solution)
+            || solution.GetTotalPrototypeQuantity(HolyWater) < HolyWaterCost)
+            return false;
+
+        _solution.RemoveReagent(soln.Value, HolyWater, HolyWaterCost);
+
+        var xform = Transform(altar);
+        var newAltar = Spawn(BaseAltar, xform.Coordinates);
+        Transform(newAltar).LocalRotation = xform.LocalRotation;
+
+        _audio.PlayPvs(new SoundPathSpecifier("/Audio/Effects/holy.ogg"), newAltar);
+        _popup.PopupEntity(Loc.GetString("altar-holy-water-convert"), newAltar, user);
+        QueueDel(altar);
+        return true;
     }
 
     private bool IsConstructionTool(EntityUid item)
