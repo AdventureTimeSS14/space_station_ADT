@@ -200,7 +200,7 @@ public partial class SharedMartialArtsSystem
     }
 
     private static readonly ProtoId<AddictionPrototype>[] CarpBlockingAddictions =
-        { "Drug", "Omnizine" };
+        { "Alcohol", "Nicotine", "Drug", "Medicine", "Omnizine" };
 
     private const float CarpReflectProb = 1f;
     private static readonly Angle CarpReflectSpread = Angle.FromDegrees(60);
