@@ -18287,3 +18287,13 @@ Entries:
     id: 2180
     pr_number: 3787
     time: '2026-12-11T20:35:15Z'
+  - author: Sierras
+    changes:
+      - {message: Добавлена спонсорская вещь, type: Add}
+      - {message: Добавлен фонарный столб, type: Add}
+      - {message: Изменены спрайты инквизиции., type: Tweak}
+      - {message: Исправлен текст в руководстве фризон -> фрезон, type: Fix}
+      - {message: Исправлена анимация ударов топором и битой ГСБ, type: Fix}
+    id: 2181
+    pr_number: 3785
+    time: '2026-12-11T21:32:38Z'
