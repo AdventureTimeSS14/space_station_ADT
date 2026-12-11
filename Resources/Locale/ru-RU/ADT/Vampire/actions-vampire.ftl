@@ -42,7 +42,7 @@ ent-ActionVampireDarkPassage = [color=purple]Теневой проход[/color]
 ent-ActionVampireExtinguish = [color=purple]Потушить[/color]
     .desc = Гасит ближайшие источники света.
 ent-ActionVampireShadowBoxing = [color=purple]Бой с тенью[/color]
-    .desc = Призывает тень, сражающуюся на стороне вампира.
+    .desc = Призывает теневых двойников вампира, сражающихся на его стороне.
 ent-ActionVampireEternalDarkness = [color=purple]Вечная темнота[/color]
     .desc = Окутывает окружающее пространство ледяной тьмой, постепенно замораживая жертв.
 
@@ -90,7 +90,7 @@ ent-ActionVampireCheckTrophies = [color=purple]Проверить трофеи[/
 ent-ActionVampireDevour = [color=purple]Пожирание[/color]
     .desc = Поглощает эссенцию органа беспомощной или мёртвой жертвы, превращая её в трофей с особыми бонусами. Сам орган остаётся нетронутым.
 ent-ActionVampireInfectedTrophy = [color=purple]Инфицированный трофей[/color]
-    .desc = Выпускает заражающий снаряд, взрывающийся после попадания. Урон, шанс заражения, время полёта и радиус взрыва зависят от собранных трофеев.
+    .desc = Выпускает отравляющий снаряд, взрывающийся после попадания или в конце полёта. Урон, шанс отравления, время полёта и радиус взрыва зависят от собранных трофеев.
 ent-ActionVampireLunge = [color=purple]Выпад[/color]
     .desc = Прыжок в выбранную точку с оглушением и нанесением кровоточащих ран окружающим противникам при приземлении. Дальность, длительность оглушения, кража крови и радиус зависят от собранных трофеев.
 ent-ActionVampireMarkPrey = [color=purple]Отметить жертву[/color]
@@ -111,8 +111,6 @@ ent-ActionVampireLungeFinale = [color=purple]Финальный выпад[/colo
     .desc = Серия прыжков к случайным жертвам поблизости. Каждые 10 трофеев добавляют один прыжок. Дальность, длительность оглушения, кража крови и радиус зависят от собранных трофеев.
 
 # Variants
-ent-ActionVampireGoonDisease = [color=purple]Болезнь[/color]
-    .desc = Заражает гуманоида могильной лихорадкой.
 ent-ActionVampireBlink = [color=purple]Мерцание[/color]
     .desc = Перемещает вампира в случайную точку поблизости.
 ent-ActionVampireHypnotise = [color=purple]Гипноз[/color]

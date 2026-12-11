@@ -15,13 +15,17 @@
   components:
   - type: Sprite
     sprite: ADT/Vampire/Objects/Weapons/Guns/Projectiles/magic.rsi
+    scale: 1.25, 1.25
     layers:
     - state: skull
   - type: ProjectileInfect
-    infection: VampireGraveFever
+    reagent: Toxin
+    quantity: 10
   - type: ProjectileAoE
     damageRadius: 1
     damageMultiplier: 1
+    explodeOnDespawn: true
+    despawnEffect: EffectVampireTrophyBurst
   - type: Projectile
     impactEffect: EffectVampireInfectedImpact
     ignoreResistances: true
@@ -29,5 +33,9 @@
     damage:
       types:
         Blunt: 5
+    soundHit:
+      path: /Audio/Effects/Fluids/splat.ogg
+      params:
+        volume: -4
   - type: TimedDespawn
-    lifetime: 0.175
+    lifetime: 0.6

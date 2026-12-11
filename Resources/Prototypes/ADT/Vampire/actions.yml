@@ -54,19 +54,21 @@
   - type: Action
     checkCanInteract: false
     checkConsciousness: false
-    useDelay: 5
+    useDelay: 20
     priority: 1
+    sound: !type:SoundPathSpecifier
+      path: /Audio/ADT/Vampire/Effects/Vampire/rejuvenate.ogg
+      params:
+        volume: -2
   - type: Sprite
     sprite: ADT/Vampire/Interface/Actions/actions_vampire.rsi
     layers:
     - state: rejuvenate
       map: ["enum.ActionVisuals.Icon"]
-  - type: LimitedCharges
-    maxCharges: 1
-  - type: AutoRecharge
-    rechargeDuration: 20
   - type: InstantAction
     event: !type:VampireRejuvenateActionEvent
+      effect: EffectVampireRejuvenate
+      healEffect: EffectVampireHealTick
       heal:
         types:
           Asphyxiation: -5
@@ -88,21 +90,20 @@
     sound: !type:SoundPathSpecifier
       path: /Audio/ADT/Vampire/Effects/Vampire/glare.ogg
     checkCanInteract: false
-    useDelay: 3
+    useDelay: 20
     priority: 1
   - type: Sprite
     sprite: ADT/Vampire/Interface/Actions/actions_vampire.rsi
     layers:
     - state: glare
       map: ["enum.ActionVisuals.Icon"]
-  - type: LimitedCharges
-    maxCharges: 1
-  - type: AutoRecharge
-    rechargeDuration: 20
   - type: TargetAction
+    range: 6
   - type: EntityTargetAction
     event: !type:VampireGlareActionEvent
-      effect: EffectVampireGlare
+      effect: EffectVampireGlareDaze
+      casterEffect: EffectVampireGlareFlash
+      areaRange: 6
 
 # Diablerie
 - type: entity
@@ -137,19 +138,21 @@
   - type: Action
     checkCanInteract: false
     checkConsciousness: false
-    useDelay: 5
+    useDelay: 20
     priority: 1
+    sound: !type:SoundPathSpecifier
+      path: /Audio/ADT/Vampire/Effects/Vampire/rejuvenate.ogg
+      params:
+        volume: -2
   - type: Sprite
     sprite: ADT/Vampire/Interface/Actions/actions_vampire.rsi
     layers:
     - state: rejuvenate
       map: ["enum.ActionVisuals.Icon"]
-  - type: LimitedCharges
-    maxCharges: 1
-  - type: AutoRecharge
-    rechargeDuration: 20
   - type: InstantAction
     event: !type:VampireRejuvenateActionEvent
+      effect: EffectVampireRejuvenate
+      healEffect: EffectVampireHealTick
       noHeal: true
       heal:
         types:
@@ -291,8 +294,6 @@
       impact:
         sound:
           path: /Audio/Effects/gib1.ogg
-        range: 4
-        cameraKick: 1
       damage:
         types:
           Blunt: 20
@@ -345,8 +346,19 @@
       map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:VampireCloakOfDarknessActionEvent
+      enableEffect: EffectVampireCloakOn
+      disableEffect: EffectVampireCloakOff
+      enableSound:
+        path: /Audio/ADT/Vampire/Effects/Vampire/cloak_on.ogg
+        params:
+          volume: -4
+          maxDistance: 4
+      disableSound:
+        path: /Audio/ADT/Vampire/Effects/Vampire/cloak_off.ogg
+        params:
+          volume: -4
+          maxDistance: 4
   - type: VampireAction
-    effect: EffectVampireCloak
     bloodCost: 10
 
 - type: entity
@@ -360,6 +372,11 @@
     itemIconStyle: BigAction
     raiseOnUser: true
     useDelay: 10
+    sound: !type:SoundPathSpecifier
+      path: /Audio/ADT/Vampire/Effects/Vampire/snare_place.ogg
+      params:
+        volume: -6
+        maxDistance: 3
   - type: Sprite
     sprite: ADT/Vampire/Interface/Actions/actions_vampire.rsi
     layers:
@@ -369,6 +386,7 @@
     range: 2
   - type: WorldTargetAction
     event: !type:VampireShadowSnareActionEvent
+      placeEffect: EffectVampireSnarePlace
   - type: VampireAction
     bloodCost: 20
 
@@ -381,7 +399,9 @@
   components:
   - type: Action
     itemIconStyle: BigAction
-    useDelay: 130
+    useDelay: 90
+    sound: !type:SoundPathSpecifier
+      path: /Audio/ADT/Vampire/Effects/Vampire/shadow_step.ogg
   - type: Sprite
     sprite: ADT/Vampire/Interface/Actions/actions_vampire.rsi
     layers:
@@ -389,8 +409,15 @@
       map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:VampireSoulAnchorActionEvent
-      departureEffect: EffectVampireShadowStepOut
-      arrivalEffect: EffectVampireShadowStepIn
+      departureEffect: EffectVampireStepOut
+      arrivalEffect: EffectVampireStepIn
+      channelEffect: EffectVampireBeaconChannel
+      placeTime: 8
+      placeCooldown: 5
+      placeSound:
+        path: /Audio/Machines/phasein.ogg
+        params:
+          volume: -4
   - type: VampireAction
     bloodCost: 30
 
@@ -410,17 +437,15 @@
     - state: dark_passage
       map: ["enum.ActionVisuals.Icon"]
   - type: TargetAction
-    range: 4
+    range: 8
     checkCanAccess: false
   - type: WorldTargetAction
     event: !type:VampireDarkPassageActionEvent
-      mistEffect: EffectVampireShadowStepOut
-      mistReappearEffect: EffectVampireShadowStepIn
+      mistEffect: EffectVampireStepOut
+      mistReappearEffect: EffectVampireStepIn
       impact:
         sound:
-          path: /Audio/Magic/ethereal_exit.ogg
-        range: 2
-        cameraKick: 0
+          path: /Audio/ADT/Vampire/Effects/Vampire/shadow_step.ogg
   - type: VampireAction
     bloodCost: 30
 
@@ -434,6 +459,8 @@
   - type: Action
     itemIconStyle: BigAction
     useDelay: 30
+    sound: !type:SoundPathSpecifier
+      path: /Audio/Items/candle_blowing.ogg
   - type: Sprite
     sprite: ADT/Vampire/Interface/Actions/actions_vampire.rsi
     layers:
@@ -441,11 +468,19 @@
       map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:VampireExtinguishActionEvent
+      effect: EffectVampireExtinguishBurst
+      snuffEffect: EffectVampireSnuff
+      snuffSound:
+        path: /Audio/Effects/cig_snuff.ogg
+        params:
+          volume: -4
+          variation: 0.15
+      range: 15
+      waveSpeed: 12
       damage:
         types:
           Blunt: 5
   - type: VampireAction
-    effect: EffectVampireExtinguish
     bloodCost: 20
 
 - type: entity
@@ -458,16 +493,34 @@
   - type: Action
     itemIconStyle: BigAction
     useDelay: 30
+    sound: !type:SoundPathSpecifier
+      path: /Audio/ADT/Vampire/Effects/Vampire/clone_summon.ogg
   - type: Sprite
     sprite: ADT/Vampire/Interface/Actions/actions_vampire.rsi
     layers:
     - state: shadow_boxing
       map: ["enum.ActionVisuals.Icon"]
   - type: TargetAction
-    range: 5
+    range: 6
   - type: EntityTargetAction
     event: !type:VampireShadowBoxingActionEvent
-      effect: EffectVampireShadowBoxing
+      cloneSettings: VampireShadowClone
+      clones: 3
+      duration: 8
+      maxRange: 10
+      splitDistance: 1.5
+      splitSpeed: 8
+      spawnEffect: EffectVampireCloneSpawn
+      vanishEffect: EffectVampireCloneVanish
+      components:
+      - type: HTN
+        rootTask:
+          task: SimpleHostileCompound
+      - type: NPCIgnoringOptimize
+      - type: NpcFactionMember
+        factions:
+        - Passive
+      - type: NoSlip
   - type: VampireAction
     bloodCost: 50
 
@@ -505,19 +558,21 @@
   - type: Action
     checkCanInteract: false
     checkConsciousness: false
-    useDelay: 5
+    useDelay: 20
     priority: 1
+    sound: !type:SoundPathSpecifier
+      path: /Audio/ADT/Vampire/Effects/Vampire/rejuvenate.ogg
+      params:
+        volume: -2
   - type: Sprite
     sprite: ADT/Vampire/Interface/Actions/actions_vampire.rsi
     layers:
     - state: rejuvenate
       map: ["enum.ActionVisuals.Icon"]
-  - type: LimitedCharges
-    maxCharges: 1
-  - type: AutoRecharge
-    rechargeDuration: 20
   - type: InstantAction
     event: !type:VampireRejuvenateActionEvent
+      effect: EffectVampireRejuvenate
+      healEffect: EffectVampireHealTick
       advanced: true
       heal:
         types:
@@ -589,9 +644,7 @@
       impact:
         sound:
           path: /Audio/Effects/explosion_small1.ogg
-        effect: EffectVampireSeismicStomp
-        range: 6
-        cameraKick: 3
+        groundEffect: EffectVampireSeismicStomp
       sound:
         path: "/Audio/Effects/Footsteps/largethud.ogg"
   - type: VampireAction
@@ -685,8 +738,6 @@
       impact:
         sound:
           path: /Audio/Effects/metal_slam1.ogg
-        range: 3
-        cameraKick: 1.5
       components:
       - type: Trail
         useOwnerAsRenderedEntity: true
@@ -979,8 +1030,9 @@
     - state: infected_trophy
       map: ["enum.ActionVisuals.Icon"]
   - type: TargetAction
-    range: 8
-  - type: EntityTargetAction
+    checkCanAccess: false
+    range: 0
+  - type: WorldTargetAction
     event: !type:VampireInfectedTrophyActionEvent
   - type: VampireAction
     bloodCost: 30
@@ -1007,11 +1059,24 @@
   - type: WorldTargetAction
     event: !type:VampireLungeActionEvent
       impact:
-        effect: EffectVampireLungeImpact
+        effect: EffectVampireLungeSplatter
         sound:
-          path: /Audio/Effects/hit_kick.ogg
-        range: 3
-        cameraKick: 1
+          path: /Audio/Effects/Fluids/splat.ogg
+          params:
+            variation: 0.06
+      launchSound:
+        path: /Audio/Misc/woosh.ogg
+        params:
+          variation: 0.08
+      victimEffect: EffectVampireClawSlash
+      components:
+      - type: Trail
+        useOwnerAsRenderedEntity: true
+        renderedEntityRotationStrategy: RenderedEntity
+        lifetime: 0.3
+        frequency: 0.04
+        color: "#b0203a88"
+        alphaLerpAmount: 0.3
   - type: VampireAction
     bloodCost: 25
     affectedByTrophies: true
@@ -1143,9 +1208,7 @@
   - type: InstantAction
     event: !type:VampireResonantShriekActionEvent
       impact:
-        effect: EffectVampireResonantShriek
-        range: 5
-        cameraKick: 2
+        groundEffect: EffectVampireResonantShriek
       damage:
         types:
           Blunt: 90
@@ -1172,37 +1235,27 @@
   - type: InstantAction
     event: !type:VampireLungeFinaleActionEvent
       impact:
-        effect: EffectVampireLungeImpact
+        effect: EffectVampireLungeSplatter
         sound:
-          path: /Audio/Effects/hit_kick.ogg
-        range: 3
-        cameraKick: 1
+          path: /Audio/Effects/Fluids/splat.ogg
+          params:
+            variation: 0.06
+      launchSound:
+        path: /Audio/Misc/woosh.ogg
+        params:
+          variation: 0.08
+      victimEffect: EffectVampireClawSlash
+      components:
+      - type: Trail
+        useOwnerAsRenderedEntity: true
+        renderedEntityRotationStrategy: RenderedEntity
+        lifetime: 0.3
+        frequency: 0.04
+        color: "#b0203a88"
+        alphaLerpAmount: 0.3
   - type: VampireAction
     bloodCost: 80
     affectedByTrophies: true
-- type: entity
-  id: ActionVampireGoonDisease
-  parent: BaseAction
-  name: "[color=purple]Disease[/color]"
-  description: "Infect a humanoid with a grave fever."
-  categories: [ HideSpawnMenu ]
-  components:
-  - type: Action
-    itemIconStyle: BigAction
-    useDelay: 30
-  - type: Sprite
-    sprite: ADT/Vampire/Interface/Actions/actions_vampire.rsi
-    layers:
-    - state: infected_trophy
-      map: ["enum.ActionVisuals.Icon"]
-  - type: TargetAction
-    range: 7
-  - type: EntityTargetAction
-    event: !type:VampireGoonDiseaseActionEvent
-  - type: VampireAction
-    targetEffect: EffectVampireGraveFever
-    bloodCost: 100
-
 - type: entity
   id: ActionVampireBlink
   parent: BaseAction
@@ -1221,13 +1274,11 @@
       map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:VampireBlinkActionEvent
-      departureEffect: EffectVampireShadowStepOut
-      arrivalEffect: EffectVampireShadowStepIn
+      departureEffect: EffectVampireStepOut
+      arrivalEffect: EffectVampireStepIn
       impact:
         sound:
           path: /Audio/Magic/blink.ogg
-        range: 2
-        cameraKick: 0
   - type: VampireAction
     bloodCost: 50
 
@@ -1273,9 +1324,7 @@
   - type: InstantAction
     event: !type:VampireScreechActionEvent
       impact:
-        effect: EffectVampireResonantShriek
-        range: 5
-        cameraKick: 2
+        groundEffect: EffectVampireResonantShriek
       sound:
         path: /Audio/ADT/Shadowling/screech.ogg
   - type: VampireAction
