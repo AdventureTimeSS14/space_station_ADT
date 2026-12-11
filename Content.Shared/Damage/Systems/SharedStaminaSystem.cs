@@ -1,3 +1,4 @@
+using Content.Shared.ADT.Devil;
 using System.Linq;
 using Content.Shared.Administration.Logs;
 using Content.Shared.ADT.Damage.Events; // ADT-Changeling-Tweak
@@ -40,6 +41,7 @@ namespace Content.Shared.Damage.Systems;
 
 public abstract partial class SharedStaminaSystem : EntitySystem
 {
+    [Dependency] private DevilBodyModifierSystem _bodyModifiers = default!;
     public static readonly EntProtoId StaminaLow = "StatusEffectStaminaLow";
 
     [Dependency] private IConfigurationManager _config = default!;
@@ -130,7 +132,7 @@ public abstract partial class SharedStaminaSystem : EntitySystem
 
         var curTime = Timing.CurTime;
         var pauseTime = _metadata.GetPauseTime(uid);
-        return MathF.Max(0f, component.StaminaDamage - MathF.Max(0f, (float)(curTime - (component.NextUpdate + pauseTime)).TotalSeconds * component.Decay));
+        return MathF.Max(0f, component.StaminaDamage - MathF.Max(0f, (float)(curTime - (component.NextUpdate + pauseTime)).TotalSeconds * component.Decay * _bodyModifiers.Get(uid, DevilBodyChangeKind.StaminaRecovery)));
     }
 
     [SubscribeLocalEvent]
@@ -370,7 +372,7 @@ public abstract partial class SharedStaminaSystem : EntitySystem
         // Reset the decay cooldown upon taking damage.
         if (oldDamage < component.StaminaDamage)
         {
-            var nextUpdate = Timing.CurTime + TimeSpan.FromSeconds(component.Cooldown);
+            var nextUpdate = Timing.CurTime + TimeSpan.FromSeconds(component.Cooldown * _bodyModifiers.Get(uid, DevilBodyChangeKind.StaminaDelay));
 
             if (component.NextUpdate < nextUpdate)
                 component.NextUpdate = nextUpdate;
@@ -458,7 +460,7 @@ public abstract partial class SharedStaminaSystem : EntitySystem
 
             TakeStaminaDamage(
                 uid,
-                comp.AfterCritical ? -comp.Decay * comp.AfterCritDecayMultiplier : -comp.Decay, // Recover faster after crit
+                -comp.Decay * (comp.AfterCritical ? comp.AfterCritDecayMultiplier : 1f) * _bodyModifiers.Get(uid, DevilBodyChangeKind.StaminaRecovery), // Recover faster after crit
                 comp);
 
             Dirty(uid, comp);

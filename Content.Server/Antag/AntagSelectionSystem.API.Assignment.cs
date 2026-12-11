@@ -113,6 +113,9 @@ public sealed partial class AntagSelectionSystem
             }
         }
 
+        if (def.RequireUnshieldedBody)
+            return IsEntityValid(player, def);
+
         // ADT-Tweak-start
         if (player.AttachedEntity == null)
             return IsProfileSpeciesValid(player, def);
@@ -182,6 +185,13 @@ public sealed partial class AntagSelectionSystem
         // If the player has not spawned in as any entity (e.g., in the lobby), they can be given an antag role/entity.
         if (!_whitelist.CheckBoth(uid, def.Blacklist, def.Whitelist))
             return false;
+
+        if (def.RequireUnshieldedBody)
+        {
+            _mindShield.GetMindshieldStatus(uid.Value, out var shielded, out _);
+            if (shielded)
+                return false;
+        }
 
         if (_arrivals.IsOnArrivals((uid.Value, null)))
             return false;

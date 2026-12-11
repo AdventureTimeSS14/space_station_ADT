@@ -43,6 +43,12 @@ public sealed partial class VampireSystem : SharedVampireSystem
     // Okey, let's go
     private void GetVampireIcons(Entity<VampireComponent> ent, ref GetStatusIconsEvent args)
     {
+        if (HasComp<Content.Shared.Antag.ShowAntagIconsComponent>(_playerManager.LocalEntity))
+        {
+            ShowIcon(ProtoMan.Index(ent.Comp.StatusIcon), ref args);
+            return;
+        }
+
         // If the local user is an admin in the ghost?
         if (_admin.HasFlag(AdminFlags.Admin) && _ghost is { IsGhost: true })
         {
@@ -74,6 +80,12 @@ public sealed partial class VampireSystem : SharedVampireSystem
     {
         if (HasComp<VampireComponent>(ent))
             return;
+
+        if (HasComp<Content.Shared.Antag.ShowAntagIconsComponent>(_playerManager.LocalEntity))
+        {
+            ShowIcon(ProtoMan.Index(ent.Comp.StatusIcon), ref args);
+            return;
+        }
 
         // If the local user is an admin in the ghost?
         if (_admin.HasFlag(AdminFlags.Admin) && _ghost is { IsGhost: true })

@@ -1,3 +1,4 @@
+using Content.Shared.ADT.SpawnMenu;
 using System.Numerics;
 using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controls;
@@ -12,7 +13,7 @@ public sealed class ADTEntitySpawnButton : Control, IADTSpawnItem
 
     public event Action<string, string>? OnTagPressed;
 
-    public ADTEntitySpawnButton(ADTSpawnListItem item, int index, bool grid, string tooltip)
+    public ADTEntitySpawnButton(ADTSpawnListItem item, int index, bool grid, string tooltip, string? price = null)
     {
         Item = item;
         Index = index;
@@ -44,6 +45,16 @@ public sealed class ADTEntitySpawnButton : Control, IADTSpawnItem
             HorizontalExpand = true,
         };
 
+        var priceLabel = new Label
+        {
+            Text = price,
+            Visible = price != null,
+            HorizontalAlignment = grid ? HAlignment.Center : HAlignment.Right,
+            VerticalAlignment = VAlignment.Center,
+            Margin = new Thickness(0, 0, grid ? 0 : 7, 0),
+            FontColorOverride = Color.FromHex("#F7BD83"),
+        };
+
         if (grid)
         {
             label.Align = Label.AlignMode.Center;
@@ -60,6 +71,7 @@ public sealed class ADTEntitySpawnButton : Control, IADTSpawnItem
                 {
                     preview,
                     label,
+                    priceLabel,
                 },
             });
             return;
@@ -98,6 +110,7 @@ public sealed class ADTEntitySpawnButton : Control, IADTSpawnItem
                 preview,
                 label,
                 chips,
+                priceLabel,
             },
         });
     }

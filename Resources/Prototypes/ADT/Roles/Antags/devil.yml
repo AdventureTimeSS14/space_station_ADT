@@ -1,0 +1,49 @@
+- type: antag
+  id: ADTDevil
+  name: adt-devil-role-name
+  objective: adt-devil-role-description
+  antagonist: true
+  setPreference: true
+  hideInCharacterEditor: true
+  tags:
+  - OnStation
+  - Roundstart
+
+- type: antagSpecifier
+  parent: BaseAntagSpecifier
+  id: ADTDevil
+  prefRoles: [ ADTDevil ]
+  jobBlacklist: [ Chaplain, ERTChaplain ]
+  requireUnshieldedBody: true
+  blacklist:
+    components:
+    - AntagImmune
+  mindRoles: [ ADTMindRoleDevil ]
+
+- type: entity
+  parent: BaseMindRoleAntag
+  id: ADTMindRoleDevil
+  name: Devil Role
+  components:
+  - type: MindRole
+    antagPrototype: ADTDevil
+    subtype: adt-devil-role-name
+  - type: ADTDevilRole
+
+- type: factionIcon
+  id: ADTDevilFaction
+  priority: 11
+  locationPreference: Left
+  showTo:
+    components:
+    - ShowAntagIcons
+    - ADTDevilStatus
+  icon: /Textures/ADT/Interface/Devil/devil_status.png
+
+- type: factionIcon
+  id: ADTDevilSoldSoul
+  visibleToOwner: false
+  visibleToGhosts: true
+  priority: 12
+  locationPreference: Left
+  icon: /Textures/ADT/Interface/Devil/soul_sold.png

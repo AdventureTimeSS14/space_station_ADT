@@ -1,0 +1,24 @@
+- type: entity
+  parent: StatusEffectSpeed
+  id: ADTDevilContractWalk
+  name: contract walk adaptation
+
+- type: entity
+  parent: StatusEffectSpeed
+  id: ADTDevilContractSprint
+  name: contract sprint adaptation
+
+- type: entity
+  parent: StatusEffectSpeed
+  id: ADTDevilContractHaste
+  name: blood rush
+
+- type: entity
+  parent: StatusEffectSlowdown
+  id: ADTDevilContractSlow
+  name: time distortion
+
+- type: entity
+  parent: StatusEffectMuted
+  id: ADTDevilContractMute
+  name: infernal silence

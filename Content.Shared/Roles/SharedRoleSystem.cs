@@ -182,7 +182,7 @@ public abstract partial class SharedRoleSystem : EntitySystem
 
         // ADT-TWEAK start
         var addMessage = new RoleAddingEvent(mindId, mind, mindRoleId.Value, mindRoleComp); // WWDP
-        RaiseLocalEvent(mindId, addMessage); 
+        RaiseLocalEvent(mindId, addMessage, broadcast: true);
         // ADT-TWEAK end
 
         var message = new RoleAddedEvent(mindId, mind, update, silent);

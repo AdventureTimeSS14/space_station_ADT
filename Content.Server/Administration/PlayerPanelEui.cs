@@ -2,6 +2,7 @@ using System.Linq;
 using Content.Server.Administration.Logs;
 using Content.Server.Administration.Managers;
 using Content.Server.Administration.Notes;
+using Content.Server.Administration.Systems;
 using Content.Server.Database;
 using Content.Server.EUI;
 using Content.Shared.Administration;
@@ -127,6 +128,9 @@ public sealed partial class PlayerPanelEui : BaseEui
                 var ui = new AdminLogsEui();
                 _eui.OpenEui(ui, Player);
                 ui.SetLogFilter(search: _targetPlayer.Username);
+                break;
+            case PlayerPanelMakeDevilMessage:
+                _entity.System<AdminSystem>().TryMakeDevil(Player, _targetPlayer.UserId);
                 break;
             case PlayerPanelDeleteMessage:
             case PlayerPanelRejuvenationMessage:

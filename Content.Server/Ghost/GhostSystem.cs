@@ -727,6 +727,7 @@ namespace Content.Server.Ghost
 
             var ghost = SpawnAtPosition(GameTicker.ObserverPrototypeName, spawnPosition.Value);
             var ghostComponent = Comp<GhostComponent>(ghost);
+            EntityManager.System<Content.Server.ADT.Devil.ADTDevilSystem>().RememberGhostSoulOrigin(ghost, mind.Comp.OwnedEntity);
 
             if (TryComp<GhostSpriteStateComponent>(ghost, out var state))  // If more TryComps are added this should be turned into an event
             {

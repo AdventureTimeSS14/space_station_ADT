@@ -27,6 +27,7 @@ public sealed partial class PlayerPanel : FancyWindow
     public event Action? OnLogs;
     public event Action? OnDelete;
     public event Action? OnRejuvenate;
+    public event Action? OnMakeDevil;
 
     public NetUserId? TargetPlayer;
     public string? TargetUsername;
@@ -55,6 +56,7 @@ public sealed partial class PlayerPanel : FancyWindow
         LogsButton.OnPressed += _ => OnLogs?.Invoke();
         DeleteButton.OnPressed += _ => OnDelete?.Invoke();
         RejuvenateButton.OnPressed += _ => OnRejuvenate?.Invoke();
+        MakeDevilButton.OnPressed += _ => OnMakeDevil?.Invoke();
     }
 
     public void SetUsername(string player)
@@ -142,5 +144,6 @@ public sealed partial class PlayerPanel : FancyWindow
         LogsButton.Disabled = !_adminManager.CanCommand("adminlogs");
         RejuvenateButton.Disabled = !_adminManager.HasFlag(AdminFlags.Debug);
         DeleteButton.Disabled = !_adminManager.HasFlag(AdminFlags.Debug);
+        MakeDevilButton.Disabled = !_adminManager.HasFlag(AdminFlags.Fun);
     }
 }

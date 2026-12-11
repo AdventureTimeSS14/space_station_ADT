@@ -39,6 +39,8 @@
             <Button Name="EraseButton" Access="Public" ToggleMode="True" Text="{Loc 'adt-spawn-menu-erase'}" />
             <OptionButton Name="OverrideMenu" Access="Public" HorizontalExpand="True" ToolTip="{Loc 'adt-spawn-menu-override-tooltip'}" />
         </BoxContainer>
+        <Button Name="ConfirmPickerButton" Access="Public" Visible="False" Disabled="True"
+                HorizontalAlignment="Right" Text="{Loc 'adt-devil-contract-catalog-confirm'}" />
         <Label Name="RotationLabel" Access="Public" />
     </BoxContainer>
 </DefaultWindow>

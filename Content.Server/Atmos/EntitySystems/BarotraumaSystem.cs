@@ -1,3 +1,4 @@
+using Content.Shared.ADT.Devil;
 using System.Diagnostics.CodeAnalysis;
 using Content.Goobstation.Common.Atmos; // ADT-Tweak
 using Content.Server.Administration.Logs;
@@ -49,6 +50,8 @@ namespace Content.Server.Atmos.EntitySystems
                 UpdateCachedResistances(uid, barotrauma);
             }
         }
+
+        [Dependency] private DevilBodyModifierSystem _bodyModifiers = default!;
 
         private void OnPressureProtectionEquipped(EntityUid uid, PressureProtectionComponent pressureProtection, GotEquippedEvent args)
         {
@@ -139,7 +142,8 @@ namespace Content.Server.Atmos.EntitySystems
             }
 
             var modified = (environmentPressure + barotrauma.LowPressureModifier) * (barotrauma.LowPressureMultiplier);
-            return Math.Min(modified, Atmospherics.OneAtmosphere);
+            return Math.Min(Atmospherics.OneAtmosphere + (modified - Atmospherics.OneAtmosphere) *
+                _bodyModifiers.Get(uid, DevilBodyChangeKind.LowPressure), Atmospherics.OneAtmosphere);
         }
 
         /// <summary>
@@ -153,7 +157,8 @@ namespace Content.Server.Atmos.EntitySystems
             }
 
             var modified = (environmentPressure + barotrauma.HighPressureModifier) * (barotrauma.HighPressureMultiplier);
-            return Math.Max(modified, Atmospherics.OneAtmosphere);
+            return Math.Max(Atmospherics.OneAtmosphere + (modified - Atmospherics.OneAtmosphere) *
+                _bodyModifiers.Get(uid, DevilBodyChangeKind.HighPressure), Atmospherics.OneAtmosphere);
         }
 
         /// <summary>

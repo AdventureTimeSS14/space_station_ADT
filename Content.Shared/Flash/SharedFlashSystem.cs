@@ -1,3 +1,4 @@
+using Content.Shared.ADT.Devil;
 using System.Linq;
 using Content.Shared.Charges.Components;
 using Content.Shared.Charges.Systems;
@@ -30,6 +31,7 @@ namespace Content.Shared.Flash;
 
 public abstract partial class SharedFlashSystem : EntitySystem
 {
+    [Dependency] private DevilBodyModifierSystem _bodyModifiers = default!;
     [Dependency] private SharedAppearanceSystem _appearance = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private SharedChargesSystem _sharedCharges = default!;
@@ -252,6 +254,8 @@ public abstract partial class SharedFlashSystem : EntitySystem
             flashDuration *= flashModifier.Modifier;
         }
         // ADT-Tweak-End
+
+        flashDuration *= _bodyModifiers.Get(target, DevilBodyChangeKind.FlashDuration);
 
         // don't paralyze, slowdown or convert to rev if the target is immune to flashes
         if (!_statusEffectsSystem.TryAddStatusEffectDuration(target, FlashedKey, flashDuration))

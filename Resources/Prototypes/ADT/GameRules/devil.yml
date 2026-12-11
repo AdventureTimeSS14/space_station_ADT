@@ -1,0 +1,13 @@
+- type: entity
+  parent: BaseGameRule
+  id: ADTDevilRoundstart
+  components:
+  - type: GameRule
+    cancelPresetOnTooFewPlayers: false
+  - type: AntagSelection
+    selectionTime: JobsAssigned
+    agentName: adt-devil-role-name
+    antags:
+    - !type:FixedAntagCount
+      proto: ADTDevil
+      count: 1

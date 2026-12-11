@@ -52,6 +52,12 @@ public sealed partial class RespawnRuleSystem : GameRuleSystem<RespawnDeadRuleCo
                 if (!_playerManager.TryGetSessionById(player, out var session))
                     continue;
 
+                if (EntityManager.System<Content.Server.ADT.Devil.ADTDevilSystem>().IsSoulClaimed(session))
+                {
+                    tracker.RespawnQueue.Remove(player);
+                    continue;
+                }
+
                 if (session.GetMind() is { } mind && TryComp<MindComponent>(mind, out var mindComp) && mindComp.OwnedEntity.HasValue)
                     QueueDel(mindComp.OwnedEntity.Value);
                 GameTicker.MakeJoinGame(session, station, silent: true);
@@ -99,6 +105,9 @@ public sealed partial class RespawnRuleSystem : GameRuleSystem<RespawnDeadRuleCo
     /// </summary>
     public bool RespawnPlayer(Entity<ActorComponent> player, Entity<RespawnTrackerComponent> respawnTracker)
     {
+        if (EntityManager.System<Content.Server.ADT.Devil.ADTDevilSystem>().IsSoulClaimed(player.Comp.PlayerSession))
+            return false;
+
         if (!respawnTracker.Comp.Players.Contains(player.Comp.PlayerSession.UserId) || respawnTracker.Comp.RespawnQueue.ContainsKey(player.Comp.PlayerSession.UserId))
             return false;
 

@@ -1,4 +1,4 @@
-using Content.Server.Cargo.Components;
+using Content.Shared.Cargo.Components;
 using Content.Server.Cargo.Systems;
 using Content.Shared.Examine;
 using Content.Shared.IdentityManagement;

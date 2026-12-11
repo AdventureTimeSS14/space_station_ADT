@@ -70,6 +70,12 @@ public sealed partial class AntagSpecifierPrototype : IPrototype, IInheritingPro
     public bool AllowNonHumans;
 
     /// <summary>
+    /// Requires a spawned, non-ghost body without a functional mindshield.
+    /// </summary>
+    [DataField]
+    public bool RequireUnshieldedBody;
+
+    /// <summary>
     /// A whitelist for selecting which players can become this antag.
     /// </summary>
     [DataField]

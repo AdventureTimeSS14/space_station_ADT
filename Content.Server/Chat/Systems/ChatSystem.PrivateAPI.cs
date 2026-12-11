@@ -274,6 +274,8 @@ public sealed partial class ChatSystem
         }
 
         _chatManager.ChatMessageToMany(ChatChannel.Dead, message, wrappedMessage, source, hideChat, true, clients.ToList(), author: player.UserId);
+        if (!hideChat)
+            EntityManager.System<Content.Server.ADT.Devil.ADTDevilSystem>().RelayNearbyDeadChat(source, message, wrappedMessage);
 
         // ADT-Tweak-Start
         if (_configurationManager.GetCVar(ADTCCVars.ChatFilterAdminAlertEnable))

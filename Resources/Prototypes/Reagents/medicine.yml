@@ -1445,6 +1445,10 @@
         - !type:MetabolizerTypeCondition
           type: [ Vampire ]
           inverted: true
+        - !type:HasComponentCondition
+          components: [ ADTDevilStatus, Vampire ]
+          guidebookComponentName: adt-devil-role-name
+          invert: true
         # ADT-Tweak end
         damage:
           types:
@@ -1484,6 +1488,26 @@
         conditions:
         - !type:ChaplainCondition
       # ADT-Tweak-End
+      - !type:HealthChange
+        conditions:
+        - !type:HasComponentCondition
+          components: [ ADTDevilStatus, Vampire ]
+          guidebookComponentName: adt-devil-role-name
+        ignoreResistances: true
+        damage:
+          types:
+            Heat: 2
+    Bloodstream:
+      effects:
+      - !type:HealthChange
+        conditions:
+        - !type:HasComponentCondition
+          components: [ ADTDevilStatus, Vampire ]
+          guidebookComponentName: adt-devil-role-name
+        ignoreResistances: true
+        damage:
+          types:
+            Heat: 2
   reactiveEffects:
     Extinguish:
       methods: [ Touch ]

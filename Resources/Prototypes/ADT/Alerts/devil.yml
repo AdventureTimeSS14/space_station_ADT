@@ -1,0 +1,7 @@
+- type: alert
+  id: ADTDevilSouls
+  icons:
+  - sprite: /Textures/ADT/Interface/Devil/counters.rsi
+    state: souls
+  name: adt-devil-hud-souls
+  description: adt-devil-hud-souls-desc

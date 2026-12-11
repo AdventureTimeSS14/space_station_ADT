@@ -40,6 +40,7 @@ public sealed partial class PlayerPanelEui : BaseEui
         PlayerPanel.OnRejuvenate += () => SendMessage(new PlayerPanelRejuvenationMessage());
         PlayerPanel.OnDelete += () => SendMessage(new PlayerPanelDeleteMessage());
         PlayerPanel.OnFollow += () => SendMessage(new PlayerPanelFollowMessage());
+        PlayerPanel.OnMakeDevil += () => SendMessage(new PlayerPanelMakeDevilMessage());
 
         PlayerPanel.OnClose += () => SendMessage(new CloseEuiMessage());
     }

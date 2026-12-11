@@ -1,0 +1,10 @@
+- type: entity
+  id: ADTDevilJaunt
+  parent: EtherealJaunt
+  name: Incorporeal Devil
+  suffix: Devil
+  components:
+  - type: ADTDevilPhase
+  - type: Sprite
+    sprite: ADT/Interface/Devil/devil_jaunt.rsi
+    color: "#ffffff"

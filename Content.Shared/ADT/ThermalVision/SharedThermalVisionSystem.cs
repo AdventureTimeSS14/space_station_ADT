@@ -101,6 +101,12 @@ public abstract class SharedThermalVisionSystem : EntitySystem
         DisableThermalVisionItem(ent, ent.Comp.User);
     }
 
+    public void SetInnate(Entity<ThermalVisionComponent> ent, bool innate)
+    {
+        ent.Comp.Innate = innate;
+        Dirty(ent);
+    }
+
     public void Toggle(Entity<ThermalVisionComponent?> ent)
     {
         if (!Resolve(ent, ref ent.Comp))

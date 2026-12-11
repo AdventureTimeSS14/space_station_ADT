@@ -36,5 +36,6 @@
             <Button Name="CameraButton" Text="{Loc player-panel-camera}" Disabled="True"/>
            </GridContainer>
        </BoxContainer>
+       <controls:ConfirmButton Name="MakeDevilButton" Text="{Loc player-panel-make-devil}" Disabled="True"/>
     </BoxContainer>
 </ui:FancyWindow>
