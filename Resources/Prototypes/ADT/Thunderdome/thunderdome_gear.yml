@@ -84,6 +84,8 @@
     back:
       - ADTSpeedLoaderMagnumLesser
       - ADTSpeedLoaderMagnumLesser
+      - Stimpack
+      - StimpackMini
 
 - type: startingGear
   id: ThunderdomeInspector
@@ -95,6 +97,8 @@
       - ADTSpeedLoaderMagnumLesser
       - ADTSpeedLoaderMagnumLesser
       - ADTSpeedLoaderMagnumLesser
+      - Stimpack
+      - StimpackMini
 
 - type: startingGear
   id: ThunderdomeHristov
@@ -232,6 +236,8 @@
     - SpeedLoaderMagnum
     - SpeedLoaderMagnum
     - SpeedLoaderMagnum
+    - Stimpack
+    - StimpackMini
 
 - type: startingGear
   id: ThunderdomeCaptainSabre
