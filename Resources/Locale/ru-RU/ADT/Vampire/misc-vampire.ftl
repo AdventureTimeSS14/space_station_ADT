@@ -46,6 +46,4 @@ ent-MobHellHound = гончая
 ent-MobPuddleBlood = лужа крови
     .desc = Это лужа густой тёмной крови, и кажется, что она шевелится.
 
-vampire-grave-fever = Могильная лихорадка
 
-vampire-grave-fever-desc = Эта зараза пробуждает в жилах жертвы могильный холод.
