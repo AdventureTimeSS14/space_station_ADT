@@ -20,9 +20,13 @@
   parent: MedicalPDA
   id: ADTVirologistPDA
   name: virologist PDA
+  description: Wiped down with alcohol. Three times.
   components:
   - type: Pda
     id: ADTVirologistIDCard
+  - type: PdaBorderColor
+    borderColor: "#d7d7d0"
+    accentVColor: "#198019"
   - type: Icon
     state: pda-virology
   - type: Appearance
