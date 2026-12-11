@@ -67,7 +67,6 @@
   - ADTElegantWhip
   - ADTFamilyBusiness
   - ADTBriefcaseUma
-  - ADTFurOvercoatCethet
   - ADTHeadHatCamelotCethet
   - ADTBriefcaseDerTropischeInselClimber
 
@@ -118,7 +117,6 @@
   - ADTElegantWhip
   - ADTFamilyBusiness
   - ADTBriefcaseUma
-  - ADTFurOvercoatCethet
   - ADTHeadHatCamelotCethet
 
 - type: loadoutGroup
@@ -131,7 +129,6 @@
   - ADTBriefcaseSaintMadman
   - ADTElegantWhip
   - ADTBriefcaseIllumy
-  - ADTFurOvercoatCethet
   - ADTHeadHatCamelotCethet
 
 - type: loadoutGroup
@@ -174,7 +171,6 @@
   loadouts:
   - ADTParamedicHardsuitLemonLimeLord
   - ADTElegantWhip
-  - ADTFurOvercoatCethet
   - ADTHeadHatCamelotCethet
 
 - type: loadoutGroup
@@ -185,7 +181,6 @@
   loadouts:
   - ADTElegantWhip
   - ADTBriefcaseIllumy
-  - ADTFurOvercoatCethet
   - ADTHeadHatCamelotCethet
 
 - type: loadoutGroup
@@ -195,8 +190,6 @@
   maxLimit: 5
   loadouts:
   - ADTBriefcaseRaven559
-  - ADTFurOvercoatCethet
-  - ADTHeadHatCamelotCethet
 
 - type: loadoutGroup
   id: ADTPersonalLoadoutInternalAffairsAgent
