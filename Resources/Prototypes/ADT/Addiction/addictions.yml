@@ -121,6 +121,66 @@
   id: Drug
   name: health-analyzer-addiction-drug
   sources:
+  # Слабые эффекты.
+  - !type:AddictionReagentSource
+    reagent: Pax
+    gainMultiplier: 0.5
+  - !type:AddictionReagentSource
+    reagent: MuteToxin
+    gainMultiplier: 0.5
+  - !type:AddictionReagentSource
+    reagent: NorepinephricAcid
+    gainMultiplier: 0.5
+  - !type:AddictionReagentSource
+    reagent: TearGas
+    gainMultiplier: 0.5
+  - !type:AddictionReagentSource
+    reagent: Nocturine
+    gainMultiplier: 0.75
+  - !type:AddictionReagentSource
+    reagent: Bananadine
+    gainMultiplier: 0.75
+  - !type:AddictionReagentSource
+    reagent: Happiness
+    gainMultiplier: 0.75
+
+  # Средние эффекты.
+  - !type:AddictionReagentSource
+    reagent: Stimulants
+    gainMultiplier: 1.5
+  - !type:AddictionReagentSource
+    reagent: Ephedrine
+    gainMultiplier: 1.5
+  - !type:AddictionReagentSource
+    reagent: THC
+    gainMultiplier: 2
+  - !type:AddictionReagentSource
+    reagent: SpaceDrugs
+    gainMultiplier: 2.5
+  - !type:AddictionReagentSource
+    reagent: Impedrezene
+    gainMultiplier: 2.5
+  - !type:AddictionReagentSource
+    reagent: ADTOpium
+    gainMultiplier: 2.5
+  - !type:AddictionReagentSource
+    reagent: ADTLiminalium
+    gainMultiplier: 2.5
+  - !type:AddictionReagentSource
+    reagent: ADTKetamine
+    gainMultiplier: 2.5
+
+  # Сильные эффекты.
+  - !type:AddictionReagentSource
+    reagent: Desoxyephedrine
+    gainMultiplier: 3
+  - !type:AddictionReagentSource
+    reagent: StrawberryIce
+    gainMultiplier: 5
+  - !type:AddictionReagentSource
+    reagent: ADTBlueSkyDesoxyephedrine
+    gainMultiplier: 4
+
   - !type:AddictionReagentGroupSource
     group: Narcotics
   beginPopup: addiction-begin-drug

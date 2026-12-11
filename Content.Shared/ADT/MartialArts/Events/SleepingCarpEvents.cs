@@ -19,6 +19,12 @@ public sealed partial class SleepingCarpCrashingWavesPerformedEvent : EntityEven
 [Serializable, NetSerializable, DataDefinition]
 public sealed partial class SleepingCarpDisarmCatchPerformedEvent : EntityEventArgs;
 
+[Serializable, NetSerializable, DataDefinition]
+public sealed partial class SleepingCarpHarmGrabPerformedEvent : EntityEventArgs;
+
+[Serializable, NetSerializable, DataDefinition]
+public sealed partial class SleepingCarpGrabHarmPerformedEvent : EntityEventArgs;
+
 [Serializable,NetSerializable]
 public sealed class SleepingCarpSaying(LocId saying) : EntityEventArgs
 {

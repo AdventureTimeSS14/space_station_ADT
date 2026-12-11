@@ -37,6 +37,8 @@
   - SleepingCarpGnashingTeeth
   - SleepingCarpCrashingWaves
   - SleepingCarpDisarmCatch
+  - SleepingCarpHarmGrab
+  - SleepingCarpGrabHarm
 
 - type: combo
   id: SleepingCarpGnashingTeeth
@@ -69,3 +71,28 @@
   event: !type:SleepingCarpDisarmCatchPerformedEvent
   damageType: Blunt
   extraDamage: 10
+
+- type: combo
+  id: SleepingCarpHarmGrab
+  name: carp-combo-harm-grab
+  martialArtsForm: SleepingCarp
+  attacks:
+  - Harm
+  - Grab
+  event: !type:SleepingCarpHarmGrabPerformedEvent
+  damageType: Blunt
+  extraDamage: 10
+  staminaDamage: -20
+  paralyzeTime: 6
+
+- type: combo
+  id: SleepingCarpGrabHarm
+  name: carp-combo-knee-to-chest
+  martialArtsForm: SleepingCarp
+  attacks:
+  - Grab
+  - Harm
+  event: !type:SleepingCarpGrabHarmPerformedEvent
+  damageType: Asphyxiation
+  extraDamage: 20
+  staminaDamage: 35

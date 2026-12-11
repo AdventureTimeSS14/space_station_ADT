@@ -6,7 +6,7 @@
     <GuideEntityEmbed Entity="ADTScrollSleepingCarp" Caption="сказ о спящем карпе"/>
   </Box>
 
-  Школа трёх приёмов для победителей.. или нет.
+  Школа пяти приёмов для победителей.. или нет.
 
   ## Ловля и отбивание
 
@@ -29,6 +29,16 @@
   <ADTGuideCombo Combo="SleepingCarpDisarmCatch">
   Наносит [color=#E05B5B]10[/color] Blunt-урона и забирает предмет из активной руки цели
   в вашу свободную.
+  </ADTGuideCombo>
+
+  <ADTGuideCombo Combo="SleepingCarpHarmGrab">
+  Наносит [color=#E05B5B]10[/color] Blunt-урона, роняет цель на [color=#E0A03C]6 секунд[/color]
+  и отбрасывает её. Приём восстанавливает вам [color=#5BB8E0]20[/color] стамины.
+  </ADTGuideCombo>
+
+  <ADTGuideCombo Combo="SleepingCarpGrabHarm">
+  Наносит [color=#E05B5B]20[/color] урона удушьем и [color=#5BB8E0]35[/color] урона по стамине.
+  Блокирует дыхание цели на [color=#E0A03C]15 секунд[/color].
   </ADTGuideCombo>
 
 </Document>

@@ -11,8 +11,8 @@
   combos:
   - JudoLegSweep
   - JudoCombatGrab
-  - JudoEyeGouge
   - JudoNageWaza
+  - JudoEyeGouge
 
 - type: combo
   id: JudoLegSweep
@@ -23,6 +23,7 @@
   - Disarm
   event: !type:JudoLegSweepPerformedEvent {}
   paralyzeTime: 3
+  staminaDamage: 20
   extraDamage: 5
   dropItems: false
   canDoWhileProne: false
@@ -36,7 +37,8 @@
   - Disarm
   - Grab
   event: !type:JudoCombatGrabPerformedEvent {}
-  staminaDamage: 55
+  paralyzeTime: 4
+  staminaDamage: 45
   extraDamage: 5
 
 - type: combo
@@ -44,9 +46,8 @@
   name: judo-combo-eye-gouge
   martialArtsForm: CorporateJudo
   attacks:
-  - Harm
   - Disarm
-  - Grab
+  - Harm
   event: !type:JudoEyeGougePerformedEvent {}
   extraDamage: 8
   damageType: Piercing
@@ -57,6 +58,10 @@
   martialArtsForm: CorporateJudo
   attacks:
   - Disarm
+  - Grab
   - Harm
   event: !type:JudoNageWazaPerformedEvent {}
   extraDamage: 10
+  staminaDamage: 20
+  paralyzeTime: 3
+  thrownSpeed: 10
