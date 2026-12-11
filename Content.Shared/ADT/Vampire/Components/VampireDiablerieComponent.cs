@@ -42,6 +42,12 @@ public sealed partial class VampireDiablerieComponent : Component
     public float CooldownReductionPerLevel = 0.05f;
 
     [DataField]
+    public float RejuvenateDelayMultiplier = 0.5f;
+
+    [DataField]
+    public float GlareDelayMultiplier = 0.34f;
+
+    [DataField]
     public int MeleeBonusLevel = 4;
 
     [DataField]

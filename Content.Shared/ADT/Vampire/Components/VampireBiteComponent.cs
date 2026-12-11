@@ -6,7 +6,7 @@ using Robust.Shared.GameStates;
 namespace Content.Shared.ADT.Vampire.Components;
 
 [Access(typeof(SharedVampireSystem))]
-[RegisterComponent, NetworkedComponent]
+[RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
 public sealed partial class VampireBiteComponent : Component
 {
     [DataField]
@@ -58,7 +58,10 @@ public sealed partial class VampireBiteComponent : Component
         "head",
     };
 
-    [DataField]
+    [DataField, AutoNetworkedField]
+    public SoundSpecifier? BiteSound;
+
+    [DataField, AutoNetworkedField]
     public SoundSpecifier DrainSound = new SoundPathSpecifier("/Audio/Items/drink.ogg",
         new AudioParams
         {

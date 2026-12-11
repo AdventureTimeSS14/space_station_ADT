@@ -3,6 +3,7 @@ using Content.Shared.ADT.Damage;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Prototypes;
 using Content.Shared.FixedPoint;
+using Robust.Shared.Audio;
 using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
@@ -71,23 +72,45 @@ public sealed partial class VampireBloodRushComponent : Component
     public float SpeedModifier = 2f;
 }
 
+[RegisterComponent]
+public sealed partial class VampireExtinguishWaveComponent : Component
+{
+    [ViewVariables]
+    public List<(EntityUid Light, TimeSpan Time)> Pending = new();
+
+    [DataField]
+    public DamageSpecifier Damage = new();
+
+    [DataField]
+    public EntProtoId? SnuffEffect;
+
+    [DataField]
+    public SoundSpecifier? SnuffSound;
+
+    [DataField]
+    public int SoundLimit = 6;
+}
+
 [RegisterComponent, AutoGenerateComponentPause]
-public sealed partial class VampireShadowBoxingComponent : Component
+public sealed partial class VampireShadowCloneComponent : Component
 {
     [DataField]
-    public EntProtoId? Effect;
+    public EntityUid? Source;
 
     [DataField]
-    public EntProtoId Proto = "MobFollowerShadow";
-
-    [DataField]
-    public int Remaining;
-
-    [DataField]
-    public TimeSpan Interval = TimeSpan.FromSeconds(1);
+    public EntityUid? Target;
 
     [DataField(customTypeSerializer: typeof(TimeOffsetSerializer)), AutoPausedField]
-    public TimeSpan NextSpawn;
+    public TimeSpan EndTime;
+
+    [DataField]
+    public float MaxRange = 10f;
+
+    [DataField]
+    public EntProtoId? VanishEffect;
+
+    [DataField]
+    public bool Vanished;
 }
 
 [RegisterComponent, AutoGenerateComponentPause]
@@ -121,6 +144,9 @@ public sealed partial class VampireLungeComponent : Component
     [DataField(customTypeSerializer: typeof(TimeOffsetSerializer)), AutoPausedField]
     public TimeSpan ImpactTime;
 
+    [DataField(customTypeSerializer: typeof(TimeOffsetSerializer)), AutoPausedField]
+    public TimeSpan? NextJumpTime;
+
     [DataField]
     public float Radius;
 
@@ -147,6 +173,18 @@ public sealed partial class VampireLungeComponent : Component
 
     [DataField]
     public TimeSpan JumpInterval = TimeSpan.FromSeconds(1);
+
+    [DataField]
+    public SoundSpecifier? LaunchSound;
+
+    [DataField]
+    public EntProtoId? VictimEffect;
+
+    [DataField]
+    public ComponentRegistry LaunchComponents = new();
+
+    [DataField]
+    public ComponentRegistry Added = new();
 }
 
 [RegisterComponent, AutoGenerateComponentPause]

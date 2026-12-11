@@ -10,3 +10,9 @@
   files:
   - /Audio/ADT/Vampire/Effects/Vampire/bite_crunch.ogg
   - /Audio/ADT/Vampire/Effects/Vampire/bite_flesh.ogg
+
+- type: soundCollection
+  id: VampireClawSlash
+  files:
+  - /Audio/ADT/Vampire/Effects/Vampire/claw_slash1.ogg
+  - /Audio/ADT/Vampire/Effects/Vampire/claw_slash2.ogg

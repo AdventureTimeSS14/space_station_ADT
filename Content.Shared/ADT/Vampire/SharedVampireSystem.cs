@@ -10,7 +10,6 @@
 using System.Numerics;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
-using Content.Shared.Camera;
 using Content.Shared.Actions;
 using Content.Shared.Actions.Components;
 using Content.Shared.Actions.Events;
@@ -24,8 +23,8 @@ using Content.Shared.Administration.Logs;
 using Content.Shared.Alert;
 using Content.Shared.Body;
 using Content.Shared.Body.Systems;
-using Content.Shared.Charges.Systems;
 using Content.Shared.Chat;
+using Content.Shared.Coordinates;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Systems;
 using Content.Shared.Database;
@@ -69,7 +68,6 @@ public abstract partial class SharedVampireSystem : EntitySystem
     [Dependency] protected SharedAudioSystem Audio = default!;
     [Dependency] protected BloodstreamSystem Bloodstream = default!;
     [Dependency] protected SharedChaplainSystem Chaplain = default!;
-    [Dependency] protected SharedChargesSystem Charges = default!;
     [Dependency] protected SharedChatSystem Chat = default!;
     [Dependency] protected SharedContainerSystem Container = default!;
     [Dependency] protected DamageableSystem Damage = default!;
@@ -94,7 +92,6 @@ public abstract partial class SharedVampireSystem : EntitySystem
     [Dependency] protected ThrowingSystem Throwing = default!;
     [Dependency] protected MetaDataSystem MetaDataSys = default!;
     [Dependency] protected SharedPointLightSystem PointLight = default!;
-    [Dependency] protected SharedCameraRecoilSystem CameraRecoil = default!;
     [Dependency] protected TileSystem Tile = default!;
     [Dependency] protected SharedTransformSystem TransformSys = default!;
     [Dependency] protected TurfSystem Turf = default!;
@@ -298,6 +295,9 @@ public abstract partial class SharedVampireSystem : EntitySystem
         ent.Comp.SkipCharge = false;
         ent.Comp.CostOverride = null;
 
+        if (HasComp<VampireFormActionComponent>(ent) && IsPolymorphedForm(args.User))
+            return;
+
         if (TryComp<ActionComponent>(ent, out var actionComp) && actionComp.Toggled && ent.Comp.FreeToggleOff)
             return;
 
@@ -351,10 +351,10 @@ public abstract partial class SharedVampireSystem : EntitySystem
         TryUseBlood(vampire.Value, cost, false);
 
         if (ent.Comp.Effect is { } effect)
-            PredictedSpawnAtPosition(effect, Transform(args.Performer).Coordinates);
+            PredictedSpawnAttachedTo(effect, args.Performer.ToCoordinates());
 
         if (args.Target is { } target && ent.Comp.TargetEffect is { } targetEffect)
-            PredictedSpawnAttachedTo(targetEffect, new EntityCoordinates(target, Vector2.Zero));
+            PredictedSpawnAttachedTo(targetEffect, target.ToCoordinates());
     }
 
     private bool IsToggleAction(EntityUid action)
@@ -402,25 +402,21 @@ public abstract partial class SharedVampireSystem : EntitySystem
         else if (Net.IsServer)
             Audio.PlayPvs(impact.Sound, source);
 
-        if (impact.Effect is { } effect)
+        if (impact.GroundEffect is { } groundEffect)
         {
             if (predicted)
-                PredictedSpawnAtPosition(effect, Transform(source).Coordinates);
+                PredictedSpawnAtPosition(groundEffect, Transform(source).Coordinates);
             else if (Net.IsServer)
-                SpawnAtPosition(effect, Transform(source).Coordinates);
+                SpawnAtPosition(groundEffect, Transform(source).Coordinates);
         }
 
-        if (impact.CameraKick <= 0f || Net.IsClient)
+        if (impact.Effect is not { } effect)
             return;
 
-        var origin = TransformSys.GetWorldPosition(source);
-        foreach (var mob in Lookup.GetEntitiesInRange<CameraRecoilComponent>(Transform(source).Coordinates, impact.Range))
-        {
-            var offset = TransformSys.GetWorldPosition(mob) - origin;
-            var falloff = 1f - Math.Clamp(offset.Length() / impact.Range, 0f, 1f);
-            var direction = offset.LengthSquared() > 0.01f ? offset.Normalized() : Random.NextAngle().ToVec();
-            CameraRecoil.KickCamera(mob, direction * impact.CameraKick * (0.3f + falloff));
-        }
+        if (predicted)
+            PredictedSpawnAttachedTo(effect, source.ToCoordinates());
+        else if (Net.IsServer)
+            SpawnAttachedTo(effect, source.ToCoordinates());
     }
 
     protected void Dash(EntityUid uid, Vector2 target, float maxDistance, float speed)
@@ -640,8 +636,21 @@ public abstract partial class SharedVampireSystem : EntitySystem
                 vampire.Comp.BaseActionDelays[actionUid] = baseDelay;
             }
 
-            Actions.SetUseDelay(actionUid, baseDelay * (1 - reduction));
+            Actions.SetUseDelay(actionUid, baseDelay * (1 - reduction) * GetDiablerieDelayMultiplier(diablerie, actionUid, level));
         }
+    }
+
+    private float GetDiablerieDelayMultiplier(VampireDiablerieComponent? diablerie, EntityUid action, int level)
+    {
+        if (diablerie == null)
+            return 1f;
+
+        return Actions.GetEvent(action) switch
+        {
+            VampireRejuvenateActionEvent when level >= 1 => diablerie.RejuvenateDelayMultiplier,
+            VampireGlareActionEvent when level >= 2 => diablerie.GlareDelayMultiplier,
+            _ => 1f,
+        };
     }
 
     public bool TrySelectClass(Entity<VampireComponent> vampire, ProtoId<VampireClassPrototype> classId, bool force = false)
