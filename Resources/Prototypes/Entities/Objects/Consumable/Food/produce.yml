@@ -243,7 +243,7 @@
     sprite: Objects/Specific/Hydroponics/nettle.rsi
     heldPrefix: produce
   - type: MeleeWeapon
-    wideAnimationRotation: 160
+    wideAnimationRotation: 160 # ADT-tweak
     damage:
       types:
         Heat: 10

@@ -106,6 +106,7 @@
   - ADTBriefcaseDeadLamentIronLotus
   - ADTBeltHolsterBarCow
   - ADTBeltBarCow
+  - ADTNeckAtmosianMantleShoulder
 
 - type: loadoutGroup
   id: ADTPersonalLoadoutHeadOfSecurity
@@ -162,6 +163,7 @@
   - ADTElegantWhip
   - ADTFurOvercoatCethet
   - ADTHeadHatCamelotCethet
+  - ADTNeckAtmosianMantleShoulder
 
 - type: loadoutGroup
   id: ADTPersonalLoadoutChiefMedicalOfficer
@@ -197,5 +199,5 @@
   minLimit: 0
   maxLimit: 5
   loadouts:
-  - ADTBriefcaseRaven559
+  - ADTBriefcaseSaintMadman
   - ADTBriefcaseIllumy

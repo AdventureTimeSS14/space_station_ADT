@@ -74,8 +74,3 @@ ent-ADTClothingNeckCloakCentcomOfficerBlack = торжественный пла�
 
 ent-ADTClothingCentralCommandShoulder = наплечная мантия представителя Центком
     .desc = Этот плащ выполнен из темно-зеленой ткани. Он станет символом вашего статуса, подчеркивая вашу преданность делу.
-
-ent-ADTClothingAtmosianMantleShoulder = наплечная мантия атмосианина
-    .desc = Мантия легендарного атмосианина. Придаёт пафоса, когда вы в очередной раз сжигаете тритий в камере сгорания.
-    .suffix = { "Спонсорское, Elirat1, Wollfee, AlivePillow" }
-
