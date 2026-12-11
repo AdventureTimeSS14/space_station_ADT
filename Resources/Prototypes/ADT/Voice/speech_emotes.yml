@@ -756,3 +756,23 @@
     - утробно урчит.
     - rumble
     - rumbles
+
+- type: emote
+  id: ADTBacteriaScream
+  name: chat-emote-name-adt-bacteria-scream
+  category: Vocal
+  icon: Interface/Emotes/scream.png
+  whitelist:
+    requireAll: true
+    components:
+    - Vocal
+    tags:
+    - ADTBacteriaEmotes
+  chatMessages: [chat-emote-msg-adt-bacteria-scream]
+  chatTriggers:
+    - вопит
+    - вопит.
+    - вопит!
+    - истошно кричит
+    - истошно вопит
+
