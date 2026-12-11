@@ -14,3 +14,4 @@ necro-heal-success-others = { CAPITALIZE($user) } ударяет { $target } с 
 necro-heal-fail-self = Вы ударяете { $target } с помощью { $bible }, но удар отдаётся печальным стуком, не сумев поразить { $target }.
 necro-heal-fail-others = { CAPITALIZE($user) } ударяет { $target } с помощью { $bible }, но удар отдаётся печальным стуком, не сумев поразить { $target }.
 altar-only-chaplain-altar-use = вы кладете предмет на алтарь , но ничего не происходит...
+altar-holy-water-convert = Святая вода стекает по алтарю, смывая с него чужую волю.
