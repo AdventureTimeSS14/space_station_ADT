@@ -309,6 +309,46 @@
         {
             "name": "zero_hairstyle",
             "directions": 4
+        },
+        {
+            "name": "master",
+            "directions": 4
+        },
+        {
+            "name": "eccentric",
+            "directions": 4
+        },
+        {
+            "name": "cossack",
+            "directions": 4
+        },
+        {
+            "name": "dwarf_lush",
+            "directions": 4
+        },
+        {
+            "name": "dwarf_miner",
+            "directions": 4
+        },
+        {
+            "name": "dwarf_sage",
+            "directions": 4
+        },
+        {
+            "name": "dwarf_shaman",
+            "directions": 4
+        },
+        {
+            "name": "dwarf_short",
+            "directions": 4
+        },
+        {
+            "name": "dwarf_square",
+            "directions": 4
+        },
+        {
+            "name": "dwarf_wizard",
+            "directions": 4
         }
     ]
 }

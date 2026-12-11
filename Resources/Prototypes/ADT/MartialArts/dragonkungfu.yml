@@ -3,6 +3,8 @@
   martialArtsForm: KungFuDragon
   roundstartCombos: KungFuDragonMoves
   baseDamageModifier: 6
+  projectileParry:
+    deflectChance: 0.3
 
 - type: comboList
   id: KungFuDragonMoves

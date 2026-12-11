@@ -53,6 +53,7 @@ loadout-barber-shoes-adt = Парикмахер, обувь
 loadout-group-reporter-shoes-adt = Репортёр, обувь
 loadout-group-service-worker-shoes-adt = Сервисный работник, обувь
 loadout-group-mime-shoes-adt = Мим, обувь
+loadout-group-mime-neck-adt = Мим, шея
 # Cargo
 loadout-group-quartermaster-id-adt = Квартирмейстер, ID
 loadout-quartermaster-ears-adt = Квартирмейстер, ухо
@@ -155,3 +156,8 @@ loadout-group-ccc-socks = консультант Центком, носки
 loadout-group-service-worker-head-adt = Сервисный работник, голова
 loadout-group-musician-head-adt = Музыкант, голова
 loadout-group-medical-doctor-neck-adt = Врач, шея
+
+loadout-group-adt-virologist-jumpsuit = Вирусолог, комбинезон
+loadout-group-adt-virologist-outerclothing = Вирусолог, верхняя одежда
+loadout-group-adt-virologist-backpack = Вирусолог, сумка
+loadout-group-adt-virologist-belt = Вирусолог, пояс

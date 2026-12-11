@@ -47,6 +47,9 @@
   id: JobADTMiner
 
 - type: playTimeTracker
+  id: JobADTVirologist
+
+- type: playTimeTracker
   id: JobADTCentcomInspector
 
 - type: playTimeTracker
@@ -60,3 +63,12 @@
 
 - type: playTimeTracker
   id: JobADTSODOfficer
+
+- type: playTimeTracker
+  id: JobADTERTCrusaderMaster
+
+- type: playTimeTracker
+  id: JobADTERTCrusaderKnight
+
+- type: playTimeTracker
+  id: JobADTERTCrusaderHospitaller

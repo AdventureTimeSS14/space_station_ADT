@@ -153,3 +153,17 @@
     state: icon
   - type: Clothing
     sprite: ADT/Special/Personal/IronLotus/iron_lotus_shoes.rsi
+
+#sad_boi1337
+- type: entity
+  parent: ADTSponsorClothingShoesBase
+  id: ADTClothingShoesSadBoiBangages
+  name: old bandages
+  description: old bandages
+  suffix: Personal, sad_boi1337
+  components:
+  - type: Sprite
+    sprite: ADT/Special/Personal/SadBoi1337/old_bandages.rsi
+  - type: Clothing
+    sprite: ADT/Special/Personal/SadBoi1337/old_bandages.rsi
+    slots: [FEET, gloves]

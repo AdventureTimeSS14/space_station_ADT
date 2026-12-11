@@ -4,6 +4,8 @@
   roundstartCombos: HellRipMoves
   randomDamageModifier: true
   damageModifierType: Slash
+  projectileParry:
+    deflectChance: 0.5
 
 - type: comboList
   id: HellRipMoves

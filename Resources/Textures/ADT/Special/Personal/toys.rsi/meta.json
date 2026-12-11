@@ -459,6 +459,51 @@
         {
             "name": "winter-inhand-right",
             "directions": 4
+        },
+        {
+            "name": "plushie_kindsovietbunny"
+        },
+        {
+            "name": "kindsovietbunny-inhand-left",
+            "directions": 4
+        },
+        {
+            "name": "kindsovietbunny-inhand-right",
+            "directions": 4
+        },
+        {
+            "name": "kindsovietbunny-equipped-HELMET",
+            "directions": 4
+        },
+        {
+            "name": "plushie_evilsovietbunny"
+        },
+        {
+            "name": "evilsovietbunny-inhand-left",
+            "directions": 4
+        },
+        {
+            "name": "evilsovietbunny-inhand-right",
+            "directions": 4
+        },
+        {
+           "name": "evilsovietbunny-equipped-HELMET",
+            "directions": 4
+        },
+        {
+            "name": "plushie_flaio"
+        },
+        {
+            "name": "flaio-inhand-left",
+            "directions": 4
+        },
+        {
+            "name": "flaio-inhand-right",
+            "directions": 4
+        },
+        {
+            "name": "flaio-equipped-HELMET",
+            "directions": 4
         }
     ]
 }

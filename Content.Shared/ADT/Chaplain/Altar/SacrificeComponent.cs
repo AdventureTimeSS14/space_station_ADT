@@ -14,9 +14,6 @@ public sealed partial class SacrificeComponent : Component
     /// </summary>
     [DataField("possibleTransformations")]
     public List<TransformationData> PossibleTransformations = new();
-
-    [DataField("baseAltarProto")]
-    public string? BaseAltarProto = "AltarConvert";
 }
 
 [DataDefinition]

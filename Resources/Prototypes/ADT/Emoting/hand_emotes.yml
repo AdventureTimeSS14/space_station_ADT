@@ -1,0 +1,123 @@
+- type: handEmote
+  id: Hug
+  name: adt-hand-emotes-hug-perform
+  icon:
+    sprite: ADT/Effects/hand_emotes.rsi
+    state: emote_hug
+  priority: 4
+  effect: ADTEffectHug
+  sound:
+    path: /Audio/Effects/thudswoosh.ogg
+    params:
+      variation: 0.5
+  attemptSelfMessage: adt-hand-emotes-hug-attempt-self
+  attemptOthersMessage: adt-hand-emotes-hug-attempt
+  initiatorMessage: adt-hand-emotes-hug-self
+  responderMessage: adt-hand-emotes-hug-self
+  othersMessage: adt-hand-emotes-hug
+
+- type: handEmote
+  id: Handshake
+  name: adt-hand-emotes-handshake-perform
+  icon:
+    sprite: ADT/Effects/hand_emotes.rsi
+    state: emote_handshake
+  priority: 3
+  effect: ADTEffectHandshake
+  sound:
+    path: /Audio/Effects/thudswoosh.ogg
+    params:
+      variation: 0.4
+  attemptSelfMessage: adt-hand-emotes-handshake-attempt-self
+  attemptOthersMessage: adt-hand-emotes-handshake-attempt
+  initiatorMessage: adt-hand-emotes-handshake-self
+  responderMessage: adt-hand-emotes-handshake-self
+  othersMessage: adt-hand-emotes-handshake
+
+- type: handEmote
+  id: Highfive
+  name: adt-hand-emotes-highfive-perform
+  icon:
+    sprite: ADT/Effects/hand_emotes.rsi
+    state: emote_highfive
+  priority: 2
+  effect: ADTEffectHighfive
+  sound:
+    path: /Audio/Items/snap.ogg
+    params:
+      variation: 0.1
+  attemptSelfMessage: adt-hand-emotes-highfive-attempt-self
+  attemptOthersMessage: adt-hand-emotes-highfive-attempt
+  initiatorMessage: adt-hand-emotes-highfive-self
+  responderMessage: adt-hand-emotes-highfive-self
+  othersMessage: adt-hand-emotes-highfive
+
+- type: handEmote
+  id: Fistbump
+  name: adt-hand-emotes-fistbump-perform
+  icon:
+    sprite: ADT/Effects/hand_emotes.rsi
+    state: emote_fistbump
+  priority: 1
+  effect: ADTEffectFistbump
+  sound:
+    path: /Audio/ADT/Effects/Emotes/thud.ogg
+    params:
+      variation: 0.5
+  attemptSelfMessage: adt-hand-emotes-fistbump-attempt-self
+  attemptOthersMessage: adt-hand-emotes-fistbump-attempt
+  initiatorMessage: adt-hand-emotes-fistbump-self
+  responderMessage: adt-hand-emotes-fistbump-self
+  othersMessage: adt-hand-emotes-fistbump
+
+- type: handEmote
+  id: PetFeline
+  name: adt-hand-emotes-pet-perform
+  icon:
+    sprite: Effects/hearts.rsi
+    state: hearts
+  priority: 5
+  sound: /Audio/ADT/Felinid/cat_purr1.ogg
+  performEffect: EffectHearts
+  responderLunge: false
+  attemptSelfMessage: adt-hand-emotes-pet-attempt-self
+  attemptOthersMessage: adt-hand-emotes-pet-attempt
+  initiatorMessage: petting-success-generic
+  responderMessage: adt-hand-emotes-pet-target
+  othersMessage: petting-success-soft-floofy-others
+  targetSpecies:
+  - TajaranSpecies
+  - Felinid
+
+- type: handEmote
+  id: PetShadekin
+  name: adt-hand-emotes-pet-perform
+  icon:
+    sprite: Effects/hearts.rsi
+    state: hearts
+  priority: 5
+  sound: /Audio/Effects/thudswoosh.ogg
+  responderLunge: false
+  attemptSelfMessage: adt-hand-emotes-pet-attempt-self
+  attemptOthersMessage: adt-hand-emotes-pet-attempt
+  initiatorMessage: petting-success-soft-floofy
+  responderMessage: adt-hand-emotes-pet-target
+  othersMessage: petting-success-soft-floofy-others
+  targetSpecies:
+  - Shadekin
+
+- type: handEmote
+  id: PetResomi
+  name: adt-hand-emotes-pet-perform
+  icon:
+    sprite: Effects/hearts.rsi
+    state: hearts
+  priority: 5
+  responderLunge: false
+  attemptSelfMessage: adt-hand-emotes-pet-attempt-self
+  attemptOthersMessage: adt-hand-emotes-pet-attempt
+  initiatorMessage: petting-success-resomi
+  responderMessage: adt-hand-emotes-pet-target
+  othersMessage: petting-success-resomi-others
+  targetSpecies:
+  - Resomi

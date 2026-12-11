@@ -29,11 +29,6 @@ reagent-effect-guidebook-adjust-allergic-stack =
         [true] [color=green]{ $amount }[/color]
        *[false] [color=red]{ $amount }[/color]
     } ед.
-reagent-effect-guidebook-wash-stamp-reaction =
-    { $chance ->
-        [1] Смывает
-       *[other] смывают
-    } печати с лица
 reagent-effect-guidebook-cure-clone-cellular-decay =
     { $chance ->
         [1] Останавливает
@@ -44,3 +39,16 @@ reagent-effect-guidebook-murder-solution-burst =
         [1] Наносит
        *[other] наносят
     } разово { $amount } ед. радиационного урона, не чаще раза в { $cooldown } с
+reagent-effect-guidebook-adt-cure-diseases =
+    { $chance ->
+        [1] Излечивает
+       *[other] излечивают
+    } { $viruses ->
+        [true] все вирусы
+       *[false] все болезни
+    }
+reagent-effect-guidebook-vampire-garlic =
+    { $chance ->
+        [1] Ослабляет
+       *[other] ослабляют
+    } вампиров-неклассиков: роняет с ног и вызывает дрожь

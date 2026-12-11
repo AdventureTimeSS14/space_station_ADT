@@ -62,7 +62,9 @@
       - SemiAuto
     soundGunshot:
       path: /Audio/Weapons/Guns/Gunshots/flaregun.ogg
-
+  - type: Tag # ADT-Tweak start
+    tags:
+    - ADTFlareGun # ADT-Tweak end
 
 - type: entity
   name: security shell gun

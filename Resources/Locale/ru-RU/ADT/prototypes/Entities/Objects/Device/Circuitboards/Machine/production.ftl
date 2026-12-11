@@ -1,3 +1,5 @@
+ent-ADTBookPrinterMachineCircuitboard = принтер книг (машинная плата)
+    .desc = Машинная плата, используемая для создания принтера книг.
 ent-ADTUniversalPipeDispenserCircuitboard = универсальный раздатчик труб (машинная плата)
     .desc = Машинная плата, используемая для создания универсального раздатчика труб. Существует в единственном экземпляре.
 ent-ADTAdvancedMicrowaveMachineCircuitBoard = Крупноволновка 2000 (машинная плата)
@@ -28,3 +30,5 @@ ent-ADTEnergyBoozeDispenserMachineCircuitboard = энерго-раздатчик
     .desc = Печатная плата энерго-раздатчика алкоголя.
 ent-ADTEnergySodaDispenserMachineCircuitboard = энерго-раздатчик безалкоголя (машинная плата)
     .desc = Печатная плата энерго-раздатчика безалкоголя.
+ent-ADTPandemicMachineCircuitboard = ПанД.Е.М.И.К 220 (машинная плата)
+    .desc = Печатная плата ПанД.Е.М.И.К 220.

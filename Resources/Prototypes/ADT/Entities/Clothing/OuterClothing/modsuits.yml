@@ -38,8 +38,6 @@
         type: StorageBoundUserInterface
   - type: FireProtection
     reduction: 0.25
-  - type: CoveredSlot
-    slots: [innerclothing, underwearb, underweart, socks]
 
 - type: entity
   parent: ADTClothingOuterModsuitBodyBase
@@ -146,6 +144,14 @@
   name: medical MOD chestplate
   description: A chestplate for a MODsuit.
   components:
+  - type: ADTVirusProtection
+    permeability: 0.6
+    zones:
+    - chest
+    - arms
+    - hands
+    - legs
+    - feet
   - type: Sprite
     sprite: ADT/Clothing/OuterClothing/Modsuit/medical.rsi
   - type: Clothing
@@ -511,6 +517,16 @@
   name: CMO MOD chestplate
   description: A chestplate for a MODsuit.
   components:
+  # ADT-Tweak-Start
+  - type: ADTVirusProtection
+    permeability: 0
+    zones:
+    - chest
+    - arms
+    - hands
+    - legs
+    - feet
+  # ADT-Tweak-End
   - type: Sprite
     sprite: ADT/Clothing/OuterClothing/Modsuit/cmo.rsi
   - type: Clothing
@@ -658,6 +674,14 @@
   name: Brigmedic MOD chestplate
   description: A chestplate for a MODsuit.
   components:
+  - type: ADTVirusProtection
+    permeability: 0.6
+    zones:
+    - chest
+    - arms
+    - hands
+    - legs
+    - feet
   - type: Sprite
     sprite: ADT/Clothing/OuterClothing/Modsuit/brigmedic.rsi
   - type: Clothing
@@ -737,6 +761,16 @@
   name: research MOD chestplate "Minerva"
   description: A chestplate for a MODsuit.
   components:
+  # ADT-Tweak-Start
+  - type: ADTVirusProtection
+    permeability: 0
+    zones:
+    - chest
+    - arms
+    - hands
+    - legs
+    - feet
+  # ADT-Tweak-End
   - type: Sprite
     sprite: ADT/Clothing/OuterClothing/Modsuit/minerva.rsi
   - type: Clothing
@@ -929,6 +963,14 @@
   name: ERT MOD chestplate "Vega"
   description: A chestplate for a MODsuit.
   components:
+  - type: ADTVirusProtection
+    permeability: 0.6
+    zones:
+    - chest
+    - arms
+    - hands
+    - legs
+    - feet
   - type: Sprite
     sprite: ADT/Clothing/OuterClothing/Modsuit/responsory.rsi
   - type: Clothing
@@ -968,6 +1010,14 @@
   id: ADTClothingOuterModsuitBodySyndicateMedic
   name: syndicate medic MOD chestplate
   components:
+  - type: ADTVirusProtection
+    permeability: 0.6
+    zones:
+    - chest
+    - arms
+    - hands
+    - legs
+    - feet
   - type: Sprite
     sprite: ADT/Clothing/OuterClothing/Modsuit/syndicate_medic.rsi
   - type: Clothing

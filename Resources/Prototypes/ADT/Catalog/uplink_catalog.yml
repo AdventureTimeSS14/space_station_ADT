@@ -434,6 +434,21 @@
 #UplinkChemicals
 
 - type: listing
+  id: ADTUplinkAntiviralMedipen
+  name: uplink-adt-antiviral-medipen-name
+  description: uplink-adt-antiviral-medipen-desc
+  productEntity: ADTSyndicateAntiviralMedipen
+  cost:
+    Telecrystal: 1
+  categories:
+  - UplinkChemicals
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - NukeOpsUplink
+
+- type: listing
   id: ADTUplinkAdvancedChemistBundle
   name: uplink-advanced-chemist-bundle-name
   description: uplink-advanced-chemist-bundle-desc
@@ -1106,6 +1121,17 @@
     Telecrystal: 2
   cost:
     Telecrystal: 4
+  categories:
+  - UplinkWearables
+
+- type: listing
+  id: ADTUplinkDexterousCombatGloves
+  name: uplink-dexterous-combat-gloves-name
+  description: uplink-dexterous-combat-gloves-description
+  icon: { sprite: /Textures/Clothing/Hands/Gloves/combat.rsi, state: icon }
+  productEntity: ADTClothingHandsGlovesCombatDexterous
+  cost:
+    Telecrystal: 2
   categories:
   - UplinkWearables
 
