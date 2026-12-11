@@ -1,0 +1,6 @@
+- type: soundCollection
+  id: ADTSS220ComputerAmbience
+  files:
+  - /Audio/ADT/Machines/SS220/ambicomp1.ogg
+  - /Audio/ADT/Machines/SS220/ambicomp2.ogg
+  - /Audio/ADT/Machines/SS220/ambicomp3.ogg

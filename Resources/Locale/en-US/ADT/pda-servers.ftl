@@ -1,0 +1,13 @@
+ent-ADTPdaServer = PDA messaging server
+    .desc = Processes and routes PDA messages. Its archive retains delivered NanoMax conversations.
+ent-ADTPdaServerCircuitboard = PDA messaging server machine board
+    .desc = A circuit board for building a station PDA messaging server.
+adt-pda-server-unavailable = PDA server unavailable
+adt-message-server-unavailable = PDA server unavailable
+adt-message-server-title = PDA messaging server — conversation archive
+adt-message-server-filter = Search by name, number or message
+adt-message-server-online = Server online. Erasing a chat on a PDA does not remove the server log.
+adt-message-server-offline = Server offline: no power or anchoring.
+adt-message-server-empty = No conversations found.
+adt-message-server-no-matches = No conversations match the search.
+adt-message-server-select-conversation = Select a conversation on the left.

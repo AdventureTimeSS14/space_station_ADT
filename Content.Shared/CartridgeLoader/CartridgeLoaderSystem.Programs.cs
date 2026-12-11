@@ -73,9 +73,18 @@ public sealed partial class CartridgeLoaderSystem
         return GetAllPrograms(uid).Contains(program);
     }
 
+    //adt-tweak-start
+    private bool RunsOffline(EntityUid program) => TryComp<CartridgeComponent>(program, out var cartridge) && cartridge.RunsOffline;
+
+    public bool CanRunProgram(EntityUid loader, EntityUid program) => IsOperational(loader) || RunsOffline(program);
+
+    public IEnumerable<EntityUid> GetAvailablePrograms(EntityUid loader, bool online) =>
+        online ? GetAllPrograms(loader) : GetAllPrograms(loader).Where(RunsOffline);
+    //adt-tweak-end
+
     public void ActivateProgram(Entity<CartridgeLoaderComponent> ent, EntityUid program)
     {
-        if (!HasProgram(ent, program))
+        if (!HasProgram(ent, program) || !CanRunProgram(ent, program)) //adt-tweak
             return;
 
         if (ent.Comp.ActiveProgram is { } active)

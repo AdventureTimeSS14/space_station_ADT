@@ -18,7 +18,7 @@
                 <CheckBox Name="ShowLoocAboveHeadCheckBox" Text="{Loc 'ui-options-show-looc-on-head'}" />
                 <CheckBox Name="FancySpeechBubblesCheckBox" Text="{Loc 'ui-options-fancy-speech'}" />
                 <CheckBox Name="FancyNameBackgroundsCheckBox" Text="{Loc 'ui-options-fancy-name-background'}" />
-                <CheckBox Name="ShowChatJobIconsCheckBox" Text="{Loc 'ui-options-show-chat-job-icons'}" /> <!-- ADT-Tweak -->
+                <!-- adt-tweak: Job icon display is now configured at the telecommunications core. -->
                 <CheckBox Name="ShowChatPointingIconsCheckBox" Text="{Loc 'ui-options-show-chat-pointing-icons'}" /> <!-- ADT-Tweak -->
                 <CheckBox Name="ChatFollowButton" Text="{Loc 'ui-options-chat-follow-button'}" />
                 <Label Text="{Loc 'ui-options-general-cursor'}"

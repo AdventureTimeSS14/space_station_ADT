@@ -27,13 +27,13 @@ public sealed partial class CartridgeLoaderSystem
         var ev = new CartridgeRelayedEvent<T>(ent, args);
         if (foregroundOnly)
         {
-            if (ent.Comp.ActiveProgram is { } foreground)
+            if (ent.Comp.ActiveProgram is { } foreground && CanRunProgram(ent, foreground)) //adt-tweak
                 RaiseLocalEvent(foreground, ref ev);
             args = ev.Args;
             return;
         }
 
-        foreach (var program in GetAllPrograms(ent))
+        foreach (var program in GetAvailablePrograms(ent, IsOperational(ent))) //adt-tweak
         {
             RaiseLocalEvent(program, ref ev);
         }
@@ -45,12 +45,12 @@ public sealed partial class CartridgeLoaderSystem
         var ev = new CartridgeRelayedEvent<T>(ent, args);
         if (foregroundOnly)
         {
-            if (ent.Comp.ActiveProgram is { } foreground)
+            if (ent.Comp.ActiveProgram is { } foreground && CanRunProgram(ent, foreground)) //adt-tweak
                 RaiseLocalEvent(foreground, ref ev);
             return;
         }
 
-        foreach (var program in GetAllPrograms(ent))
+        foreach (var program in GetAvailablePrograms(ent, IsOperational(ent))) //adt-tweak
         {
             RaiseLocalEvent(program, ref ev);
         }

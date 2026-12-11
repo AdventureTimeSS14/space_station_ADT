@@ -66,7 +66,7 @@ public sealed partial class TechnologyDiskSystem : EntitySystem
         var bundles = new HashSet<(ProtoId<LatheRecipePrototype> recipe, ProtoId<TechDisciplinePrototype> discipline)>();
         foreach (var tech in ProtoMan.EnumeratePrototypes<TechnologyPrototype>())
         {
-            if (tech.Tier != tier)
+            if (tech.Tier != tier || !_research.IsTechnologyEnabled(tech)) //adt-tweak
                 continue;
             if (ent.Comp.Discipline != null && tech.Discipline != ent.Comp.Discipline.Value)
                 continue;

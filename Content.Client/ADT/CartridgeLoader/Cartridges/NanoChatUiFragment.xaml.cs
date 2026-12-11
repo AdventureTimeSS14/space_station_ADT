@@ -61,7 +61,7 @@ public sealed partial class NanoChatUiFragment : BoxContainer
                           length <= NanoChatMessage.MaxContentLength &&
                           (_currentChat != null || _pendingChat != null);
 
-            SendButton.Disabled = !isValid;
+            SendButton.Disabled = !_serverAvailable || !isValid;
 
             // Show character count when over limit
             CharacterCount.Visible = length > NanoChatMessage.MaxContentLength;
@@ -107,6 +107,7 @@ public sealed partial class NanoChatUiFragment : BoxContainer
 
     private void SendMessage()
     {
+        if (!_serverAvailable) return;
         var activeChat = _pendingChat ?? _currentChat;
         if (activeChat == null || string.IsNullOrWhiteSpace(MessageInput.Text))
             return;
@@ -258,8 +259,13 @@ public sealed partial class NanoChatUiFragment : BoxContainer
             ListNumberButton.Pressed = _listNumber;
     }
 
+    private bool _serverAvailable;
+
     public void UpdateState(NanoChatUiState state)
     {
+        _serverAvailable = state.ServerAvailable;
+        MessageInput.Editable = _serverAvailable;
+        MessageInput.ToolTip = _serverAvailable ? null : Loc.GetString("adt-message-server-unavailable");
         _ownNumber = state.OwnNumber;
         _notificationsMuted = state.NotificationsMuted;
         _listNumber = state.ListNumber;
@@ -274,22 +280,16 @@ public sealed partial class NanoChatUiFragment : BoxContainer
             ? Loc.GetString("nano-chat-max-recipients")
             : Loc.GetString("nano-chat-new-chat");
 
-        // First handle pending chat resolution if we have one
-        if (_pendingChat != null)
-        {
-            if (_pendingChat == state.CurrentChat)
-                _currentChat = _pendingChat; // Server confirmed our selection
-
-            _pendingChat = null; // Clear pending either way
-        }
-
-        // No pending chat or it was just cleared, update current directly
-        if (_pendingChat == null)
-            _currentChat = state.CurrentChat;
+        // Server state confirms or rejects the pending selection.
+        _pendingChat = null;
+        _currentChat = state.CurrentChat;
 
         UpdateCurrentChat();
         UpdateChatList(state.Recipients);
         UpdateMessages(state.Messages);
         LookupView.UpdateContactList(state);
+        SendButton.Disabled = !_serverAvailable || string.IsNullOrWhiteSpace(MessageInput.Text) ||
+                              MessageInput.Text.Length > NanoChatMessage.MaxContentLength ||
+                              (_currentChat == null && _pendingChat == null);
     }
 }

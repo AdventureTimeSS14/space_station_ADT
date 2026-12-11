@@ -1,0 +1,195 @@
+# Minimal core/relay adaptation; deliberately not derived from TelecomServer.
+- type: entity
+  abstract: true
+  id: ADTBaseTelecomDevice
+  parent: [ BaseMachinePowered, ConstructibleMachine, BaseConstructibleMachineDestructible ]
+  components:
+  - type: Transform
+    anchored: true
+  - type: ApcPowerReceiver
+    powerLoad: 500
+  - type: WiresPanel
+  - type: Appearance
+
+- type: entity
+  abstract: true
+  id: ADTBaseTelecomRadioDevice
+  parent: ADTBaseTelecomDevice
+  components:
+  - type: StationAiWhitelist
+  - type: ActivatableUI
+    key: enum.TelecomUiKey.Key
+  - type: ActivatableUIRequiresPower
+  - type: UserInterface
+    interfaces:
+      enum.TelecomUiKey.Key:
+        type: TelecomBoundUserInterface
+
+- type: entity
+  id: ADTTelecomCore
+  parent: ADTBaseTelecomRadioDevice
+  name: telecommunication core
+  description: Routes headset traffic through the existing keyed server to linked relay maps. Use to configure.
+  components:
+  - type: TelecomCore
+    networkId: STATION-CORE
+  - type: Sprite
+    sprite: ADT/Structures/Machines/telecommunications.rsi
+    layers:
+    - state: core_off
+      map: ["telecom-closed"]
+    - state: core_o_off
+      map: ["telecom-open"]
+      visible: false
+    - state: core_glow
+      shader: unshaded
+      map: ["telecom-glow"]
+      visible: false
+  # Power only controls the glow; the maintenance panel chooses the housing and mask.
+  - type: GenericVisualizer
+    visuals:
+      enum.TelecomVisuals.Online:
+        telecom-glow:
+          True: { visible: true }
+          False: { visible: false }
+      enum.WiresVisuals.MaintenancePanelState:
+        telecom-closed:
+          True: { visible: false }
+          False: { visible: true }
+        telecom-open:
+          True: { visible: true }
+          False: { visible: false }
+        telecom-glow:
+          True: { state: core_o_glow }
+          False: { state: core_glow }
+  - type: AmbientSound
+    volume: -9
+    range: 5
+    enabled: false
+    sound:
+      collection: ServerFans
+  - type: Machine
+    board: ADTTelecomCoreCircuitboard
+
+- type: entity
+  id: ADTTelecomRelay
+  parent: ADTBaseTelecomRadioDevice
+  name: telecommunication relay
+  description: Extends the matching core network to this map. Use to configure.
+  components:
+  - type: TelecomRelay
+    networkId: STATION-RELAY
+  - type: Sprite
+    sprite: ADT/Structures/Machines/telecommunications.rsi
+    layers:
+    - state: relay_off
+      map: ["telecom-closed"]
+    - state: relay_o_off
+      map: ["telecom-open"]
+      visible: false
+    - state: relay_glow
+      shader: unshaded
+      map: ["telecom-glow"]
+      visible: false
+  - type: GenericVisualizer
+    visuals:
+      enum.TelecomVisuals.Online:
+        telecom-glow:
+          True: { visible: true }
+          False: { visible: false }
+      enum.WiresVisuals.MaintenancePanelState:
+        telecom-closed:
+          True: { visible: false }
+          False: { visible: true }
+        telecom-open:
+          True: { visible: true }
+          False: { visible: false }
+        telecom-glow:
+          True: { state: relay_o_glow }
+          False: { state: relay_glow }
+  - type: Machine
+    board: ADTTelecomRelayCircuitboard
+
+- type: entity
+  id: ADTTelecomCoreCircuitboard
+  parent: BaseMachineCircuitboard
+  name: telecommunication core machine board
+  components:
+  - type: Sprite
+    state: engineering
+  - type: MachineBoard
+    prototype: ADTTelecomCore
+    noUpgrades: true
+    partRequirements:
+      SubspaceAmplifier: 5
+    stackRequirements:
+      Cable: 20
+      CableMV: 10
+      Plasma: 15
+      Glass: 30
+    tagRequirements:
+      ADTBluespaceMatterBin:
+        amount: 6
+        defaultPrototype: BluespaceMatterBinStockPart
+      ADTBluespaceCapacitor:
+        amount: 10
+        defaultPrototype: BluespaceCapacitorStockPart
+      ADTBluespaceScanningModule:
+        amount: 6
+        defaultPrototype: TriphasicScanningModuleStockPart
+      ADTBluespaceMicroLaser:
+        amount: 2
+        defaultPrototype: QuadUltraMicroLaserStockPart
+
+- type: entity
+  id: ADTTelecomRelayCircuitboard
+  parent: BaseMachineCircuitboard
+  name: telecommunication relay machine board
+  components:
+  - type: Sprite
+    state: engineering
+  - type: MachineBoard
+    prototype: ADTTelecomRelay
+    noUpgrades: true
+    partRequirements:
+      SubspaceAmplifier: 2
+    stackRequirements:
+      Cable: 20
+      CableMV: 10
+      Glass: 15
+    tagRequirements:
+      ADTBluespaceMatterBin:
+        amount: 2
+        defaultPrototype: BluespaceMatterBinStockPart
+      ADTBluespaceCapacitor:
+        amount: 5
+        defaultPrototype: BluespaceCapacitorStockPart
+      ADTBluespaceScanningModule:
+        amount: 2
+        defaultPrototype: TriphasicScanningModuleStockPart
+      ADTBluespaceMicroLaser:
+        amount: 1
+        defaultPrototype: QuadUltraMicroLaserStockPart
+
+# One sheet/ingot contributes 100 material units. No BaseElectronics inheritance,
+# so no additional steel or other default board materials are introduced.
+- type: latheRecipe
+  abstract: true
+  id: ADTTelecomBoardRecipe
+  parent: BaseEngineeringMachineRecipeCategory
+  completetime: 4
+  materials:
+    Copper: 1000
+    Plastic: 1000
+    Glass: 1000
+    Gold: 500
+
+- type: latheRecipe
+  id: ADTTelecomCoreCircuitboard
+  parent: ADTTelecomBoardRecipe
+  result: ADTTelecomCoreCircuitboard
+
+- type: latheRecipe
+  id: ADTTelecomRelayCircuitboard
+  parent: ADTTelecomBoardRecipe
+  result: ADTTelecomRelayCircuitboard

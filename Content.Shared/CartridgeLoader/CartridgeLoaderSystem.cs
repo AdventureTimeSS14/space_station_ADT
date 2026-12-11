@@ -1,4 +1,5 @@
 using Content.Shared.Containers.ItemSlots;
+using Content.Shared.ADT.Telecommunications; //adt-tweak
 using Robust.Shared.Containers;
 using Robust.Shared.Timing;
 
@@ -11,6 +12,15 @@ public sealed partial class CartridgeLoaderSystem : EntitySystem
     [Dependency] private SharedAppearanceSystem _appearanceSystem = default!;
     [Dependency] private SharedContainerSystem _container = default!;
     [Dependency] private SharedUserInterfaceSystem _userInterface = default!;
+
+    //adt-tweak-start
+    public bool IsOperational(EntityUid uid)
+    {
+        var attempt = new PdaServiceAvailabilityEvent(uid);
+        RaiseLocalEvent(ref attempt);
+        return attempt.Available;
+    }
+    //adt-tweak-end
 
     public override void Initialize()
     {
@@ -118,7 +128,7 @@ public sealed partial class CartridgeLoaderSystem : EntitySystem
         if (!Resolve(loaderUid, ref loader))
             return;
 
-        if (!loader.NotificationsEnabled)
+        if (!IsOperational(loaderUid) || !loader.NotificationsEnabled) //adt-tweak
             return;
 
         var args = new CartridgeLoaderNotificationSentEvent(header, message);

@@ -13,6 +13,7 @@ public sealed class NanoChatUiState : BoundUserInterfaceState
     public readonly int MaxRecipients;
     public readonly bool NotificationsMuted;
     public readonly bool ListNumber;
+    public readonly bool ServerAvailable;
 
     public NanoChatUiState(
         Dictionary<uint, NanoChatRecipient> recipients,
@@ -22,7 +23,8 @@ public sealed class NanoChatUiState : BoundUserInterfaceState
         uint ownNumber,
         int maxRecipients,
         bool notificationsMuted,
-        bool listNumber)
+        bool listNumber,
+        bool serverAvailable = true)
     {
         Recipients = recipients;
         Messages = messages;
@@ -32,5 +34,6 @@ public sealed class NanoChatUiState : BoundUserInterfaceState
         MaxRecipients = maxRecipients;
         NotificationsMuted = notificationsMuted;
         ListNumber = listNumber;
+        ServerAvailable = serverAvailable;
     }
 }

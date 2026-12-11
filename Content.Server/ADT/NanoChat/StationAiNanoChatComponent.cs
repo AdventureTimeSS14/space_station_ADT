@@ -11,6 +11,9 @@ namespace Content.Server.ADT.NanoChat;
 [RegisterComponent]
 public sealed partial class StationAiNanoChatComponent : Component
 {
+    // UI cache only: avoid resending/scolling chat history on every availability poll.
+    public bool? LastServerAvailable;
+
     /// <summary>
     ///     The action that opens the NanoChat UI.
     /// </summary>

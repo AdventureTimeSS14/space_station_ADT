@@ -1,0 +1,17 @@
+adt-headset-log-title = Headset logs
+adt-headset-log-select = Select server
+adt-headset-log-connected = Server connected
+adt-headset-log-offline = The selected server is unavailable
+adt-headset-log-none = No available servers
+adt-headset-log-unselected = No server selected
+adt-headset-log-empty = No entries yet
+adt-headset-log-filter = Search by time, channel, name or message
+adt-headset-log-no-matches = No matching entries
+ent-ADTHeadsetLogServer = headset log server
+    .desc = A station radio recorder. It archives the speaker, channel, time and text of received headset transmissions.
+ent-ADTHeadsetLogConsole = headset log console
+    .desc = A communications officer's terminal for choosing a recorder and reading its radio logs.
+ent-ADTHeadsetLogServerCircuitboard = headset log server machine board
+    .desc = A circuit board for building a station radio recorder.
+ent-ADTHeadsetLogConsoleCircuitboard = headset log console computer board
+    .desc = An interface board for viewing the records of a station radio recorder.

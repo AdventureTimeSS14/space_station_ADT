@@ -1,4 +1,7 @@
 using System.Linq;
+using Content.Server.GameTicking;
+using Content.Server.ADT.Telecommunications;
+using Content.Shared.ADT.Telecommunications;
 using Content.Server.ADT.NanoChat;
 using Content.Server.Administration.Logs;
 using Content.Server.CartridgeLoader;
@@ -34,6 +37,8 @@ public sealed class NanoChatCartridgeSystem : EntitySystem
     [Dependency] private SharedUserInterfaceSystem _ui = default!;
     [Dependency] private IChatManager _chatManager = default!;
     [Dependency] private AudioSystem _audio = default!;
+    [Dependency] private PdaInfrastructureSystem _infrastructure = default!;
+    [Dependency] private GameTicker _ticker = default!;
 
     // Messages in notifications get cut off after this point
     // no point in storing it on the comp
@@ -43,8 +48,28 @@ public sealed class NanoChatCartridgeSystem : EntitySystem
     {
         base.Initialize();
 
+        SubscribeLocalEvent<PdaServicesRefreshEvent>(OnServicesRefresh);
         SubscribeLocalEvent<NanoChatCartridgeComponent, CartridgeUiReadyEvent>(OnUiReady);
         SubscribeLocalEvent<NanoChatCartridgeComponent, CartridgeMessageEvent>(OnMessage);
+    }
+
+    private void OnServicesRefresh(ref PdaServicesRefreshEvent args)
+    {
+        var query = EntityQueryEnumerator<NanoChatCartridgeComponent, CartridgeComponent>();
+        while (query.MoveNext(out var uid, out var chat, out var cartridge))
+        {
+            if (cartridge.LoaderUid is not { } loader || !_ui.IsUiOpen(loader, PdaUiKey.Key) ||
+                !TryComp<CartridgeLoaderComponent>(loader, out var device) || device.ActiveProgram != uid) continue;
+            if (chat.LastServerAvailable != _infrastructure.HasPdaService(loader))
+                UpdateUI((uid, chat), loader);
+        }
+        var ais = EntityQueryEnumerator<StationAiNanoChatComponent>();
+        while (ais.MoveNext(out var uid, out var ai))
+        {
+            if (_ui.IsUiOpen(uid, StationAiNanoChatUiKey.Key) &&
+                ai.LastServerAvailable != _infrastructure.HasPdaService(uid))
+                UpdateStationAiUi((uid, ai));
+        }
     }
 
     public override void Update(float frameTime)
@@ -198,8 +223,8 @@ public sealed class NanoChatCartridgeSystem : EntitySystem
         if (recipientNumber == null || card.Comp.Number == null)
             return;
 
-        // Delete chat but keep the messages
-        var deleted = _nanoChat.TryDeleteChat((card, card.Comp), recipientNumber.Value, true);
+        // Erase the PDA's local history only. The messaging server keeps its independent log.
+        var deleted = _nanoChat.TryDeleteChat((card, card.Comp), recipientNumber.Value, false);
 
         if (!deleted)
             return;
@@ -236,15 +261,19 @@ public sealed class NanoChatCartridgeSystem : EntitySystem
         if (recipientNumber == null || content == null || card.Comp.Number == null)
             return;
 
+        if (!_infrastructure.TryGetPdaService(sender, out var messageServer))
+            return;
+
         if (!EnsureRecipientExists(card, recipientNumber.Value))
             return;
 
-        if (!string.IsNullOrWhiteSpace(content))
-        {
-            content = FormattedMessage.EscapeText(content.Trim());
-            if (content.Length > NanoChatMessage.MaxContentLength)
-                content = content[..NanoChatMessage.MaxContentLength];
-        }
+        var plainContent = content.Trim();
+        if (plainContent.Length == 0)
+            return;
+
+        content = FormattedMessage.EscapeText(plainContent);
+        if (content.Length > NanoChatMessage.MaxContentLength)
+            content = content[..NanoChatMessage.MaxContentLength];
 
         // Create and store message for sender
         var message = new NanoChatMessage(
@@ -254,7 +283,7 @@ public sealed class NanoChatCartridgeSystem : EntitySystem
         );
 
         // Attempt delivery
-        var (deliveryFailed, recipients) = AttemptMessageDelivery(sender, recipientNumber.Value, channelId);
+        var (deliveryFailed, recipients) = AttemptMessageDelivery(sender, recipientNumber.Value, channelId, messageServer);
 
         // Update delivery status
         message = message with { DeliveryFailed = deliveryFailed };
@@ -276,6 +305,19 @@ public sealed class NanoChatCartridgeSystem : EntitySystem
 
         if (deliveryFailed)
             return;
+
+        if (messageServer is { } server)
+        {
+            _infrastructure.Record(server, new PdaMessageLogEntry
+            {
+                Time = _ticker.RoundDuration(),
+                Sender = card.Comp.Number.Value,
+                Recipient = recipientNumber.Value,
+                SenderName = GetCardInfo(card.Comp.Number.Value)?.Name ?? Name(card),
+                RecipientName = GetCardInfo(recipientNumber.Value)?.Name ?? $"#{recipientNumber:D4}",
+                Content = plainContent[..Math.Min(plainContent.Length, NanoChatMessage.MaxContentLength)]
+            });
+        }
 
         foreach (var recipient in recipients)
         {
@@ -304,7 +346,8 @@ public sealed class NanoChatCartridgeSystem : EntitySystem
     private (bool failed, List<Entity<NanoChatCardComponent>> recipient) AttemptMessageDelivery(
         EntityUid sender,
         uint recipientNumber,
-        ProtoId<RadioChannelPrototype> channelId)
+        ProtoId<RadioChannelPrototype> channelId,
+        EntityUid? messageServer)
     {
         // First verify we can send from this device
         var channel = _prototype.Index(channelId);
@@ -337,7 +380,7 @@ public sealed class NanoChatCartridgeSystem : EntitySystem
             // Cards held by a station AI (e.g. in a core) can receive without a cartridge
             if (HasComp<StationAiNanoChatComponent>(recipient.Owner))
             {
-                if (CanReceive(sender, senderStation, recipient.Owner, channel))
+                if (CanReceive(sender, senderStation, recipient.Owner, channel, messageServer))
                     deliverableRecipients.Add(recipient);
 
                 continue;
@@ -350,7 +393,7 @@ public sealed class NanoChatCartridgeSystem : EntitySystem
                 if (receiverCart.Card != recipient.Owner)
                     continue;
 
-                if (!CanReceive(sender, senderStation, receiverUid, channel))
+                if (!CanReceive(sender, senderStation, receiverUid, channel, messageServer))
                     continue;
 
                 deliverableRecipients.Add(recipient);
@@ -361,8 +404,9 @@ public sealed class NanoChatCartridgeSystem : EntitySystem
         return (deliverableRecipients.Count == 0, deliverableRecipients);
     }
 
-    private bool CanReceive(EntityUid sender, EntityUid? senderStation, EntityUid receiver, RadioChannelPrototype channel)
+    private bool CanReceive(EntityUid sender, EntityUid? senderStation, EntityUid receiver, RadioChannelPrototype channel, EntityUid? messageServer)
     {
+        if (!_infrastructure.CanReceive(messageServer, receiver)) return false;
         var recipientStation = _station.GetOwningStation(receiver);
 
         // Both entities must be on a station
@@ -616,6 +660,7 @@ public sealed class NanoChatCartridgeSystem : EntitySystem
         if (!TryComp<NanoChatCardComponent>(ent.Owner, out var card))
             return;
 
+        ent.Comp.LastServerAvailable = _infrastructure.HasPdaService(ent.Owner);
         var state = new NanoChatUiState(card.Recipients,
             card.Messages,
             GetContacts(_station.GetOwningStation(ent.Owner)),
@@ -623,7 +668,8 @@ public sealed class NanoChatCartridgeSystem : EntitySystem
             card.Number ?? 0,
             card.MaxRecipients,
             card.NotificationsMuted,
-            card.ListNumber);
+            card.ListNumber,
+            ent.Comp.LastServerAvailable.Value);
 
         _ui.SetUiState(ent.Owner, StationAiNanoChatUiKey.Key, state);
     }
@@ -655,6 +701,7 @@ public sealed class NanoChatCartridgeSystem : EntitySystem
             listNumber = card.ListNumber;
         }
 
+        ent.Comp.LastServerAvailable = _infrastructure.HasPdaService(loader);
         var state = new NanoChatUiState(recipients,
             messages,
             contacts,
@@ -662,7 +709,8 @@ public sealed class NanoChatCartridgeSystem : EntitySystem
             ownNumber,
             maxRecipients,
             notificationsMuted,
-            listNumber);
+            listNumber,
+            ent.Comp.LastServerAvailable.Value);
         _cartridge.UpdateCartridgeUiState(loader, state);
     }
 }

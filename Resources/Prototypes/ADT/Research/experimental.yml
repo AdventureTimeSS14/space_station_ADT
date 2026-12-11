@@ -131,7 +131,7 @@
   name: research-technology-adt-bluespace-parts
   icon:
     sprite: ADT/Objects/Misc/stock_parts.rsi
-    state: bluespace_matter_bin
+    state: subspace_amplifier
   discipline: Experimental
   tier: 4
   cost: 25000
@@ -141,6 +141,7 @@
   - FemtoServoStockPart
   - QuadUltraMicroLaserStockPart
   - BluespaceMatterBinStockPart
+  - SubspaceAmplifierStockPart
   position: 1,-4
   requiredTech:
   - ADTSuperPartsTech

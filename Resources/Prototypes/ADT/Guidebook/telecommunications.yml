@@ -1,0 +1,13 @@
+- type: guideEntry
+  id: ADTTelecomSetup
+  name: guide-entry-adt-telecom-setup
+  text: "/ServerInfo/ADT/Guidebook/Telecommunications.xml"
+
+- type: guideEntry
+  id: ADTSyntheticsGuide
+  name: guide-entry-adt-synthetics
+  text: "/ServerInfo/ADT/Guidebook/Synthetics.xml"
+  children:
+  - Cyborgs
+  - Lawsets
+  - ADTTelecomSetup

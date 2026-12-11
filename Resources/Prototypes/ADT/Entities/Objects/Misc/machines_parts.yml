@@ -200,6 +200,9 @@
   name: bluespace capacitor
   suffix: Tier 4
   components:
+  - type: Tag
+    tags:
+    - ADTBluespaceCapacitor
   - type: Sprite
     state: quadratic_capacitor
   - type: MachinePart
@@ -212,6 +215,9 @@
   name: triphasic scanning module
   suffix: Tier 4
   components:
+  - type: Tag
+    tags:
+    - ADTBluespaceScanningModule
   - type: Sprite
     state: triphasic_scan_module
   - type: MachinePart
@@ -236,6 +242,9 @@
   name: quad-ultra micro-laser
   suffix: Tier 4
   components:
+  - type: Tag
+    tags:
+    - ADTBluespaceMicroLaser
   - type: Sprite
     state: quadultra_micro_laser
   - type: MachinePart
@@ -248,6 +257,9 @@
   name: bluespace matter bin
   suffix: Tier 4
   components:
+  - type: Tag
+    tags:
+    - ADTBluespaceMatterBin
   - type: Sprite
     state: bluespace_matter_bin
   - type: MachinePart
@@ -315,3 +327,17 @@
   - type: MachinePart
     part: MatterBin
     tier: 5
+
+- type: entity
+  parent: BaseStockPart
+  id: SubspaceAmplifierStockPart
+  name: subspace amplifier
+  description: Amplifies a signal travelling through subspace.
+  suffix: Tier 4
+  components:
+  - type: Sprite
+    sprite: ADT/Objects/Misc/stock_parts.rsi
+    state: subspace_amplifier
+  - type: MachinePart
+    part: SubspaceAmplifier
+    tier: 4

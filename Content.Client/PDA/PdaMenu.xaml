@@ -28,24 +28,29 @@
                       HorizontalExpand="True"
                       MinSize="50 50"
                       Margin="8">
-            <ContainerButton Name="PdaOwnerButton">
-                <RichTextLabel Name="PdaOwnerLabel" Access="Public"/>
-            </ContainerButton>
-            <ContainerButton Name="IdInfoButton">
-                <RichTextLabel Name="IdInfoLabel" Access="Public"/>
-            </ContainerButton>
-            <ContainerButton Name="StationNameButton">
-                <RichTextLabel Name="StationNameLabel" Access="Public"/>
-            </ContainerButton>
-            <ContainerButton Name="StationAlertLevelButton">
-                <RichTextLabel Name="StationAlertLevelLabel" Access="Public"/>
-            </ContainerButton>
-            <ContainerButton Name="StationTimeButton">
-                <RichTextLabel Name="StationTimeLabel" Access="Public"/>
-            </ContainerButton>
-            <ContainerButton Name="StationAlertLevelInstructionsButton">
-                <RichTextLabel Name="StationAlertLevelInstructions" Access="Public"/>
-            </ContainerButton>
+            <!-- adt-tweak-start -->
+            <Label Name="OfflineNotice" Text="{Loc 'adt-pda-server-unavailable'}" Visible="False"/>
+            <BoxContainer Name="OnlineHomeData" Orientation="Vertical" HorizontalExpand="True">
+                <ContainerButton Name="PdaOwnerButton">
+                    <RichTextLabel Name="PdaOwnerLabel" Access="Public"/>
+                </ContainerButton>
+                <ContainerButton Name="IdInfoButton">
+                    <RichTextLabel Name="IdInfoLabel" Access="Public"/>
+                </ContainerButton>
+                <ContainerButton Name="StationNameButton">
+                    <RichTextLabel Name="StationNameLabel" Access="Public"/>
+                </ContainerButton>
+                <ContainerButton Name="StationAlertLevelButton">
+                    <RichTextLabel Name="StationAlertLevelLabel" Access="Public"/>
+                </ContainerButton>
+                <ContainerButton Name="StationTimeButton">
+                    <RichTextLabel Name="StationTimeLabel" Access="Public"/>
+                </ContainerButton>
+                <ContainerButton Name="StationAlertLevelInstructionsButton">
+                    <RichTextLabel Name="StationAlertLevelInstructions" Access="Public"/>
+                </ContainerButton>
+            </BoxContainer>
+            <!-- adt-tweak-end -->
         </BoxContainer>
         <ScrollContainer HorizontalExpand="True" VerticalExpand="True" HScrollEnabled="True">
             <GridContainer VerticalExpand="True"

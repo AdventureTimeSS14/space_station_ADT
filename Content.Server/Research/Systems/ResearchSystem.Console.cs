@@ -2,6 +2,7 @@ using Content.Server.Power.EntitySystems;
 using Content.Server.Research.Components;
 using Content.Shared.UserInterface;
 using Content.Shared.Access.Components;
+using Content.Shared.ADT.CCVar; //adt-tweak
 using Content.Shared.Emag.Systems;
 using Content.Shared.IdentityManagement;
 using Content.Shared.Research.Components;
@@ -16,6 +17,7 @@ public sealed partial class ResearchSystem
 
     private void InitializeConsole()
     {
+        Subs.CVar(TechnologyConfig, TelecomCCVars.InfrastructureRequired, _ => RefreshTelecomResearch()); //adt-tweak
         SubscribeLocalEvent<ResearchConsoleComponent, ConsoleUnlockTechnologyMessage>(OnConsoleUnlock);
         SubscribeLocalEvent<ResearchConsoleComponent, BeforeActivatableUIOpenEvent>(OnConsoleBeforeUiOpened);
         SubscribeLocalEvent<ResearchConsoleComponent, ResearchServerPointsChangedEvent>(OnPointsChanged);

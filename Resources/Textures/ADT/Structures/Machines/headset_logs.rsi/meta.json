@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Paradise/SS220 and upstream contributors. Source states blackbox (stationobjs.dmi), computer and comm_logs (computer.dmi), commit 0fffca1f1f29a63aff49d9b56524813eedf82c6d, https://github.com/ss220club/Paradise-SS220/tree/0fffca1f1f29a63aff49d9b56524813eedf82c6d/icons/obj",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "blackbox_idle",
+      "directions": 1
+    },
+    {
+      "name": "computer",
+      "directions": 4
+    },
+    {
+      "name": "comm_logs",
+      "directions": 4,
+      "delays": [
+        [
+          0.1,
+          0.2,
+          0.1,
+          0.2,
+          0.1,
+          0.2,
+          0.1,
+          0.2
+        ],
+        [
+          0.1,
+          0.2,
+          0.1,
+          0.2,
+          0.1,
+          0.2,
+          0.1,
+          0.2
+        ],
+        [
+          0.1,
+          0.2,
+          0.1,
+          0.2,
+          0.1,
+          0.2,
+          0.1,
+          0.2
+        ],
+        [
+          0.1,
+          0.2,
+          0.1,
+          0.2,
+          0.1,
+          0.2,
+          0.1,
+          0.2
+        ]
+      ]
+    },
+    {
+      "name": "blackbox_glow",
+      "directions": 1,
+      "delays": [
+        [
+          0.06999999999999999,
+          0.06999999999999999,
+          0.06999999999999999,
+          0.06999999999999999,
+          0.06999999999999999,
+          0.06999999999999999,
+          0.06999999999999999
+        ]
+      ]
+    }
+  ]
+}

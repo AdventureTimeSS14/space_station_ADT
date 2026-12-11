@@ -1,5 +1,6 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
+using Content.Shared.ADT.Telecommunications; //adt-tweak
 using Content.Server.Access.Systems;
 using Content.Server.CartridgeLoader;
 using Content.Server.Chat.Managers;
@@ -61,6 +62,7 @@ namespace Content.Server.PDA
 
             SubscribeLocalEvent<PdaComponent, CartridgeLoaderNotificationSentEvent>(OnNotification);
 
+            SubscribeLocalEvent<PdaServicesRefreshEvent>(OnServicesRefresh); //adt-tweak
             SubscribeLocalEvent<StationRenamedEvent>(OnStationRenamed);
             SubscribeLocalEvent<EntityRenamedEvent>(OnEntityRenamed, after: new[] { typeof(IdCardSystem) });
             SubscribeLocalEvent<AlertLevelChangedEvent>(OnAlertLevelChanged);
@@ -140,6 +142,20 @@ namespace Content.Server.PDA
             UpdatePdaUi(uid, pda);
         }
 
+        //adt-tweak-start
+        private void OnServicesRefresh(ref PdaServicesRefreshEvent args)
+        {
+            var query = EntityQueryEnumerator<PdaComponent, CartridgeLoaderComponent>();
+            while (query.MoveNext(out var uid, out var pda, out var loader))
+            {
+                if (loader.ActiveProgram == null && !_ui.IsUiOpen(uid, PdaUiKey.Key)) continue;
+                if (loader.ActiveProgram is { } program && !_cartridgeLoader.CanRunProgram(uid, program))
+                    _cartridgeLoader.DeactivateProgram((uid, loader), program);
+                if (_ui.IsUiOpen(uid, PdaUiKey.Key)) UpdatePdaUi(uid, pda);
+            }
+        }
+        //adt-tweak-end
+
         private void OnStationRenamed(StationRenamedEvent ev)
         {
             UpdateAllPdaUisOnStation();
@@ -161,6 +177,7 @@ namespace Content.Server.PDA
 
         private void OnNotification(Entity<PdaComponent> ent, ref CartridgeLoaderNotificationSentEvent args)
         {
+            if (!_cartridgeLoader.IsOperational(ent)) return; //adt-tweak
             _ringer.RingerPlayRingtone(ent.Owner);
 
             if (!_containerSystem.TryGetContainingContainer((ent, null, null), out var container)
@@ -192,7 +209,10 @@ namespace Content.Server.PDA
             if (!_ui.HasUi(uid, PdaUiKey.Key))
                 return;
 
-            var address = GetDeviceNetAddress(uid);
+            //adt-tweak-start
+            var online = _cartridgeLoader.IsOperational(uid);
+            var address = online ? GetDeviceNetAddress(uid) : null;
+            //adt-tweak-end
             var hasInstrument = HasComp<InstrumentComponent>(uid);
             var showUplink = TryGetUnlockedStore(uid, out _);
 
@@ -205,11 +225,14 @@ namespace Content.Server.PDA
             if (!TryComp(uid, out CartridgeLoaderComponent? loader))
                 return;
 
-            var programs = GetNetEntityList(_cartridgeLoader.GetAllPrograms(uid).ToList());
+            //adt-tweak-start
+            var available = _cartridgeLoader.GetAvailablePrograms(uid, online).ToList();
+            var programs = GetNetEntityList(available);
+            //adt-tweak-end
             var id = CompOrNull<IdCardComponent>(pda.ContainedId);
             var state = new PdaUpdateState(
                 programs,
-                GetNetEntity(loader.ActiveProgram),
+                loader.ActiveProgram is { } active && available.Contains(active) ? GetNetEntity(active) : null, //adt-tweak
                 pda.FlashlightOn,
                 pda.PenSlot.HasItem,
                 pda.PaiSlot.HasItem,
@@ -218,13 +241,16 @@ namespace Content.Server.PDA
                     ActualOwnerName = pda.OwnerName,
                     IdOwner = id?.FullName,
                     JobTitle = id?.LocalizedJobTitle,
-                    StationAlertLevel = pda.StationAlertLevel,
+                    StationAlertLevel = online ? pda.StationAlertLevel : null, //adt-tweak
                     StationAlertColor = pda.StationAlertColor
                 },
-                pda.StationName,
-                showUplink,
-                hasInstrument,
-                address);
+                //adt-tweak-start
+                online ? pda.StationName : null,
+                online && showUplink,
+                online && hasInstrument,
+                address,
+                online);
+                //adt-tweak-end
 
             _ui.SetUiState(uid, PdaUiKey.Key, state);
         }
@@ -257,7 +283,7 @@ namespace Content.Server.PDA
 
         private void OnUiMessage(EntityUid uid, PdaComponent pda, PdaShowRingtoneMessage msg)
         {
-            if (!PdaUiKey.Key.Equals(msg.UiKey))
+            if (!_cartridgeLoader.IsOperational(uid) || !PdaUiKey.Key.Equals(msg.UiKey)) //adt-tweak
                 return;
 
             if (HasComp<RingerComponent>(uid))
@@ -266,7 +292,7 @@ namespace Content.Server.PDA
 
         private void OnUiMessage(EntityUid uid, PdaComponent pda, PdaShowMusicMessage msg)
         {
-            if (!PdaUiKey.Key.Equals(msg.UiKey))
+            if (!_cartridgeLoader.IsOperational(uid) || !PdaUiKey.Key.Equals(msg.UiKey)) //adt-tweak
                 return;
 
             if (TryComp<InstrumentComponent>(uid, out var instrument))
@@ -275,7 +301,7 @@ namespace Content.Server.PDA
 
         private void OnUiMessage(EntityUid uid, PdaComponent pda, PdaShowUplinkMessage msg)
         {
-            if (!PdaUiKey.Key.Equals(msg.UiKey))
+            if (!_cartridgeLoader.IsOperational(uid) || !PdaUiKey.Key.Equals(msg.UiKey)) //adt-tweak
                 return;
 
             // check if its locked again to prevent malicious clients opening locked uplinks

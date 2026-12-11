@@ -150,6 +150,20 @@
     Silver: 125
     ADTBScrystal: 150
 
+- type: latheRecipe
+  parent: TriphasicScanningModuleStockPart
+  id: SubspaceAmplifierStockPart
+  result: SubspaceAmplifierStockPart
+  applyMaterialDiscount: false
+  materials:
+    Steel: 150
+    Plastic: 150
+    Copper: 150
+    ADTBScrystal: 150
+    Gold: 100
+    Uranium: 100
+    Diamond: 200
+
 # Tier 5
 - type: latheRecipe
   id: QuantumScanningModuleStockPart

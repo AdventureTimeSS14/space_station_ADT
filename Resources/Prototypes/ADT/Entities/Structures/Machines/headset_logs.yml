@@ -1,0 +1,122 @@
+- type: entity
+  id: ADTHeadsetLogServer
+  parent: ADTBaseTelecomDevice
+  name: headset log server
+  description: Records headset transmissions received through the telecommunications network.
+  components:
+  - type: HeadsetLogServer
+    maxEntries: 200
+  - type: Sprite
+    sprite: ADT/Structures/Machines/headset_logs.rsi
+    layers:
+    - state: blackbox_idle
+      map: ["headsetLogServer"]
+    - state: blackbox_glow
+      shader: unshaded
+      map: ["headsetLogServerGlow"]
+      visible: false
+  - type: GenericVisualizer
+    visuals:
+      enum.PowerDeviceVisuals.Powered:
+        headsetLogServerGlow:
+          True: { visible: true }
+          False: { visible: false }
+  - type: Machine
+    board: ADTHeadsetLogServerCircuitboard
+
+- type: entity
+  id: ADTHeadsetLogConsole
+  parent: BaseComputer
+  name: headset log console
+  description: Displays the log of a selected headset log server.
+  components:
+  - type: StationAiWhitelist
+  - type: HeadsetLogConsole
+  - type: Sprite
+    sprite: ADT/Structures/Machines/headset_logs.rsi
+    layers:
+    - state: computer
+      map: ["computerLayerBody"]
+    - state: comm_logs
+      shader: unshaded
+      visible: false
+      map: ["computerLayerScreen"]
+    - state: generic_panel_open
+      sprite: Structures/Machines/computers.rsi
+      visible: false
+      map: ["enum.WiresVisualLayers.MaintenancePanel"]
+  - type: GenericVisualizer
+    visuals:
+      enum.ComputerVisuals.Powered:
+        computerLayerScreen:
+          True: { visible: true }
+          False: { visible: false }
+      enum.WiresVisuals.MaintenancePanelState:
+        enum.WiresVisualLayers.MaintenancePanel:
+          True: { visible: true }
+          False: { visible: false }
+      enum.EdgeConnectionVisuals.ConnectionMask:
+        computerLayerBody:
+          None: { sprite: ADT/Structures/Machines/headset_logs.rsi, state: computer }
+          West: { sprite: ADT/Structures/Machines/headset_logs.rsi, state: computer }
+          East: { sprite: ADT/Structures/Machines/headset_logs.rsi, state: computer }
+          East, West: { sprite: ADT/Structures/Machines/headset_logs.rsi, state: computer }
+  - type: ActivatableUI
+    key: enum.HeadsetLogUiKey.Key
+  - type: UserInterface
+    interfaces:
+      enum.HeadsetLogUiKey.Key:
+        type: HeadsetLogBoundUserInterface
+      enum.WiresUiKey.Key:
+        type: WiresBoundUserInterface
+  - type: Computer
+    board: ADTHeadsetLogConsoleCircuitboard
+
+- type: entity
+  id: ADTHeadsetLogServerCircuitboard
+  parent: BaseMachineCircuitboard
+  name: headset log server machine board
+  components:
+  - type: Sprite
+    state: engineering
+  - type: MachineBoard
+    prototype: ADTHeadsetLogServer
+    noUpgrades: true
+    stackRequirements:
+      Cable: 20
+      CableMV: 10
+      Plasma: 20
+      Glass: 30
+    tagRequirements:
+      ADTBluespaceMatterBin:
+        amount: 2
+        defaultPrototype: BluespaceMatterBinStockPart
+      ADTBluespaceCapacitor:
+        amount: 8
+        defaultPrototype: BluespaceCapacitorStockPart
+      ADTBluespaceScanningModule:
+        amount: 6
+        defaultPrototype: TriphasicScanningModuleStockPart
+      ADTBluespaceMicroLaser:
+        amount: 4
+        defaultPrototype: QuadUltraMicroLaserStockPart
+
+- type: entity
+  id: ADTHeadsetLogConsoleCircuitboard
+  parent: BaseComputerCircuitboard
+  name: headset log console computer board
+  components:
+  - type: Sprite
+    state: cpu_science
+  - type: ComputerBoard
+    prototype: ADTHeadsetLogConsole
+
+- type: latheRecipe
+  id: ADTHeadsetLogServerCircuitboard
+  parent: ADTTelecomBoardRecipe
+  result: ADTHeadsetLogServerCircuitboard
+
+- type: latheRecipe
+  id: ADTHeadsetLogConsoleCircuitboard
+  parent: ADTTelecomBoardRecipe
+  result: ADTHeadsetLogConsoleCircuitboard

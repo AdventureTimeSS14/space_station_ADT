@@ -6,6 +6,9 @@ namespace Content.Server.ADT.CartridgeLoader.Cartridges;
 [RegisterComponent, Access(typeof(NanoChatCartridgeSystem))]
 public sealed partial class NanoChatCartridgeComponent : Component
 {
+    // UI cache only: avoid resending/scolling chat history on every availability poll.
+    public bool? LastServerAvailable;
+
     /// <summary>
     ///     Station entity to keep track of.
     /// </summary>

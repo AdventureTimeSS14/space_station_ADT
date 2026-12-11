@@ -3,6 +3,7 @@ using Content.Server.ADT.Addiction; // ADT-Tweak
 using Content.Server.ADT.Virology;
 using Content.Shared.ADT.Virology.Components;
 using Content.Shared.Body.Components;
+using Content.Shared.CartridgeLoader; //adt-tweak
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Damage.Components;
 using Content.Shared.DoAfter;
@@ -14,6 +15,7 @@ using Content.Shared.Item.ItemToggle;
 using Content.Shared.Item.ItemToggle.Components;
 using Content.Shared.MedicalScanner;
 using Content.Shared.Mobs.Components;
+using Content.Shared.PDA; //adt-tweak
 using Content.Shared.Popups;
 using Content.Shared.PowerCell;
 using Content.Shared.Temperature.Components;
@@ -33,6 +35,7 @@ public sealed partial class HealthAnalyzerSystem : EntitySystem
 {
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private PowerCellSystem _cell = default!;
+    [Dependency] private CartridgeLoaderSystem _cartridges = default!; //adt-tweak
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private SharedDoAfterSystem _doAfterSystem = default!;
     [Dependency] private ItemToggleSystem _toggle = default!;
@@ -65,6 +68,15 @@ public sealed partial class HealthAnalyzerSystem : EntitySystem
 
             if (component.ScannedEntity is not { } patient)
                 continue;
+
+            //adt-tweak-start
+            if (!CanUseAnalyzer(uid))
+            {
+                _uiSystem.CloseUi(uid, HealthAnalyzerUiKey.Key);
+                StopAnalyzingEntity((uid, component), patient);
+                continue;
+            }
+            //adt-tweak-end
 
             if (Deleted(patient))
             {
@@ -103,7 +115,10 @@ public sealed partial class HealthAnalyzerSystem : EntitySystem
 
     private void AddScanVerb(Entity<HealthAnalyzerComponent> ent, ref InventoryRelayedEvent<GetVerbsEvent<InnateVerb>> args)
     {
-        if (!args.Args.CanInteract || !args.Args.CanAccess || !HasComp<MobStateComponent>(args.Args.Target))
+        //adt-tweak-start
+        if (!args.Args.CanInteract || !args.Args.CanAccess || !HasComp<MobStateComponent>(args.Args.Target) ||
+            !CanUseAnalyzer(ent))
+        //adt-tweak-end
             return;
 
         var target = args.Args.Target;
@@ -119,8 +134,21 @@ public sealed partial class HealthAnalyzerSystem : EntitySystem
         args.Args.Verbs.Add(verb);
     }
 
+    //adt-tweak-start
+    // MedTek gives the PDA its own scanner component; its scan does not go through the cartridge UI.
+    private bool CanUseAnalyzer(EntityUid uid) => !HasComp<PdaComponent>(uid) || _cartridges.IsOperational(uid);
+    //adt-tweak-end
+
     private void TryStartScan(Entity<HealthAnalyzerComponent> uid, EntityUid user, EntityUid target)
     {
+        //adt-tweak-start
+        if (!CanUseAnalyzer(uid))
+        {
+            _popupSystem.PopupEntity(Loc.GetString("adt-pda-server-unavailable"), uid.Owner, user);
+            return;
+        }
+        //adt-tweak-end
+
         if (!_cell.HasDrawCharge(uid.Owner, user: user))
             return;
 
@@ -142,7 +170,10 @@ public sealed partial class HealthAnalyzerSystem : EntitySystem
 
     private void OnDoAfter(Entity<HealthAnalyzerComponent> uid, ref HealthAnalyzerDoAfterEvent args)
     {
-        if (args.Handled || args.Cancelled || args.Target == null || !_cell.HasDrawCharge(uid.Owner, user: args.User))
+        //adt-tweak-start
+        if (args.Handled || args.Cancelled || args.Target == null || !CanUseAnalyzer(uid) ||
+            !_cell.HasDrawCharge(uid.Owner, user: args.User))
+        //adt-tweak-end
             return;
 
         if (!uid.Comp.Silent)

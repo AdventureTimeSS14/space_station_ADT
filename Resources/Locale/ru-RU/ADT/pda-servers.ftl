@@ -1,0 +1,13 @@
+ent-ADTPdaServer = сервер сообщений КПК
+    .desc = Обрабатывает и направляет сообщения КПК. Встроенный архив сохраняет доставленную переписку «НаноМакса».
+ent-ADTPdaServerCircuitboard = сервер сообщений КПК (машинная плата)
+    .desc = Плата для сборки станционного сервера сообщений КПК.
+adt-pda-server-unavailable = нет связи с сервером кпк
+adt-message-server-unavailable = Сервер КПК недоступен
+adt-message-server-title = Сервер сообщений КПК — архив переписки
+adt-message-server-filter = Поиск по имени, номеру или тексту
+adt-message-server-online = Сервер работает.
+adt-message-server-offline = Сервер отключён: нет питания или закрепления.
+adt-message-server-empty = Переписка отсутствует.
+adt-message-server-no-matches = Переписки по запросу не найдены.
+adt-message-server-select-conversation = Выберите переписку слева.

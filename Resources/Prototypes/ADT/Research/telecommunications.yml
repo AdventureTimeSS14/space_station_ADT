@@ -1,0 +1,22 @@
+# Side branch immediately to the left of ADTBluespacePartsTech (1,-4).
+- type: technology
+  id: ADTBluespaceTelecommunications
+  requiredCVar: adt.telecom_core_required
+  name: research-technology-adt-bluespace-telecommunications
+  icon:
+    sprite: ADT/Structures/Machines/telecommunications.rsi
+    state: core
+  discipline: Experimental
+  tier: 4
+  cost: 15000
+  position: 0,-4
+  requiredTech:
+  - ADTBluespacePartsTech
+  technologyPrerequisites:
+  - ADTBluespacePartsTech
+  recipeUnlocks:
+  - ADTTelecomCoreCircuitboard
+  - ADTTelecomRelayCircuitboard
+  - ADTPdaServerCircuitboard
+  - ADTHeadsetLogServerCircuitboard
+  - ADTHeadsetLogConsoleCircuitboard
