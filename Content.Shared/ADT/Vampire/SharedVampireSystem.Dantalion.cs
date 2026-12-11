@@ -12,13 +12,14 @@ using Content.Shared.ADT.Vampire.Components;
 using Content.Shared.Bible.Components;
 using Content.Shared.Body;
 using Content.Shared.CombatMode.Pacification;
-using Content.Shared.DoAfter;
 using Content.Shared.Coordinates;
+using Content.Shared.DoAfter;
 using Content.Shared.FixedPoint;
 using Content.Shared.Humanoid;
 using Content.Shared.IdentityManagement;
 using Content.Shared.Mindshield.Components;
 using Content.Shared.Popups;
+using Content.Shared.Stealth;
 using Content.Shared.Stealth.Components;
 using Content.Shared.StatusEffectNew;
 using Content.Shared.Stunnable;
@@ -29,6 +30,8 @@ namespace Content.Shared.ADT.Vampire;
 
 public abstract partial class SharedVampireSystem
 {
+    [Dependency] private SharedStealthSystem _stealth = default!;
+
     private void InitializeDantalion()
     {
         SubscribeLocalEvent<VampireComponent, VampireEnthrallActionEvent>(OnEnthrall);
@@ -36,6 +39,7 @@ public abstract partial class SharedVampireSystem
         SubscribeLocalEvent<VampireComponent, VampirePacifyActionEvent>(OnPacify);
         SubscribeLocalEvent<VampireComponent, VampireSubspaceSwapActionEvent>(OnSubspaceSwap);
         SubscribeLocalEvent<VampireComponent, VampireDeployDecoyActionEvent>(OnDeployDecoy);
+        SubscribeLocalEvent<VampireDecoyComponent, ComponentShutdown>(OnDecoyShutdown);
         SubscribeLocalEvent<VampireComponent, VampireRallyThrallsActionEvent>(OnRallyThralls);
         SubscribeLocalEvent<VampireComponent, VampireBloodBondActionEvent>(OnBloodBond);
         SubscribeLocalEvent<VampireComponent, VampireMassHysteriaActionEvent>(OnMassHysteria);
@@ -133,6 +137,7 @@ public abstract partial class SharedVampireSystem
         thrall.CollectiveMind = owner.CollectiveMind;
         Language.AddSpokenLanguage(target, owner.CollectiveMind);
         Dirty(target, thrall);
+        Eye.RefreshVisibilityMask(target);
 
         if (TryAddThrall(owner, target))
             Dirty(ent, owner);
@@ -199,12 +204,14 @@ public abstract partial class SharedVampireSystem
 
         var vampireCoords = Transform(ent).Coordinates;
         var targetCoords = Transform(target).Coordinates;
-        if (args.DepartureEffect is { } departureEffect)
-            PredictedSpawnAtPosition(departureEffect, vampireCoords);
         TransformSys.SetCoordinates(ent, targetCoords);
         TransformSys.SetCoordinates(target, vampireCoords);
+
+        if (args.DepartureEffect is { } departureEffect)
+            PredictedSpawnAttachedTo(departureEffect, target.ToCoordinates());
+
         if (args.ArrivalEffect is { } arrivalEffect)
-            PredictedSpawnAtPosition(arrivalEffect, targetCoords);
+            PredictedSpawnAttachedTo(arrivalEffect, ent.Owner.ToCoordinates());
 
         MovementMod.TryUpdateMovementSpeedModDuration(target, args.SlowdownStatusEffect, TimeSpan.FromSeconds(4), 0.5f);
         AddVampireHallucinations(target, args.Hallucination, 15f);
@@ -253,16 +260,18 @@ public abstract partial class SharedVampireSystem
             if (now < decoy.EndTime)
                 continue;
 
-            if (TryComp<VampireCloakComponent>(uid, out var cloak) && TryComp<StealthComponent>(uid, out var stealth))
-                _stealth.SetVisibility(uid, cloak.InDarkness ? 0.3f : 0.8f, stealth);
-            else
-                RemComp<StealthComponent>(uid);
-
-            if (decoy.Clone is { } clone)
-                QueueDel(clone);
-
+            RemComp<StealthComponent>(uid);
             RemComp<VampireDecoyComponent>(uid);
         }
+    }
+
+    private void OnDecoyShutdown(Entity<VampireDecoyComponent> ent, ref ComponentShutdown args)
+    {
+        if (Net.IsClient)
+            return;
+
+        if (ent.Comp.Clone is { } clone)
+            QueueDel(clone);
     }
 
     private void OnRallyThralls(Entity<VampireComponent> ent, ref VampireRallyThrallsActionEvent args)

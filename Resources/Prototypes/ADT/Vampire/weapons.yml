@@ -56,6 +56,10 @@
       types:
         Slash: 15
     animation: WeaponArcClaw
+    soundHit:
+      collection: VampireClawSlash
+      params:
+        variation: 0.08
   - type: ArmorPenetration
     penetration: 0.4
   - type: BonusMeleeDamage

@@ -13,21 +13,18 @@ using Content.Shared.Damage.Components;
 using Content.Shared.Damage.Prototypes;
 using Content.Shared.Damage.Systems;
 using Content.Shared.Damage;
-using Content.Shared.DoAfter;
 using Content.Shared.Coordinates;
+using Content.Shared.DoAfter;
+using Content.Shared.Examine;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Movement.Systems;
 using Content.Shared.Popups;
-using Content.Shared.Stealth.Components;
-using Content.Shared.Stealth;
 using Robust.Shared.Prototypes;
 
 namespace Content.Shared.ADT.Vampire;
 
 public abstract partial class SharedVampireSystem
 {
-    [Dependency] private SharedStealthSystem _stealth = default!;
-
     private readonly List<(Entity<VampireComponent>, VampireCloakComponent)> _cloaksToUpdate = new();
 
     private void InitializeUmbrae()
@@ -39,9 +36,11 @@ public abstract partial class SharedVampireSystem
         SubscribeLocalEvent<VampireComponent, VampireDarkPassageActionEvent>(OnDarkPassage);
         SubscribeLocalEvent<VampireComponent, VampireExtinguishActionEvent>(OnExtinguish);
         SubscribeLocalEvent<VampireComponent, VampireShadowBoxingActionEvent>(OnShadowBoxing);
+        SubscribeLocalEvent<VampireShadowCloneComponent, DamageChangedEvent>(OnShadowCloneDamaged);
         SubscribeLocalEvent<VampireComponent, VampireEternalDarknessActionEvent>(OnEternalDarkness);
         SubscribeLocalEvent<VampireCloakComponent, DamageModifyEvent>(OnCloakDamageModify);
         SubscribeLocalEvent<VampireCloakComponent, RefreshMovementSpeedModifiersEvent>(OnCloakRefreshSpeed);
+        SubscribeLocalEvent<VampireCloakComponent, ExamineAttemptEvent>(OnCloakExamineAttempt);
         SubscribeLocalEvent<VampireBloodRushComponent, RefreshMovementSpeedModifiersEvent>(OnBloodRushRefreshSpeed);
     }
 
@@ -55,6 +54,8 @@ public abstract partial class SharedVampireSystem
 
         if (HasComp<VampireCloakComponent>(ent))
         {
+            args.Toggle = false;
+            SkipCharge(args.Action);
             DisableCloak(ent);
             Popup.PopupEntity(Loc.GetString("vampire-stealth-disabled"), ent, ent, PopupType.Small);
             return;
@@ -64,12 +65,16 @@ public abstract partial class SharedVampireSystem
         cloak.SpeedModifier = args.SpeedMod;
         cloak.LightCheckRange = args.LightCheckRange;
         cloak.Vulnerability = args.Vulnerability;
+        cloak.DisableEffect = args.DisableEffect;
+        cloak.DisableSound = args.DisableSound;
         cloak.NextCheck = Timing.CurTime;
+        cloak.InDarkness = GetClass(ent.Comp) is { CloakIgnoresLight: true } || !IsInSpace(ent) && !IsLit(ent, cloak.LightCheckRange);
         Dirty(ent, cloak);
+        MovementSpeed.RefreshMovementSpeedModifiers(ent.Owner);
 
-        var stealth = EnsureComp<StealthComponent>(ent);
-        _stealth.SetEnabled(ent, true, stealth);
-        _stealth.SetVisibility(ent, 0.8f, stealth);
+        Audio.PlayPredicted(args.EnableSound, ent, ent);
+        if (args.EnableEffect is { } effect)
+            PredictedSpawnAttachedTo(effect, ent.Owner.ToCoordinates());
 
         Popup.PopupEntity(Loc.GetString("vampire-stealth-enabled"), ent, ent, PopupType.Small);
     }
@@ -110,25 +115,40 @@ public abstract partial class SharedVampireSystem
 
         cloak.InDarkness = inDarkness;
         Dirty(ent, cloak);
-
-        if (TryComp<StealthComponent>(ent, out var stealth))
-            _stealth.SetVisibility(ent, inDarkness ? 0.3f : 0.8f, stealth);
-
         MovementSpeed.RefreshMovementSpeedModifiers(ent.Owner);
     }
 
     protected void DisableCloak(Entity<VampireComponent> ent)
     {
-        if (!RemComp<VampireCloakComponent>(ent))
+        if (!TryComp<VampireCloakComponent>(ent, out var cloak))
             return;
 
-        if (TryComp<StealthComponent>(ent, out var stealth))
-            _stealth.SetEnabled(ent, false, stealth);
+        var effect = cloak.DisableEffect;
+        var sound = cloak.DisableSound;
+        RemComp<VampireCloakComponent>(ent);
+
+        Audio.PlayPredicted(sound, ent, ent);
+        if (effect is { } effectId)
+            PredictedSpawnAttachedTo(effectId, ent.Owner.ToCoordinates());
 
         if (TryGetVampireAction<VampireCloakOfDarknessActionEvent>(ent.Comp, out var cloakAction))
             Actions.SetToggled(cloakAction, false);
 
         MovementSpeed.RefreshMovementSpeedModifiers(ent.Owner);
+    }
+
+    private void OnCloakExamineAttempt(Entity<VampireCloakComponent> ent, ref ExamineAttemptEvent args)
+    {
+        if (!ent.Comp.InDarkness || args.Examiner == ent.Owner)
+            return;
+
+        if (HasComp<VampireComponent>(args.Examiner) || HasComp<ThrallComponent>(args.Examiner))
+            return;
+
+        if (TransformSys.InRange(ent.Owner, args.Examiner, 1.5f))
+            return;
+
+        args.Cancel();
     }
 
     private void OnCloakRefreshSpeed(Entity<VampireCloakComponent> ent, ref RefreshMovementSpeedModifiersEvent args)
@@ -186,6 +206,9 @@ public abstract partial class SharedVampireSystem
         if (!TrySpawnBlocking(args.Target, args.EntityId, ent))
             return;
 
+        if (args.PlaceEffect is { } effect)
+            PredictedSpawnAtPosition(effect, args.Target);
+
         args.Handled = true;
     }
 
@@ -208,37 +231,74 @@ public abstract partial class SharedVampireSystem
 
         var cost = GetBaseCost(args.Action);
         SkipCharge(args.Action);
-        args.Handled = true;
 
         if (FindSoulAnchor(ent) is { } beacon)
         {
             if (!TryUseBlood(ent, cost))
                 return;
 
+            args.Handled = true;
+
             if (args.DepartureEffect is { } departureEffect)
                 PredictedSpawnAtPosition(departureEffect, Transform(ent).Coordinates);
+
             TransformSys.SetCoordinates(ent, Transform(beacon).Coordinates);
+
             if (args.ArrivalEffect is { } arrivalEffect)
-                PredictedSpawnAtPosition(arrivalEffect, Transform(ent).Coordinates);
-            QueueDel(beacon);
+                PredictedSpawnAttachedTo(arrivalEffect, ent.Owner.ToCoordinates());
+
+            PredictedQueueDel(beacon);
             return;
         }
 
-        DoAfter.TryStartDoAfter(new DoAfterArgs(EntityManager, ent, TimeSpan.FromSeconds(15), new SoulAnchorDoAfterEvent(cost, args.Beacon), ent)
+        var completion = new SoulAnchorDoAfterEvent(cost, args.Beacon);
+        var doAfter = new DoAfterArgs(EntityManager, ent, args.PlaceTime, completion, ent)
         {
-            BreakOnMove = false,
+            BreakOnMove = true,
+            BreakOnDamage = true,
+            MovementThreshold = 0.1f,
             NeedHand = false,
-        });
+        };
+
+        if (!DoAfter.TryStartDoAfter(doAfter, out var id))
+        {
+            Popup.PopupClient(Loc.GetString("vampire-soul-anchor-cancelled"), ent, ent, PopupType.Small);
+            return;
+        }
+
+        if (!DoAfter.IsRunning(id))
+            return;
+
+        Popup.PopupClient(Loc.GetString("vampire-soul-anchor-placing"), ent, ent, PopupType.Small);
+
+        if (args.ChannelEffect is { } channelEffect)
+        {
+            var effect = PredictedSpawnAttachedTo(channelEffect, ent.Owner.ToCoordinates());
+            completion.Effect = GetNetEntity(effect);
+        }
     }
 
     private void OnSoulAnchorDoAfter(Entity<VampireComponent> ent, ref SoulAnchorDoAfterEvent args)
     {
+        if (TryGetEntity(args.Effect, out var effect))
+            PredictedQueueDel(effect);
+
         if (args.Cancelled || args.Handled)
             return;
 
         args.Handled = true;
 
-        if (FindSoulAnchor(ent) != null || Net.IsClient)
+        if (FindSoulAnchor(ent) != null)
+            return;
+
+        if (TryGetVampireAction<VampireSoulAnchorActionEvent>(ent.Comp, out var action)
+            && Actions.GetEvent(action) is VampireSoulAnchorActionEvent anchor)
+        {
+            Actions.SetCooldown(action, anchor.PlaceCooldown);
+            Audio.PlayPredicted(anchor.PlaceSound, ent, ent);
+        }
+
+        if (Net.IsClient)
             return;
 
         var beacon = SpawnAtPosition(args.Beacon, Transform(ent).Coordinates);
@@ -258,11 +318,10 @@ public abstract partial class SharedVampireSystem
             return;
         }
 
-        var current = Transform(ent).Coordinates;
+        PredictedSpawnAtPosition(args.MistEffect, Transform(ent).Coordinates);
         TransformSys.SetCoordinates(ent, args.Target);
+        PredictedSpawnAttachedTo(args.MistReappearEffect, ent.Owner.ToCoordinates());
         PlayImpact(ent, args.Impact);
-        PredictedSpawnAtPosition(args.MistEffect, current);
-        PredictedSpawnAtPosition(args.MistReappearEffect, args.Target);
         args.Handled = true;
     }
 
@@ -271,45 +330,134 @@ public abstract partial class SharedVampireSystem
         if (args.Handled)
             return;
 
-        DamageLightsInRange(ent, 15f, args.Damage);
         args.Handled = true;
+
+        if (args.Effect is { } effect)
+            PredictedSpawnAttachedTo(effect, ent.Owner.ToCoordinates());
+
+        if (Net.IsClient)
+            return;
+
+        var now = Timing.CurTime;
+        var origin = TransformSys.GetWorldPosition(ent);
+        var wave = EnsureComp<VampireExtinguishWaveComponent>(ent);
+        wave.Pending.Clear();
+        wave.Damage = args.Damage;
+        wave.SnuffEffect = args.SnuffEffect;
+        wave.SnuffSound = args.SnuffSound;
+        wave.SoundLimit = 6;
+
+        foreach (var other in Lookup.GetEntitiesInRange(Transform(ent).Coordinates, args.Range))
+        {
+            if (!PointLight.TryGetLight(other, out _) || !HasComp<DamageableComponent>(other) || HasComp<MobStateComponent>(other))
+                continue;
+
+            var distance = (TransformSys.GetWorldPosition(other) - origin).Length();
+            wave.Pending.Add((other, now + TimeSpan.FromSeconds(distance / Math.Max(args.WaveSpeed, 0.1f))));
+        }
+
+        wave.Pending.Sort((a, b) => b.Time.CompareTo(a.Time));
+    }
+
+    private void UpdateExtinguishWaves()
+    {
+        var now = Timing.CurTime;
+        var query = EntityQueryEnumerator<VampireExtinguishWaveComponent>();
+        while (query.MoveNext(out var uid, out var wave))
+        {
+            while (wave.Pending.Count > 0 && wave.Pending[wave.Pending.Count - 1].Time <= now)
+            {
+                var light = wave.Pending[wave.Pending.Count - 1].Light;
+                wave.Pending.RemoveAt(wave.Pending.Count - 1);
+                SnuffLight(uid, wave, light);
+            }
+
+            if (wave.Pending.Count == 0)
+                RemCompDeferred<VampireExtinguishWaveComponent>(uid);
+        }
+    }
+
+    private void SnuffLight(EntityUid vampire, VampireExtinguishWaveComponent wave, EntityUid light)
+    {
+        if (TerminatingOrDeleted(light))
+            return;
+
+        var wasOn = PointLight.TryGetLight(light, out var pointLight) && pointLight.Enabled && pointLight.Energy > 0f;
+        Damage.TryChangeDamage(light, wave.Damage, true, origin: vampire);
+
+        if (!wasOn)
+            return;
+
+        var coords = Transform(light).Coordinates;
+        if (wave.SnuffEffect is { } effect)
+            SpawnAtPosition(effect, coords);
+
+        if (wave.SoundLimit <= 0)
+            return;
+
+        wave.SoundLimit--;
+        Audio.PlayPvs(wave.SnuffSound, coords);
     }
 
     private void OnShadowBoxing(Entity<VampireComponent> ent, ref VampireShadowBoxingActionEvent args)
     {
-        if (args.Handled)
+        if (args.Handled || args.Target == ent.Owner)
             return;
 
-        var boxing = EnsureComp<VampireShadowBoxingComponent>(ent);
-        boxing.Proto = args.EntityId;
-        boxing.Effect = args.Effect;
-        boxing.Remaining = args.Repeats;
-        boxing.Interval = args.TimeInterval;
-        boxing.NextSpawn = Timing.CurTime;
+        if (!HasComp<MobStateComponent>(args.Target) || MobState.IsDead(args.Target))
+        {
+            Popup.PopupClient(Loc.GetString("vampire-shadow-boxing-invalid"), ent, ent, PopupType.SmallCaution);
+            return;
+        }
+
         args.Handled = true;
+
+        if (Net.IsServer)
+            SpawnShadowClones(ent, args);
     }
 
-    private void UpdateShadowBoxing()
+    protected virtual void SpawnShadowClones(Entity<VampireComponent> ent, VampireShadowBoxingActionEvent args)
+    {
+    }
+
+    private void OnShadowCloneDamaged(Entity<VampireShadowCloneComponent> ent, ref DamageChangedEvent args)
+    {
+        if (Net.IsClient || !args.DamageIncreased)
+            return;
+
+        VanishShadowClone(ent);
+    }
+
+    private void UpdateShadowClones()
     {
         var now = Timing.CurTime;
-        var query = EntityQueryEnumerator<VampireShadowBoxingComponent>();
-        while (query.MoveNext(out var uid, out var boxing))
+        var query = EntityQueryEnumerator<VampireShadowCloneComponent>();
+        while (query.MoveNext(out var uid, out var clone))
         {
-            if (now < boxing.NextSpawn)
+            if (now < clone.EndTime
+                && clone.Source is { } source
+                && clone.Target is { } target
+                && !TerminatingOrDeleted(source)
+                && !TerminatingOrDeleted(target)
+                && !MobState.IsDead(target)
+                && TransformSys.InRange(source, target, clone.MaxRange))
                 continue;
 
-            if (boxing.Remaining <= 0)
-            {
-                RemCompDeferred<VampireShadowBoxingComponent>(uid);
-                continue;
-            }
-
-            boxing.Remaining--;
-            boxing.NextSpawn = now + boxing.Interval;
-            var shadow = SpawnAtPosition(boxing.Proto, Transform(uid).Coordinates);
-            if (boxing.Effect is { } effectPrototype)
-                PredictedSpawnAttachedTo(effectPrototype, shadow.ToCoordinates());
+            VanishShadowClone((uid, clone));
         }
+    }
+
+    private void VanishShadowClone(Entity<VampireShadowCloneComponent> clone)
+    {
+        if (clone.Comp.Vanished)
+            return;
+
+        clone.Comp.Vanished = true;
+
+        if (clone.Comp.VanishEffect is { } effect)
+            SpawnAtPosition(effect, Transform(clone).Coordinates);
+
+        QueueDel(clone);
     }
 
     private void OnEternalDarkness(Entity<VampireComponent> ent, ref VampireEternalDarknessActionEvent args)

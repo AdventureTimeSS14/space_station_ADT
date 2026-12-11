@@ -49,6 +49,7 @@ public abstract partial class SharedVampireSystem
             return;
 
         MakeVampire(vampire, HasComp<VampireInferiorComponent>(vampire));
+        Eye.RefreshVisibilityMask(vampire.Owner);
     }
 
     private void EnsureVampireParts(EntityUid uid)
@@ -82,6 +83,7 @@ public abstract partial class SharedVampireSystem
 
         CleanupVampire(vampire);
         RemoveVampireParts(vampire);
+        Eye.RefreshVisibilityMask(vampire.Owner);
     }
 
     private IEnumerable<Type> GetRemovedComponentTypes(VampireBodyComponent body)

@@ -8,9 +8,9 @@
 // Modified by Adventure Time SS14 in 2026
 
 using System.Diagnostics.CodeAnalysis;
+using System.Numerics;
 using Content.Server.ADT.Hallucinations.Systems;
 using Content.Server.ADT.Stunnable.Components;
-using Content.Server.ADT.Virology;
 using Content.Server.Antag;
 using Content.Server.Atmos.Components;
 using Content.Server.Atmos.EntitySystems;
@@ -23,9 +23,14 @@ using Content.Shared.ADT.Vampire.Components;
 using Content.Shared.ADT.Vampire.Prototypes;
 using Content.Shared.EntityEffects.Effects.StatusEffects;
 using Content.Shared.FixedPoint;
+using Content.Shared.Hands.EntitySystems;
+using Content.Shared.Interaction.Components;
+using Content.Shared.Inventory.VirtualItem;
+using Content.Shared.Mind.Components;
 using Content.Shared.Mobs.Components;
+using Content.Shared.NPC.Systems;
 using Content.Shared.Polymorph;
-using Content.Shared.Popups;
+using Content.Shared.SSDIndicator;
 using Content.Shared.Throwing;
 using Robust.Server.GameObjects;
 using Robust.Shared.Audio;
@@ -38,7 +43,8 @@ public sealed partial class VampireSystem : SharedVampireSystem
     [Dependency] private AntagSelectionSystem _antag = default!;
     [Dependency] private AtmosphereSystem _atmosphere = default!;
     [Dependency] private CloningSystem _cloning = default!;
-    [Dependency] private ADTDiseaseSystem _disease = default!;
+    [Dependency] private NpcFactionSystem _faction = default!;
+    [Dependency] private SharedHandsSystem _hands = default!;
     [Dependency] private SchizophreniaSystem _hallucinations = default!;
     [Dependency] private PolymorphSystem _polymorph = default!;
     [Dependency] private VampireRuleSystem _vampireRule = default!;
@@ -54,7 +60,6 @@ public sealed partial class VampireSystem : SharedVampireSystem
         SubscribeLocalEvent<VampireComponent, VampireVitaeGainedEvent>(OnVitaeGained);
         SubscribeLocalEvent<VampireComponent, VampireClassSelectedEvent>(OnClassSelected);
         SubscribeLocalEvent<VampireComponent, VampireThrallEnslavedEvent>(OnThrallEnslaved);
-        SubscribeLocalEvent<VampireComponent, VampireGoonDiseaseActionEvent>(OnGoonDisease);
     }
 
     private void OnVampireCreated(Entity<VampireComponent> vampire, ref VampireCreatedEvent args)
@@ -78,21 +83,6 @@ public sealed partial class VampireSystem : SharedVampireSystem
     private void OnThrallEnslaved(Entity<VampireComponent> vampire, ref VampireThrallEnslavedEvent args)
     {
         _antag.SendBriefing(args.Thrall, Loc.GetString("thrall-greeting"), Color.Red, vampire.Comp.ConversionSound);
-    }
-
-    private void OnGoonDisease(Entity<VampireComponent> ent, ref VampireGoonDiseaseActionEvent args)
-    {
-        if (args.Handled)
-            return;
-
-        if (!IsValidVariantTarget(args.Target) || _disease.Contract(args.Target, args.Disease) == null)
-        {
-            Popup.PopupEntity(Loc.GetString("vampire-disease-failed"), ent, ent, PopupType.SmallCaution);
-            return;
-        }
-
-        args.Handled = true;
-        Popup.PopupEntity(Loc.GetString("vampire-disease-success"), ent, ent, PopupType.Small);
     }
 
     protected override bool TryPolymorphVampire(EntityUid uid, ProtoId<PolymorphPrototype> proto, out EntityUid? polymorphed)
@@ -188,6 +178,67 @@ public sealed partial class VampireSystem : SharedVampireSystem
     protected override bool TrySpawnDecoy(EntityUid vampire, VampireDeployDecoyActionEvent args, [NotNullWhen(true)] out EntityUid? clone)
     {
         return _cloning.TryCloning(vampire, TransformSys.GetMapCoordinates(vampire), args.Settings, out clone);
+    }
+
+    protected override void SpawnShadowClones(Entity<VampireComponent> ent, VampireShadowBoxingActionEvent args)
+    {
+        var origin = TransformSys.GetMapCoordinates(ent);
+        var destinations = new List<Vector2> { origin.Position };
+        var baseAngle = Random.NextAngle();
+        for (var i = 0; i < args.Clones; i++)
+        {
+            var angle = baseAngle + new Angle(Math.Tau * i / args.Clones);
+            destinations.Add(origin.Position + angle.ToVec() * args.SplitDistance);
+        }
+
+        if (args.SpawnEffect is { } effect)
+            SpawnAtPosition(effect, Transform(ent).Coordinates);
+
+        var vampireSlot = Random.Next(destinations.Count);
+        var endTime = Timing.CurTime + args.Duration;
+        for (var i = 0; i < destinations.Count; i++)
+        {
+            if (i == vampireSlot || !_cloning.TryCloning(ent, origin, args.CloneSettings, out var clone))
+                continue;
+
+            SetupShadowClone(ent, clone.Value, args, endTime);
+            Dash(clone.Value, destinations[i], args.SplitDistance, args.SplitSpeed);
+        }
+
+        Dash(ent, destinations[vampireSlot], args.SplitDistance, args.SplitSpeed);
+    }
+
+    private void SetupShadowClone(Entity<VampireComponent> vampire, EntityUid clone, VampireShadowBoxingActionEvent args, TimeSpan endTime)
+    {
+        EntityManager.AddComponents(clone, args.CloneComponents);
+
+        var comp = EnsureComp<VampireShadowCloneComponent>(clone);
+        comp.Source = vampire;
+        comp.Target = args.Target;
+        comp.EndTime = endTime;
+        comp.MaxRange = args.MaxRange;
+        comp.VanishEffect = args.VanishEffect;
+
+        RemComp<SSDIndicatorComponent>(clone);
+        RemComp<MindExaminableComponent>(clone);
+        _faction.AggroEntity(clone, args.Target);
+
+        foreach (var hand in _hands.EnumerateHands(vampire.Owner))
+        {
+            if (!_hands.TryGetHeldItem(vampire.Owner, hand, out var held)
+                || HasComp<VirtualItemComponent>(held)
+                || MetaData(held.Value).EntityPrototype?.ID is not { } proto)
+                continue;
+
+            var copy = Spawn(proto, Transform(clone).Coordinates);
+            if (!_hands.TryPickup(clone, copy, hand, checkActionBlocker: false, animate: false))
+                Del(copy);
+        }
+
+        foreach (var item in Inventory.GetHandOrInventoryEntities(clone))
+        {
+            EnsureComp<UnremoveableComponent>(item);
+        }
     }
 
     public bool SetClass(EntityUid uid, ProtoId<VampireClassPrototype> classId)

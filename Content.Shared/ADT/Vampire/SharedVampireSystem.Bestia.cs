@@ -29,12 +29,14 @@ using Content.Shared.Eye.Blinding.Components;
 using Content.Shared.FixedPoint;
 using Content.Shared.Flash.Components;
 using Content.Shared.Humanoid;
+using Content.Shared.Lock;
 using Content.Shared.Mobs;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Movement.Components;
 using Content.Shared.Popups;
 using Content.Shared.Projectiles;
 using Content.Shared.SSDIndicator;
+using Content.Shared.StatusEffectNew;
 using Content.Shared.Storage.Components;
 using Content.Shared.Weapons.Melee;
 using Content.Shared.Weapons.Melee.Events;
@@ -52,6 +54,7 @@ public abstract partial class SharedVampireSystem
 {
     [Dependency] private SharedCuffableSystem _cuffable = default!;
     [Dependency] private SharedGunSystem _gun = default!;
+    [Dependency] private LockSystem _lock = default!;
     [Dependency] private SleepingSystem _sleeping = default!;
 
     private void InitializeBestia()
@@ -63,7 +66,9 @@ public abstract partial class SharedVampireSystem
         SubscribeLocalEvent<VampireCoffinComponent, DestructionAttemptEvent>(OnCoffinDestruction);
         SubscribeLocalEvent<VampireCoffinComponent, EntityTerminatingEvent>(OnCoffinTerminating);
         SubscribeLocalEvent<VampireCoffinComponent, EntRemovedFromContainerMessage>(OnCoffinContentsRemoved);
+        SubscribeLocalEvent<ForcedSleepingStatusEffectComponent, StatusEffectRemovedEvent>(OnCoffinSleepEnded);
         SubscribeLocalEvent<VampireMarkedPreyComponent, ComponentShutdown>(OnMarkedPreyShutdown);
+        SubscribeLocalEvent<VampireLungeComponent, ComponentShutdown>(OnLungeShutdown);
 
         SubscribeLocalEvent<VampireComponent, VampireCheckTrophiesActionEvent>(OnCheckTrophies);
         SubscribeLocalEvent<VampireComponent, VampireDevourActionEvent>(OnDevour);
@@ -247,6 +252,21 @@ public abstract partial class SharedVampireSystem
         QueueDel(ent);
     }
 
+    private void OnCoffinSleepEnded(Entity<ForcedSleepingStatusEffectComponent> ent, ref StatusEffectRemovedEvent args)
+    {
+        if (Net.IsClient)
+            return;
+
+        if (!Container.TryGetContainingContainer(args.Target, out var container)
+            || !TryComp<VampireCoffinComponent>(container.Owner, out var coffin))
+            return;
+
+        if (MetaData(ent).EntityPrototype?.ID != coffin.SleepStatusEffect.Id)
+            return;
+
+        _lock.Unlock(container.Owner, null);
+    }
+
     private void OnCoffinTerminating(Entity<VampireCoffinComponent> ent, ref EntityTerminatingEvent args)
     {
         if (!TryComp<EntityStorageComponent>(ent, out var storage))
@@ -412,13 +432,40 @@ public abstract partial class SharedVampireSystem
 
         foreach (var organ in body.Organs.ContainedEntities)
         {
-            if (TryComp<OrganComponent>(organ, out var organComp)
-                && organComp.Category is { } category
-                && bestia.OrganCategories.TryGetValue(category.Id, out var type))
+            if (GetDevourableOrganType(bestia, organ) is { } type)
                 result.Add(type);
         }
 
         return result;
+    }
+
+    private BestiaOrganType? GetDevourableOrganType(BestiaComponent bestia, EntityUid organ)
+    {
+        if (HasComp<VampireDevouredOrganComponent>(organ)
+            || !TryComp<OrganComponent>(organ, out var organComp)
+            || organComp.Category is not { } category
+            || !bestia.OrganCategories.TryGetValue(category.Id, out var type))
+            return null;
+
+        return type;
+    }
+
+    private bool TryGetDevourableOrgan(BestiaComponent bestia, EntityUid target, BestiaOrganType type, out EntityUid organ)
+    {
+        organ = default;
+        if (!TryComp<BodyComponent>(target, out var body) || body.Organs == null)
+            return false;
+
+        foreach (var contained in body.Organs.ContainedEntities)
+        {
+            if (GetDevourableOrganType(bestia, contained) != type)
+                continue;
+
+            organ = contained;
+            return true;
+        }
+
+        return false;
     }
 
     private bool CanDevour(Entity<VampireComponent> vampire, EntityUid target, out string? reason)
@@ -484,6 +531,12 @@ public abstract partial class SharedVampireSystem
             return;
         }
 
+        if (GetDevourableOrgans(bestia, args.Target).Count == 0)
+        {
+            Popup.PopupClient(Loc.GetString("vampire-bestia-devour-nothing-left"), ent, ent, PopupType.SmallCaution);
+            return;
+        }
+
         SkipCharge(args.Action);
         args.Handled = true;
 
@@ -512,6 +565,12 @@ public abstract partial class SharedVampireSystem
         if (bestia.Trophies.GetValueOrDefault(args.Organ) >= GetMaxTrophies(bestia, args.Organ))
         {
             Popup.PopupEntity(Loc.GetString("vampire-bestia-devour-type-maxed"), ent, ent, PopupType.SmallCaution);
+            return;
+        }
+
+        if (!TryGetDevourableOrgan(bestia, target, args.Organ, out _))
+        {
+            Popup.PopupEntity(Loc.GetString("vampire-bestia-dissect-extract-fail"), ent, ent, PopupType.SmallCaution);
             return;
         }
 
@@ -573,7 +632,7 @@ public abstract partial class SharedVampireSystem
             return;
         }
 
-        if (!GetDevourableOrgans(bestia, target).Contains(args.Organ))
+        if (!TryGetDevourableOrgan(bestia, target, args.Organ, out var organ))
         {
             Popup.PopupEntity(Loc.GetString("vampire-bestia-dissect-extract-fail"), ent, ent, PopupType.SmallCaution);
             return;
@@ -585,6 +644,7 @@ public abstract partial class SharedVampireSystem
         if (!TryUseBlood(ent, args.BloodCost))
             return;
 
+        EnsureComp<VampireDevouredOrganComponent>(organ);
         bestia.Trophies[args.Organ] = bestia.Trophies.GetValueOrDefault(args.Organ) + 1;
         if (Mind.TryGetMind(target, out var mind, out _))
             bestia.ExtractedByMind[mind] = bestia.ExtractedByMind.GetValueOrDefault(mind) + 1;
@@ -607,13 +667,21 @@ public abstract partial class SharedVampireSystem
 
     private void OnInfectedTrophy(Entity<VampireComponent> ent, ref VampireInfectedTrophyActionEvent args)
     {
-        if (args.Handled || ent.Owner == args.Target)
+        if (args.Handled)
+            return;
+
+        var shooter = TransformSys.GetMapCoordinates(args.Performer);
+        var target = TransformSys.ToMapCoordinates(args.Target);
+        if (shooter.MapId != target.MapId)
+            return;
+
+        var offset = target.Position - shooter.Position;
+        if (offset.LengthSquared() < 0.0001f)
             return;
 
         args.Handled = true;
 
-        var shooterPos = TransformSys.GetMapCoordinates(args.Performer).Position;
-        var direction = (TransformSys.GetMapCoordinates(args.Target).Position - shooterPos).Normalized();
+        var direction = offset.Normalized();
         var projectile = PredictedSpawnAtPosition(args.ProjectileId, Transform(args.Performer).Coordinates);
 
         if (TryComp<ProjectileComponent>(projectile, out var projectileComp))
@@ -626,7 +694,7 @@ public abstract partial class SharedVampireSystem
             infect.Prob = Scale(ent, args.InfectChance);
 
         if (TryComp<TimedDespawnComponent>(projectile, out var despawn))
-            despawn.Lifetime = Scale(ent, args.Lifetime);
+            despawn.Lifetime += Scale(ent, args.Lifetime);
 
         _gun.ShootProjectile(projectile, direction, Vector2.Zero, null, args.Performer, SharedGunSystem.ProjectileSpeed / 2);
     }
@@ -644,8 +712,12 @@ public abstract partial class SharedVampireSystem
             BloodAmount = Scale(ent, args.BloodSteal),
             MaxRange = Scale(ent, args.Range),
             Impact = args.Impact,
+            LaunchSound = args.LaunchSound,
+            VictimEffect = args.VictimEffect,
+            LaunchComponents = args.LaunchComponents,
         };
 
+        Audio.PlayPredicted(args.LaunchSound, args.Performer, args.Performer);
         LaunchLunge(args.Performer, TransformSys.ToMapCoordinates(args.Target).Position, lunge);
         args.Handled = true;
     }
@@ -674,7 +746,33 @@ public abstract partial class SharedVampireSystem
         lunge.MaxRange = settings.MaxRange;
         lunge.Speed = settings.Speed;
         lunge.Impact = settings.Impact;
+        lunge.LaunchSound = settings.LaunchSound;
+        lunge.VictimEffect = settings.VictimEffect;
+        lunge.LaunchComponents = settings.LaunchComponents;
         lunge.ImpactTime = Timing.CurTime + TimeSpan.FromSeconds(distance / speed);
+        lunge.NextJumpTime = null;
+        AddLungeComponents(performer, lunge);
+    }
+
+    private void AddLungeComponents(EntityUid uid, VampireLungeComponent lunge)
+    {
+        foreach (var (name, entry) in lunge.LaunchComponents)
+        {
+            if (lunge.Added.ContainsKey(name) || EntityManager.HasComponent(uid, entry.Component.GetType()))
+                continue;
+
+            lunge.Added.Add(name, entry);
+        }
+
+        EntityManager.AddComponents(uid, lunge.Added, false);
+    }
+
+    private void OnLungeShutdown(Entity<VampireLungeComponent> ent, ref ComponentShutdown args)
+    {
+        if (Net.IsClient || TerminatingOrDeleted(ent))
+            return;
+
+        EntityManager.RemoveComponents(ent, ent.Comp.Added);
     }
 
     private void UpdateLunges()
@@ -683,6 +781,15 @@ public abstract partial class SharedVampireSystem
         var query = EntityQueryEnumerator<VampireLungeComponent>();
         while (query.MoveNext(out var uid, out var lunge))
         {
+            if (lunge.NextJumpTime is { } nextJumpTime)
+            {
+                if (now < nextJumpTime)
+                    continue;
+
+                StartNextLungeJump(uid, lunge, now);
+                continue;
+            }
+
             if (now < lunge.ImpactTime)
                 continue;
 
@@ -696,6 +803,9 @@ public abstract partial class SharedVampireSystem
                 Bloodstream.TryBleedOut(body.Owner, lunge.BloodAmount);
                 Stun.TryUpdateParalyzeDuration(body.Owner, TimeSpan.FromSeconds(lunge.StunSeconds));
 
+                if (lunge.VictimEffect is { } victimEffect)
+                    SpawnAttachedTo(victimEffect, body.Owner.ToCoordinates());
+
                 if (lunge.StealBlood && TryComp<VampireComponent>(lunge.Body, out var vampire))
                     AddBlood((lunge.Body, vampire), lunge.BloodAmount);
             }
@@ -706,21 +816,29 @@ public abstract partial class SharedVampireSystem
                 continue;
             }
 
-            var victims = GetLungeVictims(uid, lunge.MaxRange);
-            if (victims.Count == 0)
-            {
-                RemCompDeferred<VampireLungeComponent>(uid);
-                continue;
-            }
-
-            lunge.JumpsLeft--;
-            var next = Random.Pick(victims);
-            var targetPos = TransformSys.GetWorldPosition(next);
-            var distance = Math.Min(lunge.MaxRange, (targetPos - TransformSys.GetWorldPosition(uid)).Length());
-            var speed = lunge.Speed;
-            Dash(uid, targetPos, distance, speed);
-            lunge.ImpactTime = now + lunge.JumpInterval + TimeSpan.FromSeconds(distance / speed);
+            lunge.NextJumpTime = now + lunge.JumpInterval;
         }
+    }
+
+    private void StartNextLungeJump(EntityUid uid, VampireLungeComponent lunge, TimeSpan now)
+    {
+        lunge.NextJumpTime = null;
+
+        var victims = GetLungeVictims(uid, lunge.MaxRange);
+        if (victims.Count == 0)
+        {
+            RemCompDeferred<VampireLungeComponent>(uid);
+            return;
+        }
+
+        lunge.JumpsLeft--;
+        var next = Random.Pick(victims);
+        var targetPos = TransformSys.GetWorldPosition(next);
+        var distance = Math.Min(lunge.MaxRange, (targetPos - TransformSys.GetWorldPosition(uid)).Length());
+        var speed = lunge.Speed;
+        Audio.PlayPvs(lunge.LaunchSound, uid);
+        Dash(uid, targetPos, distance, speed);
+        lunge.ImpactTime = now + TimeSpan.FromSeconds(distance / speed);
     }
 
     private List<EntityUid> GetLungeVictims(EntityUid uid, float range)
@@ -1039,10 +1157,14 @@ public abstract partial class SharedVampireSystem
             BloodAmount = Scale(vampire, args.BloodSteal),
             StealBlood = true,
             Impact = args.Impact,
+            LaunchSound = args.LaunchSound,
+            VictimEffect = args.VictimEffect,
+            LaunchComponents = args.LaunchComponents,
             JumpsLeft = Math.Min(args.MaxJumps, 1 + GetTotalTrophies(vampire) / args.TrophiesPerJump) - 1,
             MaxRange = range,
         };
 
+        Audio.PlayPvs(args.LaunchSound, ent);
         LaunchLunge(ent, TransformSys.GetWorldPosition(Random.Pick(victims)), settings);
     }
 

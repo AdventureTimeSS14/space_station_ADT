@@ -59,7 +59,8 @@ public abstract partial class SharedVampireSystem
         UpdateBiteMarks();
         UpdateBloodSwell();
         UpdateBloodRush();
-        UpdateShadowBoxing();
+        UpdateShadowClones();
+        UpdateExtinguishWaves();
         UpdateMarkedPrey();
         UpdateLunges();
         UpdateDecoys();
