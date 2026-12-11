@@ -270,3 +270,10 @@
   storage:
     back:
     - ADTPlushieMilkyWay
+
+- type: loadout
+  sponsorOnly: true
+  id: ADTPlushieSupernova
+  storage:
+    back:
+    - ADTPlushieSupernova
