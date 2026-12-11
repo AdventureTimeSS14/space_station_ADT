@@ -4,7 +4,7 @@ using Robust.Shared.Serialization;
 
 namespace Content.Shared.ADT.Dissociative;
 
-public sealed partial class DissociativeManifestActionEvent : InstantActionEvent;
+public sealed partial class DissociativeManifestActionEvent : WorldTargetActionEvent;
 
 public sealed partial class DissociativeFrontActionEvent : InstantActionEvent;
 

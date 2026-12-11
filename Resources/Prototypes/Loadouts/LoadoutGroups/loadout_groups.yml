@@ -782,6 +782,8 @@
   loadouts:
   - MimeJumpsuit
   - MimeJumpskirt
+  - ADTMimeJumpsuitShyWhite #ADT Tweak
+  - ADTMimeJumpsuitShyBlack #ADT Tweak
 
 - type: loadoutGroup
   id: MimeBackpack
