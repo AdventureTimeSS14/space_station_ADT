@@ -535,3 +535,13 @@
     sprite: ADT/Clothing/Hands/Modsuit/syndicate_medic.rsi
   - type: Clothing
     sprite: ADT/Clothing/Hands/Modsuit/syndicate_medic.rsi
+
+- type: entity
+  parent: ADTClothingHandsModsuitMedical
+  id: ADTClothingHandsModsuitParamedic
+  name: paramedic MOD gauntlets
+  components:
+  - type: Sprite
+    sprite: ADT/Clothing/Hands/Modsuit/paramedic.rsi
+  - type: Clothing
+    sprite: ADT/Clothing/Hands/Modsuit/paramedic.rsi
