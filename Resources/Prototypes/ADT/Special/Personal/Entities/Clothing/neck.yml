@@ -311,3 +311,13 @@
     sprite: ADT/Special/Personal/Cethet/neckovercoat.rsi
   - type: Item
     size: Normal
+
+- type: entity
+  parent: ADTSponsorClothingNeckBase
+  id: ADTClothingNeckAtmosianMantleShoulder
+  name: atmosian mantle shoulder
+  description: The mantle of a legendary Atmosian. Adds some flair while you burn tritium in the combustion chamber once again.
+  suffix: Sponsor, Elirat1, Wollfee, AlivePillow
+  components:
+  - type: Sprite
+    sprite: ADT/Special/Personal/atmosian_mantle_shoulder.rsi
