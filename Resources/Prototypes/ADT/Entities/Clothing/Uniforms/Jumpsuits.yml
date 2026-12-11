@@ -2120,3 +2120,26 @@
         color: "#2B2B2B"
   - type: StaticPrice
     price: 35
+
+# Mime
+- type: entity
+  parent: ClothingUniformBase
+  id: ADTClothingUniformJumpsuitMimeShyWhite
+  name: shy mime's jumpsuit with white trousers
+  description: ...
+  components:
+  - type: Sprite
+    sprite: ADT/Clothing/Uniforms/Jumpsuit/shy_mime.rsi
+  - type: Clothing
+    sprite: ADT/Clothing/Uniforms/Jumpsuit/shy_mime.rsi
+
+- type: entity
+  parent: ADTClothingUniformJumpsuitMimeShyWhite
+  id: ADTClothingUniformJumpsuitMimeShyBlack
+  name: shy mime's jumpsuit with black trousers
+  description: ...
+  components:
+  - type: Sprite
+    sprite: ADT/Clothing/Uniforms/Jumpsuit/shy_mime_black.rsi
+  - type: Clothing
+    sprite: ADT/Clothing/Uniforms/Jumpsuit/shy_mime_black.rsi
