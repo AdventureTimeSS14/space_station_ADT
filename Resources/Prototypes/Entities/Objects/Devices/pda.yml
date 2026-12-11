@@ -1687,6 +1687,17 @@
        pda-pirate
   - type: Icon
     state: pda-pirate
+  - type: CartridgeLoader
+    uiKey: enum.PdaUiKey.Key
+    diskSpace: 8 # ADT tweak
+  - type: EntityTableContainerFill
+    containers:
+      preinstalled-program-container: !type:AllSelector
+        children:
+        - id: CrewManifestCartridge
+        - id: NotekeeperCartridge
+        - id: NewsReaderCartridge
+        - id: AstroNavCartridge
 
 - type: entity
   parent: [BasePDA, SelectableLock]
