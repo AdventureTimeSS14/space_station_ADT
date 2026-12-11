@@ -18277,3 +18277,13 @@ Entries:
     id: 2179
     pr_number: 3805
     time: '2026-12-11T19:02:05Z'
+  - author: Cethet
+    changes:
+      - {message: что добавили, type: Add}
+      - {message: что убрали, type: Remove}
+      - {message: что подправили, type: Tweak}
+      - {message: что исправили, type: Fix}
+      - {message: Добавлены спонсорские вещи sharpteeth и Cethet, type: Add}
+    id: 2180
+    pr_number: 3787
+    time: '2026-12-11T20:35:15Z'
