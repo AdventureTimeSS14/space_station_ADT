@@ -1,6 +1,7 @@
 using System.Linq;
 using System.Numerics;
 using System.Text;
+using Content.Client.Stylesheets;
 using Content.Client.UserInterface.Controls;
 using Content.Shared.ADT.VendingMachines;
 using Content.Shared.Clothing.Components;
@@ -43,7 +44,6 @@ public sealed partial class FancyVendingMachineMenu : FancyWindow
     private int _machineCredits;
     private int _userBalance;
     private string? _selectedCategory;
-    private Label? _emptyLabel;
 
     public event Action<VendingMachineInventoryEntry, int, Color?>? OnItemSelected;
     public Action? OnWithdraw;
@@ -185,11 +185,7 @@ public sealed partial class FancyVendingMachineMenu : FancyWindow
         CreditsLabel.Text = Loc.GetString("vending-ui-credits-amount", ("credits", credits));
         WithdrawButton.Disabled = credits == 0;
 
-        if (_emptyLabel != null)
-        {
-            MainContainer.RemoveChild(_emptyLabel);
-            _emptyLabel = null;
-        }
+        EmptyLabel.Visible = inventory.Count == 0;
 
         if (inventory.Count == 0)
         {
@@ -198,16 +194,6 @@ public sealed partial class FancyVendingMachineMenu : FancyWindow
             CategoryBarPanel.Visible = false;
             VendingContents.PopulateList([]);
             _cachedItems.Clear();
-
-            _emptyLabel = new Label()
-            {
-                Text = Loc.GetString("vending-machine-component-try-eject-out-of-stock"),
-                Margin = new Thickness(4, 8),
-                HorizontalExpand = true,
-                HorizontalAlignment = HAlignment.Center
-            };
-
-            MainContainer.AddChild(_emptyLabel);
             return;
         }
 
@@ -362,14 +348,15 @@ public sealed partial class FancyVendingMachineMenu : FancyWindow
         {
             var button = new Button
             {
-                Margin = new Thickness(4, 2),
-                StyleBoxOverride = GetCategoryButtonStyle(category.Id == _selectedCategory),
+                ToggleMode = true,
+                Pressed = category.Id == _selectedCategory,
+                ToolTip = category.Name,
             };
+            button.AddStyleClass(StyleClass.ButtonSquare);
 
             var content = new BoxContainer
             {
                 Orientation = BoxContainer.LayoutOrientation.Horizontal,
-                Margin = new Thickness(8, 4),
             };
 
             if (!string.IsNullOrEmpty(category.IconProto) &&
@@ -377,8 +364,8 @@ public sealed partial class FancyVendingMachineMenu : FancyWindow
             {
                 var icon = new VendingItemIcon
                 {
-                    MinSize = new Vector2(29, 29),
-                    Margin = new Thickness(0, 0, 6, 0),
+                    MinSize = new Vector2(24, 24),
+                    Margin = new Thickness(0, 0, 4, 0),
                 };
                 icon.SetPrototype(iconProto);
                 content.AddChild(icon);
@@ -387,6 +374,8 @@ public sealed partial class FancyVendingMachineMenu : FancyWindow
             content.AddChild(new Label
             {
                 Text = category.Name,
+                ClipText = true,
+                HorizontalExpand = true,
                 VerticalAlignment = VAlignment.Center,
             });
 
@@ -401,18 +390,6 @@ public sealed partial class FancyVendingMachineMenu : FancyWindow
 
             CategoryBar.AddChild(button);
         }
-    }
-
-    private static StyleBox GetCategoryButtonStyle(bool selected)
-    {
-        return new StyleBoxFlat
-        {
-            BackgroundColor = selected ? Color.FromHex("#2A2A2E") : Color.Transparent,
-            BorderColor = selected ? Color.FromHex("#4A4A52") : Color.Transparent,
-            BorderThickness = new Thickness(1),
-            ContentMarginLeftOverride = 0,
-            ContentMarginRightOverride = 0,
-        };
     }
 
     private static int CompareCategories(VendingCategoryInfo left, VendingCategoryInfo right)

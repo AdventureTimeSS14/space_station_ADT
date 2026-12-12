@@ -6,8 +6,7 @@
     SetSize="460 340">
     <BoxContainer
         Orientation="Vertical"
-        Margin="10"
-        SeparationOverride="8">
+        SeparationOverride="5">
         <vending:ClothingColorPicker
             Name="Picker"/>
         <Button
