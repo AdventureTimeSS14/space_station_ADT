@@ -1,0 +1,7 @@
+- type: entity
+  parent: MobStatusEffectDebuff
+  id: StatusEffectVampirePacified
+  name: vampire pacification
+  components:
+  - type: VampirePacifiedStatusEffect
+    effect: EffectVampirePacify

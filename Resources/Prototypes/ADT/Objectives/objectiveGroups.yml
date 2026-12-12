@@ -45,8 +45,7 @@
 - type: weightedRandom
   id: TraitorLightObjectiveGroupState
   weights:
-    EscapeShuttleObjective: 0.6
-    DieObjective: 0.05
+    EscapeShuttleObjective: 1
 
 - type: weightedRandom
   id: TraitorLightObjectiveGroupSocial

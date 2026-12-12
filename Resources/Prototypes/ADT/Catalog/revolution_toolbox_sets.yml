@@ -7,16 +7,21 @@
     state: icon-open
   content:
   - ADTEmagHandMade
-  - WeaponPistolMk58
+  - SyndicateJawsOfLife
+  - C4
+  - C4
+  - C4
   - ToolboxSyndicateFilled
-  - ToolboxSyndicateFilled
-  - ClothingBeltUtilityEngineering
-  - ClothingBeltUtilityEngineering
+  - ClothingHandsGlovesColorYellow
+  - ClothingHandsGlovesColorYellow
   - ClothingBeltUtilityEngineering
   - ClothingBeltUtilityEngineering
   - ClothingHeadHatWelding
   - ClothingHeadHatWelding
-  - ClothingHeadHatWelding
+  - FireAxe
+  - FireAxe
+  - Sledgehammer
+  - Sledgehammer
 
 - type: thiefBackpackSet
   id: ADTSubversion
@@ -51,35 +56,23 @@
     sprite: /Textures/Objects/Weapons/Guns/Shotguns/hm_pistol.rsi
     state: bolt-open
   content:
-  - WeaponShotgunSawn
-  - WeaponShotgunSawn
-  - WeaponShotgunKammerer
-  - BoxLethalshot
-  - ADTWeaponPistolDesertEagle
-  - MagazineMagnum
-  - MagazineMagnum
-  - WeaponRevolverInspector
-  - WeaponRevolverInspector
-  - WeaponRevolverPirate
-  - WeaponPistolViper
+  - WeaponRifleAk
   - WeaponRifleAk
   - MagazineLightRifle
   - MagazineLightRifle
   - MagazineLightRifle
-  - ADTAttachmentSuppressor
-  - ADTAttachmentSuppressor
-  - WeaponLaserGun
-  - WeaponLaserGun
-  - ADTAttachmentLaserSight
-  - ADTAttachmentLaserSight
-  - Cutlass
-  - Cutlass
-  - Cutlass
-  - FireAxe
-  - FireAxe
-  - Sledgehammer
-  - Sledgehammer
-  - Sledgehammer
+  - MagazineLightRifle
+  - WeaponShotgunKammerer
+  - WeaponShotgunSawn
+  - WeaponShotgunSawn
+  - BoxLethalshot
+  - BoxLethalshot
+  - WeaponPistolMk58
+  - WeaponPistolMk58
+  - MagazinePistol
+  - MagazinePistol
+  - MagazinePistol
+  - MagazinePistol
 
 - type: thiefBackpackSet
   id: ADTCluwneRev
@@ -128,34 +121,35 @@
     sprite: /Textures/Objects/Weapons/Melee/stunbaton.rsi
     state: stunbaton_off
   content:
-  - ADTClothingOuterArmorVestHidden
-  - ADTClothingOuterArmorVestHidden
-  - ADTClothingOuterArmorVestHidden
-  - ADTClothingOuterArmorVestHidden
-  - ClothingOuterArmorBasic
-  - ClothingOuterArmorBasic
-  - ClothingOuterArmorBasic
-  - ClothingOuterArmorReflective
-  - ClothingOuterArmorReflective
-  - ClothingOuterArmorRiot
   - ClothingOuterArmorBulletproof
   - ClothingOuterArmorBulletproof
-  - ClothingOuterVestWeb
+  - ClothingOuterArmorReflective
+  - ClothingOuterArmorReflective
+  - ADTClothingOuterArmorVestHidden
+  - ADTClothingOuterArmorVestHidden
+  - ClothingHeadHelmetBasic
+  - ClothingHeadHelmetBasic
+  - ClothingHeadHelmetBasic
+  - ClothingHeadHelmetBasic
+  - ClothingMaskGas
+  - ClothingMaskGas
+  - ClothingMaskGas
+  - ClothingMaskGas
+  - ClothingEyesGlassesSunglasses
+  - ClothingEyesGlassesSunglasses
+  - ClothingEyesGlassesSunglasses
+  - ClothingEyesGlassesSunglasses
+  - ClothingHandsGlovesCombat
+  - ClothingHandsGlovesCombat
+  - ADTStimulantBox
+  - ADTStimulantBox
+  - Stunbaton
+  - Stunbaton
+  - Bola
+  - Bola
+  - Bola
+  - Bola
   - BoxZiptie
-  - Bola
-  - Bola
-  - Bola
-  - Bola
-  - Bola
-  - Bola
-  - Stunbaton
-  - Stunbaton
-  - Stunbaton
-  - ADTBookPTSD
-  - ADTBookPTSD
-  - ADTBookPTSD
-  - ADTStimulantBox
-  - ADTStimulantBox
 
 - type: thiefBackpackSet
   id: ADTMedRev
