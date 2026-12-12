@@ -28,6 +28,9 @@ public sealed partial class HandEmotePrototype : IPrototype
     public EntProtoId? PerformEffect;
 
     [DataField]
+    public EntProtoId? InitiatorPerformEffect;
+
+    [DataField]
     public SoundSpecifier? Sound;
 
     [DataField]

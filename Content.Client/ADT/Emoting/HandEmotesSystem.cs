@@ -1,44 +1,46 @@
+using Content.Client._RMC14.Atmos;
+using Content.Client.Buckle;
 using Content.Client.UserInterface.Controls;
 using Content.Shared.ADT.CCVar;
 using Content.Shared.ADT.Emoting;
+using Content.Shared.ADT.Systems.PickupHumans;
+using Content.Shared.Bed.Sleep;
 using Content.Shared.Interaction;
 using Robust.Client.Player;
 using Robust.Shared.Configuration;
-using Robust.Shared.Timing;
 
 namespace Content.Client.ADT.Emoting;
 
-public sealed class HandEmotesUiSystem : EntitySystem
+public sealed class HandEmotesSystem : SharedHandEmotesSystem
 {
-    [Dependency] private readonly IConfigurationManager _cfg = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly IPlayerManager _player = default!;
-    [Dependency] private readonly HandEmotesSystem _handEmotes = default!;
-    [Dependency] private readonly SharedInteractionSystem _interaction = default!;
+    [Dependency] private IConfigurationManager _cfg = default!;
+    [Dependency] private IPlayerManager _player = default!;
 
     private SimpleRadialMenu? _menu;
-    private EntityUid? _menuTarget;
 
     public override void Initialize()
     {
         base.Initialize();
 
-        SubscribeLocalEvent<HandEmotesComponent, HandEmoteWheelRequestEvent>(OnWheelRequest);
+        SubscribeLocalEvent<HandEmotesComponent, InteractHandEvent>(OnInteractHand,
+            after: new[] { typeof(BuckleSystem), typeof(RMCFlammableSystem), typeof(SleepingSystem), typeof(PickupHumansSystem) });
     }
 
-    private void OnWheelRequest(Entity<HandEmotesComponent> ent, ref HandEmoteWheelRequestEvent args)
+    public override void Shutdown()
     {
-        if (!_timing.IsFirstTimePredicted || _player.LocalEntity != ent.Owner)
+        base.Shutdown();
+
+        CloseMenu();
+    }
+
+    protected override void OpenWheel(EntityUid user, EntityUid target)
+    {
+        if (!Timing.IsFirstTimePredicted || _player.LocalEntity != user)
             return;
 
-        OpenWheel(args.Target);
-    }
-
-    private void OpenWheel(EntityUid target)
-    {
         CloseMenu();
 
-        var emotes = _handEmotes.GetAvailableEmotes(target);
+        var emotes = GetAvailableEmotes(target);
         var models = new List<RadialMenuOptionBase>(emotes.Count);
         foreach (var emote in emotes)
         {
@@ -50,7 +52,6 @@ public sealed class HandEmotesUiSystem : EntitySystem
             });
         }
 
-        _menuTarget = target;
         _menu = new SimpleRadialMenu();
         _menu.SetButtons(models);
         _menu.OnClose += CloseMenu;
@@ -71,23 +72,7 @@ public sealed class HandEmotesUiSystem : EntitySystem
         if (Deleted(target))
             return;
 
-        RaisePredictiveEvent(new HandEmoteSelectedEvent(GetNetEntity(target), emote.ID));
-    }
-
-    public override void Update(float frameTime)
-    {
-        base.Update(frameTime);
-
-        if (_menu == null)
-            return;
-
-        if (_player.LocalEntity is not { } user ||
-            _menuTarget is not { } target ||
-            Deleted(target) ||
-            !_interaction.InRangeUnobstructed(user, target))
-        {
-            CloseMenu();
-        }
+        RaisePredictiveEvent(new RequestHandEmoteEvent(GetNetEntity(target), emote.ID));
     }
 
     private void CloseMenu()
@@ -95,7 +80,6 @@ public sealed class HandEmotesUiSystem : EntitySystem
         if (_menu == null)
             return;
 
-        _menuTarget = null;
         _menu.OnClose -= CloseMenu;
         _menu.Dispose();
         _menu = null;

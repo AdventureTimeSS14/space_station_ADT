@@ -2,14 +2,15 @@
 // Copyright (c) 2026 RMC-14, https://github.com/RMC-14/RMC-14
 
 using System.Numerics;
+using Content.Shared.ActionBlocker;
 using Content.Shared.Coordinates;
 using Content.Shared.Humanoid;
 using Content.Shared.IdentityManagement;
-using Content.Shared.ActionBlocker;
 using Content.Shared.Interaction;
 using Content.Shared.Movement.Events;
 using Content.Shared.Popups;
 using Content.Shared.Weapons.Melee;
+using Content.Shared.Weapons.Melee.Events;
 using Content.Shared.Whitelist;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Network;
@@ -19,33 +20,36 @@ using Robust.Shared.Timing;
 
 namespace Content.Shared.ADT.Emoting;
 
-public sealed class HandEmotesSystem : EntitySystem
+public abstract class SharedHandEmotesSystem : EntitySystem
 {
     [Dependency] private INetManager _net = default!;
-    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] protected IGameTiming Timing = default!;
     [Dependency] private IPrototypeManager _prototype = default!;
+    [Dependency] private ActionBlockerSystem _actionBlocker = default!;
     [Dependency] private EntityWhitelistSystem _whitelist = default!;
     [Dependency] private RotateToFaceSystem _rotate = default!;
-    [Dependency] private ActionBlockerSystem _actionBlocker = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private SharedInteractionSystem _interaction = default!;
     [Dependency] private SharedMeleeWeaponSystem _melee = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
 
-    private const float InteractRange = 1f;
+    public const float InteractRange = 1f;
 
     public override void Initialize()
     {
         base.Initialize();
 
-        SubscribeLocalEvent<HandEmotesComponent, InteractHandEvent>(OnInteractHand);
-        SubscribeAllEvent<HandEmoteSelectedEvent>(OnEmoteSelected);
+        SubscribeAllEvent<RequestHandEmoteEvent>(OnRequestHandEmote);
         SubscribeLocalEvent<HandEmotesComponent, MoveInputEvent>(OnMoveInput);
         SubscribeLocalEvent<HandEmotesComponent, ComponentShutdown>(OnShutdown);
     }
 
-    private void OnInteractHand(Entity<HandEmotesComponent> ent, ref InteractHandEvent args)
+    protected virtual void OpenWheel(EntityUid user, EntityUid target)
+    {
+    }
+
+    protected void OnInteractHand(Entity<HandEmotesComponent> ent, ref InteractHandEvent args)
     {
         if (args.Handled)
             return;
@@ -60,9 +64,7 @@ public sealed class HandEmotesSystem : EntitySystem
                 return;
 
             args.Handled = true;
-
-            var wheelEv = new HandEmoteWheelRequestEvent(ent.Owner);
-            RaiseLocalEvent(user, ref wheelEv);
+            OpenWheel(user, ent.Owner);
             return;
         }
 
@@ -80,7 +82,7 @@ public sealed class HandEmotesSystem : EntitySystem
             return;
         }
 
-        PerformEmote(ent, (user, userComp), emote);
+        PerformEmote(ent, (user, userComp), emote, user);
     }
 
     public bool CanOpenWheel(EntityUid user, EntityUid target)
@@ -121,7 +123,7 @@ public sealed class HandEmotesSystem : EntitySystem
         return available;
     }
 
-    private void OnEmoteSelected(HandEmoteSelectedEvent args, EntitySessionEventArgs session)
+    private void OnRequestHandEmote(RequestHandEmoteEvent args, EntitySessionEventArgs session)
     {
         if (session.SenderSession.AttachedEntity is not { } user)
             return;
@@ -139,7 +141,7 @@ public sealed class HandEmotesSystem : EntitySystem
         if (!GetAvailableEmotes(target.Value).Exists(emote => emote.ID == args.Emote))
             return;
 
-        if (!_interaction.InRangeUnobstructed(user, target.Value))
+        if (!_interaction.InRangeUnobstructed(user, target.Value, InteractRange))
         {
             _popup.PopupEntity(Loc.GetString("adt-hand-emotes-get-closer"), user, user);
             return;
@@ -184,7 +186,7 @@ public sealed class HandEmotesSystem : EntitySystem
 
         if (!emote.RequiresConsent)
         {
-            PerformEmote(ent, target, emote);
+            PerformEmote(ent, target, emote, ent.Owner);
             return;
         }
 
@@ -193,7 +195,7 @@ public sealed class HandEmotesSystem : EntitySystem
 
         ent.Comp.Active = true;
         ent.Comp.Target = target.Owner;
-        ent.Comp.LeaveHangingAt = _timing.CurTime + ent.Comp.LeftHangingDelay;
+        ent.Comp.LeaveHangingAt = Timing.CurTime + ent.Comp.LeftHangingDelay;
         ent.Comp.Emote = emoteId;
 
         if (_net.IsServer)
@@ -240,7 +242,7 @@ public sealed class HandEmotesSystem : EntitySystem
         Dirty(ent);
     }
 
-    private void PerformEmote(Entity<HandEmotesComponent> ent, Entity<HandEmotesComponent> user, HandEmotePrototype emote)
+    private void PerformEmote(Entity<HandEmotesComponent> ent, Entity<HandEmotesComponent> user, HandEmotePrototype emote, EntityUid predictedBy)
     {
         var initiator = ent.Owner;
         var responder = user.Owner;
@@ -252,23 +254,35 @@ public sealed class HandEmotesSystem : EntitySystem
         if (emote.RequiresConsent)
             _rotate.TryFaceCoordinates(responder, _transform.GetMapCoordinates(initiator).Position);
 
+        var responderMessage = Loc.GetString(emote.ResponderMessage,
+            ("ent", initiatorName),
+            ("user", initiatorName),
+            ("target", initiatorName));
+
+        _popup.PopupEntity(responderMessage, responder, responder, PopupType.Medium);
+
+        var initiatorMessage = Loc.GetString(emote.InitiatorMessage,
+            ("ent", initiatorName),
+            ("user", initiatorName),
+            ("target", responderName));
+
+        _popup.PopupEntity(initiatorMessage, initiator, initiator, PopupType.Medium);
+
+        _audio.PlayPredicted(emote.Sound, responder, predictedBy);
+
+        if (emote.ResponderLunge)
+            Lunge(responder, initiator, predictedBy);
+
+        Lunge(initiator, responder, predictedBy);
+
+        if (emote.PerformEffect is { } performEffect)
+            PredictedSpawnAttachedTo(performEffect, responder.ToCoordinates());
+
+        if (emote.InitiatorPerformEffect is { } initiatorPerformEffect)
+            PredictedSpawnAttachedTo(initiatorPerformEffect, initiator.ToCoordinates());
+
         if (_net.IsServer)
         {
-            var responderMessage = Loc.GetString(emote.ResponderMessage,
-                ("ent", initiatorName),
-                ("user", initiatorName),
-                ("target", initiatorName));
-
-            _popup.PopupEntity(responderMessage, responder, responder, PopupType.Medium);
-            _audio.PlayPvs(emote.Sound, responder);
-
-            var initiatorMessage = Loc.GetString(emote.InitiatorMessage,
-                ("ent", initiatorName),
-                ("user", initiatorName),
-                ("target", responderName));
-
-            _popup.PopupEntity(initiatorMessage, initiator, initiator, PopupType.Medium);
-
             var othersMessage = Loc.GetString(emote.OthersMessage,
                 ("ent", initiatorName),
                 ("user", initiatorName),
@@ -276,27 +290,27 @@ public sealed class HandEmotesSystem : EntitySystem
 
             var others = Filter.PvsExcept(responder).RemovePlayerByAttachedEntity(initiator);
             _popup.PopupEntity(othersMessage, initiator, others, true, PopupType.Medium);
-
-            if (emote.ResponderLunge)
-                Lunge(responder, initiator);
-
-            Lunge(initiator, responder);
-
-            if (emote.PerformEffect is { } performEffect)
-                Spawn(performEffect, _transform.GetMapCoordinates(responder));
         }
 
         CancelHandEmotes(ent);
         CancelHandEmotes(user);
     }
 
-    private void Lunge(EntityUid user, EntityUid target)
+    private void Lunge(EntityUid user, EntityUid target, EntityUid predictedBy)
     {
         var userXform = Transform(user);
         var targetPos = _transform.GetWorldPosition(target);
         var localPos = Vector2.Transform(targetPos, _transform.GetInvWorldMatrix(userXform));
         localPos = userXform.LocalRotation.RotateVec(localPos);
-        _melee.DoLunge(user, target, Angle.Zero, localPos, null, false);
+
+        if (_net.IsClient || user == predictedBy)
+        {
+            _melee.DoLunge(user, target, Angle.Zero, localPos, null, user == predictedBy);
+            return;
+        }
+
+        var filter = Filter.Pvs(user, entityManager: EntityManager).RemovePlayerByAttachedEntity(predictedBy);
+        RaiseNetworkEvent(new MeleeLungeEvent(GetNetEntity(user), GetNetEntity(target), Angle.Zero, localPos, null), filter);
     }
 
     public override void Update(float frameTime)
@@ -304,7 +318,7 @@ public sealed class HandEmotesSystem : EntitySystem
         if (_net.IsClient)
             return;
 
-        var time = _timing.CurTime;
+        var time = Timing.CurTime;
         var query = EntityQueryEnumerator<ADTActiveHandEmoteComponent, HandEmotesComponent>();
         while (query.MoveNext(out var uid, out _, out var comp))
         {

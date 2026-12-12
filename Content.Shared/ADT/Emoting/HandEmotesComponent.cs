@@ -9,7 +9,7 @@ using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
 namespace Content.Shared.ADT.Emoting;
 
 [RegisterComponent, NetworkedComponent, AutoGenerateComponentState, AutoGenerateComponentPause]
-[Access(typeof(HandEmotesSystem))]
+[Access(typeof(SharedHandEmotesSystem))]
 public sealed partial class HandEmotesComponent : Component
 {
     [DataField, AutoNetworkedField]
@@ -32,21 +32,18 @@ public sealed partial class HandEmotesComponent : Component
 }
 
 [RegisterComponent]
-[Access(typeof(HandEmotesSystem))]
+[Access(typeof(SharedHandEmotesSystem))]
 public sealed partial class ADTActiveHandEmoteComponent : Component;
 
 [Serializable, NetSerializable]
-public sealed class HandEmoteSelectedEvent : EntityEventArgs
+public sealed class RequestHandEmoteEvent : EntityEventArgs
 {
     public readonly NetEntity Target;
     public readonly ProtoId<HandEmotePrototype> Emote;
 
-    public HandEmoteSelectedEvent(NetEntity target, ProtoId<HandEmotePrototype> emote)
+    public RequestHandEmoteEvent(NetEntity target, ProtoId<HandEmotePrototype> emote)
     {
         Target = target;
         Emote = emote;
     }
 }
-
-[ByRefEvent]
-public readonly record struct HandEmoteWheelRequestEvent(EntityUid Target);

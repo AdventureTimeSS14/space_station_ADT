@@ -5,6 +5,8 @@
     sprite: ADT/Effects/hand_emotes.rsi
     state: emote_hug
   priority: 4
+  performEffect: ADTEffectHug
+  initiatorPerformEffect: ADTEffectHug
   requiresConsent: false
   responderLunge: false
   sound:
