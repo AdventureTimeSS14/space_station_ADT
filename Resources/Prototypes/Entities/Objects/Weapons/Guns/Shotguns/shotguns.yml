@@ -84,7 +84,7 @@
     availableModes:
     - FullAuto
     soundGunshot:
-      path: /Audio/Corvax/Weapons/Guns/Gunshots/shotgun_auto.ogg # Corvax-Guns
+      path: /Audio/ADT/Weapons/Guns/Gunshots/gun_shotgun_automatic.ogg
     soundEmpty:
       path: /Audio/Weapons/Guns/Empty/empty.ogg
   - type: ItemSlots
@@ -160,6 +160,8 @@
   - type: GunRequiresWield #remove when inaccuracy on spreads is fixed
   - type: Gun
     fireRate: 3
+    soundGunshot:
+      path: /Audio/ADT/Weapons/Guns/Gunshots/shotgun.ogg
   # ADT-Tweak start
   # - type: RunAndGunSpreadModifier
     # modifier: 0.3
@@ -210,11 +212,17 @@
     sprite: Objects/Weapons/Guns/Shotguns/enforcer_inhands_64x.rsi
   - type: BallisticAmmoProvider
     capacity: 7 #ADT tweak
+    soundRack:
+      path: /Audio/Weapons/Guns/Cock/ltrifle_cock.ogg
+    soundInsert:
+      path: /Audio/Weapons/Guns/MagIn/shotgun_insert.ogg
   - type: GunRequiresWield #remove when inaccuracy on spreads is fixed
   - type: Gun # Corvax-Guns
     fireRate: 1.5
     soundGunshot:
-      path: /Audio/Corvax/Weapons/Guns/Gunshots/shotgun_metal.ogg
+      path: /Audio/ADT/Weapons/Guns/Gunshots/gun_shotgun_automatic.ogg
+    soundEmpty:
+      path: /Audio/Weapons/Guns/Empty/empty.ogg
   - type: MeleeWeapon #ADT_Tweak. Для ШТЫКОВОЙ
     resetOnHandSelected: false
     attackRate: 1
@@ -271,6 +279,13 @@
   - type: GunRequiresWield #remove when inaccuracy on spreads is fixed
   - type: Gun
     fireRate: 1.25
+    soundGunshot:
+      path: /Audio/ADT/Weapons/Guns/Gunshots/shotgun.ogg
+    soundEmpty:
+      path: /Audio/Weapons/Guns/Empty/empty.ogg
+  - type: PumpAction
+    sound:
+      collection: CockPumpAction
   # ADT-Tweak start
   # - type: RunAndGunSpreadModifier
     # modifier: 0.3
@@ -291,6 +306,8 @@
     - WeaponShotgunKammerer
   - type: BallisticAmmoProvider
     capacity: 7 #ADT tweak
+    soundInsert:
+      path: /Audio/Weapons/Guns/MagIn/shotgun_insert.ogg
 
 - type: entity
   name: sawn-off shotgun

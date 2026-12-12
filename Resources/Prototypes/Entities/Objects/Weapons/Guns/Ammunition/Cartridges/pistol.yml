@@ -25,6 +25,13 @@
   components:
   - type: CartridgeAmmo
     proto: BulletPistol
+  - type: Sprite
+    layers:
+      - state: base
+        map: [ "enum.AmmoVisualLayers.Base" ]
+      - state: tip
+        map: [ "enum.AmmoVisualLayers.Tip" ]
+        color: "#3F47DB"
 
 - type: entity
   parent: BaseCartridgePistol
@@ -33,7 +40,10 @@
   description: Arguably the most popular caliber on the market, used by all manner of pistols and submachine guns. Practice ammunition fires a chalk projectile that stings a little, but otherwise causes no lasting damage.
   components:
   - type: CartridgeAmmo
-    proto: BulletPistolPractice
+    # ADT-Tweak Start
+    # proto: BulletPistolPractice
+    # ADT-Tweak End
+    proto: BulletPistolTracePractice # ADT tweak
   -  type: Sprite
      layers:
        - state: base
@@ -49,7 +59,10 @@
   description: Arguably the most popular caliber on the market, used by all manner of pistols and submachine guns. Incendiary ammunition contains a self-igniting compound that sets targets ablaze.
   components:
   - type: CartridgeAmmo
-    proto: BulletPistolIncendiary
+    # ADT-Tweak Start
+    # proto: BulletPistolIncendiary
+    # ADT-Tweak End
+    proto: BulletPistolTraceIncendiary # ADT tweak
   - type: Sprite
     layers:
       - state: base
@@ -65,7 +78,10 @@
   parent: BaseCartridgePistol
   components:
   - type: CartridgeAmmo
-    proto: BulletPistolUranium
+    # ADT-Tweak Start
+    # proto: BulletPistolUranium
+    # ADT-Tweak End
+    proto: BulletPistolTraceUranium # ADT tweak
   - type: Sprite
     layers:
       - state: base

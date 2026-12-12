@@ -291,7 +291,7 @@
     # ADT: added burst mode
     - Burst
     soundGunshot:
-      path: /Audio/Weapons/Guns/Gunshots/mk58.ogg
+      path: /Audio/Weapons/Guns/Gunshots/pistol.ogg
   - type: StealTarget
     stealGroup: OfficerHandgun
 # ADT TWEAK START
