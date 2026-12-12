@@ -31,8 +31,8 @@
         Caustic: 0.5    #  -> Caustic: 0.5
         # ADT-Tweak-End
   - type: ClothingSpeedModifier
-    walkModifier: 0.7
-    sprintModifier: 0.7
+    walkModifier: 0.75 # ADT tweak 0.7 -> 0.75
+    sprintModifier: 0.75 # ADT tweak 0.7 -> 0.75
   - type: HeldSpeedModifier
   - type: ToggleableClothing
     clothingPrototype: ClothingHeadHelmetHardsuitAtmos
@@ -73,8 +73,8 @@
   - type: StaminaResistance
     damageCoefficient: 0.9
   - type: ClothingSpeedModifier
-    walkModifier: 0.75 # 0.7 -> 0.75
-    sprintModifier: 0.75 # 0.7 -> 0.75
+    walkModifier: 0.8 # ADT tweak 0.75 -> 0.8
+    sprintModifier: 0.8 # ADT tweak 0.75 -> 0.8
   # ADT-Tweak-End
   - type: HeldSpeedModifier
   - type: ToggleableClothing
@@ -144,8 +144,8 @@
         Radiation: 0.3
         Caustic: 0.7
   - type: ClothingSpeedModifier
-    walkModifier: 0.75
-    sprintModifier: 0.75
+    walkModifier: 0.8 # ADT tweak 0.75 -> 0.8
+    sprintModifier: 0.8 # ADT tweak 0.75 -> 0.8
   - type: HeldSpeedModifier
   - type: ToggleableClothing
     clothingPrototype: ClothingHeadHelmetHardsuitSalvage
@@ -252,15 +252,15 @@
 # Start ADT Tweak
         Blunt: 0.7
         Slash: 0.7
-        Heat: 0.8
         Piercing: 0.55
+        Heat: 0.8
         Caustic: 0.7
   - type: StaminaResistance
     damageCoefficient: 0.8
 # End ADT Tweak
   - type: ClothingSpeedModifier
-    walkModifier: 0.75
-    sprintModifier: 0.75
+    walkModifier: 0.8 # ADT tweak 0.75 -> 0.8
+    sprintModifier: 0.8 # ADT tweak 0.75 -> 0.8
   - type: HeldSpeedModifier
   - type: ToggleableClothing
     clothingPrototype: ClothingHeadHelmetHardsuitSecurity
@@ -364,14 +364,14 @@
   # ADT-Tweak-Start
         Blunt: 0.6
         Slash: 0.6
-        Heat: 0.65
+        Heat: 0.75
         Piercing: 0.5
         Caustic: 0.7
   - type: StaminaResistance
     damageCoefficient: 0.7
   - type: ClothingSpeedModifier
-    walkModifier: 0.75
-    sprintModifier: 0.75
+    walkModifier: 0.8 # ADT tweak 0.75 -> 0.8
+    sprintModifier: 0.8 # ADT tweak 0.75 -> 0.8
   - type: FireProtection
     reduction: 0.4
   - type: ExplosionResistance
@@ -553,8 +553,8 @@
   - type: ExplosionResistance
     damageCoefficient: 0.1
   - type: ClothingSpeedModifier
-    walkModifier: 0.75
-    sprintModifier: 0.75
+    walkModifier: 0.8 # ADT tweak 0.75 -> 0.8
+    sprintModifier: 0.8 # ADT tweak 0.75 -> 0.8
   - type: HeldSpeedModifier
   - type: Item
     # size: Huge
@@ -597,7 +597,7 @@
         Blunt: 0.6
         Slash: 0.5
         Piercing: 0.5
-        Heat: 0.8
+        Heat: 0.7
         Radiation: 0.5
         Caustic: 0.6
 # Start ADT Tweak
@@ -605,8 +605,8 @@
     damageCoefficient: 0.7
 # End ADT Tweak
   - type: ClothingSpeedModifier
-    walkModifier: 0.75 # ADT tweak
-    sprintModifier: 0.75 # ADT tweak
+    walkModifier: 0.8
+    sprintModifier: 0.8
   - type: HeldSpeedModifier
   - type: ToggleableClothing
     clothingPrototype: ClothingHeadHelmetHardsuitSecurityRed

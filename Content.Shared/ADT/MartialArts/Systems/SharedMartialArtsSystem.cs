@@ -29,6 +29,7 @@ using System.Linq;
 using Content.Shared.ADT.Areas;
 using Content.Shared.ADT.Grab;
 using Content.Shared.ADT.MartialArts;
+using Content.Shared.ADT.Training;
 using Content.Shared.Changeling.Components;
 using Content.Shared.Stealth.Components;
 using Content.Shared.Heretic;
@@ -124,6 +125,7 @@ public abstract partial class SharedMartialArtsSystem : EntitySystem
     [Dependency] private readonly ThrownItemSystem _thrownItem = default!;
     [Dependency] private readonly EntityWhitelistSystem _whitelist = default!;
     [Dependency] private readonly SharedPhysicsSystem _physics = default!;
+    [Dependency] private readonly TrainingProgressSystem _trainingProgress = default!;
 
     public static readonly EntProtoId MartsGenericSlow = "MartialArtsGenericSlowdownEffect";
 
@@ -454,7 +456,7 @@ public abstract partial class SharedMartialArtsSystem : EntitySystem
 
     private void OnShotAttempt(Entity<MartialArtsKnowledgeComponent> ent, ref ShotAttemptedEvent args)
     {
-        if (ent.Comp.MartialArtsForm != MartialArtsForms.SleepingCarp)
+        if (ent.Comp.MartialArtsForm != MartialArtsForms.SleepingCarp || ent.Comp.Blocked)
             return;
         _popupSystem.PopupClient(Loc.GetString("gun-disabled"), ent, ent);
         args.Cancel();
@@ -558,7 +560,7 @@ public abstract partial class SharedMartialArtsSystem : EntitySystem
             case MartialArtsForms.CloseQuartersCombat:
                 var itcryeverytime =
                     new CanDoCQCEvent();
-                  /*
+                /*
                 var riposte = EnsureComp<RiposteeComponent>(user);
                 riposte.Data.TryAdd("CQC",
                     new(0.1f,
@@ -598,6 +600,7 @@ public abstract partial class SharedMartialArtsSystem : EntitySystem
         Dirty(user, martialArtsKnowledgeComponent);
         Dirty(user, canPerformComboComponent);
         Dirty(user, pullerComponent);
+        _trainingProgress.RefreshTier(user);
         return true;
     }
 

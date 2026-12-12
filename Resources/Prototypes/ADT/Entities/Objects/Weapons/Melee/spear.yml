@@ -1,7 +1,33 @@
 - type: entity
-  name: reinforced plasma spear
+  name: spear
   parent: Spear
-  id: SpearReinforcedPlasma
+  id: ADTSpearReinforcedBase
+  abstract: true
+  description: Definition of a Classic. Keeping murder affordable since 200,000 BCE.
+  components:
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 30
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: GlassBreak
+          params:
+            volume: -4
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          PartRodMetal1:
+            min: 1
+            max: 1
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+
+- type: entity
+  name: reinforced plasma spear
+  parent: ADTSpearReinforcedBase
+  id: ADTSpearReinforcedPlasma
   description: A spear with a reinforced plasma glass shard as a tip.
   components:
   - type: Sprite
@@ -10,19 +36,19 @@
     wideAnimationRotation: -135
     damage:
       types:
-        Piercing: 25
+        Piercing: 18
   - type: DamageOtherOnHit
     damage:
       types:
-        Piercing: 28
+        Piercing: 21
   - type: Construction
-    graph: ADTPSpear 
+    graph: ADTPSpear
     node: ADTCompPlasmaSpear
 
 - type: entity
   name: reinforced uranium spear
-  parent: Spear
-  id: SpearReinforcedUran
+  parent: ADTSpearReinforcedBase
+  id: ADTSpearReinforcedUranium
   description: A spear with a uran rein shard as a tip.
   components:
   - type: Sprite
@@ -31,12 +57,12 @@
     wideAnimationRotation: -135
     damage:
       types:
-        Piercing: 12
-        Radiation: 9
+        Piercing: 10
+        Radiation: 8
   - type: DamageOtherOnHit
     damage:
       types:
-        Piercing: 21
+        Piercing: 12
         Radiation: 9
   - type: Construction
     graph: ADTUraniumSpear

@@ -16,6 +16,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
+using Content.Shared.ADT.Addiction;
 using Content.Shared.Changeling.Components;
 using Content.Shared.ADT.MartialArts;
 using Content.Shared.Damage;
@@ -29,6 +30,7 @@ using Content.Shared.Weapons.Reflect;
 using Robust.Shared.Audio;
 using Content.Shared.ADT.CustomFactionIcons;
 using Content.Shared.Damage.Prototypes;
+using Robust.Shared.Prototypes;
 
 namespace Content.Shared.ADT.MartialArts;
 
@@ -39,6 +41,9 @@ public partial class SharedMartialArtsSystem
         SubscribeLocalEvent<CanPerformComboComponent, SleepingCarpGnashingTeethPerformedEvent>(OnSleepingCarpGnashing);
         SubscribeLocalEvent<CanPerformComboComponent, SleepingCarpCrashingWavesPerformedEvent>(OnSleepingCarpCrashingWaves);
         SubscribeLocalEvent<CanPerformComboComponent, SleepingCarpDisarmCatchPerformedEvent>(OnSleepingCarpDisarmCatch);
+        SubscribeLocalEvent<CanPerformComboComponent, SleepingCarpHarmGrabPerformedEvent>(OnSleepingCarpHarmGrab);
+        SubscribeLocalEvent<CanPerformComboComponent, SleepingCarpGrabHarmPerformedEvent>(OnSleepingCarpGrabHarm);
+        SubscribeLocalEvent<MartialArtsKnowledgeComponent, AddictionStateChangedEvent>(OnSleepingCarpAddictionStateChanged);
 
         SubscribeLocalEvent<GrantSleepingCarpComponent, UseInHandEvent>(OnGrantSleepingCarp);
     }
@@ -56,6 +61,13 @@ public partial class SharedMartialArtsSystem
             return;
         }
 
+        if (TryComp<AddictionComponent>(args.User, out var addiction)
+            && HasCarpBlockingAddiction(addiction))
+        {
+            _popupSystem.PopupEntity(Loc.GetString("carp-scroll-addiction"), args.User, args.User);
+            return;
+        }
+
         if (!TryGrantMartialArt(args.User, ent.Comp))
             return;
 
@@ -65,10 +77,8 @@ public partial class SharedMartialArtsSystem
         _faction.AddFaction(args.User, ent.Comp.FactionToAdd);
         var userFactionIcons = EnsureComp<CustomFactionIconsComponent>(args.User);
         userFactionIcons.FactionIcons.Add(ent.Comp.IconToAdd);
-        var userReflect = EnsureComp<ReflectComponent>(args.User);
-        userReflect.ReflectProb = 1;
-        userReflect.Spread = 60;
-        Dirty(args.User, userReflect);
+        if (TryComp<MartialArtsKnowledgeComponent>(args.User, out var knowledge))
+            UpdateSleepingCarpAddictionBlock((args.User, knowledge));
 
         if (ent.Comp.MultiUse)
             return;
@@ -89,6 +99,9 @@ public partial class SharedMartialArtsSystem
     private void OnSleepingCarpGnashing(Entity<CanPerformComboComponent> ent,
         ref SleepingCarpGnashingTeethPerformedEvent args)
     {
+        if (CancelIfCarpBlocked(ent))
+            return;
+
         if (!_proto.TryIndex(ent.Comp.BeingPerformed, out var proto)
             || !_proto.TryIndex<MartialArtPrototype>(proto.MartialArtsForm.ToString(), out var martialArtProto)
             || !TryUseMartialArt(ent, proto, out var target, out var downed))
@@ -120,6 +133,9 @@ public partial class SharedMartialArtsSystem
     private void OnSleepingCarpCrashingWaves(Entity<CanPerformComboComponent> ent,
         ref SleepingCarpCrashingWavesPerformedEvent args)
     {
+        if (CancelIfCarpBlocked(ent))
+            return;
+
         if (!_proto.TryIndex(ent.Comp.BeingPerformed, out var proto)
             || !TryUseMartialArt(ent, proto, out var target, out _))
             return;
@@ -143,18 +159,135 @@ public partial class SharedMartialArtsSystem
     private void OnSleepingCarpDisarmCatch(Entity<CanPerformComboComponent> ent,
         ref SleepingCarpDisarmCatchPerformedEvent args)
     {
+        if (CancelIfCarpBlocked(ent))
+            return;
+
         if (!_proto.TryIndex(ent.Comp.BeingPerformed, out var proto)
             || !TryUseMartialArt(ent, proto, out var target, out var downed))
             return;
 
         DoDamage(ent, target, "Blunt", 10, out _);
         if (_hands.TryGetActiveItem(target, out var activeItem) && activeItem.HasValue)
+            _hands.TryDrop(target, activeItem.Value);
+
+        _audio.PlayPvs(new SoundPathSpecifier("/Audio/Weapons/genhit3.ogg"), target);
+        ComboPopup(ent, target, proto.Name);
+        ent.Comp.LastAttacks.Clear();
+    }
+
+    private void OnSleepingCarpHarmGrab(Entity<CanPerformComboComponent> ent,
+        ref SleepingCarpHarmGrabPerformedEvent args)
+    {
+        if (CancelIfCarpBlocked(ent))
+            return;
+
+        if (!_proto.TryIndex(ent.Comp.BeingPerformed, out var proto)
+            || !TryUseMartialArt(ent, proto, out var target, out _))
+            return;
+
+        var duration = TimeSpan.FromSeconds(proto.ParalyzeTime);
+        DoDamage(ent, target, proto.DamageType, proto.ExtraDamage, out _);
+        _stun.TryKnockdown(target, duration, true, true, proto.DropItems, force: true);
+        _stamina.TakeStaminaDamage(ent, proto.StaminaDamage, ignoreResist: true);
+
+        var mapPos = _transform.GetMapCoordinates(ent).Position;
+        var hitPos = _transform.GetMapCoordinates(target).Position;
+        var dir = hitPos - mapPos;
+        if (dir.LengthSquared() > 0)
+            dir /= dir.Length();
+
+        if (TryComp<PullableComponent>(target, out var pullable))
+            _pulling.TryStopPull(target, pullable, ent, true);
+        _grabThrown.Throw(target, ent, dir, 15f,
+            new DamageSpecifier(_proto.Index<DamageTypePrototype>("Blunt"), FixedPoint2.Zero));
+
+        _audio.PlayPvs(new SoundPathSpecifier("/Audio/Weapons/genhit3.ogg"), target);
+        ComboPopup(ent, target, proto.Name);
+        ent.Comp.LastAttacks.Clear();
+    }
+
+    private static readonly HashSet<ProtoId<AddictionPrototype>> CarpBlockingAddictions =
+        new() { "Alcohol", "Nicotine", "Drug", "Medicine", "Omnizine" };
+
+    private const float CarpReflectProb = 1f;
+    private static readonly Angle CarpReflectSpread = Angle.FromDegrees(60);
+
+    private bool CancelIfCarpBlocked(Entity<CanPerformComboComponent> ent)
+    {
+        if (!TryComp<MartialArtsKnowledgeComponent>(ent, out var knowledge)
+            || knowledge.MartialArtsForm != MartialArtsForms.SleepingCarp)
+            return false;
+
+        UpdateSleepingCarpAddictionBlock((ent.Owner, knowledge));
+
+        if (!knowledge.Blocked)
+            return false;
+
+        ent.Comp.LastAttacks.Clear();
+        return true;
+    }
+
+    private void OnSleepingCarpAddictionStateChanged(
+        Entity<MartialArtsKnowledgeComponent> ent, ref AddictionStateChangedEvent args)
+    {
+        if (!CarpBlockingAddictions.Contains(args.Kind))
+            return;
+
+        UpdateSleepingCarpAddictionBlock(ent);
+    }
+
+    private void UpdateSleepingCarpAddictionBlock(
+        Entity<MartialArtsKnowledgeComponent> ent, AddictionComponent? addiction = null)
+    {
+        if (ent.Comp.MartialArtsForm != MartialArtsForms.SleepingCarp)
+            return;
+
+        var blocked = Resolve(ent, ref addiction, false) && HasCarpBlockingAddiction(addiction);
+
+        if (ent.Comp.Blocked != blocked)
         {
-            if (_hands.TryGetEmptyHand(ent.Owner, out var emptyHand))
-            {
-                _hands.TryPickup(ent.Owner, activeItem.Value, emptyHand);
-            }
+            ent.Comp.Blocked = blocked;
+            Dirty(ent);
         }
+
+        var reflect = EnsureComp<ReflectComponent>(ent);
+        var prob = blocked ? 0f : CarpReflectProb;
+        if (MathF.Abs(reflect.ReflectProb - prob) > float.Epsilon || reflect.Spread != CarpReflectSpread)
+        {
+            reflect.ReflectProb = prob;
+            reflect.Spread = CarpReflectSpread;
+            Dirty(ent, reflect);
+        }
+    }
+
+    private static bool HasCarpBlockingAddiction(AddictionComponent? addiction)
+    {
+        if (addiction == null)
+            return false;
+
+        foreach (var channel in addiction.Channels)
+        {
+            if (channel.WasAddicted && CarpBlockingAddictions.Contains(channel.Kind))
+                return true;
+        }
+
+        return false;
+    }
+
+    private void OnSleepingCarpGrabHarm(Entity<CanPerformComboComponent> ent,
+        ref SleepingCarpGrabHarmPerformedEvent args)
+    {
+        if (CancelIfCarpBlocked(ent))
+            return;
+
+        if (!_proto.TryIndex(ent.Comp.BeingPerformed, out var proto)
+            || !TryUseMartialArt(ent, proto, out var target, out _))
+            return;
+
+        DoDamage(ent, target, proto.DamageType, proto.ExtraDamage, out _);
+        _stamina.TakeStaminaDamage(target, proto.StaminaDamage, source: ent);
+        var blockedBreathingComponent = EnsureComp<KravMagaBlockedBreathingComponent>(target);
+        blockedBreathingComponent.BlockedTime = _timing.CurTime + TimeSpan.FromSeconds(15);
 
         _audio.PlayPvs(new SoundPathSpecifier("/Audio/Weapons/genhit3.ogg"), target);
         ComboPopup(ent, target, proto.Name);

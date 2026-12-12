@@ -132,14 +132,30 @@ public partial class SharedMartialArtsSystem
     private void OnCQCSlam(Entity<CanPerformComboComponent> ent, ref CqcSlamPerformedEvent args)
     {
         if (!_proto.TryIndex(ent.Comp.BeingPerformed, out var proto)
-            || !TryUseMartialArt(ent, proto, out var target, out var downed)
-            || downed)
+            || !TryUseMartialArt(ent, proto, out var target, out var downed))
             return;
 
-        DoDamage(ent, target, proto.DamageType, proto.ExtraDamage, out _);
-        _stun.TryKnockdown(target, TimeSpan.FromSeconds(proto.ParalyzeTime), true, true, proto.DropItems);
-        if (TryComp<PullableComponent>(target, out var pullable))
-            _pulling.TryStopPull(target, pullable, ent, true);
+        var damage = downed && proto.DownedExtraDamage > 0
+            ? proto.DownedExtraDamage
+            : proto.ExtraDamage;
+        DoDamage(ent, target, proto.DamageType, damage, out _);
+
+        if (downed)
+        {
+            _movementMod.TryUpdateMovementSpeedModDuration(
+                target,
+                MartsGenericSlow,
+                args.SlowdownTime,
+                args.WalkSpeedModifier,
+                args.SprintSpeedModifier);
+        }
+        else
+        {
+            _stun.TryKnockdown(target, TimeSpan.FromSeconds(proto.ParalyzeTime), true, true, proto.DropItems);
+            if (TryComp<PullableComponent>(target, out var pullable))
+                _pulling.TryStopPull(target, pullable, ent, true);
+        }
+
         _audio.PlayPvs(new SoundPathSpecifier("/Audio/Weapons/genhit3.ogg"), target);
         ComboPopup(ent, target, proto.Name);
         ent.Comp.LastAttacks.Clear();

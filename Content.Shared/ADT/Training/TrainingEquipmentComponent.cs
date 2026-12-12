@@ -10,23 +10,4 @@ public sealed partial class TrainingEquipmentComponent : Component
 
     [DataField]
     public TimeSpan FirstActionCredit = TimeSpan.FromSeconds(3);
-
-    [DataField(required: true)]
-    public List<TrainingTier> Tiers = new();
-}
-
-[DataDefinition]
-public sealed partial class TrainingTier
-{
-    [DataField(required: true)]
-    public TimeSpan Time;
-
-    [DataField]
-    public float StaminaBonus;
-
-    [DataField]
-    public float UnarmedDamageBonus;
-
-    [DataField]
-    public float PullDensityReduction;
 }

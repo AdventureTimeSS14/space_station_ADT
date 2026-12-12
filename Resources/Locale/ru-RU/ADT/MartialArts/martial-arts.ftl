@@ -12,6 +12,7 @@ hellrip-success-learned = Вы освоили Разрыв Ада. Свиток 
 carp-scroll-waiting = Путь в тысячу миль начинается с одного шага, а дорога мудрости проходится медленно, по одному уроку за раз.
 carp-scroll-advance = Вы стали на один шаг ближе к тому, чтобы стать мастером Пути Спящего Карпа.
 carp-scroll-complete = Теперь вы мастер Пути Спящего Карпа.
+carp-scroll-addiction = Зависимости мешают вам сосредоточиться обучению Пути Спящего Карпа.
 
 carp-saying-huah = ХУА!
 carp-saying-hya = ХЯ!
@@ -77,6 +78,8 @@ judo-combo-nage-waza = нагэ-вадза
 carp-combo-gnashing-teeth = карпьи зубы
 carp-combo-crashing-waves = удар волны
 carp-combo-disarm-catch = перехват
+carp-combo-harm-grab = пинок по спине
+carp-combo-knee-to-chest = коленом в грудь
 
 krav-maga-ready = Вы готовитесь применить { $action }
 

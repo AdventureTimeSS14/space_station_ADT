@@ -5,6 +5,14 @@
   name: cardboard box
   description: A cardboard box for storing things.
   components:
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 150
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
   - type: Item
     sprite: Objects/Storage/boxes.rsi
     size: Large

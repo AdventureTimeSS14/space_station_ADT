@@ -7,6 +7,7 @@ using Content.Server.ADT.Traits;
 using Content.Server.Chat.Systems;
 using Content.Server.Popups;
 using Content.Shared.ADT.Addiction;
+using Content.Shared.ADT.Addiction.Sources;
 using Content.Shared.ADT.Body.Allergies;
 using Content.Shared.Alert;
 using Content.Shared.Chemistry.Reagent;
@@ -37,9 +38,14 @@ public sealed class AddictionSystem : EntitySystem
     private float _accumulator;
 
     /// <summary>
-    /// Null - реаген ничего не кормит.
+    /// Kind == null - реаген ничего не кормит.
     /// </summary>
-    private readonly Dictionary<string, string?> _reagentKinds = new();
+    private readonly record struct ResolvedAddiction(ProtoId<AddictionPrototype>? Kind, float GainMultiplier)
+    {
+        public static readonly ResolvedAddiction None = new(null, 1f);
+    }
+
+    private readonly Dictionary<string, ResolvedAddiction> _reagentKinds = new();
 
     public override void Initialize()
     {
@@ -89,10 +95,17 @@ public sealed class AddictionSystem : EntitySystem
         if (!_proto.TryIndex(channel.Kind, out var proto))
             return;
 
-        InitChannel(channel, proto);
+        InitChannel(uid, channel, proto);
 
         if (!channel.Permanent)
             channel.Level = MathF.Max(0f, channel.Level - proto.DecayPerSecond * elapsed);
+
+        if (channel.WasAddicted && channel.Level < proto.CureThreshold)
+        {
+            SetAddicted(uid, channel, false);
+            if (!dead && proto.CuredPopup is { } cured)
+                _popup.PopupEntity(Loc.GetString(cured), uid, uid, proto.LifecyclePopupType);
+        }
 
         var timeSinceDose = _timing.CurTime - channel.LastDoseTime;
 
@@ -108,13 +121,6 @@ public sealed class AddictionSystem : EntitySystem
 
         if (channel.Level < proto.CureThreshold)
         {
-            if (channel.WasAddicted)
-            {
-                channel.WasAddicted = false;
-                if (!dead && proto.CuredPopup is { } cured)
-                    _popup.PopupEntity(Loc.GetString(cured), uid, uid, proto.LifecyclePopupType);
-            }
-
             if (channel.InWithdrawal)
                 StopWithdrawal(uid, channel);
 
@@ -282,7 +288,7 @@ public sealed class AddictionSystem : EntitySystem
         _alerts.ShowAlert(uid, alert, severity, cooldown, showCooldown: cooldown != null);
     }
 
-    private void InitChannel(AddictionChannel channel, AddictionPrototype proto)
+    private void InitChannel(EntityUid uid, AddictionChannel channel, AddictionPrototype proto)
     {
         if (channel.Initialized)
             return;
@@ -293,7 +299,7 @@ public sealed class AddictionSystem : EntitySystem
             channel.LastDoseTime = _timing.CurTime;
 
         if (channel.Level >= proto.CureThreshold)
-            channel.WasAddicted = true;
+            SetAddicted(uid, channel, true);
     }
 
     private void StopWithdrawal(EntityUid uid, AddictionChannel channel)
@@ -331,38 +337,53 @@ public sealed class AddictionSystem : EntitySystem
 
     private void OnGetReagentEffects(EntityUid uid, AddictionComponent comp, ref GetReagentEffectsEvent args)
     {
-        if (ResolveKind(args.Reagent) is not { } kind)
+        var resolved = ResolveKind(args.Reagent);
+        if (resolved.Kind is not { } kind || !_proto.TryIndex(kind, out var proto))
             return;
 
-        if (!_proto.TryIndex<AddictionPrototype>(kind, out var proto))
-            return;
-
-        ApplyDose(uid, EnsureChannel(comp, kind), proto, proto.GainPerDose);
+        ApplyDose(uid, EnsureChannel(comp, kind), proto, proto.GainPerDose * resolved.GainMultiplier);
     }
 
-    private string? ResolveKind(ReagentId reagent)
+    private ResolvedAddiction ResolveKind(ReagentId reagent)
     {
         if (_reagentKinds.TryGetValue(reagent.Prototype, out var cached))
             return cached;
 
         _proto.TryIndex(reagent.Prototype, out ReagentPrototype? reagentProto);
 
-        string? found = null;
-
-        // Реаген может подойти нескольким зависимостям - решает Priority.
+        // Реаген может подойти нескольким зависимостям: сначала решает Priority,
+        // внутри одной зависимости побеждает самый специфичный источник.
+        var resolved = ResolvedAddiction.None;
         foreach (var proto in _proto.EnumeratePrototypes<AddictionPrototype>()
                      .OrderByDescending(p => p.Priority)
                      .ThenBy(p => p.ID))
         {
-            if (!proto.Sources.Any(source => source.Matches(reagent, reagentProto)))
+            var best = FindBestSource(proto, reagent, reagentProto);
+            if (best == null)
                 continue;
 
-            found = proto.ID;
+            resolved = new ResolvedAddiction(new ProtoId<AddictionPrototype>(proto.ID), best.GainMultiplier);
             break;
         }
 
-        _reagentKinds[reagent.Prototype] = found;
-        return found;
+        _reagentKinds[reagent.Prototype] = resolved;
+        return resolved;
+    }
+
+    private static AddictionSource? FindBestSource(
+        AddictionPrototype proto, ReagentId reagent, ReagentPrototype? reagentProto)
+    {
+        AddictionSource? best = null;
+        foreach (var source in proto.Sources)
+        {
+            if (!source.Matches(reagent, reagentProto))
+                continue;
+
+            if (best == null || source.Specificity > best.Specificity)
+                best = source;
+        }
+
+        return best;
     }
 
     public AddictionChannel EnsureChannel(AddictionComponent comp, ProtoId<AddictionPrototype> kind)
@@ -395,7 +416,7 @@ public sealed class AddictionSystem : EntitySystem
         }
         else if (!channel.WasAddicted && channel.Level >= proto.CureThreshold)
         {
-            channel.WasAddicted = true;
+            SetAddicted(uid, channel, true);
 
             if (proto.BeginPopup is { } begin)
                 _popup.PopupEntity(Loc.GetString(begin), uid, uid, proto.LifecyclePopupType);
@@ -430,5 +451,37 @@ public sealed class AddictionSystem : EntitySystem
     {
         var ev = new AddictionSymptomsChangedEvent(uid);
         RaiseLocalEvent(uid, ref ev);
+    }
+
+    private void RaiseAddictionStateChanged(EntityUid uid, ProtoId<AddictionPrototype> kind)
+    {
+        var ev = new AddictionStateChangedEvent(uid, kind);
+        RaiseLocalEvent(uid, ref ev);
+    }
+
+    public void SetAddicted(EntityUid uid, AddictionChannel channel, bool value)
+    {
+        if (channel.WasAddicted == value)
+            return;
+
+        channel.WasAddicted = value;
+        RaiseAddictionStateChanged(uid, channel.Kind);
+    }
+
+    public void RemoveChannel(EntityUid uid, AddictionComponent comp, ProtoId<AddictionPrototype> kind)
+    {
+        for (var i = comp.Channels.Count - 1; i >= 0; i--)
+        {
+            var channel = comp.Channels[i];
+            if (channel.Kind != kind)
+                continue;
+
+            comp.Channels.RemoveAt(i);
+
+            if (channel.WasAddicted)
+                RaiseAddictionStateChanged(uid, kind);
+
+            break;
+        }
     }
 }

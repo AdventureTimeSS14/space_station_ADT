@@ -1,0 +1,13 @@
+- type: reaction
+  id: ADTNutrientMixture
+  requiredMixerCategories:
+  - Stir
+  reactants:
+    Milk:
+      amount: 2
+    Nutrient:
+      amount: 1
+    Protein:
+      amount: 2
+  products:
+    ADTNutrientMixture: 5
