@@ -7,7 +7,8 @@
 // Ported from Wega (https://github.com/wega-team/ss14-wega).
 // Modified by Adventure Time SS14 in 2026
 
-using Content.Shared.ADT.Virology.Prototypes;
+using Content.Shared.Chemistry.Reagent;
+using Content.Shared.FixedPoint;
 using Robust.Shared.Prototypes;
 
 namespace Content.Shared.ADT.Projectiles;
@@ -16,7 +17,10 @@ namespace Content.Shared.ADT.Projectiles;
 public sealed partial class ProjectileInfectComponent : Component
 {
     [DataField(required: true)]
-    public ProtoId<ADTDiseasePrototype> Infection;
+    public ProtoId<ReagentPrototype> Reagent;
+
+    [DataField]
+    public FixedPoint2 Quantity = 10;
 
     [DataField]
     public float Prob = 0.1f;

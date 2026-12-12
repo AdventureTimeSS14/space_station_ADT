@@ -782,6 +782,8 @@
   loadouts:
   - MimeJumpsuit
   - MimeJumpskirt
+  - ADTMimeJumpsuitShyWhite #ADT Tweak
+  - ADTMimeJumpsuitShyBlack #ADT Tweak
 
 - type: loadoutGroup
   id: MimeBackpack
@@ -819,10 +821,6 @@
   - ADTEmergencyIPCMime
   - ADTEmergencyNovakidMime
   # ADT-Loadout-Species-End
-  - LoadoutSpeciesVoxNitrogen
-  - EmergencyNitrogenMime
-  - EmergencyOxygenMime
-  - EmergencySpeciesMothMime
   - LoadoutSpeciesVoxNitrogen
 
 #- type: loadoutGroup

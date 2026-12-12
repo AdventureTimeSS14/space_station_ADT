@@ -1040,6 +1040,14 @@
   - BootsLaceup
 
 - type: loadoutGroup
+  id: ADTMimeNeck
+  name: loadout-group-mime-neck-adt
+  minLimit: 0
+  maxLimit: 1
+  loadouts:
+  - ADTMimeScarf
+
+- type: loadoutGroup
   id: ADTServiceWorkerShoes
   name: loadout-group-service-worker-shoes-adt
   minLimit: 1

@@ -173,6 +173,7 @@
       proto: NukeopsMedic
     - !type:LinearAntagCount
       proto: NukeopsOperative
+      playerRatio: 5 # ADT-Tweak
       range:
         min: 1
         max: 3
@@ -290,8 +291,8 @@
       proto: HeadRev
       playerRatio: 15
       range:
-        min: 1
-        max: 4 # ADT-Tweak
+        min: 2 # ADT-Tweak
+        max: 3 # ADT-Tweak
     # ADT-Tweak-Start
     - !type:LinearAntagCount
       proto: Rev
