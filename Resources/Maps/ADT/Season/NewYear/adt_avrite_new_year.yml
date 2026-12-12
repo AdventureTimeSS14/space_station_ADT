@@ -303781,6 +303781,31 @@ entities:
     - type: Transform
       parent: 2
       pos: 56.457706,8.658154
+  - uid: 56121
+    components:
+    - type: Transform
+      parent: 2
+      pos: -94.701126,-80.61858
+  - uid: 56123
+    components:
+    - type: Transform
+      parent: 2
+      pos: -64.29158,-27.233744
+  - uid: 56046
+    components:
+    - type: Transform
+      parent: 2
+      pos: 7.51495,24.438585
+  - uid: 56120
+    components:
+    - type: Transform
+      parent: 2
+      pos: -75.5145,-48.464916
+  - uid: 56122
+    components:
+    - type: Transform
+      parent: 2
+      pos: 10.57494,-77.53913
 - proto: PresentRandomCash
   entities:
   - uid: 56098
@@ -303860,35 +303885,6 @@ entities:
     - type: Transform
       parent: 2
       pos: -24.414251,-40.54963
-- proto: PresentRandomInsane
-  entities:
-  - uid: 56121
-    components:
-    - type: Transform
-      parent: 2
-      pos: -94.701126,-80.61858
-  - uid: 56123
-    components:
-    - type: Transform
-      parent: 2
-      pos: -64.29158,-27.233744
-- proto: PresentRandomUnsafe
-  entities:
-  - uid: 56046
-    components:
-    - type: Transform
-      parent: 2
-      pos: 7.51495,24.438585
-  - uid: 56120
-    components:
-    - type: Transform
-      parent: 2
-      pos: -75.5145,-48.464916
-  - uid: 56122
-    components:
-    - type: Transform
-      parent: 2
-      pos: 10.57494,-77.53913
 - proto: PrinterDoc
   entities:
   - uid: 38889
