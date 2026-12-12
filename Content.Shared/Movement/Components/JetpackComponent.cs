@@ -1,3 +1,4 @@
+using Content.Shared.Alert;
 using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
 
@@ -26,4 +27,11 @@ public sealed partial class JetpackComponent : Component
 
     [DataField]
     public float WeightlessModifier = 1.2f;
+
+    // ADT-Tweak start
+    [DataField]
+    public ProtoId<AlertPrototype>? Alert;
+    // ADT-Tweak end
 }
+
+public sealed partial class ToggleJetpackAlertEvent : BaseAlertEvent; // ADT-Tweak

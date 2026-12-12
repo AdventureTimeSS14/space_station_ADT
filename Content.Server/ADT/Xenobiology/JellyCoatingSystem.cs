@@ -1,5 +1,4 @@
 using Content.Shared.ADT.Xenobiology.Components;
-using Content.Shared.Humanoid;
 using Content.Shared.Interaction;
 using Content.Shared.Mech.Components;
 using Content.Shared.Movement.Components;
@@ -28,6 +27,7 @@ public partial class JellyCoatingSystem : EntitySystem
         base.Initialize();
 
         SubscribeLocalEvent<JellyCoatingComponent, AfterInteractEvent>(OnAfterInteract);
+        SubscribeLocalEvent<SpeedBoostedComponent, ComponentStartup>(OnBoostAdded);
         SubscribeLocalEvent<SpeedBoostedComponent, RefreshMovementSpeedModifiersEvent>(OnRefreshSpeed);
         SubscribeLocalEvent<SpeedBoostedComponent, ComponentRemove>(OnBoostRemoved);
         SubscribeLocalEvent<MechPilotComponent, RefreshMovementSpeedModifiersEvent>(OnPilotRefreshSpeed);
@@ -46,6 +46,9 @@ public partial class JellyCoatingSystem : EntitySystem
         var query = EntityQueryEnumerator<SpeedBoostedComponent>();
         while (query.MoveNext(out var uid, out var boosted))
         {
+            if (boosted.Infinite)
+                continue;
+
             if (_timing.CurTime >= boosted.EndTime)
                 _expired.Add(uid);
         }
@@ -67,8 +70,11 @@ public partial class JellyCoatingSystem : EntitySystem
         if (TryComp<MechPilotComponent>(target, out var pilot))
             target = pilot.Mech;
 
-        if (HasComp<HumanoidProfileComponent>(target))
+        if (!HasComp<MechComponent>(target))
+        {
+            _popup.PopupEntity(Loc.GetString("jelly-coating-not-mech"), target, args.User);
             return;
+        }
 
         if (!TryComp<MovementSpeedModifierComponent>(target, out var _))
             return;
@@ -87,6 +93,11 @@ public partial class JellyCoatingSystem : EntitySystem
 
         _entityManager.PredictedQueueDeleteEntity(ent.Owner);
         args.Handled = true;
+    }
+
+    private void OnBoostAdded(Entity<SpeedBoostedComponent> ent, ref ComponentStartup args)
+    {
+        RefreshSpeed(ent);
     }
 
     private void OnBoostRemoved(Entity<SpeedBoostedComponent> ent, ref ComponentRemove args)

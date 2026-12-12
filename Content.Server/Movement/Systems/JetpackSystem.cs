@@ -1,7 +1,9 @@
 using Content.Server.Atmos.Components;
 using Content.Server.Atmos.EntitySystems;
+using Content.Shared.Alert; // ADT-Tweak
 using Content.Shared.Atmos.Components;
 using Content.Shared.Movement.Components;
+using Content.Shared.Movement.Events; // ADT-Tweak
 using Content.Shared.Movement.Systems;
 using Robust.Shared.Collections;
 using Robust.Shared.Timing;
@@ -12,12 +14,38 @@ public sealed partial class JetpackSystem : SharedJetpackSystem
 {
     [Dependency] private GasTankSystem _gasTank = default!;
     [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private AlertsSystem _alerts = default!; // ADT-Tweak
+
+    // ADT-Tweak start
+    public override void Initialize()
+    {
+        base.Initialize();
+
+        SubscribeLocalEvent<JetpackComponent, ComponentStartup>(OnAlertStartup);
+        SubscribeLocalEvent<JetpackComponent, ToggleJetpackAlertEvent>(OnAlertToggle);
+    }
+
+    private void OnAlertStartup(Entity<JetpackComponent> ent, ref ComponentStartup args)
+    {
+        if (ent.Comp.Alert is not { } alert)
+            return;
+
+        EnsureComp<AlertsComponent>(ent.Owner);
+        _alerts.ShowAlert(ent.Owner, alert);
+    }
+
+    private void OnAlertToggle(Entity<JetpackComponent> ent, ref ToggleJetpackAlertEvent args)
+    {
+        RaiseLocalEvent(ent.Owner, new ToggleJetpackEvent { Performer = ent.Owner });
+    }
+    // ADT-Tweak end
 
     protected override bool CanEnable(EntityUid uid, JetpackComponent component)
     {
         return base.CanEnable(uid, component) &&
-               TryComp<GasTankComponent>(uid, out var gasTank) &&
-               !(gasTank.Air.TotalMoles < component.MoleUsage);
+               (component.MoleUsage <= 0 || // ADT-Tweak
+                TryComp<GasTankComponent>(uid, out var gasTank) &&
+                !(gasTank.Air.TotalMoles < component.MoleUsage)); // ADT-Tweak
     }
 
     public override void Update(float frameTime)
