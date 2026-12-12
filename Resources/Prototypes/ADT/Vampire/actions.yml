@@ -6,8 +6,6 @@
 #
 # Ported from Wega (https://github.com/wega-team/ss14-wega).
 # Modified by Adventure Time SS14 in 2026
-
-#region Basic
 - type: entity
   id: ActionVampireSelectClass
   parent: BaseAction
@@ -16,7 +14,7 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: Action
-    useDelay: 5
+    useDelay: 1
   - type: Sprite
     sprite: ADT/Vampire/Interface/Actions/actions_vampire.rsi
     layers:
@@ -24,7 +22,6 @@
       map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:VampireSelectClassActionEvent
-      bloodCost: 150
 
 - type: entity
   id: ActionDrinkBlood
@@ -70,7 +67,6 @@
     rechargeDuration: 20
   - type: InstantAction
     event: !type:VampireRejuvenateActionEvent
-      bloodCost: 200
       heal:
         types:
           Asphyxiation: -5
@@ -100,12 +96,13 @@
     - state: glare
       map: ["enum.ActionVisuals.Icon"]
   - type: LimitedCharges
-    maxCharges: 2
+    maxCharges: 1
   - type: AutoRecharge
-    rechargeDuration: 30
+    rechargeDuration: 20
   - type: TargetAction
   - type: EntityTargetAction
     event: !type:VampireGlareActionEvent
+      effect: EffectVampireGlare
 
 # Diablerie
 - type: entity
@@ -127,10 +124,9 @@
   - type: TargetAction
   - type: EntityTargetAction
     event: !type:VampireSacramentInitiationActionEvent
-      bloodCost: 50
-#endregion
-
-#region Hemomancer
+  - type: VampireAction
+    targetEffect: EffectVampireInitiation
+    bloodCost: 50
 - type: entity
   id: ActionVampireRejuvenateNoHeal
   parent: BaseAction
@@ -154,7 +150,6 @@
     rechargeDuration: 20
   - type: InstantAction
     event: !type:VampireRejuvenateActionEvent
-      bloodCost: 200
       noHeal: true
       heal:
         types:
@@ -182,7 +177,9 @@
       map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:VampireClawsActionEvent
-      bloodCost: 20
+  - type: VampireAction
+    effect: EffectVampireClawsManifest
+    bloodCost: 20
 
 - type: entity
   id: ActionVampireBloodTendrils
@@ -204,7 +201,8 @@
     range: 10
   - type: WorldTargetAction
     event: !type:VampireBloodTentacleAction
-      bloodCost: 10
+  - type: VampireAction
+    bloodCost: 10
 
 - type: entity
   id: ActionVampireBloodBarrier
@@ -226,7 +224,8 @@
     range: 10
   - type: WorldTargetAction
     event: !type:VampireBloodBarrierActionEvent
-      bloodCost: 20
+  - type: VampireAction
+    bloodCost: 20
 
 - type: entity
   id: ActionVampireSanguinePool
@@ -235,6 +234,7 @@
   description: "Turn into a puddle."
   categories: [ HideSpawnMenu ]
   components:
+  - type: VampireFormAction
   - type: Action
     itemIconStyle: BigAction
     useDelay: 45
@@ -245,7 +245,8 @@
       map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:VampireSanguinePoolActionEvent
-      bloodCost: 30
+  - type: VampireAction
+    bloodCost: 30
 
 - type: entity
   id: ActionVampirePredatorSenses
@@ -266,6 +267,8 @@
     event: !type:VampirePredatorSensesActionEvent
       sound:
         path: "/Audio/Effects/Fluids/splat.ogg"
+  - type: VampireAction
+    effect: EffectVampirePredatorSense
 
 - type: entity
   id: ActionVampireBloodEruption
@@ -284,10 +287,17 @@
       map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:VampireBloodEruptionActionEvent
-      bloodCost: 50
+      effect: EffectVampireBloodEruption
+      impact:
+        sound:
+          path: /Audio/Effects/gib1.ogg
+        range: 4
+        cameraKick: 1
       damage:
         types:
           Blunt: 20
+  - type: VampireAction
+    bloodCost: 50
 
 - type: entity
   id: ActionVampireBloodBringersRite
@@ -306,7 +316,7 @@
       map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:VampireBloodBringersRiteActionEvent
-      bloodCost: 5
+      effect: EffectVampireBloodRite
       heal:
         types:
           Heat: -1.5
@@ -315,9 +325,9 @@
           Brute: -3
       sound:
         path: "/Audio/Effects/Fluids/splat.ogg"
-#endregion
-
-#region Umbrae
+  - type: VampireAction
+    bloodCost: 5
+    requiresFullPower: true
 - type: entity
   id: ActionVampireCloakOfDarkness
   parent: BaseAction
@@ -335,7 +345,9 @@
       map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:VampireCloakOfDarknessActionEvent
-      bloodCost: 10
+  - type: VampireAction
+    effect: EffectVampireCloak
+    bloodCost: 10
 
 - type: entity
   id: ActionVampireShadowSnare
@@ -357,7 +369,8 @@
     range: 2
   - type: WorldTargetAction
     event: !type:VampireShadowSnareActionEvent
-      bloodCost: 20
+  - type: VampireAction
+    bloodCost: 20
 
 - type: entity
   id: ActionVampireSoulAnchor
@@ -376,7 +389,10 @@
       map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:VampireSoulAnchorActionEvent
-      bloodCost: 30
+      departureEffect: EffectVampireShadowStepOut
+      arrivalEffect: EffectVampireShadowStepIn
+  - type: VampireAction
+    bloodCost: 30
 
 - type: entity
   id: ActionVampireDarkPassage
@@ -398,7 +414,15 @@
     checkCanAccess: false
   - type: WorldTargetAction
     event: !type:VampireDarkPassageActionEvent
-      bloodCost: 30
+      mistEffect: EffectVampireShadowStepOut
+      mistReappearEffect: EffectVampireShadowStepIn
+      impact:
+        sound:
+          path: /Audio/Magic/ethereal_exit.ogg
+        range: 2
+        cameraKick: 0
+  - type: VampireAction
+    bloodCost: 30
 
 - type: entity
   id: ActionVampireExtinguish
@@ -417,10 +441,12 @@
       map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:VampireExtinguishActionEvent
-      bloodCost: 20
       damage:
         types:
           Blunt: 5
+  - type: VampireAction
+    effect: EffectVampireExtinguish
+    bloodCost: 20
 
 - type: entity
   id: ActionVampireShadowBoxing
@@ -441,7 +467,9 @@
     range: 5
   - type: EntityTargetAction
     event: !type:VampireShadowBoxingActionEvent
-      bloodCost: 50
+      effect: EffectVampireShadowBoxing
+  - type: VampireAction
+    bloodCost: 50
 
 - type: entity
   id: ActionVampireEternalDarkness
@@ -460,13 +488,13 @@
       map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:VampireEternalDarknessActionEvent
-      bloodCost: 5
+      effect: EffectVampireEternalDarkness
       damage:
         types:
           Blunt: 5
-#endregion
-
-#region Gargantua
+  - type: VampireAction
+    bloodCost: 5
+    requiresFullPower: true
 - type: entity
   id: ActionVampireRejuvenateAdvanced
   parent: BaseAction
@@ -490,7 +518,6 @@
     rechargeDuration: 20
   - type: InstantAction
     event: !type:VampireRejuvenateActionEvent
-      bloodCost: 200
       advanced: true
       heal:
         types:
@@ -518,7 +545,9 @@
       map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:VampireBloodSwellActionEvent
-      bloodCost: 30
+      effect: EffectVampireBloodSwell
+  - type: VampireAction
+    bloodCost: 30
 
 - type: entity
   id: ActionVampireBloodRush
@@ -537,7 +566,8 @@
       map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:VampireBloodRushActionEvent
-      bloodCost: 15
+  - type: VampireAction
+    bloodCost: 15
 
 - type: entity
   id: ActionVampireSeismicStomp
@@ -556,9 +586,16 @@
       map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:VampireSeismicStompActionEvent
-      bloodCost: 25
+      impact:
+        sound:
+          path: /Audio/Effects/explosion_small1.ogg
+        effect: EffectVampireSeismicStomp
+        range: 6
+        cameraKick: 3
       sound:
         path: "/Audio/Effects/Footsteps/largethud.ogg"
+  - type: VampireAction
+    bloodCost: 25
 
 - type: entity
   id: ActionVampireBloodSwellAdvanced
@@ -577,8 +614,10 @@
       map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:VampireBloodSwellActionEvent
-      bloodCost: 30
+      effect: EffectVampireBloodSwell
       advanced: true
+  - type: VampireAction
+    bloodCost: 30
 
 - type: entity
   id: ActionVampireOverwhelmingForce
@@ -597,7 +636,9 @@
       map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:VampireOverwhelmingForceActionEvent
-      bloodCost: 80
+      effect: EffectVampireOverwhelmingForce
+  - type: VampireAction
+    bloodCost: 80
 
 - type: entity
   id: ActionDemonicGrasp
@@ -618,7 +659,8 @@
     range: 16
   - type: EntityTargetAction
     event: !type:VampireDemonicGraspActionEvent
-      bloodCost: 10
+  - type: VampireAction
+    bloodCost: 10
 
 - type: entity
   id: ActionVampireCharge
@@ -640,8 +682,19 @@
     range: 16
   - type: WorldTargetAction
     event: !type:VampireChargeActionEvent
-      bloodCost: 30
+      impact:
+        sound:
+          path: /Audio/Effects/metal_slam1.ogg
+        range: 3
+        cameraKick: 1.5
       components:
+      - type: Trail
+        useOwnerAsRenderedEntity: true
+        renderedEntityRotationStrategy: RenderedEntity
+        lifetime: 0.35
+        frequency: 0.05
+        color: "#c95c6b99"
+        alphaLerpAmount: 0.25
       - type: DamageOtherOnHit
         damage:
           types:
@@ -651,9 +704,8 @@
         duration: 3
       sound:
         path: "/Audio/Effects/Footsteps/largethud.ogg"
-#endregion
-
-#region Dantalion
+  - type: VampireAction
+    bloodCost: 30
 - type: entity
   id: ActionEnthrall
   parent: BaseAction
@@ -672,25 +724,9 @@
   - type: TargetAction
   - type: EntityTargetAction
     event: !type:VampireEnthrallActionEvent
-      bloodCost: 150
-
-- type: entity
-  id: ActionCommune
-  parent: BaseAction
-  name: "[color=purple]Commune[/color]"
-  description: "Communication with your subordinates."
-  categories: [ HideSpawnMenu ]
-  components:
-  - type: Action
-    itemIconStyle: BigAction
-    useDelay: 2
-  - type: Sprite
-    sprite: ADT/Vampire/Interface/Actions/actions_vampire.rsi
-    layers:
-    - state: communication
-      map: ["enum.ActionVisuals.Icon"]
-  - type: InstantAction
-    event: !type:VampireCommuneActionEvent
+      effect: EffectVampireEnthrall
+  - type: VampireAction
+    bloodCost: 100
 
 - type: entity
   id: ActionPacify
@@ -711,7 +747,8 @@
     range: 7
   - type: EntityTargetAction
     event: !type:VampirePacifyActionEvent
-      bloodCost: 30
+  - type: VampireAction
+    bloodCost: 30
 
 - type: entity
   id: ActionSubspaceSwap
@@ -732,7 +769,10 @@
     range: 16
   - type: EntityTargetAction
     event: !type:VampireSubspaceSwapActionEvent
-      bloodCost: 5
+      departureEffect: EffectVampireSwapOut
+      arrivalEffect: EffectVampireSwapIn
+  - type: VampireAction
+    bloodCost: 5
 
 - type: entity
   id: ActionDeployDecoy
@@ -751,7 +791,7 @@
       map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:VampireDeployDecoyActionEvent
-      bloodCost: 30
+      effect: EffectVampireDecoy
       components:
       - type: HTN
         rootTask:
@@ -767,6 +807,8 @@
         - DoorBumpOpener
         - StunImmune
         - SlowImmune
+  - type: VampireAction
+    bloodCost: 30
 
 - type: entity
   id: ActionRallyThralls
@@ -785,7 +827,9 @@
       map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:VampireRallyThrallsActionEvent
-      bloodCost: 40
+      effect: EffectVampireRallyThralls
+  - type: VampireAction
+    bloodCost: 40
 
 - type: entity
   id: ActionBloodBond
@@ -804,7 +848,10 @@
       map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:VampireBloodBondActionEvent
-      bloodCost: 5
+      effect: EffectVampireBloodBond
+  - type: VampireAction
+    bloodCost: 5
+    requiresFullPower: true
 
 - type: entity
   id: ActionVampireThrallHeal
@@ -823,7 +870,7 @@
       map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:VampireThrallHealActionEvent
-      bloodCost: 50
+      effect: EffectVampireThrallHeal
       heal:
         types:
           Heat: -10
@@ -832,6 +879,8 @@
         groups:
           Airloss: -10
           Brute: -10
+  - type: VampireAction
+    bloodCost: 50
 
 - type: entity
   id: ActionMassHysteria
@@ -850,7 +899,10 @@
       map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:VampireMassHysteriaActionEvent
-      bloodCost: 40
+      effect: EffectVampireMassHysteria
+  - type: VampireAction
+    effect: EffectVampirePsionicWave
+    bloodCost: 40
 
 - type: entity
   id: ActionVampirePacifyNearby
@@ -869,10 +921,9 @@
       map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:VampirePacifyNearbyActionEvent
-      bloodCost: 50
-#endregion
-
-#region Bestia
+  - type: VampireAction
+    effect: EffectVampirePsionicWave
+    bloodCost: 50
 - type: entity
   id: ActionVampireCheckTrophies
   parent: BaseAction
@@ -891,10 +942,10 @@
     event: !type:VampireCheckTrophiesActionEvent
 
 - type: entity
-  id: ActionVampireDissect
+  id: ActionVampireDevour
   parent: BaseAction
-  name: "[color=purple]Dissect[/color]"
-  description: "Surgically extract organs from a living victim. Each organ gives you unique passive or active bonuses."
+  name: "[color=purple]Devour[/color]"
+  description: "Consume the essence of an organ from a helpless or dead victim. The organ stays in place."
   categories: [ HideSpawnMenu ]
   components:
   - type: Action
@@ -907,8 +958,10 @@
       map: ["enum.ActionVisuals.Icon"]
   - type: TargetAction
   - type: EntityTargetAction
-    event: !type:VampireDissectActionEvent
-      bloodCost: 10
+    event: !type:VampireDevourActionEvent
+  - type: VampireAction
+    bloodCost: 10
+    affectedByTrophies: true
 
 - type: entity
   id: ActionVampireInfectedTrophy
@@ -929,7 +982,9 @@
     range: 8
   - type: EntityTargetAction
     event: !type:VampireInfectedTrophyActionEvent
-      bloodCost: 30
+  - type: VampireAction
+    bloodCost: 30
+    affectedByTrophies: true
 
 - type: entity
   id: ActionVampireLunge
@@ -951,7 +1006,15 @@
     range: 11
   - type: WorldTargetAction
     event: !type:VampireLungeActionEvent
-      bloodCost: 25
+      impact:
+        effect: EffectVampireLungeImpact
+        sound:
+          path: /Audio/Effects/hit_kick.ogg
+        range: 3
+        cameraKick: 1
+  - type: VampireAction
+    bloodCost: 25
+    affectedByTrophies: true
 
 - type: entity
   id: ActionVampireMarkPrey
@@ -972,7 +1035,10 @@
     range: 8
   - type: EntityTargetAction
     event: !type:VampireMarkPreyActionEvent
-      bloodCost: 25
+      effect: EffectVampireMarkPrey
+  - type: VampireAction
+    bloodCost: 25
+    affectedByTrophies: true
 
 - type: entity
   id: ActionVampireMetamorphosisBats
@@ -981,6 +1047,7 @@
   description: "Transform into a swarm of bats. In this form, your health, damage, speed, leeching, and self-healing scale with your collected organs."
   categories: [ HideSpawnMenu ]
   components:
+  - type: VampireFormAction
   - type: Action
     useDelay: 30
   - type: Sprite
@@ -990,7 +1057,9 @@
       map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:VampireMetamorphosisBatsActionEvent
-      bloodCost: 45
+  - type: VampireAction
+    bloodCost: 45
+    affectedByTrophies: true
 
 - type: entity
   id: ActionVampireAnabiosis
@@ -1008,7 +1077,9 @@
       map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:VampireAnabiosisActionEvent
-      bloodCost: 70
+  - type: VampireAction
+    bloodCost: 70
+    affectedByTrophies: true
 
 - type: entity
   id: ActionVampireSummonBats
@@ -1026,9 +1097,12 @@
       map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:VampireSummonBatsActionEvent
-      bloodCost: 50
       sound:
         path: /Audio/ADT/Vampire/Effects/Vampire/bats_spawn.ogg
+  - type: VampireAction
+    effect: EffectVampireSummonBats
+    bloodCost: 50
+    affectedByTrophies: true
 
 - type: entity
   id: ActionVampireMetamorphosisHound
@@ -1037,6 +1111,7 @@
   description: "Transform into a powerful hound. In this form, your health, damage, speed, and self-healing scale with your collected organs."
   categories: [ HideSpawnMenu ]
   components:
+  - type: VampireFormAction
   - type: Action
     useDelay: 30
   - type: Sprite
@@ -1046,9 +1121,11 @@
       map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:VampireMetamorphosisHoundActionEvent
-      bloodCost: 60
 
 # Polymorph
+  - type: VampireAction
+    bloodCost: 60
+    affectedByTrophies: true
 - type: entity
   id: ActionVampireResonantShriek
   parent: BaseAction
@@ -1065,12 +1142,18 @@
       map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:VampireResonantShriekActionEvent
-      bloodCost: 40
+      impact:
+        effect: EffectVampireResonantShriek
+        range: 5
+        cameraKick: 2
       damage:
         types:
-          Structural: 200
+          Blunt: 90
       sound:
-        path: /Audio/ADT/Vampire/Effects/Vampire/creepyshriek.ogg
+        path: /Audio/ADT/Shadowling/screech.ogg
+  - type: VampireAction
+    bloodCost: 40
+    affectedByTrophies: true
 
 - type: entity
   id: ActionVampireLungeFinale
@@ -1088,28 +1171,15 @@
       map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:VampireLungeFinaleActionEvent
-      bloodCost: 80
-#endregion
-
-#region Variants
-- type: entity
-  id: ActionThrallCommune
-  parent: BaseAction
-  name: "[color=purple]Commune[/color]"
-  description: "Speak into the minds of your master and fellow thralls."
-  categories: [ HideSpawnMenu ]
-  components:
-  - type: Action
-    itemIconStyle: BigAction
-    useDelay: 2
-  - type: Sprite
-    sprite: ADT/Vampire/Interface/Actions/actions_vampire.rsi
-    layers:
-    - state: communication
-      map: ["enum.ActionVisuals.Icon"]
-  - type: InstantAction
-    event: !type:VampireThrallCommuneActionEvent
-
+      impact:
+        effect: EffectVampireLungeImpact
+        sound:
+          path: /Audio/Effects/hit_kick.ogg
+        range: 3
+        cameraKick: 1
+  - type: VampireAction
+    bloodCost: 80
+    affectedByTrophies: true
 - type: entity
   id: ActionVampireGoonDisease
   parent: BaseAction
@@ -1129,7 +1199,9 @@
     range: 7
   - type: EntityTargetAction
     event: !type:VampireGoonDiseaseActionEvent
-      bloodCost: 100
+  - type: VampireAction
+    targetEffect: EffectVampireGraveFever
+    bloodCost: 100
 
 - type: entity
   id: ActionVampireBlink
@@ -1149,7 +1221,15 @@
       map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:VampireBlinkActionEvent
-      bloodCost: 50
+      departureEffect: EffectVampireShadowStepOut
+      arrivalEffect: EffectVampireShadowStepIn
+      impact:
+        sound:
+          path: /Audio/Magic/blink.ogg
+        range: 2
+        cameraKick: 0
+  - type: VampireAction
+    bloodCost: 50
 
 - type: entity
   id: ActionVampireHypnotise
@@ -1170,7 +1250,9 @@
     range: 7
   - type: EntityTargetAction
     event: !type:VampireHypnotiseActionEvent
-      bloodCost: 75
+      effect: EffectVampireHypnosis
+  - type: VampireAction
+    bloodCost: 75
 
 - type: entity
   id: ActionVampireScreech
@@ -1190,5 +1272,12 @@
       map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:VampireScreechActionEvent
-      bloodCost: 100
-#endregion
+      impact:
+        effect: EffectVampireResonantShriek
+        range: 5
+        cameraKick: 2
+      sound:
+        path: /Audio/ADT/Shadowling/screech.ogg
+  - type: VampireAction
+    bloodCost: 100
+
