@@ -1,1 +1,1 @@
-ui-options-runechat = Реплики над головой в стиле Runechat
+ui-options-runechat = Показывать реплики над головой в стиле Runechat
