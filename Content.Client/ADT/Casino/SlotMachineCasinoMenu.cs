@@ -20,16 +20,17 @@ public sealed class SlotMachineCasinoMenu : FancyWindow
     private readonly SlotMachineCasinoBoundUserInterface _bui;
     private readonly IResourceCache _resCache;
     private readonly SlotMachineFonts _fonts;
-    
 
+    private const float AgreementWidth = 400f;
+    private const float SectionSeparation = 8f;
 
     private readonly ReelsControl _reels = new();
     private readonly Label _jackpotAmount = new();
-    private readonly Label _bonusBanner = new();
-    private readonly Label _streakBanner = new();
-    private readonly Label _nearMissBanner = new();
-    private readonly Label _freeSpinsBanner = new();
-    private readonly Label _hotBanner = new();
+    private readonly RichTextLabel _bonusBanner = new();
+    private readonly RichTextLabel _streakBanner = new();
+    private readonly RichTextLabel _nearMissBanner = new();
+    private readonly RichTextLabel _freeSpinsBanner = new();
+    private readonly RichTextLabel _hotBanner = new();
     private PanelContainer _bonusBannerPanel = null!;
     private PanelContainer _streakBannerPanel = null!;
     private PanelContainer _nearMissBannerPanel = null!;
@@ -79,8 +80,6 @@ public sealed class SlotMachineCasinoMenu : FancyWindow
         ("scatter", "scatter", SlotMachineUiColors.PinkBonus),
     };
 
-    private readonly Texture? _sevenIcon;
-
     public SlotMachineCasinoMenu(SlotMachineCasinoBoundUserInterface bui)
     {
         _bui = bui;
@@ -89,15 +88,14 @@ public sealed class SlotMachineCasinoMenu : FancyWindow
         _fonts = new SlotMachineFonts(_resCache);
 
         Title = Loc.GetString("slotmachine-casino-title");
-        SetSize = new Vector2(540, 545);
+        MinSize = new Vector2(460, 500);
+        SetSize = new Vector2(500, 640);
 
         foreach (var (id, state, _) in SymbolData)
         {
             if (GetRsiTexture(SymbolsRsiPath, state) is { } tex)
                 _reels.Symbols[id] = tex;
         }
-
-        _sevenIcon = _reels.Symbols.GetValueOrDefault("seven");
 
         AddRulesButton();
 
@@ -109,7 +107,8 @@ public sealed class SlotMachineCasinoMenu : FancyWindow
             Orientation = BoxContainer.LayoutOrientation.Horizontal,
             HorizontalExpand = true,
             VerticalExpand = true,
-            SeparationOverride = 8,
+            SeparationOverride = (int) SectionSeparation,
+            Margin = new Thickness(4),
         };
         root.AddChild(_mainContent);
         root.AddChild(_agreementPanel);
@@ -146,93 +145,55 @@ public sealed class SlotMachineCasinoMenu : FancyWindow
         };
         scroll.AddChild(root);
 
-        var header = new PanelContainer
-        {
-            HorizontalExpand = true,
-            PanelOverride = new StyleBoxFlat
-            {
-                BackgroundColor = SlotMachineUiColors.Gold,
-                BorderColor = SlotMachineUiColors.GoldBorder,
-                BorderThickness = new Thickness(2),
-            },
-        };
-        var headerBox = new BoxContainer
-        {
-            Orientation = BoxContainer.LayoutOrientation.Vertical,
-            HorizontalExpand = true,
-            Align = BoxContainer.AlignMode.Center,
-        };
-        header.AddChild(headerBox);
-
-        var titleRow = new BoxContainer
+        var header = MakeSection(string.Empty, out var headerBox);
+        var jackpotRow = new BoxContainer
         {
             Orientation = BoxContainer.LayoutOrientation.Horizontal,
             HorizontalExpand = true,
-            Align = BoxContainer.AlignMode.Center,
             SeparationOverride = 8,
         };
-        var headerTitle = new Label
+        jackpotRow.AddChild(new Label
         {
             Text = Loc.GetString("slotmachine-casino-jackpot-header"),
-            Align = Label.AlignMode.Center,
-            FontColorOverride = SlotMachineUiColors.GoldDark,
-        };
-        headerTitle.FontOverride = _fonts.Get(16, bold: true);
-        titleRow.AddChild(headerTitle);
-        headerBox.AddChild(titleRow);
-
-        var amountRow = new BoxContainer
-        {
-            Orientation = BoxContainer.LayoutOrientation.Horizontal,
+            StyleClasses = { "LabelHeading" },
             HorizontalExpand = true,
-            Align = BoxContainer.AlignMode.Center,
-            SeparationOverride = 6,
-        };
-        headerBox.AddChild(amountRow);
+            VerticalAlignment = Control.VAlignment.Center,
+        });
         _jackpotAmount.Text = Loc.GetString("slotmachine-casino-jackpot-amount", ("amount", 0));
-        _jackpotAmount.FontColorOverride = Color.FromHex("#2d1000");
-        _jackpotAmount.FontOverride = _fonts.Get(13, bold: true);
-        amountRow.AddChild(_jackpotAmount);
+        _jackpotAmount.AddStyleClass("LabelHeading");
+        _jackpotAmount.Align = Label.AlignMode.Right;
+        jackpotRow.AddChild(_jackpotAmount);
+        headerBox.AddChild(jackpotRow);
         root.AddChild(header);
 
-        _bonusBannerPanel = MakeBanner(_bonusBanner, SlotMachineUiColors.PinkBonus, 14);
+        _bonusBannerPanel = MakeBanner(_bonusBanner);
         root.AddChild(_bonusBannerPanel);
-        _streakBannerPanel = MakeBanner(_streakBanner, Color.FromHex("#ff6633"), 12);
+        _streakBannerPanel = MakeBanner(_streakBanner);
         root.AddChild(_streakBannerPanel);
 
         var reelsPanel = new PanelContainer
         {
             HorizontalExpand = true,
-            PanelOverride = new StyleBoxFlat
-            {
-                BackgroundColor = Color.FromHex("#101024"),
-                BorderColor = SlotMachineUiColors.PanelBorder,
-                BorderThickness = new Thickness(2),
-            },
+            StyleClasses = { "PanelInsetDeep" },
         };
         reelsPanel.AddChild(_reels);
         reelsPanel.AddChild(_resultOverlay);
         root.AddChild(reelsPanel);
 
-
-        _nearMissBannerPanel = MakeBanner(_nearMissBanner, SlotMachineUiColors.OrangeHot, 13);
+        _nearMissBannerPanel = MakeBanner(_nearMissBanner);
         root.AddChild(_nearMissBannerPanel);
-        _freeSpinsBannerPanel = MakeBanner(_freeSpinsBanner, Color.FromHex("#4f4"), 13);
+        _freeSpinsBannerPanel = MakeBanner(_freeSpinsBanner);
         root.AddChild(_freeSpinsBannerPanel);
-        _hotBannerPanel = MakeBanner(_hotBanner, Color.FromHex("#ff6633"), 11);
+        _hotBannerPanel = MakeBanner(_hotBanner);
         root.AddChild(_hotBannerPanel);
 
-        _gamblePanel.PanelOverride = new StyleBoxFlat
-        {
-            BackgroundColor = Color.FromHex("#1a1a3e"),
-            BorderColor = Color.FromHex("#ffd7004d"),
-            BorderThickness = new Thickness(2),
-        };
+        _gamblePanel.AddStyleClass("PanelDeep");
         var gambleBox = new BoxContainer
         {
             Orientation = BoxContainer.LayoutOrientation.Vertical,
             HorizontalExpand = true,
             SeparationOverride = 6,
+            Margin = new Thickness(8),
         };
         _gamblePanel.AddChild(gambleBox);
         _gambleTitle.Align = Label.AlignMode.Center;
@@ -247,23 +208,17 @@ public sealed class SlotMachineCasinoMenu : FancyWindow
         };
         gambleBox.AddChild(gambleButtons);
 
-        var redBtn = MakeActionButton(Loc.GetString("slotmachine-casino-gamble-red"), Color.FromHex("#c02020"));
+        var redBtn = MakeActionButton(Loc.GetString("slotmachine-casino-gamble-red"));
+        redBtn.AddStyleClass("negative");
         redBtn.OnPressed += _ => _bui.SendAction(SlotMachineCasinoAction.Gamble, 0, "red");
         gambleButtons.AddChild(redBtn);
 
-        var orLabel = new Label
-        {
-            Text = Loc.GetString("slotmachine-casino-or"),
-            FontColorOverride = Color.Gray,
-            Align = Label.AlignMode.Center,
-        };
-        gambleButtons.AddChild(orLabel);
-
-        var blackBtn = MakeActionButton(Loc.GetString("slotmachine-casino-gamble-black"), Color.FromHex("#222222"));
+        var blackBtn = MakeActionButton(Loc.GetString("slotmachine-casino-gamble-black"));
         blackBtn.OnPressed += _ => _bui.SendAction(SlotMachineCasinoAction.Gamble, 0, "black");
         gambleButtons.AddChild(blackBtn);
 
-        var collectBtn = MakeActionButton(Loc.GetString("slotmachine-casino-gamble-collect"), Color.FromHex("#2f7a2f"));
+        var collectBtn = MakeActionButton(Loc.GetString("slotmachine-casino-gamble-collect"));
+        collectBtn.AddStyleClass("positive");
         collectBtn.OnPressed += _ => _bui.SendAction(SlotMachineCasinoAction.Collect);
         gambleButtons.AddChild(collectBtn);
         root.AddChild(_gamblePanel);
@@ -286,21 +241,19 @@ public sealed class SlotMachineCasinoMenu : FancyWindow
                 Orientation = BoxContainer.LayoutOrientation.Vertical,
                 HorizontalExpand = true,
                 Align = BoxContainer.AlignMode.Center,
+                Margin = new Thickness(0, 4),
             };
             var amountLabel = new Label
             {
                 Text = Loc.GetString("slotmachine-casino-bet-amount", ("amount", amount)),
                 Align = Label.AlignMode.Center,
-                FontColorOverride = Color.White,
             };
-            amountLabel.FontOverride = _fonts.Get(12, bold: true);
             var linesLabel = new Label
             {
                 Text = Loc.GetString("slotmachine-casino-lines", ("count", lines)),
                 Align = Label.AlignMode.Center,
                 FontColorOverride = SlotMachineUiColors.GreyText,
             };
-            linesLabel.FontOverride = _fonts.Get(9);
             inner.AddChild(amountLabel);
             inner.AddChild(linesLabel);
             btn.AddChild(inner);
@@ -312,64 +265,55 @@ public sealed class SlotMachineCasinoMenu : FancyWindow
         root.AddChild(betSection);
 
         var controlsSection = MakeSection(string.Empty, out var controlsBox);
-        var controlsRow = new BoxContainer
+        var balanceRow = new BoxContainer
         {
             Orientation = BoxContainer.LayoutOrientation.Horizontal,
             HorizontalExpand = true,
-            SeparationOverride = 10,
+            SeparationOverride = 8,
         };
-        controlsBox.AddChild(controlsRow);
-
-        var balanceBox = new BoxContainer
+        balanceRow.AddChild(new Label
         {
-            Orientation = BoxContainer.LayoutOrientation.Vertical,
+            Text = Loc.GetString("slotmachine-casino-balance"),
             HorizontalExpand = true,
-            SizeFlagsStretchRatio = 1,
-            SeparationOverride = 3,
-        };
-        balanceBox.AddChild(new Label { Text = Loc.GetString("slotmachine-casino-balance"), FontColorOverride = Color.Gray });
-        _balanceLabel.Text = Loc.GetString("slotmachine-casino-balance-amount", ("amount", 0));
-        _balanceLabel.FontColorOverride = SlotMachineUiColors.GreenWin;
-        _balanceLabel.FontOverride = _fonts.Get(15, bold: true);
-        balanceBox.AddChild(_balanceLabel);
-        _sessionLabel.Visible = false;
-        _sessionLabel.FontOverride = _fonts.Get(10);
-        balanceBox.AddChild(_sessionLabel);
-        balanceBox.AddChild(new Label
-        {
-            Text = Loc.GetString("slotmachine-casino-paymode"),
-            FontColorOverride = Color.Gray,
-            FontOverride = _fonts.Get(9),
+            VerticalAlignment = Control.VAlignment.Center,
         });
-        controlsRow.AddChild(balanceBox);
+        _balanceLabel.Text = Loc.GetString("slotmachine-casino-balance-amount", ("amount", 0));
+        _balanceLabel.AddStyleClass("LabelHeading");
+        _balanceLabel.Align = Label.AlignMode.Right;
+        balanceRow.AddChild(_balanceLabel);
+        controlsBox.AddChild(balanceRow);
+        _sessionLabel.Visible = false;
+        _sessionLabel.Align = Label.AlignMode.Right;
+        controlsBox.AddChild(_sessionLabel);
+        _balanceLabel.ToolTip = Loc.GetString("slotmachine-casino-paymode");
 
-        var spinBox = new BoxContainer
+        var actionRow = new BoxContainer
         {
-            Orientation = BoxContainer.LayoutOrientation.Vertical,
+            Orientation = BoxContainer.LayoutOrientation.Horizontal,
             HorizontalExpand = true,
-            SizeFlagsStretchRatio = 1.2f,
-            SeparationOverride = 3,
+            SeparationOverride = 6,
         };
         _spinButton.HorizontalExpand = true;
+        _spinButton.MinHeight = 36;
         _spinButton.TextAlign = Label.AlignMode.Center;
-        _spinButton.Label!.FontOverride = _fonts.Get(15, bold: true);
-        _spinButton.StyleBoxOverride = new StyleBoxFlat
-        {
-            BackgroundColor = Color.FromHex("#2f7a2f"),
-            BorderColor = Color.FromHex("#1d4d1d"),
-            BorderThickness = new Thickness(2),
-            ContentMarginTopOverride = 8,
-            ContentMarginBottomOverride = 8,
-        };
+        _spinButton.AddStyleClass("positive");
         _spinButton.OnPressed += _ => _bui.SendAction(SlotMachineCasinoAction.Spin);
-        spinBox.AddChild(_spinButton);
+        actionRow.AddChild(_spinButton);
 
-        _autoRow.Align = BoxContainer.AlignMode.Center;
+        _cashOutButton.Text = Loc.GetString("slotmachine-casino-cashout");
+        _cashOutButton.TextAlign = Label.AlignMode.Center;
+        _cashOutButton.OnPressed += _ => _bui.SendAction(SlotMachineCasinoAction.CashOut);
+        actionRow.AddChild(_cashOutButton);
+        controlsBox.AddChild(actionRow);
+
+        _autoRow.SeparationOverride = 6;
         foreach (var count in new[] { 5, 10, 25 })
         {
             var autoBtn = new Button
             {
                 Text = $"x{count}",
+                TextAlign = Label.AlignMode.Center,
+                HorizontalExpand = true,
                 ToolTip = Loc.GetString("slotmachine-casino-autospin-tooltip", ("count", count)),
             };
             var captured = count;
@@ -377,51 +321,38 @@ public sealed class SlotMachineCasinoMenu : FancyWindow
             _autoRow.AddChild(autoBtn);
         }
         _stopAutoButton.Text = Loc.GetString("slotmachine-casino-stop-auto");
+        _stopAutoButton.TextAlign = Label.AlignMode.Center;
+        _stopAutoButton.HorizontalExpand = true;
         _stopAutoButton.Visible = false;
         _stopAutoButton.OnPressed += _ => _bui.SendAction(SlotMachineCasinoAction.StopAuto);
         _autoRow.AddChild(_stopAutoButton);
-        spinBox.AddChild(_autoRow);
+        controlsBox.AddChild(_autoRow);
+        root.AddChild(controlsSection);
 
-        _cashOutButton.Text = Loc.GetString("slotmachine-casino-cashout");
-        _cashOutButton.StyleBoxOverride = new StyleBoxFlat
+        var statsSection = MakeSection(string.Empty, out var statsBox);
+        statsSection.ToolTip = Loc.GetString("slotmachine-casino-stats");
+        var statsRow = new BoxContainer
         {
-            BackgroundColor = Color.FromHex("#8a7a20"),
-            BorderColor = Color.FromHex("#554a10"),
-            BorderThickness = new Thickness(1),
-        };
-        _cashOutButton.OnPressed += _ => _bui.SendAction(SlotMachineCasinoAction.CashOut);
-        spinBox.AddChild(_cashOutButton);
-        controlsRow.AddChild(spinBox);
-
-        var statsBox = new BoxContainer
-        {
-            Orientation = BoxContainer.LayoutOrientation.Vertical,
+            Orientation = BoxContainer.LayoutOrientation.Horizontal,
             HorizontalExpand = true,
-            SizeFlagsStretchRatio = 1,
-            SeparationOverride = 3,
+            SeparationOverride = 8,
         };
-        statsBox.AddChild(new Label
-        {
-            Text = Loc.GetString("slotmachine-casino-stats"),
-            FontColorOverride = Color.Gray,
-            Align = Label.AlignMode.Right,
-        });
-        _statsPlays.Align = Label.AlignMode.Right;
-        statsBox.AddChild(_statsPlays);
+        _statsPlays.HorizontalExpand = true;
+        statsRow.AddChild(_statsPlays);
         _statsJackpots.Align = Label.AlignMode.Right;
-        statsBox.AddChild(_statsJackpots);
+        statsRow.AddChild(_statsJackpots);
+        statsBox.AddChild(statsRow);
         _statsStreak.Align = Label.AlignMode.Right;
         _statsStreak.FontColorOverride = SlotMachineUiColors.GreenWin;
         statsBox.AddChild(_statsStreak);
-        controlsRow.AddChild(statsBox);
-        root.AddChild(controlsSection);
+        root.AddChild(statsSection);
 
         return scroll;
     }
 
     private IntroControl BuildIntro()
     {
-        var intro = new IntroControl(GetRsiTexture(MachineRsiPath, "mahins"))
+        var intro = new IntroControl
         {
             HorizontalExpand = true,
             VerticalExpand = true,
@@ -438,27 +369,30 @@ public sealed class SlotMachineCasinoMenu : FancyWindow
         intro.AddChild(layout);
         layout.AddChild(new Control { VerticalExpand = true });
 
-        var title = new Label
+        layout.AddChild(new TextureRect
+        {
+            Texture = GetRsiTexture(MachineRsiPath, "mahins"),
+            Stretch = TextureRect.StretchMode.KeepAspectCentered,
+            SetSize = new Vector2(96, 144),
+            HorizontalAlignment = Control.HAlignment.Center,
+        });
+        layout.AddChild(new Label
         {
             Text = Loc.GetString("slotmachine-casino-intro-title"),
             Align = Label.AlignMode.Center,
-            FontColorOverride = SlotMachineUiColors.Gold,
-        };
-        title.FontOverride = _fonts.Get(34, bold: true);
-        layout.AddChild(title);
-
+            StyleClasses = { "LabelHeadingBigger" },
+        });
         layout.AddChild(new Label
         {
             Text = Loc.GetString("slotmachine-casino-intro-subtitle"),
             Align = Label.AlignMode.Center,
-            FontColorOverride = Color.FromHex("#8080cc"),
-            FontOverride = _fonts.ItalicFont(13),
+            FontColorOverride = SlotMachineUiColors.GreyText,
         });
 
         var symbolsRow = new BoxContainer
         {
             Orientation = BoxContainer.LayoutOrientation.Horizontal,
-            SeparationOverride = 8,
+            SeparationOverride = 6,
             Align = BoxContainer.AlignMode.Center,
         };
         foreach (var sym in SlotMachineCasinoComponent.SymbolIds)
@@ -467,7 +401,7 @@ public sealed class SlotMachineCasinoMenu : FancyWindow
             {
                 Texture = _reels.Symbols.GetValueOrDefault(sym),
                 Stretch = TextureRect.StretchMode.KeepAspect,
-                MinSize = new Vector2(32, 32),
+                SetSize = new Vector2(24, 24),
             });
         }
         layout.AddChild(symbolsRow);
@@ -478,7 +412,6 @@ public sealed class SlotMachineCasinoMenu : FancyWindow
             Align = Label.AlignMode.Center,
             FontColorOverride = SlotMachineUiColors.BlueText,
         };
-        click.FontOverride = _fonts.Get(14, bold: true);
         intro.ClickLabel = click;
         layout.AddChild(click);
         layout.AddChild(new Control { VerticalExpand = true });
@@ -515,32 +448,31 @@ public sealed class SlotMachineCasinoMenu : FancyWindow
     {
         _agreementOpen = !_agreementOpen;
         _agreementPanel.Visible = _agreementOpen;
+
+        var widthChange = (_agreementOpen ? 1 : -1) * (AgreementWidth + SectionSeparation);
+        var center = Position + Size / 2f;
+        var size = Size + new Vector2(widthChange, 0);
+        MinSize += new Vector2(widthChange, 0);
+        SetSize = size;
+        LayoutContainer.SetPosition(this, center - size / 2f);
     }
 
     private PanelContainer BuildAgreement()
     {
         var panel = new PanelContainer
         {
-            HorizontalExpand = true,
+            SetWidth = AgreementWidth,
             VerticalExpand = true,
             Visible = false,
-            PanelOverride = new StyleBoxFlat
-            {
-                BackgroundColor = Color.FromHex("#161629"),
-                BorderColor = Color.FromHex("#ffd70066"),
-                BorderThickness = new Thickness(2),
-                ContentMarginTopOverride = 10,
-                ContentMarginBottomOverride = 10,
-                ContentMarginLeftOverride = 12,
-                ContentMarginRightOverride = 12,
-            },
+            StyleClasses = { "PanelDeep" },
         };
 
         var layout = new BoxContainer
         {
             Orientation = BoxContainer.LayoutOrientation.Vertical,
             HorizontalExpand = true,
-            SeparationOverride = 4,
+            SeparationOverride = 6,
+            Margin = new Thickness(8),
         };
         panel.AddChild(layout);
 
@@ -548,23 +480,17 @@ public sealed class SlotMachineCasinoMenu : FancyWindow
         {
             Text = Loc.GetString("slotmachine-casino-agreement-company"),
             Align = Label.AlignMode.Center,
-            FontColorOverride = Color.FromHex("#8a8aa0"),
-            FontOverride = _fonts.Get(10),
+            FontColorOverride = SlotMachineUiColors.GreyText,
         });
         layout.AddChild(new Label
         {
             Text = Loc.GetString("slotmachine-casino-agreement-title"),
             Align = Label.AlignMode.Center,
-            FontColorOverride = SlotMachineUiColors.Gold,
-            FontOverride = _fonts.Get(15, bold: true),
+            StyleClasses = { "LabelHeading" },
         });
-        layout.AddChild(new Label
-        {
-            Text = Loc.GetString("slotmachine-casino-agreement-subtitle"),
-            Align = Label.AlignMode.Center,
-            FontColorOverride = Color.FromHex("#8080cc"),
-            FontOverride = _fonts.ItalicFont(10),
-        });
+        var subtitle = new RichTextLabel { HorizontalExpand = true };
+        subtitle.SetMessage(FormattedMessage.FromMarkupPermissive(Loc.GetString("slotmachine-casino-agreement-subtitle")), SlotMachineUiColors.GreyText);
+        layout.AddChild(subtitle);
 
         var scroll = new ScrollContainer
         {
@@ -600,22 +526,18 @@ public sealed class SlotMachineCasinoMenu : FancyWindow
         body.AddChild(new Label
         {
             Text = Loc.GetString("slotmachine-casino-agreement-odds-header"),
-            FontColorOverride = SlotMachineUiColors.BlueText,
-            FontOverride = _fonts.Get(12, bold: true),
+            StyleClasses = { "LabelHeading" },
         });
         foreach (var sym in SlotMachineCasinoComponent.SymbolIds)
         {
-            var label = new Label { FontOverride = _fonts.Get(11) };
+            var label = new Label();
             _oddsLabels[sym] = label;
             _oddsList.AddChild(label);
         }
         body.AddChild(_oddsList);
-        body.AddChild(new Label
-        {
-            Text = Loc.GetString("slotmachine-casino-agreement-odds-note"),
-            FontColorOverride = Color.FromHex("#8a8aa0"),
-            FontOverride = _fonts.Get(9),
-        });
+        var oddsNote = new RichTextLabel { HorizontalExpand = true };
+        oddsNote.SetMessage(FormattedMessage.FromMarkupPermissive(Loc.GetString("slotmachine-casino-agreement-odds-note")), SlotMachineUiColors.GreyText);
+        body.AddChild(oddsNote);
 
         return panel;
     }
@@ -628,7 +550,7 @@ public sealed class SlotMachineCasinoMenu : FancyWindow
         {
             Text = Loc.GetString(header),
             FontColorOverride = headerColor,
-            FontOverride = _fonts.Get(12, bold: true),
+            StyleClasses = { "LabelHeading" },
         });
         foreach (var line in lines)
         {
@@ -665,10 +587,6 @@ public sealed class SlotMachineCasinoMenu : FancyWindow
     }
 
     // ============================ helpers ============================
-
-    private float BannerMaxWidth() => MathF.Max(160f, Size.X - 44f);
-
-    private int BannerLines(Label label) => _fitLines.GetValueOrDefault(label, 1);
 
     private static float MeasureText(Font font, string text)
     {
@@ -732,48 +650,34 @@ public sealed class SlotMachineCasinoMenu : FancyWindow
         return fallbackLines.Count;
     }
 
-    private PanelContainer MakeBanner(Label label, Color textColor, int fontSize)
+    private static PanelContainer MakeBanner(RichTextLabel label)
     {
-        label.Align = Label.AlignMode.Center;
-        label.FontColorOverride = textColor;
-        label.FontOverride = _fonts.Get(fontSize, bold: true);
+        label.HorizontalExpand = true;
+        label.Margin = new Thickness(8, 4);
         label.Visible = false;
         var panel = new PanelContainer
         {
             HorizontalExpand = true,
             Visible = false,
-            PanelOverride = new StyleBoxFlat
-            {
-                BackgroundColor = textColor * new Color(1, 1, 1, 0.1f),
-                BorderColor = textColor * new Color(1, 1, 1, 0.4f),
-                BorderThickness = new Thickness(1),
-            },
+            StyleClasses = { "PanelDeep" },
         };
         panel.AddChild(label);
         return panel;
     }
 
-    private PanelContainer MakeSection(string title, out BoxContainer box)
+    private static PanelContainer MakeSection(string title, out BoxContainer box)
     {
         var panel = new PanelContainer
         {
             HorizontalExpand = true,
-            PanelOverride = new StyleBoxFlat
-            {
-                BackgroundColor = Color.FromHex("#1a1a30"),
-                BorderColor = Color.FromHex("#2a2a4a"),
-                BorderThickness = new Thickness(1),
-                ContentMarginTopOverride = 6,
-                ContentMarginBottomOverride = 6,
-                ContentMarginLeftOverride = 8,
-                ContentMarginRightOverride = 8,
-            },
+            StyleClasses = { "PanelDeep" },
         };
         box = new BoxContainer
         {
             Orientation = BoxContainer.LayoutOrientation.Vertical,
             HorizontalExpand = true,
-            SeparationOverride = 4,
+            SeparationOverride = 6,
+            Margin = new Thickness(8),
         };
         panel.AddChild(box);
 
@@ -782,32 +686,22 @@ public sealed class SlotMachineCasinoMenu : FancyWindow
             box.AddChild(new Label
             {
                 Text = title,
-                FontColorOverride = Color.White,
-                FontOverride = _fonts.Get(12, bold: true),
+                StyleClasses = { "LabelHeading" },
             });
         }
 
         return panel;
     }
 
-    private Button MakeActionButton(string text, Color bg)
+    private static Button MakeActionButton(string text)
     {
-        var btn = new Button
+        return new Button
         {
             Text = text,
             HorizontalExpand = true,
             TextAlign = Label.AlignMode.Center,
+            MinHeight = 32,
         };
-        btn.Label!.FontOverride = _fonts.Get(12, bold: true);
-        btn.StyleBoxOverride = new StyleBoxFlat
-        {
-            BackgroundColor = bg,
-            BorderColor = bg * new Color(1, 1, 1, 0.6f),
-            BorderThickness = new Thickness(1),
-            ContentMarginTopOverride = 5,
-            ContentMarginBottomOverride = 5,
-        };
-        return btn;
     }
 
     // ============================ state ============================
@@ -824,10 +718,10 @@ public sealed class SlotMachineCasinoMenu : FancyWindow
 
         _bonusBanner.Visible = state.BonusActive && !state.Working;
         _bonusBannerPanel.Visible = _bonusBanner.Visible;
-        SetFittedText(_bonusBanner, Loc.GetString("slotmachine-casino-banner-bonus", ("multiplier", state.BonusMultiplier)), 14, true, BannerMaxWidth());
+        _bonusBanner.SetMessage(FormattedMessage.FromMarkupPermissive(Loc.GetString("slotmachine-casino-banner-bonus", ("multiplier", state.BonusMultiplier))), SlotMachineUiColors.PinkBonus);
         _streakBanner.Visible = state.WinStreak >= 2;
         _streakBannerPanel.Visible = _streakBanner.Visible;
-        SetFittedText(_streakBanner, Loc.GetString("slotmachine-casino-banner-streak", ("count", state.WinStreak)), 12, true, BannerMaxWidth());
+        _streakBanner.SetMessage(FormattedMessage.FromMarkupPermissive(Loc.GetString("slotmachine-casino-banner-streak", ("count", state.WinStreak))), SlotMachineUiColors.GreenWin);
 
         if (_lastSpinCount == -1)
         {
@@ -846,13 +740,13 @@ public sealed class SlotMachineCasinoMenu : FancyWindow
 
         _nearMissBanner.Visible = state.NearMiss && !state.Working;
         _nearMissBannerPanel.Visible = _nearMissBanner.Visible;
-        SetFittedText(_nearMissBanner, Loc.GetString("slotmachine-casino-nearmiss", ("message", state.NearMissMessage)), 13, true, BannerMaxWidth());
+        _nearMissBanner.SetMessage(FormattedMessage.FromMarkupPermissive(Loc.GetString("slotmachine-casino-nearmiss", ("message", state.NearMissMessage))), SlotMachineUiColors.OrangeHot);
         _freeSpinsBanner.Visible = state.FreeSpinsRemaining > 0;
         _freeSpinsBannerPanel.Visible = _freeSpinsBanner.Visible;
-        SetFittedText(_freeSpinsBanner, Loc.GetString("slotmachine-casino-banner-freespins", ("count", state.FreeSpinsRemaining)), 13, true, BannerMaxWidth());
+        _freeSpinsBanner.SetMessage(FormattedMessage.FromMarkupPermissive(Loc.GetString("slotmachine-casino-banner-freespins", ("count", state.FreeSpinsRemaining))), SlotMachineUiColors.GreenWin);
         _hotBanner.Visible = state.LossStreak >= state.LossStreakHot && !state.Working;
         _hotBannerPanel.Visible = _hotBanner.Visible;
-        SetFittedText(_hotBanner, Loc.GetString("slotmachine-casino-banner-hot", ("count", state.LossStreak)), 11, true, BannerMaxWidth());
+        _hotBanner.SetMessage(FormattedMessage.FromMarkupPermissive(Loc.GetString("slotmachine-casino-banner-hot", ("count", state.LossStreak))), SlotMachineUiColors.OrangeHot);
 
         _gambleTitle.Text = Loc.GetString("slotmachine-casino-gamble-title", ("amount", state.GambleAmount));
 
@@ -864,17 +758,12 @@ public sealed class SlotMachineCasinoMenu : FancyWindow
             for (var i = 0; i < _betButtons.Length; i++)
             {
                 var bet = new[] { 5, 10, 25, 50, 100 }[i];
-                var selected = state.BetAmount == bet;
-                _betButtons[i].StyleBoxOverride = selected
-                    ? _selectedBetStyle
-                    : _defaultBetStyle;
+                _betButtons[i].Pressed = state.BetAmount == bet;
             }
         }
 
         foreach (var btn in _betButtons)
             btn.Disabled = state.Working || state.FreeSpinsRemaining > 0;
-
-        var canSpin = state.FreeSpinsRemaining > 0 || state.Balance >= state.BetAmount;
         _balanceLabel.Text = Loc.GetString("slotmachine-casino-balance-amount", ("amount", state.Balance));
         if (state.SessionWinnings != 0)
         {
@@ -912,22 +801,6 @@ public sealed class SlotMachineCasinoMenu : FancyWindow
         if (_confetti.Visible)
             _confetti.Restart();
     }
-
-    private readonly StyleBoxFlat _selectedBetStyle = new()
-    {
-        BackgroundColor = Color.FromHex("#2f7a2f"),
-        BorderColor = Color.FromHex("#1d4d1d"),
-        BorderThickness = new Thickness(2),
-    };
-
-    private readonly StyleBoxFlat _defaultBetStyle = new()
-    {
-        BackgroundColor = Color.FromHex("#252550"),
-        BorderColor = Color.FromHex("#333366"),
-        BorderThickness = new Thickness(1),
-    };
-
-
 
     private static Color ResultColor(string type) => type switch
     {
@@ -975,28 +848,6 @@ public sealed class SlotMachineCasinoMenu : FancyWindow
             _pendingResult = null;
         }
 
-        var extra = 0f;
-        if (_bonusBanner.Visible)
-            extra += 6 + 20 * BannerLines(_bonusBanner);
-        if (_streakBanner.Visible)
-            extra += 6 + 20 * BannerLines(_streakBanner);
-        if (_nearMissBanner.Visible)
-            extra += 6 + 20 * BannerLines(_nearMissBanner);
-        if (_freeSpinsBanner.Visible)
-            extra += 6 + 20 * BannerLines(_freeSpinsBanner);
-        if (_hotBanner.Visible)
-            extra += 6 + 20 * BannerLines(_hotBanner);
-        if (_gamblePanel.Visible)
-            extra += 74;
-
-        var targetW = _agreementOpen ? 980f : 540f;
-        var targetH = 545f + extra;
-        if (MathF.Abs(Size.X - targetW) > 1f || MathF.Abs(Size.Y - targetH) > 1f)
-        {
-            var center = Position + Size / 2f;
-            SetSize = new Vector2(targetW, targetH);
-            LayoutContainer.SetPosition(this, center - Size / 2f);
-        }
     }
 
     private float _time;
