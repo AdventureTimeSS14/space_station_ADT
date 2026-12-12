@@ -1,4 +1,5 @@
 using System.Numerics;
+using Content.Client.Chat.UI;
 using Content.Shared.Chat;
 using Content.Shared.IdentityManagement;
 using Robust.Client.UserInterface;
@@ -6,71 +7,58 @@ using Robust.Client.UserInterface.Controls;
 using Robust.Shared.Timing;
 using Robust.Shared.Utility;
 
-namespace Content.Client.Chat.UI;
+namespace Content.Client.ADT.Chat.UI;
 
-/// <summary>
-/// SS13-style runechat: outlined pixel text floating over the speaker, colored by the speaker's name.
-/// </summary>
 public sealed class RunechatSpeechBubble : SpeechBubble
 {
     public const string StyleClassNormal = "runechat";
     public const string StyleClassLoud = "runechatLoud";
-    public const string StyleClassWhisper = "runechatWhisper";
     public const int NormalSize = 12;
     public const int LoudSize = 18;
+
+    private const string EmoteStyle = "emote";
+    private const string LoocStyle = "looc";
+    private const string SayStyle = "say";
     private const float DesignPixelsPerEm = 8f;
-    private const float RunechatMaxWidth = 200;
+    private const float MaxBubbleWidth = 200;
     private static readonly TimeSpan FadeInTime = TimeSpan.FromSeconds(0.15);
     private static readonly Color LoocColor = Color.FromHex("#48d1cc");
 
+    [Dependency] private IEntityManager _entMan = default!;
+    [Dependency] private IGameTiming _timing = default!;
+
     private TimeSpan _spawnTime;
-    private IGameTiming? _timing;
 
     public RunechatSpeechBubble(ChatMessage message, EntityUid senderEntity, SpeechType type)
-        : base(message, senderEntity, GetStyleKey(type))
+        : base(message, senderEntity, GetStyle(type))
     {
     }
 
-    private static string GetStyleKey(SpeechType type)
+    private static string GetStyle(SpeechType type)
     {
         return type switch
         {
-            SpeechType.Emote => "emote",
-            SpeechType.Whisper => "whisper",
-            SpeechType.Looc => "looc",
-            _ => "say",
+            SpeechType.Emote => EmoteStyle,
+            SpeechType.Looc => LoocStyle,
+            _ => SayStyle,
         };
     }
 
     protected override Control BuildBubble(ChatMessage message, string speechStyleClass, Color? fontColor = null)
     {
-        _timing = IoCManager.Resolve<IGameTiming>();
         _spawnTime = _timing.RealTime;
 
-        var entMan = IoCManager.Resolve<IEntityManager>();
-        var sender = entMan.GetEntity(message.SenderEntity);
-        var type = speechStyleClass switch
-        {
-            "emote" => SpeechType.Emote,
-            "whisper" => SpeechType.Whisper,
-            "looc" => SpeechType.Looc,
-            _ => SpeechType.Say,
-        };
-
-        var header = FormattedMessage.RemoveMarkupPermissive(SharedChatSystem.GetStringInsideTag(message, "BubbleHeader")).Trim();
-        if (header.Length == 0 && entMan.EntityExists(sender))
-            header = Identity.Name(sender, entMan);
-
         string text;
-        var color = GetNameColor(header);
+        Color color;
         var size = NormalSize;
 
-        switch (type)
+        switch (speechStyleClass)
         {
-            case SpeechType.Emote:
+            case EmoteStyle:
                 text = "*" + FormattedMessage.RemoveMarkupPermissive(message.Message).Trim() + "*";
+                color = GetNameColor(GetSpeakerName(message));
                 break;
-            case SpeechType.Looc:
+            case LoocStyle:
                 text = FormattedMessage.RemoveMarkupPermissive(message.Message);
                 color = LoocColor;
                 break;
@@ -83,21 +71,24 @@ public sealed class RunechatSpeechBubble : SpeechBubble
                     size = LoudSize;
 
                 text = FormattedMessage.RemoveMarkupPermissive(content);
+                color = GetNameColor(GetSpeakerName(message));
                 break;
         }
 
         var msg = new FormattedMessage();
-        msg.AddMarkupPermissive($"[color={color.ToHex()}]{FormattedMessage.EscapeText(text.Trim())}[/color]");
+        msg.PushColor(color);
+        msg.AddText(text.Trim());
+        msg.Pop();
 
-        var outline = GetDesignPixelSize(size);
+        var outline = size * 96f / 72f / DesignPixelsPerEm;
         var pad = MathF.Ceiling(outline);
         var label = new RichTextLabel
         {
-            MaxWidth = RunechatMaxWidth,
+            MaxWidth = MaxBubbleWidth,
             OutlineThicknessOverride = outline,
             OutlineColorOverride = Color.Black,
             Margin = new Thickness(pad, pad, pad, pad + 2),
-            StyleClasses = { type == SpeechType.Whisper ? StyleClassWhisper : size == LoudSize ? StyleClassLoud : StyleClassNormal },
+            StyleClasses = { size == LoudSize ? StyleClassLoud : StyleClassNormal },
         };
         label.SetMessage(msg);
 
@@ -108,23 +99,24 @@ public sealed class RunechatSpeechBubble : SpeechBubble
     {
         base.FrameUpdate(args);
 
-        var pixelPosition = (Position * UIScale).Rounded() / UIScale;
-        LayoutContainer.SetPosition(this, pixelPosition);
+        LayoutContainer.SetPosition(this, (Position * UIScale).Rounded() / UIScale);
 
-        if (_timing == null)
-            return;
-
-        var age = (float) ((_timing.RealTime - _spawnTime).TotalSeconds / FadeInTime.TotalSeconds);
-        if (age < 1f)
-            Modulate = Modulate.WithAlpha(Modulate.A * Math.Clamp(age, 0f, 1f));
+        var fadeIn = (float) ((_timing.RealTime - _spawnTime).TotalSeconds / FadeInTime.TotalSeconds);
+        if (fadeIn < 1f)
+            Modulate = Modulate.WithAlpha(Modulate.A * fadeIn);
     }
 
-    private static float GetDesignPixelSize(int pointSize)
+    private string GetSpeakerName(ChatMessage message)
     {
-        return pointSize * 96f / 72f / DesignPixelsPerEm;
+        var header = FormattedMessage.RemoveMarkupPermissive(SharedChatSystem.GetStringInsideTag(message, "BubbleHeader")).Trim();
+        if (header.Length > 0)
+            return header;
+
+        var sender = _entMan.GetEntity(message.SenderEntity);
+        return _entMan.EntityExists(sender) ? Identity.Name(sender, _entMan) : string.Empty;
     }
 
-    public static Color GetNameColor(string name)
+    private static Color GetNameColor(string name)
     {
         var hash = 2166136261u;
         foreach (var c in name)

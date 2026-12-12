@@ -1,4 +1,5 @@
 using System.Numerics;
+using Content.Client.ADT.Chat.UI;
 using Content.Client.Chat.Managers;
 using Content.Shared.ADT.CCVar; // ADT-Tweak
 using Content.Shared.CCVar;
@@ -68,10 +69,12 @@ namespace Content.Client.Chat.UI
         public event Action<EntityUid, SpeechBubble>? OnDied;
 
         public static SpeechBubble CreateSpeechBubble(SpeechType type, ChatMessage message, EntityUid senderEntity)
-        { // ADT-Tweak-start
+        {
+            // ADT-Tweak-Start
             if (IoCManager.Resolve<IConfigurationManager>().GetCVar(ADTCCVars.ChatRunechat))
                 return new RunechatSpeechBubble(message, senderEntity, type);
-            // ADT-Tweak-end
+            // ADT-Tweak-End
+
             switch (type)
             {
                 case SpeechType.Emote:

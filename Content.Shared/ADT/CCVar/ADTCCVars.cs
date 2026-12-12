@@ -5,11 +5,6 @@ namespace Content.Shared.ADT.CCVar;
 [CVarDefs]
 public sealed partial class ADTCCVars
 {
-    //ADT-tweak-start
-    public static readonly CVarDef<bool> ChatRunechat =
-        CVarDef.Create("chat.runechat", true, CVar.CLIENTONLY | CVar.ARCHIVE);
-
-    //adt-tweak-end
     /// <summary>
     /// Включает скрытую информацию персонажа (видна только владельцу, антагам и призракам).
     /// </summary>
@@ -69,6 +64,9 @@ public sealed partial class ADTCCVars
     /// </summary>
     public static readonly CVarDef<bool> EnableChatJobIcons =
         CVarDef.Create("adt.chat_job_icons_enabled", true, CVar.CLIENTONLY | CVar.ARCHIVE);
+
+    public static readonly CVarDef<bool> ChatRunechat =
+        CVarDef.Create("adt.chat_runechat", true, CVar.CLIENTONLY | CVar.ARCHIVE);
 
 
     public static readonly CVarDef<string> HeadshotDomain =
