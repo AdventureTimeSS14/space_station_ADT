@@ -215,3 +215,8 @@
   id: ADTVampirePoolShader
   kind: source
   path: "/Textures/ADT/Shaders/vampire_pool.swsl"
+
+- type: shader
+  id: ADTVampireCloakShader
+  kind: source
+  path: "/Textures/ADT/Shaders/vampire_cloak.swsl"

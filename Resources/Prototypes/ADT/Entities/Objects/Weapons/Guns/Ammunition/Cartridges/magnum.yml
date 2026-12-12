@@ -73,20 +73,20 @@
         map: [ "enum.AmmoVisualLayers.Tip" ]
         color: "#0a0a0a"
 
-- type: entity
-  id: ADTCartridgeMagnumLesserUranium
-  name: cartridge (.357 magnum uranium)
-  parent: ADTBaseCartridgeMagnumLesser
-  components:
-  - type: CartridgeAmmo
-    proto: ADTBulletMagnumLesserUranium
-  - type: Sprite
-    layers:
-      - state: base
-        map: [ "enum.AmmoVisualLayers.Base" ]
-      - state: tip
-        map: [ "enum.AmmoVisualLayers.Tip" ]
-        color: "#65fe08"
+# - type: entity
+#   id: ADTCartridgeMagnumLesserUranium
+#   name: cartridge (.357 magnum uranium)
+#   parent: ADTBaseCartridgeMagnumLesser
+#   components:
+#   - type: CartridgeAmmo
+#     proto: ADTBulletMagnumLesserUranium
+#   - type: Sprite
+#     layers:
+#       - state: base
+#         map: [ "enum.AmmoVisualLayers.Base" ]
+#       - state: tip
+#         map: [ "enum.AmmoVisualLayers.Tip" ]
+#         color: "#65fe08"
 #HW
 - type: entity
   id: ADTCartridgeMagnumHoly
