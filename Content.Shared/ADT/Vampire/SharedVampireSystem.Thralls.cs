@@ -12,6 +12,7 @@ using Content.Shared.ADT.Vampire.Components;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Components;
 using Content.Shared.Damage.Systems;
+using Content.Shared.Eye;
 using Content.Shared.IdentityManagement;
 using Content.Shared.Mindshield.Components;
 
@@ -29,6 +30,20 @@ public abstract partial class SharedVampireSystem
         SubscribeLocalEvent<ThrallComponent, ComponentShutdown>(OnThrallShutdown);
         SubscribeLocalEvent<ThrallOwnerComponent, MapInitEvent>(OnThrallOwnerMapInit);
         SubscribeLocalEvent<ThrallOwnerComponent, ComponentShutdown>(OnThrallOwnerShutdown);
+        SubscribeLocalEvent<VampireComponent, GetVisMaskEvent>(OnVampireGetVisMask);
+        SubscribeLocalEvent<ThrallComponent, GetVisMaskEvent>(OnThrallGetVisMask);
+    }
+
+    private void OnVampireGetVisMask(Entity<VampireComponent> ent, ref GetVisMaskEvent args)
+    {
+        if (ent.Comp.LifeStage <= ComponentLifeStage.Running)
+            args.VisibilityMask |= (int) VisibilityFlags.VampireShadow;
+    }
+
+    private void OnThrallGetVisMask(Entity<ThrallComponent> ent, ref GetVisMaskEvent args)
+    {
+        if (ent.Comp.LifeStage <= ComponentLifeStage.Running)
+            args.VisibilityMask |= (int) VisibilityFlags.VampireShadow;
     }
 
     private void OnThrallOwnerMapInit(Entity<ThrallOwnerComponent> ent, ref MapInitEvent args)
@@ -57,6 +72,9 @@ public abstract partial class SharedVampireSystem
 
         if (ent.Comp.VampireOwner is { } vampire && TryComp<ThrallOwnerComponent>(vampire, out var owner) && TryRemoveThrall(owner, ent))
             Dirty(vampire, owner);
+
+        if (!TerminatingOrDeleted(ent))
+            Eye.RefreshVisibilityMask(ent.Owner);
     }
 
     private void OnOwnerDamaged(Entity<ThrallOwnerComponent> ent, ref DamageModifyEvent args)
@@ -85,7 +103,7 @@ public abstract partial class SharedVampireSystem
 
         var participants = GetAliveThralls(owner.Comp);
         participants.Add(owner.Owner);
-        if (participants.Count <= 1)
+        if (participants.Count <= 1 || !participants.Contains(damaged))
             return damage;
 
         var shared = damage / participants.Count;

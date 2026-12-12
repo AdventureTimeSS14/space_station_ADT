@@ -46,22 +46,19 @@ public sealed class VampireDevourBoundUserInterface(EntityUid owner, Enum uiKey)
         {
             var count = bestia.Trophies.GetValueOrDefault(type);
             var max = vampires.GetMaxTrophies(bestia, type);
-            var name = Loc.GetString($"vampire-bestia-{type.ToString().ToLowerInvariant()}");
-            var enabled = count < max && _available.Contains(type);
+            if (count >= max || !_available.Contains(type))
+                continue;
 
-            buttons.Add(new RadialMenuActionOption<BestiaOrganType>(enabled ? Select : Ignore, type)
+            var name = Loc.GetString($"vampire-bestia-{type.ToString().ToLowerInvariant()}");
+
+            buttons.Add(new RadialMenuActionOption<BestiaOrganType>(Select, type)
             {
                 IconSpecifier = RadialMenuIconSpecifier.With(icon),
                 ToolTip = Loc.GetString("vampire-bestia-devour-option", ("organ", name), ("count", count), ("max", max)),
-                BackgroundColor = enabled ? null : Color.DarkSlateGray.WithAlpha(128)
             });
         }
 
         _menu.SetButtons(buttons);
-    }
-
-    private static void Ignore(BestiaOrganType organ)
-    {
     }
 
     private void Select(BestiaOrganType organ)

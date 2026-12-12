@@ -81,8 +81,11 @@ public abstract partial class SharedVampireSystem
             heal.HealGroups = args.HealGroups;
             heal.ScaleWithDamage = args.Advanced;
             heal.Multiplier = 1f + (TryComp<BestiaComponent>(ent, out var bestia) ? Scale(ent, bestia.HealingBonus) / 100f : 0f);
-            heal.Effect = null;
+            heal.Effect = args.HealEffect;
         }
+
+        if (args.Effect is { } effect)
+            PredictedSpawnAttachedTo(effect, args.Performer.ToCoordinates());
 
         Popup.PopupEntity(Loc.GetString("vampire-rejuvenate-used"), args.Performer, args.Performer, PopupType.Small);
         args.Handled = true;
@@ -107,7 +110,7 @@ public abstract partial class SharedVampireSystem
 
         if (area)
         {
-            foreach (var victim in Lookup.GetEntitiesInRange<HumanoidProfileComponent>(Transform(ent).Coordinates, 4f))
+            foreach (var victim in Lookup.GetEntitiesInRange<HumanoidProfileComponent>(Transform(ent).Coordinates, args.AreaRange))
             {
                 if (victim.Owner == ent.Owner || HasComp<ThrallComponent>(victim.Owner))
                     continue;
@@ -116,11 +119,18 @@ public abstract partial class SharedVampireSystem
             }
 
             args.Handled = true;
-            return;
+        }
+        else if (TryGlare(ent, args.Target, false, args.MutedStatusEffect, args.Effect))
+        {
+            args.Handled = true;
+        }
+        else
+        {
+            Popup.PopupClient(Loc.GetString("vampire-glare-failed"), ent, ent, PopupType.SmallCaution);
         }
 
-        if (TryGlare(ent, args.Target, false, args.MutedStatusEffect, args.Effect))
-            args.Handled = true;
+        if (args.Handled && args.CasterEffect is { } casterEffect)
+            PredictedSpawnAttachedTo(casterEffect, args.Performer.ToCoordinates());
     }
 
     private bool TryGlare(Entity<VampireComponent> ent, EntityUid target, bool area, EntProtoId mutedEffect, EntProtoId? effect)
@@ -151,6 +161,7 @@ public abstract partial class SharedVampireSystem
         Status.TryAddStatusEffectDuration(target, mutedEffect, TimeSpan.FromSeconds(8));
         if (effect is { } effectPrototype)
             PredictedSpawnAttachedTo(effectPrototype, target.ToCoordinates());
+
         return true;
     }
 

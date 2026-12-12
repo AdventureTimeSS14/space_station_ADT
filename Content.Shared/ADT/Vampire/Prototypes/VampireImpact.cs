@@ -13,8 +13,5 @@ public sealed partial class VampireImpact
     public EntProtoId? Effect;
 
     [DataField]
-    public float Range = 5f;
-
-    [DataField]
-    public float CameraKick;
+    public EntProtoId? GroundEffect;
 }

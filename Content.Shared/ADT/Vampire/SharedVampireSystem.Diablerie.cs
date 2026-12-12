@@ -138,13 +138,9 @@ public abstract partial class SharedVampireSystem
         switch (ent.Comp.DiablerieLevel)
         {
             case 1:
-                if (TryGetVampireAction<VampireRejuvenateActionEvent>(vampire, out var rejuvenate))
-                    Charges.SetMaxCharges(rejuvenate, 2);
                 Popup.PopupEntity(Loc.GetString("vampire-diablerie-level-one"), ent, ent, PopupType.Medium);
                 break;
             case 2:
-                if (TryGetVampireAction<VampireGlareActionEvent>(vampire, out var glare))
-                    Charges.SetMaxCharges(glare, 3);
                 Popup.PopupEntity(Loc.GetString("vampire-diablerie-level-two"), ent, ent, PopupType.Medium);
                 break;
             case 3:
