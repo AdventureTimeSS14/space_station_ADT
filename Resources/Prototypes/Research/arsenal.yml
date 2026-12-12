@@ -83,7 +83,7 @@
   # ADT Research Console Rework start
   position: 1,1
   requiredTech:
-  - SalvageWeapons
+  - ADTFiringPins
   # ADT Research Console Rework end
 
 # ADT-Tweak start - вырезаны урановые патроны из исследований

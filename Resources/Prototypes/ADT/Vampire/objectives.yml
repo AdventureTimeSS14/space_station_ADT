@@ -59,8 +59,8 @@
   name: Steal blood
   components:
   - type: BloodCondition
-    targetMin: 500
-    targetMax: 700
+    targetMin: 400
+    targetMax: 500
   - type: ObjectiveBlacklistRequirement
     blacklist:
       tags:
@@ -81,8 +81,8 @@
       sprite: ADT/Vampire/Interface/Actions/actions_vampire.rsi
       state: blood
   - type: BloodCondition
-    targetMin: 1000
-    targetMax: 1200
+    targetMin: 600
+    targetMax: 800
   - type: ObjectiveBlacklistRequirement
     blacklist:
       tags:

@@ -65,6 +65,9 @@ public sealed partial class ADTCCVars
     public static readonly CVarDef<bool> EnableChatJobIcons =
         CVarDef.Create("adt.chat_job_icons_enabled", true, CVar.CLIENTONLY | CVar.ARCHIVE);
 
+    public static readonly CVarDef<bool> ChatRunechat =
+        CVarDef.Create("adt.chat_runechat", false, CVar.CLIENTONLY | CVar.ARCHIVE);
+
 
     public static readonly CVarDef<string> HeadshotDomain =
         CVarDef.Create("ic.headshot_domain", "i.pinimg.com", CVar.SERVER | CVar.REPLICATED);

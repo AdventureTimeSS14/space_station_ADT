@@ -34,6 +34,16 @@ public sealed partial class ArmorPenetrationSystem : EntitySystem
             args.Message.PushNewline();
 
         args.Message.AddMarkupOrThrow(Loc.GetString("armor-penetration-examine", ("penetration", penetration)));
+
+        if (ent.Comp.HeavyPenetration is not { } heavy)
+            return;
+
+        var heavyPenetration = MathF.Round(Math.Clamp(heavy, 0f, 1f) * 100f);
+        if (heavyPenetration == penetration)
+            return;
+
+        args.Message.PushNewline();
+        args.Message.AddMarkupOrThrow(Loc.GetString("armor-penetration-heavy-examine", ("penetration", heavyPenetration)));
     }
 
     private void OnMeleeHit(Entity<ArmorPenetrationComponent> ent, ref MeleeHitEvent args)
@@ -45,10 +55,12 @@ public sealed partial class ArmorPenetrationSystem : EntitySystem
         if (target == default)
             return;
 
-        if (!TryGetArmorCompensator(target, ent.Comp.Penetration, out var compensator))
-            return;
+        var penetration = args.Iswide && ent.Comp.HeavyPenetration is { } heavy
+            ? heavy
+            : ent.Comp.Penetration;
 
-        args.ModifiersList.Add(compensator);
+        if (TryGetCompensator(penetration, target, out var compensator))
+            args.ModifiersList.Add(compensator);
     }
 
     private void OnProjectileHit(Entity<ArmorPenetrationComponent> ent, ref ProjectileHitEvent args)
