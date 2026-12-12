@@ -18254,3 +18254,102 @@ Entries:
     id: 2176
     pr_number: 3784
     time: '2026-12-11T04:12:08Z'
+  - author: FriendlyOne
+    changes:
+      - {message: Алтари священника больше не ресетаются на базовый алтарь обращения,
+        type: Tweak}
+      - {message: Алтари можно ресетнуть на базовый алтарь обращения с помощью 5 унций
+          святой воды, type: Tweak}
+    id: 2177
+    pr_number: 3783
+    time: '2026-12-11T18:19:54Z'
+  - author: FriendlyOne
+    changes:
+      - {message: 'Мим нашкодил, и НТ больше не дает миму второй аварийный набор',
+        type: Tweak}
+    id: 2178
+    pr_number: 3802
+    time: '2026-12-11T18:21:39Z'
+  - author: Inconnu 😴
+    changes:
+      - {message: 'Исправлен баг, из-за которого можно было увидеть чужие способности.',
+        type: Fix}
+    id: 2179
+    pr_number: 3805
+    time: '2026-12-11T19:02:05Z'
+  - author: Cethet
+    changes:
+      - {message: что добавили, type: Add}
+      - {message: что убрали, type: Remove}
+      - {message: что подправили, type: Tweak}
+      - {message: что исправили, type: Fix}
+      - {message: Добавлены спонсорские вещи sharpteeth и Cethet, type: Add}
+    id: 2180
+    pr_number: 3787
+    time: '2026-12-11T20:35:15Z'
+  - author: Sierras
+    changes:
+      - {message: Добавлена спонсорская вещь, type: Add}
+      - {message: Добавлен фонарный столб, type: Add}
+      - {message: Изменены спрайты инквизиции., type: Tweak}
+      - {message: Исправлен текст в руководстве фризон -> фрезон, type: Fix}
+      - {message: Исправлена анимация ударов топором и битой ГСБ, type: Fix}
+    id: 2181
+    pr_number: 3785
+    time: '2026-12-11T21:32:38Z'
+  - author: blad bochar & Inconnu
+    changes:
+      - {message: что добавили, type: Add}
+      - {message: что убрали, type: Remove}
+      - {message: что подправили, type: Tweak}
+      - {message: что исправили, type: Fix}
+      - {message: Добавлена возможность изменить стиль спичбабла на рунчат., type: Add}
+    id: 2182
+    pr_number: 3682
+    time: '2026-12-12T08:50:35Z'
+  - author: Inconnu
+    changes:
+      - {message: 'Переработан вампир. Стало лучше, но все еще далеко от идеале. Классы
+          вроде исправлены и работают теперь все.', type: Tweak}
+    id: 2183
+    pr_number: 3768
+    time: '2026-12-12T08:56:24Z'
+  - author: Minokaa
+    changes:
+      - {message: что добавили, type: Add}
+      - {message: что убрали, type: Remove}
+      - {message: что подправили, type: Tweak}
+      - {message: что исправили, type: Fix}
+      - {message: Урановые пули удалены из игры., type: Remove}
+    id: 2184
+    pr_number: 3795
+    time: '2026-12-12T09:16:54Z'
+  - author: Inconnu
+    changes:
+      - {message: 'В аплинке агентов Синдиката появился энергощит по той же цене,
+          что у ядерных оперативников.', type: Add}
+      - {message: На высоком онлайне ядерных оперативников снова пятеро., type: Tweak}
+      - {message: 'В режиме Всего понемногу(Антаг трио) стало меньше предателей и
+          еретиков, появились генокрады, а сам режим теперь выпадает реже.', type: Tweak}
+      - {message: 'Революция теперь выпадает реже, глав революции всегда двое или
+          трое. Наборы стали полезнее.', type: Tweak}
+      - {message: В режиме Выживание динамика теперь идет по нарастающей., type: Tweak}
+      - {message: 'Размашистый удар рапиры Синдиката теперь пробивает вдвое меньше
+          брони, чем точечный.', type: Tweak}
+      - {message: Тактическая бола снова ломается после трёх промахов., type: Fix}
+    id: 2185
+    pr_number: 3808
+    time: '2026-12-12T11:03:47Z'
+  - author: FriendlyOne
+    changes:
+      - {message: Кликнув ЛКМ по кукле теперь открывается колесо жестов(взаимодействий).
+          ЛКМ больше не отстегивает(все еще отстегнуть можно через ctrl+ЛКМ), type: Tweak}
+      - {message: Гладить можно всех, type: Tweak}
+      - {message: Гладить и Обнять теперь не требуют согласия второй стороны, type: Tweak}
+      - {message: 'Агосты также имеют систему жестов на ЛКМ, и могут взаимодействовать
+          ей с другими агостами', type: Tweak}
+      - {message: Согласованные емоуты теперь делают анимацию и звук одновременно
+          для обоих сторон, type: Fix}
+    id: 2186
+    pr_number: 3794
+    time: '2026-12-12T11:17:47Z'
