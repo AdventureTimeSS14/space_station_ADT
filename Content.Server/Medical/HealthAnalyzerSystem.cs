@@ -3,6 +3,7 @@ using Content.Server.ADT.Addiction; // ADT-Tweak
 using Content.Server.ADT.Virology;
 using Content.Shared.ADT.Virology.Components;
 using Content.Shared.Body.Components;
+using Content.Shared.Chemistry.Components;
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Damage.Components;
 using Content.Shared.DoAfter;
@@ -25,6 +26,7 @@ using Robust.Shared.Timing;
 using Content.Server.Body.Systems;
 using Content.Shared.Body.Systems;
 using Content.Shared.Inventory;
+using Content.Shared.PDA; // ADT-Tweak
 using Content.Shared.Verbs;
 
 namespace Content.Server.Medical;
@@ -85,7 +87,7 @@ public sealed partial class HealthAnalyzerSystem : EntitySystem
             }
 
             component.IsAnalyzerActive = true;
-            UpdateScannedUser(uid, patient, true);
+            UpdateScannedUser(uid, patient, true, openUi: false); // ADT-Tweak - OpenUI state
         }
     }
 
@@ -182,6 +184,17 @@ public sealed partial class HealthAnalyzerSystem : EntitySystem
 
     private void OpenUserInterface(EntityUid user, EntityUid analyzer)
     {
+        // ADT-Tweak start: PDA MedTek opens the PDA UI
+        if (HasComp<PdaComponent>(analyzer))
+        {
+            if (!_uiSystem.HasUi(analyzer, PdaUiKey.Key))
+                return;
+
+            _uiSystem.OpenUi(analyzer, PdaUiKey.Key, user);
+            return;
+        }
+        // ADT-Tweak end
+
         if (!_uiSystem.HasUi(analyzer, HealthAnalyzerUiKey.Key))
             return;
 
@@ -200,7 +213,7 @@ public sealed partial class HealthAnalyzerSystem : EntitySystem
 
         _toggle.TryActivate(healthAnalyzer.Owner);
 
-        UpdateScannedUser(healthAnalyzer, target, true);
+        UpdateScannedUser(healthAnalyzer, target, true, openUi: true);   // ADT-Tweak
     }
 
     /// <summary>
@@ -215,7 +228,7 @@ public sealed partial class HealthAnalyzerSystem : EntitySystem
 
         _toggle.TryDeactivate(healthAnalyzer.Owner);
 
-        UpdateScannedUser(healthAnalyzer, target, false);
+        UpdateScannedUser(healthAnalyzer, target, false, openUi: false);    // ADT-Tweak
     }
 
 
@@ -229,7 +242,7 @@ public sealed partial class HealthAnalyzerSystem : EntitySystem
         if (!healthAnalyzer.Comp.IsAnalyzerActive)
             return;
 
-        UpdateScannedUser(healthAnalyzer, target, false);
+        UpdateScannedUser(healthAnalyzer, target, false, openUi: false);    // ADT-Tweak
         healthAnalyzer.Comp.IsAnalyzerActive = false;
     }
 
@@ -239,10 +252,9 @@ public sealed partial class HealthAnalyzerSystem : EntitySystem
     /// <param name="healthAnalyzer">The health analyzer</param>
     /// <param name="target">The entity being scanned</param>
     /// <param name="scanMode">True makes the UI show ACTIVE, False makes the UI show INACTIVE</param>
-    public void UpdateScannedUser(EntityUid healthAnalyzer, EntityUid target, bool scanMode)
+    public void UpdateScannedUser(EntityUid healthAnalyzer, EntityUid target, bool scanMode, bool openUi = false) // ADT-Tweak
     {
-        if (!_uiSystem.HasUi(healthAnalyzer, HealthAnalyzerUiKey.Key)
-            || !HasComp<DamageableComponent>(target))
+        if (!HasComp<DamageableComponent>(target))
             return;
 
         var uiState = GetHealthAnalyzerUiState(target);
@@ -253,10 +265,26 @@ public sealed partial class HealthAnalyzerSystem : EntitySystem
             uiState.Diseases = _disease.GetScannerDiseases(target, true);
         // ADT-Tweak-End
 
+        var message = new HealthAnalyzerScannedUserMessage(uiState, openUi); // ADT-Tweak
+
+        // ADT-Tweak Start: scanner updates into the PDA interface
+        if (HasComp<PdaComponent>(healthAnalyzer))
+        {
+            if (!_uiSystem.HasUi(healthAnalyzer, PdaUiKey.Key))
+                return;
+
+            _uiSystem.ServerSendUiMessage(healthAnalyzer, PdaUiKey.Key, message);
+            return;
+        }
+
+        if (!_uiSystem.HasUi(healthAnalyzer, HealthAnalyzerUiKey.Key))
+            return;
+        // ADT-Tweak End
+
         _uiSystem.ServerSendUiMessage(
             healthAnalyzer,
             HealthAnalyzerUiKey.Key,
-            new HealthAnalyzerScannedUserMessage(uiState)
+            message     // ADT-Tweak
         );
     }
 
@@ -279,10 +307,11 @@ public sealed partial class HealthAnalyzerSystem : EntitySystem
         var bloodAmount = float.NaN;
         var bleeding = false;
         var unrevivable = false;
+        Solution? bloodSolution = null;
 
         if (TryComp<BloodstreamComponent>(entity, out var bloodstream) &&
             _solutionContainerSystem.ResolveSolution(entity, bloodstream.BloodSolutionName,
-                ref bloodstream.BloodSolution, out var bloodSolution))
+                ref bloodstream.BloodSolution, out bloodSolution))
         {
             bloodAmount = _bloodstreamSystem.GetBloodLevel(entity);
             bleeding = bloodstream.BleedAmount > 0;
@@ -293,14 +322,11 @@ public sealed partial class HealthAnalyzerSystem : EntitySystem
 
         // ADT-Tweak start: - Get a list of metabolizing chemicals
         List<(string ReagentId, FixedPoint2 Quantity)>? metabolizingReagents = null;
-        if (TryComp<BloodstreamComponent>(target, out var bloodstreamComp) &&
-            _solutionContainerSystem.TryGetSolution(target.Value, BloodstreamComponent.DefaultBloodSolutionName, out _, out var chemicalsSolution))
+        if (bloodSolution != null)
         {
             metabolizingReagents = new List<(string, FixedPoint2)>();
-            foreach (var (reagent, quantity) in chemicalsSolution.Contents)
-            {
+            foreach (var (reagent, quantity) in bloodSolution.Contents)
                 metabolizingReagents.Add((reagent.Prototype, quantity));
-            }
         }
         // ADT-Tweak end
 

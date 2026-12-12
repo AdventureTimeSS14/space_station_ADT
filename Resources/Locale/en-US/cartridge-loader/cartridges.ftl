@@ -7,6 +7,8 @@ news-read-program-name = Station news
 
 crew-manifest-program-name = Crew manifest
 crew-manifest-cartridge-loading = Loading ...
+crew-manifest-station-count = { $station } · { $count }
+crew-manifest-section-count = { $count }
 crew-manifest-cartridge-loading-failed = Failed to load crew manifest!
 
 net-probe-program-name = NetProbe
@@ -22,6 +24,7 @@ log-probe-label-time = Time
 log-probe-label-accessor = Accessed by
 log-probe-label-number = #
 log-probe-print-button = Print Logs
+log-probe-scanned-source = Source
 log-probe-printout-device = Scanned Device: {$name}
 log-probe-printout-header = Latest logs:
 log-probe-printout-entry = #{$number} / {$time} / {$accessor}
@@ -77,9 +80,12 @@ wanted-list-label-no-records = It's all right, cowboy
 wanted-list-search-placeholder = Search by name and status
 
 wanted-list-age-label = [color=darkgray]Age:[/color] [color=white]{$age}[/color]
-wanted-list-job-label = [color=darkgray]Job:[/color] [color=white]{$job}[/color]
+wanted-list-job-label = [color=darkgray]Job:[/color]
+wanted-list-job-name = [color=white]{$job}[/color]
 wanted-list-species-label = [color=darkgray]Species:[/color] [color=white]{$species}[/color]
 wanted-list-gender-label = [color=darkgray]Gender:[/color] [color=white]{$gender}[/color]
+wanted-list-fingerprint-label = [color=darkgray]Prints:[/color] [color=white]{$fingerprint}[/color]
+wanted-list-dna-label = [color=darkgray]DNA:[/color] [color=white]{$dna}[/color]
 
 wanted-list-reason-label = [color=darkgray]Reason:[/color] [color=white]{$reason}[/color]
 wanted-list-unknown-reason-label = unknown reason
@@ -98,6 +104,7 @@ wanted-list-status-label = [color=darkgray]status:[/color] {$status ->
         *[other] none
     }
 
+wanted-list-history-label = History
 wanted-list-history-table-time-col = Time
 wanted-list-history-table-reason-col = Crime
 wanted-list-history-table-initiator-col = Initiator

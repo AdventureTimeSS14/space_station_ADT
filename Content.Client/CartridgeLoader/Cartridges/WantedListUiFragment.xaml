@@ -5,46 +5,74 @@
         VerticalExpand="True"
         HorizontalExpand="True">
 
-    <LineEdit Name="SearchBar" PlaceHolder="{Loc 'wanted-list-search-placeholder'}"/>
+    <LineEdit Name="SearchBar" Margin="0 0 0 4" PlaceHolder="{Loc 'wanted-list-search-placeholder'}"/>
 
-    <BoxContainer Name="MainContainer" Orientation="Horizontal" HorizontalExpand="True" VerticalExpand="True">
-        <Label Name="NoRecords" Text="{Loc 'wanted-list-label-no-records'}" Align="Center" VAlign="Center" HorizontalExpand="True" FontColorOverride="DarkGray"/>
+    <BoxContainer Name="MainContainer" Orientation="Horizontal" HorizontalExpand="True" VerticalExpand="True" SeparationOverride="0">
+        <Label Name="NoRecords" Text="{Loc 'wanted-list-label-no-records'}" Align="Center" VAlign="Center" HorizontalExpand="True" VerticalExpand="True" FontColorOverride="DarkGray"/>
 
-        <!-- Any attempts to set dimensions for ListContainer breaks the renderer, I have to roughly set sizes and margins in other controllers. -->
         <controls:ListContainer
             Name="RecordsList"
-            HorizontalAlignment="Left"
+            HorizontalAlignment="Stretch"
+            HorizontalExpand="True"
             VerticalExpand="True"
+            SizeFlagsStretchRatio="0.8"
             Visible="False"
             Toggle="True"
             Group="True"
-            SetWidth="192" />
+            SeparationOverride="4" />
+
+        <PanelContainer Name="ListDivider" SetWidth="2" VerticalExpand="True" Margin="0 4" Visible="False" />
 
         <Label Name="RecordUnselected"
                Text="{Loc 'criminal-records-console-select-record-info'}"
                Align="Center"
+               VAlign="Center"
                FontColorOverride="DarkGray"
                Visible="False"
-               HorizontalExpand="True" />
-        <BoxContainer Name="PersonContainer" Orientation="Vertical" HorizontalExpand="True" SetWidth="334" Margin="5 0 77 0">
-            <BoxContainer Orientation="Horizontal" HorizontalExpand="True">
-                <Label Name="PersonName" StyleClasses="LabelBig" />
-                <RichTextLabel Name="PersonState" HorizontalAlignment="Right" HorizontalExpand="True" />
+               HorizontalExpand="True"
+               VerticalExpand="True"
+               SizeFlagsStretchRatio="1.6" />
+        <BoxContainer Name="PersonContainer" Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True" SizeFlagsStretchRatio="1.6" Margin="4 4 2 4" Visible="False">
+            <BoxContainer Orientation="Horizontal" HorizontalExpand="True" Margin="0 0 0 4">
+                <SpriteView Name="PersonSprite" OverrideDirection="South" Scale="2 2" SetSize="48 48" />
+                <BoxContainer Orientation="Vertical" Margin="6 0 0 0" HorizontalExpand="True" VerticalAlignment="Center">
+                    <Label Name="PersonName" StyleClasses="LabelBig" />
+                    <RichTextLabel Name="PersonState" />
+                </BoxContainer>
             </BoxContainer>
-            <PanelContainer StyleClasses="LowDivider" Margin="0 5 0 5"/>
-            <ScrollContainer VerticalExpand="True" HScrollEnabled="False">
-                <BoxContainer Name="DataContainer" Orientation="Vertical">
+            <PanelContainer StyleClasses="LowDivider" Margin="0 2 0 4"/>
+            <ScrollContainer VerticalExpand="True" HorizontalExpand="True" HScrollEnabled="False">
+                <BoxContainer Name="DataContainer" Orientation="Vertical" HorizontalExpand="True">
                     <RichTextLabel Name="TargetAge" />
-                    <RichTextLabel Name="TargetJob" />
+                    <BoxContainer Orientation="Horizontal" VerticalAlignment="Center">
+                        <RichTextLabel Name="TargetJob" />
+                        <TextureRect Name="TargetJobIcon"
+                                     Access="Public"
+                                     SetSize="16 16"
+                                     Stretch="KeepAspectCentered"
+                                     VerticalAlignment="Center"
+                                     Margin="6 0 4 0"
+                                     Visible="False" />
+                        <RichTextLabel Name="TargetJobName" />
+                    </BoxContainer>
                     <RichTextLabel Name="TargetSpecies" />
                     <RichTextLabel Name="TargetGender" />
+                    <RichTextLabel Name="TargetFingerprint" />
+                    <RichTextLabel Name="TargetDna" />
                     <PanelContainer StyleClasses="LowDivider" Margin="0 5 0 5"/>
-                    <RichTextLabel Name="InitiatorName" VerticalAlignment="Stretch"/>
-                    <RichTextLabel Name="WantedReason" VerticalAlignment="Stretch"/>
-                    <PanelContainer StyleClasses="LowDivider" Margin="0 5 0 5" />
-                    <TableContainer Name="HistoryTable" Columns="3" Visible="False" HorizontalAlignment="Stretch" />
+                    <RichTextLabel Name="InitiatorName" />
+                    <RichTextLabel Name="WantedReason" />
                 </BoxContainer>
             </ScrollContainer>
+            <BoxContainer Orientation="Horizontal" HorizontalExpand="True" Margin="0 4 0 0">
+                <Control HorizontalExpand="True"/>
+                <Button Name="HistoryButton" Text="{Loc 'wanted-list-history-label'}" />
+            </BoxContainer>
         </BoxContainer>
+    </BoxContainer>
+    <BoxContainer Name="HistoryPage" Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True" Visible="False" Margin="4">
+        <ScrollContainer VerticalExpand="True" HorizontalExpand="True" HScrollEnabled="False">
+            <TableContainer Name="HistoryTable" Columns="3" HorizontalAlignment="Stretch" HorizontalExpand="True" />
+        </ScrollContainer>
     </BoxContainer>
 </cartridges:WantedListUiFragment>
