@@ -27,6 +27,7 @@ namespace Content.Server.ADT.Artillery;
 public sealed class ArtilleryCannonSystem : EntitySystem
 {
     [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private SharedMapSystem _map = default!;
     [Dependency] private ExplosionSystem _explosion = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
@@ -36,6 +37,7 @@ public sealed class ArtilleryCannonSystem : EntitySystem
     [Dependency] private ChatSystem _chat = default!;
     [Dependency] private SharedAppearanceSystem _appearance = default!;
     [Dependency] private AmbientSoundSystem _ambientSound = default!;
+    [Dependency] private MetaDataSystem _meta = default!;
 
     public override void Initialize()
     {
@@ -45,6 +47,8 @@ public sealed class ArtilleryCannonSystem : EntitySystem
 
     private void OnCannonInit(EntityUid uid, ArtilleryCannonComponent component, ComponentInit args)
     {
+        _meta.AddFlag(uid, MetaDataFlags.ExtraTransformEvents);
+
         if (TryComp<PowerConsumerComponent>(uid, out var powerConsumer))
         {
             powerConsumer.DrawRate = 0;
@@ -173,7 +177,7 @@ public sealed class ArtilleryCannonSystem : EntitySystem
             var delay = 11.0 + (i * 0.5);
             Timer.Spawn(TimeSpan.FromSeconds(delay), () =>
             {
-                if (!Exists(cannonUid))
+                if (!Exists(cannonUid) || !_map.MapExists(beaconMapCoords.MapId))
                     return;
 
                 SpawnBluespaceFlash(beaconMapCoords, cannon);
@@ -182,7 +186,7 @@ public sealed class ArtilleryCannonSystem : EntitySystem
 
         Timer.Spawn(TimeSpan.FromSeconds(14.5), () =>
         {
-            if (!Exists(cannonUid))
+            if (!Exists(cannonUid) || !_map.MapExists(beaconMapCoords.MapId))
                 return;
 
             var explosionCoords = new MapCoordinates(beaconMapCoords.Position, beaconMapCoords.MapId);
@@ -191,7 +195,7 @@ public sealed class ArtilleryCannonSystem : EntitySystem
 
         Timer.Spawn(TimeSpan.FromSeconds(15), () =>
         {
-            if (!Exists(cannonUid))
+            if (!Exists(cannonUid) || !_map.MapExists(beaconMapCoords.MapId))
                 return;
 
             _explosion.QueueExplosion(beaconMapCoords, cannon.ExplosionType, cannon.TotalIntensity, cannon.IntensitySlope, cannon.MaxIntensity, null);

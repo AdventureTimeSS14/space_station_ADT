@@ -1,138 +1,66 @@
 <!--SPDX-License-Identifier: MIT-->
 <!--Copyright (c) 2026 Adventure Space-->
+<!--Copyright (c) 2026 AdventureTimeSS14-->
 
-<ui:ArtilleryConsoleWindow xmlns="https://spacestation14.io"
-                      xmlns:ui="clr-namespace:Content.Client.ADT.Artillery"
-                      xmlns:gfx="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client"
-                      xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
-                      SetWidth="700"
-                      Resizable="False"
-                      MouseFilter="Stop">
-
-    <PanelContainer Name="Background" StyleClasses="PdaBackgroundRect" ModulateSelfOverride="#1a3d4d"/>
-    <PanelContainer Name="Border" StyleClasses="PdaBorderRect" Modulate="#00BFFF" />
-
-    <BoxContainer Orientation="Vertical" HorizontalExpand="True">
-
-        <!--Header-->
-        <BoxContainer SetHeight="26" Margin="4 2 8 0" Orientation="Horizontal" HorizontalAlignment="Right">
-            <TextureButton Name="CloseButton" StyleClasses="windowCloseButton" Modulate="#646464" VerticalAlignment="Center" Margin="0 4 4 0"/>
-        </BoxContainer>
-
-        <!--Content-->
-        <Control Margin="18 0" RectClipContent="True" VerticalExpand="true" HorizontalExpand="True">
-            <PanelContainer Name="ContentBorder" StyleClasses="PdaBackground"/>
-            <Control Name="ContentsContainer" Margin="3 3" Modulate="#FFFFFF">
-
-                <!-- Screen Background -->
-                <PanelContainer Name="ContentBackground" StyleClasses="PdaContentBackground"/>
-
-                <!-- Screen foreground -->
-                <BoxContainer Orientation="Vertical">
-
-                    <Label Text="{Loc 'artillery-console-title'}" StyleClasses="ConsoleHeading"
-                           Modulate="#00FFFF"
-                           HorizontalAlignment="Center" Margin="0 8 0 8" />
-
-                    <!-- Main content: Left and Right panels -->
-                    <BoxContainer Orientation="Horizontal" Margin="10 0 10 10" SeparationOverride="10" VerticalExpand="True">
-
-                        <!-- LEFT PANEL: Fire controls and info -->
-                        <PanelContainer HorizontalExpand="True" MinWidth="210">
-                            <PanelContainer.PanelOverride>
-                                <gfx:StyleBoxFlat BorderColor="#00FFFF" BorderThickness="2" />
-                            </PanelContainer.PanelOverride>
-
-                            <BoxContainer Orientation="Vertical" Margin="8 8 8 8" SeparationOverride="8">
-                                <Label Text="{Loc 'artillery-console-fire-controls'}" StyleClasses="ConsoleSubHeading"
-                                       Modulate="#00FFFF"
-                                       HorizontalAlignment="Center" />
-
-                                <PanelContainer StyleClasses="LowDivider" HorizontalExpand="True" SetHeight="2">
-                                    <PanelContainer.PanelOverride>
-                                        <gfx:StyleBoxFlat BackgroundColor="#00FFFF" />
-                                    </PanelContainer.PanelOverride>
-                                </PanelContainer>
-
-                                <!-- Status info -->
-                                <BoxContainer Orientation="Vertical" VerticalExpand="True" VerticalAlignment="Center">
-                                    <Label Name="CooldownLabel" StyleClasses="ConsoleText"
-                                           HorizontalAlignment="Center"
-                                           Margin="0 0 0 15"
-                                           Modulate="#00FFFF" />
-                                </BoxContainer>
-
-                                <!-- Fire button -->
-                                <controls:MonotoneButton Name="FireButton" Text="{Loc 'artillery-console-fire'}"
-                                                         ToggleMode="False"
-                                                         HorizontalExpand="True"
-                                                         SetHeight="50"
-                                                         Modulate="#FF1493" />
-
-                                <!-- Toggle button -->
-                                <controls:MonotoneButton Name="ToggleButton" Text="{Loc 'artillery-console-toggle'}"
-                                                         ToggleMode="True"
-                                                         HorizontalExpand="True"
-                                                         SetHeight="40"
-                                                         Modulate="#FFD700" />
-                            </BoxContainer>
-                        </PanelContainer>
-
-                        <!-- RIGHT PANEL: Beacons list -->
-                        <PanelContainer HorizontalExpand="True" MinWidth="290">
-                            <PanelContainer.PanelOverride>
-                                <gfx:StyleBoxFlat BorderColor="#00FFFF" BorderThickness="2" />
-                            </PanelContainer.PanelOverride>
-
-                            <BoxContainer Orientation="Vertical" Margin="8 8 8 8">
-                                <Label Text="{Loc 'artillery-console-beacons'}" StyleClasses="ConsoleSubHeading"
-                                       Modulate="#00FFFF"
-                                       HorizontalAlignment="Center" />
-
-                                <PanelContainer StyleClasses="LowDivider" HorizontalExpand="True" Margin="0 8 0 8" SetHeight="2">
-                                    <PanelContainer.PanelOverride>
-                                        <gfx:StyleBoxFlat BackgroundColor="#00FFFF" />
-                                    </PanelContainer.PanelOverride>
-                                </PanelContainer>
-
-                                <BoxContainer Orientation="Vertical" VerticalExpand="True" HorizontalExpand="True">
-                                    <Label Name="NoBeaconsText" StyleClasses="ConsoleText"
-                                           Text="{Loc 'artillery-console-no-beacons'}"
-                                           Modulate="#888888"
-                                           HorizontalAlignment="Center"
-                                           VerticalAlignment="Center"
-                                           ReservesSpace="False"/>
-
-                                    <ScrollContainer VerticalExpand="True" HorizontalExpand="True">
-                                        <BoxContainer Name="BeaconList" Orientation="Vertical" Visible="False" ReservesSpace="False" SeparationOverride="3">
-                                            <!-- Populated with C# code -->
-                                        </BoxContainer>
-                                    </ScrollContainer>
-                                </BoxContainer>
-                            </BoxContainer>
-                        </PanelContainer>
+<controls:FancyWindow
+    xmlns="https://spacestation14.io"
+    xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+    xmlns:artillery="clr-namespace:Content.Client.ADT.Artillery"
+    Title="{Loc 'artillery-console-title'}"
+    MinSize="820 560"
+    SetSize="1000 660"
+    Resizable="True">
+    <BoxContainer Orientation="Vertical" Margin="4" SeparationOverride="6">
+        <BoxContainer Orientation="Horizontal" VerticalExpand="True" SeparationOverride="6">
+            <PanelContainer StyleClasses="PanelDark" SetWidth="254">
+                <BoxContainer Orientation="Vertical" Margin="10" SeparationOverride="8">
+                    <Label Text="{Loc 'artillery-console-fire-controls'}" StyleClasses="LabelHeading"/>
+                    <PanelContainer StyleClasses="LowDivider"/>
+                    <Label Text="{Loc 'adt-artillery-target-heading'}" StyleClasses="LabelSubHeading"/>
+                    <Label Text="{Loc 'adt-artillery-map-coordinates'}" StyleClasses="LabelWeak"/>
+                    <BoxContainer Orientation="Horizontal" SeparationOverride="8">
+                        <Label Text="{Loc 'adt-artillery-coordinate-x'}" StyleClasses="LabelMonospaceText" VerticalAlignment="Center"/>
+                        <LineEdit Name="XCoordinate" PlaceHolder="{Loc 'adt-artillery-coordinate-placeholder'}" HorizontalExpand="True"/>
                     </BoxContainer>
+                    <BoxContainer Orientation="Horizontal" SeparationOverride="8">
+                        <Label Text="{Loc 'adt-artillery-coordinate-y'}" StyleClasses="LabelMonospaceText" VerticalAlignment="Center"/>
+                        <LineEdit Name="YCoordinate" PlaceHolder="{Loc 'adt-artillery-coordinate-placeholder'}" HorizontalExpand="True"/>
+                    </BoxContainer>
+                    <Label Name="TargetHint" Text="{Loc 'adt-artillery-no-target'}" StyleClasses="LabelWeak"/>
+                    <BoxContainer Orientation="Horizontal" SeparationOverride="4">
+                        <Button Name="CenterTargetButton" Text="{Loc 'adt-artillery-center-target'}" StyleClasses="ButtonSquare" HorizontalExpand="True" Disabled="True"/>
+                        <Button Name="ClearTargetButton" Text="{Loc 'adt-artillery-clear-target'}" StyleClasses="ButtonSquare" Disabled="True"/>
+                    </BoxContainer>
+                    <PanelContainer StyleClasses="LowDivider" Margin="0 4"/>
+                    <Label Text="{Loc 'adt-artillery-system-heading'}" StyleClasses="LabelSubHeading"/>
+                    <Label Name="StatusLabel" Text="{Loc 'artillery-console-no-cannon'}"/>
+                    <Label Name="PowerLabel" StyleClasses="LabelSubText"/>
+                    <ProgressBar Name="PowerBar" MinValue="0" MaxValue="1" Value="0" SetHeight="8"/>
+                    <Control VerticalExpand="True"/>
+                    <Button Name="ToggleButton" Text="{Loc 'artillery-console-toggle-off'}" ToggleMode="True" StyleClasses="ButtonSquare" HorizontalExpand="True" MinHeight="34" Disabled="True"/>
+                    <Button Name="FireButton" Text="{Loc 'artillery-console-fire'}" StyleClasses="negative" HorizontalExpand="True" MinHeight="48" Disabled="True"/>
                 </BoxContainer>
-            </Control>
-        </Control>
-
-        <!--Footer-->
-        <BoxContainer Orientation="Horizontal" SetHeight="28">
-            <Label Text="⚠"
-                   Margin="0 0 4 4"
-                   HorizontalExpand="True"
-                   HorizontalAlignment="Right"
-                   Modulate="#FF1493"/>
-            <Label Name="Footer" StyleClasses="ConsoleText"
-                   Text="{Loc 'artillery-console-warning'}"
-                   HorizontalAlignment="Center"
-                   Margin="0 0 0 4"
-                   Modulate="#00FFFF"/>
-            <Label Text="⚠"
-                   Margin="4 0 0 4"
-                   HorizontalExpand="True"
-                   HorizontalAlignment="Left"
-                   Modulate="#FF1493"/>
+            </PanelContainer>
+            <BoxContainer Orientation="Vertical" HorizontalExpand="True" SeparationOverride="6">
+                <PanelContainer StyleClasses="PanelDark">
+                    <BoxContainer Orientation="Horizontal" Margin="8 4" SeparationOverride="8">
+                        <Label Text="{Loc 'adt-artillery-map-heading'}" StyleClasses="LabelSubHeading" VerticalAlignment="Center"/>
+                        <Label Name="MapName" StyleClasses="LabelWeak" HorizontalExpand="True" ClipText="True" VerticalAlignment="Center"/>
+                        <OptionButton Name="MapSelector" Visible="False" MinWidth="160"/>
+                    </BoxContainer>
+                </PanelContainer>
+                <PanelContainer StyleClasses="PanelInsetDeep" HorizontalExpand="True" VerticalExpand="True" RectClipContent="True">
+                    <artillery:ArtilleryNavMapControl Name="TargetMap" HorizontalExpand="True" VerticalExpand="True"/>
+                    <Label Name="NoMapLabel" Text="{Loc 'adt-artillery-no-map-data'}" StyleClasses="LabelWeak" HorizontalAlignment="Center" VerticalAlignment="Center" MouseFilter="Ignore"/>
+                </PanelContainer>
+                <Label Text="{Loc 'adt-artillery-map-help'}" StyleClasses="LabelSubText" HorizontalAlignment="Center"/>
+            </BoxContainer>
+        </BoxContainer>
+        <PanelContainer StyleClasses="LowDivider"/>
+        <BoxContainer Orientation="Horizontal" Margin="6 0 4 2" SeparationOverride="8">
+            <Label Text="{Loc 'artillery-console-warning'}" StyleClasses="WindowFooterText" HorizontalExpand="True" ClipText="True"/>
+            <Label Text="{Loc 'adt-artillery-footer'}" StyleClasses="WindowFooterText" VerticalAlignment="Center"/>
+            <TextureRect StyleClasses="NTLogoDark" Stretch="KeepAspectCentered" SetSize="19 19" VerticalAlignment="Center"/>
         </BoxContainer>
     </BoxContainer>
-</ui:ArtilleryConsoleWindow>
+</controls:FancyWindow>

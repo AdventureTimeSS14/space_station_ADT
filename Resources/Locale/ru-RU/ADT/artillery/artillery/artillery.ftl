@@ -1,19 +1,38 @@
 # SPDX-License-Identifier: MIT
 # Copyright (c) 2026 Adventure Space
+# Copyright (c) 2026 AdventureTimeSS14
 
-artillery-console-title = Монитор наведения блюспейс артиллерии
-artillery-console-beacons = Цели
-artillery-console-fire = ОГОНЬ!
-artillery-console-fire-controls = Система управления огнём
+artillery-console-title = Наведение блюспейс артиллерии
+artillery-console-fire = ОГОНЬ
+artillery-console-fire-controls = Управление огнём
 artillery-console-ready = Орудие готово к стрельбе
-artillery-console-cooldown = Перезарядка: {$time}
-artillery-console-no-cannon = Пушка не найдена
-artillery-console-no-beacons = Маяки не найдены
-artillery-console-warning = Рекомендуем не стоять напротив ствола в момент выстрела.
-artillery-console-toggle = СТАТУС
-artillery-console-toggle-on = СТАТУС: ЗАПУЩЕНА
-artillery-console-toggle-off = СТАТУС: ОТКЛЮЧЕНА
-artillery-console-power-status = Питание: {0}W / {1}W
+artillery-console-cooldown = Перезарядка: { $time }
+artillery-console-no-cannon = Орудие не найдено
+artillery-console-warning = Не стойте напротив ствола во время выстрела.
+artillery-console-toggle-on = ОРУДИЕ ВКЛЮЧЕНО
+artillery-console-toggle-off = ВКЛЮЧИТЬ ОРУДИЕ
+
+adt-artillery-target-heading = Целевые координаты
+adt-artillery-map-coordinates = Координаты MAP
+adt-artillery-coordinate-x = X
+adt-artillery-coordinate-y = Y
+adt-artillery-coordinate-placeholder = 0.0
+adt-artillery-no-target = Выберите точку на карте
+adt-artillery-target-selected = Точка выбрана
+adt-artillery-invalid-coordinates = Введите корректные X и Y
+adt-artillery-center-target = К цели
+adt-artillery-clear-target = Сбросить
+adt-artillery-system-heading = Состояние орудия
+adt-artillery-disabled = Орудие отключено
+adt-artillery-charging = Подготовка выстрела
+adt-artillery-insufficient-power = Недостаточно мощности
+adt-artillery-power = Питание: { $received } / { $required } кВт
+adt-artillery-map-heading = Карта наведения
+adt-artillery-map-name = Карта { $id }
+adt-artillery-no-map = MAP недоступна
+adt-artillery-no-map-data = Нет плана станции. Доступен ввод X/Y.
+adt-artillery-map-help = ЛКМ - цель · перетаскивание - обзор · колесо - масштаб
+adt-artillery-footer = NT · BSA
 
 artillery-fire-announcement = ВНИМАНИЕ, ОБНАРУЖЕН ВЫСТРЕЛ БЛЮСПЕЙС АРТИЛЛЕРИИ! ПРИГОТОВЬТЕСЬ К УДАРУ!
 artillery-announcement-sender = Центральное Командование
