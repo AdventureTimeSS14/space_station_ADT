@@ -365,7 +365,3 @@
     state: icon
   - type: Clothing
     sprite: ADT/Special/Personal/Glide/Glide_belt.rsi
-  - type: Item
-    size: Normal
-    shape:
-    - 0,0,1,1
