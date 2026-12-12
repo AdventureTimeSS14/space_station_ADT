@@ -297,6 +297,19 @@
   - type: Clothing
     sprite: ADT/Special/Personal/SadBoi1337/scarf.rsi
 
+#Glide
+- type: entity
+  parent: ADTSponsorClothingNeckBase
+  id: ADTClothingNeckGlide
+  name: heroic cape
+  description: A short black cape with a red trim, fastened at the chest with a yellow decorative fastener. Perhaps the most symbolic part of the entire outfit.
+  suffix: Personal, Glide
+  components:
+  - type: Sprite
+    sprite: ADT/Special/Personal/Glide/Glide_neck.rsi
+  - type: Clothing
+    sprite: ADT/Special/Personal/Glide/Glide_neck.rsi
+
 #Cethet
 - type: entity
   parent: ADTSponsorClothingNeckBase

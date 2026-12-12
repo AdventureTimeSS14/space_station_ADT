@@ -228,3 +228,17 @@
     state: icon
   - type: Clothing
     sprite: ADT/Special/Personal/IronLotus/iron_lotus_gloves.rsi
+
+#Glide
+- type: entity
+  parent: ADTClothingSponsorHandsBase
+  id: ADTClothingHandsGlovesGlide
+  name: superheroine's red gloves
+  description: A pair of form-fitting red gloves with a glossy surface. They don't protect against villainous lasers, but they perfectly complement the look.
+  suffix: Personal, Glide
+  components:
+  - type: Sprite
+    sprite: ADT/Special/Personal/Glide/Glide_gloves.rsi
+    state: icon
+  - type: Clothing
+    sprite: ADT/Special/Personal/Glide/Glide_gloves.rsi

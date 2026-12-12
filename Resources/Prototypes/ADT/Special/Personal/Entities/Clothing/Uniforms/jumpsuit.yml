@@ -358,3 +358,17 @@
     state: icon
   - type: Clothing
     sprite: ADT/Special/Personal/IronLotus/iron_lotus_jumpsuit.rsi
+
+#Glide
+- type: entity
+  parent: ADTSponsorClothingUniformBase
+  id: ADTClothingUniformJumpsuitGlide
+  name: homemade superheroine costume
+  description: A hand‑sewn suit that encompasses everything its creator considered an integral part of the image of a true hero. Unfortunately, superpowers are not included in the set.
+  suffix: Personal, Glide
+  components:
+  - type: Sprite
+    sprite: ADT/Special/Personal/Glide/Glide_jumpsuit.rsi
+    state: icon
+  - type: Clothing
+    sprite: ADT/Special/Personal/Glide/Glide_jumpsuit.rsi
