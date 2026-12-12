@@ -244,3 +244,6 @@ ent-ADTIntendantPDA = КПК интенданта
 
 ent-XenobioPDA = КПК ксенобиолога
     .desc = { ent-SciencePDA.desc }
+
+ent-ADTVirologistPDA = КПК вирусолога
+    .desc = Протерт спиртом. Трижды.

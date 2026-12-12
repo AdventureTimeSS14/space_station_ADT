@@ -124,6 +124,10 @@
   - MimePowers
   - SpaceNinja
   - Thieving
+  # ADT-fix-clone-start
+  - ADTVirusImmune
+  - ADTDiseaseCarrier
+  # ADT-fix-clone-end
 
 # antag roles
 - type: cloningSettings
