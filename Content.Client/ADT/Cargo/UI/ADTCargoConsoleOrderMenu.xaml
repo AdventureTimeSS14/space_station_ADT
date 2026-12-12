@@ -1,0 +1,69 @@
+<controls:FancyWindow xmlns="https://spacestation14.io"
+                      xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+                      Title="{Loc 'cargo-console-order-menu-title'}"
+                      MinSize="560 540"
+                      SetSize="620 660">
+    <BoxContainer Orientation="Vertical" VerticalExpand="True" HorizontalExpand="True" SeparationOverride="6" Margin="8 4 8 6">
+        <controls:StripeBack>
+            <BoxContainer SeparationOverride="8" Margin="6 4">
+                <TextureRect Name="Icon" Access="Public" SetSize="32 32" Stretch="KeepAspectCentered" />
+                <RichTextLabel Name="ProductName" Access="Public" HorizontalExpand="True" StyleClasses="CargoDialogTitle" VerticalAlignment="Center" />
+            </BoxContainer>
+        </controls:StripeBack>
+        <ScrollContainer HScrollEnabled="False" VerticalExpand="True" HorizontalExpand="True" MinHeight="80" RectClipContent="True">
+            <BoxContainer Orientation="Vertical" HorizontalExpand="True" SeparationOverride="6" Margin="0 0 8 6">
+                <RichTextLabel Name="Description" Access="Public" HorizontalExpand="True" />
+                <PanelContainer StyleClasses="PanelDark">
+                    <BoxContainer Orientation="Vertical" HorizontalExpand="True" SeparationOverride="6" Margin="8">
+                        <BoxContainer SeparationOverride="8">
+                            <RichTextLabel Text="{Loc 'adt-cargo-console-order-supplier'}" StyleClasses="LabelSubText" SetWidth="108" VerticalAlignment="Center" />
+                            <RichTextLabel Name="SupplierLabel" Access="Public" HorizontalExpand="True" />
+                        </BoxContainer>
+                        <BoxContainer SeparationOverride="8">
+                            <RichTextLabel Text="{Loc 'adt-cargo-console-order-category'}" StyleClasses="LabelSubText" SetWidth="108" VerticalAlignment="Center" />
+                            <RichTextLabel Name="CategoryLabel" Access="Public" HorizontalExpand="True" />
+                        </BoxContainer>
+                        <BoxContainer SeparationOverride="8">
+                            <RichTextLabel Text="{Loc 'adt-cargo-console-order-account'}" StyleClasses="LabelSubText" SetWidth="108" VerticalAlignment="Center" />
+                            <RichTextLabel Name="FundingLabel" Access="Public" HorizontalExpand="True" />
+                        </BoxContainer>
+                        <BoxContainer SeparationOverride="8">
+                            <RichTextLabel Text="{Loc 'adt-cargo-console-order-access'}" StyleClasses="LabelSubText" SetWidth="108" VerticalAlignment="Center" />
+                            <RichTextLabel Name="AccessLabel" Access="Public" HorizontalExpand="True" />
+                        </BoxContainer>
+                        <BoxContainer SeparationOverride="8">
+                            <RichTextLabel Text="{Loc 'adt-cargo-console-order-reputation'}" StyleClasses="LabelSubText" SetWidth="108" VerticalAlignment="Center" />
+                            <RichTextLabel Name="ReputationLabel" Access="Public" HorizontalExpand="True" />
+                        </BoxContainer>
+                        <BoxContainer SeparationOverride="8">
+                            <RichTextLabel Text="{Loc 'cargo-console-order-menu-cost-label'}" StyleClasses="LabelSubText" SetWidth="108" VerticalAlignment="Center" />
+                            <Label Name="PointCost" Access="Public" HorizontalExpand="True" />
+                        </BoxContainer>
+                    </BoxContainer>
+                </PanelContainer>
+            </BoxContainer>
+        </ScrollContainer>
+        <PanelContainer StyleClasses="PanelDeep">
+            <BoxContainer Orientation="Vertical" HorizontalExpand="True" SeparationOverride="6" Margin="8">
+                <BoxContainer SeparationOverride="8">
+                    <RichTextLabel Text="{Loc 'cargo-console-order-menu-requester-label'}" StyleClasses="LabelKeyText" SetWidth="108" VerticalAlignment="Center" />
+                    <LineEdit Name="Requester" Access="Public" HorizontalExpand="True" />
+                </BoxContainer>
+                <BoxContainer SeparationOverride="8">
+                    <RichTextLabel Text="{Loc 'cargo-console-order-menu-reason-label'}" StyleClasses="LabelKeyText" SetWidth="108" VerticalAlignment="Center" />
+                    <LineEdit Name="Reason" Access="Public" HorizontalExpand="True" />
+                </BoxContainer>
+                <BoxContainer SeparationOverride="8">
+                    <RichTextLabel Text="{Loc 'cargo-console-order-menu-amount-label'}" StyleClasses="LabelKeyText" SetWidth="108" VerticalAlignment="Center" />
+                    <SpinBox Name="Amount" Access="Public" HorizontalExpand="True" Value="1" />
+                </BoxContainer>
+                <Label Name="QuantityLimit" Access="Public" StyleClasses="LabelSubText" />
+            </BoxContainer>
+        </PanelContainer>
+        <RichTextLabel Name="RequirementLabel" Access="Public" Visible="False" HorizontalExpand="True" />
+        <PanelContainer StyleClasses="LowDivider" />
+        <Label Name="EstimatedTotal" Access="Public" StyleClasses="LabelHeading" />
+        <RichTextLabel Text="{Loc 'adt-cargo-console-price-estimate-tooltip'}" HorizontalExpand="True" />
+        <Button Name="SubmitButton" Access="Public" Text="{Loc 'adt-cargo-console-submit-request'}" MinHeight="32" />
+    </BoxContainer>
+</controls:FancyWindow>

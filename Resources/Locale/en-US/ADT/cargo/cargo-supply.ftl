@@ -1,0 +1,37 @@
+adt-cargo-supply-request = Request
+adt-cargo-supply-buy = Buy · ${ $amount }
+adt-cargo-supply-buy-label = Buy
+adt-cargo-supply-access-badge = Access
+adt-cargo-supply-locked-badge = Lv. { $level }
+adt-cargo-supply-supplier-neutral-short = IND
+adt-cargo-supply-supplier-unspecified-short = N/A
+adt-cargo-supply-supplier-nt-short = NT
+adt-cargo-supply-supplier-interdyne-short = INT
+adt-cargo-supply-supplier-nakamura-short = NAK
+adt-cargo-supply-supplier-sirius-short = SIR
+adt-cargo-supply-supplier-cybersun-short = CYS
+adt-cargo-supply-supplier-gorlex-short = GRX
+adt-cargo-supply-supplier-kosmologistika-short = KOS
+adt-cargo-supply-supplier-hephaestus-short = HHI
+adt-cargo-supply-supplier-biotech-short = BIO
+adt-cargo-supply-supplier-syndicate-short = SYN
+adt-cargo-supply-details = Delivery contents and requirements
+adt-cargo-supply-supplier-neutral = Neutral supplier
+adt-cargo-supply-supplier-unspecified = Supplier unspecified
+adt-cargo-supply-supplier-category = { $supplier } · { $category }
+adt-cargo-supply-category-unspecified = Category unspecified
+
+adt-cargo-supply-access = Crate contents: { $access }
+adt-cargo-supply-access-none = Crate contents: no access required
+adt-cargo-supply-access-unspecified = Crate contents: access unspecified
+adt-cargo-supply-access-no-requirement = no access required
+adt-cargo-supply-access-all-of = all of ({ $access })
+adt-cargo-supply-access-one-of = one of ({ $groups })
+adt-cargo-supply-access-denied = must not have any of ({ $access })
+adt-cargo-supply-access-restricted = { $required }; { $denied }
+adt-cargo-supply-list-separator = { ", " }
+
+adt-cargo-supply-reputation-none = Reputation: no requirement
+adt-cargo-supply-reputation-unspecified = Reputation: requirement unspecified
+adt-cargo-supply-reputation-required = Reputation: requires level { $required }
+adt-cargo-supply-reputation-current = Reputation: level { $current }; requires level { $required }

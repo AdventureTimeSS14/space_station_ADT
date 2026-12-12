@@ -1,0 +1,23 @@
+<PanelContainer xmlns="https://spacestation14.io"
+                HorizontalExpand="True"
+                StyleClasses="PanelDark">
+    <BoxContainer Orientation="Vertical" HorizontalExpand="True" SeparationOverride="4" Margin="8">
+        <PanelContainer StyleClasses="PanelDeep">
+            <BoxContainer HorizontalExpand="True" SeparationOverride="8" Margin="6 4">
+                <TextureRect Name="CorporationIcon" SetSize="32 32" Stretch="KeepAspectCentered" VerticalAlignment="Center" />
+                <Label Name="CorporationName" StyleClasses="CargoSectionHeading" HorizontalExpand="True" ClipText="True" VerticalAlignment="Center" />
+                <Label Name="LevelLabel" StyleClasses="CargoSectionHeading" VerticalAlignment="Center" />
+            </BoxContainer>
+        </PanelContainer>
+        <RichTextLabel Name="Description" HorizontalExpand="True" />
+        <PanelContainer MinHeight="28" HorizontalExpand="True">
+            <ProgressBar Name="ReputationProgress" MinValue="0" MaxValue="1" Value="0" HorizontalExpand="True" />
+            <Label Name="ProgressText" HorizontalExpand="True" Align="Center" VAlign="Center" VerticalAlignment="Center" Margin="6 4" StyleClasses="LabelSubText" MouseFilter="Ignore" />
+        </PanelContainer>
+        <Label Name="RelationshipLabel" StyleClasses="LabelSubText" HorizontalExpand="True" ClipText="True" />
+        <Label Name="ContractsLabel" StyleClasses="LabelSubText" HorizontalExpand="True" ClipText="True" />
+        <Label Name="SuppliesLabel" StyleClasses="LabelSubText" HorizontalExpand="True" ClipText="True" />
+        <Button Name="ProductsToggle" ToggleMode="True" StyleClasses="CargoCompactButton" HorizontalAlignment="Left" />
+        <BoxContainer Name="ProductGroups" Orientation="Vertical" HorizontalExpand="True" SeparationOverride="4" Visible="False" />
+    </BoxContainer>
+</PanelContainer>

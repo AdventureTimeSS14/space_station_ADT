@@ -1,0 +1,23 @@
+adt-cargo-bounty-interdyne-triage-stations-description = Удалённая клиника оборудует дополнительные посты сортировки пациентов. Поставьте ручные анализаторы здоровья и футляры аптечек; принимаются любые разновидности аптечек.
+adt-cargo-bounty-interdyne-resuscitation-stations-description = Госпиталь оснащает новые реанимационные посты. Поставьте переносные дефибрилляторы и марлю.
+adt-cargo-bounty-interdyne-trauma-dressings-description = Нескольким приёмным отделениям нужен резерв базовых перевязочных материалов. Поставьте марлю и наборы для лечения ушибов; количество указано в отдельных применениях, а не в целых упаковках.
+adt-cargo-bounty-interdyne-burn-treatment-description = Клиника промышленных рабочих готовит посты лечения ожогов. Поставьте мазь и стеклянные мензурки. Содержимое мензурок не требуется; мазь учитывается по отдельным применениям.
+adt-cargo-bounty-interdyne-surgical-consumables-description = Центру подготовки хирургов нужны сменные инструменты и инъекционные принадлежности. Поставьте хирургические инструменты любого вида и шприцы.
+adt-cargo-bounty-interdyne-diagnostic-teams-description = Выездным диагностическим бригадам нужны ручные измерительные приборы и средства отображения состояния пациентов. Поставьте ручные анализаторы здоровья и медицинские очки с ИЛС.
+adt-cargo-bounty-interdyne-pharmacy-packaging-description = Региональная аптека расширяет участок выдачи препаратов. Поставьте баночки для таблеток и пипетки.
+adt-cargo-bounty-interdyne-injection-supplies-description = Амбулатория открывает дополнительные посты выдачи лекарств. Поставьте шприцы и баночки для таблеток.
+adt-cargo-bounty-interdyne-field-hospital-containers-description = Полевому госпиталю нужна чистая тара для лечебных принадлежностей и эвакуации погибших. Поставьте мешки для тел и футляры аптечек любых разновидностей; наполнение не требуется.
+adt-cargo-bounty-interdyne-wound-care-training-description = Медицинская академия проводит серию занятий по обработке ран. Поставьте хирургические инструменты любого вида и марлю для учебных постов; марля учитывается по отдельным применениям.
+
+adt-cargo-bounty-interdyne-item-health-analyzer = ручные анализаторы здоровья
+adt-cargo-bounty-interdyne-item-medkit = футляры аптечек любых разновидностей
+adt-cargo-bounty-interdyne-item-defibrillator = переносные дефибрилляторы
+adt-cargo-bounty-interdyne-item-gauze = отдельные применения марли
+adt-cargo-bounty-interdyne-item-brute-pack = отдельные применения наборов от ушибов
+adt-cargo-bounty-interdyne-item-ointment = отдельные применения мази
+adt-cargo-bounty-interdyne-item-glass-beaker = стеклянные мензурки
+adt-cargo-bounty-interdyne-item-surgical-tool = хирургические инструменты любого вида
+adt-cargo-bounty-interdyne-item-medical-hud = медицинские очки с ИЛС
+adt-cargo-bounty-interdyne-item-pill-canister = баночки для таблеток
+adt-cargo-bounty-interdyne-item-dropper = пипетки
+adt-cargo-bounty-interdyne-item-body-bag = мешки для тел

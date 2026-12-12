@@ -1,5 +1,9 @@
 - type: cargoProduct
   id: MaterialGlass
+  # ADT-Tweak start
+  corporation: ADTHephaestus
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Objects/Materials/Sheets/glass.rsi
     state: glass_3
@@ -10,6 +14,10 @@
 
 - type: cargoProduct
   id: MaterialSteel
+  # ADT-Tweak start
+  corporation: ADTHephaestus
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Objects/Materials/Sheets/metal.rsi
     state: steel_3
@@ -20,6 +28,10 @@
 
 - type: cargoProduct
   id: MaterialPlastic
+  # ADT-Tweak start
+  corporation: ADTHephaestus
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Objects/Materials/Sheets/other.rsi
     state: plastic_3
@@ -30,6 +42,10 @@
 
 - type: cargoProduct
   id: MaterialBrass
+  # ADT-Tweak start
+  corporation: ADTHephaestus
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Objects/Materials/Sheets/metal.rsi
     state: brass_3
@@ -40,51 +56,76 @@
 
 - type: cargoProduct
   id: MaterialPlasteel
+  # ADT-Tweak start
+  corporation: ADTHephaestus
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   name: cargoproduct-name-material-plasteel
   description: cargoproduct-description-material-plasteel
   icon:
     sprite: Objects/Materials/Sheets/metal.rsi
     state: plasteel_3
-  product: SheetPlasteel
-  container:
-    entity: WrappedParcel
-    containerId: contents
+  # ADT-Tweak start
+  # product: SheetPlasteel
+  # container:
+  #   entity: WrappedParcel
+  #   containerId: contents
+  product: CrateMaterialPlasteel
+  # ADT-Tweak end
   cost: 1600
   category: cargoproduct-category-name-materials
   group: market
 
 - type: cargoProduct
   id: MaterialGold
+  # ADT-Tweak start
+  corporation: ADTHephaestus
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   name: cargoproduct-name-material-gold
   description: cargoproduct-description-material-gold
   icon:
     sprite: Objects/Materials/ingots.rsi
     state: gold_3
-  product: IngotGold
-  container:
-    entity: WrappedParcel
-    containerId: contents
+  # ADT-Tweak start
+  # product: IngotGold
+  # container:
+  #   entity: WrappedParcel
+  #   containerId: contents
+  product: CrateMaterialGold
+  # ADT-Tweak end
   cost: 3225
   category: cargoproduct-category-name-materials
   group: market
 
 - type: cargoProduct
   id: MaterialSilver
+  # ADT-Tweak start
+  corporation: ADTHephaestus
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   name: cargoproduct-name-material-silver
   description: cargoproduct-description-material-silver
   icon:
     sprite: Objects/Materials/ingots.rsi
     state: silver_3
-  product: IngotSilver
-  container:
-    entity: WrappedParcel
-    containerId: contents
+  # ADT-Tweak start
+  # product: IngotSilver
+  # container:
+  #   entity: WrappedParcel
+  #   containerId: contents
+  product: CrateMaterialSilver
+  # ADT-Tweak end
   cost: 2580
   category: cargoproduct-category-name-materials
   group: market
 
 - type: cargoProduct
   id: MaterialCloth
+  # ADT-Tweak start
+  corporation: ADTHephaestus
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Objects/Materials/materials.rsi
     state: cloth_3
@@ -95,6 +136,10 @@
 
 - type: cargoProduct
   id: MaterialPlasma
+  # ADT-Tweak start
+  corporation: ADTHephaestus
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Objects/Materials/Sheets/other.rsi
     state: plasma # Corvax-Resprite
@@ -105,6 +150,10 @@
 
 - type: cargoProduct
   id: CardboardMaterial
+  # ADT-Tweak start
+  corporation: ADTKosmologistika
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Objects/Materials/materials.rsi
     state: cardboard_3
@@ -115,6 +164,10 @@
 
 - type: cargoProduct
   id: PaperMaterial
+  # ADT-Tweak start
+  corporation: ADTKosmologistika
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Objects/Materials/Sheets/other.rsi
     state: paper_3
@@ -125,6 +178,10 @@
 
 - type: cargoProduct
   id: MaterialBasic
+  # ADT-Tweak start
+  corporation: ADTHephaestus
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Objects/Materials/Sheets/other.rsi
     state: generic_materials
@@ -135,6 +192,10 @@
 
 - type: cargoProduct
   id: MaterialSilo
+  # ADT-Tweak start
+  corporation: ADTHephaestus
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Structures/Machines/silo.rsi
     state: silo
@@ -145,6 +206,10 @@
 
 - type: cargoProduct
   id: MaterialFuelTank
+  # ADT-Tweak start
+  corporation: ADTSirius
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Structures/Storage/tanks.rsi
     state: fueltank
@@ -155,6 +220,10 @@
 
 - type: cargoProduct
   id: MaterialWaterTank
+  # ADT-Tweak start
+  corporation: ADTNakamura
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Structures/Storage/tanks.rsi
     state: watertank
@@ -165,6 +234,10 @@
 
 - type: cargoProduct
   id: AirGrenade
+  # ADT-Tweak start
+  corporation: ADTNakamura
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Objects/Weapons/Grenades/airboom.rsi
     state: icon

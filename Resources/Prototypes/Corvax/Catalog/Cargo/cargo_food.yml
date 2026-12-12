@@ -1,5 +1,9 @@
 - type: cargoProduct
   id: FoodCrateKvassTank
+  # ADT-Tweak start
+  corporation: ADTKosmologistika
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Corvax/Structures/Storage/kvass.rsi
     state: kvass

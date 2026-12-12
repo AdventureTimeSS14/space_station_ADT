@@ -1,0 +1,26 @@
+adt-cargo-bounty-kosmologistika-navigation-batch = Поисковой группе нужны портативные GPS и счётчики Гейгера для разведывательной вылазки. 
+adt-cargo-bounty-kosmologistika-route-lighting = Группе картографирования маршрутов нужны портативные GPS и фонари.
+adt-cargo-bounty-kosmologistika-trail-markers = Астероидной экспедиции нужны фальшфейеры и кирки для разметки маршрута.
+adt-cargo-bounty-kosmologistika-vacuum-survey = Удалённому разведывательному складу нужны шлемы EVA и счётчики Гейгера. Скафандры и средства подачи воздуха в заказ не входят. 
+adt-cargo-bounty-kosmologistika-camp-supplies = Исследовательскому лагерю нужны простыни и факелы для привала. Зажигать факелы не требуется!
+adt-cargo-bounty-kosmologistika-cargo-labelling = Грузовому сортировочному пункту нужны ручные этикетировщики и картонные коробки.
+adt-cargo-bounty-kosmologistika-field-repairs = Механику конвоя нужны отдельные гаечные ключи и отвёртки.
+adt-cargo-bounty-kosmologistika-preserved-meat = Перевалочному пункту нужны банки мясных консервов для переупаковки блюд и портативные GPS для курьеров. Принимаются открытые и закрытые банки. Смятые пустые банки-мусор не принимаются. 
+adt-cargo-bounty-kosmologistika-preserved-fruit = Разведывательному бюро нужны банки фруктовых консервов для переупаковки рационов и счётчики Гейгера для полевых комплектов. Принимаются открытые и закрытые банки. Смятые пустые банки-мусор не принимаются. 
+adt-cargo-bounty-kosmologistika-emergency-wardrobe = Эвакуационному складу нужны светоотражающие жилеты и шлемы EVA. Скафандры и средства подачи воздуха в заказ не входят. 
+
+adt-cargo-bounty-kosmologistika-item-gps = Портативные GPS
+adt-cargo-bounty-kosmologistika-item-geiger = Счётчики Гейгера
+adt-cargo-bounty-kosmologistika-item-flashlight = Фонари
+adt-cargo-bounty-kosmologistika-item-flare = Фальшфейеры
+adt-cargo-bounty-kosmologistika-item-pickaxe = Кирки
+adt-cargo-bounty-kosmologistika-item-eva-helmet = Шлемы EVA
+adt-cargo-bounty-kosmologistika-item-bedsheet = Простыни
+adt-cargo-bounty-kosmologistika-item-torch = Факелы
+adt-cargo-bounty-kosmologistika-item-labeler = Ручные этикетировщики
+adt-cargo-bounty-kosmologistika-item-cardboard-box = Картонные коробки
+adt-cargo-bounty-kosmologistika-item-wrench = Гаечные ключи
+adt-cargo-bounty-kosmologistika-item-screwdriver = Отвёртки
+adt-cargo-bounty-kosmologistika-item-tinned-meat = Банки мясных консервов
+adt-cargo-bounty-kosmologistika-item-tinned-fruit = Банки фруктовых консервов
+adt-cargo-bounty-kosmologistika-item-visibility-vest = Светоотражающие жилеты

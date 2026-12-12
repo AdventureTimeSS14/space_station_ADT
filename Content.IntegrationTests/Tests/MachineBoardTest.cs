@@ -4,6 +4,7 @@ using Content.IntegrationTests.Fixtures;
 using Content.Server.Construction.Components;
 using Content.Shared.Construction.Components;
 using Robust.Shared.GameObjects;
+using Robust.Shared.Map.Events;
 using Robust.Shared.Prototypes;
 
 namespace Content.IntegrationTests.Tests;
@@ -78,6 +79,11 @@ public sealed class MachineBoardTest : GameTest
 
         await server.WaitAssertion(() =>
         {
+            // ADT-Tweak start
+            var migrations = new BeforeEntityReadEvent();
+            server.EntMan.EventBus.RaiseEvent(EventSource.Local, migrations);
+            // ADT-Tweak end
+
             foreach (var p in protoMan.EnumeratePrototypes<EntityPrototype>()
                          .Where(p => !p.Abstract)
                          .Where(p => !pair.IsTestPrototype(p))
@@ -94,8 +100,14 @@ public sealed class MachineBoardTest : GameTest
                         $"Computer board \"{p.ID}\"'s corresponding computer has an invalid prototype.");
                     Assert.That(cProto.TryComp<ComputerComponent>(out var cComp, compFact),
                         $"Computer board {p.ID}'s corresponding computer \"{cId}\" does not have ComputerComponent");
-                    Assert.That(cComp.BoardPrototype, Is.EqualTo(p.ID),
-                        $"Computer \"{cId}\"'s BoardPrototype is not equal to it's corresponding computer board, \"{p.ID}\"");
+                    // ADT-Tweak start
+                    var expectedBoard = migrations.RenamedPrototypes.GetValueOrDefault(p.ID, p.ID);
+                    var actualBoard = cComp.BoardPrototype?.Id;
+                    if (actualBoard != null)
+                        actualBoard = migrations.RenamedPrototypes.GetValueOrDefault(actualBoard, actualBoard);
+                    Assert.That(actualBoard, Is.EqualTo(expectedBoard),
+                        $"Computer \"{cId}\" must return the canonical board for \"{p.ID}\", \"{expectedBoard}\".");
+                    // ADT-Tweak end
                 });
             }
         });

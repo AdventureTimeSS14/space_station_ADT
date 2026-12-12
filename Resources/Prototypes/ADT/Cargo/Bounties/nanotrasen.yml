@@ -1,0 +1,149 @@
+- type: cargoBounty
+  id: ADTBountyNanotrasenAnomalySurvey
+  reward: 3000
+  description: adt-cargo-bounty-nanotrasen-anomaly-survey-description
+  entries:
+  - name: adt-cargo-bounty-nanotrasen-item-anomaly-scanner
+    amount: 3
+    whitelist:
+      components:
+      - AnomalyScanner
+
+- type: cargoBounty
+  id: ADTBountyNanotrasenRadiationSurvey
+  reward: 2500
+  description: adt-cargo-bounty-nanotrasen-radiation-survey-description
+  entries:
+  - name: adt-cargo-bounty-nanotrasen-item-gas-analyzer
+    amount: 2
+    whitelist:
+      components:
+      - GasAnalyzer
+  - name: adt-cargo-bounty-nanotrasen-item-geiger-counter
+    amount: 2
+    whitelist:
+      tags:
+      - GeigerCounter
+
+- type: cargoBounty
+  id: ADTBountyNanotrasenArtifactReplication
+  reward: 13000
+  description: adt-cargo-bounty-nanotrasen-artifact-replication-description
+  entries:
+  - name: bounty-item-artifact-fragment
+    amount: 2
+    whitelist:
+      tags:
+      - ArtifactFragment
+  - name: bounty-item-tech-disk
+    amount: 2
+    whitelist:
+      components:
+      - TechnologyDisk
+
+- type: cargoBounty
+  id: ADTBountyNanotrasenPlasmaAssay
+  reward: 10000
+  description: adt-cargo-bounty-nanotrasen-plasma-assay-description
+  entries:
+  - name: bounty-item-ore-plasma
+    amount: 3
+    whitelist:
+      tags:
+      - OrePlasma
+  - name: adt-cargo-bounty-nanotrasen-item-gas-analyzer
+    amount: 2
+    whitelist:
+      components:
+      - GasAnalyzer
+
+- type: cargoBounty
+  id: ADTBountyNanotrasenResearchAutomation
+  reward: 5000
+  description: adt-cargo-bounty-nanotrasen-research-automation-description
+  entries:
+  - name: adt-cargo-bounty-nanotrasen-item-machine-part
+    amount: 3
+    whitelist:
+      tags:
+      - ADTMicroManipulatorStockPart
+  - name: adt-cargo-bounty-nanotrasen-item-multitool
+    amount: 2
+    whitelist:
+      tags:
+      - Multitool
+
+- type: cargoBounty
+  id: ADTBountyNanotrasenLaboratoryGlassware
+  reward: 3500
+  description: adt-cargo-bounty-nanotrasen-laboratory-glassware-description
+  entries:
+  - name: adt-cargo-bounty-nanotrasen-item-glass-beaker
+    amount: 2
+    whitelist:
+      tags:
+      - GlassBeaker
+  - name: adt-cargo-bounty-nanotrasen-item-dropper
+    amount: 3
+    whitelist:
+      tags:
+      - Dropper
+
+- type: cargoBounty
+  id: ADTBountyNanotrasenStationMapping
+  reward: 4000
+  description: adt-cargo-bounty-nanotrasen-station-mapping-description
+  entries:
+  - name: adt-cargo-bounty-nanotrasen-item-station-map-electronics
+    amount: 4
+    whitelist:
+      tags:
+      - StationMapElectronics
+
+- type: cargoBounty
+  id: ADTBountyNanotrasenLaboratoryAlarms
+  reward: 4000
+  description: adt-cargo-bounty-nanotrasen-laboratory-alarms-description
+  entries:
+  - name: adt-cargo-bounty-nanotrasen-item-air-alarm-electronics
+    amount: 2
+    whitelist:
+      tags:
+      - AirAlarmElectronics
+  - name: adt-cargo-bounty-nanotrasen-item-fire-alarm-electronics
+    amount: 2
+    whitelist:
+      tags:
+      - FireAlarmElectronics
+
+- type: cargoBounty
+  id: ADTBountyNanotrasenContainmentControls
+  reward: 5500
+  description: adt-cargo-bounty-nanotrasen-containment-controls-description
+  entries:
+  - name: adt-cargo-bounty-nanotrasen-item-door-electronics
+    amount: 2
+    whitelist:
+      tags:
+      - DoorElectronics
+  - name: adt-cargo-bounty-nanotrasen-item-firelock-electronics
+    amount: 2
+    whitelist:
+      tags:
+      - FirelockElectronics
+
+- type: cargoBounty
+  id: ADTBountyNanotrasenLaboratoryCommunications
+  reward: 7500
+  description: adt-cargo-bounty-nanotrasen-laboratory-communications-description
+  entries:
+  - name: adt-cargo-bounty-nanotrasen-item-intercom-electronics
+    amount: 3
+    whitelist:
+      tags:
+      - IntercomElectronics
+  - name: adt-cargo-bounty-nanotrasen-item-multitool
+    amount: 2
+    whitelist:
+      tags:
+      - Multitool

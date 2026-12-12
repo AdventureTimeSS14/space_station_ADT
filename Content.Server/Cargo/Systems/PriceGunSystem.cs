@@ -32,7 +32,7 @@ public sealed partial class PriceGunSystem : SharedPriceGunSystem
         }
         else // Otherwise appraise the price
         {
-            var price = _pricingSystem.GetPrice(target);
+            var price = _bountySystem.AdtGetSellPrice(target); // ADT-Tweak
             _popupSystem.PopupEntity(Loc.GetString("price-gun-pricing-result",
                     ("object", Identity.Entity(target, EntityManager)),
                     ("price", $"{price:F2}")),

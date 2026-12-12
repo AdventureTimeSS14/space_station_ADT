@@ -1,0 +1,23 @@
+adt-cargo-bounty-sirius-hyper-cells-description = Для стендовых испытаний компактного накопителя нужна партия гипербатарей.
+adt-cargo-bounty-sirius-high-cells-description = Сервисный центр пополняет запас батарей высокой ёмкости для промышленного инструмента.
+adt-cargo-bounty-sirius-medium-cells-description = Для партии переносных приборов нужны батареи средней ёмкости.
+adt-cargo-bounty-sirius-self-charging-cells-description = Автономной экспедиции нужны самозаряжающиеся батареи. Принимаются любые модели с собственной подзарядкой.
+adt-cargo-bounty-sirius-power-cages-description = Испытательный полигон закупает силовые клетки для тяжёлого оборудования. Подойдёт любая ёмкость.
+adt-cargo-bounty-sirius-apc-repairs-description = Монтажной бригаде нужны платы ЛКП и кабель для восстановления электроснабжения жилого сектора.
+adt-cargo-bounty-sirius-solar-trackers-description = Для расширения солнечного поля нужны платы солнечных трекеров и обычные листы стекла для панелей.
+adt-cargo-bounty-sirius-wallmount-grid-description = Мастерская собирает настенные генераторы и подстанции. Отправьте указанные платы для обеих серий оборудования.
+adt-cargo-bounty-sirius-backup-power-description = Подготавливается резервное питание для удалённого объекта. Нужны платы настенных ВСУ и батареи средней ёмкости.
+adt-cargo-bounty-sirius-remote-grid-description = Для удалённого поста закупают гипербатареи и платы солнечных трекеров.
+
+adt-cargo-bounty-sirius-item-hyper-cell = Гипербатарея
+adt-cargo-bounty-sirius-item-high-cell = Батарея высокой ёмкости
+adt-cargo-bounty-sirius-item-medium-cell = Батарея средней ёмкости
+adt-cargo-bounty-sirius-item-self-charging-cell = Самозаряжающаяся батарея
+adt-cargo-bounty-sirius-item-power-cage = Силовая клетка любой ёмкости
+adt-cargo-bounty-sirius-item-apc-electronics = Плата ЛКП
+adt-cargo-bounty-sirius-item-cable = Кабель любого напряжения
+adt-cargo-bounty-sirius-item-solar-tracker = Плата солнечного трекера
+adt-cargo-bounty-sirius-item-glass = Лист обычного стекла
+adt-cargo-bounty-sirius-item-generator-electronics = Плата настенного генератора
+adt-cargo-bounty-sirius-item-substation-electronics = Плата настенной подстанции
+adt-cargo-bounty-sirius-item-apu-electronics = Плата настенной ВСУ

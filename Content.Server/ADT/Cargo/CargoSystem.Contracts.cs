@@ -1,0 +1,272 @@
+using System.Diagnostics.CodeAnalysis;
+using System.Linq;
+using Content.Server.ADT.Cargo;
+using Content.Shared.ADT.Cargo;
+using Content.Shared.ADT.Cargo.Components;
+using Content.Shared.ADT.Cargo.Prototypes;
+using Content.Shared.Cargo;
+using Content.Shared.Cargo.Components;
+using Content.Shared.Cargo.Prototypes;
+using Content.Shared.Database;
+using Robust.Shared.Prototypes;
+using Robust.Shared.Random;
+
+namespace Content.Server.Cargo.Systems;
+
+public sealed partial class CargoSystem
+{
+    private void AdtInitializeCargoContracts()
+    {
+        SubscribeLocalEvent<ADTCargoBountyDatabaseComponent, MapInitEvent>(AdtOnBountyDatabaseMapInit);
+        SubscribeLocalEvent<ADTCargoBountyConsoleComponent, BoundUIOpenedEvent>(AdtOnBountyConsoleOpened);
+        SubscribeLocalEvent<ADTCargoBountyConsoleComponent, ADTBountyAcceptMessage>(AdtOnAcceptBountyMessage);
+        SubscribeLocalEvent<ADTCargoBountyConsoleComponent, ADTBountyPrintLabelMessage>(AdtOnPrintBountyMessage);
+        SubscribeLocalEvent<ADTCargoBountyConsoleComponent, ADTBountySkipMessage>(AdtOnSkipBountyMessage);
+        SubscribeLocalEvent<CargoOrderConsoleComponent, ADTBountyPrintLabelMessage>(AdtOnReprintSupplyBountyMessage);
+        SubscribeLocalEvent<CargoOrderConsoleComponent, ADTBountySkipMessage>(AdtOnSkipSupplyBountyMessage);
+        SubscribeLocalEvent<ADTCargoBountyLabelComponent, PriceCalculationEvent>(AdtOnGetBountyPrice);
+    }
+
+    private void AdtOnBountyDatabaseMapInit(EntityUid uid, ADTCargoBountyDatabaseComponent component, MapInitEvent args)
+    {
+        AdtFillBountyDatabase(uid, component);
+    }
+
+    public void AdtFillBountyDatabase(EntityUid station, ADTCargoBountyDatabaseComponent? database = null)
+    {
+        if (!Resolve(station, ref database))
+            return;
+
+        AdtFillBounties((station, database));
+        AdtUpdateBountyConsoles(station);
+    }
+
+    private void AdtFillBounties(Entity<ADTCargoBountyDatabaseComponent> station)
+    {
+        AdtRestorePromotions(station);
+        if (station.Comp.Bounties.Count(bounty => !bounty.IsPromotion) >= station.Comp.MaxBounties)
+            return;
+
+        var allBounties = AdtGetBountyPool(station.Comp);
+        while (station.Comp.Bounties.Count(bounty => !bounty.IsPromotion) < station.Comp.MaxBounties && AdtTryAddBounty(station, allBounties))
+        {
+        }
+    }
+
+    private List<CargoBountyPrototype> AdtGetBountyPool(ADTCargoBountyDatabaseComponent database)
+    {
+        return ProtoMan.EnumeratePrototypes<CargoBountyPrototype>()
+            .Where(prototype => prototype.Group == database.Group && prototype.PromotionRequirement == null).ToList();
+    }
+
+    public void AdtRerollBountyDatabase(Entity<ADTCargoBountyDatabaseComponent?> station)
+    {
+        if (!Resolve(station, ref station.Comp))
+            return;
+
+        station.Comp.Bounties.RemoveAll(bounty => !bounty.IsPromotion);
+        AdtFillBountyDatabase(station, station.Comp);
+    }
+
+    public bool AdtTryAddBounty(EntityUid station, ADTCargoBountyDatabaseComponent? database = null)
+    {
+        if (!Resolve(station, ref database) || database.Bounties.Count(bounty => !bounty.IsPromotion) >= database.MaxBounties ||
+            !AdtTryAddBounty((station, database), AdtGetBountyPool(database)))
+            return false;
+
+        AdtUpdateBountyConsoles(station);
+        return true;
+    }
+
+    private bool AdtTryAddBounty(Entity<ADTCargoBountyDatabaseComponent> station, List<CargoBountyPrototype> allBounties)
+    {
+        var available = allBounties.Where(prototype => station.Comp.Bounties.All(bounty => bounty.Bounty != prototype.ID)).ToList();
+        var pool = available.Count > 0 ? available : allBounties;
+        return pool.Count > 0 && AdtTryAddBounty(station, PickCorporateBounty(pool, station.Comp));
+    }
+
+    public bool AdtTryAddBounty(EntityUid station, string bountyId, ADTCargoBountyDatabaseComponent? database = null)
+    {
+        return ProtoMan.TryIndex<CargoBountyPrototype>(bountyId, out var bounty) && AdtTryAddBounty(station, bounty, database);
+    }
+
+    public bool AdtTryAddBounty(EntityUid station, CargoBountyPrototype prototype, ADTCargoBountyDatabaseComponent? database = null)
+    {
+        if (!Resolve(station, ref database) || !AdtTryAddBounty((station, database), prototype))
+            return false;
+
+        AdtUpdateBountyConsoles(station);
+        return true;
+    }
+
+    private bool AdtTryAddBounty(Entity<ADTCargoBountyDatabaseComponent> station, CargoBountyPrototype prototype)
+    {
+        var database = station.Comp;
+        if (prototype.PromotionRequirement != null || database.Bounties.Count(bounty => !bounty.IsPromotion) >= database.MaxBounties ||
+            !TryPickBountyCorporation(prototype, database, out var corporation) ||
+            !AdtTryCreateBounty(station, prototype, corporation, database, out var bounty))
+            return false;
+
+        database.Bounties.Add(bounty);
+        database.TotalBounties++;
+        _adminLogger.Add(LogType.Action, LogImpact.Low,
+            $"Added corporate bounty \"{prototype.ID}\" (id:{bounty.Id}) to station {ToPrettyString(station)}");
+        return true;
+    }
+
+    private bool AdtTryCreateBounty(EntityUid station,
+        CargoBountyPrototype prototype,
+        ProtoId<CargoCorporationPrototype> corporation,
+        ADTCargoBountyDatabaseComponent database,
+        out ADTCargoBountyData bounty)
+    {
+        _nameIdentifier.GenerateUniqueNameModifier(BountyNameIdentifierGroup, out var randomVal);
+        var (reward, riskBonus) = GetCargoBountyReward(station, prototype, corporation);
+        bounty = new ADTCargoBountyData(prototype, randomVal, corporation)
+        {
+            Reward = reward,
+            RiskBonus = riskBonus,
+            ReputationReward = _random.Next(1, 121),
+            TimeLimit = TimeSpan.FromMinutes(_random.Next(5, 16)),
+        };
+        var id = bounty.Id;
+        if (database.Bounties.All(existing => existing.Id != id))
+            return true;
+
+        Log.Error("Failed to add corporate bounty {ID} because another one with the same ID already existed!", bounty.Id);
+        return false;
+    }
+
+    public bool AdtTryGetBountyFromId(EntityUid station,
+        string id,
+        [NotNullWhen(true)] out ADTCargoBountyData? bounty,
+        ADTCargoBountyDatabaseComponent? database = null)
+    {
+        bounty = null;
+        if (!Resolve(station, ref database))
+            return false;
+
+        foreach (var candidate in database.Bounties)
+        {
+            if (candidate.Id != id)
+                continue;
+
+            bounty = candidate;
+            return true;
+        }
+
+        return false;
+    }
+
+    public bool AdtTryRemoveBounty(Entity<ADTCargoBountyDatabaseComponent?> station,
+        string bountyId,
+        bool skipped,
+        EntityUid? actor = null)
+    {
+        return AdtTryGetBountyFromId(station, bountyId, out var bounty, station.Comp) &&
+               AdtTryRemoveBounty(station, bounty.Value, skipped, actor);
+    }
+
+    public bool AdtTryRemoveBounty(Entity<ADTCargoBountyDatabaseComponent?> station,
+        ADTCargoBountyData data,
+        bool skipped,
+        EntityUid? actor = null)
+    {
+        return AdtTryRemoveBounty(station, data, skipped, actor, true);
+    }
+
+    private bool AdtTryRemoveBounty(Entity<ADTCargoBountyDatabaseComponent?> station,
+        ADTCargoBountyData data,
+        bool skipped,
+        EntityUid? actor,
+        bool updateConsoles,
+        bool promotionValidated = false)
+    {
+        if (!Resolve(station, ref station.Comp) || !AdtTryGetBountyFromId(station, data.Id, out var active, station.Comp))
+            return false;
+
+        if (active.Value.IsPromotion && (skipped || !promotionValidated))
+            return false;
+
+        var expired = AdtIsBountyExpired(active.Value);
+        var result = expired
+            ? ADTCargoBountyHistoryData.BountyResult.Failed
+            : skipped ? ADTCargoBountyHistoryData.BountyResult.Skipped : ADTCargoBountyHistoryData.BountyResult.Completed;
+        if (!AdtTryFinishBounty((station.Owner, station.Comp), active.Value, result, actor))
+            return false;
+
+        if (expired)
+            AdtFillBounties((station.Owner, station.Comp));
+        if (updateConsoles || expired)
+            AdtUpdateBountyConsoles(station);
+
+        return !expired;
+    }
+
+    private bool AdtIsBountyExpired(ADTCargoBountyData bounty)
+    {
+        return !bounty.IsPromotion && bounty.Accepted && bounty.CompletionDeadline is { } deadline && Timing.CurTime >= deadline;
+    }
+
+    private bool AdtTryFinishBounty(Entity<ADTCargoBountyDatabaseComponent> station,
+        ADTCargoBountyData data,
+        ADTCargoBountyHistoryData.BountyResult result,
+        EntityUid? actor = null)
+    {
+        var index = station.Comp.Bounties.FindIndex(bounty => bounty.Id == data.Id);
+        if (index < 0)
+            return false;
+
+        var bounty = station.Comp.Bounties[index];
+        if (bounty.PromotionId is { } promotionId)
+        {
+            if (result != ADTCargoBountyHistoryData.BountyResult.Completed || !bounty.Accepted)
+                return false;
+
+            var reputation = EnsureComp<StationCargoReputationComponent>(station);
+            if (!reputation.CompletedPromotions.Add(promotionId))
+                return false;
+
+            reputation.ActivatedPromotions.Remove(promotionId);
+            reputation.PromotionContractBaselines.Remove(promotionId);
+        }
+
+        var oldReputation = GetCorporationReputation(station.Owner, bounty.Corporation);
+        station.Comp.Bounties.RemoveAt(index);
+        var reward = Math.Max(0, bounty.ReputationReward);
+        var change = result == ADTCargoBountyHistoryData.BountyResult.Completed ? reward : bounty.Accepted ? -reward : 0;
+        TryChangeCargoReputation(station.Owner, bounty.Corporation, change);
+        if (result == ADTCargoBountyHistoryData.BountyResult.Completed && !bounty.IsPromotion)
+        {
+            ApplyContractReputationPenalties(station.Owner, bounty.Corporation, reward);
+            AdtRecordCompletedContract(station.Owner, bounty);
+        }
+
+        var actorName = actor is { } user ? _identity.GetIdentityShortInfo(user, station.Owner) : null;
+        station.Comp.History.Add(new ADTCargoBountyHistoryData(bounty, result, Timing.CurTime, actorName)
+        {
+            ReputationChange = GetCorporationReputation(station.Owner, bounty.Corporation) - oldReputation,
+        });
+        return true;
+    }
+
+    private void AdtUpdateCargoContracts()
+    {
+        var query = EntityQueryEnumerator<ADTCargoBountyDatabaseComponent>();
+        while (query.MoveNext(out var station, out var database))
+        {
+            database.CheckedBounties.Clear();
+            var expired = false;
+            for (var i = database.Bounties.Count - 1; i >= 0; i--)
+            {
+                var bounty = database.Bounties[i];
+                if (AdtIsBountyExpired(bounty) &&
+                    AdtTryFinishBounty((station, database), bounty, ADTCargoBountyHistoryData.BountyResult.Failed))
+                    expired = true;
+            }
+
+            if (expired)
+                AdtFillBountyDatabase(station, database);
+        }
+    }
+}

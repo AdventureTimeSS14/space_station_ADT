@@ -1,4 +1,13 @@
 - type: Tag
+  id: ADTBountyPowerCellMedium
+
+- type: Tag
+  id: ADTBountyPowerCellHigh
+
+- type: Tag
+  id: ADTBountyPowerCellHyper
+
+- type: Tag
   id: ADTMothFriendlyFood
 
 - type: Tag

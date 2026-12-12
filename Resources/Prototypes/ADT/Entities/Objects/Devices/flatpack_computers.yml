@@ -5,7 +5,7 @@
   description: Флатпак для развертывания консоли заказов медицинского отдела.
   components:
   - type: Flatpack
-    entity: ComputerCargoOrdersMedical
+    entity: ADTComputerCargoOrdersMedical
 
 - type: entity
   parent: BaseFlatpack
@@ -14,7 +14,7 @@
   description: Флатпак для развертывания консоли заказов инженерного отдела.
   components:
   - type: Flatpack
-    entity: ComputerCargoOrdersEngineering
+    entity: ADTComputerCargoOrdersEngineering
 
 - type: entity
   parent: BaseFlatpack
@@ -23,7 +23,7 @@
   description: Флатпак для развертывания консоли заказов научного отдела.
   components:
   - type: Flatpack
-    entity: ComputerCargoOrdersScience
+    entity: ADTComputerCargoOrdersScience
 
 - type: entity
   parent: BaseFlatpack
@@ -32,7 +32,7 @@
   description: Флатпак для развертывания консоли заказов службы безопасности.
   components:
   - type: Flatpack
-    entity: ComputerCargoOrdersSecurity
+    entity: ADTComputerCargoOrdersSecurity
 
 - type: entity
   parent: BaseFlatpack
@@ -41,7 +41,7 @@
   description: Флатпак для развертывания консоли заказов сервисного отдела.
   components:
   - type: Flatpack
-    entity: ComputerCargoOrdersService
+    entity: ADTComputerCargoOrdersService
 
 - type: entity
   parent: BaseFlatpack

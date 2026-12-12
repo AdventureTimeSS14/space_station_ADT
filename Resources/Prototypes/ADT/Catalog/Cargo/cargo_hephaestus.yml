@@ -1,0 +1,179 @@
+- type: cargoProduct
+  id: ADTHephaestusReinforcedGlass
+  corporation: ADTHephaestus
+  requiredReputationLevel: -3
+  icon:
+    sprite: Objects/Materials/Sheets/glass.rsi
+    state: rglass_3
+  product: ADTCrateHephaestusReinforcedGlass
+  cost: 825
+  category: cargoproduct-category-name-materials
+  group: market
+
+- type: cargoProduct
+  id: ADTHephaestusPlasmaGlass
+  corporation: ADTHephaestus
+  requiredReputationLevel: -3
+  icon:
+    sprite: Objects/Materials/Sheets/glass.rsi
+    state: pglass_3
+  product: ADTCrateHephaestusPlasmaGlass
+  cost: 1725
+  category: cargoproduct-category-name-materials
+  group: market
+
+- type: cargoProduct
+  id: ADTHephaestusReinforcedPlasmaGlass
+  corporation: ADTHephaestus
+  requiredReputationLevel: -3
+  icon:
+    sprite: Objects/Materials/Sheets/glass.rsi
+    state: rpglass_3
+  product: ADTCrateHephaestusReinforcedPlasmaGlass
+  cost: 1975
+  category: cargoproduct-category-name-materials
+  group: market
+
+- type: cargoProduct
+  id: ADTHephaestusUraniumGlass
+  corporation: ADTHephaestus
+  requiredReputationLevel: -3
+  icon:
+    sprite: Objects/Materials/Sheets/glass.rsi
+    state: uglass_3
+  product: ADTCrateHephaestusUraniumGlass
+  cost: 3375
+  category: cargoproduct-category-name-materials
+  group: market
+
+- type: cargoProduct
+  id: ADTHephaestusReinforcedUraniumGlass
+  corporation: ADTHephaestus
+  requiredReputationLevel: -3
+  icon:
+    sprite: Objects/Materials/Sheets/glass.rsi
+    state: ruglass_3
+  product: ADTCrateHephaestusReinforcedUraniumGlass
+  cost: 3625
+  category: cargoproduct-category-name-materials
+  group: market
+
+- type: cargoProduct
+  id: ADTHephaestusUranium
+  corporation: ADTHephaestus
+  requiredReputationLevel: -3
+  icon:
+    sprite: Objects/Materials/Sheets/other.rsi
+    state: uranium_3
+  product: ADTCrateHephaestusUranium
+  cost: 2900
+  category: cargoproduct-category-name-materials
+  group: market
+
+- type: cargoProduct
+  id: ADTHephaestusDiamond
+  corporation: ADTHephaestus
+  requiredReputationLevel: -3
+  icon:
+    sprite: Objects/Materials/materials.rsi
+    state: diamond_3
+  product: ADTCrateHephaestusDiamond
+  cost: 13275
+  category: cargoproduct-category-name-materials
+  group: market
+
+- type: cargoProduct
+  id: ADTHephaestusMetalRods
+  corporation: ADTHephaestus
+  requiredReputationLevel: -3
+  icon:
+    sprite: Objects/Materials/parts.rsi
+    state: rods_5
+  product: ADTCrateHephaestusMetalRods
+  cost: 325
+  category: cargoproduct-category-name-materials
+  group: market
+
+- type: cargoProduct
+  id: ADTHephaestusDurathread
+  corporation: ADTHephaestus
+  requiredReputationLevel: -3
+  icon:
+    sprite: Objects/Materials/materials.rsi
+    state: durathread_3
+  product: ADTCrateHephaestusDurathread
+  cost: 1250
+  category: cargoproduct-category-name-materials
+  group: market
+
+- type: cargoProduct
+  id: ADTHephaestusCotton
+  corporation: ADTHephaestus
+  requiredReputationLevel: -3
+  icon:
+    sprite: Objects/Materials/materials.rsi
+    state: cotton_3
+  product: ADTCrateHephaestusCotton
+  cost: 125
+  category: cargoproduct-category-name-materials
+  group: market
+
+- type: cargoProduct
+  id: ADTHephaestusWebSilk
+  corporation: ADTHephaestus
+  requiredReputationLevel: -3
+  icon:
+    sprite: Objects/Materials/silk.rsi
+    state: icon
+  product: ADTCrateHephaestusWebSilk
+  cost: 400
+  category: cargoproduct-category-name-materials
+  group: market
+
+- type: cargoProduct
+  id: ADTHephaestusLeather
+  corporation: ADTHephaestus
+  requiredReputationLevel: -3
+  icon:
+    sprite: ADT/Objects/Specific/Lavaland/Tribal/leather.rsi
+    state: icon
+  product: ADTCrateHephaestusLeather
+  cost: 625
+  category: cargoproduct-category-name-materials
+  group: market
+
+- type: cargoProduct
+  id: ADTHephaestusSandstone
+  corporation: ADTHephaestus
+  requiredReputationLevel: -3
+  icon:
+    sprite: ADT/Objects/Materials/sandstone.rsi
+    state: sandstone
+  product: ADTCrateHephaestusSandstone
+  cost: 250
+  category: cargoproduct-category-name-materials
+  group: market
+
+- type: cargoProduct
+  id: ADTHephaestusBananium
+  corporation: ADTHephaestus
+  requiredReputationLevel: -3
+  icon:
+    sprite: Objects/Materials/materials.rsi
+    state: bananium_3
+  product: ADTCrateHephaestusBananium
+  cost: 1725
+  category: cargoproduct-category-name-materials
+  group: market
+
+- type: cargoProduct
+  id: ADTHephaestusBluespaceCrystal
+  corporation: ADTHephaestus
+  requiredReputationLevel: -3
+  icon:
+    sprite: ADT/Objects/Materials/crystal.rsi
+    state: crystal_3
+  product: ADTCrateHephaestusBluespaceCrystal
+  cost: 2275
+  category: cargoproduct-category-name-materials
+  group: market

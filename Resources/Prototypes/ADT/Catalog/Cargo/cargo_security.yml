@@ -1,9 +1,11 @@
 - type: cargoProduct
   id: ADTSecurityReflecArmor
+  corporation: ADTGorlexSecurities
+  requiredReputationLevel: 1
   icon:
     sprite: Clothing/OuterClothing/Armor/armor_reflec.rsi
     state: icon
   product: ADTCrateSecurityReflecArmor
-  cost: 1500
+  cost: 4000
   category: cargoproduct-category-name-security
   group: market

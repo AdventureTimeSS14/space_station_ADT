@@ -1,5 +1,9 @@
 - type: cargoProduct
   id: ServiceBarSupply
+  # ADT-Tweak start
+  corporation: ADTKosmologistika
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Objects/Consumable/Drinks/beerglass.rsi
     state: icon
@@ -10,6 +14,10 @@
 
 - type: cargoProduct
   id: ServiceCook
+  # ADT-Tweak start
+  corporation: ADTKosmologistika
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Objects/Consumable/Food/ingredients.rsi
     state: flour-big
@@ -20,6 +28,10 @@
 
 - type: cargoProduct
   id: ServiceCookGetmore
+  # ADT-Tweak start
+  corporation: ADTKosmologistika
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Objects/Consumable/Food/snacks.rsi
     state: raisins
@@ -30,6 +42,10 @@
 
 - type: cargoProduct
   id: ServiceDinnerware
+  # ADT-Tweak start
+  corporation: ADTKosmologistika
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Objects/Consumable/Food/plates.rsi
     state: tin
@@ -40,6 +56,10 @@
 
 - type: cargoProduct
   id: ServiceTheatre
+  # ADT-Tweak start
+  corporation: ADTKosmologistika
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Clothing/Mask/mime.rsi
     state: icon
@@ -50,6 +70,10 @@
 
 - type: cargoProduct
   id: ServiceSmokeables
+  # ADT-Tweak start
+  corporation: ADTKosmologistika
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Objects/Consumable/Smokeables/Cigarettes/Cartons/green.rsi
     state: closed # ADT TWEAK - Откат кабинетных спрайтов
@@ -60,6 +84,10 @@
 
 - type: cargoProduct
   id: ServiceCustomSmokable
+  # ADT-Tweak start
+  corporation: ADTKosmologistika
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Objects/Consumable/Smokeables/Cigarettes/Cartons/green.rsi
     state: closed # ADT TWEAK - Откат кабинетных спрайтов
@@ -70,6 +98,10 @@
 
 - type: cargoProduct
   id: ServiceBureaucracy
+  # ADT-Tweak start
+  corporation: ADTKosmologistika
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Objects/Misc/pens.rsi
     state: pen
@@ -80,6 +112,10 @@
 
 - type: cargoProduct
   id: ServiceFaxMachine
+  # ADT-Tweak start
+  corporation: ADTKosmologistika
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Structures/Machines/fax_machine.rsi
     state: icon
@@ -90,6 +126,10 @@
 
 - type: cargoProduct
   id: ServicePersonnel
+  # ADT-Tweak start
+  corporation: ADTKosmologistika
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Objects/Misc/id_cards.rsi
     state: default
@@ -100,6 +140,10 @@
 
 - type: cargoProduct
   id: ServiceBooks
+  # ADT-Tweak start
+  corporation: ADTKosmologistika
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Objects/Misc/books.rsi
     state: book_icon
@@ -110,6 +154,10 @@
 
 - type: cargoProduct
   id: ServiceGuidebooks
+  # ADT-Tweak start
+  corporation: ADTKosmologistika
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Objects/Misc/books.rsi
     state: book_icon
@@ -120,6 +168,10 @@
 
 - type: cargoProduct
   id: ServiceSodaDispenser
+  # ADT-Tweak start
+  corporation: ADTKosmologistika
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Objects/Consumable/Drinks/generic_jug.rsi
     state: icon
@@ -130,6 +182,10 @@
 
 - type: cargoProduct
   id: ServiceBoozeDispenser
+  # ADT-Tweak start
+  corporation: ADTKosmologistika
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Objects/Consumable/Drinks/generic_jug.rsi
     state: icon
@@ -140,6 +196,10 @@
 
 - type: cargoProduct
   id: ServiceFoodCartHot
+  # ADT-Tweak start
+  corporation: ADTKosmologistika
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Objects/Specific/Kitchen/food_carts.rsi
     state: icon-hot
@@ -150,6 +210,10 @@
 
 - type: cargoProduct
   id: ServiceFoodCartCold
+  # ADT-Tweak start
+  corporation: ADTKosmologistika
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Objects/Specific/Kitchen/food_carts.rsi
     state: icon-cold
@@ -160,6 +224,10 @@
 
 - type: cargoProduct
   id: ServiceAnimalCarrier
+  # ADT-Tweak start
+  corporation: ADTKosmologistika
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Objects/Storage/petcarrier.rsi
     state: icon
@@ -170,6 +238,10 @@
 
 - type: cargoProduct
   id: ServiceCandles
+  # ADT-Tweak start
+  corporation: ADTKosmologistika
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Objects/Misc/candles.rsi
     state: candle-big

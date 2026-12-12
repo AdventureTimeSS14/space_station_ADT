@@ -1,0 +1,22 @@
+adt-cargo-bounty-gorlex-intake-supplies = Изолятору нужны тюремная форма и наручники либо стяжки для приёмного отделения. Кабельные наручники и смирительные рубашки не принимаются. 
+adt-cargo-bounty-gorlex-escort-protection = Службе перевозки заключённых нужны шлемы службы безопасности и наручники либо стяжки для конвоя. Кабельные наручники и смирительные рубашки не принимаются. 
+adt-cargo-bounty-gorlex-patrol-lighting = Охране плохо освещённого склада нужны шлемы службы безопасности и фонари.
+adt-cargo-bounty-gorlex-flash-protection = Учебному центру охраны нужны ручные вспышки и защищающие от них солнцезащитные очки для занятий по нелетальному задержанию.
+adt-cargo-bounty-gorlex-control-practice = Инструктору по задержанию нужны болы и наручники либо стяжки для занятия. Принимаются самодельные или тактические болы.
+adt-cargo-bounty-gorlex-guard-communications = Изолятору нужны радиогарнитуры и наручники либо стяжки для конвойного комплекта. Каналы гарнитур могут быть любыми.
+adt-cargo-bounty-gorlex-holding-bedding = Камере временного содержания нужны простыни и тюремная форма для новых заключённых. 
+adt-cargo-bounty-gorlex-prison-hygiene = Тюремной прачечной нужны мыло и тюремная форма после перевода заключённых. 
+adt-cargo-bounty-gorlex-search-equipment = Досмотровой группе нужны отдельные ручные вспышки и фонари.
+adt-cargo-bounty-gorlex-checkpoint-visibility = Временному пропускному пункту нужны светоотражающие жилеты и шлемы службы безопасности для охраны. 
+
+adt-cargo-bounty-gorlex-item-prison-uniform = Тюремная форма
+adt-cargo-bounty-gorlex-item-restraints = Наручники или стяжки
+adt-cargo-bounty-gorlex-item-security-helmet = Шлемы службы безопасности
+adt-cargo-bounty-gorlex-item-flashlight = Фонари
+adt-cargo-bounty-gorlex-item-handheld-flash = Ручные вспышки
+adt-cargo-bounty-gorlex-item-sunglasses = Солнцезащитные очки с защитой от вспышек
+adt-cargo-bounty-gorlex-item-bola = Болы
+adt-cargo-bounty-gorlex-item-headset = Радиогарнитуры
+adt-cargo-bounty-gorlex-item-bedsheet = Простыни
+adt-cargo-bounty-gorlex-item-soap = Куски мыла
+adt-cargo-bounty-gorlex-item-visibility-vest = Светоотражающие жилеты

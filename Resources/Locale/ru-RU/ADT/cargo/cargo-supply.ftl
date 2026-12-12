@@ -1,0 +1,37 @@
+adt-cargo-supply-request = Заказать
+adt-cargo-supply-buy = Купить · ${ $amount }
+adt-cargo-supply-buy-label = Купить
+adt-cargo-supply-access-badge = Доступ
+adt-cargo-supply-locked-badge = Ур. { $level }
+adt-cargo-supply-supplier-neutral-short = НП
+adt-cargo-supply-supplier-unspecified-short = Н/Д
+adt-cargo-supply-supplier-nt-short = NT
+adt-cargo-supply-supplier-interdyne-short = INT
+adt-cargo-supply-supplier-nakamura-short = NAK
+adt-cargo-supply-supplier-sirius-short = SIR
+adt-cargo-supply-supplier-cybersun-short = CYS
+adt-cargo-supply-supplier-gorlex-short = GRX
+adt-cargo-supply-supplier-kosmologistika-short = KOS
+adt-cargo-supply-supplier-hephaestus-short = HHI
+adt-cargo-supply-supplier-biotech-short = BIO
+adt-cargo-supply-supplier-syndicate-short = SYN
+adt-cargo-supply-details = Состав и условия поставки
+adt-cargo-supply-supplier-neutral = Нейтральный поставщик
+adt-cargo-supply-supplier-unspecified = Поставщик не указан
+adt-cargo-supply-supplier-category = { $supplier } · { $category }
+adt-cargo-supply-category-unspecified = Категория не указана
+
+adt-cargo-supply-access = Требуемый доступ: { $access }
+adt-cargo-supply-access-none = Требуемый доступ: не требуется
+adt-cargo-supply-access-unspecified = Требуемый доступ: не указан
+adt-cargo-supply-access-no-requirement = допуск не требуется
+adt-cargo-supply-access-all-of = все допуски ({ $access })
+adt-cargo-supply-access-one-of = один из вариантов ({ $groups })
+adt-cargo-supply-access-denied = не должно быть ни одного из допусков ({ $access })
+adt-cargo-supply-access-restricted = { $required }; { $denied }
+adt-cargo-supply-list-separator = { ", " }
+
+adt-cargo-supply-reputation-none = Репутация: требований нет
+adt-cargo-supply-reputation-unspecified = Репутация: требования не указаны
+adt-cargo-supply-reputation-required = Репутация: требуется уровень { $required }
+adt-cargo-supply-reputation-current = Репутация: уровень { $current }; требуется { $required }
