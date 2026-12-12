@@ -9,6 +9,7 @@ using Content.Shared.Chemistry;
 using Content.Shared.Chemistry.Components;
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Chemistry.Reagent;
+using Content.Shared.Cloning.Events;
 using Content.Shared.FixedPoint;
 
 namespace Content.Server.ADT.Virology;
@@ -27,6 +28,12 @@ public sealed partial class ADTDiseaseSystem
         SubscribeLocalEvent<BloodstreamComponent, GetReagentEffectsEvent>(OnGetReagentEffects);
         SubscribeLocalEvent<StomachComponent, SolutionChangedEvent>(OnStomachSolutionChanged);
         SubscribeLocalEvent<BloodstreamComponent, SolutionChangedEvent>(OnBloodstreamSolutionChanged);
+        SubscribeLocalEvent<ADTDiseaseCarrierComponent, CloningEvent>(OnCarrierCloned);
+    }
+
+    private void OnCarrierCloned(Entity<ADTDiseaseCarrierComponent> ent, ref CloningEvent args)
+    {
+        UpdateBloodData(args.CloneUid);
     }
 
     private void OnBloodstreamSolutionChanged(Entity<BloodstreamComponent> ent, ref SolutionChangedEvent args)
