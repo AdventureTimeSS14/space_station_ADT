@@ -165,6 +165,11 @@
   - type: TriggerOnCollide
     fixtureID: floortrap
     maxTriggers: 1
+  - type: WhitelistTriggerCondition
+    userBlacklist:
+      components:
+      - Vampire
+      - Thrall
   - type: FlashOnTrigger
   - type: DamageOnTrigger
     targetUser: true
@@ -181,6 +186,7 @@
     blacklist:
       components:
       - Vampire
+      - Thrall
 
 - type: entity
   parent: BaseStructure

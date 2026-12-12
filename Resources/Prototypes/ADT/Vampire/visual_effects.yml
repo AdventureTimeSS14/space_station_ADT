@@ -1,0 +1,539 @@
+- type: entity
+  id: BaseVampireEffect
+  abstract: true
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    noRot: true
+    drawdepth: Effects
+  - type: Tag
+    tags:
+    - HideContextMenu
+
+- type: entity
+  id: EffectVampireGlare
+  parent: BaseVampireEffect
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: ADT/Vampire/Effects/abilities48.rsi
+    noRot: true
+    drawdepth: Effects
+    layers:
+    - state: glare
+      shader: unshaded
+      loop: false
+  - type: TimedDespawn
+    lifetime: 0.950004
+
+- type: entity
+  id: EffectVampireInitiation
+  parent: BaseVampireEffect
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: ADT/Vampire/Effects/abilities48.rsi
+    noRot: true
+    drawdepth: Effects
+    layers:
+    - state: initiation
+      shader: unshaded
+      loop: false
+  - type: TimedDespawn
+    lifetime: 2.15
+
+- type: entity
+  id: EffectVampireClawsManifest
+  parent: BaseVampireEffect
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: ADT/Vampire/Effects/abilities48.rsi
+    noRot: true
+    drawdepth: Effects
+    layers:
+    - state: claws_manifest
+      shader: unshaded
+      loop: false
+  - type: TimedDespawn
+    lifetime: 0.950004
+
+- type: entity
+  id: EffectVampirePredatorSense
+  parent: BaseVampireEffect
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: ADT/Vampire/Effects/abilities48.rsi
+    noRot: true
+    drawdepth: Effects
+    layers:
+    - state: predator_sense
+      shader: unshaded
+      loop: false
+  - type: TimedDespawn
+    lifetime: 1.35
+
+- type: entity
+  id: EffectVampireBloodEruption
+  parent: BaseVampireEffect
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: ADT/Vampire/Effects/abilities48.rsi
+    noRot: true
+    drawdepth: Effects
+    layers:
+    - state: blood_eruption
+      shader: unshaded
+      loop: false
+  - type: TimedDespawn
+    lifetime: 1.15
+
+- type: entity
+  id: EffectVampireBloodRite
+  parent: BaseVampireEffect
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: ADT/Vampire/Effects/abilities48.rsi
+    noRot: true
+    drawdepth: BelowMobs
+    layers:
+    - state: blood_rite
+      shader: unshaded
+      loop: true
+
+- type: entity
+  id: EffectVampireCloak
+  parent: BaseVampireEffect
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: ADT/Vampire/Effects/abilities48.rsi
+    noRot: true
+    drawdepth: Effects
+    layers:
+    - state: cloak
+      shader: unshaded
+      loop: false
+  - type: TimedDespawn
+    lifetime: 0.95
+
+- type: entity
+  id: EffectVampireShadowBoxing
+  parent: BaseVampireEffect
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: ADT/Vampire/Effects/abilities48.rsi
+    noRot: true
+    drawdepth: Effects
+    layers:
+    - state: shadow_boxing
+      shader: unshaded
+      loop: false
+  - type: TimedDespawn
+    lifetime: 1.35
+
+- type: entity
+  id: EffectVampireBloodSwell
+  parent: BaseVampireEffect
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: ADT/Vampire/Effects/abilities48.rsi
+    noRot: true
+    drawdepth: Effects
+    layers:
+    - state: blood_swell
+      shader: unshaded
+      loop: true
+
+- type: entity
+  id: EffectVampireOverwhelmingForce
+  parent: BaseVampireEffect
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: ADT/Vampire/Effects/abilities48.rsi
+    noRot: true
+    drawdepth: Effects
+    layers:
+    - state: overwhelming_force
+      shader: unshaded
+      loop: true
+
+- type: entity
+  id: EffectVampireEnthrall
+  parent: BaseVampireEffect
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: ADT/Vampire/Effects/abilities48.rsi
+    noRot: true
+    drawdepth: Effects
+    layers:
+    - state: enthrall
+      shader: unshaded
+      loop: true
+  - type: TimedDespawn
+    lifetime: 1.6
+
+- type: entity
+  id: EffectVampirePacify
+  parent: BaseVampireEffect
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: ADT/Vampire/Effects/abilities48.rsi
+    noRot: true
+    drawdepth: Effects
+    layers:
+    - state: pacify
+      shader: unshaded
+      loop: true
+
+- type: entity
+  id: EffectVampireSwapOut
+  parent: BaseVampireEffect
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: ADT/Vampire/Effects/abilities48.rsi
+    noRot: true
+    drawdepth: Effects
+    layers:
+    - state: swap_out
+      shader: unshaded
+      loop: false
+  - type: TimedDespawn
+    lifetime: 0.95
+
+- type: entity
+  id: EffectVampireSwapIn
+  parent: BaseVampireEffect
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: ADT/Vampire/Effects/abilities48.rsi
+    noRot: true
+    drawdepth: Effects
+    layers:
+    - state: swap_in
+      shader: unshaded
+      loop: false
+  - type: TimedDespawn
+    lifetime: 0.95
+
+- type: entity
+  id: EffectVampireDecoy
+  parent: BaseVampireEffect
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: ADT/Vampire/Effects/abilities48.rsi
+    noRot: true
+    drawdepth: Effects
+    layers:
+    - state: decoy
+      shader: unshaded
+      loop: false
+  - type: TimedDespawn
+    lifetime: 0.95
+
+- type: entity
+  id: EffectVampireRallyThralls
+  parent: BaseVampireEffect
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: ADT/Vampire/Effects/abilities48.rsi
+    noRot: true
+    drawdepth: Effects
+    layers:
+    - state: rally_thralls
+      shader: unshaded
+      loop: false
+  - type: TimedDespawn
+    lifetime: 1.35
+
+- type: entity
+  id: EffectVampireBloodBond
+  parent: BaseVampireEffect
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: ADT/Vampire/Effects/abilities48.rsi
+    noRot: true
+    drawdepth: BelowMobs
+    layers:
+    - state: blood_bond
+      shader: unshaded
+      loop: true
+
+- type: entity
+  id: EffectVampireThrallHeal
+  parent: BaseVampireEffect
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: ADT/Vampire/Effects/abilities48.rsi
+    noRot: true
+    drawdepth: Effects
+    layers:
+    - state: thrall_heal
+      shader: unshaded
+      loop: false
+  - type: TimedDespawn
+    lifetime: 1.65
+
+- type: entity
+  id: EffectVampireMassHysteria
+  parent: BaseVampireEffect
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: ADT/Vampire/Effects/abilities48.rsi
+    noRot: true
+    drawdepth: Effects
+    layers:
+    - state: mass_hysteria
+      shader: unshaded
+      loop: false
+  - type: TimedDespawn
+    lifetime: 1.75
+
+- type: entity
+  id: EffectVampireDevour
+  parent: BaseVampireEffect
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: ADT/Vampire/Effects/abilities48.rsi
+    noRot: true
+    drawdepth: Effects
+    layers:
+    - state: devour
+      shader: unshaded
+      loop: true
+  - type: TimedDespawn
+    lifetime: 1.2
+
+- type: entity
+  id: EffectVampireInfectedImpact
+  parent: BaseVampireEffect
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: ADT/Vampire/Effects/abilities48.rsi
+    noRot: true
+    drawdepth: Effects
+    layers:
+    - state: infected_impact
+      shader: unshaded
+      loop: false
+  - type: TimedDespawn
+    lifetime: 1.250004
+
+- type: entity
+  id: EffectVampireLungeImpact
+  parent: BaseVampireEffect
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: ADT/Vampire/Effects/abilities48.rsi
+    noRot: true
+    drawdepth: Effects
+    layers:
+    - state: lunge_impact
+      shader: unshaded
+      loop: false
+  - type: TimedDespawn
+    lifetime: 0.950004
+
+- type: entity
+  id: EffectVampireMarkPrey
+  parent: BaseVampireEffect
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: ADT/Vampire/Effects/abilities48.rsi
+    noRot: true
+    drawdepth: Effects
+    layers:
+    - state: mark_prey
+      shader: unshaded
+      loop: true
+
+- type: entity
+  id: EffectVampireAnabiosis
+  parent: BaseVampireEffect
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: ADT/Vampire/Effects/abilities48.rsi
+    noRot: true
+    drawdepth: BelowMobs
+    layers:
+    - state: anabiosis
+      shader: unshaded
+      loop: true
+
+- type: entity
+  id: EffectVampireSummonBats
+  parent: BaseVampireEffect
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: ADT/Vampire/Effects/abilities48.rsi
+    noRot: true
+    drawdepth: Effects
+    layers:
+    - state: summon_bats
+      shader: unshaded
+      loop: false
+  - type: TimedDespawn
+    lifetime: 1.35
+
+- type: entity
+  id: EffectVampireGraveFever
+  parent: BaseVampireEffect
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: ADT/Vampire/Effects/abilities48.rsi
+    noRot: true
+    drawdepth: Effects
+    layers:
+    - state: grave_fever
+      shader: unshaded
+      loop: true
+  - type: TimedDespawn
+    lifetime: 1.8
+
+- type: entity
+  id: EffectVampireHypnosis
+  parent: BaseVampireEffect
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: ADT/Vampire/Effects/abilities48.rsi
+    noRot: true
+    drawdepth: Effects
+    layers:
+    - state: hypnosis
+      shader: unshaded
+      loop: true
+  - type: TimedDespawn
+    lifetime: 2.0
+
+- type: entity
+  id: EffectVampireShadowStepOut
+  parent: BaseVampireEffect
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: ADT/Vampire/Effects/abilities96.rsi
+    noRot: true
+    drawdepth: BelowMobs
+    layers:
+    - state: shadow_step_out
+      shader: unshaded
+      loop: false
+  - type: TimedDespawn
+    lifetime: 1.05
+
+- type: entity
+  id: EffectVampireShadowStepIn
+  parent: BaseVampireEffect
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: ADT/Vampire/Effects/abilities96.rsi
+    noRot: true
+    drawdepth: BelowMobs
+    layers:
+    - state: shadow_step_in
+      shader: unshaded
+      loop: false
+  - type: TimedDespawn
+    lifetime: 1.05
+
+- type: entity
+  id: EffectVampireExtinguish
+  parent: BaseVampireEffect
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: ADT/Vampire/Effects/abilities96.rsi
+    noRot: true
+    drawdepth: BelowMobs
+    layers:
+    - state: extinguish
+      shader: unshaded
+      loop: false
+  - type: TimedDespawn
+    lifetime: 1.15
+
+- type: entity
+  id: EffectVampireEternalDarkness
+  parent: BaseVampireEffect
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: ADT/Vampire/Effects/abilities96.rsi
+    noRot: true
+    drawdepth: BelowMobs
+    layers:
+    - state: eternal_darkness
+      shader: unshaded
+      loop: true
+
+- type: entity
+  id: EffectVampireSeismicStomp
+  parent: BaseVampireEffect
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: ADT/Vampire/Effects/abilities96.rsi
+    noRot: true
+    drawdepth: BelowMobs
+    layers:
+    - state: seismic_stomp
+      shader: unshaded
+      loop: false
+  - type: TimedDespawn
+    lifetime: 1.15
+
+- type: entity
+  id: EffectVampirePsionicWave
+  parent: BaseVampireEffect
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: ADT/Vampire/Effects/abilities96.rsi
+    noRot: true
+    drawdepth: BelowMobs
+    layers:
+    - state: psionic_wave
+      shader: unshaded
+      loop: false
+  - type: TimedDespawn
+    lifetime: 1.15
+
+- type: entity
+  id: EffectVampireResonantShriek
+  parent: BaseVampireEffect
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: ADT/Vampire/Effects/abilities96.rsi
+    noRot: true
+    drawdepth: Effects
+    layers:
+    - state: resonant_shriek
+      shader: unshaded
+      loop: false
+  - type: TimedDespawn
+    lifetime: 1.15
