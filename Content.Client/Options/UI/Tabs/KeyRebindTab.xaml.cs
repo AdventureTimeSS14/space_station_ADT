@@ -29,7 +29,6 @@ namespace Content.Client.Options.UI.Tabs
 
         [Dependency] private IInputManager _inputManager = default!;
         [Dependency] private IConfigurationManager _cfg = default!;
-        [Dependency] private ILocalizationManager _loc = default!; // ADT-Tweak
 
         private BindButton? _currentlyRebinding;
 
@@ -353,124 +352,7 @@ namespace Content.Client.Options.UI.Tabs
             {
                 UpdateKeyControl(control);
             }
-
-            UpdateConflictStates(); // ADT-Tweak
         }
-
-        // ADT-Tweak-Start
-        private enum MovementMode
-        {
-            Other,
-            OnFoot,
-            Shuttle,
-            Posing
-        }
-
-        private static MovementMode GetMovementMode(BoundKeyFunction function)
-        {
-            if (function == EngineKeyFunctions.MoveUp || function == EngineKeyFunctions.MoveDown
-                || function == EngineKeyFunctions.MoveLeft || function == EngineKeyFunctions.MoveRight
-                || function == EngineKeyFunctions.Walk)
-                return MovementMode.OnFoot;
-
-            if (function == ContentKeyFunctions.ShuttleStrafeUp || function == ContentKeyFunctions.ShuttleStrafeDown
-                || function == ContentKeyFunctions.ShuttleStrafeLeft || function == ContentKeyFunctions.ShuttleStrafeRight
-                || function == ContentKeyFunctions.ShuttleRotateLeft || function == ContentKeyFunctions.ShuttleRotateRight
-                || function == ContentKeyFunctions.ShuttleBrake)
-                return MovementMode.Shuttle;
-
-            if (function == ContentKeyFunctions.PosingOffsetUp || function == ContentKeyFunctions.PosingOffsetDown
-                || function == ContentKeyFunctions.PosingOffsetLeft || function == ContentKeyFunctions.PosingOffsetRight
-                || function == ContentKeyFunctions.PosingRotateNegative || function == ContentKeyFunctions.PosingRotatePositive)
-                return MovementMode.Posing;
-
-            return MovementMode.Other;
-        }
-
-        private static bool CanConflict(BoundKeyFunction first, BoundKeyFunction second, IInputCmdContext[] contexts)
-        {
-            var firstMode = GetMovementMode(first);
-            var secondMode = GetMovementMode(second);
-
-            if (firstMode != MovementMode.Other && secondMode != MovementMode.Other && firstMode != secondMode)
-                return false;
-
-            var firstRegistered = false;
-            var secondRegistered = false;
-            foreach (var context in contexts)
-            {
-                var hasFirst = context.FunctionExistsHierarchy(first);
-                var hasSecond = context.FunctionExistsHierarchy(second);
-                if (hasFirst && hasSecond)
-                    return true;
-
-                firstRegistered |= hasFirst;
-                secondRegistered |= hasSecond;
-            }
-
-            return !firstRegistered || !secondRegistered;
-        }
-
-        private string GetFunctionName(BoundKeyFunction function)
-        {
-            var id = $"ui-options-function-{CaseConversion.PascalToKebab(function.FunctionName)}";
-            return _loc.TryGetString(id, out var name) ? name : function.FunctionName;
-        }
-
-        private static bool IsArcadeFunction(BoundKeyFunction function)
-        {
-            return function == ContentKeyFunctions.ArcadeUp
-                || function == ContentKeyFunctions.ArcadeDown
-                || function == ContentKeyFunctions.ArcadeLeft
-                || function == ContentKeyFunctions.ArcadeRight
-                || function == ContentKeyFunctions.Arcade1
-                || function == ContentKeyFunctions.Arcade2
-                || function == ContentKeyFunctions.Arcade3;
-        }
-
-        private void UpdateConflictStates()
-        {
-            var usageMap =
-                new Dictionary<(Keyboard.Key, Keyboard.Key, Keyboard.Key, Keyboard.Key), HashSet<BoundKeyFunction>>();
-
-            foreach (var binding in _inputManager.AllBindings)
-            {
-                if (IsArcadeFunction(binding.Function))
-                    continue;
-
-                var combo = GetBindingCombo(binding);
-                if (!usageMap.TryGetValue(combo, out var functions))
-                {
-                    functions = new HashSet<BoundKeyFunction>();
-                    usageMap[combo] = functions;
-                }
-
-                functions.Add(binding.Function);
-            }
-
-            // Check every gameplay context, not just the one active in the options menu.
-            var contexts = new List<IInputCmdContext>();
-            foreach (var name in new[] { "common", "human", "ghost", "aghost", "editor", "shuttle", "posing" })
-            {
-                if (_inputManager.Contexts.TryGetContext(name, out var context))
-                    contexts.Add(context);
-            }
-
-            var availableContexts = contexts.ToArray();
-            foreach (var control in _keyControls.Values)
-            {
-                control.BindButton1.UpdateConflictState(usageMap, availableContexts);
-                control.BindButton2.UpdateConflictState(usageMap, availableContexts);
-            }
-        }
-
-        private static (Keyboard.Key, Keyboard.Key, Keyboard.Key, Keyboard.Key) GetBindingCombo(IKeyBinding binding)
-        {
-            var mods = new[] { binding.Mod1, binding.Mod2, binding.Mod3 };
-            Array.Sort(mods);
-            return (binding.BaseKey, mods[0], mods[1], mods[2]);
-        }
-        // ADT-Tweak-End
 
         private void UpdateKeyControl(KeyControl control)
         {
@@ -503,10 +385,10 @@ namespace Content.Client.Options.UI.Tabs
         {
             base.EnteredTree();
 
-            UpdateConflictStates(); // ADT-Tweak
             _inputManager.FirstChanceOnKeyEvent += InputManagerOnFirstChanceOnKeyEvent;
             _inputManager.OnKeyBindingAdded += OnKeyBindAdded;
             _inputManager.OnKeyBindingRemoved += OnKeyBindRemoved;
+            EnteredTreeConflicts(); // ADT-Tweak
         }
 
         protected override void ExitedTree()
@@ -516,6 +398,7 @@ namespace Content.Client.Options.UI.Tabs
             _inputManager.FirstChanceOnKeyEvent -= InputManagerOnFirstChanceOnKeyEvent;
             _inputManager.OnKeyBindingAdded -= OnKeyBindAdded;
             _inputManager.OnKeyBindingRemoved -= OnKeyBindRemoved;
+            ExitedTreeConflicts(); // ADT-Tweak
         }
 
         private void OnKeyBindRemoved(IKeyBinding obj)
@@ -532,14 +415,12 @@ namespace Content.Client.Options.UI.Tabs
         {
             if (!_keyControls.TryGetValue(bind.Function, out var keyControl))
             {
-                UpdateConflictStates(); // ADT-Tweak
                 return;
             }
 
             if (removal && _currentlyRebinding?.KeyControl == keyControl)
             {
                 // Don't do update if the removal was from initiating a rebind.
-                UpdateConflictStates(); // ADT-Tweak
                 return;
             }
 
@@ -549,8 +430,6 @@ namespace Content.Client.Options.UI.Tabs
             {
                 _currentlyRebinding = null;
             }
-
-            UpdateConflictStates(); // ADT-Tweak
         }
 
         private void InputManagerOnFirstChanceOnKeyEvent(KeyEventArgs keyEvent, KeyEventType type)
@@ -636,10 +515,6 @@ namespace Content.Client.Options.UI.Tabs
             }
 
             _currentlyRebinding = button;
-            // ADT-Tweak-Start
-            button.Button.Label.FontColorOverride = null;
-            button.Button.ToolTip = null;
-            // ADT-Tweak-End
             _currentlyRebinding.Button.Text = Loc.GetString("ui-options-key-prompt");
 
             if (button.Binding != null)
@@ -682,7 +557,8 @@ namespace Content.Client.Options.UI.Tabs
                 Function = function;
                 var name = new Label
                 {
-                    Text = parent.GetFunctionName(function), // ADT-Tweak
+                    Text = Loc.GetString(
+                        $"ui-options-function-{CaseConversion.PascalToKebab(function.FunctionName)}"),
                     HorizontalExpand = true,
                     HorizontalAlignment = HAlignment.Left
                 };
@@ -720,8 +596,6 @@ namespace Content.Client.Options.UI.Tabs
 
         private sealed class BindButton : Control
         {
-            private static readonly Color ConflictColor = Color.FromHex("#FF5555");  // ADT-Tweak
-
             private readonly KeyRebindTab _tab;
             public readonly KeyControl KeyControl;
             public readonly Button Button;
@@ -778,36 +652,6 @@ namespace Content.Client.Options.UI.Tabs
             {
                 Button.Text = Binding?.GetKeyString() ?? Loc.GetString("ui-options-unbound");
             }
-
-            // ADT-Tweak-Start
-            public void UpdateConflictState(
-                Dictionary<(Keyboard.Key, Keyboard.Key, Keyboard.Key, Keyboard.Key), HashSet<BoundKeyFunction>> usageMap,
-                IInputCmdContext[] contexts)
-            {
-                Button.Label.FontColorOverride = null;
-                Button.ToolTip = null;
-
-                if (_tab._currentlyRebinding == this || Binding == null
-                    || !usageMap.TryGetValue(GetBindingCombo(Binding), out var functions) || functions.Count < 2)
-                    return;
-
-                var conflicts = new List<string>();
-                foreach (var function in functions)
-                {
-                    if (function != Binding.Function && CanConflict(Binding.Function, function, contexts))
-                        conflicts.Add(_tab.GetFunctionName(function));
-                }
-
-                if (conflicts.Count == 0)
-                    return;
-
-                conflicts.Sort(StringComparer.CurrentCulture);
-                Button.Label.FontColorOverride = ConflictColor;
-                var heading = Loc.GetString("ui-options-key-conflict");
-                Button.ToolTip = $"{heading}\n- {string.Join("\n- ", conflicts)}";
-            }
-
-            // ADT-Tweak-End
         }
     }
 }

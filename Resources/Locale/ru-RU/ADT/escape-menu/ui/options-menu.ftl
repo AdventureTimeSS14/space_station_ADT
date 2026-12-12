@@ -47,6 +47,8 @@ ui-options-chat-highlight-sound-5 = Уведомление 5
 
 ui-options-function-smart-equip-neck = Умная экипировка на шею
 
-ui-options-key-conflict = Конфликтует с:
+ui-options-key-conflict =
+    Эта клавиша также назначена на другие действия
+    { $functions }
 
 ui-options-function-escape-menu = Открыть меню игры
