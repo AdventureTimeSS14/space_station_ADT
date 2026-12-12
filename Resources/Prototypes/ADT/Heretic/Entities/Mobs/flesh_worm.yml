@@ -1,0 +1,235 @@
+- type: entity
+  parent: OrganAnimalStomach
+  id: OrganHereticFleshWormStomach
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Metabolizer
+    solutionOnBody: false
+    metabolizerTypes: [ Animal ]
+    maxReagents: 6
+    stages: [ Digestion ]
+  - type: SolutionManager
+    solutions:
+    - SolutionStomachHereticWorm
+
+- type: entity
+  parent: SolutionStomach
+  id: SolutionStomachHereticWorm
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    solution:
+      maxVol: 1984
+
+- type: entity
+  abstract: true
+  id: MobHereticFleshWormSegmentBase
+  components:
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.4,-0.4,0.4,0.4"
+        density: 1984
+        mask:
+        - MobMask
+        layer:
+        - Opaque
+        - BulletImpassable
+        - LowImpassable
+        - MidImpassable
+  - type: DamageOnCollide
+    inverted: true
+    damage:
+      types:
+        Structural: 50
+        Blunt: 5
+    ignoreWhitelist:
+      components:
+      - ContainmentField
+      - FleshPassive
+      - Ghoul
+      - FleshWorm
+      tags:
+      - FleshWormSegment
+  - type: Sprite
+    drawdepth: Mobs
+    sprite: ADT/Heretic/eldritch_mobs.rsi
+    noRot: true
+    layers:
+    - map: ["enum.FleshWormSegmentLayer.Base"]
+      state: armsy_mid
+  - type: ContainerContainer
+    containers:
+      body_organs: !type:Container
+  - type: Body
+  - type: Damageable
+  - type: Injurable
+    damageContainer: Biological
+  - type: Clickable
+  - type: InteractionOutline
+  - type: NpcFactionMember
+    factions:
+    - Heretic
+  - type: Physics
+    bodyType: Dynamic
+  - type: Appearance
+
+- type: entity
+  parent: [MobHereticFleshWormSegmentBase, BaseMob, MobCombat, MobBloodstream]
+  id: MobHereticFleshWorm
+  name: lord of the night
+  description: An abomination made from dozens and dozens of severed and malformed limbs grasping onto each other.
+  suffix: DO NOT MAP
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      body_organs: !type:AllSelector
+        children:
+        - id: OrganHereticFleshWormStomach
+        - id: OrganAnimalHeart
+        - id: OrganAnimalLungs
+  - type: Bloodstream
+    bloodReferenceSolution:
+      reagents:
+      - ReagentId: Blood
+        Quantity: 650
+    bleedReductionAmount: 5
+  - type: Metabolizer
+    solutionOnBody: false
+    updateInterval: 0.25
+    metabolizerTypes: [ Dragon ]
+    stages: [ Bloodstream ]
+    solutions:
+      Bloodstream:
+        solutionName: bloodstream
+        solutionOnBody: false
+        transferSolutionName: metabolites
+        transferSolutionOnBody: false
+  - type: Devourer
+    devourAction: ActionHereticFleshDevour
+    foodPreferenceWhitelist:
+      components:
+      - MobState
+    stomachStorageWhitelist:
+      components:
+      - MobState
+      - Item
+    chemical: Ichor
+    healRate: 25.0
+    soundDevour: /Audio/ADT/Heretic/eatfood.ogg
+    soundStructureDevour: /Audio/ADT/Heretic/goresplat.ogg
+    whitelist:
+      components:
+      - MobState
+      - Door
+      - Item
+      - Wall
+  - type: MovementAlwaysTouching
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 4.5
+    baseSprintSpeed: 4.5
+    weightlessModifier: 1.5
+  - type: Sprite
+    layers:
+    - state: armsy_start
+  - type: Physics
+    bodyType: KinematicController
+  - type: MobState
+    allowedStates:
+    - Alive
+    - Dead
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      4000: Dead
+  - type: StatusEffects
+    allowed:
+    - SlowedDown
+  - type: MeleeWeapon
+    hidden: false
+    altDisarm: false
+    autoAttack: true
+    attackRate: 1.8
+    damage:
+      types:
+        Blunt: 15
+        Slash: 15
+        Piercing: 15
+        Structural: 200
+    soundHit: /Audio/ADT/Heretic/goresplat.ogg
+    animation: WeaponArcSmash
+  - type: ADTNoWideAttack
+  - type: Tag
+    tags:
+    - CannotSuicide
+    - StunImmune
+    - DoorBumpOpener
+  - type: ActiveRadio
+    channels:
+    - Mansus
+  - type: IntrinsicRadioReceiver
+  - type: IntrinsicRadioTransmitter
+    channels:
+    - Mansus
+  - type: Examiner
+  - type: CombatMode
+    toggleMouseRotator: false
+  - type: ContentEye
+    maxZoom: 1.5,1.5
+    targetZoom: 1.5,1.5
+  - type: ActionGrant
+    actions:
+    - ActionHereticFleshContract
+    - ActionHereticFleshWormDash
+  - type: FleshWorm
+    forceMultiplier: 0.1
+    unanchorWhitelist:
+      components:
+      - Anchorable
+      - Door
+    pushBlacklist:
+      components:
+      - FleshPassive
+      - Ghoul
+      - FleshWorm
+      tags:
+      - FleshWormSegment
+    eatHealWhitelist:
+      tags:
+      - Meat
+      - Stomach
+      - Trash
+  - type: NoRotateOnMove
+  - type: GhostOnMove
+    mustBeDead: true
+  - type: SpecialLowTempImmunity
+  - type: SpecialHighTempImmunity
+  - type: SpecialPressureImmunity
+  - type: Puller
+    needsHands: false
+  - type: Pullable
+  - type: ThermalVision
+    state: Full
+    innate: true
+    highlightLightSources: true
+    color: "#ef4a53"
+
+- type: entity
+  parent: MobHereticFleshWormSegmentBase
+  id: MobHereticFleshWormSegment
+  name: worm tail
+  description: Tail of something greater.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Tag
+    tags:
+    - FleshWormSegment
+  - type: PreventCollide
+    whitelist:
+      tags:
+      - FleshWormSegment
+  - type: FleshWormSegment
+    segmentSpriteState: armsy_mid
+    tailSpriteState: armsy_end

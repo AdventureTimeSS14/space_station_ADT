@@ -1,0 +1,114 @@
+- type: entity
+  parent: BaseAction
+  id: ActionHereticSandRelease
+  name: Scatter
+  description: Spend one sand to bruise adjacent heathens and raise four hourglasses on the neighbouring tiles.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Action
+    checkCanInteract: false
+    useDelay: 12
+    itemIconStyle: NoItem
+  - type: Sprite
+    sprite: ADT/Heretic/abilities_heretic.rsi
+    layers:
+    - state: sand_release
+  - type: InstantAction
+    event: !type:HereticSandReleaseEvent
+  - type: HereticAction
+    requireMagicItem: true
+
+- type: entity
+  parent: BaseAction
+  id: ActionHereticSandStasis
+  name: Stasis
+  description: Spend two sand to stop the time of a downed, drought-stricken heathen for ten seconds.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Action
+    checkCanInteract: false
+    useDelay: 40
+    itemIconStyle: NoItem
+  - type: Sprite
+    sprite: ADT/Heretic/abilities_heretic.rsi
+    layers:
+    - state: sand_stasis
+  - type: TargetAction
+    checkCanAccess: false
+    range: 3
+  - type: EntityTargetAction
+    whitelist:
+      components:
+      - MobState
+    event: !type:HereticSandStasisEvent
+  - type: HereticAction
+    requireMagicItem: true
+
+- type: entity
+  parent: BaseAction
+  id: ActionHereticSandStep
+  name: Sand Step
+  description: Spend one sand to shift to a free tile within four tiles, leaving an hourglass behind.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Action
+    checkCanInteract: false
+    useDelay: 12
+    itemIconStyle: NoItem
+  - type: Sprite
+    sprite: ADT/Heretic/abilities_heretic.rsi
+    layers:
+    - state: sand_step
+  - type: TargetAction
+    checkCanAccess: false
+    range: 4
+  - type: WorldTargetAction
+    event: !type:HereticSandStepEvent
+  - type: HereticAction
+    requireMagicItem: true
+
+- type: entity
+  parent: BaseAction
+  id: ActionHereticSandBurial
+  name: Burial
+  description: Spend two sand to strike a 3x3 area and scatter thirteen trapped hourglasses across a 5x5 field.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Action
+    checkCanInteract: false
+    useDelay: 35
+    itemIconStyle: NoItem
+  - type: Sprite
+    sprite: ADT/Heretic/abilities_heretic.rsi
+    layers:
+    - state: sand_burial
+  - type: TargetAction
+    checkCanAccess: false
+    range: 5
+  - type: WorldTargetAction
+    event: !type:HereticSandBurialEvent
+  - type: HereticAction
+    requireMagicItem: true
+
+- type: entity
+  parent: BaseAction
+  id: ActionHereticSandFinal
+  name: Last Noon
+  description: A free Burial of the ascended hourkeeper - the first strike bruises harder and the hourglasses hit for forty-four.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Action
+    checkCanInteract: false
+    useDelay: 30
+    itemIconStyle: NoItem
+  - type: Sprite
+    sprite: ADT/Heretic/abilities_heretic.rsi
+    layers:
+    - state: sand_noon
+  - type: TargetAction
+    checkCanAccess: false
+    range: 5
+  - type: WorldTargetAction
+    event: !type:HereticSandFinalEvent
+  - type: HereticAction
+    requireMagicItem: true

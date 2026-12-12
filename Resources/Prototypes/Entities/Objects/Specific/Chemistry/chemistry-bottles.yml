@@ -8,6 +8,7 @@
   - type: Tag
     tags:
     - Bottle
+    - GlassBottle # ADT-Tweak
     - Trash
   - type: PhysicalComposition
     materialComposition:
@@ -148,6 +149,7 @@
   - type: Tag
     tags:
     - Bottle
+    - GlassBottle # ADT-Tweak
 
 # Medicine bottles
 

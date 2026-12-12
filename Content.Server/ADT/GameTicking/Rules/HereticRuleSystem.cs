@@ -8,6 +8,7 @@ using Content.Server.Objectives.Components;
 using Content.Server.Roles;
 using Content.Shared.ADT.HolyDamage;
 using Content.Shared.Heretic;
+using Content.Shared.Mind;
 using Content.Shared.NPC.Prototypes;
 using Content.Shared.NPC.Systems;
 using Content.Shared.Roles;
@@ -102,7 +103,7 @@ public sealed partial class HereticRuleSystem : GameRuleSystem<HereticRuleCompon
         store.Balance.Add(Currency, 2);
         _store.RefreshAllListings(store);
 
-        _userInterfaceSystem.SetUi(mindId, StoreUiKey.Key, new InterfaceData("StoreBoundUserInterface", -1));
+        _userInterfaceSystem.SetUi(mindId, StoreUiKey.Key, new InterfaceData("HereticStoreBoundUserInterface", -1));
         _userInterfaceSystem.SetUi(mindId, HereticLivingHeartKey.Key, new InterfaceData("LivingHeartMenuBoundUserInterface", -1));
 
         _store.UpdateUserInterface(target, mindId, store);
@@ -116,27 +117,49 @@ public sealed partial class HereticRuleSystem : GameRuleSystem<HereticRuleCompon
     {
         var sb = new StringBuilder();
 
-        var mostKnowledge = 0f;
+        var mostKnowledge = 0;
         var mostKnowledgeName = string.Empty;
 
-        foreach (var heretic in EntityQuery<HereticComponent>())
+        var query = EntityQueryEnumerator<HereticComponent, MindComponent>();
+        while (query.MoveNext(out var mindId, out var heretic, out var mind))
         {
-            if (!_mind.TryGetMind(heretic.Owner, out var mindId, out var mind))
-                continue;
+            var baseName = mind.CharacterName
+                ?? (mind.OwnedEntity is { } owned && Exists(owned) ? Name(owned) : Loc.GetString("heretic-roundend-name"));
+            var name = _objective.GetTitle((mindId, mind), baseName);
 
-            var name = _objective.GetTitle((mindId, mind), Name(heretic.Owner));
+            var researched = heretic.LearnedKnowledge.Count;
             if (_mind.TryGetObjectiveComp<HereticKnowledgeConditionComponent>(mindId, out var objective, mind))
+                researched = Math.Max(researched, (int) objective.Researched);
+
+            if (researched > mostKnowledge || string.IsNullOrEmpty(mostKnowledgeName))
             {
-                if (objective.Researched > mostKnowledge)
-                    mostKnowledge = objective.Researched;
+                mostKnowledge = researched;
                 mostKnowledgeName = name;
             }
 
-            var str = Loc.GetString($"roundend-prepend-heretic-ascension-{(heretic.Ascended ? "success" : "fail")}", ("name", name));
-            sb.AppendLine(str);
+            var pathName = !string.IsNullOrEmpty(heretic.CurrentPath)
+                && Loc.TryGetString($"store-heretic-path-{heretic.CurrentPath.ToLowerInvariant()}", out var locPath)
+                    ? locPath
+                    : Loc.GetString("roundend-heretic-no-path");
+
+            var stage = Math.Min(heretic.PathStage, 9);
+            var key = heretic.Ascended
+                ? "roundend-prepend-heretic-ascension-success"
+                : "roundend-prepend-heretic-ascension-fail";
+
+            sb.AppendLine(Loc.GetString(key,
+                ("name", name),
+                ("path", pathName),
+                ("stage", stage)));
         }
 
-        sb.AppendLine("\n" + Loc.GetString("roundend-prepend-heretic-knowledge-named", ("name", mostKnowledgeName), ("number", mostKnowledge)));
+        if (!string.IsNullOrEmpty(mostKnowledgeName))
+        {
+            sb.AppendLine();
+            sb.AppendLine(Loc.GetString("roundend-prepend-heretic-knowledge-named",
+                ("name", mostKnowledgeName),
+                ("number", mostKnowledge)));
+        }
 
         args.Text = sb.ToString();
     }

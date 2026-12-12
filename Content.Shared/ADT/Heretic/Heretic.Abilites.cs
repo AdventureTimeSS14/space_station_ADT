@@ -253,6 +253,27 @@ public sealed partial class EventHereticRealignment : InstantActionEvent
 public sealed partial class HereticChampionStanceEvent : HereticKnowledgeEvent;
 public sealed partial class EventHereticFuriousSteel : InstantActionEvent { }
 
+public sealed partial class HereticBladePassiveRiposteEvent : HereticKnowledgeEvent
+{
+    [DataField]
+    public float Cooldown = 20f;
+}
+
+public sealed partial class EventHereticSacraments : InstantActionEvent
+{
+    [DataField]
+    public TimeSpan Time = TimeSpan.FromSeconds(6.7);
+
+    [DataField]
+    public EntProtoId Status = "SacramentsOfPowerStatusEffect";
+}
+
+public sealed partial class EventHereticDomainExpansion : InstantActionEvent
+{
+    [DataField]
+    public float Radius = 9f;
+}
+
 // lock
 public sealed partial class EventHereticBulglarFinesse : InstantActionEvent { }
 public sealed partial class EventHereticLastRefugee : InstantActionEvent { }
@@ -389,6 +410,10 @@ public sealed partial class EventHereticCosmosPassive : HereticKnowledgeEvent;
 // side
 public sealed partial class EventHereticIceSpear : InstantActionEvent;
 
+public sealed partial class ToggleAbyssalMaskEvent : InstantActionEvent;
+
+public sealed partial class RecallItemEvent : InstantActionEvent;
+
 public sealed partial class EventHereticCleave : WorldTargetActionEvent
 {
     [DataField]
@@ -411,6 +436,18 @@ public sealed partial class EventHereticCleave : WorldTargetActionEvent
     public EntProtoId Effect = "EffectCleave";
 
     [DataField]
+    public EntProtoId SlowdownEffect = "CleaveSlowdownStatusEffect";
+
+    [DataField]
+    public TimeSpan SlowdownDuration = TimeSpan.FromSeconds(5);
+
+    [DataField]
+    public float SlowdownModifier = 0.85f;
+
+    [DataField]
+    public float SelfHealAmount = 5f;
+
+    [DataField]
     public SoundSpecifier Sound = new SoundPathSpecifier("/Audio/ADT/Heretic/blood3.ogg");
 }
 
@@ -423,12 +460,161 @@ public sealed partial class EventHereticRustCharge : WorldTargetActionEvent
     public float Speed = 10f;
 }
 
+// sand
+public sealed partial class HereticSandReleaseEvent : InstantActionEvent
+{
+    [DataField]
+    public int Cost = 1;
+
+    [DataField]
+    public float Radius = 1f;
+
+    [DataField]
+    public DamageSpecifier Damage = new()
+    {
+        DamageDict =
+        {
+            { "Blunt", 20 },
+        },
+    };
+
+    [DataField]
+    public float StaminaDamage = 10f;
+
+    [DataField]
+    public EntProtoId Hourglass = "SandHourglass";
+
+    [DataField]
+    public EntProtoId CastEffect = "EffectSandCast";
+
+    [DataField]
+    public SoundSpecifier Sound = new SoundPathSpecifier("/Audio/ADT/Heretic/sand_scatter_1.ogg");
+}
+
+public sealed partial class HereticSandStasisEvent : EntityTargetActionEvent
+{
+    [DataField]
+    public int Cost = 2;
+
+    [DataField]
+    public float Range = 3f;
+
+    [DataField]
+    public TimeSpan Telegraph = TimeSpan.FromSeconds(1);
+
+    [DataField]
+    public TimeSpan Duration = TimeSpan.FromSeconds(10);
+
+    [DataField]
+    public EntProtoId Status = "StatusEffectSandStasis";
+
+    [DataField]
+    public EntProtoId SealEffect = "EffectSandStasis";
+
+    [DataField]
+    public SoundSpecifier Sound = new SoundPathSpecifier("/Audio/ADT/Heretic/sand_seal.ogg");
+}
+
+public sealed partial class HereticSandStepEvent : WorldTargetActionEvent
+{
+    [DataField]
+    public int Cost = 1;
+
+    [DataField]
+    public float Range = 4f;
+
+    [DataField]
+    public EntProtoId Hourglass = "SandHourglass";
+
+    [DataField]
+    public EntProtoId CastEffect = "EffectSandCast";
+
+    [DataField]
+    public SoundSpecifier Sound = new SoundPathSpecifier("/Audio/ADT/Heretic/sand_step_1.ogg");
+}
+
+public sealed partial class HereticSandBurialEvent : WorldTargetActionEvent
+{
+    [DataField]
+    public int Cost = 2;
+
+    [DataField]
+    public float Radius = 2f;
+
+    [DataField]
+    public DamageSpecifier Damage = new()
+    {
+        DamageDict =
+        {
+            { "Blunt", 28 },
+        },
+    };
+
+    [DataField]
+    public float StaminaDamage = 15f;
+
+    [DataField]
+    public EntProtoId Hourglass = "SandHourglass";
+
+    [DataField]
+    public EntProtoId DroughtStatus = "StatusEffectSandDrought";
+
+    [DataField]
+    public EntProtoId CastEffect = "EffectSandAscend";
+
+    [DataField]
+    public SoundSpecifier Sound = new SoundPathSpecifier("/Audio/ADT/Heretic/sand_burial.ogg");
+}
+
+public sealed partial class HereticSandFinalEvent : WorldTargetActionEvent
+{
+    [DataField]
+    public float Radius = 2f;
+
+    [DataField]
+    public DamageSpecifier Damage = new()
+    {
+        DamageDict =
+        {
+            { "Blunt", 40 },
+        },
+    };
+
+    [DataField]
+    public float StaminaDamage = 15f;
+
+    [DataField]
+    public float HourglassDamage = 44f;
+
+    [DataField]
+    public EntProtoId Hourglass = "SandHourglass";
+
+    [DataField]
+    public EntProtoId DroughtStatus = "StatusEffectSandDrought";
+
+    [DataField]
+    public EntProtoId SunEffect = "EffectSandSun";
+
+    [DataField]
+    public SoundSpecifier Sound = new SoundPathSpecifier("/Audio/ADT/Heretic/sand_noon.ogg");
+}
+
+public sealed partial class HereticSandSustainEvent : HereticKnowledgeEvent;
+
+public sealed partial class HereticSandHasteEvent : HereticKnowledgeEvent;
+
 // ascensions
 public sealed partial class HereticAscensionAshEvent : HereticKnowledgeEvent;
 
 public sealed partial class HereticAscensionVoidEvent : HereticKnowledgeEvent;
 
 public sealed partial class HereticAscensionFleshEvent : HereticKnowledgeEvent;
+
+public sealed partial class EventHereticFleshPolymorph : InstantActionEvent
+{
+    [DataField(required: true)]
+    public ProtoId<PolymorphPrototype> ProtoId;
+}
 
 public sealed partial class HereticAscensionLockEvent : HereticKnowledgeEvent;
 
@@ -437,6 +623,8 @@ public sealed partial class HereticAscensionBladeEvent : HereticKnowledgeEvent;
 public sealed partial class HereticAscensionRustEvent : HereticKnowledgeEvent;
 
 public sealed partial class HereticAscensionCosmosEvent : HereticKnowledgeEvent;
+
+public sealed partial class HereticAscensionSandEvent : HereticKnowledgeEvent;
 #endregion
 
 public interface ITouchSpellEvent
@@ -457,7 +645,7 @@ public sealed class LaserBeamEndpointPositionEvent(NetEntity uid, MapCoordinates
 }
 
 [ImplicitDataDefinitionForInheritors]
-public abstract partial class HereticKnowledgeEvent : EntityEventArgs
+public partial class HereticKnowledgeEvent : EntityEventArgs
 {
     public EntityUid Heretic;
 

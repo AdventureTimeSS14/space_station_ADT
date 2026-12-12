@@ -35,7 +35,7 @@ knowledge-path-flesh-s2-desc =
     My new found desires drove me to greater and greater heights.
 
     Your Mansus Grasp gains the ability to create a ghoul out of corpse with a soul.
-    Ghouls have only 50 health and look like husks to the heathens' eyes.
+    Ghouls have only 50 health.
     All ghouls get their own Bloody Blade that cannot be shattered and disappears on ghoul death.
     You are now able to consume raw flesh. Eating meat, organs and body parts will empower and heal you temporarily, the effect scales with your path stage.
     You also become immune to damage from poisons.
@@ -44,11 +44,9 @@ knowledge-path-flesh-s3-name = Imperfect Ritual
 knowledge-path-flesh-s3-desc =
     I found notes of a dark ritual, unfinished... yet still, I pushed forward.
 
-    Allows you to transmute a corpse and a muzzle to create a Voiceless Dead.
+    Allows you to transmute a corpse and a poppy flower to create a Voiceless Dead.
     The corpse does not need to have a soul.
     Voiceless Dead are mute ghouls, which have 100 health and a Bloody Blade.
-    Voiceless Dead are stronger than regular ones at using Bloody Blades.
-    You can only create two at a time.
 
 knowledge-path-flesh-s4-name = Mark of Flesh
 knowledge-path-flesh-s4-desc =
@@ -63,7 +61,9 @@ knowledge-path-flesh-s5-desc =
     But they were not out of my reach for long. With every step, the screams grew, until at last
     I learned that they could be silenced.
 
-    Grants you the spell Knit Flesh. This touch spell acts as a great surgery tool that bypasses surgery steps, clothing, doesn't cause pain and doesn't deal poison damage. Also acts as medical hud and health analyzer.
+    You can sustain up to 5 ghouls at once.
+
+    Grants you the spell Knit Flesh. This touch spell mends allies and minions, restoring their flesh, and also works on yourself. Used on enemies, it inflicts heavy blunt trauma and leaves them starving and parched. Also acts as medical hud and health analyzer.
     This spell also allows you to heal your minions and summons.
 
 knowledge-path-flesh-s6-name = Raw Ritual
@@ -72,8 +72,7 @@ knowledge-path-flesh-s6-desc =
     The screams... once constant, now silenced by their wretched appearance. Nothing was out of reach.
 
     Allows you to transmute a pair of eyes, a stomach, and a pool of blood to create a Raw Prophet.
-    Raw Prophets have a greatly increased sight range and x-ray vision, as well as a long range jaunt and the ability to link minds to communicate with ease, but are very fragile and weak in combat.
-    Raw Prophets passively heal heretics and ghouls around themselves.
+    Raw Prophets can jaunt across long distances and link minds to communicate with ease, but are very fragile and weak in combat.
     You can only create two at a time.
 
 knowledge-path-flesh-s7-name = Bleeding Steel
@@ -82,6 +81,7 @@ knowledge-path-flesh-s7-desc =
     I finally began to understand. And then, blood rained from the heavens.
 
     Your Bloody Blade now causes enemies to bleed heavily on attack.
+    You can see health bars and icons of others.
 
 knowledge-path-flesh-s8-name = Lonely Ritual
 knowledge-path-flesh-s8-desc =
@@ -89,12 +89,24 @@ knowledge-path-flesh-s8-desc =
     An ever shapeshifting mass of flesh, it knew well my goals. The Marshal approved.
 
     Allows you to transmute a heart, a stomach, lungs and a pen to create a Stalker.
-    Stalkers can jaunt, release EMPs, shapeshift into different creatures, and are strong in combat.
+    Stalkers can jaunt, release EMPs and are strong in combat.
 
-knowledge-path-flesh-s9-name = Priest’s Final Hymn
+knowledge-path-flesh-s9-name = Priest’s Final Hymn (Mimics)
 knowledge-path-flesh-s9-desc =
-    The ascension ritual of the Path of Flesh. Bring 4 corpses to a transmutation rune to complete the ritual.
+    An Ascension ritual of the Path of Flesh (choose 1 of 3 — only one Flesh ascension can be learned). Bring 4 corpses to a transmutation rune to complete the ritual.
     When completed, you will become even stronger from consuming flesh.
-    Additionally, upon taking damage, your body will split into flesh mimic. They will be given a Bloody Blade.
-    You can only sustain 10 flesh mimics at once, taking even more damage will instead heal existing mimics.
-    You will also become immune to extreme temperatures and pressure.
+    Additionally, upon taking damage, your body will split into flesh mimics carrying Bloody Blades.
+    You can sustain up to 10 flesh mimics; taking more damage heals existing mimics instead.
+    You also become immune to extreme temperatures and pressure.
+
+knowledge-path-flesh-s9-worm-name = Lord of the Night (Flesh Worm)
+knowledge-path-flesh-s9-worm-desc =
+    An Ascension ritual of the Path of Flesh (choose 1 of 3 — only one Flesh ascension can be learned). Bring 4 corpses to a transmutation rune to complete the ritual.
+    Grants the ability to shed your mortal body and transform into a massive segmented Flesh Worm (4000 HP).
+    Emerging blinds and paralyzes nearby mortals. You gain thermal vision, unanchor obstacles and smash structures on collision, strike foes from any segment, contract segments, lunge forward, devour creatures and walls, and heal on hits or eating organs.
+
+knowledge-path-flesh-s9-horror-name = Eldritch Horror (Flesh Abomination)
+knowledge-path-flesh-s9-horror-desc =
+    An Ascension ritual of the Path of Flesh (choose 1 of 3 — only one Flesh ascension can be learned). Bring 4 corpses to a transmutation rune to complete the ritual.
+    Grants the ability to transform into an Eldritch Horror (1500 HP) that crushes walls and enemies with devastating strikes.
+    Allows devouring humanoids, doors, and walls to heal rapidly, while granting immunity to extreme temperatures and pressure.

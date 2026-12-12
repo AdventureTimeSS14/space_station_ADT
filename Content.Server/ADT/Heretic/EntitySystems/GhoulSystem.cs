@@ -29,6 +29,9 @@ using Content.Shared.Mind;
 using Content.Shared.Mobs;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Mobs.Systems;
+using Content.Server.ADT.NPC;
+using Content.Server.ADT.Heretic.Components;
+using Content.Shared.NPC;
 using Content.Shared.NPC.Systems;
 using Content.Shared.Nutrition.AnimalHusbandry;
 using Content.Shared.Nutrition.Components;
@@ -49,6 +52,7 @@ using Content.Shared.Eye;
 using Content.Shared.Roles;
 using Content.Shared.Species.Components;
 using Robust.Shared.Audio;
+using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
 
 namespace Content.Server.Heretic.EntitySystems;
@@ -57,6 +61,9 @@ public sealed class GhoulSystem : EntitySystem
 {
     private static readonly ProtoId<HTNCompoundPrototype> Compound = "HereticSummonCompound";
     private static readonly EntProtoId<MindRoleComponent> GhoulRole = "MindRoleGhoul";
+    private const float FollowRefreshInterval = 2f;
+
+    private float _followRefresh;
 
     [Dependency] private SharedMindSystem _mind = default!;
     [Dependency] private AntagSelectionSystem _antag = default!;
@@ -89,8 +96,31 @@ public sealed class GhoulSystem : EntitySystem
 
         SubscribeLocalEvent<HereticMinionComponent, AttackAttemptEvent>(OnTryAttack);
         SubscribeLocalEvent<HereticMinionComponent, TakeGhostRoleEvent>(OnTakeGhostRole);
+        SubscribeLocalEvent<HereticMinionComponent, PlayerDetachedEvent>(OnMinionPlayerDetached);
 
         SubscribeLocalEvent<GhoulComponent, GetVisMaskEvent>(OnGhoulGetVis);
+    }
+
+    public override void Update(float frameTime)
+    {
+        base.Update(frameTime);
+
+        _followRefresh -= frameTime;
+
+        if (_followRefresh > 0f)
+            return;
+
+        _followRefresh = FollowRefreshInterval;
+
+        var query = EntityQueryEnumerator<HereticMinionComponent, HTNComponent, ActiveNPCComponent>();
+
+        while (query.MoveNext(out var uid, out var minion, out var htn, out _))
+        {
+            if (minion.BoundHeretic is not { } heretic || TerminatingOrDeleted(heretic))
+                continue;
+
+            _npc.SetBlackboard(uid, NPCBlackboard.FollowTarget, heretic.ToCoordinates(), htn);
+        }
     }
 
     private void OnGhoulGetVis(Entity<GhoulComponent> ent, ref GetVisMaskEvent args)
@@ -172,11 +202,21 @@ public sealed class GhoulSystem : EntitySystem
                 _role.MindAddRole(mindId, GhoulRole, mind);
             }
         }
-        else
+
+        if (!HasComp<ActorComponent>(ent))
         {
             var htn = EnsureComp<HTNComponent>(ent);
             htn.RootTask = new HTNCompoundTask { Task = Compound };
             _htn.Replan(htn);
+
+            EnsureComp<ADTNpcGearComponent>(ent);
+            EnsureComp<ADTNpcCombatMemoryComponent>(ent);
+
+            if (TryComp<HereticMinionComponent>(ent.Owner, out var minionComp) &&
+                minionComp.BoundHeretic is { } boundHeretic)
+                _npc.SetBlackboard(ent, NPCBlackboard.FollowTarget, boundHeretic.ToCoordinates(), htn);
+
+            _npc.WakeNPC(ent, htn);
         }
 
         // ADT: no gray-skin recolor, appearance uses HumanoidProfile now
@@ -199,7 +239,7 @@ public sealed class GhoulSystem : EntitySystem
             ghostRole.MindRoles = [GhoulRole];
         }
 
-        if (!HasComp<GhostRoleMobSpawnerComponent>(ent) && !hasMind)
+        if (!HasComp<GhostRoleMobSpawnerComponent>(ent) && !HasComp<ActorComponent>(ent))
             EnsureComp<GhostTakeoverAvailableComponent>(ent);
 
         if (TryComp(ent, out FleshMimickedComponent? mimicked))
@@ -252,6 +292,8 @@ public sealed class GhoulSystem : EntitySystem
 
     private void OnShutdown(Entity<GhoulComponent> ent, ref ComponentShutdown args)
     {
+        DeleteMimicGear(ent);
+
         if (ent.Comp.BoundWeapon == null || TerminatingOrDeleted(ent.Comp.BoundWeapon.Value))
             return;
 
@@ -262,6 +304,17 @@ public sealed class GhoulSystem : EntitySystem
     private void OnTakeGhostRole(Entity<HereticMinionComponent> ent, ref TakeGhostRoleEvent args)
     {
         SendBriefing(ent.AsNullable());
+    }
+
+    private void OnMinionPlayerDetached(Entity<HereticMinionComponent> ent, ref PlayerDetachedEvent args)
+    {
+        if (TerminatingOrDeleted(ent) || !TryComp<HTNComponent>(ent, out var htn))
+            return;
+
+        if (TryComp<MobStateComponent>(ent, out var mobState) && mobState.CurrentState != MobState.Alive)
+            return;
+
+        _npc.WakeNPC(ent, htn);
     }
 
     private void OnTryAttack(Entity<HereticMinionComponent> ent, ref AttackAttemptEvent args)
@@ -290,29 +343,23 @@ public sealed class GhoulSystem : EntitySystem
         if (ent.Comp.SpawnOnDeathPrototype != null)
             Spawn(ent.Comp.SpawnOnDeathPrototype.Value, Transform(ent).Coordinates);
 
-        DeleteGhoulEquipment(ent);
+        DeleteMimicGear(ent);
 
         // ADT: no shitmed BodySystem, gib via GibbingSystem
         _gibbing.Gib(ent, dropGiblets: ent.Comp.DropOrgansOnDeath);
     }
 
-    private void DeleteGhoulEquipment(EntityUid ghoul)
+    private void DeleteMimicGear(EntityUid mimic)
     {
-        if (TryComp(ghoul, out InventoryComponent? inventory))
+        if (!TryComp(mimic, out FleshMimicGearComponent? gear))
+            return;
+
+        foreach (var item in gear.Gear)
         {
-            var slots = _inventory.GetSlotEnumerator((ghoul, inventory));
-            while (slots.NextItem(out var item, out _))
-            {
+            if (!TerminatingOrDeleted(item))
                 QueueDel(item);
-            }
         }
 
-        if (TryComp(ghoul, out HandsComponent? hands))
-        {
-            foreach (var held in _hands.EnumerateHeld((ghoul, hands)))
-            {
-                QueueDel(held);
-            }
-        }
+        gear.Gear.Clear();
     }
 }

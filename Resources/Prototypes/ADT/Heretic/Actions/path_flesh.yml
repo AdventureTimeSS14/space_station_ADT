@@ -10,7 +10,7 @@
   parent: BaseAction
   id: ActionHereticFleshSurgery
   name: Knit Flesh
-  description: A touch spell that allows you to either perform quick surgery or restore flesh of target.
+  description: A touch spell that mends allies and minions, or inflicts blunt trauma, hunger and thirst on foes.
   components:
   - type: Action
     useDelay: 1
@@ -23,3 +23,116 @@
   - type: InstantAction
     event: !type:EventHereticFleshSurgery
   - type: HereticAction
+
+- type: entity
+  parent: BaseAction
+  id: ActionHereticFleshWormTransform
+  name: Shed Form
+  description: Shed your fragile form and become the Lord of the Night, an immense worm of severed limbs.
+  components:
+  - type: Sprite
+    sprite: ADT/Heretic/abilities_heretic.rsi
+    layers:
+    - state: cleave
+  - type: Action
+    checkCanInteract: false
+    useDelay: 10
+    itemIconStyle: BigAction
+  - type: InstantAction
+    event: !type:EventHereticFleshPolymorph
+      protoId: EldritchWorm
+  - type: SpeakOnAction
+    sentence: heretic-speech-flesh-worm
+  - type: HereticAction
+    requireMagicItem: false
+
+- type: entity
+  parent: BaseAction
+  id: ActionHereticFleshHorrorTransform
+  name: Become Eldritch Horror
+  description: Shed your mortal vessel and transform into an incomprehensible devouring horror.
+  components:
+  - type: Sprite
+    sprite: ADT/Heretic/eldritch_horror.rsi
+    layers:
+    - state: alive
+  - type: Action
+    checkCanInteract: false
+    useDelay: 10
+    itemIconStyle: BigAction
+  - type: InstantAction
+    event: !type:EventHereticFleshPolymorph
+      protoId: EldritchHorror
+  - type: SpeakOnAction
+    sentence: heretic-speech-flesh-worm
+  - type: HereticAction
+    requireMagicItem: false
+
+- type: entity
+  parent: BaseAction
+  id: ActionHereticFleshContract
+  name: Force Contract
+  description: Forces your body to contract onto a single tile.
+  components:
+  - type: Sprite
+    sprite: ADT/Heretic/abilities_heretic.rsi
+    layers:
+    - state: worm_contract
+  - type: Action
+    checkCanInteract: false
+    useDelay: 30
+    itemIconStyle: BigAction
+  - type: InstantAction
+    event: !type:FleshWormContractEvent
+
+- type: entity
+  parent: BaseAction
+  id: ActionHereticFleshWormDash
+  name: Lunging Charge
+  description: Hurl your serpentine mass forward through obstacles and prey.
+  components:
+  - type: Sprite
+    sprite: ADT/Heretic/abilities_heretic.rsi
+    layers:
+    - state: cleave
+  - type: Action
+    useDelay: 5
+    checkCanInteract: false
+    itemIconStyle: BigAction
+    sound: !type:SoundPathSpecifier
+      path: /Audio/ADT/Heretic/demon_attack1.ogg
+  - type: TargetAction
+    checkCanAccess: false
+    range: 0
+  - type: WorldTargetAction
+    event: !type:DashActionEvent
+      distance: 8
+      speed: 14
+      needsGravity: false
+      affectedBySpeed: false
+      emote: null
+
+- type: entity
+  parent: ActionDevour
+  id: ActionHereticFleshDevour
+  name: Devour Flesh
+  description: Swallow fallen creatures or crush walls and doors in your maw to heal.
+  components:
+  - type: Sprite
+    sprite: ADT/Heretic/abilities_heretic.rsi
+    layers:
+    - state: blood_siphon
+      map: ["enum.ActionVisuals.Icon"]
+    - state: blood_siphon
+      map: ["enum.ActionVisuals.IconToggled"]
+      visible: false
+  - type: TargetAction
+  - type: EntityTargetAction
+    canTargetSelf: false
+    whitelist:
+      components:
+      - MobState
+      - Door
+      - Item
+      - Wall
+    event: !type:DevourActionEvent

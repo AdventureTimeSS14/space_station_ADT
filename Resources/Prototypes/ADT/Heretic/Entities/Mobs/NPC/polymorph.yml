@@ -1,4 +1,4 @@
-﻿- type: entity
+- type: entity
   id: PolymorphAshJauntAnimation
   name: Unknown
   description: You can't figure out what that is.
@@ -53,9 +53,50 @@
       - Normal
       - Ghost
 
+- type: entity
+  id: PolymorphSpaceCrawl
+  name: Unknown
+  description: You can't figure out what that is.
+  parent: BaseMobJaunt
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: Mobs/Ghosts/ghost_human.rsi
+    color: "#b48ead"
+    layers:
+    - state: animated
+      shader: unshaded
+    noRot: true
+    overrideContainerOcclusion: true
+    drawdepth: Ghosts
+  - type: MovementSpeedModifier
+    baseSprintSpeed: 5.5
+    baseWalkSpeed: 4
+  - type: Eye
+    drawFov: false
+    visMask:
+      - Normal
+      - Ghost
+  - type: Input
+    context: "human"
+  - type: CombatMode
+  - type: InteractionOutline
+  - type: Clickable
+  - type: Hands
+    activeHandId: left
+    canBeStripped: false
+    startingHands:
+      left:
+        location: Left
+      right:
+        location: Right
+  - type: ComplexInteraction
+  - type: Puller
+  - type: Pullable
+
 # heretic ascend flesh form
 - type: entity
-  parent: [ BaseMob, BaseSlicingRefinable ]
+  parent: [ BaseMob, BaseSlicingRefinable, MobBloodstream ]
   id: MobHereticFleshAscend
   name: eldritch horror
   description: An incomprehensible mess of limbs and eyes. You can feel it's stare into your soul.
@@ -115,32 +156,50 @@
     hidden: false
     altDisarm: false
     autoAttack: true
-    attackRate: 2.5
+    attackRate: 3
     damage:
       types:
-       Blunt: 20
-       Structural: 60
+       Blunt: 30
+       Structural: 85
     soundHit:
       collection: Punch
     animation: WeaponArcFist
+  - type: Bloodstream
+    bloodReferenceSolution:
+      reagents:
+      - ReagentId: Blood
+        Quantity: 650
+    bleedReductionAmount: 5
   - type: Devourer
+    devourAction: ActionHereticFleshDevour
     foodPreferenceWhitelist:
       components:
-      - HumanoidProfile
+      - MobState
     stomachStorageWhitelist:
       components:
       - MobState
+      - Item
     chemical: Ichor
-    healRate: 15.0
+    healRate: 25.0
+    soundDevour: /Audio/ADT/Heretic/eatfood.ogg
+    soundStructureDevour: /Audio/ADT/Heretic/goresplat.ogg
     whitelist:
       components:
       - MobState
       - Door
+      - Item
       - Wall
   - type: Metabolizer
     solutionOnBody: false
     updateInterval: 0.25
     metabolizerTypes: [ Dragon ]
+    stages: [ Bloodstream ]
+    solutions:
+      Bloodstream:
+        solutionName: bloodstream
+        solutionOnBody: false
+        transferSolutionName: metabolites
+        transferSolutionOnBody: false
   - type: ToolRefinable
     refineResult:
     - id: RandomAnomalySpawner

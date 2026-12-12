@@ -22,6 +22,8 @@
     - Void
     - Rust # ADT
     - Cosmos # ADT
+    - Moon
+    - Sand
 
 - type: listing
   id: HereticFleshPath2
@@ -167,5 +169,50 @@
     stock: 1
   - !type:HereticPathCondition
     stage: 8
+    forbiddenKnowledge:
+    - AscensionFleshWorm
+    - AscensionFleshHorror
+    whitelist:
+    - Flesh
+
+- type: listing
+  id: HereticFleshPath9Worm
+  name: knowledge-path-flesh-s9-worm-name
+  description: knowledge-path-flesh-s9-worm-desc
+  icon: { sprite: ADT/Heretic/abilities_heretic.rsi, state: cleave }
+  productHereticKnowledge: AscensionFleshWorm
+  cost:
+    KnowledgePoint: 3
+  categories:
+  - HereticPathFlesh
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
+  - !type:HereticPathCondition
+    stage: 8
+    forbiddenKnowledge:
+    - AscensionFlesh
+    - AscensionFleshHorror
+    whitelist:
+    - Flesh
+
+- type: listing
+  id: HereticFleshPath9Horror
+  name: knowledge-path-flesh-s9-horror-name
+  description: knowledge-path-flesh-s9-horror-desc
+  icon: { sprite: ADT/Heretic/eldritch_horror.rsi, state: alive }
+  productHereticKnowledge: AscensionFleshHorror
+  cost:
+    KnowledgePoint: 3
+  categories:
+  - HereticPathFlesh
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
+  - !type:HereticPathCondition
+    stage: 8
+    forbiddenKnowledge:
+    - AscensionFlesh
+    - AscensionFleshWorm
     whitelist:
     - Flesh

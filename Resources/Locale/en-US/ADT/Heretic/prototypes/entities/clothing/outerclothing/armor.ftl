@@ -14,3 +14,5 @@ ent-ClothingOuterArmorHereticBlade = { ent-ClothingOuterArmorHeretic }
     .desc = { ent-ClothingOuterArmorHeretic.desc }
 ent-ClothingOuterArmorCloakVoid = void cloak
     .desc = Black like tar, reflecting no light. Runic symbols line the outside. With each flash you lose comprehension of what you are seeing.
+ent-ADTClothingOuterArmorHereticSand = sand heretic robe
+    .desc = A dust-caked set of robes favored by heretics of the Sand path. Strange eyes line the inside. The fabric crumbles at the edges.
