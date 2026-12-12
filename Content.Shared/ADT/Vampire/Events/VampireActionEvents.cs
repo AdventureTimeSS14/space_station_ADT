@@ -10,7 +10,6 @@
 using Content.Shared.ADT.Vampire.Prototypes;
 using Content.Shared.Actions;
 using Content.Shared.ADT.Damage;
-using Content.Shared.ADT.Virology.Prototypes;
 using Content.Shared.Alert;
 using Content.Shared.Chemistry.Reagent;
 using Content.Shared.Cloning;
@@ -52,12 +51,24 @@ public sealed partial class VampireRejuvenateActionEvent : InstantActionEvent
 
     [DataField]
     public int HealRequiredVitae = 200;
+
+    [DataField]
+    public EntProtoId? Effect;
+
+    [DataField]
+    public EntProtoId? HealEffect;
 }
 
 public sealed partial class VampireGlareActionEvent : EntityTargetActionEvent
 {
     [DataField]
     public EntProtoId? Effect;
+
+    [DataField]
+    public EntProtoId? CasterEffect;
+
+    [DataField]
+    public float AreaRange = 4f;
 
     [DataField]
     public EntProtoId MutedStatusEffect = "StatusEffectMuted";
@@ -167,6 +178,18 @@ public sealed partial class VampireCloakOfDarknessActionEvent : InstantActionEve
     public float SpeedMod = 1.3f;
 
     [DataField]
+    public EntProtoId? EnableEffect;
+
+    [DataField]
+    public EntProtoId? DisableEffect;
+
+    [DataField]
+    public SoundSpecifier? EnableSound;
+
+    [DataField]
+    public SoundSpecifier? DisableSound;
+
+    [DataField]
     public float LightCheckRange = 4f;
 
     [DataField]
@@ -184,6 +207,9 @@ public sealed partial class VampireShadowSnareActionEvent : WorldTargetActionEve
 {
     [DataField]
     public EntProtoId EntityId = "ShadowTrap";
+
+    [DataField]
+    public EntProtoId? PlaceEffect;
 }
 
 public sealed partial class VampireSoulAnchorActionEvent : InstantActionEvent
@@ -196,6 +222,18 @@ public sealed partial class VampireSoulAnchorActionEvent : InstantActionEvent
 
     [DataField]
     public EntProtoId Beacon = "BeaconSoul";
+
+    [DataField]
+    public TimeSpan PlaceTime = TimeSpan.FromSeconds(15);
+
+    [DataField]
+    public TimeSpan PlaceCooldown = TimeSpan.FromSeconds(5);
+
+    [DataField]
+    public EntProtoId? ChannelEffect;
+
+    [DataField]
+    public SoundSpecifier? PlaceSound;
 }
 
 public sealed partial class VampireDarkPassageActionEvent : WorldTargetActionEvent
@@ -214,21 +252,51 @@ public sealed partial class VampireExtinguishActionEvent : InstantActionEvent
 {
     [DataField]
     public DamageSpecifier Damage = default!;
+
+    [DataField]
+    public float Range = 15f;
+
+    [DataField]
+    public float WaveSpeed = 12f;
+
+    [DataField]
+    public EntProtoId? Effect;
+
+    [DataField]
+    public EntProtoId? SnuffEffect;
+
+    [DataField]
+    public SoundSpecifier? SnuffSound;
 }
 
 public sealed partial class VampireShadowBoxingActionEvent : EntityTargetActionEvent
 {
     [DataField]
-    public EntProtoId? Effect;
+    public ProtoId<CloningSettingsPrototype> CloneSettings = "VampireShadowClone";
+
+    [DataField("components")]
+    public ComponentRegistry CloneComponents = new();
 
     [DataField]
-    public EntProtoId EntityId = "MobFollowerShadow";
+    public int Clones = 3;
 
     [DataField]
-    public int Repeats = 10;
+    public TimeSpan Duration = TimeSpan.FromSeconds(8);
 
     [DataField]
-    public TimeSpan TimeInterval = TimeSpan.FromSeconds(1);
+    public float MaxRange = 10f;
+
+    [DataField]
+    public float SplitDistance = 1.5f;
+
+    [DataField]
+    public float SplitSpeed = 8f;
+
+    [DataField]
+    public EntProtoId? SpawnEffect;
+
+    [DataField]
+    public EntProtoId? VanishEffect;
 }
 
 public sealed partial class VampireEternalDarknessActionEvent : InstantActionEvent
@@ -424,7 +492,7 @@ public sealed partial class VampireCheckTrophiesActionEvent : InstantActionEvent
 
 public sealed partial class VampireDevourActionEvent : EntityTargetActionEvent;
 
-public sealed partial class VampireInfectedTrophyActionEvent : EntityTargetActionEvent, IBestiaScaledAction
+public sealed partial class VampireInfectedTrophyActionEvent : WorldTargetActionEvent, IBestiaScaledAction
 {
     [DataField]
     public EntProtoId<ProjectileComponent> ProjectileId = "ProjectileInfectedTrophy";
@@ -454,6 +522,15 @@ public sealed partial class VampireLungeActionEvent : WorldTargetActionEvent, IB
 {
     [DataField]
     public VampireImpact? Impact;
+
+    [DataField]
+    public SoundSpecifier? LaunchSound;
+
+    [DataField]
+    public EntProtoId? VictimEffect;
+
+    [DataField("components")]
+    public ComponentRegistry LaunchComponents = new();
 
     [DataField]
     public BestiaTrophyScaling Radius = new(BestiaOrganType.Stomach, 0.5f, 0.5f, 1.5f, "vampire-bestia-bonus-lunge-stomach");
@@ -670,6 +747,15 @@ public sealed partial class VampireLungeFinaleActionEvent : InstantActionEvent, 
     public VampireImpact? Impact;
 
     [DataField]
+    public SoundSpecifier? LaunchSound;
+
+    [DataField]
+    public EntProtoId? VictimEffect;
+
+    [DataField("components")]
+    public ComponentRegistry LaunchComponents = new();
+
+    [DataField]
     public int TrophiesPerJump = 10;
 
     [DataField]
@@ -696,12 +782,6 @@ public sealed partial class VampireLungeFinaleActionEvent : InstantActionEvent, 
     };
 }
 
-
-public sealed partial class VampireGoonDiseaseActionEvent : EntityTargetActionEvent
-{
-    [DataField]
-    public ProtoId<ADTDiseasePrototype> Disease = "VampireGraveFever";
-}
 
 public sealed partial class VampireBlinkActionEvent : InstantActionEvent
 {

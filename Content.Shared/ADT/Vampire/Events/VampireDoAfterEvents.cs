@@ -21,6 +21,9 @@ public sealed partial class VampireBiteDoAfterEvent : SimpleDoAfterEvent;
 [Serializable, NetSerializable]
 public sealed partial class SoulAnchorDoAfterEvent : SimpleDoAfterEvent
 {
+    [DataField]
+    public NetEntity? Effect;
+
     public FixedPoint2 BloodCost;
     public EntProtoId Beacon;
 

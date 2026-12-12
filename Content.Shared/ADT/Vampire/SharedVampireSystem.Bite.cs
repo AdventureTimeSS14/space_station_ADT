@@ -66,6 +66,7 @@ public abstract partial class SharedVampireSystem
         if (!DoAfter.TryStartDoAfter(doAfter))
             return;
 
+        Audio.PlayPredicted(bite.BiteSound, ent, ent);
         Popup.PopupEntity(Loc.GetString("vampire-blooddrink-countion", ("vampire", Identity.Name(ent, EntityManager, args.Target))),
             args.Target, args.Target, PopupType.MediumCaution);
         args.Handled = true;

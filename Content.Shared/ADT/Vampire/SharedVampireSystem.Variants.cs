@@ -10,8 +10,8 @@
 using Content.Shared.ADT.Vampire.Components;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Components;
-using Content.Shared.DoAfter;
 using Content.Shared.Coordinates;
+using Content.Shared.DoAfter;
 using Content.Shared.Humanoid;
 using Content.Shared.Jittering;
 using Content.Shared.Mobs.Components;
@@ -67,9 +67,12 @@ public abstract partial class SharedVampireSystem
 
             if (args.DepartureEffect is { } departureEffect)
                 PredictedSpawnAtPosition(departureEffect, coords);
+
             TransformSys.SetCoordinates(ent, target);
+
             if (args.ArrivalEffect is { } arrivalEffect)
-                PredictedSpawnAtPosition(arrivalEffect, target);
+                PredictedSpawnAttachedTo(arrivalEffect, ent.Owner.ToCoordinates());
+
             PlayImpact(ent, args.Impact);
             args.Handled = true;
             return;

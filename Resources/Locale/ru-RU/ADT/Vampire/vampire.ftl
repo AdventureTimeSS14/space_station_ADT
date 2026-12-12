@@ -5,17 +5,13 @@ select-class-umbrae = Умбра
 select-class-gargantua = Гаргантюа
 select-class-dantalion = Данталион
 select-class-bestia = Бестия
-select-class-ancient = Древний
 vampire-class-goon = Вампир старой школы
-vampire-class-devil = Дьявольский вампир
 vampire-class-hemomancer-desc = Повелитель крови, обращающий её в оружие и защиту.
 vampire-class-umbrae-desc = Хитрый охотник, скрывающийся во мраке и тенях.
 vampire-class-gargantua-desc = Воплощение грубой силы и невероятной живучести.
 vampire-class-dantalion-desc = Манипулятор, подчиняющий чужую волю для достижения целей.
 vampire-class-bestia-desc = Звероподобный хищник, черпающий силу из своих жертв.
-vampire-class-ancient-desc = Древний вампир владеет силами всех классов сразу.
 vampire-class-goon-desc = Классический вампир не выбирает класс и получает свои силы по мере того, как растёт.
-vampire-class-devil-desc = Этот вампир заключил сделку с тьмой и получает свои силы по мере того, как растёт.
 vampire-class-menu-hint = Наведите курсор на путь, чтобы узнать о нём больше.
 
 # Progression
@@ -98,8 +94,6 @@ vampire-no-thrall = У вас нет рабов.
 vampire-pacify-failed = Эту цель нельзя умиротворить.
 
 # Variants
-vampire-disease-success = Вы заразили жертву могильной лихорадкой.
-vampire-disease-failed = Эту цель нельзя заразить.
 vampire-hypnotise-success = Жертва погрузилась в глубокий сон.
 vampire-hypnotise-target = Вас непреодолимо клонит в сон.
 vampire-hypnotise-failed = Эту цель нельзя загипнотизировать.
@@ -202,8 +196,8 @@ vampire-form-revert-name = [color=purple]Вернуть облик[/color]
 vampire-form-revert-desc = Вы покидаете эту форму и возвращаетесь в своё обычное тело.
 
 vampire-bestia-bonus-infected-trophy-heart = Трофеи сердца умножают урон снаряда на { $value }.
-vampire-bestia-bonus-infected-trophy-liver = Трофеи печени дают снаряду шанс { $value } заразить цель.
-vampire-bestia-bonus-infected-trophy-eyes = Трофеи глаз продлевают полёт снаряда до { $value } секунды.
+vampire-bestia-bonus-infected-trophy-liver = Трофеи печени дают снаряду шанс { $value } отравить цель.
+vampire-bestia-bonus-infected-trophy-eyes = Трофеи глаз продлевают полёт снаряда на { $value } секунды.
 vampire-bestia-bonus-infected-trophy-stomach = Трофеи желудка расширяют радиус взрыва на { $value } тайла.
 vampire-bestia-bonus-lunge-heart = Трофеи сердца продлевают оглушение до { $value } секунды.
 vampire-bestia-bonus-lunge-lungs = Трофеи лёгких увеличивают дальность выпада до { $value } тайлов.
@@ -231,3 +225,8 @@ vampire-bestia-bonus-summon-bats-kidneys = Трофеи почек умножа�
 vampire-bestia-bonus-summon-bats-liver = Трофеи печени приносят вам { $value } крови за каждый укус мыши.
 vampire-bestia-bonus-shriek-range = Трофеи желудка расширяют радиус крика до { $value } тайла.
 vampire-bestia-bonus-shriek-stun = Трофеи сердца продлевают оглушение от крика до { $value } секунды.
+vampire-soul-anchor-placing = Вы начинаете устанавливать маяк.
+vampire-soul-anchor-cancelled = Установка маяка прервана.
+vampire-shadow-boxing-invalid = Эту цель нельзя атаковать.
+vampire-bestia-devour-nothing-left = В этой жертве не осталось органов, которые вы могли бы поглотить.
+vampire-glare-failed = Ваш взгляд не подействовал на эту цель.
