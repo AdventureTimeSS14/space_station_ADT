@@ -1,8 +1,8 @@
 - type: entity
-  parent: [BaseTraitorObjective, BaseLivingObjective]
+  parent: BaseTraitorObjective # ADT-Tweak
   id: HijackShuttleObjective
   name: Hijack emergency shuttle
-  description: Leave on the shuttle free and clear of the loyal Nanotrasen crew on board. Use ANY methods available to you. Syndicate agents, Nanotrasen enemies, and handcuffed hostages may remain alive on the shuttle. Ignore assistance from anyone other than a support agent.
+  description: Use the alternative interaction on the emergency shuttle's console to hack its navigation in five stages. Each stage takes 5 seconds, with no pause between stages.
   components:
     - type: Objective
       difficulty: 5 #Hijacker don't help anyone else
@@ -10,6 +10,7 @@
         sprite: Objects/Tools/emag.rsi
         state: icon
     - type: HijackShuttleCondition
+      uplinkBalance: 30 # ADT-Tweak
 
 - type: entity
   parent: BaseCaptainObjective

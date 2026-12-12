@@ -16,6 +16,12 @@
                FontColorOverride="#FFA500"
                Text="{Loc 'emergency-shuttle-ui-idle'}"/>
     </BoxContainer>
+    <!-- ADT-Tweak start -->
+    <Label Name="HijackStatus"
+           HorizontalAlignment="Center"
+           FontColorOverride="#FF4444"
+           Visible="False"/>
+    <!-- ADT-Tweak end -->
     <BoxContainer Name="LaunchContainer">
         <Label Text="{Loc 'emergency-shuttle-ui-early-authorize'}"/>
         <Button Name="RepealAllButton" Text="{Loc 'emergency-shuttle-ui-repeal-all'}"/>

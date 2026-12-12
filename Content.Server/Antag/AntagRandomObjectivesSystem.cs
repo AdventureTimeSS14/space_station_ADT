@@ -1,5 +1,6 @@
 using Content.Server.Antag.Components;
 using Content.Server.Objectives;
+using Content.Server.Objectives.Components;
 using Content.Shared.Mind;
 using Content.Shared.Objectives.Components;
 using Content.Shared.Objectives.Systems;
@@ -39,6 +40,11 @@ public sealed partial class AntagRandomObjectivesSystem : EntitySystem
 
             for (var pick = 0; pick < set.MaxPicks && ent.Comp.MaxDifficulty > difficulty; pick++)
             {
+                // ADT-Tweak start
+                if (_mind.TryGetObjectiveComp<HijackShuttleConditionComponent>(mindId, out _, mind))
+                    return;
+                // ADT-Tweak end
+
                 var remainingDifficulty = ent.Comp.MaxDifficulty - difficulty;
                 if (_objectives.GetRandomObjective(mindId, mind, set.Groups, remainingDifficulty) is not { } objective)
                     continue;
