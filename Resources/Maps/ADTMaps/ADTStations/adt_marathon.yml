@@ -129834,12 +129834,12 @@ entities:
       pos: -66.5,-62.5
 - proto: SpawnPointADTVirologist
   entities:
-  - uid:20000
+  - uid: 20000
     components:
     - type: Transform
       parent: 2
       pos: -15.5,-19.5
-  - uid:20001
+  - uid: 20001
     components:
     - type: Transform
       parent: 2
