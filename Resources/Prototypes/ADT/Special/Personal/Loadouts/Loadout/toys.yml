@@ -280,6 +280,7 @@
 
 - type: loadout
   id: ADTPlushieSupernova
+  sponsorOnly: true
   storage:
     back:
     - ADTPlushieSupernova
