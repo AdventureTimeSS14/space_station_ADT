@@ -8661,28 +8661,6 @@ entities:
     - type: Transform
       pos: 36.5,4.5
       parent: 2
-- proto: ActionToggleInternals
-  entities:
-  - uid: 6
-    mapInit: true
-    paused: true
-    components:
-    - type: Transform
-      parent: 5
-    - type: Action
-      originalIconColor: '#FFFFFFFF'
-      container: 5
-- proto: ActionToggleLight
-  entities:
-  - uid: 8797
-    mapInit: true
-    paused: true
-    components:
-    - type: Transform
-      parent: 8796
-    - type: Action
-      originalIconColor: '#FFFFFFFF'
-      container: 8796
 - proto: ADTATM
   entities:
   - uid: 7
@@ -60913,20 +60891,6 @@ entities:
     - type: Transform
       pos: 5.4410324,27.599667
       parent: 2
-    - type: HandheldLight
-      toggleActionEntity: 8797
-    - type: ContainerContainer
-      containers:
-        cell_slot: !type:ContainerSlot
-          showEnts: False
-          occludes: True
-          ent: null
-        actions: !type:Container
-          showEnts: False
-          occludes: True
-          ents:
-          - 8797
-    - type: ActionsContainer
 - proto: FloorDrain
   entities:
   - uid: 8798
@@ -90436,14 +90400,6 @@ entities:
     - type: Transform
       pos: 74.50841,34.926727
       parent: 2
-    - type: GasTank
-      toggleActionEntity: 6
-    - type: ActionsContainer
-    - type: ContainerContainer
-      containers:
-        actions: !type:Container
-          ents:
-          - 6
 - proto: NuclearBomb
   entities:
   - uid: 12852

@@ -294,7 +294,7 @@ entities:
   - uid: 2
     components:
     - type: MetaData
-      name: RSSNT-AVRIT_AT
+      name: RSSNT-AVRITE_AT
     - type: Transform
       parent: 1
       pos: -0.5,-0.4375
@@ -5965,7 +5965,7 @@ entities:
     - type: RadiationGridResistance
     - type: NavMap
     - type: BecomesStation
-      id: ADT_Avrit
+      id: ADT_Avrite
     - type: IFF
       color: '#D9D99BFF'
     - type: ImplicitRoof
@@ -6670,174 +6670,6 @@ entities:
     - type: Transform
       parent: 2
       pos: -31.61937,3.6197562
-- proto: ActionToggleInternals
-  entities:
-  - uid: 51
-    components:
-    - type: Transform
-      parent: 50
-  - uid: 54
-    mapInit: true
-    paused: true
-    components:
-    - type: Transform
-      parent: 53
-    - type: Action
-      container: 53
-  - uid: 56
-    mapInit: true
-    paused: true
-    components:
-    - type: Transform
-      parent: 55
-    - type: Action
-      container: 55
-  - uid: 58
-    mapInit: true
-    paused: true
-    components:
-    - type: Transform
-      parent: 57
-    - type: Action
-      container: 57
-  - uid: 61
-    mapInit: true
-    paused: true
-    components:
-    - type: Transform
-      parent: 60
-    - type: Action
-      container: 60
-  - uid: 64
-    mapInit: true
-    paused: true
-    components:
-    - type: Transform
-      parent: 63
-    - type: Action
-      container: 63
-  - uid: 66
-    mapInit: true
-    paused: true
-    components:
-    - type: Transform
-      parent: 65
-    - type: Action
-      container: 65
-  - uid: 68
-    mapInit: true
-    paused: true
-    components:
-    - type: Transform
-      parent: 67
-    - type: Action
-      container: 67
-- proto: ActionToggleJetpack
-  entities:
-  - uid: 59
-    mapInit: true
-    paused: true
-    components:
-    - type: Transform
-      parent: 57
-    - type: Action
-      container: 57
-  - uid: 62
-    mapInit: true
-    paused: true
-    components:
-    - type: Transform
-      parent: 60
-    - type: Action
-      container: 60
-- proto: ActionToggleLight
-  entities:
-  - uid: 70
-    components:
-    - type: Transform
-      parent: 69
-  - uid: 74
-    components:
-    - type: Transform
-      parent: 73
-  - uid: 76
-    components:
-    - type: Transform
-      parent: 75
-  - uid: 78
-    components:
-    - type: Transform
-      parent: 77
-  - uid: 80
-    components:
-    - type: Transform
-      parent: 79
-  - uid: 82
-    components:
-    - type: Transform
-      parent: 81
-  - uid: 85
-    components:
-    - type: Transform
-      parent: 84
-  - uid: 87
-    components:
-    - type: Transform
-      parent: 86
-  - uid: 89
-    components:
-    - type: Transform
-      parent: 88
-  - uid: 91
-    components:
-    - type: Transform
-      parent: 90
-  - uid: 93
-    components:
-    - type: Transform
-      parent: 92
-  - uid: 95
-    components:
-    - type: Transform
-      parent: 94
-  - uid: 103
-    mapInit: true
-    paused: true
-    components:
-    - type: Transform
-      parent: 102
-    - type: Action
-      container: 102
-  - uid: 105
-    mapInit: true
-    paused: true
-    components:
-    - type: Transform
-      parent: 104
-    - type: Action
-      container: 104
-  - uid: 107
-    mapInit: true
-    paused: true
-    components:
-    - type: Transform
-      parent: 106
-    - type: Action
-      container: 106
-- proto: ActionToggleMagboots
-  entities:
-  - uid: 110
-    components:
-    - type: Transform
-      parent: 109
-  - uid: 115
-    components:
-    - type: Transform
-      parent: 114
-  - uid: 120
-    components:
-    - type: Transform
-      parent: 119
 - proto: ADTAdvancedKitchenReagentGrinder
   entities:
   - uid: 123
@@ -23787,27 +23619,11 @@ entities:
     - type: Transform
       parent: 2
       pos: 61.496624,-60.747562
-    - type: GasTank
-      toggleActionEntity: 54
-    - type: ActionsContainer
-    - type: ContainerContainer
-      containers:
-        actions: !type:Container
-          ents:
-          - 54
   - uid: 55
     components:
     - type: Transform
       parent: 2
       pos: 61.57475,-60.88296
-    - type: GasTank
-      toggleActionEntity: 56
-    - type: ActionsContainer
-    - type: ContainerContainer
-      containers:
-        actions: !type:Container
-          ents:
-          - 56
 - proto: AlertsComputerCircuitboard
   entities:
   - uid: 2341
@@ -31239,7 +31055,6 @@ entities:
           occludes: True
     - type: Physics
       canCollide: False
-    - type: ActionsContainer
     - type: InsideEntityStorage
 - proto: BrigTimer
   entities:
@@ -165737,20 +165552,6 @@ entities:
     - type: Transform
       parent: 2
       pos: 25.413885,24.451443
-    - type: HandheldLight
-      toggleActionEntity: 107
-    - type: ContainerContainer
-      containers:
-        cell_slot: !type:ContainerSlot
-          ent: null
-          showEnts: False
-          occludes: True
-        actions: !type:Container
-          ents:
-          - 107
-          showEnts: False
-          occludes: True
-    - type: ActionsContainer
 - proto: ClothingHeadHatHardhatYellow
   entities:
   - uid: 19762
@@ -167890,12 +167691,6 @@ entities:
       parent: 108
     - type: Physics
       canCollide: False
-    - type: ActionsContainer
-    - type: ContainerContainer
-      containers:
-        actions: !type:Container
-          ents:
-          - 110
     - type: InsideEntityStorage
   - uid: 114
     components:
@@ -167903,12 +167698,6 @@ entities:
       parent: 113
     - type: Physics
       canCollide: False
-    - type: ActionsContainer
-    - type: ContainerContainer
-      containers:
-        actions: !type:Container
-          ents:
-          - 115
     - type: InsideEntityStorage
   - uid: 119
     components:
@@ -167916,12 +167705,6 @@ entities:
       parent: 118
     - type: Physics
       canCollide: False
-    - type: ActionsContainer
-    - type: ContainerContainer
-      containers:
-        actions: !type:Container
-          ents:
-          - 120
     - type: InsideEntityStorage
   - uid: 538
     components:
@@ -193077,14 +192860,6 @@ entities:
     - type: Transform
       parent: 2
       pos: 46.38658,45.618347
-    - type: GasTank
-      toggleActionEntity: 64
-    - type: ActionsContainer
-    - type: ContainerContainer
-      containers:
-        actions: !type:Container
-          ents:
-          - 64
   - uid: 24359
     components:
     - type: Transform
@@ -273823,33 +273598,11 @@ entities:
     - type: Transform
       parent: 2
       pos: 49.288204,16.59723
-    - type: GasTank
-      toggleActionEntity: 58
-    - type: Jetpack
-      toggleActionEntity: 59
-    - type: ActionsContainer
-    - type: ContainerContainer
-      containers:
-        actions: !type:Container
-          ents:
-          - 59
-          - 58
   - uid: 60
     components:
     - type: Transform
       parent: 2
       pos: 49.42883,16.425356
-    - type: GasTank
-      toggleActionEntity: 61
-    - type: Jetpack
-      toggleActionEntity: 62
-    - type: ActionsContainer
-    - type: ContainerContainer
-      containers:
-        actions: !type:Container
-          ents:
-          - 62
-          - 61
 - proto: JetpackMiniFilled
   entities:
   - uid: 35462
@@ -274313,22 +274066,6 @@ entities:
     - type: Transform
       parent: 2
       pos: -4.940603,-7.6149826
-    - type: HandheldLight
-      toggleActionEntity: 103
-    - type: ContainerContainer
-      containers:
-        cell_slot: !type:ContainerSlot
-          ent: null
-          showEnts: False
-          occludes: True
-        actions: !type:Container
-          ents:
-          - 103
-          showEnts: False
-          occludes: True
-    - type: Physics
-      canCollide: True
-    - type: ActionsContainer
   - uid: 35531
     components:
     - type: Transform
@@ -274530,20 +274267,6 @@ entities:
     - type: Transform
       parent: 2
       pos: -73.30467,60.59063
-    - type: HandheldLight
-      toggleActionEntity: 105
-    - type: ContainerContainer
-      containers:
-        cell_slot: !type:ContainerSlot
-          ent: null
-          showEnts: False
-          occludes: True
-        actions: !type:Container
-          ents:
-          - 105
-          showEnts: False
-          occludes: True
-    - type: ActionsContainer
   - uid: 35566
     components:
     - type: Transform
@@ -281064,16 +280787,8 @@ entities:
     components:
     - type: Transform
       parent: 49
-    - type: GasTank
-      toggleActionEntity: 51
     - type: Physics
       canCollide: False
-    - type: ActionsContainer
-    - type: ContainerContainer
-      containers:
-        actions: !type:Container
-          ents:
-          - 51
     - type: InsideEntityStorage
   - uid: 19454
     components:
@@ -285275,7 +284990,6 @@ entities:
           occludes: True
     - type: Physics
       canCollide: False
-    - type: ActionsContainer
     - type: InsideEntityStorage
 - proto: PinpointerNuclear
   entities:
@@ -285418,27 +285132,11 @@ entities:
     - type: Transform
       parent: 2
       pos: 36.34576,48.581306
-    - type: GasTank
-      toggleActionEntity: 66
-    - type: ActionsContainer
-    - type: ContainerContainer
-      containers:
-        actions: !type:Container
-          ents:
-          - 66
   - uid: 67
     components:
     - type: Transform
       parent: 2
       pos: 36.548885,48.550056
-    - type: GasTank
-      toggleActionEntity: 68
-    - type: ActionsContainer
-    - type: ContainerContainer
-      containers:
-        actions: !type:Container
-          ents:
-          - 68
   - uid: 36876
     components:
     - type: Transform
@@ -313590,7 +313288,6 @@ entities:
           occludes: True
     - type: Physics
       canCollide: False
-    - type: ActionsContainer
     - type: InsideEntityStorage
 - proto: SeniorOfficerPDA
   entities:
@@ -313634,7 +313331,6 @@ entities:
           occludes: True
     - type: Physics
       canCollide: False
-    - type: ActionsContainer
     - type: InsideEntityStorage
 - proto: SeniorPhysicianPDA
   entities:
@@ -313678,7 +313374,6 @@ entities:
           occludes: True
     - type: Physics
       canCollide: False
-    - type: ActionsContainer
     - type: InsideEntityStorage
 - proto: SeniorResearcherPDA
   entities:
@@ -313722,7 +313417,6 @@ entities:
           occludes: True
     - type: Physics
       canCollide: False
-    - type: ActionsContainer
     - type: InsideEntityStorage
 - proto: ShardCrystalGreen
   entities:

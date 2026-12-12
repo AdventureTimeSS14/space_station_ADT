@@ -88,3 +88,13 @@
     color: "#dc4a1a"
     showRank: false
     showName: true
+
+- type: language
+  id: ADTVampireCollectiveMind
+  priority: 0
+  uiColor: "#b82e2e"
+  showUnderstood: false
+  speech: !type:CollectiveMind
+    color: "#b82e2e"
+    showRank: false
+    showName: true

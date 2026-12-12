@@ -138,11 +138,13 @@
     Telecrystal: 8
   categories:
   - UplinkWeaponry
-  conditions:
-  - !type:StoreWhitelistCondition
-    whitelist:
-      tags:
-      - NukeOpsUplink
+  # ADT-Tweak-Start
+  # conditions:
+  # - !type:StoreWhitelistCondition
+  #   whitelist:
+  #     tags:
+  #     - NukeOpsUplink
+  # ADT-Tweak-End
 
 - type: listing
   id: uplinkRiggedBoxingGloves

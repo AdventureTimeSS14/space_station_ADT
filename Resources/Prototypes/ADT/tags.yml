@@ -1121,3 +1121,6 @@
 
 - type: Tag
   id: ADTCartridgeLightRifleCaseless
+
+- type: Tag
+  id: ADTFlareGun

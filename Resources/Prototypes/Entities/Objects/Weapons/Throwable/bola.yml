@@ -77,7 +77,7 @@
   - type: DamageOnLand
     damage:
       types:
-        Blunt: 0 #reusable, in contrast to makeshift
+        Blunt: 5 # ADT-Tweak
   - type: Ensnaring
     freeTime: 2.5 #slightly slower free time than makeshift
     breakoutTime: 4.0 #slightly slower breakout time than makeshift

@@ -18146,3 +18146,111 @@ Entries:
     id: 2162
     pr_number: 3738
     time: '2026-12-02T09:55:46Z'
+  - author: Inconnu
+    changes:
+      - {message: Исправлена смерть клиента из-за загрузки прототипов., type: Fix}
+    id: 2163
+    pr_number: 3766
+    time: '2026-12-03T16:22:41Z'
+  - author: FriendlyOne
+    changes:
+      - {message: Моли не могут есть органы, type: Fix}
+    id: 2164
+    pr_number: 3763
+    time: '2026-12-03T16:24:09Z'
+  - author: Vepayn и мапперский отдел
+    changes:
+      - {message: Керберос и Багель заменены на свои новогодние версии, type: Tweak}
+    id: 2165
+    pr_number: 3760
+    time: '2026-12-04T04:08:07Z'
+  - author: Inconnu
+    changes:
+      - {message: 'Проведена масштабная оптимизация клиентской части игры, физики
+          и сетевого взаимодействия с сервером. Ожидается повышение FPS, уменьшение
+          фризов в людных местах и более плавный геймплей при нестабильном интернет-соединении
+          (обновление экспериментальное, возможны баги и другие проявления нестабильной
+          работы игры). Тестирование на игровом сервере показало четырёхкратный прирост
+          FPS с 30 до 120 при скоплении 800 сущностей в одном месте.', type: Tweak}
+    id: 2166
+    pr_number: 3765
+    time: '2026-12-04T05:17:01Z'
+  - author: Filo
+    changes:
+      - {message: что добавили, type: Add}
+      - {message: что убрали, type: Remove}
+      - {message: что подправили, type: Tweak}
+      - {message: что исправили, type: Fix}
+      - {message: Добавил новые и обновил старые персональные лодауты, type: Add}
+    id: 2167
+    pr_number: 3776
+    time: '2026-12-06T20:09:50Z'
+  - author: FriendlyOne
+    changes:
+      - {message: Таракомоли снова имеют емоут "хлопать крыльями", type: Fix}
+      - {message: Таракомоли снова имеют мольский голос, type: Fix}
+    id: 2168
+    pr_number: 3771
+    time: '2026-12-06T21:19:07Z'
+  - author: Vepayn и Prazat
+    changes:
+      - {message: Добавлены новые экраны и наложения ржвачины для КПБ., type: Add}
+      - {message: Добавлены телосложения селецернам, type: Add}
+      - {message: 'Добавлены новые бороды и прически людям, дворфам и подобным.',
+        type: Add}
+    id: 2169
+    pr_number: 3746
+    time: '2026-12-07T10:51:16Z'
+  - author: Filo
+    changes:
+      - {message: что добавили, type: Add}
+      - {message: что убрали, type: Remove}
+      - {message: что подправили, type: Tweak}
+      - {message: что исправили, type: Fix}
+      - {message: Аварийные ящики стали удобнее, type: Tweak}
+    id: 2170
+    pr_number: 3778
+    time: '2026-12-07T22:01:59Z'
+  - author: Vepayn и YUM1ch, wins_, Nikiforoid, Mel-ds, Zenit
+    changes:
+      - {message: Добавлена новая станция - Fonarik, type: Add}
+      - {message: Удалена станция Дельта (была копией Кербероса), type: Remove}
+    id: 2171
+    pr_number: 3769
+    time: '2026-12-08T11:36:33Z'
+  - author: Vepayn и отдел мапперов
+    changes:
+      - {message: 'Добавлены и включены в пул новогодние версии станций: Cyberiada,
+          Avrite, Silly, Cluster, Marathon', type: Add}
+      - {message: 'Временно убраны из пула обычные версии станций: Cyberiada, Avrite,
+          Silly, Cluster, Marathon', type: Remove}
+    id: 2172
+    pr_number: 3770
+    time: '2026-12-08T13:20:26Z'
+  - author: Vepayn
+    changes:
+      - {message: Карта Fonarik после плейтеста исключена из пула и отправлена на
+          исправление ошибок и переработку., type: Fix}
+    id: 2173
+    pr_number: 3788
+    time: '2026-12-08T15:25:56Z'
+  - author: Fineter75
+    changes:
+      - {message: 'в лодауты револьверов(колизей) было добавлено: 1 гиперзин, 1 мини-инъектор
+          гиперзина', type: Tweak}
+    id: 2174
+    pr_number: 3786
+    time: '2026-12-11T04:04:57Z'
+  - author: FriendlyOne
+    changes:
+      - {message: Добавлены 2 костюмчика мима + шарф(за авторством mutemaid), type: Add}
+    id: 2175
+    pr_number: 3792
+    time: '2026-12-11T04:07:25Z'
+  - author: FriendlyOne
+    changes:
+      - {message: Ноду "Боевые пины" больше нельзя пропускать в ветке изучения арсенала,
+        type: Fix}
+    id: 2176
+    pr_number: 3784
+    time: '2026-12-11T04:12:08Z'

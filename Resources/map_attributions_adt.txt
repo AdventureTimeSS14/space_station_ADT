@@ -1,0 +1,2 @@
+- files: ["ADTMaps/ADTStations/adt_fonarik.yml"]
+  authors: YUM1ch, wins_, Nikiforoid, Mel-ds, Zenit
