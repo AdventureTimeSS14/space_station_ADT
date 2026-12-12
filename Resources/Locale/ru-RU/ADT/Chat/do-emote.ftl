@@ -1,4 +1,4 @@
-adt-do-emote-wrap-message = { $message } [color={ $color }]({ $entityName })[/color]
+adt-do-emote-wrap-message = { $message } [color={ $color }]([Name]{ $entityName }[/Name])[/color]
 adt-do-emote-plain-message = { $message } ({ $entityName })
 
 adt-do-emote-mode-label = do
