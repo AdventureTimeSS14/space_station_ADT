@@ -18297,3 +18297,13 @@ Entries:
     id: 2181
     pr_number: 3785
     time: '2026-12-11T21:32:38Z'
+  - author: blad bochar & Inconnu
+    changes:
+      - {message: что добавили, type: Add}
+      - {message: что убрали, type: Remove}
+      - {message: что подправили, type: Tweak}
+      - {message: что исправили, type: Fix}
+      - {message: Добавлена возможность изменить стиль спичбабла на рунчат., type: Add}
+    id: 2182
+    pr_number: 3682
+    time: '2026-12-12T08:50:35Z'
