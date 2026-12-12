@@ -771,3 +771,355 @@
     collection: FootstepFloor
   itemDrop: FloorTileItemSteel
   heatCapacity: 10000
+
+- type: tile
+  id: ADTFloorDarkCorner
+  name: adt-tiles-floor-dark-corner
+  sprite: /Textures/ADT/Tiles/floors/dark-corner.png
+  parent: BaseStationTile
+  variants: 4
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  itemDrop: ADTFloorTileItemDarkCorner
+  allowRotationMirror: true
+
+- type: tile
+  id: ADTFloorDarkCorner1
+  sprite: /Textures/ADT/Tiles/floors/dark-corner-1.png
+  parent: ADTFloorDarkCorner
+  variants: 1
+
+- type: tile
+  id: ADTFloorDarkCorner2
+  sprite: /Textures/ADT/Tiles/floors/dark-corner-2.png
+  parent: ADTFloorDarkCorner
+  variants: 1
+
+- type: tile
+  id: ADTFloorDarkCorner3
+  sprite: /Textures/ADT/Tiles/floors/dark-corner-3.png
+  parent: ADTFloorDarkCorner
+  variants: 1
+
+- type: tile
+  id: ADTFloorDarkEdge
+  name: adt-tiles-floor-dark-edge
+  sprite: /Textures/ADT/Tiles/floors/dark-edge.png
+  parent: BaseStationTile
+  variants: 4
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  itemDrop: ADTFloorTileItemDarkEdge
+  allowRotationMirror: true
+
+- type: tile
+  id: ADTFloorDarkEdge1
+  sprite: /Textures/ADT/Tiles/floors/dark-edge-1.png
+  parent: ADTFloorDarkEdge
+  variants: 1
+
+- type: tile
+  id: ADTFloorDarkEdge2
+  sprite: /Textures/ADT/Tiles/floors/dark-edge-2.png
+  parent: ADTFloorDarkEdge
+  variants: 1
+
+- type: tile
+  id: ADTFloorDarkEdge3
+  sprite: /Textures/ADT/Tiles/floors/dark-edge-3.png
+  parent: ADTFloorDarkEdge
+  variants: 1
+
+- type: tile
+  id: ADTFloorDarkHalf
+  name: adt-tiles-floor-dark-half
+  sprite: /Textures/ADT/Tiles/floors/dark-half.png
+  parent: BaseStationTile
+  variants: 1
+  itemDrop: ADTFloorTileItemDarkHalf
+  allowRotationMirror: true
+
+- type: tile
+  id: ADTFloorDarkHalfTurned
+  sprite: /Textures/ADT/Tiles/floors/dark-half-turned.png
+  parent: ADTFloorDarkHalf
+
+- type: tile
+  id: ADTFloorDarkPlasticMono
+  name: adt-tiles-floor-dark-plastic-mono
+  sprite: /Textures/ADT/Tiles/floors/dark-plastic-mono.png
+  parent: BaseStationTile
+  variants: 1
+  itemDrop: ADTFloorTileItemDarkPlasticMono
+
+- type: tile
+  id: ADTFloorDarkPlasticCorner
+  name: adt-tiles-floor-dark-plastic-corner
+  sprite: /Textures/ADT/Tiles/floors/dark-plastic-corner.png
+  parent: BaseStationTile
+  variants: 4
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  itemDrop: ADTFloorTileItemDarkPlasticCorner
+  allowRotationMirror: true
+
+- type: tile
+  id: ADTFloorDarkPlasticCorner1
+  sprite: /Textures/ADT/Tiles/floors/dark-plastic-corner-1.png
+  parent: ADTFloorDarkPlasticCorner
+  variants: 1
+
+- type: tile
+  id: ADTFloorDarkPlasticCorner2
+  sprite: /Textures/ADT/Tiles/floors/dark-plastic-corner-2.png
+  parent: ADTFloorDarkPlasticCorner
+  variants: 1
+
+- type: tile
+  id: ADTFloorDarkPlasticCorner3
+  sprite: /Textures/ADT/Tiles/floors/dark-plastic-corner-3.png
+  parent: ADTFloorDarkPlasticCorner
+  variants: 1
+
+- type: tile
+  id: ADTFloorDarkPlasticEdge
+  name: adt-tiles-floor-dark-plastic-edge
+  sprite: /Textures/ADT/Tiles/floors/dark-plastic-edge.png
+  parent: BaseStationTile
+  variants: 4
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  itemDrop: ADTFloorTileItemDarkPlasticEdge
+  allowRotationMirror: true
+
+- type: tile
+  id: ADTFloorDarkPlasticEdge1
+  sprite: /Textures/ADT/Tiles/floors/dark-plastic-edge-1.png
+  parent: ADTFloorDarkPlasticEdge
+  variants: 1
+
+- type: tile
+  id: ADTFloorDarkPlasticEdge2
+  sprite: /Textures/ADT/Tiles/floors/dark-plastic-edge-2.png
+  parent: ADTFloorDarkPlasticEdge
+  variants: 1
+
+- type: tile
+  id: ADTFloorDarkPlasticEdge3
+  sprite: /Textures/ADT/Tiles/floors/dark-plastic-edge-3.png
+  parent: ADTFloorDarkPlasticEdge
+  variants: 1
+
+- type: tile
+  id: ADTFloorDarkPlasticHalf
+  name: adt-tiles-floor-dark-plastic-half
+  sprite: /Textures/ADT/Tiles/floors/dark-plastic-half.png
+  parent: BaseStationTile
+  variants: 1
+  itemDrop: ADTFloorTileItemDarkPlasticHalf
+  allowRotationMirror: true
+
+- type: tile
+  id: ADTFloorDarkPlasticHalfTurned
+  sprite: /Textures/ADT/Tiles/floors/dark-plastic-half-turned.png
+  parent: ADTFloorDarkPlasticHalf
+
+- type: tile
+  id: ADTFloorSteelCorner
+  name: adt-tiles-floor-steel-corner
+  sprite: /Textures/ADT/Tiles/floors/steel-corner.png
+  parent: BaseStationTile
+  variants: 4
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  itemDrop: ADTFloorTileItemSteelCorner
+  allowRotationMirror: true
+
+- type: tile
+  id: ADTFloorSteelCorner1
+  sprite: /Textures/ADT/Tiles/floors/steel-corner-1.png
+  parent: ADTFloorSteelCorner
+  variants: 1
+
+- type: tile
+  id: ADTFloorSteelCorner2
+  sprite: /Textures/ADT/Tiles/floors/steel-corner-2.png
+  parent: ADTFloorSteelCorner
+  variants: 1
+
+- type: tile
+  id: ADTFloorSteelCorner3
+  sprite: /Textures/ADT/Tiles/floors/steel-corner-3.png
+  parent: ADTFloorSteelCorner
+  variants: 1
+
+- type: tile
+  id: ADTFloorSteelEdge
+  name: adt-tiles-floor-steel-edge
+  sprite: /Textures/ADT/Tiles/floors/steel-edge.png
+  parent: BaseStationTile
+  variants: 4
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  itemDrop: ADTFloorTileItemSteelEdge
+  allowRotationMirror: true
+
+- type: tile
+  id: ADTFloorSteelEdge1
+  sprite: /Textures/ADT/Tiles/floors/steel-edge-1.png
+  parent: ADTFloorSteelEdge
+  variants: 1
+
+- type: tile
+  id: ADTFloorSteelEdge2
+  sprite: /Textures/ADT/Tiles/floors/steel-edge-2.png
+  parent: ADTFloorSteelEdge
+  variants: 1
+
+- type: tile
+  id: ADTFloorSteelEdge3
+  sprite: /Textures/ADT/Tiles/floors/steel-edge-3.png
+  parent: ADTFloorSteelEdge
+  variants: 1
+
+- type: tile
+  id: ADTFloorSteelHalf
+  name: adt-tiles-floor-steel-half
+  sprite: /Textures/ADT/Tiles/floors/steel-half.png
+  parent: BaseStationTile
+  variants: 1
+  itemDrop: ADTFloorTileItemSteelHalf
+  allowRotationMirror: true
+
+- type: tile
+  id: ADTFloorSteelHalfTurned
+  sprite: /Textures/ADT/Tiles/floors/steel-half-turned.png
+  parent: ADTFloorSteelHalf
+
+- type: tile
+  id: ADTFloorWhiteCorner
+  name: adt-tiles-floor-white-corner
+  sprite: /Textures/ADT/Tiles/floors/white-corner.png
+  parent: BaseStationTile
+  variants: 4
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  itemDrop: ADTFloorTileItemWhiteCorner
+  allowRotationMirror: true
+
+- type: tile
+  id: ADTFloorWhiteCorner1
+  sprite: /Textures/ADT/Tiles/floors/white-corner-1.png
+  parent: ADTFloorWhiteCorner
+  variants: 1
+
+- type: tile
+  id: ADTFloorWhiteCorner2
+  sprite: /Textures/ADT/Tiles/floors/white-corner-2.png
+  parent: ADTFloorWhiteCorner
+  variants: 1
+
+- type: tile
+  id: ADTFloorWhiteCorner3
+  sprite: /Textures/ADT/Tiles/floors/white-corner-3.png
+  parent: ADTFloorWhiteCorner
+  variants: 1
+
+- type: tile
+  id: ADTFloorWhiteEdge
+  name: adt-tiles-floor-white-edge
+  sprite: /Textures/ADT/Tiles/floors/white-edge.png
+  parent: BaseStationTile
+  variants: 4
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  itemDrop: ADTFloorTileItemWhiteEdge
+  allowRotationMirror: true
+
+- type: tile
+  id: ADTFloorWhiteEdge1
+  sprite: /Textures/ADT/Tiles/floors/white-edge-1.png
+  parent: ADTFloorWhiteEdge
+  variants: 1
+
+- type: tile
+  id: ADTFloorWhiteEdge2
+  sprite: /Textures/ADT/Tiles/floors/white-edge-2.png
+  parent: ADTFloorWhiteEdge
+  variants: 1
+
+- type: tile
+  id: ADTFloorWhiteEdge3
+  sprite: /Textures/ADT/Tiles/floors/white-edge-3.png
+  parent: ADTFloorWhiteEdge
+  variants: 1
+
+- type: tile
+  id: ADTFloorWhiteHalf
+  name: adt-tiles-floor-white-half
+  sprite: /Textures/ADT/Tiles/floors/white-half.png
+  parent: BaseStationTile
+  variants: 1
+  itemDrop: ADTFloorTileItemWhiteHalf
+  allowRotationMirror: true
+
+- type: tile
+  id: ADTFloorWhiteHalfTurned
+  sprite: /Textures/ADT/Tiles/floors/white-half-turned.png
+  parent: ADTFloorWhiteHalf
+
+- type: tile
+  id: ADTFloorCatwalkDark
+  name: adt-tiles-floor-catwalk-dark
+  sprite: /Textures/ADT/Tiles/floors/catwalk-dark.png
+  parent: BaseStationTile
+  variants: 1
+  itemDrop: ADTFloorTileItemCatwalkDark
+
+- type: tile
+  id: ADTFloorCatwalkPlasticDark
+  name: adt-tiles-floor-catwalk-plastic-dark
+  sprite: /Textures/ADT/Tiles/floors/catwalk-plastic-dark.png
+  parent: BaseStationTile
+  variants: 1
+  itemDrop: ADTFloorTileItemCatwalkPlasticDark
+
+- type: tile
+  id: ADTFloorCatwalkSteel
+  name: adt-tiles-floor-catwalk-steel
+  sprite: /Textures/ADT/Tiles/floors/catwalk-steel.png
+  parent: BaseStationTile
+  variants: 1
+  itemDrop: ADTFloorTileItemCatwalkSteel
+
+- type: tile
+  id: ADTFloorCatwalkWhite
+  name: adt-tiles-floor-catwalk-white
+  sprite: /Textures/ADT/Tiles/floors/catwalk-white.png
+  parent: BaseStationTile
+  variants: 1
+  itemDrop: ADTFloorTileItemCatwalkWhite
