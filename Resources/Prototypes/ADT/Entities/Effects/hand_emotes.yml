@@ -39,6 +39,8 @@
   id: ADTEffectHug
   categories: [ HideSpawnMenu ]
   components:
+  - type: TimedDespawn
+    lifetime: 0.5
   - type: Sprite
     state: emote_hug
 
