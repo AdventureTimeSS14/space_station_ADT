@@ -427,16 +427,6 @@
 
 - type: entity
   parent: CrateWeaponSecure
-  id: ADTCrateNanotrasenX01
-  components:
-  - type: EntityTableContainerFill
-    containers:
-      entity_storage:
-        id: ADTWeaponPistolX01
-        amount: 1
-
-- type: entity
-  parent: CrateWeaponSecure
   id: ADTCrateNanotrasenLaserCarbine
   components:
   - type: EntityTableContainerFill

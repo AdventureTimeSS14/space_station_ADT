@@ -142,18 +142,9 @@
   entries: []
   promotionRequirement: !type:CargoPromotionAll
     requirements:
-    - !type:CargoPromotionOrgans
-      categories: [ArmLeft, ArmRight]
-      excludedPrototypes: [ADTOrganIPC]
-    - !type:CargoPromotionOrgans
-      categories: [LegLeft, LegRight]
-      excludedPrototypes: [ADTOrganIPC]
-    - !type:CargoPromotionOrgans
-      categories: [Torso]
-      excludedPrototypes: [ADTOrganIPC]
-    - !type:CargoPromotionOrgans
-      categories: [Head]
-      excludedPrototypes: [ADTOrganIPC]
+    - !type:CargoPromotionItems
+      amount: 2
+      prototypes: [ADTWeaponMedbeam]
     - !type:CargoPromotionItems
       amount: 200
       prototypes: [MaterialBiomass]
