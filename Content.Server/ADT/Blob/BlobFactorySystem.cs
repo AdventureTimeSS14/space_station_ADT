@@ -101,6 +101,22 @@ public sealed class BlobFactorySystem : EntitySystem
     private const string Aluminium = "Aluminium";
     private const string Iron = "Iron";
     private const string Uranium = "Uranium";
+    private const string Toxin = "Toxin";
+    private const string Histamine = "Histamine";
+    private const string Water = "Water";
+    private const string SpaceLube = "SpaceLube";
+    private const string UnstableMutagen = "UnstableMutagen";
+    private const string MindbreakerToxin = "MindbreakerToxin";
+    private const string MuteToxin = "MuteToxin";
+    private const string HeartbreakerToxin = "HeartbreakerToxin";
+
+    public BlobPodComponent SetupBlobPod(EntityUid pod, EntityUid coreUid, BlobChemType currentChem)
+    {
+        var blobPod = EnsureComp<BlobPodComponent>(pod);
+        blobPod.Core = coreUid;
+        FillSmokeGas((pod, blobPod), currentChem);
+        return blobPod;
+    }
 
     private void FillSmokeGas(Entity<BlobPodComponent> ent, BlobChemType currentChem)
     {
@@ -145,6 +161,36 @@ public sealed class BlobFactorySystem : EntitySystem
             case BlobChemType.CryogenicPoison:
                 blobGas.AddSolution(new Solution(Fresium, FixedPoint2.New(30)), _prototypeManager);
                 break;
+            case BlobChemType.SynchronousMesh:
+                blobGas.AddSolution(new Solution(Toxin, FixedPoint2.New(30)), _prototypeManager);
+                break;
+            case BlobChemType.NetworkedFibers:
+                blobGas.AddSolution(new Solution(Histamine, FixedPoint2.New(30)), _prototypeManager);
+                break;
+            case BlobChemType.BlobSorium:
+                blobGas.AddSolution(new Solution(Water, FixedPoint2.New(20)), _prototypeManager);
+                blobGas.AddSolution(new Solution(SpaceLube, FixedPoint2.New(10)), _prototypeManager);
+                break;
+            case BlobChemType.EnergizedJelly:
+                blobGas.AddSolution(new Solution(MuteToxin, FixedPoint2.New(30)), _prototypeManager);
+                break;
+            case BlobChemType.PressurizedSlime:
+                blobGas.AddSolution(new Solution(Uranium, FixedPoint2.New(30)), _prototypeManager);
+                break;
+            case BlobChemType.RadioactiveGel:
+                blobGas.AddSolution(new Solution(MindbreakerToxin, FixedPoint2.New(30)), _prototypeManager);
+                break;
+            case BlobChemType.ReplicatingFoam:
+                blobGas.AddSolution(new Solution(UnstableMutagen, FixedPoint2.New(30)), _prototypeManager);
+                break;
+            case BlobChemType.ShiftingFragments:
+                blobGas.AddSolution(new Solution(TearGas, FixedPoint2.New(15)), _prototypeManager);
+                blobGas.AddSolution(new Solution(HeartbreakerToxin, FixedPoint2.New(15)), _prototypeManager);
+                break;
+            case BlobChemType.DistributedNeurons:
+                blobGas.AddSolution(new Solution(TearGas, FixedPoint2.New(15)), _prototypeManager);
+                blobGas.AddSolution(new Solution(HeartbreakerToxin, FixedPoint2.New(15)), _prototypeManager);
+                break;
             default:
                 blobGas.AddSolution(new Solution(TearGas, FixedPoint2.New(30)),_prototypeManager);
                 break;
@@ -176,9 +222,7 @@ public sealed class BlobFactorySystem : EntitySystem
 
         var pod = Spawn(component.Pod, xform.Coordinates);
         component.BlobPods.Add(pod);
-        var blobPod = EnsureComp<BlobPodComponent>(pod);
-        blobPod.Core = blobTileComponent.Core.Value;
-        FillSmokeGas((pod,blobPod), blobCoreComponent.CurrentChem);
+        SetupBlobPod(pod, blobTileComponent.Core.Value, blobCoreComponent.CurrentChem);
 
         //smokeOnTrigger.SmokeColor = blobCoreComponent.ChemСolors[blobCoreComponent.CurrentChem];
         component.Accumulator = 0;
