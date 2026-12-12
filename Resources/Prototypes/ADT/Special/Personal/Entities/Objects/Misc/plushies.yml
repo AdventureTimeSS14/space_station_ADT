@@ -774,7 +774,7 @@
       - state: morulu-inhand-left
       right:
       - state: morulu-inhand-right
-  
+
 #Glide
 - type: entity
   parent: BasePlushie
@@ -967,13 +967,13 @@
   - type: TTS
     voice: mitakind
 
-#honelin111
+#sharpteeth
 - type: entity
   parent: BasePlushie
   id: ADTPlushiekramol
   name: plush Kramol
   description: A plush toy that resembles the girl from the service department. When you hold it close, you can smell a strong, bitter tobacco scent with hints of cherry and vanilla.
-  suffix: Personal, honelin111
+  suffix: Personal, sharpteeth
   components:
   - type: Sprite
     sprite: ADT/Special/Personal/toys.rsi
@@ -984,7 +984,7 @@
   id: ADTPlushiekrosh
   name: plush bunny
   description: A plain, worn-out, and soft teddy bear with a small metal bell on its neck that makes a clear but short sound when it moves.
-  suffix: Personal, honelin111
+  suffix: Personal, sharpteeth
   components:
   - type: Sprite
     sprite: ADT/Special/Personal/toys.rsi
@@ -995,7 +995,7 @@
   id: ADTPlushietil
   name: plush Til
   description:  A plush toy of the suspicious passenger. Even when you look at the toy, you can feel his scowling gaze, filled with skepticism and hostility towards you.
-  suffix: Personal, honelin111
+  suffix: Personal, sharpteeth
   components:
   - type: Sprite
     sprite: ADT/Special/Personal/toys.rsi
@@ -1006,7 +1006,7 @@
   id: ADTPlushieLeia
   name: plush Leia
   description:  A toy that looks stern and seems to be staring right into your soul, mocking you.
-  suffix: Personal, honelin111
+  suffix: Personal, sharpteeth
   components:
   - type: Sprite
     sprite: ADT/Special/Personal/toys.rsi
@@ -1663,3 +1663,117 @@
     sound: *PlushieVulpSound
   - type: MeleeWeapon
     soundHit: *PlushieVulpSound
+
+#flaio2105
+- type: entity
+  parent: BasePlushie
+  id: ADTPlushieFlaio
+  name: plush Flaio
+  description: A plush toy of some kind of Teyaran. It looks as if it’s the one looking at you, not you at it. A faded tag from one of the Martian industrial sectors is sewn onto the lining of the hat. If you shake it, something metallic inside makes a quiet clicking sound.
+  suffix: Personal, flaio2105
+  components:
+  - type: Sprite
+    sprite: ADT/Special/Personal/toys.rsi
+    state: plushie_flaio
+  - type: Item
+    sprite: ADT/Special/Personal/toys.rsi
+    inhandVisuals:
+      left:
+      - state: flaio-inhand-left
+      right:
+      - state: flaio-inhand-right
+  - type: EmitSoundOnUse
+    handle: false
+    sound: null
+  - type: EmitSoundOnLand
+    sound: &PlushieTajaranSound
+      collection: TajaranMaleScreams
+  - type: EmitSoundOnActivate
+    sound: *PlushieTajaranSound
+  - type: EmitSoundOnTrigger
+    sound: *PlushieTajaranSound
+  - type: EmitSoundOnCollide
+    sound: *PlushieTajaranSound
+  - type: Edible
+    useSound: *PlushieTajaranSound
+  - type: MeleeWeapon
+    soundHit: *PlushieTajaranMeleeWeaponSound
+  - type: TriggerOnUse
+  - type: Speech
+    speechSounds: Squeak
+  - type: SpeakOnTrigger
+    pack: ADTFigurinesPlushieFlaio
+  - type: Clothing
+    quickEquip: false
+    sprite: ADT/Special/Personal/toys.rsi
+    slots:
+    - HEAD
+    clothingVisuals:
+      head:
+      - state: flaio-equipped-HELMET
+        offset: "0, 0.0625"
+
+#sharpteeth
+- type: entity
+  parent: BasePlushie
+  id: ADTPlushieKindSovietBunny
+  name: kind Soviet bunny
+  description: A soft toy filled with joy, with bright eyes. When you look at it closely, it seems to reach out to you, trying to hug you.
+  suffix: Personal, sharpteeth
+  components:
+  - type: Sprite
+    sprite: ADT/Special/Personal/toys.rsi
+    state: plushie_kindsovietbunny
+  - type: Item
+    sprite: ADT/Special/Personal/toys.rsi
+    inhandVisuals:
+      left:
+      - state: kindsovietbunny-inhand-left
+      right:
+      - state: kindsovietbunny-inhand-right
+  - type: EmitSoundOnUse
+    handle: false
+    sound: null
+  - type: TriggerOnUse
+  - type: Speech
+    speechSounds: Squeak
+  - type: SpeakOnTrigger
+    pack: ADTFigurinesPlushieKindSovietBunny
+  - type: Clothing
+    quickEquip: false
+    sprite: ADT/Special/Personal/toys.rsi
+    slots:
+    - HEAD
+    clothingVisuals:
+      head:
+      - state: kindsovietbunny-equipped-HELMET
+        offset: "0, 0.0625"
+
+- type: entity
+  parent: ADTPlushieKindSovietBunny
+  id: ADTPlushieEvilSovietBunny
+  name: evil Soviet bunny
+  description: A rather worn-out soft toy, covered in dust and soot. It seems to be looking into your soul, searching for even a spark of the communist spirit. “Honey… Honey, don’t be silent.”
+  suffix: Personal, sharpteeth
+  components:
+  - type: Sprite
+    sprite: ADT/Special/Personal/toys.rsi
+    state: plushie_evilsovietbunny
+  - type: Item
+    sprite: ADT/Special/Personal/toys.rsi
+    inhandVisuals:
+      left:
+      - state: evilsovietbunny-inhand-left
+      right:
+      - state: evilsovietbunny-inhand-right
+  - type: SpeakOnTrigger
+    pack: ADTFigurinesPlushieEvilSovietBunny
+  - type: Clothing
+    quickEquip: false
+    sprite: ADT/Special/Personal/toys.rsi
+    slots:
+    - HEAD
+    clothingVisuals:
+      head:
+      - state: evilsovietbunny-equipped-HELMET
+        offset: "0, 0.0625"

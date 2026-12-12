@@ -9,6 +9,7 @@ using Content.Server.Afk;
 using Content.Server.Database;
 using Content.Shared.Body;
 using Content.Shared.CCVar;
+using Content.Shared.Chat.Prototypes;
 using Content.Shared.Construction.Prototypes;
 using Content.Shared.Humanoid;
 using Content.Shared.Humanoid.Markings;
@@ -126,7 +127,7 @@ namespace Content.Server.Preferences.Managers
             }
 
             var voice = profile.Voice ?? speciesPrototype.DefaultSoundsBySex[(int)sex];
-            if (!_prototypeManager.HasIndex(voice))
+            if (!_prototypeManager.HasIndex<EmoteSoundsPrototype>(voice)) // ADT-Tweak
                 voice = speciesPrototype.DefaultSoundsBySex[(int)sex];
 
             if (profile.OrganMarkings?.RootElement is { } element)
@@ -217,7 +218,8 @@ namespace Content.Server.Preferences.Managers
                 languages,
                 profile.OOCNotes,
                 profile.HeadshotUrl,
-                profile.ExploitableInfo);
+                profile.ExploitableInfo,
+                HumanoidCharacterProfile.ResolveLegacyHeight(speciesPrototype, profile.Height, profile.Traits.Select(t => t.TraitName))); // ADT-Tweak
         }
 
         private async void HandleSelectCharacterMessage(MsgSelectCharacter message)

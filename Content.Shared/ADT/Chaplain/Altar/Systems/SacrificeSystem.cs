@@ -1,5 +1,9 @@
+// todo needs to be completely refactore
+
 /// Updated Sacrifice System with guaranteed priority handling
 using Content.Shared.ADT.Chaplain.Components;
+using Content.Shared.ADT.Chaplain.Systems;
+using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Coordinates.Helpers;
 using Content.Shared.Interaction;
 using Content.Shared.Storage;
@@ -15,7 +19,6 @@ using Content.Shared.Tools.Systems;
 using System.Collections.Generic;
 using Robust.Shared.GameObjects;
 using Content.Shared.FixedPoint;
-using Content.Shared.Alert;
 using System;
 using Robust.Shared.Serialization.Manager.Attributes;
 using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototype;
@@ -31,10 +34,14 @@ public sealed class SacrificeSystem : EntitySystem
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private INetManager _netManager = default!;
     [Dependency] private TagSystem _tagSystem = default!;
-    [Dependency] private IPrototypeManager _protoMan = default!;
+    [Dependency] private SharedChaplainSystem _chaplain = default!;
     [Dependency] private SharedStackSystem _stack = default!;
-    [Dependency] private AlertsSystem _alertsSystem = default!;
     [Dependency] private SharedToolSystem _toolSystem = default!;
+    [Dependency] private SharedSolutionContainerSystem _solution = default!;
+
+    private const string HolyWater = "Holywater";
+    private const string BaseAltar = "AltarConvert";
+    private const int HolyWaterCost = 5;
 
     public override void Initialize()
     {
@@ -49,6 +56,12 @@ public sealed class SacrificeSystem : EntitySystem
 
         if (IsConstructionTool(args.Used))
             return;
+
+        if (TryHolyWaterConvert(altar, args.Used, args.User))
+        {
+            args.Handled = true;
+            return;
+        }
 
         if (!HasComp<ChaplainComponent>(args.User))
         {
@@ -73,6 +86,28 @@ public sealed class SacrificeSystem : EntitySystem
         }
 
         args.Handled = true;
+    }
+
+    /// <summary>
+    /// ЛКМ контейнером с 5 унциями святой воді конвертирует алтарь назад в базовый
+    /// </summary>
+    private bool TryHolyWaterConvert(EntityUid altar, EntityUid used, EntityUid user)
+    {
+        if (!TryComp<ChaplainComponent>(user, out var chaplain)
+            || !_solution.TryGetDrainableSolution(used, out var soln, out var solution)
+            || solution.GetTotalPrototypeQuantity(HolyWater) < HolyWaterCost)
+            return false;
+
+        _solution.RemoveReagent(soln.Value, HolyWater, HolyWaterCost);
+
+        var xform = Transform(altar);
+        var newAltar = Spawn(BaseAltar, xform.Coordinates);
+        Transform(newAltar).LocalRotation = xform.LocalRotation;
+
+        _audio.PlayPvs(chaplain.HolyWaterSoundPath, newAltar);
+        _popup.PopupEntity(Loc.GetString("altar-holy-water-convert"), newAltar, user);
+        QueueDel(altar);
+        return true;
     }
 
     private bool IsConstructionTool(EntityUid item)
@@ -156,7 +191,7 @@ public sealed class SacrificeSystem : EntitySystem
         var transform = option.Transformation;
         FixedPoint2 totalCost = transform.PowerCost * option.Times;
 
-        if (chaplainComp.Power < totalCost)
+        if (chaplainComp.Faith < totalCost)
         {
             _popup.PopupEntity(Loc.GetString("chaplain-not-enough-power"), args.User, args.User);
             return;
@@ -178,8 +213,7 @@ public sealed class SacrificeSystem : EntitySystem
             QueueDel(args.Used);
         }
 
-        chaplainComp.Power -= totalCost;
-        UpdatePowerAlert(args.User, chaplainComp);
+        _chaplain.ChangeFaith((args.User, chaplainComp), -totalCost);
 
         for (int i = 0; i < option.Times; i++)
         {
@@ -191,24 +225,16 @@ public sealed class SacrificeSystem : EntitySystem
     {
         var transform = option.Transformation;
 
-        if (chaplainComp.Power < transform.PowerCost)
+        if (chaplainComp.Faith < transform.PowerCost)
         {
             _popup.PopupEntity(Loc.GetString("chaplain-not-enough-power"), args.User, args.User);
             return;
         }
 
-        chaplainComp.Power -= transform.PowerCost;
-        UpdatePowerAlert(args.User, chaplainComp);
+        _chaplain.ChangeFaith((args.User, chaplainComp), -transform.PowerCost);
 
         QueueDel(args.Used);
         ExecuteTransformation(altar, args, transform);
-    }
-
-    private void UpdatePowerAlert(EntityUid uid, ChaplainComponent component)
-    {
-        var level = (short)Math.Clamp(Math.Round(component.Power.Float()), 0, 5);
-        var alertType = _protoMan.Index<AlertPrototype>(component.Alert);
-        _alertsSystem.ShowAlert(uid, alertType, level);
     }
 
     private void ExecuteTransformation(EntityUid altar, InteractUsingEvent args, TransformationData transform)
@@ -227,31 +253,6 @@ public sealed class SacrificeSystem : EntitySystem
         {
             Spawn(transform.ResultProto, Transform(altar).Coordinates);
         }
-
-        ResetAltarToBase(altar);
-    }
-
-    private void ResetAltarToBase(EntityUid altar)
-    {
-        if (!TryComp<SacrificeComponent>(altar, out var sacrificeComp))
-            return;
-
-        if (string.IsNullOrEmpty(sacrificeComp.BaseAltarProto))
-            return;
-
-        var meta = MetaData(altar);
-        if (meta.EntityPrototype?.ID == sacrificeComp.BaseAltarProto)
-            return;
-
-        var xform = Transform(altar);
-        var coordinates = xform.Coordinates;
-        var rotation = xform.LocalRotation;
-
-        var newAltar = Spawn(sacrificeComp.BaseAltarProto, coordinates);
-        var newXform = Transform(newAltar);
-        newXform.LocalRotation = rotation;
-
-        QueueDel(altar);
     }
 
     private readonly struct SacrificeOption

@@ -3,6 +3,8 @@
   martialArtsForm: CorporateJudo
   roundstartCombos: CorporateJudoMoves
   baseDamageModifier: 5
+  projectileParry:
+    deflectChance: 0.15
 
 - type: comboList
   id: CorporateJudoMoves

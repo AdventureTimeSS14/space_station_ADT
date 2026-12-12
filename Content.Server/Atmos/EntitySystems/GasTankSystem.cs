@@ -27,6 +27,8 @@ public sealed partial class GasTankSystem : SharedGasTankSystem
 
     private const float ReleaseArea = 0.0005f; // About 5cm^2
 
+    private const float ValveOutputRate = 100f; // ADT-Tweak
+
     // A vector bias for throwing our gas tanks in radians. Averages about -43 degrees since the sprite is at a 45-degree angle.
     private static readonly Vector2 ThrowVector = new (-1.0f, -0.5f);
     private static readonly TimeSpan GasDirtyInterval = TimeSpan.FromSeconds(5);
@@ -109,7 +111,9 @@ public sealed partial class GasTankSystem : SharedGasTankSystem
         if (deltaP < entity.Comp.SafetyPressure)
             deltaP = Math.Min(entity.Comp.ReleasePressure, deltaP);
 
-        var removed = _atmosphereSystem.FlowGas(entity.Comp.Air, deltaP, dt, ReleaseArea);
+        // ADT-Tweak-Start
+        var removed = _atmosphereSystem.ReleaseGasAt(entity.Comp.Air, ValveOutputRate * dt, deltaP);
+        // ADT-Tweak-End
 
         if (removed == null)
             return;

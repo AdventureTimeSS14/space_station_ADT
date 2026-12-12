@@ -102,7 +102,7 @@
   - ADTPKAUpgradeChassisHyper
   position: 0,2
   requiredTech:
-  - SalvageWeapons
+  - ADTFiringPins
 
 - type: technology
   id: ADTAdvancedKineticModifications

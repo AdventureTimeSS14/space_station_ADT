@@ -8,6 +8,7 @@
             HorizontalAlignment="Center"
             VerticalAlignment="Center"
             MinSize="32 32"
+            Scale="2 2"
             />
     <!-- ADT-Tweak-Start: Use RichTextLabel for BBCode support -->
     <RichTextLabel Name="NameLabel"

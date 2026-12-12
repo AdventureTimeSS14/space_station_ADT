@@ -1,10 +1,12 @@
 using System.Linq;
 using Content.Server.Body;
+using Content.Shared.ADT.Chaplain.Components;
 using Content.Shared.ADT.Language;
 using Content.Shared.ADT.NightVision;
 using Content.Shared.ADT.Shadowling;
 using Content.Shared.Actions;
 using Content.Shared.Body;
+using Content.Shared.Cloning.Events;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Systems;
 using Content.Shared.Examine;
@@ -47,6 +49,7 @@ public sealed class ADTShadowlingSystem : EntitySystem
         SubscribeLocalEvent<ADTShadowlingThrallComponent, MapInitEvent>(OnThrallInit, after: [typeof(VisualBodySystem)]);
         SubscribeLocalEvent<ADTShadowlingThrallComponent, ComponentShutdown>(OnThrallShutdown);
         SubscribeLocalEvent<ADTShadowlingThrallComponent, ExaminedEvent>(OnThrallExamined);
+        SubscribeLocalEvent<ADTShadowlingThrallComponent, CloningEvent>(OnThrallCloning);
 
         SubscribeLocalEvent<ADTLesserShadowlingComponent, MapInitEvent>(OnLesserInit, after: [typeof(VisualBodySystem)]);
         SubscribeLocalEvent<ADTLesserShadowlingComponent, ComponentShutdown>(OnLesserShutdown);
@@ -129,7 +132,7 @@ public sealed class ADTShadowlingSystem : EntitySystem
             || HasComp<ADTAscendantShadowlingComponent>(target))
             return false;
 
-        if (IsMindShielded(target))
+        if (IsMindShielded(target) || HasComp<ChaplainComponent>(target))
             return false;
 
         var thrall = EnsureComp<ADTShadowlingThrallComponent>(target);
@@ -170,6 +173,19 @@ public sealed class ADTShadowlingSystem : EntitySystem
 
         if (TryComp<NightVisionComponent>(ent, out var nightVision) && !nightVision.Innate)
             RemCompDeferred<NightVisionComponent>(ent);
+    }
+
+    private void OnThrallCloning(Entity<ADTShadowlingThrallComponent> ent, ref CloningEvent args)
+    {
+        if (!args.Settings.EventComponents.Contains(Factory.GetRegistration(ent.Comp.GetType()).Name))
+            return;
+
+        var thrall = EnsureComp<ADTShadowlingThrallComponent>(args.CloneUid);
+        thrall.Master = ent.Comp.Master;
+        Dirty(args.CloneUid, thrall);
+
+        if (HasComp<ADTLesserShadowlingComponent>(ent))
+            EnsureComp<ADTLesserShadowlingComponent>(args.CloneUid);
     }
 
     private void OnThrallExamined(Entity<ADTShadowlingThrallComponent> ent, ref ExaminedEvent args)
