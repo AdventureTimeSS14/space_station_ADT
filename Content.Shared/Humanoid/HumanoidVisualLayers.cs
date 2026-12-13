@@ -35,6 +35,7 @@ namespace Content.Shared.Humanoid
         Ensnare,
         Fire,
         OverlayBandage, // for bandage (ADT)
+        Wings, // ADT-Tweak
 
     }
 }

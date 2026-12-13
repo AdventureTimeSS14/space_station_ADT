@@ -1,0 +1,38 @@
+- type: adtSocialPanel
+  id: Default
+  messageRange: 7
+  gestureRange: 1
+  telekinesisRange: 3
+  checkInterval: 0.5
+  actionCooldown: 2
+  reactionCooldown: 2
+  hiddenPrefixes: [adt-social-hidden-1, adt-social-hidden-2, adt-social-hidden-3, adt-social-hidden-4]
+  excludedNpcs:
+  - MobMonkey
+  - MobCockroach
+  - MobButterfly
+  - MobChicken
+  - MobCow
+  - MobCrab
+  - MobParrot
+  - MobSloth
+  - MobMouse
+  - MobGoat
+  - MobFrog
+  - MobSnake
+  - MobCorgi
+  - MobCat
+  preferredVoices: [MaleHuman, FemaleHuman, GeneralBodyEmotes]
+  soundCategories:
+  - name: adt-social-bank-synth
+    voices: [UnisexIPC, MaleIPC, FemaleIPC, XenoborgIPC, CuteIPC, UnisexSilicon, UnisexSiliconSyndicate, UnisexSiliconXenoborg]
+    emotes: [RobotBeep]
+  - name: adt-social-bank-body
+    voices: [GeneralBodyEmotes, DionaBodyEmotes, ReptilianBodyEmotes, MothBodyEmotes, ShadekinBodyEmotes]
+    emotes: [Clap, ClapSingle, Snap, Salute, Blink, Spit, Whistle, Thump, FlapWings, ADTCelecernClop]
+  - name: adt-social-bank-voice
+    emotes: [Laugh, Crying, Scream, Laugh-apathy, Crying-apathy, Scream-apathy]
+  - name: adt-social-bank-breath
+    emotes: [Gasp, Sigh, Cough, Sneeze, Yawn, Snore, DefaultDeathgasp, Sigh-apathy]
+  - name: adt-social-bank-creatures
+    emotes: [Meow, Mew, CatMeow, Purr, CatHisses, Growl, Bark, Howl, Whine, MonkeyScreeches, Snarl]

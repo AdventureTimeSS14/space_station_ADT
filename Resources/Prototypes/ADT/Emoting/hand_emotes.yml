@@ -1,10 +1,5 @@
 - type: handEmote
   id: Hug
-  name: adt-hand-emotes-hug-perform
-  icon:
-    sprite: ADT/Effects/hand_emotes.rsi
-    state: emote_hug
-  priority: 4
   performEffect: ADTEffectHug
   initiatorPerformEffect: ADTEffectHug
   requiresConsent: false
@@ -19,11 +14,6 @@
 
 - type: handEmote
   id: Handshake
-  name: adt-hand-emotes-handshake-perform
-  icon:
-    sprite: ADT/Effects/hand_emotes.rsi
-    state: emote_handshake
-  priority: 3
   effect: ADTEffectHandshake
   sound:
     path: /Audio/Effects/thudswoosh.ogg
@@ -37,11 +27,6 @@
 
 - type: handEmote
   id: Highfive
-  name: adt-hand-emotes-highfive-perform
-  icon:
-    sprite: ADT/Effects/hand_emotes.rsi
-    state: emote_highfive
-  priority: 2
   effect: ADTEffectHighfive
   sound:
     path: /Audio/Items/snap.ogg
@@ -55,11 +40,6 @@
 
 - type: handEmote
   id: Fistbump
-  name: adt-hand-emotes-fistbump-perform
-  icon:
-    sprite: ADT/Effects/hand_emotes.rsi
-    state: emote_fistbump
-  priority: 1
   effect: ADTEffectFistbump
   sound:
     path: /Audio/ADT/Effects/Emotes/thud.ogg
@@ -72,179 +52,88 @@
   othersMessage: adt-hand-emotes-fistbump
 
 - type: handEmote
-  id: PetTajaran
-  name: adt-hand-emotes-pet-perform
-  icon:
-    sprite: Effects/hearts.rsi
-    state: hearts
-  priority: 5
-  sound: /Audio/ADT/Felinid/cat_purr1.ogg
-  performEffect: EffectHearts
-  responderLunge: false
-  requiresConsent: false
-  initiatorMessage: petting-success-soft-floofy
-  responderMessage: adt-hand-emotes-pet-target
-  othersMessage: petting-success-soft-floofy-others
-  targetSpecies:
-  - TajaranSpecies
-
-- type: handEmote
-  id: PetFelinid
-  name: adt-hand-emotes-pet-perform
-  icon:
-    sprite: Effects/hearts.rsi
-    state: hearts
-  priority: 5
-  sound: /Audio/ADT/Felinid/cat_purr1.ogg
-  performEffect: EffectHearts
+  id: BasePet
+  abstract: true
   responderLunge: false
   requiresConsent: false
   initiatorMessage: petting-success-generic
   responderMessage: adt-hand-emotes-pet-target
   othersMessage: adt-hand-emotes-pet-others
-  targetSpecies:
-  - Felinid
-
-- type: handEmote
-  id: PetFloofy
-  name: adt-hand-emotes-pet-perform
-  icon:
-    sprite: Effects/hearts.rsi
-    state: hearts
-  priority: 5
-  sound: /Audio/Effects/thudswoosh.ogg
-  responderLunge: false
-  requiresConsent: false
-  initiatorMessage: petting-success-soft-floofy
-  responderMessage: adt-hand-emotes-pet-target
-  othersMessage: petting-success-soft-floofy-others
-  targetSpecies:
-  - Shadekin
-  - VulpkaninSpecies
-  - Moth
-
-- type: handEmote
-  id: PetResomi
-  name: adt-hand-emotes-pet-perform
-  icon:
-    sprite: Effects/hearts.rsi
-    state: hearts
-  priority: 5
-  responderLunge: false
-  requiresConsent: false
-  initiatorMessage: petting-success-resomi
-  responderMessage: adt-hand-emotes-pet-target
-  othersMessage: petting-success-resomi-others
-  targetSpecies:
-  - Resomi
-
-- type: handEmote
-  id: PetIPC
-  name: adt-hand-emotes-pet-perform
-  icon:
-    sprite: Effects/hearts.rsi
-    state: hearts
-  priority: 5
-  sound: /Audio/Effects/thudswoosh.ogg
-  responderLunge: false
-  requiresConsent: false
-  initiatorMessage: petting-success-ipc
-  responderMessage: adt-hand-emotes-pet-target
-  othersMessage: petting-success-ipc-others
-  targetSpecies:
-  - IPC
-
-- type: handEmote
-  id: PetReptilian
-  name: adt-hand-emotes-pet-perform
-  icon:
-    sprite: Effects/hearts.rsi
-    state: hearts
-  priority: 5
-  sound: /Audio/Effects/thudswoosh.ogg
-  responderLunge: false
-  requiresConsent: false
-  initiatorMessage: petting-success-reptilian
-  responderMessage: adt-hand-emotes-pet-target
-  othersMessage: petting-success-reptilian-others
-  targetSpecies:
-  - Reptilian
-
-- type: handEmote
-  id: PetSlime
-  name: adt-hand-emotes-pet-perform
-  icon:
-    sprite: Effects/hearts.rsi
-    state: hearts
-  priority: 5
-  sound: /Audio/Effects/thudswoosh.ogg
-  responderLunge: false
-  requiresConsent: false
-  initiatorMessage: petting-success-slime-person
-  responderMessage: adt-hand-emotes-pet-target
-  othersMessage: petting-success-slime-person-others
-  targetSpecies:
-  - SlimePerson
-
-- type: handEmote
-  id: PetDiona
-  name: adt-hand-emotes-pet-perform
-  icon:
-    sprite: Effects/hearts.rsi
-    state: hearts
-  priority: 5
-  sound: /Audio/Effects/thudswoosh.ogg
-  responderLunge: false
-  requiresConsent: false
-  initiatorMessage: petting-success-diona
-  responderMessage: adt-hand-emotes-pet-target
-  othersMessage: petting-success-diona-others
-  targetSpecies:
-  - Diona
-
-- type: handEmote
-  id: PetVox
-  name: adt-hand-emotes-pet-perform
-  icon:
-    sprite: Effects/hearts.rsi
-    state: hearts
-  priority: 5
-  sound: /Audio/Effects/thudswoosh.ogg
-  responderLunge: false
-  requiresConsent: false
-  initiatorMessage: petting-success-vox
-  responderMessage: adt-hand-emotes-pet-target
-  othersMessage: petting-success-vox-others
-  targetSpecies:
-  - Vox
-
-- type: handEmote
-  id: PetNovakid
-  name: adt-hand-emotes-pet-perform
-  icon:
-    sprite: Effects/hearts.rsi
-    state: hearts
-  priority: 5
-  sound: /Audio/Effects/thudswoosh.ogg
-  responderLunge: false
-  requiresConsent: false
-  initiatorMessage: petting-success-novakid
-  responderMessage: adt-hand-emotes-pet-target
-  othersMessage: petting-success-novakid-others
-  targetSpecies:
-  - NovakidSpecies
 
 - type: handEmote
   id: Pet
-  name: adt-hand-emotes-pet-perform
-  icon:
-    sprite: Effects/hearts.rsi
-    state: hearts
-  priority: 5
-  fallback: true
-  requiresConsent: false
-  responderLunge: false
+  parent: BasePet
   sound: /Audio/Effects/thudswoosh.ogg
-  initiatorMessage: petting-success-generic
-  responderMessage: adt-hand-emotes-pet-target
-  othersMessage: adt-hand-emotes-pet-others
+  variants:
+    TajaranSpecies: PetTajaran
+    Felinid: PetFelinid
+    Shadekin: PetFloofy
+    VulpkaninSpecies: PetFloofy
+    Moth: PetFloofy
+    Resomi: PetResomi
+    IPC: PetIPC
+    Reptilian: PetReptilian
+    SlimePerson: PetSlime
+    Diona: PetDiona
+    Vox: PetVox
+    NovakidSpecies: PetNovakid
+
+- type: handEmote
+  id: PetFelinid
+  parent: BasePet
+  sound: /Audio/ADT/Felinid/cat_purr1.ogg
+  performEffect: EffectHearts
+
+- type: handEmote
+  id: PetTajaran
+  parent: PetFelinid
+  initiatorMessage: petting-success-soft-floofy
+  othersMessage: petting-success-soft-floofy-others
+
+- type: handEmote
+  id: PetFloofy
+  parent: Pet
+  initiatorMessage: petting-success-soft-floofy
+  othersMessage: petting-success-soft-floofy-others
+
+- type: handEmote
+  id: PetResomi
+  parent: BasePet
+  initiatorMessage: petting-success-resomi
+  othersMessage: petting-success-resomi-others
+
+- type: handEmote
+  id: PetIPC
+  parent: Pet
+  initiatorMessage: petting-success-ipc
+  othersMessage: petting-success-ipc-others
+
+- type: handEmote
+  id: PetReptilian
+  parent: Pet
+  initiatorMessage: petting-success-reptilian
+  othersMessage: petting-success-reptilian-others
+
+- type: handEmote
+  id: PetSlime
+  parent: Pet
+  initiatorMessage: petting-success-slime-person
+  othersMessage: petting-success-slime-person-others
+
+- type: handEmote
+  id: PetDiona
+  parent: Pet
+  initiatorMessage: petting-success-diona
+  othersMessage: petting-success-diona-others
+
+- type: handEmote
+  id: PetVox
+  parent: Pet
+  initiatorMessage: petting-success-vox
+  othersMessage: petting-success-vox-others
+
+- type: handEmote
+  id: PetNovakid
+  parent: Pet
+  initiatorMessage: petting-success-novakid
+  othersMessage: petting-success-novakid-others

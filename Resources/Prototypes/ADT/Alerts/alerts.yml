@@ -153,14 +153,6 @@
   minSeverity: 0
   maxSeverity: 5
 
-- type: alert
-  id: ADTPickupHumans
-  icons:
-  - sprite: /Textures/ADT/Alerts/pickup_entity.rsi
-    state: take_entity
-  name: alerts-pickup-name
-  description: alerts-pickup-desc
-
 # ADT Heretic: алерт Покрова тени
 - type: alert
   id: ShadowCloak

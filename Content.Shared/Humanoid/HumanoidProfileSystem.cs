@@ -86,6 +86,9 @@ public sealed partial class HumanoidProfileSystem : EntitySystem
 
         _language.SelectDefaultLanguage(ent);
         _language.UpdateUi(ent);
+
+        var profileLoaded = new HumanoidProfileLoadedEvent(profile);
+        RaiseLocalEvent(ent, ref profileLoaded);
         // ADT-Tweak-End
     }
 

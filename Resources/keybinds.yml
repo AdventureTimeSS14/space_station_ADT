@@ -674,6 +674,12 @@ binds:
   type: State
   key: Q
   priority: 1
+- function: OpenSocialPanel # ADT-Interactions
+  type: State
+  key: MouseLeft
+  mod1: Shift
+  mod2: Control
+  canFocus: true
 - function: ADTDoorEmergencyAccess # Нужно для ИИ и боргов.
   type: State
   key: MouseLeft

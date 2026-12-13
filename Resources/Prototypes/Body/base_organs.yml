@@ -68,6 +68,7 @@
       layers:
       - Chest
       - Tail
+      - Wings # ADT-Tweak
       - Overlay
       - TailOverlay
 #      - UndergarmentTop # ADT-Tweak

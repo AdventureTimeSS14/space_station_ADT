@@ -1,0 +1,238 @@
+# Range 1 means normal SS14 interaction reach. Other values are in tiles.
+- type: adtSocialInteraction
+  id: Handshake
+  icon: people
+  handEmote: Handshake
+  name: adt-social-handshake
+  messages: [adt-social-handshake-text]
+  user: Hands
+  target: Hands
+
+- type: adtSocialInteraction
+  id: Pat
+  name: adt-social-pat
+  messages: [adt-social-pat-text]
+  user: Hands
+  soundId: Hug
+
+- type: adtSocialInteraction
+  id: Cheer
+  icon: face
+  name: adt-social-cheer
+  messages: [adt-social-cheer-text]
+  user: Mouth
+  range: 25
+  soundId: Whistle
+
+- type: adtSocialInteraction
+  id: HighFive
+  icon: people
+  handEmote: Highfive
+  name: adt-social-highfive
+  messages: [adt-social-highfive-text]
+  user: Hands
+  target: Hands
+
+- type: adtSocialInteraction
+  id: HeadPat
+  reaction: Pet
+  handEmote: Pet
+  name: adt-social-headpat
+  messages: [adt-social-headpat-text]
+  user: Hands
+
+- type: adtSocialInteraction
+  id: FistBump
+  icon: people
+  handEmote: Fistbump
+  name: adt-social-fistbump
+  messages: [adt-social-fistbump-text]
+  user: Hands
+  target: Hands
+
+- type: adtSocialInteraction
+  id: PinkyPromise
+  icon: people
+  name: adt-social-pinky
+  messages: [adt-social-pinky-text]
+  user: Hands
+  target: Hands
+
+- type: adtSocialInteraction
+  id: HoldHand
+  icon: heart
+  name: adt-social-holdhand
+  messages: [adt-social-holdhand-text]
+  user: Hands
+  target: Hands
+  soundId: Hug
+
+- type: adtSocialInteraction
+  id: Salute
+  name: adt-social-salute
+  messages: [adt-social-salute-text]
+  user: Hands
+  range: 25
+  soundId: Salute
+
+- type: adtSocialInteraction
+  id: HandWave
+  name: adt-social-wave
+  messages: [adt-social-wave-text]
+  user: Hands
+  range: 25
+
+- type: adtSocialInteraction
+  id: Bird
+  name: adt-social-bird
+  messages: [adt-social-bird-text]
+  user: Hands
+  range: 25
+  sound: { path: /Audio/ADT/Effects/Emotes/thud.ogg }
+
+- type: adtSocialInteraction
+  id: Sniff
+  icon: face
+  name: adt-social-sniff
+  messages: [adt-social-sniff-text]
+  sound: { path: /Audio/ADT/Voice/Celecern/snort-1.ogg }
+
+- type: adtSocialInteraction
+  id: Lick
+  icon: face
+  name: adt-social-lick
+  messages: [adt-social-lick-text]
+  user: Mouth
+  sound: { path: /Audio/Items/drink.ogg }
+
+- type: adtSocialInteraction
+  id: Cuddle
+  icon: heart
+  reaction: Hug
+  handEmote: Hug
+  name: adt-social-cuddle
+  messages:
+  - adt-social-cuddle-1
+  - adt-social-cuddle-2
+  - adt-social-cuddle-3
+  - adt-social-cuddle-4
+  - adt-social-cuddle-5
+  - adt-social-cuddle-6
+  - adt-social-cuddle-7
+  - adt-social-cuddle-8
+  - adt-social-cuddle-9
+  - adt-social-cuddle-10
+  - adt-social-cuddle-11
+  user: Hands
+
+- type: adtSocialInteraction
+  id: Scratch
+  icon: paw
+  name: adt-social-scratch
+  messages: [adt-social-scratch-1, adt-social-scratch-2, adt-social-scratch-3, adt-social-scratch-4, adt-social-scratch-5]
+  soundId: Hug
+
+- type: adtSocialInteraction
+  id: NeckScratch
+  icon: paw
+  name: adt-social-neck
+  messages: [adt-social-neck-1, adt-social-neck-2, adt-social-neck-3, adt-social-neck-4, adt-social-neck-5]
+  user: Hands
+  soundId: Hug
+
+- type: adtSocialInteraction
+  id: EarScratch
+  icon: paw
+  name: adt-social-ear
+  messages: [adt-social-ear-1, adt-social-ear-2, adt-social-ear-3, adt-social-ear-4, adt-social-ear-5]
+  user: Hands
+  soundId: Hug
+
+- type: adtSocialInteraction
+  id: CarryFaceToFace
+  icon: carry
+  name: adt-social-face
+  messages: [adt-social-face-text]
+  user: Hands
+  carry: { faceToFace: true }
+  soundId: Hug
+
+- type: adtSocialInteraction
+  id: CarryPrincess
+  icon: carry
+  name: adt-social-princess
+  messages: [adt-social-princess-text]
+  user: Hands
+  carry: { hands: 2 }
+  soundId: Hug
+
+- type: adtSocialInteraction
+  id: PetTail
+  name: adt-social-pet-tail
+  messages: [adt-social-pet-tail-text]
+  user: Hands
+  target: Tail
+  reaction: PetTail
+  soundId: Hug
+
+- type: adtSocialInteraction
+  id: TailHug
+  icon: heart
+  name: adt-social-tailhug
+  messages: [adt-social-tailhug-text]
+  user: Tail
+  soundId: Hug
+
+- type: adtSocialInteraction
+  id: TailWeave
+  icon: paw
+  name: adt-social-tailweave
+  messages: [adt-social-tailweave-text]
+  user: Tail
+  target: Tail
+  soundId: Hug
+
+- type: adtSocialInteraction
+  id: SelfHugTail
+  icon: heart
+  name: adt-social-selftail
+  messages: [adt-social-selftail-text]
+  scope: Self
+  user: Tail
+  soundId: Hug
+
+- type: adtSocialInteraction
+  id: PetWings
+  name: adt-social-pet-wings
+  messages: [adt-social-pet-wings-text]
+  user: Hands
+  target: Wings
+  reaction: PetWings
+  soundId: Hug
+
+- type: adtSocialInteraction
+  id: WingHug
+  icon: heart
+  name: adt-social-wing-hug
+  messages: [adt-social-wing-hug-text]
+  user: Wings
+  reaction: Hug
+  soundId: Hug
+
+- type: adtSocialInteraction
+  id: WingTouch
+  icon: people
+  name: adt-social-wing-touch
+  messages: [adt-social-wing-touch-text]
+  user: Wings
+  target: Wings
+  soundId: Hug
+
+- type: adtSocialInteraction
+  id: SelfWrapWings
+  icon: heart
+  name: adt-social-self-wings
+  messages: [adt-social-self-wings-text]
+  scope: Self
+  user: Wings
+  soundId: Hug
