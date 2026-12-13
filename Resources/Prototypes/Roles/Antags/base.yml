@@ -117,3 +117,8 @@
   id: RestrictedAntag
   jobBlacklist:
   - TramDriver
+  # ADT-Tweak start
+  components:
+  - type: ADTVirusImmune
+    absolute: true
+  # ADT-Tweak end
