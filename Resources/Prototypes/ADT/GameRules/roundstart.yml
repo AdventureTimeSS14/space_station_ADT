@@ -112,47 +112,18 @@
     antags:
     - !type:LinearAntagCount
       proto: Traitor
-      playerRatio: 15
+      playerRatio: 20
       range:
         min: 1
-        max: 4
+        max: 3
   - type: AntagRandomObjectives
     sets:
     - groups: TraitorLightObjectiveGroups
       maxPicks: 2
     maxDifficulty: 8
-
-- type: entityTable
-  id: TraitorLightGameRulesTable
-  table: !type:AllSelector
-    children:
-      - !type:NestedSelector
-        tableId: BasicCalmEventsTable
-      - !type:NestedSelector
-        tableId: BasicAntagEventsTable
-      - id: ParadoxCloneSpawn
-      - id: SleeperAgentsLight
-      - id: LoneOpsSpawn
-      - id: VoxRaidersEvent
-      - !type:NestedSelector
-        tableId: DerelictBorgEventTable
-      - !type:NestedSelector
-        tableId: CargoGiftsTable
-      - !type:NestedSelector
-        tableId: CalmPestEventsTable
-      - !type:NestedSelector
-        tableId: SpicyPestEventsTable
-
-- type: entity
-  id: TraitorLightStationEventScheduler
-  parent: BaseGameRule
-  components:
-  - type: BasicStationEventScheduler
-    scheduledGameRules: !type:NestedSelector
-      tableId: TraitorLightGameRulesTable
-    minMaxEventTiming:
-      min: 300
-      max: 900
+  - type: AntagDelayedObjectives
+    sets: []
+    maxDifficulty: 0
 
 #Пары из антагов
 - type: entity
@@ -187,9 +158,10 @@
     antags:
     - !type:LinearAntagCount
       proto: Traitor
+      playerRatio: 25
       range:
         min: 1
-        max: 4
+        max: 2
 
 - type: entity
   parent: BaseHereticRule
@@ -220,10 +192,26 @@
     antags:
     - !type:LinearAntagCount
       proto: Heretic
-      playerRatio: 15
+      playerRatio: 40
       range:
         min: 1
-        max: 4
+        max: 2
+
+- type: entity
+  parent: Changeling
+  id: ChangelingTripleGameRule
+  components:
+  - type: GameRule
+    minPlayers: 25
+  - type: AntagSelection
+    agentName: changeling-round-end-agent-name
+    antags:
+    - !type:LinearAntagCount
+      proto: Changeling
+      playerRatio: 30
+      range:
+        min: 1
+        max: 2
 
 - type: entity
   parent: BaseGameRule
@@ -247,12 +235,8 @@
     agentName: thief-round-end-agent-name
     lateJoinAdditional: true
     antags:
-    - !type:LinearAntagCount
+    - !type:FixedAntagCount
       proto: Thief
-      playerRatio: 20
-      range:
-        min: 1
-        max: 2
 
 
 #этот геймрул сделан только для выдачи трейтора
@@ -317,3 +301,83 @@
     - ADTSpawnPointGhostBlobRat
     playersPerCarrierBlob: 30
     maxCarrierBlob: 1
+
+# Выживание
+- type: entityTable
+  id: ADTSurvivalCalmGameRulesTable
+  table: !type:AllSelector
+    children:
+      - !type:NestedSelector
+        tableId: BasicCalmEventsTable
+      - !type:NestedSelector
+        tableId: CalmPestEventsTable
+      - !type:NestedSelector
+        tableId: CargoGiftsTable
+
+- type: entityTable
+  id: ADTSurvivalSpicyGameRulesTable
+  table: !type:AllSelector
+    children:
+      - !type:NestedSelector
+        tableId: SpicyPestEventsTable
+      - !type:NestedSelector
+        tableId: BasicAntagEventsTable
+
+- type: entity
+  id: ADTSurvivalCalmScheduler
+  parent: BaseGameRule
+  components:
+  - type: RampingStationEventScheduler
+    scheduledGameRules: !type:NestedSelector
+      tableId: ADTSurvivalCalmGameRulesTable
+
+- type: entity
+  id: ADTSurvivalSpicyScheduler
+  parent: BaseGameRule
+  components:
+  - type: GameRule
+    delay:
+      min: 1500
+      max: 2100
+  - type: BasicStationEventScheduler
+    minimumTimeUntilFirstEvent: 30
+    maximumSpanUntilFirstEvent: 120
+    minMaxEventTiming:
+      min: 300
+      max: 600
+    scheduledGameRules: !type:NestedSelector
+      tableId: ADTSurvivalSpicyGameRulesTable
+
+- type: entity
+  id: ADTSurvivalDeadlyScheduler
+  parent: BaseGameRule
+  components:
+  - type: GameRule
+    delay:
+      min: 3000
+      max: 3600
+  - type: BasicStationEventScheduler
+    minimumTimeUntilFirstEvent: 30
+    maximumSpanUntilFirstEvent: 120
+    minMaxEventTiming:
+      min: 420
+      max: 780
+    scheduledGameRules: !type:NestedSelector
+      tableId: ModerateAntagEventsTable
+
+- type: entity
+  id: ADTSurvivalMeteorScheduler
+  parent: BaseGameRule
+  components:
+  - type: GameRule
+    delay:
+      min: 3000
+      max: 3600
+  - type: BasicStationEventScheduler
+    minimumTimeUntilFirstEvent: 120
+    maximumSpanUntilFirstEvent: 300
+    minMaxEventTiming:
+      min: 600
+      max: 1200
+    scheduledGameRules: !type:NestedSelector
+      tableId: BasicMeteorSwarmEventsTable

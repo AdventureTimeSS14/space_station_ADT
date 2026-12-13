@@ -217,6 +217,20 @@
 
 - type: loadout
   sponsorOnly: true
+  id: ADTPlushieEvilSovietBunny
+  storage:
+    back:
+    - ADTPlushieEvilSovietBunny
+
+- type: loadout
+  sponsorOnly: true
+  id: ADTPlushieKindSovietBunny
+  storage:
+    back:
+    - ADTPlushieKindSovietBunny
+
+- type: loadout
+  sponsorOnly: true
   id: ADTPlushieFlaio
   storage:
     back:
@@ -256,3 +270,10 @@
   storage:
     back:
     - ADTPlushieMilkyWay
+
+- type: loadout
+  sponsorOnly: true
+  id: ADTPlushieSupernova
+  storage:
+    back:
+    - ADTPlushieSupernova
