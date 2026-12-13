@@ -2,17 +2,26 @@
     xmlns:gfx="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client"
     xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
     Title="{Loc 'adt-custom-emotes-title'}"
-    MinSize="420 360"
-    SetSize="420 420">
+    MinSize="420 460"
+    SetSize="460 560">
 
     <BoxContainer Orientation="Vertical" Margin="10" SeparationOverride="6" VerticalExpand="True">
         <RichTextLabel Name="HintLabel" />
 
+        <Label Text="{Loc 'adt-custom-emotes-section-emotes'}" StyleClasses="LabelSubText"/>
         <PanelContainer VerticalExpand="True">
             <PanelContainer.PanelOverride>
                 <gfx:StyleBoxFlat BackgroundColor="#323446"/>
             </PanelContainer.PanelOverride>
             <TextEdit Name="EntriesEdit" VerticalExpand="True" Margin="5 5"/>
+        </PanelContainer>
+
+        <Label Text="{Loc 'adt-custom-emotes-section-replacements'}" StyleClasses="LabelSubText"/>
+        <PanelContainer VerticalExpand="True">
+            <PanelContainer.PanelOverride>
+                <gfx:StyleBoxFlat BackgroundColor="#323446"/>
+            </PanelContainer.PanelOverride>
+            <TextEdit Name="ReplacementsEdit" VerticalExpand="True" Margin="5 5"/>
         </PanelContainer>
 
         <Label Name="StatusLabel"/>

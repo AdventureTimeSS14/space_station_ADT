@@ -1,4 +1,5 @@
 using System.Text.RegularExpressions;
+using Content.Shared.Chat;
 
 namespace Content.Client.ADT.Chat;
 
@@ -31,16 +32,26 @@ public static class CustomEmoteParser
         return parsed;
     }
 
-    public static List<(Regex Regex, string Emote)> Parse(string raw)
+    public static List<(Regex Regex, string Value)> Parse(string raw)
+    {
+        return Build(raw, BuildTriggerRegex);
+    }
+
+    public static List<(Regex Regex, string Value)> ParseReplacements(string raw)
+    {
+        return Build(raw, BuildReplacementRegex);
+    }
+
+    private static List<(Regex Regex, string Value)> Build(string raw, Func<string, Regex> build)
     {
         var result = new List<(Regex, string)>();
         var parsed = ParseEntries(raw);
 
         parsed.Sort((a, b) => b.Trigger.Length.CompareTo(a.Trigger.Length));
 
-        foreach (var (trigger, emote) in parsed)
+        foreach (var (trigger, value) in parsed)
         {
-            result.Add((BuildTriggerRegex(trigger), emote));
+            result.Add((build(trigger), value));
         }
 
         return result;
@@ -71,8 +82,60 @@ public static class CustomEmoteParser
             RegexOptions.RightToLeft | RegexOptions.IgnoreCase);
     }
 
+    /// <summary>
+    /// В отличие от <see cref="BuildTriggerRegex"/> не съедает соседние пробелы и знаки препинания:
+    /// триггер подменяется на месте.
+    /// </summary>
+    public static Regex BuildReplacementRegex(string trigger)
+    {
+        return new Regex(
+            $@"(?<![\p{{L}}\p{{N}}]){Regex.Escape(trigger)}(?![\p{{L}}\p{{N}}])",
+            RegexOptions.IgnoreCase);
+    }
+
+    /// <summary>
+    /// Префикс канала остаётся в тексте для Рядом и Радио, поэтому автозамены к нему не применяются:
+    /// иначе короткий триггер съест ключ канала.
+    /// </summary>
+    public static int BodyStart(ChatSelectChannel channel, string text)
+    {
+        if (text.Length == 0)
+            return 0;
+
+        if (channel == ChatSelectChannel.Radio)
+        {
+            return text[0] is SharedChatSystem.RadioChannelPrefix or SharedChatSystem.RadioChannelAltPrefix
+                ? Math.Min(2, text.Length)
+                : 1;
+        }
+
+        if (channel == ChatSelectChannel.Local && text[0] == SharedChatSystem.LocalPrefix)
+            return 1;
+
+        return 0;
+    }
+
+    public static string ApplyReplacements(
+        IReadOnlyList<(Regex Regex, string Value)> entries,
+        string text,
+        int start = 0)
+    {
+        if (entries.Count == 0 || start >= text.Length)
+            return text;
+
+        var prefix = text[..start];
+        var body = text[start..];
+
+        foreach (var (regex, value) in entries)
+        {
+            body = regex.Replace(body, value.Replace("$", "$$"));
+        }
+
+        return prefix + body;
+    }
+
     public static bool TryApply(
-        IReadOnlyList<(Regex Regex, string Emote)> entries,
+        IReadOnlyList<(Regex Regex, string Value)> entries,
         string text,
         out string cleaned,
         out string? emote)

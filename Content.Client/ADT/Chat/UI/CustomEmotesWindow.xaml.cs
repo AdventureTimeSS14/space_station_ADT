@@ -8,7 +8,7 @@ namespace Content.Client.ADT.Chat.UI;
 [GenerateTypedNameReferences]
 public sealed partial class CustomEmotesWindow : FancyWindow
 {
-    public event Func<string, bool>? OnApply;
+    public event Func<string, string, bool>? OnApply;
 
     public CustomEmotesWindow()
     {
@@ -16,29 +16,44 @@ public sealed partial class CustomEmotesWindow : FancyWindow
 
         HintLabel.SetMessage(Loc.GetString("adt-custom-emotes-hint"));
         EntriesEdit.Placeholder = new Rope.Leaf(Loc.GetString("adt-custom-emotes-placeholder"));
+        ReplacementsEdit.Placeholder = new Rope.Leaf(Loc.GetString("adt-custom-replacements-placeholder"));
 
         EntriesEdit.OnTextChanged += _ => UpdateStatus();
+        ReplacementsEdit.OnTextChanged += _ => UpdateStatus();
         ApplyButton.OnPressed += _ =>
         {
-            if (OnApply?.Invoke(Rope.Collapse(EntriesEdit.TextRope)) == false)
+            var applied = OnApply?.Invoke(
+                Rope.Collapse(EntriesEdit.TextRope),
+                Rope.Collapse(ReplacementsEdit.TextRope));
+
+            if (applied == false)
                 StatusLabel.Text = Loc.GetString("adt-custom-emotes-status-save-failed");
         };
     }
 
-    public void SetEntries(string raw)
+    public void SetEntries(string emotes, string replacements)
     {
-        EntriesEdit.TextRope = new Rope.Leaf(raw);
+        EntriesEdit.TextRope = new Rope.Leaf(emotes);
+        ReplacementsEdit.TextRope = new Rope.Leaf(replacements);
         UpdateStatus();
     }
 
     private void UpdateStatus()
     {
-        var raw = Rope.Collapse(EntriesEdit.TextRope);
-        var valid = CustomEmoteParser.Parse(raw).Count;
-        var bad = CustomEmoteParser.CountInvalidLines(raw);
+        var emotes = Rope.Collapse(EntriesEdit.TextRope);
+        var replacements = Rope.Collapse(ReplacementsEdit.TextRope);
+
+        var valid = CustomEmoteParser.Parse(emotes).Count;
+        var validReplacements = CustomEmoteParser.ParseReplacements(replacements).Count;
+        var bad = CustomEmoteParser.CountInvalidLines(emotes) + CustomEmoteParser.CountInvalidLines(replacements);
 
         StatusLabel.Text = bad == 0
-            ? Loc.GetString("adt-custom-emotes-status", ("count", valid))
-            : Loc.GetString("adt-custom-emotes-status-bad", ("count", valid), ("bad", bad));
+            ? Loc.GetString("adt-custom-emotes-status",
+                ("count", valid),
+                ("replacements", validReplacements))
+            : Loc.GetString("adt-custom-emotes-status-bad",
+                ("count", valid),
+                ("replacements", validReplacements),
+                ("bad", bad));
     }
 }

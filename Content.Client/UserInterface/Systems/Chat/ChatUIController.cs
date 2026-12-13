@@ -769,6 +769,16 @@ public sealed partial class ChatUIController : UIController
         }
 
         // ADT-Tweak-Start
+        text = ApplyCustomReplacements(prefixChannel == 0 ? channel : prefixChannel, text);
+
+        if (text.Length > MaxMessageLength)
+        {
+            box.AddLine(
+                Loc.GetString("chat-manager-max-message-length", ("maxMessageLength", MaxMessageLength)),
+                Color.Orange);
+            return;
+        }
+
         if (TrySendEmoteMode(box, prefixChannel == 0 ? channel : prefixChannel, text))
             return;
 
