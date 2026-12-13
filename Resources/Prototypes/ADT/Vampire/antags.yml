@@ -35,6 +35,8 @@
     - Silicon
     - NovakidGlowing
   components:
+  - type: ADTVirusImmune
+    absolute: true
   - type: HolyAffected
     piercing: false
     bibleSmite: true
