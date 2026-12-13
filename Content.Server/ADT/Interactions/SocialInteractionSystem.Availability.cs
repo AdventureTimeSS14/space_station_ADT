@@ -43,10 +43,11 @@ public sealed partial class SocialInteractionSystem
         _emotes = ProtoMan.EnumeratePrototypes<EmotePrototype>().Where(IsPanelEmote).ToArray();
         _actions = ProtoMan.EnumeratePrototypes<SocialInteractionPrototype>().ToArray();
         _hasGestureActions = false;
-        _panelRange = Math.Max(Rules.TelekinesisRange, Rules.GestureRange);
+        _panelRange = SharedInteractionSystem.InteractionRange;
         foreach (var action in _actions)
         {
-            _panelRange = Math.Max(_panelRange, action.Range);
+            if (action.Range is { } range)
+                _panelRange = Math.Max(_panelRange, range);
             _hasGestureActions |= action.HandEmote != null;
         }
     }
@@ -98,6 +99,7 @@ public sealed partial class SocialInteractionSystem
         public readonly EntityUid User = user;
         public readonly EntityUid Target = target;
         public float DistanceSquared;
+        public bool InReach = true;
         public bool Blacklisted;
         public bool CanAct;
         public SocialRequirement UserParts;
@@ -106,15 +108,12 @@ public sealed partial class SocialInteractionSystem
         public bool PartnerAllowsCustom;
 
         public readonly bool Self => User == Target;
-        public readonly bool Adjacent => DistanceSquared <= SharedInteractionSystem.InteractionRangeSquared;
-
-        public readonly bool Meets(SocialScope scope, bool ownerIsTarget, int range, SocialRequirement from, SocialRequirement to)
+        public readonly bool Meets(SocialScope scope, bool ownerIsTarget, SocialRequirement from, SocialRequirement to)
         {
             if (scope == SocialScope.Self && !ownerIsTarget || scope == SocialScope.Others && ownerIsTarget)
                 return false;
 
-            return (from & UserParts) == from && (to & TargetParts) == to &&
-                   (range <= 1 ? Adjacent : DistanceSquared <= (float) range * range);
+            return (from & UserParts) == from && (to & TargetParts) == to;
         }
     }
 
@@ -129,10 +128,14 @@ public sealed partial class SocialInteractionSystem
         {
             var origin = _transform.GetMapCoordinates(user);
             var destination = _transform.GetMapCoordinates(target);
-            if (!origin.InRange(destination, _panelRange) || !_interaction.InRangeAndAccessible(user, target, _panelRange))
+            context.DistanceSquared = Vector2.DistanceSquared(origin.Position, destination.Position);
+            if (origin.MapId != destination.MapId || context.DistanceSquared > _panelRange * _panelRange ||
+                !_interaction.IsAccessible(user, target))
                 return false;
 
-            context.DistanceSquared = Vector2.DistanceSquared(origin.Position, destination.Position);
+            context.InReach = _interaction.InRangeUnobstructed(user, target);
+            if (!context.InReach && !_interaction.InRangeUnobstructed(user, target, _panelRange))
+                return false;
         }
 
         var playerTarget = HasComp<ActorComponent>(target);
@@ -144,8 +147,7 @@ public sealed partial class SocialInteractionSystem
 
         context.TargetParts = context.Self ? context.UserParts : GetCapabilities(target);
         TryComp(target, out context.Partner);
-        context.PartnerAllowsCustom = !playerTarget || context.Partner is { AllowCustom: true } partner &&
-            (context.Adjacent || partner.AllowRanged);
+        context.PartnerAllowsCustom = !playerTarget || context.Partner is { AllowCustom: true };
         return true;
     }
 
@@ -170,10 +172,12 @@ public sealed partial class SocialInteractionSystem
     }
 
     private static bool MeetsRequirements(in InteractionContext context, SocialInteractionPrototype action) =>
-        action.Messages.Count != 0 && context.Meets(action.Scope, context.Self, action.Range, action.User, action.Target);
+        action.Messages.Count != 0 &&
+        (action.Range is { } range ? context.DistanceSquared <= (float) range * range : context.InReach) &&
+        context.Meets(action.Scope, context.Self, action.User, action.Target);
 
     private bool MeetsCarryRequirements(in InteractionContext context, SocialInteractionPrototype action) =>
-        context.Adjacent && MeetsRequirements(context, action) && HasComp<HumanoidProfileComponent>(context.User);
+        context.InReach && MeetsRequirements(context, action) && HasComp<HumanoidProfileComponent>(context.User);
 
     private static bool IsPanelEmote(EmotePrototype emote) =>
         emote.Category != EmoteCategory.Invalid && emote.ChatTriggers.Count > 0;
@@ -203,7 +207,7 @@ public sealed partial class SocialInteractionSystem
             }
 
             PendingGestureComponent? incoming = null;
-            var canGesture = _hasGestureActions && CanGesture(context, out incoming);
+            var canGesture = _hasGestureActions && context.InReach && CanGesture(context.User, context.Target, out incoming);
             foreach (var action in _actions)
             {
                 if (!CanUseAction(context, action, canGesture, incoming, out var gesture))
@@ -225,13 +229,13 @@ public sealed partial class SocialInteractionSystem
     }
 
     private static bool CanUseCustom(in InteractionContext context, SocialPanelComponent comp) =>
-        context.PartnerAllowsCustom && comp.AllowCustom && (context.Adjacent || comp.AllowRanged);
+        context.InReach && context.PartnerAllowsCustom && comp.AllowCustom;
 
     private static void AddCustom(in InteractionContext context, SocialPanelComponent owner, bool ownerIsTarget, List<CustomInteraction> actions)
     {
         foreach (var action in owner.Actions.Values)
         {
-            if (context.Meets(action.Scope, ownerIsTarget, action.Range, action.User, action.Target))
+            if (context.Meets(action.Scope, ownerIsTarget, action.User, action.Target))
                 actions.Add(action);
         }
     }
@@ -263,7 +267,7 @@ public sealed partial class SocialInteractionSystem
             var prefix = own ? SocialPanelState.OwnPrefix : SocialPanelState.PartnerPrefix;
             if (!CanUseCustom(context, comp) || owner == null || !own && context.Self ||
                 !owner.Actions.GetAlternateLookup<ReadOnlySpan<char>>().TryGetValue(key.AsSpan(prefix.Length), out var custom) ||
-                !context.Meets(custom.Scope, !own || context.Self, custom.Range, custom.User, custom.Target))
+                !context.Meets(custom.Scope, !own || context.Self, custom.User, custom.Target))
                 return false;
 
             selection = new Selection(Custom: custom);
@@ -273,7 +277,7 @@ public sealed partial class SocialInteractionSystem
         if (!ProtoMan.TryIndex<SocialInteractionPrototype>(key, out var action))
             return false;
         PendingGestureComponent? incoming = null;
-        var canGesture = action.HandEmote != null && CanGesture(context, out incoming);
+        var canGesture = action.HandEmote != null && context.InReach && CanGesture(context.User, context.Target, out incoming);
         if (!CanUseAction(context, action, canGesture, incoming, out var gesture))
             return false;
 

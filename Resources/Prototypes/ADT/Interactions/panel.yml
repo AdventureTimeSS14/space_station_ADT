@@ -1,8 +1,6 @@
 - type: adtSocialPanel
   id: Default
   messageRange: 7
-  gestureRange: 1
-  telekinesisRange: 3
   checkInterval: 0.5
   actionCooldown: 2
   reactionCooldown: 2

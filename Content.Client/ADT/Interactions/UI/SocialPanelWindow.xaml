@@ -64,10 +64,6 @@
                             <Label Text="{Loc 'adt-social-require-target'}" StyleClasses="LabelSubText"/>
                         </BoxContainer>
                     </BoxContainer>
-                    <BoxContainer Name="RangeOptions" SeparationOverride="6">
-                        <Label Text="{Loc 'adt-social-distance'}"/>
-                        <OptionButton Name="Distance" StyleClasses="ButtonSquare" HorizontalExpand="True"/>
-                    </BoxContainer>
                     <Button Name="OpenSounds" MinHeight="28"/>
                     <RichTextLabel Name="SelectedSounds" StyleClasses="font-small" Modulate="LightGray"/>
                 </BoxContainer>
@@ -110,7 +106,6 @@
                 <PanelContainer StyleClasses="LowDivider"/>
                 <Label Text="{Loc 'adt-social-permissions'}" StyleClasses="LabelKeyText"/>
                 <CheckBox Name="AllowCustom" Text="{Loc 'adt-social-allow-custom'}"/>
-                <CheckBox Name="AllowRanged" Text="{Loc 'adt-social-allow-ranged'}"/>
                 <RichTextLabel Text="{Loc 'adt-social-consent-hint'}" StyleClasses="font-small" Modulate="LightGray"/>
                 <PanelContainer StyleClasses="LowDivider"/>
                 <Label Text="{Loc 'adt-social-reactions'}" StyleClasses="LabelKeyText"/>

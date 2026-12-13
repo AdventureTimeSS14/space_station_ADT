@@ -21,7 +21,7 @@
   name: adt-social-cheer
   messages: [adt-social-cheer-text]
   user: Mouth
-  range: 25
+  range: 10
   soundId: Whistle
 
 - type: adtSocialInteraction
@@ -72,7 +72,7 @@
   name: adt-social-salute
   messages: [adt-social-salute-text]
   user: Hands
-  range: 25
+  range: 10
   soundId: Salute
 
 - type: adtSocialInteraction
@@ -80,14 +80,14 @@
   name: adt-social-wave
   messages: [adt-social-wave-text]
   user: Hands
-  range: 25
+  range: 10
 
 - type: adtSocialInteraction
   id: Bird
   name: adt-social-bird
   messages: [adt-social-bird-text]
   user: Hands
-  range: 25
+  range: 10
   sound: { path: /Audio/ADT/Effects/Emotes/thud.ogg }
 
 - type: adtSocialInteraction

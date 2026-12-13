@@ -12,7 +12,6 @@ public sealed partial class SocialPanelSettings
     [DataField] public bool Compact;
     [DataField] public bool DynamicSize = true;
     [DataField] public bool AllowCustom = true;
-    [DataField] public bool AllowRanged;
     [DataField] public Dictionary<int, List<CustomInteraction>> Slots = new();
     [DataField] public Dictionary<int, Dictionary<string, SocialActionOverride>> Overrides = new();
     [DataField] public Dictionary<int, string> HugReactions = new();

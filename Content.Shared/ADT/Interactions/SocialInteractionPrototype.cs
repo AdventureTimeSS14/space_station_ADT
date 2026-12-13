@@ -55,7 +55,7 @@ public sealed partial class SocialInteractionPrototype : IPrototype
     [DataField] public SocialRequirement User;
     [DataField] public SocialRequirement Target;
     [DataField] public SocialScope Scope;
-    [DataField] public int Range = 1;
+    [DataField] public int? Range;
     [DataField] public SocialCarry? Carry;
     [DataField] public ProtoId<HandEmotePrototype>? HandEmote;
     [DataField] public SocialReaction Reaction;
@@ -74,8 +74,6 @@ public sealed partial class SocialPanelPrototype : IPrototype, ISerializationHoo
     [IdDataField] public string ID { get; private set; } = default!;
     [DataField] public HashSet<EntProtoId> ExcludedNpcs = new();
     [DataField(required: true)] public float MessageRange;
-    [DataField(required: true)] public float GestureRange;
-    [DataField(required: true)] public int TelekinesisRange;
     [DataField(required: true)] public TimeSpan CheckInterval;
     [DataField(required: true)] public TimeSpan ActionCooldown;
     [DataField(required: true)] public TimeSpan ReactionCooldown;
@@ -83,13 +81,10 @@ public sealed partial class SocialPanelPrototype : IPrototype, ISerializationHoo
     [DataField] public HashSet<ProtoId<EmoteSoundsPrototype>> PreferredVoices = new();
     [DataField] public List<SocialSoundCategory> SoundCategories = new();
 
-    public int MaxRange(SocialRequirement user, SocialRequirement target) =>
-        ((user | target) & SocialRequirement.Telekinesis) != 0 ? TelekinesisRange : 1;
-
     void ISerializationHooks.AfterDeserialization()
     {
         if (CheckInterval <= TimeSpan.Zero || ActionCooldown <= TimeSpan.Zero || ReactionCooldown < TimeSpan.Zero ||
-            GestureRange <= 0 || MessageRange <= 0 || TelekinesisRange < 1)
+            MessageRange <= 0)
             throw new InvalidDataException($"Invalid ranges or cooldowns on social panel {ID}.");
     }
 }

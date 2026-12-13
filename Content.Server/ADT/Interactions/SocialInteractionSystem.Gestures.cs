@@ -36,26 +36,13 @@ public sealed partial class SocialInteractionSystem
         SubscribeLocalEvent<PendingGestureComponent, ComponentShutdown>(OnGestureShutdown);
     }
 
-    private bool CanGesture(EntityUid user, EntityUid target, out PendingGestureComponent? incoming, bool checkRange = true)
+    private bool CanGesture(EntityUid user, EntityUid target, out PendingGestureComponent? incoming)
     {
         incoming = null;
         return user != target && HasComp<HandEmotesComponent>(user) && HasComp<HandEmotesComponent>(target) &&
                !HasComp<PendingGestureComponent>(user) &&
                (!TryComp(target, out incoming) || incoming.Target == user && incoming.Expires > _timing.CurTime) &&
-               _blocker.CanInteract(user, target) &&
-               (!checkRange || _interaction.InRangeUnobstructed(user, target, Rules.GestureRange));
-    }
-
-    private bool CanGesture(in InteractionContext context, out PendingGestureComponent? incoming)
-    {
-        var range = Rules.GestureRange;
-        if (context.DistanceSquared > range * range)
-        {
-            incoming = null;
-            return false;
-        }
-
-        return CanGesture(context.User, context.Target, out incoming);
+               _blocker.CanInteract(user, target);
     }
 
     private HandEmotePrototype? ResolveGesture(ProtoId<HandEmotePrototype> id, EntityUid target)
@@ -116,29 +103,22 @@ public sealed partial class SocialInteractionSystem
             return;
 
         args.Handled = true;
-        if (!TryGetContext(ent.Owner, args.User, out var context) ||
-            context.DistanceSquared > Rules.GestureRange * Rules.GestureRange ||
-            !_interaction.InRangeUnobstructed(args.User, ent.Owner, Rules.GestureRange))
-        {
-            _popup.PopupEntity(Loc.GetString("adt-hand-emotes-get-closer"), args.User, args.User);
-            return;
-        }
-        TryAnswerGesture(ent.Owner, args.User, offer, false, context, true);
+        TryAnswerGesture(ent.Owner, args.User, offer, false);
     }
 
-    private bool TryAnswerGesture(EntityUid user, EntityUid target, PendingGestureComponent offer, bool hidden,
-        InteractionContext? existingContext = null, bool rangeChecked = false)
+    private bool TryAnswerGesture(EntityUid user, EntityUid target, PendingGestureComponent offer, bool hidden)
     {
         if (offer.Target != target)
             return false;
 
-        InteractionContext context;
-        if (existingContext is { } cached)
-            context = cached;
-        else if (!TryGetContext(user, target, out context))
+        if (!TryGetContext(user, target, out var context) || !context.InReach ||
+            !_interaction.InRangeUnobstructed(target, user))
+        {
+            _popup.PopupEntity(Loc.GetString("adt-hand-emotes-get-closer"), target, target);
             return false;
+        }
 
-        if (!context.CanAct || !CanGesture(target, user, out _, !rangeChecked) ||
+        if (!context.CanAct || !CanGesture(target, user, out _) ||
             !_blocker.CanInteract(user, target) || !_blocker.CanEmote(target) ||
             !ProtoMan.TryIndex(offer.Action, out var action) || action.HandEmote is not { } id ||
             ResolveGesture(id, target) is not { RequiresConsent: true } gesture ||

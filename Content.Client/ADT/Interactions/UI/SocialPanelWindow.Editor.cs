@@ -57,16 +57,12 @@ public sealed partial class SocialPanelWindow
             if (!args.Pressed)
                 ScopeSelf.Pressed = true;
         };
-        for (var i = 1; i <= _system.Rules.TelekinesisRange; i++)
-            Distance.AddItem(Loc.GetString("adt-social-tiles", ("count", i)), i);
-        Distance.OnItemSelected += args => Distance.SelectId(args.Id);
 
         void AddRequirements(BoxContainer parent, Dictionary<SocialRequirement, CheckBox> boxes)
         {
             foreach (var (part, label) in PartNames)
             {
                 var box = new CheckBox { Text = Loc.GetString(label) };
-                box.OnToggled += _ => UpdateDistance();
                 parent.AddChild(box);
                 boxes.Add(part, box);
             }
@@ -163,15 +159,18 @@ public sealed partial class SocialPanelWindow
     {
         var sounds = action.Sounds.Count == 0 ? Loc.GetString("adt-social-none") :
             string.Join(", ", action.Sounds.Select(SoundName));
-        return Loc.GetString(ScopeNames[action.Scope]) + " · " + Requirements(action.User, action.Target, action.Range) +
+        return Loc.GetString(ScopeNames[action.Scope]) + " · " + Requirements(action.User, action.Target) +
                "\n" + Loc.GetString("adt-social-sounds", ("sounds", sounds));
     }
 
-    private static string Requirements(SocialRequirement user, SocialRequirement target, int range)
+    private static string Requirements(SocialRequirement user, SocialRequirement target, int? range = null)
     {
         string Parts(SocialRequirement parts) => parts == SocialRequirement.None ? Loc.GetString("adt-social-none") :
             string.Join(", ", PartNames.Where(p => (parts & p.Key) != 0).Select(p => Loc.GetString(p.Value)));
-        return Loc.GetString("adt-social-requirements", ("range", range), ("user", Parts(user)), ("target", Parts(target)));
+        var distance = range is { } tiles
+            ? Loc.GetString("adt-social-tiles", ("count", tiles))
+            : Loc.GetString("adt-social-in-reach");
+        return Loc.GetString("adt-social-requirements", ("range", distance), ("user", Parts(user)), ("target", Parts(target)));
     }
 
     private void EditRow(ActionRow item)
@@ -204,12 +203,10 @@ public sealed partial class SocialPanelWindow
         TextHint.Text = Loc.GetString("adt-social-text-hint");
         _scopeBeforeTarget = null;
         SelectedScope = action.Scope;
-        Distance.SelectId(action.Range);
         foreach (var (part, box) in _userParts)
             box.Pressed = (action.User & part) != 0;
         foreach (var (part, box) in _targetParts)
             box.Pressed = (action.Target & part) != 0;
-        UpdateDistance();
         ShowEditor(action.Message, action.Sounds);
     }
 
@@ -225,7 +222,7 @@ public sealed partial class SocialPanelWindow
         }
 
         _editorWindow.Title = Loc.GetString(_editing == null && _editingBase == null ? "adt-social-create" : "adt-social-edit");
-        ScopeOptions.Visible = PartOptions.Visible = RangeOptions.Visible = ActionName.Editable = _editingBase == null;
+        ScopeOptions.Visible = PartOptions.Visible = ActionName.Editable = _editingBase == null;
         ResetAction.Visible = _editingBase != null;
         Message.TextRope = new Rope.Leaf(message);
         Message.CursorPosition = default;
@@ -250,13 +247,6 @@ public sealed partial class SocialPanelWindow
                 value |= part;
         }
         return value;
-    }
-
-    private void UpdateDistance()
-    {
-        Distance.Disabled = _system.Rules.MaxRange(SelectedParts(_userParts), SelectedParts(_targetParts)) == 1;
-        if (Distance.Disabled)
-            Distance.SelectId(1);
     }
 
     private void UpdatePreview()
@@ -333,7 +323,6 @@ public sealed partial class SocialPanelWindow
             Name = ActionName.Text,
             Message = Rope.Collapse(Message.TextRope),
             Scope = SelectedScope,
-            Range = Distance.SelectedId,
             User = SelectedParts(_userParts),
             Target = SelectedParts(_targetParts),
             Sounds = _selectedSounds.ToList(),
@@ -341,7 +330,7 @@ public sealed partial class SocialPanelWindow
 
         var actions = _system.Actions;
         var index = _editing == null ? actions.Count : actions.IndexOf(_editing);
-        if (!action.Sanitize(_system.Sounds, _system.Rules) || index < 0 || index >= _system.Limit)
+        if (!action.Sanitize(_system.Sounds) || index < 0 || index >= _system.Limit)
         {
             Validation.Visible = true;
             Validation.Text = Loc.GetString("adt-social-invalid");

@@ -27,7 +27,6 @@ public sealed partial class CustomInteraction
     [DataField] public SocialScope Scope;
     [DataField] public SocialRequirement User;
     [DataField] public SocialRequirement Target;
-    [DataField] public int Range = 1;
     [DataField] public List<string> Sounds = new();
 
     [NonSerialized] private string[]? _variants;
@@ -39,9 +38,9 @@ public sealed partial class CustomInteraction
 
     public bool Matches(CustomInteraction other) => ReferenceEquals(this, other) ||
         Id == other.Id && Name == other.Name && Message == other.Message && Scope == other.Scope &&
-        Range == other.Range && User == other.User && Target == other.Target && Sounds.SequenceEqual(other.Sounds);
+        User == other.User && Target == other.Target && Sounds.SequenceEqual(other.Sounds);
 
-    public bool Sanitize(SocialSoundSystem catalogue, SocialPanelPrototype rules)
+    public bool Sanitize(SocialSoundSystem catalogue)
     {
         if (!Guid.TryParseExact(Id, "N", out var id) || id == Guid.Empty || !Enum.IsDefined(Scope))
             return false;
@@ -54,7 +53,6 @@ public sealed partial class CustomInteraction
             Scope = SocialScope.Others;
         User &= ValidRequirements;
         Target &= ValidRequirements;
-        Range = Math.Clamp(Range, 1, rules.MaxRange(User, Target));
         Sounds = CleanSounds(Sounds, catalogue);
         return Name.Length != 0 && _variants.Length != 0;
     }

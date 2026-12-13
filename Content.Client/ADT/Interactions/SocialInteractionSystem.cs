@@ -170,9 +170,8 @@ public sealed partial class SocialInteractionSystem : EntitySystem
         }
 
         Slot = preferences.SelectedCharacterIndex;
-        var rules = Rules;
         Actions = Settings.Slots.GetValueOrDefault(Slot, [])
-            .Where(a => a.Sanitize(_sounds, rules)).DistinctBy(a => a.Id).ToList();
+            .Where(a => a.Sanitize(_sounds)).DistinctBy(a => a.Id).ToList();
         Settings.Slots[Slot] = Actions;
         Overrides = Settings.Overrides.GetValueOrDefault(Slot, []);
         Settings.Overrides[Slot] = Overrides;
@@ -232,8 +231,7 @@ public sealed partial class SocialInteractionSystem : EntitySystem
 
     private void Sync(EntityUid user, bool includeOverrides = false)
     {
-        var preferences = new SocialPreferencesEvent(GetNetEntity(user), Settings.AllowCustom,
-            Settings.AllowRanged, Actions.Take(Limit).ToList())
+        var preferences = new SocialPreferencesEvent(GetNetEntity(user), Settings.AllowCustom, Actions.Take(Limit).ToList())
         {
             Overrides = includeOverrides ? Overrides : null,
         };

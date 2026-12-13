@@ -151,7 +151,7 @@ public sealed partial class SocialInteractionSystem
         Display(user, target, action.ID, hidden, sound, (from, to) => variant != null
                 ? CustomInteraction.Format(variant, from, to)
                 : Loc.GetString(message, ("user", from), ("target", to)),
-            replacement != null, gesture != null ? target : null);
+            replacement != null, gesture != null ? target : null, action.Range);
         TryReact(user, target, action, hidden);
     }
 
@@ -162,7 +162,8 @@ public sealed partial class SocialInteractionSystem
         value is { Sounds.Count: > 0 } ? _sounds.GetSound(_random.Pick(value.Sounds)) : null;
 
     private void Display(EntityUid user, EntityUid target, string key, bool hidden,
-        SoundSpecifier? sound, Func<string, string, string> format, bool custom = false, EntityUid? soundSource = null)
+        SoundSpecifier? sound, Func<string, string, string> format, bool custom = false, EntityUid? soundSource = null,
+        int? targetRange = null)
     {
         if (!TryComp<ActorComponent>(user, out var sender))
             return;
@@ -209,10 +210,14 @@ public sealed partial class SocialInteractionSystem
             return;
         }
 
-        foreach (var (session, data) in _chat.GetRecipients(user, rules.MessageRange))
+        var reach = targetRange is { } tiles && tiles > rules.MessageRange ? MathF.BitIncrement(tiles) : rules.MessageRange;
+        foreach (var (session, data) in _chat.GetRecipients(user, reach))
         {
-            if (data.Range < 0 || data.Range > rules.MessageRange || data.HideChatOverride == true ||
-                session.AttachedEntity is not { } listener || !_chat.HasLineOfSight(listener, user, rules.MessageRange))
+            if (data.Range < 0 || data.HideChatOverride == true || session.AttachedEntity is not { } listener)
+                continue;
+
+            var range = listener == target ? reach : rules.MessageRange;
+            if (data.Range >= range || !_chat.HasLineOfSight(listener, user, range))
                 continue;
             Send(session);
         }

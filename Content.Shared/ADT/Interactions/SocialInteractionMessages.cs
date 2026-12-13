@@ -18,12 +18,11 @@ public sealed class OpenSocialPanelEvent(NetEntity target) : EntityEventArgs
 public readonly record struct SocialReactionSelection(string Id, bool Hidden = false);
 
 [Serializable, NetSerializable]
-public sealed class SocialPreferencesEvent(NetEntity user, bool allowCustom, bool allowRanged, List<CustomInteraction> actions)
+public sealed class SocialPreferencesEvent(NetEntity user, bool allowCustom, List<CustomInteraction> actions)
     : EntityEventArgs
 {
     public NetEntity User = user;
     public bool AllowCustom = allowCustom;
-    public bool AllowRanged = allowRanged;
     public List<CustomInteraction> Actions = actions;
     public Dictionary<string, SocialActionOverride>? Overrides;
     public Dictionary<SocialReaction, SocialReactionSelection> Reactions = new();

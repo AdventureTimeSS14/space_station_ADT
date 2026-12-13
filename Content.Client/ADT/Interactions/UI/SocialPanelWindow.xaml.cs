@@ -70,7 +70,6 @@ public sealed partial class SocialPanelWindow : FancyWindow
         Compact.OnToggled += args => { Settings.Compact = args.Pressed; Save(); };
         DynamicSize.OnToggled += args => { Settings.DynamicSize = args.Pressed; Save(); };
         AllowCustom.OnToggled += args => { Settings.AllowCustom = args.Pressed; Save(true); };
-        AllowRanged.OnToggled += args => { Settings.AllowRanged = args.Pressed; Save(true); };
         InitializeEditor();
         RefreshSettings();
         ShowPage(ActionsTab.Visible ? ActionsPage : CustomTab.Visible ? CustomPage : SettingsPage);
@@ -89,8 +88,6 @@ public sealed partial class SocialPanelWindow : FancyWindow
         Compact.Pressed = Settings.Compact;
         DynamicSize.Pressed = Settings.DynamicSize;
         AllowCustom.Pressed = Settings.AllowCustom;
-        AllowRanged.Pressed = Settings.AllowRanged;
-        AllowRanged.Disabled = !Settings.AllowCustom;
         Compact.Disabled = !Settings.ShowCustom || !Settings.ShowInteractions;
         CompactButton.Visible = !Compact.Disabled && Settings.Compact;
         CustomTab.Visible = Settings.ShowCustom && !CompactButton.Visible;

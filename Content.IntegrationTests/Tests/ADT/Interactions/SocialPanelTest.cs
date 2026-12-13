@@ -32,6 +32,7 @@ using Content.Shared.Inventory;
 using Content.Shared.Mind;
 using Content.Shared.Mobs;
 using Content.Shared.Mobs.Systems;
+using Content.Shared.Movement.Pulling.Components;
 using Content.Shared.Speech;
 using Content.Shared.Speech.EntitySystems;
 using Content.Shared.Storage.EntitySystems;
@@ -455,6 +456,26 @@ public sealed class SocialPanelTest : SocialPanelTestBase
         Assert.That(TryGetControlFromChildren<Button>(_ => true, Rows, out _), Is.False);
     }
 
+    [TestCase(2f, true)]
+    [TestCase(2.5f, false)]
+    public async Task ContactActionsFollowInteractionReach(float distance, bool inReach)
+    {
+        var coords = FromServer(ToServer(PlayerCoords).Offset(new Vector2(distance, 0)));
+        var target = await SpawnTarget("MobHuman", coords);
+        await Client.WaitPost(() =>
+        {
+            Social.Actions.Add(CustomAction("Touch", "USER touches TARGET."));
+            Assert.That(Social.Save(true), Is.True);
+        });
+        await OpenPanel(target: target);
+        foreach (var key in new[] { "Pat", "Handshake", "CarryPrincess", OwnActionKey("Touch") })
+            Assert.That(HasAction(key), Is.EqualTo(inReach), key);
+
+        await PressKey(ContentKeyFunctions.TryPullObject, coordinates: coords);
+        await RunTicks(5);
+        Assert.That(Comp<PullerComponent>(Player).Pulling == ToServer(target), Is.EqualTo(inReach));
+    }
+
     [Test]
     public async Task RangeAndMouthRequirementsRefreshWhileOpen()
     {
@@ -462,17 +483,27 @@ public sealed class SocialPanelTest : SocialPanelTestBase
         Assert.That(HasAction("Handshake"), Is.True);
         Assert.That(HasAction("Cheer"), Is.True);
         Assert.That(HasAction("Pat"), Is.True);
-        await Server.WaitPost(() => Transform.SetCoordinates(ToServer(target), MapData.GridCoords.Offset(new Vector2(4.5f, 0.5f))));
-        await RunTicks(40);
-        Assert.That(HasAction("Pat"), Is.False);
-        Assert.That(HasAction("Handshake"), Is.False);
-        Assert.That(HasAction("Cheer"), Is.True);
+
+        async Task MoveTarget(float distance)
+        {
+            await Server.WaitPost(() => Transform.SetCoordinates(ToServer(target), Position(SPlayer).Offset(new Vector2(distance, 0))));
+            await RunTicks(40);
+        }
+
+        await MoveTarget(10f);
+        var actions = Rows.Children.SelectMany(row => row.Children).OfType<Button>().Select(button => button.Name);
+        Assert.That(actions, Is.EquivalentTo(new[] { "Cheer", "Salute", "HandWave", "Bird" }));
 
         var mask = await Spawn("ClothingMaskGas", PlayerCoords);
         await Server.WaitPost(() => Assert.That(SEntMan.System<InventorySystem>().TryEquip(SPlayer, ToServer(mask), "mask")));
         await RunTicks(40);
         Assert.That(HasAction("Cheer"), Is.False);
-        Assert.That(HasAction("HandWave"), Is.True);
+        var initial = EmoteCount;
+        await ClickAction("HandWave");
+        Assert.That(EmoteCount, Is.EqualTo(initial + 1));
+
+        await MoveTarget(10.25f);
+        Assert.That(TryFindWindow<SocialPanelWindow>(out _), Is.False);
     }
 
     private async Task CarryTarget(string action, int freeHands)
@@ -808,7 +839,7 @@ public sealed class SocialPanelLogTest : SocialPanelTestBase
         var pet = CustomAction("Pet response", "USER purrs at TARGET.");
         var tail = CustomAction("Tail response", "USER wags their tail.");
         var wings = CustomAction("Wing response", "USER flutters their wings.");
-        var settings = new SocialPreferencesEvent(target, true, false, [hug, pet, tail, wings])
+        var settings = new SocialPreferencesEvent(target, true, [hug, pet, tail, wings])
         {
             Reactions =
             {

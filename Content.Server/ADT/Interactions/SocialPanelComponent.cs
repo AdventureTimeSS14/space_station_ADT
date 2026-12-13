@@ -9,7 +9,6 @@ public sealed partial class SocialPanelComponent : Component
     public Dictionary<string, CustomInteraction> Actions = new();
     public bool Loaded;
     public bool AllowCustom;
-    public bool AllowRanged;
     public readonly Dictionary<SocialReaction, (CustomInteraction Action, bool Hidden)> Reactions = new();
     public TimeSpan NextReaction;
     public TimeSpan NextAction;

@@ -123,11 +123,10 @@ public sealed partial class SocialInteractionSystem : EntitySystem
     {
         var (user, comp) = ent;
         var limit = _config.GetCVar(ADTCCVars.CustomInteractionLimit);
-        var rules = Rules;
         var incoming = new Dictionary<string, CustomInteraction>();
         foreach (var action in msg.Actions.Take(limit))
         {
-            if (action == null || !action.Sanitize(_sounds, rules) || !incoming.TryAdd(action.Id, action))
+            if (action == null || !action.Sanitize(_sounds) || !incoming.TryAdd(action.Id, action))
                 continue;
 
             if (comp.Actions.TryGetValue(action.Id, out var previous) && previous.Matches(action))
@@ -152,7 +151,6 @@ public sealed partial class SocialInteractionSystem : EntitySystem
 
         comp.Loaded = true;
         comp.AllowCustom = msg.AllowCustom;
-        comp.AllowRanged = msg.AllowCustom && msg.AllowRanged;
         comp.Actions = incoming;
         comp.Reactions.Clear();
         foreach (var (kind, selection) in msg.Reactions)
