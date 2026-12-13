@@ -129,3 +129,39 @@
     popupText: powered-light-component-burn-hand
 
 
+- type: entity
+  parent: LightPostSmall
+  id: ADTLampPost
+  name: Post light
+  suffix: ""
+  localizationId: ent-ADTLampPost
+  description: ""
+  components:
+  - type: Sprite
+    sprite: ADT/Structures/Furniture/oldlamppost.rsi
+    layers:
+      - state: lamppost_off
+        map: [ "base" ]
+      - state: lamppost_on
+        shader: unshaded
+        visible: false
+        map: [ "light" ]
+    state: base
+  - type: PointLight
+    enabled: false
+    color: "#f9a31b"
+    energy: 5
+    radius: 10
+    softness: 100
+  - type: ApcPowerReceiver
+    powerLoad: 10
+  - type: ExtensionCableReceiver
+  - type: SlimPoweredLight
+    enabled: true
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.PowerDeviceVisuals.Powered:
+        light:
+          True: { visible: true }
+          False: { visible: false }

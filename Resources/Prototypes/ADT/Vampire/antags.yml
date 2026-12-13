@@ -41,6 +41,22 @@
     suppressible: true
     vulnerabilityPerPower: 0.001
     maxVulnerability: 2
+  - type: VampireBody
+  - type: VampireBite
+    biteSound:
+      collection: VampireBite
+      params:
+        volume: -2
+        maxDistance: 5
+        variation: 0.08
+    drainSound:
+      collection: VampireBloodDrink
+      params:
+        volume: -2
+        maxDistance: 4
+        variation: 0.06
+  - type: VampireWeakness
+  - type: VampireNightVision
   - type: Vampire
   - type: RevolutionaryImmune
   - type: ZombieImmune
