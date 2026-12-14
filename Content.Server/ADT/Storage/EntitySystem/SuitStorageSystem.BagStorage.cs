@@ -28,26 +28,34 @@ public sealed partial class SuitStorageSystem
         if (FindDefaultStorageModule((suitUid, suit)) is not { } module)
             return;
 
+        if (!TryComp<ModSuitModComponent>(module, out var oldMod))
+            return;
+
         var wanted = GetStorageModuleForBag(user);
         if (wanted == DefaultStorageModule)
             return;
 
-        if (!TryComp<ModSuitModComponent>(module, out var oldMod))
+        var replacement = Spawn(wanted, MapCoordinates.Nullspace);
+
+        if (!TryComp<ModSuitModComponent>(replacement, out var newMod)
+            || suit.CurrentComplexity - oldMod.Complexity + newMod.Complexity > suit.MaxComplexity)
+        {
+            QueueDel(replacement);
             return;
+        }
 
         _modSuit.DeactivateModule((suitUid, suit), (module, oldMod));
         suit.CurrentComplexity -= oldMod.Complexity;
         _container.Remove(module, suit.ModuleContainer);
         QueueDel(module);
 
-        var replacement = Spawn(wanted, MapCoordinates.Nullspace);
-        if (!TryComp<ModSuitModComponent>(replacement, out var newMod))
+        if (!_container.Insert(replacement, suit.ModuleContainer))
         {
             QueueDel(replacement);
+            Dirty(suitUid, suit);
             return;
         }
 
-        _container.Insert(replacement, suit.ModuleContainer);
         suit.CurrentComplexity += newMod.Complexity;
 
         if (newMod.IsInstantlyActive)
