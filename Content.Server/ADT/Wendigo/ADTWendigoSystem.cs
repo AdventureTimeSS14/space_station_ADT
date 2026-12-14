@@ -102,8 +102,18 @@ public sealed partial class ADTWendigoSystem : EntitySystem
 
     private void OnMobStateChanged(Entity<ADTWendigoComponent> ent, ref MobStateChangedEvent args)
     {
+        if (args.NewMobState == MobState.Alive)
+        {
+            ent.Comp.ImmobilizedUntil = TimeSpan.Zero;
+            _speed.RefreshMovementSpeedModifiers(ent.Owner);
+            return;
+        }
+
         if (args.NewMobState != MobState.Dead)
             return;
+
+        ent.Comp.ImmobilizedUntil = TimeSpan.Zero;
+        _speed.RefreshMovementSpeedModifiers(ent.Owner);
 
         var coords = _transform.GetMoverCoordinates(ent);
         _megafauna.ClearSchedule(ent);

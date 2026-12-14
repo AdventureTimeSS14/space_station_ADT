@@ -28,9 +28,6 @@ public sealed partial class ADTWendigoComponent : Component
     public EntProtoId ExitPortalProto = "ADTWendigoExitPortal";
 
     [DataField]
-    public float ShockwaveSpeed = 9f;
-
-    [DataField]
     public float ShotgunShockwaveSpeed = 14f;
 
     [DataField]

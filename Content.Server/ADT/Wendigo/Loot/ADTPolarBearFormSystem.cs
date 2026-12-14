@@ -1,6 +1,5 @@
 using Content.Server.Polymorph.Components;
 using Content.Server.Polymorph.Systems;
-using Content.Shared.Administration.Systems;
 using Content.Shared.ADT.Wendigo.Loot;
 using Content.Shared.Chat;
 using Content.Shared.Damage;
@@ -21,7 +20,6 @@ public sealed partial class ADTPolarBearFormSystem : EntitySystem
     [Dependency] private DamageableSystem _damageable = default!;
     [Dependency] private MobThresholdSystem _thresholds = default!;
     [Dependency] private PolymorphSystem _polymorph = default!;
-    [Dependency] private RejuvenateSystem _rejuvenate = default!;
     [Dependency] private SharedChatSystem _chat = default!;
     [Dependency] private SharedDoAfterSystem _doAfter = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
@@ -114,7 +112,7 @@ public sealed partial class ADTPolarBearFormSystem : EntitySystem
         if (_polymorph.Revert(shape.AsNullable()) is not { } caster)
             return;
 
-        _rejuvenate.PerformRejuvenate(caster);
+        _damageable.ClearAllDamage(caster);
         ApplyDamageFraction(caster, fraction, convertGroup);
     }
 
@@ -129,7 +127,7 @@ public sealed partial class ADTPolarBearFormSystem : EntitySystem
         if (!_thresholds.TryGetIncapThreshold(uid, out var max) || max.Value <= FixedPoint2.Zero)
             return 0f;
 
-        return (float) (_damageable.GetTotalDamage(uid) / max.Value);
+        return (float) _damageable.GetTotalDamage(uid) / (float) max.Value;
     }
 
     private void ApplyDamageFraction(EntityUid uid, float fraction, ProtoId<DamageGroupPrototype> convertGroup)
@@ -144,6 +142,6 @@ public sealed partial class ADTPolarBearFormSystem : EntitySystem
             return;
 
         var damage = new DamageSpecifier(group, max.Value * fraction);
-        _damageable.TryChangeDamage(uid, damage, true, false);
+        _damageable.TryChangeDamage(uid, damage, true, false, ignoreGlobalModifiers: true);
     }
 }

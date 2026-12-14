@@ -102,7 +102,6 @@
     waveAlternateShockwaveProto: ADTWendigoShockwaveWaveAlternate
     slamSmokeProto: ADTWendigoSlamSmoke
     exitPortalProto: ADTWendigoExitPortal
-    shockwaveSpeed: 9
     shotgunShockwaveSpeed: 14
     spiralShockwaveSpeed: 8
     waveShockwaveSpeed: 5
@@ -237,6 +236,8 @@
   description: wendigo arena portal
   categories: [ HideSpawnMenu ]
   components:
+  - type: Portal
+    randomTeleport: false
   - type: ADTWendigoArenaPortal
 
 - type: entity
@@ -245,6 +246,9 @@
   name: wendigo arena exit
   description: wendigo arena exit
   categories: [ HideSpawnMenu ]
+  components:
+  - type: Portal
+    randomTeleport: false
 
 - type: entity
   id: ADTWendigoArenaEntranceMarker

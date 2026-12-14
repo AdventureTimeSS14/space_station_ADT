@@ -17,11 +17,22 @@ public sealed partial class ADTWendigoPortalSystem : EntitySystem
         base.Initialize();
 
         SubscribeLocalEvent<ADTWendigoArenaPortalComponent, MapInitEvent>(OnPortalMapInit);
+        SubscribeLocalEvent<ADTWendigoArenaEntranceMarkerComponent, MapInitEvent>(OnEntranceMarkerMapInit);
     }
 
     private void OnPortalMapInit(Entity<ADTWendigoArenaPortalComponent> ent, ref MapInitEvent args)
     {
         _pendingPortals.Enqueue(ent);
+    }
+
+    private void OnEntranceMarkerMapInit(Entity<ADTWendigoArenaEntranceMarkerComponent> ent, ref MapInitEvent args)
+    {
+        var query = EntityQueryEnumerator<ADTWendigoArenaPortalComponent>();
+        while (query.MoveNext(out var uid, out var comp))
+        {
+            if (!comp.Linked)
+                _pendingPortals.Enqueue(uid);
+        }
     }
 
     public override void Update(float frameTime)

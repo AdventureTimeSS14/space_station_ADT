@@ -8,6 +8,7 @@ using Content.Shared.Drunk;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Physics;
+using Content.Shared.StatusEffectNew;
 using Content.Shared.Throwing;
 using Content.Shared.Weapons.Ranged.Systems;
 using Robust.Shared.Audio;
@@ -38,11 +39,12 @@ public sealed partial class ADTWendigoAttacksSystem : EntitySystem
     [Dependency] private SharedGunSystem _gun = default!;
     [Dependency] private SharedPhysicsSystem _physics = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private StatusEffectsSystem _status = default!;
     [Dependency] private ThrowingSystem _throwing = default!;
 
     private readonly HashSet<Entity<MobStateComponent>> _hitMobs = new();
     private readonly List<MapCoordinates> _teleportCandidates = new();
-    private readonly List<(EntityUid Target, TimeSpan RemoveAt, TimeSpan RemoveAmount)> _pendingDizzyRemovals = new();
+    private readonly List<(EntityUid Target, EntityUid StatusEffect, TimeSpan RemoveAt, TimeSpan RemoveAmount)> _pendingDizzyRemovals = new();
 
     public override void Initialize()
     {
@@ -68,8 +70,14 @@ public sealed partial class ADTWendigoAttacksSystem : EntitySystem
             if (now < entry.RemoveAt)
                 continue;
 
-            if (!TerminatingOrDeleted(entry.Target))
-                _drunk.TryRemoveDrunkennessTime(entry.Target, entry.RemoveAmount);
+            if (!TerminatingOrDeleted(entry.Target) &&
+                Exists(entry.StatusEffect) &&
+                !TerminatingOrDeleted(entry.StatusEffect) &&
+                _status.TryGetStatusEffect(entry.Target, SharedDrunkSystem.Drunk, out var currentEffect) &&
+                currentEffect == entry.StatusEffect)
+            {
+                _status.TryAddTime(entry.Target, SharedDrunkSystem.Drunk, -entry.RemoveAmount);
+            }
 
             _pendingDizzyRemovals.RemoveAt(i);
         }
@@ -126,10 +134,11 @@ public sealed partial class ADTWendigoAttacksSystem : EntitySystem
 
         args.Handled = true;
         _wendigo.UpdateEnraged(ent);
-        var duration = ent.Comp.ScreamPostDelay + (ent.Comp.Enraged ? ent.Comp.AlternatingEnragedDelay : ent.Comp.AlternatingDelay) * ent.Comp.AlternatingWaves + ent.Comp.ShockwaveCooldown;
+        var enraged = ent.Comp.Enraged;
+        var duration = ent.Comp.ScreamPostDelay + (enraged ? ent.Comp.AlternatingEnragedDelay : ent.Comp.AlternatingDelay) * ent.Comp.AlternatingWaves + ent.Comp.ShockwaveCooldown;
         _wendigo.Immobilize(ent, duration);
         Scream(ent);
-        _megafauna.Schedule(ent, ent.Comp.ScreamPostDelay, () => FireAlternatingCircle(ent, ent.Comp.Enraged));
+        _megafauna.Schedule(ent, ent.Comp.ScreamPostDelay, () => FireAlternatingCircle(ent, enraged));
     }
 
     private void OnSpiralAction(Entity<ADTWendigoComponent> ent, ref ADTWendigoSpiralActionEvent args)
@@ -139,10 +148,11 @@ public sealed partial class ADTWendigoAttacksSystem : EntitySystem
 
         args.Handled = true;
         _wendigo.UpdateEnraged(ent);
+        var enraged = ent.Comp.Enraged;
         var duration = ent.Comp.ScreamPostDelay + ent.Comp.SpiralStepDelay * ent.Comp.SpiralShots + ent.Comp.ShockwaveCooldown;
         _wendigo.Immobilize(ent, duration);
         Scream(ent);
-        _megafauna.Schedule(ent, ent.Comp.ScreamPostDelay, () => FireSpiral(ent, null, ent.Comp.Enraged));
+        _megafauna.Schedule(ent, ent.Comp.ScreamPostDelay, () => FireSpiral(ent, null, enraged));
     }
 
     private void OnWaveAction(Entity<ADTWendigoComponent> ent, ref ADTWendigoWaveActionEvent args)
@@ -213,7 +223,7 @@ public sealed partial class ADTWendigoAttacksSystem : EntitySystem
                 }
 
                 _hitMobs.Clear();
-                _lookup.GetEntitiesInRange(origin, currentRing + 0.6f, _hitMobs);
+                _lookup.GetEntitiesInRange(origin, currentRing * MathF.Sqrt(2f) + 0.6f, _hitMobs);
 
                 foreach (var mob in _hitMobs)
                 {
@@ -367,9 +377,11 @@ public sealed partial class ADTWendigoAttacksSystem : EntitySystem
             if (mob.Owner == ent.Owner || _mobState.IsDead(mob.Owner))
                 continue;
 
-            _drunk.TryApplyDrunkenness(mob.Owner, dizzyPower);
+            if (!_status.TryAddStatusEffectDuration(mob.Owner, SharedDrunkSystem.Drunk, out var statusEffect, dizzyPower))
+                continue;
+
             if (excessPower > TimeSpan.Zero)
-                _pendingDizzyRemovals.Add((mob.Owner, _timing.CurTime + ent.Comp.ScreamDizzyDuration, excessPower));
+                _pendingDizzyRemovals.Add((mob.Owner, statusEffect.Value, _timing.CurTime + ent.Comp.ScreamDizzyDuration, excessPower));
         }
     }
 
