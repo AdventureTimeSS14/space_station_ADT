@@ -4,7 +4,6 @@ using Content.Shared.ADT.ModSuits; // ADT-Tweak
 using Content.Shared.ADT.Storage.Components;
 using Content.Shared.Inventory; // ADT-Tweak
 using Robust.Shared.Containers; // ADT-Tweak
-using Robust.Shared.Prototypes; // ADT-Tweak
 using Content.Shared.Hands.Components;
 using Content.Shared.UserInterface;
 using Content.Shared.Verbs;
@@ -25,7 +24,6 @@ public sealed partial class SuitStorageSystem : EntitySystem
     [Dependency] private InventorySystem _inventory = default!;
     [Dependency] private ModSuitSystem _modSuit = default!;
     [Dependency] private SharedContainerSystem _container = default!;
-    [Dependency] private IPrototypeManager _proto = default!;
     // ADT-Tweak-End
 
     public override void Initialize()
