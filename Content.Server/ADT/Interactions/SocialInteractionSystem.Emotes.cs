@@ -58,7 +58,7 @@ public sealed partial class SocialInteractionSystem
     }
 
     private bool CanPlayEmoteSound(EntityUid user, EmotePrototype emote) =>
-        !emote.Category.HasFlag(EmoteCategory.Hands) || HasHands(user);
+        emote.Category != EmoteCategory.Hands || HasHands(user);
 
     private bool TryPerformEmote(EntityUid user, EmotePrototype emote, string key, bool hidden)
     {
@@ -117,7 +117,8 @@ public sealed partial class SocialInteractionSystem
                 return;
         }
 
-        if (emote.Category.HasFlag(EmoteCategory.Hands) && TryComp<BodyEmotesComponent>(user, out var body))
+        if (emote.Category.HasFlag(EmoteCategory.Hands) && HasHands(user) &&
+            TryComp<BodyEmotesComponent>(user, out var body))
             TryPlay(body.SoundsId);
     }
 }
