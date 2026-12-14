@@ -171,6 +171,10 @@
     minimumPlayers: 15
   - type: BreakerFlipRule
     blacklist:
+      # ADT-Tweak-Start
+      tags:
+        - ADTPowerEventImmune
+      # ADT-Tweak-End
       components:
         - ProtectedGrid
 
@@ -424,6 +428,9 @@
   - type: PowerGridCheckRule
     endSound:
       collection: ADTPowerOn
+    blacklist:
+      tags:
+        - ADTPowerEventImmune
   - type: GameRule
     delay: null
     # ADT End

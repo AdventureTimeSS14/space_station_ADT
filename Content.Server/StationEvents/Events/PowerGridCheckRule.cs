@@ -6,6 +6,7 @@ using Content.Server.StationEvents.Components;
 using Content.Shared.GameTicking.Components;
 using Content.Shared.Station;
 using Content.Shared.Station.Components;
+using Content.Shared.Whitelist;
 using JetBrains.Annotations;
 using Robust.Shared.Audio;
 using Robust.Shared.Player;
@@ -20,6 +21,7 @@ namespace Content.Server.StationEvents.Events
     {
         [Dependency] private ApcSystem _apcSystem = default!;
         [Dependency] private SharedStationSystem _stationSystem = default!;
+        [Dependency] private EntityWhitelistSystem _whitelist = default!; // ADT-Tweak
 
         public override void Initialize()
         {
@@ -47,6 +49,11 @@ namespace Content.Server.StationEvents.Events
             {
                 if (!apc.MainBreakerEnabled)
                     continue;
+
+                // ADT-Tweak-Start
+                if (_whitelist.IsWhitelistPass(component.Blacklist, apcUid))
+                    continue;
+                // ADT-Tweak-End
 
                 if (CompOrNull<StationMemberComponent>(transform.GridUid)?.Station != chosenStation)
                     continue;
