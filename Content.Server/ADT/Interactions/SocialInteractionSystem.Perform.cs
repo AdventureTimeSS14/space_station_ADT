@@ -104,7 +104,6 @@ public sealed partial class SocialInteractionSystem
     private void OnCarryFinished(Entity<SocialPanelComponent> ent, ref SocialCarryDoAfterEvent args)
     {
         if (args.Cancelled || args.Handled || args.Args.Target is not { } target ||
-            !ent.Comp.Panels.TryGetValue(target, out var panel) || panel.Player.AttachedEntity != ent.Owner ||
             !TryGetContext(ent, target, out var context) || !context.CanAct ||
             !ProtoMan.TryIndex(args.Action, out var action) || action.Carry is not { } carry ||
             !MeetsCarryRequirements(context, action) ||
@@ -112,7 +111,7 @@ public sealed partial class SocialInteractionSystem
             return;
 
         args.Handled = true;
-        DisplayAction(panel.User, panel.Target, action, args.Hidden);
+        DisplayAction(ent.Owner, target, action, args.Hidden);
     }
 
     private void TryReact(EntityUid initiator, EntityUid responder, SocialInteractionPrototype action, bool hidden)

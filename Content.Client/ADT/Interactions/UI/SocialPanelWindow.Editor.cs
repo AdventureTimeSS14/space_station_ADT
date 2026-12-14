@@ -141,8 +141,10 @@ public sealed partial class SocialPanelWindow
             row.AddChild(Glyph("custom"));
             row.AddChild(new Label { Text = action.Name, ClipText = true, HorizontalExpand = true, ToolTip = action.Message });
             var edit = Icon("edit", "adt-social-edit");
+            edit.Name = "Edit";
             edit.OnPressed += _ => Edit(action);
             var delete = Icon("delete", "adt-social-delete");
+            delete.Name = "Delete";
             delete.OnPressed += _ => Delete(action);
             row.AddChild(edit);
             row.AddChild(delete);
@@ -342,10 +344,7 @@ public sealed partial class SocialPanelWindow
         else
             actions[index] = action;
 
-        if (action.Scope == SocialScope.Self)
-            RemoveReactions(action.Id);
-
-        if (Save(true))
+        if (SaveActionChanges(action))
             _editorWindow?.Close();
         else if (_editing == null)
             actions.RemoveAt(index);
@@ -360,19 +359,38 @@ public sealed partial class SocialPanelWindow
             return;
 
         _system.Actions.RemoveAt(index);
-        RemoveReactions(action.Id);
-        Settings.Hidden.Remove(SocialPanelState.OwnPrefix + action.Id);
-        Settings.Favorites.Remove(SocialPanelState.OwnPrefix + action.Id);
-        if (!Save(true))
+        if (!SaveActionChanges(action, deleted: true))
             _system.Actions.Insert(index, action);
     }
 
-    private void RemoveReactions(string id)
+    private bool SaveActionChanges(CustomInteraction action, bool deleted = false)
     {
+        if (!deleted && action.Scope != SocialScope.Self)
+            return Save(true);
+
+        var slot = _system.Slot;
+        var key = SocialPanelState.OwnPrefix + action.Id;
+        var hidden = deleted && Settings.Hidden.Remove(key);
+        var favorite = deleted && Settings.Favorites.Remove(key);
+        List<Dictionary<int, string>> removed = [];
         foreach (var (_, slots) in Settings.ReactionSlots())
         {
-            if (slots.GetValueOrDefault(_system.Slot) == id)
-                slots.Remove(_system.Slot);
+            if (slots.GetValueOrDefault(slot) != action.Id)
+                continue;
+
+            slots.Remove(slot);
+            removed.Add(slots);
         }
+
+        if (Save(true))
+            return true;
+
+        foreach (var slots in removed)
+            slots[slot] = action.Id;
+        if (hidden)
+            Settings.Hidden.Add(key);
+        if (favorite)
+            Settings.Favorites.Add(key);
+        return false;
     }
 }

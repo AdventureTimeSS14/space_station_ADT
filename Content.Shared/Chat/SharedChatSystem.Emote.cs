@@ -180,6 +180,12 @@ public abstract partial class SharedChatSystem
 
         return true;
     }
+    /// <summary>
+    /// Checks if a valid emote was typed, to play sounds and etc and invokes an event.
+    /// </summary>
+    /// <param name="source">The entity that is speaking</param>
+    /// <param name="textInput">Formatted emote message.</param>
+    /// <returns>True if the chat message should be displayed (because the emote was explicitly cancelled), false if it should not be.</returns>
     // ADT-Tweak start
     private string? GetEmoteTemplate(EntityUid source, EmotePrototype emote)
     {

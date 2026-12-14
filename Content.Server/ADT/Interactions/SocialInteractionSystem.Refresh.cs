@@ -6,6 +6,7 @@ using Content.Shared.Emoting;
 using Content.Shared.Hands;
 using Content.Shared.Humanoid;
 using Content.Shared.Inventory.Events;
+using Content.Shared.Item;
 using Content.Shared.Mobs;
 using Content.Shared.Movement.Events;
 using Content.Shared.Speech;
@@ -14,8 +15,7 @@ namespace Content.Server.ADT.Interactions;
 
 public sealed partial class SocialInteractionSystem
 {
-    private readonly PriorityQueue<SocialPanelEui, TimeSpan> _scheduledPanelRefreshes = new();
-    private readonly Dictionary<SocialPanelEui, TimeSpan> _panelRefreshTimes = new();
+    private readonly PriorityQueue<SocialPanelEui, TimeSpan> _panelChecks = new();
 
     private void InitializeRefreshEvents()
     {
@@ -24,7 +24,11 @@ public sealed partial class SocialInteractionSystem
 
         SubscribeLocalEvent<SocialPanelParticipantComponent, DidEquipEvent>(OnParticipantEvent<DidEquipEvent>);
         SubscribeLocalEvent<SocialPanelParticipantComponent, DidUnequipEvent>(OnParticipantEvent<DidUnequipEvent>);
+        SubscribeLocalEvent<SocialPanelParticipantComponent, DidEquipHandEvent>(OnParticipantEvent<DidEquipHandEvent>);
+        SubscribeLocalEvent<SocialPanelParticipantComponent, DidUnequipHandEvent>(OnParticipantEvent<DidUnequipHandEvent>);
         SubscribeLocalEvent<SocialPanelParticipantComponent, HandCountChangedEvent>(OnParticipantEvent<HandCountChangedEvent>);
+        SubscribeLocalEvent<ItemComponent, HandSelectedEvent>((_, _, args) => MarkEntityPanelsDirty(args.User));
+        SubscribeLocalEvent<ItemComponent, HandDeselectedEvent>((_, _, args) => MarkEntityPanelsDirty(args.User));
         SubscribeLocalEvent<SocialPanelParticipantComponent, OrganInsertedIntoEvent>(OnParticipantEvent<OrganInsertedIntoEvent>);
         SubscribeLocalEvent<SocialPanelParticipantComponent, OrganRemovedFromEvent>(OnParticipantEvent<OrganRemovedFromEvent>);
         SubscribeLocalEvent<SocialPanelParticipantComponent, ApplyOrganMarkingsEvent>(OnParticipantEvent<ApplyOrganMarkingsEvent>);
@@ -53,21 +57,29 @@ public sealed partial class SocialInteractionSystem
     private void OnParticipantEvent<TEvent>(Entity<SocialPanelParticipantComponent> ent, ref TEvent args) =>
         MarkEntityPanelsDirty(ent.Owner);
 
+    private void ScheduleNextCheck(SocialPanelEui panel)
+    {
+        panel.NextRefresh = _timing.CurTime + Rules.CheckInterval;
+        if (panel.User != panel.Target)
+            ScheduleCheck(panel, panel.NextRefresh);
+    }
+
     private void MarkPanelDirty(SocialPanelEui panel, bool immediate = false)
     {
         if (panel.IsShutDown)
             return;
 
-        if (immediate)
-            panel.NextRefresh = TimeSpan.Zero;
+        panel.RefreshRequested = true;
+        ScheduleCheck(panel, immediate ? _timing.CurTime : panel.NextRefresh);
+    }
 
-        var now = _timing.CurTime;
-        var refreshTime = immediate || panel.NextRefresh <= now ? now : panel.NextRefresh;
-        if (_panelRefreshTimes.TryGetValue(panel, out var scheduled) && scheduled <= refreshTime)
+    private void ScheduleCheck(SocialPanelEui panel, TimeSpan when)
+    {
+        if (panel.ScheduledAt <= when)
             return;
 
-        _panelRefreshTimes[panel] = refreshTime;
-        _scheduledPanelRefreshes.Enqueue(panel, refreshTime);
+        panel.ScheduledAt = when;
+        _panelChecks.Enqueue(panel, when);
     }
 
     private void MarkEntityPanelsDirty(EntityUid entity, bool immediate = false)
@@ -103,30 +115,36 @@ public sealed partial class SocialInteractionSystem
 
     private void RefreshScheduledPanels(TimeSpan now)
     {
-        var rules = Rules;
-        while (_scheduledPanelRefreshes.TryPeek(out var panel, out var refreshTime) && refreshTime <= now)
+        while (_panelChecks.TryPeek(out var panel, out var time) && time <= now)
         {
-            _scheduledPanelRefreshes.Dequeue();
-            if (!_panelRefreshTimes.TryGetValue(panel, out var scheduled) || scheduled != refreshTime)
+            _panelChecks.Dequeue();
+            if (panel.IsShutDown || panel.ScheduledAt != time)
                 continue;
 
-            _panelRefreshTimes.Remove(panel);
-            if (panel.IsShutDown)
-                continue;
-
-            if (!TryComp<SocialPanelComponent>(panel.User, out var comp) ||
-                !comp.Panels.TryGetValue(panel.Target, out var current) || current != panel)
-                continue;
-
-            if (panel.Player.AttachedEntity != panel.User || !TryGetContext(panel.User, panel.Target, out var context))
+            panel.ScheduledAt = null;
+            if (panel.Player.AttachedEntity != panel.User || !TryRefreshPanel(panel))
             {
                 panel.Close();
                 continue;
             }
 
-            RefreshPanel(panel, comp, context);
-            panel.NextRefresh = now + rules.CheckInterval;
+            ScheduleNextCheck(panel);
         }
+    }
+
+    private bool TryRefreshPanel(SocialPanelEui panel)
+    {
+        if (!panel.RefreshRequested)
+            return _interaction.InRangeAndAccessible(panel.User, panel.Target, _panelRange);
+
+        panel.RefreshRequested = false;
+        if (!TryComp<SocialPanelComponent>(panel.User, out var comp) ||
+            !comp.Panels.TryGetValue(panel.Target, out var current) || current != panel ||
+            !TryGetContext(panel.User, panel.Target, out var context))
+            return false;
+
+        RefreshPanel(panel, comp, context);
+        return true;
     }
 
     private void OnParticipantMoved(EntityUid uid, SocialPanelParticipantComponent component, ref MoveEvent args) =>

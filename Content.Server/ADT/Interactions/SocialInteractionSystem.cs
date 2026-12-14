@@ -55,6 +55,7 @@ public sealed partial class SocialInteractionSystem : EntitySystem
     private void OnAttached(Entity<MobStateComponent> ent, ref PlayerAttachedEvent args)
     {
         EnsureComp<SocialPanelComponent>(ent);
+        MarkEntityPanelsDirty(ent.Owner, true);
     }
 
     private void OnDetached(Entity<SocialPanelComponent> ent, ref PlayerDetachedEvent args)
@@ -73,6 +74,8 @@ public sealed partial class SocialInteractionSystem : EntitySystem
 
         foreach (var action in ent.Comp.QuickActions.Values)
             QueueDel(action);
+
+        MarkEntityPanelsDirty(ent.Owner, true);
     }
 
     private void OnOpen(OpenSocialPanelEvent msg, EntitySessionEventArgs args)
@@ -100,13 +103,13 @@ public sealed partial class SocialInteractionSystem : EntitySystem
             EnsureComp<SocialPanelParticipantComponent>(target).Panels.Add(panel);
         _euis.OpenEui(panel, session);
         RefreshPanel(panel, comp, context);
-        panel.NextRefresh = _timing.CurTime + Rules.CheckInterval;
+        ScheduleNextCheck(panel);
         return panel;
     }
 
     public void PanelClosed(SocialPanelEui panel)
     {
-        _panelRefreshTimes.Remove(panel);
+        panel.ScheduledAt = null;
         UntrackPanelParticipant(panel.User, panel);
         if (panel.Target != panel.User)
             UntrackPanelParticipant(panel.Target, panel);

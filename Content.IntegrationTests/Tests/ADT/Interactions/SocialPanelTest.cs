@@ -3,6 +3,7 @@ using System.Linq;
 using System.Numerics;
 using Content.Client.ADT.Actions;
 using Content.Client.ADT.Interactions.UI;
+using Content.Client.ADT.UserData;
 using Content.Client.Emoting;
 using Content.Client.UserInterface.Systems.Actions.Controls;
 using Content.Client.UserInterface.Systems.Actions.Widgets;
@@ -14,6 +15,8 @@ using Content.IntegrationTests.Tests.Interaction;
 using Content.Server.ADT.Body;
 using Content.Server.ADT.Interactions;
 using Content.Server.Administration.Logs;
+using Content.Server.Chat.Systems;
+using Content.Server.Doors.Systems;
 using Content.Shared.Actions;
 using Content.Shared.ADT.Actions.Events;
 using Content.Shared.ADT.CCVar;
@@ -24,8 +27,11 @@ using Content.Shared.ADT.Systems.PickupHumans;
 using Content.Shared.Body;
 using Content.Shared.Chat;
 using Content.Shared.Chat.Prototypes;
+using Content.Shared.Cluwne;
 using Content.Shared.Database;
+using Content.Shared.Doors.Components;
 using Content.Shared.Emoting;
+using Content.Shared.Hands.Components;
 using Content.Shared.Humanoid;
 using Content.Shared.Input;
 using Content.Shared.Interaction;
@@ -37,10 +43,12 @@ using Content.Shared.Movement.Pulling.Components;
 using Content.Shared.Speech;
 using Content.Shared.Speech.EntitySystems;
 using Content.Shared.Storage.EntitySystems;
+using Content.Shared.Stunnable;
 using Robust.Client.GameObjects;
 using Robust.Client.UserInterface.Controls;
 using Robust.Shared.Audio;
 using Robust.Shared.Audio.Components;
+using Robust.Shared.ContentPack;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Input;
 using Robust.Shared.Maths;
@@ -59,6 +67,7 @@ public abstract class SocialPanelTestBase : InteractionTest
     protected SocialPanelWindow Panel { get; private set; } = default!;
     protected BoxContainer Rows { get; private set; } = default!;
     protected int ActionDelayTicks => (int) Math.Ceiling(Social.Rules.ActionCooldown.TotalSeconds / TickPeriod);
+    protected int RefreshTicks => (int) Math.Ceiling(Social.Rules.CheckInterval.TotalSeconds / TickPeriod) + 5;
     protected string LastEmote => EmoteMessages(Player).Last();
 
     protected IEnumerable<string> EmoteMessages(NetEntity? sender = null) =>
@@ -93,6 +102,13 @@ public abstract class SocialPanelTestBase : InteractionTest
     protected static CustomInteraction CustomAction(string name, string message) =>
         new() { Id = Guid.NewGuid().ToString("N"), Name = name, Message = message };
 
+    protected void ApplyPreferences(SocialPreferencesEvent settings)
+    {
+        var uid = ToServer(settings.User);
+        var comp = SEntMan.GetComponent<SocialPanelComponent>(uid);
+        SEntMan.System<SocialInteractionSystem>().ApplyPreferences((uid, comp), settings);
+    }
+
     protected void SetParts(EntityUid uid, bool tail, bool wings) => _body.ApplyMarkings(uid, new()
     {
         ["Torso"] = new()
@@ -112,6 +128,10 @@ public sealed class SocialPanelTest : SocialPanelTestBase
     {
     }
 
+    private sealed partial class PanelRangeListener : TestListenerSystem<InRangeOverrideEvent>
+    {
+    }
+
     [SidedDependency(Side.Server)] private readonly SharedActionsSystem _actions = null!;
     [SidedDependency(Side.Server)] private readonly SharedEntityStorageSystem _storage = null!;
     [SidedDependency(Side.Server)] private readonly PickupHumansSystem _pickup = null!;
@@ -121,11 +141,18 @@ public sealed class SocialPanelTest : SocialPanelTestBase
     private TextEdit Message => Panel.FindControl<TextEdit>("Message");
 
     private bool HasAction(string key) => FindAction(key) != null;
+    private IEnumerable<string?> ActionKeys => Rows.Children.SelectMany(row => row.Children).OfType<Button>().Select(button => button.Name);
     private bool HasActionsWithPrefix(string prefix) =>
         TryGetControlFromChildren<Button>(b => b.Name?.StartsWith(prefix, StringComparison.Ordinal) == true, Rows, out _);
 
     private string OwnActionKey(string name) => SocialPanelState.OwnPrefix + Social.Actions.Single(a => a.Name == name).Id;
     private Task ClickPanel(string name) => ClickControl(Panel.FindControl<BaseButton>(name));
+
+    private Task AddTouchAction() => Client.WaitPost(() =>
+    {
+        Social.Actions.Add(CustomAction("Touch", "USER touches TARGET."));
+        Assert.That(Social.Save(true), Is.True);
+    });
 
     private async Task<NetEntity> OpenTargetPanel(string prototype = "MobHuman")
     {
@@ -220,18 +247,27 @@ public sealed class SocialPanelTest : SocialPanelTestBase
     [TestCase(false)]
     public async Task IdlePanelDoesNotRebuildActions(bool self)
     {
-        await SpawnTarget("MobHuman");
+        var target = ToServer(await SpawnTarget("MobHuman"));
         await Server.WaitPost(() =>
         {
             SEntMan.EnsureComponent<TestListenerComponent>(SPlayer);
             SEntMan.EnsureComponent<BreathingImmunityComponent>(SPlayer);
         });
         await OpenPanel(self, ticks: 40);
+        int RangeChecks() => GetEvents<InRangeOverrideEvent>(SPlayer, ev => ev.Target == target).Count();
+        var previous = RangeChecks();
         var checks = GetEvents<EmoteAttemptEvent>(SPlayer).Count();
         Assert.That(checks, Is.Positive);
-        await RunTicks(150);
+        var ticks = (int) Math.Ceiling(Social.Rules.CheckInterval.TotalSeconds / TickPeriod);
+        await RunTicks(5 * ticks);
         Assert.That(Panel.IsOpen, Is.True);
         Assert.That(GetEvents<EmoteAttemptEvent>(SPlayer).Count(), Is.EqualTo(checks));
+        var ranges = RangeChecks() - previous;
+        TestContext.Out.WriteLine($"Idle panel (self={self}): {ranges} range checks in {5 * ticks} ticks");
+        if (self)
+            Assert.That(ranges, Is.Zero);
+        else
+            Assert.That(ranges, Is.InRange(4, 5));
     }
 
     [Test]
@@ -331,6 +367,24 @@ public sealed class SocialPanelTest : SocialPanelTestBase
         await RunTicks(40);
         Assert.That(ActiveDoAfters.Any(), Is.False);
         AssertComp<TakenHumansComponent>(false);
+        Assert.That(TryFindWindow<SocialPanelWindow>(out _), Is.False);
+    }
+
+    [Test]
+    public async Task ClosingAirlockClosesStationaryPanel()
+    {
+        var target = await SpawnTarget("MobHuman", FromServer(MapData.GridCoords.Offset(new Vector2(2.5f, 0.5f))));
+        var door = await Spawn("AirlockGlass", FromServer(MapData.GridCoords.Offset(new Vector2(1.5f, 0.5f))));
+        var doors = SEntMan.System<DoorSystem>();
+        var state = Comp<DoorComponent>(door);
+        await Server.WaitPost(() => doors.StartOpening(ToServer(door)));
+        await RunTicks((int) Math.Ceiling((state.OpenTimeOne + state.OpenTimeTwo).TotalSeconds / TickPeriod) + 5);
+        Assert.That(state.State, Is.EqualTo(DoorState.Open));
+        await OpenPanel(target: target);
+        Assert.That(HasAction("HandWave"), Is.True);
+
+        await Server.WaitPost(() => doors.StartClosing(ToServer(door)));
+        await RunTicks((int) Math.Ceiling(state.CloseTimeOne.TotalSeconds / TickPeriod) + RefreshTicks);
         Assert.That(TryFindWindow<SocialPanelWindow>(out _), Is.False);
     }
 
@@ -466,11 +520,7 @@ public sealed class SocialPanelTest : SocialPanelTestBase
     {
         var coords = FromServer(ToServer(PlayerCoords).Offset(new Vector2(distance, 0)));
         var target = await SpawnTarget("MobHuman", coords);
-        await Client.WaitPost(() =>
-        {
-            Social.Actions.Add(CustomAction("Touch", "USER touches TARGET."));
-            Assert.That(Social.Save(true), Is.True);
-        });
+        await AddTouchAction();
         await OpenPanel(target: target);
         foreach (var key in new[] { "Pat", "Handshake", CarryAction, OwnActionKey("Touch") })
             Assert.That(HasAction(key), Is.EqualTo(inReach), key);
@@ -495,8 +545,7 @@ public sealed class SocialPanelTest : SocialPanelTestBase
         }
 
         await MoveTarget(10f);
-        var actions = Rows.Children.SelectMany(row => row.Children).OfType<Button>().Select(button => button.Name);
-        Assert.That(actions, Is.EquivalentTo(new[] { "Cheer", "Salute", "HandWave", "Bird" }));
+        Assert.That(ActionKeys, Is.EquivalentTo(new[] { "Cheer", "Salute", "HandWave", "Bird" }));
 
         var mask = await Spawn("ClothingMaskGas", PlayerCoords);
         await Server.WaitPost(() => Assert.That(SEntMan.System<InventorySystem>().TryEquip(SPlayer, ToServer(mask), "mask")));
@@ -510,13 +559,54 @@ public sealed class SocialPanelTest : SocialPanelTestBase
         Assert.That(TryFindWindow<SocialPanelWindow>(out _), Is.False);
     }
 
-    private async Task CarryTarget()
+    private async Task CarryTarget(bool closePanel = false)
     {
         await ClickAction(CarryAction, ticks: 4);
         AssertComp<TakenHumansComponent>(false);
+        if (closePanel)
+            await Client.WaitPost(Panel.Close);
         await AwaitDoAfters();
         AssertComp<TakenHumansComponent>();
         Assert.That(HandSys.CountFreeHands(SPlayer), Is.Zero);
+    }
+
+    [Test]
+    public async Task DeadTargetOnlyAllowsCarryAndClosingPanelDoesNotCancelIt()
+    {
+        var target = await SpawnTarget("MobHuman");
+        await AddTouchAction();
+        await Server.WaitPost(() => SEntMan.System<MobStateSystem>().ChangeMobState(ToServer(target), MobState.Dead));
+        await RunTicks(5);
+        await OpenPanel(target: target);
+        Assert.That(ActionKeys, Is.EqualTo(new[] { CarryAction }));
+        await CarryTarget(closePanel: true);
+        Assert.That(Panel.IsOpen, Is.False);
+        await Server.WaitPost(() => _pickup.DropCarriedBy(SPlayer));
+    }
+
+    [Test]
+    public async Task CarryFollowsFreeAndActiveHands()
+    {
+        await OpenTargetPanel();
+        Assert.That(HasAction(CarryAction), Is.True);
+        await PlaceInHands("Pen");
+        await RunTicks(RefreshTicks);
+        Assert.That(HasAction(CarryAction), Is.False);
+        await Drop();
+        await RunTicks(RefreshTicks);
+        Assert.That(HasAction(CarryAction), Is.True);
+
+        await Server.WaitPost(() => HandSys.AddHand(SPlayer, "extra", HandLocation.Middle));
+        await PlaceInHands("Pen");
+        await RunTicks(RefreshTicks);
+        Assert.That(HandSys.CountFreeHands(SPlayer), Is.EqualTo(2));
+        Assert.That(HasAction(CarryAction), Is.False);
+        await SwapHands();
+        await RunTicks(RefreshTicks);
+        Assert.That(HasAction(CarryAction), Is.True);
+        await SwapHands(reverse: true);
+        await RunTicks(RefreshTicks);
+        Assert.That(HasAction(CarryAction), Is.False);
     }
 
     [Test]
@@ -611,7 +701,7 @@ public sealed class SocialPanelTest : SocialPanelTestBase
         await ClickControl(RowButton("emote:DefaultDeathgasp", "Edit"));
         await SetMessage("USER calls TARGET.");
         Assert.That(SaveButton.Disabled, Is.True);
-        await SetMessage("USER gives a final sigh.");
+        await SetMessage("USER gives a final sigh. <3");
         await ClickPanel("OpenSounds");
         var sounds = Panel.FindControl<BoxContainer>("Sounds");
         var sound = GetControlFromChildren<Button>(b => b.Name != null && Social.Sounds.GetSound(b.Name) is SoundPathSpecifier, sounds);
@@ -635,7 +725,53 @@ public sealed class SocialPanelTest : SocialPanelTestBase
         });
         await RunTicks(5);
         Assert.That(EmoteCount, Is.EqualTo(before + 1));
-        Assert.That(LastEmote, Does.EndWith(" gives a final sigh.").And.Not.Contain("USER"));
+        Assert.That(LastEmote, Does.EndWith(" gives a final sigh. <3").And.Not.Contain("USER"));
+    }
+
+    private string OverrideSound(string key)
+    {
+        var sound = SEntMan.System<SocialSoundSystem>().Entries.Values.First(entry => entry.Sound is SoundPathSpecifier);
+        ApplyPreferences(new SocialPreferencesEvent(Player, true, [])
+        {
+            Overrides = new() { [key] = new() { Sounds = [sound.Id] } },
+        });
+        return ((SoundPathSpecifier) sound.Sound).Path.ToString();
+    }
+
+    [TestCase(false)]
+    [TestCase(true)]
+    public async Task HandlessClapKeepsTextButSuppressesSound(bool hidden)
+    {
+        const string key = "emote:Clap";
+        var before = EmoteCount;
+        await Server.WaitPost(() =>
+        {
+            var path = OverrideSound(key);
+            foreach (var hand in HandSys.EnumerateHands(SPlayer).ToArray())
+                HandSys.RemoveHand(SPlayer, hand);
+            var panel = SEntMan.System<SocialInteractionSystem>().OpenPanel(ServerSession!, SPlayer);
+            var audio = SEntMan.EntityQuery<AudioComponent>().ToHashSet();
+            panel!.HandleMessage(new SocialPanelCommand(key, hidden));
+            Assert.That(SEntMan.EntityQuery<AudioComponent>().Except(audio).Select(a => a.FileName), Does.Not.Contain(path));
+        });
+        await RunTicks(6);
+        Assert.That(EmoteCount, Is.EqualTo(before + 1));
+    }
+
+    [Test]
+    public async Task CustomScreamStillTriggersCluwneKnockdown()
+    {
+        await Server.WaitPost(() =>
+        {
+            var cluwne = SEntMan.EnsureComponent<CluwneComponent>(SPlayer);
+            cluwne.GiggleRandomChance = 0;
+            cluwne.KnockChance = 1;
+            var path = OverrideSound("emote:Scream");
+            var audio = SEntMan.EntityQuery<AudioComponent>().ToHashSet();
+            Assert.That(SEntMan.System<ChatSystem>().TryEmoteWithoutChat(SPlayer, "Scream"), Is.True);
+            Assert.That(SEntMan.EntityQuery<AudioComponent>().Except(audio).Select(a => a.FileName), Does.Contain(path));
+            Assert.That(SEntMan.HasComponent<StunnedComponent>(SPlayer), Is.True);
+        });
     }
 
     [Test]
@@ -743,8 +879,8 @@ public sealed class SocialPanelTest : SocialPanelTestBase
         await SetMessage("User waves.");
         Assert.That(self.Pressed && !others.Pressed, Is.True);
         Assert.That(self.Disabled || others.Disabled, Is.False);
-        await SetMessage("User касается Target.");
-        const string expected = "Alex касается Robin.";
+        await SetMessage("User касается Target. <3");
+        const string expected = "Alex касается Robin. <3";
         Assert.That(Panel.FindControl<RichTextLabel>("PreviewText").Text, Is.EqualTo(expected));
         await ClickControl(SaveButton);
         await ClickPanel("Create");
@@ -830,6 +966,73 @@ public sealed class SocialPanelTest : SocialPanelTestBase
         await RunTicks(8);
         Assert.That(HasAction(key), Is.False);
     }
+
+    [TestCase(true)]
+    [TestCase(false)]
+    public async Task FailedSavePreservesActionAndPreferences(bool delete)
+    {
+        var action = CustomAction("Wave", "USER waves.");
+        action.Scope = SocialScope.Both;
+        var key = SocialPanelState.OwnPrefix + action.Id;
+        var files = Client.ResolveDependency<IResourceManager>().UserData;
+        var path = ADTUserData.Root / $"interactions_{ServerSession!.UserId}.yml";
+        var temp = path.WithExtension("yml.tmp");
+        await Client.WaitPost(() =>
+        {
+            Social.Actions.Add(action);
+            Social.Settings.Favorites.Add(key);
+            Social.Settings.Hidden.Add(key);
+            Social.Settings.HugReactions[Social.Slot] = action.Id;
+            Social.Settings.PetReactions[Social.Slot] = action.Id;
+            Assert.That(Social.Save(true), Is.True);
+        });
+        await OpenPanel(target: Player);
+        await ClickPanel("CustomTab");
+        var name = delete ? "Delete" : "Edit";
+        var button = GetControlFromChildren<ContainerButton>(b => b.Name == name, Panel.FindControl<BoxContainer>("CustomRows"));
+        if (!delete)
+        {
+            await ClickControl(button);
+            await ClickPanel("ScopeOthers");
+            Assert.That(Panel.FindControl<CheckBox>("ScopeOthers").Pressed, Is.False);
+        }
+
+        var saved = files.ReadAllBytes(path);
+        files.CreateDir(temp);
+        static bool SaveError(string _, Serilog.Events.LogEvent log) =>
+            log.RenderMessage().StartsWith("Failed to save social preferences:", StringComparison.Ordinal);
+        Pair.ClientLogHandler.JudgeLog += SaveError;
+        try
+        {
+            await ClickControl(delete ? button : SaveButton);
+            Assert.That(Panel.FindControl<RichTextLabel>("SaveError").Visible, Is.True);
+        }
+        finally
+        {
+            Pair.ClientLogHandler.JudgeLog -= SaveError;
+            files.Delete(temp);
+        }
+
+        Assert.That(files.ReadAllBytes(path), Is.EqualTo(saved));
+        Assert.That(Social.Actions, Does.Contain(action));
+        Assert.That(Social.Settings.Favorites, Does.Contain(key));
+        Assert.That(Social.Settings.Hidden, Does.Contain(key));
+        Assert.That(Social.Settings.HugReactions[Social.Slot], Is.EqualTo(action.Id));
+        Assert.That(Social.Settings.PetReactions[Social.Slot], Is.EqualTo(action.Id));
+    }
+
+    [Test]
+    public async Task LegacyTailWingsResetToMothDefault()
+    {
+        await Server.WaitPost(() =>
+        {
+            var appearance = HumanoidCharacterAppearance.DefaultWithSpecies("Moth", Sex.Female);
+            appearance.Markings["Torso"] = new() { [HumanoidVisualLayers.Tail] = [new("MothWingsFan", 1)] };
+            var torso = HumanoidCharacterAppearance.EnsureValid(appearance, "Moth", Sex.Female).Markings["Torso"];
+            Assert.That(torso.ContainsKey(HumanoidVisualLayers.Tail), Is.False);
+            Assert.That(torso[HumanoidVisualLayers.Wings].Single().MarkingId.Id, Is.EqualTo("MothWingsDefault"));
+        });
+    }
 }
 
 [TestOf(typeof(SocialInteractionSystem))]
@@ -892,6 +1095,25 @@ public sealed class SocialPanelLogTest : SocialPanelTestBase
     }
 
     [Test]
+    public async Task PartnerScopeUsesOwnerAndRowsDisappearOnDetach()
+    {
+        var target = await SpawnTarget("MobHuman");
+        var partner = await AttachPartner(target);
+        var self = CustomAction("Self", "USER smiles.");
+        self.Scope = SocialScope.Self;
+        var others = CustomAction("Others", "USER waves to TARGET.");
+        await Server.WaitPost(() => ApplyPreferences(new SocialPreferencesEvent(target, true, [self, others])));
+        await OpenPanel(target: target);
+        var key = SocialPanelState.PartnerPrefix + self.Id;
+        Assert.That(FindAction(key), Is.Not.Null);
+        Assert.That(FindAction(SocialPanelState.PartnerPrefix + others.Id), Is.Null);
+        await Server.WaitPost(() => Server.PlayerMan.SetAttachedEntity(partner, null));
+        await RunTicks(6);
+        Assert.That(Panel.IsOpen, Is.True);
+        Assert.That(FindAction(key), Is.Null);
+    }
+
+    [Test]
     public async Task HiddenHugAndPetUseTheRecipientsOwnReactions()
     {
         var target = await SpawnTarget("MobHuman");
@@ -910,16 +1132,10 @@ public sealed class SocialPanelLogTest : SocialPanelTestBase
                 [SocialReaction.PetWings] = new(wings.Id, true),
             },
         };
-        void UpdatePartner()
-        {
-            var uid = ToServer(target);
-            var comp = SEntMan.GetComponent<SocialPanelComponent>(uid);
-            SEntMan.System<SocialInteractionSystem>().ApplyPreferences((uid, comp), settings);
-        }
         await Server.WaitPost(() =>
         {
             SetParts(ToServer(target), tail: true, wings: true);
-            UpdatePartner();
+            ApplyPreferences(settings);
         });
         await OpenPanel(ticks: 6);
         await ClickControl(RowButton("Cuddle", "Hidden"));
@@ -946,7 +1162,7 @@ public sealed class SocialPanelLogTest : SocialPanelTestBase
         await Server.WaitPost(() =>
         {
             settings.AllowCustom = false;
-            UpdatePartner();
+            ApplyPreferences(settings);
         });
         await RunTicks(5);
         await ClickAction("Cuddle", ticks: 6);

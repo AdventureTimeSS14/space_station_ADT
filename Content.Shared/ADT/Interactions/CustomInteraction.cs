@@ -20,6 +20,7 @@ public sealed partial class CustomInteraction
     private static readonly Regex UserPattern = new($@"\b{UserToken}\b", ParticipantOptions);
     private static readonly Regex TargetPattern = new($@"\b{TargetToken}\b", ParticipantOptions);
     private static readonly Regex Participants = new($@"\b(?:{UserToken}|{TargetToken})\b", ParticipantOptions);
+    private static readonly Regex HtmlTag = new(@"</?[A-Za-z][\w:-]*(?:\s[^<>]*)?/?>");
 
     [DataField] public string Id = string.Empty;
     [DataField] public string Name = string.Empty;
@@ -67,20 +68,15 @@ public sealed partial class CustomInteraction
             return string.Empty;
 
         var text = new StringBuilder(maxLength);
-        var tag = false;
         foreach (var c in value.AsSpan(0, Math.Min(value.Length, maxLength)))
         {
-            if (c == '<')
-                tag = true;
-            else if (c == '>')
-                tag = false;
-            else if (!tag && !char.IsControl(c))
+            if (!char.IsControl(c))
                 text.Append(c);
         }
 
         if (text.Length > 0 && char.IsHighSurrogate(text[^1]))
             text.Remove(text.Length - 1, 1);
-        return text.ToString().Trim();
+        return HtmlTag.Replace(text.ToString(), string.Empty).Trim();
     }
 
     public static bool HasTarget(string message) => TargetPattern.IsMatch(message);

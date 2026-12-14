@@ -3,6 +3,7 @@ using Content.Client.ADT.UserData;
 using Content.Client.Lobby;
 using Content.Shared.ADT.CCVar;
 using Content.Shared.ADT.Chat;
+using Content.Shared.ADT.Components.PickupHumans;
 using Content.Shared.ADT.Interactions;
 using Content.Shared.Chat.Prototypes;
 using Content.Shared.Input;
@@ -43,6 +44,7 @@ public sealed partial class SocialInteractionSystem : EntitySystem
     [Dependency] private SpriteSystem _sprites = default!;
 
     private ResPath _path;
+    private ResPath BackupPath => _path.WithExtension("yml.bak");
     private EntityUid? _user;
     public IPrototypeManager Prototypes => ProtoMan;
     public SocialPanelPrototype Rules => ProtoMan.Index(SocialPanelPrototype.Default);
@@ -129,7 +131,8 @@ public sealed partial class SocialInteractionSystem : EntitySystem
     }
 
     private bool CanOpen(EntityUid target) => _user is { } user && HasComp<MobStateComponent>(user) &&
-        _mobs.IsAlive(user) && TryComp<MobStateComponent>(target, out var mob) && !_mobs.IsDead(target, mob);
+        _mobs.IsAlive(user) && TryComp<MobStateComponent>(target, out var mob) &&
+        (!_mobs.IsDead(target, mob) || HasComp<PickupHumansComponent>(target));
 
     private void OnExamine(Entity<MobStateComponent> ent, ref GetVerbsEvent<ExamineVerb> args)
     {
@@ -153,11 +156,13 @@ public sealed partial class SocialInteractionSystem : EntitySystem
 
         _path = ADTUserData.Root / $"interactions_{session.UserId}.yml";
         Settings = new SocialPanelSettings();
-        if (_resources.UserData.Exists(_path))
+        var files = _resources.UserData;
+        var path = files.Exists(_path) ? _path : BackupPath;
+        if (files.Exists(path))
         {
             try
             {
-                using var reader = _resources.UserData.OpenText(_path);
+                using var reader = files.OpenText(path);
                 var yaml = new YamlStream();
                 yaml.Load(reader);
                 Settings = _serialization.Read<SocialPanelSettings>(yaml.Documents[0].RootNode.ToDataNode(),
@@ -214,11 +219,34 @@ public sealed partial class SocialInteractionSystem : EntitySystem
     {
         try
         {
-            _resources.UserData.CreateDir(_path.Directory);
+            var files = _resources.UserData;
+            var temp = _path.WithExtension("yml.tmp");
+            files.CreateDir(_path.Directory);
             var data = _serialization.WriteValue(Settings, notNullableOverride: true);
-            using var writer = _resources.UserData.OpenWriteText(_path);
             var yaml = new YamlStream { new YamlDocument(data.ToYamlNode()) };
-            yaml.Save(new YamlMappingFix(new Emitter(writer)), false);
+            using (var writer = files.OpenWriteText(temp))
+            {
+                yaml.Save(new YamlMappingFix(new Emitter(writer)), false);
+            }
+
+            var backup = BackupPath;
+            if (files.Exists(_path))
+            {
+                if (files.Exists(backup) && !files.IsDir(backup))
+                    files.Delete(backup);
+                files.Rename(_path, backup);
+            }
+
+            try
+            {
+                files.Rename(temp, _path);
+            }
+            catch
+            {
+                if (!files.Exists(_path) && files.Exists(backup))
+                    files.Rename(backup, _path);
+                throw;
+            }
         }
         catch (Exception e)
         {

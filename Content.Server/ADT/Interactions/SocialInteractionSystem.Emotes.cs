@@ -7,7 +7,6 @@ using Content.Shared.ADT.Interactions;
 using Content.Shared.Chat;
 using Content.Shared.Chat.Prototypes;
 using Content.Shared.Emoting;
-using Content.Shared.Hands.Components;
 using Content.Shared.Speech.Components;
 using Content.Shared.Speech.EntitySystems;
 using Content.Shared.Speech.Muting;
@@ -48,14 +47,18 @@ public sealed partial class SocialInteractionSystem
     private void OnEmoteSound(Entity<SocialPanelComponent> ent, ref EmoteEvent args)
     {
         if (args.Handled || !ent.Comp.EmoteOverrides.TryGetValue(args.Emote.ID, out var value) ||
-            PickSound(value) is not { } sound)
+            !CanPlayEmoteSound(ent, args.Emote) || PickSound(value) is not { } sound)
             return;
 
+        args.SoundOverridden = true;
         args.Handled = true;
         var parameters = args.Emote.Category.HasFlag(EmoteCategory.Vocal)
             ? CompOrNull<MumbleAccentComponent>(ent)?.EmoteAudioParams : null;
         _audio.PlayPvs(sound, ent.Owner, parameters);
     }
+
+    private bool CanPlayEmoteSound(EntityUid user, EmotePrototype emote) =>
+        !emote.Category.HasFlag(EmoteCategory.Hands) || HasHands(user);
 
     private bool TryPerformEmote(EntityUid user, EmotePrototype emote, string key, bool hidden)
     {
@@ -100,7 +103,7 @@ public sealed partial class SocialInteractionSystem
         }
 
         var vocalEmote = emote.Category.HasFlag(EmoteCategory.Vocal);
-        if (vocalEmote && _statusEffects.HasEffectComp<MutedStatusEffectComponent>(user))
+        if (!CanPlayEmoteSound(user, emote) || vocalEmote && _statusEffects.HasEffectComp<MutedStatusEffectComponent>(user))
             return;
         if (replacement != null)
         {
@@ -114,8 +117,7 @@ public sealed partial class SocialInteractionSystem
                 return;
         }
 
-        if (emote.Category.HasFlag(EmoteCategory.Hands) && TryComp<HandsComponent>(user, out var hands) &&
-            hands.Count > 0 && TryComp<BodyEmotesComponent>(user, out var body))
+        if (emote.Category.HasFlag(EmoteCategory.Hands) && TryComp<BodyEmotesComponent>(user, out var body))
             TryPlay(body.SoundsId);
     }
 }

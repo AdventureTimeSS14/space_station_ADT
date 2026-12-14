@@ -23,6 +23,6 @@ public sealed partial class EmotesMenuSystem : EntitySystem
         if (!ProtoMan.Resolve(msg.ProtoId, out var proto) || proto.ChatTriggers.Count == 0)
             return;
 
-        RaiseLocalEvent(player.Value, msg); // ADT-Tweak: share the social panel cooldown and availability checks.
+        RaiseLocalEvent(player.Value, msg); // ADT-Tweak
     }
 }

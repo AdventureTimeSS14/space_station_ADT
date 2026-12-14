@@ -33,7 +33,6 @@ public sealed partial class SocialInteractionSystem
         SubscribeLocalEvent<HandEmotesComponent, InteractHandEvent>(OnAnswerGesture,
             after: [typeof(BuckleSystem), typeof(RMCFlammableSystem), typeof(SleepingSystem)]);
         SubscribeLocalEvent<PendingGestureComponent, MoveInputEvent>(OnGestureMove);
-        // Expired offers are removed after the panel refresh for this tick.
         SubscribeLocalEvent<PendingGestureComponent, ComponentRemove>(OnGestureRemoved);
     }
 

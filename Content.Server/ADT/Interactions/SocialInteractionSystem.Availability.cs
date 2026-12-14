@@ -1,6 +1,7 @@
 using System.Linq;
 using System.Numerics;
 using Content.Shared.ActionBlocker;
+using Content.Shared.ADT.Components.PickupHumans;
 using Content.Shared.ADT.Emoting;
 using Content.Shared.ADT.Interactions;
 using Content.Shared.ADT.Systems.PickupHumans;
@@ -68,10 +69,12 @@ public sealed partial class SocialInteractionSystem
         return _excludedNpcs[proto.ID] = false;
     }
 
+    private bool HasHands(EntityUid uid) => TryComp<HandsComponent>(uid, out var hands) && hands.Count > 0;
+
     private SocialRequirement GetCapabilities(EntityUid uid)
     {
         var result = SocialRequirement.None;
-        if (TryComp<HandsComponent>(uid, out var hands) && hands.Count > 0)
+        if (HasHands(uid))
             result |= SocialRequirement.Hands;
 
         _body.GetInteractionParts(uid, out var hasHead, out var hasTail, out var hasWings);
@@ -100,6 +103,7 @@ public sealed partial class SocialInteractionSystem
         public readonly EntityUid Target = target;
         public float DistanceSquared;
         public bool InReach = true;
+        public bool CarryOnly;
         public bool Blacklisted;
         public bool CanAct;
         public SocialRequirement UserParts;
@@ -121,7 +125,11 @@ public sealed partial class SocialInteractionSystem
     {
         context = new InteractionContext(user, target);
         if (TerminatingOrDeleted(user) || TerminatingOrDeleted(target) || !HasComp<ActorComponent>(user) ||
-            !_mobs.IsAlive(user) || !TryComp<MobStateComponent>(target, out var mob) || _mobs.IsDead(target, mob))
+            !_mobs.IsAlive(user) || !TryComp<MobStateComponent>(target, out var mob))
+            return false;
+
+        context.CarryOnly = _mobs.IsDead(target, mob);
+        if (context.CarryOnly && !HasComp<PickupHumansComponent>(target))
             return false;
 
         if (!context.Self)
@@ -134,7 +142,7 @@ public sealed partial class SocialInteractionSystem
                 return false;
 
             context.InReach = _interaction.InRangeUnobstructed(user, target);
-            if (!context.InReach && !_interaction.InRangeUnobstructed(user, target, _panelRange))
+            if (!context.InReach && (context.CarryOnly || !_interaction.InRangeUnobstructed(user, target, _panelRange)))
                 return false;
         }
 
@@ -146,6 +154,9 @@ public sealed partial class SocialInteractionSystem
             return true;
 
         context.TargetParts = context.Self ? context.UserParts : GetCapabilities(target);
+        if (context.CarryOnly)
+            return true;
+
         TryComp(target, out context.Partner);
         context.PartnerAllowsCustom = !playerTarget || context.Partner is { AllowCustom: true };
         return true;
@@ -172,7 +183,7 @@ public sealed partial class SocialInteractionSystem
     }
 
     private static bool MeetsRequirements(in InteractionContext context, SocialInteractionPrototype action) =>
-        action.Messages.Count != 0 &&
+        (!context.CarryOnly || action.Carry != null) && action.Messages.Count != 0 &&
         (action.Range is { } range ? context.DistanceSquared <= (float) range * range : context.InReach) &&
         context.Meets(action.Scope, context.Self, action.User, action.Target);
 
@@ -206,7 +217,7 @@ public sealed partial class SocialInteractionSystem
                 }
             }
 
-            var showGestures = _hasGestureActions && context.InReach &&
+            var showGestures = _hasGestureActions && !context.CarryOnly && context.InReach &&
                 TryGetGestureState(context.User, context.Target, out state.Gestures);
             foreach (var action in _actions)
             {

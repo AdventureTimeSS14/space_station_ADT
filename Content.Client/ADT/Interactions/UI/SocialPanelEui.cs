@@ -39,7 +39,7 @@ public sealed partial class SocialPanelEui : BaseEui
 
     public override void HandleMessage(EuiMessageBase msg)
     {
-        if (msg is FocusSocialPanel)
+        if (msg is FocusSocialPanel && _window.IsOpen)
             _window.MoveToFront();
     }
 

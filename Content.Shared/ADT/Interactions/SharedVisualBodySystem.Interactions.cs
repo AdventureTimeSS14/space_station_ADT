@@ -16,7 +16,6 @@ public abstract partial class SharedVisualBodySystem
         if (!_container.TryGetContainer(uid, BodyComponent.ContainerID, out var organs))
             return;
 
-        var torso = false;
         foreach (var organ in organs.ContainedEntities)
         {
             if (!TryComp<OrganComponent>(organ, out var part))
@@ -26,12 +25,11 @@ public abstract partial class SharedVisualBodySystem
                 head = true;
             else if (part.Category == InteractionTorso && TryComp<VisualOrganMarkingsComponent>(organ, out var marks))
             {
-                torso = true;
-                tail = marks.Markings.GetValueOrDefault(HumanoidVisualLayers.Tail) is { Count: > 0 };
-                wings = marks.Markings.GetValueOrDefault(HumanoidVisualLayers.Wings) is { Count: > 0 };
+                tail |= marks.Markings.GetValueOrDefault(HumanoidVisualLayers.Tail) is { Count: > 0 };
+                wings |= marks.Markings.GetValueOrDefault(HumanoidVisualLayers.Wings) is { Count: > 0 };
             }
 
-            if (head && torso)
+            if (head && tail && wings)
                 break;
         }
     }
