@@ -6,9 +6,7 @@ using Robust.Shared.Map;
 namespace Content.Server.ADT.Storage.System;
 
 /// <summary>
-/// МОД со стандартным рюкзачным модулем хранения подстраивается под то, что находится в слоте рюкзака:
-/// сумка сама указывает нужный модуль через ADTBagStorageModule. Если ничего не указано - рюкзачный модуль.
-/// Модули, оверврайтнутые в прототипе МОДа, не трогаем.
+/// Подменяет стандартный модуль хранения МОДа на указанный в сумке через ADTBagStorageModule
 /// </summary>
 public sealed partial class SuitStorageSystem
 {

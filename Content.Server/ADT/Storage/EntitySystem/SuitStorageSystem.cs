@@ -1,9 +1,9 @@
 using Content.Server.Hands.Systems;
 using Content.Server.UserInterface;
-using Content.Shared.ADT.ModSuits; // ADT-Tweak
+using Content.Shared.ADT.ModSuits;
 using Content.Shared.ADT.Storage.Components;
-using Content.Shared.Inventory; // ADT-Tweak
-using Robust.Shared.Containers; // ADT-Tweak
+using Content.Shared.Inventory;
+using Robust.Shared.Containers;
 using Content.Shared.Hands.Components;
 using Content.Shared.UserInterface;
 using Content.Shared.Verbs;
@@ -20,11 +20,9 @@ public sealed partial class SuitStorageSystem : EntitySystem
 {
     [Dependency] private HandsSystem _hands = default!;
     [Dependency] private UserInterfaceSystem _ui = default!;
-    // ADT-Tweak-Start
     [Dependency] private InventorySystem _inventory = default!;
     [Dependency] private ModSuitSystem _modSuit = default!;
     [Dependency] private SharedContainerSystem _container = default!;
-    // ADT-Tweak-End
 
     public override void Initialize()
     {
@@ -76,7 +74,7 @@ public sealed partial class SuitStorageSystem : EntitySystem
 
             var spawned = Spawn(proto, Transform(user).Coordinates);
 
-            TryFitStorageModule(spawned, user); // ADT-Tweak
+            TryFitStorageModule(spawned, user);
 
             if (!_hands.TryPickup(user, spawned))
             {
