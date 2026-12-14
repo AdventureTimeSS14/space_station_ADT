@@ -1,25 +1,29 @@
 <controls:FancyWindow xmlns="https://spacestation14.io"
     xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
     Title="{Loc 'adt-social-title'}" MinSize="410 360" SetSize="504 558" Resizable="True">
-    <BoxContainer Orientation="Vertical" Margin="4" SeparationOverride="5">
+    <BoxContainer Orientation="Vertical" Margin="8" SeparationOverride="5">
         <BoxContainer SeparationOverride="1" MinHeight="28">
             <Button Name="ActionsTab" ToggleMode="True" HorizontalExpand="True" Text="{Loc 'adt-social-actions'}"/>
             <Button Name="CustomTab" ToggleMode="True" HorizontalExpand="True" Text="{Loc 'adt-social-custom'}"/>
             <Button Name="SettingsTab" ToggleMode="True" HorizontalExpand="True" Text="{Loc 'adt-social-settings'}"/>
         </BoxContainer>
         <BoxContainer Name="ActionsPage" Orientation="Vertical" VerticalExpand="True" SeparationOverride="5">
-            <BoxContainer SeparationOverride="5" MinHeight="27">
-                <TextureRect TexturePath="/Textures/ADT/Interface/Interactions/search.png" VerticalAlignment="Center" Modulate="LightGray" Margin="3 0"/>
-                <LineEdit Name="Search" HorizontalExpand="True" PlaceHolder="{Loc 'adt-social-search'}"/>
-                <OptionButton Name="EmoteFilter" StyleClasses="ButtonSquare" Visible="False"/>
-                <ContainerButton Name="Favorites" StyleClasses="button ButtonSquare" ToggleMode="True" MinWidth="32">
-                    <TextureRect Name="FavoritesIcon" TexturePath="/Textures/ADT/Interface/Interactions/star.png" Stretch="KeepCentered"/>
-                </ContainerButton>
-                <ContainerButton Name="CompactButton" MinWidth="32" ToolTip="{Loc 'adt-social-custom'}"/>
-            </BoxContainer>
-            <BoxContainer SeparationOverride="5" Margin="4 0">
-                <Label Name="RowCount" StyleClasses="font-small" HorizontalExpand="True" ClipText="True"/>
-                <Label StyleClasses="LabelSubText" Text="{Loc 'adt-social-private-hint'}"/>
+            <BoxContainer Name="ActionHeader" Orientation="Vertical" HorizontalAlignment="Left" SeparationOverride="5">
+                <BoxContainer SeparationOverride="1" MinHeight="27">
+                    <TextureRect Name="SearchIcon" TexturePath="/Textures/ADT/Interface/Interactions/search.png" Stretch="KeepCentered" Modulate="LightGray"/>
+                    <LineEdit Name="Search" HorizontalExpand="True" PlaceHolder="{Loc 'adt-social-search'}"/>
+                    <OptionButton Name="EmoteFilter" StyleClasses="ButtonSquare" Visible="False"/>
+                    <ContainerButton Name="Favorites" StyleClasses="button ButtonSquare" ToggleMode="True" MinHeight="25">
+                        <TextureRect Name="FavoritesIcon" TexturePath="/Textures/ADT/Interface/Interactions/star.png" Stretch="KeepCentered"/>
+                    </ContainerButton>
+                    <Control Name="CompactSlot">
+                        <ContainerButton Name="CompactButton" ToolTip="{Loc 'adt-social-custom'}"/>
+                    </Control>
+                </BoxContainer>
+                <BoxContainer SeparationOverride="5" Margin="4 0">
+                    <Label Name="RowCount" StyleClasses="font-small" HorizontalExpand="True" ClipText="True"/>
+                    <Label StyleClasses="LabelSubText" Text="{Loc 'adt-social-private-hint'}"/>
+                </BoxContainer>
             </BoxContainer>
             <PanelContainer VerticalExpand="True" StyleClasses="PanelDeep">
                 <ScrollContainer VerticalExpand="True" HScrollEnabled="False">
@@ -34,7 +38,7 @@
                 <BoxContainer Name="CustomRows" Orientation="Vertical" HorizontalExpand="True" SeparationOverride="6"/>
             </ScrollContainer>
         </BoxContainer>
-        <BoxContainer Name="EditorPage" Orientation="Vertical" VerticalExpand="True" Visible="False" SeparationOverride="6">
+        <BoxContainer Name="EditorPage" Orientation="Vertical" VerticalExpand="True" Visible="False" SeparationOverride="6" Margin="8">
             <ScrollContainer Name="EditorScroll" VerticalExpand="True" HScrollEnabled="False">
                 <BoxContainer Orientation="Vertical" HorizontalExpand="True" SeparationOverride="5">
                     <Label Text="{Loc 'adt-social-name'}"/>
@@ -70,13 +74,13 @@
             </ScrollContainer>
             <RichTextLabel Name="Validation" StyleClasses="font-small" Modulate="LightCoral"/>
             <PanelContainer StyleClasses="LowDivider"/>
-            <BoxContainer SeparationOverride="4" Margin="4 0 4 4">
+            <BoxContainer SeparationOverride="4">
                 <Button Name="ResetAction" Text="{Loc 'adt-social-restore'}" HorizontalExpand="True" Visible="False"/>
                 <Button Name="Cancel" Text="{Loc 'adt-social-cancel'}" HorizontalExpand="True"/>
                 <Button Name="SaveButton" Text="{Loc 'adt-social-save'}" HorizontalExpand="True"/>
             </BoxContainer>
         </BoxContainer>
-        <BoxContainer Name="SoundPage" Orientation="Vertical" VerticalExpand="True" Visible="False" SeparationOverride="5">
+        <BoxContainer Name="SoundPage" Orientation="Vertical" VerticalExpand="True" Visible="False" SeparationOverride="5" Margin="8">
             <BoxContainer SeparationOverride="5">
                 <OptionButton Name="SoundCategory" StyleClasses="ButtonSquare" HorizontalExpand="True"/>
                 <Button Name="SoundFilter" ToggleMode="True"/>
@@ -89,7 +93,7 @@
                 </ScrollContainer>
             </PanelContainer>
             <PanelContainer StyleClasses="LowDivider"/>
-            <BoxContainer SeparationOverride="4" Margin="4 0 4 4">
+            <BoxContainer SeparationOverride="4">
                 <ContainerButton Name="SoundPrevious" ToolTip="{Loc 'adt-social-previous-page'}"/>
                 <Label Name="SoundRange" HorizontalExpand="True" StyleClasses="LabelSubText" Align="Center"/>
                 <ContainerButton Name="SoundNext" ToolTip="{Loc 'adt-social-next-page'}"/>

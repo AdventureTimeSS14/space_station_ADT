@@ -435,6 +435,43 @@ public sealed class SocialPanelTest : SocialPanelTestBase
         Assert.That(slots.ChildCount, Is.EqualTo(count));
     }
 
+    [TestCase(false)]
+    [TestCase(true)]
+    public async Task ActionHeaderStaysAlignedWhenSearchHidesScrollbar(bool compact)
+    {
+        await OpenTargetPanel();
+        await Client.WaitPost(() =>
+        {
+            Social.Settings.Compact = compact;
+            Panel.RefreshSettings();
+            Panel.SetHeight = Panel.MinHeight;
+        });
+        await RunTicks(3);
+        var search = Panel.FindControl<LineEdit>("Search");
+        var favorite = Panel.FindControl<ContainerButton>("Favorites");
+        var searchIcon = Panel.FindControl<TextureRect>("SearchIcon");
+        var add = Panel.FindControl<ContainerButton>("CompactButton");
+        var scroll = (ScrollContainer) Rows.Parent!;
+
+        Assert.That(add.VisibleInTree, Is.EqualTo(compact));
+        Assert.That(Rows.Height, Is.GreaterThan(scroll.Height), "The full action list should show a scrollbar.");
+
+        void AssertAligned()
+        {
+            Assert.That(searchIcon.GlobalRect.Center.X, Is.EqualTo(RowButton("HandWave", "Edit").GlobalRect.Center.X));
+            Assert.That(search.GlobalPosition.X, Is.EqualTo(GetAction("HandWave").GlobalPosition.X));
+            Assert.That(favorite.GlobalRect.Center.X, Is.EqualTo(RowButton("HandWave", "Favorite").GlobalRect.Center.X));
+            if (compact)
+                Assert.That(add.GlobalRect.Center.X, Is.EqualTo(RowButton("HandWave", "Hidden").GlobalRect.Center.X));
+        }
+
+        AssertAligned();
+        await Client.WaitPost(() => search.SetText(GetAction("HandWave").Text!, true));
+        await RunTicks(3);
+        Assert.That(Rows.Height, Is.LessThanOrEqualTo(scroll.Height), "A single search result should hide the scrollbar.");
+        AssertAligned();
+    }
+
     [Test]
     public async Task FilteredPetUsesSpeciesEffect()
     {

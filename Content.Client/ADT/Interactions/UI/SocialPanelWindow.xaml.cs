@@ -14,6 +14,8 @@ namespace Content.Client.ADT.Interactions.UI;
 [GenerateTypedNameReferences]
 public sealed partial class SocialPanelWindow : FancyWindow
 {
+    private const float IconWidth = 34;
+
     public event Action<SocialPanelCommand>? Command;
     private readonly SocialInteractionSystem _system;
     private SocialPanelSettings Settings => _system.Settings;
@@ -28,12 +30,18 @@ public sealed partial class SocialPanelWindow : FancyWindow
 
     private readonly List<ActionRow> _rows = new();
     private readonly List<(ActionRow Row, Button Button, TextureRect Icon)> _gestureButtons = new();
-    private readonly RichTextLabel _empty = new();
+    private readonly RichTextLabel _empty = new() { Margin = new Thickness(6, 4) };
 
     public SocialPanelWindow(SocialInteractionSystem system)
     {
         _system = system;
         RobustXamlLoader.Load(this);
+        SearchIcon.SetWidth = Favorites.SetWidth = CompactSlot.SetWidth = IconWidth;
+        Rows.OnResized += () =>
+        {
+            if (ActionHeader.SetWidth != Rows.Width)
+                ActionHeader.SetWidth = Rows.Width;
+        };
         Decorate(ActionsTab, "list");
         Decorate(CustomTab, "custom");
         Decorate(SettingsTab, "settings");
@@ -246,7 +254,7 @@ public sealed partial class SocialPanelWindow : FancyWindow
             row.AddChild(edit);
         }
         else
-            row.AddChild(new Control { MinWidth = 32 });
+            row.AddChild(new Control { SetWidth = IconWidth });
         if (item.CanBind)
             tip = Loc.GetString("adt-social-emote-hint", ("name", tip));
         var action = new Button { Name = key, Text = name, ClipText = true, HorizontalExpand = true, ToolTip = tip };
@@ -335,7 +343,8 @@ public sealed partial class SocialPanelWindow : FancyWindow
     {
         button.AddStyleClass(ContainerButton.StyleClassButton);
         button.AddStyleClass(StyleClass.ButtonSquare);
-        button.MinSize = new Vector2(32, 25);
+        button.SetWidth = IconWidth;
+        button.MinHeight = 25;
         button.AddChild(Glyph(icon, tint));
     }
 

@@ -110,7 +110,7 @@ public sealed partial class SocialPanelWindow
         SoundNext.Disabled = _soundPage + 1 == pages;
         SoundRange.Text = Loc.GetString("adt-social-pages", ("page", _soundPage + 1), ("pages", pages), ("count", count));
         if (count == 0)
-            Sounds.AddChild(new Label { Text = Loc.GetString("adt-social-no-results") });
+            Sounds.AddChild(new Label { Text = Loc.GetString("adt-social-no-results"), Margin = new Thickness(6, 4) });
 
         var start = _soundPage * SoundsPerPage;
         var end = Math.Min(start + SoundsPerPage, count);
