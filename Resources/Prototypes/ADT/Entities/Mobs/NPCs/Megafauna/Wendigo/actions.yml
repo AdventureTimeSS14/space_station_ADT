@@ -1,0 +1,107 @@
+- type: entity
+  id: ActionADTWendigoGroundSlam
+  name: Ground Slam
+  description: Ground Slam
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Action
+    useDelay: 6
+    checkCanInteract: false
+    raiseOnUser: true
+  - type: Sprite
+    sprite: ADT/Effects/wendigo_smoke.rsi
+    layers:
+    - state: smoke
+  - type: InstantAction
+    event: !type:ADTWendigoGroundSlamActionEvent
+
+- type: entity
+  id: ActionADTWendigoTeleport
+  name: Teleport
+  description: Teleport
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Action
+    useDelay: 8
+    checkCanInteract: false
+    raiseOnUser: true
+  - type: Sprite
+    sprite: ADT/Interface/Actions/colossus_spiral.rsi
+    layers:
+    - state: sniper_zoom
+  - type: TargetAction
+    checkCanAccess: false
+    range: 18
+  - type: WorldTargetAction
+    event: !type:ADTWendigoTeleportActionEvent
+
+- type: entity
+  id: ActionADTWendigoShotgun
+  name: Shockwave Blast
+  description: Shockwave Blast
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Action
+    useDelay: 5
+    checkCanInteract: false
+    raiseOnUser: true
+  - type: Sprite
+    sprite: ADT/Interface/Actions/colossus_shotgun.rsi
+    layers:
+    - state: shotgun
+  - type: TargetAction
+    checkCanAccess: false
+    range: 25
+  - type: WorldTargetAction
+    event: !type:ADTWendigoShotgunActionEvent
+
+- type: entity
+  id: ActionADTWendigoAlternating
+  name: Alternating Shockwaves
+  description: Alternating Shockwaves
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Action
+    useDelay: 10
+    checkCanInteract: false
+    raiseOnUser: true
+  - type: Sprite
+    sprite: Objects/Weapons/Guns/Pistols/viper.rsi
+    layers:
+    - state: icon
+  - type: InstantAction
+    event: !type:ADTWendigoAlternatingActionEvent
+
+- type: entity
+  id: ActionADTWendigoSpiral
+  name: Spiral Shockwaves
+  description: Spiral Shockwaves
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Action
+    useDelay: 12
+    checkCanInteract: false
+    raiseOnUser: true
+  - type: Sprite
+    sprite: ADT/Interface/Actions/colossus_spiral.rsi
+    layers:
+    - state: sniper_zoom
+  - type: InstantAction
+    event: !type:ADTWendigoSpiralActionEvent
+
+- type: entity
+  id: ActionADTWendigoWave
+  name: Wave Shockwaves
+  description: Wave Shockwaves
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Action
+    useDelay: 14
+    checkCanInteract: false
+    raiseOnUser: true
+  - type: Sprite
+    sprite: ADT/Effects/colossus_shield.rsi
+    layers:
+    - state: at_shield2
+  - type: InstantAction
+    event: !type:ADTWendigoWaveActionEvent

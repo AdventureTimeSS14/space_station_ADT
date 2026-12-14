@@ -1,0 +1,261 @@
+- type: entity
+  id: ADTMegaFaunaWendigo
+  name: wendigo
+  description: wendigo
+  parent: [ ADTBaseMobMegafauna, BaseSlicingRefinable ]
+  components:
+  - type: Sprite
+    sprite: ADT/Mobs/Aliens/Lavaland/wendigo.rsi
+    drawdepth: Mobs
+    noRot: true
+    offset: 0,0.5
+    layers:
+    - map:
+      - enum.DamageStateVisualLayers.Base
+      state: wendigo
+  - type: DamageStateVisuals
+    states:
+      Alive:
+        Base: wendigo
+      Dead:
+        Base: wendigo_dead
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape: !type:PhysShapeCircle
+          radius: 0.4
+        density: 80
+        mask:
+        - MobMask
+        layer:
+        - MobLayer
+      hitbox:
+        shape: !type:PhysShapeCircle
+          radius: 0.9
+        density: 1
+        hard: true
+        layer:
+        - BulletImpassable
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 2.5
+    baseSprintSpeed: 2.5
+  - type: MovementIgnoreGravity
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      2500: Dead
+  - type: MeleeWeapon
+    attackRate: 0.8
+    damage:
+      types:
+        Slash: 40
+        Structural: 300
+    range: 1.5
+    angle: 0
+    animation: WeaponArcClaw
+    soundHit:
+      path: /Audio/Effects/demon_attack1.ogg
+      params:
+        variation: 0.125
+  - type: ArmorPenetration
+    penetration: 0.4
+  - type: FootstepModifier
+    footstepSoundCollection:
+      collection: FootstepHeavy
+  - type: PointLight
+    radius: 3
+    energy: 1.2
+    color: "#88CCFF"
+  - type: HTN
+    blackboard:
+      VisionRadius: !type:Single "9"
+      AggroVisionRadius: !type:Single "18"
+      NavSmash: !type:Bool "true"
+      NavInteract: !type:Bool "true"
+      MeleeRange: !type:Single "1.5"
+      MeleeMissChance: !type:Single "0"
+    rootTask:
+      task: ADTWendigoCompound
+  - type: Megafauna
+    speechFont: Default
+    speechFontSize: 16
+    speechColor: "#88CCFF"
+    speechBold: true
+    speechUppercase: true
+  - type: ADTMegafaunaAI
+    decisionInterval: 2
+    angerDamageDivisor: 50
+    maxAnger: 20
+    actions:
+    - ActionADTWendigoGroundSlam
+    - ActionADTWendigoTeleport
+    - ActionADTWendigoShotgun
+    - ActionADTWendigoAlternating
+    - ActionADTWendigoSpiral
+    - ActionADTWendigoWave
+  - type: ADTMegafaunaSequence
+    insertionOrder: true
+  - type: ADTWendigo
+    shockwaveProto: ADTWendigoShockwave
+    spiralShockwaveProto: ADTWendigoShockwaveSpiral
+    waveShockwaveProto: ADTWendigoShockwaveWave
+    waveAlternateShockwaveProto: ADTWendigoShockwaveWaveAlternate
+    slamSmokeProto: ADTWendigoSlamSmoke
+    exitPortalProto: ADTWendigoExitPortal
+    shockwaveSpeed: 9
+    shotgunShockwaveSpeed: 14
+    spiralShockwaveSpeed: 8
+    waveShockwaveSpeed: 5
+    alternatingShockwaveSpeed: 10
+    alternatingEnragedShockwaveSpeed: 7
+    enrageHealthFraction: 0.5
+    enrageSpeedMultiplier: 1.5
+    stompRange: 1
+    stompStepDelay: 0.1
+    stompThrowDistance: 8
+    groundSlamRange: 5
+    groundSlamStepDelay: 0.3
+    groundSlamThrowDistance: 8
+    slamThrowSpeed: 14
+    slamShakeRange: 4
+    slamShakeDuration: 4
+    slamShakeStrength: 0.6
+    screamDizzyDuration: 12
+    screamDizzyPower: 100
+    screamShakeDuration: 12
+    screamShakeStrength: 0.8
+    teleportRadius: 6
+    arenaRadius: 11
+    shotgunAngles: [ -20, -10, 0, 10, 20 ]
+  - type: MegafaunaLoot
+    crateProto: ADTCrateWendigoLoot
+    loot:
+    - proto: ADTKineticTrophyWendigoHorn
+    - proto: GoldOre
+      max: 10
+    - proto: SilverOre
+      max: 10
+    - proto: DiamondOre
+      max: 5
+    - proto: PlasmaOre
+      max: 15
+    - proto: UraniumOre
+      max: 10
+    - proto: SpaceQuartz
+      max: 15
+  - type: ToolRefinable
+    refineResult:
+    - id: ADTWendigoBlood
+      amount: 1
+    - id: ADTWendigoSkull
+      amount: 1
+    - id: MaterialBones1
+      amount: 20
+  - type: GpsSignal
+    tag: adt-gps-signal-wendigo
+    description: adt-gps-signal-wendigo-desc
+    color: "#E63946"
+  - type: StatusIcon
+    bounds: -1,-1.5,1,1
+
+- type: entity
+  id: ADTWendigoShockwave
+  name: wendigo shockwave
+  parent: BaseBullet
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    noRot: false
+    sprite: ADT/Objects/Weapons/Guns/Projectiles/colossus_bolt.rsi
+    color: "#88CCFF"
+    layers:
+    - state: chronobolt
+      shader: unshaded
+  - type: Projectile
+    damage:
+      types:
+        Blunt: 25
+  - type: ArmorPenetration
+    penetration: 0.8
+  - type: Fixtures
+    fixtures:
+      projectile:
+        shape: !type:PhysShapeAabb
+          bounds: "-0.15,-0.15,0.15,0.30"
+        hard: false
+        mask:
+        - Impassable
+        - BulletImpassable
+  - type: TimedDespawn
+    lifetime: 8
+
+- type: entity
+  id: ADTWendigoShockwaveSpiral
+  parent: ADTWendigoShockwave
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Blunt: 15
+
+- type: entity
+  id: ADTWendigoShockwaveWave
+  parent: ADTWendigoShockwave
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: ADTWendigoWaveProjectile
+    turnRate: 0.6
+
+- type: entity
+  id: ADTWendigoShockwaveWaveAlternate
+  parent: ADTWendigoShockwaveWave
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: ADTWendigoWaveProjectile
+    turnRate: -0.6
+
+- type: entity
+  id: ADTWendigoSlamSmoke
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: TimedDespawn
+    lifetime: 0.5
+  - type: Sprite
+    drawdepth: BelowMobs
+    sprite: ADT/Effects/wendigo_smoke.rsi
+    layers:
+    - state: smoke
+  - type: Tag
+    tags:
+    - HideContextMenu
+
+- type: entity
+  id: ADTWendigoArenaPortal
+  parent: PortalBlue
+  name: wendigo arena portal
+  description: wendigo arena portal
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: ADTWendigoArenaPortal
+
+- type: entity
+  id: ADTWendigoExitPortal
+  parent: PortalRed
+  name: wendigo arena exit
+  description: wendigo arena exit
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  id: ADTWendigoArenaEntranceMarker
+  parent: MarkerBase
+  name: wendigo arena entrance marker
+  components:
+  - type: ADTWendigoArenaEntranceMarker
+
+- type: entity
+  id: ADTWendigoArenaExitMarker
+  parent: MarkerBase
+  name: wendigo arena exit marker
+  components:
+  - type: ADTWendigoArenaExitMarker
