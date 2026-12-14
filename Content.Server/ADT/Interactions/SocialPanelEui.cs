@@ -29,13 +29,14 @@ public sealed class SocialPanelEui(SocialInteractionSystem system, EntityUid use
         _next.Emotes.Clear();
         _next.OwnActions.Clear();
         _next.PartnerActions.Clear();
-        _next.IncomingGesture = null;
+        _next.Gestures = default;
         return _next;
     }
 
     public void EndRefresh()
     {
-        if (_state.Blacklisted == _next.Blacklisted && _state.ReactionParts == _next.ReactionParts && _state.HasSameRows(_next))
+        if (_state.Blacklisted == _next.Blacklisted && _state.ReactionParts == _next.ReactionParts &&
+            _state.Gestures == _next.Gestures && _state.HasSameRows(_next))
             return;
 
         (_state, _next) = (_next, _state);

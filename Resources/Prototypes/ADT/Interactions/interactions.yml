@@ -149,15 +149,6 @@
   soundId: Hug
 
 - type: adtSocialInteraction
-  id: CarryFaceToFace
-  icon: carry
-  name: adt-social-face
-  messages: [adt-social-face-text]
-  user: Hands
-  carry: { faceToFace: true }
-  soundId: Hug
-
-- type: adtSocialInteraction
   id: CarryPrincess
   icon: carry
   name: adt-social-princess

@@ -29,6 +29,12 @@ public sealed class SocialPreferencesEvent(NetEntity user, bool allowCustom, Lis
 }
 
 [Serializable, NetSerializable]
+public readonly record struct SocialGestureState(bool Busy, ProtoId<SocialInteractionPrototype>? Incoming = null)
+{
+    public bool CanUse(string key) => !Busy || Incoming?.Id == key;
+}
+
+[Serializable, NetSerializable]
 public sealed class SocialPanelState : EuiStateBase
 {
     public string UserName = string.Empty;
@@ -40,7 +46,7 @@ public sealed class SocialPanelState : EuiStateBase
     public List<ProtoId<EmotePrototype>> Emotes = new();
     public List<CustomInteraction> OwnActions = new();
     public List<CustomInteraction> PartnerActions = new();
-    public string? IncomingGesture;
+    public SocialGestureState Gestures;
 
     public const string EmotePrefix = "emote:";
     public const string OwnPrefix = "mine:";
@@ -50,9 +56,8 @@ public sealed class SocialPanelState : EuiStateBase
 
     public bool HasSameRows(SocialPanelState other) =>
         TargetName == other.TargetName && UserName == other.UserName && Self == other.Self &&
-        IncomingGesture == other.IncomingGesture && Available.SequenceEqual(other.Available) &&
-        Emotes.SequenceEqual(other.Emotes) && SameActions(OwnActions, other.OwnActions) &&
-        SameActions(PartnerActions, other.PartnerActions);
+        Available.SequenceEqual(other.Available) && Emotes.SequenceEqual(other.Emotes) &&
+        SameActions(OwnActions, other.OwnActions) && SameActions(PartnerActions, other.PartnerActions);
 
     private static bool SameActions(List<CustomInteraction> left, List<CustomInteraction> right)
     {

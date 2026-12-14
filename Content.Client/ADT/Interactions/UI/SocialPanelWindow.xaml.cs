@@ -27,6 +27,7 @@ public sealed partial class SocialPanelWindow : FancyWindow
     }
 
     private readonly List<ActionRow> _rows = new();
+    private readonly List<(ActionRow Row, Button Button, TextureRect Icon)> _gestureButtons = new();
     private readonly RichTextLabel _empty = new();
 
     public SocialPanelWindow(SocialInteractionSystem system)
@@ -114,6 +115,7 @@ public sealed partial class SocialPanelWindow : FancyWindow
     {
         var rebuild = !_state.HasSameRows(state);
         var refresh = rebuild || _state.Blacklisted != state.Blacklisted;
+        var gesturesChanged = _state.Gestures != state.Gestures;
         var partsChanged = _state.ReactionParts != state.ReactionParts;
         _state = state;
         Title = state.Self ? Loc.GetString("adt-social-self") : Loc.GetString("adt-social-target", ("target", state.TargetName));
@@ -122,6 +124,8 @@ public sealed partial class SocialPanelWindow : FancyWindow
             BuildRows();
         if (refresh)
             RefreshRows();
+        else if (gesturesChanged)
+            RefreshGestures();
         if (partsChanged)
             RefreshReactions();
         if (_editorWindow is { IsOpen: true } && EditorPage.Visible)
@@ -140,8 +144,6 @@ public sealed partial class SocialPanelWindow : FancyWindow
             var tip = name + "\n" + Requirements(action.User, action.Target, action.Range);
             if (consent)
                 tip += "\n" + Loc.GetString("adt-social-confirm-hint");
-            if (_state.IncomingGesture == id.Id)
-                name = Loc.GetString("adt-social-answer", ("name", name));
             _rows.Add(new ActionRow(id.Id, name, tip, action));
         }
 
@@ -156,11 +158,7 @@ public sealed partial class SocialPanelWindow : FancyWindow
 
         AddCustomRows(_state.OwnActions, SocialPanelState.OwnPrefix, _state.UserName);
         AddCustomRows(_state.PartnerActions, SocialPanelState.PartnerPrefix, _state.TargetName);
-        _rows.Sort((left, right) =>
-        {
-            var priority = (right.Key == _state.IncomingGesture).CompareTo(left.Key == _state.IncomingGesture);
-            return priority != 0 ? priority : StringComparer.CurrentCultureIgnoreCase.Compare(left.Name, right.Name);
-        });
+        _rows.Sort((left, right) => StringComparer.CurrentCultureIgnoreCase.Compare(left.Name, right.Name));
     }
 
     private void AddCustomRows(List<CustomInteraction> actions, string prefix, string owner)
@@ -175,11 +173,33 @@ public sealed partial class SocialPanelWindow : FancyWindow
 
     private void RefreshRows()
     {
+        _gestureButtons.Clear();
         Rows.RemoveAllChildren();
         foreach (var row in _rows)
             AddRow(row);
         Rows.AddChild(_empty);
+        RefreshGestures();
         ApplyFilter();
+    }
+
+    private void RefreshGestures()
+    {
+        foreach (var (row, button, icon) in _gestureButtons)
+        {
+            button.Disabled = !_state.Gestures.CanUse(row.Key);
+            icon.Modulate = button.Disabled ? Color.Gray : Color.LightGray;
+
+            var incoming = _state.Gestures.Incoming?.Id == row.Key;
+            if (incoming == button.HasStyleClass(StyleClass.Positive))
+                continue;
+
+            button.Text = incoming ? Loc.GetString("adt-social-answer", ("name", row.Name)) : row.Name;
+            icon.TexturePath = SocialPanelState.IconPath(incoming ? "reply" : row.Action!.Icon).ToString();
+            if (incoming)
+                button.AddStyleClass(StyleClass.Positive);
+            else
+                button.RemoveStyleClass(StyleClass.Positive);
+        }
     }
 
     private void ApplyFilter()
@@ -217,7 +237,6 @@ public sealed partial class SocialPanelWindow : FancyWindow
         var row = new BoxContainer { SeparationOverride = 1, MinHeight = 27 };
         var favorite = Settings.Favorites.Contains(key);
         var hidden = Settings.Hidden.Contains(key);
-        var incoming = _state.IncomingGesture == key;
         if (prototype != null || emote != null || custom != null)
         {
             var modified = custom == null && _system.Overrides.ContainsKey(key);
@@ -243,7 +262,12 @@ public sealed partial class SocialPanelWindow : FancyWindow
             });
         }
         else
-            Decorate(action, incoming ? "reply" : prototype?.Icon ?? "chat");
+        {
+            var icon = Glyph(prototype?.Icon ?? "chat");
+            Decorate(action, icon);
+            if (prototype?.HandEmote != null)
+                _gestureButtons.Add((item, action, icon));
+        }
         if (item.CanBind)
         {
             action.OnKeyBindDown += args =>
@@ -254,8 +278,6 @@ public sealed partial class SocialPanelWindow : FancyWindow
                 args.Handle();
             };
         }
-        if (incoming)
-            action.AddStyleClass(StyleClass.Positive);
         action.OnPressed += _ => Command?.Invoke(new SocialPanelCommand(key, hidden));
         row.AddChild(action);
         var star = Icon("star", favorite ? "adt-social-unfavorite" : "adt-social-favorite", StarColor(favorite));

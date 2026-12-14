@@ -174,8 +174,6 @@ adt-social-ear-4 = { $user } gently strokes { $target }’s ear with their finge
 adt-social-ear-5 = { $user } softly rubs { $target }’s ear.
 
 adt-social-carry-start = { $user } tries to lift { $target } into their arms…
-adt-social-face = Carry face to face
-adt-social-face-text = { $user } lifts { $target } into their arms, face to face.
 adt-social-princess = Carry like a princess
 adt-social-princess-text = { $user } scoops { $target } up like a princess.
 adt-social-pet-tail = Pet tail

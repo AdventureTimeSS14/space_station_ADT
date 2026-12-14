@@ -174,8 +174,6 @@ adt-social-ear-4 = { $user } бережно гладит ухо { $target }, с�
 adt-social-ear-5 = { $user } нежно разглаживает ушко { $target }.
 
 adt-social-carry-start = { $user } пытается поднять { $target } на руки…
-adt-social-face = Нести на руках лицом к лицу
-adt-social-face-text = { $user } поднимает { $target } на руки лицом к лицу.
 adt-social-princess = Нести на руках как принцессу
 adt-social-princess-text = { $user } поднимает { $target } на руки как принцессу.
 adt-social-pet-tail = Погладить хвост

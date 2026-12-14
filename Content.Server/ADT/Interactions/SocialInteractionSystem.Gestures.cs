@@ -33,16 +33,26 @@ public sealed partial class SocialInteractionSystem
         SubscribeLocalEvent<HandEmotesComponent, InteractHandEvent>(OnAnswerGesture,
             after: [typeof(BuckleSystem), typeof(RMCFlammableSystem), typeof(SleepingSystem)]);
         SubscribeLocalEvent<PendingGestureComponent, MoveInputEvent>(OnGestureMove);
-        SubscribeLocalEvent<PendingGestureComponent, ComponentShutdown>(OnGestureShutdown);
+        // Expired offers are removed after the panel refresh for this tick.
+        SubscribeLocalEvent<PendingGestureComponent, ComponentRemove>(OnGestureRemoved);
     }
 
-    private bool CanGesture(EntityUid user, EntityUid target, out PendingGestureComponent? incoming)
+    private bool TryGetGestureState(EntityUid user, EntityUid target, out SocialGestureState state)
     {
-        incoming = null;
-        return user != target && HasComp<HandEmotesComponent>(user) && HasComp<HandEmotesComponent>(target) &&
-               !HasComp<PendingGestureComponent>(user) &&
-               (!TryComp(target, out incoming) || incoming.Target == user && incoming.Expires > _timing.CurTime) &&
-               _blocker.CanInteract(user, target);
+        state = default;
+        if (user == target || !HasComp<HandEmotesComponent>(user) || !HasComp<HandEmotesComponent>(target) ||
+            !_blocker.CanInteract(user, target))
+            return false;
+
+        if (HasComp<PendingGestureComponent>(user))
+            state = new(true);
+        else if (TryComp<PendingGestureComponent>(target, out var offer))
+        {
+            var canAnswer = offer.Target == user && offer.Expires > _timing.CurTime;
+            state = canAnswer ? new(true, offer.Action) : new(true);
+        }
+
+        return true;
     }
 
     private HandEmotePrototype? ResolveGesture(ProtoId<HandEmotePrototype> id, EntityUid target)
@@ -118,7 +128,7 @@ public sealed partial class SocialInteractionSystem
             return false;
         }
 
-        if (!context.CanAct || !CanGesture(target, user, out _) ||
+        if (!context.CanAct || !TryGetGestureState(target, user, out var gestures) || gestures.Incoming != offer.Action ||
             !_blocker.CanInteract(user, target) || !_blocker.CanEmote(target) ||
             !ProtoMan.TryIndex(offer.Action, out var action) || action.HandEmote is not { } id ||
             ResolveGesture(id, target) is not { RequiresConsent: true } gesture ||
@@ -176,7 +186,7 @@ public sealed partial class SocialInteractionSystem
         RemComp<PendingGestureComponent>(user);
     }
 
-    private void OnGestureShutdown(Entity<PendingGestureComponent> ent, ref ComponentShutdown args)
+    private void OnGestureRemoved(Entity<PendingGestureComponent> ent, ref ComponentRemove args)
     {
         if (ent.Comp.Effect is { } effect)
             QueueDel(effect);

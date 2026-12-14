@@ -18,6 +18,7 @@ using Content.Shared.Actions;
 using Content.Shared.ADT.Actions.Events;
 using Content.Shared.ADT.CCVar;
 using Content.Shared.ADT.Components.PickupHumans;
+using Content.Shared.ADT.Emoting;
 using Content.Shared.ADT.Interactions;
 using Content.Shared.ADT.Systems.PickupHumans;
 using Content.Shared.Body;
@@ -43,6 +44,7 @@ using Robust.Shared.Audio.Components;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Input;
 using Robust.Shared.Maths;
+using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
 using ClientInteractions = Content.Client.ADT.Interactions.SocialInteractionSystem;
 
@@ -104,6 +106,8 @@ public abstract class SocialPanelTestBase : InteractionTest
 [TestOf(typeof(SocialInteractionSystem))]
 public sealed class SocialPanelTest : SocialPanelTestBase
 {
+    private const string CarryAction = "CarryPrincess";
+
     private sealed partial class PanelEmoteListener : TestListenerSystem<EmoteAttemptEvent>
     {
     }
@@ -302,7 +306,7 @@ public sealed class SocialPanelTest : SocialPanelTestBase
     }
 
     [TestCase("Handshake")]
-    [TestCase("CarryPrincess")]
+    [TestCase(CarryAction)]
     public async Task PendingInteractionRequiresReachablePartner(string action)
     {
         var target = await OpenTargetPanel();
@@ -468,7 +472,7 @@ public sealed class SocialPanelTest : SocialPanelTestBase
             Assert.That(Social.Save(true), Is.True);
         });
         await OpenPanel(target: target);
-        foreach (var key in new[] { "Pat", "Handshake", "CarryPrincess", OwnActionKey("Touch") })
+        foreach (var key in new[] { "Pat", "Handshake", CarryAction, OwnActionKey("Touch") })
             Assert.That(HasAction(key), Is.EqualTo(inReach), key);
 
         await PressKey(ContentKeyFunctions.TryPullObject, coordinates: coords);
@@ -506,21 +510,20 @@ public sealed class SocialPanelTest : SocialPanelTestBase
         Assert.That(TryFindWindow<SocialPanelWindow>(out _), Is.False);
     }
 
-    private async Task CarryTarget(string action, int freeHands)
+    private async Task CarryTarget()
     {
-        await ClickAction(action, ticks: 4);
+        await ClickAction(CarryAction, ticks: 4);
         AssertComp<TakenHumansComponent>(false);
         await AwaitDoAfters();
         AssertComp<TakenHumansComponent>();
-        Assert.That(HandSys.CountFreeHands(SPlayer), Is.EqualTo(freeHands));
+        Assert.That(HandSys.CountFreeHands(SPlayer), Is.Zero);
     }
 
-    [TestCase("CarryFaceToFace", 1)]
-    [TestCase("CarryPrincess", 0)]
-    public async Task CarryReservesHandsUntilDropped(string action, int freeHands)
+    [Test]
+    public async Task CarryReservesHandsUntilDropped()
     {
         await OpenTargetPanel();
-        await CarryTarget(action, freeHands);
+        await CarryTarget();
         await Server.WaitPost(() => _pickup.DropCarriedBy(SPlayer));
         await RunTicks(4);
         AssertComp<TakenHumansComponent>(false);
@@ -530,16 +533,15 @@ public sealed class SocialPanelTest : SocialPanelTestBase
     [Test]
     public async Task EditedCarryStillRequiresTargetAndCompletesPickup()
     {
-        const string key = "CarryPrincess";
         await OpenNamedPanel();
-        var carry = GetAction(key);
+        var carry = GetAction(CarryAction);
         await ClickControl(carry, EngineKeyFunctions.UIRightClick);
         await RunTicks(5);
         await Server.WaitPost(() =>
         {
             Assert.That(_actions.GetActions(SPlayer).Any(a => _actions.GetEvent(a) is PlayEmoteActionEvent), Is.False);
         });
-        await ClickControl(RowButton(key, "Edit"));
+        await ClickControl(RowButton(CarryAction, "Edit"));
         var name = Panel.FindControl<LineEdit>("ActionName");
         var save = SaveButton;
         Assert.That(name.Editable, Is.False);
@@ -554,7 +556,7 @@ public sealed class SocialPanelTest : SocialPanelTestBase
         Assert.That(Panel.FindControl<RichTextLabel>("PreviewText").Text, Is.EqualTo(expected));
         await ClickControl(save);
         await RunTicks(5);
-        await CarryTarget(key, freeHands: 0);
+        await CarryTarget();
         await RunTicks(5);
         Assert.That(EmoteMessages().Count(text => text == expected), Is.EqualTo(1));
         await Server.WaitPost(() => _pickup.DropCarriedBy(SPlayer));
@@ -659,19 +661,39 @@ public sealed class SocialPanelTest : SocialPanelTestBase
         var bystander = await Spawn("MobHuman", PlayerCoords);
         await OpenPanel();
         var before = EmoteCount;
+        var rows = Rows.Children.ToArray();
         Assert.That(RowButton("Handshake", "Edit").Disabled, Is.False);
         await ClickAction("Handshake", ticks: 6);
         Assert.That(EmoteCount, Is.EqualTo(before));
+        Assert.That(Rows.Children, Is.EqualTo(rows));
+        Assert.That(GetAction("Handshake").Disabled, Is.True);
+        Assert.That(GetAction("HighFive").Disabled, Is.True);
+        Assert.That(GetAction("HandWave").Disabled, Is.False);
         await Server.WaitPost(() =>
         {
             Assert.That(SEntMan.HasComponent<PendingGestureComponent>(SPlayer), Is.True);
-            SEntMan.EventBus.RaiseLocalEvent(SPlayer, new InteractHandEvent(ToServer(bystander), SPlayer));
+            InteractSys.UserInteraction(ToServer(bystander), Position(SPlayer), SPlayer);
             Assert.That(SEntMan.HasComponent<PendingGestureComponent>(SPlayer), Is.True);
-            SEntMan.EventBus.RaiseLocalEvent(SPlayer, new InteractHandEvent(ToServer(target), SPlayer));
+            InteractSys.UserInteraction(ToServer(target), Position(SPlayer), SPlayer);
             Assert.That(SEntMan.HasComponent<PendingGestureComponent>(SPlayer), Is.False);
         });
         await RunTicks(5);
         Assert.That(EmoteCount, Is.EqualTo(before + 1));
+        Assert.That(Rows.Children, Is.EqualTo(rows));
+        Assert.That(GetAction("Handshake").Disabled, Is.False);
+    }
+
+    [Test]
+    public async Task ExpiredGestureEnablesTheSameButton()
+    {
+        await OpenTargetPanel();
+        var button = GetAction("FistBump");
+        var delay = Comp<HandEmotesComponent>(Player).LeftHangingDelay;
+        await ClickAction("FistBump");
+        Assert.That(button.Disabled, Is.True);
+        await RunTicks((int) Math.Ceiling(delay.TotalSeconds / TickPeriod) + 5);
+        Assert.That(GetAction("FistBump"), Is.SameAs(button));
+        Assert.That(button.Disabled, Is.False);
     }
 
     [Test]
@@ -829,12 +851,51 @@ public sealed class SocialPanelLogTest : SocialPanelTestBase
         return true;
     });
 
+    private async Task<ICommonSession> AttachPartner(NetEntity target)
+    {
+        var partner = await Server.AddDummySession();
+        await PoolManager.WaitUntil(Server, () => partner.AttachedEntity != null);
+        await Server.WaitPost(() =>
+        {
+            SEntMan.System<SharedMindSystem>().WipeMind(partner);
+            Server.PlayerMan.SetAttachedEntity(partner, ToServer(target));
+        });
+        return partner;
+    }
+
+    [Test]
+    public async Task IncomingHighFiveCanBeAnsweredInPlace()
+    {
+        var target = await SpawnTarget("MobHuman");
+        var partner = await AttachPartner(target);
+        await OpenPanel();
+        var rows = Rows.Children.ToArray();
+        var reply = GetAction("HighFive");
+        var name = reply.Text;
+        await Server.WaitPost(() =>
+        {
+            var panel = SEntMan.System<SocialInteractionSystem>().OpenPanel(partner, SPlayer);
+            Assert.That(panel, Is.Not.Null);
+            panel!.HandleMessage(new SocialPanelCommand("HighFive", false));
+        });
+        await RunTicks(6);
+        Assert.That(Rows.Children, Is.EqualTo(rows));
+        Assert.That(reply.Disabled, Is.False);
+        Assert.That(reply.Text, Is.Not.EqualTo(name));
+        Assert.That(GetAction("FistBump").Disabled, Is.True);
+
+        await ClickAction("HighFive", ticks: 6);
+        Assert.That(EmoteMessages(target).Count(), Is.EqualTo(1));
+        Assert.That(Rows.Children, Is.EqualTo(rows));
+        Assert.That(reply.Text, Is.EqualTo(name));
+        Assert.That(GetAction("FistBump").Disabled, Is.False);
+    }
+
     [Test]
     public async Task HiddenHugAndPetUseTheRecipientsOwnReactions()
     {
         var target = await SpawnTarget("MobHuman");
-        var partner = await Server.AddDummySession();
-        await PoolManager.WaitUntil(Server, () => partner.AttachedEntity != null);
+        await AttachPartner(target);
         var hug = CustomAction("Hug response", "USER hugs TARGET back.");
         var pet = CustomAction("Pet response", "USER purrs at TARGET.");
         var tail = CustomAction("Tail response", "USER wags their tail.");
@@ -857,10 +918,7 @@ public sealed class SocialPanelLogTest : SocialPanelTestBase
         }
         await Server.WaitPost(() =>
         {
-            SEntMan.System<SharedMindSystem>().WipeMind(partner);
-            var uid = ToServer(target);
-            Server.PlayerMan.SetAttachedEntity(partner, uid);
-            SetParts(uid, tail: true, wings: true);
+            SetParts(ToServer(target), tail: true, wings: true);
             UpdatePartner();
         });
         await OpenPanel(ticks: 6);

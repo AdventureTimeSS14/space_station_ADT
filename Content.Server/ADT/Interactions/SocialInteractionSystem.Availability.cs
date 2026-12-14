@@ -151,8 +151,8 @@ public sealed partial class SocialInteractionSystem
         return true;
     }
 
-    private bool CanUseAction(in InteractionContext context, SocialInteractionPrototype action,
-        bool canGesture, PendingGestureComponent? incoming, out HandEmotePrototype? gesture)
+    private bool CanShowAction(in InteractionContext context, SocialInteractionPrototype action,
+        bool showGestures, out HandEmotePrototype? gesture)
     {
         gesture = null;
         if (action.Carry is { } carry)
@@ -164,7 +164,7 @@ public sealed partial class SocialInteractionSystem
         if (action.HandEmote is not { } id)
             return true;
 
-        if (!canGesture || incoming != null && incoming.Action.Id != action.ID)
+        if (!showGestures)
             return false;
 
         gesture = ResolveGesture(id, context.Target);
@@ -206,15 +206,12 @@ public sealed partial class SocialInteractionSystem
                 }
             }
 
-            PendingGestureComponent? incoming = null;
-            var canGesture = _hasGestureActions && context.InReach && CanGesture(context.User, context.Target, out incoming);
+            var showGestures = _hasGestureActions && context.InReach &&
+                TryGetGestureState(context.User, context.Target, out state.Gestures);
             foreach (var action in _actions)
             {
-                if (!CanUseAction(context, action, canGesture, incoming, out var gesture))
-                    continue;
-                if (gesture != null && incoming != null)
-                    state.IncomingGesture = action.ID;
-                state.Available.Add(action.ID);
+                if (CanShowAction(context, action, showGestures, out _))
+                    state.Available.Add(action.ID);
             }
 
             if (CanUseCustom(context, comp))
@@ -276,9 +273,9 @@ public sealed partial class SocialInteractionSystem
 
         if (!ProtoMan.TryIndex<SocialInteractionPrototype>(key, out var action))
             return false;
-        PendingGestureComponent? incoming = null;
-        var canGesture = action.HandEmote != null && context.InReach && CanGesture(context.User, context.Target, out incoming);
-        if (!CanUseAction(context, action, canGesture, incoming, out var gesture))
+        var canGesture = action.HandEmote != null && context.InReach &&
+            TryGetGestureState(context.User, context.Target, out var gestures) && gestures.CanUse(key);
+        if (!CanShowAction(context, action, canGesture, out var gesture))
             return false;
 
         selection = new Selection(action, gesture);

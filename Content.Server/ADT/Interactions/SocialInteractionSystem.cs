@@ -77,24 +77,31 @@ public sealed partial class SocialInteractionSystem : EntitySystem
 
     private void OnOpen(OpenSocialPanelEvent msg, EntitySessionEventArgs args)
     {
-        if (args.SenderSession.AttachedEntity is not { } user || !TryComp<SocialPanelComponent>(user, out var comp) ||
-            !TryGetEntity(msg.Target, out var target) || !TryGetContext(user, target.Value, out var context))
-            return;
+        if (TryGetEntity(msg.Target, out var target))
+            OpenPanel(args.SenderSession, target.Value);
+    }
 
-        if (comp.Panels.TryGetValue(target.Value, out var existing))
+    internal SocialPanelEui? OpenPanel(ICommonSession session, EntityUid target)
+    {
+        if (session.AttachedEntity is not { } user || !TryComp<SocialPanelComponent>(user, out var comp) ||
+            !TryGetContext(user, target, out var context))
+            return null;
+
+        if (comp.Panels.TryGetValue(target, out var existing))
         {
             existing.SendMessage(new FocusSocialPanel());
-            return;
+            return existing;
         }
 
-        var panel = new SocialPanelEui(this, user, target.Value);
-        comp.Panels.Add(target.Value, panel);
+        var panel = new SocialPanelEui(this, user, target);
+        comp.Panels.Add(target, panel);
         EnsureComp<SocialPanelParticipantComponent>(user).Panels.Add(panel);
-        if (target.Value != user)
-            EnsureComp<SocialPanelParticipantComponent>(target.Value).Panels.Add(panel);
-        _euis.OpenEui(panel, args.SenderSession);
+        if (target != user)
+            EnsureComp<SocialPanelParticipantComponent>(target).Panels.Add(panel);
+        _euis.OpenEui(panel, session);
         RefreshPanel(panel, comp, context);
         panel.NextRefresh = _timing.CurTime + Rules.CheckInterval;
+        return panel;
     }
 
     public void PanelClosed(SocialPanelEui panel)
