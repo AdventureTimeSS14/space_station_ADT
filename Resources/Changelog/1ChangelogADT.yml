@@ -18353,3 +18353,11 @@ Entries:
     id: 2186
     pr_number: 3794
     time: '2026-12-12T11:17:47Z'
+  - author: Inconnu
+    changes:
+      - {message: Логи-раунд теперь сообщают о режиме раунда., type: Tweak}
+      - {message: КПБ больше не являются целью Генокрадов и не могут быть поглощены.,
+        type: Fix}
+    id: 2187
+    pr_number: 3809
+    time: '2026-12-15T13:51:14Z'
