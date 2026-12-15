@@ -5,9 +5,10 @@ blocking-fraction = Щит поглощает [color=lightblue]{ $value }%[/colo
 blocking-fraction-charging = Щит поглощает [color=lightblue]{ $value }%[/color] урона, расходуя заряд батареи.
 
 blocking-type-coefficient = До вас доходит [color=lightblue]{ $value }%[/color] поглощённого урона типа [color=yellow]{ $type }[/color].
-blocking-type-flat = Урон типа [color=yellow]{ $type }[/color] уменьшается ещё на [color=lightblue]{ $flat }[/color].
+blocking-type-flat = Урон типа [color=yellow]{ $type }[/color] уменьшается на [color=lightblue]{ $flat }[/color].
 blocking-type-flat-coefficient = Урон типа [color=yellow]{ $type }[/color] уменьшается на [color=lightblue]{ $flat }[/color], а из остатка до вас доходит [color=lightblue]{ $value }%[/color].
 blocking-type-amplified = Урон типа [color=yellow]{ $type }[/color] проходит насквозь и вдобавок бьёт по щиту с силой [color=lightblue]{ $value }%[/color].
+blocking-type-amplified-flat = Урон типа [color=yellow]{ $type }[/color] уменьшается на [color=lightblue]{ $flat }[/color], а остаток доходит до вас усиленным до [color=lightblue]{ $value }%[/color], но не больше исходного урона. По щиту этот урон бьёт с силой [color=lightblue]{ $value }%[/color].
 blocking-type-none = Урон типа [color=yellow]{ $type }[/color] щит не блокирует.
 
 blocking-other-types = Остальной урон щит не блокирует.

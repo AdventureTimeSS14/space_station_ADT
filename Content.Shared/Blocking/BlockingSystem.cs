@@ -411,7 +411,11 @@ private void OnToggleAction(Entity<BlockingComponent> entity, ref ToggleActionEv
             var flat = modifiers.FlatReductions.GetValueOrDefault(type, 0f);
 
             string text;
-            if (coefficient > 1f)
+            if (coefficient > 1f && flat > 0f)
+            {
+                text = Loc.GetString("blocking-type-amplified-flat", ("type", name), ("flat", flat), ("value", MathF.Round(coefficient * 100, 1)));
+            }
+            else if (coefficient > 1f)
             {
                 text = Loc.GetString("blocking-type-amplified", ("type", name), ("value", MathF.Round(coefficient * 100, 1)));
             }
