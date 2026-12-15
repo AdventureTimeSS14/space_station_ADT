@@ -42,6 +42,7 @@ using Content.Server.NPC.HTN;
 using Content.Server.NPC.Systems;
 using Content.Server.Roles;
 using Content.Shared.ADT.Heretic.Components;
+using Content.Shared.ADT.Salvage.Components;
 using Content.Shared.Body.Components;
 using Content.Shared.Coordinates;
 using Content.Shared.Gibbing;
@@ -152,6 +153,7 @@ public sealed class GhoulSystem : EntitySystem
         RemComp<PacifiedComponent>(ent);
         RemComp<RatKingComponent>(ent);
         RemComp<DragonComponent>(ent);
+        RemComp<CursedHeartComponent>(ent);
         EnsureComp<CombatModeComponent>(ent);
 
         _hereticAbility.AddMansusLink(ent);
