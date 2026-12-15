@@ -30,7 +30,7 @@ public sealed partial class PowerGridCheckRuleComponent : Component
     /// APCs excluded from this event
     /// </summary>
     [DataField]
-    public EntityWhitelist? Blacklist;
+    public EntityWhitelist? ApcBlacklist;
     // ADT-Tweak-End
 
     /// <summary>

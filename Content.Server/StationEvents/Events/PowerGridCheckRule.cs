@@ -51,7 +51,7 @@ namespace Content.Server.StationEvents.Events
                     continue;
 
                 // ADT-Tweak-Start
-                if (_whitelist.IsWhitelistPass(component.Blacklist, apcUid))
+                if (_whitelist.IsWhitelistPass(component.ApcBlacklist, apcUid))
                     continue;
                 // ADT-Tweak-End
 
@@ -115,7 +115,7 @@ namespace Content.Server.StationEvents.Events
             while (activeRules.MoveNext(out var _entity, out var powerGridRule, out var _activeGameRule))
             {
                 // ADT-Tweak-Start
-                if (_whitelist.IsWhitelistPass(powerGridRule.Blacklist, uid))
+                if (_whitelist.IsWhitelistPass(powerGridRule.ApcBlacklist, uid))
                     continue;
                 // ADT-Tweak-End
 

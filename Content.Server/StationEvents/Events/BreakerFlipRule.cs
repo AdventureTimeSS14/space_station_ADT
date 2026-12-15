@@ -30,15 +30,15 @@ public sealed partial class BreakerFlipRule : StationEventSystem<BreakerFlipRule
     {
         base.Started(uid, component, gameRule, args);
 
-        // ADT-Tweak-Start
-        if (!TryGetRandomStation(out var chosenStation))
+        if (!TryGetRandomStation(out var chosenStation, uid => _whitelist.IsWhitelistFailOrNull(component.Blacklist, uid)))
             return;
 
         var stationApcs = new List<Entity<ApcComponent>>();
         var query = EntityQueryEnumerator<ApcComponent, TransformComponent>();
         while (query.MoveNext(out var apcUid, out var apc, out var xform))
         {
-            if (_whitelist.IsWhitelistPass(component.Blacklist, apcUid))
+            // ADT-Tweak-Start
+            if (_whitelist.IsWhitelistPass(component.ApcBlacklist, apcUid))
                 continue;
             // ADT-Tweak-End
 
