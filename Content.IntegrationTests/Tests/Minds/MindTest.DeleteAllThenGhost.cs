@@ -34,15 +34,20 @@ public sealed partial class MindTests
         Assert.That(pair.Server.EntMan.EntityCount, Is.EqualTo(0), $"Server entities left: {string.Join("; ", leftovers)}");
         // ADT-Tweak end
 
+        // ADT-Tweak-Start
+        var clientLeftovers = 0;
         foreach (var ent in pair.Client.EntMan.GetEntities())
         {
             Console.WriteLine(pair.Client.EntMan.ToPrettyString(ent));
+
+            if (pair.Client.EntMan.IsClientSide(ent) && pair.Client.EntMan.HasComponent<AudioComponent>(ent))
+                continue;
+
+            clientLeftovers++;
         }
 
-        // ADT-Tweak start
-        var clientAudioCount = pair.Client.EntMan.Count<AudioComponent>();
-        Assert.That(pair.Client.EntMan.EntityCount - clientAudioCount, Is.EqualTo(0));
-        // ADT-Tweak end
+        Assert.That(clientLeftovers, Is.EqualTo(0));
+        // ADT-Tweak-End
 
         // Create a new map.
         MapId mapId = default;
