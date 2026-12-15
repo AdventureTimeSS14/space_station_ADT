@@ -114,6 +114,11 @@ namespace Content.Server.StationEvents.Events
             var activeRules = AllEntityQuery<PowerGridCheckRuleComponent, ActiveGameRuleComponent>();
             while (activeRules.MoveNext(out var _entity, out var powerGridRule, out var _activeGameRule))
             {
+                // ADT-Tweak-Start
+                if (_whitelist.IsWhitelistPass(powerGridRule.Blacklist, uid))
+                    continue;
+                // ADT-Tweak-End
+
                 if (stationMemberComp.Station != powerGridRule.AffectedStation)
                     continue;
 
