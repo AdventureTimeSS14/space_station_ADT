@@ -186,6 +186,7 @@ public sealed class GhoulSystem : EntitySystem
         {
             _threshold.SetMobStateThreshold(ent, ent.Comp.TotalHealth, MobState.Dead, th);
             _threshold.SetMobStateThreshold(ent, ent.Comp.TotalHealth * 0.99f, MobState.Critical, th);
+            _threshold.SetMobStateThreshold(ent, ent.Comp.TotalHealth * 0.98f, MobState.SoftCritical, th);
         }
 
         _mind.MakeSentient(ent);
