@@ -214,6 +214,7 @@ public abstract partial class SharedVampireSystem
         }
 
         Damage.TryChangeDamage(ent.Owner, bite.Heal, true, false);
+        ApplyToxicBlood(ent, bite, bloodstream);
         ApplyBiteClassEffects(ent, target);
         ApplyBiteMark(bite, target);
 
@@ -237,6 +238,20 @@ public abstract partial class SharedVampireSystem
             return false;
 
         return Bloodstream.GetBloodLevel(target) > 0;
+    }
+
+    private void ApplyToxicBlood(Entity<VampireComponent> ent, VampireBiteComponent bite, BloodstreamComponent bloodstream)
+    {
+        var bloodReference = bloodstream.BloodReferenceSolution;
+        foreach (var (reagent, damage) in bite.ToxicBlood)
+        {
+            if (!bloodReference.ContainsPrototype(reagent))
+                continue;
+
+            Damage.TryChangeDamage(ent.Owner, damage, true, false);
+            Popup.PopupEntity(Loc.GetString(bite.ToxicBloodPopup), ent, ent, PopupType.MediumCaution);
+            return;
+        }
     }
 
     private bool TryIngestBlood(EntityUid vampire, Solution solution)
