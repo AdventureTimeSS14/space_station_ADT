@@ -39,7 +39,7 @@ public sealed partial class ChatUIController
     {
         if (_highlights.Count != 0)
         {
-            var searchText = GetMessageAfterNameTag(msg.WrappedMessage);
+            var searchText = StripNameTags(msg.WrappedMessage);
 
             foreach (var highlight in _highlights)
             {
@@ -67,14 +67,8 @@ public sealed partial class ChatUIController
         return false;
     }
 
-    private static string GetMessageAfterNameTag(string wrappedMessage)
-    {
-        var nameStart = wrappedMessage.IndexOf("[Name]", StringComparison.Ordinal);
-        var nameEnd = wrappedMessage.IndexOf("[/Name]", StringComparison.Ordinal);
+    private static readonly Regex NameTag = new(@"\[Name\].*?\[/Name\]", RegexOptions.Compiled | RegexOptions.Singleline);
 
-        if (nameStart < 0 || nameEnd <= nameStart)
-            return wrappedMessage;
-
-        return wrappedMessage[(nameEnd + "[/Name]".Length)..];
-    }
+    private static string StripNameTags(string wrappedMessage)
+        => NameTag.Replace(wrappedMessage, string.Empty);
 }

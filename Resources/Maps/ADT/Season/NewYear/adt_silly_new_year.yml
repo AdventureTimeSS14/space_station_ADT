@@ -51539,6 +51539,21 @@ entities:
       pos: -31.5,31.5
 - proto: PresentRandom
   entities:
+  - uid: 6382
+    components:
+    - type: Transform
+      parent: 2
+      pos: -28.399202,51.398956
+  - uid: 6388
+    components:
+    - type: Transform
+      parent: 2
+      pos: 62.52851,-24.50969
+  - uid: 9385
+    components:
+    - type: Transform
+      parent: 9289
+      pos: -2.5367432,1.3290119
   - uid: 17
     components:
     - type: Transform
@@ -51817,25 +51832,6 @@ entities:
     - type: Physics
       canCollide: False
     - type: InsideEntityStorage
-- proto: PresentRandomInsane
-  entities:
-  - uid: 6382
-    components:
-    - type: Transform
-      parent: 2
-      pos: -28.399202,51.398956
-  - uid: 6388
-    components:
-    - type: Transform
-      parent: 2
-      pos: 62.52851,-24.50969
-  - uid: 9385
-    components:
-    - type: Transform
-      parent: 9289
-      pos: -2.5367432,1.3290119
-- proto: PresentRandomUnsafe
-  entities:
   - uid: 67
     components:
     - type: Transform
