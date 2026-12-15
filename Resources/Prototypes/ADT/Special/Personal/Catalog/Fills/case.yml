@@ -468,4 +468,4 @@
         - id: ADTClothingNeckGlide
         - id: ADTClothingShoesGlide
         - id: ADTClothingUnderwearGlide
-        - id: ClothingBeltStorageGlide
+        - id: ADTSpawnCubeGlideBelt
