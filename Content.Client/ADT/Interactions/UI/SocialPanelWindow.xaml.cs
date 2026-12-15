@@ -67,6 +67,8 @@ public sealed partial class SocialPanelWindow : FancyWindow
         EmoteFilter.AddItem(Loc.GetString("emote-menu-category-hands"), (int) EmoteCategory.Hands);
         EmoteFilter.AddItem(Loc.GetString("emote-menu-category-vocal"), (int) EmoteCategory.Vocal);
         EmoteFilter.SelectId(0);
+        if (EmoteFilter.GetChild(0) is BoxContainer filterLayout)
+            filterLayout.SeparationOverride = 6;
         EmoteFilter.OnItemSelected += args =>
         {
             EmoteFilter.SelectId(args.Id);
