@@ -18368,3 +18368,13 @@ Entries:
     id: 2188
     pr_number: 3773
     time: '2026-12-15T14:15:38Z'
+  - author: Vepayn и отдел мапперов
+    changes:
+      - {message: 'Добавлены новогодние версий станций Meta, Reach, Triumph, Aspid,
+          Origin', type: Add}
+      - {message: 'Выведены из пула обычные версии станций Meta, Reach, Triumph, Aspid,
+          Origin', type: Remove}
+      - {message: Удалены опасные подарки с карт НГ станций, type: Remove}
+    id: 2189
+    pr_number: 3793
+    time: '2026-12-15T14:20:54Z'
