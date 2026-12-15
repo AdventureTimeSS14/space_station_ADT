@@ -26,8 +26,8 @@
   - type: Sprite
     sprite: Objects/Misc/monkeycube.rsi
     state: wrapper
-    sound:
-      path: /Audio/Effects/unwrap.ogg
   - type: SpawnItemsOnUse
     items:
       - id: ADTClothingBeltStorageGlide
+    sound:
+      path: /Audio/Effects/unwrap.ogg
