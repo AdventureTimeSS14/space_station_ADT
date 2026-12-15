@@ -469,14 +469,8 @@ public sealed partial class HereticSandReleaseEvent : InstantActionEvent
     [DataField]
     public float Radius = 1f;
 
-    [DataField]
-    public DamageSpecifier Damage = new()
-    {
-        DamageDict =
-        {
-            { "Blunt", 20 },
-        },
-    };
+    [DataField(required: true)]
+    public DamageSpecifier Damage = new();
 
     [DataField]
     public float StaminaDamage = 10f;
@@ -507,6 +501,9 @@ public sealed partial class HereticSandStasisEvent : EntityTargetActionEvent
 
     [DataField]
     public EntProtoId Status = "StatusEffectSandStasis";
+
+    [DataField]
+    public EntProtoId ImmunityStatus = "StatusEffectSandStasisImmunity";
 
     [DataField]
     public EntProtoId SealEffect = "EffectSandStasis";
@@ -541,23 +538,20 @@ public sealed partial class HereticSandBurialEvent : WorldTargetActionEvent
     [DataField]
     public float Radius = 2f;
 
-    [DataField]
-    public DamageSpecifier Damage = new()
-    {
-        DamageDict =
-        {
-            { "Blunt", 28 },
-        },
-    };
+    [DataField(required: true)]
+    public DamageSpecifier Damage = new();
 
     [DataField]
-    public float StaminaDamage = 15f;
+    public TimeSpan KnockdownTime = TimeSpan.FromSeconds(1.5);
 
     [DataField]
     public EntProtoId Hourglass = "SandHourglass";
 
     [DataField]
     public EntProtoId DroughtStatus = "StatusEffectSandDrought";
+
+    [DataField]
+    public TimeSpan DroughtTime = TimeSpan.FromSeconds(8);
 
     [DataField]
     public EntProtoId CastEffect = "EffectSandAscend";
@@ -571,26 +565,20 @@ public sealed partial class HereticSandFinalEvent : WorldTargetActionEvent
     [DataField]
     public float Radius = 2f;
 
-    [DataField]
-    public DamageSpecifier Damage = new()
-    {
-        DamageDict =
-        {
-            { "Blunt", 40 },
-        },
-    };
+    [DataField(required: true)]
+    public DamageSpecifier Damage = new();
 
     [DataField]
-    public float StaminaDamage = 15f;
+    public TimeSpan KnockdownTime = TimeSpan.FromSeconds(1.5);
 
     [DataField]
-    public float HourglassDamage = 44f;
-
-    [DataField]
-    public EntProtoId Hourglass = "SandHourglass";
+    public EntProtoId Hourglass = "SandHourglassNoon";
 
     [DataField]
     public EntProtoId DroughtStatus = "StatusEffectSandDrought";
+
+    [DataField]
+    public TimeSpan DroughtTime = TimeSpan.FromSeconds(8);
 
     [DataField]
     public EntProtoId SunEffect = "EffectSandSun";
@@ -600,8 +588,6 @@ public sealed partial class HereticSandFinalEvent : WorldTargetActionEvent
 }
 
 public sealed partial class HereticSandSustainEvent : HereticKnowledgeEvent;
-
-public sealed partial class HereticSandHasteEvent : HereticKnowledgeEvent;
 
 // ascensions
 public sealed partial class HereticAscensionAshEvent : HereticKnowledgeEvent;

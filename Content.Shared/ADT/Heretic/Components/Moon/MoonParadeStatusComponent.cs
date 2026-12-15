@@ -1,16 +1,8 @@
-using Robust.Shared.GameStates;
-
 namespace Content.Shared.ADT.Heretic.Components.Moon;
 
-[RegisterComponent, NetworkedComponent]
-public sealed partial class MoonParadeStatusComponent : Component
+[RegisterComponent]
+public sealed partial class MoonParadeStatusComponent : BaseMoonReleaseOnDamageComponent
 {
     [DataField]
-    public float DamageSustained;
-
-    [DataField]
-    public float ReleaseThreshold = 50f;
-
-    [DataField]
-    public NetEntity? Parade;
+    public EntityUid? Parade;
 }

@@ -1,5 +1,3 @@
-//
-
 using Content.Shared.Actions;
 using Content.Shared.Heretic.Components.PathSpecific.Ash;
 using Content.Shared.Toggleable;

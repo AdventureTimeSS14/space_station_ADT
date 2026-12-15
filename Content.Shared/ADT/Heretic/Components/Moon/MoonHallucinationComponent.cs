@@ -1,14 +1,22 @@
-using Robust.Shared.GameStates;
+using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
 
 namespace Content.Shared.ADT.Heretic.Components.Moon;
 
-[RegisterComponent]
+[RegisterComponent, AutoGenerateComponentPause]
 public sealed partial class MoonHallucinationComponent : Component
 {
     [DataField]
-    public TimeSpan Duration = TimeSpan.FromSeconds(15);
+    public EntityUid? Victim;
 
-    public TimeSpan DespawnAt = TimeSpan.Zero;
+    [DataField(customTypeSerializer: typeof(TimeOffsetSerializer)), AutoPausedField]
+    public TimeSpan DespawnAt;
 
-    public NetEntity? Victim;
+    [DataField(customTypeSerializer: typeof(TimeOffsetSerializer)), AutoPausedField]
+    public TimeSpan NextMove;
+
+    [DataField]
+    public TimeSpan MoveInterval = TimeSpan.FromSeconds(0.5);
+
+    [DataField]
+    public float MoveRange = 3f;
 }

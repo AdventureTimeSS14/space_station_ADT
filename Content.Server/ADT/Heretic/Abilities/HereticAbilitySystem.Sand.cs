@@ -1,29 +1,28 @@
-using System.Numerics;
 using Content.Server.ADT.Heretic.Systems;
 using Content.Shared.ADT.Heretic.Common;
 using Content.Shared.ADT.Heretic.Components;
 using Content.Shared.ADT.Heretic.Systems;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Components;
-using Content.Shared.Examine;
 using Content.Shared.Heretic;
-using Content.Shared.Mobs;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Stunnable;
 using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
-using Robust.Shared.Timing;
 
 namespace Content.Server.Heretic.Abilities;
 
 public sealed partial class HereticAbilitySystem
 {
     [Dependency] private readonly SandSystem _sand = default!;
-    [Dependency] private readonly SharedSandSystem _sandShared = default!;
-    [Dependency] private readonly ExamineSystemShared _sandExamine = default!;
-    [Dependency] private readonly IGameTiming _sandTiming = default!;
 
-    private static readonly TimeSpan DroughtDuration = TimeSpan.FromSeconds(8);
+    private static readonly Vector2i[] ScatterOffsets =
+    {
+        new(1, 0),
+        new(-1, 0),
+        new(0, 1),
+        new(0, -1),
+    };
 
     protected override void SubscribeSand()
     {
@@ -40,24 +39,21 @@ public sealed partial class HereticAbilitySystem
 
     private void OnSandRelease(HereticSandReleaseEvent args)
     {
-        if (!TryUseAbility(args))
-            return;
-
         var ent = args.Performer;
-        if (!_sandShared.IsSandHeretic(ent, out _, out var sand) || !_sandShared.SpendSand((ent, sand), args.Cost))
+        if (!_sand.IsSandHeretic(ent, out _, out var sand) || sand.Sand < args.Cost || !TryUseAbility(args))
             return;
 
-        var coords = Transform(ent).Coordinates;
-        var blunt = args.Damage.DamageDict.TryGetValue("Blunt", out var b) ? b.Float() : 20f;
+        _sand.SpendSand((ent, sand), args.Cost);
 
-        foreach (var pookie in GetNearbyPeople(ent, args.Radius, "Sand"))
+        foreach (var target in GetNearbyPeople(ent, args.Radius, SharedSandSystem.SandPath))
         {
-            _sandShared.Hit(ent, pookie.Owner, blunt, args.StaminaDamage, true);
+            _sand.Hit(ent, target, args.Damage, args.StaminaDamage, true);
         }
 
-        foreach (var offset in new[] { new Vector2i(1, 0), new Vector2i(-1, 0), new Vector2i(0, 1), new Vector2i(0, -1) })
+        var coords = Transform(ent).Coordinates;
+        foreach (var offset in ScatterOffsets)
         {
-            _sand.SpawnHourglass(coords.Offset(offset), ent, 32f, args.Hourglass);
+            _sand.SpawnHourglass(ent, coords.Offset(offset), args.Hourglass);
         }
 
         Spawn(args.CastEffect, coords);
@@ -66,124 +62,77 @@ public sealed partial class HereticAbilitySystem
 
     private void OnSandStasis(HereticSandStasisEvent args)
     {
-        if (!TryUseAbility(args))
-            return;
-
         var ent = args.Performer;
         var target = args.Target;
 
-        if (TryComp<SandStasisImmunityComponent>(target, out var immunity) && immunity.Expires > _sandTiming.CurTime)
+        if (!_sand.IsSandHeretic(ent, out _, out var sand) || sand.Sand < args.Cost)
+            return;
+
+        if (_sand.TryGetStasisImmunity(target, args.ImmunityStatus, out var remaining))
         {
-            var seconds = (int) Math.Ceiling((immunity.Expires - _sandTiming.CurTime).TotalSeconds);
-            Popup.PopupEntity(Loc.GetString("sand-stasis-immune", ("seconds", seconds)), ent, ent);
+            Popup.PopupEntity(Loc.GetString("sand-stasis-immune", ("seconds", (int) Math.Ceiling(remaining.TotalSeconds))), ent, ent);
             return;
         }
 
-        if (!_sandShared.IsSandHeretic(ent, out _, out var sand) ||
-            !_sandExamine.InRangeUnOccluded(ent, target, args.Range) ||
+        if (!_sand.LineClear(ent, target, args.Range) ||
             _mobstate.IsDead(target) ||
-            !_statusNew.HasStatusEffect(target, SharedSandSystem.DroughtStatus) ||
+            !_statusNew.HasStatusEffect(target, sand.DroughtStatus) ||
             !IsDownedOrExhausted(target) ||
-            !_sandShared.CanAffect(ent, target))
+            !_sand.CanAffect(target) ||
+            !TryUseAbility(args))
             return;
 
-        var targetCoords = _transform.GetMapCoordinates(target);
-
-        if (!_sandShared.SpendSand((ent, sand), args.Cost))
-            return;
-
+        _sand.SpendSand((ent, sand), args.Cost);
+        _sand.QueueStasis(ent, target, args.Range, args.Telegraph, args.Duration, args.Status, args.SealEffect);
         _aud.PlayPvs(args.Sound, ent);
-
-        Timer.Spawn(args.Telegraph, () =>
-        {
-            if (!Exists(ent) || TerminatingOrDeleted(ent) ||
-                !Exists(target) || TerminatingOrDeleted(target) ||
-                !_sandShared.CanUse(ent) ||
-                !_sandExamine.InRangeUnOccluded(ent, target, args.Range) ||
-                _mobstate.IsDead(target) ||
-                !_statusNew.HasStatusEffect(target, SharedSandSystem.DroughtStatus) ||
-                !IsDownedOrExhausted(target) ||
-                !_sandShared.CanAffect(ent, target) ||
-                TryComp<SandStasisImmunityComponent>(target, out var immunity) && immunity.Expires > _sandTiming.CurTime)
-                return;
-
-            var currentCoords = _transform.GetMapCoordinates(target);
-            var targetTile = new Vector2i((int) MathF.Floor(targetCoords.Position.X), (int) MathF.Floor(targetCoords.Position.Y));
-            var currentTile = new Vector2i((int) MathF.Floor(currentCoords.Position.X), (int) MathF.Floor(currentCoords.Position.Y));
-            if (currentCoords.MapId != targetCoords.MapId || currentTile != targetTile)
-                return;
-
-            if (!_statusNew.TryAddStatusEffectDuration(target, args.Status, args.Duration))
-                return;
-
-            var stasis = EnsureComp<SandStasisComponent>(target);
-            stasis.Heretic = ent;
-            Dirty(target, stasis);
-            Spawn(args.SealEffect, Transform(target).Coordinates);
-        });
     }
 
     private bool IsDownedOrExhausted(EntityUid target)
     {
-        if (_mobstate.IsIncapacitated(target))
+        if (_mobstate.IsIncapacitated(target) || HasComp<StunnedComponent>(target))
             return true;
 
-        if (TryComp(target, out StaminaComponent? stamina) && stamina.StaminaDamage >= stamina.CritThreshold)
-            return true;
-
-        return TryComp(target, out StunnedComponent? stunned);
+        return TryComp(target, out StaminaComponent? stamina) && stamina.StaminaDamage >= stamina.CritThreshold;
     }
 
     private void OnSandStep(HereticSandStepEvent args)
     {
-        if (!TryUseAbility(args))
-            return;
-
         var ent = args.Performer;
-        if (!_sandShared.IsSandHeretic(ent, out _, out var sand) ||
-            !_sandExamine.InRangeUnOccluded(ent, args.Target, args.Range))
+        if (!_sand.IsSandHeretic(ent, out _, out var sand) || sand.Sand < args.Cost)
             return;
 
-        var ev = new TeleportAttemptEvent();
-        RaiseLocalEvent(ent, ref ev);
-        if (ev.Cancelled)
-            return;
-
-        if (!_sandShared.SpendSand((ent, sand), args.Cost))
+        if (!_sand.LineClear(ent, args.Target, args.Range))
             return;
 
         var origin = Transform(ent).Coordinates;
-        _sand.SpawnHourglass(origin, ent, 32f, args.Hourglass);
+        if (!_sand.TeleportTo(ent, args.Target) || !TryUseAbility(args))
+            return;
 
-        _transform.SetCoordinates(ent, args.Target);
+        _sand.SpendSand((ent, sand), args.Cost);
+        _sand.SpawnHourglass(ent, origin, args.Hourglass);
         Spawn(args.CastEffect, args.Target);
         _aud.PlayPvs(args.Sound, ent);
     }
 
     private void OnSandBurial(HereticSandBurialEvent args)
     {
-        if (!TryUseAbility(args))
-            return;
-
         var ent = args.Performer;
-        if (!_sandShared.IsSandHeretic(ent, out _, out var sand) || !_sandShared.SpendSand((ent, sand), args.Cost))
+        if (!_sand.IsSandHeretic(ent, out _, out var sand) || sand.Sand < args.Cost || !TryUseAbility(args))
             return;
 
-        DoBurial(ent, args.Target, args.Radius, args.Damage, args.StaminaDamage, 32f, args.Hourglass, args.DroughtStatus);
+        _sand.SpendSand((ent, sand), args.Cost);
+        DoBurial(ent, args.Target, args.Radius, args.Damage, args.KnockdownTime, args.Hourglass, args.DroughtStatus, args.DroughtTime);
         Spawn(args.CastEffect, args.Target);
         _aud.PlayPvs(args.Sound, ent);
     }
 
     private void OnSandFinal(HereticSandFinalEvent args)
     {
-        if (!TryUseAbility(args))
-            return;
-
         var ent = args.Performer;
-        if (!_sandShared.IsSandHeretic(ent, out _, out _))
+        if (!_sand.IsSandHeretic(ent, out _, out _) || !TryUseAbility(args))
             return;
 
-        DoBurial(ent, args.Target, args.Radius, args.Damage, args.StaminaDamage, args.HourglassDamage, args.Hourglass, args.DroughtStatus);
+        DoBurial(ent, args.Target, args.Radius, args.Damage, args.KnockdownTime, args.Hourglass, args.DroughtStatus, args.DroughtTime);
         Spawn(args.SunEffect, args.Target);
         _aud.PlayPvs(args.Sound, ent);
     }
@@ -192,20 +141,19 @@ public sealed partial class HereticAbilitySystem
         EntityCoordinates center,
         float radius,
         DamageSpecifier damage,
-        float stamina,
-        float hourglassDamage,
+        TimeSpan knockdown,
         EntProtoId hourglass,
-        EntProtoId drought)
+        EntProtoId drought,
+        TimeSpan droughtTime)
     {
-        var blunt = damage.DamageDict.TryGetValue("Blunt", out var b) ? b.Float() : 28f;
-
-        foreach (var pookie in GetNearbyPeople(ent, radius, "Sand", center))
+        foreach (var target in GetNearbyPeople(ent, radius, SharedSandSystem.SandPath, center))
         {
-            _dmg.TryChangeDamage(pookie.Owner, damage, true, origin: ent);
-            _stun.TryKnockdown(pookie.Owner, TimeSpan.FromSeconds(1.5), true);
-            _statusNew.TryAddStatusEffectDuration(pookie.Owner, drought, DroughtDuration);
+            _dmg.TryChangeDamage(target.Owner, damage, true, origin: ent);
+            _stun.TryKnockdown(target.Owner, knockdown, true);
+            _statusNew.TryAddStatusEffectDuration(target.Owner, drought, droughtTime);
         }
 
+        var mobs = new HashSet<Entity<MobStateComponent>>();
         for (var y = -2; y <= 2; y++)
         {
             for (var x = -2; x <= 2; x++)
@@ -214,16 +162,17 @@ public sealed partial class HereticAbilitySystem
                     continue;
 
                 var tile = center.Offset(new Vector2i(x, y));
-                var glass = _sand.SpawnHourglass(tile, ent, hourglassDamage, hourglass);
-                if (!TryComp(glass, out SandHourglassComponent? comp))
+                if (_sand.SpawnHourglass(ent, tile, hourglass) is not { } glass)
                     continue;
 
-                foreach (var mob in Lookup.GetEntitiesInRange<MobStateComponent>(tile, 1f, LookupFlags.Dynamic))
+                mobs.Clear();
+                Lookup.GetEntitiesInRange(tile, 1f, mobs, LookupFlags.Dynamic);
+                foreach (var mob in mobs)
                 {
-                    if (mob.Owner == ent || !_sandShared.CanAffect(ent, mob.Owner))
+                    if (mob.Owner == ent || !_sand.CanAffect(mob))
                         continue;
 
-                    _sand.RecordTarget((glass, comp), mob.Owner);
+                    _sand.RecordTarget(glass, mob);
                     break;
                 }
             }
@@ -232,21 +181,13 @@ public sealed partial class HereticAbilitySystem
 
     private void OnSandSustain(HereticSandSustainEvent args)
     {
-        if (!TryComp(args.Heretic, out SandComponent? sand))
-            return;
-
-        sand.SustainLevel = args.Negative
-            ? Math.Max(0, sand.SustainLevel - 1)
-            : Math.Min(3, sand.SustainLevel + 1);
-        _sandShared.UpdateCapacity((args.Heretic, sand));
+        if (TryComp(args.Heretic, out SandComponent? sand))
+            _sand.SetSustainLevel((args.Heretic, sand), sand.SustainLevel + (args.Negative ? -1 : 1));
     }
 
     private void OnAscensionSand(HereticAscensionSandEvent args)
     {
-        if (!TryComp(args.Heretic, out SandComponent? sand))
-            return;
-
-        sand.AscensionActive = !args.Negative;
-        _sandShared.UpdateCapacity((args.Heretic, sand));
+        if (TryComp(args.Heretic, out SandComponent? sand))
+            _sand.SetAscended((args.Heretic, sand), !args.Negative);
     }
 }

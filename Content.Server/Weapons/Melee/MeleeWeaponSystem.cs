@@ -1,5 +1,4 @@
 using Content.Server.Chat.Systems;
-using Content.Server.ADT.Heretic.Systems;
 using Content.Server.Movement.Systems;
 using Content.Shared.Chat;
 using Content.Shared.Effects;
@@ -16,7 +15,6 @@ namespace Content.Server.Weapons.Melee;
 public sealed partial class MeleeWeaponSystem : SharedMeleeWeaponSystem
 {
     [Dependency] private ChatSystem _chat = default!;
-    [Dependency] private FleshWormSystem _fleshWorm = default!;
     [Dependency] private LagCompensationSystem _lag = default!;
     [Dependency] private SharedColorFlashEffectSystem _color = default!;
 
@@ -64,14 +62,8 @@ public sealed partial class MeleeWeaponSystem : SharedMeleeWeaponSystem
         if (session is { } pSession)
         {
             (targetCoordinates, targetLocalAngle) = _lag.GetCoordinatesAngle(target, pSession);
-            if (_fleshWorm.IsTargetInSegmentRange(user, target, range, targetCoordinates, targetLocalAngle))
-                return true;
-
             return Interaction.InRangeUnobstructed(user, target, targetCoordinates, targetLocalAngle, range, overlapCheck: false);
         }
-
-        if (_fleshWorm.IsTargetInSegmentRange(user, target, range))
-            return true;
 
         return Interaction.InRangeUnobstructed(user, target, range);
     }

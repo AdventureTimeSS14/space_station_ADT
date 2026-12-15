@@ -102,6 +102,14 @@ public sealed partial class GuideHereticRitualEmbed : BoxContainer, IDocumentTag
             }
         }
 
+        if (ritual.RequiredItems != null)
+        {
+            foreach (var (item, count) in ritual.RequiredItems.OrderBy(x => x.Key.Id))
+            {
+                InputContainer.AddChild(new GuideHereticIngredient(GetTagName(item.Id), count, accent, false));
+            }
+        }
+
         if (ritual.RequiredEntityNames != null)
         {
             foreach (var (entityName, count) in ritual.RequiredEntityNames.OrderBy(x => x.Key))
@@ -119,9 +127,6 @@ public sealed partial class GuideHereticRitualEmbed : BoxContainer, IDocumentTag
 
     private void BuildConditions(HereticRitualPrototype ritual)
     {
-        if (ritual.CustomBehaviors == null || ritual.CustomBehaviors.Count == 0)
-            return;
-
         if (!Loc.TryGetString($"heretic-guide-behavior-{ritual.ID}", out var text))
             return;
 

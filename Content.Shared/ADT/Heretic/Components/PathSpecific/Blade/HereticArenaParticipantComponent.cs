@@ -1,5 +1,3 @@
-//
-
 using Content.Shared.ADT.Heretic.SpriteOverlay;
 using Content.Shared.Damage;
 using Robust.Shared.GameStates;

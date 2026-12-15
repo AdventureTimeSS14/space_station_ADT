@@ -1,5 +1,3 @@
-//
-
 using Content.Shared.CombatMode;
 using Content.Shared.Hands.Components;
 using Content.Shared.Heretic.Components;

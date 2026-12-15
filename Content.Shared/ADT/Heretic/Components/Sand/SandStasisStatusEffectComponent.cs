@@ -1,13 +1,12 @@
+using Content.Shared.Chemistry.Reagent;
 using Robust.Shared.GameStates;
+using Robust.Shared.Prototypes;
 
 namespace Content.Shared.ADT.Heretic.Components;
 
 [RegisterComponent, NetworkedComponent]
 public sealed partial class SandStasisStatusEffectComponent : Component
 {
-    [DataField]
-    public EntityUid Heretic;
-
     [DataField]
     public bool GrantedGodmode;
 
@@ -21,8 +20,20 @@ public sealed partial class SandStasisStatusEffectComponent : Component
     public TimeSpan? PreviousStunEnd;
 
     [DataField]
-    public TimeSpan ParalyzeUntil;
+    public TimeSpan StartedAt;
 
     [DataField]
-    public TimeSpan StartedAt;
+    public EntProtoId ImmunityStatus = "StatusEffectSandStasisImmunity";
+
+    [DataField]
+    public float ImmunityPerSecond = 6f;
+
+    [DataField]
+    public TimeSpan MinImmunity = TimeSpan.FromSeconds(10);
+
+    [DataField]
+    public TimeSpan MaxImmunity = TimeSpan.FromSeconds(60);
+
+    [DataField]
+    public ProtoId<ReagentPrototype> DispelReagent = "Holywater";
 }

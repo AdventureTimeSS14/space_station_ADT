@@ -1,22 +1,28 @@
+using Content.Shared.Damage.Prototypes;
 using Content.Shared.FixedPoint;
 using Robust.Shared.GameStates;
+using Robust.Shared.Prototypes;
+using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
 
 namespace Content.Shared.ADT.Heretic.Components;
 
-[RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
+[RegisterComponent, NetworkedComponent, AutoGenerateComponentState, AutoGenerateComponentPause]
 public sealed partial class RaggedSwordComponent : Component
 {
     [DataField, AutoNetworkedField]
     public int Kills;
 
     [DataField]
-    public FixedPoint2 BaseDamage = 15;
+    public ProtoId<DamageTypePrototype> BonusDamageType = "Slash";
 
     [DataField]
     public FixedPoint2 DamagePerKill = 5;
 
     [DataField]
-    public FixedPoint2 MaxDamage = 55;
+    public FixedPoint2 MaxBonusDamage = 40;
+
+    [DataField]
+    public List<ProtoId<DamageGroupPrototype>> HealGroups = new() { "Brute", "Burn", "Toxin", "Airloss" };
 
     [DataField]
     public float BaseHealPerGroup = 0.25f;
@@ -26,6 +32,12 @@ public sealed partial class RaggedSwordComponent : Component
 
     [DataField]
     public float MaxHealPerGroup = 0.75f;
+
+    [DataField]
+    public TimeSpan HealInterval = TimeSpan.FromSeconds(1);
+
+    [DataField(customTypeSerializer: typeof(TimeOffsetSerializer)), AutoPausedField]
+    public TimeSpan NextHeal;
 
     [DataField]
     public float SpeedPerKill = 0.02f;
@@ -40,5 +52,5 @@ public sealed partial class RaggedSwordComponent : Component
     public EntityUid? User;
 
     [ViewVariables]
-    public Dictionary<EntityUid, (TimeSpan Time, EntityUid User)> RecentHits = new();
+    public Dictionary<EntityUid, TimeSpan> RecentHits = new();
 }

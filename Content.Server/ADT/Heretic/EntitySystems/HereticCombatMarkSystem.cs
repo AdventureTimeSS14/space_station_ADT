@@ -1,28 +1,27 @@
-//
-
-using Content.Shared.Medical;
+using Content.Server.ADT.Heretic.EntitySystems.PathSpecific;
+using Content.Server.ADT.Heretic.Systems;
 using Content.Server.Body.Systems;
-using Content.Shared.Doors.Components;
-using Content.Shared.Doors.Systems;
-using Content.Shared.Heretic;
-using Content.Shared.StatusEffect;
-using Robust.Shared.Audio;
-using Robust.Shared.Audio.Systems;
-using Robust.Shared.Random;
-using Robust.Shared.Timing;
-using System.Linq;
-using Content.Shared.Humanoid;
-using Content.Server.ADT.Heretic.EntitySystems.PathSpecific;
-using Content.Server.ADT.Heretic.EntitySystems.PathSpecific;
 using Content.Server.Heretic.Abilities;
 using Content.Server.Medical;
 using Content.Shared.ADT.Heretic.Components;
+using Content.Shared.ADT.Heretic.Systems.Moon;
 using Content.Shared.ADT.Heretic.Systems;
-using Content.Shared.Damage;
-using Content.Shared.Heretic.Components;
 using Content.Shared.Damage.Systems;
+using Content.Shared.Damage;
+using Content.Shared.Doors.Components;
+using Content.Shared.Doors.Systems;
+using Content.Shared.Heretic.Components;
+using Content.Shared.Heretic;
+using Content.Shared.Humanoid;
+using Content.Shared.Medical;
 using Content.Shared.Movement.Pulling.Systems;
+using Content.Shared.StatusEffectNew;
 using Content.Shared.Stunnable;
+using Robust.Shared.Audio.Systems;
+using Robust.Shared.Audio;
+using Robust.Shared.Random;
+using Robust.Shared.Timing;
+using System.Linq;
 
 namespace Content.Server.Heretic.EntitySystems;
 
@@ -45,10 +44,11 @@ public sealed class HereticCombatMarkSystem : SharedHereticCombatMarkSystem
     [Dependency] private readonly StarMarkSystem _starMark = default!;
     [Dependency] private readonly HereticAbilitySystem _ability = default!;
     [Dependency] private readonly HereticSystem _heretic = default!;
-    [Dependency] private readonly Content.Shared.StatusEffectNew.StatusEffectsSystem _statusNew = default!;
-    [Dependency] private readonly Content.Shared.StatusEffect.StatusEffectsSystem _statusEffect = default!;
-    [Dependency] private readonly Content.Server.ADT.Heretic.Systems.SandSystem _sand = default!;
-    [Dependency] private readonly SharedSandSystem _sandShared = default!;
+    [Dependency] private readonly StatusEffectsSystem _statusNew = default!;
+    [Dependency] private readonly SharedHereticMoonSystem _moon = default!;
+    [Dependency] private readonly SandSystem _sand = default!;
+
+    private readonly HashSet<Entity<DoorBoltComponent>> _bolts = new();
 
     public override void Initialize()
     {
@@ -96,16 +96,15 @@ public sealed class HereticCombatMarkSystem : SharedHereticCombatMarkSystem
                 break;
 
             case "Lock":
-                // bolts nearby doors + denies access
-                var lookup = _lookup.GetEntitiesInRange(target, 5f);
-                foreach (var door in lookup)
+                _bolts.Clear();
+                _lookup.GetEntitiesInRange(Transform(target).Coordinates, mark.LockBoltRange, _bolts);
+                foreach (var door in _bolts)
                 {
-                    if (!TryComp<DoorBoltComponent>(door, out var doorComp))
-                        continue;
-                    _door.SetBoltsDown((door, doorComp), true);
+                    _door.SetBoltsDown(door, true);
                 }
-                _statusNew.TryAddStatusEffectDuration(target, "LockMarkedStatusEffect", TimeSpan.FromSeconds(20));
-                _audio.PlayPvs(new SoundPathSpecifier("/Audio/ADT/Heretic/hereticknock.ogg"), target);
+
+                _statusNew.TryAddStatusEffectDuration(target, mark.LockStatus, mark.LockStatusTime);
+                _audio.PlayPvs(mark.LockSound, target);
                 break;
 
             case "Rust":
@@ -138,29 +137,11 @@ public sealed class HereticCombatMarkSystem : SharedHereticCombatMarkSystem
                 break;
 
             case "Moon":
-                if (TryComp<StatusEffectsComponent>(target, out var moonStatus))
-                {
-                    _statusEffect.TryAddStatusEffect(target, "Jitter", TimeSpan.FromSeconds(30), true, moonStatus);
-                    _statusEffect.TryAddStatusEffect(target, "SlurredSpeech", TimeSpan.FromSeconds(10), true, moonStatus);
-                }
-                _damageable.TryChangeDamage(target,
-                    new DamageSpecifier
-                    {
-                        DamageDict =
-                        {
-                            { "Cellular", 25f },
-                        },
-                    },
-                    origin: user);
+                _moon.ApplyMarkEffect(user, target);
                 break;
 
             case "Sand":
-                _stamina.TakeStaminaDamage(target, 20f);
-                var glass = _sand.SpawnHourglass(Transform(target).Coordinates, user, 32f, "SandHourglass");
-                if (TryComp(glass, out SandHourglassComponent? glassComp))
-                    _sand.RecordTarget((glass, glassComp), target);
-                if (TryComp(user, out SandComponent? sandMark))
-                    _sandShared.GainSand((user, sandMark), 1);
+                _sand.ApplyMarkEffect(user, target);
                 break;
 
             default:

@@ -1,5 +1,3 @@
-//
-
 using Robust.Shared.Audio;
 using Robust.Shared.GameStates;
 using Robust.Shared.Serialization;
@@ -35,6 +33,9 @@ public sealed partial class CoinFlipComponent : Component
     public SoundSpecifier FlipSound = new SoundPathSpecifier("/Audio/ADT/Heretic/coinflip.ogg");
 
     [DataField]
+    public float DoorRange = 2f;
+
+    [DataField]
     public EntityUid? User;
 }
 
@@ -48,7 +49,14 @@ public sealed partial class CoinSide
     public string SpriteState = string.Empty;
 
     [DataField]
-    public string Effect = string.Empty;
+    public CoinSideEffect Effect;
+}
+
+public enum CoinSideEffect : byte
+{
+    None,
+    OpenDoor,
+    ToggleBolts,
 }
 
 [Serializable, NetSerializable]

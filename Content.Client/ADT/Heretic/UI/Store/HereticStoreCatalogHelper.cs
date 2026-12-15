@@ -1,4 +1,5 @@
 using System.Linq;
+using Content.Shared.ADT.Heretic.Prototypes;
 using Content.Shared.Heretic;
 using Content.Shared.Heretic.Prototypes;
 using Content.Shared.Store;
@@ -40,28 +41,26 @@ public sealed class HereticNodeEntry
 
 public static class HereticStoreCatalogHelper
 {
-    public static readonly string[] AllPaths =
+    public static List<string> GetPaths(IPrototypeManager protoMan)
     {
-        "Ash",
-        "Blade",
-        "Flesh",
-        "Void",
-        "Rust",
-        "Cosmos",
-        "Lock",
-        "Moon",
-        "Sand",
-    };
+        return protoMan.EnumeratePrototypes<HereticPathPrototype>()
+            .OrderBy(p => p.Order)
+            .Select(p => p.ID)
+            .ToList();
+    }
 
     public static string GetPathCategoryId(string path)
     {
-        return $"HereticPath{path}";
+        return IoCManager.Resolve<IPrototypeManager>().TryIndex<HereticPathPrototype>(path, out var proto)
+            ? proto.Category.Id
+            : $"HereticPath{path}";
     }
 
     public static string GetPathName(string path)
     {
-        var key = $"store-heretic-path-{path.ToLowerInvariant()}";
-        return IoCManager.Resolve<ILocalizationManager>().TryGetString(key, out var localized) ? localized : path;
+        return IoCManager.Resolve<IPrototypeManager>().TryIndex<HereticPathPrototype>(path, out var proto)
+            ? Loc.GetString(proto.Name)
+            : path;
     }
 
     public static List<HereticNodeEntry> BuildPathStarters(
@@ -73,7 +72,7 @@ public static class HereticStoreCatalogHelper
     {
         var result = new List<HereticNodeEntry>();
 
-        foreach (var path in AllPaths)
+        foreach (var path in GetPaths(protoMan))
         {
             var catId = GetPathCategoryId(path);
             var listing = protoMan.EnumeratePrototypes<ListingPrototype>()
@@ -154,9 +153,6 @@ public static class HereticStoreCatalogHelper
                 continue;
 
             if (knowledge?.Path != null && currentPath != null && knowledge.Path != currentPath)
-                continue;
-
-            if (listing.ID == "HereticSideT2RustGrenade" && currentPath != null && currentPath != "Rust")
                 continue;
 
             var entry = CreateEntry(listing, protoMan, sprite, heretic, availableListings, balance, knowledge?.Path);
@@ -315,9 +311,15 @@ public static class HereticStoreCatalogHelper
         {
             foreach (var (tag, count) in ritual.RequiredTags.OrderBy(x => x.Key.Id))
             {
-                var key = $"heretic-guide-tag-{tag.Id}";
-                var label = loc.TryGetString(key, out var localized) ? localized : tag.Id;
-                ingredients.Add((label, count));
+                ingredients.Add((GetIngredientName(tag.Id, loc), count));
+            }
+        }
+
+        if (ritual.RequiredItems != null)
+        {
+            foreach (var (item, count) in ritual.RequiredItems.OrderBy(x => x.Key.Id))
+            {
+                ingredients.Add((GetIngredientName(item.Id, loc), count));
             }
         }
 
@@ -333,12 +335,16 @@ public static class HereticStoreCatalogHelper
         }
 
         string? condition = null;
-        if (ritual.CustomBehaviors is { Count: > 0 } &&
-            loc.TryGetString($"heretic-guide-behavior-{ritual.ID}", out var condText))
+        if (loc.TryGetString($"heretic-guide-behavior-{ritual.ID}", out var condText))
         {
             condition = condText;
         }
 
         return (ingredients, condition);
+    }
+
+    private static string GetIngredientName(string id, ILocalizationManager loc)
+    {
+        return loc.TryGetString($"heretic-guide-tag-{id}", out var localized) ? localized : id;
     }
 }

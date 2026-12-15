@@ -1,5 +1,3 @@
-//
-
 using Content.Shared.Actions;
 using Content.Shared.ADT.Movement;
 using Content.Shared.Damage;

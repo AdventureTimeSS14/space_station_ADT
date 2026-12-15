@@ -1,44 +1,47 @@
+using Content.Server.ADT.Heretic.Components;
 using Content.Shared.ADT.Heretic.Common;
 using Robust.Shared.Utility;
 
 namespace Content.Server.ADT.Heretic.EntitySystems;
 
-public sealed partial class HereticTrackTargetSystem : EntitySystem
+public sealed class HereticTrackTargetSystem : EntitySystem
 {
-    public static readonly SpriteSpecifier BeamSprite =
+    private const string BeamId = "heretic-track";
+
+    private static readonly SpriteSpecifier BeamSprite =
         new SpriteSpecifier.Rsi(new("/Textures/ADT/Heretic/Effects/effects.rsi"), "cosmic_beam");
+
+    private static readonly Color BeamColor = Color.FromHex("#22e07a");
 
     public void ShowBeam(EntityUid performer, EntityUid target)
     {
-        var performerNet = GetNetEntity(performer);
-
-        ClearBeam(performerNet);
+        var track = EnsureComp<HereticTrackBeamComponent>(performer);
+        ClearBeam(performer, track);
 
         var beam = EnsureComp<ComplexJointVisualsComponent>(target);
-        beam.Data[performerNet] = new ComplexJointVisualsData(
-            "heretic-track",
-            BeamSprite,
-            Color.FromHex("#22e07a"));
+        beam.Data[GetNetEntity(performer)] = new ComplexJointVisualsData(BeamId, BeamSprite, BeamColor);
         Dirty(target, beam);
+
+        track.Target = target;
     }
 
-    private void ClearBeam(NetEntity performer)
+    private void ClearBeam(EntityUid performer, HereticTrackBeamComponent track)
     {
-        var stale = new List<EntityUid>();
-        var query = AllEntityQuery<ComplexJointVisualsComponent>();
-        while (query.MoveNext(out var ent, out var comp))
+        if (track.Target is not { } target)
+            return;
+
+        track.Target = null;
+
+        if (!TryComp<ComplexJointVisualsComponent>(target, out var beam) ||
+            !beam.Data.Remove(GetNetEntity(performer)))
+            return;
+
+        if (beam.Data.Count == 0)
         {
-            if (!comp.Data.ContainsKey(performer))
-                continue;
-
-            comp.Data.Remove(performer);
-            Dirty(ent, comp);
-
-            if (comp.Data.Count == 0)
-                stale.Add(ent);
+            RemComp(target, beam);
+            return;
         }
 
-        foreach (var ent in stale)
-            RemComp<ComplexJointVisualsComponent>(ent);
+        Dirty(target, beam);
     }
 }

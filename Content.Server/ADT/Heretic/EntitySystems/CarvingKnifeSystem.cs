@@ -19,7 +19,6 @@ using Content.Shared.Chat;
 using Content.Shared.Damage.Systems;
 using Content.Shared.DoAfter;
 using Content.Shared.Examine;
-using Content.Shared.Eye.Blinding.Components;
 using Content.Shared.Interaction;
 using Content.Shared.Maps;
 using Content.Shared.Movement.Pulling.Systems;
@@ -87,15 +86,15 @@ public sealed class CarvingKnifeSystem : EntitySystem
         SubscribeNetworkEvent<ButtonTagPressedEvent>(OnPressed);
     }
 
-    private void OnPressed(ButtonTagPressedEvent ev)
+    private void OnPressed(ButtonTagPressedEvent ev, EntitySessionEventArgs args)
     {
         if (ev.Id != CarvingAlertedStatusEffectComponent.Id)
             return;
 
-        if (!TryGetEntity(ev.User, out var ent))
+        if (args.SenderSession.AttachedEntity is not { } user)
             return;
 
-        if (!_statusNew.TryEffectsWithComp<CarvingAlertedStatusEffectComponent>(ent.Value, out var effects) ||
+        if (!_statusNew.TryEffectsWithComp<CarvingAlertedStatusEffectComponent>(user, out var effects) ||
             effects.Count == 0)
             return;
 
@@ -105,10 +104,10 @@ public sealed class CarvingKnifeSystem : EntitySystem
             return;
 
         var coords = GetCoordinates(ev.Coords);
-        _pulling.StopAllPulls(ent.Value);
-        _transform.SetCoordinates(ent.Value, coords);
+        _pulling.StopAllPulls(user);
+        _transform.SetCoordinates(user, coords);
         _audio.PlayPvs(effect.Comp1.TeleportSound, coords);
-        _statusNew.TryRemoveStatusEffect(ent.Value, AlertEffect);
+        _statusNew.TryRemoveStatusEffect(user, AlertEffect);
         QueueDel(carving);
     }
 

@@ -1,5 +1,3 @@
-//
-
 using Content.Shared.ADT.Heretic.Systems;
 using Content.Shared.Heretic.Components;
 using Robust.Client.Graphics;

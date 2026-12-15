@@ -1,44 +1,49 @@
-//
-
-using Content.Shared.ADT.Heretic.Components.Moon;
-using Content.Shared.ADT.Chaplain.Components;
-using Content.Shared.ADT.IPC;
-using Content.Shared.Damage.Components;
 using Content.Server.Heretic.Components.PathSpecific;
-using Content.Shared.ADT.Heretic.Systems;
-using Content.Shared.ADT.Heretic.Systems.Moon;
-using Content.Shared.ADT.Heretic.Components;
 using Content.Shared.ADT.BackStab;
-using Content.Shared.Damage;
-using Content.Shared.Damage.Systems;
+using Content.Shared.ADT.Chaplain.Components;
+using Content.Shared.ADT.Heretic.Components.Moon;
+using Content.Shared.ADT.Heretic.Components;
+using Content.Shared.ADT.Heretic.Systems.Moon;
+using Content.Shared.ADT.Heretic.Systems;
+using Content.Shared.ADT.IPC;
+using Content.Shared.Access.Components;
+using Content.Shared.Access.Systems;
+using Content.Shared.Damage.Components;
 using Content.Shared.Damage.Prototypes;
+using Content.Shared.Damage.Systems;
+using Content.Shared.Damage;
 using Content.Shared.Doors.Components;
 using Content.Shared.Doors.Systems;
 using Content.Shared.Eye.Blinding.Systems;
 using Content.Shared.FixedPoint;
-using Content.Shared.Heretic;
 using Content.Shared.Heretic.Components;
+using Content.Shared.Heretic;
+using Content.Shared.Lock;
+using Content.Shared.Mech.Components;
 using Content.Shared.Mind;
-using Content.Shared.Mobs;
 using Content.Shared.Mobs.Components;
+using Content.Shared.Mobs;
 using Content.Shared.NPC.Systems;
 using Content.Shared.Popups;
+using Content.Shared.Power.EntitySystems;
 using Content.Shared.Silicons.Borgs.Components;
 using Content.Shared.Silicons.StationAi;
 using Content.Shared.StatusEffect;
 using Content.Shared.Stunnable;
 using Content.Shared.Tag;
-using Robust.Shared.Audio;
+using Content.Shared.Vehicle.Systems;
+using Content.Shared.Wall;
 using Robust.Shared.Audio.Systems;
+using Robust.Shared.Audio;
 using Robust.Shared.Map;
 using Robust.Shared.Network;
 using Robust.Shared.Prototypes;
-using Content.Shared.Wall;
 
 namespace Content.Shared.ADT.Heretic.Systems;
 
 public abstract class SharedMansusGraspSystem : EntitySystem
 {
+    [Dependency] private SharedHereticMoonSystem _moon = default!;
     [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] private IComponentFactory _compFactory = default!;
     [Dependency] private INetManager _net = default!;
@@ -46,7 +51,6 @@ public abstract class SharedMansusGraspSystem : EntitySystem
 
     [Dependency] private SharedDoorSystem _door = default!;
     [Dependency] private DamageableSystem _damage = default!;
-    [Dependency] private StatusEffectsSystem _statusEffect = default!;
     [Dependency] private StatusEffectNew.StatusEffectsSystem _statusNew = default!;
     [Dependency] private TagSystem _tag = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
@@ -58,11 +62,10 @@ public abstract class SharedMansusGraspSystem : EntitySystem
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private SharedStarMarkSystem _starMark = default!;
     [Dependency] private NpcFactionSystem _faction = default!;
-    [Dependency] private Content.Shared.Access.Systems.AccessReaderSystem _access = default!;
-    [Dependency] private Content.Shared.Vehicle.Systems.VehicleSystem _vehicle = default!;
-    [Dependency] private Content.Shared.Mech.EntitySystems.SharedMechSystem _mech = default!;
-    [Dependency] private Content.Shared.Power.EntitySystems.SharedBatterySystem _battery = default!;
-    [Dependency] private Content.Shared.Lock.LockSystem _lock = default!;
+    [Dependency] private AccessReaderSystem _access = default!;
+    [Dependency] private VehicleSystem _vehicle = default!;
+    [Dependency] private SharedBatterySystem _battery = default!;
+    [Dependency] private LockSystem _lock = default!;
     [Dependency] private SharedHereticSystem _heretic = default!;
     [Dependency] private SharedSandSystem _sand = default!;
     public bool TryApplyGraspEffectAndMark(EntityUid user,
@@ -150,42 +153,32 @@ public abstract class SharedMansusGraspSystem : EntitySystem
 
             case "Lock":
             {
-                var knock = new SoundPathSpecifier("/Audio/ADT/Heretic/hereticknock.ogg");
                 if (TryComp<DoorComponent>(target, out var door))
                 {
                     if (TryComp<DoorBoltComponent>(target, out var doorBolt))
                         _door.SetBoltsDown((target, doorBolt), false);
 
                     _door.StartOpening(target, door);
-                    _audio.PlayPredicted(knock, target, performer);
-                    _popup.PopupEntity(Loc.GetString("heretic-lock-unlocked"), performer, performer);
-                    break;
                 }
-
-                if (HasComp<Content.Shared.Mech.Components.MechComponent>(target))
+                else if (HasComp<MechComponent>(target))
                 {
                     _vehicle.TryExit(target);
-                    _audio.PlayPredicted(knock, target, performer);
-                    _popup.PopupEntity(Loc.GetString("heretic-lock-unlocked"), performer, performer);
-                    break;
                 }
-
-                if (TryComp<Content.Shared.Lock.LockComponent>(target, out var lockComp) && lockComp.Locked)
+                else if (TryComp<LockComponent>(target, out var lockComp) && lockComp.Locked)
                 {
                     _lock.Unlock(target, performer, lockComp);
-                    _audio.PlayPredicted(knock, target, performer);
-                    _popup.PopupEntity(Loc.GetString("heretic-lock-unlocked"), performer, performer);
+                }
+                else if (TryComp<AccessReaderComponent>(target, out var reader) && !HasComp<MobStateComponent>(target))
+                {
+                    _access.TryClearAccesses((target, reader));
+                }
+                else
+                {
                     break;
                 }
 
-                if (HasComp<Content.Shared.Access.Components.AccessReaderComponent>(target) && !HasComp<Content.Shared.Mobs.Components.MobStateComponent>(target))
-                {
-                    if (TryComp<Content.Shared.Access.Components.AccessReaderComponent>(target, out var reader))
-                        _access.TryClearAccesses((target, reader));
-                    _audio.PlayPredicted(knock, target, performer);
-                    _popup.PopupEntity(Loc.GetString("heretic-lock-unlocked"), performer, performer);
-                    break;
-                }
+                _audio.PlayPredicted(heretic.LockKnockSound, target, performer);
+                _popup.PopupClient(Loc.GetString("heretic-lock-unlocked"), performer, performer);
                 break;
             }
 
@@ -215,7 +208,7 @@ public abstract class SharedMansusGraspSystem : EntitySystem
                         break;
                     }
 
-                    if (CountBoundGhouls(performer) >= GetGhoulLimit(performer))
+                    if (CountBoundGhouls(performer) >= GetGhoulLimit(performer, heretic))
                     {
                         if (_net.IsServer)
                             _popup.PopupEntity(Loc.GetString("heretic-ability-fail-ghoul-limit"), performer, performer);
@@ -225,7 +218,7 @@ public abstract class SharedMansusGraspSystem : EntitySystem
                     EnsureComp<HereticMinionComponent>(target).BoundHeretic = performer;
 
                     var ghoul = _compFactory.GetComponent<GhoulComponent>();
-                    ghoul.TotalHealth = 85;
+                    ghoul.TotalHealth = heretic.GhoulHealth;
                     ghoul.GiveBlade = true;
 
                     AddComp(target, ghoul);
@@ -250,14 +243,14 @@ public abstract class SharedMansusGraspSystem : EntitySystem
                          HasComp<HereticRitualRuneComponent>(
                              target)) // If we have rust grasp and targeting a wall (or a catwalk) - do nothing, let other methods handle that. Also don't damage transmutation rune.
                     return false;
-                else if (TryComp(target, out DamageableComponent? mechDamageable) && HasComp<Content.Shared.Mech.Components.MechComponent>(target))
+                else if (TryComp(target, out DamageableComponent? mechDamageable) && HasComp<MechComponent>(target))
                 {
                     _damage.TryChangeDamage((target, mechDamageable),
-                        new DamageSpecifier(_proto.Index<DamageTypePrototype>("Shock"), 1000),
+                        new DamageSpecifier(_proto.Index(heretic.RustMechDamageType), heretic.RustMechDamage),
                         ignoreResistances: true,
                         origin: performer);
 
-                    _battery.SetChargeCooldown((target, null), TimeSpan.FromSeconds(22));
+                    _battery.SetChargeCooldown((target, null), heretic.RustMechBatteryCooldown);
                 }
                 else if (TryComp(target, out DamageableComponent? damageable) && // Is it even damageable?
                          !_tag.HasTag(target, "Meat") && // Is it not organic body part or organ?
@@ -282,32 +275,13 @@ public abstract class SharedMansusGraspSystem : EntitySystem
                 break;
             }
             case "Moon":
-            {
-                _statusNew.TryAddStatusEffectDuration(performer, "MoonGraspHideStatusEffect", TimeSpan.FromSeconds(15));
-                if (target == performer)
-                    break;
-                if (HasComp<MoonLunaticComponent>(target))
-                    break;
-                if (_heretic.IsHereticOrGhoul(target))
-                    break;
-                if (HasComp<StatusEffectsComponent>(target))
-                {
-                    var sanity = EnsureComp<HereticSanityComponent>(target);
-                    sanity.Current = Math.Max(0f, sanity.Current - 30f);
-                    Dirty(target, sanity);
-                    if (heretic.PathStage >= 3)
-                        _statusNew.TryAddStatusEffectDuration(target, "MoonMarkStatusEffect", TimeSpan.FromSeconds(30));
-                    _statusNew.TryAddStatusEffectDuration(target, "MoonConfusedStatusEffect", TimeSpan.FromSeconds(30));
-                    EntityManager.System<SharedMoonHallucinationSystem>().CauseHallucinations(target, 2, 15f, false);
-                }
+                _moon.ApplyGraspEffect(performer, target, heretic.PathStage);
                 break;
-            }
+
             case "Sand":
-            {
-                _sand.ApplyDrought(target, TimeSpan.FromSeconds(8));
-                _sand.GraspHarvest(performer);
+                _sand.ApplyGraspEffect(performer, target);
                 break;
-            }
+
             default:
                 return true;
         }
@@ -315,12 +289,15 @@ public abstract class SharedMansusGraspSystem : EntitySystem
         return true;
     }
 
-    public int GetGhoulLimit(EntityUid heretic)
+    public int GetGhoulLimit(EntityUid uid, HereticComponent? heretic = null)
     {
-        if (TryComp(heretic, out FleshGhoulLimitComponent? limit))
+        if (TryComp(uid, out FleshGhoulLimitComponent? limit))
             return limit.Limit;
 
-        return 3;
+        if (heretic == null)
+            _heretic.TryGetHereticComponent(uid, out heretic, out _);
+
+        return heretic?.GhoulLimit ?? 3;
     }
 
     public int CountBoundGhouls(EntityUid heretic)

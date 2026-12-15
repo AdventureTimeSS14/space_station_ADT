@@ -1,5 +1,3 @@
-//
-
 using Content.Shared.FixedPoint;
 using Content.Shared.Projectiles;
 using Robust.Shared.Audio;
@@ -36,6 +34,9 @@ public sealed partial class LockTrappedDoorComponent : Component
 
     [DataField(customTypeSerializer: typeof(TimeOffsetSerializer)), AutoPausedField, AutoNetworkedField]
     public TimeSpan NextGrapple;
+
+    [DataField]
+    public float AggroRange = 1.5f;
 
     [DataField]
     public TimeSpan GrappleDelay = TimeSpan.FromMilliseconds(300);

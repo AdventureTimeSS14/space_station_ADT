@@ -1,5 +1,3 @@
-//
-
 using Content.Server.Atmos.EntitySystems;
 using Content.Shared.Atmos.Components;
 using Content.Shared.Flash;

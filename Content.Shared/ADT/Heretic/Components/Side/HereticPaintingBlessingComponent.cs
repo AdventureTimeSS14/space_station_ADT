@@ -1,12 +1,20 @@
 using Robust.Shared.GameStates;
+using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
 
 namespace Content.Shared.ADT.Heretic.Components.Side;
 
-[RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
+[RegisterComponent, NetworkedComponent, AutoGenerateComponentPause]
 public sealed partial class HereticPaintingBlessingComponent : Component
 {
-    [DataField, AutoNetworkedField]
-    public float TimeLeft = 120f;
+    [DataField]
+    public TimeSpan CooldownReduction = TimeSpan.FromSeconds(5);
 
-    public readonly Dictionary<EntityUid, TimeSpan> Processed = new();
+    [DataField(customTypeSerializer: typeof(TimeOffsetSerializer)), AutoPausedField]
+    public TimeSpan EndTime;
+
+    [DataField(customTypeSerializer: typeof(TimeOffsetSerializer)), AutoPausedField]
+    public TimeSpan NextTick;
+
+    [ViewVariables]
+    public Dictionary<EntityUid, TimeSpan> Processed = new();
 }

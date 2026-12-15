@@ -1,13 +1,9 @@
-//
-
+using Content.Server.Popups;
+using Content.Shared.ADT.Heretic.Systems;
 using Content.Shared.Doors.Components;
 using Content.Shared.Doors.Systems;
 using Content.Shared.Heretic.Components;
-using Content.Shared.ADT.Heretic.Systems;
-using Content.Server.Popups;
-using Robust.Shared.Audio.Systems;
 using Robust.Shared.Random;
-using Robust.Shared.Timing;
 
 namespace Content.Server.Heretic.EntitySystems;
 
@@ -17,6 +13,9 @@ public sealed partial class CoinFlipSystem : SharedCoinFlipSystem
     [Dependency] private readonly PopupSystem _popup = default!;
     [Dependency] private readonly SharedDoorSystem _door = default!;
     [Dependency] private readonly EntityLookupSystem _lookup = default!;
+    [Dependency] private readonly SharedTransformSystem _transform = default!;
+
+    private readonly HashSet<Entity<DoorComponent>> _doors = new();
 
     public override void Initialize()
     {
@@ -30,69 +29,65 @@ public sealed partial class CoinFlipSystem : SharedCoinFlipSystem
         base.Update(frameTime);
 
         var now = Timing.CurTime;
-
         var query = EntityQueryEnumerator<CoinFlipComponent>();
         while (query.MoveNext(out var uid, out var coin))
         {
-            if (!coin.IsFlipping)
+            if (!coin.IsFlipping || now < coin.FlipEndTime)
                 continue;
 
-            if (now < coin.FlipEndTime)
-                continue;
-
-            coin.IsFlipping = false;
-            coin.CurrentSide = _random.Pick(coin.Sides);
-
-            _popup.PopupEntity(Loc.GetString("coin-flip-popup-message",
-                    ("coin", uid),
-                    ("side", Loc.GetString(coin.CurrentSide.Name))),
-                uid);
-            Appearance.SetData(uid, CoinFlipVisuals.SpriteState, coin.CurrentSide.SpriteState);
-
-            if (coin.User is { } user)
-                ApplySideEffect((uid, coin), coin.CurrentSide, user);
-
-            coin.User = null;
-            Dirty(uid, coin);
+            Land((uid, coin));
         }
     }
 
-    private void ApplySideEffect(Entity<CoinFlipComponent> ent, CoinSide side, EntityUid user)
+    private void Land(Entity<CoinFlipComponent> ent)
     {
-        var target = FindNearestDoor(ent.Owner, 2f);
-        if (target == null)
-            return;
-        if (side.Effect == "toggle_bolts")
+        var side = _random.Pick(ent.Comp.Sides);
+        ent.Comp.IsFlipping = false;
+        ent.Comp.CurrentSide = side;
+
+        _popup.PopupEntity(Loc.GetString("coin-flip-popup-message", ("coin", ent.Owner), ("side", Loc.GetString(side.Name))), ent);
+        Appearance.SetData(ent, CoinFlipVisuals.SpriteState, side.SpriteState);
+
+        if (ent.Comp.User != null && FindNearestDoor(ent) is { } door)
+            ApplySideEffect(door, side.Effect);
+
+        ent.Comp.User = null;
+        Dirty(ent);
+    }
+
+    private void ApplySideEffect(Entity<DoorComponent> door, CoinSideEffect effect)
+    {
+        switch (effect)
         {
-            if (!TryComp<DoorBoltComponent>(target.Value, out var bolts))
-                return;
-            _door.SetBoltsDown((target.Value, bolts), !bolts.BoltsDown);
-            return;
+            case CoinSideEffect.ToggleBolts:
+                if (TryComp<DoorBoltComponent>(door, out var bolts))
+                    _door.SetBoltsDown((door.Owner, bolts), !bolts.BoltsDown);
+                break;
+            case CoinSideEffect.OpenDoor:
+                if (door.Comp.State is DoorState.Closed or DoorState.Denying)
+                    _door.StartOpening(door, door.Comp);
+                break;
         }
-        if (side.Effect != "toggle_doors")
-            return;
-        if (!TryComp<DoorComponent>(target.Value, out var door))
-            return;
-        if (door.State is DoorState.Closed or DoorState.Denying)
-            _door.StartOpening(target.Value, door);
     }
 
-    private EntityUid? FindNearestDoor(EntityUid coin, float range)
+    private Entity<DoorComponent>? FindNearestDoor(Entity<CoinFlipComponent> coin)
     {
-        var coinCoords = Transform(coin).Coordinates;
-        EntityUid? nearest = null;
+        var coords = _transform.GetMapCoordinates(coin);
+        _doors.Clear();
+        _lookup.GetEntitiesInRange(coords, coin.Comp.DoorRange, _doors);
+
+        Entity<DoorComponent>? nearest = null;
         var nearestDist = float.MaxValue;
-        foreach (var target in _lookup.GetEntitiesInRange(coin, range))
+        foreach (var door in _doors)
         {
-            if (!HasComp<DoorComponent>(target))
-                continue;
-            if (!coinCoords.TryDistance(EntityManager, Transform(target).Coordinates, out var dist))
-                continue;
+            var dist = (_transform.GetWorldPosition(door) - coords.Position).LengthSquared();
             if (dist >= nearestDist)
                 continue;
+
             nearestDist = dist;
-            nearest = target;
+            nearest = door;
         }
+
         return nearest;
     }
 

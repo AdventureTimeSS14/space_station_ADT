@@ -1,5 +1,3 @@
-//
-
 using Content.Shared.Heretic.Components.PathSpecific.Blade;
 using Content.Shared.ADT.Heretic.Systems.PathSpecific.Blade;
 using Robust.Shared.Audio.Systems;

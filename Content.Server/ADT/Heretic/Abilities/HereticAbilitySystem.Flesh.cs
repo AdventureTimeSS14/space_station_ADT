@@ -152,7 +152,7 @@ public sealed partial class HereticAbilitySystem
         if (damage <= 0)
             return;
 
-        if (!Heretic.TryGetHereticComponent(ent, out var heretic, out _) || !heretic.Ascended || !heretic.LearnedKnowledge.Contains("PriestFinalHymn"))
+        if (!Heretic.TryGetHereticComponent(ent, out var heretic, out _) || !heretic.Ascended)
             return;
 
         ent.Comp.TrackedDamage += damage;

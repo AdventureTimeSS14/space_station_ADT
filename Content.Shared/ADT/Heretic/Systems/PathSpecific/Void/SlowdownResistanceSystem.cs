@@ -1,5 +1,3 @@
-//
-
 using Content.Shared.Heretic.Components.PathSpecific.Void;
 using Content.Shared.Movement.Systems;
 

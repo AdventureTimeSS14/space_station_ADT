@@ -38,6 +38,7 @@ public sealed partial class HereticRitualSystem : EntitySystem
     [Dependency] private readonly IChatManager _chatManager = default!;
     [Dependency] private readonly IPlayerManager _player = default!;
     [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private readonly TagSystem _tag = default!;
 
     public SoundSpecifier RitualSuccessSound = new SoundPathSpecifier("/Audio/ADT/Heretic/castsummon.ogg");
 
@@ -88,10 +89,8 @@ public sealed partial class HereticRitualSystem : EntitySystem
         var toDelete = new List<EntityUid>();
         var toSplit = new List<(Entity<StackComponent> ent, int amount)>();
 
-        // check for all conditions
-        // this is god awful but it is that it is
         var behaviors = rit.CustomBehaviors ?? new();
-        var requiredTags = rit.RequiredTags?.ToDictionary(e => e.Key, e => e.Value) ?? new();
+        var required = GetRequirements(rit);
 
         foreach (var behavior in behaviors)
         {
@@ -107,43 +106,31 @@ public sealed partial class HereticRitualSystem : EntitySystem
 
         foreach (var look in lookup)
         {
-            // ADT: the rune ignores the heretic standing on it, so their own gear
-            // is never consumed and they never block their own ritual
-            if (look == performer)
+            if (look == performer || _container.IsEntityInContainer(look))
                 continue;
 
-            // check for matching tags
-            foreach (var tag in requiredTags)
+            foreach (var key in required.Keys.ToList())
             {
-                if (!TryComp<TagComponent>(look, out var tags) // no tags?
-                || _container.IsEntityInContainer(look)) // using your own eyes for amber focus?
+                if (required[key] <= 0 || !IsRequirementMet(look, key, rit))
                     continue;
 
-                var ltags = tags.Tags;
+                TryComp(look, out StackComponent? stack);
+                var amount = stack == null ? 1 : Math.Min(stack.Count, required[key]);
 
-                if (ltags.Contains(tag.Key))
-                {
-                    TryComp(look, out StackComponent? stack);
-                    var amount = stack == null ? 1 : Math.Min(stack.Count, requiredTags[tag.Key]);
+                required[key] -= amount;
 
-                    requiredTags[tag.Key] -= amount;
-
-                    // prevent deletion of more items than needed
-                    if (requiredTags[tag.Key] >= 0)
-                    {
-                        if (stack == null || stack.Count <= amount)
-                            toDelete.Add(look);
-                        else
-                            toSplit.Add(((look, stack), amount));
-                    }
-                }
+                if (stack == null || stack.Count <= amount)
+                    toDelete.Add(look);
+                else
+                    toSplit.Add(((look, stack), amount));
             }
         }
 
-        // add missing tags
-        foreach (var tag in requiredTags)
-            if (tag.Value > 0)
-                missingList.Add(tag.Key, tag.Value);
+        foreach (var (key, amount) in required)
+        {
+            if (amount > 0)
+                missingList.Add(key, amount);
+        }
 
         // are we missing anything?
         if (missingList.Count > 0)
@@ -301,6 +288,51 @@ public sealed partial class HereticRitualSystem : EntitySystem
         args.PushMarkup(Loc.GetString("heretic-ritualrune-examine", ("rit", name)));
     }
 
+    private static Dictionary<string, int> GetRequirements(HereticRitualPrototype ritual)
+    {
+        var required = new Dictionary<string, int>();
+
+        if (ritual.RequiredTags != null)
+        {
+            foreach (var (tag, amount) in ritual.RequiredTags)
+            {
+                required[tag.Id] = amount;
+            }
+        }
+
+        if (ritual.RequiredItems != null)
+        {
+            foreach (var (item, amount) in ritual.RequiredItems)
+            {
+                required[item.Id] = amount;
+            }
+        }
+
+        return required;
+    }
+
+    private bool IsRequirementMet(EntityUid uid, string key, HereticRitualPrototype ritual)
+    {
+        if (ritual.RequiredItems != null && ritual.RequiredItems.ContainsKey(key))
+            return IsRitualItem(uid, _proto.Index<HereticRitualItemPrototype>(key));
+
+        return _tag.HasTag(uid, key);
+    }
+
+    public bool IsRitualItem(EntityUid uid, HereticRitualItemPrototype item)
+    {
+        if (MetaData(uid).EntityPrototype is not { } proto)
+            return false;
+
+        foreach (var (parent, _) in _proto.EnumerateAllParents<EntityPrototype>(proto.ID, true))
+        {
+            if (item.Entities.Contains(parent))
+                return true;
+        }
+
+        return false;
+    }
+
     public void RitualSuccess(EntityUid ent, EntityUid user)
     {
         _audio.PlayPvs(RitualSuccessSound, ent, AudioParams.Default.WithVolume(-3f));
@@ -310,7 +342,8 @@ public sealed partial class HereticRitualSystem : EntitySystem
 
     private void SendRitualRequirements(EntityUid user, HereticRitualPrototype ritual)
     {
-        if (ritual.RequiredTags == null || ritual.RequiredTags.Count == 0)
+        var required = GetRequirements(ritual);
+        if (required.Count == 0)
         {
             if (ritual.CustomBehaviors?.Any(x => x is RitualKnowledgeBehavior) == true
                 && _heretic.TryGetHereticComponent(user, out var heretic, out _))
@@ -347,9 +380,9 @@ public sealed partial class HereticRitualSystem : EntitySystem
         var requirements = new StringBuilder();
         requirements.AppendLine(Loc.GetString("heretic-ritual-info-header", ("name", Loc.GetString(ritual.LocName))));
 
-        foreach (var (tag, amount) in ritual.RequiredTags)
+        foreach (var (key, amount) in required)
         {
-            AppendRequirementLine(requirements, tag, amount);
+            AppendRequirementLine(requirements, key, amount);
         }
 
         if (requirements.Length == 0)

@@ -112,6 +112,7 @@ public abstract partial class SharedHereticAbilitySystem : EntitySystem
         SubscribeSide();
         SubscribeLock();
         SubscribeSand();
+        SubscribeMoon();
 
         SubscribeLocalEvent<HereticActionComponent, BeforeCastSpellEvent>(OnBeforeCast);
     }

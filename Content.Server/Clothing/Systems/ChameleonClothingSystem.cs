@@ -7,7 +7,7 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Server.Clothing.Systems;
 
-public sealed partial class ChameleonClothingSystem : SharedChameleonClothingSystem // ADT-Tweak
+public sealed partial class ChameleonClothingSystem : SharedChameleonClothingSystem
 {
     [Dependency] private IdentitySystem _identity = default!;
 

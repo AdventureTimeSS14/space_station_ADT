@@ -1,17 +1,19 @@
-using Robust.Shared.GameStates;
+using Robust.Shared.Prototypes;
 
 namespace Content.Shared.ADT.Heretic.Components;
 
-[RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
+[RegisterComponent]
 public sealed partial class SandMireComponent : Component
 {
-    public EntityUid Owner;
-
-    public HashSet<EntityUid> Caught = new();
+    [DataField]
+    public EntityUid? Heretic;
 
     [DataField]
-    public TimeSpan Expiry;
+    public TimeSpan HoldTime = TimeSpan.FromSeconds(1.5);
 
-    [DataField, AutoNetworkedField]
-    public float HoldTime = 1.5f;
+    [DataField]
+    public EntProtoId MiredStatus = "StatusEffectSandMired";
+
+    [DataField]
+    public HashSet<EntityUid> Caught = new();
 }

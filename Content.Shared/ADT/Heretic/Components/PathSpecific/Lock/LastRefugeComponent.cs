@@ -1,5 +1,3 @@
-//
-
 using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
 using Content.Shared.ADT.Heretic.Components;

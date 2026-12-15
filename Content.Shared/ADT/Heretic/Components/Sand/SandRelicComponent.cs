@@ -1,10 +1,12 @@
 using Content.Shared.DoAfter;
 using Robust.Shared.Audio;
+using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization;
+using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
 
 namespace Content.Shared.ADT.Heretic.Components;
 
-[RegisterComponent]
+[RegisterComponent, AutoGenerateComponentPause]
 public sealed partial class SandRelicComponent : Component
 {
     [DataField]
@@ -25,13 +27,17 @@ public sealed partial class SandRelicComponent : Component
     [DataField]
     public TimeSpan ReturnCooldown = TimeSpan.FromSeconds(20);
 
-    [DataField]
+    [DataField(customTypeSerializer: typeof(TimeOffsetSerializer)), AutoPausedField]
     public TimeSpan NextRewind;
 
-    [DataField]
+    [DataField(customTypeSerializer: typeof(TimeOffsetSerializer)), AutoPausedField]
     public TimeSpan NextReturn;
 
+    [DataField]
     public EntityUid? TempAnchor;
+
+    [DataField]
+    public EntProtoId RewindStatus = "StatusEffectSandRewind";
 
     [DataField]
     public SoundSpecifier RewindSound = new SoundPathSpecifier("/Audio/ADT/Heretic/sand_rewind.ogg");
@@ -43,10 +49,9 @@ public sealed partial class SandRelicComponent : Component
 [Serializable, NetSerializable]
 public sealed partial class SandRewindDoAfterEvent : SimpleDoAfterEvent
 {
-    [NonSerialized]
-    public EntityUid Anchor;
+    public NetEntity Anchor;
 
-    public SandRewindDoAfterEvent(EntityUid anchor)
+    public SandRewindDoAfterEvent(NetEntity anchor)
     {
         Anchor = anchor;
     }

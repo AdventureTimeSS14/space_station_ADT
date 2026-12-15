@@ -1,11 +1,9 @@
-using System.Linq;
 using Content.Shared.ADT.Heretic.Components;
 using Content.Shared.Damage;
-using Content.Shared.Damage.Components;
-using Content.Shared.Damage.Prototypes;
 using Content.Shared.Damage.Systems;
 using Content.Shared.FixedPoint;
 using Content.Shared.Hands;
+using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Heretic;
 using Content.Shared.Mobs;
 using Content.Shared.Mobs.Components;
@@ -13,25 +11,22 @@ using Content.Shared.Mobs.Systems;
 using Content.Shared.Movement.Systems;
 using Content.Shared.Weapons.Melee.Events;
 using Robust.Shared.Network;
-using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
 
 namespace Content.Shared.ADT.Heretic.Systems;
 
 public sealed partial class RaggedSwordSystem : EntitySystem
 {
-    private static readonly ProtoId<DamageGroupPrototype>[] HealGroups = { "Brute", "Burn", "Toxin", "Airloss" };
-    private const float HealInterval = 1f;
+    [Dependency] private readonly DamageableSystem _damageable = default!;
+    [Dependency] private readonly MobStateSystem _mobState = default!;
+    [Dependency] private readonly SharedHereticCombatMarkSystem _combatMark = default!;
+    [Dependency] private readonly SharedHereticSystem _heretic = default!;
+    [Dependency] private readonly MovementSpeedModifierSystem _movement = default!;
+    [Dependency] private readonly SharedHandsSystem _hands = default!;
+    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private readonly INetManager _net = default!;
 
-    [Dependency] private DamageableSystem _damageable = default!;
-    [Dependency] private MobStateSystem _mobState = default!;
-    [Dependency] private SharedHereticCombatMarkSystem _combatMark = default!;
-    [Dependency] private SharedHereticSystem _heretic = default!;
-    [Dependency] private MovementSpeedModifierSystem _movement = default!;
-    [Dependency] private IGameTiming _timing = default!;
-    [Dependency] private INetManager _net = default!;
-
-    private float _healAccumulator;
+    private readonly List<EntityUid> _expired = new();
 
     public override void Initialize()
     {
@@ -39,108 +34,61 @@ public sealed partial class RaggedSwordSystem : EntitySystem
 
         SubscribeLocalEvent<RaggedSwordComponent, GotEquippedHandEvent>(OnEquippedHand);
         SubscribeLocalEvent<RaggedSwordComponent, GotUnequippedHandEvent>(OnUnequippedHand);
-        SubscribeLocalEvent<RaggedSwordComponent, ComponentRemove>(OnRemove);
         SubscribeLocalEvent<RaggedSwordComponent, GetMeleeDamageEvent>(OnGetMeleeDamage);
         SubscribeLocalEvent<RaggedSwordComponent, MeleeHitEvent>(OnMeleeHit);
+        SubscribeLocalEvent<RaggedSwordComponent, HeldRelayedEvent<RefreshMovementSpeedModifiersEvent>>(OnRefreshSpeed);
         SubscribeLocalEvent<MobStateChangedEvent>(OnMobStateChanged);
-        SubscribeLocalEvent<RaggedSwordWielderComponent, RefreshMovementSpeedModifiersEvent>(OnRefreshSpeed);
     }
 
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
 
-        if (!_net.IsServer)
+        if (_net.IsClient)
             return;
 
-        _healAccumulator += frameTime;
-
-        if (_healAccumulator < HealInterval)
-            return;
-
-        _healAccumulator = 0f;
-
+        var now = _timing.CurTime;
         var query = EntityQueryEnumerator<RaggedSwordComponent>();
         while (query.MoveNext(out _, out var comp))
         {
-            if (comp.User is not { } user || TerminatingOrDeleted(user))
+            if (comp.User is not { } user || now < comp.NextHeal)
                 continue;
 
-            if (_mobState.IsDead(user) || !TryComp<DamageableComponent>(user, out var damageable))
+            comp.NextHeal = now + comp.HealInterval;
+
+            if (TerminatingOrDeleted(user) || _mobState.IsDead(user))
                 continue;
 
             var perGroup = MathF.Min(comp.BaseHealPerGroup + comp.HealPerKill * comp.Kills, comp.MaxHealPerGroup);
-
-            foreach (var group in HealGroups)
-                _damageable.HealEvenly((user, damageable), -(FixedPoint2) perGroup, group);
+            foreach (var group in comp.HealGroups)
+            {
+                _damageable.HealEvenly(user, -(FixedPoint2) perGroup, group);
+            }
         }
     }
 
     private void OnEquippedHand(Entity<RaggedSwordComponent> ent, ref GotEquippedHandEvent args)
     {
-        if (!_net.IsServer)
-            return;
-
         ent.Comp.User = args.User;
-        ApplySpeedBonus(ent.Comp, args.User);
+        _movement.RefreshMovementSpeedModifiers(args.User);
     }
 
     private void OnUnequippedHand(Entity<RaggedSwordComponent> ent, ref GotUnequippedHandEvent args)
     {
-        if (!_net.IsServer)
-            return;
-
         ent.Comp.User = null;
-        RemoveSpeedBonus(args.User);
+        _movement.RefreshMovementSpeedModifiers(args.User);
     }
 
-    private void OnRemove(Entity<RaggedSwordComponent> ent, ref ComponentRemove args)
+    private void OnRefreshSpeed(Entity<RaggedSwordComponent> ent, ref HeldRelayedEvent<RefreshMovementSpeedModifiersEvent> args)
     {
-        if (!_net.IsServer || ent.Comp.User is not { } user)
-            return;
-
-        ent.Comp.User = null;
-        RemoveSpeedBonus(user);
-    }
-
-    private void ApplySpeedBonus(RaggedSwordComponent sword, EntityUid user)
-    {
-        var bonus = MathF.Min(sword.Kills * sword.SpeedPerKill, sword.MaxSpeedBonus);
-
-        if (bonus <= 0f)
-        {
-            RemoveSpeedBonus(user);
-            return;
-        }
-
-        var wielder = EnsureComp<RaggedSwordWielderComponent>(user);
-        wielder.SpeedBonus = bonus;
-        Dirty(user, wielder);
-
-        _movement.RefreshMovementSpeedModifiers(user);
-    }
-
-    private void RemoveSpeedBonus(EntityUid user)
-    {
-        if (!RemComp<RaggedSwordWielderComponent>(user))
-            return;
-
-        _movement.RefreshMovementSpeedModifiers(user);
-    }
-
-    private void OnRefreshSpeed(Entity<RaggedSwordWielderComponent> ent, ref RefreshMovementSpeedModifiersEvent args)
-    {
-        if (ent.Comp.SpeedBonus > 0f)
-            args.ModifySpeed(1f + ent.Comp.SpeedBonus);
+        var bonus = MathF.Min(ent.Comp.Kills * ent.Comp.SpeedPerKill, ent.Comp.MaxSpeedBonus);
+        if (bonus > 0f)
+            args.Args.ModifySpeed(1f + bonus);
     }
 
     private void OnGetMeleeDamage(Entity<RaggedSwordComponent> ent, ref GetMeleeDamageEvent args)
     {
-        var maxBonus = ent.Comp.MaxDamage - ent.Comp.BaseDamage;
-        if (maxBonus <= FixedPoint2.Zero)
-            return;
-
-        var bonus = FixedPoint2.Min(ent.Comp.DamagePerKill * ent.Comp.Kills, maxBonus);
+        var bonus = FixedPoint2.Min(ent.Comp.DamagePerKill * ent.Comp.Kills, ent.Comp.MaxBonusDamage);
         if (bonus <= FixedPoint2.Zero)
             return;
 
@@ -148,7 +96,7 @@ public sealed partial class RaggedSwordSystem : EntitySystem
         {
             DamageDict =
             {
-                { "Slash", bonus },
+                { ent.Comp.BonusDamageType, bonus },
             },
         };
     }
@@ -167,49 +115,46 @@ public sealed partial class RaggedSwordSystem : EntitySystem
             }
         }
 
-        if (!_net.IsServer)
+        if (_net.IsClient)
             return;
 
         var now = _timing.CurTime;
-        if (ent.Comp.RecentHits.Count > 0)
+        _expired.Clear();
+        foreach (var (target, time) in ent.Comp.RecentHits)
         {
-            var expired = ent.Comp.RecentHits
-                .Where(kv => now - kv.Value.Time > ent.Comp.KillCreditWindow)
-                .Select(kv => kv.Key)
-                .ToList();
+            if (now - time > ent.Comp.KillCreditWindow)
+                _expired.Add(target);
+        }
 
-            foreach (var target in expired)
-                ent.Comp.RecentHits.Remove(target);
+        foreach (var target in _expired)
+        {
+            ent.Comp.RecentHits.Remove(target);
         }
 
         foreach (var hit in args.HitEntities)
         {
             if (HasComp<MobStateComponent>(hit))
-                ent.Comp.RecentHits[hit] = (now, args.User);
+                ent.Comp.RecentHits[hit] = now;
         }
     }
 
     private void OnMobStateChanged(MobStateChangedEvent args)
     {
-        if (!_net.IsServer || args.NewMobState != MobState.Dead || args.Origin is not { } killer)
+        if (_net.IsClient || args.NewMobState != MobState.Dead || args.Origin is not { } killer)
             return;
 
-        var query = EntityQueryEnumerator<RaggedSwordComponent>();
-        while (query.MoveNext(out var uid, out var comp))
+        foreach (var held in _hands.EnumerateHeld(killer))
         {
-            if (!comp.RecentHits.Remove(args.Target, out var recent))
+            if (!TryComp<RaggedSwordComponent>(held, out var comp))
                 continue;
 
-            if (recent.User != killer || _timing.CurTime - recent.Time > comp.KillCreditWindow)
+            if (!comp.RecentHits.Remove(args.Target, out var time) || _timing.CurTime - time > comp.KillCreditWindow)
                 continue;
 
             comp.Kills++;
-            Dirty(uid, comp);
-
-            if (comp.User is { } user && !TerminatingOrDeleted(user))
-                ApplySpeedBonus(comp, user);
-
-            break;
+            Dirty(held, comp);
+            _movement.RefreshMovementSpeedModifiers(killer);
+            return;
         }
     }
 }

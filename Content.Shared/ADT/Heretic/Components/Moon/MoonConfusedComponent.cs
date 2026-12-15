@@ -6,7 +6,7 @@ namespace Content.Shared.ADT.Heretic.Components.Moon;
 public sealed partial class MoonConfusedComponent : Component
 {
     [DataField, AutoNetworkedField]
-    public float ShakeInterval = 0.2f;
+    public TimeSpan ShakeInterval = TimeSpan.FromSeconds(0.2);
 
     [DataField, AutoNetworkedField]
     public float ShakeStrength = 0.6f;

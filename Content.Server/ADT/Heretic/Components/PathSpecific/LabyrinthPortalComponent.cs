@@ -1,5 +1,3 @@
-//
-
 using Robust.Shared.Prototypes;
 using Content.Shared.Random;
 

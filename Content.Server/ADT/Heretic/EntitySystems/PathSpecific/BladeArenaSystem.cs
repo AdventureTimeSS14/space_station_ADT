@@ -1,5 +1,3 @@
-//
-
 using Content.Server.Atmos.Components;
 using Content.Server.Chat.Managers;
 using Content.Server.Heretic.Components.PathSpecific;
@@ -12,6 +10,7 @@ using Content.Shared.Mind;
 using Content.Shared.Mobs;
 using Content.Shared.Tag;
 using Content.Shared.Whitelist;
+using Content.Shared.Wall;
 using Robust.Server.Player;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
@@ -45,6 +44,7 @@ public sealed partial class BladeArenaSystem : SharedBladeArenaSystem
 
     private readonly List<TileRef> _tilesToConvert = new();
     private readonly HashSet<Entity<AirtightComponent>> _intersecting = new();
+    private readonly HashSet<EntityUid> _reanchor = new();
 
     public override void Initialize()
     {
@@ -56,6 +56,7 @@ public sealed partial class BladeArenaSystem : SharedBladeArenaSystem
         SubscribeLocalEvent<BladeArenaComponent, EndCollideEvent>(OnEndCollide);
 
         SubscribeLocalEvent<HereticArenaParticipantComponent, MobStateChangedEvent>(OnMobStateChanged);
+        SubscribeLocalEvent<BladeArenaOuterWallComponent, AnchorStateChangedEvent>(OnWallAnchorChanged);
     }
 
     private void OnEndCollide(Entity<BladeArenaComponent> ent, ref EndCollideEvent args)
@@ -93,19 +94,35 @@ public sealed partial class BladeArenaSystem : SharedBladeArenaSystem
         }
     }
 
+    private void OnWallAnchorChanged(Entity<BladeArenaOuterWallComponent> ent, ref AnchorStateChangedEvent args)
+    {
+        if (args.Anchored || args.Detaching || TerminatingOrDeleted(ent))
+            return;
+
+        _reanchor.Add(ent);
+    }
+
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
 
-        var query = EntityQueryEnumerator<BladeArenaOuterWallComponent, TransformComponent>();
-        while (query.MoveNext(out var uid, out _, out var xform))
+        if (_reanchor.Count == 0)
+            return;
+
+        foreach (var uid in _reanchor)
         {
+            if (TerminatingOrDeleted(uid))
+                continue;
+
+            var xform = Transform(uid);
             if (xform.Anchored)
                 continue;
 
             _transform.AttachToGridOrMap(uid, xform);
             _transform.AnchorEntity(uid, xform);
         }
+
+        _reanchor.Clear();
     }
 
     private void OnStartCollide(Entity<BladeArenaComponent> ent, ref StartCollideEvent args)
@@ -197,7 +214,7 @@ public sealed partial class BladeArenaSystem : SharedBladeArenaSystem
         _lookup.GetEntitiesIntersecting(coords.MapId, bounds, _intersecting, LookupFlags.Static);
         foreach (var uid in _intersecting)
         {
-            if (_tag.HasTag(uid, "Wall"))
+            if (HasComponent<WallComponent>(uid)))
             {
                 DetachEntity(uid, originIndices, gridEnt, ent.Comp, ent.Comp.WallReplacement);
                 continue;

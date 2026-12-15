@@ -1,56 +1,44 @@
 using Content.Server.ADT.Heretic.Components;
 using Content.Shared.Damage;
-using Content.Shared.Damage.Components;
 using Content.Shared.Damage.Systems;
-using Robust.Shared.Map;
-using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
+using Robust.Shared.Timing;
 
 namespace Content.Server.ADT.Heretic.Systems;
 
-public sealed partial class AshAscensionSystem : EntitySystem
+public sealed class AshAscensionSystem : EntitySystem
 {
+    [Dependency] private readonly IGameTiming _timing = default!;
     [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly SharedMapSystem _map = default!;
-    private const string HeatDamageType = "Heat";
-
-    private static readonly EntProtoId FirePrototype = "HereticFireAA";
-    [Dependency] private readonly SharedTransformSystem _xform = default!;
 
     public override void Initialize()
     {
         base.Initialize();
 
-        SubscribeLocalEvent<AshAscendedComponent, BeforeDamageChangedEvent>(OnBeforeDamage);
+        SubscribeLocalEvent<AshAscendedComponent, DamageModifyEvent>(OnDamageModify);
     }
 
-    private void OnBeforeDamage(Entity<AshAscendedComponent> ent, ref BeforeDamageChangedEvent args)
+    private void OnDamageModify(Entity<AshAscendedComponent> ent, ref DamageModifyEvent args)
     {
-        if (args.Cancelled || args.Damage.Empty)
-            return;
-
-        if (args.Damage.DamageDict.TryGetValue(HeatDamageType, out var heat))
-            args.Damage.DamageDict[HeatDamageType] = 0f;
+        args.Damage = DamageSpecifier.ApplyModifierSet(args.Damage, ent.Comp.DamageModifiers);
     }
 
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
 
-var query = EntityQueryEnumerator<AshAscendedComponent, TransformComponent>();
-        while (query.MoveNext(out var uid, out var comp, out _))
+        var now = _timing.CurTime;
+        var query = EntityQueryEnumerator<AshAscendedComponent, TransformComponent>();
+        while (query.MoveNext(out var comp, out var xform))
         {
-            comp.Accumulator += frameTime;
-            if (comp.Accumulator < comp.FireInterval)
+            if (now < comp.NextFire)
                 continue;
 
-            comp.Accumulator = 0f;
+            comp.NextFire = now + comp.FireInterval;
 
-            for (var i = 0; i < 3; i++)
+            for (var i = 0; i < comp.FireCount; i++)
             {
-                var offset = _random.NextVector2(-comp.Radius, comp.Radius);
-var coords = Transform(uid).Coordinates.Offset(offset);
-                Spawn(FirePrototype, coords);
+                Spawn(comp.FirePrototype, xform.Coordinates.Offset(_random.NextVector2(-comp.Radius, comp.Radius)));
             }
         }
     }

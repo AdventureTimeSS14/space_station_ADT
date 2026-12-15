@@ -10,5 +10,8 @@ public sealed partial class HereticPhylacteryComponent : Component
     public string SolutionName = "phylactery";
 
     [DataField]
+    public float DrawRange = 16f;
+
+    [DataField]
     public SoundSpecifier DrawSound = new SoundPathSpecifier("/Audio/Effects/Chemistry/bubbles.ogg");
 }

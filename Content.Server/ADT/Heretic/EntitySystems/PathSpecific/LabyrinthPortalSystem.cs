@@ -1,5 +1,3 @@
-//
-
 using System.Linq;
 using System.Numerics;
 using Content.Server.Heretic.Components.PathSpecific;

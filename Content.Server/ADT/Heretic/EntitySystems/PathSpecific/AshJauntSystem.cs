@@ -1,5 +1,3 @@
-//
-
 using Content.Server.Polymorph.Components;
 using Content.Shared.Heretic.Components.PathSpecific.Ash;
 using Content.Shared.Movement.Components;
@@ -30,22 +28,21 @@ public sealed partial class AshJauntSystem : EntitySystem
         var query = EntityQueryEnumerator<AshJauntComponent, MovementSpeedModifierComponent, TransformComponent>();
         while (query.MoveNext(out var uid, out var jaunt, out var movement, out var xform))
         {
-            if (jaunt.SpawnedOutEffect || now < jaunt.EndTime)
+            if (jaunt.EndTime == TimeSpan.Zero || now < jaunt.EndTime)
                 continue;
 
-            jaunt.SpawnedOutEffect = true;
-
             Spawn(jaunt.OutEffect, xform.Coordinates);
-
             _movement.ChangeBaseSpeed(uid, 0f, 0f, 0f, movement);
+            RemCompDeferred<AshJauntComponent>(uid);
         }
     }
 
     private void OnPolymorph(Entity<AshJauntComponent> ent, ref PolymorphedEvent args)
     {
-        if (args.IsRevert || args.NewEntity != ent.Owner ||
-            !TryComp(ent, out PolymorphedEntityComponent? polymorphed) ||
-            polymorphed.Configuration.Duration is not { } duration)
+        if (args.IsRevert || args.NewEntity != ent.Owner)
+            return;
+
+        if (!TryComp(ent, out PolymorphedEntityComponent? polymorphed) || polymorphed.Configuration.Duration is not { } duration)
             return;
 
         ent.Comp.EndTime = _timing.CurTime + TimeSpan.FromSeconds(duration) - ent.Comp.EffectDuration;

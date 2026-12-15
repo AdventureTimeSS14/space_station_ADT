@@ -1,5 +1,3 @@
-//
-
 using System.Linq;
 using Content.Shared.Bed.Sleep;
 using Content.Shared.Body.Components;

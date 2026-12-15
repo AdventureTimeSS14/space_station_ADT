@@ -10,7 +10,7 @@ using Robust.Shared.Utility;
 
 namespace Content.Client.ADT.Heretic;
 
-public sealed partial class SandRecallOverlay : Overlay
+public sealed class SandRecallOverlay : Overlay
 {
     [Dependency] private readonly IEntityManager _entMan = default!;
     [Dependency] private readonly IGameTiming _timing = default!;

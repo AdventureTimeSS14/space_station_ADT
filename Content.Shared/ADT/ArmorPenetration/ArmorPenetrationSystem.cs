@@ -11,7 +11,7 @@ using Content.Shared.Projectiles;
 
 namespace Content.Shared.ADT.ArmorPenetration;
 
-public sealed partial class ArmorPenetrationSystem : EntitySystem
+public sealed class ArmorPenetrationSystem : EntitySystem
 {
     [Dependency] private InventorySystem _inventory = default!;
 
@@ -65,28 +65,26 @@ public sealed partial class ArmorPenetrationSystem : EntitySystem
 
     private void OnProjectileHit(Entity<ArmorPenetrationComponent> ent, ref ProjectileHitEvent args)
     {
-        if (!TryGetArmorCompensator(args.Target, ent.Comp.Penetration, out var compensator))
+        if (!HasComp<MobStateComponent>(args.Target))
             return;
 
-        args.Damage = DamageSpecifier.ApplyModifierSet(args.Damage, compensator);
+        if (TryGetCompensator(ent.Comp.Penetration, args.Target, out var compensator))
+            args.Damage = DamageSpecifier.ApplyModifierSet(args.Damage, compensator);
     }
 
     public DamageSpecifier ApplyPenetration(EntityUid target, DamageSpecifier damage, float penetration)
     {
-        if (!HasComp<MobStateComponent>(target) || !TryGetArmorCompensator(target, penetration, out var compensator))
+        if (!HasComp<MobStateComponent>(target) || !TryGetCompensator(penetration, target, out var compensator))
             return damage;
 
         return DamageSpecifier.ApplyModifierSet(damage, compensator);
     }
 
     public bool TryGetCompensator(float rawPenetration, EntityUid target, [NotNullWhen(true)] out DamageModifierSet? compensator)
-        => TryGetArmorCompensator(target, rawPenetration, out compensator);
-
-    public bool TryGetArmorCompensator(EntityUid target, float penetration, [NotNullWhen(true)] out DamageModifierSet? compensator)
     {
-        compensator = new();
+        compensator = null;
 
-        penetration = Math.Clamp(penetration, 0f, 1f);
+        var penetration = Math.Clamp(rawPenetration, 0f, 1f);
         if (penetration <= 0f)
             return false;
 
@@ -99,15 +97,20 @@ public sealed partial class ArmorPenetrationSystem : EntitySystem
         if (query.DamageModifiers.Coefficients.Count == 0)
             return false;
 
+        var result = new DamageModifierSet();
         foreach (var (damageType, c) in query.DamageModifiers.Coefficients)
         {
             if (c <= 0f || c >= 1f)
                 continue;
 
             var multiplier = (c + penetration * (1f - c)) / c;
-            compensator.Coefficients[damageType] = multiplier;
+            result.Coefficients[damageType] = multiplier;
         }
 
-        return compensator.Coefficients.Count > 0;
+        if (result.Coefficients.Count == 0)
+            return false;
+
+        compensator = result;
+        return true;
     }
 }

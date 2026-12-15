@@ -1,5 +1,3 @@
-//
-
 using Content.Shared.Maps;
 using Content.Shared.Physics;
 using Content.Shared.Tag;
@@ -13,6 +11,9 @@ namespace Content.Shared.Heretic.Components.PathSpecific.Blade;
 [RegisterComponent, NetworkedComponent]
 public sealed partial class BladeArenaComponent : Component
 {
+    [DataField]
+    public ProtoId<TagPrototype> WallTag = "Wall";
+
     [DataField]
     public ProtoId<TagPrototype> WindowTag = "Window";
 

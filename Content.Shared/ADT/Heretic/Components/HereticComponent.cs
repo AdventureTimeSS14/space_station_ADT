@@ -1,7 +1,9 @@
 //
 
 using Content.Shared.ADT.Heretic;
+using Content.Shared.Damage.Prototypes;
 using Content.Shared.Dataset;
+using Content.Shared.FixedPoint;
 using Content.Shared.Heretic.Prototypes;
 using Content.Shared.Objectives.Components;
 using Content.Shared.Preferences;
@@ -98,6 +100,21 @@ public sealed partial class HereticComponent : Component
     public int InfluenceGainTextFontSize = 22;
 
     [DataField]
+    public float MinDreamChance = 0.2f;
+
+    [DataField]
+    public float MaxDreamChance = 0.4f;
+
+    [DataField]
+    public float DreamMaxDistance = 70f;
+
+    [DataField]
+    public float DreamCloseDistance = 12f;
+
+    [DataField]
+    public float DreamNearDistance = 30f;
+
+    [DataField]
     public List<LocId> InfluenceGainMessages = new()
     {
         "influence-gain-message-1",
@@ -144,6 +161,24 @@ public sealed partial class HereticComponent : Component
 
     [DataField, AutoNetworkedField]
     public Dictionary<string, int> PurchasedListings = new();
+
+    [DataField]
+    public int GhoulLimit = 3;
+
+    [DataField]
+    public FixedPoint2 GhoulHealth = 85;
+
+    [DataField]
+    public SoundSpecifier LockKnockSound = new SoundPathSpecifier("/Audio/ADT/Heretic/hereticknock.ogg");
+
+    [DataField]
+    public ProtoId<DamageTypePrototype> RustMechDamageType = "Shock";
+
+    [DataField]
+    public FixedPoint2 RustMechDamage = 1000;
+
+    [DataField]
+    public TimeSpan RustMechBatteryCooldown = TimeSpan.FromSeconds(22);
 }
 
 [DataDefinition, Serializable, NetSerializable]

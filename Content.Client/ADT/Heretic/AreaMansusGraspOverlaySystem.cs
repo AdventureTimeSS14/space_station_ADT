@@ -1,5 +1,3 @@
-//
-
 using Robust.Client.Graphics;
 
 namespace Content.Client.ADT.Heretic;

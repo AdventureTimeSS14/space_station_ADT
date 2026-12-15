@@ -1,8 +1,10 @@
+using Robust.Shared.GameStates;
+
 namespace Content.Shared.ADT.Heretic.Components;
 
-[RegisterComponent]
+[RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
 public sealed partial class SandSlowtimeAffectedComponent : Component
 {
-    [DataField]
+    [DataField, AutoNetworkedField]
     public float Multiplier = 1f;
 }

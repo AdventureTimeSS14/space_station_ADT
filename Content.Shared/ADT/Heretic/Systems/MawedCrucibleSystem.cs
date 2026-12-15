@@ -1,9 +1,7 @@
 using Content.Shared.ADT.Heretic.Components;
 using Content.Shared.ADT.Heretic.Messages;
-using Content.Shared.ADT.Heretic.Systems;
 using Content.Shared.Alert;
 using Content.Shared.Body;
-using Content.Shared.Chemistry.Components.SolutionManager;
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Examine;
 using Content.Shared.FixedPoint;
@@ -15,26 +13,25 @@ using Content.Shared.Tag;
 using Content.Shared.UserInterface;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Network;
-using Robust.Shared.Physics.Components;
-using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
 
 namespace Content.Shared.ADT.Heretic.Systems;
 
-public sealed partial class MawedCrucibleSystem : EntitySystem
+public sealed class MawedCrucibleSystem : EntitySystem
 {
-    [Dependency] private INetManager _net = default!;
-    [Dependency] private IGameTiming _timing = default!;
-    [Dependency] private TagSystem _tag = default!;
-    [Dependency] private SharedTransformSystem _transform = default!;
-    [Dependency] private SharedPopupSystem _popup = default!;
-    [Dependency] private SharedAudioSystem _audio = default!;
-    [Dependency] private SharedSolutionContainerSystem _sol = default!;
-    [Dependency] private SharedAppearanceSystem _appearance = default!;
-    [Dependency] private SharedHereticSystem _heretic = default!;
+    [Dependency] private readonly INetManager _net = default!;
+    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private readonly TagSystem _tag = default!;
+    [Dependency] private readonly SharedTransformSystem _transform = default!;
+    [Dependency] private readonly SharedPopupSystem _popup = default!;
+    [Dependency] private readonly SharedAudioSystem _audio = default!;
+    [Dependency] private readonly SharedSolutionContainerSystem _solution = default!;
+    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
+    [Dependency] private readonly SharedHereticSystem _heretic = default!;
     [Dependency] private readonly AlertsSystem _alerts = default!;
+    [Dependency] private readonly EntityLookupSystem _lookup = default!;
 
-    private static readonly ProtoId<AlertPrototype> CrucibleReady = "CrucibleActive";
+    private readonly HashSet<Entity<MobStateComponent>> _mobs = new();
 
     public override void Initialize()
     {
@@ -44,6 +41,32 @@ public sealed partial class MawedCrucibleSystem : EntitySystem
         SubscribeLocalEvent<MawedCrucibleComponent, ExaminedEvent>(OnExamine);
         SubscribeLocalEvent<MawedCrucibleComponent, ActivatableUIOpenAttemptEvent>(OnUiAttempt);
         SubscribeLocalEvent<MawedCrucibleComponent, MawedCrucibleMessage>(OnBrewMessage);
+    }
+
+    public override void Update(float frameTime)
+    {
+        base.Update(frameTime);
+
+        if (_net.IsClient)
+            return;
+
+        var now = _timing.CurTime;
+        var query = EntityQueryEnumerator<MawedCrucibleComponent, TransformComponent>();
+        while (query.MoveNext(out var uid, out var comp, out var xform))
+        {
+            if (!xform.Anchored || comp.CurrentMass >= comp.MaxMass)
+            {
+                comp.NextMassGain = now + comp.MassGainTime;
+                continue;
+            }
+
+            if (now < comp.NextMassGain)
+                continue;
+
+            comp.NextMassGain = now + comp.MassGainTime;
+            SetMass((uid, comp), comp.CurrentMass + 1);
+            _audio.PlayPvs(comp.MassGainSound, uid);
+        }
     }
 
     private void OnUiAttempt(Entity<MawedCrucibleComponent> ent, ref ActivatableUIOpenAttemptEvent args)
@@ -57,21 +80,15 @@ public sealed partial class MawedCrucibleSystem : EntitySystem
         if (_net.IsClient)
             return;
 
-        if (!_heretic.IsHereticOrGhoul(args.Actor))
+        if (!_heretic.IsHereticOrGhoul(args.Actor) || !ent.Comp.Potions.Contains(args.Proto))
             return;
 
-        var proto = args.Proto;
-        if (proto == default || !ent.Comp.Potions.Contains(proto))
+        var xform = Transform(ent);
+        if (!xform.Anchored || ent.Comp.CurrentMass < ent.Comp.MaxMass)
             return;
 
-        if (ent.Comp.CurrentMass < ent.Comp.MaxMass)
-            return;
-
-        if (!Transform(ent).Anchored)
-            return;
-
-        Spawn(proto, Transform(ent).Coordinates);
-        UpdateMass(ent, ent.Comp.CurrentMass - 1);
+        Spawn(args.Proto, xform.Coordinates);
+        SetMass(ent, ent.Comp.CurrentMass - 1);
         _audio.PlayPvs(ent.Comp.BrewSound, ent);
     }
 
@@ -89,16 +106,18 @@ public sealed partial class MawedCrucibleSystem : EntitySystem
                 ("to-fill", ent.Comp.MaxMass - ent.Comp.CurrentMass)));
         }
         else
+        {
             args.PushMarkup(Loc.GetString("mawed-crucible-examine-full"));
+        }
 
-        var isAnchored = Comp<TransformComponent>(ent).Anchored;
-        var messageId = isAnchored ? "mawed-crucible-examine-anchored" : "mawed-crucible-examine-unanchored";
-        args.PushMarkup(Loc.GetString(messageId));
+        args.PushMarkup(Loc.GetString(Transform(ent).Anchored
+            ? "mawed-crucible-examine-anchored"
+            : "mawed-crucible-examine-unanchored"));
     }
 
     private void OnInteract(Entity<MawedCrucibleComponent> ent, ref InteractUsingEvent args)
     {
-        if (!_heretic.IsHereticOrGhoul(args.User))
+        if (args.Handled || !_heretic.IsHereticOrGhoul(args.User))
             return;
 
         var xform = Transform(ent);
@@ -118,50 +137,45 @@ public sealed partial class MawedCrucibleSystem : EntitySystem
             return;
         }
 
-        if (!_tag.HasTag(args.Used, ent.Comp.EldritchFlaskTag))
-            return;
-
-        RefillFlask(ent, ref args);
+        if (_tag.HasTag(args.Used, ent.Comp.EldritchFlaskTag))
+            RefillFlask(ent, ref args);
     }
 
     private void RefillFlask(Entity<MawedCrucibleComponent> ent, ref InteractUsingEvent args)
     {
         if (ent.Comp.CurrentMass <= 0)
         {
-            _popup.PopupEntity(Loc.GetString("mawed-crucible-not-enough-fuel-message"), ent, args.User);
+            _popup.PopupClient(Loc.GetString("mawed-crucible-not-enough-fuel-message"), ent, args.User);
             return;
         }
 
-        if (!_sol.TryGetSolution(args.Used, "drink", out var sol))
+        if (!_solution.TryGetSolution(args.Used, ent.Comp.FlaskSolution, out var solution))
             return;
 
-        if (sol.Value.Comp.Solution.AvailableVolume == FixedPoint2.Zero)
+        if (solution.Value.Comp.Solution.AvailableVolume == FixedPoint2.Zero)
         {
-            _popup.PopupEntity(Loc.GetString("mawed-crucible-flask-full-message"), ent, args.User);
+            _popup.PopupClient(Loc.GetString("mawed-crucible-flask-full-message"), ent, args.User);
             return;
         }
 
-        if (!_sol.TryAddReagent(sol.Value, ent.Comp.EldritchEssence, ent.Comp.EldritchEssencePerMass, out _))
+        if (!_solution.TryAddReagent(solution.Value, ent.Comp.EldritchEssence, ent.Comp.EldritchEssencePerMass, out _))
             return;
 
         _audio.PlayPredicted(ent.Comp.BrewSound, ent, args.User);
-        UpdateMass(ent, ent.Comp.CurrentMass - 1);
+        SetMass(ent, ent.Comp.CurrentMass - 1);
         args.Handled = true;
     }
 
     private void RefuelCrucible(Entity<MawedCrucibleComponent> ent, ref InteractUsingEvent args)
     {
-        if (_timing.ApplyingState)
-            return;
-
         if (ent.Comp.CurrentMass >= ent.Comp.MaxMass)
         {
-            _popup.PopupEntity(Loc.GetString("mawed-crucible-full-message"), ent, args.User);
+            _popup.PopupClient(Loc.GetString("mawed-crucible-full-message"), ent, args.User);
             return;
         }
 
         args.Handled = true;
-        UpdateMass(ent, ent.Comp.CurrentMass + 1);
+        SetMass(ent, ent.Comp.CurrentMass + 1);
         _audio.PlayPredicted(ent.Comp.MassGainSound, ent, args.User);
         PredictedQueueDel(args.Used);
     }
@@ -170,77 +184,53 @@ public sealed partial class MawedCrucibleSystem : EntitySystem
     {
         if (ent.Comp.Anchored)
         {
-            _transform.Unanchor(ent);
-            _popup.PopupEntity(Loc.GetString("anchorable-unanchored"), ent, args.User);
+            _transform.Unanchor(ent, ent.Comp);
+            _popup.PopupClient(Loc.GetString("anchorable-unanchored"), ent, args.User);
             args.Handled = true;
             return;
         }
 
         if (!_transform.AnchorEntity(ent))
         {
-            _popup.PopupEntity(Loc.GetString("anchorable-occupied"), ent, args.User);
+            _popup.PopupClient(Loc.GetString("anchorable-occupied"), ent, args.User);
             return;
         }
 
-        _popup.PopupEntity(Loc.GetString("anchorable-anchored"), ent, args.User);
+        _popup.PopupClient(Loc.GetString("anchorable-anchored"), ent, args.User);
         args.Handled = true;
     }
 
-    public override void Update(float frameTime)
+    private void SetMass(Entity<MawedCrucibleComponent> ent, int mass)
     {
-        base.Update(frameTime);
+        var wasReady = ent.Comp.CurrentMass >= ent.Comp.MaxMass;
 
+        ent.Comp.CurrentMass = Math.Clamp(mass, 0, ent.Comp.MaxMass);
+        Dirty(ent);
+
+        _appearance.SetData(ent, CrucibleVisuals.Empty, ent.Comp.CurrentMass == 0);
+
+        var ready = ent.Comp.CurrentMass >= ent.Comp.MaxMass;
+        if (ready != wasReady)
+            UpdateNearbyAlerts(ent, ready);
+    }
+
+    private void UpdateNearbyAlerts(Entity<MawedCrucibleComponent> ent, bool ready)
+    {
         if (_net.IsClient)
             return;
 
-        var query = EntityQueryEnumerator<MawedCrucibleComponent, TransformComponent>();
-        while (query.MoveNext(out var uid, out var comp, out var xform))
+        _mobs.Clear();
+        _lookup.GetEntitiesInRange(Transform(ent).Coordinates, ent.Comp.AlertRange, _mobs);
+
+        foreach (var mob in _mobs)
         {
-            if (!xform.Anchored || comp.CurrentMass >= comp.MaxMass)
-            {
-                comp.Accumulator = 0f;
-                continue;
-            }
-
-            comp.Accumulator += frameTime;
-
-            if (comp.Accumulator < comp.MassGainTime)
-                continue;
-
-            comp.Accumulator = 0f;
-            UpdateMass((uid, comp), comp.CurrentMass + 1);
-            _audio.PlayPvs(comp.MassGainSound, uid);
-        }
-    }
-
-    private void UpdateMass(Entity<MawedCrucibleComponent> ent, int newMass)
-    {
-        var empty = newMass == 0;
-        _appearance.SetData(ent, CrucibleVisuals.Empty, empty);
-
-        UpdateAlert(ent, !empty && newMass >= ent.Comp.MaxMass);
-
-        ent.Comp.CurrentMass = newMass;
-        Dirty(ent);
-    }
-
-    private void UpdateAlert(Entity<MawedCrucibleComponent> ent, bool ready)
-    {
-        var pos = Transform(ent).Coordinates;
-        var query = AllEntityQuery<AlertsComponent, MobStateComponent>();
-        while (query.MoveNext(out var uid, out _, out _))
-        {
-            if (!_heretic.IsHereticOrGhoul(uid))
-                continue;
-
-            var xform = Transform(uid);
-            if (xform == null || !_transform.InRange(pos, xform.Coordinates, 16f))
+            if (!_heretic.IsHereticOrGhoul(mob))
                 continue;
 
             if (ready)
-                _alerts.ShowAlert((uid, null), CrucibleReady, autoRemove: false, showCooldown: false);
+                _alerts.ShowAlert(mob.Owner, ent.Comp.ReadyAlert, autoRemove: false, showCooldown: false);
             else
-                _alerts.ClearAlert((uid, null), CrucibleReady);
+                _alerts.ClearAlert(mob.Owner, ent.Comp.ReadyAlert);
         }
     }
 }

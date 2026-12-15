@@ -1,5 +1,3 @@
-//
-
 using Content.Shared.ADT.Heretic.Common;
 using Content.Shared.Doors;
 using Content.Shared.Doors.Components;
@@ -51,7 +49,7 @@ public sealed partial class SerpentclaveSystem : EntitySystem
         var query = EntityQueryEnumerator<LockTrappedDoorComponent>();
         while (query.MoveNext(out var uid, out var comp))
         {
-            if (now < comp.NextGrapple)
+            if (comp.GrappleTarget == null || now < comp.NextGrapple)
                 continue;
 
             Grapple((uid, comp));
@@ -78,7 +76,7 @@ public sealed partial class SerpentclaveSystem : EntitySystem
         if (args.State != DoorState.Open)
             return;
 
-        var nearby = _lookup.GetEntitiesInRange(ent, 1.5f);
+        var nearby = _lookup.GetEntitiesInRange(ent, ent.Comp.AggroRange);
         foreach (var uid in nearby)
         {
             if (_heretic.IsHereticOrGhoul(uid) || HasComp<StunnedComponent>(uid) || !_mobState.IsAlive(uid))
@@ -118,7 +116,7 @@ public sealed partial class SerpentclaveSystem : EntitySystem
 
         _power.SetNeedsPower(ent, false);
 
-        var field = EnsureComp<ContainmentFieldComponent>(ent);
+        EnsureComp<ContainmentFieldComponent>(ent);
         _jitter.AddJitter(ent.Owner);
     }
 

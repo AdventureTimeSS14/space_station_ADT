@@ -172,7 +172,6 @@ public abstract partial class ClothingSystem : EntitySystem
 
         clothing.RsiPath = path;
         _itemSys.VisualsChanged(uid);
-        Dirty(uid, clothing);
     }
     // ADT-Tweak-End
 

@@ -1,13 +1,10 @@
-using Robust.Shared.GameStates;
+using Robust.Shared.Prototypes;
 
 namespace Content.Shared.ADT.Heretic.Components.Moon;
 
-[RegisterComponent, NetworkedComponent]
-public sealed partial class MoonConvertedComponent : Component
+[RegisterComponent]
+public sealed partial class MoonConvertedComponent : BaseMoonReleaseOnDamageComponent
 {
     [DataField]
-    public float DamageSustained;
-
-    [DataField]
-    public float ReleaseThreshold = 75f;
+    public EntProtoId MuteStatus = "StatusEffectMuted";
 }

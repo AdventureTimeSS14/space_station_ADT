@@ -1,5 +1,3 @@
-//
-
 using Content.Shared.Examine;
 using Content.Shared.Heretic.Components;
 using Content.Shared.Interaction.Events;

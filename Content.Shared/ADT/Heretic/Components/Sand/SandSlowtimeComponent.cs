@@ -1,8 +1,9 @@
 using Robust.Shared.GameStates;
+using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
 
 namespace Content.Shared.ADT.Heretic.Components;
 
-[RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
+[RegisterComponent, NetworkedComponent, AutoGenerateComponentState, AutoGenerateComponentPause]
 public sealed partial class SandSlowtimeComponent : Component
 {
     [DataField, AutoNetworkedField]
@@ -12,25 +13,34 @@ public sealed partial class SandSlowtimeComponent : Component
     public float Range = 20f;
 
     [DataField]
-    public List<SandSlowStep> MobSlowCurve = new()
-    {
-        new(0f, 0.2f),
-        new(6f, 0.4f),
-        new(8f, 0.6f),
-        new(10f, 0.8f),
-        new(20f, 1f),
-    };
+    public List<SandSlowStep> MobSlowCurve = new();
 
     [DataField]
-    public float HitscanDamageMultiplier = 0.1f;
+    public float GunDamageMultiplier = 0.1f;
+
+    [DataField]
+    public TimeSpan MobSlowInterval = TimeSpan.FromSeconds(0.25);
+
+    [DataField(customTypeSerializer: typeof(TimeOffsetSerializer)), AutoPausedField]
+    public TimeSpan NextMobSlow;
+
+    [DataField]
+    public HashSet<EntityUid> Slowed = new();
+
+    [DataField]
+    public HashSet<EntityUid> SlowedProjectiles = new();
 }
 
 [DataDefinition]
-public readonly partial record struct SandSlowStep(
-    [property: DataField] float Distance,
-    [property: DataField] float Multiplier)
+public partial record struct SandSlowStep
 {
-    public SandSlowStep() : this(0f, 1f)
+    [DataField]
+    public float Distance;
+
+    [DataField]
+    public float Multiplier = 1f;
+
+    public SandSlowStep()
     {
     }
 }

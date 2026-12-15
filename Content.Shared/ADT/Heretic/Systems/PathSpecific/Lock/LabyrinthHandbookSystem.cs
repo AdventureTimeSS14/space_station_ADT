@@ -1,5 +1,3 @@
-//
-
 using Content.Shared.Examine;
 using Content.Shared.Heretic.Components.PathSpecific.Lock;
 using Content.Shared.ADT.Heretic.Systems;

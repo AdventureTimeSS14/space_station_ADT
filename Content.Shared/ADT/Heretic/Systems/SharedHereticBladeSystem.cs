@@ -10,7 +10,6 @@ using Content.Shared.ADT.Heretic.Common;
 using Content.Shared.ADT.Heretic.Components;
 using Content.Shared.ADT.Heretic.Systems;
 using Content.Shared.ADT.Heretic.Systems.Moon;
-using Content.Shared.ADT.Heretic.Components;
 using Content.Shared.Atmos.Rotting;
 using Content.Shared.Body.Components;
 using Content.Shared.Body.Systems;
@@ -23,12 +22,10 @@ using Content.Shared.Heretic;
 using Content.Shared.Heretic.Components;
 using Content.Shared.Interaction;
 using Content.Shared.Interaction.Events;
-using Content.Shared.Inventory;
 using Content.Shared.Mobs;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Physics;
-using Content.Shared.StatusEffect;
 using Content.Shared.Teleportation;
 using Content.Shared.Weapons.Melee;
 using Content.Shared.Weapons.Melee.Events;
@@ -44,6 +41,7 @@ namespace Content.Shared.ADT.Heretic.Systems;
 
 public abstract class SharedHereticBladeSystem : EntitySystem
 {
+    [Dependency] private SharedHereticMoonSystem _moon = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private SharedTransformSystem _xform = default!;
     [Dependency] private SharedHereticCombatMarkSystem _combatMark = default!;
@@ -59,12 +57,12 @@ public abstract class SharedHereticBladeSystem : EntitySystem
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private SharedHereticSystem _heretic = default!;
     [Dependency] private BloodstreamSystem _bloodstream = default!;
-    [Dependency] private StatusEffectsSystem _status = default!;
-    [Dependency] private InventorySystem _inventory = default!;
     [Dependency] private SharedSandSystem _sand = default!;
 
     private bool AmuletEquipped(EntityUid user)
-        => _inventory.TryGetSlotEntity(user, "neck", out var neck) && HasComp<MoonAmuletComponent>(neck.Value);
+    {
+        return TryComp<MoonPassiveComponent>(user, out var passive) && passive.AmuletEquipped;
+    }
 
     private const float BleedHealPerLivingHit = 0.5f;
 
@@ -240,28 +238,11 @@ public abstract class SharedHereticBladeSystem : EntitySystem
                 break;
 
             case "Moon":
-            {
-                var sanityComp = EnsureComp<HereticSanityComponent>(target);
-                sanityComp.Current = Math.Max(0f, sanityComp.Current - 10f);
-                Dirty(target, sanityComp);
-                var cellular = !_mobState.IsIncapacitated(target) && sanityComp.Current >= 100f ? 10f : 25f;
-                _damageable.TryChangeDamage(target,
-                    new DamageSpecifier
-                    {
-                        DamageDict =
-                        {
-                            { "Cellular", cellular },
-                        },
-                    },
-                    origin: performer);
-                if (TryComp(target, out StatusEffectsComponent? status))
-                    _status.TryAddStatusEffect(target, "Jitter", TimeSpan.FromSeconds(10), true, status);
-                EntityManager.System<SharedMoonHallucinationSystem>().CauseHallucinations(target, 2, 15f, true);
+                _moon.ApplyBladeEffect(performer, target);
                 break;
-            }
 
             case "Sand":
-                _sand.ApplyDrought(target, TimeSpan.FromSeconds(8));
+                _sand.ApplyBladeEffect(performer, target);
                 break;
 
             default:
@@ -307,7 +288,7 @@ public abstract class SharedHereticBladeSystem : EntitySystem
 
     private void OnGetMeleeDamage(Entity<HereticBladeComponent> ent, ref GetMeleeDamageEvent args)
     {
-        if (ent.Comp.Path != "Moon" || !AmuletEquipped(args.User))
+        if (ent.Comp.AmuletModifiers == null || !AmuletEquipped(args.User))
             return;
 
         args.ResistanceBypass = true;
@@ -341,6 +322,9 @@ public abstract class SharedHereticBladeSystem : EntitySystem
 
         if (hereticComp.PathStage >= 7)
         {
+            if (ent.Comp.UpgradedBonusDamage is { } upgraded)
+                args.BonusDamage += upgraded;
+
             switch (hereticComp.CurrentPath)
             {
                 case "Rust":
@@ -382,32 +366,11 @@ public abstract class SharedHereticBladeSystem : EntitySystem
                         _starMark.TryApplyStarMark(uid);
                     }
                     break;
-                case "Lock":
-                    args.BonusDamage += new DamageSpecifier
-                    {
-                        DamageDict =
-                        {
-                            { "Slash", 5f },
-                            { "Structural", 5f },
-                        },
-                    };
-                    break;
             }
         }
 
-        if (ent.Comp.Path == "Moon" && AmuletEquipped(args.User))
-        {
-            args.ModifiersList.Add(new DamageModifierSet
-            {
-                Coefficients =
-                {
-                    { "Slash", 0f },
-                    { "Piercing", 0f },
-                    { "Blunt", 0f },
-                    { "Cellular", 2f },
-                },
-            });
-        }
+        if (ent.Comp.AmuletModifiers is { } modifiers && AmuletEquipped(args.User))
+            args.ModifiersList.Add(modifiers);
 
         var aliveMobsCount = 0;
 
@@ -422,8 +385,7 @@ public abstract class SharedHereticBladeSystem : EntitySystem
             if (TryComp<HereticCombatMarkComponent>(hit, out var mark))
                 _combatMark.ApplyMarkEffect(hit, mark, ent.Comp.Path, args.User, hereticComp);
 
-            if (ent.Comp.Path == "Sand")
-                _sand.Harvest(args.User);
+            _sand.Harvest(args.User);
 
             if (hereticComp.PathStage >= 7)
                 ApplySpecialEffect(args.User, hit, args);

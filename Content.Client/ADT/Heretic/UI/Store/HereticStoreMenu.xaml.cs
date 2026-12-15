@@ -30,7 +30,8 @@ public sealed partial class HereticStoreMenu : FancyWindow
     private int _balance;
     private Dictionary<string, ListingDataWithCostModifiers> _availableListings = new();
 
-    private string _inspectedPath = HereticStoreCatalogHelper.AllPaths[0];
+    private string _inspectedPath = string.Empty;
+    private readonly List<string> _paths;
     private string? _selectedListingId;
     private HereticNodeEntry? _selectedEntry;
     private HereticNodeEntry? _inspectedStarter;
@@ -46,6 +47,8 @@ public sealed partial class HereticStoreMenu : FancyWindow
         IoCManager.InjectDependencies(this);
 
         _sprite = _entMan.System<SpriteSystem>();
+        _paths = HereticStoreCatalogHelper.GetPaths(_protoMan);
+        _inspectedPath = _paths.FirstOrDefault() ?? string.Empty;
         HelpGuidebookIds = new() { "Heretics" };
 
         TabContainer.SetTabTitle(ResearchTab, Loc.GetString("heretic-store-tab-research"));
@@ -96,7 +99,7 @@ public sealed partial class HereticStoreMenu : FancyWindow
             MainTabs.CurrentTab = 0;
         }
         else if (!string.IsNullOrEmpty(_heretic?.CurrentPath) &&
-                 !HereticStoreCatalogHelper.AllPaths.Contains(_inspectedPath))
+                 !_paths.Contains(_inspectedPath))
         {
             _inspectedPath = _heretic.CurrentPath;
         }
@@ -399,7 +402,7 @@ public sealed partial class HereticStoreMenu : FancyWindow
             .Where(s => s.Path != null)
             .ToDictionary(s => s.Path!, s => s);
 
-        foreach (var path in HereticStoreCatalogHelper.AllPaths)
+        foreach (var path in _paths)
         {
             var isCurrent = _heretic?.CurrentPath == path;
             var isSelected = _inspectedPath == path;

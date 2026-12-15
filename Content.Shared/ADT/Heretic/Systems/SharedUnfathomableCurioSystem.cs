@@ -1,9 +1,6 @@
-//
-
 using Content.Shared.Damage;
 using Content.Shared.Damage.Systems;
 using Content.Shared.Heretic.Components;
-using Content.Shared.Weapons.Melee.Events;
 using Content.Shared.Weapons.Melee.Events;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Network;
@@ -59,7 +56,7 @@ public sealed partial class SharedUnfathomableCurioSystem : EntitySystem
 
     private void OnTakeDamage(Entity<UnfathomableCurioShieldComponent> ent, ref BeforeDamageChangedEvent args)
     {
-        if (args.Cancelled || args.Damage.GetTotal() < 5)
+        if (args.Cancelled || args.Damage.GetTotal() < ent.Comp.MinBlockedDamage)
             return;
 
         if (!ent.Comp.Active)

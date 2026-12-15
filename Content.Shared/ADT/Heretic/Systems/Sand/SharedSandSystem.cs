@@ -1,5 +1,4 @@
 using System.Diagnostics.CodeAnalysis;
-using System.Linq;
 using Content.Shared.ADT.Heretic.Common;
 using Content.Shared.ADT.Heretic.Components;
 using Content.Shared.Damage;
@@ -7,13 +6,11 @@ using Content.Shared.Damage.Systems;
 using Content.Shared.Examine;
 using Content.Shared.Heretic;
 using Content.Shared.Mobs.Systems;
-using Content.Shared.Popups;
+using Content.Shared.Movement.Systems;
 using Content.Shared.StatusEffectNew;
 using Content.Shared.Stunnable;
-using Robust.Shared.Audio.Systems;
 using Robust.Shared.Map;
 using Robust.Shared.Network;
-using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
 
 namespace Content.Shared.ADT.Heretic.Systems;
@@ -23,32 +20,24 @@ public abstract class SharedSandSystem : EntitySystem
     [Dependency] protected readonly IGameTiming Timing = default!;
     [Dependency] protected readonly INetManager Net = default!;
     [Dependency] protected readonly SharedHereticSystem Heretic = default!;
-    [Dependency] protected readonly EntityLookupSystem Lookup = default!;
-    [Dependency] protected readonly SharedTransformSystem _transform = default!;
     [Dependency] protected readonly DamageableSystem Damageable = default!;
     [Dependency] protected readonly SharedStaminaSystem Stamina = default!;
     [Dependency] protected readonly SharedStunSystem Stun = default!;
     [Dependency] protected readonly StatusEffectsSystem StatusNew = default!;
-    [Dependency] protected readonly SharedPopupSystem Popup = default!;
-    [Dependency] protected readonly SharedAudioSystem Audio = default!;
     [Dependency] protected readonly ExamineSystemShared Examine = default!;
-    [Dependency] protected readonly MobStateSystem MobState = default!;
+    [Dependency] protected readonly MobStateSystem MobStateSystem = default!;
+    [Dependency] protected readonly SharedTransformSystem Xform = default!;
 
-    public static readonly EntProtoId DroughtStatus = "StatusEffectSandDrought";
-    public static readonly EntProtoId StasisStatus = "StatusEffectSandStasis";
-    public static readonly EntProtoId MiredStatus = "StatusEffectSandMired";
-    public static readonly EntProtoId RecallStatus = "StatusEffectSandRecall";
-    public static readonly EntProtoId RewindStatus = "StatusEffectSandRewind";
+    public const string SandPath = "Sand";
 
-    public const float HitRange = 7f;
-    public const float RecallRange = 9f;
-    public const float RewindRange = 25f;
-    public const int HourglassLimit = 13;
-    public const int AnchorLimit = 3;
-    public static readonly TimeSpan Fuse = TimeSpan.FromSeconds(1.5);
-    public static readonly TimeSpan ClockHitInterval = TimeSpan.FromSeconds(0.8);
-    public static readonly TimeSpan TripCooldown = TimeSpan.FromSeconds(4);
-    public static readonly TimeSpan TripTime = TimeSpan.FromSeconds(1.5);
+    public override void Initialize()
+    {
+        base.Initialize();
+
+        SubscribeLocalEvent<SandDroughtComponent, GetDoAfterDelayMultiplierEvent>(OnDroughtDoAfter);
+        SubscribeLocalEvent<SandHasteComponent, GetDoAfterDelayMultiplierEvent>(OnHasteDoAfter);
+        SubscribeLocalEvent<SandSlowtimeAffectedComponent, RefreshMovementSpeedModifiersEvent>(OnSlowtimeRefresh);
+    }
 
     public bool IsSandHeretic(EntityUid user,
         [NotNullWhen(true)] out HereticComponent? heretic,
@@ -56,18 +45,22 @@ public abstract class SharedSandSystem : EntitySystem
     {
         sand = null;
         return Heretic.TryGetHereticComponent(user, out heretic, out _) &&
-               heretic.CurrentPath == "Sand" &&
+               heretic.CurrentPath == SandPath &&
                TryComp(user, out sand);
     }
 
     public bool CanUse(EntityUid user)
     {
-        return IsSandHeretic(user, out _, out _) && !MobState.IsDead(user);
+        return IsSandHeretic(user, out _, out _) && !MobStateSystem.IsDead(user);
     }
 
     public void GainSand(Entity<SandComponent> ent, int amount)
     {
-        ent.Comp.Sand = Math.Clamp(ent.Comp.Sand + amount, 0, ent.Comp.MaxSand);
+        var sand = Math.Clamp(ent.Comp.Sand + amount, 0, ent.Comp.MaxSand);
+        if (sand == ent.Comp.Sand)
+            return;
+
+        ent.Comp.Sand = sand;
         Dirty(ent);
         UpdateResourceAlert(ent);
     }
@@ -88,8 +81,8 @@ public abstract class SharedSandSystem : EntitySystem
         if (!IsSandHeretic(user, out _, out var sand) || Timing.CurTime < sand.NextHarvest)
             return;
 
-        GainSand((user, sand), 1);
         sand.NextHarvest = Timing.CurTime + sand.HarvestInterval;
+        GainSand((user, sand), 1);
     }
 
     public void GraspHarvest(EntityUid user)
@@ -97,17 +90,29 @@ public abstract class SharedSandSystem : EntitySystem
         if (!IsSandHeretic(user, out _, out var sand) || Timing.CurTime < sand.NextGraspHarvest)
             return;
 
-        GainSand((user, sand), 2);
         sand.NextGraspHarvest = Timing.CurTime + sand.HarvestInterval;
+        GainSand((user, sand), sand.GraspHarvestAmount);
     }
 
-    public void UpdateCapacity(Entity<SandComponent> ent)
+    public void SetSustainLevel(Entity<SandComponent> ent, int level)
     {
-        var level = ent.Comp.SustainLevel;
-        ent.Comp.MaxSand = ent.Comp.AscensionActive ? 8 : level > 0 ? 4 + level : 4;
-        ent.Comp.HarvestInterval = TimeSpan.FromSeconds(6 - level);
-        ent.Comp.RecoveryInterval = TimeSpan.FromSeconds(ent.Comp.AscensionActive ? 4 : 8);
-        ent.Comp.Sand = Math.Min(ent.Comp.Sand, ent.Comp.MaxSand);
+        ent.Comp.SustainLevel = Math.Clamp(level, 0, ent.Comp.MaxSustainLevel);
+        UpdateCapacity(ent);
+    }
+
+    public void SetAscended(Entity<SandComponent> ent, bool ascended)
+    {
+        ent.Comp.AscensionActive = ascended;
+        UpdateCapacity(ent);
+    }
+
+    protected void UpdateCapacity(Entity<SandComponent> ent)
+    {
+        var comp = ent.Comp;
+        comp.MaxSand = comp.AscensionActive ? comp.AscendedMaxSand : comp.BaseMaxSand + comp.SustainLevel;
+        comp.HarvestInterval = comp.BaseHarvestInterval - comp.HarvestIntervalPerSustain * comp.SustainLevel;
+        comp.RecoveryInterval = comp.AscensionActive ? comp.AscendedRecoveryInterval : comp.BaseRecoveryInterval;
+        comp.Sand = Math.Min(comp.Sand, comp.MaxSand);
         Dirty(ent);
         UpdateResourceAlert(ent);
     }
@@ -122,42 +127,25 @@ public abstract class SharedSandSystem : EntitySystem
         return Examine.InRangeUnOccluded(origin, target, range);
     }
 
-    public bool CanAffect(EntityUid user, EntityUid target)
+    public bool CanAffect(EntityUid target)
     {
         var ev = new BeforeCastTouchSpellEvent(target, false);
         RaiseLocalEvent(target, ev, true);
         return !ev.Cancelled;
     }
 
-    public bool Hit(EntityUid user, EntityUid victim, float damage, float stamina, bool clockHit = false)
+    public bool Hit(EntityUid user, EntityUid victim, DamageSpecifier damage, float stamina, bool clockHit = false)
     {
-        if (!IsSandHeretic(user, out _, out var sand) || !LineClear(user, victim, HitRange))
+        if (!IsSandHeretic(user, out _, out var sand) || !LineClear(user, victim, sand.HitRange))
             return false;
 
-        if (clockHit)
-        {
-            foreach (var key in sand.ClockHits.Keys.Where(k => sand.ClockHits[k] <= Timing.CurTime).ToList())
-                sand.ClockHits.Remove(key);
-
-            if (sand.ClockHits.TryGetValue(victim, out var next) && next > Timing.CurTime)
-                return false;
-
-            sand.ClockHits[victim] = Timing.CurTime + ClockHitInterval;
-        }
-
-        if (!CanAffect(user, victim))
+        if (clockHit && !TryClockHit(sand, victim))
             return false;
 
-        Damageable.TryChangeDamage(victim,
-            new DamageSpecifier
-            {
-                DamageDict =
-                {
-                    { "Blunt", damage },
-                },
-            },
-            origin: user);
+        if (!CanAffect(victim))
+            return false;
 
+        Damageable.TryChangeDamage(victim, damage, origin: user);
         Stamina.TakeStaminaDamage(victim, stamina);
 
         if (clockHit)
@@ -167,38 +155,72 @@ public abstract class SharedSandSystem : EntitySystem
         return true;
     }
 
+    private bool TryClockHit(SandComponent sand, EntityUid victim)
+    {
+        var now = Timing.CurTime;
+        if (sand.ClockHits.TryGetValue(victim, out var next) && next > now)
+            return false;
+
+        foreach (var (hit, time) in sand.ClockHits)
+        {
+            if (time <= now)
+                sand.ClockHits.Remove(hit);
+        }
+
+        sand.ClockHits[victim] = now + sand.ClockHitInterval;
+        return true;
+    }
+
     public bool Trip(EntityUid victim)
     {
         if (!TryComp(victim, out SandDroughtComponent? drought) || Timing.CurTime < drought.TripReady)
             return false;
 
-        if (!Stun.TryKnockdown(victim, TripTime, true))
+        if (!Stun.TryKnockdown(victim, drought.TripTime, true))
             return false;
 
-        drought.TripReady = Timing.CurTime + TripCooldown;
+        drought.TripReady = Timing.CurTime + drought.TripCooldown;
         Dirty(victim, drought);
         return true;
     }
 
-    public void ApplyDrought(EntityUid target, TimeSpan duration)
+    public void ApplyBladeEffect(EntityUid user, EntityUid target)
     {
-        StatusNew.TryAddStatusEffectDuration(target, DroughtStatus, duration);
+        if (!IsSandHeretic(user, out _, out var sand))
+            return;
+
+        StatusNew.TryAddStatusEffectDuration(target, sand.DroughtStatus, sand.BladeDroughtTime);
     }
 
-    public Entity<SandAnchorComponent>? NearestAnchor(EntityUid user, float range)
+    public void ApplyGraspEffect(EntityUid user, EntityUid target)
     {
-        var coords = _transform.GetMapCoordinates(user);
-        Entity<SandAnchorComponent>? best = null;
-        var bestDist = float.MaxValue;
+        if (!IsSandHeretic(user, out _, out var sand))
+            return;
 
-        var query = EntityQueryEnumerator<SandAnchorComponent, TransformComponent>();
-        while (query.MoveNext(out var uid, out var anchor, out var xform))
+        StatusNew.TryAddStatusEffectDuration(target, sand.DroughtStatus, sand.GraspDroughtTime);
+        GraspHarvest(user);
+    }
+
+    public Entity<SandAnchorComponent>? NearestAnchor(EntityUid user, float range, bool temporary = false)
+    {
+        if (!TryComp(user, out SandComponent? sand))
+            return null;
+
+        var coords = Xform.GetMapCoordinates(user);
+        Entity<SandAnchorComponent>? best = null;
+        var bestDist = range;
+
+        foreach (var uid in sand.Anchors)
         {
-            if (anchor.Owner != user || anchor.Temporary || xform.MapID != coords.MapId)
+            if (!TryComp(uid, out SandAnchorComponent? anchor) || anchor.Temporary != temporary)
                 continue;
 
-            var dist = (_transform.GetWorldPosition(xform) - coords.Position).Length();
-            if (dist <= 0.01f || dist > range || dist >= bestDist)
+            var anchorCoords = Xform.GetMapCoordinates(uid);
+            if (anchorCoords.MapId != coords.MapId)
+                continue;
+
+            var dist = (anchorCoords.Position - coords.Position).Length();
+            if (dist > bestDist || !temporary && dist <= 0.01f)
                 continue;
 
             bestDist = dist;
@@ -212,35 +234,40 @@ public abstract class SharedSandSystem : EntitySystem
     {
         base.Update(frameTime);
 
-        if (!Net.IsServer)
+        if (Net.IsClient)
             return;
 
+        var now = Timing.CurTime;
         var query = EntityQueryEnumerator<SandComponent>();
         while (query.MoveNext(out var uid, out var sand))
         {
-            if (sand.NextRecovery == TimeSpan.Zero)
-            {
-                sand.NextRecovery = Timing.CurTime + sand.RecoveryInterval;
+            if (now < sand.NextRecovery)
                 continue;
-            }
 
-            if (Timing.CurTime < sand.NextRecovery)
-                continue;
+            sand.NextRecovery = now + sand.RecoveryInterval;
 
             if (sand.AscensionActive || sand.Sand < 1)
                 GainSand((uid, sand), 1);
-
-            sand.NextRecovery = Timing.CurTime + sand.RecoveryInterval;
         }
     }
 
-    protected virtual void UpdateResourceAlert(Entity<SandComponent> ent) { }
+    private void OnDroughtDoAfter(Entity<SandDroughtComponent> ent, ref GetDoAfterDelayMultiplierEvent args)
+    {
+        args.Multiplier *= ent.Comp.DoAfterMultiplier;
+    }
 
-    public virtual EntityUid SpawnHourglass(EntityCoordinates coords, EntityUid owner, float damage, EntProtoId proto) => EntityUid.Invalid;
+    private void OnHasteDoAfter(Entity<SandHasteComponent> ent, ref GetDoAfterDelayMultiplierEvent args)
+    {
+        if (NearestAnchor(ent, ent.Comp.Range) != null)
+            args.Multiplier *= ent.Comp.Multiplier;
+    }
 
-    public virtual void CreateMire(EntityCoordinates coords, EntityUid owner) { }
+    private void OnSlowtimeRefresh(Entity<SandSlowtimeAffectedComponent> ent, ref RefreshMovementSpeedModifiersEvent args)
+    {
+        args.ModifySpeed(ent.Comp.Multiplier);
+    }
 
-    public virtual bool PlaceAnchor(EntityUid user, EntityCoordinates coords) => false;
-
-    public virtual void ClearSand(EntityUid user) { }
+    protected virtual void UpdateResourceAlert(Entity<SandComponent> ent)
+    {
+    }
 }

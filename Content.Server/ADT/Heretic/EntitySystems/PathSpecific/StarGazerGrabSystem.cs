@@ -220,7 +220,7 @@ public sealed partial class StarGazerGrabSystem : EntitySystem
         var damage = new DamageSpecifier();
         damage.DamageDict.Add("Blunt", baseDamage);
 
-        if (_armorPenetration.TryGetArmorCompensator(victim, penetration, out var compensator))
+        if (_armorPenetration.TryGetCompensator(penetration, victim, out var compensator))
             damage = DamageSpecifier.ApplyModifierSet(damage, compensator);
 
         _damageable.TryChangeDamage(victim, damage, origin: gazer);
@@ -236,7 +236,7 @@ public sealed partial class StarGazerGrabSystem : EntitySystem
         var damage = new DamageSpecifier();
         damage.DamageDict.Add("Blunt", baseDamage);
 
-        if (_armorPenetration.TryGetArmorCompensator(target, penetration, out var compensator))
+        if (_armorPenetration.TryGetCompensator(penetration, target, out var compensator))
             damage = DamageSpecifier.ApplyModifierSet(damage, compensator);
 
         _damageable.TryChangeDamage(target, damage, origin: gazer);
@@ -244,7 +244,7 @@ public sealed partial class StarGazerGrabSystem : EntitySystem
         var victimDamage = new DamageSpecifier();
         victimDamage.DamageDict.Add("Blunt", baseDamage);
 
-        if (_armorPenetration.TryGetArmorCompensator(victim, penetration, out var victimCompensator))
+        if (_armorPenetration.TryGetCompensator(penetration, victim, out var victimCompensator))
             victimDamage = DamageSpecifier.ApplyModifierSet(victimDamage, victimCompensator);
 
         _damageable.TryChangeDamage(victim, victimDamage, origin: gazer);
@@ -350,7 +350,7 @@ public sealed partial class StarGazerGrabSystem : EntitySystem
         var damage = new DamageSpecifier();
         damage.DamageDict.Add("Blunt", comp.WallDamage);
 
-        if (_armorPenetration.TryGetArmorCompensator(victim, comp.ArmorPenetration, out var compensator))
+        if (_armorPenetration.TryGetCompensator(comp.ArmorPenetration, victim, out var compensator))
             damage = DamageSpecifier.ApplyModifierSet(damage, compensator);
 
         _damageable.TryChangeDamage(victim, damage, origin: comp.Thrower);

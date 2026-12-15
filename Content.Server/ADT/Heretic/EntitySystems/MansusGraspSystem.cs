@@ -65,7 +65,6 @@ public sealed partial class MansusGraspSystem : SharedMansusGraspSystem
     [Dependency] private PowerCellSystem _powerCell = default!;
     [Dependency] private Content.Server.ADT.Heretic.Systems.SandSystem _sand = default!;
     // ADT-Tweak
-    [Dependency] private Content.Server.ADT.Heretic.Systems.SandArmorSystem _sandArmor = default!;
 
     public static readonly SoundSpecifier DefaultSound = new SoundPathSpecifier("/Audio/Items/welder.ogg");
 
@@ -196,7 +195,7 @@ public sealed partial class MansusGraspSystem : SharedMansusGraspSystem
 
         args.Handled = true;
 
-        if (!_sandArmor.TryTransform(ent.Owner))
+        if (!_sand.TryTransformArmor(ent.Owner))
         {
             _popup.PopupEntity(Loc.GetString("heretic-grasp-fail-armor-worn"), args.User, args.User);
             return;
@@ -252,20 +251,6 @@ public sealed partial class MansusGraspSystem : SharedMansusGraspSystem
 
         if (_whitelist.IsWhitelistPass(grasp.Comp.Blacklist, target)) // ADT: no IsBlacklistPass, same semantics as IsWhitelistPass
             return false;
-
-        // ADT-Tweak-start
-        if (hereticComp.CurrentPath == "Sand" &&
-            HasComp<SandGraspComponent>(grasp) &&
-            HasComp<SandArmorComponent>(target) &&
-            _sandArmor.TryTransform(target))
-        {
-            _actions.SetCooldown(hereticComp.MansusGraspAction, grasp.Comp.CooldownAfterUse);
-            hereticComp.MansusGraspAction = EntityUid.Invalid;
-            InvokeGrasp(user, grasp);
-            QueueDel(grasp);
-            return true;
-        }
-        // ADT-Tweak-end
 
         // ADT: reject nonsense targets instead of burning the grasp on them
         if (!IsValidGraspTarget(target, hereticComp))

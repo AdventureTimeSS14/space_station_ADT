@@ -1,5 +1,3 @@
-//
-
 using Robust.Shared.Map;
 
 namespace Content.Server.Heretic.Components.PathSpecific;

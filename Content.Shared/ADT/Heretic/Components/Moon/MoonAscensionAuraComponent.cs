@@ -1,8 +1,10 @@
-using Robust.Shared.GameStates;
+using Content.Shared.Damage;
+using Robust.Shared.Prototypes;
+using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
 
 namespace Content.Shared.ADT.Heretic.Components.Moon;
 
-[RegisterComponent, NetworkedComponent]
+[RegisterComponent, AutoGenerateComponentPause]
 public sealed partial class MoonAscensionAuraComponent : Component
 {
     [DataField]
@@ -15,8 +17,29 @@ public sealed partial class MoonAscensionAuraComponent : Component
     public float ConvertThreshold = 10f;
 
     [DataField]
-    public float TickInterval = 2f;
+    public TimeSpan TickInterval = TimeSpan.FromSeconds(2);
+
+    [DataField(customTypeSerializer: typeof(TimeOffsetSerializer)), AutoPausedField]
+    public TimeSpan NextTick;
 
     [DataField]
-    public float Accumulator;
+    public float HallucinationChance = 0.25f;
+
+    [DataField]
+    public TimeSpan ConfusionTime = TimeSpan.FromSeconds(2);
+
+    [DataField]
+    public TimeSpan BlindnessTime = TimeSpan.FromSeconds(5);
+
+    [DataField]
+    public EntProtoId ConfusionStatus = "MoonConfusedStatusEffect";
+
+    [DataField]
+    public float BlastRadius = 1f;
+
+    [DataField]
+    public DamageSpecifier MindShieldBlast = new();
+
+    [DataField]
+    public EntProtoId AuraEffect = "MoonAscensionAura";
 }

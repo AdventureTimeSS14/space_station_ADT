@@ -1,14 +1,27 @@
+using Content.Shared.Damage;
+using Robust.Shared.Prototypes;
+using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
+
 namespace Content.Server.ADT.Heretic.Components;
 
-[RegisterComponent]
+[RegisterComponent, AutoGenerateComponentPause]
 public sealed partial class AshAscendedComponent : Component
 {
     [DataField]
-    public float FireInterval = 2f;
+    public EntProtoId FirePrototype = "HereticFireAA";
 
     [DataField]
-    public float Accumulator;
+    public int FireCount = 3;
 
     [DataField]
     public float Radius = 2.5f;
+
+    [DataField]
+    public TimeSpan FireInterval = TimeSpan.FromSeconds(2);
+
+    [DataField(customTypeSerializer: typeof(TimeOffsetSerializer)), AutoPausedField]
+    public TimeSpan NextFire;
+
+    [DataField]
+    public DamageModifierSet DamageModifiers = new();
 }

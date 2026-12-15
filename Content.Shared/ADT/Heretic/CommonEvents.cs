@@ -4,10 +4,8 @@ using Robust.Shared.Serialization;
 namespace Content.Shared.ADT.Heretic;
 
 [Serializable, NetSerializable]
-public sealed class ButtonTagPressedEvent(string id, NetEntity user, NetCoordinates coords) : EntityEventArgs
+public sealed class ButtonTagPressedEvent(string id, NetCoordinates coords) : EntityEventArgs
 {
-    public NetEntity User = user;
-
     public NetCoordinates Coords = coords;
 
     public string Id = id;

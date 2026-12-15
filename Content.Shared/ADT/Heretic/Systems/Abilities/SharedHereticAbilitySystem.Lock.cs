@@ -1,5 +1,3 @@
-//
-
 using Content.Shared.Heretic;
 
 namespace Content.Shared.ADT.Heretic.Systems.Abilities;

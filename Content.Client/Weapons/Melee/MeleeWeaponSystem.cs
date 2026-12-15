@@ -1,6 +1,5 @@
 using System.Linq;
 using Content.Client.ADT.Crushers; // ADT-Tweak
-using Content.Client.ADT.Heretic.Systems;
 using Content.Client.Gameplay;
 using Content.Shared.ADT.Heretic.Components.Moon;
 using Content.Shared.ADT.Weapons.Melee;
@@ -36,7 +35,6 @@ public sealed partial class MeleeWeaponSystem : SharedMeleeWeaponSystem
     [Dependency] private SpriteSystem _sprite = default!;
     [Dependency] private IConfigurationManager _cfg = default!;
     [Dependency] private CrusherSpearSystem _crusherSpear = default!; // ADT-Tweak
-    [Dependency] private FleshWormClientSystem _fleshWorm = default!;
 
     private const string MeleeLungeKey = "melee-lunge";
 
@@ -80,13 +78,7 @@ public sealed partial class MeleeWeaponSystem : SharedMeleeWeaponSystem
 
         var useDown = _inputSystem.CmdStates.GetState(EngineKeyFunctions.Use);
         var altDown = _inputSystem.CmdStates.GetState(EngineKeyFunctions.UseSecondary);
-
-        // ADT-Tweak-Start
-        if (HasComp<MoonConfusedComponent>(entity))
-        {
-            (useDown, altDown) = (altDown, useDown);
-        }
-        // ADT-Tweak-End
+        (useDown, altDown) = HasComp<MoonConfusedComponent>(entity) ? (altDown, useDown) : (useDown, altDown); // ADT-Tweak
 
         if (weapon.AutoAttack || useDown != BoundKeyState.Down && altDown != BoundKeyState.Down || _cfg.GetCVar(CCVars.ControlHoldToAttackMelee))
         {
@@ -183,9 +175,6 @@ public sealed partial class MeleeWeaponSystem : SharedMeleeWeaponSystem
         var targetCoordinates = xform.Coordinates;
         var targetLocalAngle = xform.LocalRotation;
 
-        if (_fleshWorm.IsTargetInSegmentRange(user, target, range, targetCoordinates, targetLocalAngle))
-            return true;
-
         return Interaction.InRangeUnobstructed(user, target, targetCoordinates, targetLocalAngle, range, overlapCheck: false);
     }
 
@@ -238,11 +227,7 @@ public sealed partial class MeleeWeaponSystem : SharedMeleeWeaponSystem
     {
         var attackerPos = TransformSystem.GetMapCoordinates(attacker);
 
-        if (mousePos.MapId != attackerPos.MapId)
-            return;
-
-        if ((attackerPos.Position - mousePos.Position).Length() > meleeComponent.Range &&
-            !_fleshWorm.IsAnySegmentNear(attacker, mousePos, meleeComponent.Range))
+        if (mousePos.MapId != attackerPos.MapId || (attackerPos.Position - mousePos.Position).Length() > meleeComponent.Range)
             return;
 
         EntityUid? target = null;

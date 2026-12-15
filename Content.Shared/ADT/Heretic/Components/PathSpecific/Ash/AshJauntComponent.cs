@@ -1,5 +1,3 @@
-//
-
 using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
@@ -17,7 +15,4 @@ public sealed partial class AshJauntComponent : Component
 
     [DataField(customTypeSerializer: typeof(TimeOffsetSerializer)), AutoPausedField]
     public TimeSpan EndTime;
-
-    [DataField]
-    public bool SpawnedOutEffect;
 }

@@ -1,5 +1,3 @@
-//
-
 using Content.Shared.ADT.Heretic.Common;
 using Content.Shared.Atmos;
 using Content.Shared.Damage;
@@ -37,7 +35,7 @@ public abstract partial class SharedBladeArenaSystem : EntitySystem
         SubscribeLocalEvent<HereticArenaParticipantComponent, GetExplosionResistanceEvent>(OnGetExplosionResists);
         SubscribeLocalEvent<HereticArenaParticipantComponent, DamageModifyEvent>(OnDamageModify);
         SubscribeLocalEvent<HereticArenaParticipantComponent, SlipAttemptEvent>(OnSlipAttempt);
-        SubscribeLocalEvent<HereticArenaOuterWallComponent, PreventCollideEvent>(OnPreventCollide);
+        SubscribeLocalEvent<BladeArenaOuterWallComponent, PreventCollideEvent>(OnPreventCollide);
         SubscribeLocalEvent<HereticArenaParticipantComponent, TeleportAttemptEvent>(OnTeleportAttempt);
     }
 
@@ -79,7 +77,7 @@ public abstract partial class SharedBladeArenaSystem : EntitySystem
         args.NoSlip |= IsInsideArena(ent);
     }
 
-    private void OnPreventCollide(Entity<HereticArenaOuterWallComponent> ent, ref PreventCollideEvent args)
+    private void OnPreventCollide(Entity<BladeArenaOuterWallComponent> ent, ref PreventCollideEvent args)
     {
         var other = args.OtherEntity;
         args.Cancelled = ParticipantQuery.TryComp(other, out var participant) && participant.IsVictor ||

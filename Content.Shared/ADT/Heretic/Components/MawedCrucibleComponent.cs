@@ -1,3 +1,4 @@
+using Content.Shared.Alert;
 using Content.Shared.Chemistry.Reagent;
 using Content.Shared.FixedPoint;
 using Content.Shared.Tag;
@@ -5,10 +6,11 @@ using Robust.Shared.Audio;
 using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization;
+using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
 
 namespace Content.Shared.ADT.Heretic.Components;
 
-[RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
+[RegisterComponent, NetworkedComponent, AutoGenerateComponentState, AutoGenerateComponentPause]
 public sealed partial class MawedCrucibleComponent : Component
 {
     [DataField, AutoNetworkedField]
@@ -30,10 +32,10 @@ public sealed partial class MawedCrucibleComponent : Component
     public SoundSpecifier BrewSound = new SoundPathSpecifier("/Audio/Effects/Chemistry/bubbles.ogg");
 
     [DataField]
-    public float Accumulator;
+    public TimeSpan MassGainTime = TimeSpan.FromSeconds(60);
 
-    [DataField]
-    public float MassGainTime = 60f;
+    [DataField(customTypeSerializer: typeof(TimeOffsetSerializer)), AutoPausedField]
+    public TimeSpan NextMassGain;
 
     [DataField]
     public ProtoId<TagPrototype> EldritchFlaskTag = "EldritchFlask";
@@ -42,16 +44,20 @@ public sealed partial class MawedCrucibleComponent : Component
     public ProtoId<TagPrototype> AnchorTag = "AnchorHereticStructure";
 
     [DataField]
-    public List<EntProtoId> Potions = new()
-    {
-        "PotionCrucibleSoul",
-        "PotionDuskDawn",
-        "PotionWoundedSoldier",
-    };
+    public string FlaskSolution = "drink";
+
+    [DataField]
+    public ProtoId<AlertPrototype> ReadyAlert = "CrucibleActive";
+
+    [DataField]
+    public float AlertRange = 16f;
+
+    [DataField]
+    public List<EntProtoId> Potions = new();
 }
 
 [Serializable, NetSerializable]
 public enum CrucibleVisuals : byte
 {
-    Empty
+    Empty,
 }
