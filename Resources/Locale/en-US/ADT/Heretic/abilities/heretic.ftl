@@ -94,7 +94,7 @@ heretic-speech-blade-sacraments = 'DG' 'F IMM'RT'L'T'!
 heretic-speech-blade-domain-expansion = D'M'N XP'NS'N!
 
 heretic-speech-flesh-surgery = CL'M M'N!
-heretic-speech-flesh-worm = REALITY UNCOIL!!
+heretic-speech-flesh-horror = REALITY UNCOIL!!
 
 heretic-speech-rust-spread = A'GRSV SPR'D!
 heretic-speech-rust-wave = SPR'D TH' WO'D!

@@ -16,7 +16,6 @@ heretic-ritual-fail-items = Ritual failed. Required items: {$itemlist}
 heretic-ritual-norituals = You don't know any rituals!
 heretic-ritual-noritual = No ritual chosen!
 
-heretic-ritual-knowledge-items = Required items for ritual of knowledge: {$itemlist}
 
 heretic-ritual-basic-sacrifice = Heartbeat of the Mansus
 heretic-ritual-basic-sacrifice-desc = Bring one of your targets in critical or worse condition to sacrifice them to the Mansus, gibbing them and granting you one knowledge point. Heads of staff give an additional bonus point.

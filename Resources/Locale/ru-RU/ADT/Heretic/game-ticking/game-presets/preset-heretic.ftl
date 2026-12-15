@@ -1,7 +1,7 @@
 heretic-roundend-name = еретик
 roundend-heretic-no-path = без пути
-roundend-prepend-heretic-ascension-success = {$name} ([color=yellow]{$path}[/color]) — [color=green]достигнул Вознесения![/color]
-roundend-prepend-heretic-ascension-fail = {$name} ([color=yellow]{$path}[/color], ступ. {$stage}) — [color=red]канул в небытие![/color]
+roundend-prepend-heretic-ascension-success = {$name} ([color=yellow]{$path}[/color]), [color=green]достигнул Вознесения![/color]
+roundend-prepend-heretic-ascension-fail = {$name} ([color=yellow]{$path}[/color], ступ. {$stage}), [color=red]канул в небытие![/color]
 roundend-prepend-heretic-knowledge-named = [color=white]{$name}[/color] постигнул [color=purple]{$number}[/color] незримых искусств.
 heretic-gamemode-title = Еретики
 heretic-gamemode-description = На станции обнаружена пространственная аномалия. Дополнительных данные отсутствуют.

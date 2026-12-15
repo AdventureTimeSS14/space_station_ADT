@@ -63,13 +63,10 @@ mawed-crucible-examine-not-full =
 mawed-crucible-full-message = crucible full!
 mawed-crucible-not-enough-fuel-message = not enough fuel!
 mawed-crucible-flask-full-message = flask is full!
-mawed-crucible-ui-title = Mawed Crucible
-mawed-crucible-ui-prompt = Choose a potion to brew:
 
 mirror-maid-examine-message-user = {$ent}'s gaze pierces your every being!
 mirror-maid-examine-message-maid = {$user} meets your gaze.
 
-ui-options-special-volume = Special volume:
 
 block-context-menu-message = You cannot interact with {$entity} via context menu using {$item}!
 

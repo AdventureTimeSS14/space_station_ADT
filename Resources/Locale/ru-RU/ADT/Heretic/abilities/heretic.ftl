@@ -39,7 +39,7 @@ heretic-speech-blade-sacraments = 'DG' 'F IMM'RT'L'T'!
 heretic-speech-blade-domain-expansion = D'M'N XP'NS'N!
 heretic-speech-bulglar-finesse = Y'O'K!
 heretic-speech-flesh-surgery = CL'M M'N!
-heretic-speech-flesh-worm = REALITY UNCOIL!!
+heretic-speech-flesh-horror = REALITY UNCOIL!!
 heretic-speech-ghoul-call = C'M' T'M M'!!
 heretic-ghoul-call-success = { $count } гуль(ей) телепортировано к вам!
 heretic-ghoul-call-no-ghouls = У вас нет гулей!
@@ -119,8 +119,8 @@ mansus-grasp-drain = Хватка Мансуса высасывает энерг
 
 heretic-sacraments-can-attack = {CAPITALIZE($heretic)} втянул вас в таинство! Теперь вы можете бить в ответ!
 
-coin-flip-examine-message = Выпало: {$side}.
-coin-flip-popup-message = {$coin} падает: {$side}!
+coin-flip-examine-message = Выпала сторона {$side}.
+coin-flip-popup-message = {$coin} падает, и выпадает {$side}!
 eldritch-coin-side-heretic = орёл
 eldritch-coin-side-blade = решка
 
@@ -132,7 +132,7 @@ heretic-influence-dream-near = неподалёку
 heretic-influence-dream-far = далеко отсюда
 heretic-influence-dream-silent = Во сне реальность неподвижна. Рядом ничего не смещается, но Мансус слушает.
 heretic-gate-examine-move = Разлом ничем не закреплён. Его можно перетащить куда угодно, но близнец останется там, где его оставили.
-heretic-influence-dream-at = Где-то рядом реальность складывается. Ты чувствуешь: {$place}.
+heretic-influence-dream-at = Где-то рядом реальность складывается. Ты чувствуешь, что это {$place}.
 
 ## blink system (хрень пути пустоты)
 heretic-void-blink-none = Ни одна помеченная жертва не шевелится рядом.

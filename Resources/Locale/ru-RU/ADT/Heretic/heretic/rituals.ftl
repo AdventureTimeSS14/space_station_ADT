@@ -5,7 +5,6 @@ heretic-ritual-success = Ритуал прошел успешно
 heretic-ritual-fail-items = Ритуал не удался. Требуемые элементы: { $itemlist }
 heretic-ritual-norituals = Вы не знаете ни одного ритуала!
 heretic-ritual-noritual = Ритуал не выбран!
-heretic-ritual-knowledge-items = Требуемые предметы для ритуала знания: { $itemlist }
 heretic-ritual-basic-sacrifice = Сердцебиение Мансуса
 heretic-ritual-basic-sacrifice-desc = Принесите одну из целей в критическом или худшем состоянии, чтобы принести ее в жертву Мансусу, при этом вы получите одно очко знаний. Главы дают два очка.
 heretic-ritual-basic-focus = Янтарный фокус
@@ -25,7 +24,7 @@ heretic-ritual-basic-owls-desc =
 heretic-ritual-basic-phylactery = Филактерия проклятия
 heretic-ritual-basic-phylactery-desc =
     Настойка, скрученная в форму кровососущего паразита.
-    Сама ли она выбрала эту форму, или это юмор больного разума, вызвавшего эту мерзость, — лучше не задумываться.
+    Сама ли она выбрала эту форму, или это юмор больного разума, вызвавшего эту мерзость, лучше не задумываться.
 
     Позволяет превратить мензурку и лужу крови в филактерию, способную мгновенно брать кровь даже на большом расстоянии.
     Учтите, цель всё равно может почувствовать укол.
@@ -97,7 +96,7 @@ heretic-ritual-fail-shattered-no-corpse = Нет мёртвого гуманои
 heretic-ritual-fail-gate-no-locker = На руне нет шкафа.
 heretic-mirror-trap = Зеркало отвергает вас и держит на месте!
 heretic-gate-refuse = Врата отвергают вас!
-heretic-hypnosis-order = Приказ гипноза: {$order}
+heretic-hypnosis-order = Приказ гипноза гласит {$order}
 heretic-painting-weeping-heretic = Она проясняет ваш разум.
 heretic-painting-weeping-heathen = Она наполняет голову видениями.
 heretic-painting-desire-heretic = Она кормит вас.

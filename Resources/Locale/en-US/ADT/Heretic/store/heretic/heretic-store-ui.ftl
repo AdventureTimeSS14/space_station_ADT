@@ -59,7 +59,7 @@ heretic-store-path-ascension-blade = Sacrifice 3 corpses on the rune. Grants a r
 
 heretic-store-path-desc-flesh = Path of insatiable hunger and undead legions. Raise ghouls with your grasp, spawn flesh mimics from marked targets, and summon Raw Prophets and Stalkers.
 heretic-store-path-weakness-flesh = Requires a steady supply of crew bodies to sustain your minions and reach peak strength.
-heretic-store-path-ascension-flesh = Sacrifice 4 corpses on the rune. At Stage 9, choose 1 of 3 ascensions: Flesh Mimics split on damage, the giant Flesh Worm (Lord of the Night), or the devouring Eldritch Horror.
+heretic-store-path-ascension-flesh = Sacrifice 4 corpses on the rune. After ascending, flesh mimics split from you on damage, and you can once shed your body to become the devouring Eldritch Horror.
 
 heretic-store-path-desc-void = Glacial silence and spatial cold. Chills and slows foes, grants cold and breath immunity, ice blasts, void prison, phase blinks, and target-seeking strikes.
 heretic-store-path-weakness-void = Relies on careful positioning and distance control to freeze and punish enemies.
