@@ -18361,3 +18361,10 @@ Entries:
     id: 2187
     pr_number: 3809
     time: '2026-12-15T13:51:14Z'
+  - author: FriendlyOne
+    changes:
+      - {message: 'Система пингов больше не проигрывает звук, когда пинг часть чьего-то
+          имени', type: Fix}
+    id: 2188
+    pr_number: 3773
+    time: '2026-12-15T14:15:38Z'
