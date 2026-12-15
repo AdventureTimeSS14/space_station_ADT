@@ -1483,6 +1483,12 @@
       - !type:ADTCureDiseases
         conditions:
         - !type:ChaplainCondition
+      - !type:ADTHolyDamage
+        amount: 2
+    Bloodstream:
+      effects:
+      - !type:ADTHolyDamage
+        amount: 2
       # ADT-Tweak-End
   reactiveEffects:
     Extinguish:
@@ -1497,17 +1503,6 @@
         damage:
           types:
             Holy: 0.5
-    # ADT-Tweak start
-    Unholy:
-      methods: [ Touch ]
-      effects:
-      - !type:HealthChange
-        damage:
-          types:
-            Heat: 5
-      - !type:Emote
-        emote: Scream
-    # ADT-Tweak end
   plantMetabolism:
   - !type:PlantAdjustWater
     amount: 1

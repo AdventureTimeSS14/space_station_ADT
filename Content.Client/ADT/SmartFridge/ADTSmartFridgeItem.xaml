@@ -7,11 +7,11 @@
     <BoxContainer
         Orientation="Horizontal"
         HorizontalExpand="True"
-        Margin="6 3 6 3"
-        SeparationOverride="6">
+        Margin="4"
+        SeparationOverride="4">
         <ven:VendingItemIcon
             Name="ItemIcon"
-            MinSize="42 42"
+            MinSize="32 32"
             HorizontalAlignment="Center"
             VerticalAlignment="Center"/>
         <ui:ADTMarqueeLabel
@@ -20,10 +20,12 @@
             VerticalAlignment="Center"/>
         <RichTextLabel
             Name="CountLabel"
+            MinWidth="44"
             VerticalAlignment="Center"/>
         <Button
             Name="DeleteButton"
             Text="✖"
+            StyleClasses="negative"
             MinSize="26 26"
             VerticalAlignment="Center"/>
     </BoxContainer>

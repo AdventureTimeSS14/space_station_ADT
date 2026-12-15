@@ -131,7 +131,7 @@
     BoozeDispenserStealObjective: 1
     AltarNanotrasenStealObjective: 1
     PlantRDStealObjective: 1
-    ToiletGoldenStealObjective: 1
+    # ToiletGoldenStealObjective: 1 # ADT-Tweak
 
 - type: weightedRandom
   id: ThiefObjectiveGroupAnimal
