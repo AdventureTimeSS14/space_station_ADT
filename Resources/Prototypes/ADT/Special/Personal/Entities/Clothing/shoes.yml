@@ -168,6 +168,31 @@
     sprite: ADT/Special/Personal/SadBoi1337/old_bandages.rsi
     slots: [FEET, gloves]
 
+- type: entity
+  parent: ADTSponsorClothingShoesBase
+  id: ADTClothingShoesSadBoiBoots
+  name: sadboi boots
+  description: sadboi boots
+  suffix: Personal, sad_boi1337
+  components:
+  - type: Sprite
+    sprite: ADT/Special/Personal/SadBoi1337/sadboi_boots.rsi
+  - type: Clothing
+    sprite: ADT/Special/Personal/SadBoi1337/sadboi_boots.rsi
+
+#Renkot
+- type: entity
+  parent: ADTSponsorClothingShoesBase
+  id: ADTClothingShoesRenkot
+  name: beak leg
+  description: beak leg
+  suffix: Personal, Renkot
+  components:
+  - type: Sprite
+    sprite: ADT/Special/Personal/Renkot/renkot_footarmor.rsi
+  - type: Clothing
+    sprite: ADT/Special/Personal/Renkot/renkot_footarmor.rsi
+
 #Glide
 - type: entity
   parent: ADTSponsorClothingShoesBase

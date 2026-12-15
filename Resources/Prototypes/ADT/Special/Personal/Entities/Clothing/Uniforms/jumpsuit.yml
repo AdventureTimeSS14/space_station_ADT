@@ -372,3 +372,29 @@
     state: icon
   - type: Clothing
     sprite: ADT/Special/Personal/Glide/Glide_jumpsuit.rsi
+#Renkot
+- type: entity
+  parent: ADTSponsorClothingUniformBase
+  id: ADTClothingUniformRenkot
+  name: luxury white suit
+  description: luxury white suit
+  suffix: Personal, Renkot
+  components:
+  - type: Sprite
+    sprite: ADT/Special/Personal/Renkot/renkot_suit.rsi
+  - type: Clothing
+    sprite: ADT/Special/Personal/Renkot/renkot_suit.rsi
+
+#sad_boi1337
+- type: entity
+  parent: ADTSponsorClothingUniformBase
+  id: ADTClothingUniformJumpsuitSadBoi
+  name: sadboi suit
+  description: sadboi suit
+  suffix: Personal, sad_boi1337
+  components:
+  - type: Sprite
+    sprite: ADT/Special/Personal/SadBoi1337/sadboi_suit.rsi
+    state: icon
+  - type: Clothing
+    sprite: ADT/Special/Personal/SadBoi1337/sadboi_suit.rsi

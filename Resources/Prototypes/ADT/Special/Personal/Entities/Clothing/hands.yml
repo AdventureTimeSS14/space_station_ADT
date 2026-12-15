@@ -242,3 +242,17 @@
     state: icon
   - type: Clothing
     sprite: ADT/Special/Personal/Glide/Glide_gloves.rsi
+
+#sad_boi1337
+- type: entity
+  parent: ADTClothingSponsorHandsBase
+  id: ADTClothingHandsSadBoiArmChairs
+  name: golden chairs
+  description: golden chairs
+  suffix: Personal, sad_boi1337
+  components:
+  - type: Sprite
+    sprite: ADT/Special/Personal/SadBoi1337/sadboi_armchairs.rsi
+    state: icon
+  - type: Clothing
+    sprite: ADT/Special/Personal/SadBoi1337/sadboi_armchairs.rsi
