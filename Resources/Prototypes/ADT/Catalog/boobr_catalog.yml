@@ -709,16 +709,16 @@
   categories:
   - ADTUplinkERTCBURNAmmo
 
-- type: listing
-  id: ADTBoberAmmoUraniumBulldog
-  name: boobr-bulldog-ammo-uranium-name
-  description: boobr-bulldog-ammo-uranium-desc
-  icon: { sprite: Objects/Weapons/Guns/Ammunition/Magazine/Shotgun/m12.rsi, state: uranium }
-  productEntity: MagazineShotgunUranium
-  cost:
-    Productunit: 2
-  categories:
-  - ADTUplinkERTAmmo
+# - type: listing
+#   id: ADTBoberAmmoUraniumBulldog
+#   name: boobr-bulldog-ammo-uranium-name
+#   description: boobr-bulldog-ammo-uranium-desc
+#   icon: { sprite: Objects/Weapons/Guns/Ammunition/Magazine/Shotgun/m12.rsi, state: uranium }
+#   productEntity: MagazineShotgunUranium
+#   cost:
+#     Productunit: 2
+#   categories:
+#   - ADTUplinkERTAmmo
 
 - type: listing
   id: ADTBoberAmmoIncendiaryBulldog
@@ -930,16 +930,16 @@
   categories:
   - ADTUplinkERTCBURNAmmo
 
-- type: listing
-  id: ADTBoberAmmoDrozdUranium
-  name: boobr-drozd-ammo-uranium-name
-  description: boobr-drozd-ammo-uranium-desc
-  icon: { sprite: Objects/Weapons/Guns/Ammunition/Magazine/Pistol/smg_mag.rsi, state: red-icon }
-  productEntity: MagazinePistolSubMachineGunUranium
-  cost:
-    Productunit: 2
-  categories:
-  - ADTUplinkERTAmmo
+# - type: listing
+#   id: ADTBoberAmmoDrozdUranium
+#   name: boobr-drozd-ammo-uranium-name
+#   description: boobr-drozd-ammo-uranium-desc
+#   icon: { sprite: Objects/Weapons/Guns/Ammunition/Magazine/Pistol/smg_mag.rsi, state: red-icon }
+#   productEntity: MagazinePistolSubMachineGunUranium
+#   cost:
+#     Productunit: 2
+#   categories:
+#   - ADTUplinkERTAmmo
 
 - type: listing
   id: ADTBoberAmmoDrozdIncendiary
@@ -1052,16 +1052,16 @@
 #   categories:
 #   - ADTUplinkERTCBURNAmmo
 
-- type: listing
-  id: ADTBoberAmmoM90Uranium
-  name: boobr-M90-ammo-uranium-name
-  description: boobr-M90-ammo-uranium-desc
-  icon: { sprite: Objects/Weapons/Guns/Ammunition/Magazine/Rifle/rifle_mag.rsi, state: icon }
-  productEntity: MagazineRifleUranium
-  cost:
-    Productunit: 2
-  categories:
-  - ADTUplinkERTAmmo
+# - type: listing
+#   id: ADTBoberAmmoM90Uranium
+#   name: boobr-M90-ammo-uranium-name
+#   description: boobr-M90-ammo-uranium-desc
+#   icon: { sprite: Objects/Weapons/Guns/Ammunition/Magazine/Rifle/rifle_mag.rsi, state: icon }
+#   productEntity: MagazineRifleUranium
+#   cost:
+#     Productunit: 2
+#   categories:
+#   - ADTUplinkERTAmmo
 
 - type: listing
   id: ADTBoberAmmoM90Incendiary
@@ -1097,16 +1097,16 @@
   categories:
   - ADTUplinkERTAmmo
 
-- type: listing
-  id: ADTBoberAmmoAR12Uranium
-  name: boobr-ar12-ammo-uranium-name
-  description: boobr-ar12-ammo-uranium-desc
-  icon: { sprite: ADT/Objects/Weapons/Guns/Ammunition/Magazine/Rifle/ar12_mag.rsi, state: icon }
-  productEntity: ADTMagazineRifleAR12Uranium
-  cost:
-    Productunit: 2
-  categories:
-  - ADTUplinkERTAmmo
+# - type: listing
+#   id: ADTBoberAmmoAR12Uranium
+#   name: boobr-ar12-ammo-uranium-name
+#   description: boobr-ar12-ammo-uranium-desc
+#   icon: { sprite: ADT/Objects/Weapons/Guns/Ammunition/Magazine/Rifle/ar12_mag.rsi, state: icon }
+#   productEntity: ADTMagazineRifleAR12Uranium
+#   cost:
+#     Productunit: 2
+#   categories:
+#   - ADTUplinkERTAmmo
 
 - type: listing
   id: ADTBoberAmmoAR12Incendiary

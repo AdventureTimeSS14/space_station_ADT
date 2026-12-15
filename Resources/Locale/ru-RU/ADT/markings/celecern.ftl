@@ -94,6 +94,7 @@ marking-ADTCelecernEarsHobbitBrokenL = Уши хоббита (сломано л�
 marking-ADTCelecernEarsHobbitBrokenL-hobbit_ears_broken_l = Уши хоббита (сломано левое)
 marking-ADTCelecernEarsHobbitBrokenR = Уши хоббита (сломано правое)
 marking-ADTCelecernEarsHobbitBrokenR-hobbit_ears_broken_r = Уши хоббита (сломано правое)
+
 marking-ADTCelecernHornsCow = Коровьи рога
 marking-ADTCelecernHornsCow-cow_horns = Коровьи рога
 marking-ADTCelecernHornsCowBrokenL = Коровьи рога (сломан левый)
@@ -192,6 +193,9 @@ marking-ADTCelecernHornsFatBrokenL = Толстые рога (сломан ле�
 marking-ADTCelecernHornsFatBrokenL-fat_horn_broken_l = Толстые рога (сломан левый)
 marking-ADTCelecernHornsFatBrokenR = Толстые рога (сломан правый)
 marking-ADTCelecernHornsFatBrokenR-fat_horn_broken_r = Толстые рога (сломан правый)
+marking-ADTCelecernHornsDeer = Оленьи рога
+marking-ADTCelecernHornsDeer-horns_deer = Оленьи рога
+
 marking-ADTCelecernGoatee = Козлиная бородка
 marking-ADTCelecernGoatee-goatee = Козлиная бородка
 marking-ADTCelecernHaircut = Причёска селецерна
@@ -226,6 +230,7 @@ marking-ADTCelecernBodyShetkaMini = Щётки (маленькие)
 marking-ADTCelecernBodyShetkaMini-mini_shetka = Щётки (маленькие)
 marking-ADTCelecernBodyShetkaDouble = Щётки (двойные)
 marking-ADTCelecernBodyShetkaDouble-double_shetka = Щётки (двойные)
+
 marking-ADTCelecernLegBandage1Left = Бинт 1 (левая нога)
 marking-ADTCelecernLegBandage1Left-bint1-l-leg = Бинт 1 (левая нога)
 marking-ADTCelecernLegBandage1Right = Бинт 1 (правая нога)
@@ -274,10 +279,12 @@ marking-ADTCelecernLegGradientLeft = Градиент на ноге (левая)
 marking-ADTCelecernLegGradientLeft-legs_gradient_l = Градиент на ноге (левая)
 marking-ADTCelecernLegGradientRight = Градиент на ноге (правая)
 marking-ADTCelecernLegGradientRight-legs_gradient_r = Градиент на ноге (правая)
+
 marking-ADTCelecernHoofColorLeft = Цветное копыто (левая)
 marking-ADTCelecernHoofColorLeft-color_hooves_l = Цветное копыто (левая)
 marking-ADTCelecernHoofColorRight = Цветное копыто (правая)
 marking-ADTCelecernHoofColorRight-color_hooves_r = Цветное копыто (правая)
+
 marking-ADTCelecernTailBase = Хвост
 marking-ADTCelecernTailBase-tail = Хвост
 marking-ADTCelecernTailBaseAnimated = Хвост (машет)
@@ -352,6 +359,7 @@ marking-ADTCelecernTailUp-up = Поднятый хвост
 marking-ADTCelecernTailUpAnimated = Поднятый хвост (машет)
 marking-ADTCelecernTailUpAnimated-tail_waggin = Хвост (машет)
 marking-ADTCelecernTailUpAnimated-up_waggin = Поднятый хвост (машет)
+
 marking-ADTCelecernProtezArmLeftA = Протез левой руки (А)
 marking-ADTCelecernProtezArmLeftA-l_arm-protez-a = Протез левой руки (А)
 marking-ADTCelecernProtezArmLeftB = Протез левой руки (Б)
