@@ -154,6 +154,10 @@
   components:
   - type: HereticBlade
     path: Lock
+    upgradedBonusDamage:
+      types:
+        Slash: 5
+        Structural: 5
   - type: Sprite
     sprite: ADT/Heretic/Blades/blade_lock.rsi
     state: icon

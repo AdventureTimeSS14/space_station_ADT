@@ -8,6 +8,7 @@
     state: icon
   requiredTags:
     Knife: 1
+  requiredItems:
     GlassBottle: 2
   output:
     HereticBladeSand: 1
@@ -22,6 +23,7 @@
     state: icon
   requiredTags:
     SheetGlass: 1
+  requiredItems:
     GoldBar: 1
   output:
     SandRelic: 1

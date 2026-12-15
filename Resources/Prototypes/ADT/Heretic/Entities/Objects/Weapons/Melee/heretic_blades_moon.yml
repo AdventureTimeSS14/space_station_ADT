@@ -7,6 +7,12 @@
   components:
   - type: HereticBlade
     path: Moon
+    amuletModifiers:
+      coefficients:
+        Slash: 0
+        Piercing: 0
+        Blunt: 0
+        Cellular: 2
   - type: Sprite
     sprite: ADT/Heretic/Blades/blade_moon.rsi
     state: icon

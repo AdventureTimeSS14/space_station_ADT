@@ -62,7 +62,6 @@
     sprite: ADT/Heretic/Structures/eldritch_forcewall.rsi
     state: eldritch_forcewall
   - type: BladeArenaOuterWall
-  - type: HereticArenaOuterWall
   - type: Fixtures
     fixtures:
       fix1:

@@ -1,7 +1,7 @@
 - type: alert
   id: MoonHide
   icons:
-  - sprite: /Textures/Interface/Alerts/moon.rsi
+  - sprite: /Textures/ADT/Heretic/Interface/Alerts/moon.rsi
     state: moon_hide
   name: alerts-moon-hide-name
   description: alerts-moon-hide-desc
@@ -9,7 +9,7 @@
 - type: alert
   id: MoonConverted
   icons:
-  - sprite: /Textures/Interface/Alerts/moon.rsi
+  - sprite: /Textures/ADT/Heretic/Interface/Alerts/moon.rsi
     state: moon_insanity
   name: alerts-moon-converted-name
   description: alerts-moon-converted-desc

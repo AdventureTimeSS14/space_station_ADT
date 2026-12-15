@@ -78,7 +78,9 @@
   id: LockMarkedStatusEffect
   name: lock marked
   components:
-  - type: AccessDeniedStatusEffect
+  - type: GrantComponentsStatusEffect
+    components:
+    - type: ADTAccessDenied
 
 - type: entity
   parent: MobStatusEffectBase

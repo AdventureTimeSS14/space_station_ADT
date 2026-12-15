@@ -47,10 +47,16 @@
         - !type:ADTWeaponPrecondition
           role: Main
           check: Held
-        - !type:CanReloadGunPrecondition
+        - !type:ADTWeaponPrecondition
+          role: Main
+          check: Empty
+        - !type:ADTWeaponPrecondition
+          role: Main
+          check: CanReload
       tasks:
         - !type:HTNPrimitiveTask
-          operator: !type:ReloadGunOperator
+          operator: !type:ADTReloadWeaponOperator
+            role: Main
 
     - preconditions:
         - !type:ADTWeaponPrecondition
@@ -112,7 +118,7 @@
         - !type:HTNCompoundTask
           task: ADTAcquireTarget
         - !type:HTNCompoundTask
-          task: RangedCombatCompound
+          task: ADTRangedCombatCompound
 
     - preconditions:
         - !type:ADTWeaponPrecondition

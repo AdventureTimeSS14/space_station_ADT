@@ -204,39 +204,6 @@
   outputKnowledge: PriestFinalHymn
   outputEvent: !type:EventHereticAscension
 
-- type: hereticRitual
-  id: AscensionFleshWorm
-  locName: knowledge-path-flesh-s9-worm-name
-  locDesc: knowledge-path-flesh-s9-worm-desc
-  icon:
-    sprite: ADT/Heretic/abilities_heretic.rsi
-    state: cleave
-  customBehaviors:
-  - !type:RitualCanAscend
-  - !type:RitualSacrificeBehavior
-    gibOnInvalid: true
-    min: 4
-    max: 4
-  outputKnowledge: PriestFinalHymnWorm
-  outputEvent: !type:EventHereticAscension
-
-- type: hereticRitual
-  id: AscensionFleshHorror
-  locName: knowledge-path-flesh-s9-horror-name
-  locDesc: knowledge-path-flesh-s9-horror-desc
-  icon:
-    sprite: ADT/Heretic/eldritch_horror.rsi
-    state: alive
-  customBehaviors:
-  - !type:RitualCanAscend
-  - !type:RitualSacrificeBehavior
-    gibOnInvalid: true
-    min: 4
-    max: 4
-  outputKnowledge: PriestFinalHymnHorror
-  outputEvent: !type:EventHereticAscension
-
-
 
 ### void path
 - type: hereticRitual
@@ -271,8 +238,6 @@
     minThreshold: -20
   outputKnowledge: WaltzAtTheEndOfTime
   outputEvent: !type:EventHereticAscension
-
-
 
 ### side knowledge
 - type: hereticRitual
@@ -604,9 +569,10 @@
     sprite: ADT/Heretic/Clothing/Belt/curio.rsi
     state: icon
   requiredTags:
-    RodMetal: 3
     Lungs: 1
     UtilityBelt: 1
+  requiredItems:
+    RodMetal: 3
   output:
     UnfathomableCurio: 1
 
@@ -617,7 +583,7 @@
   icon:
     sprite: ADT/Heretic/Entities/eldritch_coin.rsi
     state: heretic
-  requiredTags:
+  requiredItems:
     PreciousBar: 1
   output:
     EldritchCoin: 1
@@ -630,9 +596,10 @@
     sprite: ADT/Heretic/Entities/lionhunter-icon.rsi
     state: base
   requiredTags:
-    WoodPlank: 1
     ADTPDA: 1
     Meat: 1
+  requiredItems:
+    WoodPlank: 1
   output:
     WeaponBoltActionLionhunter: 1
 
@@ -671,8 +638,9 @@
     state: icon
   requiredTags:
     HandGrenade: 1
-    Rag: 1
     Trash: 2
+  requiredItems:
+    Rag: 1
   output:
     RustSowerGrenade: 1
 
@@ -816,7 +784,7 @@
   icon:
     sprite: ADT/Heretic/Clothing/Shoes/greaves.rsi
     state: icon
-  requiredTags:
+  requiredItems:
     SilverBar: 2
     HeavyBoots: 1
   output:
@@ -847,6 +815,7 @@
     state: mirror
   requiredTags:
     Eyes: 1
+  requiredItems:
     SilverBar: 5
   output:
     HereticMiraculousMirror: 1
@@ -899,6 +868,7 @@
     state: icon
   requiredTags:
     Paper: 1
+  requiredItems:
     MedicalGloves: 1
   output:
     HereticPaintingBeauty: 1
@@ -940,6 +910,7 @@
   requiredTags:
     Ash: 1
     Book: 1
+  requiredItems:
     Bonfire: 1
   output:
     MobGhoulAshSpirit: 1
@@ -954,8 +925,9 @@
   limit: 1
   requiredTags:
     WinterCoat: 1
-    MedicalGloves: 1
     SoulBottle: 1
+  requiredItems:
+    MedicalGloves: 1
   customBehaviors:
   - !type:RitualShatteredBehavior
   output:

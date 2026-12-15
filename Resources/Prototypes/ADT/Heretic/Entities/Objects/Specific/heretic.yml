@@ -397,38 +397,6 @@
     - HereticItem
 
 - type: entity
-  parent: BaseMagicContraband
-  id: HereticOgBookBarrier
-  name: labyrinth pages
-  description: A storm of writhing pages. It repels the unfaithful.
-  categories: [ HideSpawnMenu ]
-  save: false
-  components:
-  - type: Sprite
-    sprite: ADT/Heretic/Entities/paper_wall.rsi
-    state: icon
-    drawdepth: Effects
-  - type: HereticOgBookBarrier
-  - type: TimedDespawn
-    lifetime: 60
-  - type: Physics
-    bodyType: Static
-    canCollide: false
-  - type: Fixtures
-    fixtures:
-      fix1:
-        shape:
-          !type:PhysShapeCircle
-          radius: 0.5
-        layer:
-        - WallLayer
-        mask:
-        - MobMask
-        density: 1000
-        hard: false
-  - type: Clickable
-
-- type: entity
   parent: [ BaseItem, BaseMagicContraband ]
   id: HereticRaggedSword
   name: ragged sword

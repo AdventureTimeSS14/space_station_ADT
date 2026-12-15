@@ -21,6 +21,18 @@
       components:
       - MobState
     event: !type:EventHereticMindGate
+      selfDamage:
+        types:
+          Cellular: 20
+      targetDamage:
+        types:
+          Asphyxiation: 30
+          Cellular: 30
+      statuses:
+      - MoonConfusedStatusEffect
+      - StatusEffectMuted
+      - StatusEffectBlindness
+      - StatusEffectSlurred
   - type: HereticAction
     requireMagicItem: true
   - type: SpeakOnAction

@@ -19,6 +19,10 @@
           False: { state: crucible }
   - type: Appearance
   - type: MawedCrucible
+    potions:
+    - PotionCrucibleSoul
+    - PotionDuskDawn
+    - PotionWoundedSoldier
   - type: PointLight
     enabled: true
     radius: 2

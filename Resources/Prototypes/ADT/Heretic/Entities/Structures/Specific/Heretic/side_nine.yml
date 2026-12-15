@@ -17,6 +17,8 @@
     state: painting3
   - type: HereticPainting
     kind: Weeping
+    hereticExamine: heretic-painting-weeping-heretic
+    heathenExamine: heretic-painting-weeping-heathen
   - type: ActivatableUI
     key: enum.PaintingCurseUiKey.Key
   - type: UserInterface
@@ -35,6 +37,8 @@
     state: painting6
   - type: HereticPainting
     kind: Desire
+    hereticExamine: heretic-painting-desire-heretic
+    heathenExamine: heretic-painting-desire-heathen
   - type: ActivatableUI
     key: enum.PaintingCurseUiKey.Key
   - type: UserInterface
@@ -53,6 +57,8 @@
     state: painting9
   - type: HereticPainting
     kind: Vines
+    hereticExamine: heretic-painting-vines-heretic
+    heathenExamine: heretic-painting-vines-heathen
   - type: ActivatableUI
     key: enum.PaintingCurseUiKey.Key
   - type: UserInterface
@@ -71,6 +77,12 @@
     state: painting14
   - type: HereticPainting
     kind: Beauty
+    hereticExamine: heretic-painting-beauty-heretic
+    heathenExamine: heretic-painting-beauty-heathen
+    effects:
+      scratchDamage:
+        types:
+          Blunt: 3
   - type: ActivatableUI
     key: enum.PaintingCurseUiKey.Key
   - type: UserInterface
@@ -89,6 +101,8 @@
     state: painting18
   - type: HereticPainting
     kind: Rust
+    hereticExamine: heretic-painting-rust-heretic
+    heathenExamine: heretic-painting-rust-heathen
   - type: ActivatableUI
     key: enum.PaintingCurseUiKey.Key
   - type: UserInterface

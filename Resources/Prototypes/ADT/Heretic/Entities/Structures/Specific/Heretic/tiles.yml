@@ -40,11 +40,13 @@
           - ItemMask
         density: 1000
         hard: false
-  - type: HereticAshFire
+  - type: DamageContacts
+    damage:
+      types:
+        Heat: 2
   - type: Tag
     tags:
       - HideContextMenu
-      - HereticAshFire
 
 - type: entity
   id: TileHereticVoid

@@ -1,5 +1,5 @@
 - type: entity
-  parent: MobGhoulStalker
+  parent: [ SimpleMobBase, MobCombat ]
   id: MobMoonIllusion
   name: ringleader echo
   description: A shimmering echo of the ringleader.
@@ -8,6 +8,9 @@
   - type: TimedDespawn
     lifetime: 30
   - type: MoonIllusion
+    damage:
+      types:
+        Cellular: 50
   - type: Sprite
     sprite: ADT/Heretic/Mobs/hint.rsi
     state: smol_progenitor

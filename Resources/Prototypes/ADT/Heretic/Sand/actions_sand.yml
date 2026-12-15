@@ -15,6 +15,9 @@
     - state: sand_release
   - type: InstantAction
     event: !type:HereticSandReleaseEvent
+      damage:
+        types:
+          Blunt: 20
   - type: HereticAction
     requireMagicItem: true
 
@@ -87,6 +90,9 @@
     range: 5
   - type: WorldTargetAction
     event: !type:HereticSandBurialEvent
+      damage:
+        types:
+          Blunt: 28
   - type: HereticAction
     requireMagicItem: true
 
@@ -110,5 +116,8 @@
     range: 5
   - type: WorldTargetAction
     event: !type:HereticSandFinalEvent
+      damage:
+        types:
+          Blunt: 40
   - type: HereticAction
     requireMagicItem: true

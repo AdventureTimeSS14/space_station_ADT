@@ -207,6 +207,9 @@
     sprite: Objects/Materials/ingots.rsi
     state: gold
   name: heretic-guide-tag-PreciousBar
+  entities:
+  - IngotGold
+  - IngotSilver
 
 - type: hereticRitualItem
   id: GoldBar
@@ -214,6 +217,8 @@
     sprite: Objects/Materials/ingots.rsi
     state: gold
   name: heretic-guide-tag-GoldBar
+  entities:
+  - IngotGold
 
 - type: hereticRitualItem
   id: SilverBar
@@ -221,6 +226,8 @@
     sprite: Objects/Materials/ingots.rsi
     state: silver
   name: heretic-guide-tag-SilverBar
+  entities:
+  - IngotSilver
 
 - type: hereticRitualItem
   id: RodMetal
@@ -228,6 +235,8 @@
     sprite: Objects/Materials/parts.rsi
     state: rods
   name: heretic-guide-tag-RodMetal
+  entities:
+  - PartRodMetal
 
 - type: hereticRitualItem
   id: HeavyBoots
@@ -235,6 +244,9 @@
     sprite: Clothing/Shoes/Boots/magboots.rsi
     state: icon
   name: heretic-guide-tag-HeavyBoots
+  entities:
+  - ClothingShoesBootsCombat
+  - ClothingShoesBootsMagBase
 
 - type: hereticRitualItem
   id: WoodPlank
@@ -242,6 +254,8 @@
     sprite: Objects/Materials/materials.rsi
     state: wood
   name: heretic-guide-tag-WoodPlank
+  entities:
+  - MaterialWoodPlank
 
 - type: hereticRitualItem
   id: MedicalGloves
@@ -249,6 +263,9 @@
     sprite: Clothing/Hands/Gloves/latex.rsi
     state: icon
   name: heretic-guide-tag-MedicalGloves
+  entities:
+  - ClothingHandsGlovesLatex
+  - ClothingHandsGlovesNitrile
 
 - type: hereticRitualItem
   id: Bonfire
@@ -256,20 +273,8 @@
     sprite: Structures/Decoration/bonfire.rsi
     state: bonfire
   name: heretic-guide-tag-Bonfire
-
-- type: hereticRitualItem
-  id: Hand
-  icon:
-    sprite: Mobs/Species/Human/organs.rsi
-    state: muscle
-  name: heretic-guide-tag-Hand
-
-- type: hereticRitualItem
-  id: IdCard
-  icon:
-    sprite: Objects/Misc/id_cards.rsi
-    state: gold
-  name: heretic-guide-tag-IdCard
+  entities:
+  - BaseBonfire
 
 - type: hereticRitualItem
   id: HereticBlade
@@ -291,6 +296,8 @@
     sprite: Objects/Specific/Janitorial/rag.rsi
     state: rag
   name: heretic-guide-tag-Rag
+  entities:
+  - RagItem
 
 - type: hereticRitualItem
   id: ADTLighter

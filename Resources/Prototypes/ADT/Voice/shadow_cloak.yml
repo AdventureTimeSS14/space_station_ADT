@@ -34,3 +34,9 @@
       collection: HissGasp
     DefaultDeathgasp:
       path: /Audio/ADT/Heretic/hiss/lowHiss1.ogg
+
+- type: speechVerb
+  id: Hiss
+  name: chat-speech-verb-name-hiss
+  speechVerbStrings:
+  - chat-speech-verb-reptilian-1

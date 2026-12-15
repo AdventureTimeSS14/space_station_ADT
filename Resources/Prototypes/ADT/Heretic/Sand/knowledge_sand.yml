@@ -39,7 +39,7 @@
   id: SandHaste
   path: Sand
   stage: 6
-  event: !type:HereticSandHasteEvent
+  event: !type:HereticKnowledgeEvent
     addedComponents:
     - type: SandHaste
 
@@ -80,3 +80,14 @@
   event: !type:HereticAscensionSandEvent
     addedComponents:
     - type: SandSlowtime
+      mobSlowCurve:
+      - distance: 0
+        multiplier: 0.2
+      - distance: 6
+        multiplier: 0.4
+      - distance: 8
+        multiplier: 0.6
+      - distance: 10
+        multiplier: 0.8
+      - distance: 20
+        multiplier: 1

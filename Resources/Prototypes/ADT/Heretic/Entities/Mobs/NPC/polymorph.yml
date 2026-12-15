@@ -96,7 +96,7 @@
 
 # heretic ascend flesh form
 - type: entity
-  parent: [ BaseMob, BaseSlicingRefinable, MobBloodstream ]
+  parent: [ BaseMob, BaseSlicingRefinable ]
   id: MobHereticFleshAscend
   name: eldritch horror
   description: An incomprehensible mess of limbs and eyes. You can feel it's stare into your soul.
@@ -156,50 +156,32 @@
     hidden: false
     altDisarm: false
     autoAttack: true
-    attackRate: 3
+    attackRate: 2.5
     damage:
       types:
-       Blunt: 30
-       Structural: 85
+       Blunt: 20
+       Structural: 60
     soundHit:
       collection: Punch
     animation: WeaponArcFist
-  - type: Bloodstream
-    bloodReferenceSolution:
-      reagents:
-      - ReagentId: Blood
-        Quantity: 650
-    bleedReductionAmount: 5
   - type: Devourer
-    devourAction: ActionHereticFleshDevour
     foodPreferenceWhitelist:
       components:
-      - MobState
+      - HumanoidProfile
     stomachStorageWhitelist:
       components:
       - MobState
-      - Item
     chemical: Ichor
-    healRate: 25.0
-    soundDevour: /Audio/ADT/Heretic/eatfood.ogg
-    soundStructureDevour: /Audio/ADT/Heretic/goresplat.ogg
+    healRate: 15.0
     whitelist:
       components:
       - MobState
       - Door
-      - Item
       - Wall
   - type: Metabolizer
     solutionOnBody: false
     updateInterval: 0.25
     metabolizerTypes: [ Dragon ]
-    stages: [ Bloodstream ]
-    solutions:
-      Bloodstream:
-        solutionName: bloodstream
-        solutionOnBody: false
-        transferSolutionName: metabolites
-        transferSolutionOnBody: false
   - type: ToolRefinable
     refineResult:
     - id: RandomAnomalySpawner

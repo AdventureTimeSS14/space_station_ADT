@@ -31,10 +31,10 @@
     sides:
     - name: eldritch-coin-side-heretic
       spriteState: heretic
-      effect: toggle_doors
+      effect: OpenDoor
     - name: eldritch-coin-side-blade
       spriteState: blade
-      effect: toggle_bolts
+      effect: ToggleBolts
 
 - type: entity
   parent: [ ClothingBeltStorageBase, BaseMagicContraband ]

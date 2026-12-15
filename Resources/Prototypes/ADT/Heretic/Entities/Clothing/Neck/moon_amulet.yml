@@ -17,6 +17,17 @@
     color: "#998989"
     highlightOnly: true
   - type: MoonAmulet
+    objectDamage:
+      types:
+        Heat: 30
+    convertedDamage:
+      types:
+        Cellular: 25
+    convertHeal:
+      types:
+        Blunt: -50
+        Slash: -50
+        Heat: -50
   - type: Tag
     tags:
     - HereticItem

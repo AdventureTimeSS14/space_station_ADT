@@ -56,9 +56,22 @@
         sound:
           path: /Audio/ADT/Heretic/runebreak.ogg
   - type: SandHourglass
+    impactDamage:
+      types:
+        Blunt: 32
   - type: Tag
     tags:
     - HideContextMenu
+
+- type: entity
+  parent: SandHourglass
+  id: SandHourglassNoon
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: SandHourglass
+    impactDamage:
+      types:
+        Blunt: 44
 
 - type: entity
   id: SandAnchor
@@ -119,6 +132,8 @@
   name: unspent hour
   description: An hourglass in a mound of sand marks a point of return for five seconds, its grains flowing upward. Break it or strike it with a holy sword to close the way back.
   components:
+  - type: TimedDespawn
+    lifetime: 5
   - type: Destructible
     thresholds:
     - trigger:
@@ -266,3 +281,10 @@
   - type: Tag
     tags:
     - HideContextMenu
+
+- type: soundCollection
+  id: SandCountdown
+  files:
+  - /Audio/ADT/Heretic/sand_countdown_1.ogg
+  - /Audio/ADT/Heretic/sand_countdown_2.ogg
+  - /Audio/ADT/Heretic/sand_countdown_3.ogg

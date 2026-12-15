@@ -77,7 +77,7 @@
 
   # Побочные умения
 
-  Помимо предметов и миньонов, побочные знания дают умения. У них нет отдельного ритуала: они покупаются прямо в каталоге.
+  Помимо предметов и миньонов, побочные знания дают умения. У них нет отдельного ритуала, они покупаются прямо в каталоге.
 
   [color=#ebcb8b][bold]Фазовый сдвиг[/bold][/color] позволяет на 8 секунд уйти в фазу. Работает [bold]только в открытом космосе[/bold] или на улице с низким давлением, в руках появятся эфирные длани мансуса.
 
@@ -85,5 +85,5 @@
 
   # Ритуалы путей
 
-  Ритуалы конкретных путей лежат на страницах самих путей: [textlink="Пепел" link="ADTHereticPathAsh"], [textlink="Клинок" link="ADTHereticPathBlade"], [textlink="Плоть" link="ADTHereticPathFlesh"], [textlink="Пустота" link="ADTHereticPathVoid"], [textlink="Ржавчина" link="ADTHereticPathRust"], [textlink="Космос" link="ADTHereticPathCosmos"], [textlink="Замок" link="ADTHereticPathLock"], [textlink="Луна" link="ADTHereticPathMoon"], [textlink="Песок" link="ADTHereticPathSand"].
+  Ритуалы конкретных путей лежат на страницах самих путей, [textlink="Пепел" link="ADTHereticPathAsh"], [textlink="Клинок" link="ADTHereticPathBlade"], [textlink="Плоть" link="ADTHereticPathFlesh"], [textlink="Пустота" link="ADTHereticPathVoid"], [textlink="Ржавчина" link="ADTHereticPathRust"], [textlink="Космос" link="ADTHereticPathCosmos"], [textlink="Замок" link="ADTHereticPathLock"], [textlink="Луна" link="ADTHereticPathMoon"], [textlink="Песок" link="ADTHereticPathSand"].
 </Document>

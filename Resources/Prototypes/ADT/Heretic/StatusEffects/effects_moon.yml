@@ -8,8 +8,9 @@
   - type: GrantComponentsStatusEffect
     components:
     - type: MoonConverted
+      status: MoonConvertedStatusEffect
+      releaseThreshold: 75
     - type: MoonInsanityOverlay
-  - type: MoonConverted
 
 - type: entity
   parent: MobStatusEffectBase
@@ -19,9 +20,6 @@
   - type: StatusEffectAlert
     alert: MoonSlept
   - type: ForcedSleepingStatusEffect
-  - type: GrantComponentsStatusEffect
-    components:
-    - type: MoonSlept
 
 - type: entity
   parent: StatusEffectBase
@@ -34,6 +32,7 @@
   - type: GrantComponentsStatusEffect
     components:
     - type: MoonConfused
+    - type: ADTInvertMovement
 
 - type: entity
   parent: MobStatusEffectBase
@@ -45,6 +44,10 @@
   - type: GrantComponentsStatusEffect
     components:
     - type: MoonMarkStatus
+      status: MoonMarkStatusEffect
+      releaseThreshold: 15
+      releasePopup: heretic-moon-mark-release
+    - type: Pacified
 
 - type: entity
   parent: StatusEffectSlowdown
@@ -59,6 +62,8 @@
   - type: GrantComponentsStatusEffect
     components:
     - type: MoonParadeStatus
+      status: MoonParadeStatusEffect
+      releaseThreshold: 50
 
 - type: entity
   parent: MobStatusEffectBase
@@ -69,7 +74,6 @@
     alert: MoonHide
   - type: GrantComponentsStatusEffect
     components:
-    - type: MoonGraspHide
     - type: Stealth
       enabled: true
       minVisibility: -1

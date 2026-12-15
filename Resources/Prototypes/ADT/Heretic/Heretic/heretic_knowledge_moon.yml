@@ -7,16 +7,30 @@
   event: !type:HereticKnowledgeEvent
     addedComponents:
     - type: MoonPassive
+      blockedStatuses:
+      - StatusEffectForcedSleeping
+      - StatusEffectNewbornEther
+      blockedOldStatuses:
+      - ForcedSleep
+      rechargedActions:
+      - ActionHereticMindGate
+      - ActionHereticLunarParade
+      - ActionHereticRingleadersRise
+      bladeDamage:
+        types:
+          Cellular: 10
+      bladeWeakenedDamage:
+        types:
+          Cellular: 25
+      markDamage:
+        types:
+          Cellular: 25
     - type: HereticSanity
 
 - type: hereticKnowledge
   id: GraspOfMoon
   path: Moon
   stage: 2
-  event: !type:HereticKnowledgeEvent
-    addedComponents:
-    - type: MoonPassive
-    - type: HereticSanity
 
 - type: hereticKnowledge
   id: MarkOfMoon
@@ -68,6 +82,12 @@
   path: Moon
   stage: 10
   event: !type:HereticAscensionMoonEvent
+    addedComponents:
+    - type: MoonAscensionAura
+      mindShieldBlast:
+        types:
+          Blunt: 100
+          Piercing: 100
 
 - type: hereticKnowledge
   id: ArmorerRitualMoon
