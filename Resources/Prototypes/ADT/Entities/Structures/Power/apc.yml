@@ -9,3 +9,11 @@
     tags:
     - Structure
     - ADTPowerEventImmune
+
+- type: entity
+  parent: ADTAPCHardened
+  id: ADTAPCHardenedRecharging
+  suffix: Hardened, DEBUG, AutoRecharge
+  components:
+  - type: BatterySelfRecharger
+    autoRechargeRate: 50000
