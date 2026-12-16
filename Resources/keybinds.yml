@@ -682,7 +682,7 @@ binds:
   allowSubCombs: true
 - function: PosingShift
   type: State
-  key: R
+  key: r
 - function: PosingOffsetLeft
   type: State
   key: A

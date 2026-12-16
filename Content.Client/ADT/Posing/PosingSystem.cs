@@ -26,8 +26,8 @@ public sealed partial class PosingSystem : SharedPosingSystem
     private const string PosingContext = "posing";
     private const string FallbackContext = "human";
 
-    private readonly Dictionary<EntityUid, PoseVisual> _desiredPoses = new();
-    private readonly Dictionary<EntityUid, PoseVisual> _appliedPoses = new();
+    private readonly Dictionary<EntityUid, Angle> _desiredAngles = new();
+    private readonly Dictionary<EntityUid, Angle> _appliedAngles = new();
 
     private string? _previousContext;
 
@@ -198,19 +198,16 @@ public sealed partial class PosingSystem : SharedPosingSystem
             SetRepeatEntity(component.Shifting ? uid : EntityUid.Invalid);
         }
 
-        var pose = new PoseVisual(
-            component.DefaultOffset + component.CurrentOffset,
-            Angle.FromDegrees(component.DefaultAngle) + component.CurrentAngle);
-
-        if (pose.Offset != Vector2.Zero || pose.Angle != Angle.Zero)
-            _desiredPoses[uid] = pose;
+        var angle = Angle.FromDegrees(component.DefaultAngle) + component.CurrentAngle;
+        if (angle != Angle.Zero)
+            _desiredAngles[uid] = angle;
         else
-            _desiredPoses.Remove(uid);
+            _desiredAngles.Remove(uid);
     }
 
     protected override void OnPosingRemoved(EntityUid uid, PosingComponent component)
     {
-        _desiredPoses.Remove(uid);
+        _desiredAngles.Remove(uid);
 
         if (uid == _playerManager.LocalEntity)
         {
@@ -218,15 +215,12 @@ public sealed partial class PosingSystem : SharedPosingSystem
             SetRepeatEntity(EntityUid.Invalid);
         }
 
-        if (_appliedPoses.Remove(uid, out var applied) &&
+        if (_appliedAngles.Remove(uid, out var applied) &&
+            applied != Angle.Zero &&
             !TerminatingOrDeleted(uid) &&
             TryComp<SpriteComponent>(uid, out var sprite))
         {
-            if (applied.Offset != Vector2.Zero)
-                _sprite.SetOffset((uid, sprite), sprite.Offset - applied.Offset);
-
-            if (applied.Angle != Angle.Zero)
-                _sprite.SetRotation((uid, sprite), sprite.Rotation - applied.Angle);
+            _sprite.SetRotation((uid, sprite), sprite.Rotation - applied);
         }
     }
 
@@ -269,74 +263,46 @@ public sealed partial class PosingSystem : SharedPosingSystem
 
     internal void StripAppliedPoses()
     {
-        if (_appliedPoses.Count == 0)
+        if (_appliedAngles.Count == 0)
             return;
 
-        foreach (var (uid, applied) in _appliedPoses)
+        foreach (var (uid, applied) in _appliedAngles)
         {
             if (TerminatingOrDeleted(uid) || !TryComp<SpriteComponent>(uid, out var sprite))
                 continue;
 
-            if (applied.Offset != Vector2.Zero)
-                _sprite.SetOffset((uid, sprite), sprite.Offset - applied.Offset);
-
-            if (applied.Angle != Angle.Zero)
-                _sprite.SetRotation((uid, sprite), sprite.Rotation - applied.Angle);
+            if (applied != Angle.Zero)
+                _sprite.SetRotation((uid, sprite), sprite.Rotation - applied);
         }
 
-        _appliedPoses.Clear();
+        _appliedAngles.Clear();
     }
 
     internal void ApplyPoses()
     {
-        if (_desiredPoses.Count == 0)
+        if (_desiredAngles.Count == 0)
             return;
 
-        foreach (var (uid, pose) in _desiredPoses)
+        foreach (var (uid, angle) in _desiredAngles)
         {
             if (TerminatingOrDeleted(uid) || !TryComp<SpriteComponent>(uid, out var sprite))
                 continue;
 
-            if (pose.Offset != Vector2.Zero)
-                _sprite.SetOffset((uid, sprite), sprite.Offset + pose.Offset);
-
-            if (pose.Angle != Angle.Zero)
-                _sprite.SetRotation((uid, sprite), sprite.Rotation + pose.Angle);
-
-            _appliedPoses[uid] = pose;
+            _sprite.SetRotation((uid, sprite), sprite.Rotation + angle);
+            _appliedAngles[uid] = angle;
         }
-    }
-
-    internal Vector2 GetPoseOffset(EntityUid uid)
-    {
-        return _desiredPoses.TryGetValue(uid, out var pose) ? pose.Offset : Vector2.Zero;
-    }
-
-    internal Vector2 GetBaseOffset(EntityUid uid, SpriteComponent sprite)
-    {
-        return _appliedPoses.TryGetValue(uid, out var applied)
-            ? sprite.Offset - applied.Offset
-            : sprite.Offset;
-    }
-
-    internal void SetBaseOffset(EntityUid uid, SpriteComponent sprite, Vector2 offset)
-    {
-        var applied = _appliedPoses.TryGetValue(uid, out var pose) ? pose.Offset : Vector2.Zero;
-        _sprite.SetOffset((uid, sprite), offset + applied);
     }
 
     internal Angle GetBaseRotation(EntityUid uid, SpriteComponent sprite)
     {
-        return _appliedPoses.TryGetValue(uid, out var applied)
-            ? sprite.Rotation - applied.Angle
+        return _appliedAngles.TryGetValue(uid, out var applied)
+            ? sprite.Rotation - applied
             : sprite.Rotation;
     }
 
     internal void SetBaseRotation(EntityUid uid, SpriteComponent sprite, Angle rotation)
     {
-        var applied = _appliedPoses.TryGetValue(uid, out var pose) ? pose.Angle : Angle.Zero;
+        var applied = _appliedAngles.TryGetValue(uid, out var angle) ? angle : Angle.Zero;
         _sprite.SetRotation((uid, sprite), rotation + applied);
     }
-
-    private readonly record struct PoseVisual(Vector2 Offset, Angle Angle);
 }

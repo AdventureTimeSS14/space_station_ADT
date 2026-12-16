@@ -15,6 +15,7 @@ public sealed class WaddleAnimationSystem : SharedWaddleAnimationSystem
     [Dependency] private AnimationPlayerSystem _animation = default!;
     [Dependency] private GravitySystem _gravity = default!;
     [Dependency] private PosingSystem _posing = default!;
+    [Dependency] private SpriteSystem _sprite = default!;
 
     public override void Initialize()
     {
@@ -118,7 +119,7 @@ public sealed class WaddleAnimationSystem : SharedWaddleAnimationSystem
 
         if (TryComp<SpriteComponent>(entity.Owner, out var sprite))
         {
-            _posing.SetBaseOffset(entity.Owner, sprite, Vector2.Zero);
+            _sprite.SetOffset((entity.Owner, sprite), Vector2.Zero);
             _posing.SetBaseRotation(entity.Owner, sprite, Angle.Zero);
         }
     }

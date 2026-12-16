@@ -1,5 +1,4 @@
-﻿using Content.Client.ADT.Posing;
-using Content.Client.Stunnable;
+﻿using Content.Client.Stunnable;
 using Content.Shared.Damage.Components;
 using Content.Shared.Damage.Systems;
 using Content.Shared.Mobs;
@@ -13,8 +12,8 @@ public sealed partial class StaminaSystem : SharedStaminaSystem
 {
     [Dependency] private AnimationPlayerSystem _animation = default!;
     [Dependency] private MobStateSystem _mobState = default!;
-    [Dependency] private StunSystem _stun = default!; // Clientside Stun System
-    [Dependency] private PosingSystem _posing = default!; // ADT-Tweak
+    [Dependency] private SpriteSystem _sprite = default!;
+    [Dependency] private StunSystem _stun = default!; // Clientside Stun System // ADT-Tweak
 
     private const string StaminaAnimationKey = "stamina";
 
@@ -71,7 +70,7 @@ public sealed partial class StaminaSystem : SharedStaminaSystem
         if (_mobState.IsDead(entity))
             return;
 
-        entity.Comp.StartOffset = _posing.GetBaseOffset(entity, sprite);
+        entity.Comp.StartOffset = sprite.Offset;
 
         PlayAnimation((entity, entity.Comp, sprite));
     }
@@ -82,7 +81,7 @@ public sealed partial class StaminaSystem : SharedStaminaSystem
             return;
 
         _animation.Stop(entity.Owner, StaminaAnimationKey);
-        entity.Comp1.StartOffset = _posing.GetBaseOffset(entity, entity.Comp2);
+        entity.Comp1.StartOffset = entity.Comp2.Offset;
     }
 
     private void OnAnimationCompleted(Entity<StaminaComponent> entity, ref AnimationCompletedEvent args)
@@ -94,7 +93,7 @@ public sealed partial class StaminaSystem : SharedStaminaSystem
         if (entity.Comp.AnimationThreshold > entity.Comp.StaminaDamage)
         {
             _animation.Stop(entity.Owner, StaminaAnimationKey);
-            _posing.SetBaseOffset(entity.Owner, sprite, entity.Comp.StartOffset);
+            _sprite.SetOffset((entity, sprite), entity.Comp.StartOffset);
             return;
         }
 

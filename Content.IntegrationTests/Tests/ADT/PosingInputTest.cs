@@ -48,6 +48,11 @@ public sealed class PosingInputTest
         });
         await pair.RunTicksSync(10);
 
+        Vector2 serverBasePos = default;
+        Vector2 clientBasePos = default;
+        await server.WaitPost(() => serverBasePos = server.EntMan.GetComponent<TransformComponent>(mob).LocalPosition);
+        await client.WaitPost(() => clientBasePos = client.EntMan.GetComponent<TransformComponent>(client.PlayerMan.LocalEntity!.Value).LocalPosition);
+
         var cTiming = (IClientGameTiming) client.Timing;
         var inputMan = client.ResolveDependency<IInputManager>();
         var inputSys = client.EntMan.System<InputSystem>();
@@ -83,6 +88,10 @@ public sealed class PosingInputTest
             var comp = server.EntMan.GetComponent<PosingComponent>(mob);
             Assert.That(comp.CurrentOffset.Y, Is.GreaterThan(0f),
                 $"offset={comp.CurrentOffset} buttons={comp.HeldPosingButtons}");
+
+            var xform = server.EntMan.GetComponent<TransformComponent>(mob);
+            Assert.That(xform.LocalPosition.Y - serverBasePos.Y, Is.EqualTo(comp.CurrentOffset.Y).Within(0.01f),
+                "server transform did not follow pose offset");
         });
 
         await Send(ContentKeyFunctions.PosingTiltLeft, BoundKeyState.Down);
@@ -99,6 +108,10 @@ public sealed class PosingInputTest
             var comp = client.EntMan.GetComponent<PosingComponent>(local);
             Assert.That(comp.CurrentOffset.Y, Is.GreaterThan(0f));
             Assert.That(comp.CurrentAngle.Degrees, Is.GreaterThan(0f));
+
+            var xform = client.EntMan.GetComponent<TransformComponent>(local);
+            Assert.That(xform.LocalPosition.Y - clientBasePos.Y, Is.EqualTo(comp.CurrentOffset.Y).Within(0.01f),
+                "client transform did not follow pose offset");
         });
 
         await Send(ContentKeyFunctions.PosingOffsetUp, BoundKeyState.Up);
@@ -153,6 +166,12 @@ public sealed class PosingInputTest
             var comp = client.EntMan.GetComponent<PosingComponent>(local);
             Assert.That(comp.CurrentOffset.X, Is.GreaterThan(0f));
             Assert.That(comp.CurrentAngle.Degrees, Is.LessThan(angleBefore));
+
+            var xform = client.EntMan.GetComponent<TransformComponent>(local);
+            Assert.That(xform.LocalPosition.X - clientBasePos.X, Is.EqualTo(comp.CurrentOffset.X).Within(0.01f),
+                "client transform did not follow pose offset X");
+            Assert.That(xform.LocalPosition.Y - clientBasePos.Y, Is.EqualTo(comp.CurrentOffset.Y).Within(0.01f),
+                "client transform did not follow pose offset Y");
 
             var sprite = client.EntMan.GetComponent<SpriteComponent>(local);
             var rotationVisuals = client.EntMan.GetComponent<RotationVisualsComponent>(local);
@@ -229,12 +248,16 @@ public sealed class PosingInputTest
             var local = client.PlayerMan.LocalEntity!.Value;
             var comp = client.EntMan.GetComponent<PosingComponent>(local);
             var sprite = client.EntMan.GetComponent<SpriteComponent>(local);
+            var xform = client.EntMan.GetComponent<TransformComponent>(local);
             var rotationVisuals = client.EntMan.GetComponent<RotationVisualsComponent>(local);
-            var expectedOffset = comp.DefaultOffset + comp.CurrentOffset;
             var expectedRotation = rotationVisuals.VerticalRotation + comp.CurrentAngle;
 
-            Assert.That(sprite.Offset.X, Is.EqualTo(expectedOffset.X).Within(0.001f), "animation reset pose offset X");
-            Assert.That(sprite.Offset.Y, Is.EqualTo(expectedOffset.Y).Within(0.001f), "animation reset pose offset Y");
+            Assert.That(sprite.Offset.X, Is.EqualTo(0f).Within(0.001f), "animation reset pose offset X");
+            Assert.That(sprite.Offset.Y, Is.EqualTo(0f).Within(0.001f), "animation reset pose offset Y");
+            Assert.That(xform.LocalPosition.X - clientBasePos.X, Is.EqualTo(comp.CurrentOffset.X).Within(0.01f),
+                "animation reset pose position X");
+            Assert.That(xform.LocalPosition.Y - clientBasePos.Y, Is.EqualTo(comp.CurrentOffset.Y).Within(0.01f),
+                "animation reset pose position Y");
             Assert.That(sprite.Rotation.Degrees, Is.EqualTo(expectedRotation.Degrees).Within(0.01f),
                 "animation reset pose tilt");
         });
@@ -251,6 +274,10 @@ public sealed class PosingInputTest
             Assert.That(comp.Shifting, Is.False, "stun did not reset shift");
             Assert.That(comp.CurrentOffset, Is.EqualTo(Vector2.Zero));
             Assert.That(comp.CurrentAngle, Is.EqualTo(Angle.Zero));
+
+            var xform = server.EntMan.GetComponent<TransformComponent>(mob);
+            Assert.That(xform.LocalPosition.X, Is.EqualTo(serverBasePos.X).Within(0.01f), "stun did not reset server pose position X");
+            Assert.That(xform.LocalPosition.Y, Is.EqualTo(serverBasePos.Y).Within(0.01f), "stun did not reset server pose position Y");
         });
         await client.WaitPost(() =>
         {
@@ -263,6 +290,10 @@ public sealed class PosingInputTest
             var sprite = client.EntMan.GetComponent<SpriteComponent>(local);
             Assert.That(sprite.Offset.X, Is.EqualTo(0f).Within(0.001f), "stun did not reset sprite offset X");
             Assert.That(sprite.Offset.Y, Is.EqualTo(0f).Within(0.001f), "stun did not reset sprite offset Y");
+
+            var xform = client.EntMan.GetComponent<TransformComponent>(local);
+            Assert.That(xform.LocalPosition.X, Is.EqualTo(clientBasePos.X).Within(0.01f), "stun did not reset client pose position X");
+            Assert.That(xform.LocalPosition.Y, Is.EqualTo(clientBasePos.Y).Within(0.01f), "stun did not reset client pose position Y");
         });
 
         await Send(ContentKeyFunctions.PosingShift, BoundKeyState.Up);

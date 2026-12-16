@@ -210,6 +210,10 @@ namespace Content.Client.Options.UI.Tabs
             AddButton(ContentKeyFunctions.Unbuckle); // ADT-Tweak
             AddButton(ContentKeyFunctions.DrawBackItem); // ADT-Tweak
             AddButton(ContentKeyFunctions.PosingShift); // ADT-Tweak
+            AddButton(ContentKeyFunctions.PosingOffsetLeft); // ADT-Tweak
+            AddButton(ContentKeyFunctions.PosingOffsetRight); // ADT-Tweak
+            AddButton(ContentKeyFunctions.PosingOffsetUp); // ADT-Tweak
+            AddButton(ContentKeyFunctions.PosingOffsetDown); // ADT-Tweak
             AddButton(ContentKeyFunctions.PosingTiltLeft); // ADT-Tweak
             AddButton(ContentKeyFunctions.PosingTiltRight); // ADT-Tweak
 
