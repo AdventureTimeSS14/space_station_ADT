@@ -57,7 +57,7 @@
     - tatorlight
   name: traitorlight-title
   description: traitorlight-description
-  showInVote: false
+  showInVote: true
   rules:
     - TraitorLightGameRule
     - ExtendedStationEventScheduler
