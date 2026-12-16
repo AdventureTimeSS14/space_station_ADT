@@ -55,6 +55,7 @@ namespace Content.Server.Voting
         public NetEntity? TargetEntity = null;
 
         public Dictionary<int, int> BonusVotes = new(); // ADT-Tweak
+        public HashSet<int> DisabledOptions = new(); // ADT-Tweak
 
         /// <summary>
         ///     Sets <see cref="InitiatorPlayer"/> and <see cref="InitiatorText"/>

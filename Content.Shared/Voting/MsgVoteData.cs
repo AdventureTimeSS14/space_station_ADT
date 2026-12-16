@@ -19,6 +19,7 @@ namespace Content.Shared.Voting
         public byte? YourVote;
         public bool DisplayVotes;
         public int TargetEntity;
+        public bool[] DisabledOptions = Array.Empty<bool>(); // ADT-Tweak
 
         public override void ReadFromBuffer(NetIncomingMessage buffer, IRobustSerializer serializer)
         {
@@ -49,6 +50,14 @@ namespace Content.Shared.Voting
             {
                 YourVote = buffer.ReadBoolean() ? buffer.ReadByte() : null;
             }
+
+            // ADT-Tweak-Start
+            DisabledOptions = new bool[Options.Length];
+            for (var i = 0; i < DisabledOptions.Length; i++)
+            {
+                DisabledOptions[i] = buffer.ReadBoolean();
+            }
+            // ADT-Tweak-End
         }
 
         public override void WriteToBuffer(NetOutgoingMessage buffer, IRobustSerializer serializer)
@@ -83,6 +92,13 @@ namespace Content.Shared.Voting
                     buffer.Write(YourVote.Value);
                 }
             }
+
+            // ADT-Tweak-Start
+            for (var i = 0; i < Options.Length; i++)
+            {
+                buffer.Write(i < DisabledOptions.Length && DisabledOptions[i]);
+            }
+            // ADT-Tweak-End
         }
 
         public override NetDeliveryMethod DeliveryMethod => NetDeliveryMethod.ReliableOrdered;
