@@ -1,5 +1,4 @@
 using System.Linq;
-using Content.Server.Heretic.Abilities;
 using Content.Server.Roles;
 using Content.Shared.ADT.Chaplain.Components;
 using Content.Shared.ADT.Heretic.Components;
@@ -35,7 +34,14 @@ public sealed partial class GhoulRevertSystem : EntitySystem
     private static readonly EntProtoId Muted = "StatusEffectMuted";
     private static readonly SoundSpecifier RevertSound = new SoundPathSpecifier("/Audio/Effects/holy.ogg");
 
-    private static readonly Type[] Overwritten = [typeof(NpcFactionMemberComponent), typeof(MobThresholdsComponent)];
+    private static readonly Type[] Restored =
+    [
+        typeof(NpcFactionMemberComponent),
+        typeof(MobThresholdsComponent),
+        typeof(ActiveRadioComponent),
+        typeof(IntrinsicRadioReceiverComponent),
+        typeof(IntrinsicRadioTransmitterComponent),
+    ];
 
     [Dependency] private SharedMindSystem _mind = default!;
     [Dependency] private SharedRoleSystem _role = default!;
@@ -104,18 +110,15 @@ public sealed partial class GhoulRevertSystem : EntitySystem
         {
             EntityManager.AddComponents(uid, proto, removeExisting: false);
 
-            foreach (var type in Overwritten)
+            foreach (var type in Restored)
             {
                 var name = Factory.GetComponentName(type);
                 if (proto.Components.TryGetValue(name, out var entry))
                     EntityManager.AddComponents(uid, new ComponentRegistry { [name] = entry });
+                else
+                    RemComp(uid, type);
             }
         }
-
-        if (TryComp<ActiveRadioComponent>(uid, out var radio))
-            radio.Channels.Remove(HereticAbilitySystem.MansusLinkChannel);
-        if (TryComp<IntrinsicRadioTransmitterComponent>(uid, out var transmitter))
-            transmitter.Channels.Remove(HereticAbilitySystem.MansusLinkChannel);
 
         RemComp<HolyDamageMultiplierComponent>(uid);
         RemComp<HereticBladeUserBonusDamageComponent>(uid);
