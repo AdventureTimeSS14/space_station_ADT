@@ -27,6 +27,8 @@ public sealed partial class PresetRotationManager
     private string? _lastPreset;
     private int _streak;
 
+    private readonly List<(string Preset, bool Counted)> _pendingRounds = new();
+
     private Task _writeTask = Task.CompletedTask;
 
     public bool Loaded => _loaded;
@@ -60,6 +62,18 @@ public sealed partial class PresetRotationManager
             }
 
             _loaded = true;
+
+            if (_pendingRounds.Count > 0)
+            {
+                foreach (var (preset, counted) in _pendingRounds)
+                {
+                    Apply(preset, counted);
+                }
+
+                _pendingRounds.Clear();
+                Save();
+            }
+
             _sawmill.Info($"Loaded preset rotation for server {_server}: last preset {_lastPreset ?? "-"}, intense streak {_streak}.");
         }
         catch (Exception e)
@@ -95,14 +109,23 @@ public sealed partial class PresetRotationManager
 
     public void RoundStarted(string presetId)
     {
-        if (!TryGetRotation(out var rotation))
-            return;
+        var counted = _players.PlayerCount >= _minPlayers;
 
         if (!_loaded)
         {
-            _sawmill.Warning($"Round started with {presetId} before the preset rotation was loaded, skipping it.");
+            _pendingRounds.Add((presetId, counted));
+            _sawmill.Warning($"Round started with {presetId} before the preset rotation was loaded, it will be applied after loading.");
             return;
         }
+
+        Apply(presetId, counted);
+        Save();
+    }
+
+    private void Apply(string presetId, bool counted)
+    {
+        if (!TryGetRotation(out var rotation))
+            return;
 
         _lastPreset = presetId;
 
@@ -112,13 +135,11 @@ public sealed partial class PresetRotationManager
         }
         else if (rotation.Intense.Contains(presetId))
         {
-            if (_players.PlayerCount >= _minPlayers)
+            if (counted)
                 _streak = Math.Min(_streak + 1, Math.Max(1, rotation.StreakLimit));
         }
 
-        _sawmill.Info($"Round started with {presetId} and {_players.PlayerCount} players, intense streak is {_streak}.");
-
-        Save();
+        _sawmill.Info($"Round started with {presetId}, intense streak is {_streak}.");
     }
 
     public void Reset()
