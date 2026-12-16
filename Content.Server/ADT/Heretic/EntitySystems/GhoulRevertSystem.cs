@@ -5,11 +5,14 @@ using Content.Shared.ADT.Chaplain.Components;
 using Content.Shared.ADT.Heretic.Components;
 using Content.Shared.Atmos.Rotting;
 using Content.Shared.Chemistry.EntitySystems;
+using Content.Shared.Chemistry.Reagent;
 using Content.Shared.Heretic;
 using Content.Shared.Interaction;
 using Content.Shared.Mind;
 using Content.Shared.Mobs;
+using Content.Shared.Mobs.Components;
 using Content.Shared.Mobs.Systems;
+using Content.Shared.NPC.Components;
 using Content.Shared.Popups;
 using Content.Shared.Radio.Components;
 using Content.Shared.Roles;
@@ -18,17 +21,21 @@ using Robust.Server.Audio;
 using Robust.Shared.Audio;
 using Robust.Shared.Prototypes;
 
+// Временное решение
+// В случае добавления хирургии break glass
+// (revert https://github.com/AdventureTimeSS14/space_station_ADT/pull/3815)
+
 namespace Content.Server.Heretic.EntitySystems;
 
-public sealed class GhoulRevertSystem : EntitySystem
+public sealed partial class GhoulRevertSystem : EntitySystem
 {
-    private const string HolyWater = "Holywater";
+    private static readonly ProtoId<ReagentPrototype> HolyWater = "Holywater";
     private const int HolyWaterCost = 5;
 
     private static readonly EntProtoId Muted = "StatusEffectMuted";
     private static readonly SoundSpecifier RevertSound = new SoundPathSpecifier("/Audio/Effects/holy.ogg");
 
-    private static readonly string[] Overwritten = ["NpcFactionMember", "MobThresholds"];
+    private static readonly Type[] Overwritten = [typeof(NpcFactionMemberComponent), typeof(MobThresholdsComponent)];
 
     [Dependency] private SharedMindSystem _mind = default!;
     [Dependency] private SharedRoleSystem _role = default!;
@@ -55,6 +62,7 @@ public sealed class GhoulRevertSystem : EntitySystem
 
         EnsureComp<ADTGhoulRevertComponent>(ent);
         RemComp<PerishableComponent>(ent);
+        RemComp<RottingComponent>(ent);
     }
 
     private void OnMobStateChanged(MobStateChangedEvent args)
@@ -96,8 +104,9 @@ public sealed class GhoulRevertSystem : EntitySystem
         {
             EntityManager.AddComponents(uid, proto, removeExisting: false);
 
-            foreach (var name in Overwritten)
+            foreach (var type in Overwritten)
             {
+                var name = Factory.GetComponentName(type);
                 if (proto.Components.TryGetValue(name, out var entry))
                     EntityManager.AddComponents(uid, new ComponentRegistry { [name] = entry });
             }
