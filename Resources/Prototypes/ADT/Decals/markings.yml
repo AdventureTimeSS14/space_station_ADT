@@ -1389,3 +1389,241 @@
   sprite:
     sprite: ADT/Decals/markings.rsi
     state: strip_white_line_w
+
+- type: decal
+  id: ADTGoldBox
+  tags: ["station", "markings"]
+  sprite:
+    sprite: ADT/Decals/gold.rsi
+    state: gold_box
+
+- type: decal
+  id: ADTGoldCornerNe
+  tags: ["station", "markings"]
+  sprite:
+    sprite: ADT/Decals/gold.rsi
+    state: gold_corner_ne
+
+- type: decal
+  id: ADTGoldCornerNw
+  tags: ["station", "markings"]
+  sprite:
+    sprite: ADT/Decals/gold.rsi
+    state: gold_corner_nw
+
+- type: decal
+  id: ADTGoldCornerSe
+  tags: ["station", "markings"]
+  sprite:
+    sprite: ADT/Decals/gold.rsi
+    state: gold_corner_se
+
+- type: decal
+  id: ADTGoldCornerSw
+  tags: ["station", "markings"]
+  sprite:
+    sprite: ADT/Decals/gold.rsi
+    state: gold_corner_sw
+
+- type: decal
+  id: ADTGoldEndE
+  tags: ["station", "markings"]
+  sprite:
+    sprite: ADT/Decals/gold.rsi
+    state: gold_end_e
+
+- type: decal
+  id: ADTGoldEndN
+  tags: ["station", "markings"]
+  sprite:
+    sprite: ADT/Decals/gold.rsi
+    state: gold_end_n
+
+- type: decal
+  id: ADTGoldEndS
+  tags: ["station", "markings"]
+  sprite:
+    sprite: ADT/Decals/gold.rsi
+    state: gold_end_s
+
+- type: decal
+  id: ADTGoldEndW
+  tags: ["station", "markings"]
+  sprite:
+    sprite: ADT/Decals/gold.rsi
+    state: gold_end_w
+
+- type: decal
+  id: ADTGoldInnerNe
+  tags: ["station", "markings"]
+  sprite:
+    sprite: ADT/Decals/gold.rsi
+    state: gold_inner_ne
+
+- type: decal
+  id: ADTGoldInnerNw
+  tags: ["station", "markings"]
+  sprite:
+    sprite: ADT/Decals/gold.rsi
+    state: gold_inner_nw
+
+- type: decal
+  id: ADTGoldInnerSe
+  tags: ["station", "markings"]
+  sprite:
+    sprite: ADT/Decals/gold.rsi
+    state: gold_inner_se
+
+- type: decal
+  id: ADTGoldInnerSw
+  tags: ["station", "markings"]
+  sprite:
+    sprite: ADT/Decals/gold.rsi
+    state: gold_inner_sw
+
+- type: decal
+  id: ADTGoldLineE
+  tags: ["station", "markings"]
+  sprite:
+    sprite: ADT/Decals/gold.rsi
+    state: gold_line_e
+
+- type: decal
+  id: ADTGoldLineN
+  tags: ["station", "markings"]
+  sprite:
+    sprite: ADT/Decals/gold.rsi
+    state: gold_line_n
+
+- type: decal
+  id: ADTGoldLineS
+  tags: ["station", "markings"]
+  sprite:
+    sprite: ADT/Decals/gold.rsi
+    state: gold_line_s
+
+- type: decal
+  id: ADTGoldLineW
+  tags: ["station", "markings"]
+  sprite:
+    sprite: ADT/Decals/gold.rsi
+    state: gold_line_w
+
+- type: decal
+  id: ADTSilverBox
+  tags: ["station", "markings"]
+  sprite:
+    sprite: ADT/Decals/silver.rsi
+    state: silver_box
+
+- type: decal
+  id: ADTSilverCornerNe
+  tags: ["station", "markings"]
+  sprite:
+    sprite: ADT/Decals/silver.rsi
+    state: silver_corner_ne
+
+- type: decal
+  id: ADTSilverCornerNw
+  tags: ["station", "markings"]
+  sprite:
+    sprite: ADT/Decals/silver.rsi
+    state: silver_corner
+
+- type: decal
+  id: ADTSilverCornerSe
+  tags: ["station", "markings"]
+  sprite:
+    sprite: ADT/Decals/silver.rsi
+    state: silver_corner_se
+
+- type: decal
+  id: ADTSilverCornerSw
+  tags: ["station", "markings"]
+  sprite:
+    sprite: ADT/Decals/silver.rsi
+    state: silver_corner_sw
+
+- type: decal
+  id: ADTSilverEndE
+  tags: ["station", "markings"]
+  sprite:
+    sprite: ADT/Decals/silver.rsi
+    state: silver_end_e
+
+- type: decal
+  id: ADTSilverEndN
+  tags: ["station", "markings"]
+  sprite:
+    sprite: ADT/Decals/silver.rsi
+    state: silver_end_n
+
+- type: decal
+  id: ADTSilverEndS
+  tags: ["station", "markings"]
+  sprite:
+    sprite: ADT/Decals/silver.rsi
+    state: silver_end_s
+
+- type: decal
+  id: ADTSilverEndW
+  tags: ["station", "markings"]
+  sprite:
+    sprite: ADT/Decals/silver.rsi
+    state: silver_end_w
+
+- type: decal
+  id: ADTSilverInnerNe
+  tags: ["station", "markings"]
+  sprite:
+    sprite: ADT/Decals/silver.rsi
+    state: silver_inner_ne
+
+- type: decal
+  id: ADTSilverInnerNw
+  tags: ["station", "markings"]
+  sprite:
+    sprite: ADT/Decals/silver.rsi
+    state: silver_inner_nw
+
+- type: decal
+  id: ADTSilverInnerSe
+  tags: ["station", "markings"]
+  sprite:
+    sprite: ADT/Decals/silver.rsi
+    state: silver_inner_se
+
+- type: decal
+  id: ADTSilverInnerSw
+  tags: ["station", "markings"]
+  sprite:
+    sprite: ADT/Decals/silver.rsi
+    state: silver_inner_sw
+
+- type: decal
+  id: ADTSilverLineE
+  tags: ["station", "markings"]
+  sprite:
+    sprite: ADT/Decals/silver.rsi
+    state: silver_line_e
+
+- type: decal
+  id: ADTSilverLineN
+  tags: ["station", "markings"]
+  sprite:
+    sprite: ADT/Decals/silver.rsi
+    state: silver_line_n
+
+- type: decal
+  id: ADTSilverLineS
+  tags: ["station", "markings"]
+  sprite:
+    sprite: ADT/Decals/silver.rsi
+    state: silver_line_s
+
+- type: decal
+  id: ADTSilverLineW
+  tags: ["station", "markings"]
+  sprite:
+    sprite: ADT/Decals/silver.rsi
+    state: silver_line_w

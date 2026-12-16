@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "taken from SS1984 https://github.com/ss220-space/Paradise and tgstation at 606005645d3a14c4439e5ce14785650121b22678 and modified by Lost Paradise MRP, Modified by Etvy to Adventure(dirt_line_nwse, dirt_line_swne)",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+        {
+            "name": "silver_box"
+        },
+        {
+            "name": "silver_corner"
+        },
+        {
+            "name": "silver_corner_ne"
+        },
+        {
+            "name": "silver_corner_se"
+        },
+        {
+            "name": "silver_corner_sw"
+        },
+        {
+            "name": "silver_end_e"
+        },
+        {
+            "name": "silver_end_n"
+        },
+        {
+            "name": "silver_end_s"
+        },
+        {
+            "name": "silver_end_w"
+        },
+        {
+            "name": "silver_inner_ne"
+        },
+        {
+            "name": "silver_inner_nw"
+        },
+        {
+            "name": "silver_inner_se"
+        },
+        {
+            "name": "silver_inner_sw"
+        },
+        {
+            "name": "silver_line_e"
+        },
+        {
+            "name": "silver_line_n"
+        },
+        {
+            "name": "silver_line_s"
+        },
+        {
+            "name": "silver_line_w"
+        }
+    ]
+}
