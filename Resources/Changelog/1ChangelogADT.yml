@@ -18378,3 +18378,10 @@ Entries:
     id: 2189
     pr_number: 3793
     time: '2026-12-15T14:20:54Z'
+  - author: Inconnu
+    changes:
+      - {message: Добавлены лайт-предатели в голосование за режим., type: Add}
+      - {message: Добавлена исключающая ротация игровых режимов., type: Tweak}
+    id: 2190
+    pr_number: 3816
+    time: '2026-12-16T15:52:03Z'
