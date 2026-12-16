@@ -44,13 +44,13 @@ public sealed class KeybindConflictChecker
         },
         ["posing"] = new[]
         {
-            ContentKeyFunctions.TogglePosing,
+            ContentKeyFunctions.PosingShift,
             ContentKeyFunctions.PosingOffsetUp,
             ContentKeyFunctions.PosingOffsetDown,
             ContentKeyFunctions.PosingOffsetLeft,
             ContentKeyFunctions.PosingOffsetRight,
-            ContentKeyFunctions.PosingRotatePositive,
-            ContentKeyFunctions.PosingRotateNegative,
+            ContentKeyFunctions.PosingTiltLeft,
+            ContentKeyFunctions.PosingTiltRight,
         },
     };
 

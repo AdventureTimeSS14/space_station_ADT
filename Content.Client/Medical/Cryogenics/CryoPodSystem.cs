@@ -1,4 +1,5 @@
 ﻿using System.Numerics;
+using Content.Client.ADT.Posing;
 using Content.Shared.Medical.Cryogenics;
 using Robust.Client.GameObjects;
 
@@ -7,6 +8,7 @@ namespace Content.Client.Medical.Cryogenics;
 public sealed partial class CryoPodSystem : SharedCryoPodSystem
 {
     [Dependency] private SpriteSystem _sprite = default!;
+    [Dependency] private PosingSystem _posing = default!; // ADT-Tweak
 
     public override void Initialize()
     {
@@ -24,8 +26,10 @@ public sealed partial class CryoPodSystem : SharedCryoPodSystem
             return;
         }
 
-        component.PreviousOffset = spriteComponent.Offset;
-        _sprite.SetOffset((uid, spriteComponent), new Vector2(0, 1));
+        // ADT-Tweak start
+        component.PreviousOffset = _posing.GetBaseOffset(uid, spriteComponent);
+        _posing.SetBaseOffset(uid, spriteComponent, new Vector2(0, 1));
+        // ADT-Tweak end
     }
 
     private void OnCryoPodRemoval(EntityUid uid, InsideCryoPodComponent component, ComponentRemove args)
@@ -35,7 +39,7 @@ public sealed partial class CryoPodSystem : SharedCryoPodSystem
             return;
         }
 
-        _sprite.SetOffset((uid, spriteComponent), component.PreviousOffset);
+        _posing.SetBaseOffset(uid, spriteComponent, component.PreviousOffset); // ADT-Tweak
     }
 
     private void OnAppearanceChange(EntityUid uid, CryoPodComponent component, ref AppearanceChangeEvent args)

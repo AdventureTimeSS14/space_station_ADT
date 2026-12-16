@@ -1,4 +1,5 @@
 using System.Numerics;
+using Content.Client.ADT.Posing;
 using Content.Shared.Jittering;
 using Robust.Client.Animations;
 using Robust.Client.GameObjects;
@@ -10,7 +11,7 @@ namespace Content.Client.Jittering
     {
         [Dependency] private IRobustRandom _random = default!;
         [Dependency] private AnimationPlayerSystem _animationPlayer = default!;
-        [Dependency] private SpriteSystem _sprite = default!;
+        [Dependency] private PosingSystem _posing = default!; // ADT-Tweak
 
         private readonly float[] _sign = { -1, 1 };
         private readonly string _jitterAnimationKey = "jittering";
@@ -31,8 +32,10 @@ namespace Content.Client.Jittering
 
             var animationPlayer = EnsureComp<AnimationPlayerComponent>(uid);
 
-            jittering.StartOffset = sprite.Offset;
-            _animationPlayer.Play((uid, animationPlayer), GetAnimation(jittering, sprite), _jitterAnimationKey);
+            // ADT-Tweak start
+            jittering.StartOffset = _posing.GetBaseOffset(uid, sprite);
+            _animationPlayer.Play((uid, animationPlayer), GetAnimation(uid, jittering, sprite), _jitterAnimationKey);
+            // ADT-Tweak end
         }
 
         private void OnShutdown(EntityUid uid, JitteringComponent jittering, ComponentShutdown args)
@@ -41,7 +44,7 @@ namespace Content.Client.Jittering
                 _animationPlayer.Stop(uid, animationPlayer, _jitterAnimationKey);
 
             if (TryComp(uid, out SpriteComponent? sprite))
-                _sprite.SetOffset((uid, sprite), jittering.StartOffset);
+                _posing.SetBaseOffset(uid, sprite, jittering.StartOffset); // ADT-Tweak
         }
 
         private void OnAnimationCompleted(EntityUid uid, JitteringComponent jittering, AnimationCompletedEvent args)
@@ -54,10 +57,10 @@ namespace Content.Client.Jittering
 
             if (TryComp(uid, out AnimationPlayerComponent? animationPlayer)
                 && TryComp(uid, out SpriteComponent? sprite))
-                _animationPlayer.Play((uid, animationPlayer), GetAnimation(jittering, sprite), _jitterAnimationKey);
+                _animationPlayer.Play((uid, animationPlayer), GetAnimation(uid, jittering, sprite), _jitterAnimationKey); // ADT-Tweak
         }
 
-        private Animation GetAnimation(JitteringComponent jittering, SpriteComponent sprite)
+        private Animation GetAnimation(EntityUid uid, JitteringComponent jittering, SpriteComponent sprite) // ADT-Tweak
         {
             var amplitude = MathF.Min(4f, jittering.Amplitude / 100f + 1f) / 10f;
             var offset = new Vector2(_random.NextFloat(amplitude / 4f, amplitude),
@@ -95,7 +98,7 @@ namespace Content.Client.Jittering
                         Property = nameof(SpriteComponent.Offset),
                         KeyFrames =
                         {
-                            new AnimationTrackProperty.KeyFrame(sprite.Offset, 0f),
+                            new AnimationTrackProperty.KeyFrame(_posing.GetBaseOffset(uid, sprite), 0f), // ADT-Tweak
                             new AnimationTrackProperty.KeyFrame(jittering.StartOffset + offset, length),
                         }
                     }

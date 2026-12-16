@@ -483,6 +483,11 @@ public abstract partial class SharedStaminaSystem : EntitySystem
         component.Critical = true;
         component.StaminaDamage = component.CritThreshold;
 
+        // ADT-Tweak start
+        var critEv = new StaminaCritEvent();
+        RaiseLocalEvent(uid, ref critEv);
+        // ADT-Tweak end
+
         StunSystem.TryUpdateParalyzeDuration(uid, component.StunTime, true);
 
 

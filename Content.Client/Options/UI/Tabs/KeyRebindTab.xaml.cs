@@ -209,13 +209,9 @@ namespace Content.Client.Options.UI.Tabs
             AddButton(ContentKeyFunctions.Resist); // ADT-Tweak
             AddButton(ContentKeyFunctions.Unbuckle); // ADT-Tweak
             AddButton(ContentKeyFunctions.DrawBackItem); // ADT-Tweak
-            AddButton(ContentKeyFunctions.TogglePosing); // ADT-Tweak
-            AddButton(ContentKeyFunctions.PosingOffsetLeft); // ADT-Tweak
-            AddButton(ContentKeyFunctions.PosingOffsetRight); // ADT-Tweak
-            AddButton(ContentKeyFunctions.PosingOffsetUp); // ADT-Tweak
-            AddButton(ContentKeyFunctions.PosingOffsetDown); // ADT-Tweak
-            AddButton(ContentKeyFunctions.PosingRotateNegative); // ADT-Tweak
-            AddButton(ContentKeyFunctions.PosingRotatePositive); // ADT-Tweak
+            AddButton(ContentKeyFunctions.PosingShift); // ADT-Tweak
+            AddButton(ContentKeyFunctions.PosingTiltLeft); // ADT-Tweak
+            AddButton(ContentKeyFunctions.PosingTiltRight); // ADT-Tweak
 
             AddHeader("ui-options-header-interaction-adv");
             AddButton(ContentKeyFunctions.SmartEquipBackpack);

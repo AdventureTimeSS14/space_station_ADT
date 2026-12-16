@@ -1,78 +1,68 @@
 using System.Numerics;
 using Content.Shared.ActionBlocker;
+using Content.Shared.ADT.Damage.Events;
 using Content.Shared.Damage.Components;
 using Content.Shared.Input;
 using Content.Shared.Mobs;
 using Content.Shared.Movement.Events;
-using Content.Shared.Standing;
+using Content.Shared.Movement.Systems;
 using Content.Shared.Stunnable;
+using Robust.Shared.Input;
 using Robust.Shared.Input.Binding;
+using Robust.Shared.Timing;
 
 namespace Content.Shared.ADT.Posing;
 
 public abstract partial class SharedPosingSystem : EntitySystem
 {
-    [Dependency] private StandingStateSystem _standing = default!;
     [Dependency] private ActionBlockerSystem _actionBlocker = default!;
+    [Dependency] protected IGameTiming Timing = default!;
+
+    public const float PixelStep = 1f / 32f;
+
+    public const float AngleStep = 1f;
+
+    public const float RepeatInterval = 1f / 30f;
+
+    protected static readonly (MoveButtons Button, BoundKeyFunction Function)[] OffsetBindings =
+    {
+        (MoveButtons.Up, ContentKeyFunctions.PosingOffsetUp),
+        (MoveButtons.Down, ContentKeyFunctions.PosingOffsetDown),
+        (MoveButtons.Left, ContentKeyFunctions.PosingOffsetLeft),
+        (MoveButtons.Right, ContentKeyFunctions.PosingOffsetRight),
+    };
 
     public override void Initialize()
     {
         base.Initialize();
 
         SubscribeLocalEvent<PosingComponent, UpdateCanMoveEvent>(OnUpdateCanMove);
-        SubscribeLocalEvent<PosingComponent, DownedEvent>(OnDowned);
         SubscribeLocalEvent<PosingComponent, MobStateChangedEvent>(OnMobStateChanged);
+        SubscribeLocalEvent<PosingComponent, StunnedEvent>(OnStunned);
+        SubscribeLocalEvent<PosingComponent, StaminaCritEvent>(OnStaminaCrit);
+        SubscribeLocalEvent<StunnedComponent, ComponentInit>(OnStunnedInit);
+        SubscribeLocalEvent<PosingComponent, MoveEvent>(OnMove);
+        SubscribeLocalEvent<PosingComponent, ComponentShutdown>(OnPosingShutdown);
 
-        CommandBinds.Builder
-            .Bind(ContentKeyFunctions.TogglePosing,
-                InputCmdHandler.FromDelegate(session =>
-                    {
-                        if (session?.AttachedEntity is { } userUid && !CanTogglePosing(userUid))
-                            TogglePosing(userUid);
-                    },
-                    handle: false))
-            .Bind(ContentKeyFunctions.PosingOffsetRight,
-                InputCmdHandler.FromDelegate(session =>
-                    {
-                        if (session?.AttachedEntity is { } userUid)
-                            TryAdjustPosingOffset(userUid, new(0.05f, 0f));
-                    },
-                    handle: false))
-            .Bind(ContentKeyFunctions.PosingOffsetLeft,
-                InputCmdHandler.FromDelegate(session =>
-                    {
-                        if (session?.AttachedEntity is { } userUid)
-                            TryAdjustPosingOffset(userUid, new(-0.05f, 0f));
-                    },
-                    handle: false))
-            .Bind(ContentKeyFunctions.PosingOffsetUp,
-                InputCmdHandler.FromDelegate(session =>
-                    {
-                        if (session?.AttachedEntity is { } userUid)
-                            TryAdjustPosingOffset(userUid, new(0f, 0.05f));
-                    },
-                    handle: false))
-            .Bind(ContentKeyFunctions.PosingOffsetDown,
-                InputCmdHandler.FromDelegate(session =>
-                    {
-                        if (session?.AttachedEntity is { } userUid)
-                            TryAdjustPosingOffset(userUid, new(0f, -0.05f));
-                    },
-                    handle: false))
-            .Bind(ContentKeyFunctions.PosingRotatePositive,
-                InputCmdHandler.FromDelegate(session =>
-                    {
-                        if (session?.AttachedEntity is { } userUid)
-                            TryAdjustPosingAngle(userUid, -5f);
-                    },
-                    handle: false))
-            .Bind(ContentKeyFunctions.PosingRotateNegative,
-                InputCmdHandler.FromDelegate(session =>
-                    {
-                        if (session?.AttachedEntity is { } userUid)
-                            TryAdjustPosingAngle(userUid, 5f);
-                    },
-                    handle: false))
+        var binds = CommandBinds.Builder
+            .Bind(ContentKeyFunctions.PosingShift, BindHeld(
+                uid => SetShifting(uid, true),
+                uid => SetShifting(uid, false)));
+
+        foreach (var (button, function) in OffsetBindings)
+        {
+            binds = binds.Bind(function, BindHeld(
+                uid => SetOffsetHeld(uid, button, true),
+                uid => SetOffsetHeld(uid, button, false)));
+        }
+
+        binds
+            .Bind(ContentKeyFunctions.PosingTiltLeft, BindHeld(
+                uid => SetTiltHeld(uid, true, true),
+                uid => SetTiltHeld(uid, true, false)))
+            .Bind(ContentKeyFunctions.PosingTiltRight, BindHeld(
+                uid => SetTiltHeld(uid, false, true),
+                uid => SetTiltHeld(uid, false, false)))
             .Register<SharedPosingSystem>();
     }
 
@@ -82,89 +72,210 @@ public abstract partial class SharedPosingSystem : EntitySystem
         CommandBinds.Unregister<SharedPosingSystem>();
     }
 
-    private void OnUpdateCanMove(EntityUid uid, PosingComponent component, UpdateCanMoveEvent args)
+    private static InputCmdHandler BindHeld(Action<EntityUid?> down, Action<EntityUid?> up)
     {
-        if (component.Posing)
-            args.Cancel();
+        return InputCmdHandler.FromDelegate(
+            session => down(session?.AttachedEntity),
+            session => up(session?.AttachedEntity),
+            handle: false);
     }
 
-    private void OnDowned(EntityUid uid, PosingComponent component, EntityEventArgs args)
+    private void OnUpdateCanMove(EntityUid uid, PosingComponent component, UpdateCanMoveEvent args)
     {
-        if (component.Posing)
-            TogglePosing(uid, component);
+        if (component.Shifting)
+            args.Cancel();
     }
 
     private void OnMobStateChanged(EntityUid uid, PosingComponent component, ref MobStateChangedEvent args)
     {
-        if (component.Posing)
-            TogglePosing(uid, component);
+        ResetPosing(uid, component);
     }
 
-    private void TogglePosing(EntityUid uid, PosingComponent? posingComp = null)
+    private void OnStunned(EntityUid uid, PosingComponent component, ref StunnedEvent args)
     {
-        if (!Resolve(uid, ref posingComp, false))
-            return;
-
-        posingComp.Posing = !posingComp.Posing;
-        _actionBlocker.UpdateCanMove(uid);
-
-        posingComp.CurrentAngle = Angle.Zero;
-        posingComp.CurrentOffset = Vector2.Zero;
-
-        ClientTogglePosing(uid, posingComp);
-        Dirty(uid, posingComp);
+        ResetPosing(uid, component);
     }
 
-    private void TryAdjustPosingOffset(EntityUid uid, Vector2 offset, PosingComponent? posingComp = null)
+    private void OnStaminaCrit(EntityUid uid, PosingComponent component, ref StaminaCritEvent args)
     {
-        if (!Resolve(uid, ref posingComp, false) || !posingComp.Posing)
-            return;
-
-        var previousOffset = posingComp.CurrentOffset;
-
-        posingComp.CurrentOffset += offset;
-        posingComp.CurrentOffset = Vector2.Clamp(posingComp.CurrentOffset, -posingComp.OffsetLimits, posingComp.OffsetLimits);
-
-        if (posingComp.CurrentOffset.Equals(previousOffset))
-            return;
-
-        Dirty(uid, posingComp);
+        ResetPosing(uid, component);
     }
 
-    private void TryAdjustPosingAngle(EntityUid uid, float angle, PosingComponent? posingComp = null)
+    private void OnStunnedInit(EntityUid uid, StunnedComponent component, ComponentInit args)
     {
-        if (!Resolve(uid, ref posingComp, false) || !posingComp.Posing)
-            return;
-
-        var previousAngle = posingComp.CurrentAngle;
-
-        var newAngle = posingComp.CurrentAngle.Degrees + angle;
-        posingComp.CurrentAngle = Angle.FromDegrees(Math.Clamp(newAngle, -posingComp.AngleLimits, posingComp.AngleLimits));
-
-        if (posingComp.CurrentAngle.Equals(previousAngle))
-            return;
-
-        Dirty(uid, posingComp);
+        if (TryComp<PosingComponent>(uid, out var posing))
+            ResetPosing(uid, posing);
     }
 
-    protected virtual void ClientTogglePosing(EntityUid uid, PosingComponent posing)
+    private void OnMove(EntityUid uid, PosingComponent component, ref MoveEvent args)
+    {
+        if (Timing.ApplyingState)
+            return;
+
+        if (component.CurrentOffset == Vector2.Zero && component.CurrentAngle == Angle.Zero)
+            return;
+
+        if (!args.ParentChanged && (args.NewPosition.Position - args.OldPosition.Position).LengthSquared() <= 1e-8f)
+            return;
+
+        SetPose(uid, component, Vector2.Zero, Angle.Zero);
+    }
+
+    private void OnPosingShutdown(EntityUid uid, PosingComponent component, ComponentShutdown args)
+    {
+        OnPosingRemoved(uid, component);
+
+        if (!component.Shifting)
+            return;
+
+        component.Shifting = false;
+
+        if (!TerminatingOrDeleted(uid))
+            _actionBlocker.UpdateCanMove(uid);
+    }
+
+    protected virtual void OnPosingChanged(EntityUid uid, PosingComponent component)
     {
     }
 
-    private bool CanTogglePosing(EntityUid uid)
+    protected virtual void OnPosingRemoved(EntityUid uid, PosingComponent component)
     {
-        if (_actionBlocker.CanConsciouslyPerformAction(uid))
+    }
+
+    private void SetShifting(EntityUid? uid, bool value)
+    {
+        if (uid is not { } id || !TryComp<PosingComponent>(id, out var component) || component.Shifting == value)
+            return;
+
+        if (value && !CanPose(id))
+            return;
+
+        if (!value)
+        {
+            component.HeldPosingButtons = MoveButtons.None;
+            component.TiltLeftHeld = false;
+            component.TiltRightHeld = false;
+        }
+
+        component.Shifting = value;
+        Dirty(id, component);
+        _actionBlocker.UpdateCanMove(id);
+        OnPosingChanged(id, component);
+    }
+
+    private void SetOffsetHeld(EntityUid? uid, MoveButtons button, bool pressed)
+    {
+        if (uid is not { } id || !TryComp<PosingComponent>(id, out var component))
+            return;
+
+        if (!pressed)
+        {
+            component.HeldPosingButtons &= ~button;
+            return;
+        }
+
+        if (!component.Shifting || !CanPose(id))
+            return;
+
+        component.HeldPosingButtons |= button;
+        ApplyOffsetStep(id, component, button);
+    }
+
+    private void SetTiltHeld(EntityUid? uid, bool left, bool pressed)
+    {
+        if (uid is not { } id || !TryComp<PosingComponent>(id, out var component))
+            return;
+
+        if (!pressed)
+        {
+            if (left)
+                component.TiltLeftHeld = false;
+            else
+                component.TiltRightHeld = false;
+            return;
+        }
+
+        if (!component.Shifting || !CanPose(id))
+            return;
+
+        if (left)
+            component.TiltLeftHeld = true;
+        else
+            component.TiltRightHeld = true;
+
+        var target = Angle.FromDegrees(Math.Clamp(component.CurrentAngle.Degrees + (left ? AngleStep : -AngleStep),
+            -component.AngleLimits,
+            component.AngleLimits));
+
+        SetPose(id, component, component.CurrentOffset, target);
+    }
+
+    private void ApplyOffsetStep(EntityUid uid, PosingComponent component, MoveButtons button)
+    {
+        var delta = Vector2.Zero;
+
+        if ((button & MoveButtons.Up) != 0)
+            delta.Y += PixelStep;
+        if ((button & MoveButtons.Down) != 0)
+            delta.Y -= PixelStep;
+        if ((button & MoveButtons.Right) != 0)
+            delta.X += PixelStep;
+        if ((button & MoveButtons.Left) != 0)
+            delta.X -= PixelStep;
+
+        if (delta == Vector2.Zero)
+            return;
+
+        var target = Vector2.Clamp(component.CurrentOffset + delta,
+            -component.OffsetLimits,
+            component.OffsetLimits);
+
+        SetPose(uid, component, target, component.CurrentAngle);
+    }
+
+    private void SetPose(EntityUid uid, PosingComponent component, Vector2 offset, Angle angle)
+    {
+        if (component.CurrentOffset == offset && component.CurrentAngle == angle)
+            return;
+
+        component.CurrentOffset = offset;
+        component.CurrentAngle = angle;
+        Dirty(uid, component);
+        OnPosingChanged(uid, component);
+    }
+
+    private void ResetPosing(EntityUid uid, PosingComponent component)
+    {
+        var wasShifting = component.Shifting;
+        var changed = wasShifting ||
+                      component.CurrentOffset != Vector2.Zero ||
+                      component.CurrentAngle != Angle.Zero;
+
+        component.Shifting = false;
+        component.HeldPosingButtons = MoveButtons.None;
+        component.TiltLeftHeld = false;
+        component.TiltRightHeld = false;
+        component.CurrentOffset = Vector2.Zero;
+        component.CurrentAngle = Angle.Zero;
+
+        if (!changed)
+            return;
+
+        if (wasShifting)
+            _actionBlocker.UpdateCanMove(uid);
+
+        Dirty(uid, component);
+        OnPosingChanged(uid, component);
+    }
+
+    private bool CanPose(EntityUid uid)
+    {
+        if (!_actionBlocker.CanConsciouslyPerformAction(uid))
             return false;
 
         if (TryComp<StaminaComponent>(uid, out var stamina) && stamina.Critical)
             return false;
 
-        if (HasComp<StunnedComponent>(uid))
-            return false;
-
-        if (_standing.IsDown(uid))
-            return false;
-
-        return true;
+        return !HasComp<StunnedComponent>(uid);
     }
 }

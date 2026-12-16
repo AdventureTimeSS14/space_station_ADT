@@ -680,10 +680,9 @@ binds:
   mod1: Space
   canFocus: true
   allowSubCombs: true
-- function: TogglePosing
+- function: PosingShift
   type: State
   key: R
-  mod1: Control
 - function: PosingOffsetLeft
   type: State
   key: A
@@ -696,10 +695,10 @@ binds:
 - function: PosingOffsetDown
   type: State
   key: S
-- function: PosingRotateNegative
+- function: PosingTiltLeft
   type: State
   key: Q
-- function: PosingRotatePositive
+- function: PosingTiltRight
   type: State
   key: E
 - function: SmartEquipNeck

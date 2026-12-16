@@ -1,3 +1,4 @@
+using Content.Client.ADT.Posing;
 using Content.Shared.Chasm;
 using Robust.Client.Animations;
 using Robust.Client.GameObjects;
@@ -13,6 +14,7 @@ public sealed partial class ChasmFallingVisualsSystem : EntitySystem
 {
     [Dependency] private AnimationPlayerSystem _anim = default!;
     [Dependency] private SpriteSystem _sprite = default!;
+    [Dependency] private PosingSystem _posing = default!;
     [Dependency] private IRobustRandom _random = default!; //ADT-Tweak
 
     [Dependency] private EntityQuery<AnimationPlayerComponent> _animationPlayerQuery;
@@ -55,7 +57,7 @@ public sealed partial class ChasmFallingVisualsSystem : EntitySystem
         }
 
         _sprite.SetScale((entity, sprite), entity.Comp.OriginalScale);
-        _sprite.SetRotation((entity, sprite), Angle.Zero); //ADT-Tweak
+        _posing.SetBaseRotation(entity.Owner, sprite, Angle.Zero); //ADT-Tweak
 
         if (!_animationPlayerQuery.TryComp(entity, out var player) ||
             !_anim.HasRunningAnimation(player, ChasmFallAnimationKey))

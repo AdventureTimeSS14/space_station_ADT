@@ -1,4 +1,5 @@
 using System.Numerics;
+using Content.Shared.Movement.Systems;
 using Robust.Shared.GameStates;
 
 namespace Content.Shared.ADT.Posing;
@@ -12,17 +13,23 @@ public sealed partial class PosingComponent : Component
     [ViewVariables(VVAccess.ReadWrite), AutoNetworkedField]
     public Angle CurrentAngle = Angle.Zero;
 
-    [DataField, AutoNetworkedField]
-    public Vector2 OffsetLimits = new(0.3f, 0.3f);
-
-    [DataField, AutoNetworkedField]
-    public float AngleLimits = 180f;
-
-    [ViewVariables(VVAccess.ReadWrite), AutoNetworkedField]
-    public bool Posing = false;
+    [DataField]
+    public Vector2 OffsetLimits = new(17f / 32f, 17f / 32f);
 
     [DataField]
-    public string DefaultInputContext = "human";
+    public float AngleLimits = 180f;
+
+    [ViewVariables, AutoNetworkedField]
+    public bool Shifting;
+
+    [ViewVariables]
+    public MoveButtons HeldPosingButtons = MoveButtons.None;
+
+    [ViewVariables]
+    public bool TiltLeftHeld;
+
+    [ViewVariables]
+    public bool TiltRightHeld;
 
     [DataField]
     public Vector2 DefaultOffset = Vector2.Zero;

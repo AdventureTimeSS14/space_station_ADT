@@ -99,7 +99,7 @@ namespace Content.Client.Input
             human.AddFunction(ContentKeyFunctions.Resist); // ADT-Tweak
             human.AddFunction(ContentKeyFunctions.Unbuckle); // ADT-Tweak
             human.AddFunction(ContentKeyFunctions.DrawBackItem); // ADT-Tweak
-            human.AddFunction(ContentKeyFunctions.TogglePosing); // ADT-Tweak
+            human.AddFunction(ContentKeyFunctions.PosingShift); // ADT-Tweak
 
             // actions should be common (for ghosts, mobs, etc)
             common.AddFunction(ContentKeyFunctions.OpenActionsMenu);

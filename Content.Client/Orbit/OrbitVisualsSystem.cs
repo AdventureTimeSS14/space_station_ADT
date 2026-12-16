@@ -1,4 +1,5 @@
 ﻿using System.Numerics;
+using Content.Client.ADT.Posing;
 using Content.Shared.Follower.Components;
 using Robust.Client.Animations;
 using Robust.Client.GameObjects;
@@ -14,6 +15,7 @@ public sealed partial class OrbitVisualsSystem : EntitySystem
     [Dependency] private AnimationPlayerSystem _animations = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private SpriteSystem _sprite = default!;
+    [Dependency] private PosingSystem _posing = default!; // ADT-Tweak
 
     private readonly string _orbitStopKey = "orbiting_stop";
 
@@ -56,7 +58,7 @@ public sealed partial class OrbitVisualsSystem : EntitySystem
         var animationPlayer = EnsureComp<AnimationPlayerComponent>(uid);
         if (!_animations.HasRunningAnimation(uid, animationPlayer, _orbitStopKey))
         {
-            _animations.Play((uid, animationPlayer), GetStopAnimation(component, sprite), _orbitStopKey);
+            _animations.Play((uid, animationPlayer), GetStopAnimation(uid, component, sprite), _orbitStopKey); // ADT-Tweak
         }
     }
 
@@ -76,7 +78,7 @@ public sealed partial class OrbitVisualsSystem : EntitySystem
         }
     }
 
-    private Animation GetStopAnimation(OrbitVisualsComponent component, SpriteComponent sprite)
+    private Animation GetStopAnimation(EntityUid uid, OrbitVisualsComponent component, SpriteComponent sprite) // ADT-Tweak
     {
         var length = component.OrbitStopLength;
 
@@ -91,7 +93,7 @@ public sealed partial class OrbitVisualsSystem : EntitySystem
                     Property = nameof(SpriteComponent.Offset),
                     KeyFrames =
                     {
-                        new AnimationTrackProperty.KeyFrame(sprite.Offset, 0f),
+                        new AnimationTrackProperty.KeyFrame(_posing.GetBaseOffset(uid, sprite), 0f), // ADT-Tweak
                         new AnimationTrackProperty.KeyFrame(Vector2.Zero, length),
                     },
                     InterpolationMode = AnimationInterpolationMode.Linear
@@ -102,7 +104,7 @@ public sealed partial class OrbitVisualsSystem : EntitySystem
                     Property = nameof(SpriteComponent.Rotation),
                     KeyFrames =
                     {
-                        new AnimationTrackProperty.KeyFrame(sprite.Rotation.Reduced(), 0f),
+                        new AnimationTrackProperty.KeyFrame(_posing.GetBaseRotation(uid, sprite).Reduced(), 0f), // ADT-Tweak
                         new AnimationTrackProperty.KeyFrame(Angle.Zero, length),
                     },
                     InterpolationMode = AnimationInterpolationMode.Linear

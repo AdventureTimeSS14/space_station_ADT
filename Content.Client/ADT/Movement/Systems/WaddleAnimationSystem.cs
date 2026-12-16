@@ -1,4 +1,5 @@
 ﻿using System.Numerics;
+using Content.Client.ADT.Posing;
 using Content.Client.Gravity;
 using Content.Shared.ADT.Movement.Components;
 using Content.Shared.ADT.Movement.Systems;
@@ -13,6 +14,7 @@ public sealed class WaddleAnimationSystem : SharedWaddleAnimationSystem
 {
     [Dependency] private AnimationPlayerSystem _animation = default!;
     [Dependency] private GravitySystem _gravity = default!;
+    [Dependency] private PosingSystem _posing = default!;
 
     public override void Initialize()
     {
@@ -116,8 +118,8 @@ public sealed class WaddleAnimationSystem : SharedWaddleAnimationSystem
 
         if (TryComp<SpriteComponent>(entity.Owner, out var sprite))
         {
-            sprite.Offset = new Vector2();
-            sprite.Rotation = Angle.FromDegrees(0);
+            _posing.SetBaseOffset(entity.Owner, sprite, Vector2.Zero);
+            _posing.SetBaseRotation(entity.Owner, sprite, Angle.Zero);
         }
     }
 
