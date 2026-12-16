@@ -200,7 +200,7 @@ public sealed partial class MeleeWeaponSystem : SharedMeleeWeaponSystem
         if (targetMap.MapId != userXform.MapID)
             return;
 
-        var userPos = TransformSystem.GetWorldPosition(userXform);
+        var userPos = TransformSystem.GetWorldPosition(userXform) + GetPoseOffset(user); // ADT-Tweak
         var direction = targetMap.Position - userPos;
         var distance = MathF.Min(component.Range, direction.Length());
 
@@ -224,6 +224,7 @@ public sealed partial class MeleeWeaponSystem : SharedMeleeWeaponSystem
     private void ClientLightAttack(EntityUid attacker, MapCoordinates mousePos, EntityCoordinates coordinates, EntityUid weaponUid, MeleeWeaponComponent meleeComponent)
     {
         var attackerPos = TransformSystem.GetMapCoordinates(attacker);
+        attackerPos = new MapCoordinates(attackerPos.Position + GetPoseOffset(attacker), attackerPos.MapId); // ADT-Tweak
 
         if (mousePos.MapId != attackerPos.MapId || (attackerPos.Position - mousePos.Position).Length() > meleeComponent.Range)
             return;

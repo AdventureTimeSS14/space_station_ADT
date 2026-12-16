@@ -1,8 +1,10 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
+using System.Numerics;
 using Content.Shared.ActionBlocker;
 using Content.Shared.Administration.Logs;
 using Content.Shared.ADT.Interaction.Components;
+using Content.Shared.ADT.Posing;
 using Content.Shared.CCVar;
 using Content.Shared.Chat;
 using Content.Shared.CombatMode;
@@ -779,7 +781,12 @@ namespace Content.Shared.Interaction
             Ignored combinedPredicate = e => e == origin.Owner || (predicate?.Invoke(e) ?? false);
             var inRange = true;
             MapCoordinates originPos = default;
+            // ADT-Tweak start
+            var originOffset = GetPoseOffset(origin.Owner);
+            var targetOffset = GetPoseOffset(other.Owner);
             var targetPos = _transform.ToMapCoordinates(otherCoordinates);
+            targetPos = new MapCoordinates(targetPos.Position + targetOffset, targetPos.MapId);
+            // ADT-Tweak end
             Angle targetRot = _transform.GetWorldRotation(otherCoordinates.EntityId) + otherAngle;
 
             // So essentially:
@@ -798,7 +805,7 @@ namespace Content.Shared.Interaction
                 Resolve(origin, ref origin.Comp))
             {
                 var (worldPosA, worldRotA) = _transform.GetWorldPositionRotation(origin.Comp);
-                var xfA = new Transform(worldPosA, worldRotA);
+                var xfA = new Transform(worldPosA + originOffset, worldRotA);
                 var xfB = new Transform(targetPos.Position, targetRot);
 
                 // Different map or the likes.
@@ -834,6 +841,7 @@ namespace Content.Shared.Interaction
                 {
                     // We'll still do the raycast from the centres but we'll bump the range as we know they're in range.
                     originPos = _transform.GetMapCoordinates(origin, xform: origin.Comp);
+                    originPos = new MapCoordinates(originPos.Position + originOffset, originPos.MapId); // ADT-Tweak
                     range = (originPos.Position - targetPos.Position).Length();
                 }
             }
@@ -841,6 +849,7 @@ namespace Content.Shared.Interaction
             else
             {
                 originPos = _transform.GetMapCoordinates(origin, origin);
+                originPos = new MapCoordinates(originPos.Position + originOffset, originPos.MapId); // ADT-Tweak
             }
 
             // Do a raycast to check if relevant
@@ -868,10 +877,28 @@ namespace Content.Shared.Interaction
         {
             var transform = Transform(target);
             var (position, rotation) = _transform.GetWorldPositionRotation(transform);
+            position += GetPoseOffset(target);
             var mapPos = new MapCoordinates(position, transform.MapID);
             var combinedPredicate = GetPredicate(origin, target, mapPos, rotation, collisionMask, predicate);
 
             return InRangeUnobstructed(origin, mapPos, range, collisionMask, combinedPredicate);
+        }
+
+        /// <summary>
+        ///     Returns the world-space visual offset applied by pixel shift, so range checks match the visible sprite.
+        /// </summary>
+        private Vector2 GetPoseOffset(EntityUid uid)
+        {
+            if (!uid.Valid || !TryComp<PosingComponent>(uid, out var posing))
+                return Vector2.Zero;
+
+            var offset = posing.DefaultOffset + posing.CurrentOffset;
+            if (offset == Vector2.Zero)
+                return Vector2.Zero;
+
+            return TryComp<TransformComponent>(uid, out var xform)
+                ? _transform.GetWorldRotation(xform).RotateVec(offset)
+                : offset;
         }
 
         /// <summary>
@@ -963,7 +990,11 @@ namespace Content.Shared.Interaction
             Ignored? predicate = null,
             bool popup = false)
         {
-            return InRangeUnobstructed(origin, _transform.ToMapCoordinates(other), range, collisionMask, predicate, popup);
+            // ADT-Tweak start
+            var otherMap = _transform.ToMapCoordinates(other);
+            otherMap = new MapCoordinates(otherMap.Position + GetPoseOffset(other.EntityId), otherMap.MapId);
+            return InRangeUnobstructed(origin, otherMap, range, collisionMask, predicate, popup);
+            // ADT-Tweak end
         }
 
         /// <summary>
@@ -1000,6 +1031,7 @@ namespace Content.Shared.Interaction
         {
             Ignored combinedPredicate = e => e == origin || (predicate?.Invoke(e) ?? false);
             var originPosition = _transform.GetMapCoordinates(origin);
+            originPosition = new MapCoordinates(originPosition.Position + GetPoseOffset(origin), originPosition.MapId); // ADT-Tweak
             var inRange = InRangeUnobstructed(originPosition, other, range, collisionMask, combinedPredicate, ShouldCheckAccess(origin));
 
             if (!inRange && popup && _gameTiming.IsFirstTimePredicted)

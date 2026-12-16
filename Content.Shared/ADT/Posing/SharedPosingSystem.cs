@@ -7,7 +7,6 @@ using Content.Shared.Mobs;
 using Content.Shared.Movement.Events;
 using Content.Shared.Movement.Systems;
 using Content.Shared.Stunnable;
-using Robust.Shared.GameObjects;
 using Robust.Shared.Input;
 using Robust.Shared.Input.Binding;
 using Robust.Shared.Timing;
@@ -17,10 +16,7 @@ namespace Content.Shared.ADT.Posing;
 public abstract partial class SharedPosingSystem : EntitySystem
 {
     [Dependency] private ActionBlockerSystem _actionBlocker = default!;
-    [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] protected IGameTiming Timing = default!;
-
-    private bool _applyingOffset;
 
     public const float PixelStep = 1f / 32f;
 
@@ -113,7 +109,7 @@ public abstract partial class SharedPosingSystem : EntitySystem
 
     private void OnMove(EntityUid uid, PosingComponent component, ref MoveEvent args)
     {
-        if (Timing.ApplyingState || _applyingOffset)
+        if (Timing.ApplyingState)
             return;
 
         if (component.CurrentOffset == Vector2.Zero && component.CurrentAngle == Angle.Zero)
@@ -122,18 +118,11 @@ public abstract partial class SharedPosingSystem : EntitySystem
         if (!args.ParentChanged && (args.NewPosition.Position - args.OldPosition.Position).LengthSquared() <= 1e-8f)
             return;
 
-        var oldOffset = component.CurrentOffset;
-        if (oldOffset != Vector2.Zero)
-            ApplyOffsetDelta(uid, -oldOffset);
-
-        SetPoseState(uid, component, Vector2.Zero, Angle.Zero);
+        SetPose(uid, component, Vector2.Zero, Angle.Zero);
     }
 
     private void OnPosingShutdown(EntityUid uid, PosingComponent component, ComponentShutdown args)
     {
-        if (component.CurrentOffset != Vector2.Zero && !TerminatingOrDeleted(uid))
-            ApplyOffsetDelta(uid, -component.CurrentOffset);
-
         OnPosingRemoved(uid, component);
 
         if (!component.Shifting)
@@ -249,14 +238,6 @@ public abstract partial class SharedPosingSystem : EntitySystem
         if (component.CurrentOffset == offset && component.CurrentAngle == angle)
             return;
 
-        if (component.CurrentOffset != offset)
-            ApplyOffsetDelta(uid, offset - component.CurrentOffset);
-
-        SetPoseState(uid, component, offset, angle);
-    }
-
-    private void SetPoseState(EntityUid uid, PosingComponent component, Vector2 offset, Angle angle)
-    {
         component.CurrentOffset = offset;
         component.CurrentAngle = angle;
         Dirty(uid, component);
@@ -266,13 +247,9 @@ public abstract partial class SharedPosingSystem : EntitySystem
     private void ResetPosing(EntityUid uid, PosingComponent component)
     {
         var wasShifting = component.Shifting;
-        var oldOffset = component.CurrentOffset;
         var changed = wasShifting ||
-                      oldOffset != Vector2.Zero ||
+                      component.CurrentOffset != Vector2.Zero ||
                       component.CurrentAngle != Angle.Zero;
-
-        if (changed && oldOffset != Vector2.Zero)
-            ApplyOffsetDelta(uid, -oldOffset);
 
         component.Shifting = false;
         component.HeldPosingButtons = MoveButtons.None;
@@ -289,30 +266,6 @@ public abstract partial class SharedPosingSystem : EntitySystem
 
         Dirty(uid, component);
         OnPosingChanged(uid, component);
-    }
-
-    private void ApplyOffsetDelta(EntityUid uid, Vector2 worldDelta)
-    {
-        if (worldDelta == Vector2.Zero || Timing.ApplyingState)
-            return;
-
-        if (!TryComp<TransformComponent>(uid, out var xform) || xform.Anchored)
-            return;
-
-        var parentRotation = xform.ParentUid.IsValid()
-            ? _transform.GetWorldRotation(xform.ParentUid)
-            : Angle.Zero;
-        var localDelta = (-parentRotation).RotateVec(worldDelta);
-
-        _applyingOffset = true;
-        try
-        {
-            _transform.SetLocalPosition(uid, xform.LocalPosition + localDelta, xform);
-        }
-        finally
-        {
-            _applyingOffset = false;
-        }
     }
 
     private bool CanPose(EntityUid uid)

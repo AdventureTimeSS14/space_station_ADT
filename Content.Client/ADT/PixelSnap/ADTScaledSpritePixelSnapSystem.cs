@@ -18,6 +18,7 @@ public sealed class ADTScaledSpritePixelSnapSystem : EntitySystem
     [Dependency] private IEyeManager _eyeManager = default!;
     [Dependency] private SpriteSystem _sprite = default!;
     [Dependency] private TransformSystem _transform = default!;
+    [Dependency] private PosingSystem _posing = default!;
 
     private Dictionary<EntityUid, SnapState> _states = new();
     private Dictionary<EntityUid, SnapState> _nextStates = new();
@@ -91,9 +92,10 @@ public sealed class ADTScaledSpritePixelSnapSystem : EntitySystem
             if (xform.GridUid is { } grid && TryComp(grid, out TransformComponent? gridXform))
                 worldPos += GetPixelSnapOffset(gridXform.LocalPosition, viewPosition, viewRotation, viewScale, viewportSize);
 
+            var visualBaseOffset = baseOffset + _posing.GetPoseOffset(uid);
             var offsetWorld = sprite.NoRotation
-                ? (-viewRotation).RotateVec(baseOffset)
-                : worldRot.RotateVec(baseOffset);
+                ? (-viewRotation).RotateVec(visualBaseOffset)
+                : worldRot.RotateVec(visualBaseOffset);
 
             var snap = GetPixelSnapOffset(worldPos + offsetWorld, viewPosition, viewRotation, viewScale, viewportSize);
             var applied = sprite.NoRotation

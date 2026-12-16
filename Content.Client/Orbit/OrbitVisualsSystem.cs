@@ -93,7 +93,7 @@ public sealed partial class OrbitVisualsSystem : EntitySystem
                     Property = nameof(SpriteComponent.Offset),
                     KeyFrames =
                     {
-                        new AnimationTrackProperty.KeyFrame(sprite.Offset, 0f),
+                        new AnimationTrackProperty.KeyFrame(_posing.GetBaseOffset(uid, sprite), 0f), // ADT-Tweak
                         new AnimationTrackProperty.KeyFrame(Vector2.Zero, length),
                     },
                     InterpolationMode = AnimationInterpolationMode.Linear

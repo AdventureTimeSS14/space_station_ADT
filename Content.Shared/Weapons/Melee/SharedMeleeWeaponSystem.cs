@@ -8,6 +8,7 @@ using Content.Shared.Administration.Components;
 using Content.Shared.Administration.Logs;
 using Content.Shared.ADT.Implants;
 using Content.Shared.ADT.MartialArts;
+using Content.Shared.ADT.Posing;
 using Content.Shared.ADT.Weapons.Melee;
 using Content.Shared.CombatMode;
 using Content.Shared.Damage;
@@ -558,6 +559,22 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
 
     protected abstract bool InRange(EntityUid user, EntityUid target, float range, ICommonSession? session);
 
+   // ADT-Tweak start
+    protected Vector2 GetPoseOffset(EntityUid uid)
+    {
+        if (!TryComp<PosingComponent>(uid, out var posing))
+            return Vector2.Zero;
+
+        var offset = posing.DefaultOffset + posing.CurrentOffset;
+        if (offset == Vector2.Zero)
+            return Vector2.Zero;
+
+        return TryComp<TransformComponent>(uid, out var xform)
+            ? TransformSystem.GetWorldRotation(xform).RotateVec(offset)
+            : offset;
+    }
+    // ADT-Tweak end
+
     protected virtual void DoLightAttack(EntityUid user, LightAttackEvent ev, EntityUid meleeUid, MeleeWeaponComponent component, ICommonSession? session)
     {
         // If I do not come back later to fix Light Attacks being Heavy Attacks you can throw me in the spider pit -Errant
@@ -679,7 +696,7 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
         if (targetMap.MapId != userXform.MapID)
             return false;
 
-        var userPos = TransformSystem.GetWorldPosition(userXform);
+        var userPos = TransformSystem.GetWorldPosition(userXform) + GetPoseOffset(user); // ADT-Tweak
         var direction = targetMap.Position - userPos;
         var distance = Math.Min(component.Range, direction.Length());
 

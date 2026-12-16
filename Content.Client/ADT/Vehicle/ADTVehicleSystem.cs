@@ -1,5 +1,6 @@
 using System.Numerics;
 using Content.Client.ADT.PixelSnap;
+using Content.Client.ADT.Posing;
 using Content.Shared.ADT.Vehicle.Components;
 using Content.Shared.ADT.Vehicle.Systems;
 using Content.Shared.Buckle.Components;
@@ -14,6 +15,7 @@ public sealed class ADTVehicleSystem : SharedADTVehicleSystem
     [Dependency] private IEyeManager _eyeManager = default!;
     [Dependency] private SpriteSystem _sprite = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private PosingSystem _posing = default!;
 
     private Dictionary<EntityUid, RiderVisualState> _riders = new();
     private Dictionary<EntityUid, RiderVisualState> _nextRiders = new();
@@ -57,7 +59,8 @@ public sealed class ADTVehicleSystem : SharedADTVehicleSystem
             }
 
             var baseOffset = untouched ? state.Base : riderSprite.Offset;
-            var applied = SnapToPixels(baseOffset + GetRiderOffset((vehicle, vehicleComp), strap, dir));
+            var poseOffset = _posing.GetPoseOffset(rider);
+            var applied = SnapToPixels(baseOffset + GetRiderOffset((vehicle, vehicleComp), strap, dir) + poseOffset) - poseOffset;
 
             _sprite.SetOffset((rider, riderSprite), applied);
             SetVehicleDrawDepth((vehicle, vehicleComp), dir);
@@ -95,8 +98,8 @@ public sealed class ADTVehicleSystem : SharedADTVehicleSystem
 
     private void RestoreOffset(EntityUid rider, RiderVisualState state)
     {
-        if (TryComp<SpriteComponent>(rider, out var sprite) && sprite.Offset == state.Applied)
-            _sprite.SetOffset((rider, sprite), state.Base);
+        if (TryComp<SpriteComponent>(rider, out var sprite) && _posing.GetBaseOffset(rider, sprite) == state.Applied)
+            _posing.SetBaseOffset(rider, sprite, state.Base);
     }
 
     private static Vector2 SnapToPixels(Vector2 offset)

@@ -26,10 +26,12 @@ public sealed partial class PosingSystem : SharedPosingSystem
     private const string PosingContext = "posing";
     private const string FallbackContext = "human";
 
-    private readonly Dictionary<EntityUid, Angle> _desiredAngles = new();
-    private readonly Dictionary<EntityUid, Angle> _appliedAngles = new();
+    private readonly Dictionary<EntityUid, PoseVisual> _desiredPoses = new();
+    private readonly Dictionary<EntityUid, PoseVisual> _appliedPoses = new();
 
     private string? _previousContext;
+    private bool _contextDirty;
+    private bool _desiredContextShifting;
 
     private EntityUid _repeatEntity = EntityUid.Invalid;
     private MoveButtons _repeatButtons = MoveButtons.None;
@@ -71,6 +73,12 @@ public sealed partial class PosingSystem : SharedPosingSystem
     public override void FrameUpdate(float frameTime)
     {
         base.FrameUpdate(frameTime);
+
+        if (_contextDirty)
+        {
+            _contextDirty = false;
+            ApplyContext(_desiredContextShifting);
+        }
 
         StripAppliedPoses();
         UpdateRepeat(frameTime);
@@ -198,16 +206,19 @@ public sealed partial class PosingSystem : SharedPosingSystem
             SetRepeatEntity(component.Shifting ? uid : EntityUid.Invalid);
         }
 
-        var angle = Angle.FromDegrees(component.DefaultAngle) + component.CurrentAngle;
-        if (angle != Angle.Zero)
-            _desiredAngles[uid] = angle;
+        var pose = new PoseVisual(
+            component.DefaultOffset + component.CurrentOffset,
+            Angle.FromDegrees(component.DefaultAngle) + component.CurrentAngle);
+
+        if (pose.Offset != Vector2.Zero || pose.Angle != Angle.Zero)
+            _desiredPoses[uid] = pose;
         else
-            _desiredAngles.Remove(uid);
+            _desiredPoses.Remove(uid);
     }
 
     protected override void OnPosingRemoved(EntityUid uid, PosingComponent component)
     {
-        _desiredAngles.Remove(uid);
+        _desiredPoses.Remove(uid);
 
         if (uid == _playerManager.LocalEntity)
         {
@@ -215,12 +226,15 @@ public sealed partial class PosingSystem : SharedPosingSystem
             SetRepeatEntity(EntityUid.Invalid);
         }
 
-        if (_appliedAngles.Remove(uid, out var applied) &&
-            applied != Angle.Zero &&
+        if (_appliedPoses.Remove(uid, out var applied) &&
             !TerminatingOrDeleted(uid) &&
             TryComp<SpriteComponent>(uid, out var sprite))
         {
-            _sprite.SetRotation((uid, sprite), sprite.Rotation - applied);
+            if (applied.Offset != Vector2.Zero)
+                _sprite.SetOffset((uid, sprite), sprite.Offset - applied.Offset);
+
+            if (applied.Angle != Angle.Zero)
+                _sprite.SetRotation((uid, sprite), sprite.Rotation - applied.Angle);
         }
     }
 
@@ -238,6 +252,18 @@ public sealed partial class PosingSystem : SharedPosingSystem
     }
 
     private void UpdateContext(bool shifting)
+    {
+        if (Timing.InSimulation)
+        {
+            _desiredContextShifting = shifting;
+            _contextDirty = true;
+            return;
+        }
+
+        ApplyContext(shifting);
+    }
+
+    private void ApplyContext(bool shifting)
     {
         if (shifting)
         {
@@ -263,46 +289,74 @@ public sealed partial class PosingSystem : SharedPosingSystem
 
     internal void StripAppliedPoses()
     {
-        if (_appliedAngles.Count == 0)
+        if (_appliedPoses.Count == 0)
             return;
 
-        foreach (var (uid, applied) in _appliedAngles)
+        foreach (var (uid, applied) in _appliedPoses)
         {
             if (TerminatingOrDeleted(uid) || !TryComp<SpriteComponent>(uid, out var sprite))
                 continue;
 
-            if (applied != Angle.Zero)
-                _sprite.SetRotation((uid, sprite), sprite.Rotation - applied);
+            if (applied.Offset != Vector2.Zero)
+                _sprite.SetOffset((uid, sprite), sprite.Offset - applied.Offset);
+
+            if (applied.Angle != Angle.Zero)
+                _sprite.SetRotation((uid, sprite), sprite.Rotation - applied.Angle);
         }
 
-        _appliedAngles.Clear();
+        _appliedPoses.Clear();
     }
 
     internal void ApplyPoses()
     {
-        if (_desiredAngles.Count == 0)
+        if (_desiredPoses.Count == 0)
             return;
 
-        foreach (var (uid, angle) in _desiredAngles)
+        foreach (var (uid, pose) in _desiredPoses)
         {
             if (TerminatingOrDeleted(uid) || !TryComp<SpriteComponent>(uid, out var sprite))
                 continue;
 
-            _sprite.SetRotation((uid, sprite), sprite.Rotation + angle);
-            _appliedAngles[uid] = angle;
+            if (pose.Offset != Vector2.Zero)
+                _sprite.SetOffset((uid, sprite), sprite.Offset + pose.Offset);
+
+            if (pose.Angle != Angle.Zero)
+                _sprite.SetRotation((uid, sprite), sprite.Rotation + pose.Angle);
+
+            _appliedPoses[uid] = pose;
         }
+    }
+
+    internal Vector2 GetPoseOffset(EntityUid uid)
+    {
+        return _desiredPoses.TryGetValue(uid, out var pose) ? pose.Offset : Vector2.Zero;
+    }
+
+    internal Vector2 GetBaseOffset(EntityUid uid, SpriteComponent sprite)
+    {
+        return _appliedPoses.TryGetValue(uid, out var applied)
+            ? sprite.Offset - applied.Offset
+            : sprite.Offset;
+    }
+
+    internal void SetBaseOffset(EntityUid uid, SpriteComponent sprite, Vector2 offset)
+    {
+        var applied = _appliedPoses.TryGetValue(uid, out var pose) ? pose.Offset : Vector2.Zero;
+        _sprite.SetOffset((uid, sprite), offset + applied);
     }
 
     internal Angle GetBaseRotation(EntityUid uid, SpriteComponent sprite)
     {
-        return _appliedAngles.TryGetValue(uid, out var applied)
-            ? sprite.Rotation - applied
+        return _appliedPoses.TryGetValue(uid, out var applied)
+            ? sprite.Rotation - applied.Angle
             : sprite.Rotation;
     }
 
     internal void SetBaseRotation(EntityUid uid, SpriteComponent sprite, Angle rotation)
     {
-        var applied = _appliedAngles.TryGetValue(uid, out var angle) ? angle : Angle.Zero;
+        var applied = _appliedPoses.TryGetValue(uid, out var pose) ? pose.Angle : Angle.Zero;
         _sprite.SetRotation((uid, sprite), rotation + applied);
     }
+
+    private readonly record struct PoseVisual(Vector2 Offset, Angle Angle);
 }
