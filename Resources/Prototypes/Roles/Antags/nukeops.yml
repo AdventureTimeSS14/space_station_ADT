@@ -62,6 +62,10 @@
   roleLoadout:
   - RoleSurvivalNukie
   components:
+  # ADT-Tweak start
+  - type: ADTVirusImmune
+    absolute: true
+  # ADT-Tweak end
   - type: NukeOperative
   - type: NpcFactionMember
     factions:
@@ -94,10 +98,6 @@
     nameSegments:
     - NamesSyndicateNormal
     nameFormat: name-format-nukie-agent
-  # ADT-Tweak start
-  - type: ADTVirusImmune
-    absolute: true
-  # ADT-Tweak end
   mindRoles:
   - MindRoleNukeopsMedic
 

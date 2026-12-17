@@ -1890,6 +1890,10 @@
   parent: MobBaseSyndicateMonkey
   suffix: NukeOps
   components:
+  # ADT-Tweak start
+  - type: ADTVirusImmune
+    absolute: true
+  # ADT-Tweak end
   - type: NukeOperative
 
 - type: entity
@@ -2053,6 +2057,10 @@
   parent: MobBaseSyndicateKobold
   suffix: NukeOps
   components:
+  # ADT-Tweak start
+  - type: ADTVirusImmune
+    absolute: true
+  # ADT-Tweak end
   - type: NukeOperative
 
 - type: entity
