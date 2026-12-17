@@ -66,6 +66,7 @@ public sealed class ADTComputerBoundUserInterface : BoundUserInterface
             _cache,
             _timing,
             EntMan,
+            Owner,
             system.Apps,
             state,
             system.GetSession(Owner));
