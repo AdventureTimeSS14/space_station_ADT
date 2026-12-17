@@ -20,6 +20,9 @@
       "name": "line_v"
     },
     {
+      "name": "line_h"
+    },
+    {
       "name": "circle"
     }
   ]
