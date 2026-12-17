@@ -117,6 +117,10 @@
   id: MobUrsus
   name: Urist McUrsus
   components:
+  - type: Strength
+    baseLevel: ADTStrengthIdeal
+    femaleBaseLevel: ADTStrengthIdeal
+    maxLevel: ADTStrengthSuperhuman
   - type: NpcFactionMember
     factions:
     - Ursus

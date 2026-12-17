@@ -6,6 +6,7 @@
   damageModifierType: Slash
   projectileParry:
     deflectChance: 0.5
+  strengthModifier: ADTStrengthMartialArtsTemporary
 
 - type: comboList
   id: HellRipMoves

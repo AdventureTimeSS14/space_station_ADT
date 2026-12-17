@@ -4,6 +4,7 @@
   roundstartCombos: NinjutsuMoves
   projectileParry:
     deflectChance: 0.35
+  strengthModifier: ADTStrengthMartialArts
 
 - type: comboList
   id: NinjutsuMoves

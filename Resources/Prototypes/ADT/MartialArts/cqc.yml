@@ -4,6 +4,7 @@
   roundstartCombos: CQCMoves
   projectileParry:
     deflectChance: 0.25
+  strengthModifier: ADTStrengthMartialArts
 
 - type: comboList
   id: CQCMoves

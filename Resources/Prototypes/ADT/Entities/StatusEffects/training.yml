@@ -2,3 +2,6 @@
   parent: MobStatusEffectBase
   id: ADTStatusEffectTrainingBoost
   name: training boost
+  components:
+  - type: TrainingBoostStatusEffect
+    multiplier: 3

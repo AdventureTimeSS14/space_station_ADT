@@ -25,6 +25,7 @@ using Content.Shared.ADT.Damage.Systems;
 using Content.Shared.ADT.Genetics.Components;
 using Content.Shared.ADT.HolyDamage;
 using Content.Shared.ADT.NightVision;
+using Content.Shared.ADT.Training;
 using Content.Shared.ADT.Vampire;
 using Content.Shared.ADT.Vampire.Components;
 using Content.Shared.ADT.Virology.Components;
@@ -113,6 +114,7 @@ public sealed partial class VampireSystem : SharedVampireSystem
     [Dependency] private SharedEyeSystem _eye = default!;
     [Dependency] private SharedNightVisionSystem _nightVision = default!;
     [Dependency] private GroupHealSystem _groupHeal = default!;
+    [Dependency] private StrengthSystem _strength = default!;
 
     private const int MaxBloodToConsume = 200;
 
@@ -239,6 +241,9 @@ public sealed partial class VampireSystem : SharedVampireSystem
 
         if (TryComp<VampireOriginalStateComponent>(vampire, out var state))
             RestoreOriginalState(vampire, state);
+
+        if (vampire.Comp.ClassStrengthModifiers.TryGetValue(vampire.Comp.CurrentEvolution, out var strengthModifier))
+            _strength.RemoveModifier(vampire.Owner, strengthModifier);
 
         RemCompDeferred<VampireOriginalStateComponent>(vampire);
     }
@@ -502,6 +507,9 @@ public sealed partial class VampireSystem : SharedVampireSystem
         _vampireRule.RecordClassSelected(uid, selectedClass);
 
         SetEyeColor(uid, GetVampireEyeColor(selectedClass));
+
+        if (vampire.ClassStrengthModifiers.TryGetValue(selectedClass, out var strengthModifier))
+            _strength.AddModifier(uid, strengthModifier);
 
         switch (selectedClass)
         {

@@ -6,8 +6,11 @@ namespace Content.Shared.ADT.Training;
 public sealed partial class TrainingEquipmentComponent : Component
 {
     [DataField]
-    public TimeSpan MaxCreditPerAction = TimeSpan.FromSeconds(10);
+    public float Points = 0.1f;
 
     [DataField]
-    public TimeSpan FirstActionCredit = TimeSpan.FromSeconds(3);
+    public float StaminaCost;
+
+    [DataField]
+    public float HungerCost;
 }

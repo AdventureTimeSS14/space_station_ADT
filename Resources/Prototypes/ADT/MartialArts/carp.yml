@@ -30,6 +30,16 @@
   projectileParry:
     catchChance: 0.9
     deflectChance: 0.3
+  strengthModifier: ADTStrengthMartialArts
+  reflectProb: 1
+  reflectSpread: 60
+  addictionBlockedPopup: carp-scroll-addiction
+  blockingAddictions:
+  - Alcohol
+  - Nicotine
+  - Drug
+  - Medicine
+  - Omnizine
 
 - type: comboList
   id: SleepingCarpMoves
@@ -84,6 +94,7 @@
   extraDamage: 10
   staminaDamage: -20
   paralyzeTime: 6
+  thrownSpeed: 15
 
 - type: combo
   id: SleepingCarpGrabHarm

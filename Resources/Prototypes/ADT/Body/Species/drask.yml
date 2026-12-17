@@ -118,6 +118,10 @@
   id: MobDrask
   name: Urist McDrask
   components:
+  - type: Strength
+    baseLevel: ADTStrengthIdeal
+    femaleBaseLevel: ADTStrengthIdeal
+    maxLevel: ADTStrengthSuperhuman
   - type: Sprite
     scale: 1.07, 1.07
   - type: MobThresholds

@@ -23,7 +23,11 @@ public sealed partial class SleepingCarpDisarmCatchPerformedEvent : EntityEventA
 public sealed partial class SleepingCarpHarmGrabPerformedEvent : EntityEventArgs;
 
 [Serializable, NetSerializable, DataDefinition]
-public sealed partial class SleepingCarpGrabHarmPerformedEvent : EntityEventArgs;
+public sealed partial class SleepingCarpGrabHarmPerformedEvent : EntityEventArgs
+{
+    [DataField]
+    public TimeSpan BlockedBreathingTime = TimeSpan.FromSeconds(15);
+}
 
 [Serializable,NetSerializable]
 public sealed class SleepingCarpSaying(LocId saying) : EntityEventArgs

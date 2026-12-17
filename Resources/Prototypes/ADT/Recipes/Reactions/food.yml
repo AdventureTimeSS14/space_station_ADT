@@ -5,7 +5,7 @@
   reactants:
     Milk:
       amount: 2
-    Nutrient:
+    Nutriment:
       amount: 1
     Protein:
       amount: 2

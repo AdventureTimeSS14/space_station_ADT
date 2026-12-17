@@ -453,35 +453,14 @@ public sealed class AddictionSystem : EntitySystem
         RaiseLocalEvent(uid, ref ev);
     }
 
-    private void RaiseAddictionStateChanged(EntityUid uid, ProtoId<AddictionPrototype> kind)
-    {
-        var ev = new AddictionStateChangedEvent(uid, kind);
-        RaiseLocalEvent(uid, ref ev);
-    }
-
-    public void SetAddicted(EntityUid uid, AddictionChannel channel, bool value)
+    private void SetAddicted(EntityUid uid, AddictionChannel channel, bool value)
     {
         if (channel.WasAddicted == value)
             return;
 
         channel.WasAddicted = value;
-        RaiseAddictionStateChanged(uid, channel.Kind);
-    }
 
-    public void RemoveChannel(EntityUid uid, AddictionComponent comp, ProtoId<AddictionPrototype> kind)
-    {
-        for (var i = comp.Channels.Count - 1; i >= 0; i--)
-        {
-            var channel = comp.Channels[i];
-            if (channel.Kind != kind)
-                continue;
-
-            comp.Channels.RemoveAt(i);
-
-            if (channel.WasAddicted)
-                RaiseAddictionStateChanged(uid, kind);
-
-            break;
-        }
+        var ev = new AddictionStateChangedEvent(channel.Kind, value);
+        RaiseLocalEvent(uid, ref ev);
     }
 }

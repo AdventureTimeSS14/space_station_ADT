@@ -73,7 +73,6 @@
         damage: 25
       behaviors:
       - !type:EmptyAllContainersBehaviour
-        throwStrength: 1
       - !type:DoActsBehavior
         acts: [ "Destruction" ]
   - type: EmitSoundOnPickup

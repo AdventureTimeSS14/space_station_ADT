@@ -7,4 +7,4 @@ using Robust.Shared.Prototypes;
 namespace Content.Shared.ADT.Addiction;
 
 [ByRefEvent]
-public readonly record struct AddictionStateChangedEvent(EntityUid Uid, ProtoId<AddictionPrototype> Kind);
+public readonly record struct AddictionStateChangedEvent(ProtoId<AddictionPrototype> Kind, bool Addicted);

@@ -38,7 +38,6 @@ public partial class SharedMartialArtsSystem
 {
     [Dependency] private TagSystem _tags = default!;
     private static readonly ProtoId<TagPrototype> StunbatonTag = "Stunbaton";
-    private static readonly EntProtoId BlurryVisionEffect = "ADTStatusEffectBlurryVision";
 
     private void InitializeCorporateJudo()
     {
@@ -93,7 +92,6 @@ public partial class SharedMartialArtsSystem
 
         RemComp<MartialArtsKnowledgeComponent>(user);
         RemComp<CanPerformComboComponent>(user);
-        _trainingProgress.RefreshTier(user);
     }
 
     private void OnJudoLegSweep(Entity<CanPerformComboComponent> ent, ref JudoLegSweepPerformedEvent args)
@@ -158,7 +156,7 @@ public partial class SharedMartialArtsSystem
 
         DoDamage(ent, target, proto.DamageType, proto.ExtraDamage, out _);
 
-        ApplyStackingBlur(target, args.BlurDuration, args.MaxBlurDuration, args.BlurMagnitude);
+        ApplyStackingBlur(target, args.BlurEffect, args.BlurDuration, args.MaxBlurDuration, args.BlurMagnitude);
 
         _newStatus.TrySetStatusEffectDuration(
             target,
@@ -170,13 +168,13 @@ public partial class SharedMartialArtsSystem
         ent.Comp.LastAttacks.Clear();
     }
 
-    private void ApplyStackingBlur(EntityUid target, float addSeconds, float maxSeconds, float magnitude)
+    private void ApplyStackingBlur(EntityUid target, EntProtoId effect, float addSeconds, float maxSeconds, float magnitude)
     {
         var add = TimeSpan.FromSeconds(MathF.Max(0f, addSeconds));
         var max = TimeSpan.FromSeconds(MathF.Max((float) add.TotalSeconds, maxSeconds));
 
         var remaining = TimeSpan.Zero;
-        if (_newStatus.TryGetTime(target, BlurryVisionEffect, out var blurTime)
+        if (_newStatus.TryGetTime(target, effect, out var blurTime)
             && blurTime.EndEffectTime is { } endTime
             && endTime > _timing.CurTime)
         {
@@ -187,9 +185,9 @@ public partial class SharedMartialArtsSystem
         if (duration > max)
             duration = max;
 
-        _newStatus.TrySetStatusEffectDuration(target, BlurryVisionEffect, duration);
+        _newStatus.TrySetStatusEffectDuration(target, effect, duration);
 
-        if (_newStatus.TryGetStatusEffect(target, BlurryVisionEffect, out var blurEffect)
+        if (_newStatus.TryGetStatusEffect(target, effect, out var blurEffect)
             && TryComp(blurEffect.Value, out ADTBlurryVisionStatusEffectComponent? blur))
         {
             blur.Blur = Math.Clamp(magnitude, 0f, BlurryVisionComponent.MaxMagnitude);

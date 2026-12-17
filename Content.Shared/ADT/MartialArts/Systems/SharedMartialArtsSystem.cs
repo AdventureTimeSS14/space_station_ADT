@@ -29,7 +29,6 @@ using System.Linq;
 using Content.Shared.ADT.Areas;
 using Content.Shared.ADT.Grab;
 using Content.Shared.ADT.MartialArts;
-using Content.Shared.ADT.Training;
 using Content.Shared.Changeling.Components;
 using Content.Shared.Stealth.Components;
 using Content.Shared.Heretic;
@@ -125,7 +124,6 @@ public abstract partial class SharedMartialArtsSystem : EntitySystem
     [Dependency] private readonly ThrownItemSystem _thrownItem = default!;
     [Dependency] private readonly EntityWhitelistSystem _whitelist = default!;
     [Dependency] private readonly SharedPhysicsSystem _physics = default!;
-    [Dependency] private readonly TrainingProgressSystem _trainingProgress = default!;
 
     public static readonly EntProtoId MartsGenericSlow = "MartialArtsGenericSlowdownEffect";
 
@@ -146,6 +144,7 @@ public abstract partial class SharedMartialArtsSystem : EntitySystem
         InitializeTonfa();
         InitializeSyndicateAxe();
         InitializeProjectileParry();
+        InitializeRestrictions();
 
         SubscribeLocalEvent<MartialArtsKnowledgeComponent, ComponentShutdown>(OnShutdown);
         SubscribeLocalEvent<MartialArtsKnowledgeComponent, CheckGrabOverridesEvent>(CheckGrabStageOverride);
@@ -433,6 +432,8 @@ public abstract partial class SharedMartialArtsSystem : EntitySystem
         if (TerminatingOrDeleted(ent))
             return;
 
+        RemoveMartialArtBonuses(ent);
+
         if(TryComp<CanPerformComboComponent>(ent, out var comboComponent))
             comboComponent.AllowedCombos.Clear();
 
@@ -510,6 +511,9 @@ public abstract partial class SharedMartialArtsSystem : EntitySystem
             return false;
         }
 
+        if (TryPopupAddictionBlock(user, comp.MartialArtsForm))
+            return false;
+
         if (!HasComp<CanPerformComboComponent>(user))
         {
             return GrantMartialArt(comp, user);
@@ -529,6 +533,10 @@ public abstract partial class SharedMartialArtsSystem : EntitySystem
             cqc.Blocked = false;
             cqc.AllowedAreas = comp.AllowedAreas;
             Dirty(user, cqc);
+
+            if (_proto.TryIndex<MartialArtPrototype>(cqc.MartialArtsForm.ToString(), out var knownProto))
+                ApplyMartialArtBonuses((user, cqc), knownProto, comp.GrantStrength);
+
             return true;
         }
 
@@ -600,7 +608,7 @@ public abstract partial class SharedMartialArtsSystem : EntitySystem
         Dirty(user, martialArtsKnowledgeComponent);
         Dirty(user, canPerformComboComponent);
         Dirty(user, pullerComponent);
-        _trainingProgress.RefreshTier(user);
+        ApplyMartialArtBonuses((user, martialArtsKnowledgeComponent), martialArtsPrototype, comp.GrantStrength);
         return true;
     }
 

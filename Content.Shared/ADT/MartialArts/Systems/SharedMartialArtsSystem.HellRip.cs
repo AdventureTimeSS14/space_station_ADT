@@ -61,9 +61,6 @@ public partial class SharedMartialArtsSystem
 
         RemComp<MartialArtsKnowledgeComponent>(user);
         RemComp<CanPerformComboComponent>(user);
-
-        if (!TerminatingOrDeleted(user))
-            _trainingProgress.RefreshTier(user);
     }
 
     #endregion

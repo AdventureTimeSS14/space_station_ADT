@@ -175,6 +175,9 @@
   name: Urist McFluff
   components:
     # ADT-Tweak start
+    - type: Strength
+      baseLevel: ADTStrengthWeak
+      maxLevel: ADTStrengthStrong
     - type: MobThresholds
       thresholds:
         0: Alive

@@ -144,8 +144,8 @@
     staminaCost: 15
     overlayRsi: ADT/Objects/Fun/barbell.rsi
   - type: TrainingEquipment
-    maxCreditPerAction: 15
-    firstActionCredit: 5
+    points: 0.5
+    hungerCost: 4.5
   - type: MultiHandedItem
     handsNeeded: 2
   - type: HeldSpeedModifier
@@ -213,5 +213,6 @@
   - type: PunchingBagAnimations
     animationState: swinging
   - type: TrainingEquipment
-    maxCreditPerAction: 5
-    firstActionCredit: 3
+    points: 0.1
+    staminaCost: 2.5
+    hungerCost: 0.9

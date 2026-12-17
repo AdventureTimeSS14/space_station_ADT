@@ -7,6 +7,7 @@
 // Ported from Wega (https://github.com/wega-team/ss14-wega).
 // Modified by Adventure Time SS14 in 2026
 
+using Content.Shared.ADT.Training;
 using Content.Shared.Alert;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Prototypes;
@@ -83,6 +84,12 @@ public sealed partial class VampireComponent : Component
 
     [ViewVariables(VVAccess.ReadOnly)]
     public Dictionary<EntProtoId, EntityUid?> AcquiredSkills = new();
+
+    [DataField]
+    public Dictionary<VampireClassEnum, ProtoId<StrengthModifierPrototype>> ClassStrengthModifiers = new()
+    {
+        [VampireClassEnum.Gargantua] = "ADTStrengthVampireGargantua",
+    };
 
     [DataField, ViewVariables(VVAccess.ReadOnly)]
     public Dictionary<VampireClassEnum, Dictionary<float, List<EntProtoId>>> ClassThresholds { get; set; } = new()
