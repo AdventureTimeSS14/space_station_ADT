@@ -1,6 +1,8 @@
 using Content.Server.Hands.Systems;
 using Content.Server.UserInterface;
+using Content.Shared.ADT.ModSuits;
 using Content.Shared.ADT.Storage.Components;
+using Robust.Shared.Containers;
 using Content.Shared.Hands.Components;
 using Content.Shared.UserInterface;
 using Content.Shared.Verbs;
@@ -13,10 +15,12 @@ namespace Content.Server.ADT.Storage.System;
 /// <summary>
 /// Система, которая позволяет выдать выбор предмета на определенную сущность.
 /// </summary>
-public sealed class SuitStorageSystem : EntitySystem
+public sealed partial class SuitStorageSystem : EntitySystem
 {
     [Dependency] private HandsSystem _hands = default!;
     [Dependency] private UserInterfaceSystem _ui = default!;
+    [Dependency] private ModSuitSystem _modSuit = default!;
+    [Dependency] private SharedContainerSystem _container = default!;
 
     public override void Initialize()
     {
@@ -67,6 +71,8 @@ public sealed class SuitStorageSystem : EntitySystem
             var proto = ent.Comp.Options[args.Index];
 
             var spawned = Spawn(proto, Transform(user).Coordinates);
+
+            TryFitStorageModule(spawned, args.StorageModule);
 
             if (!_hands.TryPickup(user, spawned))
             {
