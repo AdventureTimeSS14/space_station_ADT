@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Sprited by Inconnu(discord: inconnu1337), based on flatscreentv.rsi by Peptide90",
+  "size": {
+    "x": 64,
+    "y": 48
+  },
+  "states": [
+    {
+      "name": "tv"
+    },
+    {
+      "name": "screen_nosignal",
+      "delays": [
+        [
+          0.8,
+          0.8
+        ]
+      ]
+    },
+    {
+      "name": "screen_menu",
+      "delays": [
+        [
+          1.6,
+          1.6,
+          1.6,
+          1.6
+        ]
+      ]
+    }
+  ]
+}

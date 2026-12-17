@@ -1,9 +1,18 @@
 # Blocking examines
 blocking-examinable-verb-text = Защита
 blocking-examinable-verb-message = Изучить показатели защиты.
-blocking-fraction = Блокируется [color=lightblue]{ $value }%[/color] входящего урона и:
-blocking-coefficient-value = - Получает [color=lightblue]{ $value }%[/color] [color=yellow]{ $type }[/color] урона.
-blocking-reduction-value = - Получает на [color=lightblue]{ $value }[/color] меньше [color=yellow]{ $type }[/color] урона.
+blocking-fraction = Щит поглощает [color=lightblue]{ $value }%[/color] урона, принимая его на себя.
+blocking-fraction-charging = Щит поглощает [color=lightblue]{ $value }%[/color] урона, расходуя заряд батареи.
+
+blocking-type-coefficient = До вас доходит [color=lightblue]{ $value }%[/color] поглощённого урона типа [color=yellow]{ $type }[/color].
+blocking-type-flat = Урон типа [color=yellow]{ $type }[/color] уменьшается на [color=lightblue]{ $flat }[/color].
+blocking-type-flat-coefficient = Урон типа [color=yellow]{ $type }[/color] уменьшается на [color=lightblue]{ $flat }[/color], а из остатка до вас доходит [color=lightblue]{ $value }%[/color].
+blocking-type-amplified = Урон типа [color=yellow]{ $type }[/color] проходит насквозь и вдобавок бьёт по щиту с силой [color=lightblue]{ $value }%[/color].
+blocking-type-amplified-flat = Урон типа [color=yellow]{ $type }[/color] уменьшается на [color=lightblue]{ $flat }[/color], а остаток доходит до вас усиленным до [color=lightblue]{ $value }%[/color], но не больше исходного урона. По щиту этот урон бьёт с силой [color=lightblue]{ $value }%[/color].
+blocking-type-none = Урон типа [color=yellow]{ $type }[/color] щит не блокирует.
+
+blocking-other-types = Остальной урон щит не блокирует.
+blocking-all-types = Щит не поглощает урон.
 comp-shield-damaged-1 = Выглядит совершенно целым.
 comp-shield-damaged-2 = На нём несколько царапин.
 comp-shield-damaged-3 = На нём несколько маленьких дырок и вмятин.

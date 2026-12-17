@@ -35,6 +35,10 @@
     #sound: "/Audio/Ambience/Antag/wizard_start.ogg"
   # TODO: WizardComp as needed
   components:
+  # ADT-Tweak start
+  - type: ADTVirusImmune
+    absolute: true
+  # ADT-Tweak end
   - type: NpcFactionMember
     factions:
     - Wizard

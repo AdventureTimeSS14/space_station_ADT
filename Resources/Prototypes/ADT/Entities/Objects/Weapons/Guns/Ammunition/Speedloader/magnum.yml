@@ -105,22 +105,22 @@
     zeroVisible: false
   - type: Appearance
 
-- type: entity
-  id: ADTSpeedLoaderMagnumLesserUranium
-  name: "speed loader (.357 magnum uranium)"
-  parent: ADTBaseSpeedLoaderMagnumLesser
-  components:
-  - type: BallisticAmmoProvider
-    proto: ADTCartridgeMagnumLesserUranium
-  - type: Sprite
-    sprite: ADT/Objects/Weapons/Guns/Ammunition/Speedloaders/Magnum/magnum_speed_loader.rsi
-    layers:
-      - state: base
-        map: [ "enum.GunVisualLayers.Base" ]
-      - state: uranium-6
-        map: [ "enum.GunVisualLayers.Mag" ]
-  - type: MagazineVisuals
-    magState: uranium
-    steps: 7
-    zeroVisible: false
-  - type: Appearance
+# - type: entity
+#   id: ADTSpeedLoaderMagnumLesserUranium
+#   name: "speed loader (.357 magnum uranium)"
+#   parent: ADTBaseSpeedLoaderMagnumLesser
+#   components:
+#   - type: BallisticAmmoProvider
+#     proto: ADTCartridgeMagnumLesserUranium
+#   - type: Sprite
+#     sprite: ADT/Objects/Weapons/Guns/Ammunition/Speedloaders/Magnum/magnum_speed_loader.rsi
+#     layers:
+#       - state: base
+#         map: [ "enum.GunVisualLayers.Base" ]
+#       - state: uranium-6
+#         map: [ "enum.GunVisualLayers.Mag" ]
+#   - type: MagazineVisuals
+#     magState: uranium
+#     steps: 7
+#     zeroVisible: false
+#   - type: Appearance

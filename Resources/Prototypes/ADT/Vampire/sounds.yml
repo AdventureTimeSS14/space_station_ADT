@@ -1,0 +1,18 @@
+- type: soundCollection
+  id: VampireBloodDrink
+  files:
+  - /Audio/Effects/Fluids/blood1.ogg
+  - /Audio/Effects/Fluids/blood2.ogg
+  - /Audio/ADT/Vampire/Effects/Vampire/blood_squelch.ogg
+
+- type: soundCollection
+  id: VampireBite
+  files:
+  - /Audio/ADT/Vampire/Effects/Vampire/bite_crunch.ogg
+  - /Audio/ADT/Vampire/Effects/Vampire/bite_flesh.ogg
+
+- type: soundCollection
+  id: VampireClawSlash
+  files:
+  - /Audio/ADT/Vampire/Effects/Vampire/claw_slash1.ogg
+  - /Audio/ADT/Vampire/Effects/Vampire/claw_slash2.ogg

@@ -26,6 +26,10 @@
     color: Plum
     sound: "/Audio/Ambience/Antag/zombie_start.ogg"
   components:
+  # ADT-Tweak start
+  - type: ADTVirusImmune
+    absolute: true
+  # ADT-Tweak end
   - type: PendingZombie #less time to prepare than normal
     minInitialInfectedGrace: 300
     maxInitialInfectedGrace: 450
