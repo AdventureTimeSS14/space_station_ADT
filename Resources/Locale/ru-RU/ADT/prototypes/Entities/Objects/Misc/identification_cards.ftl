@@ -259,3 +259,6 @@ ent-ADTCentcomOfficerIDCard = ID карта офицера Центком
 
 ent-ADTSODOfficerIDCard = ID карта ДСО офицера
     .desc = ID карта ДСО офицера.
+
+ent-ADTVirologistIDCard = ID карта вирусолога
+    .desc = { ent-IDCardStandard.desc }
