@@ -40,6 +40,7 @@ public sealed partial class ADTArenaSystem
         SubscribeLocalEvent<ADTArenaTvComponent, GetVerbsEvent<AlternativeVerb>>(OnTvVerbs);
         SubscribeLocalEvent<ADTArenaTvComponent, PowerChangedEvent>(OnTvPowerChanged);
         SubscribeLocalEvent<ADTArenaTvComponent, MoveEvent>(OnTvMove);
+        SubscribeLocalEvent<ADTArenaTvComponent, EntRemovedFromContainerMessage>(OnTvCableRemoved);
         SubscribeLocalEvent<ADTArenaTvComponent, ComponentShutdown>(OnTvShutdown);
     }
 
@@ -198,11 +199,26 @@ public sealed partial class ADTArenaSystem
 
     private void OnConsoleMove(Entity<ADTArenaConsoleComponent> ent, ref MoveEvent args)
     {
-        if (ent.Comp.Tv is not { } tv || !TryComp<ADTArenaTvComponent>(tv, out var tvComp))
-            return;
+        if (ent.Comp.Tv is { } tv && TryComp<ADTArenaTvComponent>(tv, out var tvComp))
+        {
+            if (!_transform.InRange(ent.Owner, tv, tvComp.CableLength))
+                Disconnect((tv, tvComp), null);
 
-        if (!_transform.InRange(ent.Owner, tv, tvComp.CableLength))
-            Disconnect((tv, tvComp), null);
+            return;
+        }
+
+        var holders = EntityQueryEnumerator<ADTArenaCableHolderComponent>();
+        while (holders.MoveNext(out var holder, out var holderComp))
+        {
+            if (holderComp.Cable is not { } cableUid || !TryComp<ADTArenaHdmiCableComponent>(cableUid, out var cable))
+                continue;
+
+            if (cable.Console != ent.Owner || cable.Tv != null || _transform.InRange(ent.Owner, holder, cable.Length))
+                continue;
+
+            _popup.PopupEntity(Loc.GetString("adt-arena-cable-slips"), holder, holder);
+            UnplugEnd((cableUid, cable));
+        }
     }
 
     private void OnConsoleShutdown(Entity<ADTArenaConsoleComponent> ent, ref ComponentShutdown args)
@@ -359,12 +375,18 @@ public sealed partial class ADTArenaSystem
             return;
         }
 
-        UnplugEnd(cable);
+        var holder = EnsureComp<ADTArenaCableHolderComponent>(user);
+
+        if (holder.Cable is { } old && old != cable.Owner && TryComp<ADTArenaHdmiCableComponent>(old, out var oldCable) && oldCable.Tv == null)
+        {
+            oldCable.Console = null;
+            Dirty(old, oldCable);
+        }
 
         cable.Comp.Console = console;
         Dirty(cable);
 
-        EnsureComp<ADTArenaCableHolderComponent>(user).Cable = cable;
+        holder.Cable = cable;
 
         _audio.PlayPvs(console.Comp.PlugSound, console);
     }
@@ -380,6 +402,12 @@ public sealed partial class ADTArenaSystem
         if (cable.Comp.Console is not { } consoleUid || !TryComp<ADTArenaConsoleComponent>(consoleUid, out var console))
         {
             _popup.PopupEntity(Loc.GetString("adt-arena-cable-plug-console-first"), tv, user);
+            return;
+        }
+
+        if (console.Tv != null)
+        {
+            _popup.PopupEntity(Loc.GetString("adt-arena-cable-console-busy"), tv, user);
             return;
         }
 
@@ -429,7 +457,7 @@ public sealed partial class ADTArenaSystem
         tv.Comp.Console = null;
         Dirty(tv);
 
-        if (consoleUid is { } c && TryComp<ADTArenaConsoleComponent>(c, out var console))
+        if (consoleUid is { } c && TryComp<ADTArenaConsoleComponent>(c, out var console) && console.Tv == tv.Owner)
         {
             EndSession(c);
 
@@ -570,9 +598,25 @@ public sealed partial class ADTArenaSystem
             Disconnect(ent, null);
     }
 
+    private void OnTvCableRemoved(Entity<ADTArenaTvComponent> ent, ref EntRemovedFromContainerMessage args)
+    {
+        if (args.Container.ID != ent.Comp.CableSlot || !TryComp<ADTArenaHdmiCableComponent>(args.Entity, out var cable))
+            return;
+
+        if (cable.Tv == ent.Owner)
+        {
+            cable.Console = null;
+            cable.Tv = null;
+            Dirty(args.Entity, cable);
+        }
+
+        if (ent.Comp.Console != null && !TerminatingOrDeleted(ent))
+            Disconnect(ent, null);
+    }
+
     private void OnTvShutdown(Entity<ADTArenaTvComponent> ent, ref ComponentShutdown args)
     {
-        if (ent.Comp.Console is not { } consoleUid || !TryComp<ADTArenaConsoleComponent>(consoleUid, out var console))
+        if (ent.Comp.Console is not { } consoleUid || !TryComp<ADTArenaConsoleComponent>(consoleUid, out var console) || console.Tv != ent.Owner)
             return;
 
         EndSession(consoleUid);

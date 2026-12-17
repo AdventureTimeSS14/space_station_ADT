@@ -431,8 +431,9 @@
   components:
   - type: Sprite
     sprite: ADT/Structures/Arena/race.rsi
-    state: boost
     drawdepth: FloorObjects
-    shader: unshaded
+    layers:
+    - state: boost
+      shader: unshaded
   - type: ADTArenaKartPad
     boost: 1.2
