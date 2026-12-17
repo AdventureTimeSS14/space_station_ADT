@@ -290,6 +290,9 @@ public sealed class GhoulSystem : EntitySystem
         if (args.NewMobState != MobState.Dead)
             return;
 
+        if (HasComp<ADTGhoulRevertComponent>(ent))
+            return;
+
         if (ent.Comp.SpawnOnDeathPrototype != null)
             Spawn(ent.Comp.SpawnOnDeathPrototype.Value, Transform(ent).Coordinates);
 
