@@ -18455,3 +18455,14 @@ Entries:
     id: 2198
     pr_number: 3821
     time: '2026-12-17T11:19:36Z'
+  - author: bladbochar & Inconnu
+    changes:
+      - {message: что добавили, type: Add}
+      - {message: что убрали, type: Remove}
+      - {message: что подправили, type: Tweak}
+      - {message: что исправили, type: Fix}
+      - {message: Администраторы получили возможность копировать в агосте предметы
+          из рук существ., type: Add}
+    id: 2199
+    pr_number: 3651
+    time: '2026-12-17T11:29:39Z'
