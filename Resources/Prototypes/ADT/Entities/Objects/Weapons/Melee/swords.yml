@@ -418,13 +418,10 @@
   - type: Sprite
     sprite: ADT/Objects/Weapons/Melee/rapier.rsi
   - type: MeleeWeapon
-    range: 1.8 #ADT-Tweak
     attackRate: 1.5
     damage:
       types:
-        Slash: 19
-    angle: 0
-    animation: WeaponArcThrust
+        Slash: 17
     soundHit:
       path: /Audio/Weapons/bladeslice.ogg
   - type: ArmorPenetration
