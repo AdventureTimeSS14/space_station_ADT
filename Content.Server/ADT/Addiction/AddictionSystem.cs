@@ -315,24 +315,27 @@ public sealed class AddictionSystem : EntitySystem
         var comp = EnsureComp<AddictionComponent>(args.Mob);
 
         // После ADTTraitSystem: каналы конкретных трайтов уже в компоненте.
-        if (comp.PendingRandomChannel is not { } pending)
-            return;
+        if (comp.PendingRandomChannel is { } pending)
+        {
+            var pool = comp.PendingRandomPool;
+            comp.PendingRandomChannel = null;
+            comp.PendingRandomPool = null;
 
-        var pool = comp.PendingRandomPool;
-        comp.PendingRandomChannel = null;
-        comp.PendingRandomPool = null;
+            var taken = comp.Channels.Select(c => c.Kind).ToHashSet();
+            var choices = pool?.Where(kind => !taken.Contains(kind) && _proto.HasIndex(kind)).ToList();
 
-        if (pool == null)
-            return;
+            if (choices is { Count: > 0 })
+            {
+                pending.Kind = _random.Pick(choices);
+                comp.Channels.Add(pending);
+            }
+        }
 
-        var taken = comp.Channels.Select(c => c.Kind).ToHashSet();
-        var choices = pool.Where(kind => !taken.Contains(kind) && _proto.HasIndex(kind)).ToList();
-
-        if (choices.Count == 0)
-            return;
-
-        pending.Kind = _random.Pick(choices);
-        comp.Channels.Add(pending);
+        foreach (var channel in comp.Channels)
+        {
+            if (_proto.TryIndex(channel.Kind, out var proto))
+                InitChannel(args.Mob, channel, proto);
+        }
     }
 
     private void OnGetReagentEffects(EntityUid uid, AddictionComponent comp, ref GetReagentEffectsEvent args)

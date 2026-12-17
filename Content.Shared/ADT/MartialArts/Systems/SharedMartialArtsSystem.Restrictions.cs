@@ -35,8 +35,8 @@ public partial class SharedMartialArtsSystem
 
     private void ApplyMartialArtBonuses(Entity<MartialArtsKnowledgeComponent> ent, MartialArtPrototype proto, bool grantStrength)
     {
-        if (grantStrength && proto.StrengthModifier is { } modifier)
-            _strength.AddModifier(ent.Owner, modifier);
+        ent.Comp.GrantsStrength |= grantStrength;
+        Dirty(ent);
 
         UpdateAddictionBlock(ent, proto);
     }
@@ -56,6 +56,14 @@ public partial class SharedMartialArtsSystem
         {
             ent.Comp.Blocked = blocked;
             Dirty(ent);
+        }
+
+        if (ent.Comp.GrantsStrength && proto.StrengthModifier is { } modifier)
+        {
+            if (blocked)
+                _strength.RemoveModifier(ent.Owner, modifier);
+            else
+                _strength.AddModifier(ent.Owner, modifier);
         }
 
         if (proto.ReflectProb <= 0f)

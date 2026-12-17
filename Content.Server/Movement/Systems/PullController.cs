@@ -98,6 +98,7 @@ public sealed partial class PullController : VirtualController
         SubscribeLocalEvent<PullableComponent, PullStartedMessage>(OnPullStarted);
         SubscribeLocalEvent<PullableComponent, PullStoppedMessage>(OnPullStopped);
         SubscribeLocalEvent<PullableComponent, EntityTerminatingEvent>(OnPullableTerminating);
+        SubscribeLocalEvent<PullerComponent, StrengthChangedEvent>(OnPullerStrengthChanged);
         // ADT-tweak end
         SubscribeLocalEvent<PullMovingComponent, PullStoppedMessage>(OnPullStop);
         SubscribeLocalEvent<ActivePullerComponent, MoveEvent>(OnPullerMove);
@@ -117,11 +118,25 @@ public sealed partial class PullController : VirtualController
         if (args.PullerUid is not { Valid: true } puller)
             return;
 
+        ApplyPullerStrength(ent, puller);
+    }
+
+    private void OnPullerStrengthChanged(Entity<PullerComponent> ent, ref StrengthChangedEvent args)
+    {
+        if (ent.Comp.Pulling is not { } pulled)
+            return;
+
+        RestoreDensity(pulled);
+        ApplyPullerStrength(pulled, ent);
+    }
+
+    private void ApplyPullerStrength(EntityUid pulled, EntityUid puller)
+    {
         var multiplier = _strength.TryGetLevel(puller, out var level) ? level.PullDensityMultiplier : 1f;
         if (MathHelper.CloseTo(multiplier, 1f))
             return;
 
-        ApplyDensityMultiplier(ent, multiplier);
+        ApplyDensityMultiplier(pulled, multiplier);
     }
 
     private void OnPullStopped(Entity<PullableComponent> ent, ref PullStoppedMessage args)

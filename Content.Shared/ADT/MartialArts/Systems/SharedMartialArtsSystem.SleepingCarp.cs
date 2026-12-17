@@ -171,6 +171,8 @@ public partial class SharedMartialArtsSystem
         var dir = hitPos - mapPos;
         if (dir.LengthSquared() > 0)
             dir /= dir.Length();
+        else
+            dir = _transform.GetWorldRotation(ent).ToWorldVec();
 
         if (TryComp<PullableComponent>(target, out var pullable))
             _pulling.TryStopPull(target, pullable, ent, true);

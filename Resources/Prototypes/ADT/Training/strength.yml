@@ -78,7 +78,6 @@
   id: ADTStrengthMartialArts
   minLevel: ADTStrengthIdeal
   maxLevel: ADTStrengthSuperhuman
-  grantLevel: ADTStrengthIdeal
 
 - type: strengthModifier
   id: ADTStrengthMartialArtsTemporary

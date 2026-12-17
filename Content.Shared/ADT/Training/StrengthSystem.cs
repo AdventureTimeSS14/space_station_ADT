@@ -337,9 +337,15 @@ public sealed partial class StrengthSystem : EntitySystem
     private void RefreshEffects(Entity<StrengthComponent> ent)
     {
         if (TryComp<StaminaComponent>(ent, out var stamina))
+        {
             _stamina.RefreshStaminaCritThreshold((ent, stamina));
+            Dirty(ent, stamina);
+        }
 
         if (TryComp<SatiationComponent>(ent, out var satiation))
             _satiation.ModifyValue((ent, satiation), SatiationSystem.Hunger, 0f);
+
+        var ev = new StrengthChangedEvent();
+        RaiseLocalEvent(ent, ref ev);
     }
 }
