@@ -208,6 +208,8 @@
     sprite: ADT/Structures/Arena/football.rsi
     state: line_v
     drawdepth: FloorObjects
+  - type: Physics
+    canCollide: false
 
 - type: entity
   parent: ADTArenaFieldLineV

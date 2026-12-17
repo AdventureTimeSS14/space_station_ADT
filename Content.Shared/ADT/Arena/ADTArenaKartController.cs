@@ -246,7 +246,7 @@ public sealed class ADTArenaKartController : VirtualController
                 var a = _karts[i];
                 var b = _karts[j];
 
-                if ((!a.Active && !b.Active) || a.Xform.MapUid != b.Xform.MapUid)
+                if ((!a.Active && !b.Active) || a.Xform.MapUid is not { } map || b.Xform.MapUid != map)
                     continue;
 
                 if (Overlap(a, b, out var normal, out var depth))
