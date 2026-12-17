@@ -87,31 +87,9 @@ namespace Content.Server.GameTicking
                             $"Дата создания аккаунта: {creationDate}\n" +
                             "Администрации быть внимательней :0, у данного игрока меньше 10ч на нашем сервере.\n" +
                             "ВНИМАНИЕ!!!",
-                            colorOverrid: Color.White
-                        );
-
-                        // Получаем всех администраторов
-                        var clients = _adminManager.ActiveAdmins
-                        .Where(admin => _adminManager.GetAdminData(admin)?.Flags.HasFlag(AdminFlags.Adminchat) == true)
-                        .Select(p => p.Channel).ToList();
-
-                        Filter filter = Filter.Empty();
-                        foreach (var client in clients)
-                        {
-                            var sessionAdmin = _playerManager.GetSessionByChannel(client);
-                            filter.AddPlayer(sessionAdmin);
-                        }
-
-                        var soundPath = new ResPath("/Audio/ADT/Misc/sgu.ogg");
-                        var audioParams = AudioParams.Default.WithVolume(-8f);
-                        var replay = false;
-
-                        // Каждому воспроизводим звук
-                        _audio.PlayGlobal(
-                            soundPath,
-                            filter,
-                            replay,
-                            audioParams
+                            colorOverrid: Color.White,
+                            audioPath: "/Audio/ADT/Misc/sgu.ogg",
+                            audioVolume: -8f
                         );
                     }
                     else

@@ -62,7 +62,8 @@ public sealed partial class BloodConditionSystem : EntitySystem
             return 0f;
 
         float targetBlood = comp.BloodTargets.GetValueOrDefault(uid, 0);
-        float bloodDrank = vampireComponent.TotalBloodDrank;
+        var vitae = vampireComponent.Vitae;
+        var bloodDrank = vitae.Float();
 
         return bloodDrank >= targetBlood ? 1f : bloodDrank / targetBlood;
     }

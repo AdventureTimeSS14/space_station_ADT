@@ -15,6 +15,7 @@
   suffix: DO NOT MAPP
   components:
   - type: VampireCoffin
+    effect: EffectVampireAnabiosis
   - type: Lock
     showExamine: false
     showLockVerbs: false
