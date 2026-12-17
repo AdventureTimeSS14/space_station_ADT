@@ -381,6 +381,16 @@ public sealed partial class EmergencyShuttleSystem
         return TryComp<ADTShuttleHijackComponent>(GetShuttle(), out var hijack) && hijack.Hijacked;
     }
 
+    private TimeSpan GetRoundEndDelay()
+    {
+        var delay = TimeSpan.FromSeconds(TransitTime) + _bufferTime;
+
+        if (IsEmergencyShuttleHijacked())
+            delay += TimeSpan.FromSeconds(_shuttle.DefaultArrivalTime);
+
+        return delay;
+    }
+
     private Entity<ADTShuttleHijackComponent>? GetConsoleHijack(EntityUid console)
     {
         if (!TryGetShuttleForConsole(console, out var shuttle) || !TryComp<ADTShuttleHijackComponent>(shuttle, out var hijack))
