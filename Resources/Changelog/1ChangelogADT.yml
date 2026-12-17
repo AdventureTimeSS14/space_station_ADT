@@ -18417,3 +18417,12 @@ Entries:
     id: 2194
     pr_number: 3815
     time: '2026-12-17T09:36:54Z'
+  - author: Kerfus
+    changes:
+      - {message: Добавлена новая черта внешности для КПБ - округлённая голова., type: Add}
+      - {message: Увеличен лимит у некоторых черт внешности КПБ., type: Tweak}
+      - {message: Исправлено отсутствие светимости у некоторых экранов КПБ. Viva la
+          sintética!, type: Fix}
+    id: 2195
+    pr_number: 3819
+    time: '2026-12-17T10:48:02Z'
