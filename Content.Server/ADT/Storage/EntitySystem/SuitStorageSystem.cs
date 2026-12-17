@@ -4,6 +4,7 @@ using Content.Shared.ADT.ModSuits;
 using Content.Shared.ADT.Storage.Components;
 using Robust.Shared.Containers;
 using Content.Shared.Hands.Components;
+using Content.Shared.Lock;
 using Content.Shared.UserInterface;
 using Content.Shared.Verbs;
 using Robust.Server.GameObjects;
@@ -26,14 +27,14 @@ public sealed partial class SuitStorageSystem : EntitySystem
     {
         base.Initialize();
 
-        SubscribeLocalEvent<SuitStorageComponent, GetVerbsEvent<AlternativeVerb>>(OnGetVerbs);
+        SubscribeLocalEvent<SuitStorageComponent, GetVerbsEvent<ActivationVerb>>(OnGetVerbs);
         SubscribeLocalEvent<SuitStorageComponent, SuitStorageMessage>(OnSelect);
     }
 
     /// <summary>
     ///  UI shit lmao
     /// </summary>
-    private void OnGetVerbs(EntityUid uid, SuitStorageComponent component, GetVerbsEvent<AlternativeVerb> args)
+    private void OnGetVerbs(EntityUid uid, SuitStorageComponent component, GetVerbsEvent<ActivationVerb> args)
     {
         if (!args.CanAccess || !args.CanInteract)
             return;
@@ -41,7 +42,10 @@ public sealed partial class SuitStorageSystem : EntitySystem
         if (!HasComp<ActorComponent>(args.User))
             return;
 
-        var verb = new AlternativeVerb
+        if (TryComp<LockComponent>(uid, out var locker) && locker.Locked)
+            return;
+
+        var verb = new ActivationVerb
         {
             Text = Loc.GetString("suitstorage-select-open-ui"),
             Act = () =>
@@ -59,6 +63,9 @@ public sealed partial class SuitStorageSystem : EntitySystem
     private void OnSelect(Entity<SuitStorageComponent> ent, ref SuitStorageMessage args)
     {
         if (args.Index < 0 || args.Index >= ent.Comp.Options.Count)
+            return;
+
+        if (TryComp<LockComponent>(ent.Owner, out var locker) && locker.Locked)
             return;
 
         ent.Comp.Selected = args.Index;
