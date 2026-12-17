@@ -33,7 +33,7 @@
     - type: Defibrillator
       zapHeal:
         types:
-          Asphyxiation: -40
+          Asphyxiation: -20 # ADT-Tweak
           Bloodloss: -15 # ADT tweak add bloodloss heal
     - type: DoAfter
     - type: UseDelay
