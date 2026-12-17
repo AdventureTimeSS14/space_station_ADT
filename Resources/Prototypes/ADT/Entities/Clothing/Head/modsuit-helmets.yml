@@ -761,3 +761,13 @@
     sprite: ADT/Clothing/Head/Modsuit/syndicate_medic.rsi
   - type: Clothing
     sprite: ADT/Clothing/Head/Modsuit/syndicate_medic.rsi
+
+- type: entity
+  parent: ADTClothingHeadHelmetModsuitMedical
+  id: ADTClothingHeadHelmetModsuitParamedic
+  name: paramedic MOD helmet
+  components:
+  - type: Sprite
+    sprite: ADT/Clothing/Head/Modsuit/paramedic.rsi
+  - type: Clothing
+    sprite: ADT/Clothing/Head/Modsuit/paramedic.rsi
