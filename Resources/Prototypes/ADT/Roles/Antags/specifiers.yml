@@ -6,8 +6,6 @@
     components:
     - CommandStaff
   components:
-  - type: ADTVirusImmune
-    absolute: true
   - type: HolyAffected
     minPower: 5
     vulnerabilityPerPower: 0.1
