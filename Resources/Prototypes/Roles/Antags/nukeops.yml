@@ -62,10 +62,6 @@
   roleLoadout:
   - RoleSurvivalNukie
   components:
-  # ADT-Tweak start
-  - type: ADTVirusImmune
-    absolute: true
-  # ADT-Tweak end
   - type: NukeOperative
   - type: NpcFactionMember
     factions:
