@@ -18449,3 +18449,9 @@ Entries:
     id: 2197
     pr_number: 3820
     time: '2026-12-17T11:15:01Z'
+  - author: FriendlyOne
+    changes:
+      - {message: Еретик и ЯО больше не получают иммунитет от вирусов, type: Tweak}
+    id: 2198
+    pr_number: 3821
+    time: '2026-12-17T11:19:36Z'
