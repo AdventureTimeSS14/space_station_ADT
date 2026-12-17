@@ -1,0 +1,69 @@
+﻿- type: decal
+  id: ADTTileFloorCorner
+  tags: ["station", "markings"]
+  sprite:
+    sprite: ADT/Decals/floor_parts.rsi
+    state: corner
+
+- type: decal
+  id: ADTTileFloorCorner1
+  tags: ["station", "markings"]
+  sprite:
+    sprite: ADT/Decals/floor_parts.rsi
+    state: corner-1
+
+- type: decal
+  id: ADTTileFloorCorner2
+  tags: ["station", "markings"]
+  sprite:
+    sprite: ADT/Decals/floor_parts.rsi
+    state: corner-2
+
+- type: decal
+  id: ADTTileFloorCorner3
+  tags: ["station", "markings"]
+  sprite:
+    sprite: ADT/Decals/floor_parts.rsi
+    state: corner-3
+
+- type: decal
+  id: ADTTileFloorHalf
+  tags: ["station", "markings"]
+  sprite:
+    sprite: ADT/Decals/floor_parts.rsi
+    state: half
+
+- type: decal
+  id: ADTTileFloorHalf1
+  tags: ["station", "markings"]
+  sprite:
+    sprite: ADT/Decals/floor_parts.rsi
+    state: half-1
+
+- type: decal
+  id: ADTTileFloorHalf2
+  tags: ["station", "markings"]
+  sprite:
+    sprite: ADT/Decals/floor_parts.rsi
+    state: half-2
+
+- type: decal
+  id: ADTTileFloorHalf3
+  tags: ["station", "markings"]
+  sprite:
+    sprite: ADT/Decals/floor_parts.rsi
+    state: half-3
+
+- type: decal
+  id: ADTTileFloorHalf4
+  tags: ["station", "markings"]
+  sprite:
+    sprite: ADT/Decals/floor_parts.rsi
+    state: half-4
+
+- type: decal
+  id: ADTTileFloorHalf5
+  tags: ["station", "markings"]
+  sprite:
+    sprite: ADT/Decals/floor_parts.rsi
+    state: half-5
