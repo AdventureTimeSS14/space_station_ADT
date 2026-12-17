@@ -1,9 +1,9 @@
 using Content.Server.ADT.Antag.Components;
+using Content.Server.ADT.Objectives.Components;
 using Content.Server.Antag;
 using Content.Server.Chat.Managers;
 using Content.Server.GameTicking;
 using Content.Server.Objectives;
-using Content.Server.Objectives.Components;
 using Content.Shared.Chat;
 using Content.Shared.Mind;
 using Content.Shared.Objectives.Components;
@@ -53,7 +53,7 @@ public sealed class AntagDelayedObjectivesSystem : EntitySystem
             return;
         }
 
-        if (_mind.TryGetObjectiveComp<HijackShuttleConditionComponent>(mindId, out _, mind))
+        if (_mind.TryGetObjectiveComp<ADTHijackShuttleConditionComponent>(mindId, out _, mind))
             return;
 
         var roundDuration = _gameTicker.RoundDuration();
@@ -87,7 +87,7 @@ public sealed class AntagDelayedObjectivesSystem : EntitySystem
 
     private void GiveObjectives(Entity<AntagDelayedObjectivesComponent> ent, EntityUid mindId, MindComponent mind)
     {
-        if (_mind.TryGetObjectiveComp<HijackShuttleConditionComponent>(mindId, out _, mind))
+        if (_mind.TryGetObjectiveComp<ADTHijackShuttleConditionComponent>(mindId, out _, mind))
             return;
 
         for (var i = mind.Objectives.Count - 1; i >= 0; i--)

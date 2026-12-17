@@ -15,7 +15,7 @@ public sealed partial class EmergencyConsoleWindow : FancyWindow,
     IComputerWindow<EmergencyConsoleBoundUserInterfaceState>
 {
     private readonly IGameTiming _timing;
-    private TimeSpan? _countdownTime; // ADT-Hijack
+    private TimeSpan? _earlyLaunchTime;
 
     public EmergencyConsoleWindow()
     {
@@ -57,13 +57,13 @@ public sealed partial class EmergencyConsoleWindow : FancyWindow,
     public void UpdateState(EmergencyConsoleBoundUserInterfaceState scc)
     {
         // TODO: Loc and cvar for this.
-        _countdownTime = scc.ArrivalTime ?? scc.EarlyLaunchTime; // ADT-Tweak
+        _earlyLaunchTime = scc.ArrivalTime ?? scc.EarlyLaunchTime; // ADT-Tweak
 
         AuthorizationsContainer.RemoveAllChildren();
         var remainingAuths = scc.AuthorizationsRequired - scc.Authorizations.Count;
         AuthorizationCount.Text = Loc.GetString("emergency-shuttle-ui-remaining", ("remaining", remainingAuths));
 
-        // ADT-Tweak start
+        // ADT-Tweak-Start
         HijackStatus.Visible = scc.HijackStage > 0;
         if (scc.HijackStagesRequired > 0 && scc.HijackStage >= scc.HijackStagesRequired)
         {
@@ -76,7 +76,7 @@ public sealed partial class EmergencyConsoleWindow : FancyWindow,
                 ("stage", scc.HijackStage),
                 ("max", scc.HijackStagesRequired));
         }
-        // ADT-Tweak end
+        // ADT-Tweak-End
 
         foreach (var auth in scc.Authorizations)
         {
@@ -91,13 +91,13 @@ public sealed partial class EmergencyConsoleWindow : FancyWindow,
     protected override void Draw(DrawingHandleScreen handle)
     {
         base.Draw(handle);
-        if (_countdownTime == null) // ADT-Tweak
+        if (_earlyLaunchTime == null)
         {
             Countdown.Text = "00:10";
         }
         else
         {
-            var remaining = _countdownTime.Value - _timing.CurTime; // ADT-Tweak
+            var remaining = _earlyLaunchTime.Value - _timing.CurTime;
 
             if (remaining < TimeSpan.Zero)
                 remaining = TimeSpan.Zero;

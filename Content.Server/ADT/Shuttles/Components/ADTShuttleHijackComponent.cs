@@ -3,7 +3,7 @@ using Robust.Shared.Utility;
 namespace Content.Server.Shuttles.Components;
 
 [RegisterComponent]
-public sealed partial class ShuttleHijackComponent : Component
+public sealed partial class ADTShuttleHijackComponent : Component
 {
     [DataField]
     public int Stage;

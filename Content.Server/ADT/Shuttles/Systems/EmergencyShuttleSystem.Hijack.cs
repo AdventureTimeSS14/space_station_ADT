@@ -1,8 +1,9 @@
 using System.Numerics;
-using Content.Server.Objectives.Components;
+using Content.Server.ADT.Objectives.Components;
 using Content.Server.Power.EntitySystems;
 using Content.Server.Screens.Components;
 using Content.Server.Shuttles.Components;
+using Content.Server.Shuttles.Events;
 using Content.Shared.Database;
 using Content.Shared.DeviceNetwork;
 using Content.Shared.DeviceNetwork.Components;
@@ -36,6 +37,28 @@ public sealed partial class EmergencyShuttleSystem
         SubscribeLocalEvent<EmergencyShuttleConsoleComponent, GetVerbsEvent<AlternativeVerb>>(OnConsoleGetHijackVerb);
         SubscribeLocalEvent<EmergencyShuttleConsoleComponent, ExaminedEvent>(OnConsoleExamined);
         SubscribeLocalEvent<EmergencyShuttleConsoleComponent, ShuttleHijackDoAfterEvent>(OnHijackDoAfter);
+        SubscribeLocalEvent<ADTShuttleHijackComponent, FTLStartedEvent>(OnHijackedFtlStarted);
+        SubscribeLocalEvent<ADTShuttleHijackComponent, FTLCompletedEvent>(OnHijackedFtlCompleted);
+    }
+
+    private void OnHijackedFtlStarted(Entity<ADTShuttleHijackComponent> ent, ref FTLStartedEvent args)
+    {
+        if (!ent.Comp.Hijacked)
+            return;
+
+        UpdateEmergencyFlightTimers(ent, args.FromMapUid);
+        UpdateAllEmergencyConsoles();
+    }
+
+    private void OnHijackedFtlCompleted(Entity<ADTShuttleHijackComponent> ent, ref FTLCompletedEvent args)
+    {
+        if (!ent.Comp.Hijacked)
+            return;
+
+        if (args.MapUid == _syndicateBaseMap)
+            HijackedShuttleArrived = true;
+
+        UpdateAllEmergencyConsoles();
     }
 
     private void OnConsoleGetHijackVerb(EntityUid uid, EmergencyShuttleConsoleComponent component, GetVerbsEvent<AlternativeVerb> args)
@@ -43,7 +66,7 @@ public sealed partial class EmergencyShuttleSystem
         if (!args.CanAccess || !args.CanComplexInteract || !CanHijackConsole(uid, args.User, out var shuttle))
             return;
 
-        var hijacked = TryComp<ShuttleHijackComponent>(shuttle, out var hijack) && hijack.Hijacked;
+        var hijacked = TryComp<ADTShuttleHijackComponent>(shuttle, out var hijack) && hijack.Hijacked;
         args.Verbs.Add(new AlternativeVerb
         {
             Text = Loc.GetString("adt-shuttle-hijack-verb"),
@@ -64,7 +87,7 @@ public sealed partial class EmergencyShuttleSystem
         if (!TryGetHijackShuttle(uid, out var shuttle))
             return;
 
-        if (!TryComp<ShuttleHijackComponent>(shuttle, out var hijack))
+        if (!TryComp<ADTShuttleHijackComponent>(shuttle, out var hijack))
         {
             args.PushMarkup(Loc.GetString("adt-shuttle-hijack-examine-available"));
         }
@@ -86,7 +109,7 @@ public sealed partial class EmergencyShuttleSystem
         if (!CanHijackConsole(console, user, out var shuttle))
             return false;
 
-        var hijack = EnsureComp<ShuttleHijackComponent>(shuttle);
+        var hijack = EnsureComp<ADTShuttleHijackComponent>(shuttle);
         if (hijack.Hijacked)
         {
             Popup.PopupEntity(Loc.GetString("adt-shuttle-hijack-already"), console, user, PopupType.Medium);
@@ -120,7 +143,7 @@ public sealed partial class EmergencyShuttleSystem
             return;
         }
 
-        if (!TryComp<ShuttleHijackComponent>(shuttle, out var hijack) || hijack.Hijacked || hijack.Stage != args.Stage)
+        if (!TryComp<ADTShuttleHijackComponent>(shuttle, out var hijack) || hijack.Hijacked || hijack.Stage != args.Stage)
             return;
 
         if (hijack.Stage == hijack.StageAnnouncements.Count - 1 && !TryRedirectHijackedShuttle(shuttle, hijack))
@@ -144,9 +167,9 @@ public sealed partial class EmergencyShuttleSystem
             : null;
         var inFlight = arrivalTime != null;
         if (hijack.Hijacked && !inFlight)
-            EarlyLaunch((float) hijack.ForceDelay.TotalSeconds);
+            ForceHijackLaunch((float) hijack.ForceDelay.TotalSeconds);
         else
-            UpdateAllEmergencyConsoles(shuttle);
+            UpdateAllEmergencyConsoles();
 
         var countdown = arrivalTime is { } arrival ? arrival - _timing.CurTime : hijack.ForceDelay;
         Popup.PopupEntity(
@@ -161,7 +184,7 @@ public sealed partial class EmergencyShuttleSystem
         args.Handled = true;
     }
 
-    private void AnnounceHijackStage(ShuttleHijackComponent hijack)
+    private void AnnounceHijackStage(ADTShuttleHijackComponent hijack)
     {
         var hex = _random.Next(0x10000000, 0x7FFFFFFF).ToString("X8");
         var message = Loc.GetString(hijack.StageAnnouncements[hijack.Stage - 1], ("hex", hex));
@@ -188,7 +211,7 @@ public sealed partial class EmergencyShuttleSystem
 
         foreach (var objective in mind.Objectives)
         {
-            if (HasComp<HijackShuttleConditionComponent>(objective))
+            if (HasComp<ADTHijackShuttleConditionComponent>(objective))
                 return true;
         }
 
@@ -240,7 +263,7 @@ public sealed partial class EmergencyShuttleSystem
         return true;
     }
 
-    private bool TryRedirectHijackedShuttle(EntityUid shuttle, ShuttleHijackComponent hijack)
+    private bool TryRedirectHijackedShuttle(EntityUid shuttle, ADTShuttleHijackComponent hijack)
     {
         var baseGrid = EnsureSyndicateBase(hijack);
         if (baseGrid == null)
@@ -274,6 +297,7 @@ public sealed partial class EmergencyShuttleSystem
                 _transformSystem.SetLocalRotation(visualizer, ftl.TargetAngle);
             }
 
+            remaining = Math.Max(0f, Math.Min(remaining, (float) (ftl.StateTime.End - _timing.CurTime).TotalSeconds));
             ftl.StateTime = StartEndTime.FromCurTime(_timing, remaining);
             Dirty(shuttle, ftl);
             _shuttleConsoles.RefreshShuttleConsoles(shuttle);
@@ -281,6 +305,101 @@ public sealed partial class EmergencyShuttleSystem
         }
 
         return true;
+    }
+
+    private void ForceHijackLaunch(float delay)
+    {
+        if (!EmergencyShuttleArrived || ShuttlesLeft)
+            return;
+
+        _logger.Add(LogType.EmergencyShuttle, LogImpact.High, $"Emergency shuttle launch forced by hijack");
+        _consoleAccumulator = delay;
+        if (!EarlyLaunchAuthorized)
+        {
+            EarlyLaunchAuthorized = true;
+            RaiseLocalEvent(new EmergencyShuttleAuthorizedEvent());
+        }
+
+        if (_launchedShuttles)
+        {
+            var query = AllEntityQuery<EmergencyShuttleComponent, FTLComponent>();
+            while (query.MoveNext(out var uid, out _, out var ftl))
+            {
+                if (ftl.State != FTLState.Starting)
+                    continue;
+
+                ftl.StartupTime = delay;
+                ftl.StateTime = StartEndTime.FromCurTime(_timing, delay);
+                Dirty(uid, ftl);
+                _shuttleConsoles.RefreshShuttleConsoles(uid);
+            }
+        }
+
+        _announced = false;
+        AnnounceLaunch();
+        UpdateAllEmergencyConsoles();
+
+        var shuttle = GetShuttle();
+        if (shuttle == null || !TryComp<DeviceNetworkComponent>(shuttle, out var net))
+            return;
+
+        var time = TimeSpan.FromSeconds(delay);
+        var payload = new NetworkPayload
+        {
+            [ShuttleTimerMasks.ShuttleMap] = shuttle,
+            [ShuttleTimerMasks.SourceMap] = _roundEnd.GetStation(),
+            [ShuttleTimerMasks.DestMap] = _syndicateBaseMap,
+            [ShuttleTimerMasks.ShuttleTime] = time,
+            [ShuttleTimerMasks.SourceTime] = time,
+            [ShuttleTimerMasks.DestTime] = time + TimeSpan.FromSeconds(TransitTime),
+            [ShuttleTimerMasks.Docked] = true,
+        };
+        _deviceNetworkSystem.QueuePacket(shuttle.Value, null, payload, net.TransmitFrequency);
+    }
+
+    private bool TryFtlHijackedShuttle(EntityUid? shuttleUid)
+    {
+        if (!TryComp<ADTShuttleHijackComponent>(shuttleUid, out var hijack) ||
+            !hijack.Hijacked ||
+            !TryComp<ShuttleComponent>(shuttleUid, out var shuttle))
+        {
+            return false;
+        }
+
+        if (EnsureSyndicateBase(hijack) is not { } syndicateBase)
+        {
+            Log.Error($"Unable to send hijacked emergency shuttle {ToPrettyString(shuttleUid)} to the Syndicate base, falling back to CentComm.");
+            return false;
+        }
+
+        _shuttle.FTLToDock(shuttleUid.Value, shuttle, syndicateBase, _consoleAccumulator, TransitTime);
+        return true;
+    }
+
+    private bool IsEmergencyShuttleHijacked()
+    {
+        return TryComp<ADTShuttleHijackComponent>(GetShuttle(), out var hijack) && hijack.Hijacked;
+    }
+
+    private Entity<ADTShuttleHijackComponent>? GetConsoleHijack(EntityUid console)
+    {
+        if (!TryGetShuttleForConsole(console, out var shuttle) || !TryComp<ADTShuttleHijackComponent>(shuttle, out var hijack))
+            return null;
+
+        return (shuttle, hijack);
+    }
+
+    private TimeSpan? GetHijackArrivalTime(Entity<ADTShuttleHijackComponent>? hijack)
+    {
+        if (hijack is not { } ent ||
+            !ent.Comp.Hijacked ||
+            !TryComp<FTLComponent>(ent, out var ftl) ||
+            ftl.State is not (FTLState.Travelling or FTLState.Arriving))
+        {
+            return null;
+        }
+
+        return GetEmergencyArrivalTime(ftl);
     }
 
     private void UpdateEmergencyFlightTimers(EntityUid shuttle, EntityUid? sourceMap)
@@ -315,7 +434,7 @@ public sealed partial class EmergencyShuttleSystem
         };
     }
 
-    private EntityUid? EnsureSyndicateBase(ShuttleHijackComponent hijack)
+    private EntityUid? EnsureSyndicateBase(ADTShuttleHijackComponent hijack)
     {
         if (Exists(_syndicateBaseGrid))
             return _syndicateBaseGrid;

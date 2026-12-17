@@ -1,5 +1,6 @@
-using Content.Server.Objectives.Components;
+using Content.Server.ADT.Objectives.Components;
 using Content.Server.PDA.Ringer;
+using Content.Server.Shuttles.Systems;
 using Content.Server.Store.Systems;
 using Content.Server.StoreDiscount.Systems;
 using Content.Server.Traitor.Uplink;
@@ -7,27 +8,36 @@ using Content.Shared.Mind;
 using Content.Shared.Objectives.Components;
 using Content.Shared.Store.Components;
 
-namespace Content.Server.Objectives.Systems;
+namespace Content.Server.ADT.Objectives.Systems;
 
-public sealed partial class HijackShuttleConditionSystem
+public sealed class ADTHijackShuttleConditionSystem : EntitySystem
 {
+    [Dependency] private EmergencyShuttleSystem _emergencyShuttle = default!;
     [Dependency] private SharedMindSystem _mind = default!;
     [Dependency] private StoreSystem _store = default!;
 
-    private void InitializeHijackAssignment()
+    public override void Initialize()
     {
+        base.Initialize();
+
+        SubscribeLocalEvent<ADTHijackShuttleConditionComponent, ObjectiveGetProgressEvent>(OnGetProgress);
+        SubscribeLocalEvent<ADTHijackShuttleConditionComponent, ObjectiveAfterAssignEvent>(OnHijackAssigned);
         SubscribeLocalEvent<ObjectiveComponent, RequirementCheckEvent>(OnObjectiveRequirementCheck);
-        SubscribeLocalEvent<HijackShuttleConditionComponent, ObjectiveAfterAssignEvent>(OnHijackAssigned);
         SubscribeLocalEvent<StoreInitializedEvent>(OnUplinkInitialized);
+    }
+
+    private void OnGetProgress(Entity<ADTHijackShuttleConditionComponent> ent, ref ObjectiveGetProgressEvent args)
+    {
+        args.Progress = _emergencyShuttle.ShuttlesLeft && _emergencyShuttle.HijackedShuttleArrived ? 1f : 0f;
     }
 
     private void OnObjectiveRequirementCheck(Entity<ObjectiveComponent> ent, ref RequirementCheckEvent args)
     {
-        if (!args.Cancelled && _mind.TryGetObjectiveComp<HijackShuttleConditionComponent>(args.MindId, out _, args.Mind))
+        if (!args.Cancelled && _mind.TryGetObjectiveComp<ADTHijackShuttleConditionComponent>(args.MindId, out _, args.Mind))
             args.Cancelled = true;
     }
 
-    private void OnHijackAssigned(Entity<HijackShuttleConditionComponent> ent, ref ObjectiveAfterAssignEvent args)
+    private void OnHijackAssigned(Entity<ADTHijackShuttleConditionComponent> ent, ref ObjectiveAfterAssignEvent args)
     {
         for (var i = args.Mind.Objectives.Count - 1; i >= 0; i--)
         {
@@ -49,15 +59,16 @@ public sealed partial class HijackShuttleConditionSystem
     private void OnUplinkInitialized(ref StoreInitializedEvent args)
     {
         if (TryComp<MindComponent>(args.TargetUser, out var mind) &&
-            _mind.TryGetObjectiveComp<HijackShuttleConditionComponent>(args.TargetUser, out var hijack, mind) &&
-            TryComp<StoreComponent>(args.Store, out var store) && store.AccountOwner == args.TargetUser &&
+            _mind.TryGetObjectiveComp<ADTHijackShuttleConditionComponent>(args.TargetUser, out var hijack, mind) &&
+            TryComp<StoreComponent>(args.Store, out var store) &&
+            store.AccountOwner == args.TargetUser &&
             HasComp<RingerAccessUplinkComponent>(args.Store))
         {
             GrantUplinkBalance((hijack.Owner, hijack), (args.Store, store));
         }
     }
 
-    private void GrantUplinkBalance(Entity<HijackShuttleConditionComponent> ent, Entity<StoreComponent> store)
+    private void GrantUplinkBalance(Entity<ADTHijackShuttleConditionComponent> ent, Entity<StoreComponent> store)
     {
         if (ent.Comp.UplinkBalanceGranted)
             return;
