@@ -216,12 +216,12 @@
     sprite: ADT/Objects/Fun/ArenaConsole/box.rsi
     state: box
   - type: Item
-    size: Huge
+    size: Ginormous
     sprite: ADT/Objects/Fun/ArenaConsole/box.rsi
   - type: Storage
     maxItemSize: Large
     grid:
-    - 0,0,9,5
+    - 0,0,4,5
   - type: EntityTableContainerFill
     containers:
       storagebase: !type:AllSelector
