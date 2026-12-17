@@ -561,9 +561,7 @@
       unlitRunningState: unlit-building
       staticPacks:
       - SecurityAmmoStatic
-      # ADT-Tweak start - урановые патроны, вырезанные из веток исследований СБ
-      - AmmoTechFabUraniumStatic
-      # ADT-Tweak end
+      # - AmmoTechFabUraniumStatic # ADT-Tweak
     - type: EmagLatheRecipes
       emagStaticPacks:
       - SyndicateAmmoStatic

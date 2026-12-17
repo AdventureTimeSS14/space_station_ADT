@@ -7,7 +7,12 @@
   description: survival-description
   rules:
     - MeteorSwarmScheduler
-    - RampingStationEventScheduler
+    # ADT-Tweak-Start
+    - ADTSurvivalCalmScheduler
+    - ADTSurvivalSpicyScheduler
+    - ADTSurvivalDeadlyScheduler
+    - ADTSurvivalMeteorScheduler
+    # ADT-Tweak-End
     - BasicRoundstartVariation
     - CrewTransferScheduler #ADT tweak
   bannedRound: 2 #ADT tweak
