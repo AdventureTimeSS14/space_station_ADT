@@ -68,7 +68,7 @@
   - type: Sprite
     sprite: ADT/Structures/Arena/tank_terrain.rsi
     drawdepth: Walls
-    noRot: true
+    noRot: false
 
 - type: entity
   parent: ADTArenaTerrainBase
