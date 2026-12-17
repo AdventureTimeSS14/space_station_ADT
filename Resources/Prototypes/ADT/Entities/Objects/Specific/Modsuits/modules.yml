@@ -789,9 +789,7 @@
   components:
   - type: Sprite
     state: energy_shield
-  - type: ModSuitEnergyShieldState
-    maxHealth: 10
-    rechargeTime: 15
+  - type: EnergyShieldModule
   - type: ModSuitMod
     complexity: 5
     energyUsing: 0.5
@@ -800,5 +798,7 @@
     - ADTModsuitModEnergyShield
     components:
       MODcore:
-      - type: ModSuitEnergyShield
+      - type: EnergyShield
+        maxHealth: 10
         damagePerBlock: 1
+        rechargeTime: 15

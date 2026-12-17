@@ -1544,8 +1544,8 @@
 
 - type: listing
   id: ADTUplinkAmmoBulldogBeanbag
-  name: adt-uplink-ammo-bulldog-beanbag-name
-  description: adt-uplink-ammo-bulldog-beanbag-desc
+  name: uplink-adt-ammo-bulldog-beanbag-name
+  description: uplink-adt-ammo-bulldog-beanbag-desc
   productEntity: MagazineShotgunBeanbag
   cost:
     Telecrystal: 2
@@ -1559,8 +1559,8 @@
 
 - type: listing
   id: ADTUplinkAmmoBulldogIncendiary
-  name: adt-uplink-ammo-bulldog-incendiary-name
-  description: adt-uplink-ammo-bulldog-incendiary-desc
+  name: uplink-adt-ammo-bulldog-incendiary-name
+  description: uplink-adt-ammo-bulldog-incendiary-desc
   productEntity: MagazineShotgunIncendiary
   cost:
     Telecrystal: 3
@@ -1574,8 +1574,8 @@
 
 - type: listing
   id: ADTUplinkAmmoRevolver
-  name: adt-uplink-ammo-revolver-name
-  description: adt-uplink-ammo-revolver-desc
+  name: uplink-adt-ammo-revolver-name
+  description: uplink-adt-ammo-revolver-desc
   productEntity: ADTSpeedLoaderMagnumLesser
   cost:
     Telecrystal: 2
@@ -1589,8 +1589,8 @@
 
 - type: listing
   id: ADTUplinkAmmoRevolverIncendiary
-  name: adt-uplink-ammo-revolver-incendiary-name
-  description: adt-uplink-ammo-revolver-incendiary-desc
+  name: uplink-adt-ammo-revolver-incendiary-name
+  description: uplink-adt-ammo-revolver-incendiary-desc
   productEntity: ADTSpeedLoaderMagnumLesserIncendiary
   cost:
     Telecrystal: 3
@@ -1604,8 +1604,8 @@
 
 - type: listing
   id: ADTUplinkAmmoAkIncendiary
-  name: adt-uplink-ammo-ak-incendiary-name
-  description: adt-uplink-ammo-ak-incendiary-desc
+  name: uplink-adt-ammo-ak-incendiary-name
+  description: uplink-adt-ammo-ak-incendiary-desc
   productEntity: MagazineLightRifleIncendiary
   cost:
     Telecrystal: 3
@@ -1619,8 +1619,8 @@
 
 - type: listing
   id: ADTUplinkFragBox
-  name: adt-uplink-frag-box-name
-  description: adt-uplink-frag-box-desc
+  name: uplink-adt-frag-box-name
+  description: uplink-adt-frag-box-desc
   icon: { sprite: Objects/Storage/boxes.rsi, state: box }
   productEntity: ADTNukeopsBoxFragGrenades
   cost:
@@ -1635,8 +1635,8 @@
 
 - type: listing
   id: ADTUplinkMiniBombBox
-  name: adt-uplink-minibomb-box-name
-  description: adt-uplink-minibomb-box-desc
+  name: uplink-adt-minibomb-box-name
+  description: uplink-adt-minibomb-box-desc
   icon: { sprite: Objects/Storage/boxes.rsi, state: box }
   productEntity: ADTNukeopsBoxMiniBombs
   cost:
@@ -1651,8 +1651,8 @@
 
 - type: listing
   id: ADTUplinkIncendiaryGrenadeBox
-  name: adt-uplink-incendiary-grenade-box-name
-  description: adt-uplink-incendiary-grenade-box-desc
+  name: uplink-adt-incendiary-grenade-box-name
+  description: uplink-adt-incendiary-grenade-box-desc
   icon: { sprite: Objects/Storage/boxes.rsi, state: box }
   productEntity: ADTNukeopsBoxIncendiaryGrenades
   cost:
@@ -1667,8 +1667,8 @@
 
 - type: listing
   id: ADTUplinkShrapnelGrenadeBox
-  name: adt-uplink-shrapnel-grenade-box-name
-  description: adt-uplink-shrapnel-grenade-box-desc
+  name: uplink-adt-shrapnel-grenade-box-name
+  description: uplink-adt-shrapnel-grenade-box-desc
   icon: { sprite: Objects/Storage/boxes.rsi, state: box }
   productEntity: ADTNukeopsBoxShrapnelGrenades
   cost:
@@ -1683,8 +1683,8 @@
 
 - type: listing
   id: ADTUplinkModsuitEnergyShield
-  name: adt-uplink-modsuit-energy-shield-name
-  description: adt-uplink-modsuit-energy-shield-desc
+  name: uplink-adt-modsuit-energy-shield-name
+  description: uplink-adt-modsuit-energy-shield-desc
   icon: { sprite: ADT/Objects/Specific/Modsuits/modules.rsi, state: energy_shield }
   productEntity: ADTModsuitModEnergyShield
   discountCategory: usualDiscounts
@@ -1697,8 +1697,8 @@
 
 - type: listing
   id: ADTUplinkHardsuitSyndieShield
-  name: adt-uplink-hardsuit-syndie-shield-name
-  description: adt-uplink-hardsuit-syndie-shield-desc
+  name: uplink-adt-hardsuit-syndie-shield-name
+  description: uplink-adt-hardsuit-syndie-shield-desc
   icon: { sprite: /Textures/Clothing/OuterClothing/Hardsuits/syndicate.rsi, state: icon }
   productEntity: ADTClothingBackpackDuffelSyndicateShieldHardsuitBundle
   discountCategory: rareDiscounts

@@ -1,16 +1,10 @@
 using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
 
-namespace Content.Shared.ADT.ModSuits;
+namespace Content.Shared.ADT.EnergyShield;
 
 [RegisterComponent, AutoGenerateComponentPause]
-public sealed partial class ModSuitEnergyShieldStateComponent : Component
+public sealed partial class EnergyShieldModuleComponent : Component
 {
-    [DataField]
-    public float MaxHealth = 10f;
-
-    [DataField]
-    public TimeSpan RechargeTime = TimeSpan.FromSeconds(15);
-
     [DataField]
     public float? Health;
 

@@ -580,8 +580,7 @@
   name: blood-red shielded hardsuit
   description: blood-red shielded hardsuit
   components:
-  - type: ModSuitEnergyShield
-    damagePerBlock: 1
-  - type: ModSuitEnergyShieldState
+  - type: EnergyShield
     maxHealth: 3
+    damagePerBlock: 1
     rechargeTime: 5

@@ -276,34 +276,34 @@ uplink-adt-rapier-desc = Тонкий клинок синдиката, проб�
 uplink-grip-module-name = Фиксатор рукояти
 uplink-grip-module-desc = Вставляется в оружие ближнего боя или щит. Предмет не выпадет из рук при толчке, подскальзывании или падении, но его всё ещё можно выбросить самому или выхватить приёмом боевого искусства.
 
-adt-uplink-ammo-bulldog-beanbag-name = Барабанный магазин (12х70 травматические)
-adt-uplink-ammo-bulldog-beanbag-desc = Магазин с патронами 12х70 травматические для дробовика "Бульдог"
-adt-uplink-ammo-bulldog-incendiary-name = Барабанный магазин (12х70 зажигательные)
-adt-uplink-ammo-bulldog-incendiary-desc = Магазин с патронами 12х70 зажигательные для дробовика "Бульдог"
-adt-uplink-ammo-revolver-name = Спидлоадер (.357 магнум)
-adt-uplink-ammo-revolver-desc = Спидлоадер на 6 патронов .357 магнум для револьвера. Совместим с "Питоном".
-adt-uplink-ammo-revolver-incendiary-name = Спидлоадер (.357 магнум зажигательные)
-adt-uplink-ammo-revolver-incendiary-desc = Спидлоадер на 6 зажигательных патронов .357 магнум для револьвера. Совместим с "Питоном".
-adt-uplink-ammo-ak-incendiary-name = Магазин для штурмовой винтовки (7.62х39 мм зажигательные)
-adt-uplink-ammo-ak-incendiary-desc = Магазин с зажигательными патронами калибра 7.62х39 мм, совместим с штурмовой винтовкой "АКМС"
+uplink-adt-ammo-bulldog-beanbag-name = Барабанный магазин (12x70 травматические)
+uplink-adt-ammo-bulldog-beanbag-desc = Магазин с травматическими патронами 12x70 для дробовика "Бульдог".
+uplink-adt-ammo-bulldog-incendiary-name = Барабанный магазин (12x70 зажигательные)
+uplink-adt-ammo-bulldog-incendiary-desc = Магазин с зажигательными патронами 12x70 для дробовика "Бульдог".
+uplink-adt-ammo-revolver-name = Спидлоадер (.357 магнум)
+uplink-adt-ammo-revolver-desc = Спидлоадер на 6 патронов .357 магнум для револьвера. Совместим с "Питоном".
+uplink-adt-ammo-revolver-incendiary-name = Спидлоадер (.357 магнум зажигательные)
+uplink-adt-ammo-revolver-incendiary-desc = Спидлоадер на 6 зажигательных патронов .357 магнум для револьвера. Совместим с "Питоном".
+uplink-adt-ammo-ak-incendiary-name = Магазин для штурмовой винтовки (7.62x39 мм зажигательные)
+uplink-adt-ammo-ak-incendiary-desc = Магазин с зажигательными патронами 7.62x39 мм для штурмовой винтовки "АКМС".
 
-adt-uplink-frag-box-name = Коробка осколочных гранат
-adt-uplink-frag-box-desc = Семь осколочных гранат. Просто. Разрушительно.
+uplink-adt-frag-box-name = Коробка осколочных гранат
+uplink-adt-frag-box-desc = Семь осколочных гранат. Просто. Разрушительно.
 
-adt-uplink-minibomb-box-name = Коробка минибомб
-adt-uplink-minibomb-box-desc = Три минибомбы синдиката с пятисекундным фитилём. Небольшие пробоины обшивки прилагаются.
+uplink-adt-minibomb-box-name = Коробка мини-бомб
+uplink-adt-minibomb-box-desc = Три минибомбы синдиката с пятисекундным фитилём. Небольшие пробоины обшивки прилагаются.
 
-adt-uplink-incendiary-grenade-box-name = Коробка зажигательных гранат
-adt-uplink-incendiary-grenade-box-desc = Четыре зажигательные гранаты. Не оставляют невредимым ничего и никого.
+uplink-adt-incendiary-grenade-box-name = Коробка зажигательных гранат
+uplink-adt-incendiary-grenade-box-desc = Четыре зажигательные гранаты. Не оставляют невредимым ничего и никого.
 
-adt-uplink-shrapnel-grenade-box-name = Коробка шрапнельных гранат
-adt-uplink-shrapnel-grenade-box-desc = Четыре гранаты с осколками. Острая мотивация во все стороны.
+uplink-adt-shrapnel-grenade-box-name = Коробка шрапнельных гранат
+uplink-adt-shrapnel-grenade-box-desc = Четыре гранаты с осколками. Острая мотивация во все стороны.
 
-adt-uplink-modsuit-energy-shield-name = Модуль энергощита MOD
-adt-uplink-modsuit-energy-shield-desc = Модуль МОДа, окружающий носителя личным дефлекторным полем. Поле полностью гасит 10 любых попаданий, после чего схлопывается и перезаряжается 15 секунд.
+uplink-adt-modsuit-energy-shield-name = Модуль энергощита MOD
+uplink-adt-modsuit-energy-shield-desc = Модуль МОДа, окружающий носителя личным дефлекторным полем. Поле полностью гасит 10 любых попаданий, после чего схлопывается и перезаряжается 15 секунд.
 
-adt-uplink-hardsuit-syndie-shield-name = Щитовой скафандр Синдиката
-adt-uplink-hardsuit-syndie-shield-desc = Кроваво-красный скафандр ядерного оперативника со встроенным дефлекторным полем. Поле поглощает 3 любых попадания и перезаряжается 5 секунд.
+uplink-adt-hardsuit-syndie-shield-name = Щитовой скафандр Синдиката
+uplink-adt-hardsuit-syndie-shield-desc = Кроваво-красный скафандр ядерного оперативника со встроенным дефлекторным полем. Поле поглощает 3 любых попадания и перезаряжается 5 секунд.
 
 uplink-adt-antiviral-medipen-name = Антивирусный медипен
 uplink-adt-antiviral-medipen-desc = Одноразовый медипен, который излечивает носителя от всех вирусов сразу.
