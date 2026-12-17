@@ -60,10 +60,6 @@ public sealed partial class EnergyShieldSystem : EntitySystem
                     ent.Comp.Health = Math.Clamp(savedHealth, 0f, ent.Comp.MaxHealth);
                     ent.Comp.NextRechargeTime = null;
                 }
-                else
-                {
-                    ent.Comp.Health ??= ent.Comp.MaxHealth;
-                }
 
                 break;
             }
@@ -72,7 +68,6 @@ public sealed partial class EnergyShieldSystem : EntitySystem
                 ent.Comp.Wearer = tempUser;
         }
 
-        ent.Comp.Health ??= ent.Comp.MaxHealth;
         RefreshShield(ent.Owner, ent.Comp);
     }
 
