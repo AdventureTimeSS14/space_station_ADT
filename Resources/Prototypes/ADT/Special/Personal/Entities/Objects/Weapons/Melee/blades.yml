@@ -258,3 +258,41 @@
         Piercing: 12
   - type: DisarmMalus
   - type: PickableWeapon
+
+#Renkot
+- type: entity
+  name: Renkot sword
+  parent: BaseSword
+  id: ADTRenkotSword
+  description: Renkot sword
+  suffix: Personal, Renkot
+  components:
+  - type: Sprite
+    sprite: ADT/Special/Personal/Renkot/renkot_sword.rsi
+  - type: MeleeWeapon
+    attackRate: 1.5
+    damage:
+      types:
+        Slash: 10
+        Heat: 6
+    soundHit:
+        path: /Audio/Weapons/bladeslice.ogg
+  - type: Item
+    sprite: ADT/Special/Personal/Renkot/renkot_sword_inhand.rsi
+  - type: Tag
+    tags:
+    - CaptainSabre
+  - type: DisarmMalus
+  - type: Reflect
+    reflectProb: .1
+    spread: 90
+  - type: Clothing
+    sprite: ADT/Special/Personal/Renkot/renkot_sword.rsi
+    slots:
+    - Back
+    - suitStorage
+    - Belt
+  - type: EmitSoundOnUse
+    sound: "/Audio/ADT/Special/Personal/Renkot/irivara.ogg"
+  - type: EmitSoundOnActivate
+    sound: "/Audio/ADT/Special/Personal/Renkot/irivara.ogg"

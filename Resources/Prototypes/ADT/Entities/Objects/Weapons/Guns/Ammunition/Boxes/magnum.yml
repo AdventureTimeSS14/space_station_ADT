@@ -57,20 +57,20 @@
       map: ["enum.GunVisualLayers.Mag"]
     - state: incendiary
 
-- type: entity
-  id: ADTMagazineBoxMagnumLesserUranium
-  parent: ADTBaseMagazineBoxMagnumLesser
-  name: ammunition box (.357 magnum uranium)
-  components:
-  - type: BallisticAmmoProvider
-    proto: ADTCartridgeMagnumLesserUranium
-  - type: Sprite
-    layers:
-    - state: base
-      map: ["enum.GunVisualLayers.Base"]
-    - state: mag-1
-      map: ["enum.GunVisualLayers.Mag"]
-    - state: uranium
+# - type: entity
+#   id: ADTMagazineBoxMagnumLesserUranium
+#   parent: ADTBaseMagazineBoxMagnumLesser
+#   name: ammunition box (.357 magnum uranium)
+#   components:
+#   - type: BallisticAmmoProvider
+#     proto: ADTCartridgeMagnumLesserUranium
+#   - type: Sprite
+#     layers:
+#     - state: base
+#       map: ["enum.GunVisualLayers.Base"]
+#     - state: mag-1
+#       map: ["enum.GunVisualLayers.Mag"]
+#     - state: uranium
 
 - type: entity
   id: ADTMagazineBoxMagnumLesserAP
