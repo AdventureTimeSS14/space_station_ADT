@@ -22,6 +22,13 @@ public sealed partial class SuitStorageMenu : RadialMenu
 
     private int _pendingIndex;
 
+    private static readonly Dictionary<EntProtoId, EntProtoId> StorageIcons = new()
+    {
+        ["ADTModsuitModStorage"] = "ClothingBackpack",
+        ["ADTModsuitModSatchelStorage"] = "ClothingBackpackSatchel",
+        ["ADTModsuitModDuffelbagStorage"] = "ClothingBackpackDuffel",
+    };
+
     public SuitStorageMenu()
     {
         RobustXamlLoader.Load(this);
@@ -65,13 +72,18 @@ public sealed partial class SuitStorageMenu : RadialMenu
             if (!_proto.TryIndex<EntityPrototype>(module, out var proto))
                 continue;
 
-            var button = MakeButton(proto);
+            var icon = StorageIcons.TryGetValue(module, out var iconId)
+                       && _proto.TryIndex<EntityPrototype>(iconId, out var iconProto)
+                ? iconProto
+                : proto;
+
+            var button = MakeButton(proto, icon);
             button.OnPressed += _ => OnSelected?.Invoke(_pendingIndex, module);
             Storage.AddChild(button);
         }
     }
 
-    private RadialMenuButtonWithSector MakeButton(EntityPrototype proto)
+    private RadialMenuButtonWithSector MakeButton(EntityPrototype proto, EntityPrototype? icon = null)
     {
         var button = new RadialMenuButtonWithSector
         {
@@ -79,7 +91,7 @@ public sealed partial class SuitStorageMenu : RadialMenu
             ToolTip = proto.Name
         };
 
-        var texture = _sprite.GetPrototypeIcon(proto);
+        var texture = _sprite.GetPrototypeIcon(icon ?? proto);
 
         button.AddChild(new TextureRect()
         {
