@@ -103,7 +103,7 @@ public sealed partial class HereticRuleSystem : GameRuleSystem<HereticRuleCompon
         store.Balance.Add(Currency, 2);
         _store.RefreshAllListings(store);
 
-        _userInterfaceSystem.SetUi(mindId, StoreUiKey.Key, new InterfaceData("HereticStoreBoundUserInterface", -1));
+        _userInterfaceSystem.SetUi(mindId, StoreUiKey.Key, new InterfaceData("StoreBoundUserInterface", -1));
         _userInterfaceSystem.SetUi(mindId, HereticLivingHeartKey.Key, new InterfaceData("LivingHeartMenuBoundUserInterface", -1));
 
         _store.UpdateUserInterface(target, mindId, store);
