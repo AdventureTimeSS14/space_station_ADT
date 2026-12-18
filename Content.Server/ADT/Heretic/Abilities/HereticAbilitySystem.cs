@@ -476,7 +476,8 @@ public sealed partial class HereticAbilitySystem : SharedHereticAbilitySystem
                 rust.RustRadius,
                 rust.TileRune,
                 rust.LookupRange,
-                rust.RustStrength);
+                rust.RustStrength,
+                uid);
         }
 
         var rustBringerQuery = EntityQueryEnumerator<RustbringerComponent, TransformComponent>();

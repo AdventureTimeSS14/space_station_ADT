@@ -119,7 +119,7 @@ public sealed class MansusGraspSystem : SharedMansusGraspSystem
             return;
         }
 
-        if (!_ability.TryMakeRustWall(target, (mind, heretic)))
+        if (!_ability.TryMakeRustWall(target, (mind, heretic), null, args.User))
             return;
 
         args.Handled = true;
@@ -146,7 +146,7 @@ public sealed class MansusGraspSystem : SharedMansusGraspSystem
             ResetDelay();
             InvokeGrasp(args.User, (uid, grasp));
 
-            _ability.MakeRustTile(gridUid, mapGrid, tileRef, comp.TileRune);
+            _ability.MakeRustTile(gridUid, mapGrid, tileRef, comp.TileRune, args.User);
         }
 
         void ResetDelay(float multiplier = 1f)

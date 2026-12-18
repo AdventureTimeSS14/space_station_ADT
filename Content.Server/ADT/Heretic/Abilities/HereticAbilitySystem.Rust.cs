@@ -2,6 +2,7 @@
 
 using System.Linq;
 using System.Numerics;
+using Content.Server.ADT.Heretic.EntitySystems.PathSpecific;
 using Content.Server.Heretic.Components.PathSpecific;
 using Content.Server.Spreader;
 using Content.Shared.ADT.Heretic.Components;
@@ -25,6 +26,8 @@ namespace Content.Server.Heretic.Abilities;
 
 public sealed partial class HereticAbilitySystem
 {
+    [Dependency] private readonly RustRestoreSystem _rustRestore = default!;
+
     public static readonly Dictionary<EntProtoId, EntProtoId> Transformations = new()
     {
         { "WallSolid", "WallSolidRust" },
@@ -85,7 +88,7 @@ public sealed partial class HereticAbilitySystem
 
         var plume = Spawn(args.Proto, mapPos);
 
-        RustObjectsInRadius(mapPos, args.Radius, args.TileRune, args.LookupRange, args.RustStrength);
+        RustObjectsInRadius(mapPos, args.Radius, args.TileRune, args.LookupRange, args.RustStrength, uid);
 
         _gun.ShootProjectile(plume, dir, Vector2.Zero, uid, uid, args.Speed);
     }
@@ -94,7 +97,8 @@ public sealed partial class HereticAbilitySystem
         float radius,
         string tileRune,
         float lookupRange,
-        int rustStrength)
+        int rustStrength,
+        EntityUid? source = null)
     {
         var circle = new Circle(mapPos.Position, radius);
         var grids = new List<Entity<MapGridComponent>>();
@@ -111,11 +115,11 @@ public sealed partial class HereticAbilitySystem
         foreach (var (coords, tileRef, gridUid, mapGrid) in tiles)
         {
             if (CanRustTile((ContentTileDefinition) _tileDefinitionManager[tileRef.Tile.TypeId]))
-                MakeRustTile(gridUid, mapGrid, tileRef, tileRune);
+                MakeRustTile(gridUid, mapGrid, tileRef, tileRune, source);
 
             foreach (var toRust in Lookup.GetEntitiesInRange(coords, lookupRange, LookupFlags.Static))
             {
-                TryMakeRustWall(toRust, null, rustStrength);
+                TryMakeRustWall(toRust, null, rustStrength, source);
             }
         }
     }
@@ -165,11 +169,11 @@ public sealed partial class HereticAbilitySystem
                 continue;
 
             if (CanRustTile((ContentTileDefinition) _tileDefinitionManager[tileRef.Tile.TypeId]))
-                MakeRustTile(gridUid, mapGrid, tileRef, args.TileRune);
+                MakeRustTile(gridUid, mapGrid, tileRef, args.TileRune, uid);
 
             foreach (var toRust in Lookup.GetEntitiesInRange(coords, args.LookupRange, LookupFlags.Static))
             {
-                TryMakeRustWall(toRust, null, args.RustStrength);
+                TryMakeRustWall(toRust, null, args.RustStrength, uid);
             }
         }
     }
@@ -199,15 +203,23 @@ public sealed partial class HereticAbilitySystem
                !(tile.DeconstructTools.Count == 0 && tile.Weather);
     }
 
-    public void MakeRustTile(EntityUid gridUid, MapGridComponent mapGrid, TileRef tileRef, EntProtoId tileRune)
+    public void MakeRustTile(EntityUid gridUid,
+        MapGridComponent mapGrid,
+        TileRef tileRef,
+        EntProtoId tileRune,
+        EntityUid? source = null)
     {
         var plating = _tileDefinitionManager[RustTile];
+        _rustRestore.TrackTile(source, gridUid, tileRef.GridIndices, tileRef.Tile);
         _map.SetTile(gridUid, mapGrid, tileRef.GridIndices, new Tile(plating.TileId));
 
         Spawn(tileRune, new EntityCoordinates(gridUid, tileRef.GridIndices));
     }
 
-    public bool TryMakeRustWall(EntityUid target, Entity<HereticComponent>? ent = null, int? rustStrengthOverride = null)
+    public bool TryMakeRustWall(EntityUid target,
+        Entity<HereticComponent>? ent = null,
+        int? rustStrengthOverride = null,
+        EntityUid? source = null)
     {
         var canRust = CanSurfaceBeRusted(target, ent, out var surfaceStrength);
 
@@ -216,6 +228,7 @@ public sealed partial class HereticAbilitySystem
             if (surfaceStrength > (rustStrengthOverride ?? ent?.Comp.PathStage ?? -1))
                 return false;
 
+            _rustRestore.WallDestroyed(source, target);
             Del(target);
             return true;
         }
@@ -247,6 +260,11 @@ public sealed partial class HereticAbilitySystem
             return false;
 
         EnsureComp<RustedWallComponent>(targetEntity);
+
+        if (targetEntity == target)
+            _rustRestore.TrackWallOverlay(source, targetEntity);
+        else if (proto != null)
+            _rustRestore.TrackWallReplaced(source, targetEntity, proto.ID);
 
         var rune = AddRustRune(targetEntity);
         // If targetEntity is target (which means no transformations were performed) - we add rust overlay
@@ -302,6 +320,7 @@ public sealed partial class HereticAbilitySystem
 
         var coords = new EntityCoordinates(args.Target.EntityId, pos.Value);
         var wall = Spawn(args.RustedWall, coords);
+        _rustRestore.TrackWallBuilt(ent, wall);
         AddRustRune(wall);
 
         _aud.PlayPvs(args.Sound, args.Target);

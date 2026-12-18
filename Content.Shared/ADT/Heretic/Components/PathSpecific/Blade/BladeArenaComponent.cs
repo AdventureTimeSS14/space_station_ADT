@@ -48,8 +48,8 @@ public sealed partial class BladeArenaComponent : Component
     [DataField]
     public List<EntityUid> SpawnedEntities = new();
 
-    [DataField]
-    public List<Vector2i> TilesToRestore = new();
+    [ViewVariables]
+    public Dictionary<Vector2i, Tile> OriginalTiles = new();
 
     [DataField]
     public HashSet<EntityUid> Participants = new();

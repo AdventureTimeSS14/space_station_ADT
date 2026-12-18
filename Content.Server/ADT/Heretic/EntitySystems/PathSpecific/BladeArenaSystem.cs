@@ -150,39 +150,56 @@ public sealed partial class BladeArenaSystem : SharedBladeArenaSystem
             RemComp<InsideArenaComponent>(participant);
         }
 
-        if (TerminatingOrDeleted(ent.Comp.Grid) || !TryComp(ent.Comp.Grid, out MapGridComponent? grid))
-            return;
-
         foreach (var uid in ent.Comp.SpawnedEntities)
         {
             if (!TerminatingOrDeleted(uid))
                 Del(uid);
         }
 
-        foreach (var uid in ent.Comp.DetachedEntities)
-        {
-            if (!_detachedQuery.TryComp(uid, out var comp))
-                continue;
+        ent.Comp.SpawnedEntities.Clear();
 
-            var xform = Transform(uid);
-            var meta = MetaData(uid);
-            _transform.SetCoordinates((uid, xform, meta), comp.OriginalCoords, rotation: comp.OriginalRotation);
-            _transform.AnchorEntity(uid, xform);
+        if (ent.Comp.Grid is not { } gridUid || TerminatingOrDeleted(gridUid) ||
+            !TryComp(gridUid, out MapGridComponent? grid))
+        {
+            foreach (var uid in ent.Comp.DetachedEntities)
+            {
+                if (!TerminatingOrDeleted(uid))
+                    QueueDel(uid);
+            }
+
+            ent.Comp.DetachedEntities.Clear();
+            ent.Comp.OriginalTiles.Clear();
+            return;
         }
 
         var tileId = _protoMan.Index(ent.Comp.Tile).TileId;
 
-        foreach (var indices in ent.Comp.TilesToRestore)
+        foreach (var (indices, original) in ent.Comp.OriginalTiles)
         {
-            if (TerminatingOrDeleted(ent.Comp.Grid))
+            if (_map.GetTileRef(gridUid, grid, indices).Tile.TypeId != tileId)
                 continue;
 
-            var restoreCoords = _map.GridTileToLocal(ent.Comp.Grid.Value, grid, indices);
-            if (!_turf.TryGetTileRef(restoreCoords, out var tileRef) || tileRef.Value.Tile.TypeId != tileId)
-                continue;
-
-            _tile.DeconstructTile(tileRef.Value, false);
+            _map.SetTile(gridUid, grid, indices, original);
         }
+
+        ent.Comp.OriginalTiles.Clear();
+
+        foreach (var uid in ent.Comp.DetachedEntities)
+        {
+            if (TerminatingOrDeleted(uid) || !_detachedQuery.TryComp(uid, out var comp))
+                continue;
+
+            var xform = Transform(uid);
+            _transform.SetCoordinates((uid, xform, MetaData(uid)), comp.OriginalCoords, rotation: comp.OriginalRotation);
+
+            if (!xform.Anchored)
+                _transform.AnchorEntity((uid, xform), new Entity<MapGridComponent>(gridUid, grid));
+
+            _transform.SetLocalRotation(uid, comp.OriginalRotation, xform);
+            RemCompDeferred<BladeArenaDetachedComponent>(uid);
+        }
+
+        ent.Comp.DetachedEntities.Clear();
     }
 
     private void OnMapInit(Entity<BladeArenaComponent> ent, ref MapInitEvent args)
@@ -337,10 +354,10 @@ public sealed partial class BladeArenaSystem : SharedBladeArenaSystem
         comp.Grid = grid;
         EntityManager.InitializeAndStartEntity(arena);
 
-        comp.TilesToRestore.Clear();
+        comp.OriginalTiles.Clear();
         foreach (var tile in _tilesToConvert)
         {
-            comp.TilesToRestore.Add(tile.GridIndices);
+            comp.OriginalTiles.TryAdd(tile.GridIndices, tile.Tile);
             _tile.ReplaceTile(tile, replacement);
         }
 
