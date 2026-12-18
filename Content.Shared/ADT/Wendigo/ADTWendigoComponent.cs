@@ -216,9 +216,6 @@ public sealed partial class ADTWendigoComponent : Component
     public int StompRange = 1;
 
     [DataField]
-    public TimeSpan StompStepDelay = TimeSpan.FromSeconds(0.1);
-
-    [DataField]
     public DamageSpecifier StompDamage = new()
     {
         DamageDict =
