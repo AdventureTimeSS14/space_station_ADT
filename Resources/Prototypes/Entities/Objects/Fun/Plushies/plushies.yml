@@ -669,6 +669,7 @@
     wideAnimationRotation: 90
     soundHit: *PlushieSharkSound
     animation: WeaponArcBite
+    attackRate: 1.333 # ADT-Tweak
   - type: Edible
     useSound: *PlushieSharkSound
   - type: Item
@@ -798,6 +799,7 @@
     soundHit: *PlushieCarpSound
     angle: 0
     animation: WeaponArcBite # Rrrr!
+    attackRate: 1.333 # ADT-Tweak
   - type: FoodSequenceElement
     entries:
       CottonBurger: CarpPlushie
