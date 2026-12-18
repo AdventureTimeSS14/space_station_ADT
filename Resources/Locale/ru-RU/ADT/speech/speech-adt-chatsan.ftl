@@ -8,9 +8,6 @@ accent-adt_chatsanitize-words-2-3 = фуриеб
 accent-adt_chatsanitize-words-2-4 = фурриеб
 accent-adt_chatsanitize-replace-2 = любитель ксенорас
 
-accent-adt_chatsanitize-words-3 = фембой
-accent-adt_chatsanitize-replace-3 = трансвестит
-
 accent-adt_chatsanitize-words-4 = соло
 accent-adt_chatsanitize-replace-4 = в одиночку
 
