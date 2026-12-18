@@ -7,7 +7,9 @@ using Content.Shared.Damage.Prototypes;
 using Content.Shared.Damage.Systems;
 using Content.Shared.DoAfter;
 using Content.Shared.FixedPoint;
+using Content.Shared.Mind;
 using Content.Shared.Mobs.Systems;
+using Content.Shared.Polymorph;
 using Content.Shared.Popups;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
@@ -22,6 +24,7 @@ public sealed partial class ADTPolarBearFormSystem : EntitySystem
     [Dependency] private PolymorphSystem _polymorph = default!;
     [Dependency] private SharedChatSystem _chat = default!;
     [Dependency] private SharedDoAfterSystem _doAfter = default!;
+    [Dependency] private SharedMindSystem _mind = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
 
     public override void Initialize()
@@ -30,6 +33,7 @@ public sealed partial class ADTPolarBearFormSystem : EntitySystem
 
         SubscribeLocalEvent<ADTPolarBearFormActionEvent>(OnPolarBearForm);
         SubscribeLocalEvent<ADTPolarBearFormDoAfterEvent>(OnPolarBearFormDoAfter);
+        SubscribeLocalEvent<ADTPolarBearFormComponent, PolymorphedEvent>(OnBearPolymorphed);
     }
 
     private void OnPolarBearForm(ADTPolarBearFormActionEvent args)
@@ -49,7 +53,7 @@ public sealed partial class ADTPolarBearFormSystem : EntitySystem
 
             args.Handled = true;
             Invoke(user, args);
-            Unshapeshift((user, polymorphed), args.ConvertGroup);
+            _polymorph.Revert((user, polymorphed));
             return;
         }
 
@@ -94,26 +98,24 @@ public sealed partial class ADTPolarBearFormSystem : EntitySystem
             return;
         }
 
-        if (HasComp<PolymorphedEntityComponent>(user))
+        if (HasComp<PolymorphedEntityComponent>(user) || !_mind.TryGetMind(user, out _, out _))
             return;
-
-        var fraction = GetDamageFraction(user);
 
         if (_polymorph.PolymorphEntity(user, args.Polymorph) is not { } shape)
             return;
 
-        ApplyDamageFraction(shape, fraction, args.ConvertGroup);
+        if (TryComp<ADTPolarBearFormComponent>(shape, out var bearComp))
+            bearComp.ConvertGroup = args.ConvertGroup;
+
+        TransferScaledDamage(user, shape, args.ConvertGroup);
     }
 
-    private void Unshapeshift(Entity<PolymorphedEntityComponent> shape, ProtoId<DamageGroupPrototype> convertGroup)
+    private void OnBearPolymorphed(Entity<ADTPolarBearFormComponent> ent, ref PolymorphedEvent args)
     {
-        var fraction = GetDamageFraction(shape);
-
-        if (_polymorph.Revert(shape.AsNullable()) is not { } caster)
+        if (!args.IsRevert)
             return;
 
-        _damageable.ClearAllDamage(caster);
-        ApplyDamageFraction(caster, fraction, convertGroup);
+        TransferScaledDamage(args.OldEntity, args.NewEntity, ent.Comp.ConvertGroup);
     }
 
     private void Invoke(EntityUid user, ADTPolarBearFormActionEvent args)
@@ -122,26 +124,29 @@ public sealed partial class ADTPolarBearFormSystem : EntitySystem
             _chat.TryEmoteWithChat(user, emote, ignoreActionBlocker: true);
     }
 
-    private float GetDamageFraction(EntityUid uid)
+    private void TransferScaledDamage(EntityUid source, EntityUid target, ProtoId<DamageGroupPrototype> convertGroup)
     {
-        if (!_thresholds.TryGetIncapThreshold(uid, out var max) || max.Value <= FixedPoint2.Zero)
-            return 0f;
-
-        return (float) _damageable.GetTotalDamage(uid) / (float) max.Value;
-    }
-
-    private void ApplyDamageFraction(EntityUid uid, float fraction, ProtoId<DamageGroupPrototype> convertGroup)
-    {
-        if (fraction <= 0f)
-            return;
-
-        if (!_thresholds.TryGetIncapThreshold(uid, out var max))
+        if (!_thresholds.TryGetIncapThreshold(source, out var sourceMax) || sourceMax.Value <= 0 ||
+            !_thresholds.TryGetIncapThreshold(target, out var targetMax) || targetMax.Value <= 0)
             return;
 
         if (!_prototype.TryIndex(convertGroup, out var group))
             return;
 
-        var damage = new DamageSpecifier(group, max.Value * fraction);
-        _damageable.TryChangeDamage(uid, damage, true, false, ignoreGlobalModifiers: true);
+        var sourceDamage = _damageable.GetTotalDamage(source);
+        if (sourceDamage <= FixedPoint2.Zero)
+        {
+            _damageable.SetDamage(target, new DamageSpecifier());
+            return;
+        }
+
+        var scaledCenti = (long) Math.Round((decimal) sourceDamage.Value * targetMax.Value / sourceMax.Value, MidpointRounding.AwayFromZero);
+        var clamped = (int) Math.Clamp(scaledCenti, 0L, int.MaxValue);
+        var scaled = FixedPoint2.FromHundredths(clamped);
+        var damage = scaled > FixedPoint2.Zero
+            ? new DamageSpecifier(group, scaled)
+            : new DamageSpecifier();
+
+        _damageable.SetDamage(target, damage);
     }
 }

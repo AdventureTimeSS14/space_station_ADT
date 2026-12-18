@@ -144,6 +144,8 @@
     - id: MaterialBones1
       amount: 2
   - type: ADTPolarBearForm
+    convertGroup: Brute
+  - type: ActionsContainer
   - type: Tag
     tags:
     - CannotSuicide
