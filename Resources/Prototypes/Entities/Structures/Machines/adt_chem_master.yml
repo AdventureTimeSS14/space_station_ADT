@@ -11,9 +11,16 @@
     snapCardinals: true
     layers:
     - state: mixer_empty
+    - state: mixer_loaded
+      visible: false
+      map: ["mixer_loaded"]
     - state: mixer_screens
       shader: unshaded
-      map: ["enum.PowerDeviceVisualLayers.Powered"]
+      visible: false
+      map: ["mixer_screens"]
+    - state: mixer_empty
+      visible: false
+      map: ["unpowered"]
   - type: Icon
     sprite: Structures/Machines/mixer.rsi
     state: mixer_empty
@@ -21,6 +28,10 @@
     containerWhitelist: [beakerSlot]
     mapLayers:
       mixer_loaded:
+        whitelist:
+          components:
+          - FitsInDispenser
+      mixer_screens:
         whitelist:
           components:
           - FitsInDispenser
@@ -63,9 +74,9 @@
   - type: GenericVisualizer
     visuals:
       enum.PowerDeviceVisuals.Powered:
-        enum.PowerDeviceVisualLayers.Powered:
-          True: { visible: true }
-          False: { visible: false }
+        unpowered:
+          True: { visible: false }
+          False: { visible: true }
   # Machine / Construction stuff
   - type: WiresPanel
   - type: Machine
