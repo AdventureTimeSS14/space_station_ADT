@@ -426,8 +426,8 @@
     heatCoefficient: 0.1
   - type: GroupExamine
   - type: ClothingSpeedModifier
-    walkModifier: 0.85
-    sprintModifier: 0.85
+    walkModifier: 1
+    sprintModifier: 1
 
 - type: entity
   parent: ClothingOuterArmorBasic

@@ -48,7 +48,16 @@
   - ADTPlushieNaviCyrex5386
   - ADTPlushieTselka
   - ADTPlushieErichStohl
+  - ADTPlushieKindSovietBunny
+  - ADTPlushieEvilSovietBunny
   - ADTPlushieFlaio
+  - ADTPlushieMilkyWay
+  - ADTPlushieAyus
+  - ADTPlushieLya
+  - ADTPlushieRebecca
+  - ADTPlushieWinter
+  - ADTPlushieNiko
+  - ADTPlushieSupernova
 
 - type: loadoutGroup
   id: ADTPersonalLoadoutSecurity
@@ -60,6 +69,8 @@
   - ADTElegantWhip
   - ADTFamilyBusiness
   - ADTBriefcaseUma
+  - ADTHeadHatCamelotCethet
+  - ADTBriefcaseDerTropischeInselClimber
 
 - type: loadoutGroup
   id: ADTPersonalLoadoutLawyer
@@ -69,6 +80,7 @@
   loadouts:
   - ADTBriefcaseSaintMadman
   - ADTBriefcaseIllumy
+  - ADTBriefcaseArbitratorCapeIllumy
 
 - type: loadoutGroup
   id: ADTPersonalLoadoutCivilian
@@ -82,14 +94,22 @@
   - ADTBriefcaseNikLi
   - ADTBriefcaseHonelin111
   - ADTBriefcaseMoon_so_red
-  - ADTPirateSuitBarCow
-  - ADTGentleCoatBarCow
   - ADTBibleDescente
   - ADTSensorsSyrel
   - ADTBriefcaseSaintMadman
   - ADTHeadBandTudibideb
   - ADTPremiumCaseKimerk
+  - ADTUniformKimerK
   - ADTBriefcaseIllumy
+  - ADTFurOvercoatCethet
+  - ADTHeadHatCamelotCethet
+  - ADTBriefcaseArbitratorCapeIllumy
+  - ADTBriefcaseDeadLamentMarksman
+  - ADTBriefcaseDeadLamentIronLotus
+  - ADTBeltHolsterBarCow
+  - ADTBeltBarCow
+  - ADTBriefcaseBrownSuperheroineGlide
+  - ADTNeckAtmosianMantleShoulder
 
 - type: loadoutGroup
   id: ADTPersonalLoadoutHeadOfSecurity
@@ -101,6 +121,7 @@
   - ADTElegantWhip
   - ADTFamilyBusiness
   - ADTBriefcaseUma
+  - ADTHeadHatCamelotCethet
 
 - type: loadoutGroup
   id: ADTPersonalLoadoutCapitan
@@ -112,6 +133,7 @@
   - ADTBriefcaseSaintMadman
   - ADTElegantWhip
   - ADTBriefcaseIllumy
+  - ADTHeadHatCamelotCethet
 
 - type: loadoutGroup
   id: ADTPersonalLoadoutResearchDirector
@@ -120,6 +142,8 @@
   maxLimit: 5
   loadouts:
   - ADTElegantWhip
+  - ADTFurOvercoatCethet
+  - ADTHeadHatCamelotCethet
 
 - type: loadoutGroup
   id: ADTPersonalLoadoutQuarterMaster
@@ -130,6 +154,8 @@
   - ADTBriefcaseRedLis
   - ADTElegantWhip
   - ADTBriefcaseIllumy
+  - ADTFurOvercoatCethet
+  - ADTHeadHatCamelotCethet
 
 - type: loadoutGroup
   id: ADTPersonalLoadoutChiefEngineer
@@ -138,6 +164,9 @@
   maxLimit: 5
   loadouts:
   - ADTElegantWhip
+  - ADTFurOvercoatCethet
+  - ADTHeadHatCamelotCethet
+  - ADTNeckAtmosianMantleShoulder
 
 - type: loadoutGroup
   id: ADTPersonalLoadoutChiefMedicalOfficer
@@ -147,6 +176,7 @@
   loadouts:
   - ADTParamedicHardsuitLemonLimeLord
   - ADTElegantWhip
+  - ADTHeadHatCamelotCethet
 
 - type: loadoutGroup
   id: ADTPersonalLoadoutHeadOfPersonnel
@@ -156,6 +186,7 @@
   loadouts:
   - ADTElegantWhip
   - ADTBriefcaseIllumy
+  - ADTHeadHatCamelotCethet
 
 - type: loadoutGroup
   id: ADTPersonalLoadoutBlueShieldOfficer
@@ -171,5 +202,5 @@
   minLimit: 0
   maxLimit: 5
   loadouts:
-  - ADTBriefcaseRaven559
+  - ADTBriefcaseSaintMadman
   - ADTBriefcaseIllumy

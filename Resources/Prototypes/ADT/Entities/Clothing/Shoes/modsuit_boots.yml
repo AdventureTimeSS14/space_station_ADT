@@ -379,3 +379,14 @@
     state: icon
   - type: Clothing
     sprite: ADT/Clothing/Shoes/Modsuit/syndicate_medic.rsi
+
+- type: entity
+  parent: ADTClothingModsuitShoesMedical
+  id: ADTClothingModsuitShoesParamedic
+  name: paramedic MOD boots
+  components:
+  - type: Sprite
+    sprite: ADT/Clothing/Shoes/Modsuit/paramedic.rsi
+    state: icon
+  - type: Clothing
+    sprite: ADT/Clothing/Shoes/Modsuit/paramedic.rsi

@@ -393,6 +393,8 @@
         tags:
           - Meat
           - FoodSnack
+        components:
+          - Organ
       # ADT-Tweak end
 
 - type: entity

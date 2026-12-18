@@ -2,6 +2,7 @@ using System.Linq;
 using System.Numerics;
 using Content.Shared.ActionBlocker;
 using Content.Shared.Actions;
+using Content.Shared.ADT.Throwing;
 using Content.Shared.ADT.Vehicle.Components;
 using Content.Shared.Audio;
 using Content.Shared.Buckle;
@@ -18,6 +19,8 @@ using Content.Shared.Popups;
 using Content.Shared.Tag;
 using Content.Shared.Vehicle;
 using Content.Shared.Vehicle.Systems;
+using Content.Shared.Weapons.Misc;
+using Content.Shared.Weapons.Ranged.Components;
 using Content.Shared.Weapons.Ranged.Events;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Containers;
@@ -45,6 +48,7 @@ public abstract class SharedADTVehicleSystem : EntitySystem
     [Dependency] private ActionBlockerSystem _blocker = default!;
     [Dependency] private SharedHandsSystem _hands = default!;
     [Dependency] private MovementSpeedModifierSystem _movementSpeed = default!;
+    [Dependency] private SharedGrapplingGunSystem _grappling = default!;
 
     private const string KeySlot = "key_slot";
 
@@ -67,6 +71,7 @@ public abstract class SharedADTVehicleSystem : EntitySystem
         SubscribeLocalEvent<ADTInVehicleComponent, GettingPickedUpAttemptEvent>(OnGettingPickedUpAttempt);
 
         SubscribeLocalEvent<ADTVehicleRiderComponent, ShotAttemptedEvent>(OnShootAttempt);
+        SubscribeLocalEvent<ADTVehicleRiderComponent, ADTBeforeThrownEvent>(OnRiderBeforeThrown);
 
         CommandBinds.Builder
             .Bind(ContentKeyFunctions.Unbuckle,
@@ -111,6 +116,7 @@ public abstract class SharedADTVehicleSystem : EntitySystem
         Dirty(rider, riderComp);
 
         _transform.SetLocalPositionNoLerp(rider, Vector2.Zero);
+        ReleaseGrapples(rider);
 
         if (TryComp<EyeComponent>(rider, out var eye) && eye.Target == null)
             _eye.SetTarget(rider, ent, eye);
@@ -228,6 +234,20 @@ public abstract class SharedADTVehicleSystem : EntitySystem
     private void OnShootAttempt(Entity<ADTVehicleRiderComponent> ent, ref ShotAttemptedEvent args)
     {
         args.Cancel();
+    }
+
+    private void OnRiderBeforeThrown(Entity<ADTVehicleRiderComponent> ent, ref ADTBeforeThrownEvent args)
+    {
+        args.Cancelled = true;
+    }
+
+    private void ReleaseGrapples(EntityUid rider)
+    {
+        foreach (var held in _hands.EnumerateHeld(rider))
+        {
+            if (TryComp<GrapplingGunComponent>(held, out var grapple))
+                _grappling.Ungrapple((held, grapple), true, rider);
+        }
     }
 
     private void HandleUnbuckle(ICommonSession? session)

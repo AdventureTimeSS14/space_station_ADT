@@ -42,6 +42,8 @@ using Content.Server.ADT.Antag;
 using Content.Server.ADT.Export;
 using Content.Server.ADT.JoinQueue;
 using Content.Server.ADT.MapRotation;
+using Content.Server.ADT.PerfMetrics; // ADT-Tweak
+using Content.Server.ADT.PresetRotation;
 using Content.Shared.Emp;
 
 namespace Content.Server.Entry
@@ -151,6 +153,7 @@ namespace Content.Server.Entry
             IoCManager.Resolve<QueueGamesManager>().Initialize(); // ADT-Tweak: queue games
             IoCManager.Resolve<AntagRollBonusManager>().Initialize(); // ADT Antag roll bonus
             IoCManager.Resolve<MapRotationManager>().Initialize(); // ADT-Tweak
+            IoCManager.Resolve<PresetRotationManager>().Initialize(); // ADT-Tweak
         }
 
         public override void PostInit()
@@ -213,8 +216,20 @@ namespace Content.Server.Entry
 
             switch (level)
             {
+                // ADT-Tweak-Start
+                case ModUpdateLevel.PreEngine:
+                {
+                    if (_entSys.TryGetEntitySystem<PerfMetricsSystem>(out var perfMetrics))
+                        perfMetrics.BeginTick();
+                    break;
+                }
+                // ADT-Tweak-End
                 case ModUpdateLevel.PostEngine:
                 {
+                    // ADT-Tweak-Start
+                    if (_entSys.TryGetEntitySystem<PerfMetricsSystem>(out var perfMetrics))
+                        perfMetrics.EndTick();
+                    // ADT-Tweak-End
                     _euiManager.SendUpdates();
                     _voteManager.Update();
                     break;

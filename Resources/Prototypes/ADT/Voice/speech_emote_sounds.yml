@@ -90,6 +90,8 @@
       collection: MothSqueak
     Weh:
       collection: Weh
+    Hew:
+      collection: Hew
     Sneeze:
       collection: MaleSneezes
     Cough:
@@ -133,6 +135,8 @@
       collection: MothSqueak
     Weh:
       collection: Weh
+    Hew:
+      collection: Hew
     Sneeze:
       collection: FemaleSneezes
     Cough:

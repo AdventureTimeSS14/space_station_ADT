@@ -1,6 +1,7 @@
 using System.Numerics;
 using Content.Shared.ADT.ClockGreeting;
 using Robust.Client.Audio;
+using Robust.Client.Player;
 using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controls;
 using Robust.Client.UserInterface.Controllers;
@@ -23,6 +24,10 @@ public sealed class ClockGreetingController : UIController
     private readonly AudioParams _deleteParams = AudioParams.Default.AddVolume(-10f).WithVariation(0.1f);
 
     [UISystemDependency] private readonly AudioSystem _audio = default!;
+    [Dependency] private IPlayerManager _player = default!;
+    [Dependency] private IEntityManager _entMan = default!;
+
+    private readonly List<EntityUid> _sounds = new();
 
     private ClockGreetingUI? _ui;
     private string _text = string.Empty;
@@ -42,7 +47,37 @@ public sealed class ClockGreetingController : UIController
     public override void Initialize()
     {
         UIManager.OnScreenChanged += OnScreenChanged;
+        _player.LocalPlayerDetached += OnLocalPlayerDetached;
         SubscribeNetworkEvent<ClockGreetingMessage>(OnGreeting);
+    }
+
+    private void OnLocalPlayerDetached(EntityUid uid)
+    {
+        if (_player.LocalEntity == null)
+            Abort();
+    }
+
+    private void Abort()
+    {
+        foreach (var sound in _sounds)
+        {
+            if (_entMan.EntityExists(sound))
+                _audio.Stop(sound);
+        }
+
+        _sounds.Clear();
+        _phase = GreetingPhase.Hidden;
+
+        if (_ui != null)
+            _ui.Visible = false;
+    }
+
+    private void PlayTick(AudioParams audioParams)
+    {
+        _sounds.RemoveAll(sound => !_entMan.EntityExists(sound));
+
+        if (_audio.PlayGlobal(_tickSound, EntityUid.Invalid, audioParams) is { } played)
+            _sounds.Add(played.Entity);
     }
 
     private void OnGreeting(ClockGreetingMessage msg, EntitySessionEventArgs args)
@@ -107,7 +142,7 @@ public sealed class ClockGreetingController : UIController
                     var next = _text[_visibleChars++];
                     _ui.SetText(_text[.._visibleChars]);
                     if (next != '\n')
-                        _audio.PlayGlobal(_tickSound, EntityUid.Invalid, _typeParams);
+                        PlayTick(_typeParams);
                 }
 
                 if (_visibleChars >= _text.Length)
@@ -132,7 +167,7 @@ public sealed class ClockGreetingController : UIController
                     _timer -= DeleteInterval;
                     _visibleChars--;
                     _ui.SetText(_text[.._visibleChars]);
-                    _audio.PlayGlobal(_tickSound, EntityUid.Invalid, _deleteParams);
+                    PlayTick(_deleteParams);
                 }
 
                 if (_visibleChars == 0)
@@ -148,9 +183,9 @@ public sealed class ClockGreetingController : UIController
     {
         if (ev.Old != null && _ui != null)
         {
+            Abort();
             ev.Old.RemoveWidget<ClockGreetingUI>();
             _ui = null;
-            _phase = GreetingPhase.Hidden;
         }
     }
 }

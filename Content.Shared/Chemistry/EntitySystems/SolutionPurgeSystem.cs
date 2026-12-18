@@ -1,3 +1,4 @@
+using Content.Shared.ADT.Prediction; // ADT-Tweak
 using System.Linq;
 using Content.Shared.Chemistry.Components;
 using Content.Shared.Chemistry.Components.SolutionManager;
@@ -9,6 +10,7 @@ public sealed partial class SolutionPurgeSystem : EntitySystem
 {
     [Dependency] private SharedSolutionContainerSystem _solutionContainer = default!;
     [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private SharedPredictionScopeSystem _predictionScope = default!; // ADT-Tweak
 
     public override void Initialize()
     {
@@ -27,9 +29,15 @@ public sealed partial class SolutionPurgeSystem : EntitySystem
     {
         base.Update(frameTime);
 
-        var query = EntityQueryEnumerator<SolutionPurgeComponent, SolutionComponent>();
+        var query = _predictionScope.Query<SolutionPurgeComponent, SolutionComponent>(); // ADT-Tweak
         while (query.MoveNext(out var uid, out var purge, out var solution))
         {
+            if (_predictionScope.SkipStale(ref purge.NextPurgeTime, purge.Duration)) // ADT-Tweak
+            { // ADT-Tweak
+                Dirty(uid, purge); // ADT-Tweak
+                continue; // ADT-Tweak
+            } // ADT-Tweak
+
             if (_timing.CurTime < purge.NextPurgeTime)
                 continue;
 

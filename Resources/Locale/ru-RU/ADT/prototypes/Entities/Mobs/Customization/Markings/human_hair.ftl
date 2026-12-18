@@ -56,6 +56,27 @@ marking-ADTHumanHairLongHairFringe = Длинная с челкой
 marking-ADTHumanHairSheaf = Пучок 5
 marking-ADTHumanHairShortTail = Короткий хвостик
 marking-ADTHumanHairMessySwept = Небрежный зачёс
+marking-ADTHumanHairChub = Челси
+marking-ADTHumanHairClown = Клоун
+marking-ADTHumanHairMonk = Монах
+marking-ADTHumanHairScientist = Учёный
+marking-ADTHumanHairWilson = Уилсон
+marking-ADTHumanHairClerk = Клерк
+marking-ADTHumanHairNekoEars = Неко-ушки
+marking-ADTHumanHairTuftDown = Пучок снизу
+marking-ADTHumanHairTuftUp = Пучок сверху
+marking-ADTHumanHairTwoStrand = Две пряди
+
+marking-ADTHumanFacialHairMaster = Мастер
+marking-ADTHumanFacialHairEccentric = Эксцентричный
+marking-ADTHumanFacialHairCossack = Козак
+marking-ADTHumanFacialHairDwarfWizard = Дварфийская (маг)
+marking-ADTHumanFacialHairDwarfSage = Дварфийская (мудрец)
+marking-ADTHumanFacialHairDwarfLush = Дварфийская (пышная)
+marking-ADTHumanFacialHairDwarfShort = Дварфийская (короткая)
+marking-ADTHumanFacialHairDwarfMiner = Дварфийская (шахтёр)
+marking-ADTHumanFacialHairDwarfShaman = Дварфийская (шаман)
+marking-ADTHumanFacialHairDwarfSquare = Дварфийская (квадратная)
 
 # Кастом
 marking-ADTHumanForeheadBindi = Бинди
@@ -345,6 +366,10 @@ marking-ADTHumanHairWifeGradient = Жена (Градиент)
 marking-ADTHumanHairZieglerGradient = Циглер (Градиент)
 marking-ADTHumanHairMelissaGradient = Звёздный хвост (Градиент)
 marking-ADTHumanHairKaminaGradient = Спиральный бунтарь (Градиент)
+marking-ADTHumanHairScientistGradient = Учёный (Градиент)
+marking-ADTHumanHairNekoEarsGradient = Неко-ушки (Градиент)
+marking-ADTHumanHairTuftDownGradient = Пучок снизу (Градиент)
+marking-ADTHumanHairTuftUpGradient = Пучок сверху (Градиент)
 
 # Mixed Color
 marking-ADTHumanHairNitoriTwo = Нитори (Градиент, Кончики)

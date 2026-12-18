@@ -1,3 +1,4 @@
+using Content.Shared.ADT.Prediction; // ADT-Tweak
 using Content.Shared.Nutrition.Components;
 using Content.Shared.Nutrition.Prototypes;
 using Robust.Shared.Network;
@@ -23,6 +24,7 @@ namespace Content.Shared.Nutrition.EntitySystems;
 public abstract partial class BaseSatiationEffectSystem<TComp, T> : EntitySystem where TComp : Component
 {
     [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private SharedPredictionScopeSystem _predictionScope = default!; // ADT-Tweak
 
     [Dependency] private SatiationSystem _satiation = default!;
 
@@ -74,7 +76,7 @@ public abstract partial class BaseSatiationEffectSystem<TComp, T> : EntitySystem
         }
         // ADT-Tweak-End
 
-        var query = EntityQueryEnumerator<TComp, SatiationComponent>();
+        var query = _predictionScope.Query<TComp, SatiationComponent>(); // ADT-Tweak
         while (query.MoveNext(out var ent, out var comp, out var satiation))
         {
             foreach (var (type, thresholds) in GetThresholds(comp))

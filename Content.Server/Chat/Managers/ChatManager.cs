@@ -168,7 +168,7 @@ internal sealed partial class ChatManager : IChatManager
         _adminLogger.Add(LogType.Chat, LogImpact.Low, $"Admin announcement: {message}");
     }
     // ADT-Tweak-start: добавлена перегрузка с указанием параметра цвета админ уведомления
-    public void SendAdminAnnouncementColor(string message, AdminFlags? flagBlacklist, AdminFlags? flagWhitelist, Color? colorOverride)
+    public void SendAdminAnnouncementColor(string message, AdminFlags? flagBlacklist, AdminFlags? flagWhitelist, Color? colorOverride, string? audioPath = null, float audioVolume = 0)
     {
         var clients = _adminManager.ActiveAdmins.Where(p =>
         {
@@ -189,7 +189,7 @@ internal sealed partial class ChatManager : IChatManager
         var wrappedMessage = Loc.GetString("chat-manager-send-admin-announcement-wrap-message",
             ("adminChannelName", Loc.GetString("chat-manager-admin-channel-name")), ("message", FormattedMessage.EscapeText(message)));
 
-        ChatMessageToMany(ChatChannel.Admin, message, wrappedMessage, default, false, true, clients, colorOverride);
+        ChatMessageToMany(ChatChannel.Admin, message, wrappedMessage, default, false, true, clients, colorOverride, audioPath, audioVolume);
         _adminLogger.Add(LogType.Chat, LogImpact.Low, $"Admin announcement: {message}");
     }
     // ADT-Tweak-end
