@@ -311,6 +311,9 @@ public sealed partial class ADTWendigoComponent : Component
     public TimeSpan StalkUntil;
 
     [ViewVariables]
+    public uint StalkSequence;
+
+    [ViewVariables]
     public TimeSpan BloodFrenzyUntil;
 
     [ViewVariables]

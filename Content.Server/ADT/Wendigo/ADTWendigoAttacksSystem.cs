@@ -252,6 +252,7 @@ public sealed partial class ADTWendigoAttacksSystem : EntitySystem
         SpawnBlizzardBurst(ent, origin);
         _audio.PlayPvs(ent.Comp.StalkSound, ent);
         _wendigo.StartStalk(ent);
+        var stalkSequence = ent.Comp.StalkSequence;
 
         if (ambushTarget == null)
             return;
@@ -263,7 +264,11 @@ public sealed partial class ADTWendigoAttacksSystem : EntitySystem
 
         _megafauna.Schedule(ent, ent.Comp.StalkAmbushDelay, () =>
         {
-            if (_mobState.IsDead(ent) || TerminatingOrDeleted(target) || _mobState.IsDead(target))
+            if (_mobState.IsDead(ent) ||
+                ent.Comp.StalkUntil <= TimeSpan.Zero ||
+                ent.Comp.StalkSequence != stalkSequence ||
+                TerminatingOrDeleted(target) ||
+                _mobState.IsDead(target))
                 return;
 
             TryPounce(ent, _transform.GetMapCoordinates(target));
@@ -413,20 +418,6 @@ public sealed partial class ADTWendigoAttacksSystem : EntitySystem
                 var trap = Spawn(ent.Comp.FrostTrapProto, spot);
                 if (TryComp<TimedDespawnComponent>(trap, out var despawn))
                     despawn.Lifetime = (float) ent.Comp.FrostTrapLifetime.TotalSeconds;
-
-                if (TryComp<ADTWendigoFrostTrapComponent>(trap, out var trapComp))
-                {
-                    _hitMobs.Clear();
-                    _lookup.GetEntitiesInRange(spot, 0.55f, _hitMobs);
-                    foreach (var mob in _hitMobs)
-                    {
-                        if (mob.Owner == ent.Owner || HasComp<MegafaunaComponent>(mob.Owner) || _mobState.IsDead(mob.Owner))
-                            continue;
-
-                        _damageable.TryChangeDamage(mob.Owner, trapComp.Damage, origin: trap);
-                        _status.TryUpdateStatusEffectDuration(mob.Owner, trapComp.StatusEffect, trapComp.EffectDuration);
-                    }
-                }
             }
         });
     }

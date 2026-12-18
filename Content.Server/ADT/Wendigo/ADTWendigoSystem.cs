@@ -149,6 +149,7 @@ public sealed partial class ADTWendigoSystem : EntitySystem
 
     public void StartStalk(Entity<ADTWendigoComponent> ent)
     {
+        ent.Comp.StalkSequence++;
         ent.Comp.StalkUntil = _timing.CurTime + ent.Comp.StalkDuration;
         var stealth = EnsureComp<StealthComponent>(ent);
         stealth.EnabledOnDeath = false;
@@ -160,6 +161,7 @@ public sealed partial class ADTWendigoSystem : EntitySystem
 
     public void EndStalk(Entity<ADTWendigoComponent> ent)
     {
+        ent.Comp.StalkSequence++;
         ent.Comp.StalkUntil = TimeSpan.Zero;
         if (TryComp<StealthComponent>(ent, out var stealth))
             _stealth.SetEnabled(ent, false, stealth);
