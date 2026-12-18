@@ -15,10 +15,11 @@
     - state: mixer_loaded
       visible: false
       map: ["mixer_loaded"]
+    # ADT-Tweak-End
     - state: mixer_screens
       shader: unshaded
-      visible: false
-      map: ["mixer_screens"]
+      map: ["enum.PowerDeviceVisualLayers.Powered"]
+    # ADT-Tweak-Start
     - state: mixer_empty
       visible: false
       map: ["unpowered"]
@@ -30,10 +31,6 @@
     containerWhitelist: [beakerSlot]
     mapLayers:
       mixer_loaded:
-        whitelist:
-          components:
-          - FitsInDispenser
-      mixer_screens: # ADT-Tweak
         whitelist:
           components:
           - FitsInDispenser
@@ -73,9 +70,14 @@
   - type: GenericVisualizer
     visuals:
       enum.PowerDeviceVisuals.Powered:
-        unpowered: # ADT-Tweak
+        enum.PowerDeviceVisualLayers.Powered:
+          True: { visible: true }
+          False: { visible: false }
+        # ADT-Tweak-Start
+        unpowered:
           True: { visible: false }
           False: { visible: true }
+        # ADT-Tweak-End
   # Machine / Construction stuff
   - type: WiresPanel
   - type: Machine
