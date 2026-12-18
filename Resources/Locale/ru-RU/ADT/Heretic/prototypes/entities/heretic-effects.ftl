@@ -42,3 +42,5 @@ ent-MoonParadeStatusEffect = лунный парад
     .desc = { "" }
 ent-MoonGraspHideStatusEffect = благословение луны
     .desc = { "" }
+ent-HereticPaintingSlowdownStatusEffect = замедление лозами картины
+    .desc = { "" }

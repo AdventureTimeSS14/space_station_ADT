@@ -45,7 +45,7 @@ public sealed partial class HereticPaintingEffects
     public float HungerGain = 500f;
 
     [DataField]
-    public EntProtoId SlowStatus = "SlowedDown";
+    public EntProtoId SlowStatus = "HereticPaintingSlowdownStatusEffect";
 
     [DataField]
     public TimeSpan SlowTime = TimeSpan.FromSeconds(10);

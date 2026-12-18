@@ -157,3 +157,12 @@
   - type: MovementModStatusEffect
     sprintSpeedModifier: 0.85
     walkSpeedModifier: 0.85
+
+- type: entity
+  parent: StatusEffectSlowdown
+  id: HereticPaintingSlowdownStatusEffect
+  name: painting vines slowdown
+  components:
+  - type: MovementModStatusEffect
+    sprintSpeedModifier: 0.7
+    walkSpeedModifier: 0.7
