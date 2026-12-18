@@ -4,6 +4,7 @@ using System.Net.Sockets;
 using Content.Server.Administration;
 using Content.Server.Administration.Managers;
 using Content.Server.ADT.MapRotation;
+using Content.Server.ADT.PresetRotation;
 using Content.Server.Discord.WebhookMessages;
 using Content.Server.GameTicking;
 using Content.Server.GameTicking.Presets;
@@ -30,6 +31,7 @@ namespace Content.Server.Voting.Managers
         [Dependency] private IBanManager _bans = default!;
         [Dependency] private VoteWebhooks _voteWebhooks = default!;
         [Dependency] private MapRotationManager _mapRotation = default!; // ADT-Tweak
+        [Dependency] private PresetRotationManager _presetRotation = default!; // ADT-Tweak
 
         private VotingSystem? _votingSystem;
         private RoleSystem? _roleSystem;
@@ -235,6 +237,11 @@ namespace Content.Server.Voting.Managers
 
             foreach (var (k, v) in presets)
             {
+                // ADT-Tweak-Start
+                if (_presetRotation.IsBlocked(k))
+                    options.DisabledOptions.Add(options.Options.Count);
+                // ADT-Tweak-End
+
                 options.Options.Add((Loc.GetString(v), k));
             }
 
