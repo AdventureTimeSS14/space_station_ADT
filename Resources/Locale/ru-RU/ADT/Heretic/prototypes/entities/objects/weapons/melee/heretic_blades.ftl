@@ -31,6 +31,3 @@ ent-HereticBladeMoon = лунный клинок
 ent-HereticBladeCosmos = клинок космоса
     .suffix = Космос
     .desc = { ent-HereticBladeBase.desc }
-ent-HereticBladeSand = клинок истёкшего часа
-    .suffix = Песок
-    .desc = { ent-HereticBladeBase.desc }

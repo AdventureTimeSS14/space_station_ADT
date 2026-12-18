@@ -35,7 +35,6 @@
   - ADTHereticPathCosmos
   - ADTHereticPathLock
   - ADTHereticPathMoon
-  - ADTHereticPathSand
 
 - type: guideEntry
   id: ADTHereticPathAsh
@@ -83,12 +82,6 @@
   id: ADTHereticPathMoon
   name: guide-entry-heretic-path-moon
   text: "/ServerInfo/ADT/Guidebook/Heretic/PathMoon.xml"
-  filterEnabled: true
-
-- type: guideEntry
-  id: ADTHereticPathSand
-  name: guide-entry-heretic-path-sand
-  text: "/ServerInfo/ADT/Guidebook/Heretic/PathSand.xml"
   filterEnabled: true
 
 - type: guideEntry

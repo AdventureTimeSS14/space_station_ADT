@@ -60,9 +60,6 @@ lionhunter-rifle-examine-message =
 lionhunter-rifle-aim-message = прицеливание...
 
 nullrod-spelldenial-popup = СИЛА БОЖЬЯ ПЕРЕПОЛНЯЕТ ВАС!
-sand-stasis-holy-dispel = Священный удар осыпает застывший песок.
-sand-stasis-shake-dispel = Вы расшатываете застывший песок, освобождая пленника.
-sand-stasis-immune = Цель ещё приходит в себя после прошлого Стазиса, и ей осталось { $seconds } с.
 ice-cube-break-free-start = Вы пытаетесь вырваться из ледяной глыбы...
 ice-cube-melt = Лёд тает!
 trap-triggered-message = Вы наступили на { $trap }!

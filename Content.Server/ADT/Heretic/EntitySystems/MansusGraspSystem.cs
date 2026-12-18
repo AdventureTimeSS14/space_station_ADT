@@ -42,7 +42,7 @@ using Content.Shared.Wall;
 
 namespace Content.Server.Heretic.EntitySystems;
 
-public sealed partial class MansusGraspSystem : SharedMansusGraspSystem
+public sealed class MansusGraspSystem : SharedMansusGraspSystem
 {
     [Dependency] private ITileDefinitionManager _tileDefinitionManager = default!;
     [Dependency] private SharedStaminaSystem _stamina = default!;
@@ -63,8 +63,6 @@ public sealed partial class MansusGraspSystem : SharedMansusGraspSystem
     [Dependency] private HereticSystem _heretic = default!;
     [Dependency] private SharedBatterySystem _battery = default!;
     [Dependency] private PowerCellSystem _powerCell = default!;
-    [Dependency] private Content.Server.ADT.Heretic.Systems.SandSystem _sand = default!;
-    // ADT-Tweak
 
     public static readonly SoundSpecifier DefaultSound = new SoundPathSpecifier("/Audio/Items/welder.ogg");
 
@@ -80,8 +78,6 @@ public sealed partial class MansusGraspSystem : SharedMansusGraspSystem
         SubscribeLocalEvent<MansusGraspComponent, MeleeHitEvent>(OnMelee);
         SubscribeLocalEvent<TagComponent, AfterInteractEvent>(OnAfterInteract);
         SubscribeLocalEvent<RustGraspComponent, AfterInteractEvent>(OnRustInteract);
-        SubscribeLocalEvent<SandGraspComponent, AfterInteractEvent>(OnSandInteract);
-        SubscribeLocalEvent<SandArmorComponent, InteractUsingEvent>(OnSandArmorInteract);
         SubscribeLocalEvent<DrawRitualRuneDoAfterEvent>(OnRitualRuneDoAfter);
         SubscribeLocalEvent<MansusGraspBlockTriggerComponent, AttemptTriggerEvent>(OnTriggerAttempt);
     }
@@ -160,51 +156,6 @@ public sealed partial class MansusGraspSystem : SharedMansusGraspSystem
             _delay.SetLength((uid, delay), TimeSpan.FromSeconds(length), comp.Delay);
             _delay.TryResetDelay((uid, delay), false, comp.Delay);
         }
-    }
-
-    private void OnSandInteract(EntityUid uid, SandGraspComponent comp, AfterInteractEvent args)
-    {
-        if (args.Handled || !args.CanReach || args.Target != null)
-            return;
-
-        if (!_heretic.TryGetHereticComponent(args.User, out var heretic, out _) || heretic.CurrentPath != "Sand")
-            return;
-
-        if (!TryComp(uid, out UseDelayComponent? delay) || _delay.IsDelayed((uid, delay), comp.Delay) ||
-            !TryComp(uid, out MansusGraspComponent? grasp) || !args.ClickLocation.IsValid(EntityManager))
-            return;
-
-        if (!_sand.PlaceAnchor(args.User, args.ClickLocation))
-            return;
-
-        args.Handled = true;
-        var length = float.Lerp(comp.MaxUseDelay, comp.MinUseDelay, heretic.PathStage / 10f);
-        _delay.SetLength((uid, delay), TimeSpan.FromSeconds(length), comp.Delay);
-        _delay.TryResetDelay((uid, delay), false, comp.Delay);
-        InvokeGrasp(args.User, (uid, grasp));
-    }
-
-    private void OnSandArmorInteract(Entity<SandArmorComponent> ent, ref InteractUsingEvent args)
-    {
-        if (args.Handled ||
-            !HasComp<SandGraspComponent>(args.Used) ||
-            !TryComp(args.Used, out MansusGraspComponent? grasp) ||
-            !_heretic.TryGetHereticComponent(args.User, out var heretic, out _) ||
-            heretic.CurrentPath != "Sand")
-            return;
-
-        args.Handled = true;
-
-        if (!_sand.TryTransformArmor(ent.Owner))
-        {
-            _popup.PopupEntity(Loc.GetString("heretic-grasp-fail-armor-worn"), args.User, args.User);
-            return;
-        }
-
-        _actions.SetCooldown(heretic.MansusGraspAction, grasp.CooldownAfterUse);
-        heretic.MansusGraspAction = EntityUid.Invalid;
-        InvokeGrasp(args.User, (args.Used, grasp));
-        QueueDel(args.Used);
     }
 
     /// <summary>

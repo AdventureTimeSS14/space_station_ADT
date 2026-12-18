@@ -18,7 +18,6 @@ guide-entry-heretic-path-rust = Path of Rust
 guide-entry-heretic-path-cosmos = Path of Cosmos
 guide-entry-heretic-path-lock = Path of Lock
 guide-entry-heretic-path-moon = Path of Moon
-guide-entry-heretic-path-sand = Path of Sand
 guide-entry-heretic-blades = Blades
 guide-entry-heretic-gear = Equipment and Minions
 guide-entry-heretic-tips = Tips and Pitfalls

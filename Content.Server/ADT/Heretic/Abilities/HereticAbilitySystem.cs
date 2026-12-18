@@ -268,9 +268,6 @@ public sealed partial class HereticAbilitySystem : SharedHereticAbilitySystem
         if (ent.Comp is { CurrentPath: "Rust", PathStage: >= 2 })
             return "TouchSpellMansusRust";
 
-        if (ent.Comp is { CurrentPath: "Sand", PathStage: >= 2 })
-            return "TouchSpellMansusSand";
-
         return "TouchSpellMansus";
     }
 

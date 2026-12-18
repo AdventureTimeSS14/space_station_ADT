@@ -235,7 +235,7 @@ public static class HereticStoreCatalogHelper
             }
         }
 
-        var maxStock = listing.ID is "HereticSideSoulBottle" or "HereticSandPathSustain" ? 3 : 1;
+        var maxStock = listing.ID is "HereticSideSoulBottle" ? 3 : 1;
         var purchased = heretic?.PurchasedListings.GetValueOrDefault(listing.ID) ?? 0;
         if (liveData != null && liveData.PurchaseAmount > purchased)
             purchased = liveData.PurchaseAmount;

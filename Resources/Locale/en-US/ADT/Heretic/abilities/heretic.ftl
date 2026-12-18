@@ -124,8 +124,6 @@ heretic-speech-ice-spear = D'WN 'F TH'CE!
 heretic-speech-shapeshft = SH'PE
 
 heretic-grasp-fail-invalid-target = The grasp finds nothing worth touching here.
-heretic-grasp-fail-armor-worn = Take the robe off to change its form.
-
 mansus-grasp-drain = Mansus's Grasp drains energy from the target!
 
 heretic-sacraments-can-attack = {CAPITALIZE($heretic)} has drawn you into the sacrament! You can strike them back!

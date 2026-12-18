@@ -57,7 +57,6 @@ public abstract class SharedHereticBladeSystem : EntitySystem
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private SharedHereticSystem _heretic = default!;
     [Dependency] private BloodstreamSystem _bloodstream = default!;
-    [Dependency] private SharedSandSystem _sand = default!;
 
     private bool AmuletEquipped(EntityUid user)
     {
@@ -241,10 +240,6 @@ public abstract class SharedHereticBladeSystem : EntitySystem
                 _moon.ApplyBladeEffect(performer, target);
                 break;
 
-            case "Sand":
-                _sand.ApplyBladeEffect(performer, target);
-                break;
-
             default:
                 return;
         }
@@ -384,8 +379,6 @@ public abstract class SharedHereticBladeSystem : EntitySystem
 
             if (TryComp<HereticCombatMarkComponent>(hit, out var mark))
                 _combatMark.ApplyMarkEffect(hit, mark, ent.Comp.Path, args.User, hereticComp);
-
-            _sand.Harvest(args.User);
 
             if (hereticComp.PathStage >= 7)
                 ApplySpecialEffect(args.User, hit, args);

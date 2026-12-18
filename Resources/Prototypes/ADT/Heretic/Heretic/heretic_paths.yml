@@ -53,10 +53,3 @@
   category: HereticPathMoon
   color: "#9fb0e0"
   order: 7
-
-- type: hereticPath
-  id: Sand
-  name: store-heretic-path-sand
-  category: HereticPathSand
-  color: "#e0c06a"
-  order: 8

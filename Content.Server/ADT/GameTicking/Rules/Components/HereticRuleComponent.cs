@@ -18,7 +18,6 @@ public sealed partial class HereticRuleComponent : Component
         "HereticPathCosmos",
         "HereticPathRust",
         "HereticPathMoon",
-        "HereticPathSand",
         "HereticPathSide"
     };
 

@@ -81,10 +81,6 @@ heretic-store-path-desc-moon = Madness, illusions, and peaceful conversion. Conc
 heretic-store-path-weakness-moon = Low direct damage — armored fighters ready for a brawl can overwhelm you before going mad.
 heretic-store-path-ascension-moon = Sacrifice 3 corpses with 50+ cellular damage on the rune. Converts a fifth of the crew and radiates an aura of madness.
 
-heretic-store-path-desc-sand = Hourglasses, traps, and temporal control. Place ticking hourglasses, slow targets with Drought, trap them in Stasis, and rewind marked foes back in time.
-heretic-store-path-weakness-sand = Dependent on sand reserves and placed hourglasses; stasis and rewind are vulnerable to antimagic.
-heretic-store-path-ascension-sand = Sacrifice 3 dead humanoids on the rune. Slows nearby projectiles and lasers, bogs down enemies, and unlocks Last Noon.
-
 heretic-store-tier-base = Base Rituals
 heretic-store-tier-stage = Stage {$stage}
 heretic-store-tier-gear = Artifacts & Gear

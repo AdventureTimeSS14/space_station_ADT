@@ -40,14 +40,3 @@
     delays: # For rust path
       rust:
         length: 3
-
-- type: entity
-  id: TouchSpellMansusSand
-  parent: TouchSpellMansus
-  categories: [ HideSpawnMenu ]
-  components:
-  - type: SandGrasp
-  - type: UseDelay
-    delays:
-      sand:
-        length: 3

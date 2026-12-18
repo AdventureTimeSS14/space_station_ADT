@@ -67,7 +67,6 @@ public abstract class SharedMansusGraspSystem : EntitySystem
     [Dependency] private SharedBatterySystem _battery = default!;
     [Dependency] private LockSystem _lock = default!;
     [Dependency] private SharedHereticSystem _heretic = default!;
-    [Dependency] private SharedSandSystem _sand = default!;
     public bool TryApplyGraspEffectAndMark(EntityUid user,
         HereticComponent hereticComp,
         EntityUid target,
@@ -276,10 +275,6 @@ public abstract class SharedMansusGraspSystem : EntitySystem
             }
             case "Moon":
                 _moon.ApplyGraspEffect(performer, target, heretic.PathStage);
-                break;
-
-            case "Sand":
-                _sand.ApplyGraspEffect(performer, target);
                 break;
 
             default:

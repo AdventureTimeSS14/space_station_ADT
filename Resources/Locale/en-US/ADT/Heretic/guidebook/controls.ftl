@@ -24,8 +24,6 @@ heretic-guide-blade-bonus-void = At tier 7 the blade [color=#88c0d0]freezes[/col
 heretic-guide-blade-bonus-rust = At tier 7 the blade adds [color=#a3844e]poison damage[/color]. Against marked victims it also breaks what they hold.
 heretic-guide-blade-bonus-cosmos = At tier 7 the blade marks victims with a star sigil and reaches marked targets [color=#b48ead]at range[/color]. Hits on different targets stack into a combo that finishes off previous victims.
 heretic-guide-blade-bonus-lock = At tier 7 the blade hits harder: +5 slash and +5 structural damage.
-heretic-guide-blade-bonus-sand = From tier 4, a blade hit on a victim marked by your grasp detonates the mark and sets a rewind hourglass.
-
 heretic-guide-behavior-Sacrifice = the target from your list must lie on the rune, in crit or dead
 heretic-guide-behavior-AscensionAsh = three burning corpses on the rune at the time of the ritual
 heretic-guide-behavior-AscensionBlade = three corpses on the rune
@@ -33,7 +31,6 @@ heretic-guide-behavior-AscensionFlesh = four corpses on the rune
 heretic-guide-behavior-AscensionVoid = three corpses on the rune, and the temperature must be below -20 or vacuum
 heretic-guide-behavior-AscensionRust = three rotting or silicon corpses on the rune
 heretic-guide-behavior-AscensionCosmos = three star-marked corpses on the rune
-heretic-guide-behavior-AscensionSand = three dead humanoids on the rune
 heretic-guide-behavior-BladeFlesh = a blood puddle must be under the rune
 heretic-guide-behavior-ImperfectRitual = a corpse must lie on the rune
 heretic-guide-behavior-RawRitual = a blood puddle must be under the rune

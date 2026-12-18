@@ -113,8 +113,6 @@ heretic-blade-break-spell-recharge-message = Вы успешно перезар�
 heretic-blade-break-ability-lost-message = Вы обрели великую силу, Мансус больше не позволит вам ломать клинки.
 
 heretic-grasp-fail-invalid-target = Хватке здесь не за что ухватиться.
-heretic-grasp-fail-armor-worn = Снимите робу, чтобы сменить её форму.
-
 mansus-grasp-drain = Хватка Мансуса высасывает энергию из цели!
 
 heretic-sacraments-can-attack = {CAPITALIZE($heretic)} втянул вас в таинство! Теперь вы можете бить в ответ!

@@ -343,19 +343,6 @@
     ADTClothingOuterArmorHereticRust: 1
 
 - type: hereticRitual
-  id: ArmorerRitualSand
-  locName: knowledge-path-side-s3-armor-name
-  locDesc: knowledge-path-side-s3-armor-desc
-  icon:
-    sprite: ADT/Heretic/HereticRobes/sand_armor.rsi
-    state: icon
-  requiredTags:
-    Table: 1
-    GasMask: 1
-  output:
-    ADTClothingOuterArmorHereticSand: 1
-
-- type: hereticRitual
   id: AshenEyesRitual
   locName: knowledge-path-side-s3-ashen-eyes-name
   locDesc: knowledge-path-side-s3-ashen-eyes-desc

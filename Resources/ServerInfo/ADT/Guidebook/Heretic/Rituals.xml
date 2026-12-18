@@ -42,7 +42,7 @@
 
   # Побочные ритуалы
 
-  <GuideHereticRitualEmbed Ritual="ArmorerRitual" CycleOutput="ClothingOuterArmorHeretic, ADTClothingOuterArmorHereticAsh, ADTClothingOuterArmorHereticBlade, ADTClothingOuterArmorHereticFlesh, ADTClothingOuterArmorHereticVoid, ADTClothingOuterArmorHereticRust, ADTClothingOuterArmorHereticCosmos, ADTClothingOuterArmorHereticLock, ADTClothingOuterArmorHereticMoon, ADTClothingOuterArmorHereticSand"/>
+  <GuideHereticRitualEmbed Ritual="ArmorerRitual" CycleOutput="ClothingOuterArmorHeretic, ADTClothingOuterArmorHereticAsh, ADTClothingOuterArmorHereticBlade, ADTClothingOuterArmorHereticFlesh, ADTClothingOuterArmorHereticVoid, ADTClothingOuterArmorHereticRust, ADTClothingOuterArmorHereticCosmos, ADTClothingOuterArmorHereticLock, ADTClothingOuterArmorHereticMoon"/>
   <GuideHereticRitualEmbed Ritual="AshenEyesRitual"/>
   <GuideHereticRitualEmbed Ritual="PriestRitual"/>
   <GuideHereticRitualEmbed Ritual="VoidCloak"/>
@@ -85,5 +85,5 @@
 
   # Ритуалы путей
 
-  Ритуалы конкретных путей лежат на страницах самих путей, [textlink="Пепел" link="ADTHereticPathAsh"], [textlink="Клинок" link="ADTHereticPathBlade"], [textlink="Плоть" link="ADTHereticPathFlesh"], [textlink="Пустота" link="ADTHereticPathVoid"], [textlink="Ржавчина" link="ADTHereticPathRust"], [textlink="Космос" link="ADTHereticPathCosmos"], [textlink="Замок" link="ADTHereticPathLock"], [textlink="Луна" link="ADTHereticPathMoon"], [textlink="Песок" link="ADTHereticPathSand"].
+  Ритуалы конкретных путей лежат на страницах самих путей, [textlink="Пепел" link="ADTHereticPathAsh"], [textlink="Клинок" link="ADTHereticPathBlade"], [textlink="Плоть" link="ADTHereticPathFlesh"], [textlink="Пустота" link="ADTHereticPathVoid"], [textlink="Ржавчина" link="ADTHereticPathRust"], [textlink="Космос" link="ADTHereticPathCosmos"], [textlink="Замок" link="ADTHereticPathLock"], [textlink="Луна" link="ADTHereticPathMoon"].
 </Document>

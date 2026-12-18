@@ -73,7 +73,6 @@
     <GuideEntityEmbed Entity="ADTClothingOuterArmorHereticCosmos" Caption=""/>
     <GuideEntityEmbed Entity="ADTClothingOuterArmorHereticLock" Caption=""/>
     <GuideEntityEmbed Entity="ADTClothingOuterArmorHereticMoon" Caption=""/>
-    <GuideEntityEmbed Entity="ADTClothingOuterArmorHereticSand" Caption=""/>
   </Box>
 
   # Слуги

@@ -24,8 +24,6 @@ heretic-guide-blade-bonus-void = На седьмой ступени клинок
 heretic-guide-blade-bonus-rust = На седьмой ступени клинок добавляет [color=#a3844e]ядовитый урон[/color]. По помеченной жертве он вдобавок ломает то, что она держит в руках.
 heretic-guide-blade-bonus-cosmos = На седьмой ступени клинок метит жертв звёздным знаком и достаёт помеченных [color=#b48ead]на расстоянии[/color]. Удары по разным целям складываются в комбо и добивают предыдущих жертв.
 heretic-guide-blade-bonus-lock = На седьмой ступени клинок бьёт сильнее и наносит дополнительно 5 режущего и 5 структурного урона.
-heretic-guide-blade-bonus-sand = С четвёртой ступени удар клинком по жертве с Меткой Песка взрывает метку и ставит часы-возврат.
-
 heretic-guide-behavior-Sacrifice = на руне должна лежать цель из вашего списка, в крите или мертвая
 heretic-guide-behavior-AscensionAsh = на руне три трупа, которые горят прямо в момент ритуала
 heretic-guide-behavior-AscensionBlade = на руне три трупа
@@ -33,7 +31,6 @@ heretic-guide-behavior-AscensionFlesh = на руне четыре трупа
 heretic-guide-behavior-AscensionVoid = на руне три трупа, а вокруг мороз ниже -20 или вакуум
 heretic-guide-behavior-AscensionRust = на руне три гниющих трупа или трупа силиконов
 heretic-guide-behavior-AscensionCosmos = на руне три трупа со звёздным знаком
-heretic-guide-behavior-AscensionSand = на руне три мёртвых гуманоида
 heretic-guide-behavior-BladeFlesh = под руной должна быть лужа крови
 heretic-guide-behavior-BladeVoid = вокруг руны мороз ниже нуля или вакуум
 heretic-guide-behavior-ImperfectRitual = на руне должен лежать труп

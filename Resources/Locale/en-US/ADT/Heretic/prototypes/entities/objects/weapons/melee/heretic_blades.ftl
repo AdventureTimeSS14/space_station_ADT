@@ -31,6 +31,3 @@ ent-HereticBladeMoon = moon blade
 ent-HereticBladeCosmos = cosmic blade
     .desc = A mote of celestial resonance, shaped into a star-woven blade. An iridescent exile, carving radiant trails, desperately seeking unification.
     .suffix = Cosmos
-ent-HereticBladeSand = last-hour blade
-    .desc = A torn sector of a clock face with sharpened hour teeth. The hand darts within the ruptured rim, cutting off seconds yet to come.
-    .suffix = Sand

@@ -46,7 +46,6 @@ public sealed class HereticCombatMarkSystem : SharedHereticCombatMarkSystem
     [Dependency] private readonly HereticSystem _heretic = default!;
     [Dependency] private readonly StatusEffectsSystem _statusNew = default!;
     [Dependency] private readonly SharedHereticMoonSystem _moon = default!;
-    [Dependency] private readonly SandSystem _sand = default!;
 
     private readonly HashSet<Entity<DoorBoltComponent>> _bolts = new();
 
@@ -138,10 +137,6 @@ public sealed class HereticCombatMarkSystem : SharedHereticCombatMarkSystem
 
             case "Moon":
                 _moon.ApplyMarkEffect(user, target);
-                break;
-
-            case "Sand":
-                _sand.ApplyMarkEffect(user, target);
                 break;
 
             default:
