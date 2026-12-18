@@ -333,6 +333,9 @@ public sealed partial class ADTWendigoComponent : Component
 
     [ViewVariables]
     public bool Enraged;
+
+    [ViewVariables]
+    public bool PendingStomp;
 }
 
 [Serializable, NetSerializable]

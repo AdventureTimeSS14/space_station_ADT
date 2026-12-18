@@ -87,7 +87,7 @@ public sealed partial class ADTWendigoSystem : EntitySystem
             return;
 
         ent.Comp.NextStompAt = _timing.CurTime + ent.Comp.StompCooldown;
-        _attacks.Stomp(ent);
+        ent.Comp.PendingStomp = true;
     }
 
     private void OnDamageChanged(Entity<ADTWendigoComponent> ent, ref DamageChangedEvent args)
@@ -224,6 +224,7 @@ public sealed partial class ADTWendigoSystem : EntitySystem
         ent.Comp.ImmobilizedUntil = TimeSpan.Zero;
         ent.Comp.PounceUntil = TimeSpan.Zero;
         ent.Comp.BloodFrenzyUntil = TimeSpan.Zero;
+        ent.Comp.PendingStomp = false;
         EndStalk(ent);
         RefreshVisuals(ent);
 

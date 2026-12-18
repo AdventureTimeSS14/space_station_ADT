@@ -263,6 +263,9 @@
   id: ADTWendigoSlamSmoke
   categories: [ HideSpawnMenu ]
   components:
+  - type: Transform
+    anchored: true
+    noRot: true
   - type: TimedDespawn
     lifetime: 0.5
   - type: Sprite

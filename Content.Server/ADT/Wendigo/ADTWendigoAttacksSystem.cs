@@ -92,6 +92,13 @@ public sealed partial class ADTWendigoAttacksSystem : EntitySystem
                 }
             }
 
+            if (comp.PendingStomp)
+            {
+                comp.PendingStomp = false;
+                if (!_mobState.IsDead(uid))
+                    Stomp((uid, comp));
+            }
+
             _wendigo.UpdateBlockedTrees((uid, comp), now);
         }
     }
