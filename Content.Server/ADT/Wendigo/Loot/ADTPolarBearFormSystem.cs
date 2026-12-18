@@ -126,8 +126,8 @@ public sealed partial class ADTPolarBearFormSystem : EntitySystem
 
     private void TransferScaledDamage(EntityUid source, EntityUid target, ProtoId<DamageGroupPrototype> convertGroup)
     {
-        if (!_thresholds.TryGetIncapThreshold(source, out var sourceMax) || sourceMax.Value <= 0 ||
-            !_thresholds.TryGetIncapThreshold(target, out var targetMax) || targetMax.Value <= 0)
+        if (!_thresholds.TryGetIncapThreshold(source, out var sourceThreshold) || sourceThreshold.Value <= FixedPoint2.Zero ||
+            !_thresholds.TryGetIncapThreshold(target, out var targetThreshold) || targetThreshold.Value <= FixedPoint2.Zero)
             return;
 
         if (!_prototype.TryIndex(convertGroup, out var group))
@@ -140,7 +140,9 @@ public sealed partial class ADTPolarBearFormSystem : EntitySystem
             return;
         }
 
-        var scaledCenti = (long) Math.Round((decimal) sourceDamage.Value * targetMax.Value / sourceMax.Value, MidpointRounding.AwayFromZero);
+        var sourceMaxCenti = sourceThreshold.Value.Value;
+        var targetMaxCenti = targetThreshold.Value.Value;
+        var scaledCenti = (long) Math.Round((decimal) sourceDamage.Value * targetMaxCenti / sourceMaxCenti, MidpointRounding.AwayFromZero);
         var clamped = (int) Math.Clamp(scaledCenti, 0L, int.MaxValue);
         var scaled = FixedPoint2.FromHundredths(clamped);
         var damage = scaled > FixedPoint2.Zero
