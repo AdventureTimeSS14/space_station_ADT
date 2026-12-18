@@ -6,3 +6,5 @@ ent-ADTMegaCellRechargerCircuitboard = зарядник мегабатарей (
 ent-ADTAdvancedMedicalBedCircuitboard = регенеративная койка (машинная плата)
 ent-ADTOperatingTableMachineCircuitboard = операционный стол (машинная плата)
     .desc = Печатная плата операционного стола.
+ent-CrystallizerMachineCircuitboard = кристаллизатор (машинная плата)
+    .desc = Печатная плата для кристаллизатора.
