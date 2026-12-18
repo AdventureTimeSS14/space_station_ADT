@@ -314,7 +314,7 @@ public sealed partial class HereticMoonSystem : SharedHereticMoonSystem
         _lookup.GetEntitiesInRange(Transform(ent).Coordinates, ent.Comp.Radius, _mobs);
         foreach (var mob in _mobs)
         {
-            if (IsHereticOrLunatic(mob))
+            if (IsHereticOrLunatic(mob) || HasComp<MoonIllusionComponent>(mob))
                 continue;
 
             if (channel)
