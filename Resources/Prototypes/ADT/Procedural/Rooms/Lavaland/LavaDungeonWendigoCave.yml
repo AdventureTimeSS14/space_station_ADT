@@ -13,42 +13,81 @@
   tiles:
   - "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
   - "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
-  - "aaaaaaaaaaaabbbbbbbbbbaaaaaaaaaaa"
-  - "aaaaaabbbbbbbbbbbbbbbbbbbbaaaaaaa"
-  - "aaaaabbbbbbbbbbbbbbbbbbbbbbaaaaaa"
-  - "aaaabbbbbbbbbbbbbbbbbbbbbbbbaaaaa"
+  - "aaaaaaaaaaaabbbcccbbbbaaaaaaaaaaa"
+  - "aaaaaabbbbbbbbbcccbbbbbbbbaaaaaaa"
+  - "aaaaabbbbbbbbbbcccbbbbbbbbbaaaaaa"
+  - "aaaabbbbbbbbbbbbccbbbbbbbbbbaaaaa"
   - "aaabbbbbbbbbbbbbbbbbbbbbbbbbbaaaa"
-  - "aabbbbbbbbbcbbbbbbbbbcbbbbbbbbaaa"
-  - "aabbbbbbbbbcbbbbbbcbbcbbbbbbbbbaa"
-  - "aabbbbbbbbcccccccccbccbbbbbbbbbaa"
-  - "aabbbbbbbbbccccccccbcccccbbbbbbaa"
-  - "aabbbbbbbbbbccccccccccccbbbbbbbaa"
-  - "aabbbbbbbccbbbcccccccccbbbbbbbbaa"
-  - "aabbbbbbbbccccccccccbbbbbbbbbbbaa"
-  - "aabbbbbbcbbcccccccccccccbbbbbbbaa"
-  - "aabbbbbbccccccccccccccccbbbbbbbaa"
-  - "aabbbbbbbccccccccccccbbbbbbbbbbaa"
-  - "aabbbbbbbcccccccccccccbbbbbbbbbaa"
-  - "aabbbbbbbcbbccccccccccccbbbbbbbaa"
-  - "aabbbbbbbbbccccccccccccccbbbbbbaa"
-  - "aabbbbbbbbbccccccccccbbbbbbbbbbaa"
-  - "aabbbbbbbbcccccccccccbbbbbbbbbbaa"
-  - "aabbbbbbbbbbccccbbccccbbbbbbbbbaa"
-  - "aabbbbbbbbbbbccbbbcccbbbbbbbbbbaa"
+  - "aabbbbbbbbbbbbbbbbbbbbbbbbbbbbaaa"
+  - "aabbbbbbbbbbbbbbbbbbbbbbbbbbbbbaa"
+  - "aabbbbbbbbbbbbbcccbbbbbbbbbbbbbaa"
+  - "aabbbbbbbbbbbbbcccbbbbbbbbbbbbbaa"
+  - "aabbbbbbbbbbbbbcccbbbbbbbbbbbbbaa"
+  - "aabbbbbbbbbbbbcccccbbbbbbbbbbbbaa"
+  - "aabbbbbbbbbbbcccccccbbbbbbbbbbbaa"
+  - "aacccbbccccccccccccccccccbbbbccaa"
+  - "aacccbbccccccccccccccccccbbbbccaa"
+  - "aacccbbccccccccccccccccccbbbbbcaa"
+  - "aabbbbbbbbbbbcccccccbbbbbbbbbbbaa"
+  - "aabbbbbbbbbbbbcccccbbbbbbbbbbbbaa"
+  - "aabbbbbbbbbbbbbcccbbbbbbbbbbbbbaa"
+  - "aabbbbbbbbbbbbbcccbbbbbbbbbbbbbaa"
+  - "aabbbbbbbbbbbbbcccbbbbbbbbbbbbbaa"
+  - "aabbbbbbbbbbbbbcccbbbbbbbbbbbbbaa"
+  - "aabbbbbbbbbbbbbcccbbbbbbbbbbbbbaa"
   - "aaabbbbbbbbbbbbbbbbbbbbbbbbbbbaaa"
   - "aaaabbbbbbbbbbbbccbbbbbbbbbbbaaaa"
-  - "aaaaabbbbbbbbbbccbbbbbbbbbbbaaaaa"
-  - "aaaaaabbbbbbbbbbbbbbbbbbbbbaaaaaa"
-  - "aaaaaaaaaaaaabbbbbbbaaaaaaaaaaaaa"
-  - "aaaaaaaaaaaaaaabbbbaaaaaaaaaaaaaa"
+  - "aaaaabbbbbbbbbbcccbbbbbbbbbbaaaaa"
+  - "aaaaaabbbbbbbbbcccbbbbbbbbbaaaaaa"
+  - "aaaaaaaaaaaaabbcccbbaaaaaaaaaaaaa"
+  - "aaaaaaaaaaaaaaacccbaaaaaaaaaaaaaa"
   - "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
   - "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
   entities:
   - proto: ADTAncientAnimalLeftBone
     positions:
-    - 15.5,4.5
-    - 15.5,14.5
-    - 16.5,15.5
+    - 14.5,16.5
+  - proto: ADTAncientAnimalLeftRib
+    positions:
+    - 15.5,15.5
+  - proto: ADTAncientAnimalRightBone
+    positions:
+    - 18.5,16.5
+  - proto: ADTAncientAnimalRightRib
+    positions:
+    - 17.5,17.5
+  - proto: ADTWendigoArenaSkull
+    positions:
+    - 15.5,17.5
+    - 17.5,15.5
+  - proto: ADTEffectSnowfallHeavy
+    positions:
+    - 11.5,15.5
+    - 16.5,12.5
+    - 16.5,20.5
+    - 21.5,15.5
+  - proto: ADTFloraTreeSnowy1
+    positions:
+    - 8.5,20.5
+    - 9.5,15.5
+    - 18.5,10.5
+  - proto: ADTFloraTreeSnowy2
+    positions:
+    - 9.5,18.5
+    - 14.5,22.5
+    - 24.5,20.5
+  - proto: ADTFloraTreeSnowy3
+    positions:
+    - 18.5,22.5
+    - 23.5,15.5
+  - proto: ADTFloraTreeSnowy4
+    positions:
+    - 8.5,12.5
+    - 23.5,18.5
+  - proto: ADTFloraTreeSnowy5
+    positions:
+    - 14.5,10.5
+    - 24.5,12.5
   - proto: ADTSpawnWendigo
     positions:
     - 16.5,16.5
@@ -136,12 +175,18 @@
     - 11.5,5.5
     - 11.5,6.5
     - 11.5,7.5
+    - 11.5,12.5
+    - 11.5,13.5
+    - 11.5,19.5
+    - 11.5,20.5
     - 11.5,25.5
     - 11.5,26.5
     - 11.5,27.5
     - 12.5,5.5
     - 12.5,6.5
     - 12.5,7.5
+    - 12.5,12.5
+    - 12.5,20.5
     - 12.5,25.5
     - 12.5,26.5
     - 12.5,27.5
@@ -183,12 +228,18 @@
     - 20.5,5.5
     - 20.5,6.5
     - 20.5,7.5
+    - 20.5,12.5
+    - 20.5,20.5
     - 20.5,25.5
     - 20.5,26.5
     - 21.5,5.5
     - 21.5,6.5
     - 21.5,7.5
     - 21.5,8.5
+    - 21.5,12.5
+    - 21.5,13.5
+    - 21.5,19.5
+    - 21.5,20.5
     - 21.5,25.5
     - 21.5,26.5
     - 21.5,27.5
@@ -275,48 +326,26 @@
   - proto: ADTWendigoArenaPortal
     positions:
     - 16.5,6.5
-  - proto: BasaltOne
+  - proto: ADTWendigoIceLight
     positions:
-    - 3.5,18.5
-    - 4.5,7.5
-    - 5.5,8.5
-    - 6.5,25.5
-    - 7.5,14.5
-    - 7.5,15.5
-    - 9.5,5.5
-    - 9.5,12.5
-    - 9.5,21.5
-    - 11.5,8.5
-    - 11.5,13.5
-    - 11.5,19.5
-    - 14.5,27.5
-    - 17.5,5.5
-    - 20.5,24.5
-    - 20.5,27.5
-    - 21.5,4.5
-    - 21.5,10.5
-    - 21.5,15.5
-    - 21.5,28.5
-    - 22.5,18.5
-    - 23.5,19.5
-    - 24.5,6.5
-    - 24.5,15.5
-    - 25.5,13.5
-    - 26.5,27.5
-    - 27.5,9.5
-    - 27.5,26.5
-    - 29.5,21.5
-    - 30.5,11.5
-    - 30.5,17.5
+    - 12.5,14.5
+    - 12.5,18.5
+    - 16.5,10.5
+    - 16.5,22.5
+    - 20.5,14.5
+    - 20.5,18.5
   - proto: PuddleBloodSmall
     positions:
     - 15.5,4.5
     - 15.5,14.5
     - 15.5,15.5
+    - 15.5,16.5
     - 16.5,4.5
     - 16.5,5.5
     - 16.5,8.5
     - 16.5,9.5
     - 16.5,15.5
+    - 16.5,16.5
     - 17.5,9.5
     - 17.5,15.5
+    - 17.5,16.5

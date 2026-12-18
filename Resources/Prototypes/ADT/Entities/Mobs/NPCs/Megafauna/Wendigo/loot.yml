@@ -44,11 +44,27 @@
   - type: Sprite
     sprite: ADT/Objects/Specific/Lavaland/wendigo_loot.rsi
     state: wendigo_horn
+  - type: Item
+    size: Small
+  - type: ADTWendigoHorn
+    range: 3.5
+    cooldown: 30
+    frostbiteEffect: ADTStatusEffectWendigoFrostbite
+    frostbiteDuration: 4
+    frenzyEffect: ADTStatusEffectWendigoFrenzy
+    frenzyDuration: 5
   - type: Trophy
     effects:
-    - !type:MeleeDamageMultiplierTrophyEffect
-      damageMultiplier: 2
-      requireWielded: true
+    - !type:WendigoHuntTrophyEffect
+      frostbiteEffect: ADTStatusEffectWendigoFrostbite
+      frostbiteDuration: 3.5
+      frenzyEffect: ADTStatusEffectWendigoFrenzy
+      frenzyDuration: 3
+      coldDamage:
+        types:
+          Cold: 8
+      bleedAmount: 3.5
+      slashEffectProto: ADTWendigoClawSlash
     examineText: adt-kinetic-trophy-wendigo-horn
     trophyTag: ADTKineticTrophyWendigoHorn
   - type: Tag

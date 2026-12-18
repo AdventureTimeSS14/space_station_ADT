@@ -8,7 +8,7 @@ ent-ADTWendigoSkull = череп вендиго
     .desc = Окровавленный череп, сорванный с кровожадного зверя. Безжизненные глазницы, кажется, неотрывно следят за каждым вашим движением.
 
 ent-ADTKineticTrophyWendigoHorn = рог вендиго
-    .desc = Искривлённый рог, вырванный из черепа вендиго. Подходит в качестве трофея для кинетического крушителя.
+    .desc = Искривлённый рог вендиго. В руках: замедляет ближайших врагов холодом и ускоряет вас. В крушителе: при детонации метки наносит урон холодом, вызывает кровотечение, сильно замедляет цель и ускоряет ваши атаки и передвижение.
 
 ent-ADTMobMagicPolarBear = магический полярный медведь
     .desc = Он кажется каким-то разумным.
@@ -19,37 +19,38 @@ ent-ADTActionPolarBearForm = Форма полярного медведя
 ent-ADTMegaFaunaWendigo = вендиго
     .desc = Мифическое существо-людоед. Пустые глазницы неотрывно следят за вами с неутолимым голодом.
 
-ent-ADTWendigoShockwave = ударная волна вендиго
+ent-ADTWendigoFrostTelegraph = ледяной разлом
 
-ent-ADTWendigoShockwaveSpiral = { ent-ADTWendigoShockwave }
+ent-ADTWendigoFrostTrap = ледяные шипы
+    .desc = Пробирающие до костей острые ледяные шипы.
 
-ent-ADTWendigoShockwaveWave = { ent-ADTWendigoShockwave }
+ent-ADTWendigoClawSlash = след когтей
 
-ent-ADTWendigoShockwaveWaveAlternate = { ent-ADTWendigoShockwave }
+ent-ADTWendigoBlizzardBurst = вихрь метели
 
 ent-ADTWendigoSlamSmoke = дым
+
+ent-ADTWendigoIceLight = промёрзший кристалл
+    .desc = Источает мертвенное голубое сияние.
 
 ent-ADTSpawnWendigo = спавнер вендиго
 
 ent-WendigoDungeMarker = маркер пещеры вендиго
 
-ent-ActionADTWendigoGroundSlam = Удар по земле
-    .desc = Ударить по земле, создавая ударную волну, которая отбрасывает и ранит врагов вокруг.
+ent-ActionADTWendigoWhiteoutStalk = Белая мгла
+    .desc = Окутать себя метелью, стать полуневидимым и ускориться для засады.
 
-ent-ActionADTWendigoTeleport = Телепорт
-    .desc = Мгновенно переместиться к указанной точке.
+ent-ActionADTWendigoPounce = Хищный бросок
+    .desc = Стремительный рывок к цели, разрывающий когтями и вызывающий кровотечение и сбивание с ног.
 
-ent-ActionADTWendigoShotgun = Залп ударных волн
-    .desc = Выпустить веер ударных волн в указанную сторону.
+ent-ActionADTWendigoFrostRupture = Ледяные разломы
+    .desc = Призвать под целью и вокруг неё вспыхивающие с задержкой ледяные шипы, замедляющие холодом.
 
-ent-ActionADTWendigoAlternating = Чередующиеся волны
-    .desc = Выпустить попеременно залпы ударных волн по диагоналям и сторонам света.
+ent-ActionADTWendigoHowl = Вой голода
+    .desc = Оглушительно взвыть, заставляя свет мигать, а жертв дрожать и мёрзнуть.
 
-ent-ActionADTWendigoSpiral = Спираль волн
-    .desc = Выпустить спираль ударных волн.
-
-ent-ActionADTWendigoWave = Изогнутые волны
-    .desc = Выпустить искривлённые волны ударных снарядов во все стороны.
+ent-ActionADTWendigoFeast = Пожирающий укус
+    .desc = Свирепо укусить цель вплотную, вызвав сильное кровотечение и исцелив себя.
 
 ent-ADTWendigoArenaPortal = портал на арену вендиго
     .desc = Мерцающий блюспейс-портал, ведущий вглубь пещеры.
@@ -60,3 +61,7 @@ ent-ADTWendigoExitPortal = выход с арены вендиго
 ent-ADTWendigoArenaEntranceMarker = маркер входа на арену вендиго
 
 ent-ADTWendigoArenaExitMarker = маркер выхода с арены вендиго
+
+ent-ADTStatusEffectWendigoFrostbite = обморожение
+
+ent-ADTStatusEffectWendigoFrenzy = охотничий азарт

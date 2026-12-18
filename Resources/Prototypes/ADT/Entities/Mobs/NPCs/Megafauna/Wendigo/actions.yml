@@ -1,81 +1,7 @@
 - type: entity
-  id: ActionADTWendigoGroundSlam
-  name: Ground Slam
-  description: Ground Slam
-  categories: [ HideSpawnMenu ]
-  components:
-  - type: Action
-    useDelay: 6
-    checkCanInteract: false
-    raiseOnUser: true
-  - type: Sprite
-    sprite: ADT/Effects/wendigo_smoke.rsi
-    layers:
-    - state: smoke
-  - type: InstantAction
-    event: !type:ADTWendigoGroundSlamActionEvent
-
-- type: entity
-  id: ActionADTWendigoTeleport
-  name: Teleport
-  description: Teleport
-  categories: [ HideSpawnMenu ]
-  components:
-  - type: Action
-    useDelay: 8
-    checkCanInteract: false
-    raiseOnUser: true
-  - type: Sprite
-    sprite: ADT/Interface/Actions/colossus_spiral.rsi
-    layers:
-    - state: sniper_zoom
-  - type: TargetAction
-    checkCanAccess: false
-    range: 18
-  - type: WorldTargetAction
-    event: !type:ADTWendigoTeleportActionEvent
-
-- type: entity
-  id: ActionADTWendigoShotgun
-  name: Shockwave Blast
-  description: Shockwave Blast
-  categories: [ HideSpawnMenu ]
-  components:
-  - type: Action
-    useDelay: 5
-    checkCanInteract: false
-    raiseOnUser: true
-  - type: Sprite
-    sprite: ADT/Interface/Actions/colossus_shotgun.rsi
-    layers:
-    - state: shotgun
-  - type: TargetAction
-    checkCanAccess: false
-    range: 25
-  - type: WorldTargetAction
-    event: !type:ADTWendigoShotgunActionEvent
-
-- type: entity
-  id: ActionADTWendigoAlternating
-  name: Alternating Shockwaves
-  description: Alternating Shockwaves
-  categories: [ HideSpawnMenu ]
-  components:
-  - type: Action
-    useDelay: 10
-    checkCanInteract: false
-    raiseOnUser: true
-  - type: Sprite
-    sprite: Objects/Weapons/Guns/Pistols/viper.rsi
-    layers:
-    - state: icon
-  - type: InstantAction
-    event: !type:ADTWendigoAlternatingActionEvent
-
-- type: entity
-  id: ActionADTWendigoSpiral
-  name: Spiral Shockwaves
-  description: Spiral Shockwaves
+  id: ActionADTWendigoWhiteoutStalk
+  name: Whiteout Stalk
+  description: Whiteout Stalk
   categories: [ HideSpawnMenu ]
   components:
   - type: Action
@@ -83,16 +9,56 @@
     checkCanInteract: false
     raiseOnUser: true
   - type: Sprite
-    sprite: ADT/Interface/Actions/colossus_spiral.rsi
+    sprite: ADT/Effects/wendigo_smoke.rsi
     layers:
-    - state: sniper_zoom
+    - state: smoke
   - type: InstantAction
-    event: !type:ADTWendigoSpiralActionEvent
+    event: !type:ADTWendigoWhiteoutStalkActionEvent
 
 - type: entity
-  id: ActionADTWendigoWave
-  name: Wave Shockwaves
-  description: Wave Shockwaves
+  id: ActionADTWendigoPounce
+  name: Ambush Pounce
+  description: Ambush Pounce
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Action
+    useDelay: 4
+    checkCanInteract: false
+    raiseOnUser: true
+  - type: Sprite
+    sprite: Effects/arcs.rsi
+    layers:
+    - state: claw
+  - type: TargetAction
+    checkCanAccess: false
+    range: 10
+  - type: WorldTargetAction
+    event: !type:ADTWendigoPounceActionEvent
+
+- type: entity
+  id: ActionADTWendigoFrostRupture
+  name: Frost Rupture
+  description: Frost Rupture
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Action
+    useDelay: 8
+    checkCanInteract: false
+    raiseOnUser: true
+  - type: Sprite
+    sprite: ADT/Effects/wendigo_effects.rsi
+    layers:
+    - state: ice_crystal
+  - type: TargetAction
+    checkCanAccess: false
+    range: 14
+  - type: WorldTargetAction
+    event: !type:ADTWendigoFrostRuptureActionEvent
+
+- type: entity
+  id: ActionADTWendigoHowl
+  name: Howl of Starvation
+  description: Howl of Starvation
   categories: [ HideSpawnMenu ]
   components:
   - type: Action
@@ -100,8 +66,28 @@
     checkCanInteract: false
     raiseOnUser: true
   - type: Sprite
-    sprite: ADT/Effects/colossus_shield.rsi
+    sprite: ADT/Heretic/void_overlay.rsi
     layers:
-    - state: at_shield2
+    - state: void_chill_oh_fuck
   - type: InstantAction
-    event: !type:ADTWendigoWaveActionEvent
+    event: !type:ADTWendigoHowlActionEvent
+
+- type: entity
+  id: ActionADTWendigoFeast
+  name: Devouring Bite
+  description: Devouring Bite
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Action
+    useDelay: 8
+    checkCanInteract: false
+    raiseOnUser: true
+  - type: Sprite
+    sprite: Effects/arcs.rsi
+    layers:
+    - state: bite
+  - type: TargetAction
+    checkCanAccess: false
+    range: 2.5
+  - type: EntityTargetAction
+    event: !type:ADTWendigoFeastActionEvent

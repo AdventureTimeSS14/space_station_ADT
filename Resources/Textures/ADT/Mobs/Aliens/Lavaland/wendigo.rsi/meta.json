@@ -8,6 +8,10 @@
   },
   "states": [
     {
+      "name": "wendigo_noblood",
+      "directions": 4
+    },
+    {
       "name": "wendigo",
       "directions": 4
     },

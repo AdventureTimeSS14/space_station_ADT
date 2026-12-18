@@ -1,8 +1,10 @@
 using Content.Shared.Damage;
+using Content.Shared.Tag;
 using Robust.Shared.Audio;
 using Robust.Shared.GameStates;
 using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Serialization;
 
 namespace Content.Shared.ADT.Wendigo;
 
@@ -10,16 +12,16 @@ namespace Content.Shared.ADT.Wendigo;
 public sealed partial class ADTWendigoComponent : Component
 {
     [DataField]
-    public EntProtoId ShockwaveProto = "ADTWendigoShockwave";
+    public EntProtoId FrostTelegraphProto = "ADTWendigoFrostTelegraph";
 
     [DataField]
-    public EntProtoId SpiralShockwaveProto = "ADTWendigoShockwaveSpiral";
+    public EntProtoId FrostTrapProto = "ADTWendigoFrostTrap";
 
     [DataField]
-    public EntProtoId WaveShockwaveProto = "ADTWendigoShockwaveWave";
+    public EntProtoId ClawSlashProto = "ADTWendigoClawSlash";
 
     [DataField]
-    public EntProtoId WaveAlternateShockwaveProto = "ADTWendigoShockwaveWaveAlternate";
+    public EntProtoId BlizzardBurstProto = "ADTWendigoBlizzardBurst";
 
     [DataField]
     public EntProtoId SlamSmokeProto = "ADTWendigoSlamSmoke";
@@ -28,40 +30,187 @@ public sealed partial class ADTWendigoComponent : Component
     public EntProtoId ExitPortalProto = "ADTWendigoExitPortal";
 
     [DataField]
-    public float ShotgunShockwaveSpeed = 14f;
+    public EntProtoId FrostbiteEffect = "ADTStatusEffectWendigoFrostbite";
 
     [DataField]
-    public float SpiralShockwaveSpeed = 8f;
+    public EntProtoId BloodPuddleProto = "PuddleBloodSmall";
 
     [DataField]
-    public float WaveShockwaveSpeed = 5f;
+    public TimeSpan OpenFireCooldown = TimeSpan.FromSeconds(2.5);
 
     [DataField]
-    public float AlternatingShockwaveSpeed = 10f;
+    public TimeSpan StalkCooldown = TimeSpan.FromSeconds(14);
 
     [DataField]
-    public float AlternatingEnragedShockwaveSpeed = 7f;
+    public TimeSpan PounceCooldown = TimeSpan.FromSeconds(5);
 
     [DataField]
-    public float ShockwaveRange = 32f;
+    public TimeSpan FrostRuptureCooldown = TimeSpan.FromSeconds(9);
 
     [DataField]
-    public TimeSpan OpenFireCooldown = TimeSpan.FromSeconds(10);
+    public TimeSpan HowlCooldown = TimeSpan.FromSeconds(16);
 
     [DataField]
-    public TimeSpan ShockwaveCooldown = TimeSpan.FromSeconds(3);
+    public TimeSpan FeastCooldown = TimeSpan.FromSeconds(10);
 
     [DataField]
-    public TimeSpan ScreamCooldown = TimeSpan.FromSeconds(10);
+    public TimeSpan StompCooldown = TimeSpan.FromSeconds(0.7);
 
     [DataField]
-    public TimeSpan StompCooldown = TimeSpan.FromSeconds(0.5);
+    public TimeSpan StalkDuration = TimeSpan.FromSeconds(3.5);
+
+    [DataField]
+    public float StalkVisibility = -0.35f;
+
+    [DataField]
+    public float StalkSpeedMultiplier = 1.45f;
+
+    [DataField]
+    public int StalkSnowBurstCount = 12;
+
+    [DataField]
+    public float StalkSnowSpread = 2.5f;
+
+    [DataField]
+    public TimeSpan StalkAmbushDelay = TimeSpan.FromSeconds(1.6);
+
+    [DataField]
+    public int StalkRepositionRadius = 5;
+
+    [DataField]
+    public float PounceRange = 10f;
+
+    [DataField]
+    public float PounceMinRange = 2f;
+
+    [DataField]
+    public float PounceSpeed = 20f;
+
+    [DataField]
+    public TimeSpan PounceMaxDuration = TimeSpan.FromSeconds(0.6);
+
+    [DataField]
+    public float PounceCollisionRadius = 1.35f;
+
+    [DataField]
+    public DamageSpecifier PounceDamage = new()
+    {
+        DamageDict =
+        {
+            { "Slash", 25 },
+            { "Piercing", 10 },
+        },
+    };
+
+    [DataField]
+    public float PounceBleed = 3f;
+
+    [DataField]
+    public TimeSpan PounceKnockdown = TimeSpan.FromSeconds(0.8);
+
+    [DataField]
+    public int EnragedPounceFrostCount = 4;
+
+    [DataField]
+    public TimeSpan FrostTelegraphDelay = TimeSpan.FromSeconds(1.2);
+
+    [DataField]
+    public int FrostTrapCount = 5;
+
+    [DataField]
+    public int FrostEnragedTrapCount = 8;
+
+    [DataField]
+    public float FrostSpreadRadius = 3.5f;
+
+    [DataField]
+    public TimeSpan FrostTrapLifetime = TimeSpan.FromSeconds(7);
+
+    [DataField]
+    public TimeSpan FrostbiteDuration = TimeSpan.FromSeconds(4);
+
+    [DataField]
+    public int HowlRange = 8;
+
+    [DataField]
+    public TimeSpan HowlWindupDuration = TimeSpan.FromSeconds(0.9);
+
+    [DataField]
+    public TimeSpan HowlFrostDuration = TimeSpan.FromSeconds(4.5);
+
+    [DataField]
+    public Color HowlFlashColor = Color.FromHex("#0088FF");
+
+    [DataField]
+    public TimeSpan HowlFlashDuration = TimeSpan.FromSeconds(0.8);
+
+    [DataField]
+    public float HowlShakeDuration = 22f;
+
+    [DataField]
+    public float HowlShakeStrength = 1.6f;
+
+    [DataField]
+    public int HowlEffectRange = 12;
+
+    [DataField]
+    public TimeSpan HowlJitterDuration = TimeSpan.FromSeconds(3);
+
+    [DataField]
+    public float HowlJitterAmplitude = 15f;
+
+    [DataField]
+    public float HowlJitterFrequency = 8f;
+
+    [DataField]
+    public float HowlLightFlickerMin = 3f;
+
+    [DataField]
+    public float HowlLightFlickerMax = 6f;
+
+    [DataField]
+    public LocId HowlSpeech = "adt-wendigo-howl";
+
+    [DataField]
+    public float FeastRange = 2.2f;
+
+    [DataField]
+    public DamageSpecifier FeastDamage = new()
+    {
+        DamageDict =
+        {
+            { "Piercing", 30 },
+            { "Slash", 15 },
+        },
+    };
+
+    [DataField]
+    public float FeastBleed = 4f;
+
+    [DataField]
+    public DamageSpecifier FeastHeal = new()
+    {
+        DamageDict =
+        {
+            { "Blunt", -60 },
+            { "Slash", -60 },
+            { "Piercing", -60 },
+            { "Heat", -60 },
+            { "Cold", -60 },
+        },
+    };
+
+    [DataField]
+    public TimeSpan BloodFrenzyDuration = TimeSpan.FromSeconds(6);
+
+    [DataField]
+    public float BloodFrenzySpeedMultiplier = 1.25f;
 
     [DataField]
     public float EnrageHealthFraction = 0.5f;
 
     [DataField]
-    public float EnrageSpeedMultiplier = 1.5f;
+    public float EnrageSpeedMultiplier = 1.35f;
 
     [DataField]
     public int StompRange = 1;
@@ -70,146 +219,124 @@ public sealed partial class ADTWendigoComponent : Component
     public TimeSpan StompStepDelay = TimeSpan.FromSeconds(0.1);
 
     [DataField]
-    public float StompThrowDistance = 8f;
+    public DamageSpecifier StompDamage = new()
+    {
+        DamageDict =
+        {
+            { "Blunt", 10 },
+            { "Cold", 5 },
+        },
+    };
 
     [DataField]
-    public int GroundSlamRange = 5;
+    public float StompThrowDistance = 3f;
 
     [DataField]
-    public TimeSpan GroundSlamStepDelay = TimeSpan.FromSeconds(0.3);
-
-    [DataField]
-    public float GroundSlamThrowDistance = 8f;
-
-    [DataField]
-    public float SlamThrowSpeed = 14f;
+    public float StompThrowSpeed = 12f;
 
     [DataField]
     public float SlamShakeRange = 4f;
 
     [DataField]
-    public float SlamShakeDuration = 4f;
+    public float SlamShakeDuration = 6f;
 
     [DataField]
-    public float SlamShakeStrength = 0.6f;
+    public float SlamShakeStrength = 1f;
 
     [DataField]
-    public DamageSpecifier SlamDamage = new()
-    {
-        DamageDict = { { "Blunt", 20 } },
-    };
+    public float ArenaRadius = 12f;
 
     [DataField]
-    public int TeleportRadius = 6;
+    public SoundSpecifier StalkSound = new SoundPathSpecifier("/Audio/Effects/Weather/wind_3_1.ogg");
 
     [DataField]
-    public float ArenaRadius = 11f;
+    public SoundSpecifier PounceSound = new SoundPathSpecifier("/Audio/ADT/Vampire/Effects/Vampire/claw_slash1.ogg");
 
     [DataField]
-    public List<float> ShotgunAngles = new() { -20f, -10f, 0f, 10f, 20f };
+    public SoundSpecifier FrostCrackSound = new SoundPathSpecifier("/Audio/Effects/glass_crack1.ogg");
 
     [DataField]
-    public int SpiralShots = 40;
+    public SoundSpecifier HowlSound = new SoundPathSpecifier("/Audio/Effects/demon_dies.ogg");
 
     [DataField]
-    public TimeSpan SpiralStepDelay = TimeSpan.FromSeconds(0.1);
-
-    [DataField]
-    public int SpiralNormalArms = 5;
-
-    [DataField]
-    public int SpiralEnragedArms = 2;
-
-    [DataField]
-    public float SpiralBaseAngleStep = 5f;
-
-    [DataField]
-    public float SpiralEnrageAccelDivisor = 6f;
-
-    [DataField]
-    public int AlternatingShotsPerWave = 24;
-
-    [DataField]
-    public int AlternatingWaves = 8;
-
-    [DataField]
-    public TimeSpan AlternatingDelay = TimeSpan.FromSeconds(0.6);
-
-    [DataField]
-    public TimeSpan AlternatingEnragedDelay = TimeSpan.FromSeconds(0.4);
-
-    [DataField]
-    public int WaveShotsPerRing = 6;
-
-    [DataField]
-    public int WaveRings = 12;
-
-    [DataField]
-    public TimeSpan WaveStepDelay = TimeSpan.FromSeconds(0.6);
-
-    [DataField]
-    public float WaveAngleStep = 5f;
-
-    [DataField]
-    public int ScreamRange = 7;
-
-    [DataField]
-    public TimeSpan ScreamDizzyDuration = TimeSpan.FromSeconds(12);
-
-    [DataField]
-    public TimeSpan ScreamDizzyPower = TimeSpan.FromSeconds(100);
-
-    [DataField]
-    public TimeSpan ScreamPreDelay = TimeSpan.FromSeconds(0.5);
-
-    [DataField]
-    public TimeSpan ScreamPostDelay = TimeSpan.FromSeconds(1);
-
-    [DataField]
-    public Color ScreamFlashColor = Color.FromHex("#88CCFF");
-
-    [DataField]
-    public TimeSpan ScreamFlashDuration = TimeSpan.FromSeconds(0.2);
-
-    [DataField]
-    public float ScreamShakeDuration = 12f;
-
-    [DataField]
-    public float ScreamShakeStrength = 0.8f;
+    public SoundSpecifier FeastSound = new SoundPathSpecifier("/Audio/ADT/Vampire/Effects/Vampire/bite_crunch.ogg");
 
     [DataField]
     public SoundSpecifier SlamSound = new SoundPathSpecifier("/Audio/ADT/Shadowling/bamf.ogg");
 
     [DataField]
-    public SoundSpecifier ScreamSound = new SoundPathSpecifier("/Audio/Effects/demon_dies.ogg");
-
-    [DataField]
-    public SoundSpecifier TeleportSound = new SoundPathSpecifier("/Audio/Effects/teleport_arrival.ogg");
-
-    [DataField]
-    public SoundSpecifier ShotSound = new SoundPathSpecifier("/Audio/ADT/Colossus/invoke_general.ogg");
-
-    [DataField]
     public SoundSpecifier DeathSound = new SoundPathSpecifier("/Audio/Effects/demon_dies.ogg");
 
     [DataField]
-    public float ShotVolume = -8f;
+    public ProtoId<TagPrototype> TreeTag = "ADTTree";
 
     [DataField]
-    public LocId SummonSpeech = "adt-wendigo-summon";
+    public float TreeSmashRange = 1.15f;
+
+    [DataField]
+    public TimeSpan TreeSmashDelay = TimeSpan.FromSeconds(0.15);
+
+    [DataField]
+    public TimeSpan TreeSmashCooldown = TimeSpan.FromSeconds(0.45);
+
+    [DataField]
+    public DamageSpecifier TreeSmashDamage = new()
+    {
+        DamageDict =
+        {
+            { "Slash", 50 },
+            { "Structural", 200 },
+        },
+    };
 
     [ViewVariables]
     public MapCoordinates? StartingCoords;
 
     [ViewVariables]
-    public TimeSpan NextScreamTime;
+    public TimeSpan NextStalkAt;
 
     [ViewVariables]
-    public TimeSpan NextStompTime;
+    public TimeSpan NextPounceAt;
+
+    [ViewVariables]
+    public TimeSpan NextFrostAt;
+
+    [ViewVariables]
+    public TimeSpan NextHowlAt;
+
+    [ViewVariables]
+    public TimeSpan NextFeastAt;
+
+    [ViewVariables]
+    public TimeSpan NextStompAt;
+
+    [ViewVariables]
+    public TimeSpan StalkUntil;
+
+    [ViewVariables]
+    public TimeSpan BloodFrenzyUntil;
 
     [ViewVariables]
     public TimeSpan ImmobilizedUntil;
 
     [ViewVariables]
+    public TimeSpan PounceUntil;
+
+    [ViewVariables]
+    public TimeSpan NextTreeSmashAt;
+
+    [ViewVariables]
+    public EntityUid? BlockedByTree;
+
+    [ViewVariables]
+    public TimeSpan BlockedByTreeAt;
+
+    [ViewVariables]
     public bool Enraged;
+}
+
+[Serializable, NetSerializable]
+public enum ADTWendigoVisuals : byte
+{
+    Frenzied,
 }
