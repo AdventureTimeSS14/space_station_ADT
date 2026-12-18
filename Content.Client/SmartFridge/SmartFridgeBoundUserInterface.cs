@@ -5,7 +5,7 @@ using Robust.Shared.Input;
 
 namespace Content.Client.SmartFridge;
 
-public sealed class SmartFridgeBoundUserInterface : BoundUserInterface
+public class SmartFridgeBoundUserInterface : BoundUserInterface // ADT-Tweak
 {
     private SmartFridgeMenu? _menu;
 

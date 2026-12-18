@@ -296,7 +296,7 @@ public sealed class HierophantAttacksSystem : EntitySystem
 
         Schedule(ent, at, () =>
         {
-            if (ResolveCoords(null, stored) is { } blastCoords)
+            if (ResolveCoords(ent, null, stored) is { } blastCoords)
                 SpawnBlast(ent, blastCoords, damage);
         });
     }
@@ -313,7 +313,7 @@ public sealed class HierophantAttacksSystem : EntitySystem
 
         Schedule(ent, at, () =>
         {
-            if (ResolveCoords(target, stored) is not { } telegraphCoords)
+            if (ResolveCoords(ent, target, stored) is not { } telegraphCoords)
                 return;
 
             var spawnCoords = _transform.ToCoordinates(telegraphCoords);
@@ -336,7 +336,7 @@ public sealed class HierophantAttacksSystem : EntitySystem
 
     private void CrossBlast(Entity<HierophantComponent> ent, EntityUid target, List<Direction> directions, float damage)
     {
-        if (ResolveCoords(target, default) is not { } coords)
+        if (ResolveCoords(ent, target, default) is not { } coords)
             return;
 
         SpawnBlast(ent, coords, damage);
@@ -366,7 +366,7 @@ public sealed class HierophantAttacksSystem : EntitySystem
 
     private void SpawnScheduledChaser(Entity<HierophantComponent> ent, EntityUid target, float speed, int moving, Direction dir)
     {
-        if (TerminatingOrDeleted(target))
+        if (!_megafauna.IsTargetReachable(ent.Owner, target))
             return;
 
         var chaser = Spawn(ent.Comp.ChaserProto, _transform.GetMoverCoordinates(ent.Owner));
@@ -384,7 +384,7 @@ public sealed class HierophantAttacksSystem : EntitySystem
 
     private void BlinkTowards(Entity<HierophantComponent> ent, EntityUid target, HierophantSystem sys)
     {
-        if (TerminatingOrDeleted(target))
+        if (!_megafauna.IsTargetReachable(ent.Owner, target))
             return;
 
         var targetCoords = _transform.GetMapCoordinates(target);
@@ -431,9 +431,9 @@ public sealed class HierophantAttacksSystem : EntitySystem
         return blast;
     }
 
-    private MapCoordinates? ResolveCoords(EntityUid? target, EntityCoordinates stored)
+    private MapCoordinates? ResolveCoords(EntityUid boss, EntityUid? target, EntityCoordinates stored)
     {
-        if (target != null && !TerminatingOrDeleted(target.Value))
+        if (target != null && _megafauna.IsTargetReachable(boss, target.Value))
             return _transform.GetMapCoordinates(target.Value);
 
         if (!stored.IsValid(EntityManager))

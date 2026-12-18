@@ -6,7 +6,6 @@ using Content.Server.ADT.Objectives.Components;
 using Content.Server.Heretic.Components;
 using Content.Server.Heretic.EntitySystems;
 using Content.Server.Objectives.Components;
-using Content.Goobstation.Shared.Changeling.Components;
 using Content.Shared.Gibbing;
 using Content.Shared.Heretic;
 using Content.Shared.Heretic.Prototypes;

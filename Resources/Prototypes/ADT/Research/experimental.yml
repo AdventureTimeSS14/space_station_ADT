@@ -26,7 +26,7 @@
   - ADTAiRemoteBrain
   position: 2,-3
   requiredTech:
-  - ADTBluespaceMining
+  - AdvancedAnomalyResearch
 
 - type: technology
   id: ADTModsuitBase
@@ -51,21 +51,6 @@
   - MagnetsTech
 
 - type: technology
-  id: ADTBluespaceMining
-  name: research-technology-bluespace-mining
-  icon:
-    sprite: Objects/Misc/stock_parts.rsi
-    state: ansible_crystal
-  discipline: Experimental
-  tier: 2
-  cost: 45000
-  recipeUnlocks:
-  - ADTMachineBluespaceHarvesterCircuitboard
-  position: 3,-3
-  requiredTech:
-  - AdvancedAnomalyResearch
-
-- type: technology
   id: BasicXenobiology
   name: research-technology-basic-xenobiology
   icon:
@@ -86,6 +71,7 @@
   requiredTech:
   - AlternativeResearch
 
+# Adventure Space MIT
 - type: technology
   id: BluespaceArtillery
   name: research-technology-bluespace-artillery
@@ -100,6 +86,7 @@
   position: 4,-4
   requiredTech:
   - ADTQuantumPartsTech
+# Adventure Space MIT
 
 - type: technology
   id: ADTAdvancedPartsTech
@@ -176,7 +163,6 @@
   position: 3,-4
   requiredTech:
   - ADTBluespacePartsTech
-  - ADTBluespaceMining
 
 
 - type: technology

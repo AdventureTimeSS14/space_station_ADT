@@ -32,7 +32,7 @@ public sealed partial class ADTDiseaseSystem
         var query = EntityQueryEnumerator<RottingComponent, PerishableComponent>();
         while (query.MoveNext(out var uid, out var rotting, out var perishable))
         {
-            if (!HasComp<HumanoidProfileComponent>(uid))
+            if (!HasComp<HumanoidProfileComponent>(uid) && !HasComp<ADTVirusSusceptibleComponent>(uid))
                 continue;
 
             var level = _rotting.RotStage(uid, rotting, perishable);
@@ -50,7 +50,11 @@ public sealed partial class ADTDiseaseSystem
                 if (target.Owner == uid)
                     continue;
 
-                Contract(target, ADTDisease.FromPrototype(proto), ADTDiseaseSpread.Contact, protectionCheck: true);
+                var disease = ADTDisease.FromPrototype(proto);
+                if (CheckVirusProtection(target, disease, ADTDiseaseSpread.Contact, null))
+                    continue;
+
+                Contract(target, disease);
             }
         }
     }

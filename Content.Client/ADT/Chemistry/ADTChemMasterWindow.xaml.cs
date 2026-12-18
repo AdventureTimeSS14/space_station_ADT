@@ -1280,6 +1280,20 @@ namespace Content.Client.ADT.Chemistry
             return GenerateLabelWithDosage(_lastState, (uint)BottleDosage.Value);
         }
 
+        public string GetLabelForBottling()
+        {
+            if (_lastState == null)
+                return string.Empty;
+
+            var current = LabelLine;
+            if (current.Length == 0)
+                return string.Empty;
+
+            return current == GenerateLabelWithDosage(_lastState, (uint)BottleDosage.Value)
+                ? string.Empty
+                : current;
+        }
+
         /// <summary>
         /// Generate a product label based on reagents and a specific dosage.
         /// </summary>

@@ -181,11 +181,6 @@
           - MobLayer
   - type: Sprite
     scale: 1.05, 1.05
-  - type: SizeAttributeWhitelist
-    tall: true
-    tallscale: 1.12
-    short: true
-    shortscale: 0.98
 
 - type: entity
   parent: AppearanceReptilian

@@ -3,6 +3,9 @@
   name: species-name-ursus
   roundStart: true
   prototype: MobUrsus
+  minHeight: 0.952
+  maxHeight: 1.12
+  baseHeight: 210
   defaultSkinTone: "#964B00"
   dollPrototype: ADTAppearanceUrsus
   skinColoration: Hues

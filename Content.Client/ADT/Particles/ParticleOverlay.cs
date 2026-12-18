@@ -36,8 +36,6 @@ public sealed class ParticleOverlay : Overlay
 
     public void ClearShaderCache()
     {
-        foreach (var shader in _shaderCache.Values)
-            shader?.Dispose();
         _shaderCache.Clear();
     }
 

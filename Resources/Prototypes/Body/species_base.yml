@@ -77,12 +77,6 @@
       Extinguish: [ Touch ]
       Acidic: [Touch, Ingestion]
     reactions:
-    #ADT-Tweak=Start
-    - reagents: [Water, SpaceCleaner]
-      methods: [Touch]
-      effects:
-      - !type:WashStamp
-    #ADT-Tweak-End
     - reagents: [Water, SpaceCleaner]
       methods: [Touch]
       effects:
@@ -96,7 +90,6 @@
     - Adrenaline
     # ADT-Tweak start
     - Weakness
-    - ADTHallucinations
     - ADTStarvation
     # ADT-Tweak end
   - type: Identity
@@ -129,11 +122,14 @@
   - type: MindContainer
   - type: MindExaminable
   - type: CanEnterCryostorage
-  - type: InteractionPopup
-    successChance: 1
-    interactSuccessString: hugging-success-generic
-    interactSuccessSound: /Audio/Effects/thudswoosh.ogg
-    messagePerceivedByOthers: hugging-success-generic-others
+  # ADT-Tweak-Start
+  # - type: InteractionPopup
+  #   successChance: 1
+  #   interactSuccessString: hugging-success-generic
+  #   interactSuccessSound: /Audio/Effects/thudswoosh.ogg
+  #   messagePerceivedByOthers: hugging-success-generic-others
+  - type: HandEmotes
+  # ADT-Tweak-End
   - type: CanHostGuardian
   - type: NpcFactionMember
     factions:
@@ -232,7 +228,6 @@
     - weight: 22
       popup: catch-breath-nothing
       sound: /Audio/ADT/Alerts/CatchBreath/catch-breath-nothing.ogg
-  - type: Absorbable
   - type: MobState
   - type: OfferItem
   - type: RadiationPopup

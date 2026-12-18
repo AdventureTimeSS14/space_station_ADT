@@ -38,8 +38,6 @@
         type: StorageBoundUserInterface
   - type: FireProtection
     reduction: 0.25
-  - type: CoveredSlot
-    slots: [innerclothing, underwearb, underweart, socks]
 
 - type: entity
   parent: ADTClothingOuterModsuitBodyBase
@@ -146,6 +144,14 @@
   name: medical MOD chestplate
   description: A chestplate for a MODsuit.
   components:
+  - type: ADTVirusProtection
+    permeability: 0.6
+    zones:
+    - chest
+    - arms
+    - hands
+    - legs
+    - feet
   - type: Sprite
     sprite: ADT/Clothing/OuterClothing/Modsuit/medical.rsi
   - type: Clothing
@@ -668,6 +674,14 @@
   name: Brigmedic MOD chestplate
   description: A chestplate for a MODsuit.
   components:
+  - type: ADTVirusProtection
+    permeability: 0.6
+    zones:
+    - chest
+    - arms
+    - hands
+    - legs
+    - feet
   - type: Sprite
     sprite: ADT/Clothing/OuterClothing/Modsuit/brigmedic.rsi
   - type: Clothing
@@ -949,6 +963,14 @@
   name: ERT MOD chestplate "Vega"
   description: A chestplate for a MODsuit.
   components:
+  - type: ADTVirusProtection
+    permeability: 0.6
+    zones:
+    - chest
+    - arms
+    - hands
+    - legs
+    - feet
   - type: Sprite
     sprite: ADT/Clothing/OuterClothing/Modsuit/responsory.rsi
   - type: Clothing
@@ -988,9 +1010,27 @@
   id: ADTClothingOuterModsuitBodySyndicateMedic
   name: syndicate medic MOD chestplate
   components:
+  - type: ADTVirusProtection
+    permeability: 0.6
+    zones:
+    - chest
+    - arms
+    - hands
+    - legs
+    - feet
   - type: Sprite
     sprite: ADT/Clothing/OuterClothing/Modsuit/syndicate_medic.rsi
   - type: Clothing
     sprite: ADT/Clothing/OuterClothing/Modsuit/syndicate_medic.rsi
   - type: ZombificationResistance
     zombificationResistanceCoefficient: 0.2
+
+- type: entity
+  parent: ADTClothingOuterModsuitBodyMedical
+  id: ADTClothingOuterModsuitBodyParamedic
+  name: paramedic MOD chestplate
+  components:
+  - type: Sprite
+    sprite: ADT/Clothing/OuterClothing/Modsuit/paramedic.rsi
+  - type: Clothing
+    sprite: ADT/Clothing/OuterClothing/Modsuit/paramedic.rsi
