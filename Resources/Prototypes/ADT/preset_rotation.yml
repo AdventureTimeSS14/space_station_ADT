@@ -1,0 +1,35 @@
+- type: presetRotation
+  id: Default
+  streakLimit: 2
+  calm:
+  - Extended
+  - Greenshift
+  - TraitorLight
+  intense:
+  - Secret
+  - Survival
+  - KesslerSyndrome
+  - AllAtOnce
+  - AllerAtOnce
+  - Dynamic
+  - Traitor
+  - Nukeops
+  - Revolutionary
+  - Wizard
+  - Xenoborgs
+  - Zombie
+  - Zombieteors
+  - Vampire
+  - TraitorVamp
+  - TraitorLing
+  - VampLing
+  - Heretic
+  - ADTShadowling
+  - AntagTrio
+  - Blob
+  excludeAfterPlayed:
+  - Extended
+  - Survival
+  blockedOnStreak:
+  - Secret
+  - Survival

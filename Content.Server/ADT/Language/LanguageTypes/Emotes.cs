@@ -130,7 +130,7 @@ public sealed partial class Emotes : ILanguageType
             var entHideChat = entRange == ChatSystem.MessageRangeCheckResult.HideChat;
 
             if (!lang.CanUnderstand(listener, Language))
-                chatMan.ChatMessageToOne(ChatChannel.Emotes, message, wrappedLanguageMessage, uid, entHideChat, session.Channel, author: session.UserId);
+                chatMan.ChatMessageToOne(ChatChannel.Emotes, FormattedMessage.RemoveMarkupPermissive(coloredLanguageMessage), wrappedLanguageMessage, uid, entHideChat, session.Channel, author: session.UserId);
             else
                 chatMan.ChatMessageToOne(ChatChannel.Local, message, wrappedMessage, uid, entHideChat, session.Channel, author: session.UserId);
         }
@@ -218,7 +218,7 @@ public sealed partial class Emotes : ILanguageType
             var entHideChat = entRange == ChatSystem.MessageRangeCheckResult.HideChat;
 
             if (!lang.CanUnderstand(listener, Language))
-                chatMan.ChatMessageToOne(ChatChannel.Emotes, message, wrappedLanguageMessage, uid, entHideChat, session.Channel, author: session.UserId);
+                chatMan.ChatMessageToOne(ChatChannel.Emotes, FormattedMessage.RemoveMarkupPermissive(coloredLanguageMessage), wrappedLanguageMessage, uid, entHideChat, session.Channel, author: session.UserId);
             else
                 chatMan.ChatMessageToOne(ChatChannel.Local, message, wrappedMessage, uid, entHideChat, session.Channel, author: session.UserId);
         }
