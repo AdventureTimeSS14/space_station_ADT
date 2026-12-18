@@ -20,24 +20,24 @@
     Lead : 25
     Plastic: 145
 
-- type: latheRecipe
-  id: ADTMagazineMagnumUranium
-  result: MagazineMagnumUranium
-  completetime: 5
-  materials:
-    Lead : 25
-    Plastic: 145
-    Uranium: 125
-
-- type: latheRecipe
-  id: ADTMagazineShotgunUranium
-  result: MagazineShotgunUranium
-  completetime: 5
-  materials:
-    Steel: 50
-    Plastic: 190
-    Lead: 100
-    Uranium: 130
+# - type: latheRecipe
+#   id: ADTMagazineMagnumUranium
+#   result: MagazineMagnumUranium
+#   completetime: 5
+#   materials:
+#     Lead : 25
+#     Plastic: 145
+#     Uranium: 125
+#
+# - type: latheRecipe
+#   id: ADTMagazineShotgunUranium
+#   result: MagazineShotgunUranium
+#   completetime: 5
+#   materials:
+#     Steel: 50
+#     Plastic: 190
+#     Lead: 100
+#     Uranium: 130
 
 - type: latheRecipe
   parent: BaseWeaponRecipeLong
@@ -99,13 +99,13 @@
   materials:
     Lead : 60
 
-- type: latheRecipe
-  parent: BaseAmmoRecipe
-  id: ADTMagazineBoxMagnumLesserUranium
-  result: ADTMagazineBoxMagnumLesserUranium
-  materials:
-    Plastic: 240
-    Uranium: 180
+# - type: latheRecipe
+#   parent: BaseAmmoRecipe
+#   id: ADTMagazineBoxMagnumLesserUranium
+#   result: ADTMagazineBoxMagnumLesserUranium
+#   materials:
+#     Plastic: 240
+#     Uranium: 180
 
 - type: latheRecipe
   parent: BaseEmptyAmmoRecipe
@@ -128,14 +128,14 @@
   materials:
     Lead : 85
 
-- type: latheRecipe
-  parent: BaseAmmoRecipe
-  id: ADTSpeedLoaderMagnumLesserUranium
-  result: ADTSpeedLoaderMagnumLesserUranium
-  materials:
-    Lead : 50
-    Plastic: 145
-    Uranium: 105
+# - type: latheRecipe
+#   parent: BaseAmmoRecipe
+#   id: ADTSpeedLoaderMagnumLesserUranium
+#   result: ADTSpeedLoaderMagnumLesserUranium
+#   materials:
+#     Lead : 50
+#     Plastic: 145
+#     Uranium: 105
 
 - type: latheRecipe
   parent: BaseAmmoRecipe

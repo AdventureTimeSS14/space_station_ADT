@@ -68,3 +68,19 @@
     - Biological
     - ADTBiologicalShadekin
     - ADTBiologicalDrask
+
+#Renkot
+- type: entity
+  parent: ClothingEyesGlassesMercenary
+  id: ADTClothingEyesGlassesRenkot
+  name: golden glasses
+  description: golden glasses
+  suffix: Personal, Renkot
+  components:
+  - type: Sprite
+    sprite: ADT/Special/Personal/Renkot/renkot_sunglasses.rsi
+  - type: Clothing
+    sprite: ADT/Special/Personal/Renkot/renkot_sunglasses.rsi
+  - type: FlashImmunity
+  - type: EyeProtection
+    protectionTime: 5

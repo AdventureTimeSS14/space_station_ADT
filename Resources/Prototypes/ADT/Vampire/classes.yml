@@ -1,0 +1,152 @@
+- type: vampireClass
+  id: Hemomancer
+  name: select-class-hemomancer
+  description: vampire-class-hemomancer-desc
+  order: 0
+  color: "#b82e2e"
+  eyeColor: "#eb251b"
+  icon:
+    sprite: ADT/Vampire/Interface/Actions/actions_vampire.rsi
+    state: claws
+  blockGuns: true
+  biteBloodBonus: 5
+  replaces:
+    ActionVampireRejuvenateNoHeal: ActionVampireRejuvenate
+  tiers:
+    0: [ ActionVampireRejuvenateNoHeal ]
+    100: [ ActionVampireClaws ]
+    200: [ ActionVampireBloodTendrils, ActionVampireBloodBarrier ]
+    300: [ ActionVampireSanguinePool ]
+    400: [ ActionVampirePredatorSenses ]
+    600: [ ActionVampireBloodEruption ]
+  fullPowerActions: [ ActionVampireBloodBringersRite ]
+
+- type: vampireClass
+  id: Umbrae
+  name: select-class-umbrae
+  description: vampire-class-umbrae-desc
+  order: 1
+  color: "#6709aa"
+  eyeColor: "#b8188a"
+  icon:
+    sprite: ADT/Vampire/Interface/Actions/actions_vampire.rsi
+    state: cloak
+  nightVisionOnSelect: true
+  nightVisionEffect: ADTEffectNightVisionVampireStrong
+  nightVisionColor: "#663ca3"
+  xrayVitae: 300
+  biteLightDamage:
+    types:
+      Heat: 10
+  tiers:
+    100: [ ActionVampireCloakOfDarkness ]
+    200: [ ActionVampireShadowSnare, ActionVampireSoulAnchor ]
+    300: [ ActionVampireDarkPassage ]
+    400: [ ActionVampireExtinguish ]
+    600: [ ActionVampireShadowBoxing ]
+  fullPowerActions: [ ActionVampireEternalDarkness ]
+
+- type: vampireClass
+  id: Gargantua
+  name: select-class-gargantua
+  description: vampire-class-gargantua-desc
+  order: 2
+  color: "#b34019"
+  eyeColor: "#d43a18"
+  icon:
+    sprite: ADT/Vampire/Interface/Actions/actions_vampire.rsi
+    state: swell
+  blockGuns: true
+  biteHeal:
+    types:
+      Blunt: -1
+      Slash: -1
+      Piercing: -1
+      Heat: -1
+      Shock: -1
+  replaces:
+    ActionVampireRejuvenateAdvanced: ActionVampireRejuvenate
+    ActionVampireBloodSwellAdvanced: ActionVampireBloodSwell
+  tiers:
+    0: [ ActionVampireRejuvenateAdvanced ]
+    100: [ ActionVampireBloodSwell ]
+    200: [ ActionVampireBloodRush ]
+    300: [ ActionVampireBloodSwellAdvanced, ActionVampireSeismicStomp ]
+    400: [ ActionVampireOverwhelmingForce ]
+    600: [ ActionDemonicGrasp ]
+  fullPowerActions: [ ActionVampireCharge ]
+
+- type: vampireClass
+  id: Dantalion
+  name: select-class-dantalion
+  description: vampire-class-dantalion-desc
+  order: 3
+  color: "#2a9633"
+  eyeColor: "#6ab820"
+  icon:
+    sprite: ADT/Vampire/Interface/Actions/actions_vampire.rsi
+    state: enthrall
+  components:
+  - type: ThrallOwner
+  biteThrallHeal:
+    types:
+      Blunt: -1.5
+      Slash: -1.5
+      Piercing: -1.5
+      Heat: -1.5
+      Shock: -1.5
+  tiers:
+    100: [ ActionEnthrall ]
+    200: [ ActionPacify, ActionSubspaceSwap ]
+    300: [ ActionDeployDecoy ]
+    400: [ ActionRallyThralls, ActionVampirePacifyNearby ]
+    600: [ ActionBloodBond, ActionVampireThrallHeal ]
+  fullPowerActions: [ ActionMassHysteria ]
+
+- type: vampireClass
+  id: Bestia
+  name: select-class-bestia
+  description: vampire-class-bestia-desc
+  order: 4
+  color: "#2770c4"
+  eyeColor: "#c43088"
+  icon:
+    sprite: ADT/Vampire/Interface/Actions/actions_vampire.rsi
+    state: meta_bats
+  components:
+  - type: Bestia
+    devourEffect: EffectVampireDevour
+    unlocks:
+    - organ: Eyes
+      required: 2
+      description: vampire-bestia-passive-flash-protection
+      components:
+      - type: FlashImmunity
+    - organ: Eyes
+      required: 4
+      description: vampire-bestia-passive-welding-protection
+      components:
+      - type: EyeProtection
+    - organ: Eyes
+      required: 8
+      description: vampire-bestia-passive-xray-vision
+      xray: true
+    - organ: Ears
+      required: 4
+      description: vampire-bestia-passive-bang-protection
+      components:
+      - type: FlashImmunity
+  biteHeal:
+    types:
+      Blunt: -1
+      Slash: -1
+      Piercing: -1
+      Heat: -1
+      Shock: -1
+  tiers:
+    100: [ ActionVampireCheckTrophies, ActionVampireDevour, ActionVampireInfectedTrophy ]
+    200: [ ActionVampireLunge, ActionVampireMarkPrey ]
+    300: [ ActionVampireMetamorphosisBats ]
+    400: [ ActionVampireAnabiosis ]
+    600: [ ActionVampireSummonBats ]
+  fullPowerActions: [ ActionVampireMetamorphosisHound ]

@@ -33,6 +33,13 @@
         damage:
           Brute: -3
           Burn: -1.25
+      # ADT-Tweak start
+      - !type:ADTVampireBloodRestore
+        conditions:
+        - !type:MetabolizerTypeCondition
+          type: [ Vampire ]
+        amount: 2
+      # ADT-Tweak end
     Bloodstream: # Don't inject someone else's blood into yourself! Your own blood won't actually metabolise.
       effects:
       - !type:HealthChange
