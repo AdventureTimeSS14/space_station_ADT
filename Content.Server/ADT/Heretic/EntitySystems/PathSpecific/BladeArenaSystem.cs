@@ -214,7 +214,7 @@ public sealed partial class BladeArenaSystem : SharedBladeArenaSystem
         _lookup.GetEntitiesIntersecting(coords.MapId, bounds, _intersecting, LookupFlags.Static);
         foreach (var uid in _intersecting)
         {
-            if (HasComponent<WallComponent>(uid)))
+            if (HasComponent<WallComponent>(uid))
             {
                 DetachEntity(uid, originIndices, gridEnt, ent.Comp, ent.Comp.WallReplacement);
                 continue;
