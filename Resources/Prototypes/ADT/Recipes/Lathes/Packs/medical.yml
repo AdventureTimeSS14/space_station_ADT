@@ -102,3 +102,8 @@
   - ADTMechanicalPinches
   - ADTSearingTool
   - SawAdvanced
+
+- type: latheRecipePack
+  id: ADTVirologyBoards
+  recipes:
+  - ADTPandemicMachineCircuitboard

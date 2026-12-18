@@ -20,6 +20,7 @@
   - Medical
   - Maintenance
   - Chemistry
+  - Virology
   special:
   - !type:AddComponentSpecial
     components:
@@ -31,6 +32,7 @@
     id: SeniorPhysicianPDA
     ears: ClothingHeadsetMedical
     eyes: ADTClothingEyesGlassesMedChem
+    pocket1: AdvancedJetInjector
 - type: chameleonOutfit
   id: ADTSeniorPhysicianChameleonOutfit
   job: ADTSeniorPhysician
