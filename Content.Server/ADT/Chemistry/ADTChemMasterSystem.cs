@@ -1494,6 +1494,11 @@ namespace Content.Server.ADT.Chemistry
         }
         // ADT-Tweak End
 
+        /// <summary>
+        /// Отрезает долю одной таблетки или бутылочки из <paramref name="remaining"/> и вычитает её оттуда.
+        /// Требует remainingUnits больше нуля, иначе падает.
+        /// Пока сумма <paramref name="remaining"/> равна remainingUnits * unitVolume, доля в сумме равна <paramref name="unitVolume"/>.
+        /// </summary>
         private Dictionary<ReagentId, FixedPoint2> TakeUnitShare(
             Dictionary<ReagentId, FixedPoint2> remaining,
             int remainingUnits,
