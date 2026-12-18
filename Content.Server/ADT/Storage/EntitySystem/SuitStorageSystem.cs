@@ -1,7 +1,10 @@
 using Content.Server.Hands.Systems;
 using Content.Server.UserInterface;
+using Content.Shared.ADT.ModSuits;
 using Content.Shared.ADT.Storage.Components;
+using Robust.Shared.Containers;
 using Content.Shared.Hands.Components;
+using Content.Shared.Lock;
 using Content.Shared.UserInterface;
 using Content.Shared.Verbs;
 using Robust.Server.GameObjects;
@@ -13,23 +16,25 @@ namespace Content.Server.ADT.Storage.System;
 /// <summary>
 /// Система, которая позволяет выдать выбор предмета на определенную сущность.
 /// </summary>
-public sealed class SuitStorageSystem : EntitySystem
+public sealed partial class SuitStorageSystem : EntitySystem
 {
     [Dependency] private HandsSystem _hands = default!;
     [Dependency] private UserInterfaceSystem _ui = default!;
+    [Dependency] private ModSuitSystem _modSuit = default!;
+    [Dependency] private SharedContainerSystem _container = default!;
 
     public override void Initialize()
     {
         base.Initialize();
 
-        SubscribeLocalEvent<SuitStorageComponent, GetVerbsEvent<AlternativeVerb>>(OnGetVerbs);
+        SubscribeLocalEvent<SuitStorageComponent, GetVerbsEvent<ActivationVerb>>(OnGetVerbs);
         SubscribeLocalEvent<SuitStorageComponent, SuitStorageMessage>(OnSelect);
     }
 
     /// <summary>
     ///  UI shit lmao
     /// </summary>
-    private void OnGetVerbs(EntityUid uid, SuitStorageComponent component, GetVerbsEvent<AlternativeVerb> args)
+    private void OnGetVerbs(EntityUid uid, SuitStorageComponent component, GetVerbsEvent<ActivationVerb> args)
     {
         if (!args.CanAccess || !args.CanInteract)
             return;
@@ -37,7 +42,10 @@ public sealed class SuitStorageSystem : EntitySystem
         if (!HasComp<ActorComponent>(args.User))
             return;
 
-        var verb = new AlternativeVerb
+        if (TryComp<LockComponent>(uid, out var locker) && locker.Locked)
+            return;
+
+        var verb = new ActivationVerb
         {
             Text = Loc.GetString("suitstorage-select-open-ui"),
             Act = () =>
@@ -57,6 +65,9 @@ public sealed class SuitStorageSystem : EntitySystem
         if (args.Index < 0 || args.Index >= ent.Comp.Options.Count)
             return;
 
+        if (TryComp<LockComponent>(ent.Owner, out var locker) && locker.Locked)
+            return;
+
         ent.Comp.Selected = args.Index;
         Dirty(ent);
 
@@ -67,6 +78,8 @@ public sealed class SuitStorageSystem : EntitySystem
             var proto = ent.Comp.Options[args.Index];
 
             var spawned = Spawn(proto, Transform(user).Coordinates);
+
+            TryFitStorageModule(spawned, args.StorageModule);
 
             if (!_hands.TryPickup(user, spawned))
             {

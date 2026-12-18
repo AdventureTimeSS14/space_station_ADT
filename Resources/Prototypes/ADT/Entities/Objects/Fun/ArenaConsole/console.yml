@@ -1,0 +1,361 @@
+- type: entity
+  parent: BaseItem
+  id: ADTArenaConsole
+  name: Inconnu Arena One
+  description: A game console from the Inconnu Arena line by Schrodinger Entertainment.
+  components:
+  - type: Sprite
+    sprite: ADT/Objects/Fun/ArenaConsole/console.rsi
+    noRot: true
+    drawdepth: SmallObjects
+    layers:
+    - state: console
+    - state: disc
+      map: ["enum.ADTArenaConsoleVisuals.Disc"]
+      visible: false
+      shader: unshaded
+    - state: light
+      map: ["enum.ADTOsVisuals.Running"]
+      visible: false
+      shader: unshaded
+  - type: Item
+    size: Large
+    sprite: ADT/Objects/Fun/ArenaConsole/console.rsi
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.ADTOsVisuals.Running:
+        enum.ADTOsVisuals.Running:
+          True: { visible: true }
+          False: { visible: false }
+      enum.ADTArenaConsoleVisuals.Disc:
+        enum.ADTArenaConsoleVisuals.Disc:
+          True: { visible: true }
+          False: { visible: false }
+  - type: PointLight
+    enabled: false
+    radius: 1.2
+    energy: 0.6
+    color: "#4fa8ff"
+  - type: ADTArenaConsole
+  - type: ADTOperatingSystem
+    shell: Console
+    installDefaultFiles: false
+    driveLabel: arena
+    bootSound:
+      path: /Audio/ADT/Machines/computerboot_pc.ogg
+      params:
+        volume: -6
+        maxDistance: 6
+    settings:
+      wallpaper: Depths
+      accent: "#4f86d6"
+  - type: UserInterface
+    interfaces:
+      enum.ADTComputerUiKey.Key:
+        type: ADTComputerBoundUserInterface
+        interactionRange: 6
+  - type: ItemSlots
+    slots:
+      arena_disc:
+        name: adt-arena-slot-disc
+        insertSound: /Audio/Machines/terminal_insert_disc.ogg
+        ejectSound: /Audio/Machines/terminal_insert_disc.ogg
+        whitelist:
+          components:
+          - ADTArenaDisc
+  - type: ContainerContainer
+    containers:
+      arena_disc: !type:ContainerSlot
+  - type: ApcPowerReceiver
+    powerLoad: 120
+  - type: ExtensionCableReceiver
+  - type: Anchorable
+    delay: 1
+  - type: CollideOnAnchor
+  - type: InteractionOutline
+  - type: StaticPrice
+    price: 900
+
+- type: entity
+  parent: BaseItem
+  id: ADTArenaGamepadBlue
+  name: Arena Pad
+  description: A wireless gamepad from the Inconnu Arena line by Schrodinger Entertainment.
+  components:
+  - type: Sprite
+    sprite: ADT/Objects/Fun/ArenaConsole/gamepad_blue.rsi
+    state: icon
+  - type: Item
+    size: Small
+    sprite: ADT/Objects/Fun/ArenaConsole/gamepad_blue.rsi
+  - type: ADTArenaGamepad
+    team: Blue
+  - type: StaticPrice
+    price: 120
+
+- type: entity
+  parent: ADTArenaGamepadBlue
+  id: ADTArenaGamepadRed
+  components:
+  - type: Sprite
+    sprite: ADT/Objects/Fun/ArenaConsole/gamepad_red.rsi
+    state: icon
+  - type: Item
+    size: Small
+    sprite: ADT/Objects/Fun/ArenaConsole/gamepad_red.rsi
+  - type: ADTArenaGamepad
+    team: Red
+
+- type: entity
+  parent: ADTArenaGamepadBlue
+  id: ADTArenaGamepadGreen
+  components:
+  - type: Sprite
+    sprite: ADT/Objects/Fun/ArenaConsole/gamepad_green.rsi
+    state: icon
+  - type: Item
+    size: Small
+    sprite: ADT/Objects/Fun/ArenaConsole/gamepad_green.rsi
+  - type: ADTArenaGamepad
+    team: Green
+
+- type: entity
+  parent: ADTArenaGamepadBlue
+  id: ADTArenaGamepadYellow
+  components:
+  - type: Sprite
+    sprite: ADT/Objects/Fun/ArenaConsole/gamepad_yellow.rsi
+    state: icon
+  - type: Item
+    size: Small
+    sprite: ADT/Objects/Fun/ArenaConsole/gamepad_yellow.rsi
+  - type: ADTArenaGamepad
+    team: Yellow
+
+- type: entity
+  parent: BaseItem
+  id: ADTArenaHdmiCable
+  name: HDMI cable
+  description: An Inconnu Link HDMI cable by Schrodinger Entertainment.
+  components:
+  - type: Sprite
+    sprite: ADT/Objects/Fun/ArenaConsole/hdmi_cable.rsi
+    state: icon
+  - type: Item
+    size: Small
+    sprite: ADT/Objects/Fun/ArenaConsole/hdmi_cable.rsi
+  - type: ADTArenaHdmiCable
+  - type: StaticPrice
+    price: 15
+
+- type: entity
+  abstract: true
+  parent: BaseItem
+  id: ADTArenaDiscBase
+  components:
+  - type: Sprite
+    sprite: Objects/Misc/cd.rsi
+    state: icon
+  - type: Item
+    size: Small
+    sprite: Objects/Misc/cd.rsi
+  - type: EmitSoundOnPickup
+    sound:
+      path: /Audio/ADT/Items/Handling/disk_pickup.ogg
+      params:
+        volume: -6
+  - type: EmitSoundOnDrop
+    sound:
+      path: /Audio/ADT/Items/Handling/disk_drop.ogg
+      params:
+        volume: -6
+  - type: EmitSoundOnLand
+    sound:
+      path: /Audio/ADT/Items/Handling/disk_drop.ogg
+      params:
+        volume: -6
+  - type: StaticPrice
+    price: 40
+
+- type: entity
+  parent: ADTArenaDiscBase
+  id: ADTArenaDiscDuel
+  components:
+  - type: ADTArenaDisc
+    game: ADTArenaGameDuel
+
+- type: entity
+  parent: ADTArenaDiscBase
+  id: ADTArenaDiscTanks
+  components:
+  - type: ADTArenaDisc
+    game: ADTArenaGameTanks
+
+- type: entity
+  parent: ADTArenaDiscBase
+  id: ADTArenaDiscRace
+  components:
+  - type: ADTArenaDisc
+    game: ADTArenaGameRace
+
+- type: entity
+  parent: ADTArenaDiscBase
+  id: ADTArenaDiscFootball
+  components:
+  - type: ADTArenaDisc
+    game: ADTArenaGameFootball
+
+- type: entity
+  parent: BaseStorageItem
+  id: ADTArenaConsoleBox
+  name: Inconnu Arena One box
+  description: A retail box with the Inconnu Arena One console.
+  components:
+  - type: Sprite
+    sprite: ADT/Objects/Fun/ArenaConsole/box.rsi
+    state: box
+  - type: Item
+    size: Ginormous
+    sprite: ADT/Objects/Fun/ArenaConsole/box.rsi
+  - type: Storage
+    maxItemSize: Large
+    grid:
+    - 0,0,4,5
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: ADTArenaConsole
+        - id: ADTArenaGamepadBlue
+        - id: ADTArenaGamepadRed
+        - id: ADTArenaGamepadGreen
+        - id: ADTArenaGamepadYellow
+        - id: ADTArenaHdmiCable
+        - id: ADTArenaDiscDuel
+        - id: ADTArenaDiscTanks
+        - id: ADTArenaDiscRace
+        - id: ADTArenaDiscFootball
+  - type: StaticPrice
+    price: 30
+
+- type: entity
+  parent: BaseStructureDynamic
+  id: ADTArenaTv
+  name: Inconnu Home Vista TV
+  description: A standing TV from the Inconnu Home line by Schrodinger Entertainment.
+  components:
+  - type: Sprite
+    sprite: ADT/Structures/Machines/arena_tv.rsi
+    noRot: true
+    drawdepth: SmallObjects
+    layers:
+    - state: tv
+    - state: screen_nosignal
+      map: ["screen"]
+      visible: false
+      shader: unshaded
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.ADTArenaTvVisuals.Screen:
+        screen:
+          Off: { visible: false }
+          NoSignal: { visible: true, state: screen_nosignal }
+          Menu: { visible: true, state: screen_menu }
+          Live: { visible: false }
+  - type: ADTArenaTv
+  - type: UserInterface
+    interfaces:
+      enum.ADTArenaTvUiKey.Key:
+        type: ADTArenaTvBoundUserInterface
+        interactionRange: 10
+  - type: ContainerContainer
+    containers:
+      arena_hdmi: !type:ContainerSlot
+  - type: PointLight
+    enabled: false
+    radius: 2
+    energy: 1.2
+    color: "#9ab8ff"
+  - type: ApcPowerReceiver
+    powerLoad: 150
+  - type: ExtensionCableReceiver
+  - type: Anchorable
+    delay: 1
+  - type: InteractionOutline
+  - type: Clickable
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.8,-0.25,0.8,0.25"
+        density: 60
+        mask:
+        - TabletopMachineMask
+        layer:
+        - TabletopMachineLayer
+  - type: Damageable
+    damageModifierSet: Glass
+  - type: Injurable
+    damageContainer: Inorganic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 60
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: GlassBreak
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          ShardGlass:
+            min: 1
+            max: 2
+      - !type:EmptyAllContainersBehaviour
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: StaticPrice
+    price: 400
+
+- type: entity
+  parent: BaseFlatpack
+  id: ADTArenaTvFlatpack
+  name: Inconnu Home Vista TV flatpack
+  description: A flat box with a disassembled TV inside. Assemble it with a screwdriver.
+  components:
+  - type: Flatpack
+    entity: ADTArenaTv
+    qualityNeeded: Screwing
+  - type: StaticPrice
+    price: 400
+
+- type: entity
+  id: ADTCrateArenaConsole
+  parent: CratePlastic
+  name: Inconnu Arena crate
+  description: An Inconnu Arena One console and an Inconnu Home Vista TV.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: ADTArenaConsoleBox
+        - id: ADTArenaTvFlatpack
+
+- type: entity
+  id: ADTActionArenaExit
+  name: Exit the game
+  description: Puts down the gamepad and returns your attention to the station.
+  components:
+  - type: Action
+    priority: -4
+    itemIconStyle: BigAction
+  - type: Sprite
+    sprite: ADT/Interface/Actions/xenobiology_console.rsi
+    layers:
+    - state: disconnect
+  - type: InstantAction
+    event: !type:ADTArenaExitActionEvent
