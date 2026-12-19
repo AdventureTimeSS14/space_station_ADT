@@ -64,7 +64,6 @@
   - type: ComplexInteraction
   - type: Climbing
   - type: Puller
-  - type: Cuffable
   - type: Prying
     pryPowered: true
     force: true

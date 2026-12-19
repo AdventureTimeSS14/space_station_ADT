@@ -1,7 +1,6 @@
 using Content.Server.Chat.Systems;
+using Content.Shared.Actions.Components;
 using Content.Shared.ADT.Bacteria;
-using Content.Shared.Cuffs;
-using Content.Shared.Cuffs.Components;
 using Content.Shared.Damage.Systems;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Movement.Components;
@@ -16,7 +15,6 @@ public sealed class ServerBacteriaSystem : SharedBacteriaSystem
     [Dependency] private readonly ChatSystem _chat = default!;
     [Dependency] private readonly MovementSpeedModifierSystem _movementSpeed = default!;
     [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedCuffableSystem _cuffable = default!;
     [Dependency] private readonly SharedStaminaSystem _stamina = default!;
     [Dependency] private readonly SharedStunSystem _stun = default!;
 
@@ -33,14 +31,23 @@ public sealed class ServerBacteriaSystem : SharedBacteriaSystem
 
         if (ent.Comp.Transformed)
         {
-            if (TryComp<CuffableComponent>(ent.Owner, out var cuffable) && _cuffable.TryGetLastCuff((ent.Owner, cuffable), out var cuff))
-                _cuffable.Uncuff(ent.Owner, ent.Owner, cuff.Value, cuffable);
+            ent.Comp.StoredMonsterActions.RemoveAll(action => !Exists(action));
 
             foreach (var actionProto in ent.Comp.MonsterActions)
             {
                 EntityUid? actEnt = null;
-                Actions.AddAction(ent.Owner, ref actEnt, actionProto);
-                if (actEnt.HasValue)
+
+                foreach (var stored in ent.Comp.StoredMonsterActions)
+                {
+                    if (MetaData(stored).EntityPrototype?.ID == actionProto.Id)
+                    {
+                        actEnt = stored;
+                        break;
+                    }
+                }
+
+                var isNew = actEnt == null;
+                if (Actions.AddAction(ent.Owner, ref actEnt, actionProto) && actEnt.HasValue && isNew)
                     ent.Comp.StoredMonsterActions.Add(actEnt.Value);
             }
 
@@ -58,11 +65,9 @@ public sealed class ServerBacteriaSystem : SharedBacteriaSystem
         {
             foreach (var action in ent.Comp.StoredMonsterActions)
             {
-                Actions.RemoveAction(ent.Owner, action);
+                if (TryComp<ActionComponent>(action, out var actionComp) && actionComp.AttachedEntity == ent.Owner)
+                    Actions.RemoveAction(ent.Owner, (action, actionComp));
             }
-
-            ent.Comp.StoredMonsterActions.Clear();
-            Dirty(ent);
 
             if (TryComp<MovementSpeedModifierComponent>(ent.Owner, out var speed))
             {

@@ -1,12 +1,14 @@
 using Content.Shared.Actions;
 using Content.Shared.Actions.Components;
 using Content.Shared.Movement.Events;
+using Robust.Shared.Network;
 
 namespace Content.Shared.ADT.Bacteria;
 
 public abstract class SharedBacteriaSystem : EntitySystem
 {
     [Dependency] protected readonly SharedActionsSystem Actions = default!;
+    [Dependency] private readonly INetManager _net = default!;
 
     public override void Initialize()
     {
@@ -29,11 +31,30 @@ public abstract class SharedBacteriaSystem : EntitySystem
 
     private void OnShutdown(Entity<BacteriaComponent> ent, ref ComponentShutdown args)
     {
-        Actions.RemoveAction(ent.Owner, ent.Comp.TransformActionEntity);
+        if (ent.Comp.TransformActionEntity is { } transformAction)
+        {
+            if (TryComp<ActionComponent>(transformAction, out var transformActionComp) &&
+                transformActionComp.AttachedEntity == ent.Owner)
+            {
+                Actions.RemoveAction(ent.Owner, (transformAction, transformActionComp));
+            }
+
+            if (_net.IsServer && Exists(transformAction))
+                QueueDel(transformAction);
+
+            ent.Comp.TransformActionEntity = null;
+        }
 
         foreach (var action in ent.Comp.StoredMonsterActions)
         {
-            Actions.RemoveAction(ent.Owner, action);
+            if (TryComp<ActionComponent>(action, out var actionComp) &&
+                actionComp.AttachedEntity == ent.Owner)
+            {
+                Actions.RemoveAction(ent.Owner, (action, actionComp));
+            }
+
+            if (_net.IsServer && Exists(action))
+                QueueDel(action);
         }
 
         ent.Comp.StoredMonsterActions.Clear();
