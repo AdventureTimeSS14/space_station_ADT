@@ -34,3 +34,8 @@
   parent: [ BaseCircuitboardRecipe, BaseGeneralMachineRecipeCategory ]
   id: ADTColormatMachineCircuitboard
   result: ADTColormatMachineCircuitboard
+
+- type: latheRecipe
+  parent: [ BaseCircuitboardRecipe, BaseServiceMachineRecipeCategory ]
+  id: ADTBookPrinterMachineCircuitboard
+  result: ADTBookPrinterMachineCircuitboard

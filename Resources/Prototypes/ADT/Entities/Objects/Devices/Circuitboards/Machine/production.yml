@@ -17,6 +17,17 @@
           defaultPrototype: Beaker
 
 - type: entity
+  id: ADTBookPrinterMachineCircuitboard
+  parent: BaseMachineCircuitboard
+  name: book printer machine board
+  description: A machine printed circuit board for a book printer.
+  components:
+  - type: MachineBoard
+    prototype: ADTBookPrinter
+    partRequirements:
+      Servo: 2
+
+- type: entity
   id: ADTBarmenKettleCircuit
   parent: BaseMachineCircuitboard
   name: kettle machine board

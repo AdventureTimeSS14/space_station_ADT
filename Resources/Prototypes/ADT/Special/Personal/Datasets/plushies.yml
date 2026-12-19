@@ -45,3 +45,9 @@
   values:
     prefix: adt-figurines-plushie-erich-stohl-
     count: 4
+
+- type: localizedDataset
+  id: ADTFigurinesPlushieFlaio
+  values:
+    prefix: adt-figurines-plushie-flaio-
+    count: 4

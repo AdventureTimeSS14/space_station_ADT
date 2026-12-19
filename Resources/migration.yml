@@ -1212,8 +1212,16 @@ SyringeCaseAlt: ADTSyringeCaseAlt
 
 ADTRandomHarvesterTechnologyDisk: null
 ADTRandomHarvesterSeeds: null
-ADTBookPrinter: null
-ADTBookPrinterFilled: null
-ADTBookPrinterFlatpack: null
+ADTBookPrinterFilled: ADTBookPrinter
 ADTBookPrinterInkCartridge: null
+
+# ADT-Tweak 2026-12-01
+BookFamalis: BookRandomStory
+BookGior: BookRandomStory
+BookSNK: BookRandomStory
+BookUmpor: BookRandomStory
+BookNooc: BookRandomStory
+BookConarex: BookRandomStory
+BookGefest: BookRandomStory
+BookSaibasan: BookRandomStory
 

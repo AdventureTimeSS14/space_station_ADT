@@ -27,5 +27,6 @@
     HandLabeler: 2
     Cane: 3
     PrinterDocFlatpack: 2 # Corvax-Printer
+    ADTBookPrinterFlatpack: 1 # ADT-Tweak
   contrabandInventory:
     ToyFigurineLibrarian: 1
