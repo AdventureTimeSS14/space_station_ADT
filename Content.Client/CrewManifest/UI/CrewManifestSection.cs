@@ -114,7 +114,7 @@ public sealed class CrewManifestSection : BoxContainer
         row.AddChild(new Label
         {
             Text = entry.Name,
-            FontOverride = IoCManager.Resolve<IResourceCache>().GetFont("/Fonts/NotoSans/NotoSans-Regular.ttf", 14),
+            FontOverride = IoCManager.Resolve<IResourceCache>().GetFont("/Fonts/NotoSans/NotoSans-Regular.ttf", 12),
             StyleClasses = { "LabelSubText" },
             Align = Label.AlignMode.Left,
             VerticalAlignment = VAlignment.Center,
