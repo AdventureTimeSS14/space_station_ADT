@@ -36,8 +36,9 @@
   - Harm
   - Grab
   event: !type:HellRipHeadRipPerformedEvent {}
-  damageType: Slash
-  extraDamage: 100
+  damageType: Blunt
+  extraDamage: 500
+  ignoreResistances: true
   canDoWhileProne: false
 
 - type: combo

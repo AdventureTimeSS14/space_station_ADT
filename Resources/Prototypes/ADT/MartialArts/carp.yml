@@ -46,6 +46,7 @@
   combos:
   - SleepingCarpGnashingTeeth
   - SleepingCarpCrashingWaves
+  - SleepingCarpDisarmGrabHarm
   - SleepingCarpDisarmCatch
   - SleepingCarpHarmGrab
   - SleepingCarpGrabHarm
@@ -70,6 +71,18 @@
   - Disarm
   event: !type:SleepingCarpCrashingWavesPerformedEvent
   extraDamage: 15
+
+- type: combo
+  id: SleepingCarpThroatRip
+  name: carp-combo-throat-rip
+  martialArtsForm: SleepingCarp
+  attacks:
+  - Disarm
+  - Grab
+  - Harm
+  event: !type:SleepingCarpThroatRipPerformedEvent
+  damageType: Asphyxiation
+  extraDamage: 20
 
 - type: combo
   id: SleepingCarpDisarmCatch

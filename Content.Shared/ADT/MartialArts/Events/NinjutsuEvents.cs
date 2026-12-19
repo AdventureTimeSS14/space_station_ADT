@@ -23,4 +23,12 @@ public sealed partial class NinjutsuTakedownPerformedEvent : BaseNinjutsuEvent
 
 public sealed partial class BiteTheDustPerformedEvent : BaseNinjutsuEvent;
 
-public sealed partial class DirtyKillPerformedEvent : BaseNinjutsuEvent;
+public sealed partial class ThrowOverShoulderPerformedEvent : BaseNinjutsuEvent;
+
+public sealed partial class NinjutsuSleeperHoldPerformedEvent : BaseNinjutsuEvent;
+
+public sealed partial class NinjutsuYinYangPerformedEvent : BaseNinjutsuEvent
+{
+    [DataField]
+    public TimeSpan EffectTime = TimeSpan.FromSeconds(15);
+}

@@ -12,6 +12,7 @@ using System.Diagnostics.CodeAnalysis;
 using Content.Shared.ADT.MartialArts;
 using Content.Shared.Alert;
 using Content.Shared.Damage;
+using Content.Shared.Eye.Blinding.Systems;
 using Content.Shared.Interaction.Events;
 using Content.Shared.Mobs;
 using Content.Shared.Mobs.Components;
@@ -34,7 +35,9 @@ public abstract partial class SharedMartialArtsSystem
     private void InitializeNinjutsu()
     {
         SubscribeLocalEvent<CanPerformComboComponent, BiteTheDustPerformedEvent>(OnBiteTheDust);
-        SubscribeLocalEvent<CanPerformComboComponent, DirtyKillPerformedEvent>(OnDirtyKill);
+        SubscribeLocalEvent<CanPerformComboComponent, ThrowOverShoulderPerformedEvent>(OnThrowOverShoulder);
+        SubscribeLocalEvent<CanPerformComboComponent, NinjutsuSleeperHoldPerformedEvent>(OnNinjutsuSleeperHold);
+        SubscribeLocalEvent<CanPerformComboComponent, NinjutsuYinYangPerformedEvent>(OnNinjutsuYinYang);
 
         SubscribeLocalEvent<GrantNinjutsuComponent, UseInHandEvent>(OnGrantCQCUse);
 
@@ -211,30 +214,35 @@ public abstract partial class SharedMartialArtsSystem
         Dirty(args.Weapon, melee);
     }
 
-    private void OnDirtyKill(Entity<CanPerformComboComponent> ent, ref DirtyKillPerformedEvent args)
+    private void OnThrowOverShoulder(Entity<CanPerformComboComponent> ent, ref ThrowOverShoulderPerformedEvent args)
     {
         if (!_proto.TryIndex(ent.Comp.BeingPerformed, out var proto)
             || !TryUseMartialArt(ent, proto, out var target, out var downed))
             return;
 
-        if (!downed)
+        if (downed)
         {
-            _popupSystem.PopupEntity(Loc.GetString("martial-arts-fail-target-standing"), ent, ent);
+            _popupSystem.PopupEntity(Loc.GetString("martial-arts-fail-target-down"), ent, ent);
             return;
         }
 
-        var time = TimeSpan.FromSeconds(proto.ParalyzeTime);
-        if (_status.TryGetTime(target, "KnockedDown", out var knockdownStartEnd))
-        {
-            var alreadyDown = _timing.CurTime - knockdownStartEnd.Value.Item1;
-            time -= alreadyDown;
-            if (time < TimeSpan.Zero)
-                time = TimeSpan.Zero;
-        }
+        if (TryComp<PullableComponent>(target, out var pullable))
+            _pulling.TryStopPull(target, pullable, ent, true);
 
-        _stun.TryUpdateStunDuration(target, time);
-
+        _stun.TryUpdateStunDuration(target, TimeSpan.FromSeconds(proto.StunTime));
+        _stun.TryKnockdown(target, TimeSpan.FromSeconds(proto.ParalyzeTime), true, true, proto.DropItems);
         DoDamage(ent, target, proto.DamageType, proto.ExtraDamage * GetDamageMultiplier(ent), out _);
+
+        foreach (var item in _hands.EnumerateHeld(target).ToList())
+            _hands.TryDrop(target, item);
+
+        var ninjaPos = _transform.GetMapCoordinates(ent).Position;
+        var targetPos = _transform.GetMapCoordinates(target).Position;
+        var dir = ninjaPos - targetPos;
+        if (dir.LengthSquared() > 0)
+            dir /= dir.Length();
+
+        _grabThrown.Throw(target, ent, dir, proto.ThrownSpeed, behavior: proto.DropItems);
         _audio.PlayPvs(args.Sound, target);
         ComboPopup(ent, target, proto.Name);
         ent.Comp.LastAttacks.Clear();
@@ -257,6 +265,58 @@ public abstract partial class SharedMartialArtsSystem
 
         _stun.TryKnockdown(target, TimeSpan.FromSeconds(proto.ParalyzeTime), true, true, proto.DropItems);
         DoDamage(ent, target, proto.DamageType, proto.ExtraDamage * GetDamageMultiplier(ent), out _);
+        _audio.PlayPvs(args.Sound, target);
+        ComboPopup(ent, target, proto.Name);
+        ent.Comp.LastAttacks.Clear();
+    }
+
+    private void OnNinjutsuSleeperHold(
+        Entity<CanPerformComboComponent> ent,
+        ref NinjutsuSleeperHoldPerformedEvent args)
+    {
+        if (!_proto.TryIndex(ent.Comp.BeingPerformed, out var proto)
+            || !TryUseMartialArt(ent, proto, out var target, out var downed))
+            return;
+
+        if (downed)
+        {
+            _newStatus.TryUpdateStatusEffectDuration(
+                target,
+                "StatusEffectForcedSleeping",
+                TimeSpan.FromSeconds(7));
+        }
+        else
+        {
+            DoDamage(ent, target, proto.DamageType, proto.ExtraDamage, out _);
+            _newStatus.TrySetStatusEffectDuration(
+                target,
+                BlindnessSystem.BlindingStatusEffect,
+                TimeSpan.FromSeconds(3));
+        }
+
+        _audio.PlayPvs(args.Sound, target);
+        ComboPopup(ent, target, proto.Name);
+        ent.Comp.LastAttacks.Clear();
+    }
+
+    private void OnNinjutsuYinYang(Entity<CanPerformComboComponent> ent, ref NinjutsuYinYangPerformedEvent args)
+    {
+        if (!_proto.TryIndex(ent.Comp.BeingPerformed, out var proto)
+            || !TryUseMartialArt(ent, proto, out var target, out var downed))
+            return;
+
+        if (downed)
+        {
+            _stamina.TakeStaminaDamage(target, proto.StaminaDamage);
+        }
+        else
+        {
+            _newStatus.TryUpdateStatusEffectDuration(target, "StatusEffectMuted", args.EffectTime);
+
+            var blockedBreathingComponent = EnsureComp<KravMagaBlockedBreathingComponent>(target);
+            blockedBreathingComponent.BlockedTime = _timing.CurTime + args.EffectTime;
+        }
+
         _audio.PlayPvs(args.Sound, target);
         ComboPopup(ent, target, proto.Name);
         ent.Comp.LastAttacks.Clear();

@@ -43,10 +43,16 @@ public sealed partial class ComboPrototype : IPrototype
     public float DownedExtraDamage;
 
     /// <summary>
-    /// Stun time in seconds
+    /// Knockdown time in seconds.
     /// </summary>
     [DataField]
     public int ParalyzeTime;
+
+    /// <summary>
+    /// Stun time in seconds.
+    /// </summary>
+    [DataField]
+    public int StunTime;
 
     /// <summary>
     /// Can a lying person perform this combo
@@ -71,6 +77,12 @@ public sealed partial class ComboPrototype : IPrototype
     /// </summary>
     [DataField]
     public string DamageType = "Blunt";
+
+    /// <summary>
+    /// Whether this combo ignores the target's damage resistances.
+    /// </summary>
+    [DataField]
+    public bool IgnoreResistances;
 
     /// <summary>
     /// How fast people are thrown on combo

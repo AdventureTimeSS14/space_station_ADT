@@ -29,6 +29,13 @@ public sealed partial class SleepingCarpGrabHarmPerformedEvent : EntityEventArgs
     public TimeSpan BlockedBreathingTime = TimeSpan.FromSeconds(15);
 }
 
+[Serializable, NetSerializable, DataDefinition]
+public sealed partial class SleepingCarpThroatRipPerformedEvent : EntityEventArgs
+{
+    [DataField]
+    public TimeSpan EffectTime = TimeSpan.FromSeconds(8);
+}
+
 [Serializable,NetSerializable]
 public sealed class SleepingCarpSaying(LocId saying) : EntityEventArgs
 {

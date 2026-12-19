@@ -66,6 +66,7 @@ using Content.Shared.Weapons.Ranged.Events;
 using Content.Shared.Whitelist;
 using Content.Shared.Administration.Logs;
 using Content.Shared.Database;
+using Content.Shared.Chat;
 using Robust.Shared.Audio;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Network;
@@ -124,6 +125,7 @@ public abstract partial class SharedMartialArtsSystem : EntitySystem
     [Dependency] private readonly ThrownItemSystem _thrownItem = default!;
     [Dependency] private readonly EntityWhitelistSystem _whitelist = default!;
     [Dependency] private readonly SharedPhysicsSystem _physics = default!;
+    [Dependency] private readonly SharedChatSystem _sharedChat = default!;
 
     public static readonly EntProtoId MartsGenericSlow = "MartialArtsGenericSlowdownEffect";
 
@@ -689,7 +691,8 @@ public abstract partial class SharedMartialArtsSystem : EntitySystem
         EntityUid target,
         string damageType,
         float damageAmount,
-        out DamageSpecifier damage)
+        out DamageSpecifier damage,
+        bool ignoreResistances = false)
     {
         damage = new DamageSpecifier();
         damage.DamageDict.Add(damageType, damageAmount);
@@ -699,7 +702,8 @@ public abstract partial class SharedMartialArtsSystem : EntitySystem
             var modifierSet = GetDamageModifierSet(damage, mult, mod);
             damage = DamageSpecifier.ApplyModifierSet(damage, modifierSet);
         }
-        _damageable.TryChangeDamage(target, damage, origin: ent);
+
+        _damageable.TryChangeDamage(target, damage, ignoreResistances: ignoreResistances, origin: ent);
     }
 
     #endregion
