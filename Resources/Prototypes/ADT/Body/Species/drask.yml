@@ -118,6 +118,10 @@
   id: MobDrask
   name: Urist McDrask
   components:
+  - type: Strength
+    baseLevel: ADTStrengthIdeal
+    femaleBaseLevel: ADTStrengthIdeal
+    maxLevel: ADTStrengthSuperhuman
   - type: Sprite
     scale: 1.07, 1.07
   - type: MobThresholds
@@ -156,9 +160,9 @@
     animation: WeaponArcPunch
     damage:
       types:
-        Blunt: 10
+        Blunt: 8
   - type: StaminaDamageOnHit
-    damage: 12
+    damage: 10
   - type: Bloodstream
     damageBleedModifiers: BloodlossDrask
     bloodRefreshAmount: 1

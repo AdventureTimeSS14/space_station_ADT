@@ -216,6 +216,9 @@
       SoftCritical: ADTHumanSoftCritNoBreath
       Critical: HumanCrit
       Dead: HumanDead
+  - type: Strength
+    baseLevel: ADTStrengthWeak
+    maxLevel: ADTStrengthStrong
   - type: SoftCrit
     speedModifier: 0.40
   - type: SlowOnDamage

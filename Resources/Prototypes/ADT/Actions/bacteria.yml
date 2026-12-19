@@ -1,0 +1,92 @@
+- type: entity
+  parent: BaseAction
+  id: ADTActionBacteriaTransform
+  name: Превращение
+  description: Сбросить маскировку.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Action
+    useDelay: 18
+    itemIconStyle: BigAction
+  - type: Sprite
+    sprite: Interface/Actions/changeling.rsi
+    layers:
+    - state: transform
+  - type: InstantAction
+    event: !type:PolymorphActionEvent
+      protoId: ADTBacteriaMonster
+
+- type: entity
+  parent: BaseAction
+  id: ADTActionBacteriaRevert
+  name: Маскировка
+  description: Снова притвориться человеком.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Action
+    useDelay: 5
+    startDelay: true
+    itemIconStyle: BigAction
+  - type: Sprite
+    sprite: Interface/Actions/changeling.rsi
+    layers:
+    - state: transform
+  - type: InstantAction
+    event: !type:RevertPolymorphActionEvent
+
+- type: entity
+  parent: BaseAction
+  id: ADTActionBacteriaJump
+  name: Прыжок
+  description: Прыгнуть к выбранной точке.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Action
+    useDelay: 10
+    itemIconStyle: BigAction
+    sound: !type:SoundPathSpecifier
+      path: /Audio/Effects/thudswoosh.ogg
+  - type: Sprite
+    sprite: Interface/Actions/jump.rsi
+    layers:
+    - state: icon
+  - type: TargetAction
+    checkCanAccess: false
+    range: 0
+  - type: WorldTargetAction
+    event: !type:DashActionEvent
+      distance: 5.5
+      speed: 12
+      emote: null
+
+- type: entity
+  parent: BaseAction
+  id: ADTActionBacteriaStun
+  name: Оглушающий выпад
+  description: Оглушить выбранную цель.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Action
+    useDelay: 18
+    raiseOnAction: true
+    itemIconStyle: BigAction
+  - type: Sprite
+    sprite: ADT/Interface/Actions/shadowling.rsi
+    layers:
+    - state: glare
+  - type: TargetAction
+    range: 5
+    interactOnMiss: false
+  - type: EntityTargetAction
+    canTargetSelf: false
+    whitelist:
+      components:
+      - MobState
+    event: !type:EntityEffectActionEvent
+  - type: EntityEffectAction
+    effects:
+    - !type:ModifyParalysis
+      time: 3.5
+    - !type:PlaySound
+      sound:
+        path: /Audio/Weapons/Xeno/alien_claw_flesh3.ogg

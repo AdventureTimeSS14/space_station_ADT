@@ -124,7 +124,7 @@ public sealed partial class BanManager : IBanManager, IPostInjectInit
     {
         var (banDef, expires) = await CreateBanDef(banInfo, BanType.Server, null);
 
-        await _db.AddBanAsync(banDef);
+        banInfo.SetSavedBan(await _db.AddBanAsync(banDef)); // ADT-Tweak
 
         if (_cfg.GetCVar(CCVars.ServerBanResetLastReadRules))
         {
@@ -235,7 +235,7 @@ public sealed partial class BanManager : IBanManager, IPostInjectInit
 
         var (banDef, expires) = await CreateBanDef(banInfo, BanType.Role, roleDefs);
 
-        await AddRoleBan(banDef);
+        await AddRoleBan(banDef, banInfo); // ADT-Tweak
 
         var length = expires == null
             ? Loc.GetString("cmd-roleban-inf")
@@ -344,9 +344,10 @@ public sealed partial class BanManager : IBanManager, IPostInjectInit
         throw new ArgumentException($"Unknown prototype kind for role bans: {typeof(T)}");
     }
 
-    private async Task AddRoleBan(BanDef banDef)
+    private async Task AddRoleBan(BanDef banDef, CreateBanInfo banInfo) // ADT-Tweak
     {
         banDef = await _db.AddBanAsync(banDef);
+        banInfo.SetSavedBan(banDef); // ADT-Tweak
 
         foreach (var user in banDef.UserIds)
         {
