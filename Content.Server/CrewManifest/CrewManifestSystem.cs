@@ -113,6 +113,16 @@ public sealed partial class CrewManifestSystem : EntitySystem
     /// <returns>The name and crew manifest entries (unordered) of the station.</returns>
     public (string name, CrewManifestEntries? entries) GetCrewManifest(EntityUid station)
     {
+        // The cache is filled only when a record changes. A PDA opened after that
+        // otherwise gets a null manifest and draws an empty page.
+        if (!_cachedEntries.ContainsKey(station) && HasComp<StationDataComponent>(station))
+        {
+            if (HasComp<StationRecordsComponent>(station))
+                BuildCrewManifest(station);
+            else
+                _cachedEntries[station] = new CrewManifestEntries();
+        }
+
         var valid = _cachedEntries.TryGetValue(station, out var manifest);
         return (valid ? MetaData(station).EntityName : string.Empty, valid ? manifest : null);
     }

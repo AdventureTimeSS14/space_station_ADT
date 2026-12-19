@@ -61,4 +61,6 @@ criminal-records-species-filter = Species
 
 ## Arrest auto history lines
 criminal-records-console-auto-history = ARRESTED: {$reason}
+criminal-records-console-status-history = {$status}
+criminal-records-console-status-history-reason = {$status}: {$reason}
 criminal-records-console-unspecified-reason = <unspecified reason>

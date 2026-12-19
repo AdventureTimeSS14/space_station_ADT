@@ -108,14 +108,16 @@ public sealed partial class CriminalRecordsConsoleSystem : SharedCriminalRecords
         var officer = _identity.GetIdentityShortInfo(mob.Value, ent)
                       ?? Loc.GetString("criminal-records-console-unknown-officer");
 
-        // when arresting someone add it to history automatically
-        // fallback exists if the player was not set to wanted beforehand
+        // Every status change is a line in the crime history, on the console and on the PDA.
+        var historyReason = reason;
         if (msg.Status == SecurityStatus.Detained)
-        {
-            var oldReason = record.Reason ?? Loc.GetString("criminal-records-console-unspecified-reason");
-            var history = Loc.GetString("criminal-records-console-auto-history", ("reason", oldReason));
-            _criminalRecords.TryAddHistory(key.Value, history, officer);
-        }
+            historyReason = record.Reason ?? Loc.GetString("criminal-records-console-unspecified-reason");
+
+        var statusName = Loc.GetString($"criminal-records-status-{msg.Status.ToString().ToLowerInvariant()}");
+        var historyLine = string.IsNullOrWhiteSpace(historyReason)
+            ? Loc.GetString("criminal-records-console-status-history", ("status", statusName))
+            : Loc.GetString("criminal-records-console-status-history-reason", ("status", statusName), ("reason", historyReason));
+        _criminalRecords.TryAddHistory(key.Value, historyLine, officer);
 
         // will probably never fail given the checks above
         var name = _records.RecordName(key.Value);

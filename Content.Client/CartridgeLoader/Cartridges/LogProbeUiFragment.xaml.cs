@@ -27,6 +27,7 @@ public sealed partial class LogProbeUiFragment : BoxContainer
     public void UpdateState(LogProbeUiState state)
     {
         EntityName.Text = state.EntityName;
+        EntitySourceCaption.Visible = !string.IsNullOrEmpty(state.EntityName);
         PrintButton.Disabled = string.IsNullOrEmpty(state.EntityName);
 
         ProbedDeviceContainer.RemoveAllChildren();
@@ -47,6 +48,7 @@ public sealed partial class LogProbeUiFragment : BoxContainer
     private void SetupNanoChatView(NanoChatData data)
     {
         TitleLabel.Text = Loc.GetString("log-probe-header-nanochat");
+        TitleLabel.Visible = true;
         ContentLabel.Text = Loc.GetString("log-probe-label-message");
 
         // Show card info if available

@@ -15,7 +15,15 @@ public sealed partial class WantedListUi : UIFragment
 
     public override void Setup(BoundUserInterface userInterface, EntityUid? fragmentOwner)
     {
+        if (_fragment is { Disposed: false })
+        {
+            _fragment.DetachMenu();
+            _fragment.BindPda(userInterface.Owner);
+            return;
+        }
+
         _fragment = new WantedListUiFragment();
+        _fragment.BindPda(userInterface.Owner);
     }
 
     public override void UpdateState(BoundUserInterfaceState state)
