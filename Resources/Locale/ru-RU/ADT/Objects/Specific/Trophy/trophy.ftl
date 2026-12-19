@@ -69,3 +69,5 @@ crusher-upgrade-popup-already-present = Модуль такого типа уж�
 crusher-upgrade-popup-extracted = Вы аккуратно извлекли { $upgrade } из { $crusher }.
 adt-kinetic-trophy-adaptive-core = [color=#FFD700][b]Улучшение:[/b][/color] [color=#7fffd4]адаптивное ядро ИИ[/color]
 crusher-effect-adaptive-learning = Каждый удар по цели увеличивает урон по ней на [color=red]{$bonus}[/color], до максимума в [color=red]{$max}[/color].
+adt-kinetic-trophy-wendigo-horn = [color=#FFD700][b]Улучшение:[/b][/color] [color=#d8f0ff]рог вендиго[/color]
+crusher-effect-wendigo-hunt = Детонация метки наносит [color=cyan]{$cold}[/color] ед. урона холодом, вызывает кровотечение ([color=red]+{$bleed}[/color]), сильно замедляет цель на [color=cyan]{$frostDuration} сек.[/color] и ускоряет ваши атаки и передвижение на [color=#E63946]{$frenzyDuration} сек.[/color]

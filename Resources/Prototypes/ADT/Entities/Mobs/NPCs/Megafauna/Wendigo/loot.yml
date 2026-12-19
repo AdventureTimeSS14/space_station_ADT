@@ -1,0 +1,184 @@
+- type: entity
+  parent: ADTCrateNecropolis
+  id: ADTCrateWendigoLoot
+  name: wendigo chest
+  description: wendigo chest
+
+- type: entity
+  id: ADTWendigoBlood
+  parent: BaseItem
+  name: bottle of wendigo blood
+  description: bottle of wendigo blood
+  components:
+  - type: Sprite
+    sprite: ADT/Objects/Specific/Lavaland/wendigo_blood.rsi
+    state: icon
+  - type: Item
+    size: Small
+  - type: ADTDragonsBlood
+    drinkSound:
+      path: /Audio/Items/drink.ogg
+    outcomes:
+    - message: adt-wendigo-blood-polar-bear-form
+      knownMessage: adt-wendigo-blood-polar-bear-form-known
+      mindAction: ADTActionPolarBearForm
+
+- type: entity
+  id: ADTWendigoSkull
+  parent: BaseItem
+  name: wendigo skull
+  description: wendigo skull
+  components:
+  - type: Sprite
+    sprite: ADT/Objects/Specific/Lavaland/wendigo_loot.rsi
+    state: wendigo_skull
+  - type: Item
+    size: Tiny
+
+- type: entity
+  id: ADTKineticTrophyWendigoHorn
+  name: wendigo horn
+  description: wendigo horn
+  parent: BaseItem
+  components:
+  - type: Sprite
+    sprite: ADT/Objects/Specific/Lavaland/wendigo_loot.rsi
+    state: wendigo_horn
+  - type: Item
+    size: Small
+  - type: ADTWendigoHorn
+    range: 3.5
+    cooldown: 30
+    frostbiteEffect: ADTStatusEffectWendigoFrostbite
+    frostbiteDuration: 4
+    frenzyEffect: ADTStatusEffectWendigoFrenzy
+    frenzyDuration: 5
+  - type: Trophy
+    effects:
+    - !type:WendigoHuntTrophyEffect
+      frostbiteEffect: ADTStatusEffectWendigoFrostbite
+      frostbiteDuration: 3.5
+      frenzyEffect: ADTStatusEffectWendigoFrenzy
+      frenzyDuration: 3
+      coldDamage:
+        types:
+          Cold: 8
+      bleedAmount: 3.5
+      slashEffectProto: ADTWendigoClawSlash
+    examineText: adt-kinetic-trophy-wendigo-horn
+    trophyTag: ADTKineticTrophyWendigoHorn
+  - type: Tag
+    tags:
+    - ADTKineticTrophyWendigoHorn
+
+- type: Tag
+  id: ADTKineticTrophyWendigoHorn
+
+- type: entity
+  id: ADTMobMagicPolarBear
+  name: magic polar bear
+  description: magic polar bear
+  parent: [ BaseMob, BaseSlicingRefinable ]
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: ADT/Mobs/Aliens/Lavaland/polar_bear.rsi
+    drawdepth: Mobs
+    noRot: true
+    layers:
+    - map:
+      - enum.DamageStateVisualLayers.Base
+      state: polarbear
+  - type: Appearance
+  - type: DamageStateVisuals
+    states:
+      Alive:
+        Base: polarbear
+      Dead:
+        Base: polarbear_dead
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape: !type:PhysShapeCircle
+          radius: 0.4
+        density: 120
+        mask:
+        - MobMask
+        layer:
+        - MobLayer
+  - type: Damageable
+  - type: MobState
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      300: Dead
+  - type: Destructible
+    thresholds: []
+  - type: Injurable
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 3.5
+    baseSprintSpeed: 4.5
+  - type: CombatMode
+  - type: MeleeWeapon
+    attackRate: 1
+    damage:
+      types:
+        Blunt: 10
+        Slash: 15
+    range: 1.5
+    angle: 0
+    animation: WeaponArcClaw
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+  - type: FootstepModifier
+    footstepSoundCollection:
+      collection: FootstepHeavy
+  - type: NpcFactionMember
+    factions:
+    - Passive
+  - type: Fauna
+  - type: ToolRefinable
+    refineResult:
+    - id: FoodMeatBear
+      amount: 3
+    - id: MaterialBones1
+      amount: 2
+  - type: ADTPolarBearForm
+    convertGroup: Brute
+  - type: ActionsContainer
+  - type: Tag
+    tags:
+    - CannotSuicide
+    - DoorBumpOpener
+
+- type: polymorph
+  id: ADTPolymorphMagicPolarBear
+  configuration:
+    entity: ADTMobMagicPolarBear
+    forced: true
+    transferName: false
+    transferDamage: false
+    inventory: None
+    revertOnCrit: false
+    revertOnDeath: false
+    allowRepeatedMorphs: true
+
+- type: entity
+  parent: BaseAction
+  id: ADTActionPolarBearForm
+  name: Polar Bear Form
+  description: Polar Bear Form
+  components:
+  - type: Action
+    useDelay: 10
+    itemIconStyle: BigAction
+  - type: Sprite
+    sprite: ADT/Mobs/Aliens/Lavaland/polar_bear.rsi
+    layers:
+    - state: polarbear
+  - type: InstantAction
+    event: !type:ADTPolarBearFormActionEvent
+      polymorph: ADTPolymorphMagicPolarBear
+      delay: 3
+      emote: Scream
+      convertGroup: Brute
