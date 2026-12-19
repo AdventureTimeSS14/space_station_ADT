@@ -6,7 +6,7 @@ adt-cargo-bounty-hephaestus-contact-feed = Производителю элект
 adt-cargo-bounty-hephaestus-plasma-feed = Металлургической мастерской нужны плазменная и железная руда для пробной выплавки плазмостали.
 adt-cargo-bounty-hephaestus-reactor-feed = Реакторной мастерской нужны урановая и свинцовая руда как образцы топлива и защиты.
 adt-cargo-bounty-hephaestus-cable-feed = Кабельной мастерской нужны медная руда и космический кварц как образцы проводника и изоляции.
-adt-cargo-bounty-hephaestus-alloy-trial = Материаловедческой лаборатории нужны железная и медная руда для небольшого сравнения сплавов.
+adt-cargo-bounty-hephaestus-alloy-trial = Материаловедческой лаборатории нужны железная и медная руда для сравнения сплавов.
 adt-cargo-bounty-hephaestus-furnace-rebuild = Плавильному цеху нужны железная руда и космический кварц для проверки отремонтированной линии.
 
 adt-cargo-bounty-hephaestus-item-iron-ore = Железная руда

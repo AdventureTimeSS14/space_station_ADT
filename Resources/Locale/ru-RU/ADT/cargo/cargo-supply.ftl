@@ -24,10 +24,10 @@ adt-cargo-supply-category-unspecified = Категория не указана
 adt-cargo-supply-access = Требуемый доступ: { $access }
 adt-cargo-supply-access-none = Требуемый доступ: не требуется
 adt-cargo-supply-access-unspecified = Требуемый доступ: не указан
-adt-cargo-supply-access-no-requirement = допуск не требуется
+adt-cargo-supply-access-no-requirement = не требуется
 adt-cargo-supply-access-all-of = все допуски ({ $access })
-adt-cargo-supply-access-one-of = один из вариантов ({ $groups })
-adt-cargo-supply-access-denied = не должно быть ни одного из допусков ({ $access })
+adt-cargo-supply-access-one-of = один из допусков ({ $groups })
+adt-cargo-supply-access-denied = запрещённые допуски ({ $access })
 adt-cargo-supply-access-restricted = { $required }; { $denied }
 adt-cargo-supply-list-separator = { ", " }
 
