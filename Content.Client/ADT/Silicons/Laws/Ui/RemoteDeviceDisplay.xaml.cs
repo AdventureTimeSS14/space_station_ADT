@@ -100,13 +100,12 @@ public sealed partial class RemoteDeviceDisplay : Control
 
     private static string? DescribeStatus(RemoteDevicesData device) => device.Status switch
     {
-        RemoteDeviceStatus.Ready when device.AwayOwner != null =>
-            Loc.GetString("ai-remote-device-owner-away", ("owner", device.AwayOwner)),
         RemoteDeviceStatus.Ready => null,
         RemoteDeviceStatus.Occupied => Loc.GetString("ai-remote-device-occupied"),
         RemoteDeviceStatus.BrainOccupied => Loc.GetString("ai-remote-device-brain-occupied"),
         RemoteDeviceStatus.LinkSevered or RemoteDeviceStatus.Hacked => Loc.GetString("ai-remote-control-link-severed"),
         RemoteDeviceStatus.NoBrain => Loc.GetString("ai-remote-device-no-brain"),
+        RemoteDeviceStatus.NotControllable => Loc.GetString("ai-remote-device-not-controllable"),
         _ => Loc.GetString("ai-remote-device-incapacitated"),
     };
 }

@@ -69,3 +69,7 @@ ent-ADTBorgWeaponEnergyTac = tactical energy rifle
     .desc = A compact energy rifle with three firing modes - stun, disable and lethal. Designed for cyborgs, recharges on its own.
 ent-BorgModuleEmpProtection = EMP protection cyborg module
     .desc = A passive module hardening the chassis against electromagnetic pulses. EMPs no longer disable the chassis or drain its charge.
+ent-BorgModuleAdvancedAnomaly = advanced anomaly cyborg module
+    .desc = A module for the truly dedicated anomaly researcher. Comes with an integrated C.H.I.M.P. and a gorilla gauntlet.
+ent-WeaponPistolCHIMPBorg = integrated C.H.I.M.P.
+    .desc = An even smaller particle handcannon, designed for cyborg use.

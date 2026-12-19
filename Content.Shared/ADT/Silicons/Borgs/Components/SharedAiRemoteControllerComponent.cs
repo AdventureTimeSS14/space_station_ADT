@@ -75,8 +75,7 @@ public readonly record struct RemoteDevicesData(
     RemoteDeviceStatus Status,
     bool HasBattery,
     float ChargeRatio,
-    bool CanRename,
-    string? AwayOwner);
+    bool CanRename);
 
 [Serializable, NetSerializable]
 public sealed class RemoteDevicesBuiState : BoundUserInterfaceState

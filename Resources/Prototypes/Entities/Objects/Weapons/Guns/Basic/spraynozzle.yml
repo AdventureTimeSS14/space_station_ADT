@@ -34,7 +34,7 @@
     containerWhitelist:
       tags:
       - NozzleBackTank
-    checkHands: true # ADT-Tweak
+  - type: ADTConnectedContainerHands # ADT-Tweak
   - type: UseDelay
     delay: 1.0
   - type: GunExecutionBlacklist #ADT-Tweak

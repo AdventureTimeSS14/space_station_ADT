@@ -204,6 +204,11 @@
   - BorgModuleDetective
 
 - type: latheRecipePack
+  id: ADTNanopaste
+  recipes:
+  - NanopasteRecipe
+
+- type: latheRecipePack
   id: ADTBorgModulesAdvanced
   recipes:
   - BorgModuleGravity

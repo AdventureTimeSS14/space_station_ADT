@@ -822,12 +822,13 @@
     countsTowardsCapacity: false
   - type: ComponentBorgModule
     components:
+    - type: ADTBorgJetpack
+      alert: ADTBorgJetpack
     - type: Jetpack
       moleUsage: 0
       acceleration: 1
       friction: 0.25
       weightlessModifier: 1.2
-      alert: ADTBorgJetpack
 
 - type: entity
   id: BorgModuleMedgun

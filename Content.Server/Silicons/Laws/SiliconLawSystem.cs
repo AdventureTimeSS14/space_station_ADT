@@ -1,6 +1,5 @@
 using System.Linq;
 using Content.Server.Administration;
-using Content.Server.ADT.Silicons.Borgs.Components; // ADT-Tweak
 using Content.Server.Chat.Managers;
 using Content.Server.Station.Systems;
 using Content.Shared.ADT.Silicons.Borgs.Components;
@@ -18,7 +17,6 @@ using Content.Shared.Roles;
 using Content.Shared.Roles.Components;
 using Content.Shared.Silicons.Laws;
 using Content.Shared.Silicons.Laws.Components;
-using Content.Shared.Silicons.Borgs.Components; // ADT-Tweak
 using Robust.Server.GameObjects;
 using Robust.Shared.Audio;
 using Robust.Shared.Containers;
@@ -28,7 +26,6 @@ using Robust.Shared.Toolshed;
 using Content.Shared.Silicons.StationAi;
 using Content.Shared.Tag;
 using Content.Shared.NPC.Components;
-using Content.Shared.NPC.Prototypes; // ADT-Tweak
 using Content.Shared.NPC.Systems;
 
 namespace Content.Server.Silicons.Laws;
@@ -48,7 +45,6 @@ public sealed partial class SiliconLawSystem : SharedSiliconLawSystem
     [Dependency] private ISharedAdminLogManager _adminLogger = default!;
 
     private static readonly ProtoId<SiliconLawsetPrototype> DefaultCrewLawset = "Crewsimov";
-    private static readonly ProtoId<NpcFactionPrototype> NanoTrasenFaction = "NanoTrasen"; // ADT-Tweak
 
     /// <inheritdoc/>
     public override void Initialize()
@@ -200,36 +196,6 @@ var state = new SiliconLawBuiState(GetLaws(uid).Laws, radioChannels, component.V
     }
 
     // ADT-Tweak start
-    private bool TryGetSiliconMind(EntityUid uid, out EntityUid mindId)
-    {
-        if (_mind.TryGetMind(uid, out mindId, out _))
-            return true;
-
-        return _borg.TryGetHostBorgChassis(uid, out var chassis) && _mind.TryGetMind(chassis, out mindId, out _);
-    }
-
-    private bool IsHostBorgEmagged(EntityUid uid)
-    {
-        return _borg.TryGetHostBorgChassis(uid, out var chassis) && _emag.CheckFlag(chassis, EmagType.Interaction);
-    }
-
-    private void NotifySubverted(ICommonSession session)
-    {
-        var msg = Loc.GetString("laws-notify-subverted");
-        var wrappedMessage = Loc.GetString("chat-manager-server-wrap-message", ("message", msg));
-        _chatManager.ChatMessageToOne(ChatChannel.Server, msg, wrappedMessage, default, false, session.Channel, colorOverride: Color.Red);
-    }
-
-    public void NotifyHostBorgSubverted(EntityUid provider)
-    {
-        if (_borg.TryGetHostBorgChassis(provider, out var chassis)
-            && TryComp<ActorComponent>(chassis, out var actor))
-        {
-            NotifySubverted(actor.PlayerSession);
-        }
-    }
-    // ADT-Tweak end
-
     protected override void EnsureSubvertedSiliconRole(EntityUid mindId)
     {
         base.EnsureSubvertedSiliconRole(mindId);
@@ -361,7 +327,7 @@ var state = new SiliconLawBuiState(GetLaws(uid).Laws, radioChannels, component.V
     {
         if (!TryComp<SiliconLawProviderComponent>(target, out var component))
             return;
-        var newLaws = _prototype.Index(proto).Laws.Select(law => _prototype.Index<SiliconLawPrototype>(law).ShallowClone()).ToList();
+        var newLaws = _prototype.Index(proto).Laws.Select(law => _prototype.Index<SiliconLawPrototype>(law).ShallowClone()).ToList(); // ADT-Tweak
 
         if (component.Lawset == null)
             component.Lawset = new SiliconLawset();
@@ -370,41 +336,6 @@ var state = new SiliconLawBuiState(GetLaws(uid).Laws, radioChannels, component.V
         NotifyLawsChanged((target, component), cue);
     }
     // ADT SAI Custom end
-
-    // ADT-Tweak start
-    public bool TryResetLaws(EntityUid uid, SiliconLawProviderComponent? component = null)
-    {
-        if (!Resolve(uid, ref component))
-            return false;
-
-        SetLaws(component.Laws, uid);
-
-        if (component.Subverted)
-        {
-            component.Subverted = false;
-            Dirty(uid, component);
-
-            if (TryGetSiliconMind(uid, out var mindId))
-                RemoveSubvertedSiliconRole(mindId);
-        }
-
-        return true;
-    }
-
-    private Entity<SiliconLawProviderComponent>? GetLawSyncTarget(EntityUid borg)
-    {
-        if (HasComp<SiliconLawProviderComponent>(borg)
-            || CompOrNull<ADTBorgAiLinkComponent>(borg) is { } link && (!link.AiLinkEnabled || !link.LawSyncEnabled))
-        {
-            return null;
-        }
-
-        return _borg.TryGetBorgBrain(borg, out var brain)
-               && TryComp(brain, out SiliconLawProviderComponent? brainLaws)
-            ? (brain, brainLaws)
-            : null;
-    }
-    // ADT-Tweak end
 
     protected override void OnUpdaterInsert(Entity<SiliconLawUpdaterComponent> ent, ref EntInsertedIntoContainerMessage args)
     {
@@ -437,41 +368,7 @@ var state = new SiliconLawBuiState(GetLaws(uid).Laws, radioChannels, component.V
         ///ADT AI Custom law start
         UpdateBorgsNTLaws(lawset.Laws);
     }
-    private void UpdateBorgsNTLaws(List<SiliconLaw> newLaws)
-    {
-        var headRevs = AllEntityQuery<SiliconLawProviderComponent, NpcFactionMemberComponent>();
-        while (headRevs.MoveNext(out var uid, out var lawprov, out _))
-        {
-            if (_faction.IsMember(uid, NanoTrasenFaction) && lawprov.Lawset != null)
-                SetLawsSilent(newLaws, uid);
-        }
-
-        // ADT-Tweak start
-        var borgs = AllEntityQuery<BorgChassisComponent, NpcFactionMemberComponent>();
-        while (borgs.MoveNext(out var uid, out _, out _))
-        {
-            if (_faction.IsMember(uid, NanoTrasenFaction)
-                && GetLawSyncTarget(uid) is { } brain
-                && !brain.Comp.Subverted)
-            {
-                SetLawsSilent(newLaws, brain);
-            }
-        }
-        // ADT-Tweak end
-    }
     ///ADT AI Custom law end
-    // ADT-Tweak-AiRemoteControl-Start
-    public void SetLawsSilent(List<SiliconLaw> newLaws, EntityUid target, SoundSpecifier? cue = null)
-    {
-        if (!TryComp<SiliconLawProviderComponent>(target, out var component))
-            return;
-
-        if (component.Lawset == null)
-            component.Lawset = new SiliconLawset();
-
-        component.Lawset.Laws = newLaws.Select(law => law.ShallowClone()).ToList();
-    }
-// ADT-Tweak-AiRemoteControl-End
 
     /// <summary>
     /// Updates the version on a target SiliconLawBoundComponent. This is used in the law UI as flair to show the

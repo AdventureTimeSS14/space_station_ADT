@@ -35,3 +35,9 @@ alerts-adt-well-fed-name = [color=#7ccf6a]Сытость[/color]
 alerts-adt-well-fed-desc = Вы хорошо поели, поэтому голод подступает медленнее.
 alerts-adt-well-fed-great-name = [color=#f0c44c]Отличная сытость[/color]
 alerts-adt-well-fed-great-desc = Вы отлично поели, поэтому голод подступает заметно медленнее.
+
+alerts-borg-selfrepair-name = Саморемонт
+alerts-borg-selfrepair-desc = Нажмите, чтобы выпустить или вернуть шар ремонта. Он восстанавливает корпус за счёт заряда батареи.
+
+alerts-borg-jetpack-name = Джетпак
+alerts-borg-jetpack-desc = Нажмите, чтобы включить или выключить встроенный джетпак.

@@ -78,8 +78,3 @@
     - MechEquipmentGrabber
     - MechEquipmentHorn
     - MechEquipmentGrabberSmall
-
-- type: latheRecipePack
-  id: ADTNanopaste
-  recipes:
-  - NanopasteRecipe

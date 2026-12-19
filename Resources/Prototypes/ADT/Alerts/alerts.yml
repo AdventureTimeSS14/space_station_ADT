@@ -290,7 +290,7 @@
 
 - type: alert
   id: ADTBorgJetpack
-  clickEvent: !type:ToggleJetpackAlertEvent
+  clickEvent: !type:ADTBorgJetpackToggleAlertEvent
   icons:
   - sprite: /Textures/Objects/Tanks/Jetpacks/blue.rsi
     state: icon
