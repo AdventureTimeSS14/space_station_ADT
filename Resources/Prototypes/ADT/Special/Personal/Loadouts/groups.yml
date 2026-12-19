@@ -57,6 +57,7 @@
   - ADTPlushieRebecca
   - ADTPlushieWinter
   - ADTPlushieSupernova
+  - ADTPlushieHealer
 
 - type: loadoutGroup
   id: ADTPersonalLoadoutSecurity

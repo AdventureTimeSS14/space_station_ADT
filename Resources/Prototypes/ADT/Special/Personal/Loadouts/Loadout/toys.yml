@@ -277,3 +277,10 @@
   storage:
     back:
     - ADTPlushieSupernova
+
+- type: loadout
+  sponsorOnly: true
+  id: ADTPlushieHealer
+  storage:
+    back:
+    - ADTPlushieHealer
