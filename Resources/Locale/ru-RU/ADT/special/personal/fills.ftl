@@ -46,3 +46,6 @@ ent-ADTBriefcaseBrownDeadLamentIronLotus = чемодан Железного л�
 ent-ADTBriefcaseBrownDerTropischeInselClimber = чемодан с Климбером
     .desc = { ent-ADTBriefcaseBrownRedLis.desc }
     .suffix = { "Именное, DerTropischeInsel" }
+ent-ADTBriefcaseBrownBlueShieldKirill1004 = чемодан вещей синего щита
+    .desc = { ent-ADTBriefcaseBrownRedLis.desc }
+    .suffix = { "Именное, DerTropischeInsel" }

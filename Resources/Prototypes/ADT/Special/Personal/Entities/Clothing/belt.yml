@@ -351,3 +351,16 @@
       - BallisticAmmoProvider
       - CartridgeAmmo
       - Explosive
+
+#Kirill1004
+- type: entity
+  parent: ADTClothingBeltMedicalSecurity
+  id: ADTClothingBeltKirill1004BlueShield
+  name: webbing officer “BlueShield”
+  description: A set of pouches and pockets for various magazines, as well as containers.
+  suffix: Personal, Kirill1004
+  components:
+  - type: Sprite
+    sprite: ADT/Special/Personal/Kirill1004/webbing_blueshield.rsi
+  - type: Clothing
+    sprite: ADT/Special/Personal/Kirill1004/webbing_blueshield.rsi

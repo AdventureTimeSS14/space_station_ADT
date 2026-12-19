@@ -452,3 +452,54 @@
         - id: ADTMagazineMagnumLesser
         - id: ADTMagazineMagnumLesserEmpty
           amount: 3
+
+- type: entity
+  id: ADTBriefcaseBrownBlueShieldKirill1004
+  name: climber briefcase
+  parent: BriefcaseBrown
+  suffix: Filled
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: ADTClothingOuterArmorKirill1004BlueShield
+        - id: ADTClothingMaskKirill1004BlueShield
+        - id: ADTClothingHandsKirill1004BeretBlueshield
+        - id: ADTClothingHandsKirill1004CapBlueshield
+        - id: ADTClothingEyesHudKirill1004Blueshield
+        - id: ADTClothingNeckKirill1004BlueShield
+        - id: ADTBlueshieldVoucherKirill1004
+
+- type: entity
+  parent: ADTBlueshieldVoucher
+  id: ADTBlueshieldVoucherKirill1004
+  name: RSI "Devils"
+  description: The Radial Selective Interface is a device for transporting the latest weapon prototypes directly to the duty station. NT was developed specifically for the blue shield case.
+  components:
+  - type: MiningVoucher
+    kits:
+    - ADTDevilsModsuitKirill1004
+    - ADTDevilsHardsuitKirill1004
+    typeDropPlace: ThisPlace
+    typeDrop: Rocket
+
+- type: thiefBackpackSet
+  id: ADTDevilsModsuitKirill1004
+  name: blueshield-voucher-modsuit-kirill1004-name
+  description: blueshield-voucher-modsuit-kirill1004-description
+  sprite:
+    sprite: ADT/Special/Personal/Kirill1004/backblueshield.rsi
+    state: icon
+  content:
+  - ADTClothingModsuitKirill1004BlueShield
+
+- type: thiefBackpackSet
+  id: ADTDevilsHardsuitKirill1004
+  name: blueshield-voucher-hardsuit-kirill1004-name
+  description: blueshield-voucher-hardsuit-kirill1004-description
+  sprite:
+    sprite: ADT/Special/Personal/Kirill1004/capitanblueshieldhardsuit.rsi
+    state: icon
+  content:
+  - ADTClothingOuterHardsuitKirill1004BlueShield
