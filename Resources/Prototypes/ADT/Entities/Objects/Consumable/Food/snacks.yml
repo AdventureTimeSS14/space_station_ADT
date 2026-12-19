@@ -563,12 +563,11 @@
 
 - type: entity
   name: chocolate energy bar
-  parent: FoodSnackEnergyBar
+  parent: ADTFoodSnackChocolateBarBase
   id: ADTFoodSnackChocolateBarEnergy
   description: Tastes like cardboard.
   components:
   - type: Sprite
-    sprite: ADT/Objects/Consumable/Food/Chocolate/packing.rsi
     state: bar-energy
   - type: Solution
     solution:
@@ -576,7 +575,7 @@
       reagents:
       - ReagentId: ADTNutrientMixture
         Quantity: 7.5
-      - reagentId: Theobromine
+      - ReagentId: Theobromine
         Quantity: 2.5
 
 - type: entity

@@ -284,8 +284,8 @@
   icons:
   - sprite: /Textures/ADT/Interface/Alerts/training.rsi
     state: training_boost
-  name: alerts-training-tonus-name
-  description: alerts-training-tonus-desc
+  name: alerts-adt-training-boost-name
+  description: alerts-adt-training-boost-desc
 
 - type: alert
   parent: BorgBatteryNone

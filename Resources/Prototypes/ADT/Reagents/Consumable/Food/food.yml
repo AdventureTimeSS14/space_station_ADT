@@ -53,4 +53,4 @@
       - !type:ModifyStatusEffect
         effectProto: ADTStatusEffectTrainingBoost
         type: Add
-        time: 4
+        time: 3

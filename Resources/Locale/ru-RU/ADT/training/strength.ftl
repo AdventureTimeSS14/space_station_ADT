@@ -2,8 +2,8 @@ strength-level-up = Вы чувствуете себя сильнее, чем п
 strength-level-down = Вы чувствуете, что ваши мышцы ослабли.
 strength-too-tired = Вы слишком устали, чтобы продолжать тренировку.
 strength-too-hungry = Вы слишком голодны, чтобы тренироваться.
-alerts-training-tonus-name = Вы в тонусе
-alerts-training-tonus-desc = Тренировки будут намного продуктивнее.
+alerts-adt-training-boost-name = Вы в тонусе
+alerts-adt-training-boost-desc = Тренировки будут намного продуктивнее.
 
 strength-examine-weak = { CAPITALIZE(SUBJECT($target)) } { CONJUGATE-BASIC($target, "выглядят", "выглядит") } { GENDER($target) ->
         [male] слабым
