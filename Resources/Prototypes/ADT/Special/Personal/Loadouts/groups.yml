@@ -196,6 +196,8 @@
   maxLimit: 5
   loadouts:
   - ADTBriefcaseRaven559
+  - ADTBriefcaseBrownBlueShieldKirill1004
+  - ADTClothingBeltKirill1004BlueShield
 
 - type: loadoutGroup
   id: ADTPersonalLoadoutInternalAffairsAgent
