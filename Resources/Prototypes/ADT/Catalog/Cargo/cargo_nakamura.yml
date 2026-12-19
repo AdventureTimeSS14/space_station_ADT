@@ -6,7 +6,7 @@
     sprite: ADT/Objects/Misc/stock_parts.rsi
     state: micro_servo
   product: ADTCrateNakamuraBasicParts
-  cost: 2500
+  cost: 7500
   category: cargoproduct-category-name-science
   group: market
 
@@ -18,7 +18,7 @@
     sprite: ADT/Objects/Misc/stock_parts.rsi
     state: micro_servo
   product: ADTCrateNakamuraPartsTier1
-  cost: 2500
+  cost: 7500
   category: cargoproduct-category-name-science
   group: market
 
@@ -42,7 +42,7 @@
     sprite: ADT/Objects/Misc/stock_parts.rsi
     state: nano_servo
   product: ADTCrateNakamuraPartsTier2
-  cost: 2500
+  cost: 7500
   category: cargoproduct-category-name-science
   group: market
 
@@ -54,7 +54,7 @@
     sprite: ADT/Objects/Misc/stock_parts.rsi
     state: pico_servo
   product: ADTCrateNakamuraPartsTier3
-  cost: 5000
+  cost: 15000
   category: cargoproduct-category-name-science
   group: market
 
@@ -78,7 +78,7 @@
     sprite: ADT/Objects/Misc/stock_parts.rsi
     state: femto_servo
   product: ADTCrateNakamuraPartsTier4
-  cost: 15000
+  cost: 45000
   category: cargoproduct-category-name-science
   group: market
 
@@ -90,6 +90,6 @@
     sprite: ADT/Objects/Misc/stock_parts.rsi
     state: quantum_servo
   product: ADTCrateNakamuraPartsTier5
-  cost: 25000
+  cost: 75000
   category: cargoproduct-category-name-science
   group: market

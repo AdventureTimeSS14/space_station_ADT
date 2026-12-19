@@ -240,7 +240,7 @@
     energy: 4.0
     color: "#b89f25"
   - type: AccessReader
-    access: [["Quartermaster"]]
+    access: [["Cargo"]]
   - type: GuideHelp
     guides:
     - CargoBounties

@@ -90,7 +90,7 @@
     sprite: ADT/Objects/Weapons/Guns/Battery/ion_rifle.rsi
     state: icon
   product: ADTCrateNanotrasenIonRifle
-  cost: 30000
+  cost: 90000
   category: cargoproduct-category-name-armory
   group: market
 
@@ -102,7 +102,7 @@
     sprite: ADT/Objects/Weapons/Guns/Battery/ion_carbine.rsi
     state: icon
   product: ADTCrateNanotrasenIonCarbine
-  cost: 30000
+  cost: 90000
   category: cargoproduct-category-name-armory
   group: market
 
@@ -114,18 +114,6 @@
     sprite: Objects/Weapons/Guns/Battery/energy_shotgun.rsi
     state: icon
   product: ADTCrateNanotrasenEnergyShotgun
-  cost: 40000
-  category: cargoproduct-category-name-armory
-  group: market
-
-- type: cargoProduct
-  id: ADTNanotrasenEnergyMagnum
-  corporation: ADTNanotrasen
-  requiredReputationLevel: 3
-  icon:
-    sprite: Objects/Weapons/Guns/Battery/energy_magnum.rsi
-    state: icon
-  product: ADTCrateNanotrasenEnergyMagnum
-  cost: 36000
+  cost: 120000
   category: cargoproduct-category-name-armory
   group: market

@@ -107,18 +107,6 @@
   group: market
 
 - type: cargoProduct
-  id: ADTBioTechPowerCellHyper
-  corporation: ADTBioTech
-  requiredReputationLevel: 1
-  icon:
-    sprite: Objects/Power/power_cells.rsi
-    state: hyper
-  product: ADTCrateBioTechPowerCellHyper
-  cost: 2500
-  category: cargoproduct-category-name-engineering
-  group: market
-
-- type: cargoProduct
   id: ADTBioTechBorgChassis
   corporation: ADTBioTech
   requiredReputationLevel: 1
@@ -143,30 +131,6 @@
   group: market
 
 - type: cargoProduct
-  id: ADTBioTechModsuitBrigmedic
-  corporation: ADTBioTech
-  requiredReputationLevel: 2
-  icon:
-    sprite: ADT/Clothing/Back/Modsuit/brigmedic.rsi
-    state: icon
-  product: ADTCrateBioTechModsuitBrigmedic
-  cost: 20000
-  category: cargoproduct-category-name-medical
-  group: market
-
-- type: cargoProduct
-  id: ADTBioTechModsuitWard
-  corporation: ADTBioTech
-  requiredReputationLevel: 2
-  icon:
-    sprite: ADT/Clothing/Back/Modsuit/warden.rsi
-    state: icon
-  product: ADTCrateBioTechModsuitWard
-  cost: 20000
-  category: cargoproduct-category-name-security
-  group: market
-
-- type: cargoProduct
   id: ADTBioTechBorgSecurityModules
   corporation: ADTBioTech
   requiredReputationLevel: 2
@@ -179,42 +143,6 @@
   group: market
 
 - type: cargoProduct
-  id: ADTBioTechEmpGrenades
-  corporation: ADTBioTech
-  requiredReputationLevel: 2
-  icon:
-    sprite: Objects/Weapons/Grenades/empgrenade.rsi
-    state: icon
-  product: ADTCrateBioTechEmpGrenades
-  cost: 15000
-  category: cargoproduct-category-name-security
-  group: market
-
-- type: cargoProduct
-  id: ADTBioTechModsuitAncient
-  corporation: ADTBioTech
-  requiredReputationLevel: 3
-  icon:
-    sprite: ADT/Clothing/Back/Modsuit/ancient.rsi
-    state: icon
-  product: ADTCrateBioTechModsuitAncient
-  cost: 25000
-  category: cargoproduct-category-name-science
-  group: market
-
-- type: cargoProduct
-  id: ADTBioTechPowerCellMicroreactor
-  corporation: ADTBioTech
-  requiredReputationLevel: 3
-  icon:
-    sprite: Objects/Power/power_cells.rsi
-    state: microreactor
-  product: ADTCrateBioTechPowerCellMicroreactor
-  cost: 30000
-  category: cargoproduct-category-name-engineering
-  group: market
-
-- type: cargoProduct
   id: ADTBioTechMechArchimedes
   corporation: ADTBioTech
   requiredReputationLevel: 1
@@ -222,7 +150,7 @@
     sprite: ADT/Objects/Specific/Mech/archimedes.rsi
     state: archimedes
   product: ADTMechArchimedesBattery
-  cost: 40000
+  cost: 120000
   category: cargoproduct-category-name-science
   group: market
 
@@ -234,7 +162,7 @@
     sprite: Objects/Specific/Mech/mecha.rsi
     state: ripley
   product: MechRipleyBattery
-  cost: 40000
+  cost: 120000
   category: cargoproduct-category-name-science
   group: market
 
@@ -246,7 +174,7 @@
     sprite: Objects/Specific/Mech/mecha.rsi
     state: hamtr
   product: MechHamtrBattery
-  cost: 40000
+  cost: 120000
   category: cargoproduct-category-name-science
   group: market
 
@@ -258,7 +186,7 @@
     sprite: Objects/Specific/Mech/mecha.rsi
     state: clarke
   product: ADTMechClarkeBattery
-  cost: 40000
+  cost: 120000
   category: cargoproduct-category-name-science
   group: market
 
@@ -270,7 +198,7 @@
     sprite: Objects/Specific/Mech/mecha.rsi
     state: odysseus
   product: ADTMechOdysseusBattery
-  cost: 40000
+  cost: 120000
   category: cargoproduct-category-name-science
   group: market
 
@@ -282,7 +210,7 @@
     sprite: Objects/Specific/Mech/mecha.rsi
     state: paddy
   product: ADTMechpaddyBattery
-  cost: 30000
+  cost: 90000
   category: cargoproduct-category-name-science
   group: market
 
@@ -306,6 +234,6 @@
     sprite: Objects/Specific/Mech/mecha.rsi
     state: durand
   product: ADTMechDurandBattery
-  cost: 60000
+  cost: 180000
   category: cargoproduct-category-name-security
   group: market
