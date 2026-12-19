@@ -209,6 +209,9 @@
         acts: [ "Destruction" ]
   - type: StaticPrice
     price: 75
+  - type: Tag
+    tags:
+      - FoodSnack
   # ADT-Tweak End
 
 - type: entity
