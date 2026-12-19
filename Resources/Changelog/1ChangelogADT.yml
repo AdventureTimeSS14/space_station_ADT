@@ -18633,3 +18633,11 @@ Entries:
     id: 2206
     pr_number: 3725
     time: '2026-12-19T19:53:25Z'
+  - author: FriendlyOne
+    changes:
+      - {message: Уменьшено КД на взаимодествие с плюшками для всех плюшек кроме человека
+          и вульпы, type: Tweak}
+      - {message: Увеличена скорость атаки кусающих плюшек, type: Tweak}
+    id: 2207
+    pr_number: 3824
+    time: '2026-12-19T20:03:04Z'
