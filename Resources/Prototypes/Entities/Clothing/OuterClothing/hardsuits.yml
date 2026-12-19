@@ -257,6 +257,8 @@
         Caustic: 0.7
   - type: StaminaResistance
     damageCoefficient: 0.8
+  - type: FireProtection
+    reduction: 0.25
 # End ADT Tweak
   - type: ClothingSpeedModifier
     walkModifier: 0.8 # ADT tweak 0.75 -> 0.8
@@ -603,6 +605,8 @@
 # Start ADT Tweak
   - type: StaminaResistance
     damageCoefficient: 0.7
+  - type: FireProtection
+    reduction: 0.25
 # End ADT Tweak
   - type: ClothingSpeedModifier
     walkModifier: 0.8
@@ -687,6 +691,8 @@
         Caustic: 0.3
   - type: ZombificationResistance
     zombificationResistanceCoefficient: 0.4
+  - type: FireProtection
+    reduction: 0.65
   - type: ClothingSpeedModifier
     walkModifier: 1
     sprintModifier: 1
