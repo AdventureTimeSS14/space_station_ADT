@@ -48,4 +48,4 @@ ent-ADTBriefcaseBrownDerTropischeInselClimber = чемодан с Климбер
     .suffix = { "Именное, DerTropischeInsel" }
 ent-ADTBriefcaseBrownBlueShieldKirill1004 = чемодан вещей синего щита
     .desc = { ent-ADTBriefcaseBrownRedLis.desc }
-    .suffix = { "Именное, DerTropischeInsel" }
+    .suffix = { "Именное, Kirill1004" }
