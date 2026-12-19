@@ -6,7 +6,7 @@
   description: A cardboard box for storing things.
   components:
   - type: Destructible
-    thresholds:
+    thresholdsOverride:
     - trigger:
         !type:DamageTrigger
         damage: 150
