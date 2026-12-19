@@ -1,0 +1,95 @@
+- type: cargoProduct
+  id: ADTNakamuraBasicParts
+  corporation: ADTNakamura
+  requiredReputationLevel: -3
+  icon:
+    sprite: ADT/Objects/Misc/stock_parts.rsi
+    state: micro_servo
+  product: ADTCrateNakamuraBasicParts
+  cost: 2500
+  category: cargoproduct-category-name-science
+  group: market
+
+- type: cargoProduct
+  id: ADTNakamuraPartsTier1
+  corporation: ADTNakamura
+  requiredReputationLevel: 0
+  icon:
+    sprite: ADT/Objects/Misc/stock_parts.rsi
+    state: micro_servo
+  product: ADTCrateNakamuraPartsTier1
+  cost: 2500
+  category: cargoproduct-category-name-science
+  group: market
+
+- type: cargoProduct
+  id: ADTNakamuraRapidPartExchangers
+  corporation: ADTNakamura
+  requiredReputationLevel: 0
+  icon:
+    sprite: ADT/Objects/Specific/Research/rped.rsi
+    state: icon
+  product: ADTCrateNakamuraRapidPartExchangers
+  cost: 3000
+  category: cargoproduct-category-name-science
+  group: market
+
+- type: cargoProduct
+  id: ADTNakamuraPartsTier2
+  corporation: ADTNakamura
+  requiredReputationLevel: 1
+  icon:
+    sprite: ADT/Objects/Misc/stock_parts.rsi
+    state: nano_servo
+  product: ADTCrateNakamuraPartsTier2
+  cost: 2500
+  category: cargoproduct-category-name-science
+  group: market
+
+- type: cargoProduct
+  id: ADTNakamuraPartsTier3
+  corporation: ADTNakamura
+  requiredReputationLevel: 2
+  icon:
+    sprite: ADT/Objects/Misc/stock_parts.rsi
+    state: pico_servo
+  product: ADTCrateNakamuraPartsTier3
+  cost: 5000
+  category: cargoproduct-category-name-science
+  group: market
+
+- type: cargoProduct
+  id: ADTNakamuraBluespaceRapidPartExchangers
+  corporation: ADTNakamura
+  requiredReputationLevel: 2
+  icon:
+    sprite: ADT/Objects/Specific/Research/bluespace_rped.rsi
+    state: icon
+  product: ADTCrateNakamuraBluespaceRapidPartExchangers
+  cost: 6000
+  category: cargoproduct-category-name-science
+  group: market
+
+- type: cargoProduct
+  id: ADTNakamuraPartsTier4
+  corporation: ADTNakamura
+  requiredReputationLevel: 3
+  icon:
+    sprite: ADT/Objects/Misc/stock_parts.rsi
+    state: femto_servo
+  product: ADTCrateNakamuraPartsTier4
+  cost: 15000
+  category: cargoproduct-category-name-science
+  group: market
+
+- type: cargoProduct
+  id: ADTNakamuraPartsTier5
+  corporation: ADTNakamura
+  requiredReputationLevel: 3
+  icon:
+    sprite: ADT/Objects/Misc/stock_parts.rsi
+    state: quantum_servo
+  product: ADTCrateNakamuraPartsTier5
+  cost: 25000
+  category: cargoproduct-category-name-science
+  group: market
