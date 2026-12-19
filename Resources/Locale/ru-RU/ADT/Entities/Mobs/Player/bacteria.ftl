@@ -1,14 +1,22 @@
-ent-ADTMobBacteria = Мужчина Среднего возраста
-    .desc = Он странно на вас смотрит
+ent-ADTMobBacteria = мужчина среднего возраста
+    .desc = Он странно на вас смотрит.
+
+ent-ADTMobBacteriaMonster = бактерия
+    .desc = Это точно не человек.
 
 ent-ADTActionBacteriaTransform = Превращение
-    .desc = Переключает облик между маскировкой и истинной формой.
+    .desc = Сбросить маскировку.
+
+ent-ADTActionBacteriaRevert = Маскировка
+    .desc = Снова притвориться человеком.
 
 ent-ADTActionBacteriaJump = Прыжок
-    .desc = Совершает стремительный прыжок к выбранной точке.
+    .desc = Прыгнуть к выбранной точке.
 
 ent-ADTActionBacteriaStun = Оглушающий выпад
-    .desc = Оглушает выбранную цель и наносит ей урон по выносливости.
+    .desc = Оглушить выбранную цель.
+
+adt-bacteria-transform-popup = { CAPITALIZE($parent) } истошно вопит!
 
 ghost-role-information-bacteria-name = Странный мужчина
 ghost-role-information-bacteria-description = Притворяйтесь обычным членом экипажа, а в нужный момент примите истинный облик и атакуйте жертву.

@@ -1290,8 +1290,6 @@
   sounds:
     Scream:
       path: /Audio/ADT/Mobs/Bacteria/scream.ogg
-    ADTBacteriaScream:
-      path: /Audio/ADT/Mobs/Bacteria/scream.ogg
     Laugh:
       collection: MaleLaugh
     Sneeze:
@@ -1312,4 +1310,3 @@
       collection: MaleGasp
     DefaultDeathgasp:
       collection: MaleDeathGasp
-

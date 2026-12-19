@@ -2,25 +2,43 @@
   parent: BaseAction
   id: ADTActionBacteriaTransform
   name: Превращение
-  description: Переключает облик между маскировкой и истинной формой.
+  description: Сбросить маскировку.
   categories: [ HideSpawnMenu ]
   components:
   - type: Action
-    useDelay: 5
+    useDelay: 18
     itemIconStyle: BigAction
-    checkCanInteract: false
   - type: Sprite
     sprite: Interface/Actions/changeling.rsi
     layers:
     - state: transform
   - type: InstantAction
-    event: !type:BacteriaTransformActionEvent
+    event: !type:PolymorphActionEvent
+      protoId: ADTBacteriaMonster
+
+- type: entity
+  parent: BaseAction
+  id: ADTActionBacteriaRevert
+  name: Маскировка
+  description: Снова притвориться человеком.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Action
+    useDelay: 5
+    startDelay: true
+    itemIconStyle: BigAction
+  - type: Sprite
+    sprite: Interface/Actions/changeling.rsi
+    layers:
+    - state: transform
+  - type: InstantAction
+    event: !type:RevertPolymorphActionEvent
 
 - type: entity
   parent: BaseAction
   id: ADTActionBacteriaJump
   name: Прыжок
-  description: Совершает стремительный прыжок к выбранной точке.
+  description: Прыгнуть к выбранной точке.
   categories: [ HideSpawnMenu ]
   components:
   - type: Action
@@ -45,11 +63,12 @@
   parent: BaseAction
   id: ADTActionBacteriaStun
   name: Оглушающий выпад
-  description: Оглушает выбранную цель и наносит ей урон по выносливости.
+  description: Оглушить выбранную цель.
   categories: [ HideSpawnMenu ]
   components:
   - type: Action
     useDelay: 18
+    raiseOnAction: true
     itemIconStyle: BigAction
   - type: Sprite
     sprite: ADT/Interface/Actions/shadowling.rsi
@@ -63,8 +82,11 @@
     whitelist:
       components:
       - MobState
-    event: !type:BacteriaStunActionEvent
-      stunDuration: 3.5
-      staminaDamage: 25
-      sound: !type:SoundPathSpecifier
+    event: !type:EntityEffectActionEvent
+  - type: EntityEffectAction
+    effects:
+    - !type:ModifyParalysis
+      time: 3.5
+    - !type:PlaySound
+      sound:
         path: /Audio/Weapons/Xeno/alien_claw_flesh3.ogg

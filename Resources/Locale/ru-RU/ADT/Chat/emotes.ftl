@@ -49,6 +49,3 @@ chat-emote-name-adt-celecern-clop = стукнуть копытом
 chat-emote-name-adt-celecern-ear-flick = дёрнуть ухом
 # Reptilian
 chat-emote-name-adt-rumble = Урчать
-chat-emote-name-adt-bacteria-scream = Вопить
-chat-emote-msg-adt-bacteria-scream = истошно вопит!
-

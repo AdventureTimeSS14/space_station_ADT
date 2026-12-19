@@ -12,12 +12,56 @@
             "directions": 4
         },
         {
-            "name": "transform_1",
-            "directions": 4
+            "name": "transform",
+            "directions": 4,
+            "delays": [
+                [
+                    0.15,
+                    0.15,
+                    0.15
+                ],
+                [
+                    0.15,
+                    0.15,
+                    0.15
+                ],
+                [
+                    0.15,
+                    0.15,
+                    0.15
+                ],
+                [
+                    0.15,
+                    0.15,
+                    0.15
+                ]
+            ]
         },
         {
-            "name": "transform_2",
-            "directions": 4
+            "name": "transform_back",
+            "directions": 4,
+            "delays": [
+                [
+                    0.15,
+                    0.15,
+                    0.15
+                ],
+                [
+                    0.15,
+                    0.15,
+                    0.15
+                ],
+                [
+                    0.15,
+                    0.15,
+                    0.15
+                ],
+                [
+                    0.15,
+                    0.15,
+                    0.15
+                ]
+            ]
         },
         {
             "name": "monster_idle",

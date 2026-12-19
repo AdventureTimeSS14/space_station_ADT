@@ -1117,7 +1117,4 @@
   id: ADTFlareGun
 
 - type: Tag
-  id: ADTBacteriaEmotes
-  
-- type: Tag
   id: ADTPowerEventImmune
