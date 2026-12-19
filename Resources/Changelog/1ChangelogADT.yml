@@ -18641,3 +18641,10 @@ Entries:
     id: 2207
     pr_number: 3824
     time: '2026-12-19T20:03:04Z'
+  - author: FriendlyOne
+    changes:
+      - {message: 'Ребаланс магазина пиратов, патроны к пиратскому оружию можно купить
+          в магазине', type: Tweak}
+    id: 2208
+    pr_number: 3828
+    time: '2026-12-19T20:04:54Z'
