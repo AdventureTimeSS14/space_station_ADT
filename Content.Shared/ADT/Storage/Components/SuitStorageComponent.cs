@@ -21,7 +21,9 @@ public enum SuitStorageUiKey : byte
 }
 
 [Serializable, NetSerializable]
-public sealed class SuitStorageMessage(int index) : BoundUserInterfaceMessage
+public sealed class SuitStorageMessage(int index, EntProtoId? storageModule = null) : BoundUserInterfaceMessage
 {
     public int Index = index;
+
+    public EntProtoId? StorageModule = storageModule;
 }
