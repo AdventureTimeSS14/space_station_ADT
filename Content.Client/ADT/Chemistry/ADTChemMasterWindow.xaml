@@ -32,13 +32,6 @@
                             </BoxContainer>
                         </ScrollContainer>
                     </PanelContainer>
-
-                    <!-- Label for output -->
-                    <BoxContainer Orientation="Horizontal" Margin="0 10 0 0">
-                        <Label Text="{Loc 'chem-master-window-current-text-label'}" />
-                        <Control HorizontalExpand="True" MinSize="50 0"/>
-                        <LineEdit Name="LabelLineEdit" SetWidth="455"/>
-                    </BoxContainer>
                 </BoxContainer>
 
                 <!-- Right side: Input container info -->
@@ -85,6 +78,11 @@
 
             <!-- Output Tab -->
             <BoxContainer Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True" Margin="5" SeparationOverride="10">
+                <!-- Label for output -->
+                <BoxContainer Orientation="Horizontal" Margin="8 8 8 0" SeparationOverride="10">
+                    <Label Text="{Loc 'chem-master-window-current-text-label'}" VerticalAlignment="Center" />
+                    <LineEdit Name="LabelLineEdit" HorizontalExpand="True" />
+                </BoxContainer>
                 <!-- Bottles Section -->
                 <BoxContainer Orientation="Vertical" SeparationOverride="10">
 
