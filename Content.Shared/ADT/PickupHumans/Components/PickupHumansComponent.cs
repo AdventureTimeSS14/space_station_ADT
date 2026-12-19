@@ -1,20 +1,15 @@
-using Content.Shared.Alert;
 using Robust.Shared.GameStates;
-using Robust.Shared.Prototypes;
 
 namespace Content.Shared.ADT.Components.PickupHumans;
 
-[RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
+[RegisterComponent, NetworkedComponent]
 public sealed partial class PickupHumansComponent : Component
 {
     [DataField]
-    public ProtoId<AlertPrototype> PickupHumansAlert = "ADTPickupHumans";
-
-    [ViewVariables(VVAccess.ReadWrite), AutoNetworkedField]
-    public bool InReadyPickupHumansMod;
+    public TimeSpan PickupTime = TimeSpan.FromSeconds(5);
 
     [DataField]
-    public TimeSpan PickupTime = TimeSpan.FromSeconds(2f);
+    public TimeSpan EscapeTime = TimeSpan.FromSeconds(2);
 
     [DataField]
     public int HandsRequired = 2;

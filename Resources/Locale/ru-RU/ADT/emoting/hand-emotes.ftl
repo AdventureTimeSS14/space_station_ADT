@@ -1,9 +1,3 @@
-adt-hand-emotes-hug-perform = Обнять
-adt-hand-emotes-handshake-perform = Пожать руку
-adt-hand-emotes-highfive-perform = Дать пять
-adt-hand-emotes-fistbump-perform = Стукнуться кулачками
-adt-hand-emotes-pet-perform = Погладить
-
 adt-hand-emotes-handshake-attempt-self = Вы протягиваете руку { $target } для рукопожатия.
 adt-hand-emotes-handshake-attempt = { CAPITALIZE($ent) } протягивает руку { $target } для рукопожатия.
 adt-hand-emotes-handshake-self = Вы пожимаете руку { $target }!

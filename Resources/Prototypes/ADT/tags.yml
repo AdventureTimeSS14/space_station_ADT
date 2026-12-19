@@ -1117,4 +1117,7 @@
   id: ADTFlareGun
 
 - type: Tag
+  id: ADTSocialTelekinesis
+
+- type: Tag
   id: ADTPowerEventImmune
