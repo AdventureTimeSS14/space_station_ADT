@@ -57,7 +57,7 @@ public sealed class ArtilleryConsoleSystem : EntitySystem
 
     public override void Shutdown()
     {
-        foreach (var (session, grid) in _gridViewers.Keys)
+        foreach (var (session, grid) in _gridViewers.Keys.ToArray())
             _pvs.RemoveForceSend(grid, session);
 
         _displayGrids.Clear();
@@ -136,18 +136,27 @@ public sealed class ArtilleryConsoleSystem : EntitySystem
 
     private void OnUiClosed(EntityUid uid, ArtilleryConsoleComponent comp, BoundUIClosedEvent args)
     {
-        if (Equals(args.UiKey, ArtilleryConsoleUiKey.Key))
-            UpdateDisplayGrid(uid, null);
+        if (!Equals(args.UiKey, ArtilleryConsoleUiKey.Key))
+            return;
+
+        if (_actors.GetSession(args.Actor) is { } session)
+            RemoveDisplayViewer(uid, session);
     }
 
     private void OnSelectMap(EntityUid uid, ArtilleryConsoleComponent comp, ArtilleryConsoleSelectMapMessage msg)
     {
+        if (!CanUse(msg.Actor, uid))
+            return;
+
         TrySelectMap((uid, comp), msg.Actor, msg.MapId);
         UpdateUi(uid, comp);
     }
 
     private void OnSelectTarget(EntityUid uid, ArtilleryConsoleComponent comp, ArtilleryConsoleSelectTargetMessage msg)
     {
+        if (!CanUse(msg.Actor, uid))
+            return;
+
         TrySelectTarget((uid, comp), msg.Actor, msg.Target);
         UpdateUi(uid, comp);
         _ui.ServerSendUiMessage(uid, ArtilleryConsoleUiKey.Key,
@@ -156,12 +165,18 @@ public sealed class ArtilleryConsoleSystem : EntitySystem
 
     private void OnFire(EntityUid uid, ArtilleryConsoleComponent comp, ArtilleryConsoleFireMessage msg)
     {
+        if (!CanUse(msg.Actor, uid))
+            return;
+
         TryFire((uid, comp), msg.Actor, msg.Target);
         UpdateUi(uid, comp);
     }
 
     private void OnToggle(EntityUid uid, ArtilleryConsoleComponent comp, ArtilleryConsoleToggleMessage msg)
     {
+        if (!CanUse(msg.Actor, uid))
+            return;
+
         TryToggle((uid, comp), msg.Actor);
         UpdateUi(uid, comp);
     }
@@ -169,8 +184,7 @@ public sealed class ArtilleryConsoleSystem : EntitySystem
     public bool TrySelectMap(Entity<ArtilleryConsoleComponent> ent, EntityUid actor, MapId mapId)
     {
         if (!CanUse(actor, ent.Owner) ||
-            !TryGetCannon(ent, out var cannonUid, out var cannon) ||
-            !CanSelect(cannonUid, cannon) ||
+            !TryGetCannon(ent, out _, out var cannon) ||
             !IsMapAllowed(cannon, ent.Comp.CannonMap, mapId))
             return false;
 
@@ -186,8 +200,7 @@ public sealed class ArtilleryConsoleSystem : EntitySystem
     public bool TrySelectTarget(Entity<ArtilleryConsoleComponent> ent, EntityUid actor, MapCoordinates? target)
     {
         if (!CanUse(actor, ent.Owner) ||
-            !TryGetCannon(ent, out var cannonUid, out var cannon) ||
-            !CanSelect(cannonUid, cannon) ||
+            !TryGetCannon(ent, out _, out var cannon) ||
             target is { } coordinates && !IsTargetValid(ent.Comp, cannon, coordinates))
             return false;
 
@@ -199,10 +212,11 @@ public sealed class ArtilleryConsoleSystem : EntitySystem
     {
         if (!CanUse(actor, ent.Owner) ||
             !TryGetCannon(ent, out var cannonUid, out var cannon) ||
-            ent.Comp.Target != target ||
-            !CanFire(ent.Comp, cannonUid, cannon))
+            !IsTargetValid(ent.Comp, cannon, target) ||
+            !CanFire(cannonUid, cannon))
             return false;
 
+        ent.Comp.Target = target;
         cannon.NextFireTime = _timing.CurTime + TimeSpan.FromMinutes(cannon.CooldownMinutes);
         var fireEvent = new ArtilleryCannonFireEvent(target);
         RaiseLocalEvent(cannonUid, ref fireEvent);
@@ -220,16 +234,11 @@ public sealed class ArtilleryConsoleSystem : EntitySystem
         return true;
     }
 
-    private bool CanSelect(EntityUid cannonUid, ArtilleryCannonComponent cannon)
+    private bool CanFire(EntityUid cannonUid, ArtilleryCannonComponent cannon)
     {
-        return !cannon.IsCharging && IsFullyPowered(cannonUid, cannon);
-    }
-
-    private bool CanFire(ArtilleryConsoleComponent console, EntityUid cannonUid, ArtilleryCannonComponent cannon)
-    {
-        return CanSelect(cannonUid, cannon) &&
-               GetCooldownRemaining(cannon) <= TimeSpan.Zero &&
-               console.Target is { } target && IsTargetValid(console, cannon, target);
+        return !cannon.IsCharging &&
+               IsFullyPowered(cannonUid, cannon) &&
+               GetCooldownRemaining(cannon) <= TimeSpan.Zero;
     }
 
     private bool IsFullyPowered(EntityUid cannonUid, ArtilleryCannonComponent cannon)
@@ -258,7 +267,7 @@ public sealed class ArtilleryConsoleSystem : EntitySystem
                 comp.Target,
                 hasCannon ? GetCooldownRemaining(cannon) : TimeSpan.Zero,
                 hasCannon,
-                hasCannon && CanFire(comp, cannonUid, cannon),
+                hasCannon && CanFire(cannonUid, cannon),
                 hasCannon && !cannon.IsCharging,
                 hasCannon && cannon.IsEnabled,
                 receivedPower,
@@ -337,7 +346,7 @@ public sealed class ArtilleryConsoleSystem : EntitySystem
 
     private bool IsTargetValid(ArtilleryConsoleComponent console, ArtilleryCannonComponent cannon, MapCoordinates target)
     {
-        return float.IsFinite(target.Position.X) && float.IsFinite(target.Position.Y) &&
+        return ArtilleryTargetLimits.IsInBounds(target.Position) &&
                target.MapId == console.SelectedMap && IsMapAllowed(cannon, console.CannonMap, target.MapId);
     }
 
@@ -408,6 +417,9 @@ public sealed class ArtilleryConsoleSystem : EntitySystem
 
     private void UpdateDisplayGrid(EntityUid uid, EntityUid? grid)
     {
+        if (grid is { } targetGrid && TerminatingOrDeleted(targetGrid))
+            grid = null;
+
         var sessions = new HashSet<ICommonSession>();
         foreach (var actor in _ui.GetActors(uid, ArtilleryConsoleUiKey.Key))
         {
@@ -462,10 +474,22 @@ public sealed class ArtilleryConsoleSystem : EntitySystem
             RemoveGridViewer(session, grid);
     }
 
+    private void RemoveDisplayViewer(EntityUid uid, ICommonSession session)
+    {
+        if (!_displayGrids.TryGetValue(uid, out var viewers) || !viewers.Remove(session, out var grid))
+            return;
+
+        RemoveGridViewer(session, grid);
+        if (viewers.Count == 0)
+            _displayGrids.Remove(uid);
+    }
+
     private void RemoveGridViewer(ICommonSession session, EntityUid grid)
     {
         var key = (session, grid);
-        var count = _gridViewers[key];
+        if (!_gridViewers.TryGetValue(key, out var count))
+            return;
+
         if (count > 1)
         {
             _gridViewers[key] = count - 1;

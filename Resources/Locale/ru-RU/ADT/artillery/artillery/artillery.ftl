@@ -13,13 +13,12 @@ artillery-console-toggle-on = ОРУДИЕ ВКЛЮЧЕНО
 artillery-console-toggle-off = ВКЛЮЧИТЬ ОРУДИЕ
 
 adt-artillery-target-heading = Целевые координаты
-adt-artillery-map-coordinates = Координаты MAP
 adt-artillery-coordinate-x = X
 adt-artillery-coordinate-y = Y
 adt-artillery-coordinate-placeholder = 0.0
-adt-artillery-no-target = Выберите точку на карте
+adt-artillery-no-target = Точка не выбрана
 adt-artillery-target-selected = Точка выбрана
-adt-artillery-invalid-coordinates = Введите корректные X и Y
+adt-artillery-invalid-coordinates = Неверные координаты
 adt-artillery-center-target = К цели
 adt-artillery-clear-target = Сбросить
 adt-artillery-system-heading = Состояние орудия
@@ -27,12 +26,10 @@ adt-artillery-disabled = Орудие отключено
 adt-artillery-charging = Подготовка выстрела
 adt-artillery-insufficient-power = Недостаточно мощности
 adt-artillery-power = Питание: { $received } / { $required } кВт
-adt-artillery-map-heading = Карта наведения
+adt-artillery-map-heading = Карта
 adt-artillery-map-name = Карта { $id }
-adt-artillery-no-map = MAP недоступна
-adt-artillery-no-map-data = Нет плана станции. Доступен ввод X/Y.
-adt-artillery-map-help = ЛКМ - цель · перетаскивание - обзор · колесо - масштаб
-adt-artillery-footer = NT · BSA
+adt-artillery-no-map = Карта недоступна
+adt-artillery-no-map-data = План станции недоступен
 
 artillery-fire-announcement = ВНИМАНИЕ, ОБНАРУЖЕН ВЫСТРЕЛ БЛЮСПЕЙС АРТИЛЛЕРИИ! ПРИГОТОВЬТЕСЬ К УДАРУ!
 artillery-announcement-sender = Центральное Командование
@@ -71,4 +68,4 @@ ent-ArtilleryConsole = консоль управления артиллерие�
 # Взрыв
 ent-BSAExplosion = прилет от Блюспейс артиллерии
 
-bluespace-artillery-permission-denied = Отказано в доступе!
+bluespace-artillery-permission-denied = Нет доступа.

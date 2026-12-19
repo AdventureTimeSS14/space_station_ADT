@@ -17,7 +17,6 @@
                     <Label Text="{Loc 'artillery-console-fire-controls'}" StyleClasses="LabelHeading"/>
                     <PanelContainer StyleClasses="LowDivider"/>
                     <Label Text="{Loc 'adt-artillery-target-heading'}" StyleClasses="LabelSubHeading"/>
-                    <Label Text="{Loc 'adt-artillery-map-coordinates'}" StyleClasses="LabelWeak"/>
                     <BoxContainer Orientation="Horizontal" SeparationOverride="8">
                         <Label Text="{Loc 'adt-artillery-coordinate-x'}" StyleClasses="LabelMonospaceText" VerticalAlignment="Center"/>
                         <LineEdit Name="XCoordinate" PlaceHolder="{Loc 'adt-artillery-coordinate-placeholder'}" HorizontalExpand="True"/>
@@ -53,13 +52,11 @@
                     <artillery:ArtilleryNavMapControl Name="TargetMap" HorizontalExpand="True" VerticalExpand="True"/>
                     <Label Name="NoMapLabel" Text="{Loc 'adt-artillery-no-map-data'}" StyleClasses="LabelWeak" HorizontalAlignment="Center" VerticalAlignment="Center" MouseFilter="Ignore"/>
                 </PanelContainer>
-                <Label Text="{Loc 'adt-artillery-map-help'}" StyleClasses="LabelSubText" HorizontalAlignment="Center"/>
             </BoxContainer>
         </BoxContainer>
         <PanelContainer StyleClasses="LowDivider"/>
         <BoxContainer Orientation="Horizontal" Margin="6 0 4 2" SeparationOverride="8">
             <Label Text="{Loc 'artillery-console-warning'}" StyleClasses="WindowFooterText" HorizontalExpand="True" ClipText="True"/>
-            <Label Text="{Loc 'adt-artillery-footer'}" StyleClasses="WindowFooterText" VerticalAlignment="Center"/>
             <TextureRect StyleClasses="NTLogoDark" Stretch="KeepAspectCentered" SetSize="19 19" VerticalAlignment="Center"/>
         </BoxContainer>
     </BoxContainer>

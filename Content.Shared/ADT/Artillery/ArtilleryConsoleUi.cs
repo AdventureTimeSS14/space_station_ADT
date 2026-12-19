@@ -2,6 +2,7 @@
 // Copyright (c) 2026 Adventure Space
 // Copyright (c) 2026 AdventureTimeSS14
 
+using System.Numerics;
 using Robust.Shared.Map;
 using Robust.Shared.Serialization;
 
@@ -114,6 +115,19 @@ public sealed class ArtilleryConsoleToggleMessage : BoundUserInterfaceMessage
 public enum ArtilleryConsoleUiKey
 {
     Key
+}
+
+public static class ArtilleryTargetLimits
+{
+    public const float MaxCoordinate = 50000f;
+
+    public static bool IsInBounds(Vector2 position)
+    {
+        return float.IsFinite(position.X) &&
+               float.IsFinite(position.Y) &&
+               MathF.Abs(position.X) <= MaxCoordinate &&
+               MathF.Abs(position.Y) <= MaxCoordinate;
+    }
 }
 
 [ByRefEvent]

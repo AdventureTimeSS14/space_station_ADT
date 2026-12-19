@@ -59,7 +59,7 @@ public sealed partial class ArtilleryConsoleWindow : FancyWindow, IComputerWindo
             if (!TryReadCoordinates(out var target))
                 return;
 
-            SetTarget(target, true);
+            SetTarget(target);
             _computerBoundUserInterface?.SendMessage(new ArtilleryConsoleFireMessage(target));
         };
         ToggleButton.OnToggled += _ => _computerBoundUserInterface?.SendMessage(new ArtilleryConsoleToggleMessage());
@@ -123,7 +123,6 @@ public sealed partial class ArtilleryConsoleWindow : FancyWindow, IComputerWindo
             ("required", MathF.Round(state.RequiredPower / 1000f, 1)));
         PowerBar.MaxValue = MathF.Max(state.RequiredPower, 1f);
         PowerBar.Value = Math.Clamp(state.ReceivedPower, 0f, PowerBar.MaxValue);
-        PowerBar.ToolTip = PowerLabel.Text;
 
         StatusLabel.Text = GetStatusText(state);
         StatusLabel.SetOnlyStyleClass(state.CanFire
@@ -187,11 +186,14 @@ public sealed partial class ArtilleryConsoleWindow : FancyWindow, IComputerWindo
         target = default;
         if (_selectedMap == MapId.Nullspace ||
             !float.TryParse(XCoordinate.Text.Replace(',', '.'), NumberStyles.Float, CultureInfo.InvariantCulture, out var x) ||
-            !float.TryParse(YCoordinate.Text.Replace(',', '.'), NumberStyles.Float, CultureInfo.InvariantCulture, out var y) ||
-            !float.IsFinite(x) || !float.IsFinite(y))
+            !float.TryParse(YCoordinate.Text.Replace(',', '.'), NumberStyles.Float, CultureInfo.InvariantCulture, out var y))
             return false;
 
-        target = new MapCoordinates(new Vector2(x, y), _selectedMap);
+        var position = new Vector2(x, y);
+        if (!ArtilleryTargetLimits.IsInBounds(position))
+            return false;
+
+        target = new MapCoordinates(position, _selectedMap);
         return true;
     }
 
