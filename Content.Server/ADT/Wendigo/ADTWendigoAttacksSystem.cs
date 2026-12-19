@@ -18,6 +18,7 @@ using Content.Shared.Throwing;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Map;
 using Robust.Shared.Physics;
+using Robust.Shared.Physics.Components;
 using Robust.Shared.Physics.Systems;
 using Robust.Shared.Player;
 using Robust.Shared.Random;
@@ -287,7 +288,7 @@ public sealed partial class ADTWendigoAttacksSystem : EntitySystem
         _candidates.Clear();
         foreach (var tile in ADTMegafaunaGeometry.RingTiles(focus, ent.Comp.StalkRepositionRadius))
         {
-            if (IsInsideArena(ent, tile))
+            if (IsInsideArena(ent, tile) && IsSpotClear(ent, tile))
                 _candidates.Add(tile);
         }
 
@@ -297,6 +298,20 @@ public sealed partial class ADTWendigoAttacksSystem : EntitySystem
         var dest = _random.Pick(_candidates);
         _transform.SetMapCoordinates(ent.Owner, dest);
         SpawnBlizzardBurst(ent, dest);
+    }
+
+    private bool IsSpotClear(Entity<ADTWendigoComponent> ent, MapCoordinates spot)
+    {
+        foreach (var entity in _lookup.GetEntitiesInRange<PhysicsComponent>(spot, 0.45f))
+        {
+            if (entity.Owner == ent.Owner || !entity.Comp.CanCollide || entity.Comp.BodyType != BodyType.Static)
+                continue;
+
+            if ((entity.Comp.CollisionLayer & (int) CollisionGroup.Impassable) != 0)
+                return false;
+        }
+
+        return true;
     }
 
     private void SpawnBlizzardBurst(Entity<ADTWendigoComponent> ent, MapCoordinates center)
@@ -334,12 +349,14 @@ public sealed partial class ADTWendigoAttacksSystem : EntitySystem
         if (dashDist < 0.5f)
             return false;
 
+        if (!_throwing.TryThrow(ent.Owner, dir * dashDist, ent.Comp.PounceSpeed, animated: false, playSound: false, doSpin: false, compensateFriction: true))
+            return false;
+
         _wendigo.EndStalk(ent);
         _pounceHit.Clear();
         ent.Comp.PounceUntil = _timing.CurTime + ent.Comp.PounceMaxDuration;
 
         _audio.PlayPvs(ent.Comp.PounceSound, ent);
-        _throwing.TryThrow(ent.Owner, dir * dashDist, ent.Comp.PounceSpeed, animated: false, playSound: false, doSpin: false, compensateFriction: true);
         return true;
     }
 
@@ -452,10 +469,21 @@ public sealed partial class ADTWendigoAttacksSystem : EntitySystem
 
             foreach (var light in _lookup.GetEntitiesInRange<PoweredLightComponent>(origin, ent.Comp.HowlRange))
             {
-                var blink = EnsureComp<BlinkingPoweredLightComponent>(light);
-                blink.StopBlinkingTime = _timing.CurTime + TimeSpan.FromSeconds(_random.NextFloat(ent.Comp.HowlLightFlickerMin, ent.Comp.HowlLightFlickerMax));
-                Dirty(light, blink);
-                _appearance.SetData(light, PoweredLightVisuals.Blinking, true);
+                var stopTime = _timing.CurTime + TimeSpan.FromSeconds(_random.NextFloat(ent.Comp.HowlLightFlickerMin, ent.Comp.HowlLightFlickerMax));
+                if (!TryComp<BlinkingPoweredLightComponent>(light, out var blink))
+                {
+                    blink = AddComp<BlinkingPoweredLightComponent>(light);
+                    blink.StopBlinkingTime = stopTime;
+                    Dirty(light, blink);
+                    _appearance.SetData(light, PoweredLightVisuals.Blinking, true);
+                    continue;
+                }
+
+                if (blink.StopBlinkingTime is { } existing && existing < stopTime)
+                {
+                    blink.StopBlinkingTime = stopTime;
+                    Dirty(light, blink);
+                }
             }
 
             _hitMobs.Clear();
@@ -482,8 +510,20 @@ public sealed partial class ADTWendigoAttacksSystem : EntitySystem
         if (origin.MapId == MapId.Nullspace || origin.MapId != targetCoords.MapId)
             return false;
 
-        if ((targetCoords.Position - origin.Position).Length() > ent.Comp.FeastRange * 1.4f)
+        var diff = targetCoords.Position - origin.Position;
+        var dist = diff.Length();
+        if (dist > ent.Comp.FeastRange * 1.4f)
             return false;
+
+        if (dist > 0.05f)
+        {
+            var ray = new CollisionRay(origin.Position, diff / dist, (int) CollisionGroup.Impassable);
+            foreach (var hit in _physics.IntersectRay(origin.MapId, ray, dist, ent.Owner, false))
+            {
+                if (hit.HitEntity != target)
+                    return false;
+            }
+        }
 
         _wendigo.EndStalk(ent);
         _audio.PlayPvs(ent.Comp.FeastSound, ent);

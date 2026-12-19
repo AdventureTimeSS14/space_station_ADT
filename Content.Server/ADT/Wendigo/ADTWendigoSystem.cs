@@ -349,7 +349,7 @@ public sealed partial class ADTWendigoSystem : EntitySystem
     {
         if (TryComp<InputMoverComponent>(ent, out var mover))
         {
-            if (mover.CurTickSprintMovement.LengthSquared() > 0.01f)
+            if (_timing.CurTick <= mover.LastInputTick && mover.CurTickSprintMovement.LengthSquared() > 0.01f)
             {
                 wishDir = Vector2.Normalize(mover.CurTickSprintMovement);
                 return true;
