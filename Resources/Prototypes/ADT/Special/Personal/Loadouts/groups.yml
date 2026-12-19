@@ -58,6 +58,7 @@
   - ADTPlushieWinter
   - ADTPlushieNiko
   - ADTPlushieSupernova
+  - ADTPlushieHealer
 
 - type: loadoutGroup
   id: ADTPersonalLoadoutSecurity
