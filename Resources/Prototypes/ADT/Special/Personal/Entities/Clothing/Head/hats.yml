@@ -297,7 +297,7 @@
   suffix: Personal, Kirill1004
   components:
   - type: Sprite
-    sprite: ADT/Special/Personal/Kirill1004/bluesheldсapitanhat.rsi
+    sprite: ADT/Special/Personal/Kirill1004/blueshield_captainhat.rsi
     state: icon
   - type: Clothing
-    sprite: ADT/Special/Personal/Kirill1004/bluesheldсapitanhat.rsi
+    sprite: ADT/Special/Personal/Kirill1004/blueshield_captainhat.rsi
