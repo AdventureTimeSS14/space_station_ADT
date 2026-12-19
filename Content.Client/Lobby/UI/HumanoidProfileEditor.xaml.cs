@@ -308,6 +308,7 @@ namespace Content.Client.Lobby.UI
             // ADT Species Window end
 
             InitializeBodyTypes(); // ADT-Tweak
+            InitializeHeight(); // ADT-Tweak
 
             #region Skin
 
@@ -575,6 +576,7 @@ namespace Content.Client.Lobby.UI
             UpdateSaveButton();
             UpdateMarkings();
             UpdateBodyTypeControls(); // ADT-Tweak
+            UpdateHeightControls(); // ADT-Tweak
             UpdateTTSVoicesControls(); // ADT-Tweak
             UpdateBarkVoicesControls(); // ADT Barks
 

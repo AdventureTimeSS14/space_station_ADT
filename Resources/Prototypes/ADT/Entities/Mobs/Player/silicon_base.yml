@@ -374,3 +374,4 @@
       includeExamine: false
     - type: Blindable
     - type: SpeechBarks
+    - type: HandEmotes

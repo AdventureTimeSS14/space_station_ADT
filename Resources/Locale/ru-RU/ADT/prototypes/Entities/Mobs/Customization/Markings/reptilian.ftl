@@ -154,5 +154,7 @@ marking-ADTLizardHornsKoboldEarspiercings-horns_kobold_ears = Уши
 marking-ADTLizardHornsKoboldEarspiercings-horns_kobold_ears_piercings = Пирсинг
 marking-ADTReptilianAntennaDune = Унатх, антенны (Дюна)
 marking-ADTReptilianAntennaDune-dune_antenna = Антенны
+marking-ADTReptilianAntennaDune-dune_antenna_marks = Хитин
 marking-ADTReptilianAntennaFullheadDune = Унатх, большие антенны (Дюна)
 marking-ADTReptilianAntennaFullheadDune-dune_fullhead_antenna = Антенны
+marking-ADTReptilianAntennaFullheadDune-dune_fullhead_antenna_marks = Хитин

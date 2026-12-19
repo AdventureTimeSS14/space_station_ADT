@@ -152,11 +152,6 @@
     languages:
       GalacticCommon: Speak
       Arachnid: Speak
-  - type: SizeAttributeWhitelist # Frontier
-    tall: true
-    tallscale: 1.15
-    short: true
-    shortscale: 0.98
   - type: NightVision
     innate: true
     shader: ADTModernNightVisionShader

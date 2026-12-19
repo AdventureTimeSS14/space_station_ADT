@@ -173,11 +173,6 @@
       GalacticCommon: Speak
       RootSpeak: Speak
       DionaCollectiveMind: Speak
-  - type: SizeAttributeWhitelist
-    tall: true
-    tallscale: 1.08
-    short: true
-    shortscale: 0.92
   - type: CollectiveMindRank
   # ADT-Tweak end
   - type: Vocal

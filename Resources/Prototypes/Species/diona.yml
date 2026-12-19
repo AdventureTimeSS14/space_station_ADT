@@ -14,6 +14,9 @@
   sexes:
   - Unsexed
   # ADT start
+  minHeight: 0.92
+  maxHeight: 1.08
+  baseHeight: 185
   shortDesc: species-short-desc-diona
   description: "/ServerInfo/ADT/SpeciesDescriptions/Diona.xml"
   pros:

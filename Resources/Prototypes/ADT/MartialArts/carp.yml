@@ -27,6 +27,9 @@
   - carp-saying-see
   - carp-saying-time
   - carp-saying-cowabunga
+  projectileParry:
+    catchChance: 0.9
+    deflectChance: 0.3
 
 - type: comboList
   id: SleepingCarpMoves

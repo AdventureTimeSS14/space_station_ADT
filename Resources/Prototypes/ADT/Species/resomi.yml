@@ -3,6 +3,9 @@
   name: species-name-resomi
   roundStart: true
   prototype: MobResomi
+  minHeight: 0.9
+  maxHeight: 1.1
+  baseHeight: 110
   shortDesc: species-short-desc-resomi
   defaultSkinTone: "#faf7f7"
   maleFirstNames: names_resomi_male

@@ -191,7 +191,7 @@ public sealed partial class SpeciesWindow : FancyWindow
         }
 
         var proto = _proto.Index(protoId);
-        var job = Profile.JobPriorities.Where(x => x.Value == JobPriority.High).First().Key;
+        var job = _uIController.GetPreferredJob(Profile);
         CurrentSpecies = protoId;
 
         var previewProfile = Profile;
@@ -211,10 +211,10 @@ public sealed partial class SpeciesWindow : FancyWindow
             _ => strategy.ClosestSkinColor(new Color(_random.NextFloat(1), _random.NextFloat(1), _random.NextFloat(1), 1)),
         };
 
-        var mob = _uIController.LoadProfileEntity(previewProfile, _proto.Index(job), false);  // Раздетый моб
+        var mob = _uIController.LoadProfileEntity(previewProfile, job, false);  // Раздетый моб
         Mob.SetEntity(mob);
 
-        var loadoutMob = _uIController.LoadProfileEntity(previewProfile, _proto.Index(job), true);    // Моб в одежде должности
+        var loadoutMob = _uIController.LoadProfileEntity(previewProfile, job, true);    // Моб в одежде должности
         JobLoadout.SetEntity(loadoutMob);
 
         Select.Disabled = Profile.Species == protoId;

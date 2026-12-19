@@ -1,5 +1,5 @@
 ent-ActionDissociativeManifest = Проявиться
-    .desc = Выйти из тела хозяина или вернуться обратно. Снаружи вас видит только хозяин.
+    .desc = Выйти из тела хозяина в выбранную точку рядом с ним или вернуться обратно. Снаружи вас видит только хозяин.
 ent-ActionDissociativeFront = Перехватить контроль
     .desc = Забрать тело хозяина себе на время.
 ent-ActionDissociativeRelease = Вернуть контроль
@@ -9,6 +9,7 @@ ent-ActionDissociativeSetup = Настроить личность
 
 dissociative-not-in-control = Сейчас телом управляете не вы.
 dissociative-manifest-host-contained = Хозяин заперт, выйти не получится.
+dissociative-manifest-too-far = Отсюда до этого места не дотянуться.
 dissociative-manifest-host-dead = Тело хозяина мертво, выйти не получится.
 dissociative-front-cooldown = Вы ещё не набрались сил. Осталось примерно { $minutes } мин.
 dissociative-front-suppressed = Таблетки глушат вас, пробиться не выходит.

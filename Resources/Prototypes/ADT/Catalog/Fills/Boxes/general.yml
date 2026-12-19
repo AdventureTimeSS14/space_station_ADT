@@ -1,0 +1,34 @@
+- type: entity
+  parent: BoxCardboard
+  abstract: true
+  id: ADTBoxCardboardEmergencyBase
+  name: cardboard box
+  description: A cardboard box for storing things.
+  components:
+  - type: Item
+    sprite: Objects/Storage/boxes.rsi
+    size: Large
+    shape:
+    - 0,0,1,1
+  - type: Storage
+    maxItemSize: Small
+    grid:
+    - 0,0,2,2
+    whitelist:
+      tags:
+      - ADTMedipen
+      - CableCoil
+      - DrinkBottle
+      - Flare
+      - FoodSnack
+      - Fruit
+      - Inflatable
+      - FireExtinguisher
+      - ADTFlareGun
+      components:
+      - BreathMask
+      - Edible
+      - GasTank
+      - PowerCell
+      - Welder
+

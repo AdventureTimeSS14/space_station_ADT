@@ -122,7 +122,6 @@
         acts: ["Destruction"]
   # ADT-tweak-Start
   - type: ADTNoWideAttack
-  - type: Grabbable
   - type: ADTMech
   - type: PointLight
     enabled: false

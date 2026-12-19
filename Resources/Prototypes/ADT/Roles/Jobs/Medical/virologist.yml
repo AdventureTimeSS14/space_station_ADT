@@ -15,11 +15,12 @@
   - Medical
   - Chemistry
   - Maintenance
+  - Virology
 
 - type: startingGear
   id: ADTVirologistGear
   equipment:
-    id: VirologistPDA
+    id: ADTVirologistPDA
     ears: ClothingHeadsetMedical
     eyes: ADTClothingEyesHudVirology
     belt: ADTBioBag

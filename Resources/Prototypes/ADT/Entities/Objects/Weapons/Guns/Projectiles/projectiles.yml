@@ -246,6 +246,7 @@
         mask:
         - Opaque
   - type: KnockdownOnCollide
+    drop: true
   - type: BlurOnCollide
   - type: StaminaDamageOnCollide
     damage: 65
@@ -281,6 +282,7 @@
         mask:
         - Opaque
   - type: KnockdownOnCollide
+    drop: false
   - type: BlurOnCollide
   - type: TimedDespawn
     lifetime: 0.1

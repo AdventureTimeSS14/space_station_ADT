@@ -5,7 +5,7 @@
   groupWhitelist: [ Human ]
   sponsorOnly: true
   sprites:
-    - sprite: ADT/Mobs/Customization/Demon/horns.rsi
+    - sprite: ADT/Mobs/Customization/Demon/demon_horns.rsi
       state: durak
 
 - type: marking
@@ -14,7 +14,7 @@
   groupWhitelist: [ Human ]
   sponsorOnly: true
   sprites:
-    - sprite: ADT/Mobs/Customization/Demon/horns.rsi
+    - sprite: ADT/Mobs/Customization/Demon/demon_horns.rsi
       state: horn1
 
 - type: marking
@@ -23,7 +23,7 @@
   groupWhitelist: [ Human ]
   sponsorOnly: true
   sprites:
-    - sprite: ADT/Mobs/Customization/Demon/horns.rsi
+    - sprite: ADT/Mobs/Customization/Demon/demon_horns.rsi
       state: horn2
 
 - type: marking
@@ -32,7 +32,7 @@
   groupWhitelist: [ Human ]
   sponsorOnly: true
   sprites:
-    - sprite: ADT/Mobs/Customization/Demon/horns.rsi
+    - sprite: ADT/Mobs/Customization/Demon/demon_horns.rsi
       state: horn3
 
 - type: marking
@@ -41,7 +41,7 @@
   groupWhitelist: [ Human ]
   sponsorOnly: true
   sprites:
-    - sprite: ADT/Mobs/Customization/Demon/horns.rsi
+    - sprite: ADT/Mobs/Customization/Demon/demon_horns.rsi
       state: horn4
 
 - type: marking
@@ -50,7 +50,7 @@
   groupWhitelist: [ Human ]
   sponsorOnly: true
   sprites:
-    - sprite: ADT/Mobs/Customization/Demon/horns.rsi
+    - sprite: ADT/Mobs/Customization/Demon/demon_horns.rsi
       state: horn5
 
 - type: marking
@@ -59,7 +59,7 @@
   groupWhitelist: [ Human ]
   sponsorOnly: true
   sprites:
-    - sprite: ADT/Mobs/Customization/Demon/horns.rsi
+    - sprite: ADT/Mobs/Customization/Demon/demon_horns.rsi
       state: horn6
 
 - type: marking
@@ -68,7 +68,7 @@
   groupWhitelist: [ Human ]
   sponsorOnly: true
   sprites:
-    - sprite: ADT/Mobs/Customization/Demon/horns.rsi
+    - sprite: ADT/Mobs/Customization/Demon/demon_horns.rsi
       state: lord
 
 - type: marking
@@ -77,7 +77,7 @@
   groupWhitelist: [ Human ]
   sponsorOnly: true
   sprites:
-    - sprite: ADT/Mobs/Customization/Demon/horns.rsi
+    - sprite: ADT/Mobs/Customization/Demon/demon_horns.rsi
       state: oldpain
 
 - type: marking
@@ -86,7 +86,7 @@
   groupWhitelist: [ Human ]
   sponsorOnly: true
   sprites:
-    - sprite: ADT/Mobs/Customization/Demon/horns.rsi
+    - sprite: ADT/Mobs/Customization/Demon/demon_horns.rsi
       state: tavrhorn
 
 - type: marking
@@ -95,7 +95,7 @@
   groupWhitelist: [ Human ]
   sponsorOnly: true
   sprites:
-    - sprite: ADT/Mobs/Customization/Demon/horns.rsi
+    - sprite: ADT/Mobs/Customization/Demon/demon_horns.rsi
       state: telehorn
 
 - type: marking
@@ -104,6 +104,6 @@
   groupWhitelist: [ Human ]
   sponsorOnly: true
   sprites:
-    - sprite: ADT/Mobs/Customization/Demon/horns.rsi
+    - sprite: ADT/Mobs/Customization/Demon/demon_horns.rsi
       state: vampirehorn
 # рога аркан но для людей, спонсорский контент

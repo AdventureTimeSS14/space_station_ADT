@@ -192,8 +192,7 @@ public sealed partial class SchizophreniaSystem
         if (!_hallucinationQuery.HasComp(args.Source))
             return;
 
-        if (HasComp<RadioMicrophoneComponent>(ent) || HasComp<ADTTunableRadioComponent>(ent))
-            args.Cancel();
+        args.Cancel();
     }
 
     private void OnListenerCanHearVoice(Entity<ActorComponent> ent, ref CanHearVoiceEvent args)

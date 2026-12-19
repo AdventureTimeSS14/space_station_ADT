@@ -9,10 +9,6 @@
 
 namespace Content.Shared.ADT.Vampire.Components;
 
-/// <summary>
-/// Just a chill guy.
-/// Defines an entity as a beacon of the soul.
-/// </summary>
 [RegisterComponent]
 public sealed partial class BeaconSoulComponent : Component
 {

@@ -907,7 +907,7 @@
         - ADTSmugglerBossGearBlast
         - ADTSmugglerBossGearIncendiary
         - ADTSmugglerBossGearShrapnel
-        - ADTSmugglerBossGearUranium
+        # - ADTSmugglerBossGearUranium
     - type: HTN
       rootTask:
         task: ADTExpeditionHumanoidCompound
