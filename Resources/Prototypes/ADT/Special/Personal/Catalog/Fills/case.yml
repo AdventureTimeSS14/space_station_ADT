@@ -470,7 +470,7 @@
         - id: ADTClothingUnderwearGlide
         - id: ADTSpawnCubeGlideBelt
   
-  - type: entity
+- type: entity
   id: ADTBriefcaseBrownBlueShieldKirill1004
   name: climber briefcase
   parent: BriefcaseBrown
