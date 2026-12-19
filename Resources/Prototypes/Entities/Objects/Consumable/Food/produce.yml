@@ -902,6 +902,7 @@
     flavors:
       - tomato
   - type: Solution
+    maxVol: 15 # ADT-Tweak its nerf?
     solution:
       reagents:
       - ReagentId: Nutriment
