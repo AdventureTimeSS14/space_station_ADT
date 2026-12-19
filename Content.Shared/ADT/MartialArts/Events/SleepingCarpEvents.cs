@@ -6,6 +6,7 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization;
 
 namespace Content.Shared.ADT.MartialArts;
@@ -33,11 +34,8 @@ public sealed partial class SleepingCarpGrabHarmPerformedEvent : EntityEventArgs
 public sealed partial class SleepingCarpThroatRipPerformedEvent : EntityEventArgs
 {
     [DataField]
+    public EntProtoId MuteEffect = "StatusEffectMuted";
+
+    [DataField]
     public TimeSpan EffectTime = TimeSpan.FromSeconds(8);
 }
-
-[Serializable,NetSerializable]
-public sealed class SleepingCarpSaying(LocId saying) : EntityEventArgs
-{
-    public LocId Saying = saying;
-};

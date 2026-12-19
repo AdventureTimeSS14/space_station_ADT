@@ -17,6 +17,7 @@
 
 using Content.Shared.Changeling.Components;
 using Content.Shared.ADT.MartialArts;
+using Content.Shared.Chat;
 using Content.Shared.Damage;
 using Content.Shared.FixedPoint;
 using Content.Shared.IdentityManagement;
@@ -28,7 +29,8 @@ using Content.Shared.Weapons.Reflect;
 using Robust.Shared.Audio;
 using Content.Shared.ADT.CustomFactionIcons;
 using Content.Shared.Damage.Prototypes;
-using Content.Shared.Chat;
+using Robust.Shared.Random;
+
 namespace Content.Shared.ADT.MartialArts;
 
 public partial class SharedMartialArtsSystem
@@ -137,8 +139,7 @@ public partial class SharedMartialArtsSystem
         SaySleepingCarp(ent, proto.MartialArtsForm, downed);
 
         DoDamage(ent, target, proto.DamageType, proto.ExtraDamage, out _);
-        if (_hands.TryGetActiveItem(target, out var activeItem) && activeItem.HasValue)
-            _hands.TryDrop(target, activeItem.Value);
+        _hands.TryDrop(target);
 
         _audio.PlayPvs(new SoundPathSpecifier("/Audio/Weapons/genhit3.ogg"), target);
         ComboPopup(ent, target, proto.Name);
@@ -187,8 +188,7 @@ public partial class SharedMartialArtsSystem
 
         DoDamage(ent, target, proto.DamageType, proto.ExtraDamage, out _);
         _stamina.TakeStaminaDamage(target, proto.StaminaDamage, source: ent);
-        var blockedBreathingComponent = EnsureComp<KravMagaBlockedBreathingComponent>(target);
-        blockedBreathingComponent.BlockedTime = _timing.CurTime + args.BlockedBreathingTime;
+        BlockBreathing(target, args.BlockedBreathingTime);
 
         _audio.PlayPvs(new SoundPathSpecifier("/Audio/Weapons/genhit3.ogg"), target);
         ComboPopup(ent, target, proto.Name);
@@ -204,18 +204,10 @@ public partial class SharedMartialArtsSystem
 
         SaySleepingCarp(ent, proto.MartialArtsForm, downed);
 
-        if (_hands.TryGetActiveItem(target, out var activeItem) && activeItem.HasValue)
-            _hands.TryDrop(target, activeItem.Value);
-
+        _hands.TryDrop(target);
         DoDamage(ent, target, proto.DamageType, proto.ExtraDamage, out _);
-
-        _newStatus.TryUpdateStatusEffectDuration(
-            target,
-            "StatusEffectMuted",
-            args.EffectTime);
-
-        var blockedBreathingComponent = EnsureComp<KravMagaBlockedBreathingComponent>(target);
-        blockedBreathingComponent.BlockedTime = _timing.CurTime + args.EffectTime;
+        _newStatus.TryUpdateStatusEffectDuration(target, args.MuteEffect, args.EffectTime);
+        BlockBreathing(target, args.EffectTime);
 
         _audio.PlayPvs(new SoundPathSpecifier("/Audio/Weapons/genhit3.ogg"), target);
         ComboPopup(ent, target, proto.Name);
@@ -230,16 +222,12 @@ public partial class SharedMartialArtsSystem
         var sayings = targetDowned && martialArtProto.RandomSayingsDowned.Count > 0
             ? martialArtProto.RandomSayingsDowned
             : martialArtProto.RandomSayings;
+
         if (sayings.Count == 0)
             return;
 
-        var saying = sayings[_random.Next(sayings.Count)];
-
-        _sharedChat.TrySendInGameICMessage(
-            user,
-            Loc.GetString(saying),
-            InGameICChatType.Speak,
-            hideChat: false);
+        var saying = Loc.GetString(_random.Pick(sayings));
+        _chat.TrySendInGameICMessage(user, saying, InGameICChatType.Speak, hideChat: false);
     }
 
     #endregion

@@ -12,7 +12,6 @@ using System.Diagnostics.CodeAnalysis;
 using Content.Shared.ADT.MartialArts;
 using Content.Shared.Alert;
 using Content.Shared.Damage;
-using Content.Shared.Eye.Blinding.Systems;
 using Content.Shared.Interaction.Events;
 using Content.Shared.Mobs;
 using Content.Shared.Mobs.Components;
@@ -233,16 +232,13 @@ public abstract partial class SharedMartialArtsSystem
         _stun.TryKnockdown(target, TimeSpan.FromSeconds(proto.ParalyzeTime), true, true, proto.DropItems);
         DoDamage(ent, target, proto.DamageType, proto.ExtraDamage * GetDamageMultiplier(ent), out _);
 
-        foreach (var item in _hands.EnumerateHeld(target).ToList())
-            _hands.TryDrop(target, item);
-
         var ninjaPos = _transform.GetMapCoordinates(ent).Position;
         var targetPos = _transform.GetMapCoordinates(target).Position;
         var dir = ninjaPos - targetPos;
         if (dir.LengthSquared() > 0)
             dir /= dir.Length();
 
-        _grabThrown.Throw(target, ent, dir, proto.ThrownSpeed, behavior: proto.DropItems);
+        _grabThrown.Throw(target, ent, dir, proto.ThrownSpeed);
         _audio.PlayPvs(args.Sound, target);
         ComboPopup(ent, target, proto.Name);
         ent.Comp.LastAttacks.Clear();
@@ -270,9 +266,7 @@ public abstract partial class SharedMartialArtsSystem
         ent.Comp.LastAttacks.Clear();
     }
 
-    private void OnNinjutsuSleeperHold(
-        Entity<CanPerformComboComponent> ent,
-        ref NinjutsuSleeperHoldPerformedEvent args)
+    private void OnNinjutsuSleeperHold(Entity<CanPerformComboComponent> ent, ref NinjutsuSleeperHoldPerformedEvent args)
     {
         if (!_proto.TryIndex(ent.Comp.BeingPerformed, out var proto)
             || !TryUseMartialArt(ent, proto, out var target, out var downed))
@@ -280,18 +274,12 @@ public abstract partial class SharedMartialArtsSystem
 
         if (downed)
         {
-            _newStatus.TryUpdateStatusEffectDuration(
-                target,
-                "StatusEffectForcedSleeping",
-                TimeSpan.FromSeconds(7));
+            _newStatus.TryUpdateStatusEffectDuration(target, args.SleepEffect, args.SleepTime);
         }
         else
         {
             DoDamage(ent, target, proto.DamageType, proto.ExtraDamage, out _);
-            _newStatus.TrySetStatusEffectDuration(
-                target,
-                BlindnessSystem.BlindingStatusEffect,
-                TimeSpan.FromSeconds(3));
+            _newStatus.TryUpdateStatusEffectDuration(target, args.BlindnessEffect, args.BlindnessTime);
         }
 
         _audio.PlayPvs(args.Sound, target);
@@ -307,14 +295,12 @@ public abstract partial class SharedMartialArtsSystem
 
         if (downed)
         {
-            _stamina.TakeStaminaDamage(target, proto.StaminaDamage);
+            _stamina.TakeStaminaDamage(target, proto.StaminaDamage, source: ent);
         }
         else
         {
-            _newStatus.TryUpdateStatusEffectDuration(target, "StatusEffectMuted", args.EffectTime);
-
-            var blockedBreathingComponent = EnsureComp<KravMagaBlockedBreathingComponent>(target);
-            blockedBreathingComponent.BlockedTime = _timing.CurTime + args.EffectTime;
+            _newStatus.TryUpdateStatusEffectDuration(target, args.MuteEffect, args.EffectTime);
+            BlockBreathing(target, args.EffectTime);
         }
 
         _audio.PlayPvs(args.Sound, target);

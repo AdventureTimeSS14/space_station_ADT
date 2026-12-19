@@ -48,9 +48,6 @@ public sealed partial class ComboPrototype : IPrototype
     [DataField]
     public int ParalyzeTime;
 
-    /// <summary>
-    /// Stun time in seconds.
-    /// </summary>
     [DataField]
     public int StunTime;
 
@@ -78,9 +75,6 @@ public sealed partial class ComboPrototype : IPrototype
     [DataField]
     public string DamageType = "Blunt";
 
-    /// <summary>
-    /// Whether this combo ignores the target's damage resistances.
-    /// </summary>
     [DataField]
     public bool IgnoreResistances;
 

@@ -36,6 +36,7 @@ using Content.Shared.ADT.BackStab;
 using Content.Shared.ActionBlocker;
 using Content.Shared.Actions;
 using Content.Shared.Alert;
+using Content.Shared.Chat;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Events;
 using Content.Shared.Damage.Systems;
@@ -66,7 +67,6 @@ using Content.Shared.Weapons.Ranged.Events;
 using Content.Shared.Whitelist;
 using Content.Shared.Administration.Logs;
 using Content.Shared.Database;
-using Content.Shared.Chat;
 using Robust.Shared.Audio;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Network;
@@ -125,7 +125,7 @@ public abstract partial class SharedMartialArtsSystem : EntitySystem
     [Dependency] private readonly ThrownItemSystem _thrownItem = default!;
     [Dependency] private readonly EntityWhitelistSystem _whitelist = default!;
     [Dependency] private readonly SharedPhysicsSystem _physics = default!;
-    [Dependency] private readonly SharedChatSystem _sharedChat = default!;
+    [Dependency] private readonly SharedChatSystem _chat = default!;
 
     public static readonly EntProtoId MartsGenericSlow = "MartialArtsGenericSlowdownEffect";
 
@@ -704,6 +704,14 @@ public abstract partial class SharedMartialArtsSystem : EntitySystem
         }
 
         _damageable.TryChangeDamage(target, damage, ignoreResistances: ignoreResistances, origin: ent);
+    }
+
+    private void BlockBreathing(EntityUid target, TimeSpan duration)
+    {
+        var blocked = EnsureComp<KravMagaBlockedBreathingComponent>(target);
+        var endTime = _timing.CurTime + duration;
+        if (blocked.BlockedTime < endTime)
+            blocked.BlockedTime = endTime;
     }
 
     #endregion
