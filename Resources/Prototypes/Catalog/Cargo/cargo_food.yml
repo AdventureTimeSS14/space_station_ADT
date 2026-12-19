@@ -1,9 +1,5 @@
 - type: cargoProduct
   id: FoodPizza
-  # ADT-Tweak start
-  corporation: ADTKosmologistika
-  requiredReputationLevel: -3
-  # ADT-Tweak end
   icon:
     sprite: Objects/Consumable/Food/Baked/pizza.rsi
     state: margherita-slice
@@ -14,10 +10,6 @@
 
 - type: cargoProduct
   id: FoodMRE
-  # ADT-Tweak start
-  corporation: ADTKosmologistika
-  requiredReputationLevel: -3
-  # ADT-Tweak end
   icon:
     sprite: Objects/Consumable/Food/snacks.rsi
     state: nutribrick
@@ -28,10 +20,6 @@
 
 - type: cargoProduct
   id: FoodSoftdrinks
-  # ADT-Tweak start
-  corporation: ADTKosmologistika
-  requiredReputationLevel: -3
-  # ADT-Tweak end
   icon:
     sprite: Objects/Consumable/Drinks/cola.rsi
     state: icon
@@ -42,10 +30,6 @@
 
 - type: cargoProduct
   id: FoodHappyHonkMeals
-  # ADT-Tweak start
-  corporation: ADTKosmologistika
-  requiredReputationLevel: -3
-  # ADT-Tweak end
   icon:
     sprite: Objects/Consumable/Food/burger.rsi
     state: bigbite
@@ -56,10 +40,6 @@
 
 - type: cargoProduct
   id: FoodIceCream
-  # ADT-Tweak start
-  corporation: ADTKosmologistika
-  requiredReputationLevel: -3
-  # ADT-Tweak end
   icon:
     sprite: Objects/Consumable/Food/frozen.rsi
     state: sandwich
@@ -70,10 +50,6 @@
 
 - type: cargoProduct
   id: FoodSnowcone
-  # ADT-Tweak start
-  corporation: ADTKosmologistika
-  requiredReputationLevel: -3
-  # ADT-Tweak end
   icon:
     sprite: Objects/Consumable/Food/frozen.rsi
     state: cone

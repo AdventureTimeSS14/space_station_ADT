@@ -1,7 +1,5 @@
 - type: cargoProduct
   id: MaterialModCore
-  corporation: ADTBioTech
-  requiredReputationLevel: -3
   icon:
     sprite: ADT/Objects/Specific/Modsuits/modcore_construction.rsi
     state: mod-core-standard
@@ -12,8 +10,6 @@
 
 - type: cargoProduct
   id: MaterialCopper
-  corporation: ADTHephaestus
-  requiredReputationLevel: -3
   icon:
     sprite: Objects/Materials/ingots.rsi
     state: copper_3
@@ -24,8 +20,6 @@
 
 - type: cargoProduct
   id: MaterialZinc
-  corporation: ADTHephaestus
-  requiredReputationLevel: -3
   icon:
     sprite: ADT/Objects/Materials/Sheets/metal.rsi
     state: zinc_3
@@ -36,8 +30,6 @@
 
 - type: cargoProduct
   id: MaterialLead
-  corporation: ADTHephaestus
-  requiredReputationLevel: -3
   icon:
     sprite: ADT/Objects/Materials/Sheets/metal.rsi
     state: lead_3
@@ -48,8 +40,6 @@
 
 - type: cargoProduct
   id: MaterialMarble
-  corporation: ADTHephaestus
-  requiredReputationLevel: -3
   icon:
     sprite: ADT/Objects/Materials/marble.rsi
     state: marblemat3
@@ -60,8 +50,6 @@
 
 - type: cargoProduct
   id: MaterialWood
-  corporation: ADTHephaestus
-  requiredReputationLevel: -3
   icon:
     sprite: Objects/Materials/materials.rsi
     state: wood_3

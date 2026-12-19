@@ -2,10 +2,6 @@
 
 - type: cargoProduct
   id: FunInstrumentsVariety
-  # ADT-Tweak start
-  corporation: ADTKosmologistika
-  requiredReputationLevel: -3
-  # ADT-Tweak end
   icon:
     sprite: Objects/Fun/Instruments/accordion.rsi
     state: icon
@@ -16,10 +12,6 @@
 
 - type: cargoProduct
   id: FunInstrumentsBrass
-  # ADT-Tweak start
-  corporation: ADTKosmologistika
-  requiredReputationLevel: -3
-  # ADT-Tweak end
   icon:
     sprite: Objects/Fun/Instruments/trumpet.rsi
     state: icon
@@ -30,10 +22,6 @@
 
 - type: cargoProduct
   id: FunInstrumentsString
-  # ADT-Tweak start
-  corporation: ADTKosmologistika
-  requiredReputationLevel: -3
-  # ADT-Tweak end
   icon:
     sprite: Objects/Fun/Instruments/bassguitar.rsi
     state: icon
@@ -44,10 +32,6 @@
 
 - type: cargoProduct
   id: FunInstrumentsWoodwind
-  # ADT-Tweak start
-  corporation: ADTKosmologistika
-  requiredReputationLevel: -3
-  # ADT-Tweak end
   icon:
     sprite: Objects/Fun/Instruments/harmonica.rsi
     state: icon
@@ -58,10 +42,6 @@
 
 - type: cargoProduct
   id: FunInstrumentsKeyedPercussion
-  # ADT-Tweak start
-  corporation: ADTKosmologistika
-  requiredReputationLevel: -3
-  # ADT-Tweak end
   icon:
     sprite: Objects/Fun/Instruments/h_synthesizer.rsi
     state: icon
@@ -72,10 +52,6 @@
 
 - type: cargoProduct
   id: FunInstrumentsSpecial
-  # ADT-Tweak start
-  corporation: ADTKosmologistika
-  requiredReputationLevel: -3
-  # ADT-Tweak end
   icon:
     sprite: Objects/Fun/Instruments/gunpet.rsi
     state: icon
@@ -86,10 +62,6 @@
 
 - type: cargoProduct
   id: FunInstrumentsRandom
-  # ADT-Tweak start
-  corporation: ADTKosmologistika
-  requiredReputationLevel: -3
-  # ADT-Tweak end
   icon:
     sprite: Objects/Fun/Instruments/h_synthesizer.rsi
     state: randomsynth
@@ -102,10 +74,6 @@
 
 - type: cargoProduct
   id: ChurchOrganInstrument
-  # ADT-Tweak start
-  corporation: ADTKosmologistika
-  requiredReputationLevel: -3
-  # ADT-Tweak end
   icon:
     sprite: Objects/Fun/Instruments/structureinstruments.rsi
     state: church-organ
@@ -116,10 +84,6 @@
 
 - type: cargoProduct
   id: PianoInstrument
-  # ADT-Tweak start
-  corporation: ADTKosmologistika
-  requiredReputationLevel: -3
-  # ADT-Tweak end
   icon:
     sprite: Objects/Fun/Instruments/structureinstruments.rsi
     state: piano
@@ -130,10 +94,6 @@
 
 - type: cargoProduct
   id: UprightPianoInstrument
-  # ADT-Tweak start
-  corporation: ADTKosmologistika
-  requiredReputationLevel: -3
-  # ADT-Tweak end
   icon:
     sprite: Objects/Fun/Instruments/structureinstruments.rsi
     state: piano-upright
@@ -144,10 +104,6 @@
 
 - type: cargoProduct
   id: VibraphoneInstrument
-  # ADT-Tweak start
-  corporation: ADTKosmologistika
-  requiredReputationLevel: -3
-  # ADT-Tweak end
   icon:
     sprite: Objects/Fun/Instruments/structureinstruments.rsi
     state: vibraphone
@@ -158,10 +114,6 @@
 
 - type: cargoProduct
   id: MarimbaInstrument
-  # ADT-Tweak start
-  corporation: ADTKosmologistika
-  requiredReputationLevel: -3
-  # ADT-Tweak end
   icon:
     sprite: Objects/Fun/Instruments/structureinstruments.rsi
     state: marimba
@@ -172,10 +124,6 @@
 
 - type: cargoProduct
   id: TubaInstrument
-  # ADT-Tweak start
-  corporation: ADTKosmologistika
-  requiredReputationLevel: -3
-  # ADT-Tweak end
   icon:
     sprite: Objects/Fun/Instruments/structureinstruments.rsi
     state: tuba
@@ -186,10 +134,6 @@
 
 - type: cargoProduct
   id: HarpInstrument
-  # ADT-Tweak start
-  corporation: ADTKosmologistika
-  requiredReputationLevel: -3
-  # ADT-Tweak end
   icon:
     sprite: Objects/Fun/Instruments/structureinstruments.rsi
     state: harp
@@ -200,10 +144,6 @@
 
 - type: cargoProduct
   id: TimpaniInstrument
-  # ADT-Tweak start
-  corporation: ADTKosmologistika
-  requiredReputationLevel: -3
-  # ADT-Tweak end
   icon:
     sprite: Objects/Fun/Instruments/structureinstruments.rsi
     state: timpani
@@ -214,10 +154,6 @@
 
 - type: cargoProduct
   id: TaikoInstrument
-  # ADT-Tweak start
-  corporation: ADTKosmologistika
-  requiredReputationLevel: -3
-  # ADT-Tweak end
   icon:
     sprite: Objects/Fun/Instruments/structureinstruments.rsi
     state: taiko
@@ -228,10 +164,6 @@
 
 - type: cargoProduct
   id: ContrabassInstrument
-  # ADT-Tweak start
-  corporation: ADTKosmologistika
-  requiredReputationLevel: -3
-  # ADT-Tweak end
   icon:
     sprite: Objects/Fun/Instruments/structureinstruments.rsi
     state: contrabass
@@ -242,24 +174,16 @@
 
 - type: cargoProduct
   id: MinimoogInstrument
-  # ADT-Tweak start
-  corporation: ADTKosmologistika
-  requiredReputationLevel: -3
-  # ADT-Tweak end
   icon:
     sprite: Objects/Fun/Instruments/structureinstruments.rsi
     state: minimoog
-  product: ADTCrateMinimoogInstrument # ADT-Tweak
+  product: MinimoogInstrument
   cost: 750
   category: cargoproduct-category-name-instruments
   group: market
 
 - type: cargoProduct
   id: TomDrumsInstrument
-  # ADT-Tweak start
-  corporation: ADTKosmologistika
-  requiredReputationLevel: -3
-  # ADT-Tweak end
   icon:
     sprite: Objects/Fun/Instruments/structureinstruments.rsi
     state: toms
@@ -270,10 +194,6 @@
 
 - type: cargoProduct
   id: BigDrumsInstrument
-  # ADT-Tweak start
-  corporation: ADTKosmologistika
-  requiredReputationLevel: -3
-  # ADT-Tweak end
   icon:
     sprite: Objects/Fun/Instruments/structureinstruments.rsi
     state: drum

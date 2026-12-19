@@ -18,7 +18,6 @@
         Security: [ ]
         Service: [ ]
     - type: StationCargoBountyDatabase
-    - type: ADTCargoBountyDatabase # ADT-Tweak
     - type: StationXenobiologyBountyDatabase # VG-Tweak
 
 - type: entity

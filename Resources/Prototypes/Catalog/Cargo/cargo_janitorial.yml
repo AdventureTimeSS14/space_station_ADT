@@ -1,9 +1,5 @@
 - type: cargoProduct
   id: JanitorialSupplies
-  # ADT-Tweak start
-  corporation: ADTKosmologistika
-  requiredReputationLevel: -3
-  # ADT-Tweak end
   icon:
     sprite: Objects/Specific/Janitorial/spray_bottle.rsi
     state: cleaner
@@ -14,10 +10,6 @@
 
 - type: cargoProduct
   id: JanitorialCleanerGrenades
-  # ADT-Tweak start
-  corporation: ADTInterdyne
-  requiredReputationLevel: -3
-  # ADT-Tweak end
   icon:
     sprite: Objects/Weapons/Grenades/janitor.rsi
     state: icon
@@ -28,10 +20,6 @@
 
 - type: cargoProduct
   id: JanitorialLightsReplacement
-  # ADT-Tweak start
-  corporation: ADTNakamura
-  requiredReputationLevel: -3
-  # ADT-Tweak end
   icon:
     sprite: Objects/Power/light_bulb.rsi
     state: normal
@@ -42,10 +30,6 @@
 
 - type: cargoProduct
   id: JanitorialLightsColorful
-  # ADT-Tweak start
-  corporation: ADTNakamura
-  requiredReputationLevel: -3
-  # ADT-Tweak end
   icon:
     sprite: Objects/Power/light_bulb.rsi
     state: normal
@@ -56,10 +40,6 @@
 
 - type: cargoProduct
   id: JanitorialLightsHoliday
-  # ADT-Tweak start
-  corporation: ADTNakamura
-  requiredReputationLevel: -3
-  # ADT-Tweak end
   icon:
     sprite: Objects/Power/light_bulb.rsi
     state: normal
@@ -70,10 +50,6 @@
 
 - type: cargoProduct
   id: JanitorialMousetrapBoxes
-  # ADT-Tweak start
-  corporation: ADTNakamura
-  requiredReputationLevel: -3
-  # ADT-Tweak end
   icon:
     sprite: Objects/Devices/mousetrap.rsi
     state: mousetrap
@@ -87,10 +63,6 @@
 
 - type: cargoProduct
   id: JanitorialBiosuit
-  # ADT-Tweak start
-  corporation: ADTInterdyne
-  requiredReputationLevel: -3
-  # ADT-Tweak end
   icon:
     sprite: Clothing/Head/Hoods/Bio/janitor.rsi
     state: icon
@@ -101,10 +73,6 @@
 
 - type: cargoProduct
   id: JanitorialBombSuit
-  # ADT-Tweak start
-  corporation: ADTGorlexSecurities
-  requiredReputationLevel: -3
-  # ADT-Tweak end
   icon:
     sprite: Clothing/Head/Helmets/janitor_bombsuit.rsi
     state: icon
@@ -115,14 +83,10 @@
 
 - type: cargoProduct
   id: JanitorialJanitorialTrolley
-  # ADT-Tweak start
-  corporation: ADTKosmologistika
-  requiredReputationLevel: -3
-  # ADT-Tweak end
   icon:
     sprite: Objects/Specific/Janitorial/janitorial_cart.rsi
     state: icon-cart
-  product: ADTCrateJanitorialTrolley # ADT-Tweak
+  product: JanitorialTrolley
   cost: 300
   category: cargoproduct-category-name-janitorial
   group: market

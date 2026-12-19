@@ -1,10 +1,6 @@
 # Rank 2
 - type: cargoProduct
   id: CargoDoubleEmergencyTank
-  # ADT-Tweak start
-  corporation: ADTNakamura
-  requiredReputationLevel: -3
-  # ADT-Tweak end
   icon:
     sprite: Objects/Tanks/emergency_double.rsi
     state: icon
@@ -15,10 +11,6 @@
 
 - type: cargoProduct
   id: CargoSeismicCharge
-  # ADT-Tweak start
-  corporation: ADTHephaestus
-  requiredReputationLevel: -3
-  # ADT-Tweak end
   icon:
     sprite: Objects/Weapons/Bombs/seismic.rsi
     state: icon
@@ -29,10 +21,6 @@
 
 - type: cargoProduct
   id: CargoCrusher
-  # ADT-Tweak start
-  corporation: ADTHephaestus
-  requiredReputationLevel: -3
-  # ADT-Tweak end
   icon:
     sprite: Objects/Weapons/Melee/crusher.rsi
     state: icon
@@ -43,10 +31,6 @@
 
 - type: cargoProduct
   id: CargoSalvageHardsuit
-  # ADT-Tweak start
-  corporation: ADTHephaestus
-  requiredReputationLevel: -3
-  # ADT-Tweak end
   icon:
     sprite: Clothing/OuterClothing/Hardsuits/salvage.rsi
     state: icon
@@ -58,10 +42,6 @@
 # Rank 3
 - type: cargoProduct
   id: CargoFulton
-  # ADT-Tweak start
-  corporation: ADTKosmologistika
-  requiredReputationLevel: -3
-  # ADT-Tweak end
   icon:
     sprite: /Textures/Objects/Tools/fulton.rsi
     state: extraction_pack
@@ -72,10 +52,6 @@
 
 - type: cargoProduct
   id: CargoVoidJetpack
-  # ADT-Tweak start
-  corporation: ADTNanotrasen
-  requiredReputationLevel: -3
-  # ADT-Tweak end
   icon:
     sprite: Objects/Tanks/Jetpacks/void.rsi
     state: icon
@@ -89,10 +65,6 @@
 
 - type: cargoProduct
   id: CargoCrusherGlaive
-  # ADT-Tweak start
-  corporation: ADTHephaestus
-  requiredReputationLevel: -3
-  # ADT-Tweak end
   icon:
     sprite: Objects/Weapons/Melee/crusher_glaive.rsi
     state: icon
@@ -108,10 +80,6 @@
 
 - type: cargoProduct
   id: CargoSupremeSalvagerCloak
-  # ADT-Tweak start
-  corporation: ADTHephaestus
-  requiredReputationLevel: -3
-  # ADT-Tweak end
   icon:
     sprite: Clothing/Neck/Cloaks/miner.rsi
     state: icon

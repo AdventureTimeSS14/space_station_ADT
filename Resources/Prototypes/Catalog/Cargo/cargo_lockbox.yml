@@ -1,9 +1,5 @@
 - type: cargoProduct
   id: CrateLockBoxEngineering
-  # ADT-Tweak start
-  corporation: ADTKosmologistika
-  requiredReputationLevel: -3
-  # ADT-Tweak end
   icon:
     sprite: Structures/Storage/Crates/lockbox.rsi
     state: icon
@@ -14,10 +10,6 @@
 
 - type: cargoProduct
   id: CrateLockBoxMedical
-  # ADT-Tweak start
-  corporation: ADTKosmologistika
-  requiredReputationLevel: -3
-  # ADT-Tweak end
   icon:
     sprite: Structures/Storage/Crates/lockbox.rsi
     state: icon
@@ -28,10 +20,6 @@
 
 - type: cargoProduct
   id: CrateLockBoxScience
-  # ADT-Tweak start
-  corporation: ADTKosmologistika
-  requiredReputationLevel: -3
-  # ADT-Tweak end
   icon:
     sprite: Structures/Storage/Crates/lockbox.rsi
     state: icon
@@ -42,10 +30,6 @@
 
 - type: cargoProduct
   id: CrateLockBoxSecurity
-  # ADT-Tweak start
-  corporation: ADTKosmologistika
-  requiredReputationLevel: -3
-  # ADT-Tweak end
   icon:
     sprite: Structures/Storage/Crates/lockbox.rsi
     state: icon
@@ -56,10 +40,6 @@
 
 - type: cargoProduct
   id: CrateLockBoxService
-  # ADT-Tweak start
-  corporation: ADTKosmologistika
-  requiredReputationLevel: -3
-  # ADT-Tweak end
   icon:
     sprite: Structures/Storage/Crates/lockbox.rsi
     state: icon
