@@ -54,6 +54,9 @@ public sealed partial class ADTOperatingSystemComponent : Component
     [DataField]
     public SoundSpecifier? BootSound;
 
+    [DataField]
+    public OsShell Shell = OsShell.Desktop;
+
     [ViewVariables]
     public TimeSpan BootedAt;
 

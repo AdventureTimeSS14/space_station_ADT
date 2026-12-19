@@ -1,0 +1,441 @@
+- type: entity
+  parent: MarkerBase
+  id: ADTArenaSpawnBlue
+  name: arena spawn (blue)
+  components:
+  - type: Sprite
+    layers:
+    - state: blue
+  - type: ADTArenaSpawnPoint
+    team: Blue
+
+- type: entity
+  parent: MarkerBase
+  id: ADTArenaSpawnRed
+  name: arena spawn (red)
+  components:
+  - type: Sprite
+    layers:
+    - state: red
+  - type: ADTArenaSpawnPoint
+    team: Red
+
+- type: entity
+  parent: MarkerBase
+  id: ADTArenaSpawnGreen
+  name: arena spawn (green)
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+  - type: ADTArenaSpawnPoint
+    team: Green
+
+- type: entity
+  parent: MarkerBase
+  id: ADTArenaSpawnYellow
+  name: arena spawn (yellow)
+  components:
+  - type: Sprite
+    layers:
+    - state: pink
+  - type: ADTArenaSpawnPoint
+    team: Yellow
+
+- type: entity
+  parent: MarkerBase
+  id: ADTArenaCamera
+  name: arena camera
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+  - type: ADTArenaCamera
+  - type: Eye
+    pvsScale: 1.5
+
+- type: entity
+  abstract: true
+  id: ADTArenaTerrainBase
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Physics
+    bodyType: Static
+  - type: Clickable
+  - type: Sprite
+    sprite: ADT/Structures/Arena/tank_terrain.rsi
+    drawdepth: Walls
+    noRot: false
+
+- type: entity
+  parent: ADTArenaTerrainBase
+  id: ADTArenaSteel
+  name: steel block
+  description: Indestructible in the game and in the reviews.
+  components:
+  - type: Sprite
+    state: steel
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.5,-0.5,0.5,0.5"
+        density: 1000
+        mask:
+        - FullTileMask
+        layer:
+        - WallLayer
+
+- type: entity
+  abstract: true
+  parent: BaseMob
+  id: ADTArenaKartBase
+  name: kart
+  components:
+  - type: Sprite
+    sprite: ADT/Structures/Arena/kart.rsi
+    drawdepth: Mobs
+    state: blue
+    noRot: false
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 0
+    baseSprintSpeed: 0
+  - type: NoRotateOnMove
+  - type: ADTArenaKart
+    offroadTiles:
+    - FloorAstroGrass
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PolygonShape
+          vertices:
+          - -0.2,-0.37
+          - 0.2,-0.37
+          - 0.2,0.37
+          - -0.2,0.37
+        density: 200
+        mask:
+        - MobMask
+        layer:
+        - MobLayer
+  - type: AmbientSound
+    range: 5
+    volume: -10
+    sound:
+      path: /Audio/ADT/Arena/kart_engine.ogg
+
+- type: entity
+  parent: ADTArenaKartBase
+  id: ADTArenaKartBlue
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    state: blue
+
+- type: entity
+  parent: ADTArenaKartBase
+  id: ADTArenaKartRed
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    state: red
+
+- type: entity
+  parent: ADTArenaKartBase
+  id: ADTArenaKartGreen
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    state: green
+
+- type: entity
+  parent: ADTArenaKartBase
+  id: ADTArenaKartYellow
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    state: yellow
+
+- type: entity
+  parent: ADTArenaTerrainBase
+  id: ADTArenaCheckpoint
+  name: checkpoint
+  components:
+  - type: Sprite
+    sprite: ADT/Structures/Arena/race.rsi
+    state: checkpoint
+    drawdepth: FloorObjects
+  - type: Fixtures
+    fixtures:
+      sensor:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.5,-0.5,0.5,0.5"
+        hard: false
+        mask:
+        - MobLayer
+  - type: ADTArenaCheckpoint
+    index: 1
+
+- type: entity
+  parent: ADTArenaCheckpoint
+  id: ADTArenaFinish
+  name: finish line
+  components:
+  - type: Sprite
+    state: finish
+  - type: ADTArenaCheckpoint
+    index: 0
+
+- type: entity
+  parent: ADTArenaCheckpoint
+  id: ADTArenaCheckpointHidden
+  components:
+  - type: Sprite
+    visible: false
+
+- type: entity
+  parent: ADTArenaTerrainBase
+  id: ADTArenaFieldLineV
+  name: field line
+  components:
+  - type: Sprite
+    sprite: ADT/Structures/Arena/football.rsi
+    state: line_v
+    drawdepth: FloorObjects
+  - type: Physics
+    canCollide: false
+
+- type: entity
+  parent: ADTArenaFieldLineV
+  id: ADTArenaFieldCircle
+  components:
+  - type: Sprite
+    state: circle
+
+- type: entity
+  parent: ADTArenaTerrainBase
+  id: ADTArenaGoalBlue
+  name: blue goal
+  components:
+  - type: Sprite
+    sprite: ADT/Structures/Arena/football.rsi
+    state: goal_blue
+    drawdepth: Overdoors
+  - type: Fixtures
+    fixtures:
+      sensor:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.3,-0.5,0.3,0.5"
+        hard: false
+        layer:
+        - HighImpassable
+  - type: ADTArenaGoal
+    team: Blue
+
+- type: entity
+  parent: ADTArenaGoalBlue
+  id: ADTArenaGoalRed
+  name: red goal
+  components:
+  - type: Sprite
+    state: goal_red
+  - type: ADTArenaGoal
+    team: Red
+
+- type: entity
+  id: ADTArenaBall
+  name: football
+  description: Round in the regulation sense.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: ADT/Structures/Arena/football.rsi
+    state: ball
+    drawdepth: Items
+    noRot: false
+  - type: Clickable
+  - type: Physics
+    bodyType: Dynamic
+    fixedRotation: false
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.15
+        density: 10
+        restitution: 0.6
+        friction: 0.3
+        mask:
+        - ItemMask
+      kick:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.32
+        hard: false
+        mask:
+        - MobLayer
+  - type: TileFrictionModifier
+    modifier: 0.6
+  - type: ADTArenaBall
+
+- type: entity
+  parent: MarkerBase
+  id: ADTArenaRaceWaypoint
+  name: race waypoint
+  components:
+  - type: Sprite
+    layers:
+    - state: pink
+  - type: ADTArenaRaceWaypoint
+    index: 0
+
+- type: entity
+  parent: MarkerBase
+  id: ADTArenaBotSpawn
+  name: bot spawn
+  components:
+  - type: Sprite
+    layers:
+    - state: ai
+  - type: ADTArenaBotSpawnPoint
+
+- type: entity
+  parent: ADTArenaKartBase
+  id: ADTArenaKartBot
+  name: bot kart
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    state: red
+    color: "#a8a8a8"
+  - type: ADTArenaKartBot
+
+- type: entity
+  id: ADTArenaCone
+  name: traffic cone
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: Clothing/Head/Misc/cone.rsi
+    state: icon
+    drawdepth: SmallObjects
+    noRot: true
+  - type: Clickable
+  - type: Physics
+    bodyType: Dynamic
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.2
+        density: 15
+        restitution: 0.4
+        friction: 0.3
+        mask:
+        - MobMask
+        layer:
+        - MidImpassable
+  - type: TileFrictionModifier
+    modifier: 0.8
+  - type: ADTArenaKartObstacle
+    speedFactor: 0.8
+    kick: 0.9
+    kickSpin: 14
+
+- type: entity
+  id: ADTArenaTires
+  name: tire stack
+  description: Three tires that have seen more crashes than any driver.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: ADT/Structures/Arena/race.rsi
+    state: tires
+    drawdepth: SmallObjects
+    noRot: true
+  - type: Clickable
+  - type: Physics
+    bodyType: Dynamic
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.4
+        density: 400
+        restitution: 0.5
+        friction: 0.8
+        mask:
+        - MobMask
+        layer:
+        - MidImpassable
+  - type: TileFrictionModifier
+    modifier: 3
+  - type: ADTArenaKartObstacle
+    speedFactor: 0.45
+    kick: 0.12
+    kickSpin: 2
+
+- type: entity
+  abstract: true
+  id: ADTArenaKartPadBase
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Physics
+    bodyType: Static
+  - type: Clickable
+  - type: Fixtures
+    fixtures:
+      sensor:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.4,-0.4,0.4,0.4"
+        hard: false
+        mask:
+        - MobLayer
+
+- type: entity
+  parent: ADTArenaKartPadBase
+  id: ADTArenaOilSlick
+  name: oil slick
+  description: Someone was refuelling in a hurry.
+  components:
+  - type: Sprite
+    sprite: Fluids/puddle.rsi
+    state: splat3
+    drawdepth: FloorObjects
+    color: "#1b1a22e6"
+    noRot: true
+  - type: ADTArenaKartPad
+    spin: 540
+    speedFactor: 0.85
+
+- type: entity
+  parent: ADTArenaKartPadBase
+  id: ADTArenaBoostPad
+  name: boost pad
+  description: Arrows on the asphalt that make karts go faster for no reason anyone can explain.
+  components:
+  - type: Sprite
+    sprite: ADT/Structures/Arena/race.rsi
+    drawdepth: FloorObjects
+    layers:
+    - state: boost
+      shader: unshaded
+  - type: ADTArenaKartPad
+    boost: 1.2

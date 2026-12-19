@@ -454,6 +454,23 @@
           amount: 3
 
 - type: entity
+  id: ADTBriefcaseBrownSuperheroineGlide
+  name: superheroine’s briefcase
+  parent: BriefcaseBrown
+  suffix: Filled, Personal, Glide
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: ADTClothingUniformJumpsuitGlide
+        - id: ADTClothingHandsGlovesGlide
+        - id: ADTClothingNeckGlide
+        - id: ADTClothingShoesGlide
+        - id: ADTClothingUnderwearGlide
+        - id: ADTSpawnCubeGlideBelt
+  
+- type: entity
   id: ADTBriefcaseBrownBlueShieldKirill1004
   name: climber briefcase
   parent: BriefcaseBrown
@@ -474,6 +491,7 @@
 - type: entity
   parent: ADTBlueshieldVoucher
   id: ADTBlueshieldVoucherKirill1004
+  suffix: Personal, Kirill1004
   name: RSI "Devils"
   description: The Radial Selective Interface is a device for transporting the latest weapon prototypes directly to the duty station. NT was developed specifically for the blue shield case.
   components:
