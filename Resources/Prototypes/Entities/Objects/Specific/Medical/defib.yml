@@ -56,6 +56,11 @@
     sprite: ADT/Objects/Specific/Medical/defib.rsi
     slots:
     - suitStorage
+  - type: Defibrillator
+    zapHeal:
+      types:
+        Asphyxiation: -20
+        Bloodloss: -15
   # ADT-Tweak-End
   - type: MultiHandedItem
   - type: ToggleCellDraw

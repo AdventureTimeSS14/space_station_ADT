@@ -174,18 +174,6 @@
   id: MobMoth
   name: Urist McFluff
   components:
-    # ADT-Tweak start
-    - type: MobThresholds
-      thresholds:
-        0: Alive
-        100: SoftCritical
-        140: Critical
-        200: Dead
-    - type: SoftCrit
-      speedModifier: 0.35
-    - type: TryCatchBreath
-      doAfterTime: 5
-    # ADT-Tweak end
     - type: Damageable
       damageModifierSet: Moth
     - type: Injurable
@@ -213,15 +201,6 @@
         Burn:
           sprite: Mobs/Effects/burn_damage.rsi
     - type: MothAccent
-    # ADT-Tweak start: моли дерутся когтями (режущий урон)
-    - type: MeleeWeapon
-      soundHit:
-        path: /Audio/Weapons/slash.ogg
-      animation: WeaponArcClaw
-      damage:
-        types:
-          Slash: 5
-    # ADT-Tweak end
     - type: Vocal
       emoteSounds: MaleMoth # ADT-Tweak
     - type: BodyEmotes
@@ -260,6 +239,26 @@
       innate: true
       shader: ADTModernNightVisionShaderMedium
       effectPrototype: ADTEffectNightVisionMedium
+    - type: Strength
+      baseLevel: ADTStrengthWeak
+      maxLevel: ADTStrengthStrong
+    - type: MeleeWeapon
+      soundHit:
+        path: /Audio/Weapons/slash.ogg
+      animation: WeaponArcClaw
+      damage:
+        types:
+          Slash: 5
+    - type: MobThresholds
+      thresholds:
+        0: Alive
+        100: SoftCritical
+        140: Critical
+        200: Dead
+    - type: SoftCrit
+      speedModifier: 0.35
+    - type: TryCatchBreath
+      doAfterTime: 5
   # ADT-tweak-end
 
 - type: entity

@@ -14,6 +14,8 @@ using Content.Server.GameTicking.Rules.Components;
 using Content.Server.Roles;
 using Content.Shared.ADT.Vampire;
 using Content.Shared.ADT.Vampire.Components;
+using Content.Shared.ADT.Vampire.Prototypes;
+using Robust.Shared.Prototypes;
 using Content.Shared.Antag;
 using Content.Shared.FixedPoint;
 using Content.Shared.GameTicking;
@@ -29,6 +31,7 @@ namespace Content.Server.GameTicking.Rules
     {
         [Dependency] private AntagSelectionSystem _antag = default!;
         [Dependency] private SharedMindSystem _mind = default!;
+        [Dependency] private IPrototypeManager _proto = default!;
 
         public override void Initialize()
         {
@@ -76,9 +79,10 @@ namespace Content.Server.GameTicking.Rules
             foreach (var (_, info) in component.VampiresInfo)
             {
                 var name = !string.IsNullOrEmpty(info.Name) ? info.Name : Loc.GetString("generic-unknown");
-                var className = Loc.GetString($"select-class-{info.Class.ToString().ToLower()}");
+                var vampireClass = info.Class is { } classId && _proto.TryIndex(classId, out var classProto) ? classProto : null;
+                var className = vampireClass != null ? Loc.GetString(vampireClass.Name) : Loc.GetString("select-class-nonselected");
                 var bloodAmount = info.TotalBloodDrank.Float().ToString("F2");
-                var classColor = GetClassColor(info.Class);
+                var classColor = vampireClass?.Color ?? Color.Yellow;
 
                 var line = Loc.GetString("vampire-round-end-info", ("name", name), ("class", className),
                     ("blood", bloodAmount), ("color", classColor));
@@ -93,19 +97,6 @@ namespace Content.Server.GameTicking.Rules
             args.AddLine(sb.ToString());
         }
 
-        private Color GetClassColor(VampireClassEnum vampireClass)
-        {
-            return vampireClass switch
-            {
-                VampireClassEnum.Hemomancer => Color.FromHex("#b82e2e"),
-                VampireClassEnum.Umbrae => Color.FromHex("#6709aa"),
-                VampireClassEnum.Gargantua => Color.FromHex("#b34019"),
-                VampireClassEnum.Dantalion => Color.FromHex("#2a9633"),
-                VampireClassEnum.Bestia => Color.FromHex("#2770c4"),
-                _ => Color.Yellow
-            };
-        }
-
         private float GetTotalBloodDrankInRound(VampireRuleComponent component)
         {
             var totalBloodDrank = 0f;
@@ -114,8 +105,6 @@ namespace Content.Server.GameTicking.Rules
 
             return totalBloodDrank;
         }
-
-        #region Records
 
         public void InitVampireRecord(EntityUid vampireUid, VampireComponent? vampireComp = null)
         {
@@ -159,7 +148,7 @@ namespace Content.Server.GameTicking.Rules
                 info = new VampireRoundInfo
                 {
                     Name = Name(vampireUid),
-                    Class = CompOrNull<VampireComponent>(vampireUid)?.CurrentEvolution ?? default
+                    Class = CompOrNull<VampireComponent>(vampireUid)?.Class
                 };
                 rule.VampiresInfo[mindId.Value] = info;
             }
@@ -167,7 +156,7 @@ namespace Content.Server.GameTicking.Rules
             info.TotalBloodDrank += amount;
         }
 
-        public void RecordClassSelected(EntityUid vampireUid, VampireClassEnum selectedClass)
+        public void RecordClassSelected(EntityUid vampireUid, ProtoId<VampireClassPrototype> selectedClass)
         {
             var rule = EntityQuery<VampireRuleComponent>().FirstOrDefault();
             if (rule == null)
@@ -191,7 +180,5 @@ namespace Content.Server.GameTicking.Rules
                 info.Class = selectedClass;
             }
         }
-
-        #endregion
     }
 }

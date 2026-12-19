@@ -218,8 +218,8 @@
     containers:
       storagebase: !type:AllSelector
         children:
-        - id: SpeedLoaderMagnumUranium
-          amount: 2
+        # - id: SpeedLoaderMagnumUranium
+        #   amount: 2
         - id: SpeedLoaderMagnum
           amount: 4
         - id: MedkitCombatFilled

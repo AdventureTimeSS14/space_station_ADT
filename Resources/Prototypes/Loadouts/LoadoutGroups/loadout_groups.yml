@@ -94,7 +94,6 @@
   - ADTPlushieNar
   - ADTPlushieRatvar
   # plushie-end
-  - ADTModStorageVoucher
   - ADTClothingGeorgeRibbonPin
   - ADTClothingMaskPaperBlank
   - ADTClothingHandsRingEmerald
@@ -102,7 +101,6 @@
   - ADTClothingHandsRingPlazma
   - ADTClothingHandsRingTurk
   - ADTHandheldStationMapUnpowered
-  - ADTModStorageVoucher
   - ADTClothingGeorgeRibbonPin
   - ADTFlowerWreath1
   - ADTFlowerWreath2
@@ -782,6 +780,8 @@
   loadouts:
   - MimeJumpsuit
   - MimeJumpskirt
+  - ADTMimeJumpsuitShyWhite #ADT Tweak
+  - ADTMimeJumpsuitShyBlack #ADT Tweak
 
 - type: loadoutGroup
   id: MimeBackpack
@@ -819,10 +819,6 @@
   - ADTEmergencyIPCMime
   - ADTEmergencyNovakidMime
   # ADT-Loadout-Species-End
-  - LoadoutSpeciesVoxNitrogen
-  - EmergencyNitrogenMime
-  - EmergencyOxygenMime
-  - EmergencySpeciesMothMime
   - LoadoutSpeciesVoxNitrogen
 
 #- type: loadoutGroup

@@ -53,6 +53,7 @@ loadout-barber-shoes-adt = Парикмахер, обувь
 loadout-group-reporter-shoes-adt = Репортёр, обувь
 loadout-group-service-worker-shoes-adt = Сервисный работник, обувь
 loadout-group-mime-shoes-adt = Мим, обувь
+loadout-group-mime-neck-adt = Мим, шея
 # Cargo
 loadout-group-quartermaster-id-adt = Квартирмейстер, ID
 loadout-quartermaster-ears-adt = Квартирмейстер, ухо

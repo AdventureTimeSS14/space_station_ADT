@@ -42,6 +42,7 @@ using Content.Server.NPC.HTN;
 using Content.Server.NPC.Systems;
 using Content.Server.Roles;
 using Content.Shared.ADT.Heretic.Components;
+using Content.Shared.ADT.Salvage.Components;
 using Content.Shared.Body.Components;
 using Content.Shared.Coordinates;
 using Content.Shared.Gibbing;
@@ -152,6 +153,7 @@ public sealed class GhoulSystem : EntitySystem
         RemComp<PacifiedComponent>(ent);
         RemComp<RatKingComponent>(ent);
         RemComp<DragonComponent>(ent);
+        RemComp<CursedHeartComponent>(ent);
         EnsureComp<CombatModeComponent>(ent);
 
         _hereticAbility.AddMansusLink(ent);
@@ -186,6 +188,7 @@ public sealed class GhoulSystem : EntitySystem
         {
             _threshold.SetMobStateThreshold(ent, ent.Comp.TotalHealth, MobState.Dead, th);
             _threshold.SetMobStateThreshold(ent, ent.Comp.TotalHealth * 0.99f, MobState.Critical, th);
+            _threshold.SetMobStateThreshold(ent, ent.Comp.TotalHealth * 0.98f, MobState.SoftCritical, th);
         }
 
         _mind.MakeSentient(ent);
@@ -285,6 +288,9 @@ public sealed class GhoulSystem : EntitySystem
     private void OnMobStateChange(Entity<GhoulComponent> ent, ref MobStateChangedEvent args)
     {
         if (args.NewMobState != MobState.Dead)
+            return;
+
+        if (HasComp<ADTGhoulRevertComponent>(ent))
             return;
 
         if (ent.Comp.SpawnOnDeathPrototype != null)

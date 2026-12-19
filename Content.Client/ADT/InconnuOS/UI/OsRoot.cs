@@ -11,6 +11,9 @@ public sealed class OsRoot : Control
     private readonly OsContext _context;
     private readonly OsWindowManager _manager;
     private readonly OsDesktop _desktop;
+    private readonly OsConsoleDashboard? _console;
+    private readonly OsArenaTanksView? _tanks;
+    private readonly OsArenaBootScreen? _arenaBoot;
     private readonly OsBootScreen _boot;
     private readonly OsCrashScreen _crash;
     private readonly OsPowerScreen _power;
@@ -28,11 +31,12 @@ public sealed class OsRoot : Control
         IResourceCache cache,
         IGameTiming timing,
         IEntityManager entities,
+        EntityUid owner,
         OsAppRegistry registry,
         ADTOsBuiState state,
         OsSession? session)
     {
-        _context = new OsContext(prototypes, cache, timing, entities, state);
+        _context = new OsContext(prototypes, cache, timing, entities, owner, state);
         _manager = new OsWindowManager(registry, _context);
 
         _desktop = new OsDesktop(_context, _manager, timing);
@@ -40,8 +44,21 @@ public sealed class OsRoot : Control
         _crash = new OsCrashScreen(cache);
         _power = new OsPowerScreen(cache);
 
+        if (state.Shell == OsShell.Console)
+        {
+            _console = new OsConsoleDashboard(_context);
+            _tanks = new OsArenaTanksView(_context);
+            _arenaBoot = new OsArenaBootScreen(_context);
+        }
+
         _context.Send = message => OnMessage?.Invoke(message);
-        _context.Toast = text => _desktop.Toast(text);
+        _context.Toast = text =>
+        {
+            if (_console != null)
+                _console.Toast(text);
+            else
+                _desktop.Toast(text);
+        };
         _context.ShowMenu = (screen, entries) => _desktop.ShowMenu(screen, entries);
         _context.OpenApp = OpenApp;
         _context.OpenFile = OpenFile;
@@ -52,18 +69,30 @@ public sealed class OsRoot : Control
         _manager.OnWindowsChanged += _context.RaiseWindowsChanged;
 
         _desktop.OnPowerPicked += RequestPower;
+
+        if (_console != null)
+            _console.OnPowerPicked += RequestPower;
         _crash.OnRebootPressed += () => OnMessage?.Invoke(new ADTOsPowerMessage(OsPowerAction.Reboot));
         _power.OnFinished += action => OnMessage?.Invoke(new ADTOsPowerMessage(action));
 
         UserInterfaceManager.OnKeyBindDown += OnAnyKeyBindDown;
 
         AddChild(_desktop);
+
+        if (_console != null && _tanks != null && _arenaBoot != null)
+        {
+            AddChild(_console);
+            AddChild(_tanks);
+            AddChild(_arenaBoot);
+        }
+
         AddChild(_boot);
         AddChild(_power);
         AddChild(_crash);
 
         _bootedAt = state.BootedAt;
         _boot.SetState(state);
+        _arenaBoot?.SetState(state);
 
         _desktop.StateChanged();
 
@@ -80,6 +109,7 @@ public sealed class OsRoot : Control
         _bootedAt = state.BootedAt;
         _context.SetState(state);
         _boot.SetState(state);
+        _arenaBoot?.SetState(state);
 
         if (rebooted)
         {
@@ -91,6 +121,7 @@ public sealed class OsRoot : Control
         }
 
         _desktop.StateChanged();
+        _console?.StateChanged();
         _manager.StateChanged();
 
         UpdateScreens();
@@ -100,7 +131,7 @@ public sealed class OsRoot : Control
     {
         if (message is ADTOsErrorMessage error)
         {
-            _desktop.Toast(OsErrors.GetMessage(error.Error, error.Detail));
+            _context.Toast(OsErrors.GetMessage(error.Error, error.Detail));
             return;
         }
 
@@ -140,22 +171,37 @@ public sealed class OsRoot : Control
         }
 
         var elapsed = (float) _context.Uptime.TotalSeconds;
+        var reveal = _console != null ? OsArenaBootTimeline.Reveal : OsBootTimeline.WelcomeEnd;
+        var total = _console != null ? OsArenaBootTimeline.Total : OsBootTimeline.Total;
 
-        if (elapsed < OsBootTimeline.WelcomeEnd)
+        if (elapsed < reveal)
         {
             Show(desktop: false, boot: true, power: false, crash: false);
             return;
         }
 
-        Show(desktop: true, boot: elapsed < OsBootTimeline.Total, power: false, crash: false);
+        Show(desktop: true, boot: elapsed < total, power: false, crash: false);
     }
 
     private void Show(bool desktop, bool boot, bool power, bool crash)
     {
-        _desktop.Visible = desktop;
-        _boot.Visible = boot;
         _power.Visible = power;
         _crash.Visible = crash;
+
+        if (_console == null || _tanks == null || _arenaBoot == null)
+        {
+            _desktop.Visible = desktop;
+            _boot.Visible = boot;
+            return;
+        }
+
+        var playing = desktop && _tanks.Playing;
+
+        _desktop.Visible = false;
+        _boot.Visible = false;
+        _arenaBoot.Visible = boot;
+        _console.Visible = desktop && !playing;
+        _tanks.Visible = playing;
     }
 
     private void RequestPower(OsPowerAction action)

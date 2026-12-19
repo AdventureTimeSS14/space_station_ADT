@@ -298,6 +298,14 @@
   description: alerts-borg-jetpack-desc
 
 - type: alert
+  id: ADTTrainingBoost
+  icons:
+  - sprite: /Textures/ADT/Interface/Alerts/training.rsi
+    state: training_boost
+  name: alerts-adt-training-boost-name
+  description: alerts-adt-training-boost-desc
+
+- type: alert
   parent: BorgBatteryNone
   id: ADTSiliconBatteryNone
   clientHandled: false

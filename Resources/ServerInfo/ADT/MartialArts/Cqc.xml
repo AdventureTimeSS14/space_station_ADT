@@ -22,8 +22,9 @@
   ## Приёмы
 
   <ADTGuideCombo Combo="CQCSlam">
-  Роняет цель на пол на [color=#E0A03C]2 секунды[/color] и наносит [color=#E05B5B]15[/color] урона.
-  Не работает по лежачей цели.
+  По стоячей цели наносит [color=#E05B5B]15[/color] урона и роняет её на
+  [color=#E0A03C]2 секунды[/color]. По лежачей же наносит [color=#E05B5B]10[/color] урона
+  и накладывает замедление в 20% на [color=#E0A03C]5 секунд[/color].
   </ADTGuideCombo>
 
   <ADTGuideCombo Combo="CQCKick">
@@ -38,11 +39,11 @@
   </ADTGuideCombo>
 
   <ADTGuideCombo Combo="CQCPressure">
-  Перехватывает предмет из активной руки цели в вашу свободную.
+  Перехватывает предмет из активной руки цели в вашу свободную и наносит [color=#5BB8E0]30[/color] урона по выносливости.
   </ADTGuideCombo>
 
   <ADTGuideCombo Combo="CQCConsecutive">
-  Наносит [color=#E05B5B]10[/color] урона и [color=#5BB8E0]45[/color] урона по выносливости.
+  Наносит [color=#E05B5B]15[/color] урона и [color=#5BB8E0]45[/color] урона по выносливости.
   </ADTGuideCombo>
 
 </Document>

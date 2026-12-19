@@ -38,6 +38,68 @@
       offset: 0.52, 0.25
 
 - type: alert
+  id: VampireVitaeAlert
+  icons:
+  - sprite: /Textures/ADT/Vampire/Interface/Alerts/vitaecounter.rsi
+    state: vitae0
+  alertViewEntity: AlertVampireVitaeSpriteView
+  name: alerts-vampire-vitae-name
+  description: alerts-vampire-vitae-desc
+
+- type: entity
+  id: AlertVampireVitaeSpriteView
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: /Textures/ADT/Vampire/Interface/Alerts/vitaecounter.rsi
+    layers:
+    - map: [ "enum.AlertVisualLayers.Base" ]
+    - map: [ "enum.VampireVisualLayers.Digit1" ]
+      sprite: /Textures/ADT/Vampire/Interface/Alerts/bloodcounter.rsi
+      state: "0"
+      offset: 0.16, 0.25
+    - map: [ "enum.VampireVisualLayers.Digit2" ]
+      sprite: /Textures/ADT/Vampire/Interface/Alerts/bloodcounter.rsi
+      state: "0"
+      offset: 0.28, 0.25
+    - map: [ "enum.VampireVisualLayers.Digit3" ]
+      sprite: /Textures/ADT/Vampire/Interface/Alerts/bloodcounter.rsi
+      state: "0"
+      offset: 0.40, 0.25
+    - map: [ "enum.VampireVisualLayers.Digit4" ]
+      sprite: /Textures/ADT/Vampire/Interface/Alerts/bloodcounter.rsi
+      state: "0"
+      offset: 0.52, 0.25
+
+- type: alert
+  id: VampireVictimsAlert
+  icons:
+  - sprite: /Textures/ADT/Vampire/Interface/Alerts/victimscounter.rsi
+    state: victims0
+  alertViewEntity: AlertVampireVictimsSpriteView
+  name: alerts-vampire-victims-name
+  description: alerts-vampire-victims-desc
+
+- type: entity
+  id: AlertVampireVictimsSpriteView
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: /Textures/ADT/Vampire/Interface/Alerts/victimscounter.rsi
+    layers:
+    - map: [ "enum.AlertVisualLayers.Base" ]
+    - map: [ "enum.VampireVisualLayers.Digit1" ]
+      sprite: /Textures/ADT/Vampire/Interface/Alerts/bloodcounter.rsi
+      state: "0"
+      offset: 0.22, 0.25
+    - state: slash
+      offset: 0.34, 0.25
+    - map: [ "enum.VampireVisualLayers.Digit2" ]
+      sprite: /Textures/ADT/Vampire/Interface/Alerts/bloodcounter.rsi
+      state: "0"
+      offset: 0.46, 0.25
+
+- type: alert
   id: AlertBloodRite
   icons:
   - sprite: /Textures/ADT/Vampire/Interface/Alerts/bloodrite.rsi
