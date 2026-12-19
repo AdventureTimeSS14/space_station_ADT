@@ -58,6 +58,7 @@ public sealed partial class AHelpUIController: UIController, IOnSystemChanged<Bw
 
         SubscribeNetworkEvent<BwoinkDiscordRelayUpdated>(DiscordRelayUpdated);
         SubscribeNetworkEvent<BwoinkPlayerTypingUpdated>(PeopleTypingUpdated);
+        SubscribeNetworkEvent<SharedBwoinkSystem.BwoinkTagChanged>(TagChanged); // ADT-Tweak
 
         _adminManager.AdminStatusUpdated += OnAdminStatusUpdated;
         _config.OnValueChanged(CCVars.AHelpSound, v => _aHelpSound = v, true);
@@ -170,6 +171,13 @@ public sealed partial class AHelpUIController: UIController, IOnSystemChanged<Bw
         UIHelper?.DiscordRelayChanged(_discordRelayActive);
     }
 
+    // ADT-Tweak start
+    private void TagChanged(SharedBwoinkSystem.BwoinkTagChanged message, EntitySessionEventArgs session)
+    {
+        UIHelper?.UpdateTag(message.Channel, message.Tag);
+    }
+    // ADT-Tweak end
+
     private void PeopleTypingUpdated(BwoinkPlayerTypingUpdated args, EntitySessionEventArgs session)
     {
         UIHelper?.PeopleTypingUpdated(args);
@@ -202,10 +210,13 @@ public sealed partial class AHelpUIController: UIController, IOnSystemChanged<Bw
         // ADT-Tweak end
         UIHelper.DiscordRelayChanged(_discordRelayActive);
 
-        UIHelper.SendMessageAction = (userId, textMessage, playSound, adminOnly) => _bwoinkSystem?.Send(userId, textMessage, playSound, adminOnly);
+        UIHelper.SendMessageAction = (userId, textMessage, playSound, adminOnly, tag) => _bwoinkSystem?.Send(userId, textMessage, playSound, adminOnly, tag); // ADT-Tweak
+        UIHelper.ChangeTagAction = (userId, tag) => _bwoinkSystem?.SendTag(userId, tag); // ADT-Tweak
         UIHelper.InputTextChanged += (channel, text) => _bwoinkSystem?.SendInputTextUpdated(channel, text.Length > 0);
         UIHelper.OnClose += () => { SetAHelpPressed(false); };
         UIHelper.OnOpen +=  () => { SetAHelpPressed(true); };
+        if (shouldBeAdmin || shouldBeViewer)
+            _bwoinkSystem?.RequestTags(); // ADT-Tweak
         SetAHelpPressed(UIHelper.IsOpen);
     }
 
@@ -345,6 +356,7 @@ public interface IAHelpUIHandler : IDisposable
     public bool IsViewer { get; } // ADT-Tweak
     public bool IsOpen { get; }
     public void Receive(SharedBwoinkSystem.BwoinkTextMessage message);
+    public void UpdateTag(NetUserId channel, AHelpTag tag); // ADT-Tweak
     public void Close();
     public void Open(NetUserId netUserId, bool relayActive);
     public void ToggleWindow();
@@ -352,7 +364,8 @@ public interface IAHelpUIHandler : IDisposable
     public void PeopleTypingUpdated(BwoinkPlayerTypingUpdated args);
     public event Action OnClose;
     public event Action OnOpen;
-    public Action<NetUserId, string, bool, bool>? SendMessageAction { get; set; }
+    public Action<NetUserId, string, bool, bool, AHelpTag?>? SendMessageAction { get; set; } // ADT-Tweak
+    public Action<NetUserId, AHelpTag>? ChangeTagAction { get; set; } // ADT-Tweak
     public event Action<NetUserId, string>? InputTextChanged;
 }
 public sealed class AdminAHelpUIHandler : IAHelpUIHandler
@@ -379,6 +392,14 @@ public sealed class AdminAHelpUIHandler : IAHelpUIHandler
         panel.ReceiveLine(message);
         Control?.OnBwoink(message.UserId);
     }
+
+    // ADT-Tweak start
+    public void UpdateTag(NetUserId channel, AHelpTag tag)
+    {
+        EnsurePanel(channel).SetTag(tag);
+        Control?.OnBwoink(channel);
+    }
+    // ADT-Tweak end
 
     private void OpenWindow()
     {
@@ -437,7 +458,8 @@ public sealed class AdminAHelpUIHandler : IAHelpUIHandler
 
     public event Action? OnClose;
     public event Action? OnOpen;
-    public Action<NetUserId, string, bool, bool>? SendMessageAction { get; set; }
+    public Action<NetUserId, string, bool, bool, AHelpTag?>? SendMessageAction { get; set; } // ADT-Tweak
+    public Action<NetUserId, AHelpTag>? ChangeTagAction { get; set; } // ADT-Tweak
     public event Action<NetUserId, string>? InputTextChanged;
 
     public void Open(NetUserId channelId, bool relayActive)
@@ -491,8 +513,10 @@ public sealed class AdminAHelpUIHandler : IAHelpUIHandler
         if (_activePanelMap.TryGetValue(channelId, out var existingPanel))
             return existingPanel;
 
-        _activePanelMap[channelId] = existingPanel = new BwoinkPanel(text => SendMessageAction?.Invoke(channelId, text, Control?.PlaySound.Pressed ?? true, Control?.AdminOnly.Pressed ?? false),
-        isUserAHelp: false); // ADT-Tweak. Система тегов в АХелп, добавлено isUserAHelp: false
+        _activePanelMap[channelId] = existingPanel = new BwoinkPanel(
+            (tag, text) => SendMessageAction?.Invoke(channelId, text, Control?.PlaySound.Pressed ?? true, Control?.AdminOnly.Pressed ?? false, tag),
+            BwoinkPanelMode.Admin,
+            tagSender: tag => ChangeTagAction?.Invoke(channelId, tag)); // ADT-Tweak
         existingPanel.InputTextChanged += text => InputTextChanged?.Invoke(channelId, text);
         existingPanel.Visible = false;
         if (!Control!.BwoinkArea.Children.Contains(existingPanel))
@@ -540,6 +564,14 @@ public sealed class UserAHelpUIHandler : IAHelpUIHandler
         _window!.OpenCentered();
     }
 
+    // ADT-Tweak start
+    public void UpdateTag(NetUserId channel, AHelpTag tag)
+    {
+        if (channel == _ownerId)
+            _chatPanel?.SetTag(tag);
+    }
+    // ADT-Tweak end
+
     public void Close()
     {
         _window?.Close();
@@ -579,7 +611,8 @@ public sealed class UserAHelpUIHandler : IAHelpUIHandler
 
     public event Action? OnClose;
     public event Action? OnOpen;
-    public Action<NetUserId, string, bool, bool>? SendMessageAction { get; set; }
+    public Action<NetUserId, string, bool, bool, AHelpTag?>? SendMessageAction { get; set; } // ADT-Tweak
+    public Action<NetUserId, AHelpTag>? ChangeTagAction { get; set; } // ADT-Tweak
     public event Action<NetUserId, string>? InputTextChanged;
 
     public void Open(NetUserId channelId, bool relayActive)
@@ -596,8 +629,9 @@ public sealed class UserAHelpUIHandler : IAHelpUIHandler
     {
         if (_window is { Disposed: false })
             return false;
-        _chatPanel = new BwoinkPanel(text => SendMessageAction?.Invoke(_ownerId, text, true, false),
-        isUserAHelp: true); // ADT-Tweak. Система тегов в АХелп, добавлено isUserAHelp: true
+        _chatPanel = new BwoinkPanel(
+            (tag, text) => SendMessageAction?.Invoke(_ownerId, text, true, false, tag),
+            BwoinkPanelMode.Player); // ADT-Tweak
         _chatPanel.InputTextChanged += text => InputTextChanged?.Invoke(_ownerId, text);
         _chatPanel.RelayedToDiscordLabel.Visible = relayActive;
         _window = new DefaultWindow()
@@ -649,6 +683,14 @@ public sealed class ViewerAHelpUIHandler : IAHelpUIHandler
         Control?.OnBwoink(message.UserId);
     }
 
+    // ADT-Tweak start
+    public void UpdateTag(NetUserId channel, AHelpTag tag)
+    {
+        EnsurePanel(channel).SetTag(tag);
+        Control?.OnBwoink(channel);
+    }
+    // ADT-Tweak end
+
     private void OpenWindow()
     {
         if (Window == null)
@@ -687,7 +729,8 @@ public sealed class ViewerAHelpUIHandler : IAHelpUIHandler
 
     public event Action? OnClose;
     public event Action? OnOpen;
-    public Action<NetUserId, string, bool, bool>? SendMessageAction { get; set; }
+    public Action<NetUserId, string, bool, bool, AHelpTag?>? SendMessageAction { get; set; } // ADT-Tweak
+    public Action<NetUserId, AHelpTag>? ChangeTagAction { get; set; } // ADT-Tweak
     public event Action<NetUserId, string>? InputTextChanged;
 
     public void Open(NetUserId channelId, bool relayActive)
@@ -741,9 +784,13 @@ public sealed class ViewerAHelpUIHandler : IAHelpUIHandler
 
         var canSend = channelId == _ownerId;
         _activePanelMap[channelId] = existingPanel = new BwoinkPanel(
-            canSend ? (text => SendMessageAction?.Invoke(channelId, text, true, false)) : (text => { }),
-            isUserAHelp: false,
-            canSendMessages: canSend);
+            (tag, text) =>
+            {
+                if (canSend)
+                    SendMessageAction?.Invoke(channelId, text, true, false, tag);
+            },
+            BwoinkPanelMode.Viewer,
+            canSendMessages: canSend); // ADT-Tweak
         if (canSend)
             existingPanel.InputTextChanged += text => InputTextChanged?.Invoke(channelId, text);
         existingPanel.Visible = false;
