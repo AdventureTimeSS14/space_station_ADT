@@ -47,6 +47,14 @@
   - type: Sprite
     sprite: ADT/ADTGlobalEvents/WorldWar1/Objects/Weapons/Guns/Rifles/mosin.rsi  #ADT_Tweak
   - type: GunRequiresWield
+  - type: Gun
+    soundEmpty:
+      path: /Audio/Weapons/Guns/Empty/empty.ogg
+  - type: BallisticAmmoProvider
+    soundRack:
+      path: /Audio/ADT/Weapons/Guns/Cock/cycle_bolt.ogg
+      params:
+        variation: 0.146
 #ADT_Tweak START
   - type: AttachableHolder
     slots:

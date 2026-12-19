@@ -1,4 +1,4 @@
-﻿- type: entity
+- type: entity
   id: Airlock
   parent: BaseStructure
   name: airlock
@@ -8,6 +8,8 @@
     flags:
     - Anchorable
   - type: Rotatable
+  - type: Pierceable
+    level: HardenedMetal
   - type: StationAiWhitelist
   - type: MeleeSound
     soundGroups:

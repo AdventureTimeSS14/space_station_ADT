@@ -575,6 +575,8 @@
   id: WallReinforced
   name: reinforced wall
   components:
+  - type: Pierceable
+    level: HardenedMetal
   - type: Sprite
     sprite: Structures/Walls/solid.rsi
   - type: Icon

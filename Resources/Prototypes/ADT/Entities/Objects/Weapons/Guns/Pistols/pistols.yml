@@ -22,7 +22,7 @@
     availableModes:
     - SemiAuto
     soundGunshot:
-      path: /Audio/ADT/Weapons/Guns/Gunshots/50_deagle.ogg
+      path: /Audio/ADT/Weapons/Guns/Gunshots/sp8ar.ogg
   # - type: RunAndGunSpreadModifier
     # modifier: 0.1
   - type: ItemSlots

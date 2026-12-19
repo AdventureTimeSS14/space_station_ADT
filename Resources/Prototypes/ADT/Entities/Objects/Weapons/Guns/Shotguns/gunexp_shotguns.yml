@@ -29,22 +29,24 @@
     availableModes:
     - SemiAuto
     soundGunshot:
-      path: /Audio/Weapons/Guns/Gunshots/shotgun.ogg
+      path: /Audio/ADT/Weapons/Guns/Gunshots/shotgun.ogg
     soundEmpty:
       path: /Audio/Weapons/Guns/Empty/empty.ogg
   - type: GunSpreadModifier
     spread: 0.4
   - type: UniqueAction
   - type: PumpAction
+    sound:
+      path: /Audio/ADT/Weapons/Guns/Cock/cycle_bolt.ogg
   - type: ChamberMagazineAmmoProvider
     soundRack:
-      path: /Audio/Corvax/Weapons/Guns/Cock/shotgun_cock.ogg
+      path: /Audio/ADT/Weapons/Guns/Cock/cycle_bolt.ogg
   - type: ItemSlots
     slots:
       gun_magazine:
         name: Magazine
         startingItem: ADTMagazineShotgunEger
-        insertSound: /Audio/Weapons/Guns/MagIn/smg_magin.ogg
+        insertSound: /Audio/Weapons/Guns/MagIn/shotgun_insert.ogg
         ejectSound: /Audio/Weapons/Guns/MagOut/smg_magout.ogg
         priority: 2
         whitelist:
