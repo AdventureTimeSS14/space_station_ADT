@@ -40,7 +40,7 @@
   </ADTGuideCombo>
 
   <ADTGuideCombo Combo="ThrowOverShoulder">
-  Оглушает на [color=#E0A03C]3 секунды[/color], не даёт цели подняться [color=#E0A03C]7 секунд[/color], выбивает вещи из рук
+  Оглушает на [color=#E0A03C]2 секунды[/color], не даёт цели подняться [color=#E0A03C]7 секунд[/color], выбивает вещи из рук
   и бросает цель через вас. Наносит [color=#E05B5B]20[/color] урона.
   </ADTGuideCombo>
 
@@ -51,7 +51,7 @@
 
   <ADTGuideCombo Combo="NinjutsuYinYang">
   Если цель стоит, заставляет её задыхаться и лишает возможности говорить на [color=#E0A03C]15 секунд[/color].
-  Если цель лежит, наносит [color=#E05B5B]100[/color] урона по стамине.
+  Если цель лежит, наносит [color=#E05B5B]50[/color] урона по стамине.
   </ADTGuideCombo>
 
 </Document>
