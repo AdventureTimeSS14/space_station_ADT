@@ -35,6 +35,8 @@
     - Silicon
     - NovakidGlowing
   components:
+  - type: ADTVirusImmune
+    absolute: true
   - type: HolyAffected
     piercing: false
     bibleSmite: true
@@ -55,6 +57,10 @@
         volume: -2
         maxDistance: 4
         variation: 0.06
+    toxicBlood:
+      Plasma:
+        types:
+          Poison: 10
   - type: VampireWeakness
   - type: VampireNightVision
   - type: Vampire

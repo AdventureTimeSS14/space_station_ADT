@@ -1553,6 +1553,7 @@
   - type: UseDelay
     delay: 10.0
 
+#Cyrex5386
 - type: entity
   parent: BasePlushie
   id: ADTPlushieNaviCyrex5386
@@ -1583,6 +1584,48 @@
   - type: ClothingSpeedModifier
     walkModifier: 0.99
     sprintModifier: 0.99
+
+- type: entity
+  parent: BasePlushie
+  id: ADTPlushieNiko
+  name: plush Niko
+  description: It’s a rather cute plush toy of some guy; to my surprise, you can notice a faint glow coming from it, as well as a warmth… It smells like pancakes!
+  suffix: Personal, Cyrex5386
+  components:
+  - type: Sprite
+    sprite: ADT/Special/Personal/Cyrex5386/niko.rsi
+    state: icon
+  - type: Item
+    sprite: ADT/Special/Personal/Cyrex5386/niko.rsi
+    inhandVisuals:
+      left:
+      - state: inhand-left
+      right:
+      - state: inhand-right
+  - type: EmitSoundOnUse
+    sound: &PlushieNikoSound
+      path: /Audio/Animals/cat_meow.ogg
+  - type: EmitSoundOnLand
+    sound: *PlushieNikoSound
+  - type: EmitSoundOnActivate
+    sound: *PlushieNikoSound
+  - type: EmitSoundOnTrigger
+    sound: *PlushieNikoSound
+  - type: MeleeWeapon
+    soundHit: *PlushieNikoSound
+  - type: Clothing
+    quickEquip: false
+    slots: [neck, head]
+    clothingVisuals:
+      head:
+      - state: equipped-HELMET
+        sprite: ADT/Special/Personal/Cyrex5386/niko_helmet.rsi
+  - type: PointLight
+    enabled: true
+    radius: 1.4
+    energy: 1.4
+    color: "#F1E5AC"
+    castShadows: false
 
 - type: entity
   parent: BasePlushie

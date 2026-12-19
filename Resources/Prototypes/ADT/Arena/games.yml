@@ -1,0 +1,293 @@
+- type: entity
+  parent: MobHuman
+  id: ADTArenaPlayerHuman
+  name: player
+  categories: [ HideSpawnMenu ]
+
+- type: startingGear
+  id: ADTArenaGearBlue
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitColorBlue
+    shoes: ClothingShoesColorBlack
+
+- type: startingGear
+  id: ADTArenaGearRed
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitColorRed
+    shoes: ClothingShoesColorWhite
+
+- type: startingGear
+  id: ADTArenaGearGreen
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitColorGreen
+    shoes: ClothingShoesColorWhite
+
+- type: startingGear
+  id: ADTArenaGearYellow
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitColorYellow
+    shoes: ClothingShoesColorBlack
+
+- type: arenaGame
+  id: ADTArenaGameDuel
+  name: adt-arena-game-duel
+  description: adt-arena-game-duel-desc
+  icon:
+    sprite: Objects/Weapons/Guns/Pistols/mk58.rsi
+    state: icon
+  color: "#c8463c"
+  installTime: 8
+  map: /Maps/ADTMaps/Arena/duel.yml
+  winScore: 5
+  avatars:
+    Blue: ADTArenaPlayerHuman
+    Red: ADTArenaPlayerHuman
+    Green: ADTArenaPlayerHuman
+    Yellow: ADTArenaPlayerHuman
+  gear:
+    Blue: ADTArenaGearBlue
+    Red: ADTArenaGearRed
+    Green: ADTArenaGearGreen
+    Yellow: ADTArenaGearYellow
+  rules:
+  - type: ADTArenaDuelRule
+    weapons:
+    - WeaponPistolMk58
+    - WeaponPistolViper
+    - WeaponRevolverDeckard
+    - WeaponRevolverInspector
+    - WeaponShotgunKammerer
+    - WeaponShotgunEnforcer
+    - WeaponSubMachineGunDrozd
+    - WeaponSubMachineGunWt550
+    - WeaponRifleLecter
+    - WeaponLaserGun
+    - WeaponLaserCarbine
+
+- type: arenaGame
+  id: ADTArenaGameTanks
+  name: adt-arena-game-tanks
+  description: adt-arena-game-tanks-desc
+  icon:
+    sprite: ADT/Structures/Arena/tank.rsi
+    state: blue
+  color: "#6f8f45"
+  installTime: 6
+  modes:
+  - name: adt-arena-mode-tanks-coop
+    perSide: 2
+    rules:
+    - type: ADTArenaTanksRule
+      lives: 3
+      bots:
+      - speed: 1.8
+        health: 1
+        shellSpeed: 6.5
+        fireDelay: 1.4
+        points: 100
+        color: "#c8c8c8"
+      - speed: 3.4
+        health: 1
+        shellSpeed: 8
+        fireDelay: 1.2
+        points: 200
+        color: "#f2d27a"
+      - speed: 1.6
+        health: 4
+        shellSpeed: 8
+        fireDelay: 1
+        points: 400
+        color: "#8fd977"
+      stages:
+      - enemies: [ 14, 4, 2 ]
+        layout:
+        - "X.....X.....X"
+        - ".B.B.B.B.B.B."
+        - ".B.B.B.B.B.B."
+        - ".B.B.BSB.B.B."
+        - ".B.B.B.B.B.B."
+        - ".....B.B....."
+        - "B.BB.....BB.B"
+        - "S....B.B....S"
+        - ".B.B.BBB.B.B."
+        - ".B.B.B.B.B.B."
+        - ".B.B.....B.B."
+        - ".B.B.BBB.B.B."
+        - "..3.1BEB2.4.."
+      - enemies: [ 10, 6, 4 ]
+        layout:
+        - "X.....X.....X"
+        - "..GG.....GG.."
+        - ".BBB.SSS.BBB."
+        - ".B.........B."
+        - ".B.WW.B.WW.B."
+        - "...WW.B.WW..."
+        - "GG....B....GG"
+        - "GG.BB...BB.GG"
+        - "...B..S..B..."
+        - ".B.B.BBB.B.B."
+        - ".B...B.B...B."
+        - ".B...BBB...B."
+        - "..3.1BEB2.4.."
+      - enemies: [ 6, 8, 6 ]
+        layout:
+        - "X.....X.....X"
+        - ".S.B.....B.S."
+        - ".S.B.GGG.B.S."
+        - ".S.B.GGG.B.S."
+        - "...B.....B..."
+        - "BB...SSS...BB"
+        - "..B.......B.."
+        - "W.B.BB.BB.B.W"
+        - "W....B.B....W"
+        - ".BBB.....BBB."
+        - ".B.B.BBB.B.B."
+        - ".B...B.B...B."
+        - "..3.1BEB2.4.."
+  - name: adt-arena-mode-tanks-duel
+    perSide: 1
+    rules:
+    - type: ADTArenaTanksRule
+      versus: true
+      winRounds: 3
+      lives: 3
+      stages:
+      - layout:
+        - "....3BFB2...."
+        - ".B.B.BBB.B.B."
+        - ".B.B.....B.B."
+        - "...S..G..S..."
+        - "BB...WWW...BB"
+        - "..B.G...G.B.."
+        - "S.B.S.B.S.B.S"
+        - "..B.G...G.B.."
+        - "BB...WWW...BB"
+        - "...S..G..S..."
+        - ".B.B.....B.B."
+        - ".B.B.BBB.B.B."
+        - "....1BEB4...."
+      - layout:
+        - "..3..BFB..2.."
+        - "..B..BBB..B.."
+        - "GG.........GG"
+        - "GG.SS.B.SS.GG"
+        - "......B......"
+        - ".BBB.....BBB."
+        - "..W..SSS..W.."
+        - ".BBB.....BBB."
+        - "......B......"
+        - "GG.SS.B.SS.GG"
+        - "GG.........GG"
+        - "..B..BBB..B.."
+        - "..1..BEB..4.."
+      - layout:
+        - "W...3BFB2...W"
+        - "W.B.BBBBB.B.W"
+        - "..B.......B.."
+        - ".GGG.S.S.GGG."
+        - ".B.........B."
+        - "...BB.W.BB..."
+        - "SS..B.W.B..SS"
+        - "...BB.W.BB..."
+        - ".B.........B."
+        - ".GGG.S.S.GGG."
+        - "..B.......B.."
+        - "W.B.BBBBB.B.W"
+        - "W...1BEB4...W"
+  - name: adt-arena-mode-tanks-teams
+    perSide: 2
+    rules:
+    - type: ADTArenaTanksRule
+      versus: true
+      winRounds: 3
+      lives: 3
+      stages:
+      - layout:
+        - "....3BFB2...."
+        - ".B.B.BBB.B.B."
+        - ".B.B.....B.B."
+        - "...S..G..S..."
+        - "BB...WWW...BB"
+        - "..B.G...G.B.."
+        - "S.B.S.B.S.B.S"
+        - "..B.G...G.B.."
+        - "BB...WWW...BB"
+        - "...S..G..S..."
+        - ".B.B.....B.B."
+        - ".B.B.BBB.B.B."
+        - "....1BEB4...."
+      - layout:
+        - "..3..BFB..2.."
+        - "..B..BBB..B.."
+        - "GG.........GG"
+        - "GG.SS.B.SS.GG"
+        - "......B......"
+        - ".BBB.....BBB."
+        - "..W..SSS..W.."
+        - ".BBB.....BBB."
+        - "......B......"
+        - "GG.SS.B.SS.GG"
+        - "GG.........GG"
+        - "..B..BBB..B.."
+        - "..1..BEB..4.."
+      - layout:
+        - "W...3BFB2...W"
+        - "W.B.BBBBB.B.W"
+        - "..B.......B.."
+        - ".GGG.S.S.GGG."
+        - ".B.........B."
+        - "...BB.W.BB..."
+        - "SS..B.W.B..SS"
+        - "...BB.W.BB..."
+        - ".B.........B."
+        - ".GGG.S.S.GGG."
+        - "..B.......B.."
+        - "W.B.BBBBB.B.W"
+        - "W...1BEB4...W"
+
+- type: arenaGame
+  id: ADTArenaGameRace
+  name: adt-arena-game-race
+  description: adt-arena-game-race-desc
+  icon:
+    sprite: ADT/Structures/Arena/kart.rsi
+    state: blue
+  color: "#3f6fd0"
+  installTime: 10
+  map: /Maps/ADTMaps/Arena/race.yml
+  viewSize: 56,40
+  winScore: 3
+  roundDelay: 3
+  teamplay: false
+  avatars:
+    Blue: ADTArenaKartBlue
+    Red: ADTArenaKartRed
+    Green: ADTArenaKartGreen
+    Yellow: ADTArenaKartYellow
+  rules:
+  - type: ADTArenaRaceRule
+    laps: 3
+    bots: 2
+
+- type: arenaGame
+  id: ADTArenaGameFootball
+  name: adt-arena-game-football
+  description: adt-arena-game-football-desc
+  icon:
+    sprite: ADT/Structures/Arena/football.rsi
+    state: ball
+  color: "#3f8a3a"
+  installTime: 7
+  map: /Maps/ADTMaps/Arena/football.yml
+  winScore: 5
+  avatars:
+    Blue: ADTArenaPlayerHuman
+    Red: ADTArenaPlayerHuman
+    Green: ADTArenaPlayerHuman
+    Yellow: ADTArenaPlayerHuman
+  gear:
+    Blue: ADTArenaGearBlue
+    Red: ADTArenaGearRed
+    Green: ADTArenaGearGreen
+    Yellow: ADTArenaGearYellow
+  scoreSound: /Audio/ADT/Arena/goal.ogg

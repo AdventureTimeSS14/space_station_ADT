@@ -1,5 +1,6 @@
 using System.Threading;
 using Content.Server.StationEvents.Events;
+using Content.Shared.Whitelist;
 using Robust.Shared.Audio;
 using Robust.Shared.Prototypes;
 
@@ -23,6 +24,14 @@ public sealed partial class PowerGridCheckRuleComponent : Component
     /// Token source for cancelling the power restoration announcement.
     /// </summary>
     public CancellationTokenSource? AnnounceCancelToken;
+
+    // ADT-Tweak-Start
+    /// <summary>
+    /// APCs excluded from this event
+    /// </summary>
+    [DataField]
+    public EntityWhitelist? ApcBlacklist;
+    // ADT-Tweak-End
 
     /// <summary>
     /// Station affected by the power grid event.

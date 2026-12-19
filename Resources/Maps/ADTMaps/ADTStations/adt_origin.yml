@@ -3,8 +3,8 @@ meta:
   category: Map
   engineVersion: 294.0.4
   forkId: SS14_DEV
-  forkVersion: 4163e3c60c5ce31db4e3b310fc3436916a833512
-  time: 12/07/2026 17:28:25
+  forkVersion: 0a7fdf9d5553519af961c47ee9fe699ad6674595
+  time: 12/11/2026 18:35:23
   entityCount: 35853
 maps:
 - 1
@@ -11721,7 +11721,7 @@ entities:
       pos: 19.5,16.5
     - type: Door
       state: Opening
-      secondsUntilStateChange: -283160.78
+      secondsUntilStateChange: -284758.1
   - uid: 868
     components:
     - type: MetaData
@@ -11901,7 +11901,7 @@ entities:
       pos: 33.5,-24.5
     - type: Door
       state: Opening
-      secondsUntilStateChange: -214912.42
+      secondsUntilStateChange: -216509.73
     - type: DeviceLinkSource
       lastSignals:
         DoorStatus: True
@@ -12164,7 +12164,7 @@ entities:
       pos: -64.5,-37.5
     - type: Door
       state: Opening
-      secondsUntilStateChange: -212823.56
+      secondsUntilStateChange: -214420.88
     - type: DeviceLinkSource
       lastSignals:
         DoorStatus: True
@@ -12592,7 +12592,7 @@ entities:
       pos: 32.5,-89.5
     - type: Door
       state: Opening
-      secondsUntilStateChange: -142014.25
+      secondsUntilStateChange: -143611.56
     - type: DeviceLinkSource
       lastSignals:
         DoorStatus: True
@@ -12778,7 +12778,7 @@ entities:
       pos: -56.5,-18.5
     - type: Door
       state: Opening
-      secondsUntilStateChange: -105933.266
+      secondsUntilStateChange: -107530.57
     - type: DeviceLinkSource
       lastSignals:
         DoorStatus: True
@@ -12949,6 +12949,18 @@ entities:
       parent: 2
       rot: 1.5707963267948966 rad
       pos: 70.5,-3.5
+- proto: AirlockExternalGlassShuttleEscape
+  entities:
+  - uid: 1079
+    components:
+    - type: Transform
+      parent: 2
+      pos: 48.5,-95.5
+  - uid: 1084
+    components:
+    - type: Transform
+      parent: 2
+      pos: 30.5,-95.5
 - proto: AirlockExternalGlassShuttleGuest
   entities:
   - uid: 1068
@@ -13023,11 +13035,6 @@ entities:
       parent: 2
       rot: 3.141592653589793 rad
       pos: -12.5,75.5
-  - uid: 1079
-    components:
-    - type: Transform
-      parent: 2
-      pos: 48.5,-95.5
   - uid: 1080
     components:
     - type: Transform
@@ -13052,11 +13059,6 @@ entities:
       parent: 2
       rot: 1.5707963267948966 rad
       pos: 34.5,-89.5
-  - uid: 1084
-    components:
-    - type: Transform
-      parent: 2
-      pos: 30.5,-95.5
 - proto: AirlockFreezerKitchenHydroLocked
   entities:
   - uid: 1085
@@ -13522,7 +13524,7 @@ entities:
       pos: 51.5,-3.5
     - type: Door
       state: Opening
-      secondsUntilStateChange: -281974.6
+      secondsUntilStateChange: -283571.9
   - uid: 1166
     components:
     - type: Transform
@@ -13531,7 +13533,7 @@ entities:
       pos: 52.5,-3.5
     - type: Door
       state: Opening
-      secondsUntilStateChange: -281973.38
+      secondsUntilStateChange: -283570.7
   - uid: 1167
     components:
     - type: Transform
@@ -13651,7 +13653,7 @@ entities:
       pos: -19.5,-39.5
     - type: Door
       state: Opening
-      secondsUntilStateChange: -127383.336
+      secondsUntilStateChange: -128980.64
     - type: DeviceLinkSource
       lastSignals:
         DoorStatus: True
@@ -13815,7 +13817,7 @@ entities:
       pos: 19.5,7.5
     - type: Door
       state: Opening
-      secondsUntilStateChange: -153966.62
+      secondsUntilStateChange: -155563.94
     - type: DeviceLinkSource
       lastSignals:
         DoorStatus: True
@@ -13974,7 +13976,7 @@ entities:
       pos: 79.5,-36.5
     - type: Door
       state: Opening
-      secondsUntilStateChange: -112069.66
+      secondsUntilStateChange: -113666.96
     - type: DeviceLinkSource
       lastSignals:
         DoorStatus: True
@@ -14285,7 +14287,7 @@ entities:
       pos: 47.5,-33.5
     - type: Door
       state: Opening
-      secondsUntilStateChange: -76440.64
+      secondsUntilStateChange: -78037.945
     - type: DeviceLinkSource
       lastSignals:
         DoorStatus: True
