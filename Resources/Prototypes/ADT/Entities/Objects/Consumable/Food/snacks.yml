@@ -266,6 +266,7 @@
     sound:
       path: /Audio/Effects/unwrap.ogg
 
+
 - type: entity
   name: chocolate bar
   parent: ADTFoodSnackChocolateBarsBase
@@ -280,7 +281,7 @@
       - id: ADTFoodPacketChocolateTrashChoco
       - id: ADTFoodSnackChocolateBarChoco
   - type: Destructible
-    thresholds:
+    thresholdsOverride:
     - trigger:
         !type:DamageTrigger
         damage: 12
@@ -310,7 +311,7 @@
       - id: ADTFoodPacketChocolateTrashCoconut
       - id: ADTFoodSnackChocolateBarCoconut
   - type: Destructible
-    thresholds:
+    thresholdsOverride:
     - trigger:
         !type:DamageTrigger
         damage: 12
@@ -340,7 +341,7 @@
       - id: ADTFoodPacketChocolateTrashEnergy
       - id: ADTFoodSnackChocolateBarEnergy
   - type: Destructible
-    thresholds:
+    thresholdsOverride:
     - trigger:
         !type:DamageTrigger
         damage: 12
@@ -355,6 +356,8 @@
             max: 1
       - !type:DoActsBehavior
         acts: [ "Destruction" ]
+  - type: StaticPrice
+    price: 75
 
 - type: entity
   name: chocolate bar
@@ -370,7 +373,7 @@
       - id: ADTFoodPacketChocolateTrashNuts
       - id: ADTFoodSnackChocolateBarNuts
   - type: Destructible
-    thresholds:
+    thresholdsOverride:
     - trigger:
         !type:DamageTrigger
         damage: 12
@@ -400,7 +403,7 @@
       - id: ADTFoodPacketChocolateTrashPink
       - id: ADTFoodSnackChocolateBarPink
   - type: Destructible
-    thresholds:
+    thresholdsOverride:
     - trigger:
         !type:DamageTrigger
         damage: 12
@@ -430,7 +433,7 @@
       - id: ADTFoodPacketChocolateTrashTwo
       - id: ADTFoodSnackChocolateBarTwo
   - type: Destructible
-    thresholds:
+    thresholdsOverride:
     - trigger:
         !type:DamageTrigger
         damage: 12
@@ -460,7 +463,7 @@
       - id: ADTFoodPacketHematogenTrash
       - id: ADTFoodSnackHematogenBar
   - type: Destructible
-    thresholds:
+    thresholdsOverride:
     - trigger:
         !type:DamageTrigger
         damage: 12
@@ -491,7 +494,7 @@
       - id: ADTFoodPacketChocolateTrashMedal
       - id: ADTFoodSnackChocolateBarMedal
   - type: Destructible
-    thresholds:
+    thresholdsOverride:
     - trigger:
         !type:DamageTrigger
         damage: 12
@@ -559,13 +562,21 @@
     state: bar-coconut
 
 - type: entity
-  name: chocolate bar
-  parent: ADTFoodSnackChocolateBarBase
+  name: chocolate energy bar
+  parent: FoodSnackEnergyBar
   id: ADTFoodSnackChocolateBarEnergy
   description: Tastes like cardboard.
   components:
   - type: Sprite
     state: bar-energy
+  - type: Solution
+    solution:
+      maxVol: 30
+      reagents:
+      - ReagentId: ADTNutrientMixture
+        Quantity: 7.5
+      - reagentId: Theobromine
+        Quantity: 2.5
 
 - type: entity
   name: chocolate bar

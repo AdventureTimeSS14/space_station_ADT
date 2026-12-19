@@ -120,7 +120,7 @@
       path: /Audio/Effects/unwrap.ogg
   # ADT-Tweak Start
   - type: Destructible
-    thresholds:
+    thresholdsOverride:
     - trigger:
         !type:DamageTrigger
         damage: 12
@@ -172,16 +172,18 @@
   # ADT-Tweak End
 
 - type: entity
-  parent: [FoodSnackBase, BaseItemDestructible] # ADT-Tweak add BaseItemDestructible
+  parent: [BaseItem, BaseItemDestructible] # ADT-Tweak add BaseItemDestructible and BaseItem
   id: FoodSnackEnergy
   name: energy bar
   description: An energy bar with a lot of punch.
   components:
   - type: Sprite
     state: energybar
+    sprite: Objects/Consumable/Food/snacks.rsi # ADT-Tweak
   - type: Item
     heldPrefix: energybar
     storedOffset: 0,-1
+    sprite: Objects/Consumable/Food/snacks.rsi # ADT-Tweak
   - type: SpawnItemsOnUse
     items:
       - id: FoodPacketEnergyTrash
@@ -190,7 +192,7 @@
       path: /Audio/Effects/unwrap.ogg
   # ADT-Tweak Start
   - type: Destructible
-    thresholds:
+    thresholdsOverride:
     - trigger:
         !type:DamageTrigger
         damage: 12
@@ -205,6 +207,8 @@
             max: 1
       - !type:DoActsBehavior
         acts: [ "Destruction" ]
+  - type: StaticPrice
+    price: 75
   # ADT-Tweak End
 
 - type: entity
@@ -229,8 +233,8 @@
     solution:
       maxVol: 30
       reagents:
-      - ReagentId: Nutriment
-        Quantity: 2.5
+      - ReagentId: ADTNutrientMixture
+        Quantity: 7.5
   # ADT-Tweak end
 
 - type: entity
@@ -496,7 +500,7 @@
       path: /Audio/Effects/unwrap.ogg
   # ADT-Tweak Start
   - type: Destructible
-    thresholds:
+    thresholdsOverride:
     - trigger:
         !type:DamageTrigger
         damage: 12
@@ -561,7 +565,7 @@
       path: /Audio/Effects/unwrap.ogg
   # ADT-Tweak Start
   - type: Destructible
-    thresholds:
+    thresholdsOverride:
     - trigger:
         !type:DamageTrigger
         damage: 12

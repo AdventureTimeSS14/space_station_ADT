@@ -4,4 +4,6 @@
   name: training boost
   components:
   - type: TrainingBoostStatusEffect
-    multiplier: 3
+    multiplier: 2
+  - type: StatusEffectAlert
+    alert: ADTTrainingBoost

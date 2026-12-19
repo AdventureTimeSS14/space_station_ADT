@@ -145,7 +145,7 @@
     overlayRsi: ADT/Objects/Fun/barbell.rsi
   - type: TrainingEquipment
     points: 0.5
-    hungerCost: 4.5
+    hungerCost: 5
   - type: MultiHandedItem
     handsNeeded: 2
   - type: HeldSpeedModifier
@@ -215,4 +215,4 @@
   - type: TrainingEquipment
     points: 0.1
     staminaCost: 2.5
-    hungerCost: 0.9
+    hungerCost: 1

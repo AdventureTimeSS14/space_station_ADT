@@ -140,9 +140,6 @@
   - !type:AddictionReagentSource
     reagent: Bananadine
     gainMultiplier: 0.75
-  - !type:AddictionReagentSource
-    reagent: Happiness
-    gainMultiplier: 0.75
 
   # Средние эффекты.
   - !type:AddictionReagentSource
@@ -169,6 +166,9 @@
   - !type:AddictionReagentSource
     reagent: ADTKetamine
     gainMultiplier: 2.5
+  - !type:AddictionReagentSource
+    reagent: Happiness
+    gainMultiplier: 2.5
 
   # Сильные эффекты.
   - !type:AddictionReagentSource
@@ -176,10 +176,10 @@
     gainMultiplier: 3
   - !type:AddictionReagentSource
     reagent: StrawberryIce
-    gainMultiplier: 5
+    gainMultiplier: 6
   - !type:AddictionReagentSource
     reagent: ADTBlueSkyDesoxyephedrine
-    gainMultiplier: 4
+    gainMultiplier: 4.5
 
   - !type:AddictionReagentGroupSource
     group: Narcotics
