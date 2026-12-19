@@ -120,7 +120,7 @@ public interface IBanManager
 /// <seealso cref="CreateServerBanInfo"/>
 /// <seealso cref="CreateRoleBanInfo"/>
 [Access(typeof(BanManager), Other = AccessPermissions.Execute)]
-public abstract class CreateBanInfo
+public abstract partial class CreateBanInfo // ADT-Tweak
 {
     [Access(Other = AccessPermissions.Read)]
     public const int DefaultMaskIpv4 = 32;
