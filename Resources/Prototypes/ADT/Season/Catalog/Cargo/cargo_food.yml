@@ -1,5 +1,7 @@
 - type: cargoProduct
   id: ADTFoodBeerTankCargo
+  corporation: ADTKosmologistika
+  requiredReputationLevel: -3
   icon:
     sprite: ADT/Structures/Storage/beertank.rsi
     state: cargobeer
@@ -10,6 +12,8 @@
 
 - type: cargoProduct
   id: ADTFoodBeerTankLeaflover
+  corporation: ADTKosmologistika
+  requiredReputationLevel: -3
   icon:
     sprite: ADT/Structures/Storage/beertank.rsi
     state: leafloverbeer
@@ -20,6 +24,8 @@
 
 - type: cargoProduct
   id: ADTFoodBeerTankScientific
+  corporation: ADTKosmologistika
+  requiredReputationLevel: -3
   icon:
     sprite: ADT/Structures/Storage/beertank.rsi
     state: scientificale
@@ -30,6 +36,8 @@
 
 - type: cargoProduct
   id: ADTFoodBeerTankGoldenAle
+  corporation: ADTKosmologistika
+  requiredReputationLevel: -3
   icon:
     sprite: ADT/Structures/Storage/beertank.rsi
     state: goldenale
@@ -40,6 +48,8 @@
 
 - type: cargoProduct
   id: ADTFoodBeerTankSausage
+  corporation: ADTKosmologistika
+  requiredReputationLevel: -3
   icon:
     sprite: ADT/Structures/Storage/beertank.rsi
     state: sausagebeer
@@ -50,6 +60,8 @@
 
 - type: cargoProduct
   id: ADTFoodBeerTankTechno
+  corporation: ADTKosmologistika
+  requiredReputationLevel: -3
   icon:
     sprite: ADT/Structures/Storage/beertank.rsi
     state: technobeer
@@ -60,6 +72,8 @@
 
 - type: cargoProduct
   id: ADTFoodBeerTankClassicPaulaner
+  corporation: ADTKosmologistika
+  requiredReputationLevel: -3
   icon:
     sprite: ADT/Structures/Storage/beertank.rsi
     state: paulanerbeer
@@ -70,6 +84,8 @@
 
 - type: cargoProduct
   id: ADTFoodBeerTankLivsey
+  corporation: ADTKosmologistika
+  requiredReputationLevel: -3
   icon:
     sprite: ADT/Structures/Storage/beertank.rsi
     state: livseybeer
@@ -80,6 +96,8 @@
 
 - type: cargoProduct
   id: ADTFoodBeerTankLuckyJonny
+  corporation: ADTKosmologistika
+  requiredReputationLevel: -3
   icon:
     sprite: ADT/Structures/Storage/beertank.rsi
     state: luckyjonnybeer
@@ -90,6 +108,8 @@
 
 - type: cargoProduct
   id: ADTFoodBeerTankSecUnfiltered
+  corporation: ADTKosmologistika
+  requiredReputationLevel: -3
   icon:
     sprite: ADT/Structures/Storage/beertank.rsi
     state: secunfilteredbeer
@@ -100,6 +120,8 @@
 
 - type: cargoProduct
   id: ADTFoodBeerTankGlyphidStout
+  corporation: ADTKosmologistika
+  requiredReputationLevel: -3
   icon:
     sprite: ADT/Structures/Storage/beertank.rsi
     state: glyphidstout
@@ -110,6 +132,8 @@
 
 - type: cargoProduct
   id: ADTFoodOktoberfestSnack
+  corporation: ADTKosmologistika
+  requiredReputationLevel: -3
   icon:
     sprite: ADT/Season/Objects/Consumable/Food/Baked/misc.rsi
     state: brezel_salt
@@ -120,6 +144,8 @@
 
 - type: cargoProduct
   id: ADTCargoHalloweenSnack
+  corporation: ADTKosmologistika
+  requiredReputationLevel: -3
   icon:
     sprite: ADT/Season/Objects/Misc/halloween_smilecandy_bowl.rsi
     state: icon-0

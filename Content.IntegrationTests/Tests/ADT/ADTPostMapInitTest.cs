@@ -409,6 +409,10 @@ public sealed class ADTPostMapInitTest : GameTest
                 {
                     problems.Add($"Карта {mapProto.ID}: не удалось выгрузить карту: {ex.Message}");
                 }
+
+                var stationQuery = entManager.EntityQueryEnumerator<StationDataComponent>();
+                while (stationQuery.MoveNext(out var station, out _))
+                    entManager.DeleteEntity(station);
             }
         }
 
