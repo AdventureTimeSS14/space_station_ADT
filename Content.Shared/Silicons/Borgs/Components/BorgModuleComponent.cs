@@ -29,6 +29,14 @@ public sealed partial class BorgModuleComponent : Component
     [DataField, AutoNetworkedField]
     public bool DefaultModule;
 
+    // ADT-Tweak start
+    [DataField]
+    public bool CountsTowardsCapacity = true;
+
+    [DataField]
+    public bool DeactivatesWithBorg = true;
+    // ADT-Tweak end
+
     /// <summary>
     /// List of types of borgs this module fits into.
     /// This only affects examine text. The actual whitelist for modules that can be inserted into a borg is defined in its <see cref="BorgChassisComponent"/>.
