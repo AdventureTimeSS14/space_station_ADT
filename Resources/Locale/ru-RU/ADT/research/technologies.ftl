@@ -24,3 +24,7 @@ research-technology-adt-quantum-parts = Квантовые машинные ча
 research-technology-adt-rped = РПЕД
 research-technology-adt-bluespace-rped = Блюспейс-РПЕД
 research-technology-adt-bluespace-rpd = Блюспейс-РРТ
+research-technology-adt-nanopaste = Робототехническая нанопаста
+research-technology-adt-sec-borg-energytac = Тактическое энерговооружение охранного киборга
+research-technology-adt-borg-emp-protection = Защита киборгов от ЭМИ
+research-technology-advanced-sec-borg-modifiers = Продвинутые модификаторы охранного киборга

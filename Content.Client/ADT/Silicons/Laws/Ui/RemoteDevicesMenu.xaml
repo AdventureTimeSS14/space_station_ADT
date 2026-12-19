@@ -2,11 +2,14 @@
                      xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
                      xmlns:gfx="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client"
                      Title="{Loc ai-remote-ui-menu-title}"
-                     MinSize="355 100"
-                     SetSize="355 415">
+                     MinSize="560 160"
+                     SetSize="560 440">
     <BoxContainer Orientation="Vertical"
                   HorizontalExpand="True"
                   VerticalExpand="True">
+        <Label Name="CounterLabel"
+               StyleClasses="LabelSubText"
+               Margin="10 8 10 0"/>
         <PanelContainer VerticalExpand="True" Margin="10 10 10 10">
             <PanelContainer.PanelOverride>
                 <gfx:StyleBoxFlat BackgroundColor="#1B1B1E"/>
@@ -19,7 +22,12 @@
                     Name="RemoteDevicesDisplayContainer"
                     Orientation="Vertical"
                     VerticalExpand="True"
-                    Margin="10 10 10 0">
+                    Margin="10 10 10 10">
+                    <Label Name="EmptyLabel"
+                           Text="{Loc ai-remote-ui-menu-empty}"
+                           HorizontalAlignment="Center"
+                           Margin="0 8 0 8"
+                           Visible="False"/>
                 </BoxContainer>
             </ScrollContainer>
         </PanelContainer>

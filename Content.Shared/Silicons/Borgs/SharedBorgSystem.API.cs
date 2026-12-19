@@ -193,6 +193,9 @@ public abstract partial class SharedBorgSystem
             if (!_moduleQuery.TryGetComponent(moduleEnt, out var moduleComp))
                 continue;
 
+            if (!moduleComp.DeactivatesWithBorg) // ADT-Tweak
+                continue;
+
             UninstallModule(borg, (moduleEnt, moduleComp));
         }
     }
@@ -214,7 +217,7 @@ public abstract partial class SharedBorgSystem
         if (!Resolve(chassis, ref chassis.Comp) || !Resolve(module, ref module.Comp))
             return false;
 
-        if (chassis.Comp.ModuleContainer.ContainedEntities.Count >= chassis.Comp.MaxModules)
+        if (CountOccupiedModuleSlots(chassis) >= chassis.Comp.MaxModules) // ADT-Tweak
         {
             _popup.PopupEntity(Loc.GetString("borg-module-too-many"), chassis.Owner, user);
             return false;
