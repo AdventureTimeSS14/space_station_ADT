@@ -273,7 +273,21 @@
 
 - type: loadout
   sponsorOnly: true
+  id: ADTPlushieNiko
+  storage:
+    back:
+    - ADTPlushieNiko
+
+- type: loadout
   id: ADTPlushieSupernova
+  sponsorOnly: true
   storage:
     back:
     - ADTPlushieSupernova
+
+- type: loadout
+  sponsorOnly: true
+  id: ADTPlushieHealer
+  storage:
+    back:
+    - ADTPlushieHealer

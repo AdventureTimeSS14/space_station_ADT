@@ -1,0 +1,663 @@
+meta:
+  format: 7
+  category: Map
+  engineVersion: 294.0.4
+  forkId: ""
+  forkVersion: ""
+  time: 12/17/2026 07:50:54
+  entityCount: 106
+maps:
+- 1
+grids:
+- 2
+orphans: []
+nullspace: []
+tilemap:
+  0: Space
+  2: FloorDark
+entities:
+- proto: ""
+  entities:
+  - uid: 1
+    components:
+    - type: MetaData
+      name: Duel arena
+    - type: Transform
+    - type: Map
+      mapPaused: True
+    - type: GridTree
+    - type: Broadphase
+    - type: OccluderTree
+    - type: MapLight
+      ambientLightColor: '#D9D9D9FF'
+    - type: MapAtmosphere
+      space: False
+      mixture:
+        temperature: 293.15
+        volume: 2500
+        moles:
+          Oxygen: 21.824879
+          Nitrogen: 82.10312
+        immutable: True
+    - type: ChunkContainer
+      chunkEntities: []
+  - uid: 2
+    components:
+    - type: MetaData
+      name: Duel arena
+    - type: Transform
+      parent: 1
+    - type: MapGrid
+      chunks:
+        0,0:
+          ind: 0,0
+          tiles: AgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==
+          version: 7
+        1,0:
+          ind: 1,0
+          tiles: AgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==
+          version: 7
+    - type: Broadphase
+    - type: Physics
+      linearDamping: 0.05
+      fixedRotation: False
+      bodyType: Dynamic
+      bodyStatus: InAir
+      angularDamping: 0.05
+    - type: Fixtures
+      fixtures: {}
+    - type: OccluderTree
+    - type: Gravity
+      inherent: True
+      gravityShakeSound: !type:SoundPathSpecifier
+        path: /Audio/Effects/alert.ogg
+      enabled: True
+    - type: GridPathfinding
+    - type: GridAtmosphere
+      version: 2
+      data:
+        uniqueMixes:
+        - temperature: 293.15
+          volume: 2500
+          moles:
+            Oxygen: 21.824879
+            Nitrogen: 82.10312
+        tiles:
+          0,0:
+            0: 41696
+          0,1:
+            0: 61166
+          0,2:
+            0: 58030
+          1,0:
+            0: 65520
+          1,1:
+            0: 61155
+          1,2:
+            0: 65523
+          2,0:
+            0: 46576
+          2,1:
+            0: 61951
+          2,2:
+            0: 62911
+          3,0:
+            0: 65520
+          3,1:
+            0: 65529
+          3,2:
+            0: 65529
+          4,0:
+            0: 47600
+          4,1:
+            0: 61167
+          4,2:
+            0: 63935
+        chunkSize: 4
+    - type: GasTileOverlay
+    - type: ChunkContainer
+      chunkEntities: []
+    - type: TileHistory
+      chunkHistory: {}
+    - type: SpreaderGrid
+    - type: Shuttle
+      dampingModifier: 0.25
+    - type: ImplicitRoof
+    - type: SupermatterSpreaderGrid
+    - type: RadiationGridResistance
+    - type: ExplosionAirtightGrid
+- proto: ADTArenaCamera
+  entities:
+  - uid: 3
+    components:
+    - type: Transform
+      parent: 2
+      pos: 10.5,6.5
+- proto: ADTArenaSpawnBlue
+  entities:
+  - uid: 4
+    components:
+    - type: Transform
+      parent: 2
+      pos: 2.5,6.5
+- proto: ADTArenaSpawnGreen
+  entities:
+  - uid: 105
+    components:
+    - type: Transform
+      parent: 2
+      pos: 19.5,4.5
+- proto: ADTArenaSpawnRed
+  entities:
+  - uid: 5
+    components:
+    - type: Transform
+      parent: 2
+      pos: 18.5,6.5
+- proto: ADTArenaSpawnYellow
+  entities:
+  - uid: 106
+    components:
+    - type: Transform
+      parent: 2
+      pos: 1.5,8.5
+- proto: WallReinforced
+  entities:
+  - uid: 6
+    components:
+    - type: Transform
+      parent: 2
+      pos: 0.5,12.5
+  - uid: 7
+    components:
+    - type: Transform
+      parent: 2
+      pos: 1.5,12.5
+  - uid: 8
+    components:
+    - type: Transform
+      parent: 2
+      pos: 2.5,12.5
+  - uid: 9
+    components:
+    - type: Transform
+      parent: 2
+      pos: 3.5,12.5
+  - uid: 10
+    components:
+    - type: Transform
+      parent: 2
+      pos: 4.5,12.5
+  - uid: 11
+    components:
+    - type: Transform
+      parent: 2
+      pos: 5.5,12.5
+  - uid: 12
+    components:
+    - type: Transform
+      parent: 2
+      pos: 6.5,12.5
+  - uid: 13
+    components:
+    - type: Transform
+      parent: 2
+      pos: 7.5,12.5
+  - uid: 14
+    components:
+    - type: Transform
+      parent: 2
+      pos: 8.5,12.5
+  - uid: 15
+    components:
+    - type: Transform
+      parent: 2
+      pos: 9.5,12.5
+  - uid: 16
+    components:
+    - type: Transform
+      parent: 2
+      pos: 10.5,12.5
+  - uid: 17
+    components:
+    - type: Transform
+      parent: 2
+      pos: 11.5,12.5
+  - uid: 18
+    components:
+    - type: Transform
+      parent: 2
+      pos: 12.5,12.5
+  - uid: 19
+    components:
+    - type: Transform
+      parent: 2
+      pos: 13.5,12.5
+  - uid: 20
+    components:
+    - type: Transform
+      parent: 2
+      pos: 14.5,12.5
+  - uid: 21
+    components:
+    - type: Transform
+      parent: 2
+      pos: 15.5,12.5
+  - uid: 22
+    components:
+    - type: Transform
+      parent: 2
+      pos: 16.5,12.5
+  - uid: 23
+    components:
+    - type: Transform
+      parent: 2
+      pos: 17.5,12.5
+  - uid: 24
+    components:
+    - type: Transform
+      parent: 2
+      pos: 18.5,12.5
+  - uid: 25
+    components:
+    - type: Transform
+      parent: 2
+      pos: 19.5,12.5
+  - uid: 26
+    components:
+    - type: Transform
+      parent: 2
+      pos: 20.5,12.5
+  - uid: 27
+    components:
+    - type: Transform
+      parent: 2
+      pos: 0.5,11.5
+  - uid: 28
+    components:
+    - type: Transform
+      parent: 2
+      pos: 20.5,11.5
+  - uid: 29
+    components:
+    - type: Transform
+      parent: 2
+      pos: 0.5,10.5
+  - uid: 30
+    components:
+    - type: Transform
+      parent: 2
+      pos: 20.5,10.5
+  - uid: 31
+    components:
+    - type: Transform
+      parent: 2
+      pos: 0.5,9.5
+  - uid: 32
+    components:
+    - type: Transform
+      parent: 2
+      pos: 20.5,9.5
+  - uid: 33
+    components:
+    - type: Transform
+      parent: 2
+      pos: 0.5,8.5
+  - uid: 34
+    components:
+    - type: Transform
+      parent: 2
+      pos: 20.5,8.5
+  - uid: 35
+    components:
+    - type: Transform
+      parent: 2
+      pos: 0.5,7.5
+  - uid: 36
+    components:
+    - type: Transform
+      parent: 2
+      pos: 20.5,7.5
+  - uid: 37
+    components:
+    - type: Transform
+      parent: 2
+      pos: 0.5,6.5
+  - uid: 38
+    components:
+    - type: Transform
+      parent: 2
+      pos: 20.5,6.5
+  - uid: 39
+    components:
+    - type: Transform
+      parent: 2
+      pos: 0.5,5.5
+  - uid: 40
+    components:
+    - type: Transform
+      parent: 2
+      pos: 20.5,5.5
+  - uid: 41
+    components:
+    - type: Transform
+      parent: 2
+      pos: 0.5,4.5
+  - uid: 42
+    components:
+    - type: Transform
+      parent: 2
+      pos: 20.5,4.5
+  - uid: 43
+    components:
+    - type: Transform
+      parent: 2
+      pos: 0.5,3.5
+  - uid: 44
+    components:
+    - type: Transform
+      parent: 2
+      pos: 20.5,3.5
+  - uid: 45
+    components:
+    - type: Transform
+      parent: 2
+      pos: 0.5,2.5
+  - uid: 46
+    components:
+    - type: Transform
+      parent: 2
+      pos: 20.5,2.5
+  - uid: 47
+    components:
+    - type: Transform
+      parent: 2
+      pos: 0.5,1.5
+  - uid: 48
+    components:
+    - type: Transform
+      parent: 2
+      pos: 20.5,1.5
+  - uid: 49
+    components:
+    - type: Transform
+      parent: 2
+      pos: 0.5,0.5
+  - uid: 50
+    components:
+    - type: Transform
+      parent: 2
+      pos: 1.5,0.5
+  - uid: 51
+    components:
+    - type: Transform
+      parent: 2
+      pos: 2.5,0.5
+  - uid: 52
+    components:
+    - type: Transform
+      parent: 2
+      pos: 3.5,0.5
+  - uid: 53
+    components:
+    - type: Transform
+      parent: 2
+      pos: 4.5,0.5
+  - uid: 54
+    components:
+    - type: Transform
+      parent: 2
+      pos: 5.5,0.5
+  - uid: 55
+    components:
+    - type: Transform
+      parent: 2
+      pos: 6.5,0.5
+  - uid: 56
+    components:
+    - type: Transform
+      parent: 2
+      pos: 7.5,0.5
+  - uid: 57
+    components:
+    - type: Transform
+      parent: 2
+      pos: 8.5,0.5
+  - uid: 58
+    components:
+    - type: Transform
+      parent: 2
+      pos: 9.5,0.5
+  - uid: 59
+    components:
+    - type: Transform
+      parent: 2
+      pos: 10.5,0.5
+  - uid: 60
+    components:
+    - type: Transform
+      parent: 2
+      pos: 11.5,0.5
+  - uid: 61
+    components:
+    - type: Transform
+      parent: 2
+      pos: 12.5,0.5
+  - uid: 62
+    components:
+    - type: Transform
+      parent: 2
+      pos: 13.5,0.5
+  - uid: 63
+    components:
+    - type: Transform
+      parent: 2
+      pos: 14.5,0.5
+  - uid: 64
+    components:
+    - type: Transform
+      parent: 2
+      pos: 15.5,0.5
+  - uid: 65
+    components:
+    - type: Transform
+      parent: 2
+      pos: 16.5,0.5
+  - uid: 66
+    components:
+    - type: Transform
+      parent: 2
+      pos: 17.5,0.5
+  - uid: 67
+    components:
+    - type: Transform
+      parent: 2
+      pos: 18.5,0.5
+  - uid: 68
+    components:
+    - type: Transform
+      parent: 2
+      pos: 19.5,0.5
+  - uid: 69
+    components:
+    - type: Transform
+      parent: 2
+      pos: 20.5,0.5
+- proto: WallSolid
+  entities:
+  - uid: 70
+    components:
+    - type: Transform
+      parent: 2
+      pos: 2.5,10.5
+  - uid: 71
+    components:
+    - type: Transform
+      parent: 2
+      pos: 3.5,10.5
+  - uid: 72
+    components:
+    - type: Transform
+      parent: 2
+      pos: 9.5,10.5
+  - uid: 73
+    components:
+    - type: Transform
+      parent: 2
+      pos: 11.5,10.5
+  - uid: 74
+    components:
+    - type: Transform
+      parent: 2
+      pos: 17.5,10.5
+  - uid: 75
+    components:
+    - type: Transform
+      parent: 2
+      pos: 18.5,10.5
+  - uid: 76
+    components:
+    - type: Transform
+      parent: 2
+      pos: 2.5,9.5
+  - uid: 77
+    components:
+    - type: Transform
+      parent: 2
+      pos: 10.5,9.5
+  - uid: 78
+    components:
+    - type: Transform
+      parent: 2
+      pos: 18.5,9.5
+  - uid: 79
+    components:
+    - type: Transform
+      parent: 2
+      pos: 6.5,8.5
+  - uid: 80
+    components:
+    - type: Transform
+      parent: 2
+      pos: 7.5,8.5
+  - uid: 81
+    components:
+    - type: Transform
+      parent: 2
+      pos: 13.5,8.5
+  - uid: 82
+    components:
+    - type: Transform
+      parent: 2
+      pos: 14.5,8.5
+  - uid: 83
+    components:
+    - type: Transform
+      parent: 2
+      pos: 4.5,7.5
+  - uid: 84
+    components:
+    - type: Transform
+      parent: 2
+      pos: 16.5,7.5
+  - uid: 85
+    components:
+    - type: Transform
+      parent: 2
+      pos: 4.5,6.5
+  - uid: 86
+    components:
+    - type: Transform
+      parent: 2
+      pos: 9.5,6.5
+  - uid: 87
+    components:
+    - type: Transform
+      parent: 2
+      pos: 10.5,6.5
+  - uid: 88
+    components:
+    - type: Transform
+      parent: 2
+      pos: 11.5,6.5
+  - uid: 89
+    components:
+    - type: Transform
+      parent: 2
+      pos: 16.5,6.5
+  - uid: 90
+    components:
+    - type: Transform
+      parent: 2
+      pos: 4.5,5.5
+  - uid: 91
+    components:
+    - type: Transform
+      parent: 2
+      pos: 16.5,5.5
+  - uid: 92
+    components:
+    - type: Transform
+      parent: 2
+      pos: 6.5,4.5
+  - uid: 93
+    components:
+    - type: Transform
+      parent: 2
+      pos: 7.5,4.5
+  - uid: 94
+    components:
+    - type: Transform
+      parent: 2
+      pos: 13.5,4.5
+  - uid: 95
+    components:
+    - type: Transform
+      parent: 2
+      pos: 14.5,4.5
+  - uid: 96
+    components:
+    - type: Transform
+      parent: 2
+      pos: 2.5,3.5
+  - uid: 97
+    components:
+    - type: Transform
+      parent: 2
+      pos: 10.5,3.5
+  - uid: 98
+    components:
+    - type: Transform
+      parent: 2
+      pos: 18.5,3.5
+  - uid: 99
+    components:
+    - type: Transform
+      parent: 2
+      pos: 2.5,2.5
+  - uid: 100
+    components:
+    - type: Transform
+      parent: 2
+      pos: 3.5,2.5
+  - uid: 101
+    components:
+    - type: Transform
+      parent: 2
+      pos: 9.5,2.5
+  - uid: 102
+    components:
+    - type: Transform
+      parent: 2
+      pos: 11.5,2.5
+  - uid: 103
+    components:
+    - type: Transform
+      parent: 2
+      pos: 17.5,2.5
+  - uid: 104
+    components:
+    - type: Transform
+      parent: 2
+      pos: 18.5,2.5
+...
