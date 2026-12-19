@@ -238,7 +238,7 @@
   icon: { sprite: /Textures/Objects/Weapons/Guns/Ammunition/Boxes/anti_materiel.rsi, state: base }
   productEntity: MagazineBoxAntiMateriel
   cost:
-    Piastre: 1200
+    Piastre: 3000
   categories:
   - ADTPirate
 
