@@ -103,7 +103,7 @@
         type: SuitStorageBoundUserInterface
   - type: SuitStorage
     options:
-    - ADTClothingModsuitBackMedical
+    - ADTClothingModsuitBackParamedic
     - ClothingOuterHardsuitVoidParamed
   - type: EntityTableContainerFill
     containers:

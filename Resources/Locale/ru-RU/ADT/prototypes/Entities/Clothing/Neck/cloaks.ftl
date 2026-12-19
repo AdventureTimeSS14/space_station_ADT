@@ -74,4 +74,3 @@ ent-ADTClothingNeckCloakCentcomOfficerBlack = торжественный пла�
 
 ent-ADTClothingCentralCommandShoulder = наплечная мантия представителя Центком
     .desc = Этот плащ выполнен из темно-зеленой ткани. Он станет символом вашего статуса, подчеркивая вашу преданность делу.
-

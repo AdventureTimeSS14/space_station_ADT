@@ -2,6 +2,7 @@ using System.Linq;
 using Content.Shared.Actions;
 using Content.Shared.Blocking.Components;
 using Content.Shared.Damage;
+using Content.Shared.Damage.Prototypes;
 using Content.Shared.Examine;
 using Content.Shared.Hands;
 using Content.Shared.Hands.Components;
@@ -18,6 +19,7 @@ using Content.Shared.Toggleable;
 using Content.Shared.Verbs;
 using Robust.Shared.Physics.Components;
 using Robust.Shared.Physics.Systems;
+using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
 using Robust.Shared.Toolshed.Syntax;
 using Robust.Shared.Utility;
@@ -376,7 +378,7 @@ private void OnToggleAction(Entity<BlockingComponent> entity, ref ToggleActionEv
         var modifier = GetBlockingModifier(entity);
 
         var msg = new FormattedMessage();
-        msg.AddMarkupOrThrow(Loc.GetString("blocking-fraction", ("value", MathF.Round(fraction * 100, 1))));
+        msg.AddMarkupOrThrow(Loc.GetString(entity.Comp.IsCharging ? "blocking-fraction-charging" : "blocking-fraction", ("value", MathF.Round(fraction * 100, 1)))); // ADT-Tweak
 
         AppendCoefficients(modifier, msg);
 
@@ -394,24 +396,52 @@ private void OnToggleAction(Entity<BlockingComponent> entity, ref ToggleActionEv
         //ADT-Tweak-Start
         if (modifiers == null)
             return;
-        //ADT-Tweak-End
 
-        foreach (var coefficient in modifiers.Coefficients)
+        var types = new List<ProtoId<DamageTypePrototype>>(modifiers.Coefficients.Keys);
+        foreach (var type in modifiers.FlatReductions.Keys)
         {
-            msg.PushNewline();
-            msg.AddMarkupOrThrow(Robust.Shared.Localization.Loc.GetString("blocking-coefficient-value",
-                ("type", coefficient.Key),
-                ("value", MathF.Round(coefficient.Value * 100, 1))
-            ));
+            if (!types.Contains(type))
+                types.Add(type);
         }
 
-        foreach (var flat in modifiers.FlatReductions)
+        foreach (var type in types)
         {
+            var name = ProtoMan.TryIndex(type, out var typeProto) ? typeProto.LocalizedName : type.Id;
+            var coefficient = modifiers.Coefficients.GetValueOrDefault(type, 1f);
+            var flat = modifiers.FlatReductions.GetValueOrDefault(type, 0f);
+
+            string text;
+            if (coefficient > 1f && flat > 0f)
+            {
+                text = Loc.GetString("blocking-type-amplified-flat", ("type", name), ("flat", flat), ("value", MathF.Round(coefficient * 100, 1)));
+            }
+            else if (coefficient > 1f)
+            {
+                text = Loc.GetString("blocking-type-amplified", ("type", name), ("value", MathF.Round(coefficient * 100, 1)));
+            }
+            else if (flat > 0f && coefficient < 1f)
+            {
+                text = Loc.GetString("blocking-type-flat-coefficient", ("type", name), ("flat", flat), ("value", MathF.Round(coefficient * 100, 1)));
+            }
+            else if (flat > 0f)
+            {
+                text = Loc.GetString("blocking-type-flat", ("type", name), ("flat", flat));
+            }
+            else if (coefficient < 1f)
+            {
+                text = Loc.GetString("blocking-type-coefficient", ("type", name), ("value", MathF.Round(coefficient * 100, 1)));
+            }
+            else
+            {
+                text = Loc.GetString("blocking-type-none", ("type", name));
+            }
+
             msg.PushNewline();
-            msg.AddMarkupOrThrow(Robust.Shared.Localization.Loc.GetString("blocking-reduction-value",
-                ("type", flat.Key),
-                ("value", flat.Value)
-            ));
+            msg.AddMarkupOrThrow(text);
         }
+
+        msg.PushNewline();
+        msg.AddMarkupOrThrow(Loc.GetString(types.Count > 0 ? "blocking-other-types" : "blocking-all-types"));
+        // ADT-Tweak-End
     }
 }

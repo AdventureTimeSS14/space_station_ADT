@@ -7,6 +7,8 @@
 // Ported from Wega (https://github.com/wega-team/ss14-wega).
 // Modified by Adventure Time SS14 in 2026
 
+using Robust.Shared.Prototypes;
+
 namespace Content.Shared.ADT.Projectiles;
 
 [RegisterComponent]
@@ -14,4 +16,10 @@ public sealed partial class ProjectileAoEComponent : Component
 {
     [DataField] public float DamageRadius = 3f;
     [DataField] public float DamageMultiplier = 0.5f;
+
+    [DataField]
+    public bool ExplodeOnDespawn;
+
+    [DataField]
+    public EntProtoId? DespawnEffect;
 }

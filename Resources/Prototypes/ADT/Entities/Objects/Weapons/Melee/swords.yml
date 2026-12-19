@@ -426,6 +426,7 @@
       path: /Audio/Weapons/bladeslice.ogg
   - type: ArmorPenetration
     penetration: 0.3
+    heavyPenetration: 0.15
   - type: Reflect
     reflectProb: .1
     spread: 90
