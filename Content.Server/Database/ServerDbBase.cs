@@ -441,17 +441,6 @@ namespace Content.Server.Database
         }
 
         // ADT-Tweak-Start
-        public async Task<int?> GetLastServerRoleBanAsync()
-        {
-            await using var db = await GetDb();
-            var lastBanId = await db.DbContext.BanRole
-                .OrderByDescending(r => r.BanId)
-                .Select(r => r.BanId)
-                .FirstOrDefaultAsync();
-
-            return lastBanId == 0 ? null : lastBanId;
-        }
-
         public async Task<int?> GetLastServerBanAsync()
         {
             await using var db = await GetDb();

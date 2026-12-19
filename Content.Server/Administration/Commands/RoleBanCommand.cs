@@ -125,21 +125,22 @@ public sealed partial class RoleBanCommand : IConsoleCommand
             return;
         }
 
+        var lastBan = await _dbManager.GetLastServerBanAsync(); // ADT-Tweak
         _bans.CreateRoleBan(banInfo);
 
         //Start-ADT-Tweak: логи банов для диса
-        var lastRoleBan = await _dbManager.GetLastServerRoleBanAsync();
-        var newRoleBanId = lastRoleBan is not null ? lastRoleBan + 1 : 1;
+        var newRoleBanId = lastBan is not null ? lastBan + 1 : 1;
 
         var discordBanInfo = new BanInfo
         {
             BanId = newRoleBanId.ToString()!,
-            Target = target,
+            Target = located.Username,
             Player = shell.Player,
             Minutes = minutes,
             Reason = reason,
+            Severity = severity,
             Expires = minutes > 0 ? DateTimeOffset.Now + TimeSpan.FromMinutes(minutes) : null,
-            AdditionalInfo = new() { { "role", role } }
+            Roles = [role],
         };
 
         await _discordBanInfoSender.SendBanInfoAsync<RoleBanPayloadGenerator>(discordBanInfo);

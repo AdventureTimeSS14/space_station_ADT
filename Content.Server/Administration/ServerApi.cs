@@ -951,10 +951,11 @@ public sealed partial class ServerApi : IPostInjectInit
             var banInfo = new BanInfo
             {
                 BanId = newServerBanId.ToString()!,
-                Target = target,
+                Target = locatedTarget.Username,
                 AdminName = adminName,
                 Minutes = minutes,
                 Reason = reason,
+                Severity = severity,
                 Expires = DateTimeOffset.Now + TimeSpan.FromMinutes(minutes)
             };
 

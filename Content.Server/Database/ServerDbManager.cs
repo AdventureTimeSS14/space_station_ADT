@@ -79,7 +79,6 @@ namespace Content.Server.Database
         Task<BanDef?> GetBanAsync(int id);
 
         // ADT-Tweak-Start
-        Task<int?> GetLastServerRoleBanAsync();
         Task<int?> GetLastServerBanAsync();
         // ADT-Tweak-End
 
@@ -594,12 +593,6 @@ namespace Content.Server.Database
         }
 
         // ADT-Tweak-Start
-        public Task<int?> GetLastServerRoleBanAsync()
-        {
-            DbReadOpsMetric.Inc();
-            return RunDbCommand(() => _db.GetLastServerRoleBanAsync());
-        }
-
         public Task<int?> GetLastServerBanAsync()
         {
             DbWriteOpsMetric.Inc();

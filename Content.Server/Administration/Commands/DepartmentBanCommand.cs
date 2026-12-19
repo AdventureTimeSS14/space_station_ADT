@@ -115,29 +115,22 @@ public sealed partial class DepartmentBanCommand : IConsoleCommand
             banInfo.AddJob(job);
         }
 
+        var lastBan = await _dbManager.GetLastServerBanAsync(); // ADT-Tweak
         _banManager.CreateRoleBan(banInfo);
 
         //Start-ADT-Tweak: логи банов для диса
-        var lastRoleBan = await _dbManager.GetLastServerRoleBanAsync();
-        var startRoleBanId = lastRoleBan is not null ? lastRoleBan + 1 : 1;
-        var currentRoleBanId = startRoleBanId;
-        var roleBanIds = new List<int?>();
-
-        // Собираем ID банов для Discord
-        foreach (var _ in departmentProto.Roles)
-        {
-            roleBanIds.Add(currentRoleBanId++);
-        }
+        var newBanId = lastBan is not null ? lastBan + 1 : 1;
 
         var discordBanInfo = new BanInfo
         {
-            BanId = roleBanIds.Count > 0 ? string.Join(", ", roleBanIds) : string.Empty,
-            Target = target,
+            BanId = newBanId.ToString()!,
+            Target = located.Username,
             Player = shell.Player,
             Minutes = minutes,
             Reason = reason,
+            Severity = severity,
             Expires = minutes > 0 ? DateTimeOffset.Now + TimeSpan.FromMinutes(minutes) : null,
-            AdditionalInfo = new() { { "department", department } }
+            Roles = [..departmentProto.Roles],
         };
 
         await _discordBanInfoSender.SendBanInfoAsync<DepartmentBanPayloadGenerator>(discordBanInfo);
