@@ -161,8 +161,8 @@
     animation: WeaponArcClaw
     damage:
       types:
-        Blunt: 4.5
-        Slash: 3.5
+        Blunt: 4
+        Slash: 3
   - type: MovementSpeedModifier
     baseWalkSpeed : 2.4
     baseSprintSpeed : 4.3

@@ -67,7 +67,8 @@ public sealed partial class StrengthSystem : EntitySystem
         var query = EntityQueryEnumerator<StrengthComponent, SatiationComponent>();
         while (query.MoveNext(out var uid, out var strength, out var satiation))
         {
-            if (!_satiation.IsValueInRange((uid, satiation), SatiationSystem.Hunger, below: strength.StarvationThreshold)
+            if (!strength.CanTrain
+                || !_satiation.IsValueInRange((uid, satiation), SatiationSystem.Hunger, below: strength.StarvationThreshold)
                 || !_proto.TryIndex(strength.Level, out var level)
                 || level.Previous is not { } previous
                 || !_proto.TryIndex(strength.StarvationMinLevel, out var minLevel)
