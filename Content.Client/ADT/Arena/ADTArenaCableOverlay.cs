@@ -26,6 +26,7 @@ public sealed class ADTArenaCableOverlay : Overlay
     protected override void Draw(in OverlayDrawArgs args)
     {
         var handle = args.WorldHandle;
+        var rotation = -(args.Viewport.Eye?.Rotation ?? Angle.Zero);
 
         var query = _entities.EntityQueryEnumerator<ADTArenaHdmiCableComponent>();
         while (query.MoveNext(out var uid, out var cable))
@@ -41,7 +42,7 @@ public sealed class ADTArenaCableOverlay : Overlay
             var end = _transform.GetMapCoordinates(uid);
 
             if (cable.Tv is { } tv && _entities.TryGetComponent<ADTArenaTvComponent>(tv, out var tvComp))
-                end = _transform.GetMapCoordinates(tv).Offset(tvComp.CableOffset);
+                end = _transform.GetMapCoordinates(tv).Offset(rotation.RotateVec(tvComp.CableOffset));
 
             if (end.MapId != args.MapId)
                 continue;
