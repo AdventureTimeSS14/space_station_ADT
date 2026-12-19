@@ -454,6 +454,9 @@ namespace Content.Server.GameTicking
             // ADT-Tweak-Start
             if (_gameMapManager.GetSelectedMap() is { } selectedMap)
                 _mapRotation.RoundStarted(selectedMap.ID);
+
+            if (CurrentPreset != null)
+                _presetRotation.RoundStarted(CurrentPreset.ID);
             // ADT-Tweak-End
             // ADT-Tweak-start: Register Played Preset
             foreach (var key in PlayedPresets.Keys.ToList())

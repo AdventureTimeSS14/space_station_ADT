@@ -76,3 +76,13 @@
   category: cargoproduct-category-name-fun
   cost: 3000
   group: market
+
+# - type: cargoProduct
+#   id: ADTCargoArenaConsole
+#   icon:
+#     sprite: ADT/Objects/Fun/ArenaConsole/box.rsi
+#     state: box
+#   product: ADTCrateArenaConsole
+#   cost: 2500
+#   category: cargoproduct-category-name-fun
+#   group: market
