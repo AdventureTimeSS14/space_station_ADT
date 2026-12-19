@@ -568,6 +568,7 @@
   description: Tastes like cardboard.
   components:
   - type: Sprite
+    sprite: ADT/Objects/Consumable/Food/Chocolate/packing.rsi
     state: bar-energy
   - type: Solution
     solution:
