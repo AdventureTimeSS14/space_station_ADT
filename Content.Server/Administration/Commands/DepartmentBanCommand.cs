@@ -3,7 +3,6 @@ using Content.Shared.Administration;
 using Content.Server.ADT.Discord;
 using Content.Server.ADT.Discord.Bans;
 using Content.Server.ADT.Discord.Bans.PayloadGenerators;
-using Content.Server.Database;
 using Content.Shared.CCVar;
 using Content.Shared.Database;
 using Content.Shared.Roles;
@@ -21,7 +20,6 @@ public sealed partial class DepartmentBanCommand : IConsoleCommand
     [Dependency] private IBanManager _banManager = default!;
     [Dependency] private IConfigurationManager _cfg = default!;
     [Dependency] private ILogManager _log = default!;
-    [Dependency] private IServerDbManager _dbManager = default!;
     [Dependency] private IDiscordBanInfoSender _discordBanInfoSender = default!;
 
     private ISawmill? _sawmill;
@@ -115,15 +113,12 @@ public sealed partial class DepartmentBanCommand : IConsoleCommand
             banInfo.AddJob(job);
         }
 
-        var lastBan = await _dbManager.GetLastServerBanAsync(); // ADT-Tweak
         _banManager.CreateRoleBan(banInfo);
 
         //Start-ADT-Tweak: логи банов для диса
-        var newBanId = lastBan is not null ? lastBan + 1 : 1;
-
         var discordBanInfo = new BanInfo
         {
-            BanId = newBanId.ToString()!,
+            Source = banInfo,
             Target = located.Username,
             Player = shell.Player,
             Minutes = minutes,

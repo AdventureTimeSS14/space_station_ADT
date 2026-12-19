@@ -28,6 +28,10 @@ public sealed class DiscordBanInfoSender : IDiscordBanInfoSender
         if (await _discord.GetWebhook(webhookUrl) is not { } webhookData)
             return;
 
+        if (await info.Source.GetSavedId() is not { } banId)
+            return;
+
+        info.BanId = banId.ToString();
         info.ServerName = _cfg.GetCVar(CCVars.GameHostName);
         info.Round = GetRoundName();
         FillJobs(info);

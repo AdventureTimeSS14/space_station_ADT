@@ -440,18 +440,6 @@ namespace Content.Server.Database
             await db.DbContext.SaveChangesAsync();
         }
 
-        // ADT-Tweak-Start
-        public async Task<int?> GetLastServerBanAsync()
-        {
-            await using var db = await GetDb();
-            var lastBanId = await db.DbContext.Ban
-                .OrderByDescending(b => b.Id)
-                .Select(b => b.Id)
-                .FirstOrDefaultAsync();
-
-            return lastBanId == 0 ? null : lastBanId;
-        }
-        // ADT-Tweak-End
         protected static async Task<ServerBanExemptFlags?> GetBanExemptionCore(
             DbGuard db,
             NetUserId? userId,

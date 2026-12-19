@@ -143,11 +143,6 @@ public sealed partial class BanPanelEui : BaseEui
 
         if (ban.BannedJobs?.Length > 0 || ban.BannedAntags?.Length > 0)
         {
-            // Start-ADT-Tweak: логи банов для диса
-            var lastBan = await _dbManager.GetLastServerBanAsync();
-            var newRoleBanId = lastBan is not null ? lastBan + 1 : 1;
-            // End-ADT-Tweak
-
             var roleBanInfo = new CreateRoleBanInfo(ban.Reason);
             roleBanInfo.WithBanningAdmin(Player.UserId);
             roleBanInfo.WithSeverity(ban.Severity);
@@ -177,7 +172,7 @@ public sealed partial class BanPanelEui : BaseEui
             // Start-ADT-Tweak: логи банов для диса
             var banInfo = new BanInfo
             {
-                BanId = newRoleBanId.ToString()!,
+                Source = roleBanInfo,
                 Target = targetName,
                 Player = Player,
                 Minutes = ban.BanDurationMinutes,
@@ -222,17 +217,12 @@ public sealed partial class BanPanelEui : BaseEui
             }
         }
 
-        // Start-ADT-Tweak: логи банов для диса
-        var lastServerBan = await _dbManager.GetLastServerBanAsync();
-        var newServerBanId = lastServerBan is not null ? lastServerBan + 1 : 1;
-        // End-ADT-Tweak
-
         _banManager.CreateServerBan(serverBanInfo);
 
         // Start-ADT-Tweak: логи банов для диса
         var serverBanDiscordInfo = new BanInfo
         {
-            BanId = newServerBanId.ToString()!,
+            Source = serverBanInfo,
             Target = targetName,
             Player = Player,
             Minutes = ban.BanDurationMinutes,

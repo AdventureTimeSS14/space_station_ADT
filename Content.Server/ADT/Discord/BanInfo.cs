@@ -1,3 +1,4 @@
+using Content.Server.Administration.Managers;
 using Content.Shared.Database;
 using Robust.Shared.Player;
 
@@ -5,7 +6,7 @@ namespace Content.Server.ADT.Discord;
 
 public sealed class BanInfo
 {
-    public string BanId { get; set; } = string.Empty;
+    public required CreateBanInfo Source { get; init; }
     public string? Target { get; set; }
     public ICommonSession? Player { get; set; }
     public string? AdminName { get; set; }
@@ -16,6 +17,7 @@ public sealed class BanInfo
     public DateTimeOffset? Expires { get; set; }
     public List<string> Roles { get; set; } = new();
 
+    public string BanId { get; set; } = string.Empty;
     public string ServerName { get; set; } = string.Empty;
     public string Round { get; set; } = string.Empty;
     public List<string> Departments { get; set; } = new();
