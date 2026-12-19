@@ -1,6 +1,7 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using Content.Server.ADT.Cargo;
+using Content.Server.Cargo.Components;
 using Content.Shared.ADT.Cargo;
 using Content.Shared.ADT.Cargo.Components;
 using Content.Shared.ADT.Cargo.Prototypes;
@@ -25,6 +26,38 @@ public sealed partial class CargoSystem
         SubscribeLocalEvent<CargoOrderConsoleComponent, ADTBountyPrintLabelMessage>(AdtOnReprintSupplyBountyMessage);
         SubscribeLocalEvent<CargoOrderConsoleComponent, ADTBountySkipMessage>(AdtOnSkipSupplyBountyMessage);
         SubscribeLocalEvent<ADTCargoBountyLabelComponent, PriceCalculationEvent>(AdtOnGetBountyPrice);
+        SubscribeLocalEvent<ADTCargoBountyDatabaseComponent, EntityTerminatingEvent>(AdtOnBountyDatabaseTerminating);
+        SubscribeLocalEvent<StationCargoBountyDatabaseComponent, EntityTerminatingEvent>(AdtOnStationBountyDatabaseTerminating);
+    }
+
+    private void AdtOnBountyDatabaseTerminating(EntityUid uid, ADTCargoBountyDatabaseComponent component, EntityTerminatingEvent args)
+    {
+        foreach (var bounty in component.Bounties)
+            AdtReleaseBountyIdentifier(bounty.Bounty, bounty.Id);
+    }
+
+    private void AdtOnStationBountyDatabaseTerminating(EntityUid uid, StationCargoBountyDatabaseComponent component, EntityTerminatingEvent args)
+    {
+        foreach (var bounty in component.Bounties)
+            AdtReleaseBountyIdentifier(bounty.Bounty, bounty.Id);
+    }
+
+    private void AdtReleaseBountyIdentifier(ProtoId<CargoBountyPrototype> prototypeId, string id)
+    {
+        if (!ProtoMan.TryIndex(prototypeId, out var prototype))
+            return;
+
+        var prefix = prototype.IdPrefix;
+        if (!id.StartsWith(prefix, StringComparison.Ordinal) ||
+            !int.TryParse(id.AsSpan(prefix.Length), out var identifier) ||
+            identifier < 0)
+            return;
+
+        if (!_nameIdentifier.CurrentIds.TryGetValue(BountyNameIdentifierGroup.Id, out var available))
+            return;
+
+        if (!available.Contains(identifier))
+            available.Add(identifier);
     }
 
     private void AdtOnBountyDatabaseMapInit(EntityUid uid, ADTCargoBountyDatabaseComponent component, MapInitEvent args)

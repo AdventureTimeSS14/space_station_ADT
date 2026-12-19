@@ -1,13 +1,13 @@
 adt-cargo-reputation-title = Corporations and Reputation
 adt-cargo-reputation-open-button = Reputation
 adt-cargo-reputation-corporations = Corporations
-adt-cargo-reputation-card-relationship = Relationship: { $relationship }
 adt-cargo-reputation-card-contracts = Contracts: { $contracts }
 adt-cargo-reputation-card-supplies = Supplies: { $supplies }
 adt-cargo-reputation-card-products = Products ({ $count })
 adt-cargo-reputation-card-progress = { $reputation } / { $max }
-adt-cargo-reputation-card-level = { $relationship } · { $level }/{ $max }
-adt-cargo-reputation-card-progress-next = { $reputation } · { $relationship } at { $threshold }
+adt-cargo-reputation-card-max = Max
+adt-cargo-reputation-card-next-tooltip = Next level: { $relationship } · { $reputation }.
+adt-cargo-reputation-card-level-tooltip = Level { $level } of { $max }
 adt-cargo-reputation-corporation-status = { $relationship } · Level { $level }
 adt-cargo-reputation-group-unlocked = Unlocked
 adt-cargo-reputation-group-locked = Locked

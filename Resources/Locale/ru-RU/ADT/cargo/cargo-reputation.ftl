@@ -1,13 +1,13 @@
 adt-cargo-reputation-title = Корпорации и репутация
 adt-cargo-reputation-open-button = Репутация
 adt-cargo-reputation-corporations = Корпорации
-adt-cargo-reputation-card-relationship = Отношение: { $relationship }
 adt-cargo-reputation-card-contracts = Контракты: { $contracts }
 adt-cargo-reputation-card-supplies = Поставляет: { $supplies }
 adt-cargo-reputation-card-products = Товары ({ $count })
 adt-cargo-reputation-card-progress = { $reputation } / { $max }
-adt-cargo-reputation-card-level = { $relationship } · { $level }/{ $max }
-adt-cargo-reputation-card-progress-next = { $reputation } · До "{ $relationship }": { $threshold }
+adt-cargo-reputation-card-max = Максимум
+adt-cargo-reputation-card-next-tooltip = Следующий уровень: { $relationship } · нужно { $reputation }
+adt-cargo-reputation-card-level-tooltip = Уровень { $level } из { $max }
 adt-cargo-reputation-corporation-status = { $relationship } · Уровень { $level }
 adt-cargo-reputation-group-unlocked = Доступно
 adt-cargo-reputation-group-locked = Закрыто

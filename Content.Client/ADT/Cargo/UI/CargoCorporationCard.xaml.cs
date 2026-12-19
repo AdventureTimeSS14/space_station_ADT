@@ -53,19 +53,19 @@ public sealed partial class CargoCorporationCard : PanelContainer
         var maxLevel = corporation.MaxLevel;
         CorporationIcon.Texture = _sprites.Frame0(corporation.Icon);
         CorporationName.Text = Loc.GetString(corporation.Name);
-        CorporationName.ToolTip = CorporationName.Text;
-        Description.Text = Loc.GetString(corporation.Description);
-        LevelLabel.Text = Loc.GetString("adt-cargo-reputation-card-level",
-            ("relationship", Loc.GetString(corporation.GetLevelRelationship(level))), ("level", level), ("max", maxLevel));
-        LevelLabel.ToolTip = LevelLabel.Text;
+        LevelLabel.Text = Loc.GetString(corporation.GetLevelRelationship(level));
+        LevelLabel.ToolTip = Loc.GetString("adt-cargo-reputation-card-level-tooltip",
+            ("level", level), ("max", maxLevel));
 
         var nextThreshold = level < 0
             ? corporation.GetThreshold(level) + 1
             : corporation.GetThreshold(level + 1);
+        string? progressTooltip = null;
         if (level >= maxLevel)
         {
             ReputationProgress.Value = 1;
-            ProgressText.Text = Loc.GetString("adt-cargo-reputation-max-level");
+            ProgressText.Text = Loc.GetString("adt-cargo-reputation-card-max");
+            progressTooltip = Loc.GetString("adt-cargo-reputation-max-level");
         }
         else
         {
@@ -73,24 +73,10 @@ public sealed partial class CargoCorporationCard : PanelContainer
                 ? corporation.GetThreshold(level - 1) + 1
                 : corporation.GetThreshold(level);
             ReputationProgress.Value = Math.Clamp((points - threshold) / (float) Math.Max(1, nextThreshold - threshold), 0f, 1f);
-            ProgressText.Text = Loc.GetString("adt-cargo-reputation-card-progress-next",
-                ("reputation", points),
-                ("relationship", Loc.GetString(corporation.GetLevelRelationship(level + 1))),
-                ("threshold", nextThreshold));
+            ProgressText.Text = Loc.GetString("adt-cargo-reputation-card-progress",
+                ("reputation", points), ("max", nextThreshold));
         }
-        ReputationProgress.ToolTip = level >= maxLevel
-            ? Loc.GetString("adt-cargo-reputation-max-level")
-            : Loc.GetString("adt-cargo-reputation-next-level",
-                ("level", level + 1),
-                ("remaining", Math.Max(0, nextThreshold - points)),
-                ("reputation", nextThreshold));
-
-        RelationshipLabel.Text = Loc.GetString("adt-cargo-reputation-card-relationship",
-            ("relationship", Loc.GetString(corporation.GetLevelRelationship(level))));
-        RelationshipLabel.ToolTip = RelationshipLabel.Text;
-        ContractsLabel.Text = Loc.GetString("adt-cargo-reputation-card-contracts",
-            ("contracts", Loc.GetString(corporation.Contracts)));
-        ContractsLabel.ToolTip = ContractsLabel.Text;
+        ProgressPanel.ToolTip = progressTooltip;
 
         var catalogue = products.OrderBy(product => product.RequiredReputationLevel)
             .ThenBy(product => product.Name, StringComparer.CurrentCultureIgnoreCase).ToList();
@@ -98,15 +84,7 @@ public sealed partial class CargoCorporationCard : PanelContainer
         foreach (var product in catalogue)
             _products[product.ID] = product;
 
-        var supplies = catalogue.Select(product => string.IsNullOrWhiteSpace(product.Category)
-                ? Loc.GetString("adt-cargo-supply-category-unspecified")
-                : Loc.GetString(product.Category))
-            .Distinct().OrderBy(category => category, StringComparer.CurrentCultureIgnoreCase).ToList();
-        SuppliesLabel.Text = Loc.GetString("adt-cargo-reputation-card-supplies",
-            ("supplies", supplies.Count == 0
-                ? Loc.GetString("adt-cargo-reputation-no-unlocks")
-                : string.Join(Loc.GetString("adt-cargo-supply-list-separator"), supplies)));
-        SuppliesLabel.ToolTip = SuppliesLabel.Text;
+        Description.Text = Loc.GetString(corporation.Description);
         ProductsToggle.Text = Loc.GetString("adt-cargo-reputation-card-products", ("count", catalogue.Count));
 
         var signature = catalogue.Select(product => ((ProtoId<CargoProductPrototype>) product.ID, product.RequiredReputationLevel)).ToList();

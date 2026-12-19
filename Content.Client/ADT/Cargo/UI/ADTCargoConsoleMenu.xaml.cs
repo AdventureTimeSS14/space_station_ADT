@@ -453,12 +453,18 @@ namespace Content.Client.ADT.Cargo.UI
             _hasConsoleAccess = _player.LocalEntity is { } player && HasConsoleAccess(player);
             var status = console.Mode switch
             {
+                CargoOrderConsoleMode.PrintSlip => "adt-cargo-console-status-print",
+                CargoOrderConsoleMode.SendToPrimary => "adt-cargo-console-status-forward",
+                _ => _hasConsoleAccess ? "adt-cargo-console-status-direct" : "adt-cargo-console-status-no-access",
+            };
+            var statusDetails = console.Mode switch
+            {
                 CargoOrderConsoleMode.PrintSlip => "adt-cargo-console-mode-print",
                 CargoOrderConsoleMode.SendToPrimary => "adt-cargo-console-mode-forward",
                 _ => _hasConsoleAccess ? "adt-cargo-console-mode-direct" : "adt-cargo-console-mode-no-access",
             };
             ConsoleAccessLabel.Text = Loc.GetString(status);
-            ConsoleAccessLabel.ToolTip = ConsoleAccessLabel.Text;
+            ConsoleAccessLabel.ToolTip = Loc.GetString(statusDetails);
             var showOrders = console.Mode != CargoOrderConsoleMode.PrintSlip;
             if (!showOrders && TabContainer.CurrentTab is 1 or 2)
                 TabContainer.CurrentTab = 0;
