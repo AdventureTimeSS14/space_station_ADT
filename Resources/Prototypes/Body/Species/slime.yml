@@ -211,6 +211,10 @@
     allowedLayers:
     - Hair
     - FacialHair
+  - type: Strength
+    femaleBaseLevel: ADTStrengthNormal
+    maxLevel: ADTStrengthNormal
+    canTrain: false
   # ADT-Tweak end
 
 - type: entity
