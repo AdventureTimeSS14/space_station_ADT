@@ -1,5 +1,9 @@
 - type: cargoProduct
   id: EngineAmeJar
+  # ADT-Tweak start
+  corporation: ADTSirius
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Objects/Power/AME/ame_jar.rsi
     state: jar
@@ -10,6 +14,10 @@
 
 - type: cargoProduct
   id: EngineSingularityGenerator
+  # ADT-Tweak start
+  corporation: ADTSirius
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Structures/Power/Generation/Singularity/generator.rsi
     state: icon
@@ -20,6 +28,10 @@
 
 - type: cargoProduct
   id: EngineSingularityContainment
+  # ADT-Tweak start
+  corporation: ADTSirius
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Structures/Power/Generation/Singularity/containment.rsi
     state: icon
@@ -30,6 +42,10 @@
 
 - type: cargoProduct
   id: EngineSingularityEmitter
+  # ADT-Tweak start
+  corporation: ADTSirius
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Structures/Power/Generation/Singularity/emitter.rsi
     state: emitter # Corvax-Resprite
@@ -40,6 +56,10 @@
 
 - type: cargoProduct
   id: EngineSingularityCollector
+  # ADT-Tweak start
+  corporation: ADTSirius
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Structures/Power/Generation/Singularity/collector.rsi
     state: ca_on
@@ -50,6 +70,10 @@
 
 - type: cargoProduct
   id: EngineParticleAccelerator
+  # ADT-Tweak start
+  corporation: ADTSirius
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Structures/Power/Generation/PA/control_box.rsi
     state: completed
@@ -60,6 +84,10 @@
 
 - type: cargoProduct
   id: EngineSolar
+  # ADT-Tweak start
+  corporation: ADTSirius
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Objects/Devices/flatpack.rsi
     state: solar-assembly-part
@@ -70,6 +98,10 @@
 
 - type: cargoProduct
   id: EngineTeslaGenerator
+  # ADT-Tweak start
+  corporation: ADTSirius
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Structures/Power/Generation/Tesla/generator.rsi
     state: icon
@@ -80,6 +112,10 @@
 
 - type: cargoProduct
   id: EngineTeslaCoil
+  # ADT-Tweak start
+  corporation: ADTSirius
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Structures/Power/Generation/Tesla/coil.rsi
     state: coil
@@ -90,6 +126,10 @@
 
 - type: cargoProduct
   id: EngineTeslaGroundingRod
+  # ADT-Tweak start
+  corporation: ADTSirius
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Structures/Power/Generation/Tesla/coil.rsi
     state: grounding_rod

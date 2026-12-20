@@ -180,7 +180,7 @@
     size: Huge # ADT-Tweak
     # ADT-Tweak-Start
     shape:
-    - 0,0,2,2
+    - 0,0,2,3
     # ADT-Tweak-End
   - type: Armor
     modifiers:
@@ -251,5 +251,7 @@
   components:
   - type: Item
     size: Large
+    # ADT-Tweak-Start
     shape:
-    - 0,0,2,3
+    - 0,0,2,2
+    # ADT-Tweak-End

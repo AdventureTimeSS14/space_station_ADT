@@ -10,6 +10,8 @@
 
 - type: cargoProduct
   id: ADTLivestockFrog
+  corporation: ADTKosmologistika
+  requiredReputationLevel: -3
   icon:
     sprite: Mobs/Animals/frog.rsi
     state: frog

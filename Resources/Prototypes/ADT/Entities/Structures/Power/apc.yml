@@ -1,0 +1,19 @@
+- type: entity
+  parent: APCBasic
+  id: ADTAPCHardened
+  name: hardened APC
+  description: A control terminal for the area's electrical systems. This one runs a fault-tolerant breaker that will not trip from grid surges.
+  suffix: Hardened, 50kJ
+  components:
+  - type: Tag
+    tags:
+    - Structure
+    - ADTPowerEventImmune
+
+- type: entity
+  parent: ADTAPCHardened
+  id: ADTAPCHardenedRecharging
+  suffix: Hardened, DEBUG, AutoRecharge
+  components:
+  - type: BatterySelfRecharger
+    autoRechargeRate: 50000

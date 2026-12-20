@@ -48959,8 +48959,6 @@ entities:
     - type: DeviceNetwork
       deviceLists:
       - 6798
-      # configurators:
-      # - invalid
   - uid: 6678
     components:
     - type: Transform
@@ -48970,8 +48968,6 @@ entities:
     - type: DeviceNetwork
       deviceLists:
       - 6798
-      # configurators:
-      # - invalid
   - uid: 6743
     components:
     - type: Transform
@@ -48981,8 +48977,6 @@ entities:
     - type: DeviceNetwork
       deviceLists:
       - 6798
-      # configurators:
-      # - invalid
 - proto: WeaponEnergyTurretAIControlPanel
   entities:
   - uid: 6798

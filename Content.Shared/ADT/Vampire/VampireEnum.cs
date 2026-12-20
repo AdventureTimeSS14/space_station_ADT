@@ -12,26 +12,6 @@ using Robust.Shared.Serialization;
 namespace Content.Shared.ADT.Vampire;
 
 [Serializable, NetSerializable]
-public enum VampireClassEnum : byte
-{
-    NonSelected = 0,
-    Hemomancer,
-    Umbrae,
-    Gargantua,
-    Dantalion,
-    Bestia, // Here! Don't bite me!
-    Ancient
-}
-
-[Serializable, NetSerializable]
-public enum VampireVariant : byte
-{
-    Classic = 0,
-    Goon,
-    Devil
-}
-
-[Serializable, NetSerializable]
 public enum VampireVisualLayers : byte
 {
     Digit1,
@@ -40,7 +20,6 @@ public enum VampireVisualLayers : byte
     Digit4
 }
 
-// Bestia enum
 [Serializable, NetSerializable]
 public enum BestiaOrganType : byte
 {

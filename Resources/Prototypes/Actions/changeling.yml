@@ -76,6 +76,11 @@
       - !type:MouthUncoveredCondition
   - type: TargetAction
   - type: EntityTargetAction
+    # ADT-Tweak-Start
+    blacklist:
+      components:
+      - Silicon
+    # ADT-Tweak-End
     event: !type:ChangelingDevourActionEvent
 
 - type: entity
@@ -192,6 +197,11 @@
     whitelist:
       components:
       - HumanoidProfile
+    # ADT-Tweak-Start
+    blacklist:
+      components:
+      - Silicon
+    # ADT-Tweak-End
     event: !type:ChangelingStingDnaEvent
   - type: PopupOnAction
     popupType: Medium
@@ -541,6 +551,7 @@
     blacklist:
       components:
       - RandomHumanoidAppearance # Hungry... For... Salvage corpses... grrrr...
+      - Silicon # ADT-Tweak
     event: !type:EntityEffectActionEvent
   - type: EntityEffectAction
     effects:
