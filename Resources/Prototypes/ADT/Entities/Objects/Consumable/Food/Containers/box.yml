@@ -50,7 +50,7 @@
   components:
   - type: Storage
     grid:
-    - 0,0,3,2
+    - 0,0,3,3
     maxItemSize: Normal
     whitelist:
       components:
