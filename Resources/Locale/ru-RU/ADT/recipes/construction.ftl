@@ -346,3 +346,4 @@ construction-name-snowman = снеговик
 construction-desc-snowman = Обычный снеговик.
 construction-name-snowman-small = маленький снеговик
 construction-desc-snowman-small = Обычный снеговик, но маленький.
+construction-step-adt-snowball = снежок

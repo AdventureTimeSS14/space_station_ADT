@@ -615,13 +615,13 @@
         - to: snowman
           steps:
             - tag: ADTSnowball
-              name: снежок
+              name: construction-step-adt-snowball
               icon:
                 sprite: ADT/Objects/Fun/snowball.rsi
                 state: snowball
               doAfter: 1
             - tag: ADTSnowball
-              name: снежок
+              name: construction-step-adt-snowball
               icon:
                 sprite: ADT/Objects/Fun/snowball.rsi
                 state: snowball
@@ -639,7 +639,7 @@
         - to: snowmansmall
           steps:
             - tag: ADTSnowball
-              name: снежок
+              name: construction-step-adt-snowball
               icon:
                 sprite: ADT/Objects/Fun/snowball.rsi
                 state: snowball
