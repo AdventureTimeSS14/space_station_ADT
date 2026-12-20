@@ -294,7 +294,7 @@
   - type: Sprite
     sprite: ADT/Special/Personal/Oliver28/cloak.rsi
   - type: ToggleableClothing
-    clothingPrototype: ClothingHeadHatHoodOliver28
+    clothingPrototype: ADTClothingHeadHatHoodOliver28
     requiredSlot:
     - neck
     slot: head
@@ -305,7 +305,7 @@
 
 - type: entity
   parent: ClothingHeadHatHoodWinterBase
-  id: ClothingHeadHatHoodOliver28
+  id: ADTClothingHeadHatHoodOliver28
   categories: [ HideSpawnMenu ]
   name: web coat hood
   components:

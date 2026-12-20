@@ -10,7 +10,6 @@
   - ADTGlovesErichStohl
   - ADTJacketErichStohl
   - ADTSatchelErichStohl
-  - ADTBriefcaseDesignerOliver28
 
 - type: loadoutGroup
   id: ADTPersonalLoadoutPlushie
@@ -111,7 +110,116 @@
   - ADTBeltHolsterBarCow
   - ADTBeltBarCow
   - ADTBriefcaseBrownSuperheroineGlide
+
+- type: loadoutGroup
+  id: ADTPersonalLoadoutEngineering
+  name: loadout-group-engineering-personal-adt
+  minLimit: 0
+  maxLimit: 5
+  loadouts:
+  - ADTBriefcaseRedLis
+  - ADTBriefcasePushnoY
+  - ADTDuffelAnagiri
+  - ADTBriefcaseNikLi
+  - ADTBriefcaseHonelin111
+  - ADTBriefcaseMoon_so_red
+  - ADTSensorsSyrel
+  - ADTBriefcaseSaintMadman
+  - ADTHeadBandTudibideb
+  - ADTPremiumCaseKimerk
+  - ADTUniformKimerK
+  - ADTBriefcaseIllumy
+  - ADTFurOvercoatCethet
+  - ADTHeadHatCamelotCethet
+  - ADTBriefcaseArbitratorCapeIllumy
+  - ADTBriefcaseDeadLamentMarksman
+  - ADTBriefcaseDeadLamentIronLotus
+  - ADTBeltHolsterBarCow
+  - ADTBeltBarCow
+  - ADTBriefcaseBrownSuperheroineGlide
   - ADTNeckAtmosianMantleShoulder
+  - ADTBriefcaseDesignerOliver28
+
+- type: loadoutGroup
+  id: ADTPersonalLoadoutMedical
+  name: loadout-group-medical-personal-adt
+  minLimit: 0
+  maxLimit: 5
+  loadouts:
+  - ADTBriefcaseRedLis
+  - ADTBriefcasePushnoY
+  - ADTDuffelAnagiri
+  - ADTBriefcaseNikLi
+  - ADTBriefcaseHonelin111
+  - ADTBriefcaseMoon_so_red
+  - ADTSensorsSyrel
+  - ADTBriefcaseSaintMadman
+  - ADTHeadBandTudibideb
+  - ADTPremiumCaseKimerk
+  - ADTUniformKimerK
+  - ADTBriefcaseIllumy
+  - ADTFurOvercoatCethet
+  - ADTHeadHatCamelotCethet
+  - ADTBriefcaseArbitratorCapeIllumy
+  - ADTBriefcaseDeadLamentMarksman
+  - ADTBriefcaseDeadLamentIronLotus
+  - ADTBeltHolsterBarCow
+  - ADTBeltBarCow
+  - ADTBriefcaseBrownSuperheroineGlide
+
+- type: loadoutGroup
+  id: ADTPersonalLoadoutScience
+  name: loadout-group-science-personal-adt
+  minLimit: 0
+  maxLimit: 5
+  loadouts:
+  - ADTBriefcaseRedLis
+  - ADTBriefcasePushnoY
+  - ADTDuffelAnagiri
+  - ADTBriefcaseNikLi
+  - ADTBriefcaseHonelin111
+  - ADTBriefcaseMoon_so_red
+  - ADTSensorsSyrel
+  - ADTBriefcaseSaintMadman
+  - ADTHeadBandTudibideb
+  - ADTPremiumCaseKimerk
+  - ADTUniformKimerK
+  - ADTBriefcaseIllumy
+  - ADTFurOvercoatCethet
+  - ADTHeadHatCamelotCethet
+  - ADTBriefcaseArbitratorCapeIllumy
+  - ADTBriefcaseDeadLamentMarksman
+  - ADTBriefcaseDeadLamentIronLotus
+  - ADTBeltHolsterBarCow
+  - ADTBeltBarCow
+  - ADTBriefcaseBrownSuperheroineGlide
+
+- type: loadoutGroup
+  id: ADTPersonalLoadoutMiners
+  name: loadout-group-miners-personal-adt
+  minLimit: 0
+  maxLimit: 5
+  loadouts:
+  - ADTBriefcaseRedLis
+  - ADTBriefcasePushnoY
+  - ADTDuffelAnagiri
+  - ADTBriefcaseNikLi
+  - ADTBriefcaseHonelin111
+  - ADTBriefcaseMoon_so_red
+  - ADTSensorsSyrel
+  - ADTBriefcaseSaintMadman
+  - ADTHeadBandTudibideb
+  - ADTPremiumCaseKimerk
+  - ADTUniformKimerK
+  - ADTBriefcaseIllumy
+  - ADTFurOvercoatCethet
+  - ADTHeadHatCamelotCethet
+  - ADTBriefcaseArbitratorCapeIllumy
+  - ADTBriefcaseDeadLamentMarksman
+  - ADTBriefcaseDeadLamentIronLotus
+  - ADTBeltHolsterBarCow
+  - ADTBeltBarCow
+  - ADTBriefcaseBrownSuperheroineGlide
 
 - type: loadoutGroup
   id: ADTPersonalLoadoutHeadOfSecurity
@@ -126,8 +234,8 @@
   - ADTHeadHatCamelotCethet
 
 - type: loadoutGroup
-  id: ADTPersonalLoadoutCapitan
-  name: loadout-group-capitan-personal-adt
+  id: ADTPersonalLoadoutCaptain
+  name: loadout-group-captain-personal-adt
   minLimit: 0
   maxLimit: 5
   loadouts:
@@ -139,7 +247,7 @@
 
 - type: loadoutGroup
   id: ADTPersonalLoadoutResearchDirector
-  name: loadout-group-security-personal-adt
+  name: loadout-group-researchdirector-personal-adt
   minLimit: 0
   maxLimit: 5
   loadouts:
@@ -161,7 +269,7 @@
 
 - type: loadoutGroup
   id: ADTPersonalLoadoutChiefEngineer
-  name: loadout-group-security-personal-adt
+  name: loadout-group-chiefengineer-personal-adt
   minLimit: 0
   maxLimit: 5
   loadouts:
@@ -182,7 +290,7 @@
 
 - type: loadoutGroup
   id: ADTPersonalLoadoutHeadOfPersonnel
-  name: loadout-group-security-personal-adt
+  name: loadout-group-headofpersonnel-personal-adt
   minLimit: 0
   maxLimit: 5
   loadouts:

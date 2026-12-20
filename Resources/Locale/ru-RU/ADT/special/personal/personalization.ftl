@@ -1300,7 +1300,7 @@ ent-ADTClothingBeltBarCow = пояс с множеством карманов
     .desc = Пояс с множеством карманов позволяющий носить не только ломик.
     .suffix = { "Именное, BarCow" }
 
-ent-ClothingHandsGlovesCombatOliver28 = потёртые боевые перчатки
+ent-ADTClothingHandsGlovesCombatOliver28 = потёртые боевые перчатки
     .desc = Их защитные свойства со временем ухудшились, но они всё так же хорошо оберегают носителя от ударов током.
     .suffix = { "Спонсорское, Oliver28, Только на инженерные роли" }
 
@@ -1372,8 +1372,8 @@ ent-ADTClothingNeckDesignerOliver28 = плащ проектировщика
     .desc = Плотный, пропитанный порохом и гарью плащ, являющийся свидетельством большого упорства на пути к не менее большой цели. На внутренней стороне плаща имеется вшивной ярлык «Собственность Олифера Рехлера»
     .suffix = { "Спонсорское, Oliver28" }
 
-ent-ClothingHeadHatHoodOliver28 = плащ проектировщика
-    .desc = { ent-ADTClothingNeckOliver.desc }
+ent-ADTClothingHeadHatHoodOliver28 = капюшон плаща проектировщика
+    .desc = { ent-ADTClothingNeckDesignerOliver28.desc }
     .suffix = { "Спонсорское, Oliver28" }
 
 ent-ADTPlushieFlaio = плюшевый Флайо
