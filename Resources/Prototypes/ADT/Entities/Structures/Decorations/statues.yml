@@ -491,6 +491,9 @@
               max: 3
         - !type:DoActsBehavior
           acts: [ "Destruction" ]
+  - type: Construction
+    graph: ADTSnowman
+    node: snowman
 
 - type: entity
   id: ADTSnowmanSmall
@@ -516,3 +519,6 @@
               max: 1
         - !type:DoActsBehavior
           acts: [ "Destruction" ]
+  - type: Construction
+    graph: ADTSnowmanSmall
+    node: snowmansmall
