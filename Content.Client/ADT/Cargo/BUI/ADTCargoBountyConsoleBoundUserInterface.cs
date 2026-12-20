@@ -12,6 +12,7 @@ public sealed class ADTCargoBountyConsoleBoundUserInterface : BoundUserInterface
     [ViewVariables]
     private ADTCargoBountyMenu? _menu;
     private readonly HashSet<string> _acceptedBounties = new();
+    private NetEntity _station;
 
     public ADTCargoBountyConsoleBoundUserInterface(EntityUid owner, Enum uiKey) : base(owner, uiKey)
     {
@@ -23,12 +24,12 @@ public sealed class ADTCargoBountyConsoleBoundUserInterface : BoundUserInterface
 
         _menu = this.CreateWindow<ADTCargoBountyMenu>();
 
-        _menu.OnLabelButtonPressed += id =>
+        _menu.OnLabelButtonPressed += bounty =>
         {
-            if (_acceptedBounties.Contains(id))
-                SendMessage(new ADTBountyPrintLabelMessage(id));
+            if (_acceptedBounties.Contains(bounty.Id))
+                SendMessage(new ADTBountyPrintLabelMessage(bounty.Id, bounty.PromotionId, _station));
             else
-                SendMessage(new ADTBountyAcceptMessage(id));
+                SendMessage(new ADTBountyAcceptMessage(bounty.Id));
         };
 
         _menu.OnSkipButtonPressed += id =>
@@ -44,6 +45,7 @@ public sealed class ADTCargoBountyConsoleBoundUserInterface : BoundUserInterface
         if (message is not ADTCargoBountyConsoleState state)
             return;
 
+        _station = state.Station;
         _acceptedBounties.Clear();
         foreach (var bounty in state.Bounties)
         {

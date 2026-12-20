@@ -244,6 +244,8 @@
   # ADT-Tweak start
   corporation: ADTSyndicate
   requiredReputationLevel: -3
+  name: adt-cargo-syndicate-gambling-product-name
+  description: adt-cargo-syndicate-gambling-product-description
   # ADT-Tweak end
   icon:
     sprite: Objects/Economy/cash.rsi

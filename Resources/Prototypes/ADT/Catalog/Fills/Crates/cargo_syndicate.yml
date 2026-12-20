@@ -1,8 +1,8 @@
 - type: entity
   parent: CrateSyndicate
   id: ADTCrateSyndicateSoap
-  name: syndicate soap crate
-  description: Contains one bar of syndicate soap.
+  name: three-point hand cleanser
+  description: Contains one bar of soap with a red three-point emblem. Cleans up more than fingerprints.
   components:
   - type: EntityTableContainerFill
     containers:
@@ -23,8 +23,8 @@
 - type: entity
   parent: CrateSyndicate
   id: ADTCrateSyndicateBusinessCards
-  name: syndicate business cards crate
-  description: Contains ten syndicate business cards.
+  name: triple-point security calling cards
+  description: Contains ten cards for a private security firm. Call after the incident.
   components:
   - type: EntityTableContainerFill
     containers:
@@ -35,8 +35,8 @@
 - type: entity
   parent: CrateSyndicate
   id: ADTCrateSyndicateWebbing
-  name: military webbing crate
-  description: Contains two military webbing rigs.
+  name: contractor loadout harnesses
+  description: Contains two adjustable rigs with enough pockets for every contractor's tools.
   components:
   - type: EntityTableContainerFill
     containers:
@@ -47,8 +47,8 @@
 - type: entity
   parent: CrateSyndicate
   id: ADTCrateSyndicateEVA
-  name: syndicate EVA bundle crate
-  description: Contains one syndicate EVA bundle.
+  name: vacuum contractor uniform kit
+  description: Contains one EVA suit bundle for urgent external maintenance with a red contractor insignia.
   components:
   - type: EntityTableContainerFill
     containers:
@@ -58,8 +58,8 @@
 - type: entity
   parent: CrateSyndicate
   id: ADTCrateSyndicateCodeSpeak
-  name: codespeak implanter crate
-  description: Contains one codespeak implanter.
+  name: off-the-record phrasebook implant
+  description: Contains one communications implanter loaded with a private team dialect.
   components:
   - type: EntityTableContainerFill
     containers:
@@ -69,8 +69,8 @@
 - type: entity
   parent: CrateSyndicate
   id: ADTCrateSyndicateWeaponAttachments
-  name: syndicate weapon attachments crate
-  description: Contains one weapon attachments bundle.
+  name: contractor equipment options
+  description: Contains one bundle of mounts and attachments for portable field equipment.
   components:
   - type: EntityTableContainerFill
     containers:
@@ -80,8 +80,8 @@
 - type: entity
   parent: CrateSyndicate
   id: ADTCrateSyndicateFiringPins
-  name: syndicate firing pins crate
-  description: Contains three syndicate firing pins.
+  name: redline ignition pins
+  description: Contains three red-coded firing pins for approved contractor equipment.
   components:
   - type: EntityTableContainerFill
     containers:
@@ -92,8 +92,8 @@
 - type: entity
   parent: CrateSyndicate
   id: ADTCrateSyndicateGripModules
-  name: grip modules crate
-  description: Contains three grip modules.
+  name: compact equipment grip upgrades
+  description: Contains three ergonomic grips for compact field equipment.
   components:
   - type: EntityTableContainerFill
     containers:
@@ -104,8 +104,8 @@
 - type: entity
   parent: CrateSyndicate
   id: ADTCrateSyndicateCobra
-  name: Cobra pistols crate
-  description: Contains two Cobra pistols.
+  name: Cobra personal protection kit
+  description: Contains two compact Cobra sidearms, approved for private security contracts.
   components:
   - type: EntityTableContainerFill
     containers:
@@ -115,9 +115,20 @@
 
 - type: entity
   parent: CrateSyndicate
+  id: ADTCrateSyndicatePistolPizza
+  name: Pistol Pizza delivery crate
+  description: Contains one pizza box with a Cobra pistol under the toppings.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: ADTFoodBoxSyndiPizzaPistol
+
+- type: entity
+  parent: CrateSyndicate
   id: ADTCrateSyndicateViper
-  name: Viper pistols crate
-  description: Contains two Viper pistols.
+  name: Viper vermin control kit
+  description: Contains two compact Viper sidearms for contracted pest removal.
   components:
   - type: EntityTableContainerFill
     containers:
@@ -128,8 +139,8 @@
 - type: entity
   parent: CrateSyndicate
   id: ADTCrateSyndicatePyjamas
-  name: syndicate pyjamas bundle crate
-  description: Contains one syndicate pyjamas bundle.
+  name: executive after-hours uniform
+  description: Contains one sleepwear bundle with a distinctive red embroidered mark.
   components:
   - type: EntityTableContainerFill
     containers:
@@ -139,8 +150,8 @@
 - type: entity
   parent: CrateSyndicate
   id: ADTCrateSyndicateDecoy
-  name: syndicate decoy kit crate
-  description: Contains one syndicate decoy kit.
+  name: witness protection wardrobe kit
+  description: Contains one disguise kit for staff identity exercises.
   components:
   - type: EntityTableContainerFill
     containers:
@@ -161,8 +172,8 @@
 - type: entity
   parent: CrateSyndicate
   id: ADTCrateSyndicateKnuckleDusters
-  name: syndicate knuckle dusters crate
-  description: Contains one pair of syndicate knuckle dusters.
+  name: high-impact maintenance gloves
+  description: Contains one pair of work gloves with unusually heavy impact-resistant inserts.
   components:
   - type: EntityTableContainerFill
     containers:
@@ -194,20 +205,22 @@
 - type: entity
   parent: CrateSyndicate
   id: ADTCrateSyndicateC4
-  name: C-4 crate
-  description: Contains four C-4 charges.
+  name: controlled demolition study kit
+  description: Contains a demolition history book and four charges listed as practical exhibits.
   components:
   - type: EntityTableContainerFill
     containers:
-      entity_storage:
-        id: C4
-        amount: 4
+      entity_storage: !type:AllSelector
+        children:
+        - id: ADTBookSchrodingerDemolitionHistory
+        - id: C4
+          amount: 4
 
 - type: entity
   parent: CrateSyndicate
   id: ADTCrateSyndicateC20r
-  name: C-20r case crate
-  description: Contains one secure C-20r weapon case.
+  name: R-20 long-range survey case
+  description: Contains a secured case with a long-range precision instrument.
   components:
   - type: EntityTableContainerFill
     containers:
@@ -217,13 +230,15 @@
 - type: entity
   parent: CrateSyndicate
   id: ADTCrateSyndicateBulldog
-  name: Bulldog case crate
-  description: Contains one secure Bulldog weapon case.
+  name: compact pressure systems field kit
+  description: Contains a technical history and a hard case for pneumatic field equipment.
   components:
   - type: EntityTableContainerFill
     containers:
-      entity_storage:
-        id: BriefcaseWeaponBulldogFilled
+      entity_storage: !type:AllSelector
+        children:
+        - id: ADTBookSchrodingerPressureSystems
+        - id: BriefcaseWeaponBulldogFilled
 
 - type: entity
   parent: CrateSyndicate

@@ -45,7 +45,7 @@
 - type: entity
   id: ADTCrateFunSyndicateSegway
   parent: CrateLivestock
-  name: syndicate segway crate
+  name: red segway crate
   description: Just a quadrocycle
   suffix: Oktoberfest
   components:

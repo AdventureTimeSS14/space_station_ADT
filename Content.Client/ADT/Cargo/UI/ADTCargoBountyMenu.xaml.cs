@@ -13,7 +13,7 @@ namespace Content.Client.ADT.Cargo.UI;
 [GenerateTypedNameReferences]
 public sealed partial class ADTCargoBountyMenu : FancyWindow
 {
-    public Action<string>? OnLabelButtonPressed;
+    public Action<ADTCargoBountyData>? OnLabelButtonPressed;
     public Action<string>? OnSkipButtonPressed;
     private string? _expandedBountyId;
     private ADTCargoBountyEntry? _expandedBountyRow;
@@ -58,7 +58,7 @@ public sealed partial class ADTCargoBountyMenu : FancyWindow
                 entry.SetExpanded(true);
                 _expandedBountyRow = entry;
             }
-            entry.OnLabelButtonPressed += () => OnLabelButtonPressed?.Invoke(b.Id);
+            entry.OnLabelButtonPressed += () => OnLabelButtonPressed?.Invoke(b);
             entry.OnSkipButtonPressed += () => OnSkipButtonPressed?.Invoke(b.Id);
 
             BountyEntriesContainer.AddChild(entry);

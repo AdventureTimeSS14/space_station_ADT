@@ -432,8 +432,8 @@ public sealed partial class CargoReputationTest : InteractionTest
         NetEntity[] bountyConsoles = [firstBountyConsole, secondBountyConsole];
         NetEntity[] supplyConsoles = [firstSupplyConsole, secondSupplyConsole];
 
-        await SendBui(ADTCargoBountyConsoleUiKey.Key, new ADTBountyPrintLabelMessage(bounty.Id), firstBountyConsole);
-        await SendBui(ADTCargoOrderConsoleUiKey.Key, new ADTBountyPrintLabelMessage(bounty.Id), firstSupplyConsole);
+        await SendBui(ADTCargoBountyConsoleUiKey.Key, new ADTBountyPrintLabelMessage(bounty.Id, bounty.PromotionId, FromServer(station)), firstBountyConsole);
+        await SendBui(ADTCargoOrderConsoleUiKey.Key, new ADTBountyPrintLabelMessage(bounty.Id, bounty.PromotionId, FromServer(station)), firstSupplyConsole);
         await SendBui(ADTCargoOrderConsoleUiKey.Key, new ADTBountySkipMessage(bounty.Id), firstSupplyConsole);
         await Server.WaitAssertion(() =>
         {
@@ -478,7 +478,7 @@ public sealed partial class CargoReputationTest : InteractionTest
                 "Replayed acceptance must not restart the deadline.");
         });
 
-        await SendBui(ADTCargoOrderConsoleUiKey.Key, new ADTBountyPrintLabelMessage(bounty.Id), firstSupplyConsole);
+        await SendBui(ADTCargoOrderConsoleUiKey.Key, new ADTBountyPrintLabelMessage(bounty.Id, bounty.PromotionId, FromServer(station)), firstSupplyConsole);
         await Server.WaitAssertion(() =>
         {
             var labels = GetPrintedBountyLabels(station, bounty.Id);
@@ -489,7 +489,7 @@ public sealed partial class CargoReputationTest : InteractionTest
             Assert.That(SComp<ADTCargoBountyDatabaseComponent>(station).Bounties.Single().CompletionDeadline, Is.EqualTo(deadline),
                 "Reprinting must preserve the original deadline.");
         });
-        await SendBui(ADTCargoOrderConsoleUiKey.Key, new ADTBountyPrintLabelMessage(bounty.Id), firstSupplyConsole);
+        await SendBui(ADTCargoOrderConsoleUiKey.Key, new ADTBountyPrintLabelMessage(bounty.Id, bounty.PromotionId, FromServer(station)), firstSupplyConsole);
         await Server.WaitAssertion(() =>
         {
             Assert.That(GetPrintedBountyLabels(station, bounty.Id), Has.Length.EqualTo(2),
@@ -631,7 +631,7 @@ public sealed partial class CargoReputationTest : InteractionTest
             Assert.That(_cargo.GetCorporationReputation(station, bounty.Corporation), Is.EqualTo(expectedReputation));
         });
         await AssertContractViews([bountyConsole], supplyConsoles, bounty, active: false, skipCooldown: skipped);
-        await SendBui(ADTCargoOrderConsoleUiKey.Key, new ADTBountyPrintLabelMessage(bounty.Id), supplyConsole);
+        await SendBui(ADTCargoOrderConsoleUiKey.Key, new ADTBountyPrintLabelMessage(bounty.Id, bounty.PromotionId, FromServer(station)), supplyConsole);
         await Server.WaitAssertion(() => Assert.That(GetPrintedBountyLabels(station, bounty.Id), Has.Length.EqualTo(1),
             "A completed or skipped contract can no longer be reprinted."));
     }

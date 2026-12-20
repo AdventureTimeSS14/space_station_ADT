@@ -12,10 +12,10 @@ public sealed partial class CargoSystem
 {
     private static readonly EntProtoId AdtBountyManifestPrototype = "PaperCargoBountyManifest";
 
-    private ADTCargoBountyConsoleState AdtGetBountyConsoleState(ADTCargoBountyDatabaseComponent database)
+    private ADTCargoBountyConsoleState AdtGetBountyConsoleState(EntityUid station, ADTCargoBountyDatabaseComponent database)
     {
-        return new ADTCargoBountyConsoleState(database.Bounties.ToList(), database.History.ToList(),
-            database.NextSkipTime);
+        return new ADTCargoBountyConsoleState(GetNetEntity(station), database.Bounties.ToList(),
+            database.History.ToList(), database.NextSkipTime);
     }
 
     private void AdtOnBountyConsoleOpened(EntityUid uid, ADTCargoBountyConsoleComponent component, BoundUIOpenedEvent args)
@@ -24,7 +24,7 @@ public sealed partial class CargoSystem
             !TryComp<ADTCargoBountyDatabaseComponent>(station, out var database))
             return;
 
-        _uiSystem.SetUiState(uid, ADTCargoBountyConsoleUiKey.Key, AdtGetBountyConsoleState(database));
+        _uiSystem.SetUiState(uid, ADTCargoBountyConsoleUiKey.Key, AdtGetBountyConsoleState(station, database));
     }
 
     private void AdtOnAcceptBountyMessage(EntityUid uid, ADTCargoBountyConsoleComponent component, ADTBountyAcceptMessage args)
@@ -57,7 +57,9 @@ public sealed partial class CargoSystem
     {
         if (args.UiKey is not ADTCargoBountyConsoleUiKey.Key || !AdtCanUseBountyConsole(uid, args.Actor) ||
             Timing.CurTime < component.NextPrintTime || _station.GetOwningStation(uid) is not { } station ||
+            args.Station != GetNetEntity(station) ||
             !AdtTryGetBountyFromId(station, args.BountyId, out var bounty) || !bounty.Value.Accepted ||
+            bounty.Value.PromotionId != args.PromotionId ||
             AdtIsBountyExpired(bounty.Value) || !AdtTryPrintBountyLabel(uid, station, bounty.Value, component.BountyLabelId))
             return;
 
@@ -84,7 +86,9 @@ public sealed partial class CargoSystem
         if (args.UiKey is not ADTCargoOrderConsoleUiKey.Key || !HasComp<ADTCargoOrderConsoleComponent>(uid) ||
             component.Mode != CargoOrderConsoleMode.DirectOrder || !AdtCanUseBountyConsole(uid, args.Actor) ||
             Timing.CurTime < component.NextPrintTime || _station.GetOwningStation(uid) is not { } station ||
+            args.Station != GetNetEntity(station) ||
             !AdtTryGetBountyFromId(station, args.BountyId, out var bounty) || !bounty.Value.Accepted ||
+            bounty.Value.PromotionId != args.PromotionId ||
             AdtIsBountyExpired(bounty.Value) || !AdtTryPrintBountyLabel(uid, station, bounty.Value, AdtBountyManifestPrototype))
             return;
 
@@ -143,7 +147,7 @@ public sealed partial class CargoSystem
             if (_station.GetOwningStation(uid) != station || !_uiSystem.HasUi(uid, ADTCargoBountyConsoleUiKey.Key))
                 continue;
 
-            state ??= AdtGetBountyConsoleState(database);
+            state ??= AdtGetBountyConsoleState(station, database);
             _uiSystem.SetUiState((uid, ui), ADTCargoBountyConsoleUiKey.Key, state);
         }
 

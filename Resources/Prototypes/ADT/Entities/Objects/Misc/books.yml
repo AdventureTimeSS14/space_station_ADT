@@ -274,3 +274,21 @@
       - Book
     - type: Paper
       content: book-jail-contents
+
+- type: entity
+  parent: BookBase
+  id: ADTBookSchrodingerPressureSystems
+  name: Compact Pressure Systems Field Notes
+  description: A history of the Bulldog shotgun, filed under compact pneumatic equipment.
+  components:
+  - type: Paper
+    content: adt-schrodinger-pressure-systems-history
+
+- type: entity
+  parent: BookBase
+  id: ADTBookSchrodingerDemolitionHistory
+  name: Controlled Demolition An Industrial History
+  description: A history of C-4 and its role in controlled demolition.
+  components:
+  - type: Paper
+    content: adt-schrodinger-industrial-demolition-history

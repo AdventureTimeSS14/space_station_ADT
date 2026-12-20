@@ -18,8 +18,19 @@
         Security: [ ]
         Service: [ ]
     - type: StationCargoBountyDatabase
-    - type: ADTCargoBountyDatabase # ADT-Tweak
-    - type: StationXenobiologyBountyDatabase # VG-Tweak
+    # ADT-Tweak start
+    - type: StationCargoReputation
+      corporationSettings:
+        ADTSyndicate:
+          minRiskBonus: 0.1
+          maxRiskBonus: 0.5
+          reputationPenaltyMultiplier: 0
+          penalizeOtherCorporations: true
+        ADTNanotrasen:
+          reputationPenaltyMultiplier: 0
+    - type: ADTCargoBountyDatabase
+    - type: StationXenobiologyBountyDatabase
+    # ADT-Tweak end
 
 - type: entity
   id: BaseStationJobsSpawning

@@ -41,7 +41,7 @@ namespace Content.Client.ADT.Cargo.UI
         public event Action<ADTCargoProductRow?>? OnItemSelected;
         public event Action<CargoOrderData?>? OnOrderApproved;
         public event Action<CargoOrderData?>? OnOrderCanceled;
-        public event Action<string>? OnBountyLabelPrinted;
+        public event Action<ADTCargoBountyData>? OnBountyLabelPrinted;
         public event Action<string>? OnBountySkipped;
         public event Action<ProtoId<CargoAccountPrototype>?, int>? OnAccountAction;
         public event Action<ButtonEventArgs>? OnToggleUnboundedLimit;
@@ -52,6 +52,7 @@ namespace Content.Client.ADT.Cargo.UI
         private string? _category;
         private string? _supplier;
         private ProtoId<CargoProductPrototype>? _expandedProduct;
+        private bool _reputationDirty = true;
 
         public List<ProtoId<CargoProductPrototype>> ProductCatalogue = new();
         public Dictionary<ProtoId<CargoProductPrototype>, int> ProductCosts = new();
@@ -123,6 +124,7 @@ namespace Content.Client.ADT.Cargo.UI
             TabContainer.SetTabTitle(2, Loc.GetString("cargo-console-menu-orders-label"));
             TabContainer.SetTabTitle(3, Loc.GetString("cargo-console-menu-tab-title-funds"));
             TabContainer.SetTabTitle(4, Loc.GetString("adt-cargo-console-tab-reputation"));
+            TabContainer.OnTabChanged += OnTabChanged;
 
             ActionOptions.OnItemSelected += idx => ActionOptions.SelectId(idx.Id);
             TransferSpinBox.IsValid = val =>
@@ -182,30 +184,51 @@ namespace Content.Client.ADT.Cargo.UI
 
         public void UpdateReputation()
         {
+            _reputationDirty = true;
+            if (TabContainer.CurrentTab != 4)
+                return;
+
             _reputationPanel.UpdateState(Reputation, VisibleProducts, ProductCosts, CompletedPromotions);
+            _reputationDirty = false;
+        }
+
+        private void OnTabChanged(int tabIndex)
+        {
+            if (tabIndex == 4 && _reputationDirty)
+                UpdateReputation();
         }
 
         public void PopulateProducts()
         {
             var products = ProductPrototypes.OrderBy(product => product.Name, StringComparer.CurrentCultureIgnoreCase).ToList();
             var search = SearchBar.Text.Trim();
-            var filtered = new List<CargoProductPrototype>(products.Count);
-            foreach (var prototype in products)
+            List<CargoProductPrototype> filtered;
+            if (search.Length == 0 && _category == null && _supplier == null)
             {
-                var supplier = CargoReputationUi.GetSupplierName(prototype, _protoManager);
-                var category = Loc.GetString(prototype.Category);
-                if (_category != null && prototype.Category != _category ||
-                    _supplier != null && (prototype.Corporation?.ToString() ?? string.Empty) != _supplier)
-                    continue;
+                filtered = products;
+            }
+            else
+            {
+                filtered = new List<CargoProductPrototype>(products.Count);
+                foreach (var prototype in products)
+                {
+                    if (_category != null && prototype.Category != _category ||
+                        _supplier != null && (prototype.Corporation?.ToString() ?? string.Empty) != _supplier)
+                        continue;
 
-                if (search.Length > 0 &&
-                    !prototype.Name.Contains(search, StringComparison.CurrentCultureIgnoreCase) &&
-                    !prototype.Description.Contains(search, StringComparison.CurrentCultureIgnoreCase) &&
-                    !supplier.Contains(search, StringComparison.CurrentCultureIgnoreCase) &&
-                    !category.Contains(search, StringComparison.CurrentCultureIgnoreCase))
-                    continue;
+                    if (search.Length > 0)
+                    {
+                        var supplier = CargoReputationUi.GetSupplierName(prototype, _protoManager);
+                        var category = Loc.GetString(prototype.Category);
+                        if (!prototype.Name.Contains(search, StringComparison.CurrentCultureIgnoreCase) &&
+                            !prototype.Description.Contains(search, StringComparison.CurrentCultureIgnoreCase) &&
+                            !supplier.Contains(search, StringComparison.CurrentCultureIgnoreCase) &&
+                            !category.Contains(search, StringComparison.CurrentCultureIgnoreCase))
+                            continue;
+                    }
 
-                filtered.Add(prototype);
+                    filtered.Add(prototype);
+                }
             }
 
             if (_expandedProduct is { } expanded && filtered.All(item => item.ID != expanded.Id))
@@ -255,12 +278,16 @@ namespace Content.Client.ADT.Cargo.UI
         {
             if (expanded)
             {
+                if (_expandedProduct is { } previous && previous != product.ID)
+                    Products.ResetHeight(previous);
+
                 _expandedProduct = product.ID;
                 Products.CollapseOtherRows(row);
             }
             else if (_expandedProduct == product.ID)
             {
                 _expandedProduct = null;
+                Products.ResetHeight(product.ID);
             }
 
             Products.InvalidateRows();
@@ -466,7 +493,7 @@ namespace Content.Client.ADT.Cargo.UI
                     entry.SetExpanded(true);
                     _expandedBountyRow = entry;
                 }
-                entry.OnLabelButtonPressed += () => OnBountyLabelPrinted?.Invoke(bounty.Id);
+                entry.OnLabelButtonPressed += () => OnBountyLabelPrinted?.Invoke(bounty);
                 entry.OnSkipButtonPressed += () => OnBountySkipped?.Invoke(bounty.Id);
                 AcceptedBounties.AddChild(entry);
                 _acceptedBountyRows.Add(entry);

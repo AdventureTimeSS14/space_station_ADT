@@ -12,7 +12,7 @@
 
 - type: cargoProduct
   id: ADTComputerInconnuOS
-  corporation: ADTBioTech
+  corporation: ADTSyndicate
   requiredReputationLevel: -3
   icon:
     sprite: ADT/Structures/Decoration/desktop.rsi

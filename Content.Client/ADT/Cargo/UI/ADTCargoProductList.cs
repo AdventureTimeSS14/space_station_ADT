@@ -3,6 +3,7 @@ using Content.Shared.Cargo.Prototypes;
 using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controls;
 using Robust.Shared.Maths;
+using Robust.Shared.Prototypes;
 
 namespace Content.Client.ADT.Cargo.UI;
 
@@ -12,7 +13,7 @@ public sealed class ADTCargoProductList : ScrollContainer
 
     private readonly ContentContainer _content;
     private readonly Dictionary<CargoProductPrototype, ADTCargoProductRow> _rows = new();
-    private readonly Dictionary<CargoProductPrototype, float> _heights = new();
+    private readonly Dictionary<ProtoId<CargoProductPrototype>, float> _heights = new();
 
     private Func<CargoProductPrototype, ADTCargoProductRow>? _generateItem;
     private List<CargoProductPrototype> _data = new();
@@ -76,6 +77,12 @@ public sealed class ADTCargoProductList : ScrollContainer
         }
     }
 
+    public void ResetHeight(ProtoId<CargoProductPrototype> product)
+    {
+        if (_heights.Remove(product))
+            InvalidateContent();
+    }
+
     public void InvalidateRows()
     {
         InvalidateContent();
@@ -96,7 +103,7 @@ public sealed class ADTCargoProductList : ScrollContainer
 
     private float GetHeight(CargoProductPrototype product)
     {
-        return _heights.TryGetValue(product, out var height) && height > 0f
+        return _heights.TryGetValue(product.ID, out var height) && height > 0f
             ? height
             : _estimatedHeight;
     }
@@ -213,6 +220,7 @@ public sealed class ADTCargoProductList : ScrollContainer
     private sealed class ContentContainer : Control
     {
         private readonly ADTCargoProductList _owner;
+        private float _measuredWidth = -1f;
 
         public ContentContainer(ADTCargoProductList owner)
         {
@@ -222,6 +230,12 @@ public sealed class ADTCargoProductList : ScrollContainer
         protected override Vector2 MeasureOverride(Vector2 availableSize)
         {
             var width = availableSize.X;
+            if (width > 0f && Math.Abs(width - _measuredWidth) > 0.01f)
+            {
+                _measuredWidth = width;
+                _owner._heights.Clear();
+            }
+
             foreach (var child in Children)
             {
                 child.Measure(new Vector2(width, float.PositiveInfinity));
@@ -230,7 +244,7 @@ public sealed class ADTCargoProductList : ScrollContainer
 
                 var height = row.DesiredSize.Y;
                 if (height > 0f)
-                    _owner._heights[product] = height;
+                    _owner._heights[product.ID] = height;
             }
 
             return new Vector2(width, _owner.GetTotalHeight());

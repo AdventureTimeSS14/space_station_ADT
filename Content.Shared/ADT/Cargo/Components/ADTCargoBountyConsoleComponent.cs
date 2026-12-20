@@ -42,12 +42,15 @@ public enum ADTCargoBountyConsoleUiKey : byte
 [NetSerializable, Serializable]
 public sealed class ADTCargoBountyConsoleState : BoundUserInterfaceState
 {
+    public NetEntity Station;
     public List<ADTCargoBountyData> Bounties;
     public List<ADTCargoBountyHistoryData> History;
     public TimeSpan NextSkipTime;
 
-    public ADTCargoBountyConsoleState(List<ADTCargoBountyData> bounties, List<ADTCargoBountyHistoryData> history, TimeSpan nextSkipTime)
+    public ADTCargoBountyConsoleState(NetEntity station, List<ADTCargoBountyData> bounties,
+        List<ADTCargoBountyHistoryData> history, TimeSpan nextSkipTime)
     {
+        Station = station;
         Bounties = bounties;
         History = history;
         NextSkipTime = nextSkipTime;
@@ -61,9 +64,11 @@ public sealed class ADTBountyAcceptMessage(string bountyId) : BoundUserInterface
 }
 
 [Serializable, NetSerializable]
-public sealed class ADTBountyPrintLabelMessage(string bountyId) : BoundUserInterfaceMessage
+public sealed class ADTBountyPrintLabelMessage(string bountyId, string? promotionId, NetEntity station) : BoundUserInterfaceMessage
 {
     public string BountyId = bountyId;
+    public string? PromotionId = promotionId;
+    public NetEntity Station = station;
 }
 
 [Serializable, NetSerializable]
