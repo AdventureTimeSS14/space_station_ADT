@@ -605,3 +605,50 @@
           steps:
             - tool: Prying
               doAfter: 10
+
+- type: constructionGraph
+  id: ADTSnowman
+  start: start
+  graph:
+    - node: start
+      edges:
+        - to: snowman
+          steps:
+            - prototype: ADTSnowball
+              name: снежок
+              icon:
+                sprite: ADT/Objects/Fun/snowball.rsi
+                state: snowball
+              doAfter: 1
+            - prototype: ADTSnowball
+              name: снежок
+              icon:
+                sprite: ADT/Objects/Fun/snowball.rsi
+                state: snowball
+              doAfter: 1
+    - node: snowman
+      entity: ADTSnowman
+
+
+- type: constructionGraph
+  id: ADTSnowmanSmall
+  start: start
+  graph:
+    - node: start
+      edges:
+        - to: snowmansmall
+          steps:
+            - prototype: ADTSnowball
+              name: снежок
+              icon:
+                sprite: ADT/Objects/Fun/snowball.rsi
+                state: snowball
+              doAfter: 1
+            - prototype: ADTSnowball
+              name: снежок
+              icon:
+                sprite: ADT/Objects/Fun/snowball.rsi
+                state: snowball
+              doAfter: 1
+    - node: snowmansmall
+      entity: ADTSnowman
