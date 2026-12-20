@@ -704,7 +704,6 @@
   placementMode: SnapgridCenter
   objectType: Structure
   canBuildInImpassable: false
-  canRotate: false
   conditions:
     - !type:TileNotBlocked
 
@@ -719,6 +718,5 @@
   placementMode: SnapgridCenter
   objectType: Structure
   canBuildInImpassable: false
-  canRotate: false
   conditions:
     - !type:TileNotBlocked
