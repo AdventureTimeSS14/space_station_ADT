@@ -402,6 +402,7 @@
     - RoboticsStatic
     - BorgModulesStatic
     - BorgLimbsStatic
+    - ADTBorgModulesBasic # ADT-Tweak
     dynamicPacks:
     # - Robotics  # ADT Commented
     - BorgModules
@@ -419,6 +420,8 @@
     - ADTMechEquipmentPack
     - ADTBorgModules
     - ADTJanicartUpgradesPack
+    - ADTBorgModulesAdvanced # ADT: advanced borg modules port (OmuStation PR #2164)
+    - ADTNanopaste # ADT-Tweak
     # ADT-tweak-end
   - type: MaterialStorage
     whitelist: *StandardMaterialWhitelist
@@ -561,9 +564,7 @@
       unlitRunningState: unlit-building
       staticPacks:
       - SecurityAmmoStatic
-      # ADT-Tweak start - урановые патроны, вырезанные из веток исследований СБ
-      - AmmoTechFabUraniumStatic
-      # ADT-Tweak end
+      # - AmmoTechFabUraniumStatic # ADT-Tweak
     - type: EmagLatheRecipes
       emagStaticPacks:
       - SyndicateAmmoStatic
@@ -796,6 +797,9 @@
     - PlasticTilesStatic
     - CarpetTilesStatic
     - PreciousTilesStatic
+#ADT tweak start
+    - ADTTiles
+#ADT tweak end
     dynamicPacks:
     - FauxTiles
   - type: MaterialStorage

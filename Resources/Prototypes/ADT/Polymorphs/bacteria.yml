@@ -1,0 +1,15 @@
+- type: polymorph
+  id: ADTBacteriaMonster
+  configuration:
+    entity: ADTMobBacteriaMonster
+    forced: true
+    inventory: Drop
+    transferName: true
+    transferDamage: true
+    revertOnCrit: false
+    revertOnDeath: false
+    revertOnDelete: false
+    polymorphSound:
+      path: /Audio/ADT/Mobs/Bacteria/scream.ogg
+    polymorphPopup: adt-bacteria-transform-popup
+    exitPolymorphPopup: null

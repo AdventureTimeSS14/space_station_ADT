@@ -5,7 +5,7 @@ using Content.Shared.ActionBlocker;
 using Content.Shared.Conveyor;
 using Content.Shared.Gravity;
 using Content.Shared.Input;
-using Content.Shared.ADT.Training;
+using Content.Shared.ADT.Training; // ADT-Tweak
 using Content.Shared.Movement.Pulling.Components;
 using Content.Shared.Movement.Pulling.Events;
 using Content.Shared.Rotatable;
@@ -81,7 +81,7 @@ public sealed partial class PullController : VirtualController
 
     // ADT-Tweak-Start
     [Dependency] private EntityQuery<FixturesComponent> _fixturesQuery = default!;
-    [Dependency] private TrainingProgressSystem _training = default!;
+    [Dependency] private StrengthSystem _strength = default!;
 
     private readonly Dictionary<EntityUid, Dictionary<string, float>> _originalDensities = new();
     private readonly List<EntityUid> _densityRestoreBuffer = new();
@@ -98,6 +98,7 @@ public sealed partial class PullController : VirtualController
         SubscribeLocalEvent<PullableComponent, PullStartedMessage>(OnPullStarted);
         SubscribeLocalEvent<PullableComponent, PullStoppedMessage>(OnPullStopped);
         SubscribeLocalEvent<PullableComponent, EntityTerminatingEvent>(OnPullableTerminating);
+        SubscribeLocalEvent<PullerComponent, StrengthChangedEvent>(OnPullerStrengthChanged);
         // ADT-tweak end
         SubscribeLocalEvent<PullMovingComponent, PullStoppedMessage>(OnPullStop);
         SubscribeLocalEvent<ActivePullerComponent, MoveEvent>(OnPullerMove);
@@ -117,11 +118,25 @@ public sealed partial class PullController : VirtualController
         if (args.PullerUid is not { Valid: true } puller)
             return;
 
-        var reduction = _training.GetPullDensityReduction(puller);
-        if (reduction <= 0f)
+        ApplyPullerStrength(ent, puller);
+    }
+
+    private void OnPullerStrengthChanged(Entity<PullerComponent> ent, ref StrengthChangedEvent args)
+    {
+        if (ent.Comp.Pulling is not { } pulled)
             return;
 
-        ApplyDensityReduction(ent, reduction);
+        RestoreDensity(pulled);
+        ApplyPullerStrength(pulled, ent);
+    }
+
+    private void ApplyPullerStrength(EntityUid pulled, EntityUid puller)
+    {
+        var multiplier = _strength.TryGetLevel(puller, out var level) ? level.PullDensityMultiplier : 1f;
+        if (MathHelper.CloseTo(multiplier, 1f))
+            return;
+
+        ApplyDensityMultiplier(pulled, multiplier);
     }
 
     private void OnPullStopped(Entity<PullableComponent> ent, ref PullStoppedMessage args)
@@ -161,13 +176,12 @@ public sealed partial class PullController : VirtualController
         _originalDensities.Remove(uid);
     }
 
-    private void ApplyDensityReduction(EntityUid uid, float reduction)
+    private void ApplyDensityMultiplier(EntityUid uid, float multiplier)
     {
-        if (reduction <= 0f || !_fixturesQuery.TryComp(uid, out var fixtures))
+        if (!_fixturesQuery.TryComp(uid, out var fixtures))
             return;
 
-        // Limit maximum reduction to 90% (0.9)
-        reduction = Math.Min(reduction, 0.9f);
+        multiplier = Math.Max(multiplier, 0.1f);
 
         if (!_originalDensities.TryGetValue(uid, out var originalDensities))
         {
@@ -183,7 +197,6 @@ public sealed partial class PullController : VirtualController
             return;
         }
 
-        var multiplier = 1f - reduction;
         foreach (var (fixtureId, fixture) in fixtures.Fixtures)
         {
             if (originalDensities.TryGetValue(fixtureId, out var originalDensity))

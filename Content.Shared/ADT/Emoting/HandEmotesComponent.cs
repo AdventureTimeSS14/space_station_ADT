@@ -3,12 +3,13 @@
 
 using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Serialization;
 using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
 
 namespace Content.Shared.ADT.Emoting;
 
 [RegisterComponent, NetworkedComponent, AutoGenerateComponentState, AutoGenerateComponentPause]
-[Access(typeof(HandEmotesSystem))]
+[Access(typeof(SharedHandEmotesSystem))]
 public sealed partial class HandEmotesComponent : Component
 {
     [DataField, AutoNetworkedField]
@@ -31,5 +32,18 @@ public sealed partial class HandEmotesComponent : Component
 }
 
 [RegisterComponent]
-[Access(typeof(HandEmotesSystem))]
+[Access(typeof(SharedHandEmotesSystem))]
 public sealed partial class ADTActiveHandEmoteComponent : Component;
+
+[Serializable, NetSerializable]
+public sealed class RequestHandEmoteEvent : EntityEventArgs
+{
+    public readonly NetEntity Target;
+    public readonly ProtoId<HandEmotePrototype> Emote;
+
+    public RequestHandEmoteEvent(NetEntity target, ProtoId<HandEmotePrototype> emote)
+    {
+        Target = target;
+        Emote = emote;
+    }
+}

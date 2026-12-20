@@ -20,6 +20,7 @@
   - Medical
   - Maintenance
   - Chemistry
+  - Virology
 
 - type: startingGear
   id: SeniorPhysicianGear
@@ -27,6 +28,7 @@
     id: SeniorPhysicianPDA
     ears: ClothingHeadsetMedical
     eyes: ADTClothingEyesGlassesMedChem
+    pocket1: AdvancedJetInjector
 - type: chameleonOutfit
   id: ADTSeniorPhysicianChameleonOutfit
   job: ADTSeniorPhysician

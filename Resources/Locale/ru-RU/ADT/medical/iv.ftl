@@ -6,3 +6,4 @@ cm-iv-now-injecting = Капельница теперь вводит раств�
 cm-iv-now-taking = Капельница теперь забирает кровь.
 cm-iv-verb-toggle-inject = Переключить режим капельницы
 cm-iv-attach-fail = Кровь этого существа не подходит для капельницы.
+adt-blood-pack-wrong-reagent = Пакет подходит только для крови и физраствора.
