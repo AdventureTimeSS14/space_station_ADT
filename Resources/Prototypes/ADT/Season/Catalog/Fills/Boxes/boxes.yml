@@ -836,7 +836,7 @@
   suffix: Halloween
   components:
   - type: Sprite
-    sprite: ADT/Objects/Storage/Boxes/halloween_box.rsi
+    sprite: ADT/Season/Objects/Storage/Boxes/halloween_box.rsi
     state: base
   - type: StorageFill
     contents:
