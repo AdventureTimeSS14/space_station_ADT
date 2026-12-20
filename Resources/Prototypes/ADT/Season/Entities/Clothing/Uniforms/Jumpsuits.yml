@@ -447,6 +447,6 @@
   suffix: Halloween
   components:
   - type: Sprite
-    sprite: ADT/Clothing/Uniforms/Jumpsuit/prostak_suit.rsi
+    sprite: ADT/Season/Clothing/Uniforms/Jumpsuit/prostak_suit.rsi
   - type: Clothing
-    sprite: ADT/Clothing/Uniforms/Jumpsuit/prostak_suit.rsi
+    sprite: ADT/Season/Clothing/Uniforms/Jumpsuit/prostak_suit.rsi
