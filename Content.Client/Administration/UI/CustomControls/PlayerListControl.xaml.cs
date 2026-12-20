@@ -74,8 +74,8 @@ public sealed partial class PlayerListControl : BoxContainer
         _selectedPlayer = selectedPlayer;
 
         // update label text. Only required if there is some override (e.g. unread bwoink count).
-        if (OverrideText != null && args.Button.Children.FirstOrDefault()?.Children?.FirstOrDefault() is Label label)
-            label.Text = GetText(selectedPlayer);
+        if (OverrideText != null && args.Button.Children.FirstOrDefault() is PlayerListEntry entry)
+            entry.UpdateText(selectedPlayer, OverrideText); // ADT-Tweak
     }
 
     private void PlayerListItemKeyBindDown(GUIBoundKeyEventArgs? args, ListData? data)

@@ -229,6 +229,11 @@ namespace Content.Client.Administration.UI.Bwoink
         {
             return AHelpHelper.TryGetChannel(info.SessionId, out var panel) ? panel.CurrentTag : null;
         }
+
+        private AHelpTag? GetViewerPanelTag(PlayerInfo info)
+        {
+            return ViewerHelper.TryGetChannel(info.SessionId, out var panel) ? panel.CurrentTag : null;
+        }
         // ADT-Tweak end
 
         public void OnBwoink(NetUserId channel)
@@ -381,6 +386,8 @@ namespace Content.Client.Administration.UI.Bwoink
         private void InitializeViewerMode()
         {
             _isViewerMode = true;
+            ChannelSelector.BackgroundColorSelector = info => GetTagColor(GetViewerPanelTag(info));
+            ChannelSelector.EnableTagFilter(GetViewerPanelTag);
 
             ChannelSelector.OnSelectionChanged += sel =>
             {
@@ -413,6 +420,9 @@ namespace Content.Client.Administration.UI.Bwoink
 
                 if (info.OverallPlaytime <= TimeSpan.FromMinutes(_cfg.GetCVar(CCVars.NewPlayerThreshold)))
                     sb.Append(new Rune(0x23F2)); // ⏲
+
+                if (GetViewerPanelTag(info) is { } tag)
+                    sb.Append($" [{Loc.GetString(tag.GetLocalizationKey())}]");
 
                 sb.AppendFormat("\"{0}\"", text);
 

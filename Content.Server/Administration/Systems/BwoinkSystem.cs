@@ -114,11 +114,14 @@ namespace Content.Server.Administration.Systems
             SubscribeNetworkEvent<BwoinkClientTypingUpdated>(OnClientTypingUpdated);
             SubscribeNetworkEvent<BwoinkTagChanged>(OnTagChanged); // ADT-Tweak
             SubscribeNetworkEvent<BwoinkTagsRequest>(OnTagsRequest); // ADT-Tweak
+            // ADT-Tweak-Start
             SubscribeLocalEvent<RoundRestartCleanupEvent>(_ =>
             {
                 _activeConversations.Clear();
-                _conversationTags.Clear(); // ADT-Tweak
+                foreach (var channel in _conversationTags.Keys.ToArray())
+                    RemoveConversationTag(channel);
             });
+            // ADT-Tweak-End
 
         	_rateLimit.Register(
                 RateLimitKey,
@@ -177,7 +180,7 @@ namespace Content.Server.Administration.Systems
                     if (timeSinceLastMessage > TimeSpan.FromMinutes(5))
                     {
                         _activeConversations.Remove(e.Session.UserId);
-                        _conversationTags.Remove(e.Session.UserId); // ADT-Tweak
+                        RemoveConversationTag(e.Session.UserId); // ADT-Tweak
                         return; // Do not send disconnect message if timeout exceeded
                     }
                 }
@@ -189,7 +192,7 @@ namespace Content.Server.Administration.Systems
                     var banMessage = Loc.GetString("bwoink-system-player-banned", ("banReason", ban.Reason));
                     NotifyAdmins(e.Session, banMessage, PlayerStatusType.Banned);
                     _activeConversations.Remove(e.Session.UserId);
-                    _conversationTags.Remove(e.Session.UserId); // ADT-Tweak
+                    RemoveConversationTag(e.Session.UserId); // ADT-Tweak
                     return;
                 }
             }
@@ -732,7 +735,7 @@ namespace Content.Server.Administration.Systems
                 return;
 
             // ADT-Tweak start
-            if (personalChannel && !_conversationTags.ContainsKey(message.UserId) &&
+            if (personalChannel && !HasAhelpAccess(senderSession) && !_conversationTags.ContainsKey(message.UserId) &&
                 (message.Tag is not { } requestedTag || !Enum.IsDefined(typeof(AHelpTag), requestedTag)))
             {
                 var requiredTagMessage = new BwoinkTextMessage(
@@ -747,7 +750,7 @@ namespace Content.Server.Administration.Systems
             _afkManager.PlayerDidAction(senderSession);
             _activeConversations[message.UserId] = DateTime.Now; // ADT-Tweak
 
-            var conversationTag = GetConversationTag(message.UserId, personalChannel ? message.Tag : null); // ADT-Tweak
+            var conversationTag = GetConversationTag(message.UserId, personalChannel ? message.Tag : null, !message.AdminOnly); // ADT-Tweak
 
             // If it's not an admin / admin chooses to keep the sound and message is not an admin only message, then play it.
             var playSound = (!senderAHelpAdmin || message.PlaySound) && !message.AdminOnly;
@@ -810,7 +813,7 @@ namespace Content.Server.Administration.Systems
         }
 
         // ADT-Tweak start
-        private AHelpTag GetConversationTag(NetUserId userId, AHelpTag? requestedTag)
+        private AHelpTag GetConversationTag(NetUserId userId, AHelpTag? requestedTag, bool createIfMissing)
         {
             if (requestedTag is { } requested && !Enum.IsDefined(typeof(AHelpTag), requested))
                 requestedTag = null;
@@ -818,7 +821,8 @@ namespace Content.Server.Administration.Systems
             if (!_conversationTags.TryGetValue(userId, out var tag))
             {
                 tag = requestedTag ?? AHelpTag.Other;
-                SetConversationTag(userId, tag);
+                if (createIfMissing)
+                    SetConversationTag(userId, tag);
             }
             else if (requestedTag is { } newTag && newTag != tag)
             {
@@ -834,27 +838,47 @@ namespace Content.Server.Administration.Systems
             var admin = _adminManager.GetAdminData(args.SenderSession);
             if (admin?.HasFlag(AdminFlags.Adminhelp) != true ||
                 !_activeConversations.ContainsKey(message.Channel) ||
-                !Enum.IsDefined(typeof(AHelpTag), message.Tag))
+                message.Tag is not { } tag || !Enum.IsDefined(typeof(AHelpTag), tag))
                 return;
 
-            if (_conversationTags.TryGetValue(message.Channel, out var current) && current == message.Tag)
+            if (_conversationTags.TryGetValue(message.Channel, out var current) && current == tag)
                 return;
 
-            SetConversationTag(message.Channel, message.Tag);
+            SetConversationTag(message.Channel, tag);
         }
 
         private void OnTagsRequest(BwoinkTagsRequest message, EntitySessionEventArgs args)
         {
-            if (!HasAhelpAccess(args.SenderSession))
+            if (HasAhelpAccess(args.SenderSession))
+            {
+                foreach (var (channel, tag) in _conversationTags)
+                    RaiseNetworkEvent(new BwoinkTagChanged(channel, tag), args.SenderSession.Channel);
+                return;
+            }
+
+            var ownChannel = args.SenderSession.UserId;
+            if (_conversationTags.TryGetValue(ownChannel, out var ownTag))
+                RaiseNetworkEvent(new BwoinkTagChanged(ownChannel, ownTag), args.SenderSession.Channel);
+            else
+                RaiseNetworkEvent(new BwoinkTagChanged(ownChannel, null), args.SenderSession.Channel);
+        }
+
+        private void RemoveConversationTag(NetUserId channel)
+        {
+            if (!_conversationTags.Remove(channel))
                 return;
 
-            foreach (var (channel, tag) in _conversationTags)
-                RaiseNetworkEvent(new BwoinkTagChanged(channel, tag), args.SenderSession.Channel);
+            SendTagUpdate(channel, null);
         }
 
         private void SetConversationTag(NetUserId channel, AHelpTag tag)
         {
             _conversationTags[channel] = tag;
+            SendTagUpdate(channel, tag);
+        }
+
+        private void SendTagUpdate(NetUserId channel, AHelpTag? tag)
+        {
             var update = new BwoinkTagChanged(channel, tag);
             var admins = GetTargetAdmins();
 

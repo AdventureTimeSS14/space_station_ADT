@@ -142,23 +142,25 @@ namespace Content.Client.Administration.UI.Bwoink
             };
         }
 
-        public void SetTag(AHelpTag tag)
+        public void SetTag(AHelpTag? tag)
         {
             CurrentTag = tag;
-            SelectedTag = tag;
+            SelectedTag = tag ?? AHelpTag.Other;
             if (_mode == BwoinkPanelMode.Player)
             {
-                _tagSelected = true;
-                SenderLineEdit.Editable = true;
-                SenderLineEdit.PlaceHolder = null;
+                _tagSelected = tag is not null;
+                SenderLineEdit.Editable = _tagSelected;
+                SenderLineEdit.PlaceHolder = _tagSelected
+                    ? null
+                    : Loc.GetString("ahelp-user-tag-required");
             }
 
             if (!TypeTag.Visible)
                 return;
 
             _updatingTag = true;
-            TypeTag.SelectId((int) tag);
-            TypeTag.Disabled = false;
+            TypeTag.SelectId(tag is { } value ? (int) value : -1);
+            TypeTag.Disabled = _mode == BwoinkPanelMode.Admin && tag is null;
             _updatingTag = false;
         }
         // ADT-Tweak end

@@ -49,6 +49,10 @@ public sealed partial class AHelpUIController: UIController, IOnSystemChanged<Bw
     private bool _hasUnreadAHelp;
     private bool _bwoinkSoundEnabled;
     private string? _aHelpSound;
+    // ADT-Tweak start
+    private readonly Dictionary<NetUserId, AHelpTag> _knownTags = new();
+    private bool _tagsRequested;
+    // ADT-Tweak end
 
     protected override string SawmillName => "c.s.go.es.bwoink";
 
@@ -99,6 +103,8 @@ public sealed partial class AHelpUIController: UIController, IOnSystemChanged<Bw
     public void OnSystemLoaded(BwoinkSystem system)
     {
         _bwoinkSystem = system;
+        _knownTags.Clear(); // ADT-Tweak
+        _tagsRequested = false; // ADT-Tweak
         _bwoinkSystem.OnBwoinkTextMessageRecieved += ReceivedBwoink;
 
         _input.SetInputCommand(ContentKeyFunctions.OpenAHelp,
@@ -174,6 +180,11 @@ public sealed partial class AHelpUIController: UIController, IOnSystemChanged<Bw
     // ADT-Tweak start
     private void TagChanged(SharedBwoinkSystem.BwoinkTagChanged message, EntitySessionEventArgs session)
     {
+        if (message.Tag is { } tag)
+            _knownTags[message.Channel] = tag;
+        else
+            _knownTags.Remove(message.Channel);
+
         UIHelper?.UpdateTag(message.Channel, message.Tag);
     }
     // ADT-Tweak end
@@ -194,7 +205,10 @@ public sealed partial class AHelpUIController: UIController, IOnSystemChanged<Bw
         // ADT-Tweak end
 
         if (UIHelper != null && UIHelper.IsAdmin == shouldBeAdmin && UIHelper.IsViewer == shouldBeViewer) // ADT-Tweak
+        {
+            RequestTags(); // ADT-Tweak
             return;
+        }
 
         UIHelper?.Dispose();
 
@@ -215,10 +229,24 @@ public sealed partial class AHelpUIController: UIController, IOnSystemChanged<Bw
         UIHelper.InputTextChanged += (channel, text) => _bwoinkSystem?.SendInputTextUpdated(channel, text.Length > 0);
         UIHelper.OnClose += () => { SetAHelpPressed(false); };
         UIHelper.OnOpen +=  () => { SetAHelpPressed(true); };
-        if (shouldBeAdmin || shouldBeViewer)
-            _bwoinkSystem?.RequestTags(); // ADT-Tweak
+        // ADT-Tweak start
+        foreach (var (channel, tag) in _knownTags)
+            UIHelper.UpdateTag(channel, tag);
+        RequestTags();
+        // ADT-Tweak end
         SetAHelpPressed(UIHelper.IsOpen);
     }
+
+    // ADT-Tweak start
+    private void RequestTags()
+    {
+        if (_tagsRequested || _bwoinkSystem == null)
+            return;
+
+        _bwoinkSystem.RequestTags();
+        _tagsRequested = true;
+    }
+    // ADT-Tweak end
 
     public void Open()
     {
@@ -356,7 +384,7 @@ public interface IAHelpUIHandler : IDisposable
     public bool IsViewer { get; } // ADT-Tweak
     public bool IsOpen { get; }
     public void Receive(SharedBwoinkSystem.BwoinkTextMessage message);
-    public void UpdateTag(NetUserId channel, AHelpTag tag); // ADT-Tweak
+    public void UpdateTag(NetUserId channel, AHelpTag? tag); // ADT-Tweak
     public void Close();
     public void Open(NetUserId netUserId, bool relayActive);
     public void ToggleWindow();
@@ -394,7 +422,7 @@ public sealed class AdminAHelpUIHandler : IAHelpUIHandler
     }
 
     // ADT-Tweak start
-    public void UpdateTag(NetUserId channel, AHelpTag tag)
+    public void UpdateTag(NetUserId channel, AHelpTag? tag)
     {
         EnsurePanel(channel).SetTag(tag);
         Control?.OnBwoink(channel);
@@ -555,6 +583,7 @@ public sealed class UserAHelpUIHandler : IAHelpUIHandler
     private DefaultWindow? _window;
     private BwoinkPanel? _chatPanel;
     private bool _discordRelayActive;
+    private AHelpTag? _currentTag; // ADT-Tweak
 
     public void Receive(SharedBwoinkSystem.BwoinkTextMessage message)
     {
@@ -565,10 +594,13 @@ public sealed class UserAHelpUIHandler : IAHelpUIHandler
     }
 
     // ADT-Tweak start
-    public void UpdateTag(NetUserId channel, AHelpTag tag)
+    public void UpdateTag(NetUserId channel, AHelpTag? tag)
     {
-        if (channel == _ownerId)
-            _chatPanel?.SetTag(tag);
+        if (channel != _ownerId)
+            return;
+
+        _currentTag = tag;
+        _chatPanel?.SetTag(tag);
     }
     // ADT-Tweak end
 
@@ -632,6 +664,8 @@ public sealed class UserAHelpUIHandler : IAHelpUIHandler
         _chatPanel = new BwoinkPanel(
             (tag, text) => SendMessageAction?.Invoke(_ownerId, text, true, false, tag),
             BwoinkPanelMode.Player); // ADT-Tweak
+        if (_currentTag is { } currentTag)
+            _chatPanel.SetTag(currentTag); // ADT-Tweak
         _chatPanel.InputTextChanged += text => InputTextChanged?.Invoke(_ownerId, text);
         _chatPanel.RelayedToDiscordLabel.Visible = relayActive;
         _window = new DefaultWindow()
@@ -684,7 +718,7 @@ public sealed class ViewerAHelpUIHandler : IAHelpUIHandler
     }
 
     // ADT-Tweak start
-    public void UpdateTag(NetUserId channel, AHelpTag tag)
+    public void UpdateTag(NetUserId channel, AHelpTag? tag)
     {
         EnsurePanel(channel).SetTag(tag);
         Control?.OnBwoink(channel);

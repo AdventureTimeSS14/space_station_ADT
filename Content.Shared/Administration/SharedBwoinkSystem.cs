@@ -84,9 +84,9 @@ namespace Content.Shared.Administration
         public sealed class BwoinkTagChanged : EntityEventArgs
         {
             public NetUserId Channel { get; }
-            public AHelpTag Tag { get; }
+            public AHelpTag? Tag { get; }
 
-            public BwoinkTagChanged(NetUserId channel, AHelpTag tag)
+            public BwoinkTagChanged(NetUserId channel, AHelpTag? tag)
             {
                 Channel = channel;
                 Tag = tag;
