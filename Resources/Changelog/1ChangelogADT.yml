@@ -18703,3 +18703,13 @@ Entries:
     id: 2213
     pr_number: 3837
     time: '2026-12-20T14:26:19Z'
+  - author: Darkiich
+    changes:
+      - {message: что добавили, type: Add}
+      - {message: что убрали, type: Remove}
+      - {message: что подправили, type: Tweak}
+      - {message: что исправили, type: Fix}
+      - {message: Изменена и улучшена система тегов в АХелп., type: Tweak}
+    id: 2214
+    pr_number: 3832
+    time: '2026-12-20T17:17:52Z'
