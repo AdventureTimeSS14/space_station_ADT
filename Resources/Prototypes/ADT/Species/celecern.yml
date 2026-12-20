@@ -3,6 +3,9 @@
   name: species-name-celecern
   roundStart: true
   prototype: MobCelecern
+  minHeight: 0.92
+  maxHeight: 1.08
+  baseHeight: 175
   shortDesc: species-short-desc-celecern
   defaultSkinTone: "#a86a3c"
   dollPrototype: ADTAppearanceCelecern

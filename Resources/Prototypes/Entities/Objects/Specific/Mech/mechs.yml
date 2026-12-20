@@ -61,7 +61,6 @@
         Structural: 20
     soundHit:
       collection: MetalThud
-  - type: ADTNoWideAttack # ADT-Tweak
   - type: Puller
     needsHands: false
   - type: InputMover
@@ -122,6 +121,7 @@
       - !type:DoActsBehavior
         acts: ["Destruction"]
   # ADT-tweak-Start
+  - type: ADTNoWideAttack
   - type: ADTMech
   - type: PointLight
     enabled: false
@@ -137,6 +137,11 @@
   - type: GrabProtection
   - type: NoSlip
   - type: ProtectedFromStepTriggers
+  - type: EmpPowerDrainCap
+    capPercentage: 0.35
+  - type: MechEmpGlitch
+    cameraGlitchDurationMultiplier: 0.5
+    cameraGlitchAmount: 1.2
   # ADT-tweak-End
 
 - type: entity

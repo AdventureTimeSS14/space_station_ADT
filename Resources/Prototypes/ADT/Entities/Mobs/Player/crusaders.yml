@@ -28,6 +28,11 @@
     absolute: true
   - type: ReplacementAccent
     accent: adtMedieval
+  - type: NightVision
+    innate: true
+    effectPrototype: ADTEffectNightVisionMedium
+  - type: ShowHealthBars
+  - type: ShowHealthIcons
 
 - type: randomHumanoidSettings
   id: ADTERTCrusaderMaster

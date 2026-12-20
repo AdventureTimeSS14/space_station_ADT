@@ -75,13 +75,12 @@ public sealed class SlotMachineFonts
 
 public sealed class ReelsControl : Control
 {
-    private const int LabelW = 26;
     private const int PadX = 8;
-    private const int PadY = 10;
-    private const int ReelW = 60;
+    private const int PadY = 8;
+    private const int ReelW = 68;
     private const int Gap = 6;
-    private const int CellH = 62;
-    private const int IconSize = 52;
+    private const int CellH = 68;
+    private const int IconSize = 60;
     private const int Rows = 3;
     private const float ScrollSpeed = 260f;
     private const int LandingWindows = 2;
@@ -119,7 +118,7 @@ public sealed class ReelsControl : Control
     public ReelsControl()
     {
         HorizontalExpand = true;
-        MinSize = new Vector2(LabelW + 5 * (ReelW + Gap) - Gap + 2 * PadX, Rows * CellH + 2 * PadY);
+        MinSize = new Vector2(5 * ReelW + 4 * Gap + 2 * PadX, Rows * CellH + 2 * PadY);
         for (var i = 0; i < _wasStopped.Length; i++)
             _wasStopped[i] = true;
     }
@@ -174,52 +173,53 @@ public sealed class ReelsControl : Control
 
     protected override void Draw(DrawingHandleScreen handle)
     {
-        var size = PixelSize;
-
-        handle.DrawRect(UIBox2.FromDimensions(0, 0, size.X, size.Y), SlotMachineUiColors.PanelBg);
-        DrawBorder(handle, UIBox2.FromDimensions(0, 0, size.X, size.Y), SlotMachineUiColors.PanelBorder, 2);
-
-        var reelsWidth = 5 * ReelW + 4 * Gap;
-        var x0 = MathF.Max(LabelW + PadX, (size.X - reelsWidth) / 2f);
+        var scale = UIScale;
+        var paddingX = PadX * scale;
+        var paddingY = PadY * scale;
+        var gap = Gap * scale;
+        var cellHeight = CellH * scale;
+        var reelsWidth = PixelSize.X - 2 * paddingX;
+        var reelWidth = (reelsWidth - 4 * gap) / 5f;
+        var iconSize = MathF.Min(IconSize * scale, reelWidth - 8 * scale);
 
         for (var i = 0; i < 5; i++)
         {
-            var x = x0 + i * (ReelW + Gap);
-            var reelWindow = UIBox2.FromDimensions(x, PadY, ReelW, Rows * CellH);
+            var x = paddingX + i * (reelWidth + gap);
+            var reelWindow = UIBox2.FromDimensions(x, paddingY, reelWidth, Rows * cellHeight);
             handle.DrawRect(reelWindow, SlotMachineUiColors.ReelBg);
-            DrawBorder(handle, reelWindow, SlotMachineUiColors.ReelBorder, 2);
+            DrawBorder(handle, reelWindow, SlotMachineUiColors.ReelBorder, scale);
 
             var stopped = !Working || (Stopped.Length > i && Stopped[i]);
             var land = _landStrip[i];
 
             if (!stopped)
             {
-                var pixelOffset = _scroll[i] % CellH;
+                var pixelOffset = _scroll[i] % CellH * scale;
                 var step = (int)MathF.Floor(_scroll[i] / CellH);
                 for (var r = -1; r <= Rows; r++)
                 {
                     var sym = Symbols.GetValueOrDefault(SymbolAt(step + r));
-                    var iconW = sym != null ? IconSize * sym.Width / (float) sym.Height : IconSize;
-                    var pos = new Vector2(x + (ReelW - iconW) / 2f, PadY + r * CellH - pixelOffset + (CellH - IconSize) / 2f);
+                    var iconW = sym != null ? iconSize * sym.Width / (float) sym.Height : iconSize;
+                    var pos = new Vector2(x + (reelWidth - iconW) / 2f, paddingY + r * cellHeight - pixelOffset + (cellHeight - iconSize) / 2f);
                     if (sym != null)
-                        DrawClipped(handle, sym, pos, reelWindow);
+                        DrawClipped(handle, sym, pos, reelWindow, iconSize);
                     else
-                        DrawPlaceholder(handle, pos, reelWindow);
+                        DrawPlaceholder(handle, pos, reelWindow, iconSize);
                 }
             }
             else if (land != null && _landT[i] < 1f)
             {
                 var u = _landT[i];
-                var l = _landFrom[i] + _landLen[i] * (2f * u - u * u);
+                var offset = (_landFrom[i] + _landLen[i] * (2f * u - u * u)) * scale;
                 for (var k = 0; k < land.Count; k++)
                 {
                     var sym = Symbols.GetValueOrDefault(land[k]);
-                    var iconW = sym != null ? IconSize * sym.Width / (float) sym.Height : IconSize;
-                    var pos = new Vector2(x + (ReelW - iconW) / 2f, PadY + (k - 1) * CellH - l + (CellH - IconSize) / 2f);
+                    var iconW = sym != null ? iconSize * sym.Width / (float) sym.Height : iconSize;
+                    var pos = new Vector2(x + (reelWidth - iconW) / 2f, paddingY + (k - 1) * cellHeight - offset + (cellHeight - iconSize) / 2f);
                     if (sym != null)
-                        DrawClipped(handle, sym, pos, reelWindow);
+                        DrawClipped(handle, sym, pos, reelWindow, iconSize);
                     else
-                        DrawPlaceholder(handle, pos, reelWindow);
+                        DrawPlaceholder(handle, pos, reelWindow, iconSize);
                 }
             }
             else if (Reels.Length > i && Reels[i]!.Length == Rows)
@@ -227,23 +227,20 @@ public sealed class ReelsControl : Control
                 for (var r = 0; r < Rows; r++)
                 {
                     var sym = Symbols.GetValueOrDefault(Reels[i][r]);
-                    var iconW = sym != null ? IconSize * sym.Width / (float) sym.Height : IconSize;
-                    var pos = new Vector2(x + (ReelW - iconW) / 2f, PadY + r * CellH + (CellH - IconSize) / 2f);
+                    var iconW = sym != null ? iconSize * sym.Width / (float) sym.Height : iconSize;
+                    var pos = new Vector2(x + (reelWidth - iconW) / 2f, paddingY + r * cellHeight + (cellHeight - iconSize) / 2f);
                     if (sym != null)
-                        DrawClipped(handle, sym, pos, reelWindow);
+                        DrawClipped(handle, sym, pos, reelWindow, iconSize);
                     else
-                        DrawPlaceholder(handle, pos, reelWindow);
+                        DrawPlaceholder(handle, pos, reelWindow, iconSize);
                 }
 
-                handle.DrawRect(UIBox2.FromDimensions(x + 1, PadY + CellH, ReelW - 2, CellH), Color.FromHex("#ffd70026"));
-                handle.DrawRect(UIBox2.FromDimensions(x + 1, PadY + CellH, ReelW - 2, 1), Color.FromHex("#ffd7004d"));
-                handle.DrawRect(UIBox2.FromDimensions(x + 1, PadY + 2 * CellH - 1, ReelW - 2, 1), Color.FromHex("#ffd7004d"));
+                handle.DrawRect(UIBox2.FromDimensions(x + scale, paddingY + cellHeight, reelWidth - 2 * scale, cellHeight), SlotMachineUiColors.Gold.WithAlpha(0.1f));
             }
         }
 
-        var lineY = PadY + (int)(Rows * CellH / 2f);
-        handle.DrawRect(UIBox2.FromDimensions(x0, lineY - 2, reelsWidth, 4), Color.FromHex("#ffd7002e"));
-        handle.DrawRect(UIBox2.FromDimensions(x0, lineY - 1, reelsWidth, 2), Color.FromHex("#ffd700b3"));
+        var lineY = paddingY + Rows * cellHeight / 2f;
+        handle.DrawRect(UIBox2.FromDimensions(paddingX, lineY - scale, reelsWidth, 2 * scale), SlotMachineUiColors.Gold.WithAlpha(0.4f));
 
         if (!Working && WinningLine > 0 && WinningLine <= SlotMachineCasinoComponent.Paylines.Length && Reels.Length == 5)
         {
@@ -254,18 +251,18 @@ public sealed class ReelsControl : Control
             for (var col = 0; col < 5; col++)
             {
                 var point = new Vector2(
-                    x0 + col * (ReelW + Gap) + ReelW / 2f,
-                    PadY + payline[col] * CellH + CellH / 2f);
+                    paddingX + col * (reelWidth + gap) + reelWidth / 2f,
+                    paddingY + payline[col] * cellHeight + cellHeight / 2f);
                 if (prev != null)
-                    DrawThickLine(handle, prev.Value, point, color * new Color(1, 1, 1, pulse));
+                    DrawThickLine(handle, prev.Value, point, color * new Color(1, 1, 1, pulse), scale);
                 prev = point;
             }
         }
     }
 
-    private static void DrawPlaceholder(DrawingHandleScreen handle, Vector2 pos, UIBox2 clip)
+    private static void DrawPlaceholder(DrawingHandleScreen handle, Vector2 pos, UIBox2 clip, float iconSize)
     {
-        var dest = UIBox2.FromDimensions(pos.X, pos.Y, IconSize, IconSize);
+        var dest = UIBox2.FromDimensions(pos.X, pos.Y, iconSize, iconSize);
         var left = MathF.Max(dest.Left, clip.Left);
         var top = MathF.Max(dest.Top, clip.Top);
         var right = MathF.Min(dest.Right, clip.Right);
@@ -280,10 +277,10 @@ public sealed class ReelsControl : Control
         handle.DrawRect(UIBox2.FromDimensions(inter.Right - 1, inter.Top, 1, inter.Height), Color.FromHex("#804080"));
     }
 
-    private static void DrawClipped(DrawingHandleScreen handle, Texture tex, Vector2 pos, UIBox2 clip)
+    private static void DrawClipped(DrawingHandleScreen handle, Texture tex, Vector2 pos, UIBox2 clip, float iconSize)
     {
-        var destW = IconSize * tex.Width / (float) tex.Height;
-        var dest = UIBox2.FromDimensions(pos.X, pos.Y, destW, IconSize);
+        var destW = iconSize * tex.Width / (float) tex.Height;
+        var dest = UIBox2.FromDimensions(pos.X, pos.Y, destW, iconSize);
         var left = MathF.Max(dest.Left, clip.Left);
         var top = MathF.Max(dest.Top, clip.Top);
         var right = MathF.Min(dest.Right, clip.Right);
@@ -298,7 +295,7 @@ public sealed class ReelsControl : Control
         handle.DrawTextureRectRegion(tex, inter, UIBox2.FromDimensions(u0, v0, u1 - u0, v1 - v0));
     }
 
-    private static void DrawBorder(DrawingHandleScreen handle, UIBox2 box, Color color, int thickness)
+    private static void DrawBorder(DrawingHandleScreen handle, UIBox2 box, Color color, float thickness)
     {
         handle.DrawRect(UIBox2.FromDimensions(box.Left, box.Top, box.Width, thickness), color);
         handle.DrawRect(UIBox2.FromDimensions(box.Left, box.Bottom - thickness, box.Width, thickness), color);
@@ -306,17 +303,17 @@ public sealed class ReelsControl : Control
         handle.DrawRect(UIBox2.FromDimensions(box.Right - thickness, box.Top, thickness, box.Height), color);
     }
 
-    private static void DrawThickLine(DrawingHandleScreen handle, Vector2 from, Vector2 to, Color color)
+    private static void DrawThickLine(DrawingHandleScreen handle, Vector2 from, Vector2 to, Color color, float scale)
     {
         var dir = to - from;
         var len = dir.Length();
         if (len < 0.1f)
             return;
         dir /= len;
-        for (var d = 0f; d <= len; d += 2.5f)
+        for (var d = 0f; d <= len; d += 2.5f * scale)
         {
             var p = from + dir * d;
-            handle.DrawRect(UIBox2.FromDimensions(p.X - 1.5f, p.Y - 1.5f, 3, 3), color);
+            handle.DrawRect(UIBox2.FromDimensions(p.X - 1.5f * scale, p.Y - 1.5f * scale, 3 * scale, 3 * scale), color);
         }
     }
 }
@@ -356,55 +353,15 @@ public sealed class ConfettiControl : Control
     }
 }
 
-public sealed class IntroControl : Control
+public sealed class IntroControl : PanelContainer
 {
-    private static readonly Color GradTop = Color.FromHex("#0a0a1a");
-    private static readonly Color GradBottom = Color.FromHex("#1a1a3e");
-
-    private static readonly Color[] Gradient = BuildGradient();
-
-    private static Color[] BuildGradient()
-    {
-        var colors = new Color[24];
-        for (var i = 0; i < colors.Length; i++)
-            colors[i] = Color.InterpolateBetween(GradTop, GradBottom, i / (float) colors.Length);
-        return colors;
-    }
-
-    private readonly Texture? _machine;
-
     public Label? ClickLabel;
     public float Time;
 
-    public IntroControl(Texture? machine)
+    public IntroControl()
     {
-        _machine = machine;
         MouseFilter = MouseFilterMode.Stop;
-    }
-
-    protected override void Draw(DrawingHandleScreen handle)
-    {
-        var size = PixelSize;
-
-        // vertical gradient: #0a0a1a - #1a1a3e - #0a0a1a
-        var bandH = size.Y / 2f;
-        handle.DrawRect(UIBox2.FromDimensions(0, 0, size.X, bandH), GradTop);
-        handle.DrawRect(UIBox2.FromDimensions(0, bandH, size.X, bandH), GradBottom);
-        for (var i = 0; i < Gradient.Length; i++)
-        {
-            var t = i / (float) Gradient.Length;
-            handle.DrawRect(UIBox2.FromDimensions(0, size.Y / 2f - bandH / 2f + t * bandH, size.X, bandH / Gradient.Length + 1), Gradient[i]);
-        }
-
-        if (_machine == null)
-            return;
-
-        var scale = 3;
-        var mw = 32 * scale;
-        var mh = 48 * scale;
-        var mx = size.X / 2f - mw / 2f;
-        var my = size.Y * 0.16f;
-        handle.DrawTextureRectRegion(_machine, UIBox2.FromDimensions(mx, my, mw, mh));
+        AddStyleClass("PanelDeep");
     }
 
     protected override void FrameUpdate(FrameEventArgs args)

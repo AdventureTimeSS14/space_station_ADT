@@ -2,6 +2,9 @@
   id: CloseQuartersCombat
   martialArtsForm: CloseQuartersCombat
   roundstartCombos: CQCMoves
+  projectileParry:
+    deflectChance: 0.25
+  strengthModifier: ADTStrengthMartialArts
 
 - type: comboList
   id: CQCMoves
@@ -21,6 +24,7 @@
   - Harm
   event: !type:CqcSlamPerformedEvent {}
   extraDamage: 15
+  downedExtraDamage: 10
   paralyzeTime: 2
 
 - type: combo
@@ -53,6 +57,7 @@
   - Disarm
   - Grab
   event: !type:CqcPressurePerformedEvent {}
+  staminaDamage: 30
 
 - type: combo
   id: CQCConsecutive
@@ -63,5 +68,5 @@
   - Disarm
   - Harm
   event: !type:CqcConsecutivePerformedEvent {}
-  extraDamage: 10
+  extraDamage: 15
   staminaDamage: 45

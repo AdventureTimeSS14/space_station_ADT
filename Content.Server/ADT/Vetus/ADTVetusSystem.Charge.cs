@@ -67,7 +67,7 @@ public sealed partial class ADTVetusSystem
 
     private void OnChargeTelegraph(Entity<ADTVetusComponent> ent, ref ADTMegafaunaChargeTelegraphEvent args)
     {
-        var targetCoords = args.TargetEntity is { } target && !TerminatingOrDeleted(target)
+        var targetCoords = args.TargetEntity is { } target && _megafauna.IsTargetReachable(ent, target)
             ? _transform.GetMapCoordinates(target)
             : args.Target;
 

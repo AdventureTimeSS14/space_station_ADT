@@ -78,7 +78,7 @@
   - BurrinessAccent
   - LanguageSpeaker
   - SpeechBarks
-  - SizeAttribute
+  - ADTCharacterHeight
   - Hemophilia
   - DeafTrait
   - Monochromacy
@@ -124,6 +124,10 @@
   - MimePowers
   - SpaceNinja
   - Thieving
+  # ADT-fix-clone-start
+  - ADTVirusImmune
+  - ADTDiseaseCarrier
+  # ADT-fix-clone-end
 
 # antag roles
 - type: cloningSettings
@@ -132,6 +136,10 @@
   - HeadRevolutionary
   - Revolutionary
   - NukeOperative
+  # ADT-Tweak-Start
+  eventComponents:
+  - ADTShadowlingThrall
+  # ADT-Tweak-End
 
 - type: cloningSettings
   abstract: true

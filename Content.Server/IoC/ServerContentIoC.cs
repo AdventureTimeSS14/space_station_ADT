@@ -7,6 +7,7 @@ using Content.Server.ADT.Discord.Bans;
 using Content.Server.ADT.Export;
 using Content.Server.ADT.JoinQueue;
 using Content.Server.ADT.MapRotation;
+using Content.Server.ADT.PresetRotation;
 using Content.Server.Afk;
 using Content.Server.Chat.Managers;
 using Content.Server.Connection;
@@ -100,6 +101,7 @@ internal static class ServerContentIoC
         IoCManager.Register<ServerDiscordIdManager>(); // ADT Discord
         IoCManager.Register<AntagRollBonusManager>(); // ADT Antag roll bonus
         IoCManager.Register<MapRotationManager>(); // ADT-Tweak
+        IoCManager.Register<PresetRotationManager>(); // ADT-Tweak
         IoCManager.Register<SponsorsManager>(); // Corvax-Sponsors
         // ADT-Tweak-Start
         IoCManager.Register<SponsorManager>();

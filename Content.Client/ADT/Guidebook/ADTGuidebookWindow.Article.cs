@@ -53,7 +53,7 @@ public sealed partial class ADTGuidebookWindow
             .Where(_visibleEntries.Contains)
             .Distinct()
             .ToList();
-        if (children.Count == 0)
+        if (children.Count == 0 || IsListedInCategory(id, children))
             return;
 
         PageBody.AddChild(new PanelContainer
@@ -65,6 +65,13 @@ public sealed partial class ADTGuidebookWindow
         header.AddStyleClass("LabelHeading");
         PageBody.AddChild(header);
         AddEntryRows(children);
+    }
+
+    private bool IsListedInCategory(string id, List<string> children)
+    {
+        return _categories.TryGetValue(_entryCategories.GetValueOrDefault(id, string.Empty), out var category)
+            && category.Roots.Contains(id)
+            && children.All(category.Roots.Contains);
     }
 
     private void BuildOutline()
@@ -193,7 +200,11 @@ public sealed partial class ADTGuidebookWindow
             if (representation.RepresentedPrototype != prototype || representation is not Control control)
                 continue;
 
-            FilterBar.Clear();
+            if (!control.Visible)
+                control.Visible = true;
+
+            if (control is ADTLazySlot slot)
+                slot.Materialize();
             ScrollTo(control);
             return;
         }

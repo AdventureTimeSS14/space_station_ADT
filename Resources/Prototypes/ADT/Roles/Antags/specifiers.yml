@@ -38,6 +38,9 @@
     - AntagImmune
   mindRoles:
   - MindRoleShadowling
+  components:
+  - type: ADTVirusImmune
+    absolute: true
 
 - type: antagSpecifier
   id: ADTMorph

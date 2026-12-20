@@ -1,5 +1,5 @@
 using System.Linq;
-using Content.Shared.ADT.CharecterFlavor;
+using Content.Shared.ADT.CharacterFlavor;
 using Content.Shared.ADT.Language;
 using Content.Shared.ADT.Sponsors;
 using Content.Shared.ADT.SpeechBarks;
@@ -30,6 +30,8 @@ public sealed partial class HumanoidCharacterProfile
     public const int MaxDescLength = 512;
 
     private static readonly ProtoId<TraitPrototype> PolyglotTraitId = "Polyglot";
+    private const string LegacyShortTraitId = "Short";
+    private const string LegacyTallTraitId = "Tall";
 
     [DataField]
     public string OOCNotes { get; set; } = string.Empty;
@@ -45,6 +47,9 @@ public sealed partial class HumanoidCharacterProfile
 
     [DataField]
     public BarkData Bark = new();
+
+    [DataField]
+    public float Height { get; private set; } = 1f;
 
     [DataField]
     private HashSet<ProtoId<LanguagePrototype>> _languages = new();
@@ -66,7 +71,8 @@ public sealed partial class HumanoidCharacterProfile
         HashSet<ProtoId<LanguagePrototype>> languages,
         string oocNotes,
         string headshotUrl,
-        string exploitableInfo)
+        string exploitableInfo,
+        float height = 1f)
     {
         TTSVoice = ttsVoice;
         Bark = bark;
@@ -74,6 +80,7 @@ public sealed partial class HumanoidCharacterProfile
         OOCNotes = oocNotes;
         HeadshotUrl = headshotUrl;
         ExploitableInfo = exploitableInfo;
+        Height = height;
         return this;
     }
 
@@ -85,6 +92,7 @@ public sealed partial class HumanoidCharacterProfile
         OOCNotes = other.OOCNotes;
         HeadshotUrl = other.HeadshotUrl;
         ExploitableInfo = other.ExploitableInfo;
+        Height = other.Height;
     }
 
     private static HashSet<ProtoId<LanguagePrototype>> DefaultLanguagesFor(ProtoId<SpeciesPrototype> species)
@@ -92,12 +100,22 @@ public sealed partial class HumanoidCharacterProfile
         return IoCManager.Resolve<IPrototypeManager>().Index(species).DefaultLanguages.ToHashSet();
     }
 
-    private void RandomizeADT(SpeciesPrototype species)
+    private void RandomizeADT(SpeciesPrototype species, RandomizeCfg randomizeCfg, HumanoidCharacterProfile baseProfile)
     {
         var prototypeManager = IoCManager.Resolve<IPrototypeManager>();
         var random = IoCManager.Resolve<IRobustRandom>();
 
         _languages = species.DefaultLanguages.ToHashSet();
+
+        if ((randomizeCfg & RandomizeCfg.Height) != 0)
+        {
+            var roll = (random.NextFloat() + random.NextFloat()) / 2f;
+            Height = species.ClampHeight(species.MinHeight + (species.MaxHeight - species.MinHeight) * roll);
+        }
+        else
+        {
+            Height = species.ClampHeight(baseProfile.Height);
+        }
 
         var voices = prototypeManager
             .EnumeratePrototypes<TTSVoicePrototype>()
@@ -125,6 +143,9 @@ public sealed partial class HumanoidCharacterProfile
         if (ExploitableInfo != other.ExploitableInfo)
             return false;
 
+        if (!Height.Equals(other.Height))
+            return false;
+
         return Bark.MemberwiseEquals(other.Bark);
     }
 
@@ -134,6 +155,7 @@ public sealed partial class HumanoidCharacterProfile
         hashCode.Add(HeadshotUrl);
         hashCode.Add(ExploitableInfo);
         hashCode.Add(TTSVoice);
+        hashCode.Add(Height);
     }
 
     private void EnsureValidADT(
@@ -151,6 +173,8 @@ public sealed partial class HumanoidCharacterProfile
         ExploitableInfo = FormattedMessage.RemoveMarkupOrThrow(ExploitableInfo);
         if (ExploitableInfo.Length > maxFlavorTextLength)
             ExploitableInfo = ExploitableInfo[..maxFlavorTextLength];
+
+        Height = speciesPrototype.ClampHeight(Height);
 
         prototypeManager.TryIndex<TTSVoicePrototype>(TTSVoice, out var voice);
         if (voice is null
@@ -219,6 +243,25 @@ public sealed partial class HumanoidCharacterProfile
     public HumanoidCharacterProfile WithExploitableInfo(string exploitableInfo)
     {
         return new(this) { ExploitableInfo = exploitableInfo };
+    }
+
+    public HumanoidCharacterProfile WithHeight(float height)
+    {
+        return new(this) { Height = height };
+    }
+
+    public static float ResolveLegacyHeight(SpeciesPrototype species, float height, IEnumerable<string> traits)
+    {
+        foreach (var trait in traits)
+        {
+            if (trait == LegacyShortTraitId)
+                return species.MinHeight;
+
+            if (trait == LegacyTallTraitId)
+                return species.MaxHeight;
+        }
+
+        return species.ClampHeight(height);
     }
 
     public HumanoidCharacterProfile WithTTSVoice(string voice)

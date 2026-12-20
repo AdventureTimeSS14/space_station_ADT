@@ -15,23 +15,23 @@
     - CrewTransferScheduler
     - ADTDiseaseAlertRule
 
-- type: gamePreset
-  showInVote: false # secret
-  id: Changeling
-  alias:
-    - ling
-    - lings
-    - changeling
-  name: adt-changeling-gamemode-title
-  description: adt-changeling-gamemode-description
-  rules:
-    - Changeling
-    - BasicRoundstartVariation
-    - SubGamemodesRule
-    - BasicStationEventScheduler
-    - MeteorSwarmScheduler
-    - CrewTransferScheduler
-    - ADTDiseaseAlertRule
+# - type: gamePreset
+#   showInVote: false # secret
+#   id: Changeling
+#   alias:
+#     - ling
+#     - lings
+#     - changeling
+#   name: adt-changeling-gamemode-title
+#   description: adt-changeling-gamemode-description
+#   rules:
+#     - Changeling
+#     - BasicRoundstartVariation
+#     - SubGamemodesRule
+#     - BasicStationEventScheduler
+#     - MeteorSwarmScheduler
+#     - CrewTransferScheduler
+#     - ADTDiseaseAlertRule
 
 - type: gamePreset
   showInVote: false # secret
@@ -57,11 +57,11 @@
     - tatorlight
   name: traitorlight-title
   description: traitorlight-description
-  showInVote: false
+  showInVote: true
+  minPlayers: 20
   rules:
     - TraitorLightGameRule
-    - SubGamemodesRuleNoXenoborg
-    - TraitorLightStationEventScheduler
+    - ExtendedStationEventScheduler
     - MeteorSwarmScheduler
     - BasicRoundstartVariation
     - ADTDiseaseAlertRule
@@ -78,9 +78,9 @@
   rules:
     - TraitorTripleGameRule
     - HereticTripleGameRule
+    - ChangelingTripleGameRule
     - ThiefSecretGameRule
     - ADTDiseaseAlertRule
-    # - ChangelingDuo # ADT tweak
     # - TraitorDuoGameRule
     # - HereticDuoGameRule
     # - SubGamemodesRule

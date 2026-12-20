@@ -9,6 +9,7 @@ using Content.Shared.Mobs.Systems;
 using Content.Shared.NPC;
 using Content.Shared.Parallax.Biomes;
 using Robust.Shared.Map.Components;
+using Robust.Shared.Spawners;
 
 namespace Content.Server.ADT.NPC;
 
@@ -102,6 +103,12 @@ public sealed class ADTBiomeNPCSleepSystem : EntitySystem
     {
         if (HasComp<MegafaunaComponent>(uid))
             return;
+
+        if (HasComp<TimedDespawnComponent>(uid))
+        {
+            QueueDel(uid);
+            return;
+        }
 
         _npc.SleepNPC(uid);
         EnsureComp<ADTChunkSleepingNPCComponent>(uid);

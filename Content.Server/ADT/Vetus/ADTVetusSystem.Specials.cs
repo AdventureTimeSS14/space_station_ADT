@@ -59,7 +59,7 @@ public sealed partial class ADTVetusSystem
 
             _megafauna.Schedule(ent, ent.Comp.RockDelay, () =>
             {
-                if (TerminatingOrDeleted(target))
+                if (!_megafauna.IsTargetReachable(ent, target))
                     return;
 
                 ShootProjectile(ent, ent.Comp.RockProjectile, spot, _transform.GetMapCoordinates(target), ent.Comp.ProjectileSpeed);

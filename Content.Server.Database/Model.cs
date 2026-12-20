@@ -64,6 +64,7 @@ namespace Content.Server.Database
         public DbSet<AdtPollResponse> AdtPollResponse { get; set; } = null!;
         public DbSet<AdtPollPending> AdtPollPending { get; set; } = null!;
         public DbSet<AdtMapRotation> AdtMapRotation { get; set; } = null!;
+        public DbSet<AdtPresetRotation> AdtPresetRotation { get; set; } = null!;
         // ADT-Tweak-End
         public DbSet<IPIntelCache> IPIntelCache { get; set; } = null!;
         public DbSet<CustomVoteLog> CustomVoteLog { get; set; } = null!;
@@ -455,6 +456,7 @@ namespace Content.Server.Database
         public float BarkPitch { get; set; } = 1f; // ADT Barks
         public float LowBarkVar { get; set; } = 0.1f; // ADT Barks
         public float HighBarkVar { get; set; } = 0.5f; // ADT Barks
+        public float Height { get; set; } = 1f; // ADT-Tweak
         [Column(TypeName = "jsonb")] public JsonDocument? OrganMarkings { get; set; } = null!;
         [Column(TypeName = "jsonb")] public JsonDocument? Markings { get; set; } = null!;
         public string HairName { get; set; } = null!;

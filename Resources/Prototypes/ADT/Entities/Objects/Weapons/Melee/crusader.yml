@@ -29,6 +29,14 @@
     slots:
     - suitstorage
   - type: DisarmMalus
+  - type: ADTGripModuleHolder
+  - type: ContainerContainer
+    containers:
+      adt_grip_module: !type:ContainerSlot
+  - type: ContainerFill
+    containers:
+      adt_grip_module:
+      - ADTGripModule
 
 - type: entity
   parent: [ BaseRepairableShield, BaseShieldDestructible ]
@@ -46,7 +54,7 @@
       - state: inhand-left
       right:
       - state: inhand-right
-    size: Ginormous
+    size: Huge
   - type: Blocking
     passiveBlockModifier:
       coefficients:
@@ -70,6 +78,14 @@
         Cold: 5
   - type: ForTheWorthy
     allowFollowers: true
+  - type: ADTGripModuleHolder
+  - type: ContainerContainer
+    containers:
+      adt_grip_module: !type:ContainerSlot
+  - type: ContainerFill
+    containers:
+      adt_grip_module:
+      - ADTGripModule
 
 - type: entity
   parent: ClothingHandsGlovesLeather

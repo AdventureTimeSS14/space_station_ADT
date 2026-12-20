@@ -4,6 +4,10 @@
   name: Urist McLing
   suffix: Non-Antag
   components:
+  # ADT-Tweak start
+  - type: ADTVirusImmune
+    absolute: true
+  # ADT-Tweak end
   - type: ChangelingDevour
   - type: ChangelingIdentity
   - type: ChangelingTransform
@@ -34,6 +38,7 @@
   id: MobHeadSlugBase
   abstract: true
   components:
+  - type: VentCrawler # ADT-Tweak
   - type: Fixtures
     fixtures:
       fix1:

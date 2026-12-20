@@ -180,7 +180,7 @@
     size: Huge # ADT-Tweak
     # ADT-Tweak-Start
     shape:
-    - 0,0,2,2
+    - 0,0,2,3
     # ADT-Tweak-End
   - type: Armor
     modifiers:
@@ -210,8 +210,6 @@
       flatReductions:
         Heat: 10 # the average lightbulb only does around four damage!
     slots: OUTERCLOTHING
-  - type: CoveredSlot
-    slots: [innerclothing, gloves, feet, underwearb, underweart, socks]
   - type: HideLayerClothing
     slots:
     - Tail
@@ -253,5 +251,7 @@
   components:
   - type: Item
     size: Large
+    # ADT-Tweak-Start
     shape:
-    - 0,0,2,3
+    - 0,0,2,2
+    # ADT-Tweak-End
