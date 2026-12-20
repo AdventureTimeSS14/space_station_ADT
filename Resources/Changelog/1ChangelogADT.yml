@@ -18682,3 +18682,9 @@ Entries:
     id: 2210
     pr_number: 3790
     time: '2026-12-19T21:23:52Z'
+  - author: FriendlyOne
+    changes:
+      - {message: Чутка увеличена скорость медицинского и парамедицинского МОДа, type: Tweak}
+    id: 2211
+    pr_number: 3830
+    time: '2026-12-20T04:51:29Z'
