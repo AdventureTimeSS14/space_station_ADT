@@ -1,4 +1,13 @@
 - type: Tag
+  id: BorgModuleBasic
+
+- type: Tag
+  id: FunnyNoiseWhenWalkedOn
+
+- type: Tag
+  id: RollerBed
+
+- type: Tag
   id: ADTMothFriendlyFood
 
 - type: Tag
@@ -1103,6 +1112,12 @@
 
 - type: Tag
   id: ADTCoaltreeLog
+
+- type: Tag
+  id: AnomalyCore
+
+- type: Tag
+  id: ADTVirusCulture
 
 - type: Tag
   id: ADTMinigunAmmoBackpack # Used by ADTWeaponMinigun
