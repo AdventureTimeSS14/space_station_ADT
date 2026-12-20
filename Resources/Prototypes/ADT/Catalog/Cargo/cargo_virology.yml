@@ -1,7 +1,5 @@
 - type: cargoProduct
   id: ADTMedicalVirologyCultures
-  corporation: ADTInterdyne
-  requiredReputationLevel: -3
   icon:
     sprite: ADT/Objects/Specific/Medical/virus_tube.rsi
     state: tube
@@ -12,8 +10,6 @@
 
 - type: cargoProduct
   id: ADTMedicalVirologyBiohazardBags
-  corporation: ADTInterdyne
-  requiredReputationLevel: -3
   icon:
     sprite: ADT/Objects/Specific/Medical/envirobag.rsi
     state: bag

@@ -1,9 +1,5 @@
 - type: cargoProduct
   id: EvaKit
-  # ADT-Tweak start
-  corporation: ADTNanotrasen
-  requiredReputationLevel: -3
-  # ADT-Tweak end
   icon:
     sprite: Clothing/Head/Helmets/eva.rsi
     state: icon
@@ -14,10 +10,6 @@
 
 - type: cargoProduct
   id: SpaceJetpack
-  # ADT-Tweak start
-  corporation: ADTNanotrasen
-  requiredReputationLevel: -3
-  # ADT-Tweak end
   icon:
     sprite: Objects/Tanks/Jetpacks/blue.rsi
     state: icon
@@ -28,10 +20,6 @@
 
 - type: cargoProduct
   id: SpaceMiniJetpack
-  # ADT-Tweak start
-  corporation: ADTNanotrasen
-  requiredReputationLevel: -3
-  # ADT-Tweak end
   icon:
     sprite: Objects/Tanks/Jetpacks/mini.rsi
     state: icon
@@ -42,10 +30,6 @@
 
 - type: cargoProduct
   id: SpaceGyroscope
-  # ADT-Tweak start
-  corporation: ADTNanotrasen
-  requiredReputationLevel: -3
-  # ADT-Tweak end
   icon:
     sprite: Structures/Shuttles/gyroscope.rsi
     state: base
@@ -56,10 +40,6 @@
 
 - type: cargoProduct
   id: SpaceThruster
-  # ADT-Tweak start
-  corporation: ADTNanotrasen
-  requiredReputationLevel: -3
-  # ADT-Tweak end
   icon:
     sprite: Structures/Shuttles/thruster.rsi
     state: base

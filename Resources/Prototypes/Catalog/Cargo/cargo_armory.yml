@@ -1,9 +1,5 @@
 - type: cargoProduct
   id: ArmorySmg
-  # ADT-Tweak start
-  corporation: ADTCybersun
-  requiredReputationLevel: -3
-  # ADT-Tweak end
   icon:
     sprite: Objects/Weapons/Guns/SMGs/wt550.rsi
     state: icon
@@ -14,10 +10,6 @@
 
 - type: cargoProduct
   id: ArmoryShotgun
-  # ADT-Tweak start
-  corporation: ADTCybersun
-  requiredReputationLevel: -3
-  # ADT-Tweak end
   icon:
     sprite: Objects/Weapons/Guns/Shotguns/enforcer.rsi
     state: icon
@@ -28,10 +20,6 @@
 
 - type: cargoProduct
   id: SecurityRiot
-  # ADT-Tweak start
-  corporation: ADTGorlexSecurities
-  requiredReputationLevel: -3
-  # ADT-Tweak end
   icon:
     sprite: Clothing/OuterClothing/Armor/riot.rsi
     state: icon
@@ -42,10 +30,6 @@
 
 - type: cargoProduct
   id: TrackingImplant
-  # ADT-Tweak start
-  corporation: ADTInterdyne
-  requiredReputationLevel: -3
-  # ADT-Tweak end
   icon:
     sprite: Objects/Specific/Medical/implanter.rsi
     state: implanter0
@@ -56,10 +40,6 @@
 
 - type: cargoProduct
   id: TrainingBombs
-  # ADT-Tweak start
-  corporation: ADTGorlexSecurities
-  requiredReputationLevel: -3
-  # ADT-Tweak end
   icon:
     sprite: Structures/Machines/bomb.rsi
     state: training-bomb
@@ -70,26 +50,16 @@
 
 - type: cargoProduct
   id: ArmoryLaser
-  # ADT-Tweak start
-  corporation: ADTNanotrasen
-  requiredReputationLevel: 1
-  # ADT-Tweak end
   icon:
     sprite: Objects/Weapons/Guns/Battery/laser_gun.rsi
     state: icon
-  # ADT-Tweak start
-  product: ADTCrateNanotrasenLaserCarbine
+  product: CrateArmoryLaser
   cost: 4800
-  # ADT-Tweak end
   category: cargoproduct-category-name-armory
   group: market
 
 - type: cargoProduct
   id: ArmoryPistol
-  # ADT-Tweak start
-  corporation: ADTCybersun
-  requiredReputationLevel: -3
-  # ADT-Tweak end
   icon:
     sprite: Objects/Weapons/Guns/Pistols/mk58.rsi
     state: icon
@@ -100,10 +70,6 @@
 
 - type: cargoProduct
   id: ArmoryRifle
-  # ADT-Tweak start
-  corporation: ADTCybersun
-  requiredReputationLevel: -3
-  # ADT-Tweak end
   icon:
     sprite: Objects/Weapons/Guns/Rifles/lecter.rsi
     state: icon

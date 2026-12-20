@@ -91,7 +91,7 @@ public sealed class ComputerConstruction : InteractionTest
             Screw);
 
         // Construction finished, target entity was replaced with a new one:
-        AssertPrototype("ADTComputerCargoOrders"); // ADT-Tweak
+        AssertPrototype("ComputerCargoOrders");
     }
 }
 

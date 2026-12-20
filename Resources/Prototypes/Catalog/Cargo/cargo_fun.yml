@@ -1,9 +1,5 @@
 - type: cargoProduct
   id: FunArtSupplies
-  # ADT-Tweak start
-  corporation: ADTKosmologistika
-  requiredReputationLevel: -3
-  # ADT-Tweak end
   icon:
     sprite: Objects/Fun/crayons.rsi
     state: box
@@ -17,10 +13,6 @@
 
 - type: cargoProduct
   id: FunParty
-  # ADT-Tweak start
-  corporation: ADTKosmologistika
-  requiredReputationLevel: -3
-  # ADT-Tweak end
   icon:
     sprite: Objects/Consumable/Food/Baked/cake.rsi
     state: birthday
@@ -31,10 +23,6 @@
 
 - type: cargoProduct
   id: CrateFunWaterGuns
-  # ADT-Tweak start
-  corporation: ADTKosmologistika
-  requiredReputationLevel: -3
-  # ADT-Tweak end
   icon:
     sprite: Objects/Weapons/Guns/Pistols/water_pistol.rsi
     state: display
@@ -45,10 +33,6 @@
 
 - type: cargoProduct
   id: CrateFunFoamGuns
-  # ADT-Tweak start
-  corporation: ADTKosmologistika
-  requiredReputationLevel: -3
-  # ADT-Tweak end
   icon:
     sprite: Objects/Fun/Foam/foam_rifle.rsi
     state: icon
@@ -59,10 +43,6 @@
 
 - type: cargoProduct
   id: FunPlushies
-  # ADT-Tweak start
-  corporation: ADTKosmologistika
-  requiredReputationLevel: -3
-  # ADT-Tweak end
   icon:
     sprite: Objects/Fun/Plushies/human.rsi
     state: icon
@@ -73,10 +53,6 @@
 
 - type: cargoProduct
   id: FunLizardPlushies
-  # ADT-Tweak start
-  corporation: ADTKosmologistika
-  requiredReputationLevel: -3
-  # ADT-Tweak end
   icon:
     sprite: Objects/Fun/Plushies/lizard.rsi
     state: icon
@@ -87,10 +63,6 @@
 
 - type: cargoProduct
   id: FunSharkPlushies
-  # ADT-Tweak start
-  corporation: ADTKosmologistika
-  requiredReputationLevel: -3
-  # ADT-Tweak end
   icon:
     sprite: Objects/Fun/Plushies/shark.rsi
     state: blue
@@ -101,10 +73,6 @@
 
 - type: cargoProduct
   id: FunBoardGames
-  # ADT-Tweak start
-  corporation: ADTKosmologistika
-  requiredReputationLevel: -3
-  # ADT-Tweak end
   icon:
     sprite: Objects/Fun/dice.rsi
     state: d6_6
@@ -115,10 +83,6 @@
 
 - type: cargoProduct
   id: FunSadTromboneImplants
-  # ADT-Tweak start
-  corporation: ADTInterdyne
-  requiredReputationLevel: -3
-  # ADT-Tweak end
   icon:
     sprite: Objects/Specific/Medical/implanter.rsi
     state: implanter0
@@ -129,10 +93,6 @@
 
 - type: cargoProduct
   id: FunLightImplants
-  # ADT-Tweak start
-  corporation: ADTInterdyne
-  requiredReputationLevel: -3
-  # ADT-Tweak end
   icon:
     sprite: Objects/Specific/Medical/implanter.rsi
     state: implanter0
@@ -143,10 +103,6 @@
 
 - type: cargoProduct
   id: FunBoxing
-  # ADT-Tweak start
-  corporation: ADTKosmologistika
-  requiredReputationLevel: -3
-  # ADT-Tweak end
   icon:
     sprite: Clothing/Hands/Gloves/Boxing/boxingred.rsi
     state: icon
@@ -157,13 +113,9 @@
 
 - type: cargoProduct
   id: FunPirate
-  # ADT-Tweak start
-  corporation: ADTKosmologistika
-  requiredReputationLevel: -3
-  # ADT-Tweak end
   icon:
-    sprite: Objects/Weapons/Melee/cutlass.rsi # ADT-Tweak
-    state: foam_icon # ADT-Tweak
+    sprite: Structures/Storage/Crates/piratechest.rsi
+    state: crate_icon
   product: CrateFunPirate
   cost: 400
   category: cargoproduct-category-name-fun
@@ -171,13 +123,9 @@
 
 - type: cargoProduct
   id: FunToyBox
-  # ADT-Tweak start
-  corporation: ADTKosmologistika
-  requiredReputationLevel: -3
-  # ADT-Tweak end
   icon:
-    sprite: Objects/Fun/glue.rsi # ADT-Tweak
-    state: icon # ADT-Tweak
+    sprite: Structures/Storage/Crates/toybox.rsi
+    state: crate_icon
   product: CrateFunToyBox
   cost: 900
   category: cargoproduct-category-name-fun
@@ -185,10 +133,6 @@
 
 - type: cargoProduct
   id: FunBikeHornImplants
-  # ADT-Tweak start
-  corporation: ADTInterdyne
-  requiredReputationLevel: -3
-  # ADT-Tweak end
   icon:
     sprite: Objects/Specific/Medical/implanter.rsi
     state: implanter0
@@ -199,10 +143,6 @@
 
 - type: cargoProduct
   id: FunMysteryFigurines
-  # ADT-Tweak start
-  corporation: ADTKosmologistika
-  requiredReputationLevel: -3
-  # ADT-Tweak end
   icon:
     sprite: Objects/Fun/figurines.rsi
     state: fig_box
@@ -213,10 +153,6 @@
 
 - type: cargoProduct
   id: FunDartsSet
-  # ADT-Tweak start
-  corporation: ADTKosmologistika
-  requiredReputationLevel: -3
-  # ADT-Tweak end
   icon:
     sprite: Objects/Fun/Darts/dart_red.rsi
     state: icon
@@ -227,10 +163,6 @@
 
 - type: cargoProduct
   id: HydratedScurret
-  # ADT-Tweak start
-  corporation: ADTInterdyne
-  requiredReputationLevel: -3
-  # ADT-Tweak end
   icon:
     sprite: Structures/Wallmounts/posters.rsi
     state: poster55_legit
@@ -241,10 +173,6 @@
 
 - type: cargoProduct
   id: FunCrateGambling
-  # ADT-Tweak start
-  corporation: ADTSyndicate
-  requiredReputationLevel: -3
-  # ADT-Tweak end
   icon:
     sprite: Objects/Economy/cash.rsi
     state: cash_1000000
@@ -255,10 +183,6 @@
 
 - type: cargoProduct
   id: FunPlants
-  # ADT-Tweak start
-  corporation: ADTKosmologistika
-  requiredReputationLevel: -3
-  # ADT-Tweak end
   icon:
     sprite: Structures/Furniture/potted_plants.rsi
     state: random

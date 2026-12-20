@@ -1,9 +1,5 @@
 - type: cargoProduct
   id: EmergencyExplosive
-  # ADT-Tweak start
-  corporation: ADTCybersun
-  requiredReputationLevel: -3
-  # ADT-Tweak end
   icon:
     sprite: Clothing/Head/Helmets/bombsuit.rsi
     state: icon
@@ -14,10 +10,6 @@
 
 - type: cargoProduct
   id: EmergencyFire
-  # ADT-Tweak start
-  corporation: ADTNakamura
-  requiredReputationLevel: -3
-  # ADT-Tweak end
   icon:
     sprite: Objects/Misc/fire_extinguisher.rsi
     state: fire_extinguisher_closed
@@ -28,10 +20,6 @@
 
 - type: cargoProduct
   id: EmergencyEVA
-  # ADT-Tweak start
-  corporation: ADTNanotrasen
-  requiredReputationLevel: -3
-  # ADT-Tweak end
   icon:
     sprite: Clothing/Head/Helmets/eva_large.rsi
     state: icon
@@ -42,10 +30,6 @@
 
 - type: cargoProduct
   id: EmergencyRadiation
-  # ADT-Tweak start
-  corporation: ADTSirius
-  requiredReputationLevel: -3
-  # ADT-Tweak end
   icon:
     sprite: Structures/Wallmounts/signs.rsi
     state: radiation
@@ -56,10 +40,6 @@
 
 - type: cargoProduct
   id: EmergencyInflatablewall
-  # ADT-Tweak start
-  corporation: ADTNakamura
-  requiredReputationLevel: -3
-  # ADT-Tweak end
   description: cargoproduct-description-emergencyinflatablewall
   icon:
     sprite: Objects/Misc/inflatable_wall.rsi
@@ -74,10 +54,6 @@
 
 - type: cargoProduct
   id: EmergencyBiosuit
-  # ADT-Tweak start
-  corporation: ADTInterdyne
-  requiredReputationLevel: -3
-  # ADT-Tweak end
   icon:
     sprite: Clothing/Head/Hoods/Bio/general.rsi
     state: icon

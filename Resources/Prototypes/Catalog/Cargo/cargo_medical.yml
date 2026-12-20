@@ -1,9 +1,5 @@
 - type: cargoProduct
   id: MedicalSupplies
-  # ADT-Tweak start
-  corporation: ADTInterdyne
-  requiredReputationLevel: -3
-  # ADT-Tweak end
   icon:
     sprite: Objects/Specific/Medical/firstaidkits.rsi
     state: firstaid
@@ -14,10 +10,6 @@
 
 - type: cargoProduct
   id: MedicalChemistrySupplies
-  # ADT-Tweak start
-  corporation: ADTInterdyne
-  requiredReputationLevel: -3
-  # ADT-Tweak end
   icon:
     sprite: Objects/Specific/Chemistry/beaker.rsi
     state: beaker
@@ -28,10 +20,6 @@
 
 - type: cargoProduct
   id: EmergencyBurnKit
-  # ADT-Tweak start
-  corporation: ADTInterdyne
-  requiredReputationLevel: -3
-  # ADT-Tweak end
   icon:
     sprite: Objects/Specific/Medical/firstaidkits.rsi
     state: burnkit
@@ -42,10 +30,6 @@
 
 - type: cargoProduct
   id: EmergencyToxinKit
-  # ADT-Tweak start
-  corporation: ADTInterdyne
-  requiredReputationLevel: -3
-  # ADT-Tweak end
   icon:
     sprite: Objects/Specific/Medical/firstaidkits.rsi
     state: toxinkit
@@ -56,10 +40,6 @@
 
 - type: cargoProduct
   id: EmergencyO2Kit
-  # ADT-Tweak start
-  corporation: ADTInterdyne
-  requiredReputationLevel: -3
-  # ADT-Tweak end
   icon:
     sprite: Objects/Specific/Medical/firstaidkits.rsi
     state: o2kit
@@ -70,10 +50,6 @@
 
 - type: cargoProduct
   id: EmergencyBruteKit
-  # ADT-Tweak start
-  corporation: ADTInterdyne
-  requiredReputationLevel: -3
-  # ADT-Tweak end
   icon:
     sprite: Objects/Specific/Medical/firstaidkits.rsi
     state: brutekit
@@ -84,24 +60,16 @@
 
 - type: cargoProduct
   id: EmergencyAdvancedKit
-  # ADT-Tweak start
-  corporation: ADTInterdyne
-  requiredReputationLevel: 2
-  # ADT-Tweak end
   icon:
     sprite: Objects/Specific/Medical/firstaidkits.rsi
     state: advkit
   product: CrateEmergencyAdvancedKit
-  cost: 5000 # ADT-Tweak 1200 > 5000
+  cost: 1200
   category: cargoproduct-category-name-medical
   group: market
 
 - type: cargoProduct
   id: EmergencyRadiationKit
-  # ADT-Tweak start
-  corporation: ADTInterdyne
-  requiredReputationLevel: -3
-  # ADT-Tweak end
   icon:
     sprite: Objects/Specific/Medical/firstaidkits.rsi
     state: radkit
@@ -112,10 +80,6 @@
 
 - type: cargoProduct
   id: MedicalBodybags
-  # ADT-Tweak start
-  corporation: ADTInterdyne
-  requiredReputationLevel: -3
-  # ADT-Tweak end
   icon:
     sprite: Objects/Specific/Medical/Morgue/bodybags.rsi
     state: bag_folded
@@ -126,10 +90,6 @@
 
 - type: cargoProduct
   id: MedicalBiosuit
-  # ADT-Tweak start
-  corporation: ADTInterdyne
-  requiredReputationLevel: -3
-  # ADT-Tweak end
   icon:
     sprite: Clothing/Head/Hoods/Bio/bio.rsi
     state: icon
@@ -140,10 +100,6 @@
 
 - type: cargoProduct
   id: MedicalMindShieldImplants
-  # ADT-Tweak start
-  corporation: ADTInterdyne
-  requiredReputationLevel: -3
-  # ADT-Tweak end
   icon:
     sprite: Objects/Specific/Medical/implanter.rsi
     state: implanter0
