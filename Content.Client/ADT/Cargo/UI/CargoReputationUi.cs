@@ -176,13 +176,35 @@ public static class CargoReputationUi
                reader.AccessLists.Count > 0 && reader.AccessLists.All(group => group.Count > 0);
     }
 
-    public static BoxContainer CreateProductControl(
+    public static ADTCargoProductRow CreateProductControl(
         CargoProductPrototype product,
         int cost,
         SpriteSystem sprites,
         string? lockReason,
         IPrototypeManager prototypes,
-        out ADTCargoProductRow row)
+        IReadOnlyDictionary<ProtoId<CargoCorporationPrototype>, int>? reputation = null,
+        IReadOnlySet<string>? completedPromotions = null)
+    {
+        var icon = product.Icon.Equals(SpriteSpecifier.Invalid)
+            ? prototypes.Resolve(product.Product, out var entity) ? sprites.Frame0(entity) : null
+            : sprites.Frame0(product.Icon);
+
+        var row = new ADTCargoProductRow
+        {
+            Icon = { Texture = icon },
+        };
+        UpdateProductControl(row, product, cost, lockReason, prototypes, reputation, completedPromotions);
+        return row;
+    }
+
+    public static void UpdateProductControl(
+        ADTCargoProductRow row,
+        CargoProductPrototype product,
+        int cost,
+        string? lockReason,
+        IPrototypeManager prototypes,
+        IReadOnlyDictionary<ProtoId<CargoCorporationPrototype>, int>? reputation = null,
+        IReadOnlySet<string>? completedPromotions = null)
     {
         var supplierCategory = Loc.GetString("adt-cargo-supply-supplier-category",
             ("supplier", GetSupplierName(product, prototypes)),
@@ -190,7 +212,9 @@ public static class CargoReputationUi
                 ? Loc.GetString("adt-cargo-supply-category-unspecified")
                 : Loc.GetString(product.Category)));
         var accessText = GetAccessText(product, prototypes);
-        var reputationText = FormatReputationText(product, prototypes);
+        var reputationText = reputation != null
+            ? GetReputationText(product, reputation, prototypes, completedPromotions)
+            : FormatReputationText(product, prototypes);
         var priceText = Loc.GetString("cargo-console-menu-points-amount", ("amount", cost));
         var tooltip = string.Join("\n", new[]
         {
@@ -201,35 +225,31 @@ public static class CargoReputationUi
             reputationText,
             lockReason,
         }.Where(text => !string.IsNullOrWhiteSpace(text)));
-        var icon = product.Icon.Equals(SpriteSpecifier.Invalid)
-            ? prototypes.Resolve(product.Product, out var entity) ? sprites.Frame0(entity) : null
-            : sprites.Frame0(product.Icon);
 
-        var supplier = GetSupplierName(product, prototypes);
-        row = new ADTCargoProductRow
-        {
-            Product = product,
-            ProductName = { Text = product.Name, ToolTip = tooltip },
-            Description = { Text = product.Description },
-            SupplierLabel = { Text = GetSupplierAbbreviation(product, prototypes), ToolTip = supplier },
-            SupplierCategory = { Text = supplierCategory, ToolTip = supplierCategory },
-            AccessBadge = { ToolTip = accessText, Visible = HasCrateAccessRequirement(product, prototypes) },
-            AccessText = { Text = accessText, ToolTip = accessText },
-            ReputationText = { Text = reputationText, ToolTip = reputationText },
-            ReputationBadge = { Visible = lockReason != null, ToolTip = lockReason },
-            ReputationBadgeText = { Text = Loc.GetString("adt-cargo-supply-locked-badge", ("level", product.RequiredReputationLevel)) },
-            PriceLabel = { Text = priceText },
-            MainButton = { Disabled = lockReason != null, ToolTip = lockReason ?? tooltip },
-            Icon = { Texture = icon },
-        };
-
-        if (lockReason != null)
-        {
-            row.LockReasonText.SetMessage(FormattedMessage.FromUnformatted(lockReason));
-            row.LockReasonText.ToolTip = lockReason;
-            row.LockReasonText.Visible = true;
-        }
-
-        return row;
+        row.Product = product;
+        row.ToolTip = tooltip;
+        row.ProductName.Text = product.Name;
+        row.ProductName.ToolTip = tooltip;
+        row.Description.Text = product.Description;
+        row.SupplierLabel.Text = GetSupplierAbbreviation(product, prototypes);
+        row.SupplierLabel.ToolTip = GetSupplierName(product, prototypes);
+        row.SupplierCategory.Text = supplierCategory;
+        row.SupplierCategory.ToolTip = supplierCategory;
+        row.AccessBadge.ToolTip = accessText;
+        row.AccessBadge.Visible = HasCrateAccessRequirement(product, prototypes);
+        row.AccessText.Text = accessText;
+        row.AccessText.ToolTip = accessText;
+        row.ReputationText.Text = reputationText;
+        row.ReputationText.ToolTip = reputationText;
+        row.ReputationBadge.Visible = lockReason != null;
+        row.ReputationBadge.ToolTip = lockReason;
+        row.ReputationBadgeText.Text = Loc.GetString("adt-cargo-supply-locked-badge",
+            ("level", product.RequiredReputationLevel));
+        row.PriceLabel.Text = priceText;
+        row.MainButton.Disabled = lockReason != null;
+        row.MainButton.ToolTip = lockReason ?? tooltip;
+        row.LockReasonText.Visible = lockReason != null;
+        row.LockReasonText.SetMessage(FormattedMessage.FromUnformatted(lockReason ?? string.Empty));
+        row.LockReasonText.ToolTip = lockReason;
     }
 }
