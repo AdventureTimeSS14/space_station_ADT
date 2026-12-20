@@ -299,9 +299,8 @@
     - neck
     slot: head
   - type: HideLayerClothing
-    layers:
-      Tail: NECK
-      TailOverlay: NECK
+    slots:
+    - Tail
   - type: ContainerContainer
     containers:
       toggleable-clothing: !type:ContainerSlot {}
