@@ -18688,3 +18688,9 @@ Entries:
     id: 2211
     pr_number: 3830
     time: '2026-12-20T04:51:29Z'
+  - author: FriendlyOne
+    changes:
+      - {message: Вирусология теперь есть в конфигураторе доступа, type: Fix}
+    id: 2212
+    pr_number: 3835
+    time: '2026-12-20T11:11:43Z'
