@@ -731,6 +731,19 @@ namespace Content.Server.Administration.Systems
             if (_rateLimit.CountAction(eventArgs.SenderSession, RateLimitKey) != RateLimitStatus.Allowed)
                 return;
 
+            // ADT-Tweak start
+            if (personalChannel && !_conversationTags.ContainsKey(message.UserId) &&
+                (message.Tag is not { } requestedTag || !Enum.IsDefined(typeof(AHelpTag), requestedTag)))
+            {
+                var requiredTagMessage = new BwoinkTextMessage(
+                    message.UserId,
+                    SystemUserId,
+                    Loc.GetString("ahelp-user-tag-required"));
+                RaiseNetworkEvent(requiredTagMessage, senderSession.Channel);
+                return;
+            }
+            // ADT-Tweak end
+
             _afkManager.PlayerDidAction(senderSession);
             _activeConversations[message.UserId] = DateTime.Now; // ADT-Tweak
 

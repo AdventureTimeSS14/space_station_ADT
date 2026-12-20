@@ -36,6 +36,7 @@ namespace Content.Client.Administration.UI.Bwoink
         private readonly BwoinkPanelMode _mode;
         private readonly Action<AHelpTag>? _tagSender;
         private bool _updatingTag;
+        private bool _tagSelected;
         // ADT-Tweak end
         private readonly Action<AHelpTag?, string> _messageSender; // ADT-Tweak
         private readonly bool _canSendMessages; // ADT-Tweak
@@ -56,8 +57,6 @@ namespace Content.Client.Administration.UI.Bwoink
             // ADT-Tweak start
             _mode = mode;
             _tagSender = tagSender;
-            if (mode == BwoinkPanelMode.Player)
-                CurrentTag = AHelpTag.Other;
             // ADT-Tweak end
             _canSendMessages = canSendMessages;
 
@@ -110,20 +109,34 @@ namespace Content.Client.Administration.UI.Bwoink
                 ? "ahelp-user-tag-title"
                 : "ahelp-admin-tag-title");
 
+            if (_mode == BwoinkPanelMode.Player)
+            {
+                TypeTag.AddItem(Loc.GetString("ahelp-user-tag-placeholder"), -1);
+                TypeTag.SetItemDisabled(0, true);
+                SenderLineEdit.Editable = false;
+                SenderLineEdit.PlaceHolder = Loc.GetString("ahelp-user-tag-required");
+            }
+
             foreach (var tag in Enum.GetValues<AHelpTag>())
                 TypeTag.AddItem(Loc.GetString(tag.GetLocalizationKey()), (int) tag);
 
-            TypeTag.SelectId((int) SelectedTag);
+            TypeTag.SelectId(_mode == BwoinkPanelMode.Player ? -1 : (int) SelectedTag);
             TypeTag.Disabled = _mode == BwoinkPanelMode.Admin && CurrentTag is null;
             TypeTag.OnItemSelected += selected =>
             {
-                if (_updatingTag)
+                if (_updatingTag || selected.Id < 0)
                     return;
 
                 SelectedTag = (AHelpTag) selected.Id;
                 TypeTag.SelectId(selected.Id);
-                if (_mode != BwoinkPanelMode.Admin)
+                if (_mode == BwoinkPanelMode.Player)
+                {
+                    _tagSelected = true;
+                    SenderLineEdit.Editable = true;
+                    SenderLineEdit.PlaceHolder = null;
+                    SenderLineEdit.GrabKeyboardFocus();
                     return;
+                }
 
                 _tagSender?.Invoke(SelectedTag);
             };
@@ -133,12 +146,19 @@ namespace Content.Client.Administration.UI.Bwoink
         {
             CurrentTag = tag;
             SelectedTag = tag;
+            if (_mode == BwoinkPanelMode.Player)
+            {
+                _tagSelected = true;
+                SenderLineEdit.Editable = true;
+                SenderLineEdit.PlaceHolder = null;
+            }
+
             if (!TypeTag.Visible)
                 return;
 
             _updatingTag = true;
-            TypeTag.Disabled = false;
             TypeTag.SelectId((int) tag);
+            TypeTag.Disabled = false;
             _updatingTag = false;
         }
         // ADT-Tweak end
@@ -148,7 +168,7 @@ namespace Content.Client.Administration.UI.Bwoink
             if (string.IsNullOrWhiteSpace(args.Text))
                 return;
 
-            if (!_canSendMessages) // ADT-Tweak
+            if (!_canSendMessages || _mode == BwoinkPanelMode.Player && !_tagSelected) // ADT-Tweak
                 return;
 
             // ADT-Tweak
