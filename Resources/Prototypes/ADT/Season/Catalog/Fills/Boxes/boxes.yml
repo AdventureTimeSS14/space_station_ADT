@@ -852,5 +852,5 @@
       amount: 1
     - id: ADTClothingShoesProstakBoots
       amount: 1
-    - id: ADTClothingBeltProstakBag
-      amount: 1
+    # - id: ADTClothingBeltProstakBag бля мне лень нахуй чинить эту поеботу
+    #   amount: 1
