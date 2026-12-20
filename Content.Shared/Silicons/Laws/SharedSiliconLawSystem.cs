@@ -3,6 +3,8 @@ using Content.Shared.Emag.Systems;
 using Content.Shared.Mind;
 using Content.Shared.Overlays;
 using Content.Shared.Popups;
+using Content.Shared.Silicons.Borgs;
+using Content.Shared.Silicons.Borgs.Components;
 using Content.Shared.Silicons.Laws.Components;
 using Content.Shared.Stunnable;
 using Content.Shared.Wires;
@@ -19,6 +21,7 @@ public abstract partial class SharedSiliconLawSystem : EntitySystem
     [Dependency] private SharedStunSystem _stunSystem = default!;
     [Dependency] private EmagSystem _emag = default!;
     [Dependency] private SharedMindSystem _mind = default!;
+    [Dependency] protected SharedBorgSystem _borg = default!; // ADT-Tweak
 
     /// <summary>
     /// Minimum length of generated ion storm law identifiers.
@@ -69,11 +72,22 @@ public abstract partial class SharedSiliconLawSystem : EntitySystem
 
         component.OwnerName = Name(args.UserUid);
 
+        // ADT-Tweak start
+        var lawOwner = uid;
         if (!TryComp<SiliconLawProviderComponent>(uid, out var lawcomp))
-            return;
-            
-        NotifyLawsChanged((uid, lawcomp), component.EmaggedSound);
-        if(_mind.TryGetMind(uid, out var mindId, out _))
+        {
+            if (!_borg.TryGetBorgBrain(uid, out lawOwner) || !TryComp<SiliconLawProviderComponent>(lawOwner, out lawcomp))
+                return;
+
+            var brainEv = new SiliconEmaggedEvent(args.UserUid);
+            RaiseLocalEvent(lawOwner, ref brainEv);
+        }
+
+        NotifyLawsChanged((lawOwner, lawcomp), component.EmaggedSound);
+        if (_mind.TryGetMind(uid, out var mindId, out _))
+            EnsureSubvertedSiliconRole(mindId);
+        else if (lawOwner != uid && _mind.TryGetMind(lawOwner, out mindId, out _))
+        // ADT-Tweak end
             EnsureSubvertedSiliconRole(mindId);
 
         _stunSystem.TryUpdateParalyzeDuration(uid, component.StunTime);

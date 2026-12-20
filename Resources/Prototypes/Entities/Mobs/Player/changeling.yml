@@ -4,6 +4,10 @@
   name: Urist McLing
   suffix: Non-Antag
   components:
+  # ADT-Tweak start
+  - type: ADTVirusImmune
+    absolute: true
+  # ADT-Tweak end
   - type: ChangelingDevour
   - type: ChangelingIdentity
   - type: ChangelingTransform

@@ -7,4 +7,5 @@
         MinSize="450 450">
     <!-- Populated in SetEntity -->
     <ui:RadialContainer Name="Main" VerticalExpand="True" HorizontalExpand="True" InitialRadius="100"/>
+    <ui:RadialContainer Name="Storage" VerticalExpand="True" HorizontalExpand="True" InitialRadius="100"/>
 </ui:RadialMenu>

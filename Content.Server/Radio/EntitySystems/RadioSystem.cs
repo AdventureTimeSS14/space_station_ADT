@@ -223,7 +223,7 @@ public sealed partial class RadioSystem : SharedRadioSystem
         // ADT Languages start
         var encodedChat = new ChatMessage(
             ChatChannel.Radio,
-            message,
+            FormattedMessage.RemoveMarkupPermissive(languageEncodedContent),
             wrappedEncodedMessage,
             GetNetEntity(messageSource), // ADT-Tweak: NetEntity.Invalid -> отправитель
             null);

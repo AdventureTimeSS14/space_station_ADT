@@ -11,4 +11,12 @@ public sealed partial class BreakerFlipRuleComponent : Component
     /// </summary>
     [DataField]
     public EntityWhitelist? Blacklist;
+
+    // ADT-Tweak-Start
+    /// <summary>
+    /// APCs excluded from this event
+    /// </summary>
+    [DataField]
+    public EntityWhitelist? ApcBlacklist;
+    // ADT-Tweak-End
 }

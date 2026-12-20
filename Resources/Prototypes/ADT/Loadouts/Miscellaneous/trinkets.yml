@@ -41,12 +41,6 @@
     - SynthesizerInstrument
   groupBy: "instruments"
 
-- type: loadout
-  id: ADTModStorageVoucher
-  storage:
-    back:
-    - ADTModStorageVoucher
-
 # Rings
 - type: loadout
   id: ADTClothingHandsRingEmerald

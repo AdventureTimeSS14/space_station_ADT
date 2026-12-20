@@ -80,7 +80,9 @@ public sealed partial class ADTGuidebookWindow
     {
         return _entries[id].Children
             .Select(child => child.Id)
-            .Where(child => _visibleEntries.Contains(child) && _entryCategories.GetValueOrDefault(child) == category.Id)
+            .Where(child => _visibleEntries.Contains(child)
+                && _entryCategories.GetValueOrDefault(child) == category.Id
+                && !category.Roots.Contains(child))
             .Distinct()
             .ToList();
     }

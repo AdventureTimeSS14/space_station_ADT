@@ -116,6 +116,9 @@
         prototype: ADTFelinidHunger
       Thirst:
         prototype: NormalSatiationThirst
+  - type: Strength
+    baseLevel: ADTStrengthWeak
+    maxLevel: ADTStrengthStrong
   - type: Respirator
     damage:
       types:

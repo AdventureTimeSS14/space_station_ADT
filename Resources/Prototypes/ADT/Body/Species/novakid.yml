@@ -140,6 +140,10 @@
               Cold: 0.12
               Caustic: 0.08
               Cellular: 0.05
+  - type: Strength
+    femaleBaseLevel: ADTStrengthNormal
+    maxLevel: ADTStrengthNormal
+    canTrain: false
   - type: Damageable
     damageModifierSet: ADTNovakid
   - type: Injurable
