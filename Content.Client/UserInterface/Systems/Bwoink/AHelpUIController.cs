@@ -89,6 +89,10 @@ public sealed partial class AHelpUIController: UIController, IOnSystemChanged<Bw
 
     private void OnAdminStatusUpdated()
     {
+        // ADT-Tweak start
+        _knownTags.Clear();
+        _tagsRequested = false;
+        // ADT-Tweak end
         if (UIHelper is not { IsOpen: true })
             return;
         EnsureUIHelper();

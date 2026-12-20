@@ -159,9 +159,15 @@ namespace Content.Client.Administration.UI.Bwoink
                 return;
 
             _updatingTag = true;
-            TypeTag.SelectId(tag is { } value ? (int) value : -1);
-            TypeTag.Disabled = _mode == BwoinkPanelMode.Admin && tag is null;
-            _updatingTag = false;
+            try
+            {
+                TypeTag.TrySelectId(tag is { } value ? (int) value : -1);
+                TypeTag.Disabled = _mode == BwoinkPanelMode.Admin && tag is null;
+            }
+            finally
+            {
+                _updatingTag = false;
+            }
         }
         // ADT-Tweak end
 
