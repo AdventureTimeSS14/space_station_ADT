@@ -46,4 +46,14 @@
   - type: Clothing
     sprite: ADT/Clothing/Shoes/Misc/demongentleman.rsi
 
-# Heels
+- type: entity
+  parent: ClothingShoesBaseButcherable
+  id: ADTClothingShoesProstakBoots
+  name: simpleton boots
+  description: simpleton boots
+  suffix: Halloween
+  components:
+  - type: Sprite
+    sprite: ADT/Season/Clothing/Shoes/Boots/prostak_boots.rsi
+  - type: Clothing
+    sprite: ADT/Season/Clothing/Shoes/Boots/prostak_boots.rsi
