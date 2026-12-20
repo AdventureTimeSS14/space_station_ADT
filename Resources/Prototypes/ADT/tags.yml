@@ -1142,3 +1142,6 @@
 
 - type: Tag
   id: ADTPowerEventImmune
+
+- type: Tag
+  id: ADTSnowball

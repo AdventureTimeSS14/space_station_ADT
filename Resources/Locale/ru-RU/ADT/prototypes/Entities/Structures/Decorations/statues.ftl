@@ -42,6 +42,5 @@ ent-ADTStatueCorgi = статуя умного пса в очках
 
 ent-ADTSnowman = снеговик
     .desc = Обычный снеговик.
-
 ent-ADTSnowmanSmall = маленький снеговик
     .desc = Обычный снеговик, но маленький.

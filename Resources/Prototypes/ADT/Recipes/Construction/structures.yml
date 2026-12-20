@@ -710,8 +710,8 @@
 
 - type: construction
   id: ADTSnowmanSmallRecipe
-  name: construction-name-snowman
-  description: construction-desc-snowman
+  name: construction-name-snowman-small
+  description: construction-desc-snowman-small
   graph: ADTSnowmanSmall
   startNode: start
   targetNode: snowmansmall

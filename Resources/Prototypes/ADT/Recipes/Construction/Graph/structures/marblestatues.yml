@@ -614,13 +614,13 @@
       edges:
         - to: snowman
           steps:
-            - prototype: ADTSnowball
+            - tag: ADTSnowball
               name: снежок
               icon:
                 sprite: ADT/Objects/Fun/snowball.rsi
                 state: snowball
               doAfter: 1
-            - prototype: ADTSnowball
+            - tag: ADTSnowball
               name: снежок
               icon:
                 sprite: ADT/Objects/Fun/snowball.rsi
@@ -638,17 +638,11 @@
       edges:
         - to: snowmansmall
           steps:
-            - prototype: ADTSnowball
-              name: снежок
-              icon:
-                sprite: ADT/Objects/Fun/snowball.rsi
-                state: snowball
-              doAfter: 1
-            - prototype: ADTSnowball
+            - tag: ADTSnowball
               name: снежок
               icon:
                 sprite: ADT/Objects/Fun/snowball.rsi
                 state: snowball
               doAfter: 1
     - node: snowmansmall
-      entity: ADTSnowman
+      entity: ADTSnowmanSmall

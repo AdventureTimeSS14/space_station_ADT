@@ -341,3 +341,8 @@ construction-desc-barrel-silicate-open = Открытая бочка, котор
 construction-desc-barrel-wooden-open = Открытая деревянная бочка, которую можно наполнить жидкостями.
 construction-desc-barrel-metal-open = Открытая металлическая бочка, которую можно наполнить химикатами.
 construction-desc-barrel-rad-open = Открытая радиоактивная бочка, которую можно наполнить опасными материалами.
+
+construction-name-snowman = снеговик
+construction-desc-snowman = Обычный снеговик.
+construction-name-snowman-small = маленький снеговик
+construction-desc-snowman-small = Обычный снеговик, но маленький.
