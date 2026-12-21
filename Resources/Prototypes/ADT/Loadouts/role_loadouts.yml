@@ -44,7 +44,7 @@
   - ADTBottom
   - ADTSocks
   # ADT underwear tweak end
-  - ADTPersonalLoadoutCivilian
+  - ADTPersonalLoadoutMedical
   - ADTPersonalLoadoutPlushie
 
 - type: roleLoadout
@@ -71,7 +71,7 @@
   - ADTBottom
   - ADTSocks
   # ADT underwear tweak end
-  - ADTPersonalLoadoutCivilian
+  - ADTPersonalLoadoutScience
   - ADTPersonalLoadoutPlushie
 
 - type: roleLoadout
@@ -194,7 +194,7 @@
   - ADTSocks
   - GroupSpeciesBreathTool
   # ADT tweak end
-  - ADTPersonalLoadoutCivilian
+  - ADTPersonalLoadoutEngineering
   - ADTPersonalLoadoutPlushie
 
 - type: roleLoadout
@@ -323,7 +323,7 @@
   - ADTSprayPaints # ADT-Tweak
   - ADTRacialItems # ADT-Tweak
   - GroupSpeciesBreathTool
-  - ADTPersonalLoadoutCivilian
+  - ADTPersonalLoadoutMiners
   - ADTPersonalLoadoutPlushie
 
 - type: roleLoadout

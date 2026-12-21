@@ -1,5 +1,7 @@
 - type: cargoProduct
   id: ADTFunOktoberfestClothes
+  corporation: ADTKosmologistika
+  requiredReputationLevel: -3
   icon:
     sprite: ADT/Season/Clothing/Uniforms/Jumpskirt/oktoberfest_dirndlblue.rsi
     state: icon
@@ -10,9 +12,11 @@
 
 - type: cargoProduct
   id: ADTFunHalloweenCloth
+  corporation: ADTKosmologistika
+  requiredReputationLevel: -3
   icon:
-    sprite: ADT/Season/Objects/Storage/Boxes/halloween_box.rsi
-    state: pennywise
+    sprite: ADT/Season/Clothing/Uniforms/Jumpsuit/otherworld_clown.rsi
+    state: icon
   product: ADTCrateHalloweenCloth
   cost: 8350
   category: cargoproduct-category-name-fun

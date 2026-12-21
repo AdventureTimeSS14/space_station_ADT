@@ -1,0 +1,310 @@
+- type: cargoBountyGroup
+  id: CargoPromotion
+
+- type: cargoBounty
+  id: PromotionBioTech1
+  group: CargoPromotion
+  corporation: ADTBioTech
+  reward: 10000
+  description: adt-cargo-promotion-biotech-1
+  entries: []
+  promotionRequirement: !type:CargoPromotionItems
+    amount: 5
+    whitelist:
+      components: [BorgChassis]
+
+- type: cargoBounty
+  id: PromotionBioTech2
+  group: CargoPromotion
+  corporation: ADTBioTech
+  reward: 30000
+  description: adt-cargo-promotion-biotech-2
+  entries: []
+  promotionRequirement: !type:CargoPromotionAll
+    requirements:
+    - !type:CargoPromotionItems
+      prototypes: [ADTMechGygax]
+    - !type:CargoPromotionItems
+      amount: 5
+      whitelist:
+        components: [BorgModule]
+    - !type:CargoPromotionItems
+      amount: 2
+      whitelist:
+        components: [ModSuit]
+
+- type: cargoBounty
+  id: PromotionBioTech3
+  group: CargoPromotion
+  corporation: ADTBioTech
+  reward: 30000
+  description: adt-cargo-promotion-biotech-3
+  entries: []
+  promotionRequirement: !type:CargoPromotionItems
+    amount: 2
+    prototypes: [ADTMechDurand]
+
+- type: cargoBounty
+  id: PromotionCybersun1
+  group: CargoPromotion
+  corporation: ADTCybersun
+  reward: 15000
+  description: adt-cargo-promotion-cybersun-1
+  entries: []
+  promotionRequirement: !type:CargoPromotionAll
+    requirements:
+    - !type:CargoPromotionItems
+      amount: 5
+      whitelist:
+        tags: [LaserWeapon]
+    - !type:CargoPromotionItems
+      amount: 5
+      whitelist:
+        components: [BallisticAmmoProvider, ChamberMagazineAmmoProvider]
+      blacklist:
+        components: [MechGun]
+
+- type: cargoBounty
+  id: PromotionCybersun2
+  group: CargoPromotion
+  corporation: ADTCybersun
+  reward: 30000
+  description: adt-cargo-promotion-cybersun-2
+  entries: []
+  promotionRequirement: !type:CargoPromotionAll
+    requirements:
+    - !type:CargoPromotionItems
+      prototypes: [ADTMechGygax]
+    - !type:CargoPromotionItems
+      amount: 2
+      whitelist:
+        components: [MechGun]
+
+- type: cargoBounty
+  id: PromotionCybersun3
+  group: CargoPromotion
+  corporation: ADTCybersun
+  reward: 50000
+  description: adt-cargo-promotion-cybersun-3
+  entries: []
+  promotionRequirement: !type:CargoPromotionAll
+    requirements:
+    - !type:CargoPromotionItems
+      amount: 2
+      prototypes: [ADTMechDurand]
+    - !type:CargoPromotionItems
+      amount: 3
+      whitelist:
+        components: [MechGun]
+
+- type: cargoBounty
+  id: PromotionGorlex1
+  group: CargoPromotion
+  corporation: ADTGorlexSecurities
+  reward: 15000
+  description: adt-cargo-promotion-gorlex-1
+  entries: []
+  promotionRequirement: !type:CargoPromotionAll
+    requirements:
+    - !type:CargoPromotionItems
+      amount: 5
+      whitelist:
+        tags: [Stunbaton]
+    - !type:CargoPromotionItems
+      amount: 5
+      prototypes: [Flash]
+
+- type: cargoBounty
+  id: PromotionInterdyne1
+  group: CargoPromotion
+  corporation: ADTInterdyne
+  reward: 15000
+  description: adt-cargo-promotion-interdyne-1
+  entries: []
+  promotionRequirement: !type:CargoPromotionAll
+    requirements:
+    - !type:CargoPromotionReagent
+      reagent: Sigynate
+      amount: 120
+    - !type:CargoPromotionReagent
+      reagent: Bruizine
+      amount: 120
+    - !type:CargoPromotionReagent
+      reagent: Bicaridine
+      amount: 120
+
+- type: cargoBounty
+  id: PromotionInterdyne2
+  group: CargoPromotion
+  corporation: ADTInterdyne
+  reward: 30000
+  description: adt-cargo-promotion-interdyne-2
+  entries: []
+  promotionRequirement: !type:CargoPromotionAll
+    requirements:
+    - !type:CargoPromotionItems
+      amount: 2
+      prototypes: [ADTWeaponMedbeam]
+    - !type:CargoPromotionItems
+      amount: 200
+      prototypes: [MaterialBiomass]
+
+- type: cargoBounty
+  id: PromotionInterdyne3
+  group: CargoPromotion
+  corporation: ADTInterdyne
+  reward: 35000
+  description: adt-cargo-promotion-interdyne-3
+  entries: []
+  promotionRequirement: !type:CargoPromotionAll
+    requirements:
+    - !type:CargoPromotionReagent
+      reagent: Omnizine
+      amount: 120
+    - !type:CargoPromotionReagent
+      reagent: XenobioJellyAdamantine
+      amount: 120
+
+- type: cargoBounty
+  id: PromotionNanotrasen1
+  group: CargoPromotion
+  corporation: ADTNanotrasen
+  reward: 15000
+  description: adt-cargo-promotion-nanotrasen-1
+  entries: []
+  promotionRequirement: !type:CargoPromotionAny
+    requirements:
+    - !type:CargoPromotionContraband
+      amount: 1
+      severities: [Major, GrandTheft, HighlyIllegal, Syndicate, Magical, Magic]
+    - !type:CargoPromotionContracts
+      amount: 5
+      excludedCorporations: [ADTSyndicate, ADTInterdyne, ADTCybersun]
+
+- type: cargoBounty
+  id: PromotionNanotrasen2
+  group: CargoPromotion
+  corporation: ADTNanotrasen
+  reward: 30000
+  description: adt-cargo-promotion-nanotrasen-2
+  entries: []
+  promotionRequirement: !type:CargoPromotionAny
+    requirements:
+    - !type:CargoPromotionContraband
+      amount: 2
+      severities: [Major, GrandTheft, HighlyIllegal, Syndicate, Magical, Magic]
+    - !type:CargoPromotionContracts
+      amount: 7
+      excludedCorporations: [ADTSyndicate, ADTInterdyne, ADTCybersun]
+
+- type: cargoBounty
+  id: PromotionNanotrasen3
+  group: CargoPromotion
+  corporation: ADTNanotrasen
+  reward: 40000
+  description: adt-cargo-promotion-nanotrasen-3
+  entries: []
+  promotionRequirement: !type:CargoPromotionAny
+    requirements:
+    - !type:CargoPromotionContraband
+      amount: 2
+      severities: [Major, GrandTheft, HighlyIllegal, Syndicate, Magical, Magic]
+    - !type:CargoPromotionContracts
+      amount: 10
+      excludedCorporations: [ADTSyndicate, ADTInterdyne, ADTCybersun]
+
+- type: cargoBounty
+  id: PromotionSyndicateNegative2
+  group: CargoPromotion
+  corporation: ADTSyndicate
+  reward: 25000
+  description: adt-cargo-promotion-syndicate-negative-2
+  entries: []
+  promotionRequirement: !type:CargoPromotionAny
+    requirements:
+    - !type:CargoPromotionContraband
+      amount: 1
+      severities: [Major, GrandTheft, HighlyIllegal, Syndicate, Magical, Magic]
+    - !type:CargoPromotionContracts
+      amount: 2
+      excludedCorporations: [ADTNanotrasen, ADTSirius, ADTBioTech, ADTGorlexSecurities, ADTNakamura]
+
+- type: cargoBounty
+  id: PromotionSyndicateNegative1
+  group: CargoPromotion
+  corporation: ADTSyndicate
+  reward: 35000
+  description: adt-cargo-promotion-syndicate-negative-1
+  entries: []
+  promotionRequirement: !type:CargoPromotionAny
+    requirements:
+    - !type:CargoPromotionContraband
+      amount: 1
+      severities: [Major, GrandTheft, HighlyIllegal, Syndicate, Magical, Magic]
+    - !type:CargoPromotionContracts
+      amount: 3
+      excludedCorporations: [ADTNanotrasen, ADTSirius, ADTBioTech, ADTGorlexSecurities, ADTNakamura]
+
+- type: cargoBounty
+  id: PromotionSyndicate0
+  group: CargoPromotion
+  corporation: ADTSyndicate
+  reward: 45000
+  description: adt-cargo-promotion-syndicate-0
+  entries: []
+  promotionRequirement: !type:CargoPromotionAny
+    requirements:
+    - !type:CargoPromotionContraband
+      amount: 1
+      severities: [Major, GrandTheft, HighlyIllegal, Syndicate, Magical, Magic]
+    - !type:CargoPromotionContracts
+      amount: 3
+      excludedCorporations: [ADTNanotrasen, ADTSirius, ADTBioTech, ADTGorlexSecurities, ADTNakamura]
+
+- type: cargoBounty
+  id: PromotionSyndicate1
+  group: CargoPromotion
+  corporation: ADTSyndicate
+  reward: 55000
+  description: adt-cargo-promotion-syndicate-1
+  entries: []
+  promotionRequirement: !type:CargoPromotionAny
+    requirements:
+    - !type:CargoPromotionContraband
+      amount: 2
+      severities: [Major, GrandTheft, HighlyIllegal, Syndicate, Magical, Magic]
+    - !type:CargoPromotionContracts
+      amount: 5
+      excludedCorporations: [ADTNanotrasen, ADTSirius, ADTBioTech, ADTGorlexSecurities, ADTNakamura]
+
+- type: cargoBounty
+  id: PromotionSyndicate2
+  group: CargoPromotion
+  corporation: ADTSyndicate
+  reward: 66000
+  description: adt-cargo-promotion-syndicate-2
+  entries: []
+  promotionRequirement: !type:CargoPromotionAny
+    requirements:
+    - !type:CargoPromotionContraband
+      amount: 2
+      severities: [Major, GrandTheft, HighlyIllegal, Syndicate, Magical, Magic]
+    - !type:CargoPromotionContracts
+      amount: 5
+      excludedCorporations: [ADTNanotrasen, ADTSirius, ADTBioTech, ADTGorlexSecurities, ADTNakamura]
+
+- type: cargoBounty
+  id: PromotionSyndicate3
+  group: CargoPromotion
+  corporation: ADTSyndicate
+  reward: 80000
+  description: adt-cargo-promotion-syndicate-3
+  entries: []
+  promotionRequirement: !type:CargoPromotionAny
+    requirements:
+    - !type:CargoPromotionContraband
+      amount: 2
+      severities: [Major, GrandTheft, HighlyIllegal, Syndicate, Magical, Magic]
+    - !type:CargoPromotionContracts
+      amount: 5
+      excludedCorporations: [ADTNanotrasen, ADTSirius, ADTBioTech, ADTGorlexSecurities, ADTNakamura]

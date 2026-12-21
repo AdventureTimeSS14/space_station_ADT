@@ -1,0 +1,136 @@
+- type: cargoBounty
+  id: ADTBountySiriusHyperCells
+  reward: 4000
+  description: adt-cargo-bounty-sirius-hyper-cells-description
+  entries:
+  - name: adt-cargo-bounty-sirius-item-hyper-cell
+    amount: 5
+    whitelist:
+      tags:
+      - ADTBountyPowerCellHyper
+
+- type: cargoBounty
+  id: ADTBountySiriusHighCells
+  reward: 1000
+  description: adt-cargo-bounty-sirius-high-cells-description
+  entries:
+  - name: adt-cargo-bounty-sirius-item-high-cell
+    amount: 4
+    whitelist:
+      tags:
+      - ADTBountyPowerCellHigh
+
+- type: cargoBounty
+  id: ADTBountySiriusMediumCells
+  reward: 750
+  description: adt-cargo-bounty-sirius-medium-cells-description
+  entries:
+  - name: adt-cargo-bounty-sirius-item-medium-cell
+    amount: 5
+    whitelist:
+      tags:
+      - ADTBountyPowerCellMedium
+
+- type: cargoBounty
+  id: ADTBountySiriusSelfChargingCells
+  reward: 30000
+  description: adt-cargo-bounty-sirius-self-charging-cells-description
+  entries:
+  - name: adt-cargo-bounty-sirius-item-self-charging-cell
+    amount: 3
+    whitelist:
+      requireAll: true
+      components:
+      - PowerCell
+      - BatterySelfRecharger
+
+- type: cargoBounty
+  id: ADTBountySiriusPowerCages
+  reward: 4250
+  description: adt-cargo-bounty-sirius-power-cages-description
+  entries:
+  - name: adt-cargo-bounty-sirius-item-power-cage
+    amount: 3
+    whitelist:
+      tags:
+      - PowerCage
+
+- type: cargoBounty
+  id: ADTBountySiriusApcRepairs
+  reward: 2500
+  description: adt-cargo-bounty-sirius-apc-repairs-description
+  entries:
+  - name: adt-cargo-bounty-sirius-item-apc-electronics
+    amount: 2
+    whitelist:
+      components:
+      - ApcElectronics
+  - name: adt-cargo-bounty-sirius-item-cable
+    amount: 3
+    whitelist:
+      tags:
+      - CableCoil
+
+- type: cargoBounty
+  id: ADTBountySiriusSolarTrackers
+  reward: 3500
+  description: adt-cargo-bounty-sirius-solar-trackers-description
+  entries:
+  - name: adt-cargo-bounty-sirius-item-solar-tracker
+    amount: 2
+    whitelist:
+      tags:
+      - SolarTrackerElectronics
+  - name: adt-cargo-bounty-sirius-item-glass
+    amount: 3
+    whitelist:
+      tags:
+      - ADTGlassSheet
+
+- type: cargoBounty
+  id: ADTBountySiriusWallmountGrid
+  reward: 2000
+  description: adt-cargo-bounty-sirius-wallmount-grid-description
+  entries:
+  - name: adt-cargo-bounty-sirius-item-generator-electronics
+    amount: 2
+    whitelist:
+      tags:
+      - WallmountGeneratorElectronics
+  - name: adt-cargo-bounty-sirius-item-substation-electronics
+    amount: 2
+    whitelist:
+      tags:
+      - WallmountSubstationElectronics
+
+- type: cargoBounty
+  id: ADTBountySiriusBackupPower
+  reward: 1500
+  description: adt-cargo-bounty-sirius-backup-power-description
+  entries:
+  - name: adt-cargo-bounty-sirius-item-apu-electronics
+    amount: 2
+    whitelist:
+      tags:
+      - WallmountGeneratorAPUElectronics
+  - name: adt-cargo-bounty-sirius-item-medium-cell
+    amount: 2
+    whitelist:
+      tags:
+      - ADTBountyPowerCellMedium
+
+- type: cargoBounty
+  id: ADTBountySiriusRemoteGrid
+  reward: 1100
+  description: adt-cargo-bounty-sirius-remote-grid-description
+  entries:
+  - name: adt-cargo-bounty-sirius-item-hyper-cell
+    amount: 2
+    whitelist:
+      tags:
+      - ADTBountyPowerCellHyper
+  - name: adt-cargo-bounty-sirius-item-solar-tracker
+    amount: 2
+    whitelist:
+      tags:
+      - SolarTrackerElectronics

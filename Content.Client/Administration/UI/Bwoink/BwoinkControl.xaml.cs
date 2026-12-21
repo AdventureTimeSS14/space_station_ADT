@@ -28,19 +28,18 @@ namespace Content.Client.Administration.UI.Bwoink
         [Dependency] private IConfigurationManager _cfg = default!;
         public AdminAHelpUIHandler AHelpHelper = default!;
 
-        // ADT-Tweak start. Система тегов в АХелп
-        private static readonly List<string> TagNames = new()
+        // ADT-Tweak start
+        public static Color? GetTagColor(AHelpTag? tag)
         {
-            "ahelp-user-type-tag-1",
-            "ahelp-user-type-tag-2",
-            "ahelp-user-type-tag-3",
-            "ahelp-user-type-tag-4",
-            "ahelp-user-type-tag-5"
-        }; // Лист с локализацией названий тегов в списке
-
-        public static int TagCount = TagNames.Count;
-
-        // ADT-Tweak end. Система тегов в АХелп
+            return tag switch
+            {
+                AHelpTag.Raider => new Color(160, 55, 60, 110),
+                AHelpTag.Complaint => new Color(184, 112, 42, 110),
+                AHelpTag.Event => new Color(48, 124, 176, 110),
+                _ => null,
+            };
+        }
+        // ADT-Tweak end
 
         private PlayerInfo? _currentPlayer;
         // ADT-Tweak start
@@ -70,6 +69,11 @@ namespace Content.Client.Administration.UI.Bwoink
             {
                 return;
             }
+            // ADT-Tweak end
+
+            // ADT-Tweak start
+            ChannelSelector.BackgroundColorSelector = info => GetTagColor(GetPanelTag(info));
+            ChannelSelector.EnableTagFilter(GetPanelTag);
             // ADT-Tweak end
 
             _adminManager.AdminStatusUpdated += UpdateButtons;
@@ -109,15 +113,9 @@ namespace Content.Client.Administration.UI.Bwoink
                 if (info.OverallPlaytime <= TimeSpan.FromMinutes(_cfg.GetCVar(CCVars.NewPlayerThreshold)))
                     sb.Append(new Rune(0x23F2)); // ⏲
 
-                // ADT-Tweak start. Система тегов в АХелп
-                if (AHelpHelper.TryGetChannel(info.SessionId, out var playerPanel))
-                {
-                    // Проверка диапазона тегов и добавление тега возле имени персонажа
-                    if (playerPanel.LastTagId >= 0 && playerPanel.LastTagId < TagCount)
-                    {
-                        sb.Append($" [{Loc.GetString(TagNames[playerPanel.LastTagId])}]");
-                    }
-                }
+                // ADT-Tweak start
+                if (AHelpHelper.TryGetChannel(info.SessionId, out var playerPanel) && playerPanel.CurrentTag is { } tag)
+                    sb.Append($" [{Loc.GetString(tag.GetLocalizationKey())}]");
                 // ADT-Tweak end.
 
                 sb.AppendFormat("\"{0}\"", text);
@@ -225,6 +223,18 @@ namespace Content.Client.Administration.UI.Bwoink
             };
             // ADT-Tweak end
         }
+
+        // ADT-Tweak start
+        private AHelpTag? GetPanelTag(PlayerInfo info)
+        {
+            return AHelpHelper.TryGetChannel(info.SessionId, out var panel) ? panel.CurrentTag : null;
+        }
+
+        private AHelpTag? GetViewerPanelTag(PlayerInfo info)
+        {
+            return ViewerHelper.TryGetChannel(info.SessionId, out var panel) ? panel.CurrentTag : null;
+        }
+        // ADT-Tweak end
 
         public void OnBwoink(NetUserId channel)
         {
@@ -376,6 +386,8 @@ namespace Content.Client.Administration.UI.Bwoink
         private void InitializeViewerMode()
         {
             _isViewerMode = true;
+            ChannelSelector.BackgroundColorSelector = info => GetTagColor(GetViewerPanelTag(info));
+            ChannelSelector.EnableTagFilter(GetViewerPanelTag);
 
             ChannelSelector.OnSelectionChanged += sel =>
             {
@@ -408,6 +420,9 @@ namespace Content.Client.Administration.UI.Bwoink
 
                 if (info.OverallPlaytime <= TimeSpan.FromMinutes(_cfg.GetCVar(CCVars.NewPlayerThreshold)))
                     sb.Append(new Rune(0x23F2)); // ⏲
+
+                if (GetViewerPanelTag(info) is { } tag)
+                    sb.Append($" [{Loc.GetString(tag.GetLocalizationKey())}]");
 
                 sb.AppendFormat("\"{0}\"", text);
 

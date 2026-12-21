@@ -1,5 +1,7 @@
 - type: cargoProduct
   id: NuclearReactorFlatpackPurchase
+  corporation: ADTSirius
+  requiredReputationLevel: -3
   icon:
     sprite: ADT/Interface/FissionGenerator/cargo_icons.rsi
     state: reactor
@@ -10,6 +12,8 @@
 
 - type: cargoProduct
   id: GasTurbineFlatpackPurchase
+  corporation: ADTSirius
+  requiredReputationLevel: -3
   icon:
     sprite: ADT/Interface/FissionGenerator/cargo_icons.rsi
     state: turbine
@@ -20,6 +24,8 @@
 
 - type: cargoProduct
   id: CerenkiteFuelRodPurchase
+  corporation: ADTSirius
+  requiredReputationLevel: -3
   icon:
     sprite: ADT/Objects/Power/FissionGenerator/reactor_parts.rsi
     state: default_rod
@@ -30,6 +36,8 @@
 
 - type: cargoProduct
   id: BohrumControlRodPurchase
+  corporation: ADTSirius
+  requiredReputationLevel: -3
   icon:
     sprite: ADT/Objects/Power/FissionGenerator/reactor_parts.rsi
     state: default_rod
@@ -40,6 +48,8 @@
 
 - type: cargoProduct
   id: SteelGasChannelPurchase
+  corporation: ADTSirius
+  requiredReputationLevel: -3
   icon:
     sprite: ADT/Objects/Power/FissionGenerator/reactor_parts.rsi
     state: default_rod
@@ -50,6 +60,8 @@
 
 - type: cargoProduct
   id: SteelHeatExhangerPurchase
+  corporation: ADTSirius
+  requiredReputationLevel: -3
   icon:
     sprite: ADT/Objects/Power/FissionGenerator/reactor_parts.rsi
     state: default_rod
@@ -61,6 +73,8 @@
 
 - type: cargoProduct
   id: PlutoniumIngotsPurchase
+  corporation: ADTSirius
+  requiredReputationLevel: -3
   icon:
     sprite: Objects/Materials/ingots.rsi
     state: iron
@@ -71,6 +85,8 @@
 
 - type: cargoProduct
   id: PlutoniumFuelRodPurchase
+  corporation: ADTSirius
+  requiredReputationLevel: -3
   icon:
     sprite: ADT/Objects/Power/FissionGenerator/reactor_parts.rsi
     state: default_rod
