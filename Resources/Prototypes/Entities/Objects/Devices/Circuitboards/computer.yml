@@ -111,7 +111,7 @@
     - type: Sprite
       state: cpu_supply
     - type: ComputerBoard
-      prototype: ComputerCargoOrders
+      prototype: ADTComputerCargoOrders # ADT-Tweak
     - type: StaticPrice
       price: 750
 
@@ -124,7 +124,7 @@
   - type: Sprite
     state: cpu_engineering
   - type: ComputerBoard
-    prototype: ComputerCargoOrdersEngineering
+    prototype: ADTComputerCargoOrdersEngineering # ADT-Tweak
   - type: StaticPrice
     price: 750
 
@@ -137,7 +137,7 @@
   - type: Sprite
     state: cpu_medical
   - type: ComputerBoard
-    prototype: ComputerCargoOrdersMedical
+    prototype: ADTComputerCargoOrdersMedical # ADT-Tweak
   - type: StaticPrice
     price: 750
 
@@ -150,7 +150,7 @@
   - type: Sprite
     state: cpu_science
   - type: ComputerBoard
-    prototype: ComputerCargoOrdersScience
+    prototype: ADTComputerCargoOrdersScience # ADT-Tweak
   - type: StaticPrice
     price: 750
 
@@ -163,7 +163,7 @@
   - type: Sprite
     state: cpu_security
   - type: ComputerBoard
-    prototype: ComputerCargoOrdersSecurity
+    prototype: ADTComputerCargoOrdersSecurity # ADT-Tweak
   - type: StaticPrice
     price: 750
 
@@ -176,7 +176,7 @@
   - type: Sprite
     state: cpu_service
   - type: ComputerBoard
-    prototype: ComputerCargoOrdersService
+    prototype: ADTComputerCargoOrdersService # ADT-Tweak
   - type: StaticPrice
     price: 750
 
@@ -213,7 +213,7 @@
   - type: Sprite
     state: cpu_supply
   - type: ComputerBoard
-    prototype: ComputerCargoBounty
+    prototype: ADTComputerCargoBounty # ADT-Tweak
   - type: StaticPrice
 
 - type: entity
