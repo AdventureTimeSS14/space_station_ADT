@@ -10,7 +10,7 @@ adt-cargo-bounty-gorlex-search-equipment = Досмотровой группе �
 adt-cargo-bounty-gorlex-checkpoint-visibility = Временному пропускному пункту нужны светоотражающие жилеты и шлемы службы безопасности для охраны.
 
 adt-cargo-bounty-gorlex-item-prison-uniform = Тюремная форма
-adt-cargo-bounty-gorlex-item-restraints = Наручники или стяжки
+adt-cargo-bounty-gorlex-item-restraints = Наручники или стяжки СБ
 adt-cargo-bounty-gorlex-item-security-helmet = Шлемы службы безопасности
 adt-cargo-bounty-gorlex-item-flashlight = Фонари
 adt-cargo-bounty-gorlex-item-handheld-flash = Ручные вспышки

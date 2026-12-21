@@ -9,7 +9,7 @@ adt-cargo-bounty-biotech-ripley-peripherals-description = Мастерская �
 adt-cargo-bounty-biotech-actuator-refits-description = Для переоснащения ремонтных боргов нужны модульные детали машин любых типов и уровней и готовые модули любых типов.
 adt-cargo-bounty-biotech-pico-servos-description = Лаборатории точной робототехники нужны пикосервоприводы третьего уровня для серии испытательных манипуляторов.
 
-adt-cargo-bounty-biotech-item-modsuit = Блок управления МОДом любой модели
+adt-cargo-bounty-biotech-item-modsuit = Собранный МОД любой модели
 adt-cargo-bounty-biotech-item-mmi = Мозго-машинный интерфейс (ММИ)
 adt-cargo-bounty-biotech-item-remote-brain = Модуль удалённого управления Б.О.Р.И.С.
 adt-cargo-bounty-biotech-item-borg-module = Модуль борга любого типа
