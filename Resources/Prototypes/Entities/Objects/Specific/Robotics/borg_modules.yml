@@ -802,7 +802,6 @@
     - borg-type-science
   - type: Tag
     tags:
-    - BorgModuleBasic
     - BorgModuleEngineering
     - BorgModuleScience
   # ADT-Tweak end
@@ -925,6 +924,9 @@
   - type: BorgModule
     borgFitTypes:
     - borg-type-medical
+  - type: Tag
+    tags:
+    - BorgModuleMedical
   # ADT-Tweak end
   - type: Sprite
     layers:
@@ -964,6 +966,9 @@
   - type: BorgModule
     borgFitTypes:
     - borg-type-medical
+  - type: Tag
+    tags:
+    - BorgModuleMedical
   # ADT-Tweak end
   - type: Sprite
     layers:
@@ -1076,6 +1081,9 @@
   - type: BorgModule
     borgFitTypes:
     - borg-type-science
+  - type: Tag
+    tags:
+    - BorgModuleScience
   # ADT-Tweak end
   - type: Sprite
     layers:
@@ -1110,6 +1118,9 @@
   - type: BorgModule
     borgFitTypes:
     - borg-type-science
+  - type: Tag
+    tags:
+    - BorgModuleScience
   # ADT-Tweak end
   - type: Sprite
     layers:
@@ -1198,6 +1209,9 @@
   - type: BorgModule
     borgFitTypes:
     - borg-type-service
+  - type: Tag
+    tags:
+    - BorgModuleService
   # ADT-Tweak end
   - type: Sprite
     layers:
