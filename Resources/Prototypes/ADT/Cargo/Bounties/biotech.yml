@@ -57,11 +57,11 @@
     whitelist:
       tags:
       - ProximitySensor
-  - name: adt-cargo-bounty-biotech-item-micro-manipulator
+  - name: adt-cargo-bounty-biotech-item-machine-part
     amount: 2
     whitelist:
-      tags:
-      - ADTMicroManipulatorStockPart
+      components:
+      - StockPart
 
 - type: cargoBounty
   id: ADTBountyBioTechHonkerControllers
@@ -101,11 +101,11 @@
   reward: 5000
   description: adt-cargo-bounty-biotech-actuator-refits-description
   entries:
-  - name: adt-cargo-bounty-biotech-item-micro-manipulator
+  - name: adt-cargo-bounty-biotech-item-machine-part
     amount: 3
     whitelist:
-      tags:
-      - ADTMicroManipulatorStockPart
+      components:
+      - StockPart
   - name: adt-cargo-bounty-biotech-item-borg-module
     amount: 2
     whitelist:

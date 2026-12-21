@@ -67,8 +67,8 @@
   - name: adt-cargo-bounty-nakamura-item-machine-part
     amount: 3
     whitelist:
-      tags:
-      - ADTMicroManipulatorStockPart
+      components:
+      - StockPart
 
 - type: cargoBounty
   id: ADTBountyNakamuraRapidConstruction
@@ -156,6 +156,9 @@
   - name: adt-cargo-bounty-nakamura-item-machine-part
     amount: 3
     whitelist:
+      components:
+      - StockPart
+    blacklist:
       tags:
       - ADTMicroManipulatorStockPart
 

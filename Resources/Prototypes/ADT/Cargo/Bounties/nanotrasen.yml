@@ -65,8 +65,8 @@
   - name: adt-cargo-bounty-nanotrasen-item-machine-part
     amount: 3
     whitelist:
-      tags:
-      - ADTMicroManipulatorStockPart
+      components:
+      - StockPart
   - name: adt-cargo-bounty-nanotrasen-item-multitool
     amount: 2
     whitelist:
