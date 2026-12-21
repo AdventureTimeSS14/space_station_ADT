@@ -1,0 +1,24 @@
+<PanelContainer xmlns="https://spacestation14.io"
+                HorizontalExpand="True"
+                StyleClasses="BackgroundPanel">
+    <BoxContainer Orientation="Vertical" HorizontalExpand="True" SeparationOverride="4" Margin="4">
+        <Label Name="Title" Access="Public" StyleClasses="LabelKeyText" ClipText="True" HorizontalExpand="True" />
+        <PanelContainer Name="Stride" Access="Public" StyleClasses="LowDivider" />
+        <BoxContainer SeparationOverride="6">
+            <TextureRect Name="Icon" Access="Public" SetSize="40 40" Stretch="KeepAspectCentered" VerticalAlignment="Center" />
+            <BoxContainer Orientation="Vertical" HorizontalExpand="True" SeparationOverride="2">
+                <RichTextLabel Name="ProductName" Access="Public" HorizontalExpand="True" StyleClasses="LabelSubText" />
+                <Label Name="SupplyInfo" Access="Public" StyleClasses="LabelSubText" ClipText="True" />
+                <Label Name="AccessInfo" Access="Public" StyleClasses="LabelSubText" ClipText="True" />
+            </BoxContainer>
+        </BoxContainer>
+        <Label Name="Description" Access="Public" StyleClasses="LabelSubText" ClipText="True" />
+        <Label Name="PriceLabel" Access="Public" StyleClasses="LabelSubText" ClipText="True" />
+        <Label Name="StatusLabel" Access="Public" StyleClasses="LabelKeyText" ClipText="True" />
+        <RichTextLabel Name="StatusReason" Access="Public" Visible="False" HorizontalExpand="True" />
+        <BoxContainer Name="Actions" Access="Public" SeparationOverride="4" Margin="0 4 0 0">
+            <Button Name="Approve" Access="Public" Text="{Loc 'cargo-console-menu-order-row-button-approve'}" HorizontalExpand="True" MinHeight="28" />
+            <Button Name="Cancel" Access="Public" Text="{Loc 'cargo-console-menu-order-row-button-cancel'}" HorizontalExpand="True" MinHeight="28" />
+        </BoxContainer>
+    </BoxContainer>
+</PanelContainer>

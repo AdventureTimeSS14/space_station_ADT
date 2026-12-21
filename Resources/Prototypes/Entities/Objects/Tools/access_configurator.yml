@@ -48,6 +48,7 @@
       - Security
       - Service
       - Theatre
+      - Virology # ADT-Tweak
       - GenpopEnter
       - GenpopLeave
       - Magistrate
@@ -122,6 +123,7 @@
     - Theatre
     - Bar
     - Chemistry
+    - Virology # ADT-Tweak
     - Kitchen
     - Chapel
     - Hydroponics
