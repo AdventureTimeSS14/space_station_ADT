@@ -18731,3 +18731,14 @@ Entries:
     id: 2217
     pr_number: 3839
     time: '2026-12-21T07:01:23Z'
+  - author: Darkiich
+    changes:
+      - {message: что добавили, type: Add}
+      - {message: что убрали, type: Remove}
+      - {message: что подправили, type: Tweak}
+      - {message: что исправили, type: Fix}
+      - {message: Добавлен A/OOC chat из дискорда в игру и обратно (для команды проекта),
+        type: Add}
+    id: 2218
+    pr_number: 3842
+    time: '2026-12-21T08:49:54Z'
