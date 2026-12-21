@@ -33,6 +33,7 @@
       - Inflatable
       - FireExtinguisher
       - ADTFlareGun
+      - Trash
       components:
       - BreathMask
       - Edible
