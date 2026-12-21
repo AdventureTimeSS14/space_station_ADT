@@ -29,7 +29,7 @@
   - ADTRacialItems # ADT-Tweak
  # - ChiefMedicalOfficerJobTrinkets
   - GroupSpeciesBreathToolMedical
-  - ADTPersonalLoadoutCivilian # ADT-Tweak personal
+  - ADTPersonalLoadoutMedical # ADT-Tweak personal
   - ADTPersonalLoadoutPlushie # ADT-Tweak personal
 
 - type: roleLoadout
@@ -61,7 +61,7 @@
   - ADTRacialItems # ADT-Tweak
  # - MedicalDoctorJobTrinkets
   - GroupSpeciesBreathToolMedical
-  - ADTPersonalLoadoutCivilian # ADT-Tweak personal
+  - ADTPersonalLoadoutMedical # ADT-Tweak personal
   - ADTPersonalLoadoutPlushie # ADT-Tweak personal
 
 - type: roleLoadout
@@ -87,7 +87,7 @@
   - ADTRacialItems # ADT-Tweak
   # - MedicalInternJobTrinkets
   - GroupSpeciesBreathToolMedical
-  - ADTPersonalLoadoutCivilian # ADT-Tweak personal
+  - ADTPersonalLoadoutMedical # ADT-Tweak personal
   - ADTPersonalLoadoutPlushie # ADT-Tweak personal
 
 - type: roleLoadout
@@ -114,7 +114,7 @@
   - ADTRacialItems # ADT-Tweak
  # - ChemistJobTrinkets
   - GroupSpeciesBreathToolMedical
-  - ADTPersonalLoadoutCivilian # ADT-Tweak personal
+  - ADTPersonalLoadoutMedical # ADT-Tweak personal
   - ADTPersonalLoadoutPlushie # ADT-Tweak personal
 
 - type: roleLoadout
@@ -147,5 +147,5 @@
   - ADTRacialItems # ADT-Tweak
  # - ParamedicJobTrinkets
   - GroupSpeciesBreathToolMedical
-  - ADTPersonalLoadoutCivilian # ADT-Tweak personal
+  - ADTPersonalLoadoutMedical # ADT-Tweak personal
   - ADTPersonalLoadoutPlushie # ADT-Tweak personal

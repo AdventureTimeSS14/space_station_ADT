@@ -1,0 +1,30 @@
+<BoxContainer xmlns="https://spacestation14.io"
+                xmlns:customControls="clr-namespace:Content.Client.Administration.UI.CustomControls"
+                Margin="4 2 4 4"
+                HorizontalExpand="True">
+    <PanelContainer StyleClasses="BackgroundPanel" HorizontalExpand="True">
+        <BoxContainer Orientation="Vertical"
+                      HorizontalExpand="True"
+                      Margin="6 4"
+                      SeparationOverride="4">
+            <BoxContainer Orientation="Horizontal" SeparationOverride="6">
+                <TextureRect Name="CorporationIcon" MinSize="32 32" SetSize="32 32" Stretch="KeepAspectCentered" />
+                <Label Name="CorporationLabel" HorizontalExpand="True" ClipText="True" />
+                <RichTextLabel Name="ReputationLabel" HorizontalAlignment="Right" />
+            </BoxContainer>
+            <BoxContainer Orientation="Horizontal">
+                <BoxContainer Orientation="Vertical" HorizontalExpand="True">
+                    <RichTextLabel Name="RewardLabel"/>
+                    <Label Name="RiskBonusLabel" StyleClasses="LabelSubText" Visible="False" />
+                    <RichTextLabel Name="ManifestLabel"/>
+                </BoxContainer>
+                <BoxContainer Orientation="Vertical" MinWidth="120" Margin="0 0 10 0">
+                    <RichTextLabel Name="TimestampLabel" HorizontalAlignment="Right" />
+                    <RichTextLabel Name="IdLabel" HorizontalAlignment="Right" />
+                </BoxContainer>
+            </BoxContainer>
+            <customControls:HSeparator Margin="0 4"/>
+            <RichTextLabel Name="NoticeLabel" />
+        </BoxContainer>
+    </PanelContainer>
+</BoxContainer>
