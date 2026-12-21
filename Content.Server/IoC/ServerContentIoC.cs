@@ -97,6 +97,7 @@ internal static class ServerContentIoC
         deps.Register<DiscordLink>();
         deps.Register<DiscordChatLink>();
         deps.Register<DiscordChatIdentityManager>(); // ADT-Tweak
+        deps.Register<DiscordChatMentionManager>(); // ADT-Tweak
         IoCManager.Register<TTSManager>(); // ADT-Tweak
         IoCManager.Register<IDiscordBanInfoSender, DiscordBanInfoSender>(); //ADT Tweak: логи банов для диса
         IoCManager.Register<ExportManager>(); // ADT Export
