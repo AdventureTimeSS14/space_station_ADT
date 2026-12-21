@@ -20,8 +20,8 @@ namespace Content.Server.Chat.Managers
 
         void TrySendOOCMessage(ICommonSession player, string message, OOCChatType type);
 
-        void SendHookOOC(string sender, string message);
-        void SendHookAdmin(string sender, string message);
+        void SendHookOOC(string sender, string message, string? title = null, bool showDiscordTag = true); // ADT-Tweak
+        void SendHookAdmin(string sender, string message, string? title = null, bool showDiscordTag = true); // ADT-Tweak
         void SendAdminAnnouncement(string message, AdminFlags? flagBlacklist = null, AdminFlags? flagWhitelist = null);
         void SendAdminAnnouncementColor(string message, AdminFlags? flagBlacklist = null, AdminFlags? flagWhitelist = null, Color? colorOverrid = null, string? audioPath = null, float audioVolume = 0); // ADT-Tweak
         void SendAdminAnnouncementMessage(ICommonSession player, string message, bool suppressLog = true);
