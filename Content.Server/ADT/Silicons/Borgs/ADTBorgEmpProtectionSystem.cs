@@ -15,7 +15,7 @@ public sealed partial class ADTBorgEmpProtectionSystem : EntitySystem
 
         SubscribeLocalEvent<ADTBorgEmpProtectionComponent, EmpPulseEvent>(OnEmpPulse);
         SubscribeLocalEvent<EmpDisabledComponent, ComponentStartup>(OnEmpDisabled);
-        SubscribeLocalEvent<EmpDisabledComponent, EmpDisabledRemovedEvent>(OnEmpEnabled);
+        SubscribeLocalEvent<BorgChassisComponent, EmpDisabledRemovedEvent>(OnEmpEnabled);
     }
 
     private void OnEmpPulse(Entity<ADTBorgEmpProtectionComponent> ent, ref EmpPulseEvent args)
@@ -25,8 +25,7 @@ public sealed partial class ADTBorgEmpProtectionSystem : EntitySystem
 
     private void OnEmpDisabled(Entity<EmpDisabledComponent> ent, ref ComponentStartup args)
     {
-        if (!HasComp<ADTBorgEmpProtectionComponent>(ent.Owner)
-            || !TryComp<BorgChassisComponent>(ent.Owner, out var chassis)
+        if (!TryComp<BorgChassisComponent>(ent.Owner, out var chassis)
             || !chassis.Active)
         {
             return;
@@ -35,15 +34,11 @@ public sealed partial class ADTBorgEmpProtectionSystem : EntitySystem
         _borg.DisableAllModules((ent.Owner, chassis));
     }
 
-    private void OnEmpEnabled(Entity<EmpDisabledComponent> ent, ref EmpDisabledRemovedEvent args)
+    private void OnEmpEnabled(Entity<BorgChassisComponent> ent, ref EmpDisabledRemovedEvent args)
     {
-        if (!HasComp<ADTBorgEmpProtectionComponent>(ent.Owner)
-            || !TryComp<BorgChassisComponent>(ent.Owner, out var chassis)
-            || !chassis.Active)
-        {
+        if (!ent.Comp.Active)
             return;
-        }
 
-        _borg.InstallAllModules((ent.Owner, chassis));
+        _borg.InstallAllModules(ent.AsNullable());
     }
 }

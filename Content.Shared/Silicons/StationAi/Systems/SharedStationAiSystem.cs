@@ -247,7 +247,7 @@ public abstract partial class SharedStationAiSystem : EntitySystem
             ReturnAiFromRemoteDevice(item);
             // ADT-Tweak end
 
-            if (!_slots.TryInsert(args.Args.Target.Value, targetHolder.Slot, item, args.User, excludeUserAudio: true))
+            if (!_slots.TryInsert(args.Args.Target.Value, targetHolder.Slot, item, args.User, excludeUserAudio: true)) // ADT-Tweak
             {
                 return;
             }
@@ -266,7 +266,7 @@ public abstract partial class SharedStationAiSystem : EntitySystem
             ReturnAiFromRemoteDevice(item);
             // ADT-Tweak end
 
-            if (!_slots.TryInsert(ent.Owner, ent.Comp.Slot, item, args.User, excludeUserAudio: true))
+            if (!_slots.TryInsert(ent.Owner, ent.Comp.Slot, item, args.User, excludeUserAudio: true)) // ADT-Tweak
             {
                 return;
             }
@@ -285,7 +285,7 @@ public abstract partial class SharedStationAiSystem : EntitySystem
             && TryComp<AiRemoteControllerComponent>(connected, out var controller)
             && controller.AiHolder == ai)
         {
-            RaiseLocalEvent(connected, new ReturnMindIntoAiEvent { Key = RemoteDevicesUiKey.Key }, true);
+            RaiseLocalEvent(connected, new ReturnMindIntoAiEvent { Key = RemoteDevicesUiKey.Key, RewriteLaws = false }, true);
             return;
         }
 
@@ -295,7 +295,7 @@ public abstract partial class SharedStationAiSystem : EntitySystem
             if (remote.AiHolder != ai)
                 continue;
 
-            RaiseLocalEvent(device, new ReturnMindIntoAiEvent { Key = RemoteDevicesUiKey.Key }, true);
+            RaiseLocalEvent(device, new ReturnMindIntoAiEvent { Key = RemoteDevicesUiKey.Key, RewriteLaws = false }, true);
             return;
         }
     }

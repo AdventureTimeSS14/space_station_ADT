@@ -156,7 +156,7 @@ public sealed class AiRemoteControlSystem : SharedAiRemoteControlSystem
 
     private void OnReturnMindIntoAi(Entity<AiRemoteControllerComponent> entity, ref ReturnMindIntoAiEvent args)
     {
-        if (entity.Comp.AiHolder.HasValue && !entity.Comp.Transient)
+        if (args.RewriteLaws && entity.Comp.AiHolder.HasValue && !entity.Comp.Transient)
             RewriteLaws(entity.Owner, entity.Comp.AiHolder.Value);
 
         ReturnMindIntoAi(entity.Owner);
@@ -510,6 +510,12 @@ public sealed class AiRemoteControlSystem : SharedAiRemoteControlSystem
     {
         var fromSource = _borg.TryGetBorgBrain(from, out var fromBrain) ? fromBrain : from;
         var toSource = _borg.TryGetBorgBrain(to, out var toBrain) ? toBrain : to;
+
+        if (fromSource != from && !_lawSystem.CanSyncLaws(from)
+            || toSource != to && !_lawSystem.CanSyncLaws(to))
+        {
+            return;
+        }
 
         if (!TryComp<SiliconLawProviderComponent>(fromSource, out var fromLawsComp))
             return;

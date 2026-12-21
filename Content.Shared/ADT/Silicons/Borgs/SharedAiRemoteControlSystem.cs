@@ -41,7 +41,11 @@ public abstract class SharedAiRemoteControlSystem : EntitySystem
 
     protected virtual void OnRemoteControlEnded(EntityUid device) { }
 }
-public sealed partial class ReturnMindIntoAiEvent : InstantActionEvent { public RemoteDevicesUiKey Key; }
+public sealed partial class ReturnMindIntoAiEvent : InstantActionEvent
+{
+    public RemoteDevicesUiKey Key;
+    public bool RewriteLaws = true;
+}
 
 [Serializable, NetSerializable]
 public enum RemoteDevicesUiKey : byte

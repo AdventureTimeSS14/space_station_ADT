@@ -1,5 +1,6 @@
 using Content.Server.CrewManifest;
 using Content.Server.Station.Systems;
+using Content.Shared.ADT.Silicons.Borgs.Components;
 using Content.Shared.CrewManifest;
 using Content.Shared.GameTicking;
 using Content.Shared.Mind;
@@ -66,7 +67,7 @@ public sealed class ADTSiliconCrewManifestSystem : EntitySystem
                 continue;
             }
 
-            TryRegisterSilicon(uid, args.Station, BorgJobId);
+            TryRegisterSilicon(uid, args.Station, BorgJobId, out _);
         }
 
         var cores = EntityQueryEnumerator<StationAiCoreComponent>();
@@ -78,7 +79,7 @@ public sealed class ADTSiliconCrewManifestSystem : EntitySystem
                 continue;
             }
 
-            TryRegisterSilicon(held.Value, args.Station, StationAiJobId);
+            TryRegisterSilicon(held.Value, args.Station, StationAiJobId, out _);
         }
 
         foreach (var record in _siliconManifestRecords.Values)
@@ -139,6 +140,13 @@ public sealed class ADTSiliconCrewManifestSystem : EntitySystem
 
     private void OnMindAdded(Entity<MindContainerComponent> ent, ref MindAddedMessage args)
     {
+        if (HasComp<BorgChassisComponent>(ent.Owner)
+            && args.TransferEntity is { } previous
+            && HasComp<StationAiHeldComponent>(previous))
+        {
+            return;
+        }
+
         RegisterCrewSilicon(ent.Owner);
     }
 
@@ -148,13 +156,31 @@ public sealed class ADTSiliconCrewManifestSystem : EntitySystem
         if (!_siliconManifestRecords.TryGetValue(mindId, out var record))
             return;
 
-        if (args.TransferEntity is { } transfer
-            && (HasComp<BorgChassisComponent>(transfer) || HasComp<StationAiHeldComponent>(transfer)))
-        {
+        if (args.TransferEntity is { } transfer && ShouldPreserveRecord(record, transfer))
             return;
-        }
 
         RemoveRecord(mindId, record);
+    }
+
+    private bool ShouldPreserveRecord(SiliconCrewManifestRecord record, EntityUid transfer)
+    {
+        if (record.JobId == StationAiJobId)
+        {
+            if (TryComp<AiRemoteControllerComponent>(transfer, out _))
+                return true;
+
+            return HasComp<StationAiHeldComponent>(transfer)
+                && _station.GetOwningStation(transfer) == record.Station;
+        }
+
+        if (record.JobId == BorgJobId)
+        {
+            return HasComp<BorgChassisComponent>(transfer)
+                && IsValidSiliconEntity(transfer, BorgJobId)
+                && _station.GetOwningStation(transfer) == record.Station;
+        }
+
+        return false;
     }
 
     private void OnAiHeld(Entity<StationAiHeldComponent> ent, ref ComponentStartup args)
@@ -189,35 +215,90 @@ public sealed class ADTSiliconCrewManifestSystem : EntitySystem
         var station = _station.GetOwningStation(uid);
 
         if (HasComp<BorgChassisComponent>(uid))
+        {
+            if (TryComp<AiRemoteControllerComponent>(uid, out var controller) && controller.AiHolder != null)
+                return;
+
             RegisterSiliconOnStation(uid, BorgJobId, station);
+        }
         else if (HasComp<StationAiHeldComponent>(uid))
+        {
             RegisterSiliconOnStation(uid, StationAiJobId, station);
+        }
     }
 
     private void RegisterSiliconOnStation(EntityUid uid, ProtoId<JobPrototype> jobId, EntityUid? station)
     {
-        if (station is not { } stationId || !TryRegisterSilicon(uid, stationId, jobId))
+        if (!_mind.TryGetMind(uid, out var mindId, out _))
             return;
+
+        if (station is not { } stationId)
+        {
+            if (_siliconManifestRecords.TryGetValue(mindId, out var record) && record.JobId == jobId)
+                RemoveRecord(mindId, record);
+
+            return;
+        }
+
+        if (!TryRegisterSilicon(uid, stationId, jobId, out var previousStation))
+            return;
+
+        if (previousStation is { } previous && previous != stationId)
+            _crewManifest.RefreshCrewManifest(previous);
 
         _crewManifest.RefreshCrewManifest(stationId);
     }
 
-    private bool TryRegisterSilicon(EntityUid uid, EntityUid station, ProtoId<JobPrototype> jobId)
+    private bool TryRegisterSilicon(EntityUid uid, EntityUid station, ProtoId<JobPrototype> jobId, out EntityUid? previousStation)
     {
-        if (jobId == BorgJobId
-            && (!TryComp<BorgChassisComponent>(uid, out var chassis)
-                || chassis.BrainEntity == null
-                || !_npcFaction.IsMember(uid, NanoTrasenFactionId)))
-        {
-            return false;
-        }
+        previousStation = null;
 
-        if (!IsCrewSiliconMind(uid, jobId, out var mindId) || _siliconManifestRecords.ContainsKey(mindId))
+        if (!IsValidSiliconEntity(uid, jobId) || !IsCrewSiliconMind(uid, jobId, out var mindId))
             return false;
+
+        if (_siliconManifestRecords.TryGetValue(mindId, out var existing))
+        {
+            if (existing.JobId != jobId)
+                return false;
+
+            var entry = BuildSiliconEntry(uid, existing.Job);
+            var stationChanged = existing.Station != station;
+            if (!stationChanged && EntriesEqual(existing.Entry, entry))
+                return false;
+
+            previousStation = stationChanged ? existing.Station : null;
+            _siliconManifestRecords[mindId] = existing with { Station = station, Entry = entry };
+            return true;
+        }
 
         var job = _prototypes.Index(jobId);
         _siliconManifestRecords.Add(mindId, new SiliconCrewManifestRecord(station, jobId, job, BuildSiliconEntry(uid, job)));
         return true;
+    }
+
+    private bool IsValidSiliconEntity(EntityUid uid, ProtoId<JobPrototype> jobId)
+    {
+        if (jobId == BorgJobId)
+        {
+            if (!TryComp<BorgChassisComponent>(uid, out var chassis)
+                || chassis.BrainEntity == null
+                || !_npcFaction.IsMember(uid, NanoTrasenFactionId))
+            {
+                return false;
+            }
+
+            return !TryComp<AiRemoteControllerComponent>(uid, out var controller) || controller.AiHolder == null;
+        }
+
+        return jobId == StationAiJobId && HasComp<StationAiHeldComponent>(uid);
+    }
+
+    private static bool EntriesEqual(CrewManifestEntry a, CrewManifestEntry b)
+    {
+        return a.Name == b.Name
+            && a.JobTitle == b.JobTitle
+            && a.JobIcon == b.JobIcon
+            && a.JobPrototype == b.JobPrototype;
     }
 
     private void RemoveRecord(EntityUid mindId, SiliconCrewManifestRecord record)
@@ -230,12 +311,22 @@ public sealed class ADTSiliconCrewManifestSystem : EntitySystem
 
     private void OnRenamed(ref EntityRenamedEvent args)
     {
-        if ((!HasComp<BorgChassisComponent>(args.Uid) && !HasComp<StationAiHeldComponent>(args.Uid))
+        var isBorg = HasComp<BorgChassisComponent>(args.Uid);
+        var isAi = HasComp<StationAiHeldComponent>(args.Uid);
+        if ((!isBorg && !isAi)
             || !_mind.TryGetMind(args.Uid, out var mindId, out _)
-            || !_siliconManifestRecords.TryGetValue(mindId, out var record))
+            || !_siliconManifestRecords.TryGetValue(mindId, out var record)
+            || (record.JobId == BorgJobId && !isBorg)
+            || (record.JobId == StationAiJobId && !isAi))
+        {
+            return;
+        }
+
+        var entry = BuildSiliconEntry(args.Uid, record.Job);
+        if (EntriesEqual(record.Entry, entry))
             return;
 
-        _siliconManifestRecords[mindId] = record with { Entry = BuildSiliconEntry(args.Uid, record.Job) };
+        _siliconManifestRecords[mindId] = record with { Entry = entry };
         _crewManifest.RefreshCrewManifest(record.Station);
     }
 

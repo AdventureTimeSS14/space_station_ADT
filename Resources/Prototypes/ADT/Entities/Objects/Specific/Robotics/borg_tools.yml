@@ -32,7 +32,7 @@
 - type: entity
   parent: JetpackXenoborg
   name: experimental jetpack
-  description: An experimental borg jetpack. It drains the power cell while active.
+  description: An experimental borg jetpack. It does not drain the power cell while active.
   id: JetpackCrewBorg
   components:
   - type: Item

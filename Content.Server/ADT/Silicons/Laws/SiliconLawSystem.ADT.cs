@@ -69,13 +69,19 @@ public sealed partial class SiliconLawSystem
         return true;
     }
 
+    public bool CanSyncLaws(EntityUid borg)
+    {
+        if (HasComp<SiliconLawProviderComponent>(borg))
+            return false;
+
+        return CompOrNull<ADTBorgAiLinkComponent>(borg) is not { } link
+            || (link.AiLinkEnabled && link.LawSyncEnabled);
+    }
+
     private Entity<SiliconLawProviderComponent>? GetLawSyncTarget(EntityUid borg)
     {
-        if (HasComp<SiliconLawProviderComponent>(borg)
-            || CompOrNull<ADTBorgAiLinkComponent>(borg) is { } link && (!link.AiLinkEnabled || !link.LawSyncEnabled))
-        {
+        if (!CanSyncLaws(borg))
             return null;
-        }
 
         return _borg.TryGetBorgBrain(borg, out var brain)
                && TryComp(brain, out SiliconLawProviderComponent? brainLaws)
@@ -93,8 +99,10 @@ public sealed partial class SiliconLawSystem
         }
 
         if (_borg.TryGetHostBorgChassis(provider, out var chassis)
+            && CanSyncLaws(chassis)
             && TryComp<AiRemoteControllerComponent>(chassis, out var controller)
-            && controller.AiHolder is { } ai)
+            && controller.AiHolder is { } ai
+            && HasComp<SiliconLawProviderComponent>(ai))
         {
             SetLawsSilent(laws, ai);
         }
