@@ -799,7 +799,6 @@
   - type: BorgModule
     borgFitTypes:
     - borg-type-engineer
-    - borg-type-generic
     - borg-type-science
   - type: Tag
     tags:
@@ -922,6 +921,11 @@
   parent: [ BaseBorgModuleMedicalBasic, BaseProviderBorgModule ] # ADT-Tweak start
   name: first aid cyborg module
   components:
+  # ADT-Tweak start
+  - type: BorgModule
+    borgFitTypes:
+    - borg-type-medical
+  # ADT-Tweak end
   - type: Sprite
     layers:
     - state: medical
@@ -956,6 +960,11 @@
   parent: [ BaseBorgModuleMedicalBasic, BaseProviderBorgModule ] # ADT-Tweak start
   name: rescue cyborg module
   components:
+  # ADT-Tweak start
+  - type: BorgModule
+    borgFitTypes:
+    - borg-type-medical
+  # ADT-Tweak end
   - type: Sprite
     layers:
     - state: medical
@@ -1063,6 +1072,11 @@
   parent: [ BaseBorgModuleScienceBasic, BaseProviderBorgModule ] # ADT-Tweak start
   name: artifact cyborg module
   components:
+  # ADT-Tweak start
+  - type: BorgModule
+    borgFitTypes:
+    - borg-type-science
+  # ADT-Tweak end
   - type: Sprite
     layers:
     - state: science
@@ -1092,6 +1106,11 @@
   parent: [ BaseBorgModuleScienceBasic, BaseProviderBorgModule ] # ADT-Tweak start
   name: anomaly cyborg module
   components:
+  # ADT-Tweak start
+  - type: BorgModule
+    borgFitTypes:
+    - borg-type-science
+  # ADT-Tweak end
   - type: Sprite
     layers:
     - state: science
@@ -1175,6 +1194,11 @@
   parent: [ BaseBorgModuleServiceBasic, BaseProviderBorgModule ] # ADT-Tweak start
   name: musique cyborg module
   components:
+  # ADT-Tweak start
+  - type: BorgModule
+    borgFitTypes:
+    - borg-type-service
+  # ADT-Tweak end
   - type: Sprite
     layers:
     - state: service

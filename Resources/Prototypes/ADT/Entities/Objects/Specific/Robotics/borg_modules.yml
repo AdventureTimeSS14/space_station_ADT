@@ -3,6 +3,9 @@
   parent: BaseBorgModule
   abstract: true
   components:
+  - type: BorgModule
+    borgFitTypes:
+    - borg-type-security
   - type: Tag
     tags:
     - ADTBorgModuleSecurity
@@ -392,6 +395,10 @@
   name: aggressive cleaning cyborg module
   description: A janitorial module to deploy cleaning ordnance to the station. This one's been tampered with.
   components:
+  - type: BorgModule
+    borgFitTypes:
+    - borg-type-janitor
+    - borg-type-service
   - type: Sprite
     layers:
     - state: janitor
@@ -494,6 +501,9 @@
   name: comedic violence cyborg module
   description: A service module for committing VIOLENCE..... with foam.
   components:
+  - type: BorgModule
+    borgFitTypes:
+    - borg-type-service
   - type: Sprite
     layers:
     - state: service
@@ -597,6 +607,9 @@
   name: chef cyborg module
   description: A service module to allow a borg to cook delicious meals for the crew.
   components:
+  - type: BorgModule
+    borgFitTypes:
+    - borg-type-service
   - type: Sprite
     layers:
     - state: service
