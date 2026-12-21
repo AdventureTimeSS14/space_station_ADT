@@ -5,6 +5,7 @@ using System.Threading.Tasks;
 using Content.Server.Administration;
 using Content.Server.Administration.Managers;
 using Content.Server.Database;
+using Robust.Shared.Network;
 using Robust.Shared.Utility;
 
 namespace Content.Server.ADT.Discord.Chat;
@@ -20,6 +21,8 @@ public sealed class DiscordChatIdentityManager
     private readonly CancellationTokenSource _shutdown = new();
     private volatile ImmutableDictionary<ulong, DiscordChatIdentity> _identities =
         ImmutableDictionary<ulong, DiscordChatIdentity>.Empty;
+    private volatile ImmutableDictionary<NetUserId, DiscordChatIdentity> _identitiesByUserId =
+        ImmutableDictionary<NetUserId, DiscordChatIdentity>.Empty;
     private Task _initialLoad = Task.CompletedTask;
     private ISawmill _sawmill = default!;
     private int _refreshRunning;
@@ -45,6 +48,15 @@ public sealed class DiscordChatIdentityManager
 
         await _initialLoad;
         return _identities.GetValueOrDefault(discordId);
+    }
+
+    public async Task<DiscordChatIdentity?> GetIdentityAsync(NetUserId userId)
+    {
+        if (_identitiesByUserId.TryGetValue(userId, out var identity))
+            return identity;
+
+        await _initialLoad;
+        return _identitiesByUserId.GetValueOrDefault(userId);
     }
 
     private void OnAdminPermsChanged(AdminPermsChangedEventArgs args)
@@ -75,13 +87,16 @@ public sealed class DiscordChatIdentityManager
         {
             var identities = await _db.GetDiscordChatIdentitiesAsync(cancel);
             var updated = ImmutableDictionary.CreateBuilder<ulong, DiscordChatIdentity>();
+            var updatedByUserId = ImmutableDictionary.CreateBuilder<NetUserId, DiscordChatIdentity>();
 
             foreach (var identity in identities)
             {
+                updatedByUserId[identity.UserId] = identity;
                 if (ulong.TryParse(identity.DiscordId, out var discordId))
                     updated[discordId] = identity;
             }
 
+            _identitiesByUserId = updatedByUserId.ToImmutable();
             _identities = updated.ToImmutable();
         }
         catch (OperationCanceledException) when (cancel.IsCancellationRequested)
