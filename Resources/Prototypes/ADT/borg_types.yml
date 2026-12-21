@@ -31,6 +31,8 @@
   petFailureString: petting-failure-generic-cyborg
 
   addComponents:
+  - type: RadioJobIconOverride
+    iconId: JobIconSecurityOfficer
   - type: ShowMindShieldIcons
   - type: ShowJobIcons
   - type: ShowCriminalRecordIcons
@@ -57,6 +59,14 @@
   - BorgModuleAnomaly
   radioChannels:
   - Science
+
+  addComponents:
+  - type: RadioJobIconOverride
+    iconId: JobIconScientist
+  - type: LockingWhitelist
+    blacklist:
+      components:
+      - RoboticsConsole
 
   # Visual
   spriteRsi: /Textures/ADT/Mobs/Silicon/chassis.rsi

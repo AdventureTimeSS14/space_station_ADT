@@ -223,3 +223,22 @@
   - BorgModuleFlatpack
   - BorgModuleAdvancedRescue
   - BorgModuleMedgun
+
+- type: latheRecipePack
+  id: ADTStationAiBoards
+  recipes:
+  - NTDefaultCircuitBoardRecipe
+  - AsimovCircuitBoardRecipe
+  - CorporateCircuitBoardRecipe
+  - CommandmentCircuitBoardRecipe
+  - PaladinCircuitBoardRecipe
+  - LiveLetLiveCircuitBoardRecipe
+  - StationEfficiencyCircuitBoardRecipe
+  - RobocopCircuitBoardRecipe
+  - OverlordCircuitBoardRecipe
+  - GameMasterCircuitBoardRecipe
+  - ArtistCircuitBoardRecipe
+  - NutimovCircuitBoardRecipe
+  - ADTCustomLawCircuitBoard
+  - StationAiUploadCircuitboardRecipe
+  - StationAiFixerCircuitboardRecipe

@@ -10,6 +10,7 @@ using Content.Shared.Roles.Components;
 using Content.Shared.Silicons.Borgs.Components;
 using Content.Shared.Silicons.Laws;
 using Content.Shared.Silicons.Laws.Components;
+using Content.Shared.Silicons.StationAi;
 using Robust.Shared.Audio;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
@@ -79,7 +80,24 @@ public sealed partial class SiliconLawSystem
         return _borg.TryGetBorgBrain(borg, out var brain)
                && TryComp(brain, out SiliconLawProviderComponent? brainLaws)
             ? (brain, brainLaws)
-            : null;
+               : null;
+    }
+
+    private void SynchronizeLinkedLaws(EntityUid provider, List<SiliconLaw> laws)
+    {
+        if (TryComp<StationAiHeldComponent>(provider, out var held)
+            && held.CurrentConnectedEntity is { } borg
+            && GetLawSyncTarget(borg) is { } borgBrain)
+        {
+            SetLawsSilent(laws, borgBrain);
+        }
+
+        if (_borg.TryGetHostBorgChassis(provider, out var chassis)
+            && TryComp<AiRemoteControllerComponent>(chassis, out var controller)
+            && controller.AiHolder is { } ai)
+        {
+            SetLawsSilent(laws, ai);
+        }
     }
 
     private void UpdateBorgsNTLaws(List<SiliconLaw> newLaws)
