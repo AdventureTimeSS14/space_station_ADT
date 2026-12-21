@@ -119,13 +119,13 @@ public sealed partial class CrewManifestSystem : EntitySystem
     }
 
     // ADT-Tweak start
-    public void RefreshCrewManifest(EntityUid station)
+    public void RefreshCrewManifests()
     {
-        if (!HasComp<StationDataComponent>(station) || !HasComp<StationRecordsComponent>(station))
-            return;
-
-        BuildCrewManifest(station);
-        UpdateEuis(station);
+        foreach (var station in _cachedEntries.Keys.ToArray())
+        {
+            BuildCrewManifest(station);
+            UpdateEuis(station);
+        }
     }
     // ADT-Tweak end
 

@@ -1,6 +1,7 @@
 using System.Diagnostics.CodeAnalysis;
 using Content.Server.ADT.Silicons.Borgs.Components;
 using Content.Server.Administration.Logs;
+using Content.Server.CrewManifest;
 using Content.Server.Silicons.Laws;
 using Content.Shared.ADT.Silicons.Borgs;
 using Content.Shared.ADT.Silicons.Borgs.Components;
@@ -50,6 +51,7 @@ public sealed class AiRemoteControlSystem : SharedAiRemoteControlSystem
 
     [Dependency] private SharedActionsSystem _actions = default!;
     [Dependency] private SiliconLawSystem _lawSystem = default!;
+    [Dependency] private CrewManifestSystem _crewManifest = default!;
     [Dependency] private SharedBorgSystem _borg = default!;
     [Dependency] private SharedStationAiSystem _stationAiSystem = default!;
     [Dependency] private SharedMindSystem _mind = default!;
@@ -310,6 +312,8 @@ public sealed class AiRemoteControlSystem : SharedAiRemoteControlSystem
 
         if (!controller.Transient)
             RewriteLaws(brain.Value, device);
+
+        _crewManifest.RefreshCrewManifests();
     }
 
     protected override void OnRemoteControlEnded(EntityUid device)
