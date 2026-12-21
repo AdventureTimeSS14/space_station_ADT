@@ -238,7 +238,7 @@ internal sealed partial class ChatManager : IChatManager
         SendAdminAlert($"{playerName}{(antag ? " (ANTAG)" : "")} {message}");
     }
 
-    public void SendHookOOC(string sender, string message, string? title = null, bool showDiscordTag = true)
+    public void SendHookOOC(string sender, string message, string? title = null)
     {
         if (!_oocEnabled && _configurationManager.GetCVar(CCVars.DisablingOOCDisablesRelay))
         {
@@ -249,22 +249,17 @@ internal sealed partial class ChatManager : IChatManager
         var escapedMessage = FormattedMessage.EscapeText(message);
         string wrappedMessage;
 
-        if (showDiscordTag)
-        {
-            wrappedMessage = Loc.GetString("chat-manager-send-hook-ooc-wrap-message",
-                ("senderName", sender), ("message", escapedMessage));
-        }
-        else if (!string.IsNullOrEmpty(title))
+        if (!string.IsNullOrEmpty(title))
         {
             wrappedMessage = Loc.GetString("chat-manager-send-ooc-admin-wrap-message",
                 ("patronTitle", $"\\[{title}\\] "),
-                ("playerName", sender),
+                ("playerName", $"(D){sender}"),
                 ("message", escapedMessage));
         }
         else
         {
-            wrappedMessage = Loc.GetString("chat-manager-send-ooc-wrap-message",
-                ("playerName", sender), ("message", escapedMessage));
+            wrappedMessage = Loc.GetString("chat-manager-send-hook-ooc-wrap-message",
+                ("senderName", sender), ("message", escapedMessage));
         }
         // ADT-Tweak-end
 
@@ -272,27 +267,23 @@ internal sealed partial class ChatManager : IChatManager
         _adminLogger.Add(LogType.Chat, LogImpact.Low, $"Hook OOC from {sender}: {message}");
     }
 
-    public void SendHookAdmin(string sender, string message, string? title = null, bool showDiscordTag = true)
+    public void SendHookAdmin(string sender, string message, string? title = null)
     {
         var clients = _adminManager.ActiveAdmins.Select(p => p.Channel);
 
         // ADT-Tweak-start
         string wrappedMessage;
-        if (showDiscordTag)
+        if (!string.IsNullOrEmpty(title))
         {
-            wrappedMessage = Loc.GetString("chat-manager-send-hook-admin-wrap-message",
-                ("senderName", sender), ("message", FormattedMessage.EscapeText(message)));
+            wrappedMessage = Loc.GetString("chat-manager-send-admin-chat-wrap-message",
+                ("adminChannelName", Loc.GetString("chat-manager-admin-channel-name")),
+                ("playerName", $"(D){sender}\\[{title}\\]"),
+                ("message", FormattedMessage.EscapeText(message)));
         }
         else
         {
-            var senderName = sender;
-            if (!string.IsNullOrEmpty(title))
-                senderName += $"\\[{title}\\]";
-
-            wrappedMessage = Loc.GetString("chat-manager-send-admin-chat-wrap-message",
-                ("adminChannelName", Loc.GetString("chat-manager-admin-channel-name")),
-                ("playerName", senderName),
-                ("message", FormattedMessage.EscapeText(message)));
+            wrappedMessage = Loc.GetString("chat-manager-send-hook-admin-wrap-message",
+                ("senderName", sender), ("message", FormattedMessage.EscapeText(message)));
         }
         // ADT-Tweak-end
 

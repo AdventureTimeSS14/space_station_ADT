@@ -136,9 +136,9 @@ public sealed partial class DiscordChatLink : IPostInjectInit
             sender = discordName;
 
         if (isAdmin)
-            _chatManager.SendHookAdmin(sender, contents, title, !useGameIdentity);
+            _chatManager.SendHookAdmin(sender, contents, title);
         else
-            _chatManager.SendHookOOC(sender, contents, title, !useGameIdentity);
+            _chatManager.SendHookOOC(sender, contents, title);
     }
     // ADT-Tweak-end
 
