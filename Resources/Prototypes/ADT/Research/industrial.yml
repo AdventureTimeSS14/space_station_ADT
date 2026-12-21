@@ -262,8 +262,8 @@
   id: ADTStationAiSystems
   name: research-technology-adt-station-ai-systems
   icon:
-    sprite: Objects/Specific/Robotics/borgmodule.rsi
-    state: generic
+    sprite: Objects/Misc/module.rsi
+    state: std_mod
   discipline: Industrial
   tier: 3
   cost: 15000
