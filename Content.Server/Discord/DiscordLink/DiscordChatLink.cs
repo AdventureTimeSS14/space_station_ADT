@@ -6,9 +6,11 @@ using Content.Shared.CCVar;
 using Content.Shared.Chat;
 using NetCord;
 using NetCord.Gateway;
+using NetCord.Rest;
 using Robust.Server.Player;
 using Robust.Shared.Asynchronous;
 using Robust.Shared.Configuration;
+using Robust.Shared.Network;
 
 namespace Content.Server.Discord.DiscordLink;
 
@@ -16,6 +18,7 @@ public sealed partial class DiscordChatLink : IPostInjectInit
 {
     [Dependency] private DiscordLink _discordLink = default!;
     [Dependency] private DiscordChatIdentityManager _identityManager = default!; // ADT-Tweak
+    [Dependency] private DiscordChatMentionManager _mentionManager = default!; // ADT-Tweak
     [Dependency] private IConfigurationManager _configurationManager = default!;
     [Dependency] private IChatManager _chatManager = default!;
     [Dependency] private ITaskManager _taskManager = default!;
@@ -30,6 +33,7 @@ public sealed partial class DiscordChatLink : IPostInjectInit
 
     public void Initialize()
     {
+        _mentionManager.Initialize(); // ADT-Tweak
         _discordLink.OnMessageReceived += OnMessageReceived;
 
         #if DEBUG
@@ -42,6 +46,7 @@ public sealed partial class DiscordChatLink : IPostInjectInit
 
     public void Shutdown()
     {
+        _mentionManager.Shutdown(); // ADT-Tweak
         _discordLink.OnMessageReceived -= OnMessageReceived;
 
         _configurationManager.UnsubValueChanged(CCVars.OocDiscordChannelId, OnOocChannelIdChanged);
@@ -142,7 +147,7 @@ public sealed partial class DiscordChatLink : IPostInjectInit
     }
     // ADT-Tweak-end
 
-    public async void SendMessage(string message, string author, ChatChannel channel)
+    public async void SendMessage(string message, string author, ChatChannel channel, NetUserId? authorId = null)
     {
         var channelId = channel switch
         {
@@ -157,12 +162,33 @@ public sealed partial class DiscordChatLink : IPostInjectInit
             return;
         }
 
-        // @ and < are both problematic for discord due to pinging. / is sanitized solely to kneecap links to murder embeds via blunt force
-        message = message.Replace("@", "\\@").Replace("<", "\\<").Replace("/", "\\/");
+        var allowedMentions = AllowedMentionsProperties.None;
+        if (channel == ChatChannel.AdminChat && authorId != null)
+        {
+            // ADT-Tweak-start
+            var identity = await _identityManager.GetIdentityAsync(authorId.Value);
+            ulong? discordId = identity != null && ulong.TryParse(identity.DiscordId, out var parsedId)
+                ? parsedId
+                : null;
+            var formatted = _mentionManager.FormatMessage(discordId, message);
+            message = formatted.Content;
+            allowedMentions = new AllowedMentionsProperties
+            {
+                Everyone = formatted.Everyone,
+                AllowedUsers = formatted.UserIds,
+                AllowedRoles = formatted.RoleIds,
+            };
+            // ADT-Tweak-end
+        }
+        else
+        {
+            // @ and < are both problematic for discord due to pinging. / is sanitized solely to kneecap links to murder embeds via blunt force
+            message = message.Replace("@", "\\@").Replace("<", "\\<").Replace("/", "\\/");
+        }
 
         try
         {
-            await _discordLink.SendMessageAsync(channelId.Value, $"**{channel.GetString()}**: `{author}`: {message}");
+            await _discordLink.SendMessageAsync(channelId.Value, $"**{channel.GetString()}**: `{author}`: {message}", allowedMentions);
         }
         catch (Exception e)
         {
