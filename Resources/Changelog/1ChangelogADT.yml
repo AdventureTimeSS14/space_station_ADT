@@ -18725,3 +18725,9 @@ Entries:
     id: 2216
     pr_number: 3841
     time: '2026-12-21T06:58:38Z'
+  - author: Kerfus
+    changes:
+      - {message: Исправлена нанопаста. Теперь она может лечить КПБ., type: Fix}
+    id: 2217
+    pr_number: 3839
+    time: '2026-12-21T07:01:23Z'
