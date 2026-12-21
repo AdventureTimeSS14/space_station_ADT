@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-4.0",
+  "copyright": "Taken from the files linked on https://wiki.adventurestation.ru/Корпорации_и_организации",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "nanotrasen"
+    },
+    {
+      "name": "interdyne"
+    },
+    {
+      "name": "nakamura"
+    },
+    {
+      "name": "sirius"
+    },
+    {
+      "name": "cybersun"
+    },
+    {
+      "name": "gorlex"
+    },
+    {
+      "name": "kosmologistika"
+    },
+    {
+      "name": "hephaestus"
+    },
+    {
+      "name": "biotech"
+    },
+    {
+      "name": "syndicate"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+<BoxContainer xmlns="https://spacestation14.io"
+              Orientation="Vertical"
+              HorizontalExpand="True"
+              VerticalExpand="True"
+              Margin="6"
+              SeparationOverride="6">
+    <RichTextLabel Name="EmptyLabel" Text="{Loc 'adt-cargo-reputation-no-corporations'}" Visible="False" />
+    <ScrollContainer Name="CorporationsScroll" HScrollEnabled="False" VerticalExpand="True" HorizontalExpand="True">
+        <BoxContainer Name="Corporations" Orientation="Vertical" SeparationOverride="8" HorizontalExpand="True" Margin="0 0 4 0" />
+    </ScrollContainer>
+</BoxContainer>

@@ -1,24 +1,24 @@
+using Content.Shared.ADT.Cargo.Prototypes;
+using Robust.Shared.Prototypes;
+
 namespace Content.Server.ADT.Economy;
 
 [RegisterComponent]
-public sealed partial class StationCategorySurgeComponent : Component
+public sealed partial class StationCorporationSurgeComponent : Component
 {
-    public Dictionary<string, float> Multipliers = new();
+    public Dictionary<ProtoId<CargoCorporationPrototype>, float> Multipliers = new();
 }
 
 [RegisterComponent]
-public sealed partial class CargoCategorySurgeRuleComponent : Component
+public sealed partial class CargoCorporationSurgeRuleComponent : Component
 {
     public EntityUid? Station;
 
-    public readonly List<string> Categories = new();
+    public ProtoId<CargoCorporationPrototype>? Corporation;
 
     public int Percent;
 
     public bool Expensive;
-
-    [DataField]
-    public int MaxCategories = 3;
 
     [DataField]
     public float ExpensiveProbability = 0.5f;
