@@ -702,6 +702,7 @@
   targetNode: snowman
   category: construction-category-structures
   placementMode: SnapgridCenter
+  canRotate: true
   objectType: Structure
   canBuildInImpassable: false
   conditions:
@@ -716,6 +717,7 @@
   targetNode: snowmansmall
   category: construction-category-structures
   placementMode: SnapgridCenter
+  canRotate: true
   objectType: Structure
   canBuildInImpassable: false
   conditions:
