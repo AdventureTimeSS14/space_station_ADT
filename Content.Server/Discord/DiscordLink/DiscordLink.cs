@@ -283,22 +283,54 @@ public sealed partial class DiscordLink : IPostInjectInit
         });
     }
 
+    // ADT-Tweak
+    public Task AddReactionAsync(ulong channelId, ulong messageId, string emoji)
+    {
+        if (_client == null)
+            return Task.CompletedTask;
+
+        return _client.Rest.AddMessageReactionAsync(
+            channelId,
+            messageId,
+            new ReactionEmojiProperties(emoji));
+    }
+
+    // ADT-Tweak
+    public Task ReplyAsync(Message message, string text)
+    {
+        if (_client == null)
+            return Task.CompletedTask;
+
+        return message.ReplyAsync(new ReplyMessageProperties
+        {
+            Content = text,
+            AllowedMentions = AllowedMentionsProperties.None,
+            FailIfNotExists = false,
+        });
+    }
+
     public async IAsyncEnumerable<GuildUser> GetGuildUsersAsync(
         [System.Runtime.CompilerServices.EnumeratorCancellation] CancellationToken cancellationToken = default)
     {
         if (_client == null)
             yield break;
 
-        await foreach (var user in _client.Rest.GetGuildUsersAsync(_guildId).WithCancellation(cancellationToken))
+        await foreach (var user in _client.Rest.GetGuildUsersAsync(_guildId)
+                           .WithCancellation(cancellationToken))
+        {
             yield return user;
+        }
     }
 
-    public async Task<IReadOnlyList<Role>?> GetGuildRolesAsync(CancellationToken cancellationToken = default)
+    public async Task<IReadOnlyList<Role>?> GetGuildRolesAsync(
+        CancellationToken cancellationToken = default)
     {
         if (_client == null)
             return null;
 
-        return await _client.Rest.GetGuildRolesAsync(_guildId, cancellationToken: cancellationToken);
+        return await _client.Rest.GetGuildRolesAsync(
+            _guildId,
+            cancellationToken: cancellationToken);
     }
 
     #endregion
