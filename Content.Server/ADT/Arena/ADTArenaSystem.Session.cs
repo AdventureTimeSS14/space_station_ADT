@@ -1,9 +1,12 @@
 using System.Linq;
+using Content.Server.Ghost;
 using Content.Shared.ADT.Arena;
 using Content.Shared.ADT.Arena.Components;
 using Content.Shared.ADT.InconnuOS;
 using Content.Shared.Atmos.Components;
+using Content.Shared.Body;
 using Content.Shared.Damage.Systems;
+using Content.Shared.Gibbing;
 using Content.Shared.Light.Components;
 using Content.Shared.Mind;
 using Content.Shared.Mind.Components;
@@ -29,11 +32,15 @@ public sealed partial class ADTArenaSystem
 
         SubscribeLocalEvent<ADTArenaPlayerComponent, DamageChangedEvent>(OnPlayerDamaged);
         SubscribeLocalEvent<ADTArenaPlayerComponent, MobStateChangedEvent>(OnPlayerMobState);
+        SubscribeLocalEvent<ADTArenaPlayerComponent, MindRemovedMessage>(OnPlayerMindRemoved);
         SubscribeLocalEvent<ADTArenaPlayerComponent, ComponentShutdown>(OnPlayerShutdown);
 
         SubscribeLocalEvent<ADTArenaAvatarComponent, ADTArenaExitActionEvent>(OnExitAction);
         SubscribeLocalEvent<ADTArenaAvatarComponent, PlayerDetachedEvent>(OnAvatarDetached);
+        SubscribeLocalEvent<ADTArenaAvatarComponent, BeingGibbedEvent>(OnAvatarGibbed, before: [typeof(BodySystem)]);
         SubscribeLocalEvent<ADTArenaAvatarComponent, ComponentShutdown>(OnAvatarShutdown);
+
+        SubscribeLocalEvent<GhostAttemptHandleEvent>(OnGhostAttempt);
     }
 
     private void OnLaunchMessage(Entity<ADTArenaConsoleComponent> ent, ref ADTArenaLaunchMessage args)
@@ -473,6 +480,31 @@ public sealed partial class ADTArenaSystem
     {
         if (args.Player.Status == SessionStatus.Disconnected && ent.Comp.Player is { } player)
             Detach(player);
+    }
+
+    private void OnAvatarGibbed(Entity<ADTArenaAvatarComponent> ent, ref BeingGibbedEvent args)
+    {
+        if (ent.Comp.Player is { } player && _mind.TryGetMind(player, out var mindId, out var mind) && mind.VisitingEntity == ent.Owner)
+            _mind.UnVisit(mindId, mind);
+    }
+
+    private void OnGhostAttempt(GhostAttemptHandleEvent args)
+    {
+        if (args.Handled
+            || !TryComp<ADTArenaAvatarComponent>(args.Mind.VisitingEntity, out var avatar)
+            || avatar.Player is not { } player)
+            return;
+
+        Detach(player);
+
+        args.Handled = true;
+        args.Result = true;
+    }
+
+    private void OnPlayerMindRemoved(Entity<ADTArenaPlayerComponent> ent, ref MindRemovedMessage args)
+    {
+        if (!TerminatingOrDeleted(ent))
+            Detach(ent);
     }
 
     private void OnPlayerDamaged(Entity<ADTArenaPlayerComponent> ent, ref DamageChangedEvent args)
