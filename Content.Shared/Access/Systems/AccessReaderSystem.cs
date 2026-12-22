@@ -2,6 +2,7 @@ using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Text;
 using Content.Shared.Access.Components;
+using Content.Shared.ADT.Access;
 using Content.Shared.DeviceLinking.Events;
 using Content.Shared.Emag.Systems;
 using Content.Shared.Examine;
@@ -205,6 +206,11 @@ public sealed partial class AccessReaderSystem : EntitySystem
     /// <param name="reader">Optional reader from the target entity</param>
     public bool IsAllowed(EntityUid user, EntityUid target, AccessReaderComponent? reader = null)
     {
+        // ADT-Tweak-Start
+        if (HasComp<ADTAccessDeniedComponent>(user))
+            return false;
+        // ADT-Tweak-End
+
         if (!Resolve(target, ref reader, false))
             return true;
 
