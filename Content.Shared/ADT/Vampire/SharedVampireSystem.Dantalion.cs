@@ -17,7 +17,6 @@ using Content.Shared.DoAfter;
 using Content.Shared.FixedPoint;
 using Content.Shared.Humanoid;
 using Content.Shared.IdentityManagement;
-using Content.Shared.Mindshield.Components;
 using Content.Shared.Popups;
 using Content.Shared.Stealth;
 using Content.Shared.Stealth.Components;
@@ -52,10 +51,16 @@ public abstract partial class SharedVampireSystem
     private bool CanBeEnthralled(EntityUid target)
     {
         return !HasComp<VampireComponent>(target)
-            && !HasComp<MindShieldComponent>(target)
+            && !IsMindShielded(target)
             && !HasComp<BibleUserComponent>(target)
             && !HasComp<ChaplainComponent>(target)
             && HasComp<HumanoidProfileComponent>(target);
+    }
+
+    private bool IsMindShielded(EntityUid target)
+    {
+        MindShield.GetMindshieldStatus(target, out var isMindshielded, out _);
+        return isMindshielded;
     }
 
     private void OnEnthrall(Entity<VampireComponent> ent, ref VampireEnthrallActionEvent args)
