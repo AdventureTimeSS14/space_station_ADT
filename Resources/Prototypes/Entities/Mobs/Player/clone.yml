@@ -105,6 +105,7 @@
   - Hushed
   - Touchy
   - CharacterFlavor
+  - ADTCursed
   # ADT-fix-clone-end
   eventComponents:
   - Damageable # Sprites and damage modifier
