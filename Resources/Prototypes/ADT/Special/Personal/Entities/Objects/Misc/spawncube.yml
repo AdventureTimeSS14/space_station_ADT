@@ -1,0 +1,33 @@
+- type: entity
+  parent: BaseItem
+  abstract: true
+  name: spawn cube
+  description: A cube that can transform into a different form.
+  suffix: Personal
+  id: ADTBaseSpawnCube
+  components:
+  - type: Item
+    size: Tiny
+  - type: Sprite
+    sprite: Objects/Misc/monkeycube.rsi
+    state: wrapper
+    sound:
+      path: /Audio/Effects/unwrap.ogg
+
+- type: entity
+  parent: ADTBaseSpawnCube
+  name: spawn cube
+  description: A cube that can transform into a different form.
+  suffix: Personal
+  id: ADTSpawnCubeGlideBelt
+  components:
+  - type: Item
+    size: Tiny
+  - type: Sprite
+    sprite: Objects/Misc/monkeycube.rsi
+    state: wrapper
+  - type: SpawnItemsOnUse
+    items:
+      - id: ADTClothingBeltStorageGlide
+    sound:
+      path: /Audio/Effects/unwrap.ogg

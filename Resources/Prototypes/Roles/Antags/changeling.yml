@@ -29,6 +29,10 @@
     color: Red
     sound: /Audio/Ambience/Antag/changeling_start.ogg
   components: # When updating components, remember to copy the changes over to MobLing !!!!!
+  # ADT-Tweak start
+  - type: ADTVirusImmune
+    absolute: true
+  # ADT-Tweak end
   - type: ChangelingDevour
   - type: ChangelingIdentity
   - type: ChangelingTransform
@@ -74,6 +78,10 @@
   mindRoles:
   - MindRoleChangeling
   components:
+  # ADT-Tweak start
+  - type: ADTVirusImmune
+    absolute: true
+  # ADT-Tweak end
   # meteor!
   - type: PolymorphOnTrigger
     polymorph: ChangelingMeteor

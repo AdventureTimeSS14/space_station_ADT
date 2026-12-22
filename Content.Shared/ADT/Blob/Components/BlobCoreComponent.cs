@@ -168,6 +168,103 @@ public sealed partial class BlobCoreComponent : Component
                 }
             }
         },
+        {
+            BlobChemType.SynchronousMesh, new DamageSpecifier()
+            {
+                DamageDict = new Dictionary<ProtoId<DamageTypePrototype>, FixedPoint2>
+                {
+                    { "Structural", 150 },
+                    { "Blunt", 5 },
+                }
+            }
+        },
+        {
+            BlobChemType.NetworkedFibers, new DamageSpecifier()
+            {
+                DamageDict = new Dictionary<ProtoId<DamageTypePrototype>, FixedPoint2>
+                {
+                    { "Structural", 150 },
+                    { "Blunt", 12 },
+                    { "Heat", 12 },
+                }
+            }
+        },
+        {
+            BlobChemType.BlobSorium, new DamageSpecifier()
+            {
+                DamageDict = new Dictionary<ProtoId<DamageTypePrototype>, FixedPoint2>
+                {
+                    { "Structural", 150 },
+                    { "Blunt", 14 },
+                    { "Slash", 4 },
+                }
+            }
+        },
+        {
+            BlobChemType.EnergizedJelly, new DamageSpecifier()
+            {
+                DamageDict = new Dictionary<ProtoId<DamageTypePrototype>, FixedPoint2>
+                {
+                    { "Structural", 150 },
+                    { "Asphyxiation", 14 },
+                }
+            }
+        },
+        {
+            BlobChemType.PressurizedSlime, new DamageSpecifier()
+            {
+                DamageDict = new Dictionary<ProtoId<DamageTypePrototype>, FixedPoint2>
+                {
+                    { "Structural", 150 },
+                    { "Blunt", 8 },
+                    { "Asphyxiation", 8 },
+                }
+            }
+        },
+        {
+            BlobChemType.RadioactiveGel, new DamageSpecifier()
+            {
+                DamageDict = new Dictionary<ProtoId<DamageTypePrototype>, FixedPoint2>
+                {
+                    { "Structural", 150 },
+                    { "Poison", 8 },
+                    { "Blunt", 6 },
+                    { "Radiation", 6 },
+                }
+            }
+        },
+        {
+            BlobChemType.ReplicatingFoam, new DamageSpecifier()
+            {
+                DamageDict = new Dictionary<ProtoId<DamageTypePrototype>, FixedPoint2>
+                {
+                    { "Structural", 150 },
+                    { "Blunt", 14 },
+                    { "Slash", 4 },
+                }
+            }
+        },
+        {
+            BlobChemType.ShiftingFragments, new DamageSpecifier()
+            {
+                DamageDict = new Dictionary<ProtoId<DamageTypePrototype>, FixedPoint2>
+                {
+                    { "Structural", 150 },
+                    { "Blunt", 14 },
+                    { "Slash", 4 },
+                }
+            }
+        },
+        {
+            BlobChemType.DistributedNeurons, new DamageSpecifier()
+            {
+                DamageDict = new Dictionary<ProtoId<DamageTypePrototype>, FixedPoint2>
+                {
+                    { "Structural", 150 },
+                    { "Poison", 14 },
+                }
+            }
+        },
     };
 
     #endregion
@@ -187,6 +284,15 @@ public sealed partial class BlobCoreComponent : Component
         {BlobChemType.SinewyTendons, Color.FromHex("#690f53")},
         {BlobChemType.CorrosiveSlime, Color.FromHex("#9cae6b")},
         {BlobChemType.CryogenicPoison, Color.FromHex("#5282ae")},
+        {BlobChemType.SynchronousMesh, Color.FromHex("#65ADA2")},
+        {BlobChemType.NetworkedFibers, Color.FromHex("#4F4441")},
+        {BlobChemType.BlobSorium, Color.FromHex("#808000")},
+        {BlobChemType.EnergizedJelly, Color.FromHex("#EFD65A")},
+        {BlobChemType.PressurizedSlime, Color.FromHex("#AAAABB")},
+        {BlobChemType.RadioactiveGel, Color.FromHex("#2476f0")},
+        {BlobChemType.ReplicatingFoam, Color.FromHex("#7B5A57")},
+        {BlobChemType.ShiftingFragments, Color.FromHex("#C8963C")},
+        {BlobChemType.DistributedNeurons, Color.FromHex("#E88D5D")},
     };
 
     [DataField]
@@ -325,5 +431,14 @@ public enum BlobChemType : byte
     SinewyTendons,
     ChainCoating,
     CorrosiveSlime,
-    CryogenicPoison
+    CryogenicPoison,
+    SynchronousMesh,
+    NetworkedFibers,
+    BlobSorium,
+    EnergizedJelly,
+    PressurizedSlime,
+    RadioactiveGel,
+    ReplicatingFoam,
+    ShiftingFragments,
+    DistributedNeurons
 }

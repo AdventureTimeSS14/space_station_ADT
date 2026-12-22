@@ -173,6 +173,11 @@
     blacklist:
       components:
         - ProtectedGrid
+    # ADT-Tweak-Start
+    apcBlacklist:
+      tags:
+        - ADTPowerEventImmune
+    # ADT-Tweak-End
 
 
 - type: entity
@@ -424,6 +429,9 @@
   - type: PowerGridCheckRule
     endSound:
       collection: ADTPowerOn
+    apcBlacklist:
+      tags:
+        - ADTPowerEventImmune
   - type: GameRule
     delay: null
     # ADT End

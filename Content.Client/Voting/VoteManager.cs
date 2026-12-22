@@ -192,6 +192,7 @@ namespace Content.Client.Voting
             for (var i = 0; i < message.Options.Length; i++)
             {
                 existingVote.Entries[i].Votes = message.Options[i].votes;
+                existingVote.Entries[i].Disabled = i < message.DisabledOptions.Length && message.DisabledOptions[i]; // ADT-Tweak
             }
 
             if (@new && _popupContainer != null)
@@ -259,6 +260,7 @@ namespace Content.Client.Voting
         {
             public string Text { get; }
             public int Votes { get; set; }
+            public bool Disabled { get; set; } // ADT-Tweak
 
             public VoteEntry(string text)
             {
