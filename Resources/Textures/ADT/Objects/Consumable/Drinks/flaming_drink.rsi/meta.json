@@ -1,0 +1,29 @@
+{
+    "version": 1,
+    "license": "CC-BY-SA-3.0",
+    "copyright": "Sprited by Inconnu(discord:inconnu1337)",
+    "size": {
+        "x": 32,
+        "y": 32
+    },
+    "states": [
+        {
+            "name": "narrow",
+            "delays": [
+                [0.12, 0.12, 0.12, 0.12, 0.12, 0.12]
+            ]
+        },
+        {
+            "name": "medium",
+            "delays": [
+                [0.12, 0.12, 0.12, 0.12, 0.12, 0.12]
+            ]
+        },
+        {
+            "name": "wide",
+            "delays": [
+                [0.12, 0.12, 0.12, 0.12, 0.12, 0.12]
+            ]
+        }
+    ]
+}

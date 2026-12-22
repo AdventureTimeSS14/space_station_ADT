@@ -41,6 +41,7 @@ public sealed partial class StrengthSystem : EntitySystem
         base.Initialize();
 
         SubscribeLocalEvent<StrengthComponent, MapInitEvent>(OnMapInit);
+        SubscribeLocalEvent<StartingStrengthComponent, MapInitEvent>(OnStartingStrengthMapInit);
         SubscribeLocalEvent<StrengthComponent, SexChangedEvent>(OnSexChanged);
         SubscribeLocalEvent<StrengthComponent, CloningEvent>(OnCloning);
         SubscribeLocalEvent<StrengthComponent, GetUserMeleeDamageEvent>(OnGetUserMeleeDamage);
@@ -255,8 +256,16 @@ public sealed partial class StrengthSystem : EntitySystem
         RefreshEffects((ent, ent.Comp));
     }
 
+    private void OnStartingStrengthMapInit(Entity<StartingStrengthComponent> ent, ref MapInitEvent args)
+    {
+        SetLevel(ent.Owner, ent.Comp.Level, false);
+    }
+
     private void OnMapInit(Entity<StrengthComponent> ent, ref MapInitEvent args)
     {
+        if (HasComp<StartingStrengthComponent>(ent))
+            return;
+
         var sex = TryComp<HumanoidProfileComponent>(ent, out var profile) ? profile.Sex : Sex.Male;
         SetLevel(ent.AsNullable(), GetBaseLevel(ent.Comp, sex), false);
     }

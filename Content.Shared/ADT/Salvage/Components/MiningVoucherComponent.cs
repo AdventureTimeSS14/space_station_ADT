@@ -48,6 +48,8 @@ public sealed partial class MiningVoucherComponent : Component
     [DataField]
     public MiningVoucherTypeDropPlace TypeDropPlace = MiningVoucherTypeDropPlace.Default;
 
+    [DataField]
+    public EntProtoId Portal = "ADTDeliveryPortal";
 }
 
 [Serializable, NetSerializable]
@@ -60,7 +62,8 @@ public enum MiningVoucherUiKey : byte
 public enum MiningVoucherTypeDrop : byte
 {
     Default,
-    Rocket
+    Rocket,
+    Portal
 }
 
 [Serializable, NetSerializable]
