@@ -100,6 +100,11 @@ public sealed partial class NukeopsRuleComponent : Component
     /// </summary>
     [DataField]
     public SoundSpecifier GreetSoundNotification = new SoundPathSpecifier("/Audio/Ambience/Antag/nukeops_start.ogg");
+
+    // ADT-tweak-start
+    [DataField]
+    public SoundSpecifier? ArmMusic;
+    // ADT-tweak-end
 }
 
 public enum WinType : byte
