@@ -18818,3 +18818,10 @@ Entries:
     id: 2222
     pr_number: 3847
     time: '2026-12-22T15:29:52Z'
+  - author: Inconnu
+    changes:
+      - {message: 'Крысиный король больше не может призывать крыс, сидя в вентиляции
+          или шкафу.', type: Fix}
+    id: 2223
+    pr_number: 3850
+    time: '2026-12-22T16:11:48Z'
