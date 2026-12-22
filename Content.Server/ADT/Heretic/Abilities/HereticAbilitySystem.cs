@@ -36,7 +36,6 @@ using Robust.Shared.Audio;
 using Content.Shared.Mobs.Components;
 using Robust.Shared.Prototypes;
 using Content.Server.Heretic.EntitySystems;
-using Content.Server.ADT.Heretic.EntitySystems;
 using Content.Server.Actions;
 using Content.Server.Body.Components;
 using Content.Server.Body.Systems;
@@ -112,7 +111,6 @@ public sealed partial class HereticAbilitySystem : SharedHereticAbilitySystem
     [Dependency] private MovementSpeedModifierSystem _modifier = default!;
     [Dependency] private InventorySystem _inventory = default!;
     [Dependency] private SleepingSystem _sleep = default!;
-    [Dependency] private HereticTrackTargetSystem _trackTarget = default!;
 
     private static readonly ProtoId<HereticRitualPrototype> BladeBladeRitual = "BladeBlade";
     private static readonly SoundPathSpecifier LivingHeartBeatSound = new("/Audio/ADT/Heretic/heartbeat.ogg");
@@ -342,7 +340,6 @@ public sealed partial class HereticAbilitySystem : SharedHereticAbilitySystem
                 _aud.PlayGlobal(LivingHeartBeatSound, target.Value, AudioParams.Default.WithVolume(-distance * LivingHeartSoundDropoff)); // steep dropoff so it's more impactful when they're close
 
             RaiseNetworkEvent(new LivingHeartArrowEvent(targetMapCoords, LivingHeartArrowDuration), uid);
-            _trackTarget.ShowBeam(uid, target.Value);
         }
 
         Popup.PopupEntity(loc, uid, uid, PopupType.Medium);
