@@ -73,8 +73,15 @@ public abstract partial class SharedVampireSystem
         if (ent.Comp.VampireOwner is { } vampire && TryComp<ThrallOwnerComponent>(vampire, out var owner) && TryRemoveThrall(owner, ent))
             Dirty(vampire, owner);
 
-        if (!TerminatingOrDeleted(ent))
-            Eye.RefreshVisibilityMask(ent.Owner);
+        if (TerminatingOrDeleted(ent))
+            return;
+
+        Eye.RefreshVisibilityMask(ent.Owner);
+        OnThrallFreed(ent);
+    }
+
+    protected virtual void OnThrallFreed(EntityUid thrall)
+    {
     }
 
     private void OnOwnerDamaged(Entity<ThrallOwnerComponent> ent, ref DamageModifyEvent args)
