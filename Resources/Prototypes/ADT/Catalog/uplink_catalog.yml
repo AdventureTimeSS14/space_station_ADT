@@ -786,23 +786,11 @@
     - UplinkImplants
 
 - type: listing
-  id: ADTUplinkAutoSurgeon
-  name: uplink-autosurgeon-name
-  description: uplink-autosurgeon-desc
-  productEntity: ADTSyndicateAutoSurgeonFlatpack
-  conditions:
-    - !type:ListingLimitedStockCondition
-      stock: 1
-  cost: {}
-  categories:
-    - UplinkImplants
-
-- type: listing
   id: ADTUplinkSandevistanImplant
   name: uplink-sandevistan-implant-name
   description: uplink-sandevistan-implant-desc
   icon: { sprite: ADT/Implants/sandevistan.rsi, state: icon}
-  productEntity: ADTSandevistanImplant
+  productEntity: ADTAutoImplanterSandevistan
   discountDownTo:
     Telecrystal: 8
   cost:

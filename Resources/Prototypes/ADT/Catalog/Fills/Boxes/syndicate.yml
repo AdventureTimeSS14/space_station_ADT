@@ -15,14 +15,27 @@
   parent: BoxCardboard
   id: ADTBoxMantisDaggers
   name: mantis daggers box
-  description: A pair of mantis dagger implants, one for each arm.
+  description: A pair of mantis dagger autoimplanters, one for each arm.
   components:
   - type: EntityTableContainerFill
     containers:
       storagebase: !type:AllSelector
         children:
-        - id: ADTMantisDaggerLeftImplant
-        - id: ADTMantisDaggerRightImplant
+        - id: ADTAutoImplanterMantisDaggerLeft
+        - id: ADTAutoImplanterMantisDaggerRight
+
+- type: entity
+  parent: BoxCardboard
+  id: ADTBoxMantisDaggersERT
+  name: ERT mantis daggers box
+  description: A pair of mantis dagger autoimplanters, one for each arm.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: ADTERTAutoImplanterMantisDaggerLeft
+        - id: ADTERTAutoImplanterMantisDaggerRight
 
 - type: entity
   parent: BoxCardboard
@@ -42,8 +55,7 @@
     containers:
       storagebase: !type:AllSelector
         children:
-        - id: ADTSyndicateAutoSurgeonFlatpack
-        - id: ADTSandevistanImplant
-        - id: ADTMantisDaggerLeftImplant
-        - id: ADTMantisDaggerRightImplant
+        - id: ADTAutoImplanterSandevistan
+        - id: ADTAutoImplanterMantisDaggerLeft
+        - id: ADTAutoImplanterMantisDaggerRight
         - id: ADTClothingOuterDavidsJacketValid
