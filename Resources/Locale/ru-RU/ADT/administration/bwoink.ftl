@@ -1,4 +1,8 @@
 ahelp-user-tag-title = Причина обращения:
+ahelp-user-tag-placeholder = Выберите причину обращения…
+ahelp-user-tag-required = Сначала выберите причину обращения.
+ahelp-admin-tag-title = Изменить тег обращения:
+ahelp-tag-filter-all = Все теги
 ahelp-user-type-tag-1 = Другое
 ahelp-user-type-tag-2 = Жалоба
 ahelp-user-type-tag-3 = Вопрос
