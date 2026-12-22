@@ -47,7 +47,7 @@
     - WeaponDrozdBlueshield
     - WeaponTonfaBlueshield
     typeDropPlace: ThisPlace
-    typeDrop: Rocket
+    typeDrop: Portal
 
 - type: entity
   parent: BaseItem
@@ -72,7 +72,7 @@
     - WeaponR22Rodent
     - WeaponCentcomStockdegen
     typeDropPlace: ThisPlace
-    typeDrop: Rocket
+    typeDrop: Portal
 
 - type: entity
   parent: BaseItem
@@ -97,7 +97,7 @@
     - WeaponHoSMultiphase
     - WeaponHoSBat
     typeDropPlace: ThisPlace
-    typeDrop: Rocket
+    typeDrop: Portal
 
 - type: entity
   parent: BaseItem
@@ -146,7 +146,7 @@
     - ADTWeaponSecMk58
     - ADTWeaponLaserSecPistol
     typeDropPlace: ThisPlace
-    typeDrop: Rocket
+    typeDrop: Portal
 
 - type: entity
   parent: BaseItem
@@ -170,7 +170,8 @@
     - ADTClothingOuterHardsuitSyndie
     - ADTClothingModsuitBackSyndicate
     typeDropPlace: ThisPlace
-    typeDrop: Rocket
+    typeDrop: Portal
+    portal: ADTDeliveryPortalRed
 
 - type: entity
   parent: BaseItem
@@ -196,7 +197,8 @@
     - ADTClothingEliteHardsuitBackSyndicateCommander
     - ADTSyndicateCommanderModSet
     typeDropPlace: ThisPlace
-    typeDrop: Rocket
+    typeDrop: Portal
+    portal: ADTDeliveryPortalRed
 
 - type: entity
   parent: BaseItem
@@ -222,7 +224,8 @@
     - ADTClothingEliteHardsuitBackSyndicateMedic
     - ADTSyndicateMedicModSet
     typeDropPlace: ThisPlace
-    typeDrop: Rocket
+    typeDrop: Portal
+    portal: ADTDeliveryPortalRed
 
 - type: entity
   parent: BaseItem
@@ -246,7 +249,7 @@
     - ADTDeathSquadHardsuitSet
     - ADTCharonModSet
     typeDropPlace: ThisPlace
-    typeDrop: Rocket
+    typeDrop: Portal
 
 - type: entity
   parent: BaseItem
@@ -270,7 +273,7 @@
     - ADTERTLeaderHardsuitSet
     - ADTERTLeaderModSet
     typeDropPlace: ThisPlace
-    typeDrop: Rocket
+    typeDrop: Portal
 
 - type: entity
   parent: BaseItem
@@ -294,7 +297,7 @@
     - ADTERTSecurityHardsuitSet
     - ADTERTSecurityModSet
     typeDropPlace: ThisPlace
-    typeDrop: Rocket
+    typeDrop: Portal
 
 - type: entity
   parent: BaseItem
@@ -318,7 +321,7 @@
     - ADTERTEngineerHardsuitSet
     - ADTERTEngineerModSet
     typeDropPlace: ThisPlace
-    typeDrop: Rocket
+    typeDrop: Portal
 
 - type: entity
   parent: BaseItem
@@ -342,7 +345,7 @@
     - ADTERTMedicalHardsuitSet
     - ADTERTMedicalModSet
     typeDropPlace: ThisPlace
-    typeDrop: Rocket
+    typeDrop: Portal
 
 - type: entity
   parent: BaseItem
