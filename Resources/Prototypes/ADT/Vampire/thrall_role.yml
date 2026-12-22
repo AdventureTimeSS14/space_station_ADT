@@ -1,0 +1,39 @@
+- type: antag
+  id: VampireThrall
+  name: roles-antag-vampire-thrall-name
+  antagonist: true
+  setPreference: false
+  objective: roles-antag-vampire-thrall-objective
+  guides: [ Vampires ]
+  tags:
+  - OnStation
+  - Converted
+
+- type: entity
+  parent: BaseMindRoleAntag
+  id: MindRoleVampireThrall
+  name: Vampire Thrall Role
+  components:
+  - type: MindRole
+    antagPrototype: VampireThrall
+    roleType: TeamAntagonist
+    subtype: roles-antag-vampire-thrall-name
+  - type: VampireThrallRole
+  - type: RoleBriefing
+    briefing: thrall-briefing
+
+- type: entity
+  parent: BaseTargetObjective
+  id: VampireThrallServeObjective
+  description: Your master's word is law.
+  components:
+  - type: Objective
+    difficulty: 1
+    issuer: Vampire
+    icon:
+      sprite: ADT/Vampire/Interface/Actions/actions_vampire.rsi
+      state: enthrall
+  - type: TargetObjective
+    title: objective-condition-vampire-thrall-title
+  - type: KeepAliveCondition
+  - type: VampireThrallObjective
