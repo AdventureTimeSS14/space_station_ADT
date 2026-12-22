@@ -8,6 +8,7 @@
 // Modified by Adventure Time SS14 in 2026
 
 using Content.Shared.ADT.Chaplain.Components;
+using Content.Shared.ADT.HolyDamage;
 using Content.Shared.ADT.Vampire.Components;
 using Content.Shared.Bible.Components;
 using Content.Shared.Body;
@@ -136,8 +137,13 @@ public abstract partial class SharedVampireSystem
         if (!TryUseBlood(ent, args.BloodCost))
             return;
 
+        var cursed = RemComp<ADTCursedComponent>(target);
+        if (cursed)
+            RemComp<HolyAffectedComponent>(target);
+
         MakeUnholy(target);
         var thrall = EnsureComp<ThrallComponent>(target);
+        thrall.Cursed = cursed;
         thrall.VampireOwner = ent.Owner;
         thrall.CollectiveMind = owner.CollectiveMind;
         Language.AddSpokenLanguage(target, owner.CollectiveMind);

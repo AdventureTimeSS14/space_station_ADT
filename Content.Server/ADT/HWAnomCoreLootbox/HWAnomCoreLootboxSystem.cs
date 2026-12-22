@@ -18,6 +18,7 @@ public sealed class HWAnomCoreLootboxSystem : EntitySystem
     [Dependency] private BodySystem _body = default!;
     [Dependency] private EntityWhitelistSystem _whitelist = default!;
     [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private OrganRelationSystem _organRelation = default!;
     [Dependency] private PopupSystem _popup = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private SharedDoAfterSystem _doAfter = default!;
@@ -99,6 +100,9 @@ public sealed class HWAnomCoreLootboxSystem : EntitySystem
         {
             if (organ.Comp.Category is not { } category || !outcome.LostOrgans.Contains(category))
                 continue;
+
+            if (HasComp<ChildOrganComponent>(organ))
+                _organRelation.Orphan(organ.Owner);
 
             _transform.AttachToGridOrMap(organ);
             removed = true;

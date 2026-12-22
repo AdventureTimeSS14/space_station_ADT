@@ -14,10 +14,7 @@
   - type: SolutionContainerVisuals
     maxFillLevels: 2
     inHandsMaxFillLevels: 1
-  # ADT-Tweak-Start
-  - type: ADTFlamingDrink
-    flameOffset: 0.03125, 0.0625
-  # ADT-Tweak-End
+  - type: ADTFlamingDrink # ADT-Tweak
   - type: FitsInDispenser
     solution: drink
   - type: Destructible

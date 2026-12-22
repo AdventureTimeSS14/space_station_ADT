@@ -20,8 +20,11 @@ public sealed partial class VampireSystem
 
     private void OnThrallEnslaved(Entity<VampireComponent> vampire, ref VampireThrallEnslavedEvent args)
     {
-        if (TryComp<ThrallOwnerComponent>(vampire, out var owner) && Mind.TryGetMind(args.Thrall, out var mindId, out var mind))
+        if (TryComp<ThrallOwnerComponent>(vampire, out var owner)
+            && TryComp<ThrallComponent>(args.Thrall, out var thrall)
+            && Mind.TryGetMind(args.Thrall, out var mindId, out var mind))
         {
+            thrall.Mind = mindId;
             RemoveThrallRole((mindId, mind));
             _role.MindAddRole(mindId, owner.ThrallMindRole, mind, true);
             Mind.TryAddObjective(mindId, mind, owner.ThrallObjective);
@@ -43,13 +46,15 @@ public sealed partial class VampireSystem
         _targetObjective.SetTarget(ent, vampireMind);
     }
 
-    protected override void OnThrallFreed(EntityUid thrall)
+    protected override void OnThrallFreed(Entity<ThrallComponent> thrall)
     {
-        if (!Mind.TryGetMind(thrall, out var mindId, out var mind))
+        if (thrall.Comp.Mind is not { } mindId || !TryComp<MindComponent>(mindId, out var mind))
             return;
 
         RemoveThrallRole((mindId, mind));
-        _antag.SendBriefing(thrall, Loc.GetString("thrall-freed"), Color.LightGreen, null);
+
+        if (PlayerManager.TryGetSessionById(mind.UserId, out var session))
+            _antag.SendBriefing(session, Loc.GetString("thrall-freed"), Color.LightGreen, null);
     }
 
     private void RemoveThrallRole(Entity<MindComponent> mind)

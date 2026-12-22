@@ -1,10 +1,8 @@
-using System.Numerics;
 using Content.Shared.Chemistry.Reagent;
 using Content.Shared.FixedPoint;
 using Content.Shared.Metabolism;
 using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
-using Robust.Shared.Utility;
 
 namespace Content.Shared.ADT.FlamingDrinks;
 
@@ -34,10 +32,10 @@ public sealed partial class ADTFlamingDrinkComponent : Component
     public Color LightColor = Color.FromHex("#3D8BFF");
 
     [DataField]
-    public float LightRadius = 2f;
+    public float LightRadius = 1.5f;
 
     [DataField]
-    public float LightEnergy = 1f;
+    public float LightEnergy = 0.6f;
 
     [DataField]
     public float ClumsySpillChance = 0.5f;
@@ -46,10 +44,7 @@ public sealed partial class ADTFlamingDrinkComponent : Component
     public float ClumsyFireStacks = 1f;
 
     [DataField]
-    public SpriteSpecifier Flame = new SpriteSpecifier.Rsi(new ResPath("ADT/Objects/Consumable/Drinks/flaming_drink.rsi"), "flame");
-
-    [DataField]
-    public Vector2 FlameOffset = new(0.03125f, 0.125f);
+    public ProtoId<ADTFlamingDrinkVisualsPrototype> Visuals = "ADTFlamingDrink";
 }
 
 public enum ADTFlamingDrinkLayers : byte

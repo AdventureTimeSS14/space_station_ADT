@@ -83,7 +83,14 @@ public sealed class ADTLockerClimberSystem : EntitySystem
                 return false;
 
             _transform.DropNextTo(user, ent.Owner);
-            return _storage.TryCloseStorage(ent, user);
+            if (!_storage.TryCloseStorage(ent, user))
+                return false;
+
+            if (ent.Comp.Contents.Contains(user))
+                return true;
+
+            _storage.OpenStorage(ent.Owner, user);
+            return false;
         }
 
         if (!_storage.Insert(user, ent, ent.Comp))

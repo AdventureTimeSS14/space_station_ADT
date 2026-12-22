@@ -98,7 +98,7 @@ public sealed partial class SchizophreniaSystem
 
     private void OnStartedFollowing(Entity<HallucinationComponent> ent, ref EntityStartedFollowingEvent args)
     {
-        if (!HasComp<GhostComponent>(args.Follower) || TerminatingOrDeleted(ent.Comp.Ent))
+        if (!HasComp<GhostComponent>(args.Follower) || TerminatingOrDeleted(ent.Comp.Ent) || _hallucinationQuery.HasComp(ent.Comp.Ent))
             return;
 
         _follower.StartFollowingEntity(args.Follower, ent.Comp.Ent);

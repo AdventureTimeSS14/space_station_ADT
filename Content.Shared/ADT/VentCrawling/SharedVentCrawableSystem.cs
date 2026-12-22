@@ -8,6 +8,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
+using System.Numerics;
 using Content.Shared.Actions;
 using Content.Shared.Atmos.Piping.Binary.Components;
 using Content.Shared.Body;
@@ -19,6 +20,7 @@ using Content.Shared.Movement.Events;
 using Content.Shared.ADT.VentCrawling.Components;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Containers;
+using Robust.Shared.Map;
 using Robust.Shared.Physics.Components;
 using Robust.Shared.Physics.Systems;
 using Robust.Shared.Timing;
@@ -265,8 +267,14 @@ public sealed class SharedVentCrawableSystem : EntitySystem
                     holder.Progress = 0;
             }
 
-            if (holder.NextTube == null)
+            if (holder.NextTube is not { } nextTube)
                 continue;
+
+            if (IsClosedValve(nextTube))
+            {
+                CancelSegment(uid, holder);
+                continue;
+            }
 
             holder.Progress += frameTime / holder.Speed;
 
@@ -319,7 +327,7 @@ public sealed class SharedVentCrawableSystem : EntitySystem
             return false;
         }
 
-        if (TryComp<GasValveComponent>(nextTube, out var valve) && !valve.Open)
+        if (IsClosedValve(nextTube.Value))
         {
             holder.CurrentDirection = Direction.Invalid;
             return false;
@@ -328,6 +336,21 @@ public sealed class SharedVentCrawableSystem : EntitySystem
         holder.CurrentDirection = direction;
         holder.NextTube = nextTube;
         return true;
+    }
+
+    private bool IsClosedValve(EntityUid tube)
+    {
+        return TryComp<GasValveComponent>(tube, out var valve) && !valve.Open;
+    }
+
+    private void CancelSegment(EntityUid uid, VentCrawlerHolderComponent holder)
+    {
+        holder.NextTube = null;
+        holder.Progress = 0;
+        holder.CurrentDirection = Direction.Invalid;
+
+        if (holder.CurrentTube is { } tube)
+            _xformSystem.SetCoordinates(uid, new EntityCoordinates(tube, Vector2.Zero));
     }
 
     private void MoveToNextTube(EntityUid uid, VentCrawlerHolderComponent holder)

@@ -7,6 +7,7 @@
 // Ported from Wega (https://github.com/wega-team/ss14-wega).
 // Modified by Adventure Time SS14 in 2026
 
+using Content.Shared.ADT.Chaplain.Components;
 using Content.Shared.ADT.HolyDamage;
 using Content.Shared.ADT.Mindshield;
 using Content.Shared.ADT.Vampire.Components;
@@ -80,7 +81,7 @@ public abstract partial class SharedVampireSystem
         OnThrallFreed(ent);
     }
 
-    protected virtual void OnThrallFreed(EntityUid thrall)
+    protected virtual void OnThrallFreed(Entity<ThrallComponent> thrall)
     {
     }
 
@@ -143,6 +144,11 @@ public abstract partial class SharedVampireSystem
         RemComp<ThrallComponent>(ent);
         RemComp<HolyAffectedComponent>(ent);
         RemComp<HolySuppressionComponent>(ent);
+        RemComp<UnholyFervorComponent>(ent);
+
+        if (ent.Comp.Cursed)
+            EnsureComp<ADTCursedComponent>(ent);
+
         Stun.TryUpdateParalyzeDuration(ent, TimeSpan.FromSeconds(4));
         Popup.PopupEntity(Loc.GetString("thrall-break-control", ("name", Identity.Entity(ent, EntityManager))), ent);
     }

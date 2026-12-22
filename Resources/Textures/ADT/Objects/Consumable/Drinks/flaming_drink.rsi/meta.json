@@ -1,16 +1,28 @@
 {
     "version": 1,
     "license": "CC-BY-SA-3.0",
-    "copyright": "Taken from Paradise (ss220-space) at https://github.com/ss220-space/paradise/blob/ffd1bdf51bfdc04118f6569f0a0c23fbc722a130/icons/obj/drinks.dmi",
+    "copyright": "Sprited by Inconnu(discord:inconnu1337)",
     "size": {
         "x": 32,
         "y": 32
     },
     "states": [
         {
-            "name": "flame",
+            "name": "narrow",
             "delays": [
-                [0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1]
+                [0.12, 0.12, 0.12, 0.12, 0.12, 0.12]
+            ]
+        },
+        {
+            "name": "medium",
+            "delays": [
+                [0.12, 0.12, 0.12, 0.12, 0.12, 0.12]
+            ]
+        },
+        {
+            "name": "wide",
+            "delays": [
+                [0.12, 0.12, 0.12, 0.12, 0.12, 0.12]
             ]
         }
     ]

@@ -491,6 +491,7 @@ public sealed partial class ADTArenaSystem
     private void OnGhostAttempt(GhostAttemptHandleEvent args)
     {
         if (args.Handled
+            || !args.CanReturnGlobal
             || !TryComp<ADTArenaAvatarComponent>(args.Mind.VisitingEntity, out var avatar)
             || avatar.Player is not { } player)
             return;
