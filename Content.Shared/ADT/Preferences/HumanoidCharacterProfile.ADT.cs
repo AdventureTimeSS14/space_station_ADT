@@ -117,6 +117,20 @@ public sealed partial class HumanoidCharacterProfile
             Height = species.ClampHeight(baseProfile.Height);
         }
 
+        if ((randomizeCfg & RandomizeCfg.Voice) == 0)
+        {
+            Bark = baseProfile.Bark;
+
+            if (Species == baseProfile.Species && Sex == baseProfile.Sex)
+                Voice = baseProfile.Voice;
+
+            if (prototypeManager.TryIndex<TTSVoicePrototype>(baseProfile.TTSVoice, out var voice) && CanHaveVoice(voice, Sex, Species))
+            {
+                TTSVoice = baseProfile.TTSVoice;
+                return;
+            }
+        }
+
         var voices = prototypeManager
             .EnumeratePrototypes<TTSVoicePrototype>()
             .Where(o => CanHaveVoice(o, Sex, Species))
