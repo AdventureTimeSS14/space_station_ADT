@@ -47,3 +47,34 @@
 
 - type: Tag
   id: Chair
+
+- type: Tag
+  id: HereticBlade
+
+- type: Tag
+  id: CodexCicatrix
+
+# ADT: tags used by heretic prototypes with no upstream definition
+- type: Tag
+  id: CartridgeLionhunter
+
+- type: Tag
+  id: ForceHereticMinion
+
+- type: Tag
+  id: SharpMedal
+
+- type: Tag
+  id: Directional
+
+- type: Tag
+  id: AnchorHereticStructure
+
+- type: Tag
+  id: EldritchFlask
+
+- type: Tag
+  id: GrenadeIgnoreCosmicField
+
+- type: Tag
+  id: SoulBottle
