@@ -386,3 +386,24 @@
     typeDrop: Rocket
   - type: StaticPrice
     price: 400
+
+- type: entity
+  parent: BaseItem
+  id: ADTSuitStorageVoucher
+  name: suit voucher
+  description: Salvaged from a wrecked suit storage.
+  components:
+  - type: Sprite
+    sprite: ADT/Objects/Specific/Salvage/voucher.rsi
+    state: icon
+  - type: Item
+    size: Small
+  - type: ActivatableUI
+    key: enum.SuitStorageUiKey.Key
+  - type: UserInterface
+    interfaces:
+      enum.SuitStorageUiKey.Key:
+        type: SuitStorageBoundUserInterface
+  - type: SuitStorage
+    options: []
+    portal: ADTDeliveryPortal
