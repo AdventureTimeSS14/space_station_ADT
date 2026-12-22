@@ -55,6 +55,9 @@ public sealed partial class SiliconLawSystem
         if (!Resolve(uid, ref component))
             return false;
 
+        if (HasComp<AiRemoteBrainComponent>(uid))
+            return false;
+
         SetLaws(component.Laws, uid);
 
         if (component.Subverted)
@@ -91,20 +94,15 @@ public sealed partial class SiliconLawSystem
 
     private void SynchronizeLinkedLaws(EntityUid provider, List<SiliconLaw> laws)
     {
-        if (TryComp<StationAiHeldComponent>(provider, out var held)
-            && held.CurrentConnectedEntity is { } borg
-            && GetLawSyncTarget(borg) is { } borgBrain)
+        if (TryComp<StationAiHeldComponent>(provider, out var held))
         {
-            SetLawsSilent(laws, borgBrain);
-        }
+            UpdateBorgsNTLaws(laws);
 
-        if (_borg.TryGetHostBorgChassis(provider, out var chassis)
-            && CanSyncLaws(chassis)
-            && TryComp<AiRemoteControllerComponent>(chassis, out var controller)
-            && controller.AiHolder is { } ai
-            && HasComp<SiliconLawProviderComponent>(ai))
-        {
-            SetLawsSilent(laws, ai);
+            if (held.CurrentConnectedEntity is { } borg
+                && GetLawSyncTarget(borg) is { } borgBrain)
+            {
+                SetLawsSilent(laws, borgBrain);
+            }
         }
     }
 

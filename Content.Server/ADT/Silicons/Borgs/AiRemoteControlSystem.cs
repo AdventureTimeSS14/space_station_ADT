@@ -159,7 +159,7 @@ public sealed class AiRemoteControlSystem : SharedAiRemoteControlSystem
     private void OnReturnMindIntoAi(Entity<AiRemoteControllerComponent> entity, ref ReturnMindIntoAiEvent args)
     {
         if (args.RewriteLaws && entity.Comp.AiHolder.HasValue && !entity.Comp.Transient)
-            RewriteLaws(entity.Owner, entity.Comp.AiHolder.Value);
+            RewriteLaws(entity.Comp.AiHolder.Value, entity.Owner);
 
         ReturnMindIntoAi(entity.Owner);
     }
