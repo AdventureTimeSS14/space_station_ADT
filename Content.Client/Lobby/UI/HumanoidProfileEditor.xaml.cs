@@ -307,8 +307,11 @@ namespace Content.Client.Lobby.UI
             };
             // ADT Species Window end
 
-            InitializeBodyTypes(); // ADT-Tweak
-            InitializeHeight(); // ADT-Tweak
+            // ADT-Tweak-Start
+            InitializeBodyTypes();
+            InitializeHeight();
+            InitializeLanguages();
+            // ADT-Tweak-End
 
             #region Skin
 

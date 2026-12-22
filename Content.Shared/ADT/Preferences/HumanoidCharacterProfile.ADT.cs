@@ -289,6 +289,14 @@ public sealed partial class HumanoidCharacterProfile
         return new(this) { Bark = Bark.WithMaxVar(variation) };
     }
 
+    public HumanoidCharacterProfile WithDefaultLanguages()
+    {
+        return new(this)
+        {
+            _languages = DefaultLanguagesFor(Species),
+        };
+    }
+
     public HumanoidCharacterProfile WithLanguage(ProtoId<LanguagePrototype> language)
     {
         var proto = IoCManager.Resolve<IPrototypeManager>();
