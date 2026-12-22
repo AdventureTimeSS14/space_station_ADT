@@ -1,0 +1,6 @@
+- type: entity
+  parent: MobStatusEffectDebuff
+  id: ADTStatusEffectBreathBlocked
+  name: apnea
+  components:
+  - type: ADTBreathBlockedStatusEffect

@@ -73,11 +73,14 @@
         damage:
           Brute: -0.08
           Burn: -0.08
-      - !type:HealthChange
+      - !type:ModifyStatusEffect
         conditions:
         - !type:ReagentCondition
           reagent: ADTPerfluorodecalin
           min: 4
-        damage:
-          types:
-            Asphyxiation: 4
+        effectProto: ADTStatusEffectBreathBlocked
+        type: Update
+        time: 12
+      - !type:AdjustAddictionLevel
+        kind: Medicine
+        amount: 0.04

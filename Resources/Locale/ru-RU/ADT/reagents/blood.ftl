@@ -5,4 +5,5 @@ reagent-desc-adt-synthetic-blood-oxygen = Кровезаменитель на о
 reagent-name-adt-synthetic-blood-nitrogen = синтетическая азотная кровь
 reagent-desc-adt-synthetic-blood-nitrogen = Кровезаменитель на основе азота. Подходит только воксам.
 reagent-name-adt-perfluorodecalin = перфтордекалин
-reagent-desc-adt-perfluorodecalin = Растворитель, который насыщает ткани кислородом. В дозе от 4u заметно хуже помогает от удушья. Основа синтетической крови.
+reagent-desc-adt-perfluorodecalin = Растворитель, который насыщает ткани кислородом. В дозе от 4u останавливает дыхание. Основа синтетической крови.
+ent-ADTStatusEffectBreathBlocked = апноэ
