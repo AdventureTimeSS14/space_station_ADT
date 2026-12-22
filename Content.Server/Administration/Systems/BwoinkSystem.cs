@@ -63,6 +63,7 @@ namespace Content.Server.Administration.Systems
         private string _serverName = string.Empty;
 
         private readonly Dictionary<NetUserId, DiscordRelayInteraction> _relayMessages = new();
+        private int _relayGeneration; // ADT-Tweak
 
         private Dictionary<NetUserId, string> _oldMessageIds = new();
         private readonly Dictionary<NetUserId, Queue<DiscordRelayedData>> _messageQueues = new();
@@ -320,6 +321,7 @@ namespace Content.Server.Administration.Systems
 
             _relayMessages.Clear();
             _discordReplyTargets.Clear(); // ADT-Tweak
+            _relayGeneration++; // ADT-Tweak
         }
 
         private void OnClientTypingUpdated(BwoinkClientTypingUpdated msg, EntitySessionEventArgs args)
@@ -416,6 +418,25 @@ namespace Content.Server.Administration.Systems
 
         private async void ProcessQueue(NetUserId userId, Queue<DiscordRelayedData> messages)
         {
+            try
+            {
+                await ProcessQueueInternal(userId, messages);
+            }
+            catch (Exception e)
+            {
+                _sawmill.Error($"Failed to process Discord AHelp queue for {userId}: {e}");
+                RemoveRelayMessage(userId);
+            }
+            finally
+            {
+                _processingChannels.Remove(userId);
+            }
+        }
+
+        private async Task ProcessQueueInternal(NetUserId userId, Queue<DiscordRelayedData> messages)
+        {
+            var relayGeneration = _relayGeneration; // ADT-Tweak
+
             // Whether an embed already exists for this player
             var exists = _relayMessages.TryGetValue(userId, out var existingEmbed);
 
@@ -427,9 +448,11 @@ namespace Content.Server.Administration.Systems
             if (!exists || tooLong)
             {
                 if (tooLong)
-                    RemoveRelayMessage(userId); // ADT-Tweak
+                    _relayMessages.Remove(userId); // ADT-Tweak
 
                 var lookup = await _playerLocator.LookupIdAsync(userId);
+                if (relayGeneration != _relayGeneration) // ADT-Tweak
+                    return; // ADT-Tweak
 
                 if (lookup == null)
                 {
@@ -532,6 +555,9 @@ namespace Content.Server.Administration.Systems
                     return;
                 }
 
+                if (relayGeneration != _relayGeneration) // ADT-Tweak
+                    return; // ADT-Tweak
+
                 existingEmbed.Id = id.ToString();
                 SetDiscordReplyTarget(userId, existingEmbed.Id); // ADT-Tweak
             }
@@ -548,6 +574,11 @@ namespace Content.Server.Administration.Systems
                     RemoveRelayMessage(userId);
                     return;
                 }
+
+                if (relayGeneration != _relayGeneration) // ADT-Tweak
+                    return; // ADT-Tweak
+
+                SetDiscordReplyTarget(userId, existingEmbed.Id!); // ADT-Tweak
             }
 
             _relayMessages[userId] = existingEmbed;
@@ -588,8 +619,6 @@ namespace Content.Server.Administration.Systems
             {
                 existingEmbed.OnCall = false;
             }
-
-            _processingChannels.Remove(userId);
         }
 
         private WebhookPayload GeneratePayload(string messages, string username, string? characterName = null)

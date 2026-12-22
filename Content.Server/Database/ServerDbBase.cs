@@ -375,12 +375,24 @@ namespace Content.Server.Database
             return discordPlayer?.UserId;
         }
 
-        public async Task<DiscordChatIdentity[]> GetDiscordChatIdentitiesAsync(CancellationToken cancel)
+        public Task<DiscordChatIdentity[]> GetDiscordChatIdentitiesAsync(CancellationToken cancel)
+        {
+            return QueryDiscordChatIdentitiesAsync(null, cancel);
+        }
+
+        public async Task<DiscordChatIdentity?> GetDiscordChatIdentityAsync(string discordId, CancellationToken cancel)
+        {
+            var identities = await QueryDiscordChatIdentitiesAsync(discordId, cancel);
+            return identities.SingleOrDefault();
+        }
+
+        private async Task<DiscordChatIdentity[]> QueryDiscordChatIdentitiesAsync(string? discordId, CancellationToken cancel)
         {
             await using var db = await GetDb(cancel);
 
             var rows = await (
                 from discordUser in db.DbContext.DiscordUser
+                where discordId == null || discordUser.DiscordId == discordId
                 join player in db.DbContext.Player on discordUser.UserId equals player.UserId
                 join admin in db.DbContext.Admin on player.UserId equals admin.UserId into adminGroup
                 from admin in adminGroup.DefaultIfEmpty()

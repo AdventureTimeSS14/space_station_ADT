@@ -75,7 +75,7 @@ public sealed partial class BwoinkSystem
                 return;
             }
 
-            var identity = await _identityManager.GetIdentityAsync(message.Author.Id);
+            var identity = await _identityManager.GetCurrentIdentityAsync(message.Author.Id);
             result = await RunOnMainThread(() => SendDiscordAHelpReply(message, identity));
         }
         catch (Exception e)

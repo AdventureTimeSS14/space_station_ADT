@@ -50,6 +50,11 @@ public sealed class DiscordChatIdentityManager
         return _identities.GetValueOrDefault(discordId);
     }
 
+    public Task<DiscordChatIdentity?> GetCurrentIdentityAsync(ulong discordId)
+    {
+        return _db.GetDiscordChatIdentityAsync(discordId.ToString(), _shutdown.Token);
+    }
+
     public async Task<DiscordChatIdentity?> GetIdentityAsync(NetUserId userId)
     {
         if (_identitiesByUserId.TryGetValue(userId, out var identity))

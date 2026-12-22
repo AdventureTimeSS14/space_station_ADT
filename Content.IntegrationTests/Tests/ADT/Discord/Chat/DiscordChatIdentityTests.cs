@@ -86,5 +86,9 @@ public sealed class DiscordChatIdentityTests : GameTest
         await db.UpdateAdminDeadminnedAsync(userId, true, default);
         identity = (await db.GetDiscordChatIdentitiesAsync(default)).Single();
         Assert.That(identity.IsActiveAdmin, Is.False);
+
+        var currentIdentity = await db.GetDiscordChatIdentityAsync("123456789", default);
+        Assert.That(currentIdentity?.IsActiveAdmin, Is.False);
+        Assert.That(await db.GetDiscordChatIdentityAsync("000000000", default), Is.Null);
     }
 }
