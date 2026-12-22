@@ -27,6 +27,7 @@ namespace Content.Client.UserInterface.Systems.Ghost.Controls
         private Dictionary<string, List<GhostWarp>> _leftPlayers = [];
         private Dictionary<string, List<GhostWarp>> _aliveAntags = [];
         private Dictionary<string, List<GhostWarp>> _deadAntags = [];
+        private Dictionary<string, List<GhostWarp>> _silicons = [];
         private Dictionary<string, List<GhostWarp>> _unknown = [];
 
         private Dictionary<string, List<GhostWarp>> _places = [];
@@ -64,10 +65,12 @@ namespace Content.Client.UserInterface.Systems.Ghost.Controls
             _leftPlayers.Clear();
             _aliveAntags.Clear();
             _deadAntags.Clear();
+            _silicons.Clear();
             _unknown.Clear();
             _places.Clear();
 
             var unknownLabel = Loc.GetString("game-ticker-unknown-role");
+            var siliconLabel = Loc.GetString("department-Silicon");
 
             foreach (var warp in _originalGhostWarps)
             {
@@ -105,7 +108,9 @@ namespace Content.Client.UserInterface.Systems.Ghost.Controls
 
                 if (warp.Group.HasFlag(WarpGroup.Department))
                 {
-                    if (warp.Group.HasFlag(WarpGroup.Left))
+                    if (warp.SubGroup == siliconLabel)
+                        FilterLocalWarps(_silicons, warp, null);
+                    else if (warp.Group.HasFlag(WarpGroup.Left))
                         FilterLocalWarps(_leftPlayers, warp, null);
                     else if (warp.Group.HasFlag(WarpGroup.Dead))
                         FilterLocalWarps(_deadPlayers, warp, null);
@@ -153,7 +158,7 @@ namespace Content.Client.UserInterface.Systems.Ghost.Controls
         {
             // Добавляем проверку на наличие данных
             var hasData = _aliveAntags.Count > 0 || _deadAntags.Count > 0 ||
-                          _alivePlayers.Count > 0 ||
+                          _alivePlayers.Count > 0 || _silicons.Count > 0 ||
                           _ghostPlayers.Count > 0 || _leftPlayers.Count > 0 ||
                           _deadPlayers.Count > 0 ||
                           _unknown.Count > 0 || _places.Count > 0;
@@ -177,6 +182,7 @@ namespace Content.Client.UserInterface.Systems.Ghost.Controls
             AddButtons(_aliveAntags, "ghost-teleport-menu-antagonists-label");
             AddButtons(_deadAntags, "ghost-teleport-menu-dead-antagonists-label");
             AddButtons(_alivePlayers, "ghost-teleport-menu-alive-label");
+            AddButtons(_silicons, "ghost-teleport-menu-silicons-label");
             AddButtons(_ghostPlayers, "ghost-teleport-menu-ghosts-label");
             AddButtons(_leftPlayers, "ghost-teleport-menu-left-label", true);
             AddButtons(_deadPlayers, "ghost-teleport-menu-dead-label", true);
