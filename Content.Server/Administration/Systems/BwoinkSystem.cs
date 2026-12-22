@@ -98,6 +98,7 @@ namespace Content.Server.Administration.Systems
             Subs.CVar(_config, CCVars.AdminAhelpOverrideClientName, OnOverrideChanged, true);
             Subs.CVar(_config, CCVars.AhelpQuickInfoStartWordSize, v => _startWordMinSize = v, true);
             _sawmill = LogManager.GetSawmill("AHELP");
+            InitializeDiscordReplies(); // ADT-Tweak
 
             var defaultParams = new AHelpMessageParams(
                 string.Empty,
@@ -312,12 +313,13 @@ namespace Content.Server.Administration.Systems
             {
                 var id = interaction.Id;
                 if (id == null)
-                    return;
+                    continue; // ADT-Tweak
 
                 _oldMessageIds[user] = id;
             }
 
             _relayMessages.Clear();
+            _discordReplyTargets.Clear(); // ADT-Tweak
         }
 
         private void OnClientTypingUpdated(BwoinkClientTypingUpdated msg, EntitySessionEventArgs args)
@@ -358,7 +360,11 @@ namespace Content.Server.Administration.Systems
             RaiseNetworkEvent(new BwoinkDiscordRelayUpdated(!string.IsNullOrWhiteSpace(url)));
 
             if (url == string.Empty)
+            {
+                _webhookData = null; // ADT-Tweak
+                _discordReplyTargets.Clear(); // ADT-Tweak
                 return;
+            }
 
             // Basic sanity check and capturing webhook ID and token
             var match = DiscordRegex().Match(url);
@@ -420,13 +426,16 @@ namespace Content.Server.Administration.Systems
             // If there is no existing embed, or it is getting too long, we create a new embed
             if (!exists || tooLong)
             {
+                if (tooLong)
+                    RemoveRelayMessage(userId); // ADT-Tweak
+
                 var lookup = await _playerLocator.LookupIdAsync(userId);
 
                 if (lookup == null)
                 {
                     _sawmill.Log(LogLevel.Error,
                         $"Unable to find player for NetUserId {userId} when sending discord webhook.");
-                    _relayMessages.Remove(userId);
+                    RemoveRelayMessage(userId);
                     return;
                 }
 
@@ -510,7 +519,7 @@ namespace Content.Server.Administration.Systems
                 {
                     _sawmill.Log(LogLevel.Error,
                         $"Discord returned bad status code when posting message (perhaps the message is too long?): {request.StatusCode}\nResponse: {content}");
-                    _relayMessages.Remove(userId);
+                    RemoveRelayMessage(userId);
                     return;
                 }
 
@@ -519,11 +528,12 @@ namespace Content.Server.Administration.Systems
                 {
                     _sawmill.Log(LogLevel.Error,
                         $"Could not find id in json-content returned from discord webhook: {content}");
-                    _relayMessages.Remove(userId);
+                    RemoveRelayMessage(userId);
                     return;
                 }
 
                 existingEmbed.Id = id.ToString();
+                SetDiscordReplyTarget(userId, existingEmbed.Id); // ADT-Tweak
             }
             else
             {
@@ -535,7 +545,7 @@ namespace Content.Server.Administration.Systems
                     var content = await request.Content.ReadAsStringAsync();
                     _sawmill.Log(LogLevel.Error,
                         $"Discord returned bad status code when patching message (perhaps the message is too long?): {request.StatusCode}\nResponse: {content}");
-                    _relayMessages.Remove(userId);
+                    RemoveRelayMessage(userId);
                     return;
                 }
             }

@@ -1,5 +1,6 @@
 using System.Collections.Immutable;
 using System.Net;
+using Content.Shared.Administration;
 using Content.Shared.Database;
 using Robust.Shared.Network;
 
@@ -130,4 +131,5 @@ public sealed record DiscordChatIdentity(
     string UserName,
     string? CustomTitle,
     string? RankName,
-    bool IsActiveAdmin);
+    bool IsActiveAdmin,
+    AdminFlags AdminFlags);
