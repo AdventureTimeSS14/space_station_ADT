@@ -59,7 +59,7 @@
 #  - BorgModulePrying
   - ADTBorgModuleStorage # ADT-Tweak
   - BorgModuleTool
-  - BorgModuleConstruction
+#  - BorgModuleConstruction
   - BorgModuleRCD
   - BorgModuleCable
 
