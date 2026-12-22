@@ -18763,3 +18763,10 @@ Entries:
     id: 2220
     pr_number: 3846
     time: '2026-12-22T11:13:58Z'
+  - author: FriendlyOne
+    changes:
+      - {message: 'У каждой главы теперь есть коробка с печатью главы, а также печати
+          Одобрено и Отказано.', type: Add}
+    id: 2221
+    pr_number: 3836
+    time: '2026-12-22T14:28:09Z'
