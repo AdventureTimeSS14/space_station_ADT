@@ -10,6 +10,7 @@ using Content.Shared.Roles.Components;
 using Content.Shared.Silicons.Borgs.Components;
 using Content.Shared.Silicons.Laws;
 using Content.Shared.Silicons.Laws.Components;
+using Content.Shared.Silicons.StationAi;
 using Robust.Shared.Audio;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
@@ -54,6 +55,9 @@ public sealed partial class SiliconLawSystem
         if (!Resolve(uid, ref component))
             return false;
 
+        if (HasComp<AiRemoteBrainComponent>(uid))
+            return false;
+
         SetLaws(component.Laws, uid);
 
         if (component.Subverted)
@@ -68,18 +72,38 @@ public sealed partial class SiliconLawSystem
         return true;
     }
 
+    public bool CanSyncLaws(EntityUid borg)
+    {
+        if (HasComp<SiliconLawProviderComponent>(borg))
+            return false;
+
+        return CompOrNull<ADTBorgAiLinkComponent>(borg) is not { } link
+            || (link.AiLinkEnabled && link.LawSyncEnabled);
+    }
+
     private Entity<SiliconLawProviderComponent>? GetLawSyncTarget(EntityUid borg)
     {
-        if (HasComp<SiliconLawProviderComponent>(borg)
-            || CompOrNull<ADTBorgAiLinkComponent>(borg) is { } link && (!link.AiLinkEnabled || !link.LawSyncEnabled))
-        {
+        if (!CanSyncLaws(borg))
             return null;
-        }
 
         return _borg.TryGetBorgBrain(borg, out var brain)
                && TryComp(brain, out SiliconLawProviderComponent? brainLaws)
             ? (brain, brainLaws)
-            : null;
+               : null;
+    }
+
+    private void SynchronizeLinkedLaws(EntityUid provider, List<SiliconLaw> laws)
+    {
+        if (TryComp<StationAiHeldComponent>(provider, out var held))
+        {
+            UpdateBorgsNTLaws(laws);
+
+            if (held.CurrentConnectedEntity is { } borg
+                && GetLawSyncTarget(borg) is { } borgBrain)
+            {
+                SetLawsSilent(laws, borgBrain);
+            }
+        }
     }
 
     private void UpdateBorgsNTLaws(List<SiliconLaw> newLaws)

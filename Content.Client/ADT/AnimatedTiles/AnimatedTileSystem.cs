@@ -1,3 +1,4 @@
+using Content.Client.ADT.Shuttles.Systems;
 using Content.Shared.ADT.AnimatedTiles;
 using Content.Shared.Maps;
 using Robust.Client.GameObjects;
@@ -17,6 +18,7 @@ public sealed class AnimatedTileSystem : EntitySystem
     [Dependency] private SharedMapSystem _map = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private TurfSystem _turf = default!;
+    [Dependency] private ADTGridCloakSystem _cloak = default!;
 
     private AnimatedTileOverlay? _overlay;
 
@@ -34,7 +36,7 @@ public sealed class AnimatedTileSystem : EntitySystem
         _turf.RegisterTileDefinitions();
         BuildRegistry();
 
-        _overlay = new AnimatedTileOverlay(this, _sprite, _map, _transform);
+        _overlay = new AnimatedTileOverlay(this, _sprite, _map, _transform, _cloak);
         _overlayManager.AddOverlay(_overlay);
 
         _protoManager.PrototypesReloaded += OnPrototypesReloaded;
