@@ -79,6 +79,24 @@
         },
         {
             "name": "ADTSODOfficer"
+        },
+        {
+            "name": "Cargo"
+        },
+        {
+            "name": "Engineering"
+        },
+        {
+            "name": "Medical"
+        },
+        {
+            "name": "Science"
+        },
+        {
+            "name": "Security"
+        },
+        {
+            "name": "Service"
         }
     ]
 }

@@ -253,6 +253,27 @@ public sealed partial class EventHereticRealignment : InstantActionEvent
 public sealed partial class HereticChampionStanceEvent : HereticKnowledgeEvent;
 public sealed partial class EventHereticFuriousSteel : InstantActionEvent { }
 
+public sealed partial class HereticBladePassiveRiposteEvent : HereticKnowledgeEvent
+{
+    [DataField]
+    public float Cooldown = 20f;
+}
+
+public sealed partial class EventHereticSacraments : InstantActionEvent
+{
+    [DataField]
+    public TimeSpan Time = TimeSpan.FromSeconds(6.7);
+
+    [DataField]
+    public EntProtoId Status = "SacramentsOfPowerStatusEffect";
+}
+
+public sealed partial class EventHereticDomainExpansion : InstantActionEvent
+{
+    [DataField]
+    public float Radius = 9f;
+}
+
 // lock
 public sealed partial class EventHereticBulglarFinesse : InstantActionEvent { }
 public sealed partial class EventHereticLastRefugee : InstantActionEvent { }
@@ -389,6 +410,10 @@ public sealed partial class EventHereticCosmosPassive : HereticKnowledgeEvent;
 // side
 public sealed partial class EventHereticIceSpear : InstantActionEvent;
 
+public sealed partial class ToggleAbyssalMaskEvent : InstantActionEvent;
+
+public sealed partial class RecallItemEvent : InstantActionEvent;
+
 public sealed partial class EventHereticCleave : WorldTargetActionEvent
 {
     [DataField]
@@ -411,6 +436,18 @@ public sealed partial class EventHereticCleave : WorldTargetActionEvent
     public EntProtoId Effect = "EffectCleave";
 
     [DataField]
+    public EntProtoId SlowdownEffect = "CleaveSlowdownStatusEffect";
+
+    [DataField]
+    public TimeSpan SlowdownDuration = TimeSpan.FromSeconds(5);
+
+    [DataField]
+    public float SlowdownModifier = 0.85f;
+
+    [DataField]
+    public float SelfHealAmount = 5f;
+
+    [DataField]
     public SoundSpecifier Sound = new SoundPathSpecifier("/Audio/ADT/Heretic/blood3.ogg");
 }
 
@@ -430,6 +467,12 @@ public sealed partial class HereticAscensionVoidEvent : HereticKnowledgeEvent;
 
 public sealed partial class HereticAscensionFleshEvent : HereticKnowledgeEvent;
 
+public sealed partial class EventHereticFleshPolymorph : InstantActionEvent
+{
+    [DataField(required: true)]
+    public ProtoId<PolymorphPrototype> ProtoId;
+}
+
 public sealed partial class HereticAscensionLockEvent : HereticKnowledgeEvent;
 
 public sealed partial class HereticAscensionBladeEvent : HereticKnowledgeEvent;
@@ -437,6 +480,7 @@ public sealed partial class HereticAscensionBladeEvent : HereticKnowledgeEvent;
 public sealed partial class HereticAscensionRustEvent : HereticKnowledgeEvent;
 
 public sealed partial class HereticAscensionCosmosEvent : HereticKnowledgeEvent;
+
 #endregion
 
 public interface ITouchSpellEvent
@@ -457,7 +501,7 @@ public sealed class LaserBeamEndpointPositionEvent(NetEntity uid, MapCoordinates
 }
 
 [ImplicitDataDefinitionForInheritors]
-public abstract partial class HereticKnowledgeEvent : EntityEventArgs
+public partial class HereticKnowledgeEvent : EntityEventArgs
 {
     public EntityUid Heretic;
 

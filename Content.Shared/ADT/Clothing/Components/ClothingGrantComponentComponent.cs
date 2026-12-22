@@ -9,7 +9,7 @@ namespace Content.Shared.ADT.Clothing
         [AlwaysPushInheritance]
         public ComponentRegistry Components { get; private set; } = new();
 
-        [ViewVariables(VVAccess.ReadWrite)]
-        public bool IsActive = false;
+        [DataField]
+        public HashSet<string> Added = new();
     }
 }

@@ -3,7 +3,9 @@ using Content.Shared.Access.Components;
 using Content.Shared.ADT.Radio;
 using Content.Shared.ADT.Radio.Components;
 using Content.Shared.ADT.Radio.EntitySystems;
+using Content.Shared.ADT.Silicons.Borgs;
 using Content.Shared.Inventory;
+using Content.Shared.Silicons.Borgs.Components;
 using Content.Shared.StatusIcon;
 using Robust.Shared.Containers;
 using Robust.Shared.GameObjects;
@@ -20,6 +22,12 @@ public sealed class ServerRadioJobIconSystem : SharedRadioJobIconSystem
 
         SubscribeLocalEvent<IdCardComponent, EntInsertedIntoContainerMessage>(OnIdCardInserted);
         SubscribeLocalEvent<IdCardComponent, EntRemovedFromContainerMessage>(OnIdCardRemoved);
+        SubscribeLocalEvent<BorgSwitchableTypeComponent, AfterBorgTypeSelectEvent>(OnBorgTypeSelected);
+    }
+
+    private void OnBorgTypeSelected(Entity<BorgSwitchableTypeComponent> ent, ref AfterBorgTypeSelectEvent args)
+    {
+        UpdateRadioJobIcon(ent.Owner);
     }
 
     private void OnIdCardInserted(EntityUid uid, IdCardComponent component, EntInsertedIntoContainerMessage args)

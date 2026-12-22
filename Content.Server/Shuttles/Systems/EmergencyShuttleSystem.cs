@@ -102,6 +102,7 @@ public sealed partial class EmergencyShuttleSystem : SharedEmergencyShuttleSyste
 
     private void OnRoundCleanup(RoundRestartCleanupEvent ev)
     {
+        CleanupSyndicateBase(); // ADT-Tweak
         _roundEndCancelToken?.Cancel();
         _roundEndCancelToken = null;
     }

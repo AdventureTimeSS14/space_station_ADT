@@ -1820,3 +1820,30 @@
       head:
       - state: evilsovietbunny-equipped-HELMET
         offset: "0, 0.0625"
+
+# White_Sowt
+- type: entity
+  parent: BasePlushie
+  id: ADTPlushieHealer
+  name: plushla Healer
+  description: plushka Healer
+  suffix: Personal, White_Sowt
+  components:
+  - type: Sprite
+    sprite: ADT/Special/Personal/plushie_healer.rsi
+    state: icon
+  - type: EmitSoundOnUse
+    sound: &PlushieHealerSound
+      path: /Audio/Voice/Moth/moth_chitter.ogg
+  - type: EmitSoundOnLand
+    sound: *PlushieHealerSound
+  - type: EmitSoundOnActivate
+    sound: *PlushieHealerSound
+  - type: EmitSoundOnTrigger
+    sound: *PlushieHealerSound
+  - type: EmitSoundOnCollide
+    sound: *PlushieHealerSound
+  - type: MeleeWeapon
+    soundHit: *PlushieHealerSound
+  - type: Edible
+    useSound: *PlushieHealerSound

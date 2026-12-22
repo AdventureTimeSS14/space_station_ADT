@@ -8,13 +8,16 @@ namespace Content.Client.Lobby.UI;
 
 public sealed partial class HumanoidProfileEditor
 {
+    private void InitializeLanguages()
+    {
+        SetDefaultLanguagesButton.OnPressed += _ => SetDefaultLanguages();
+    }
+
     public void RefreshLanguages()
     {
         LanguagesList.DisposeAllChildren();
         /* TabContainer.SetTabTitle(2, Loc.GetString("humanoid-profile-editor-languages-tab"));
         Вынесено в HumanoidProfileEditor в регионе InvokeRefresh, чтобы не накладывало названия друг на друга*/
-
-        SetDefaultLanguagesButton.OnPressed += _ => SetDefaultLanguages();
 
         if (Profile == null)
             return;
@@ -79,16 +82,8 @@ public sealed partial class HumanoidProfileEditor
     {
         if (Profile == null)
             return;
-        var species = _prototypeManager.Index(Profile.Species);
-        foreach (var item in Profile.Languages)
-        {
-            Profile = Profile?.WithoutLanguage(item);
-        }
-        foreach (var item in species.DefaultLanguages)
-        {
-            Profile = Profile?.WithLanguage(item);
-        }
 
+        Profile = Profile.WithDefaultLanguages();
         SetDirty();
         RefreshLanguages();
     }
