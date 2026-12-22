@@ -6,5 +6,5 @@ namespace Content.Shared.ADT.Training;
 public sealed partial class StartingStrengthComponent : Component
 {
     [DataField]
-    public ProtoId<StrengthLevelPrototype> Level = "ADTStrengthIdeal";
+    public ProtoId<StrengthLevelPrototype> Level = "ADTStrengthStrong";
 }
