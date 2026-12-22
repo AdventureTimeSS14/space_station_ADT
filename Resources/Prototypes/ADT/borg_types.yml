@@ -32,7 +32,7 @@
 
   addComponents:
   - type: RadioJobIconOverride
-    iconId: JobIconSecurityOfficer
+    iconId: JobIconBorgSecurity
   - type: ShowMindShieldIcons
   - type: ShowJobIcons
   - type: ShowCriminalRecordIcons
@@ -62,7 +62,7 @@
 
   addComponents:
   - type: RadioJobIconOverride
-    iconId: JobIconScientist
+    iconId: JobIconBorgScience
   - type: LockingWhitelist
     blacklist:
       components:

@@ -70,7 +70,7 @@
   # ADT-Tweak start
   addComponents:
   - type: RadioJobIconOverride
-    iconId: JobIconStationEngineer
+    iconId: JobIconBorgEngineering
   - type: LockingWhitelist
     blacklist:
       components:
@@ -121,7 +121,7 @@
   # ADT-Tweak start
   addComponents:
   - type: RadioJobIconOverride
-    iconId: JobIconShaftMiner
+    iconId: JobIconBorgCargo
   # ADT-Tweak end
 
   # Visual
@@ -165,7 +165,7 @@
   # ADT-Tweak start
   addComponents:
   - type: RadioJobIconOverride
-    iconId: JobIconJanitor
+    iconId: JobIconBorgService
   # ADT-Tweak end
 
   # Visual
@@ -212,7 +212,7 @@
   addComponents:
   # ADT-Tweak start
   - type: RadioJobIconOverride
-    iconId: JobIconMedicalDoctor
+    iconId: JobIconBorgMedical
   # ADT-Tweak end
   - type: SolutionScanner
   - type: ShowHealthBars
@@ -277,7 +277,7 @@
   # ADT-Tweak start
   addComponents:
   - type: RadioJobIconOverride
-    iconId: JobIconServiceWorker
+    iconId: JobIconBorgService
   # ADT-Tweak end
 
   # Visual

@@ -117,13 +117,7 @@ public sealed class AiRemoteControlSystem : SharedAiRemoteControlSystem
     private void OnShutdown(Entity<AiRemoteControllerComponent> entity, ref ComponentShutdown args)
     {
         _actions.RemoveAction(entity.Owner, entity.Comp.BackToAiActionEntity);
-
-        if (TryComp(entity, out IntrinsicRadioTransmitterComponent? transmitter) && entity.Comp.PreviouslyTransmitterChannels != null)
-            transmitter.Channels = [.. entity.Comp.PreviouslyTransmitterChannels, ];
-
-        if (TryComp(entity, out ActiveRadioComponent? activeRadio) && entity.Comp.PreviouslyActiveRadioChannels != null)
-            activeRadio.Channels = [.. entity.Comp.PreviouslyActiveRadioChannels, ];
-
+        RestoreRadioChannels(entity.Owner, entity.Comp);
         ReturnToAi(entity.Owner);
     }
 
@@ -161,6 +155,7 @@ public sealed class AiRemoteControlSystem : SharedAiRemoteControlSystem
         if (args.RewriteLaws && entity.Comp.AiHolder.HasValue && !entity.Comp.Transient)
             RewriteLaws(entity.Comp.AiHolder.Value, entity.Owner);
 
+        RestoreRadioChannels(entity.Owner, entity.Comp);
         ReturnMindIntoAi(entity.Owner);
     }
 
@@ -346,6 +341,24 @@ public sealed class AiRemoteControlSystem : SharedAiRemoteControlSystem
 
         if (TryComp(brain, out ActiveRadioComponent? brainRadio) && activeRadio != null)
             activeRadio.Channels = [.. brainRadio.Channels];
+    }
+
+    private void RestoreRadioChannels(EntityUid device, AiRemoteControllerComponent controller)
+    {
+        if (TryComp(device, out IntrinsicRadioTransmitterComponent? transmitter)
+            && controller.PreviouslyTransmitterChannels != null)
+        {
+            transmitter.Channels = [.. controller.PreviouslyTransmitterChannels];
+        }
+
+        if (TryComp(device, out ActiveRadioComponent? activeRadio)
+            && controller.PreviouslyActiveRadioChannels != null)
+        {
+            activeRadio.Channels = [.. controller.PreviouslyActiveRadioChannels];
+        }
+
+        controller.PreviouslyTransmitterChannels = null;
+        controller.PreviouslyActiveRadioChannels = null;
     }
 
     private void OnBorgDestroyed(Entity<AiRemoteControllerComponent> entity, ref DestructionEventArgs args)

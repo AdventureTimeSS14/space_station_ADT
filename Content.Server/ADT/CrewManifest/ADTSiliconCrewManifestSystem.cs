@@ -1,5 +1,7 @@
 using Content.Server.CrewManifest;
 using Content.Server.Station.Systems;
+using Content.Shared.ADT.Radio;
+using Content.Shared.ADT.Radio.Components;
 using Content.Shared.ADT.Silicons.Borgs.Components;
 using Content.Shared.CrewManifest;
 using Content.Shared.Mind;
@@ -47,6 +49,7 @@ public sealed class ADTSiliconCrewManifestSystem : EntitySystem
         SubscribeLocalEvent<RoleAddedEvent>(OnRoleChanged);
         SubscribeLocalEvent<RoleRemovedEvent>(OnRoleChanged);
         SubscribeLocalEvent<EntityRenamedEvent>(OnRenamed);
+        SubscribeLocalEvent<RadioJobIconComponent, RadioJobIconUpdatedEvent>(OnRadioJobIconUpdated);
         SubscribeLocalEvent<StationGridAddedEvent>(OnStationGridAdded);
         SubscribeLocalEvent<StationGridRemovedEvent>(OnStationGridRemoved);
     }
@@ -120,10 +123,14 @@ public sealed class ADTSiliconCrewManifestSystem : EntitySystem
 
     private CrewManifestEntry BuildSiliconEntry(EntityUid uid, JobPrototype job)
     {
+        var icon = job.Icon.ToString();
+        if (TryComp<RadioJobIconOverrideComponent>(uid, out var iconOverride))
+            icon = iconOverride.IconId.Id;
+
         return new CrewManifestEntry(
             MetaData(uid).EntityName,
             job.LocalizedName,
-            job.Icon.ToString(),
+            icon,
             job.ID);
     }
 
@@ -182,6 +189,12 @@ public sealed class ADTSiliconCrewManifestSystem : EntitySystem
     private void OnRenamed(ref EntityRenamedEvent args)
     {
         if (HasComp<BorgChassisComponent>(args.Uid) || HasComp<StationAiHeldComponent>(args.Uid))
+            _crewManifest.RefreshCrewManifests();
+    }
+
+    private void OnRadioJobIconUpdated(EntityUid uid, RadioJobIconComponent component, ref RadioJobIconUpdatedEvent args)
+    {
+        if (HasComp<BorgChassisComponent>(uid))
             _crewManifest.RefreshCrewManifests();
     }
 
