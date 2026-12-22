@@ -108,12 +108,12 @@ namespace Content.Client.UserInterface.Systems.Ghost.Controls
 
                 if (warp.Group.HasFlag(WarpGroup.Department))
                 {
-                    if (warp.SubGroup == siliconLabel)
-                        FilterLocalWarps(_silicons, warp, null);
-                    else if (warp.Group.HasFlag(WarpGroup.Left))
+                    if (warp.Group.HasFlag(WarpGroup.Left))
                         FilterLocalWarps(_leftPlayers, warp, null);
                     else if (warp.Group.HasFlag(WarpGroup.Dead))
                         FilterLocalWarps(_deadPlayers, warp, null);
+                    else if (warp.SubGroup == siliconLabel)
+                        FilterLocalWarps(_silicons, warp, null);
                     else
                         FilterLocalWarps(_alivePlayers, warp, null);
                     continue;
