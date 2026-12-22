@@ -1,4 +1,53 @@
 - type: entity
+  parent: CargoRequestComputerCircuitboard
+  id: ADTCargoRequestComputerCircuitboard
+  components:
+  - type: ComputerBoard
+    prototype: ADTComputerCargoOrders
+
+- type: entity
+  parent: CargoRequestEngineeringComputerCircuitboard
+  id: ADTCargoRequestEngineeringComputerCircuitboard
+  components:
+  - type: ComputerBoard
+    prototype: ADTComputerCargoOrdersEngineering
+
+- type: entity
+  parent: CargoRequestMedicalComputerCircuitboard
+  id: ADTCargoRequestMedicalComputerCircuitboard
+  components:
+  - type: ComputerBoard
+    prototype: ADTComputerCargoOrdersMedical
+
+- type: entity
+  parent: CargoRequestScienceComputerCircuitboard
+  id: ADTCargoRequestScienceComputerCircuitboard
+  components:
+  - type: ComputerBoard
+    prototype: ADTComputerCargoOrdersScience
+
+- type: entity
+  parent: CargoRequestSecurityComputerCircuitboard
+  id: ADTCargoRequestSecurityComputerCircuitboard
+  components:
+  - type: ComputerBoard
+    prototype: ADTComputerCargoOrdersSecurity
+
+- type: entity
+  parent: CargoRequestServiceComputerCircuitboard
+  id: ADTCargoRequestServiceComputerCircuitboard
+  components:
+  - type: ComputerBoard
+    prototype: ADTComputerCargoOrdersService
+
+- type: entity
+  parent: CargoBountyComputerCircuitboard
+  id: ADTCargoBountyComputerCircuitboard
+  components:
+  - type: ComputerBoard
+    prototype: ADTComputerCargoBounty
+
+- type: entity
   parent: BaseComputerCircuitboard
   id: ADTSalvageShuttleConsoleCircuitboard
   name: salvage shuttle console board

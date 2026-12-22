@@ -63,7 +63,7 @@
   - type: Item
     sprite: Objects/Consumable/Food/snacks.rsi
     heldPrefix: packet
-    size: Small
+    size: Tiny
   - type: PhysicalComposition
     materialComposition:
       Steel: 100
