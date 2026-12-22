@@ -112,6 +112,8 @@
         Blunt: -0.08
         Slash: -0.08
         Piercing: -0.08
+  - type: Strength
+    baseLevel: ADTStrengthWeak
   - type: Bloodstream
     bloodReferenceSolution:
       reagents:

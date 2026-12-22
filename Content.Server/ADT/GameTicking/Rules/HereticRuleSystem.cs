@@ -94,6 +94,7 @@ public sealed partial class HereticRuleSystem : GameRuleSystem<HereticRuleCompon
         _npcFaction.AddFaction(target, HereticFactionId);
 
         EnsureComp<HereticComponent>(mindId);
+        RemComp<ADTCursedComponent>(target);
         EnsureComp<HolyAffectedComponent>(target);
         // add store
         var store = EnsureComp<StoreComponent>(mindId);

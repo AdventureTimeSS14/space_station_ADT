@@ -6,6 +6,30 @@
   suffix: Empty
   components:
   - type: BloodPack
+  - type: ADTReagentWhitelist
+    popup: adt-blood-pack-wrong-reagent
+    reagents:
+    - Blood
+    - InsectBlood
+    - CopperBlood
+    - AmmoniaBlood
+    - SulfurBlood
+    - ShadekinBlood
+    - ResomiBlood
+    - ADTCorelanderBlood
+    - ADTZessulsBlood
+    - Slime
+    - Sap
+    - Plasma
+    - Cryoxadone
+    - Saline
+    machineBlacklist:
+      components:
+      - ChemMaster
+      - ADTChemMaster
+      - EnergyReagentDispenser
+      - ReagentGrinder
+      - Lathe
   - type: Sprite
     sprite: ADT/Objects/Medical/blood_pack.rsi
     layers:
@@ -27,8 +51,6 @@
   - type: ExaminableSolution
     solution: pack
   - type: DrawableSolution
-    solution: pack
-  - type: InjectableSolution
     solution: pack
   - type: SolutionTransfer
     canChangeTransferAmount: true

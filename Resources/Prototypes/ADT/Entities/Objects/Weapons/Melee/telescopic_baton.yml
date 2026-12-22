@@ -47,3 +47,7 @@
   - type: Tag
     tags:
       - ADTTelescopicBaton
+  - type: MeleeBlacklist #ADT tweak start
+    blacklist:
+      tags:
+      - ADTBatonBlocker

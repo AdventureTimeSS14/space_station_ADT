@@ -1,0 +1,9 @@
+- type: entity
+  parent: MobStatusEffectBase
+  id: ADTStatusEffectTrainingBoost
+  name: training boost
+  components:
+  - type: TrainingBoostStatusEffect
+    multiplier: 2
+  - type: StatusEffectAlert
+    alert: ADTTrainingBoost

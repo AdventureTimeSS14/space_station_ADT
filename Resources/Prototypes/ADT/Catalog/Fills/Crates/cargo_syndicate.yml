@@ -1,0 +1,281 @@
+- type: entity
+  parent: CrateSyndicate
+  id: ADTCrateSyndicateSoap
+  name: syndicate soap crate
+  description: Contains one bar of syndicate soap.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: SoapSyndie
+
+- type: entity
+  parent: CrateSyndicate
+  id: ADTCrateSyndicateCigarettes
+  name: syndicate cigarettes crate
+  description: Contains one packet of Interdyne herbals.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: CigPackSyndicate
+
+- type: entity
+  parent: CrateSyndicate
+  id: ADTCrateSyndicateBusinessCards
+  name: syndicate business cards crate
+  description: Contains ten syndicate business cards.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: SyndicateBusinessCard
+        amount: 10
+
+- type: entity
+  parent: CrateSyndicate
+  id: ADTCrateSyndicateWebbing
+  name: military webbing crate
+  description: Contains two military webbing rigs.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: ClothingBeltMilitaryWebbing
+        amount: 2
+
+- type: entity
+  parent: CrateSyndicate
+  id: ADTCrateSyndicateEVA
+  name: syndicate EVA bundle crate
+  description: Contains one syndicate EVA bundle.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: ClothingBackpackDuffelSyndicateEVABundle
+
+- type: entity
+  parent: CrateSyndicate
+  id: ADTCrateSyndicateCodeSpeak
+  name: codespeak implanter crate
+  description: Contains one codespeak implanter.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: CodeSpeakImplanter
+
+- type: entity
+  parent: CrateSyndicate
+  id: ADTCrateSyndicateWeaponAttachments
+  name: syndicate weapon attachments crate
+  description: Contains one weapon attachments bundle.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: ADTClothingBackpackDuffelSyndicateFilledWeaponAttachments
+
+- type: entity
+  parent: CrateSyndicate
+  id: ADTCrateSyndicateFiringPins
+  name: syndicate firing pins crate
+  description: Contains three syndicate firing pins.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: ADTFiringPinSyndicate
+        amount: 3
+
+- type: entity
+  parent: CrateSyndicate
+  id: ADTCrateSyndicateGripModules
+  name: grip modules crate
+  description: Contains three grip modules.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: ADTGripModule
+        amount: 3
+
+- type: entity
+  parent: CrateSyndicate
+  id: ADTCrateSyndicateCobra
+  name: Cobra pistols crate
+  description: Contains two Cobra pistols.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: WeaponPistolCobra
+        amount: 2
+
+- type: entity
+  parent: CrateSyndicate
+  id: ADTCrateSyndicateViper
+  name: Viper pistols crate
+  description: Contains two Viper pistols.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: WeaponPistolViper
+        amount: 2
+
+- type: entity
+  parent: CrateSyndicate
+  id: ADTCrateSyndicatePyjamas
+  name: syndicate pyjamas bundle crate
+  description: Contains one syndicate pyjamas bundle.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: ClothingBackpackDuffelSyndicatePyjamaBundle
+
+- type: entity
+  parent: CrateSyndicate
+  id: ADTCrateSyndicateDecoy
+  name: syndicate decoy kit crate
+  description: Contains one syndicate decoy kit.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: ClothingBackpackDuffelSyndicateDecoyKitFilled
+
+- type: entity
+  parent: CrateSyndicate
+  id: ADTCrateSyndicateEnergyDaggers
+  name: energy daggers crate
+  description: Contains one box of energy daggers.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: EnergyDaggerBox
+
+- type: entity
+  parent: CrateSyndicate
+  id: ADTCrateSyndicateKnuckleDusters
+  name: syndicate knuckle dusters crate
+  description: Contains one pair of syndicate knuckle dusters.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: ClothingHandsKnuckleDustersSyndicate
+
+- type: entity
+  parent: CrateSyndicate
+  id: ADTCrateSyndicateHushpup
+  name: Hushpup bundle crate
+  description: Contains one Hushpup bundle.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: ClothingBackpackDuffelSyndicateFilledHushpup
+
+- type: entity
+  parent: CrateSyndicate
+  id: ADTCrateSyndicateEnergySword
+  name: energy sword crate
+  description: Contains one energy sword.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: EnergySword
+
+- type: entity
+  parent: CrateSyndicate
+  id: ADTCrateSyndicateC4
+  name: C-4 crate
+  description: Contains four C-4 charges.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: C4
+        amount: 4
+
+- type: entity
+  parent: CrateSyndicate
+  id: ADTCrateSyndicateC20r
+  name: C-20r case crate
+  description: Contains one secure C-20r weapon case.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: BriefcaseWeaponC20Filled
+
+- type: entity
+  parent: CrateSyndicate
+  id: ADTCrateSyndicateBulldog
+  name: Bulldog case crate
+  description: Contains one secure Bulldog weapon case.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: BriefcaseWeaponBulldogFilled
+
+- type: entity
+  parent: CrateSyndicate
+  id: ADTCrateSyndicateLMG
+  name: L6 SAW bundle crate
+  description: Contains one L6 SAW bundle.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: ClothingBackpackDuffelSyndicateFilledLMG
+
+- type: entity
+  parent: CrateSyndicate
+  id: ADTCrateSyndicateEliteModsuit
+  name: elite syndicate MODsuit crate
+  description: Contains one elite syndicate MODsuit.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: ADTClothingModsuitBackSyndicateElite
+
+- type: entity
+  parent: CrateSyndicate
+  id: ADTCrateSyndicateEliteHardsuit
+  name: elite syndicate hardsuit bundle crate
+  description: Contains one elite syndicate hardsuit bundle.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: ClothingBackpackDuffelSyndicateEliteHardsuitBundle
+
+- type: entity
+  parent: CrateSyndicate
+  id: ADTCrateSyndicateGuerrillaGloves
+  name: Guerrilla gloves crate
+  description: Contains one pair of Guerrilla gloves.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: ADTClothingHandsGlovesGuerrilla
+
+- type: entity
+  parent: CrateSyndicate
+  id: ADTCrateSyndicateMantisDaggers
+  name: mantis daggers autosurgeon crate
+  description: Contains one mantis daggers autosurgeon.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: ADTMantisDaggersAutoSurgeon

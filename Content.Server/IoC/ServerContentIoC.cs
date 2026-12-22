@@ -4,6 +4,7 @@ using Content.Server.Administration.Managers;
 using Content.Server.Administration.Notes;
 using Content.Server.ADT.Antag;
 using Content.Server.ADT.Discord.Bans;
+using Content.Server.ADT.Discord.Chat;
 using Content.Server.ADT.Export;
 using Content.Server.ADT.JoinQueue;
 using Content.Server.ADT.MapRotation;
@@ -95,6 +96,8 @@ internal static class ServerContentIoC
         deps.Register<CVarControlManager>();
         deps.Register<DiscordLink>();
         deps.Register<DiscordChatLink>();
+        deps.Register<DiscordChatIdentityManager>(); // ADT-Tweak
+        deps.Register<DiscordChatMentionManager>(); // ADT-Tweak
         IoCManager.Register<TTSManager>(); // ADT-Tweak
         IoCManager.Register<IDiscordBanInfoSender, DiscordBanInfoSender>(); //ADT Tweak: логи банов для диса
         IoCManager.Register<ExportManager>(); // ADT Export

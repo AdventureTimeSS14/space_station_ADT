@@ -31,6 +31,7 @@
     inherentRadioChannels:
     - Common
     - Binary
+    - Science # ADT-Tweak
   # ADT-Twek start
   - type: ShowHealthBars
     damageContainers:
