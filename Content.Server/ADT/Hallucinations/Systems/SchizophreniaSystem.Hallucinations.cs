@@ -15,6 +15,8 @@ using Content.Shared.ADT.Chat;
 using Content.Shared.ADT.Hallucinations.Components;
 using Content.Shared.ADT.Radio.Components;
 using Content.Shared.Chat;
+using Content.Shared.Follower;
+using Content.Shared.Ghost.Components;
 using Content.Shared.Radio.Components;
 using Content.Shared.Speech;
 using Content.Shared.Speech.Components;
@@ -23,6 +25,8 @@ namespace Content.Server.ADT.Hallucinations.Systems;
 
 public sealed partial class SchizophreniaSystem
 {
+    [Dependency] private FollowerSystem _follower = default!;
+
     private void InitializeHallucinations()
     {
         SubscribeLocalEvent<HallucinationComponent, PlayerAttachedEvent>(OnPlayerAttached);
@@ -32,6 +36,7 @@ public sealed partial class SchizophreniaSystem
         SubscribeLocalEvent<HallucinationComponent, ExpandPvsEvent>(OnHallucinationExpandPvs);
 
         SubscribeLocalEvent<HallucinationComponent, ActionAddedDirectEvent>(OnActionAdded);
+        SubscribeLocalEvent<HallucinationComponent, EntityStartedFollowingEvent>(OnStartedFollowing);
 
         SubscribeLocalEvent<HallucinationComponent, MapInitEvent>(OnHallucinationInit);
         SubscribeLocalEvent<HallucinationComponent, ComponentShutdown>(OnHallucinationShutdown);
@@ -89,6 +94,14 @@ public sealed partial class SchizophreniaSystem
             if (!TerminatingOrDeleted(item))
                 args.RecursiveEntities.Add(item);
         }
+    }
+
+    private void OnStartedFollowing(Entity<HallucinationComponent> ent, ref EntityStartedFollowingEvent args)
+    {
+        if (!HasComp<GhostComponent>(args.Follower) || TerminatingOrDeleted(ent.Comp.Ent))
+            return;
+
+        _follower.StartFollowingEntity(args.Follower, ent.Comp.Ent);
     }
 
     private void OnActionAdded(Entity<HallucinationComponent> ent, ref ActionAddedDirectEvent args)
