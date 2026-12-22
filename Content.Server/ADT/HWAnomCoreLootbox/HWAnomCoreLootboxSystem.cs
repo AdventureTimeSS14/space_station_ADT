@@ -1,169 +1,115 @@
-using System.Reflection.Metadata;
-using Content.Server.Administration.Logs;
-using Content.Server.Cargo.Systems;
+using System.Linq;
 using Content.Server.Popups;
-using Content.Shared.Body.Systems;
-using Content.Shared.Body;
-using Content.Shared.ADT.Chaplain.Components;
-using Content.Shared.DoAfter;
-using Content.Shared.Cargo;
-using Content.Shared.Database;
-using Content.Shared.Hands.EntitySystems;
 using Content.Shared.ADT.HWAnomCoreLootbox;
+using Content.Shared.Body;
+using Content.Shared.DoAfter;
 using Content.Shared.Interaction.Events;
 using Content.Shared.Popups;
+using Content.Shared.Random.Helpers;
+using Content.Shared.StatusEffectNew;
+using Content.Shared.Whitelist;
 using Robust.Shared.Audio.Systems;
-using Robust.Shared.Map;
-using Robust.Shared.Player;
 using Robust.Shared.Random;
-using Content.Shared.Eye.Blinding.Components;
-using Content.Shared.Eye.Blinding.Systems;
-using Content.Shared.Traits.Assorted;
-using Content.Shared.StatusEffect;
-using static Content.Shared.Storage.EntitySpawnCollection;
-using Content.Shared.Verbs;
-using Timer = Robust.Shared.Timing.Timer;
 
-namespace Content.Server.ADT.HWAnomCoreLootbox
+namespace Content.Server.ADT.HWAnomCoreLootbox;
+
+public sealed class HWAnomCoreLootboxSystem : EntitySystem
 {
-    public sealed class HWAnomCoreLootboxSystem : EntitySystem
+    [Dependency] private BodySystem _body = default!;
+    [Dependency] private EntityWhitelistSystem _whitelist = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private PopupSystem _popup = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private SharedDoAfterSystem _doAfter = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private StatusEffectsSystem _statusEffects = default!;
+
+    public override void Initialize()
     {
-        [Dependency] private IRobustRandom _random = default!;
-        [Dependency] private IAdminLogManager _adminLogger = default!;
-        [Dependency] private SharedHandsSystem _hands = default!;
-        [Dependency] private SharedAudioSystem _audio = default!;
-        [Dependency] private SharedTransformSystem _transformSystem = default!;
-        [Dependency] private PopupSystem _popupSystem = default!;
-        [Dependency] private StatusEffectsSystem _status = default!;
-        [Dependency] private BodySystem _bodySystem = default!;
-        [Dependency] private SharedDoAfterSystem _doAfterSystem = default!;
-        public override void Initialize()
-        {
-            base.Initialize();
+        base.Initialize();
 
-            SubscribeLocalEvent<HWAnomCoreLootboxComponent, UseInHandEvent>(OnUseInHand);
-            SubscribeLocalEvent<HWAnomCoreLootboxComponent, HWAnomCoreLootboxDoAfterEvent>(OnDoAfter);
-        }
-        private void OnUseInHand(EntityUid uid, HWAnomCoreLootboxComponent component, UseInHandEvent args)
-        {
-            var doAfterArgs = new DoAfterArgs(EntityManager, args.User, component.Settings.UseDelay, new HWAnomCoreLootboxDoAfterEvent(), uid)
-            {
-                BreakOnDamage = true,
-                BreakOnMove = false,
-                BreakOnHandChange = true,
-                AttemptFrequency = AttemptFrequency.EveryTick,
-                CancelDuplicate = true,
-                BlockDuplicate = true
-            };
-            _doAfterSystem.TryStartDoAfter(doAfterArgs, out component.DoAfter);
-        }
-        private void OnDoAfter(Entity<HWAnomCoreLootboxComponent> ent, ref HWAnomCoreLootboxDoAfterEvent args)
-        {
-            _audio.PlayPvs(ent.Comp.DoAfterSound, ent);
-            float choosenumber = _random.NextFloat(0f, 11f);
-            switch (choosenumber)
-            {
-                case > 0f and < 4f:
-                    ChaplainDo(args.User);
-                    QueueDel(ent);
-                    break;
-                case > 3f and < 6f:
-                    Blind(ent, args.User);
-                    QueueDel(ent);
-                    break;
-                case > 6f and < 8f:
-                    Hemophilia(args.User);
-                    QueueDel(ent);
-                    break;
-                case > 8f and < 10f:
-                    Paracusia(args.User);
-                    QueueDel(ent);
-                    break;
-                case 10f:
-                    Damageplayer(args.User);
-                    QueueDel(ent);
-                    break;
+        SubscribeLocalEvent<HWAnomCoreLootboxComponent, UseInHandEvent>(OnUseInHand);
+        SubscribeLocalEvent<HWAnomCoreLootboxComponent, HWAnomCoreLootboxDoAfterEvent>(OnDoAfter);
+    }
 
-            }
-        }
-        private void ChaplainDo(EntityUid uid)
+    private void OnUseInHand(Entity<HWAnomCoreLootboxComponent> ent, ref UseInHandEvent args)
+    {
+        var doAfter = new DoAfterArgs(EntityManager, args.User, ent.Comp.ReadTime, new HWAnomCoreLootboxDoAfterEvent(), ent, used: ent)
         {
-            if (!HasComp<ChaplainComponent>(uid))
-            {
-                EnsureComp<ChaplainComponent>(uid);
-                var msg = Loc.GetString("anombook-church-popup",("player", uid));
-                _popupSystem.PopupEntity(msg, uid, uid);
-            }
-            else
-            {
-                var msg = Loc.GetString("anombook-nothing-heppend",("player", uid));
-                _popupSystem.PopupEntity(msg, uid, uid);
-            }
-        }
+            BreakOnDamage = true,
+            BreakOnHandChange = true,
+            NeedHand = true,
+        };
 
-        private void Blind(HWAnomCoreLootboxComponent comp, EntityUid user)
+        _doAfter.TryStartDoAfter(doAfter);
+        args.Handled = true;
+    }
+
+    private void OnDoAfter(Entity<HWAnomCoreLootboxComponent> ent, ref HWAnomCoreLootboxDoAfterEvent args)
+    {
+        if (args.Cancelled || args.Handled || ent.Comp.Outcomes.Count == 0)
+            return;
+
+        args.Handled = true;
+        _audio.PlayPvs(ent.Comp.ReadSound, args.User);
+
+        var outcome = _random.Pick(ent.Comp.Outcomes.ToDictionary(entry => entry, entry => entry.Weight));
+        if (TryApply(args.User, outcome))
+            ShowPopup(args.User, outcome);
+        else
+            _popup.PopupEntity(Loc.GetString(ent.Comp.NothingPopup), args.User, args.User);
+
+        QueueDel(ent);
+    }
+
+    private bool TryApply(EntityUid user, HWAnomCoreLootboxOutcome outcome)
+    {
+        if (!_whitelist.CheckBoth(user, outcome.Blacklist))
+            return false;
+
+        var applied = TryAddComponents(user, outcome);
+        applied |= TryAddStatusEffect(user, outcome);
+        applied |= TryRemoveOrgans(user, outcome);
+        return applied;
+    }
+
+    private bool TryAddComponents(EntityUid user, HWAnomCoreLootboxOutcome outcome)
+    {
+        if (outcome.Components.Keys.All(name => HasComp(user, Factory.GetRegistration(name).Type)))
+            return false;
+
+        EntityManager.AddComponents(user, outcome.Components, false);
+        return true;
+    }
+
+    private bool TryAddStatusEffect(EntityUid user, HWAnomCoreLootboxOutcome outcome)
+    {
+        return outcome.StatusEffect is { } effect
+            && !_statusEffects.HasStatusEffect(user, effect)
+            && _statusEffects.TrySetStatusEffectDuration(user, effect, outcome.Duration);
+    }
+
+    private bool TryRemoveOrgans(EntityUid user, HWAnomCoreLootboxOutcome outcome)
+    {
+        if (outcome.LostOrgans.Count == 0 || !_body.TryGetOrgansWithComponent<OrganComponent>(user, out var organs))
+            return false;
+
+        var removed = false;
+        foreach (var organ in organs)
         {
-            if (!HasComp<HWAnomCoreLootboxComponent>(comp.Owner))
-                return;
-            var msg = Loc.GetString("anombook-blind-popup",("player", user));
-            _popupSystem.PopupEntity(msg, user, user);
-            _status.TryAddStatusEffect<BlindnessStatusEffectComponent>(user, BlindnessSystem.BlindingStatusEffect, TimeSpan.FromSeconds(comp.Settings.Duration), true);
+            if (organ.Comp.Category is not { } category || !outcome.LostOrgans.Contains(category))
+                continue;
+
+            _transform.AttachToGridOrMap(organ);
+            removed = true;
         }
 
-        private void Hemophilia(EntityUid uid)
-        {
-            if (!HasComp<HemophiliaComponent>(uid))
-            {
-                EnsureComp<HemophiliaComponent>(uid);
-                var msg = Loc.GetString("anombook-gemophilia-popup",("player", uid));
-                _popupSystem.PopupEntity(msg, uid, uid);
-            }
-            else
-            {
-                var msg = Loc.GetString("anombook-nothing-heppend",("player", uid));
-                _popupSystem.PopupEntity(msg, uid, uid);
-            }
-        }
+        return removed;
+    }
 
-        private void Paracusia(EntityUid uid)
-        {
-            if (!HasComp<ParacusiaComponent>(uid))
-            {
-                EnsureComp<ParacusiaComponent>(uid);
-                var msg = Loc.GetString("anombook-parakuzia-popup",("player", uid));
-                _popupSystem.PopupEntity(msg, uid, uid);
-            }
-            else
-            {
-                var msg = Loc.GetString("anombook-nothing-heppend",("player", uid));
-                _popupSystem.PopupEntity(msg, uid, uid);
-            }
-        }
-
-        private void Damageplayer(EntityUid uid)
-        {
-            var baseXform = Transform(uid);
-
-            Timer.Spawn(0, () =>
-            {
-                // foreach (var part in _bodySystem.GetBodyChildrenOfType(uid, BodyPartType.Hand))
-                // {
-                //     _transformSystem.AttachToGridOrMap(part.Id);
-                // }
-
-                _popupSystem.PopupEntity(
-                    Loc.GetString("admin-smite-remove-hands-self"),
-                    uid,
-                    uid,
-                    PopupType.LargeCaution);
-
-                _popupSystem.PopupCoordinates(
-                    Loc.GetString("admin-smite-remove-hands-other", ("name", uid)),
-                    baseXform.Coordinates,
-                    Filter.PvsExcept(uid),
-                    true,
-                    PopupType.Medium);
-            });
-        }
+    private void ShowPopup(EntityUid user, HWAnomCoreLootboxOutcome outcome)
+    {
+        var others = outcome.OthersPopup is { } key ? Loc.GetString(key, ("player", user)) : null;
+        _popup.PopupEntity(Loc.GetString(outcome.Popup), others, user, user, PopupType.MediumCaution);
     }
 }
