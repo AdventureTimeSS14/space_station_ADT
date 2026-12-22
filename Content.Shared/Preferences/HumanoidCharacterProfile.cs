@@ -242,7 +242,10 @@ namespace Content.Shared.Preferences
             Eyes = 1 << 5,
             Skin = 1 << 6,
             Markings = 1 << 7,
-            Height = 1 << 8, // ADT-Tweak
+            // ADT-Tweak-Start
+            Height = 1 << 8,
+            Voice = 1 << 9,
+            // ADT-Tweak-End
         }
 
         /// <summary>
@@ -257,7 +260,10 @@ namespace Content.Shared.Preferences
             | RandomizeCfg.Eyes
             | RandomizeCfg.Skin
             | RandomizeCfg.Markings
-            | RandomizeCfg.Height; // ADT-Tweak
+            // ADT-Tweak-Start
+            | RandomizeCfg.Height
+            | RandomizeCfg.Voice;
+            // ADT-Tweak-End
 
         /// <summary>
         /// Picks a random species from roundstart species.
