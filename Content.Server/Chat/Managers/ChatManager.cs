@@ -494,7 +494,7 @@ internal sealed partial class ChatManager : IChatManager
                 author: player.UserId);
         }
 
-        _discordLink.SendMessage(message, player.Name, ChatChannel.AdminChat);
+        _discordLink.SendMessage(message, player.Name, ChatChannel.AdminChat, player.UserId);
         _adminLogger.Add(LogType.Chat, $"Admin chat from {player:Player}: {message}");
         // ADT-Tweak-start: Постит в дис весь админчат, если есть данный вебхук
         // if (!string.IsNullOrEmpty(_cfg.GetCVar(ADTCCVars.DiscordAdminchatWebhook)))
