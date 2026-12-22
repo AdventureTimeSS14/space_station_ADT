@@ -199,3 +199,57 @@
     sprite: /Textures/ADT/Interface/Misc/job_icons.rsi
     state: ADTInquisition
   jobName: job-name-ADTInquisition
+
+- type: jobIcon
+  parent: JobIcon
+  id: JobIconBorgCargo
+  icon:
+    sprite: /Textures/ADT/Interface/Misc/job_icons.rsi
+    state: Cargo
+  jobName: job-name-borg
+  isCrewJob: false
+
+- type: jobIcon
+  parent: JobIcon
+  id: JobIconBorgEngineering
+  icon:
+    sprite: /Textures/ADT/Interface/Misc/job_icons.rsi
+    state: Engineering
+  jobName: job-name-borg
+  isCrewJob: false
+
+- type: jobIcon
+  parent: JobIcon
+  id: JobIconBorgMedical
+  icon:
+    sprite: /Textures/ADT/Interface/Misc/job_icons.rsi
+    state: Medical
+  jobName: job-name-borg
+  isCrewJob: false
+
+- type: jobIcon
+  parent: JobIcon
+  id: JobIconBorgScience
+  icon:
+    sprite: /Textures/ADT/Interface/Misc/job_icons.rsi
+    state: Science
+  jobName: job-name-borg
+  isCrewJob: false
+
+- type: jobIcon
+  parent: JobIcon
+  id: JobIconBorgSecurity
+  icon:
+    sprite: /Textures/ADT/Interface/Misc/job_icons.rsi
+    state: Security
+  jobName: job-name-borg
+  isCrewJob: false
+
+- type: jobIcon
+  parent: JobIcon
+  id: JobIconBorgService
+  icon:
+    sprite: /Textures/ADT/Interface/Misc/job_icons.rsi
+    state: Service
+  jobName: job-name-borg
+  isCrewJob: false

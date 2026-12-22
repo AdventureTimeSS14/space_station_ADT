@@ -9,6 +9,10 @@
     state: boris
   - type: Examiner
   - type: AiRemoteBrain
+  - type: SiliconLawProvider
+    laws: NTDefault
+  - type: SiliconLawBound
+  - type: IonStormTarget
   - type: Actions
   - type: Tag
     tags:
