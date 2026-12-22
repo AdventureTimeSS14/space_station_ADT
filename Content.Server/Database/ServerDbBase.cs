@@ -373,6 +373,34 @@ namespace Content.Server.Database
 
             return discordPlayer?.UserId;
         }
+
+        public async Task<DiscordChatIdentity[]> GetDiscordChatIdentitiesAsync(CancellationToken cancel)
+        {
+            await using var db = await GetDb(cancel);
+
+            var rows = await (
+                from discordUser in db.DbContext.DiscordUser
+                join player in db.DbContext.Player on discordUser.UserId equals player.UserId
+                join admin in db.DbContext.Admin on player.UserId equals admin.UserId into adminGroup
+                from admin in adminGroup.DefaultIfEmpty()
+                select new
+                {
+                    discordUser.DiscordId,
+                    discordUser.UserId,
+                    player.LastSeenUserName,
+                    CustomTitle = admin != null ? admin.Title : null,
+                    RankName = admin != null && admin.AdminRank != null ? admin.AdminRank.Name : null,
+                    IsActiveAdmin = admin != null && !admin.Deadminned && !admin.Suspended,
+                }).AsNoTracking().ToListAsync(cancel);
+
+            return rows.Select(row => new DiscordChatIdentity(
+                row.DiscordId,
+                new NetUserId(row.UserId),
+                row.LastSeenUserName,
+                row.CustomTitle,
+                row.RankName,
+                row.IsActiveAdmin)).ToArray();
+        }
         #endregion
         #region Bans
         /*
@@ -440,29 +468,6 @@ namespace Content.Server.Database
             await db.DbContext.SaveChangesAsync();
         }
 
-        // ADT-Tweak-Start
-        public async Task<int?> GetLastServerRoleBanAsync()
-        {
-            await using var db = await GetDb();
-            var lastBanId = await db.DbContext.BanRole
-                .OrderByDescending(r => r.BanId)
-                .Select(r => r.BanId)
-                .FirstOrDefaultAsync();
-
-            return lastBanId == 0 ? null : lastBanId;
-        }
-
-        public async Task<int?> GetLastServerBanAsync()
-        {
-            await using var db = await GetDb();
-            var lastBanId = await db.DbContext.Ban
-                .OrderByDescending(b => b.Id)
-                .Select(b => b.Id)
-                .FirstOrDefaultAsync();
-
-            return lastBanId == 0 ? null : lastBanId;
-        }
-        // ADT-Tweak-End
         protected static async Task<ServerBanExemptFlags?> GetBanExemptionCore(
             DbGuard db,
             NetUserId? userId,

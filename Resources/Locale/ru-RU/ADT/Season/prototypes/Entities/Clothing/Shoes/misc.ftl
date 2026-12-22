@@ -14,3 +14,6 @@ ent-ADTRadioDemonShoes = демонические туфли
    .suffix = Хеллоуин
    .desc = Туфли имеют вставки для чечётки.
 
+ent-ADTClothingShoesProstakBoots = ботинки простака
+    .suffix = Хеллоуин
+    .desc = Обычные потёртые чёрные ботинки.

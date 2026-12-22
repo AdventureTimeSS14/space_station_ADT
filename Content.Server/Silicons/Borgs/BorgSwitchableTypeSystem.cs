@@ -1,9 +1,9 @@
 ﻿using Content.Server.Inventory;
+using Content.Shared.ADT.Silicons.Borgs;
+using Content.Shared.ADT.Silicons.Borgs.Components;
 using Content.Shared.Inventory;
-using Content.Shared.Radio.Components;
 using Content.Shared.Silicons.Borgs;
 using Content.Shared.Silicons.Borgs.Components;
-using Content.Shared.ADT.Silicons.Borgs.Components;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
 
@@ -23,35 +23,14 @@ public sealed partial class BorgSwitchableTypeSystem : SharedBorgSwitchableTypeS
 
         // Assign radio channels
         string[] radioChannels = [.. ent.Comp.InherentRadioChannels, .. prototype.RadioChannels];
-        if (TryComp(ent, out IntrinsicRadioTransmitterComponent? transmitter))
-            transmitter.Channels = [.. radioChannels];
-
-        if (TryComp(ent, out ActiveRadioComponent? activeRadio))
-            activeRadio.Channels = [.. radioChannels];
-
-        // ADT-Tweak-AiRemoteControl-Start
-        if (TryComp(ent, out AiRemoteControllerComponent? aiRemoteComp))
-        {
-            if (TryComp(aiRemoteComp.AiHolder, out IntrinsicRadioTransmitterComponent? stationAiTransmitter) && transmitter != null)
-            {
-                aiRemoteComp.PreviouslyTransmitterChannels = [.. radioChannels, ];
-                transmitter.Channels = [.. stationAiTransmitter.Channels, ];
-            }
-
-            if (TryComp(aiRemoteComp.AiHolder, out ActiveRadioComponent? stationAiActiveRadio) && activeRadio != null)
-            {
-                aiRemoteComp.PreviouslyActiveRadioChannels = [.. radioChannels, ];
-                activeRadio.Channels = [.. stationAiActiveRadio.Channels, ];
-            }
-        }
-        // ADT-Tweak-AiRemoteControl-End
+        SetRadioChannels(ent, radioChannels); // ADT-Tweak-AiRemoteControl
 
         // Borg transponder for the robotics console
         if (TryComp(ent, out BorgTransponderComponent? transponder))
         {
             _borgSystem.SetTransponderSprite(
                 (ent.Owner, transponder),
-                new SpriteSpecifier.Rsi(new ResPath("Mobs/Silicon/chassis.rsi"), prototype.SpriteBodyState));
+                new SpriteSpecifier.Rsi(prototype.SpriteRsi ?? BorgChassisBaseVisuals.Rsi, prototype.SpriteBodyState)); // ADT-Tweak
 
             _borgSystem.SetTransponderName(
                 (ent.Owner, transponder),
@@ -72,7 +51,12 @@ public sealed partial class BorgSwitchableTypeSystem : SharedBorgSwitchableTypeS
             {
                 var moduleEntity = Spawn(module);
                 var borgModule = Comp<BorgModuleComponent>(moduleEntity);
-                _borgSystem.SetBorgModuleDefault((moduleEntity, borgModule), true);
+
+                // ADT-Tweak start
+                var isDefault = !HasComp<ADTBorgStorageModuleComponent>(moduleEntity);
+                _borgSystem.SetBorgModuleDefault((moduleEntity, borgModule), isDefault);
+                // ADT-Tweak end
+
                 _borgSystem.InsertModule(chassisEnt, moduleEntity);
             }
         }

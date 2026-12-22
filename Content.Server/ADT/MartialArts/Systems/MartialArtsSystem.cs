@@ -9,29 +9,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.ADT.MartialArts;
-using Content.Server.Chat.Systems;
-using Content.Server.Polymorph.Systems;
-using Content.Shared.Chat;
-using Content.Shared.Polymorph;
 
 namespace Content.Server.ADT.MartialArts;
 
-/// <summary>
-/// Just handles carp sayings for now.
-/// </summary>
-public sealed class MartialArtsSystem : SharedMartialArtsSystem
-{
-    [Dependency] private ChatSystem _chat = default!;
-    [Dependency] private PolymorphSystem _polymorph = default!;
-
-    public override void Initialize()
-    {
-        base.Initialize();
-        SubscribeLocalEvent<CanPerformComboComponent, SleepingCarpSaying>(OnSleepingCarpSaying);
-    }
-
-    private void OnSleepingCarpSaying(Entity<CanPerformComboComponent> ent, ref SleepingCarpSaying args)
-    {
-        _chat.TrySendInGameICMessage(ent, Loc.GetString(args.Saying), InGameICChatType.Speak, false);
-    }
-}
+public sealed class MartialArtsSystem : SharedMartialArtsSystem;

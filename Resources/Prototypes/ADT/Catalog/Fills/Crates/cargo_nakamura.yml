@@ -1,0 +1,149 @@
+- type: entity
+  parent: CrateScience
+  id: ADTCrateNakamuraBasicParts
+  name: basic tier 1 machine parts crate
+  description: Three each of basic capacitors, scanning modules, micro-servos, micro-lasers and matter bins. Fifteen parts in total.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: CapacitorStockPart
+          amount: 3
+        - id: ScanningModuleStockPart
+          amount: 3
+        - id: MicroServoStockPart
+          amount: 3
+        - id: MicroLaserStockPart
+          amount: 3
+        - id: MatterBinStockPart
+          amount: 3
+
+- type: entity
+  parent: CrateScience
+  id: ADTCrateNakamuraPartsTier1
+  name: tier 1 machine parts crate
+  description: Three tier 1 parts of each of the five types. Fifteen parts in total.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: CapacitorStockPart
+          amount: 3
+        - id: ScanningModuleStockPart
+          amount: 3
+        - id: MicroServoStockPart
+          amount: 3
+        - id: MicroLaserStockPart
+          amount: 3
+        - id: MatterBinStockPart
+          amount: 3
+
+- type: entity
+  parent: CrateScience
+  id: ADTCrateNakamuraRapidPartExchangers
+  name: rapid part exchangers crate
+  description: Two empty rapid part exchangers. Machine parts are sold separately.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: RapidPartExchanger
+        amount: 2
+
+- type: entity
+  parent: CrateScience
+  id: ADTCrateNakamuraPartsTier2
+  name: tier 2 machine parts crate
+  description: Three tier 2 parts of each of the five types. Fifteen parts in total.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: AdvancedCapacitorStockPart
+          amount: 3
+        - id: AdvancedScanningModuleStockPart
+          amount: 3
+        - id: NanoServoStockPart
+          amount: 3
+        - id: HighPowerMicroLaserStockPart
+          amount: 3
+        - id: AdvancedMatterBinStockPart
+          amount: 3
+
+- type: entity
+  parent: CrateScience
+  id: ADTCrateNakamuraPartsTier3
+  name: tier 3 machine parts crate
+  description: Three tier 3 parts of each of the five types. Fifteen parts in total.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: SuperCapacitorStockPart
+          amount: 3
+        - id: PhasicScanningModuleStockPart
+          amount: 3
+        - id: PicoServoStockPart
+          amount: 3
+        - id: UltraHighPowerMicroLaserStockPart
+          amount: 3
+        - id: SuperMatterBinStockPart
+          amount: 3
+
+- type: entity
+  parent: CrateScience
+  id: ADTCrateNakamuraBluespaceRapidPartExchangers
+  name: bluespace rapid part exchangers crate
+  description: Two empty bluespace rapid part exchangers. Machine parts are sold separately.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: BluespaceRapidPartExchanger
+        amount: 2
+
+- type: entity
+  parent: CrateScience
+  id: ADTCrateNakamuraPartsTier4
+  name: tier 4 machine parts crate
+  description: Three tier 4 parts of each of the five types. Fifteen parts in total.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: BluespaceCapacitorStockPart
+          amount: 3
+        - id: TriphasicScanningModuleStockPart
+          amount: 3
+        - id: FemtoServoStockPart
+          amount: 3
+        - id: QuadUltraMicroLaserStockPart
+          amount: 3
+        - id: BluespaceMatterBinStockPart
+          amount: 3
+
+- type: entity
+  parent: CrateScience
+  id: ADTCrateNakamuraPartsTier5
+  name: tier 5 machine parts crate
+  description: Three tier 5 parts of each of the five types. Fifteen parts in total.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: QuantumCapacitorStockPart
+          amount: 3
+        - id: QuantumScanningModuleStockPart
+          amount: 3
+        - id: QuantumServoStockPart
+          amount: 3
+        - id: QuantumMicroLaserStockPart
+          amount: 3
+        - id: QuantumMatterBinStockPart
+          amount: 3
