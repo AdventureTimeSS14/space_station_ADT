@@ -11,6 +11,7 @@ using Content.Server.ADT;
 using Content.Server.ADT.Antag;
 using Content.Server.ADT.Thunderdome;
 using Content.Server.Administration.Logs;
+using Content.Shared.Administration;
 using Content.Shared.ADT.Thunderdome;
 using Content.Shared.Administration.Logs;
 using Content.Shared.Construction.Prototypes;
@@ -245,6 +246,7 @@ namespace Content.Server.Database
             profile.HeadshotUrl = humanoid.HeadshotUrl;
             profile.OOCNotes = humanoid.OOCNotes;
             profile.ExploitableInfo = humanoid.ExploitableInfo;
+            profile.Height = humanoid.Height;
             profile.Languages.Clear();
             foreach (var langId in humanoid.Languages)
             {
@@ -372,6 +374,66 @@ namespace Content.Server.Database
 
             return discordPlayer?.UserId;
         }
+
+        public Task<DiscordChatIdentity[]> GetDiscordChatIdentitiesAsync(CancellationToken cancel)
+        {
+            return QueryDiscordChatIdentitiesAsync(null, cancel);
+        }
+
+        public async Task<DiscordChatIdentity?> GetDiscordChatIdentityAsync(string discordId, CancellationToken cancel)
+        {
+            var identities = await QueryDiscordChatIdentitiesAsync(discordId, cancel);
+            return identities.SingleOrDefault();
+        }
+
+        private async Task<DiscordChatIdentity[]> QueryDiscordChatIdentitiesAsync(string? discordId, CancellationToken cancel)
+        {
+            await using var db = await GetDb(cancel);
+
+            var rows = await (
+                from discordUser in db.DbContext.DiscordUser
+                where discordId == null || discordUser.DiscordId == discordId
+                join player in db.DbContext.Player on discordUser.UserId equals player.UserId
+                join admin in db.DbContext.Admin on player.UserId equals admin.UserId into adminGroup
+                from admin in adminGroup.DefaultIfEmpty()
+                select new
+                {
+                    discordUser.DiscordId,
+                    discordUser.UserId,
+                    player.LastSeenUserName,
+                    CustomTitle = admin != null ? admin.Title : null,
+                    RankName = admin != null && admin.AdminRank != null ? admin.AdminRank.Name : null,
+                    RankFlags = admin != null && admin.AdminRank != null
+                        ? admin.AdminRank.Flags.Select(flag => flag.Flag).ToArray()
+                        : null,
+                    AdminFlags = admin != null
+                        ? admin.Flags.Select(flag => new { flag.Flag, flag.Negative }).ToArray()
+                        : null, // ADT-Tweak
+                    IsActiveAdmin = admin != null && !admin.Deadminned && !admin.Suspended,
+                }).AsNoTracking().AsSplitQuery().ToListAsync(cancel);
+
+            return rows.Select(row =>
+            {
+                var flags = AdminFlagsHelper.NamesToFlags(row.RankFlags ?? Array.Empty<string>());
+                if (row.AdminFlags != null)
+                {
+                    foreach (var dbFlag in row.AdminFlags)
+                    {
+                        var flag = AdminFlagsHelper.NameToFlag(dbFlag.Flag);
+                        flags = dbFlag.Negative ? flags & ~flag : flags | flag;
+                    }
+                }
+
+                return new DiscordChatIdentity(
+                    row.DiscordId,
+                    new NetUserId(row.UserId),
+                    row.LastSeenUserName,
+                    row.CustomTitle,
+                    row.RankName,
+                    row.IsActiveAdmin,
+                    flags);
+            }).ToArray();
+        }
         #endregion
         #region Bans
         /*
@@ -439,29 +501,6 @@ namespace Content.Server.Database
             await db.DbContext.SaveChangesAsync();
         }
 
-        // ADT-Tweak-Start
-        public async Task<int?> GetLastServerRoleBanAsync()
-        {
-            await using var db = await GetDb();
-            var lastBanId = await db.DbContext.BanRole
-                .OrderByDescending(r => r.BanId)
-                .Select(r => r.BanId)
-                .FirstOrDefaultAsync();
-
-            return lastBanId == 0 ? null : lastBanId;
-        }
-
-        public async Task<int?> GetLastServerBanAsync()
-        {
-            await using var db = await GetDb();
-            var lastBanId = await db.DbContext.Ban
-                .OrderByDescending(b => b.Id)
-                .Select(b => b.Id)
-                .FirstOrDefaultAsync();
-
-            return lastBanId == 0 ? null : lastBanId;
-        }
-        // ADT-Tweak-End
         protected static async Task<ServerBanExemptFlags?> GetBanExemptionCore(
             DbGuard db,
             NetUserId? userId,
@@ -1457,56 +1496,6 @@ INSERT INTO player_round (players_id, rounds_id) VALUES ({players[player]}, {id}
             notesCol.AddRange(await GetBansAsNotesForUser(db, player));
             return notesCol;
         }
-
-        // ADT-BookPrinter-Start
-        public async Task<List<BookPrinterEntry>> GetBookPrinterEntries()
-        {
-            await using var db = await GetDb();
-            return await GetBookPrinterEntriesImpl(db);
-        }
-
-        public async Task<bool> DeleteBookPrinterEntryAsync(int bookId)
-        {
-            await using var db = await GetDb();
-
-            var book = await db.DbContext.BookPrinterEntry
-                .Include(b => b.StampedBy)
-                .Where(b => b.Id == bookId)
-                .FirstOrDefaultAsync();
-
-            if (book == null)
-                return false;
-
-            if (book.StampedBy != null && book.StampedBy.Any())
-            {
-                db.DbContext.RemoveRange(book.StampedBy);
-            }
-
-            db.DbContext.BookPrinterEntry.Remove(book);
-            await db.DbContext.SaveChangesAsync();
-
-            return true;
-        }
-
-        protected async Task<List<BookPrinterEntry>> GetBookPrinterEntriesImpl(DbGuard db)
-        {
-            return await db.DbContext.BookPrinterEntry
-                .Include(entry => entry.StampedBy)
-                .ToListAsync();
-        }
-
-        public async Task UploadBookPrinterEntry(BookPrinterEntry bookEntry)
-        {
-            await using var db = await GetDb();
-            await UploadBookPrinterEntryImpl(db, bookEntry);
-        }
-
-        protected async Task UploadBookPrinterEntryImpl(DbGuard db, BookPrinterEntry bookEntry)
-        {
-            db.DbContext.BookPrinterEntry.Add(bookEntry);
-            await db.DbContext.SaveChangesAsync();
-        }
-        // ADT-BookPrinter-End
 
         // ADT-Thunderdome-Start
         public async Task<List<ThunderdomeLeaderboardRow>> GetThunderdomeLeaderboard(int count)

@@ -1,5 +1,7 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
+using Content.Shared.ADT.Interaction.Components;
+using Content.Shared.Emp; // ADT-Tweak
 using Content.Shared.Examine;
 using Content.Shared.Hands.Components;
 using Content.Shared.Interaction.Components;
@@ -83,9 +85,16 @@ public abstract partial class SharedBorgSystem
         var chassis = args.Container.Owner;
 
         if (!TryComp<BorgChassisComponent>(chassis, out var chassisComp) ||
-            args.Container != chassisComp.ModuleContainer ||
-            !chassisComp.Active)
+            args.Container != chassisComp.ModuleContainer)
             return;
+
+        // ADT-Tweak start
+        if (module.Comp.DeactivatesWithBorg
+            && (!chassisComp.Active || HasComp<EmpDisabledComponent>(chassis)))
+        {
+            return;
+        }
+        // ADT-Tweak end
 
         InstallModule((chassis, chassisComp), module.AsNullable());
     }
@@ -228,6 +237,13 @@ public abstract partial class SharedBorgSystem
             {
                 if (module.Comp.StoredItems.TryGetValue(slot.HandId, out var storedItem))
                 {
+                    if (HasComp<HandPlaceholderComponent>(storedItem))
+                    {
+                        PredictedQueueDel(storedItem);
+                        module.Comp.StoredItems.Remove(slot.HandId);
+                        continue;
+                    }
+
                     item = storedItem;
                     // DoPickup handles removing the item from the container.
                 }
@@ -277,7 +293,8 @@ public abstract partial class SharedBorgSystem
         // ADT-Tweak start
         foreach (var slot in EnumerateModuleSlots(module))
         {
-            if (_hands.TryGetHeldItem((chassis.Owner, hands), slot.HandId, out var held))
+            if (_hands.TryGetHeldItem((chassis.Owner, hands), slot.HandId, out var held)
+                && !HasComp<HandPlaceholderComponent>(held.Value))
             {
                 RemComp<UnremoveableComponent>(held.Value);
                 _container.Insert(held.Value, container);
@@ -285,6 +302,9 @@ public abstract partial class SharedBorgSystem
             }
             else
             {
+                if (held is not null)
+                    PredictedQueueDel(held.Value);
+
                 module.Comp.StoredItems.Remove(slot.HandId);
             }
 

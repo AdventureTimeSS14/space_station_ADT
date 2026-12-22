@@ -10,3 +10,10 @@ ent-ADTClothingOuterCoatRadioDemon = фрак радио-демона
     .desc = А теперь... Не переключайтесь.
     .suffix = {"Хеллоуин"}
 
+ent-ADTClothingOuterCoatProstak = куртка простака
+    .suffix = Хеллоуин
+    .desc = Обычная короткая чёрная куртка.
+
+ent-ADTClothingOuterCoatProstakTrench = пальто простака
+    .suffix = Хеллоуин
+    .desc = Обычное длинное тёмное пальто.

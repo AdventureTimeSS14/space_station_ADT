@@ -1,0 +1,4 @@
+- type: shader
+  id: ADTMimicPose
+  kind: source
+  path: "/Textures/ADT/Shaders/mimic_pose.swsl"

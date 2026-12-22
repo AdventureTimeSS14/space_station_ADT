@@ -47,6 +47,10 @@ public sealed partial class MartialArtsKnowledgeComponent : GrabStagesOverrideCo
 
     [DataField]
     [AutoNetworkedField]
+    public bool GrantsStrength;
+
+    [DataField]
+    [AutoNetworkedField]
     public List<EntProtoId<AreaComponent>>? AllowedAreas;
 
     [DataField]
@@ -69,7 +73,6 @@ public enum MartialArtsForms
     Ninjutsu,
     HellRip,
     PTSD,
-    CookbookTechnique,
     Tonfa,
     CursedKatana,
     SyndicateAxe,

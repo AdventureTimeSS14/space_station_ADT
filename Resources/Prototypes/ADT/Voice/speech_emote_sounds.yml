@@ -90,6 +90,8 @@
       collection: MothSqueak
     Weh:
       collection: Weh
+    Hew:
+      collection: Hew
     Sneeze:
       collection: MaleSneezes
     Cough:
@@ -133,6 +135,8 @@
       collection: MothSqueak
     Weh:
       collection: Weh
+    Hew:
+      collection: Hew
     Sneeze:
       collection: FemaleSneezes
     Cough:
@@ -1157,6 +1161,24 @@
         pitch: 1.3
         volume: -5
         variation: 0.025
+    Sneeze:
+      collection: MaleSneezes
+      params:
+        pitch: 1.3
+        volume: -5
+        variation: 0.025
+    Cough:
+      collection: MaleCoughs
+      params:
+        pitch: 1.3
+        volume: -5
+        variation: 0.025
+    Yawn:
+      collection: MaleYawn
+      params:
+        pitch: 1.3
+        volume: -5
+        variation: 0.025
     Spit:
       collection: HumanSpits
     Weh:
@@ -1260,3 +1282,31 @@
       collection: ADTCelecernSnort
     ADTCelecernClop:
       collection: ADTCelecernClop
+
+- type: emoteSounds
+  id: ADTBacteria
+  params:
+    variation: 0.125
+  sounds:
+    Scream:
+      path: /Audio/ADT/Mobs/Bacteria/scream.ogg
+    Laugh:
+      collection: MaleLaugh
+    Sneeze:
+      collection: MaleSneezes
+    Cough:
+      collection: MaleCoughs
+    Yawn:
+      collection: MaleYawn
+    Snore:
+      collection: Snores
+    Sigh:
+      collection: MaleSigh
+    Crying:
+      collection: MaleCry
+    Whistle:
+      collection: Whistles
+    Gasp:
+      collection: MaleGasp
+    DefaultDeathgasp:
+      collection: MaleDeathGasp

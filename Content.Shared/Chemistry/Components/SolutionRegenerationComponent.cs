@@ -11,6 +11,8 @@ namespace Content.Shared.Chemistry.Components;
 [Access(typeof(SolutionRegenerationSystem))]
 public sealed partial class SolutionRegenerationComponent : Component
 {
+    public override bool SessionSpecific => true; // ADT-Tweak
+
     /// <summary>
     /// The reagent(s) to be regenerated in the solution.
     /// </summary>

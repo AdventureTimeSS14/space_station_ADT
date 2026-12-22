@@ -300,3 +300,16 @@
     sprite: ADT/Clothing/Neck/Shawl/white_shawl.rsi
   - type: StaticPrice
     price: 25
+
+- type: entity
+  parent: ADTClothingNeckScarfBase
+  id: ADTClothingNeckMimeShy
+  name: shy mime's scarf
+  description: ...
+  components:
+  - type: Sprite
+    sprite: ADT/Clothing/Neck/Scarfs/mime_scarf.rsi
+  - type: Clothing
+    sprite: ADT/Clothing/Neck/Scarfs/mime_scarf.rsi
+  - type: StaticPrice
+    price: 25

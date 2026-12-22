@@ -29,13 +29,14 @@ using System.Linq;
 using Content.Shared.ADT.Areas;
 using Content.Shared.ADT.Grab;
 using Content.Shared.ADT.MartialArts;
-using Content.Goobstation.Shared.Changeling.Components; // ADT-Tweak
+using Content.Shared.Changeling.Components;
 using Content.Shared.Stealth.Components;
 using Content.Shared.Heretic;
 using Content.Shared.ADT.BackStab;
 using Content.Shared.ActionBlocker;
 using Content.Shared.Actions;
 using Content.Shared.Alert;
+using Content.Shared.Chat;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Events;
 using Content.Shared.Damage.Systems;
@@ -63,12 +64,14 @@ using Content.Shared.Eye.Blinding.Components;
 using Content.Shared.Eye.Blinding.Systems;
 using Content.Shared.Weapons.Melee.Events;
 using Content.Shared.Weapons.Ranged.Events;
+using Content.Shared.Whitelist;
 using Content.Shared.Administration.Logs;
 using Content.Shared.Database;
 using Robust.Shared.Audio;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Network;
 using Robust.Shared.Physics.Components;
+using Robust.Shared.Physics.Systems;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
@@ -119,6 +122,10 @@ public abstract partial class SharedMartialArtsSystem : EntitySystem
     [Dependency] private readonly SharedGravitySystem _gravity = default!;
     [Dependency] private readonly AreaSystem _area = default!;
     [Dependency] private readonly SharedAnimatedEmotesSystem _emotes = default!;
+    [Dependency] private readonly ThrownItemSystem _thrownItem = default!;
+    [Dependency] private readonly EntityWhitelistSystem _whitelist = default!;
+    [Dependency] private readonly SharedPhysicsSystem _physics = default!;
+    [Dependency] private readonly SharedChatSystem _chat = default!;
 
     public static readonly EntProtoId MartsGenericSlow = "MartialArtsGenericSlowdownEffect";
 
@@ -134,11 +141,12 @@ public abstract partial class SharedMartialArtsSystem : EntitySystem
         InitializeNinjutsu();
         InitializeHellRip();
         InitializePtsd();
-        InitializeCookbookTechnique();
         InitializeCanPerformCombo();
         InitializeWeaponCombos();
         InitializeTonfa();
         InitializeSyndicateAxe();
+        InitializeProjectileParry();
+        InitializeRestrictions();
 
         SubscribeLocalEvent<MartialArtsKnowledgeComponent, ComponentShutdown>(OnShutdown);
         SubscribeLocalEvent<MartialArtsKnowledgeComponent, CheckGrabOverridesEvent>(CheckGrabStageOverride);
@@ -426,6 +434,8 @@ public abstract partial class SharedMartialArtsSystem : EntitySystem
         if (TerminatingOrDeleted(ent))
             return;
 
+        RemoveMartialArtBonuses(ent);
+
         if(TryComp<CanPerformComboComponent>(ent, out var comboComponent))
             comboComponent.AllowedCombos.Clear();
 
@@ -449,7 +459,7 @@ public abstract partial class SharedMartialArtsSystem : EntitySystem
 
     private void OnShotAttempt(Entity<MartialArtsKnowledgeComponent> ent, ref ShotAttemptedEvent args)
     {
-        if (ent.Comp.MartialArtsForm != MartialArtsForms.SleepingCarp)
+        if (ent.Comp.MartialArtsForm != MartialArtsForms.SleepingCarp || ent.Comp.Blocked)
             return;
         _popupSystem.PopupClient(Loc.GetString("gun-disabled"), ent, ent);
         args.Cancel();
@@ -491,7 +501,7 @@ public abstract partial class SharedMartialArtsSystem : EntitySystem
         if (!_netManager.IsServer || MetaData(user).EntityLifeStage >= EntityLifeStage.Terminating)
             return false;
 
-        if (HasComp<ChangelingComponent>(user))
+        if (HasComp<ChangelingIdentityComponent>(user))
         {
             _popupSystem.PopupEntity(Loc.GetString("cqc-fail-changeling"), user, user);
             return false;
@@ -502,6 +512,9 @@ public abstract partial class SharedMartialArtsSystem : EntitySystem
             _popupSystem.PopupEntity(Loc.GetString("cqc-fail-knowanother"), user, user);
             return false;
         }
+
+        if (TryPopupAddictionBlock(user, comp.MartialArtsForm))
+            return false;
 
         if (!HasComp<CanPerformComboComponent>(user))
         {
@@ -522,6 +535,10 @@ public abstract partial class SharedMartialArtsSystem : EntitySystem
             cqc.Blocked = false;
             cqc.AllowedAreas = comp.AllowedAreas;
             Dirty(user, cqc);
+
+            if (_proto.TryIndex<MartialArtPrototype>(cqc.MartialArtsForm.ToString(), out var knownProto))
+                ApplyMartialArtBonuses((user, cqc), knownProto, comp.GrantStrength);
+
             return true;
         }
 
@@ -553,7 +570,7 @@ public abstract partial class SharedMartialArtsSystem : EntitySystem
             case MartialArtsForms.CloseQuartersCombat:
                 var itcryeverytime =
                     new CanDoCQCEvent();
-                  /*
+                /*
                 var riposte = EnsureComp<RiposteeComponent>(user);
                 riposte.Data.TryAdd("CQC",
                     new(0.1f,
@@ -593,6 +610,7 @@ public abstract partial class SharedMartialArtsSystem : EntitySystem
         Dirty(user, martialArtsKnowledgeComponent);
         Dirty(user, canPerformComboComponent);
         Dirty(user, pullerComponent);
+        ApplyMartialArtBonuses((user, martialArtsKnowledgeComponent), martialArtsPrototype, comp.GrantStrength);
         return true;
     }
 
@@ -673,7 +691,8 @@ public abstract partial class SharedMartialArtsSystem : EntitySystem
         EntityUid target,
         string damageType,
         float damageAmount,
-        out DamageSpecifier damage)
+        out DamageSpecifier damage,
+        bool ignoreResistances = false)
     {
         damage = new DamageSpecifier();
         damage.DamageDict.Add(damageType, damageAmount);
@@ -683,7 +702,16 @@ public abstract partial class SharedMartialArtsSystem : EntitySystem
             var modifierSet = GetDamageModifierSet(damage, mult, mod);
             damage = DamageSpecifier.ApplyModifierSet(damage, modifierSet);
         }
-        _damageable.TryChangeDamage(target, damage, origin: ent);
+
+        _damageable.TryChangeDamage(target, damage, ignoreResistances: ignoreResistances, origin: ent);
+    }
+
+    private void BlockBreathing(EntityUid target, TimeSpan duration)
+    {
+        var blocked = EnsureComp<KravMagaBlockedBreathingComponent>(target);
+        var endTime = _timing.CurTime + duration;
+        if (blocked.BlockedTime < endTime)
+            blocked.BlockedTime = endTime;
     }
 
     #endregion

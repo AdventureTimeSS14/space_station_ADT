@@ -3,6 +3,9 @@
   name: species-name-novakid
   roundStart: true
   prototype: MobNovakid
+  minHeight: 0.9
+  maxHeight: 1.1
+  baseHeight: 170
   defaultSkinTone: "#34a223"
   dollPrototype: ADTAppearanceNovakid
   shortDesc: species-short-desc-novakid
@@ -27,6 +30,7 @@
   special:
   - Имеют нестандартные возрастные рамки (Молодые 18-40, Зрелые 41-?).
   - Излучают свет цвета своего тела вне зависимости от обстоятельств.
+  - Изначально оба пола имеют стандартное телосложение, не поддающееся тренировкам.
   cons:
   - При получении смертельного урона разрываются на части.
   - Трата калорий в организме происходит на 55% быстрее, чем у человека.

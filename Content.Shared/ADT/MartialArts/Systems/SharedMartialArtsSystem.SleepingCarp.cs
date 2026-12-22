@@ -15,9 +15,9 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-using System.Linq;
-using Content.Goobstation.Shared.Changeling.Components; // ADT-Tweak
+using Content.Shared.Changeling.Components;
 using Content.Shared.ADT.MartialArts;
+using Content.Shared.Chat;
 using Content.Shared.Damage;
 using Content.Shared.FixedPoint;
 using Content.Shared.IdentityManagement;
@@ -29,6 +29,7 @@ using Content.Shared.Weapons.Reflect;
 using Robust.Shared.Audio;
 using Content.Shared.ADT.CustomFactionIcons;
 using Content.Shared.Damage.Prototypes;
+using Robust.Shared.Random;
 
 namespace Content.Shared.ADT.MartialArts;
 
@@ -39,6 +40,9 @@ public partial class SharedMartialArtsSystem
         SubscribeLocalEvent<CanPerformComboComponent, SleepingCarpGnashingTeethPerformedEvent>(OnSleepingCarpGnashing);
         SubscribeLocalEvent<CanPerformComboComponent, SleepingCarpCrashingWavesPerformedEvent>(OnSleepingCarpCrashingWaves);
         SubscribeLocalEvent<CanPerformComboComponent, SleepingCarpDisarmCatchPerformedEvent>(OnSleepingCarpDisarmCatch);
+        SubscribeLocalEvent<CanPerformComboComponent, SleepingCarpHarmGrabPerformedEvent>(OnSleepingCarpHarmGrab);
+        SubscribeLocalEvent<CanPerformComboComponent, SleepingCarpGrabHarmPerformedEvent>(OnSleepingCarpGrabHarm);
+        SubscribeLocalEvent<CanPerformComboComponent, SleepingCarpThroatRipPerformedEvent>(OnSleepingCarpThroatRip);
 
         SubscribeLocalEvent<GrantSleepingCarpComponent, UseInHandEvent>(OnGrantSleepingCarp);
     }
@@ -50,7 +54,7 @@ public partial class SharedMartialArtsSystem
         if (!_netManager.IsServer)
             return;
 
-        if (HasComp<ChangelingComponent>(args.User))
+        if (HasComp<ChangelingIdentityComponent>(args.User))
         {
             _popupSystem.PopupEntity(Loc.GetString("cqc-fail-changeling"), args.User, args.User);
             return;
@@ -65,10 +69,6 @@ public partial class SharedMartialArtsSystem
         _faction.AddFaction(args.User, ent.Comp.FactionToAdd);
         var userFactionIcons = EnsureComp<CustomFactionIconsComponent>(args.User);
         userFactionIcons.FactionIcons.Add(ent.Comp.IconToAdd);
-        var userReflect = EnsureComp<ReflectComponent>(args.User);
-        userReflect.ReflectProb = 1;
-        userReflect.Spread = 60;
-        Dirty(args.User, userReflect);
 
         if (ent.Comp.MultiUse)
             return;
@@ -90,9 +90,10 @@ public partial class SharedMartialArtsSystem
         ref SleepingCarpGnashingTeethPerformedEvent args)
     {
         if (!_proto.TryIndex(ent.Comp.BeingPerformed, out var proto)
-            || !_proto.TryIndex<MartialArtPrototype>(proto.MartialArtsForm.ToString(), out var martialArtProto)
             || !TryUseMartialArt(ent, proto, out var target, out var downed))
             return;
+
+        SaySleepingCarp(ent, proto.MartialArtsForm, downed);
 
         var bonusDamage = Math.Min(ent.Comp.ConsecutiveGnashes * 20, 80);
         var totalDamage = 10 + bonusDamage;
@@ -100,20 +101,6 @@ public partial class SharedMartialArtsSystem
         DoDamage(ent, target, proto.DamageType, totalDamage, out _);
         ent.Comp.ConsecutiveGnashes++;
         _audio.PlayPvs(new SoundPathSpecifier("/Audio/Weapons/genhit1.ogg"), target);
-        if (!downed)
-        {
-            var saying =
-                Enumerable.ElementAt(martialArtProto.RandomSayings, _random.Next(martialArtProto.RandomSayings.Count));
-            var ev = new SleepingCarpSaying(saying);
-            RaiseLocalEvent(ent, ev);
-        }
-        else
-        {
-            var saying =
-                Enumerable.ElementAt(martialArtProto.RandomSayingsDowned, _random.Next(martialArtProto.RandomSayingsDowned.Count));
-            var ev = new SleepingCarpSaying(saying);
-            RaiseLocalEvent(ent, ev);
-        }
         ent.Comp.LastAttacks.Clear();
     }
 
@@ -121,8 +108,10 @@ public partial class SharedMartialArtsSystem
         ref SleepingCarpCrashingWavesPerformedEvent args)
     {
         if (!_proto.TryIndex(ent.Comp.BeingPerformed, out var proto)
-            || !TryUseMartialArt(ent, proto, out var target, out _))
+            || !TryUseMartialArt(ent, proto, out var target, out var downed))
             return;
+
+        SaySleepingCarp(ent, proto.MartialArtsForm, downed);
 
         DoDamage(ent, target, proto.DamageType, proto.ExtraDamage, out _);
         var mapPos = _transform.GetMapCoordinates(ent).Position;
@@ -147,18 +136,98 @@ public partial class SharedMartialArtsSystem
             || !TryUseMartialArt(ent, proto, out var target, out var downed))
             return;
 
-        DoDamage(ent, target, "Blunt", 10, out _);
-        if (_hands.TryGetActiveItem(target, out var activeItem) && activeItem.HasValue)
-        {
-            if (_hands.TryGetEmptyHand(ent.Owner, out var emptyHand))
-            {
-                _hands.TryPickup(ent.Owner, activeItem.Value, emptyHand);
-            }
-        }
+        SaySleepingCarp(ent, proto.MartialArtsForm, downed);
+
+        DoDamage(ent, target, proto.DamageType, proto.ExtraDamage, out _);
+        _hands.TryDrop(target);
 
         _audio.PlayPvs(new SoundPathSpecifier("/Audio/Weapons/genhit3.ogg"), target);
         ComboPopup(ent, target, proto.Name);
         ent.Comp.LastAttacks.Clear();
+    }
+
+    private void OnSleepingCarpHarmGrab(Entity<CanPerformComboComponent> ent,
+        ref SleepingCarpHarmGrabPerformedEvent args)
+    {
+        if (!_proto.TryIndex(ent.Comp.BeingPerformed, out var proto)
+            || !TryUseMartialArt(ent, proto, out var target, out var downed))
+            return;
+
+        SaySleepingCarp(ent, proto.MartialArtsForm, downed);
+
+        var duration = TimeSpan.FromSeconds(proto.ParalyzeTime);
+        DoDamage(ent, target, proto.DamageType, proto.ExtraDamage, out _);
+        _stun.TryKnockdown(target, duration, true, true, proto.DropItems, force: true);
+        _stamina.TakeStaminaDamage(ent, proto.StaminaDamage, ignoreResist: true);
+
+        var mapPos = _transform.GetMapCoordinates(ent).Position;
+        var hitPos = _transform.GetMapCoordinates(target).Position;
+        var dir = hitPos - mapPos;
+        if (dir.LengthSquared() > 0)
+            dir /= dir.Length();
+        else
+            dir = _transform.GetWorldRotation(ent).ToWorldVec();
+
+        if (TryComp<PullableComponent>(target, out var pullable))
+            _pulling.TryStopPull(target, pullable, ent, true);
+        _grabThrown.Throw(target, ent, dir, proto.ThrownSpeed);
+
+        _audio.PlayPvs(new SoundPathSpecifier("/Audio/Weapons/genhit3.ogg"), target);
+        ComboPopup(ent, target, proto.Name);
+        ent.Comp.LastAttacks.Clear();
+    }
+
+    private void OnSleepingCarpGrabHarm(Entity<CanPerformComboComponent> ent,
+        ref SleepingCarpGrabHarmPerformedEvent args)
+    {
+        if (!_proto.TryIndex(ent.Comp.BeingPerformed, out var proto)
+            || !TryUseMartialArt(ent, proto, out var target, out var downed))
+            return;
+
+        SaySleepingCarp(ent, proto.MartialArtsForm, downed);
+
+        DoDamage(ent, target, proto.DamageType, proto.ExtraDamage, out _);
+        _stamina.TakeStaminaDamage(target, proto.StaminaDamage, source: ent);
+        BlockBreathing(target, args.BlockedBreathingTime);
+
+        _audio.PlayPvs(new SoundPathSpecifier("/Audio/Weapons/genhit3.ogg"), target);
+        ComboPopup(ent, target, proto.Name);
+        ent.Comp.LastAttacks.Clear();
+    }
+
+    private void OnSleepingCarpThroatRip(Entity<CanPerformComboComponent> ent,
+        ref SleepingCarpThroatRipPerformedEvent args)
+    {
+        if (!_proto.TryIndex(ent.Comp.BeingPerformed, out var proto)
+            || !TryUseMartialArt(ent, proto, out var target, out var downed))
+            return;
+
+        SaySleepingCarp(ent, proto.MartialArtsForm, downed);
+
+        _hands.TryDrop(target);
+        DoDamage(ent, target, proto.DamageType, proto.ExtraDamage, out _);
+        _newStatus.TryUpdateStatusEffectDuration(target, args.MuteEffect, args.EffectTime);
+        BlockBreathing(target, args.EffectTime);
+
+        _audio.PlayPvs(new SoundPathSpecifier("/Audio/Weapons/genhit3.ogg"), target);
+        ComboPopup(ent, target, proto.Name);
+        ent.Comp.LastAttacks.Clear();
+    }
+
+    private void SaySleepingCarp(EntityUid user, MartialArtsForms form, bool targetDowned)
+    {
+        if (!_proto.TryIndex<MartialArtPrototype>(form.ToString(), out var martialArtProto))
+            return;
+
+        var sayings = targetDowned && martialArtProto.RandomSayingsDowned.Count > 0
+            ? martialArtProto.RandomSayingsDowned
+            : martialArtProto.RandomSayings;
+
+        if (sayings.Count == 0)
+            return;
+
+        var saying = Loc.GetString(_random.Pick(sayings));
+        _chat.TrySendInGameICMessage(user, saying, InGameICChatType.Speak, hideChat: false);
     }
 
     #endregion

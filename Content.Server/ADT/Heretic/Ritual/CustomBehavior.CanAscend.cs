@@ -26,6 +26,12 @@ public sealed partial class RitualCanAscend : RitualCustomBehavior
             return false;
         }
 
+        if (args.EntityManager.System<HereticSystem>().AnyOtherAscended(args.Mind.Owner))
+        {
+            outstr = Loc.GetString("heretic-ritual-fail-ascended-exists");
+            return false;
+        }
+
         if (!CheckObjectives)
             return true;
 

@@ -75,6 +75,7 @@
   cost: 12000
   recipeUnlocks:
   - ADTWeaponMedbeamCivil
+  - BorgModuleMedgun
   requiredTech:
   - ADTCloning
   position: 7,-3
@@ -160,10 +161,10 @@
   # - ADTHighVoltageDefibrillator # BorgModuleDefibrillator -> ADTHighVoltageDefibrillator. Заглушка, т.к нету BorgModuleDefibrillator
   # закомментил строчку выше тк дефиб уже есть в другом исследовании # ADT-Tweak "MedborgModuleUpdate"
   # ADT-Tweak-Start: "MedborgModuleUpdate"   # новые модули сделал отдельно в папке ADT
-  - BorgModuleTopicals
-  - ADTBorgModuleRescue
+  # ADT: ADTBorgModuleRescue удалён (объединён с базовым BorgModuleRescue, теперь статичный)
   - ADTBorgModuleAdvancedChemical # позже сделаю отдельное исследование, а пока просто сделаю крафт подороже тк мне лень
   - ADTBorgModuleChemical
+  - BorgModuleAdvancedRescue
   # ADT-Tweak-end
   requiredTech:
   - ADTIndustrialMedicine
@@ -311,3 +312,17 @@
   requiredTech:
   - ADTChemDisp
   position: 2,0
+
+- type: technology
+  id: ADTVirology
+  name: research-technology-virology
+  icon:
+    sprite: ADT/Structures/Machines/Medical/pandemic.rsi
+    state: pandemic
+  discipline: Biochemical
+  tier: 1
+  cost: 7500
+  recipeUnlocks:
+  - ADTPandemicMachineCircuitboard
+  - ADTBorgModuleVirology
+  position: 4,2

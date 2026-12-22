@@ -1,0 +1,132 @@
+- type: cargoProduct
+  id: ADTCybersunAtreidesBibis
+  corporation: ADTCybersun
+  requiredReputationLevel: -3
+  icon:
+    sprite: ADT/Objects/Weapons/Guns/StrikeBall/SMG/atreides.rsi
+    state: icon
+  product: ADTCrateCybersunAtreidesBibis
+  cost: 2500
+  category: cargoproduct-category-name-armory
+  group: market
+
+- type: cargoProduct
+  id: ADTCybersunAKBibis
+  corporation: ADTCybersun
+  requiredReputationLevel: -3
+  icon:
+    sprite: ADT/Objects/Weapons/Guns/StrikeBall/Rifles/ak.rsi
+    state: icon
+  product: ADTCrateCybersunAKBibis
+  cost: 2500
+  category: cargoproduct-category-name-armory
+  group: market
+
+- type: cargoProduct
+  id: ADTCybersunWT550Bibis
+  corporation: ADTCybersun
+  requiredReputationLevel: -3
+  icon:
+    sprite: ADT/Objects/Weapons/Guns/StrikeBall/SMG/wt550.rsi
+    state: icon
+  product: ADTCrateCybersunWT550Bibis
+  cost: 2500
+  category: cargoproduct-category-name-armory
+  group: market
+
+- type: cargoProduct
+  id: ADTCybersunC20rBibis
+  corporation: ADTCybersun
+  requiredReputationLevel: -3
+  icon:
+    sprite: ADT/Objects/Weapons/Guns/StrikeBall/SMG/c20r.rsi
+    state: icon
+  product: ADTCrateCybersunC20rBibis
+  cost: 2500
+  category: cargoproduct-category-name-armory
+  group: market
+
+- type: cargoProduct
+  id: ADTCybersunL6Bibis
+  corporation: ADTCybersun
+  requiredReputationLevel: -3
+  icon:
+    sprite: ADT/Objects/Weapons/Guns/StrikeBall/LMG/l6.rsi
+    state: icon
+  product: ADTCrateCybersunL6Bibis
+  cost: 2500
+  category: cargoproduct-category-name-armory
+  group: market
+
+- type: cargoProduct
+  id: ADTCybersunAirsoft
+  corporation: ADTCybersun
+  requiredReputationLevel: -3
+  icon:
+    sprite: ADT/Clothing/OuterClothing/Armor/airsoft_red_armor.rsi
+    state: icon
+  product: ADTCrateCybersunAirsoft
+  cost: 5000
+  category: cargoproduct-category-name-armory
+  group: market
+
+- type: cargoProduct
+  id: ADTCybersunDoubleBarreled
+  corporation: ADTCybersun
+  requiredReputationLevel: -3
+  icon:
+    sprite: ADT/Objects/Weapons/Guns/Shotguns/db_shotgun.rsi
+    state: icon
+  product: ADTCrateCybersunDoubleBarreled
+  cost: 5000
+  category: cargoproduct-category-name-armory
+  group: market
+
+- type: cargoProduct
+  id: ADTCybersunSawn
+  corporation: ADTCybersun
+  requiredReputationLevel: -3
+  icon:
+    sprite: ADT/Objects/Weapons/Guns/Shotguns/sawn.rsi
+    state: icon
+  product: ADTCrateCybersunSawn
+  cost: 5000
+  category: cargoproduct-category-name-armory
+  group: market
+
+- type: cargoProduct
+  id: ADTCybersunDeckard
+  corporation: ADTCybersun
+  requiredReputationLevel: 1
+  icon:
+    sprite: Objects/Weapons/Guns/Revolvers/deckard.rsi
+    state: base
+  product: ADTCrateCybersunDeckard
+  cost: 18000
+  category: cargoproduct-category-name-armory
+  group: market
+
+- type: cargoProduct
+  id: ADTCybersunForged
+  corporation: ADTCybersun
+  requiredReputationLevel: 1
+  icon:
+    sprite: ADT/Objects/Weapons/Guns/Pistols/forged_pistol.rsi
+    state: icon
+  product: ADTCrateCybersunForged
+  cost: 10000
+  category: cargoproduct-category-name-armory
+  group: market
+
+- type: cargoProduct
+  id: ADTCybersunMosin
+  corporation: ADTCybersun
+  requiredReputationLevel: 1
+  icon:
+    sprite: ADT/ADTGlobalEvents/WorldWar1/Objects/Weapons/Guns/Rifles/mosin.rsi
+    state: base
+  product: ADTCrateCybersunMosin
+  cost: 18000
+  category: cargoproduct-category-name-armory
+  group: market
+

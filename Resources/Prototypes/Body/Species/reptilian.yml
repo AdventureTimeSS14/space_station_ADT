@@ -119,6 +119,8 @@
   name: Urist McScales
   components:
   # ADT-Tweak start
+  - type: Strength
+    femaleBaseLevel: ADTStrengthStrong
   - type: MobThresholds
     thresholds:
       0: Alive
@@ -145,11 +147,6 @@
     proto: lizard
   # ADT-Tweak start
   - type: InjectorsBlocker
-  - type: SizeAttributeWhitelist
-    tall: true
-    tallscale: 1.12
-    short: true
-    shortscale: 0.98
   - type: LanguageSpeaker
     languages:
       GalacticCommon: Speak

@@ -275,3 +275,11 @@
     Steel: 400
     Plastic: 200
     Silver: 100
+\n- type: latheRecipe
+  parent: BaseRoboticsRecipe
+  id: NanopasteRecipe
+  result: Nanopaste1
+  materials:
+    Steel: 500
+    Glass: 500
+    Plasma: 300

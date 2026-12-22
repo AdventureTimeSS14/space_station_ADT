@@ -146,11 +146,21 @@ public sealed class AiEyeTeleportSystem : EntitySystem
 
         var link = $"[aieyelink=\"{FormattedMessage.EscapeStringParameter(voiceName)}\" entity=\"{GetNetEntity(messageSource)}\" title=\"{FormattedMessage.EscapeStringParameter(Loc.GetString("ai-eye-teleport-hover"))}\"/]";
         var escapedName = FormattedMessage.EscapeText(voiceName);
+        var wrappedMessage = chatMsg.Message.WrappedMessage;
 
-        var headerName = $"{escapedName}[/bold]";
+        foreach (var suffix in new[] { "[/Name][/bold]", "[/bold]", "[/Name]" })
+        {
+            var nameWithSuffix = $"{escapedName}{suffix}";
+            if (!wrappedMessage.Contains(nameWithSuffix))
+                continue;
+
+            wrappedMessage = wrappedMessage.Replace(nameWithSuffix, $"{link}{suffix}");
+            break;
+        }
+
         var message = new ChatMessage(chatMsg.Message.Channel, chatMsg.Message.Message, chatMsg.Message.WrappedMessage, chatMsg.Message.SenderEntity, chatMsg.Message.SenderKey, chatMsg.Message.HideChat, chatMsg.Message.MessageColorOverride, chatMsg.Message.AudioPath, chatMsg.Message.AudioVolume)
         {
-            WrappedMessage = chatMsg.Message.WrappedMessage.Replace(headerName, $"{link}[/bold]"),
+            WrappedMessage = wrappedMessage,
         };
 
         return new MsgChatMessage { Message = message };

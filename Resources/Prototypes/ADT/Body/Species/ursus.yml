@@ -117,6 +117,10 @@
   id: MobUrsus
   name: Urist McUrsus
   components:
+  - type: Strength
+    baseLevel: ADTStrengthIdeal
+    femaleBaseLevel: ADTStrengthIdeal
+    maxLevel: ADTStrengthSuperhuman
   - type: NpcFactionMember
     factions:
     - Ursus
@@ -157,8 +161,8 @@
     animation: WeaponArcClaw
     damage:
       types:
-        Blunt: 4.5
-        Slash: 3.5
+        Blunt: 4
+        Slash: 3
   - type: MovementSpeedModifier
     baseWalkSpeed : 2.4
     baseSprintSpeed : 4.3
@@ -213,19 +217,8 @@
     speedModifierThresholds:
       64: 0.8
       86: 0.7
-  - type: InteractionPopup
-    successChance: 1
-    interactSuccessString: hugging-success-generic
-    interactSuccessSound: /Audio/Effects/thudswoosh.ogg
-    messagePerceivedByOthers: hugging-success-generic-others
   - type: Sprite
     scale: 1.03, 1.03
-  - type: SizeAttributeWhitelist # Frontier
-    tall: true
-    tallscale: 1.12
-    short: true
-    shortscale: 0.98
-    shortDensity: 0.7
   - type: UrsusSleep
 
 - type: entity

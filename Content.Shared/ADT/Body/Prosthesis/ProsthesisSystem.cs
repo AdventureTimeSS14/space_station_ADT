@@ -1,5 +1,5 @@
 using Content.Shared.ADT.Body.Limbs;
-using Content.Shared.ADT.Silicon;
+using Content.Shared.ADT.IPC;
 using Content.Shared.Body;
 using Content.Shared.Damage.Systems;
 using Content.Shared.Emp;
@@ -67,7 +67,7 @@ public sealed class ProsthesisSystem : EntitySystem
     {
         var body = args.Body.Owner;
 
-        if (HasComp<MobIpcComponent>(body))
+        if (HasComp<SiliconComponent>(body))
             return;
 
         _damageable.TryChangeDamage(body, ent.Comp.EmpDamage, ignoreResistances: true, interruptsDoAfters: false);

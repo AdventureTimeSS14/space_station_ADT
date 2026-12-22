@@ -20,6 +20,7 @@
       visible: false
       map: ["enum.MorgueVisualLayers.Light"]
       shader: unshaded
+    drawdepth: FloorObjects
   - type: Clickable
   - type: InteractionOutline
   - type: Physics

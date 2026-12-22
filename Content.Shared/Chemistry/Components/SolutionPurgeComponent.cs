@@ -15,6 +15,8 @@ namespace Content.Shared.Chemistry.Components;
 [Access(typeof(SolutionPurgeSystem))]
 public sealed partial class SolutionPurgeComponent : Component
 {
+    public override bool SessionSpecific => true; // ADT-Tweak
+
     /// <summary>
     /// The reagent(s) to be ignored when purging the solution
     /// </summary>

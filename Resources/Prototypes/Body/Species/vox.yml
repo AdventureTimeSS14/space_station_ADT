@@ -165,6 +165,10 @@
   components:
   - type: ADTBones # ADT-Tweak
     fragility: 1.2
+  # ADT-Tweak start
+  - type: Strength
+    maxLevel: ADTStrengthStrong
+  # ADT-Tweak end
   - type: Damageable
     damageModifierSet: Vox
   - type: Injurable
@@ -175,11 +179,6 @@
       VoxPidgin: Speak
   - type: Sprite
     scale: 0.95, 0.95
-  - type: SizeAttributeWhitelist # Frontier
-    tall: true
-    tallscale: 1.02
-    short: true
-    shortscale: 0.87
   - type: PriceExaminer
   - type: Uncloneable
   - type: VoxAccent

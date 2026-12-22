@@ -122,7 +122,7 @@ public sealed partial class ADTCookingSystem : SharedADTCookingSystem
         if (CheckFlare(ent, heat, medium, settings))
             return;
 
-        if (comp.Stage >= ADTCookingStage.Done && !HasResult(comp))
+        if (comp.Stage >= ADTCookingStage.Done && !HasResult(ent))
             ResetCooking(ent);
 
         UpdateTarget(ent, medium, settings);
@@ -252,6 +252,7 @@ public sealed partial class ADTCookingSystem : SharedADTCookingSystem
         comp.TargetKind = ADTCookingTargetKind.None;
         comp.CookTime = 0;
         comp.TargetTime = 0;
+        comp.Batches = 1;
         comp.Addons = 0;
         comp.SmokeTime = 0;
         comp.SoupResult = null;

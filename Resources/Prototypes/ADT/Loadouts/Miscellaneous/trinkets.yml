@@ -21,6 +21,13 @@
   groupBy: "instruments"
 
 - type: loadout
+  id: FretlessBassGuitarInstrument
+  storage:
+    back:
+    - FretlessBassGuitarInstrument
+  groupBy: "instruments"
+
+- type: loadout
   id: HarmonicaInstrument
   storage:
     back:
@@ -33,12 +40,6 @@
     back:
     - SynthesizerInstrument
   groupBy: "instruments"
-
-- type: loadout
-  id: ADTModStorageVoucher
-  storage:
-    back:
-    - ADTModStorageVoucher
 
 # Rings
 - type: loadout

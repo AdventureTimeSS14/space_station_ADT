@@ -1,0 +1,28 @@
+- type: entity
+  id: ADTBookPrinter
+  parent: BaseLathe
+  name: book printer
+  description: A compact printing press that binds paper into finished books. It can reproduce any title from its catalogue.
+  components:
+  - type: Sprite
+    sprite: ADT/Structures/Machines/book_printer.rsi
+    snapCardinals: true
+    layers:
+    - state: icon
+      map: ["enum.LatheVisualLayers.IsRunning"]
+  - type: Machine
+    board: ADTBookPrinterMachineCircuitboard
+  - type: Lathe
+    producingSound: /Audio/Machines/printer.ogg
+    idleState: icon
+    runningState: working
+    staticPacks:
+    - ADTBooksStatic
+  - type: MaterialStorage
+    whitelist:
+      tags:
+      - Document
+  - type: AccessReader
+    access: [["Service"]]
+  - type: StaticPrice
+    price: 1000

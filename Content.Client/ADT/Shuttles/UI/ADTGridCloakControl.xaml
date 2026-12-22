@@ -1,0 +1,12 @@
+<BoxContainer xmlns="https://spacestation14.io"
+              Orientation="Vertical"
+              HorizontalExpand="True"
+              Margin="4 4 0 0">
+    <GridContainer Columns="2">
+        <Label Text="{Loc 'grid-cloak-label'}" HorizontalExpand="True" StyleClasses="highlight" />
+        <BoxContainer Orientation="Horizontal" MinWidth="120">
+            <Button Name="CloakOnButton" Text="{Loc 'iff-console-on'}" StyleClasses="OpenRight" />
+            <Button Name="CloakOffButton" Text="{Loc 'iff-console-off'}" StyleClasses="OpenLeft" />
+        </BoxContainer>
+    </GridContainer>
+</BoxContainer>

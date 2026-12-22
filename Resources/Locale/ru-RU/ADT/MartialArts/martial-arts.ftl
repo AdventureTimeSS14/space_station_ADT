@@ -12,6 +12,7 @@ hellrip-success-learned = Вы освоили Разрыв Ада. Свиток 
 carp-scroll-waiting = Путь в тысячу миль начинается с одного шага, а дорога мудрости проходится медленно, по одному уроку за раз.
 carp-scroll-advance = Вы стали на один шаг ближе к тому, чтобы стать мастером Пути Спящего Карпа.
 carp-scroll-complete = Теперь вы мастер Пути Спящего Карпа.
+carp-scroll-addiction = Зависимости не дают вам сосредоточиться на изучении Пути Спящего Карпа.
 
 carp-saying-huah = ХУА!
 carp-saying-hya = ХЯ!
@@ -38,13 +39,6 @@ carp-saying-cowabunga = КОВАБУНГА!
 
 ptsd-success-learned = Вы освоили ПТСР. Руководство сгорает у вас в руках...
 
-cookbook-technic-success-learned = Вы освоили Кулинарную Книгу Приёмов. Руководство сгорает у вас в руках...
-
-cookbook-technique-combo-chop = Отбивание
-cookbook-technique-combo-spin = Раскручивание
-cookbook-technique-combo-roll = Раскатывание
-cookbook-technique-combo-squeeze = Выжимание
-
 ptsd-combo-leg-sweep = Подсечка
 ptsd-combo-arm-lock = Завод руки за спину
 ptsd-combo-boot-kick = Пинок сапогом
@@ -67,7 +61,9 @@ dragon-combo-dragon-strike = удар Дракона
 dragon-combo-dragon-ascension = восхождение Дракона
 
 ninjutsu-combo-bite-the-dust = укус Земли
-ninjutsu-combo-dirty-kill = грязное убийство
+ninjutsu-combo-throw-over-shoulder = бросок через бедро
+ninjutsu-combo-sleeper-hold = точечный удар
+ninjutsu-combo-yin-yang = Инь-янь
 ninjutsu-combo-takedown = удушающий захват
 ninjutsu-combo-assassinate = удар в спину
 
@@ -83,7 +79,10 @@ judo-combo-nage-waza = нагэ-вадза
 
 carp-combo-gnashing-teeth = карпьи зубы
 carp-combo-crashing-waves = удар волны
+carp-combo-throat-rip = разрыв глотки
 carp-combo-disarm-catch = перехват
+carp-combo-harm-grab = пинок по спине
+carp-combo-knee-to-chest = коленом в грудь
 
 krav-maga-ready = Вы готовитесь применить { $action }
 

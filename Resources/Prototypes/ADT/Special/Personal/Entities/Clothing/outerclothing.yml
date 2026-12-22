@@ -291,3 +291,28 @@
     sprite: ADT/Special/Personal/Marksman/marksman_cloak.rsi
   - type: Clothing
     sprite: ADT/Special/Personal/Marksman/marksman_cloak.rsi
+
+#sad_boi1337
+- type: entity
+  parent: ADTSponsorClothingOuterBase
+  id: ADTClothingOuterSadBoiVest
+  name: old tactical vest
+  description: old tactical vest
+  suffix: Personal, sad_boi1337
+  components:
+  - type: Sprite
+    sprite: ADT/Special/Personal/SadBoi1337/vest.rsi
+  - type: Clothing
+    sprite: ADT/Special/Personal/SadBoi1337/vest.rsi
+
+- type: entity
+  parent: ADTSponsorClothingOuterBase
+  id: ADTClothingOuterSadBoiUpper
+  name: sadboi upper
+  description: sadboi upper
+  suffix: Personal, sad_boi1337
+  components:
+  - type: Sprite
+    sprite: ADT/Special/Personal/SadBoi1337/sadboi_upper.rsi
+  - type: Clothing
+    sprite: ADT/Special/Personal/SadBoi1337/sadboi_upper.rsi

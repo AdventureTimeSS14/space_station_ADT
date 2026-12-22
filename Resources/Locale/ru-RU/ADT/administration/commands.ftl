@@ -160,3 +160,15 @@ cmd-organreplace-desc = Заменяет орган или конечность 
 cmd-surgeryskill-hint = [true|false]
 cmd-surgerygraph-hint-node = [узел]
 cmd-surgerydo-hint = <переход>
+
+shell-invalid-metabolism-type = Неверный способ применения
+
+# Команда: hallucinate
+hallucinate-command-description = Применяет определённые галлюцинации к сущности
+hallucinate-command-help-text = Использование: { $command } <uid> <способ применения> <время> <паки галлюцинаций>
+hallucinate-command-success = Применён пак галлюцинаций { $added } к сущности { $target }.
+
+# Команда: add-as-hallucination
+add-as-hallucination-command-description = Добавляет указанной сущности другую сущность как галлюцинацию.
+add-as-hallucination-command-help-text = Использование: { $command } <uid цели> <uid галлюцинации>
+add-as-hallucination-command-success = Сущность { $added } теперь является галлюцинацией сущности { $target }.

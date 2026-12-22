@@ -1,6 +1,7 @@
 # ПКА
 
 construction-graph-tag-pka = ПКА
+construction-graph-tag-genericborgmodule = базовый модуль киборга
 
 # осколки
 
@@ -114,3 +115,4 @@ construction-graph-tag-archimedes-peripherals-control-module = модуль уп
 construction-graph-tag-microphone = микрофон
 adt-construction-graph-tag-emergency-toolbox = аварийный ящик
 adt-construction-graph-tag-emergency-crowbar = аварийный лом
+adt-construction-graph-tag-crowbar = лом

@@ -950,6 +950,26 @@ namespace Content.Server.Database.Migrations.Sqlite
                     b.ToTable("adt_poll_response", (string)null);
                 });
 
+            modelBuilder.Entity("Content.Server.Database.AdtPresetRotation", b =>
+                {
+                    b.Property<string>("Server")
+                        .HasColumnType("TEXT")
+                        .HasColumnName("server");
+
+                    b.Property<int>("IntenseStreak")
+                        .HasColumnType("INTEGER")
+                        .HasColumnName("intense_streak");
+
+                    b.Property<string>("LastPreset")
+                        .HasColumnType("TEXT")
+                        .HasColumnName("last_preset");
+
+                    b.HasKey("Server")
+                        .HasName("PK_adt_preset_rotation");
+
+                    b.ToTable("adt_preset_rotation", (string)null);
+                });
+
             modelBuilder.Entity("Content.Server.Database.AdtSponsorGrant", b =>
                 {
                     b.Property<int>("Id")
@@ -1943,6 +1963,10 @@ namespace Content.Server.Database.Migrations.Sqlite
                         .IsRequired()
                         .HasColumnType("TEXT")
                         .HasColumnName("headshot_url");
+
+                    b.Property<float>("Height")
+                        .HasColumnType("REAL")
+                        .HasColumnName("height");
 
                     b.Property<float>("HighBarkVar")
                         .HasColumnType("REAL")

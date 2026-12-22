@@ -85,7 +85,7 @@
   - type: Projectile
     damage:
       types:
-        Blunt: 25
+        Blunt: 30
 
 - type: entity
   id: ADTVetusLegBullet
@@ -96,7 +96,7 @@
   - type: Projectile
     damage:
       types:
-        Piercing: 8
+        Piercing: 12
 
 - type: entity
   id: ADTVetusTeslaBolt
@@ -162,7 +162,7 @@
   - type: ADTDrakeMeteorTarget
     delay: 0.9
     linger: 0.6
-    damage: 35
+    damage: 45
     damageType: Blunt
     fireProto: null
     fallingProto: ADTVetusFallingRock

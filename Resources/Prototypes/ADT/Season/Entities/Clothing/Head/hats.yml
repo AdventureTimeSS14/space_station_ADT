@@ -154,8 +154,6 @@
         Heat: 0.95
   - type: ExplosionResistance
     damageCoefficient: 0.95
-  - type: CoveredSlot
-    slots: [eyes, mask, ears]
 
 - type: entity
   parent: ClothingHeadBase
@@ -251,3 +249,27 @@
     sprite: ADT/Season/Clothing/Head/Hats/soviet_garrison_cap.rsi
 
 # Fedoras & Sunhats
+
+- type: entity
+  parent: ClothingHeadBase
+  id: ADTClothingHeadHatProstak
+  name: simpleton hat
+  description: simpleton hat.
+  suffix: Halloween
+  components:
+  - type: Sprite
+    sprite: ADT/Season/Clothing/Head/Hats/prostak_hat.rsi
+  - type: Clothing
+    sprite: ADT/Season/Clothing/Head/Hats/prostak_hat.rsi
+
+- type: entity
+  parent: ClothingHeadBase
+  id: ADTClothingHeadHatProstakCap
+  name: simpleton cap
+  description: simpleton cap.
+  suffix: Halloween
+  components:
+  - type: Sprite
+    sprite: ADT/Season/Clothing/Head/Hats/prostak_cap.rsi
+  - type: Clothing
+    sprite: ADT/Season/Clothing/Head/Hats/prostak_cap.rsi

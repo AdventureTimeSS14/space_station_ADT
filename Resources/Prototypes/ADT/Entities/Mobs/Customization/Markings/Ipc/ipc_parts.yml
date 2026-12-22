@@ -1,0 +1,209 @@
+- type: marking
+  groupWhitelist: [Ipc]
+  id: ADTIPCPartChestCore
+  bodyPart: Chest
+  sprites:
+    - sprite: ADT/Mobs/Customization/Ipc/ipc_parts.rsi
+      state: chest_core
+
+- type: marking
+  groupWhitelist: [Ipc]
+  id: ADTIPCPartChestDefaultLines
+  bodyPart: Chest
+  sprites:
+    - sprite: ADT/Mobs/Customization/Ipc/ipc_parts.rsi
+      state: chest_line_prime
+    - sprite: ADT/Mobs/Customization/Ipc/ipc_parts.rsi
+      state: chest_line_second
+    - sprite: ADT/Mobs/Customization/Ipc/ipc_parts.rsi
+      state: chest_line_third
+    - sprite: ADT/Mobs/Customization/Ipc/ipc_parts.rsi
+      state: chest_line_fourth
+
+- type: marking
+  groupWhitelist: [Ipc]
+  id: ADTIPCPartLArmDefaultLines
+  bodyPart: LArm
+  sprites:
+    - sprite: ADT/Mobs/Customization/Ipc/ipc_parts.rsi
+      state: l_arm_line_prime
+    - sprite: ADT/Mobs/Customization/Ipc/ipc_parts.rsi
+      state: l_arm_line_second
+
+- type: marking
+  groupWhitelist: [Ipc]
+  id: ADTIPCPartRArmDefaultLines
+  bodyPart: RArm
+  sprites:
+    - sprite: ADT/Mobs/Customization/Ipc/ipc_parts.rsi
+      state: r_arm_line_prime
+    - sprite: ADT/Mobs/Customization/Ipc/ipc_parts.rsi
+      state: r_arm_line_second
+
+- type: marking
+  groupWhitelist: [Ipc]
+  id: ADTIPCPartLHandDefaultLines
+  bodyPart: LHand
+  sprites:
+    - sprite: ADT/Mobs/Customization/Ipc/ipc_parts.rsi
+      state: l_hand_line_prime
+
+- type: marking
+  groupWhitelist: [Ipc]
+  id: ADTIPCPartRHandDefaultLines
+  bodyPart: RHand
+  sprites:
+    - sprite: ADT/Mobs/Customization/Ipc/ipc_parts.rsi
+      state: r_hand_line_prime
+
+- type: marking
+  groupWhitelist: [Ipc]
+  id: ADTIPCPartLFootDefaultLines
+  bodyPart: LFoot
+  sprites:
+    - sprite: ADT/Mobs/Customization/Ipc/ipc_parts.rsi
+      state: l_foot_line_prime
+
+- type: marking
+  groupWhitelist: [Ipc]
+  id: ADTIPCPartRFootDefaultLines
+  bodyPart: RFoot
+  sprites:
+    - sprite: ADT/Mobs/Customization/Ipc/ipc_parts.rsi
+      state: r_foot_line_prime
+
+- type: marking
+  groupWhitelist: [Ipc]
+  id: ADTIPCPartHeadDuke
+  bodyPart: Head
+  sprites:
+    - sprite: ADT/Mobs/Customization/Ipc/ipc_parts.rsi
+      state: head_duke_prime
+    - sprite: ADT/Mobs/Customization/Ipc/ipc_parts.rsi
+      state: head_duke_second
+
+- type: marking
+  groupWhitelist: [Ipc]
+  id: ADTIPCPartHeadGeth
+  bodyPart: Head
+  sprites:
+    - sprite: ADT/Mobs/Customization/Ipc/ipc_parts.rsi
+      state: head_geth_prime
+    - sprite: ADT/Mobs/Customization/Ipc/ipc_parts.rsi
+      state: head_geth_second
+
+- type: marking
+  groupWhitelist: [Ipc]
+  id: ADTIPCPartLHandArmband
+  bodyPart: LHand
+  sprites:
+    - sprite: ADT/Mobs/Customization/Ipc/ipc_parts.rsi
+      state: l_hand_armband_prime
+    - sprite: ADT/Mobs/Customization/Ipc/ipc_parts.rsi
+      state: l_hand_armband_second
+
+- type: marking
+  groupWhitelist: [Ipc]
+  id: ADTIPCPartRHandArmband
+  bodyPart: RHand
+  sprites:
+    - sprite: ADT/Mobs/Customization/Ipc/ipc_parts.rsi
+      state: r_hand_armband_prime
+    - sprite: ADT/Mobs/Customization/Ipc/ipc_parts.rsi
+      state: r_hand_armband_second
+
+- type: marking
+  groupWhitelist: [Ipc]
+  id: ADTIPCPartLLegRing
+  bodyPart: LLeg
+  sprites:
+    - sprite: ADT/Mobs/Customization/Ipc/ipc_parts.rsi
+      state: l_leg_ring
+
+- type: marking
+  groupWhitelist: [Ipc]
+  id: ADTIPCPartRLegRing
+  bodyPart: RLeg
+  sprites:
+    - sprite: ADT/Mobs/Customization/Ipc/ipc_parts.rsi
+      state: r_leg_ring
+
+- type: marking
+  groupWhitelist: [Ipc]
+  id: ADTIPCPartHeadRust
+  bodyPart: Head
+  sprites:
+    - sprite: ADT/Mobs/Customization/Ipc/ipc_parts.rsi
+      state: rust_head
+
+- type: marking
+  groupWhitelist: [Ipc]
+  id: ADTIPCPartChestRust
+  bodyPart: Chest
+  sprites:
+    - sprite: ADT/Mobs/Customization/Ipc/ipc_parts.rsi
+      state: rust_torso
+
+- type: marking
+  groupWhitelist: [Ipc]
+  id: ADTIPCPartLArmRust
+  bodyPart: LArm
+  sprites:
+    - sprite: ADT/Mobs/Customization/Ipc/ipc_parts.rsi
+      state: rust_l_arm
+
+- type: marking
+  groupWhitelist: [Ipc]
+  id: ADTIPCPartRArmRust
+  bodyPart: RArm
+  sprites:
+    - sprite: ADT/Mobs/Customization/Ipc/ipc_parts.rsi
+      state: rust_r_arm
+
+- type: marking
+  groupWhitelist: [Ipc]
+  id: ADTIPCPartLHandRust
+  bodyPart: LHand
+  sprites:
+    - sprite: ADT/Mobs/Customization/Ipc/ipc_parts.rsi
+      state: rust_l_hand
+
+- type: marking
+  groupWhitelist: [Ipc]
+  id: ADTIPCPartRHandRust
+  bodyPart: RHand
+  sprites:
+    - sprite: ADT/Mobs/Customization/Ipc/ipc_parts.rsi
+      state: rust_r_hand
+
+- type: marking
+  groupWhitelist: [Ipc]
+  id: ADTIPCPartLFootRust
+  bodyPart: LFoot
+  sprites:
+    - sprite: ADT/Mobs/Customization/Ipc/ipc_parts.rsi
+      state: rust_l_foot
+
+- type: marking
+  groupWhitelist: [Ipc]
+  id: ADTIPCPartRFootRust
+  bodyPart: RFoot
+  sprites:
+    - sprite: ADT/Mobs/Customization/Ipc/ipc_parts.rsi
+      state: rust_r_foot
+
+- type: marking
+  groupWhitelist: [Ipc]
+  id: ADTIPCPartLLegRust
+  bodyPart: LLeg
+  sprites:
+    - sprite: ADT/Mobs/Customization/Ipc/ipc_parts.rsi
+      state: rust_l_leg
+
+- type: marking
+  groupWhitelist: [Ipc]
+  id: ADTIPCPartRLegRust
+  bodyPart: RLeg
+  sprites:
+    - sprite: ADT/Mobs/Customization/Ipc/ipc_parts.rsi
+      state: rust_r_leg

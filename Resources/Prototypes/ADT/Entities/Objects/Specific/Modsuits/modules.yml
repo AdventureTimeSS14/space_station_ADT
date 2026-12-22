@@ -331,7 +331,7 @@
   parent: ADTModsuitModBase
   id: ADTModsuitModArmor
   name: MOD armor replace module
-  description: Replaces armor in your MOD with "perfect 40".
+  description: Replaces armor in your MOD.
   components:
   - type: Sprite
     state: plate_compression
@@ -344,8 +344,8 @@
         coefficients:
           Blunt: 0.6
           Slash: 0.6
-          Piercing: 0.6
-          Heat: 0.6
+          Piercing: 0.7
+          Heat: 0.7
           Radiation: 0.6
           Caustic: 0.6
 
@@ -546,7 +546,7 @@
     complexity: 1
     components:
       MODcore:
-      - type: EmpProtection
+      - type: EmpContainerProtection
 
 - type: entity
   parent: ADTModsuitModBase
