@@ -1,0 +1,83 @@
+- type: reagent
+  id: ADTRejectedBlood
+  name: reagent-name-adt-rejected-blood
+  group: Biological
+  desc: reagent-desc-adt-rejected-blood
+  physicalDesc: reagent-physical-desc-ferrous
+  flavor: metallic
+  color: "#4a1208"
+  recognizable: true
+  metabolisms:
+    Bloodstream:
+      metabolismRate: 0.4
+      effects:
+      - !type:HealthChange
+        conditions:
+        - !type:MetabolizerTypeCondition
+          type: [ Vampire ]
+          inverted: true
+        damage:
+          types:
+            Poison: 1
+  footstepSound:
+    collection: FootstepBlood
+    params:
+      volume: 6
+
+- type: reagent
+  id: ADTSyntheticBloodOxygen
+  name: reagent-name-adt-synthetic-blood-oxygen
+  group: Biological
+  desc: reagent-desc-adt-synthetic-blood-oxygen
+  physicalDesc: reagent-physical-desc-ferrous
+  flavor: metallic
+  color: "#e8479d"
+  recognizable: true
+  footstepSound:
+    collection: FootstepBlood
+    params:
+      volume: 6
+
+- type: reagent
+  id: ADTSyntheticBloodNitrogen
+  name: reagent-name-adt-synthetic-blood-nitrogen
+  group: Biological
+  desc: reagent-desc-adt-synthetic-blood-nitrogen
+  physicalDesc: reagent-physical-desc-pungent
+  flavor: bitter
+  color: "#6093dc"
+  recognizable: true
+  footstepSound:
+    collection: FootstepBlood
+    params:
+      volume: 6
+
+- type: reagent
+  id: ADTPerfluorodecalin
+  name: reagent-name-adt-perfluorodecalin
+  group: Medicine
+  desc: reagent-desc-adt-perfluorodecalin
+  physicalDesc: reagent-physical-desc-viscous
+  flavor: medicine
+  color: "#C8A5DC"
+  metabolisms:
+    Bloodstream:
+      metabolismRate: 0.1
+      effects:
+      - !type:HealthChange
+        damage:
+          types:
+            Asphyxiation: -6
+            Bloodloss: -1
+      - !type:EvenHealthChange
+        damage:
+          Brute: -0.08
+          Burn: -0.08
+      - !type:HealthChange
+        conditions:
+        - !type:ReagentCondition
+          reagent: ADTPerfluorodecalin
+          min: 4
+        damage:
+          types:
+            Asphyxiation: 4

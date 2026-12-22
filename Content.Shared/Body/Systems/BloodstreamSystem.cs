@@ -1,3 +1,4 @@
+using Content.Shared.ADT.BloodTypes;
 using Content.Shared.ADT.Prediction; // ADT-Tweak
 using Content.Shared.Alert;
 using Content.Shared.Body.Components;
@@ -159,7 +160,7 @@ public sealed partial class BloodstreamSystem : EntitySystem
             foreach (var reagent in bloodSolution.Contents)
             {
                 List<ReagentData> reagentData = reagent.Reagent.EnsureReagentData();
-                reagentData.RemoveAll(x => x is DnaData);
+                reagentData.RemoveAll(x => x is DnaData or ADTBloodTypeData); // ADT-Tweak
                 reagentData.AddRange(data);
             }
         }
@@ -716,6 +717,7 @@ public sealed partial class BloodstreamSystem : EntitySystem
             dnaData.DNA = Loc.GetString("forensics-dna-unknown");
 
         bloodData.Add(dnaData);
+        AddBloodTypeData(uid, bloodData); // ADT-Tweak
         return bloodData;
     }
 

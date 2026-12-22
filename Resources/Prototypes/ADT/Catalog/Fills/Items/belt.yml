@@ -104,7 +104,7 @@
         - id: ADTCombatHypospray
         - id: MedicatedSuture
         - id: RegenerativeMesh
-        - id: ADTBloodPackTransfusionFull # ADT tweak: Blood IV
+        - id: ADTBloodPackSyntheticOxygen
         - id: ChemistryBottleOmnizine
         - id: ChemistryBottleEpinephrine
         - id: ChemistryBottleEpinephrine
@@ -166,7 +166,7 @@
         - id: ADTCombatHypospray
         - id: MedicatedSuture
         - id: RegenerativeMesh
-        - id: ADTBloodPackTransfusionFull # ADT tweak: Blood IV
+        - id: ADTBloodPackSyntheticOxygen
         - id: ChemistryBottleOmnizine
         - id: ChemistryBottleEpinephrine
         - id: ChemistryBottleEpinephrine

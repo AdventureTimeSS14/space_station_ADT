@@ -1,4 +1,5 @@
 using System.Linq;
+using Content.Shared.ADT.BloodTypes;
 using Content.Shared.ADT.CharacterFlavor;
 using Content.Shared.ADT.Language;
 using Content.Shared.ADT.Sponsors;
@@ -52,6 +53,9 @@ public sealed partial class HumanoidCharacterProfile
     public float Height { get; private set; } = 1f;
 
     [DataField]
+    public ProtoId<ADTBloodTypePrototype>? BloodType { get; private set; }
+
+    [DataField]
     private HashSet<ProtoId<LanguagePrototype>> _languages = new();
 
     public IReadOnlySet<ProtoId<LanguagePrototype>> Languages => _languages;
@@ -72,7 +76,8 @@ public sealed partial class HumanoidCharacterProfile
         string oocNotes,
         string headshotUrl,
         string exploitableInfo,
-        float height = 1f)
+        float height = 1f,
+        string? bloodType = null)
     {
         TTSVoice = ttsVoice;
         Bark = bark;
@@ -81,6 +86,7 @@ public sealed partial class HumanoidCharacterProfile
         HeadshotUrl = headshotUrl;
         ExploitableInfo = exploitableInfo;
         Height = height;
+        BloodType = bloodType;
         return this;
     }
 
@@ -93,6 +99,7 @@ public sealed partial class HumanoidCharacterProfile
         HeadshotUrl = other.HeadshotUrl;
         ExploitableInfo = other.ExploitableInfo;
         Height = other.Height;
+        BloodType = other.BloodType;
     }
 
     private static HashSet<ProtoId<LanguagePrototype>> DefaultLanguagesFor(ProtoId<SpeciesPrototype> species)
@@ -106,6 +113,7 @@ public sealed partial class HumanoidCharacterProfile
         var random = IoCManager.Resolve<IRobustRandom>();
 
         _languages = species.DefaultLanguages.ToHashSet();
+        BloodType = baseProfile.BloodType ?? ADTBloodTypePicker.Pick(prototypeManager, random.NextFloat());
 
         if ((randomizeCfg & RandomizeCfg.Height) != 0)
         {
@@ -160,6 +168,9 @@ public sealed partial class HumanoidCharacterProfile
         if (!Height.Equals(other.Height))
             return false;
 
+        if (BloodType != other.BloodType)
+            return false;
+
         return Bark.MemberwiseEquals(other.Bark);
     }
 
@@ -170,6 +181,7 @@ public sealed partial class HumanoidCharacterProfile
         hashCode.Add(ExploitableInfo);
         hashCode.Add(TTSVoice);
         hashCode.Add(Height);
+        hashCode.Add(BloodType);
     }
 
     private void EnsureValidADT(
@@ -189,6 +201,7 @@ public sealed partial class HumanoidCharacterProfile
             ExploitableInfo = ExploitableInfo[..maxFlavorTextLength];
 
         Height = speciesPrototype.ClampHeight(Height);
+        BloodType = ResolveBloodType(prototypeManager, BloodType, Name);
 
         prototypeManager.TryIndex<TTSVoicePrototype>(TTSVoice, out var voice);
         if (voice is null
@@ -262,6 +275,27 @@ public sealed partial class HumanoidCharacterProfile
     public HumanoidCharacterProfile WithHeight(float height)
     {
         return new(this) { Height = height };
+    }
+
+    public HumanoidCharacterProfile WithBloodType(ProtoId<ADTBloodTypePrototype> bloodType)
+    {
+        return new(this) { BloodType = bloodType };
+    }
+
+    public ProtoId<ADTBloodTypePrototype>? GetBloodType(IPrototypeManager prototypeManager)
+    {
+        return ResolveBloodType(prototypeManager, BloodType, Name);
+    }
+
+    private static ProtoId<ADTBloodTypePrototype>? ResolveBloodType(
+        IPrototypeManager prototypeManager,
+        ProtoId<ADTBloodTypePrototype>? bloodType,
+        string name)
+    {
+        if (bloodType is { } chosen && prototypeManager.HasIndex<ADTBloodTypePrototype>(chosen))
+            return chosen;
+
+        return ADTBloodTypePicker.PickForName(prototypeManager, name);
     }
 
     public static float ResolveLegacyHeight(SpeciesPrototype species, float height, IEnumerable<string> traits)

@@ -8,6 +8,7 @@
   - Cloning
   - Cryogenics
   - ADTVirology # ADT-Tweak
+  - ADTBlood # ADT-Tweak
 
 - type: guideEntry
   id: MedicalDoctor
