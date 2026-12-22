@@ -9,6 +9,7 @@
 
 using System.Linq;
 using Content.Shared.Actions;
+using Content.Shared.Atmos.Piping.Binary.Components;
 using Content.Shared.Body;
 using Content.Shared.Body.Components;
 using Content.Shared.Eye;
@@ -314,6 +315,12 @@ public sealed class SharedVentCrawableSystem : EntitySystem
                 }
             }
 
+            holder.CurrentDirection = Direction.Invalid;
+            return false;
+        }
+
+        if (TryComp<GasValveComponent>(nextTube, out var valve) && !valve.Open)
+        {
             holder.CurrentDirection = Direction.Invalid;
             return false;
         }
