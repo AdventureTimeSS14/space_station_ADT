@@ -703,6 +703,7 @@
   category: construction-category-structures
   placementMode: SnapgridCenter
   canRotate: true
+  filterMobs: true
   objectType: Structure
   canBuildInImpassable: false
   conditions:
@@ -718,6 +719,7 @@
   category: construction-category-structures
   placementMode: SnapgridCenter
   canRotate: true
+  filterMobs: true
   objectType: Structure
   canBuildInImpassable: false
   conditions:
