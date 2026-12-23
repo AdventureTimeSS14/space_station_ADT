@@ -74,8 +74,8 @@ public abstract partial class SharedMartialArtsSystem
                 break;
             case KravMagaMoves.LungPunch:
                 _stamina.TakeStaminaDamage(hitEntity, moveComp.StaminaDamage);
-                var blockedBreathingComponent = EnsureComp<KravMagaBlockedBreathingComponent>(hitEntity);
-                blockedBreathingComponent.BlockedTime = _timing.CurTime + TimeSpan.FromSeconds(moveComp.EffectTime);
+                if (moveComp.Effect is { } effect)
+                    _newStatus.TryUpdateStatusEffectDuration(hitEntity, effect, TimeSpan.FromSeconds(moveComp.EffectTime));
                 break;
             case null:
                 var damage = ent.Comp.BaseDamage;
