@@ -55,6 +55,7 @@ using Robust.Shared.Maths;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
 using ClientInteractions = Content.Client.ADT.Interactions.SocialInteractionSystem;
+using ServerSocialPanelEui = Content.Server.ADT.Interactions.SocialPanelEui;
 
 namespace Content.IntegrationTests.Tests.ADT.Interactions;
 
@@ -109,6 +110,14 @@ public abstract class SocialPanelTestBase : InteractionTest
         SEntMan.System<SocialInteractionSystem>().ApplyPreferences((uid, comp), settings);
     }
 
+    protected string OwnActionKey(string name) => SocialPanelState.OwnPrefix + Social.Actions.Single(a => a.Name == name).Id;
+
+    protected Task AddTouchAction() => Client.WaitPost(() =>
+    {
+        Social.Actions.Add(CustomAction("Touch", "USER touches TARGET."));
+        Assert.That(Social.Save(true), Is.True);
+    });
+
     protected void SetParts(EntityUid uid, bool tail, bool wings) => _body.ApplyMarkings(uid, new()
     {
         ["Torso"] = new()
@@ -145,14 +154,7 @@ public sealed class SocialPanelTest : SocialPanelTestBase
     private bool HasActionsWithPrefix(string prefix) =>
         TryGetControlFromChildren<Button>(b => b.Name?.StartsWith(prefix, StringComparison.Ordinal) == true, Rows, out _);
 
-    private string OwnActionKey(string name) => SocialPanelState.OwnPrefix + Social.Actions.Single(a => a.Name == name).Id;
     private Task ClickPanel(string name) => ClickControl(Panel.FindControl<BaseButton>(name));
-
-    private Task AddTouchAction() => Client.WaitPost(() =>
-    {
-        Social.Actions.Add(CustomAction("Touch", "USER touches TARGET."));
-        Assert.That(Social.Save(true), Is.True);
-    });
 
     private async Task<NetEntity> OpenTargetPanel(string prototype = "MobHuman")
     {
@@ -1079,7 +1081,7 @@ public sealed class SocialPanelLogTest : SocialPanelTestBase
 
     public override PoolSettings PoolSettings => new() { AdminLogsEnabled = true, DummyTicker = false, Connected = true, Dirty = true };
 
-    private Task AssertHiddenLog(string key, string text) => PoolManager.WaitUntil(Server, async () =>
+    private Task AssertSocialLog(string key, bool hidden, string text) => PoolManager.WaitUntil(Server, async () =>
     {
         var logs = await _logs.CurrentRoundLogs(new LogFilter { Search = "used social interaction " + key });
         if (logs.Count == 0)
@@ -1087,9 +1089,49 @@ public sealed class SocialPanelLogTest : SocialPanelTestBase
 
         Assert.That(logs, Has.Count.EqualTo(1));
         Assert.That(logs[0].Type, Is.EqualTo(LogType.Chat));
-        Assert.That(logs[0].Message, Does.Contain("hidden: True").And.Contain(text));
+        Assert.That(logs[0].Message, Does.Contain($"hidden: {hidden}").And.Contain(text));
         return true;
     });
+
+    private Task AssertEmoteLog(string text) => PoolManager.WaitUntil(Server, async () =>
+    {
+        var logs = await _logs.CurrentRoundLogs(new LogFilter { Search = text });
+        if (logs.Count == 0)
+            return false;
+
+        Assert.That(logs, Has.Count.EqualTo(1));
+        Assert.That(logs[0].Type, Is.EqualTo(LogType.Chat));
+        Assert.That(logs[0].Message, Does.Contain("Emote from ").And.Contain(text));
+        return true;
+    });
+
+    [Test]
+    public async Task NonHiddenTargetAndCustomInteractionsAreLogged()
+    {
+        var target = await SpawnTarget("MobHuman");
+        await AddTouchAction();
+        await OpenPanel(target: target);
+
+        await ClickAction("HeadPat", ticks: 8);
+        await AssertSocialLog("HeadPat", hidden: false, LastEmote);
+
+        await RunTicks(ActionDelayTicks);
+        var key = OwnActionKey("Touch");
+        await ClickAction(key, ticks: 8);
+        await AssertSocialLog(key, hidden: false, LastEmote);
+    }
+
+    [Test]
+    public async Task NonHiddenEmoteOverrideIsLogged()
+    {
+        await Client.WaitPost(() => Assert.That(Social.SaveOverride("emote:Clap",
+            new SocialActionOverride { Message = "USER claps twice." }), Is.True));
+        await OpenPanel(viaEmotesMenu: true);
+        await ClickAction("emote:Clap", ticks: 8);
+        var text = LastEmote;
+        Assert.That(text, Does.Contain("claps twice."));
+        await AssertEmoteLog(text);
+    }
 
     private async Task<ICommonSession> AttachPartner(NetEntity target)
     {
@@ -1101,6 +1143,13 @@ public sealed class SocialPanelLogTest : SocialPanelTestBase
             Server.PlayerMan.SetAttachedEntity(partner, ToServer(target));
         });
         return partner;
+    }
+
+    private async Task<ServerSocialPanelEui> GetServerPanel(NetEntity target)
+    {
+        ServerSocialPanelEui? panel = null;
+        await Server.WaitPost(() => panel = SEntMan.System<SocialInteractionSystem>().OpenPanel(ServerSession!, ToServer(target)));
+        return panel!;
     }
 
     [Test]
@@ -1129,6 +1178,108 @@ public sealed class SocialPanelLogTest : SocialPanelTestBase
         Assert.That(Rows.Children, Is.EqualTo(rows));
         Assert.That(reply.Text, Is.EqualTo(name));
         Assert.That(GetAction("FistBump").Disabled, Is.False);
+    }
+
+    [Test]
+    public async Task GestureReplyIsBoundToTheShownOffer()
+    {
+        var target = await SpawnTarget("MobHuman");
+        var partner = await AttachPartner(target);
+        await OpenPanel();
+        var ourPanel = await GetServerPanel(target);
+        var targetUid = ToServer(target);
+        ServerSocialPanelEui? targetPanel = null;
+        await Server.WaitPost(() =>
+        {
+            targetPanel = SEntMan.System<SocialInteractionSystem>().OpenPanel(partner, SPlayer);
+            Assert.That(targetPanel, Is.Not.Null);
+            targetPanel!.HandleMessage(new SocialPanelCommand("HighFive", false));
+        });
+        await RunTicks(6);
+
+        var staleId = 0u;
+        await Server.WaitPost(() =>
+        {
+            var offer = SEntMan.GetComponent<PendingGestureComponent>(targetUid);
+            staleId = offer.OfferId;
+            Assert.That(staleId, Is.Not.Zero);
+
+            ourPanel.HandleMessage(new SocialPanelCommand("HighFive", false));
+            Assert.That(SEntMan.HasComponent<PendingGestureComponent>(targetUid), Is.True);
+            Assert.That(SEntMan.HasComponent<PendingGestureComponent>(SPlayer), Is.False);
+        });
+        await RunTicks(6);
+        Assert.That(EmoteMessages(target).Count(), Is.EqualTo(0));
+        await RunTicks(ActionDelayTicks);
+
+        await Server.WaitPost(() =>
+        {
+            SEntMan.RemoveComponent<PendingGestureComponent>(targetUid);
+            targetPanel!.HandleMessage(new SocialPanelCommand("HighFive", false));
+            var current = SEntMan.GetComponent<PendingGestureComponent>(targetUid);
+            Assert.That(current.OfferId, Is.Not.EqualTo(staleId));
+
+            ourPanel.HandleMessage(new SocialPanelCommand("HighFive", false, answer: true, offerId: staleId));
+            Assert.That(SEntMan.HasComponent<PendingGestureComponent>(SPlayer), Is.False);
+            Assert.That(SEntMan.GetComponent<PendingGestureComponent>(targetUid).OfferId, Is.EqualTo(current.OfferId));
+        });
+        await RunTicks(6);
+        Assert.That(EmoteMessages(target).Count(), Is.EqualTo(0));
+
+        await Server.WaitPost(() =>
+        {
+            var current = SEntMan.GetComponent<PendingGestureComponent>(targetUid);
+            ourPanel.HandleMessage(new SocialPanelCommand("HighFive", false, answer: true, offerId: current.OfferId));
+        });
+        await RunTicks(6);
+        Assert.That(EmoteMessages(target).Count(), Is.EqualTo(1));
+    }
+
+    [Test]
+    public async Task PartnerTemplateCommandIsBoundToShownRevision()
+    {
+        var target = await SpawnTarget("MobHuman");
+        await AttachPartner(target);
+        var action = CustomAction("Wave", "USER waves.");
+        action.Scope = SocialScope.Self;
+        await Server.WaitPost(() => ApplyPreferences(new SocialPreferencesEvent(target, true, [action])));
+        await OpenPanel(target: target);
+        var key = SocialPanelState.PartnerPrefix + action.Id;
+        Assert.That(FindAction(key), Is.Not.Null);
+        var oldRevision = action.Revision();
+        var before = EmoteMessages(Player).Count();
+        var targetUid = ToServer(target);
+
+        await Server.WaitPost(() =>
+        {
+            var panel = SEntMan.GetComponent<SocialPanelComponent>(SPlayer).Panels[targetUid];
+            var sound = SEntMan.System<SocialSoundSystem>().Entries.Values.First(entry => entry.Sound is SoundPathSpecifier).Id;
+            var soundOnly = new CustomInteraction
+            {
+                Id = action.Id,
+                Name = action.Name,
+                Message = action.Message,
+                Scope = SocialScope.Self,
+                Sounds = [sound],
+            };
+            Assert.That(soundOnly.Revision(), Is.Not.EqualTo(oldRevision));
+
+            var changed = new CustomInteraction
+            {
+                Id = action.Id,
+                Name = action.Name,
+                Message = "USER tricks.",
+                Scope = SocialScope.Self,
+                Sounds = [sound],
+            };
+            ApplyPreferences(new SocialPreferencesEvent(target, true, [changed]));
+            panel.HandleMessage(new SocialPanelCommand(key, false, revision: oldRevision));
+        });
+        await RunTicks(8);
+        Assert.That(EmoteMessages(Player).Count(), Is.EqualTo(before));
+
+        await ClickAction(key, ticks: 8);
+        Assert.That(LastEmote, Does.Contain("tricks").And.Not.Contain("waves"));
     }
 
     [Test]
@@ -1179,7 +1330,7 @@ public sealed class SocialPanelLogTest : SocialPanelTestBase
         await ClickAction("Cuddle", ticks: 6);
         var response = EmoteMessages(target).Single();
         Assert.That(response, Does.Contain("hugs").And.Contain("back.").And.Not.Contain("USER").And.Not.Contain("TARGET"));
-        await AssertHiddenLog("reaction:Cuddle:" + hug.Id, response);
+        await AssertSocialLog("reaction:Cuddle:" + hug.Id, hidden: true, response);
 
         async Task<string> CheckPetReaction(string action, string expected)
         {
@@ -1193,7 +1344,7 @@ public sealed class SocialPanelLogTest : SocialPanelTestBase
         await CheckPetReaction("HeadPat", "purrs at");
         await CheckPetReaction("PetTail", "wags their tail");
         var wingResponse = await CheckPetReaction("PetWings", "flutters their wings");
-        await AssertHiddenLog("reaction:PetWings:" + wings.Id, wingResponse);
+        await AssertSocialLog("reaction:PetWings:" + wings.Id, hidden: true, wingResponse);
 
         await RunTicks(ActionDelayTicks);
         await Server.WaitPost(() =>
@@ -1215,6 +1366,6 @@ public sealed class SocialPanelLogTest : SocialPanelTestBase
         await ClickControl(RowButton(key, "Hidden"));
         Assert.That(RowButton(key, "Hidden").Pressed, Is.True);
         await ClickAction(key, ticks: 8);
-        await AssertHiddenLog(key, LastEmote);
+        await AssertSocialLog(key, hidden: true, LastEmote);
     }
 }

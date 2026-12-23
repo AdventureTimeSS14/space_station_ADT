@@ -1,29 +1,26 @@
 <controls:FancyWindow xmlns="https://spacestation14.io"
     xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
-    Title="{Loc 'adt-social-title'}" MinSize="410 360" SetSize="504 558" Resizable="True">
-    <BoxContainer Orientation="Vertical" Margin="8" SeparationOverride="5">
-        <BoxContainer SeparationOverride="1" MinHeight="28">
+    Title="{Loc 'adt-social-title'}" MinSize="460 420" SetSize="548 582" Resizable="True">
+    <BoxContainer Orientation="Vertical" Margin="10" SeparationOverride="6">
+        <BoxContainer SeparationOverride="2" MinHeight="30">
             <Button Name="ActionsTab" ToggleMode="True" HorizontalExpand="True" Text="{Loc 'adt-social-actions'}"/>
             <Button Name="CustomTab" ToggleMode="True" HorizontalExpand="True" Text="{Loc 'adt-social-custom'}"/>
             <Button Name="SettingsTab" ToggleMode="True" HorizontalExpand="True" Text="{Loc 'adt-social-settings'}"/>
         </BoxContainer>
         <BoxContainer Name="ActionsPage" Orientation="Vertical" VerticalExpand="True" SeparationOverride="5">
-            <BoxContainer Name="ActionHeader" Orientation="Vertical" HorizontalAlignment="Left" SeparationOverride="5">
-                <BoxContainer SeparationOverride="1" MinHeight="27">
+            <BoxContainer Name="ActionHeader" Orientation="Vertical" HorizontalAlignment="Left" SeparationOverride="4">
+                <BoxContainer SeparationOverride="1" MinHeight="28">
                     <TextureRect Name="SearchIcon" TexturePath="/Textures/ADT/Interface/Interactions/search.png" Stretch="KeepCentered" Modulate="LightGray"/>
                     <LineEdit Name="Search" HorizontalExpand="True" PlaceHolder="{Loc 'adt-social-search'}"/>
                     <OptionButton Name="EmoteFilter" StyleClasses="ButtonSquare" Visible="False"/>
-                    <ContainerButton Name="Favorites" StyleClasses="button ButtonSquare" ToggleMode="True" MinHeight="25">
+                    <ContainerButton Name="Favorites" StyleClasses="button ButtonSquare" ToggleMode="True" MinHeight="26">
                         <TextureRect Name="FavoritesIcon" TexturePath="/Textures/ADT/Interface/Interactions/star.png" Stretch="KeepCentered"/>
                     </ContainerButton>
                     <Control Name="CompactSlot">
                         <ContainerButton Name="CompactButton" ToolTip="{Loc 'adt-social-custom'}"/>
                     </Control>
                 </BoxContainer>
-                <BoxContainer SeparationOverride="5" Margin="4 0">
-                    <Label Name="RowCount" StyleClasses="font-small" HorizontalExpand="True" ClipText="True"/>
-                    <Label StyleClasses="LabelSubText" Text="{Loc 'adt-social-private-hint'}"/>
-                </BoxContainer>
+                <Label Name="RowCount" StyleClasses="font-small" HorizontalExpand="True" ClipText="True" Margin="4 0"/>
             </BoxContainer>
             <PanelContainer VerticalExpand="True" StyleClasses="PanelDeep">
                 <ScrollContainer VerticalExpand="True" HScrollEnabled="False">
@@ -33,42 +30,49 @@
         </BoxContainer>
         <BoxContainer Name="CustomPage" Orientation="Vertical" VerticalExpand="True" Visible="False" SeparationOverride="6">
             <RichTextLabel Name="LimitLabel" StyleClasses="font-small" Modulate="LightGray" Margin="4 0"/>
-            <Button Name="Create" Text="{Loc 'adt-social-create'}" MinHeight="29"/>
+            <Button Name="Create" Text="{Loc 'adt-social-create'}" MinHeight="30"/>
             <ScrollContainer HScrollEnabled="False" VerticalExpand="True">
                 <BoxContainer Name="CustomRows" Orientation="Vertical" HorizontalExpand="True" SeparationOverride="6"/>
             </ScrollContainer>
         </BoxContainer>
-        <BoxContainer Name="EditorPage" Orientation="Vertical" VerticalExpand="True" Visible="False" SeparationOverride="6" Margin="8">
+        <BoxContainer Name="EditorPage" Orientation="Vertical" VerticalExpand="True" Visible="False" SeparationOverride="6" Margin="4">
             <ScrollContainer Name="EditorScroll" VerticalExpand="True" HScrollEnabled="False">
-                <BoxContainer Orientation="Vertical" HorizontalExpand="True" SeparationOverride="5">
+                <BoxContainer Orientation="Vertical" HorizontalExpand="True" SeparationOverride="6">
                     <Label Text="{Loc 'adt-social-name'}"/>
                     <LineEdit Name="ActionName" PlaceHolder="{Loc 'adt-social-name-hint'}"/>
-                    <RichTextLabel Name="TextHint" Text="{Loc 'adt-social-text-hint'}" StyleClasses="font-small" Modulate="LightGray"/>
-                    <PanelContainer MinHeight="76" StyleClasses="PanelDeep">
-                        <TextEdit Name="Message" Margin="5"/>
+                    <Label Text="{Loc 'adt-social-message'}"/>
+                    <PanelContainer StyleClasses="PanelInsetDeep">
+                        <TextEdit Name="Message" MinHeight="88" Margin="6 4"/>
                     </PanelContainer>
+                    <RichTextLabel Name="TextHint" Text="{Loc 'adt-social-text-hint'}" StyleClasses="font-small" Modulate="LightGray"/>
                     <BoxContainer SeparationOverride="4">
                         <Label Name="PreviewTitle" HorizontalExpand="True"/>
                         <ContainerButton Name="Previous" ToolTip="{Loc 'adt-social-previous'}"/>
                         <ContainerButton Name="Next" ToolTip="{Loc 'adt-social-next'}"/>
                     </BoxContainer>
-                    <PanelContainer StyleClasses="PanelDeep" MinHeight="30">
+                    <PanelContainer StyleClasses="PanelDeep" MinHeight="34">
                         <RichTextLabel Name="PreviewText" Margin="6 4"/>
                     </PanelContainer>
-                    <BoxContainer Name="ScopeOptions" SeparationOverride="6">
-                        <Label Text="{Loc 'adt-social-scope'}"/>
-                        <CheckBox Name="ScopeSelf" Text="{Loc 'adt-social-scope-self'}"/>
-                        <CheckBox Name="ScopeOthers" Text="{Loc 'adt-social-scope-others'}"/>
-                    </BoxContainer>
-                    <BoxContainer Name="PartOptions" SeparationOverride="8">
-                        <BoxContainer Name="UserParts" Orientation="Vertical" HorizontalExpand="True">
-                            <Label Text="{Loc 'adt-social-require-user'}" StyleClasses="LabelSubText"/>
+                    <PanelContainer Name="ScopePanel" StyleClasses="PanelDeep">
+                        <BoxContainer Orientation="Vertical" Margin="6 4" SeparationOverride="4">
+                            <Label Text="{Loc 'adt-social-scope'}" StyleClasses="LabelKeyText"/>
+                            <BoxContainer Name="ScopeOptions" SeparationOverride="14">
+                                <CheckBox Name="ScopeSelf" Text="{Loc 'adt-social-scope-self'}"/>
+                                <CheckBox Name="ScopeOthers" Text="{Loc 'adt-social-scope-others'}"/>
+                            </BoxContainer>
                         </BoxContainer>
-                        <BoxContainer Name="TargetParts" Orientation="Vertical" HorizontalExpand="True">
-                            <Label Text="{Loc 'adt-social-require-target'}" StyleClasses="LabelSubText"/>
+                    </PanelContainer>
+                    <PanelContainer Name="PartPanel" StyleClasses="PanelDeep">
+                        <BoxContainer Name="PartOptions" SeparationOverride="14" Margin="6 4">
+                            <BoxContainer Name="UserParts" Orientation="Vertical" HorizontalExpand="True">
+                                <Label Text="{Loc 'adt-social-require-user'}" StyleClasses="LabelSubText"/>
+                            </BoxContainer>
+                            <BoxContainer Name="TargetParts" Orientation="Vertical" HorizontalExpand="True">
+                                <Label Text="{Loc 'adt-social-require-target'}" StyleClasses="LabelSubText"/>
+                            </BoxContainer>
                         </BoxContainer>
-                    </BoxContainer>
-                    <Button Name="OpenSounds" MinHeight="28"/>
+                    </PanelContainer>
+                    <Button Name="OpenSounds" MinHeight="30"/>
                     <RichTextLabel Name="SelectedSounds" StyleClasses="font-small" Modulate="LightGray"/>
                 </BoxContainer>
             </ScrollContainer>
@@ -80,7 +84,7 @@
                 <Button Name="SaveButton" Text="{Loc 'adt-social-save'}" HorizontalExpand="True"/>
             </BoxContainer>
         </BoxContainer>
-        <BoxContainer Name="SoundPage" Orientation="Vertical" VerticalExpand="True" Visible="False" SeparationOverride="5" Margin="8">
+        <BoxContainer Name="SoundPage" Orientation="Vertical" VerticalExpand="True" Visible="False" SeparationOverride="5" Margin="4">
             <BoxContainer SeparationOverride="5">
                 <OptionButton Name="SoundCategory" StyleClasses="ButtonSquare" HorizontalExpand="True"/>
                 <Button Name="SoundFilter" ToggleMode="True"/>
@@ -101,21 +105,27 @@
             </BoxContainer>
         </BoxContainer>
         <ScrollContainer Name="SettingsPage" Visible="False" VerticalExpand="True" HScrollEnabled="False">
-            <BoxContainer Orientation="Vertical" HorizontalExpand="True" Margin="4" SeparationOverride="5">
+            <BoxContainer Orientation="Vertical" HorizontalExpand="True" Margin="4" SeparationOverride="6">
                 <Label Text="{Loc 'adt-social-tabs'}" StyleClasses="LabelKeyText"/>
-                <CheckBox Name="ShowActions" Text="{Loc 'adt-social-actions'}"/>
-                <CheckBox Name="ShowCustom" Text="{Loc 'adt-social-custom'}"/>
-                <CheckBox Name="Compact" Text="{Loc 'adt-social-compact'}"/>
-                <CheckBox Name="DynamicSize" Text="{Loc 'adt-social-dynamic'}"/>
-                <PanelContainer StyleClasses="LowDivider"/>
+                <PanelContainer StyleClasses="PanelDeep">
+                    <BoxContainer Orientation="Vertical" Margin="6 4" SeparationOverride="3">
+                        <CheckBox Name="ShowActions" Text="{Loc 'adt-social-actions'}"/>
+                        <CheckBox Name="ShowCustom" Text="{Loc 'adt-social-custom'}"/>
+                        <CheckBox Name="Compact" Text="{Loc 'adt-social-compact'}"/>
+                        <CheckBox Name="DynamicSize" Text="{Loc 'adt-social-dynamic'}"/>
+                    </BoxContainer>
+                </PanelContainer>
                 <Label Text="{Loc 'adt-social-permissions'}" StyleClasses="LabelKeyText"/>
-                <CheckBox Name="AllowCustom" Text="{Loc 'adt-social-allow-custom'}"/>
-                <RichTextLabel Text="{Loc 'adt-social-consent-hint'}" StyleClasses="font-small" Modulate="LightGray"/>
-                <PanelContainer StyleClasses="LowDivider"/>
+                <PanelContainer StyleClasses="PanelDeep">
+                    <BoxContainer Orientation="Vertical" Margin="6 4" SeparationOverride="4">
+                        <CheckBox Name="AllowCustom" Text="{Loc 'adt-social-allow-custom'}"/>
+                        <RichTextLabel Text="{Loc 'adt-social-consent-hint'}" StyleClasses="font-small" Modulate="LightGray"/>
+                    </BoxContainer>
+                </PanelContainer>
                 <Label Text="{Loc 'adt-social-reactions'}" StyleClasses="LabelKeyText"/>
                 <PanelContainer StyleClasses="PanelDeep">
-                    <BoxContainer Orientation="Vertical" Margin="5" SeparationOverride="5">
-                        <GridContainer Columns="3" HSeparationOverride="6" VSeparationOverride="5">
+                    <BoxContainer Orientation="Vertical" Margin="6 4" SeparationOverride="5">
+                        <GridContainer Columns="3" HSeparationOverride="8" VSeparationOverride="5">
                             <TextureRect TexturePath="/Textures/ADT/Interface/Interactions/heart.png" Modulate="LightGray" VerticalAlignment="Center"/>
                             <Label Text="{Loc 'adt-social-on-hug'}"/>
                             <OptionButton Name="HugReaction" StyleClasses="ButtonSquare" HorizontalExpand="True"/>

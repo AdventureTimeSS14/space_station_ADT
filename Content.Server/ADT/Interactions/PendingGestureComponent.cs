@@ -7,6 +7,7 @@ namespace Content.Server.ADT.Interactions;
 [RegisterComponent, AutoGenerateComponentPause, Access(typeof(SocialInteractionSystem))]
 public sealed partial class PendingGestureComponent : Component
 {
+    public uint OfferId;
     public EntityUid Target;
     public ProtoId<SocialInteractionPrototype> Action;
     public bool Hidden;

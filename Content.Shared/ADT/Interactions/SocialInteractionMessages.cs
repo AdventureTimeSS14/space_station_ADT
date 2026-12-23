@@ -29,8 +29,11 @@ public sealed class SocialPreferencesEvent(NetEntity user, bool allowCustom, Lis
 }
 
 [Serializable, NetSerializable]
-public readonly record struct SocialGestureState(bool Busy, ProtoId<SocialInteractionPrototype>? Incoming = null)
+public readonly record struct SocialGestureState(bool Busy, ProtoId<SocialInteractionPrototype>? Incoming = null,
+    uint IncomingOfferId = SocialGestureState.NoOfferId)
 {
+    public const uint NoOfferId = 0;
+
     public bool CanUse(string key) => !Busy || Incoming?.Id == key;
 }
 
@@ -73,12 +76,17 @@ public sealed class SocialPanelState : EuiStateBase
 }
 
 [Serializable, NetSerializable]
-public sealed class SocialPanelCommand(string key, bool hidden)
+public sealed class SocialPanelCommand(string key, bool hidden, bool answer = false, uint offerId = SocialGestureState.NoOfferId,
+    string? revision = null)
     : EuiMessageBase
 {
     public const int MaxKeyLength = 128;
+    public const int MaxRevisionLength = 64;
     public string Key = key;
     public bool Hidden = hidden;
+    public bool Answer = answer;
+    public uint OfferId = offerId;
+    public string? Revision = revision;
 }
 
 [Serializable, NetSerializable]

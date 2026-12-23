@@ -172,6 +172,8 @@ public sealed partial class SocialPanelWindow
         var distance = range is { } tiles
             ? Loc.GetString("adt-social-tiles", ("count", tiles))
             : Loc.GetString("adt-social-in-reach");
+        if (user == SocialRequirement.None && target == SocialRequirement.None)
+            return Loc.GetString("adt-social-no-requirements", ("range", distance));
         return Loc.GetString("adt-social-requirements", ("range", distance), ("user", Parts(user)), ("target", Parts(target)));
     }
 
@@ -216,7 +218,7 @@ public sealed partial class SocialPanelWindow
     {
         if (_editorWindow == null)
         {
-            _editorWindow = new FancyWindow { MinSize = new Vector2(410, 360), SetSize = new Vector2(510, 540) };
+            _editorWindow = new FancyWindow { MinSize = new Vector2(460, 420), SetSize = new Vector2(548, 582) };
             EditorPage.Orphan();
             SoundPage.Orphan();
             _editorWindow.ContentsContainer.AddChild(EditorPage);
@@ -224,7 +226,8 @@ public sealed partial class SocialPanelWindow
         }
 
         _editorWindow.Title = Loc.GetString(_editing == null && _editingBase == null ? "adt-social-create" : "adt-social-edit");
-        ScopeOptions.Visible = PartOptions.Visible = ActionName.Editable = _editingBase == null;
+        ScopePanel.Visible = PartPanel.Visible = ScopeOptions.Visible = PartOptions.Visible = ActionName.Editable =
+            _editingBase == null;
         ResetAction.Visible = _editingBase != null;
         Message.TextRope = new Rope.Leaf(message);
         Message.CursorPosition = default;

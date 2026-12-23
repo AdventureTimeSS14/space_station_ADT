@@ -15,6 +15,12 @@ namespace Content.Client.ADT.Interactions.UI;
 public sealed partial class SocialPanelWindow : FancyWindow
 {
     private const float IconWidth = 34;
+    private const int DynamicWidthBase = 432;
+    private const int DynamicWidthPerTab = 38;
+    private const int FixedWidth = 548;
+    private static readonly Color MutedIconColor = Color.FromHex("#8E8E98");
+    private static readonly Color FavoriteColor = Color.FromHex("#D8B45A");
+    private static readonly Color InactiveFavoriteColor = Color.FromHex("#72727C");
 
     public event Action<SocialPanelCommand>? Command;
     private readonly SocialInteractionSystem _system;
@@ -23,7 +29,7 @@ public sealed partial class SocialPanelWindow : FancyWindow
     private int _preferredWidth;
 
     private sealed record ActionRow(string Key, string Name, string Tip, SocialInteractionPrototype? Action = null,
-        EmotePrototype? Emote = null, CustomInteraction? Custom = null)
+        EmotePrototype? Emote = null, CustomInteraction? Custom = null, string? Revision = null)
     {
         public bool CanBind => Emote != null || Action is { RequiresTarget: false } || Custom is { Scope: not SocialScope.Others };
     }
@@ -106,7 +112,7 @@ public sealed partial class SocialPanelWindow : FancyWindow
             ShowPage(SettingsPage);
 
         var tabs = 1 + (ActionsTab.Visible ? 1 : 0) + (CustomTab.Visible ? 1 : 0);
-        var width = Settings.DynamicSize ? 396 + 36 * tabs : 580;
+        var width = Settings.DynamicSize ? DynamicWidthBase + DynamicWidthPerTab * tabs : FixedWidth;
         if (width != _preferredWidth)
             SetWidth = _preferredWidth = width;
         RefreshRows();
@@ -177,7 +183,7 @@ public sealed partial class SocialPanelWindow : FancyWindow
         {
             var tip = Loc.GetString("adt-social-owner", ("owner", owner)) + "\n" + action.Message + "\n" + Describe(action);
             _rows.Add(new ActionRow(prefix + action.Id, Loc.GetString("adt-social-custom-row", ("name", action.Name), ("owner", owner)), tip,
-                Custom: prefix == SocialPanelState.OwnPrefix ? action : null));
+                Custom: prefix == SocialPanelState.OwnPrefix ? action : null, Revision: action.Revision()));
         }
     }
 
@@ -243,7 +249,7 @@ public sealed partial class SocialPanelWindow : FancyWindow
 
     private void AddRow(ActionRow item)
     {
-        var (key, name, tip, prototype, emote, custom) = item;
+        var (key, name, tip, prototype, emote, custom, revision) = item;
         var row = new BoxContainer { SeparationOverride = 1, MinHeight = 27 };
         var favorite = Settings.Favorites.Contains(key);
         var hidden = Settings.Hidden.Contains(key);
@@ -288,7 +294,13 @@ public sealed partial class SocialPanelWindow : FancyWindow
                 args.Handle();
             };
         }
-        action.OnPressed += _ => Command?.Invoke(new SocialPanelCommand(key, hidden));
+        action.OnPressed += _ =>
+        {
+            var answer = prototype?.HandEmote != null && _state.Gestures.Incoming?.Id == key &&
+                         _state.Gestures.IncomingOfferId != SocialGestureState.NoOfferId;
+            Command?.Invoke(new SocialPanelCommand(key, hidden, answer,
+                answer ? _state.Gestures.IncomingOfferId : SocialGestureState.NoOfferId, revision));
+        };
         row.AddChild(action);
         var star = Icon("star", favorite ? "adt-social-unfavorite" : "adt-social-favorite", StarColor(favorite));
         star.Name = "Favorite";
@@ -299,7 +311,7 @@ public sealed partial class SocialPanelWindow : FancyWindow
         };
         row.AddChild(star);
         var eye = Icon(hidden ? "hidden" : "eye", hidden ? "adt-social-reveal" : "adt-social-hide",
-            hidden ? Color.White : Color.DarkGray);
+            hidden ? Color.White : MutedIconColor);
         eye.Name = "Hidden";
         eye.ToggleMode = true;
         eye.Pressed = hidden;
@@ -319,7 +331,7 @@ public sealed partial class SocialPanelWindow : FancyWindow
             keys.Add(key);
     }
 
-    private static Color StarColor(bool favorite) => favorite ? Color.Gold : Color.DarkGray;
+    private static Color StarColor(bool favorite) => favorite ? FavoriteColor : InactiveFavoriteColor;
 
     private static TextureRect Glyph(string name, Color? color = null) => new()
     {

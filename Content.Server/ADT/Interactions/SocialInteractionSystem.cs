@@ -220,10 +220,14 @@ public sealed partial class SocialInteractionSystem : EntitySystem
     {
         if (!TryComp<SocialPanelComponent>(panel.User, out var comp) ||
             !comp.Panels.TryGetValue(panel.Target, out var current) || current != panel ||
-            msg.Key == null || msg.Key.Length > SocialPanelCommand.MaxKeyLength)
+            msg.Key == null || msg.Key.Length > SocialPanelCommand.MaxKeyLength ||
+            msg.Revision is { Length: > SocialPanelCommand.MaxRevisionLength })
             return;
 
-        TryPerform((panel.User, comp), panel.Target, msg.Key, msg.Hidden, panel);
+        if (msg.Answer)
+            TryAnswerCommand((panel.User, comp), panel, msg);
+        else
+            TryPerform((panel.User, comp), panel.Target, msg.Key, msg.Hidden, panel, msg.Revision);
     }
 
     public override void Update(float frameTime)

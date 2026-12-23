@@ -15,6 +15,7 @@ using Content.Shared.IdentityManagement;
 using Content.Shared.Interaction;
 using Content.Shared.Movement.Events;
 using Content.Shared.Popups;
+using Content.Shared.Players.RateLimiting;
 using Content.Shared.Weapons.Melee;
 using Content.Shared.Whitelist;
 using Robust.Shared.Player;
@@ -27,6 +28,8 @@ public sealed partial class SocialInteractionSystem
     [Dependency] private EntityWhitelistSystem _whitelist = default!;
     [Dependency] private RotateToFaceSystem _rotate = default!;
     [Dependency] private SharedMeleeWeaponSystem _animations = default!;
+    private const uint FirstOfferId = 1;
+    private uint _nextOfferId = FirstOfferId;
 
     private void InitializeGestures()
     {
@@ -48,7 +51,7 @@ public sealed partial class SocialInteractionSystem
         else if (TryComp<PendingGestureComponent>(target, out var offer))
         {
             var canAnswer = offer.Target == user && offer.Expires > _timing.CurTime;
-            state = canAnswer ? new(true, offer.Action) : new(true);
+            state = canAnswer ? new(true, offer.Action, offer.OfferId) : new(true);
         }
 
         return true;
@@ -69,8 +72,11 @@ public sealed partial class SocialInteractionSystem
     {
         var user = panel.User;
         var target = panel.Target;
-        if (TryComp<PendingGestureComponent>(target, out var incoming))
-            return incoming.Action.Id == action.ID && TryAnswerGesture(target, user, incoming, hidden);
+        if (HasComp<PendingGestureComponent>(target))
+        {
+            MarkPanelDirty(panel, true);
+            return false;
+        }
 
         if (!gesture.RequiresConsent)
         {
@@ -79,6 +85,7 @@ public sealed partial class SocialInteractionSystem
         }
 
         var offer = EnsureComp<PendingGestureComponent>(user);
+        offer.OfferId = NextGestureOfferId();
         offer.Action = action.ID;
         offer.Target = target;
         offer.Hidden = hidden;
@@ -106,6 +113,52 @@ public sealed partial class SocialInteractionSystem
         return true;
     }
 
+    private uint NextGestureOfferId()
+    {
+        if (_nextOfferId == SocialGestureState.NoOfferId)
+            _nextOfferId = FirstOfferId;
+        return _nextOfferId++;
+    }
+
+    private bool IsOfferActive(EntityUid responder, PendingGestureComponent offer) =>
+        offer.Target == responder && offer.Expires > _timing.CurTime;
+
+    private bool TryGetCurrentOffer(EntityUid initiator, EntityUid responder, uint offerId, string key,
+        out PendingGestureComponent offer)
+    {
+        offer = null!;
+        if (offerId == SocialGestureState.NoOfferId ||
+            !TryComp<PendingGestureComponent>(initiator, out var current) ||
+            current.OfferId != offerId || current.Action.Id != key || !IsOfferActive(responder, current))
+            return false;
+
+        offer = current;
+        return true;
+    }
+
+    private bool TryAnswerCommand(Entity<SocialPanelComponent> user, SocialPanelEui panel, SocialPanelCommand msg)
+    {
+        if (_timing.CurTime < user.Comp.NextAction)
+            return false;
+
+        if (!TryGetCurrentOffer(panel.Target, user.Owner, msg.OfferId, msg.Key, out var offer))
+        {
+            _popup.PopupEntity(Loc.GetString("adt-social-offer-expired"), user.Owner, user.Owner);
+            MarkPanelDirty(panel, true);
+            return false;
+        }
+
+        if (_chatManager.HandleRateLimit(Comp<ActorComponent>(user).PlayerSession) != RateLimitStatus.Allowed ||
+            !TryAnswerGesture(panel.Target, user.Owner, offer, msg.Hidden))
+        {
+            MarkPanelDirty(panel, true);
+            return false;
+        }
+
+        StartActionCooldown(user.Comp);
+        return true;
+    }
+
     private void OnAnswerGesture(Entity<HandEmotesComponent> ent, ref InteractHandEvent args)
     {
         if (args.Handled || !TryComp<PendingGestureComponent>(ent, out var offer) || offer.Target != args.User)
@@ -117,7 +170,7 @@ public sealed partial class SocialInteractionSystem
 
     private bool TryAnswerGesture(EntityUid user, EntityUid target, PendingGestureComponent offer, bool hidden)
     {
-        if (offer.Target != target)
+        if (!IsOfferActive(target, offer))
             return false;
 
         if (!TryGetContext(user, target, out var context) || !context.InReach ||
@@ -128,6 +181,7 @@ public sealed partial class SocialInteractionSystem
         }
 
         if (!context.CanAct || !TryGetGestureState(target, user, out var gestures) || gestures.Incoming != offer.Action ||
+            gestures.IncomingOfferId != offer.OfferId ||
             !_blocker.CanInteract(user, target) || !_blocker.CanEmote(target) ||
             !ProtoMan.TryIndex(offer.Action, out var action) || action.HandEmote is not { } id ||
             ResolveGesture(id, target) is not { RequiresConsent: true } gesture ||

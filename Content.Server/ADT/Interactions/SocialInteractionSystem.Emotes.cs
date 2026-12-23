@@ -6,6 +6,7 @@ using Content.Shared.ADT.Chat;
 using Content.Shared.ADT.Interactions;
 using Content.Shared.Chat;
 using Content.Shared.Chat.Prototypes;
+using Content.Shared.Database;
 using Content.Shared.Emoting;
 using Content.Shared.Speech.Components;
 using Content.Shared.Speech.EntitySystems;
@@ -63,7 +64,15 @@ public sealed partial class SocialInteractionSystem
     private bool TryPerformEmote(EntityUid user, EmotePrototype emote, string key, bool hidden)
     {
         if (!hidden)
-            return _chat.TryEmoteWithChat(user, emote);
+        {
+            if (!_chat.TryEmoteWithChat(user, emote))
+                return false;
+
+            if (emote.ChatMessages.Count == 0 &&
+                Comp<SocialPanelComponent>(user).EmoteOverrides.GetValueOrDefault(emote.ID) is not { Message.Length: > 0 })
+                LogSocial(user, user, key, false, Loc.GetString(emote.Name));
+            return true;
+        }
 
         var before = new BeforeEmoteEvent(user, emote);
         RaiseLocalEvent(user, ref before);

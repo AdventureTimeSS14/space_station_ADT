@@ -25,7 +25,7 @@ public sealed partial class SocialInteractionSystem
     [Dependency] private SharedDoAfterSystem _doAfter = default!;
 
     private bool TryPerform(Entity<SocialPanelComponent> user, EntityUid target, string key, bool hidden,
-        SocialPanelEui? panel = null)
+        SocialPanelEui? panel = null, string? expectedRevision = null)
     {
         if (_timing.CurTime < user.Comp.NextAction)
             return false;
@@ -41,6 +41,14 @@ public sealed partial class SocialInteractionSystem
             _popup.PopupEntity(Loc.GetString("adt-social-unavailable"), user, user);
             if (panel != null)
                 MarkPanelDirty(panel, true);
+            return false;
+        }
+
+        if (panel != null && selected.Custom is { } custom &&
+            (expectedRevision == null || custom.Revision() != expectedRevision))
+        {
+            _popup.PopupEntity(Loc.GetString("adt-social-unavailable"), user, user);
+            MarkPanelDirty(panel, true);
             return false;
         }
 
@@ -137,7 +145,7 @@ public sealed partial class SocialInteractionSystem
     {
         var variant = _random.Pick(custom.Variants());
         var sound = custom.Sounds.Count == 0 ? null : _sounds.GetSound(_random.Pick(custom.Sounds));
-        Display(user, target, key, hidden, sound, (from, to) => CustomInteraction.Format(variant, from, to), true);
+        Display(user, target, key, hidden, sound, (from, to) => CustomInteraction.Format(variant, from, to));
     }
 
     private void DisplayAction(EntityUid user, EntityUid target, SocialInteractionPrototype action, bool hidden,
@@ -150,7 +158,7 @@ public sealed partial class SocialInteractionSystem
         Display(user, target, action.ID, hidden, sound, (from, to) => variant != null
                 ? CustomInteraction.Format(variant, from, to)
                 : Loc.GetString(message, ("user", from), ("target", to)),
-            replacement != null, gesture != null ? target : null, action.Range);
+            gesture != null ? target : null, action.Range);
         TryReact(user, target, action, hidden);
     }
 
@@ -160,8 +168,12 @@ public sealed partial class SocialInteractionSystem
     private SoundSpecifier? PickSound(SocialActionOverride? value) =>
         value is { Sounds.Count: > 0 } ? _sounds.GetSound(_random.Pick(value.Sounds)) : null;
 
+    private void LogSocial(EntityUid user, EntityUid target, string key, bool hidden, string text) =>
+        _adminLog.Add(LogType.Chat, LogImpact.Low,
+            $"{user} used social interaction {key} on {target} (hidden: {hidden}): {text}");
+
     private void Display(EntityUid user, EntityUid target, string key, bool hidden,
-        SoundSpecifier? sound, Func<string, string, string> format, bool custom = false, EntityUid? soundSource = null,
+        SoundSpecifier? sound, Func<string, string, string> format, EntityUid? soundSource = null,
         int? targetRange = null)
     {
         if (!TryComp<ActorComponent>(user, out var sender))
@@ -175,20 +187,15 @@ public sealed partial class SocialInteractionSystem
             return prefix + format(from, user == target ? from : Identity.Name(target, EntityManager, viewer));
         }
 
-        string? senderText = null;
-        if (hidden || custom)
-        {
-            senderText = TextFor(user);
-            _adminLog.Add(LogType.Chat, LogImpact.Low,
-                $"{user} used social interaction {key} on {target} (hidden: {hidden}): {senderText}");
-        }
+        var senderText = TextFor(user);
+        LogSocial(user, target, key, hidden, senderText);
 
         void Send(ICommonSession session)
         {
             if (session.AttachedEntity is not { } viewer)
                 return;
 
-            var plain = viewer == user && senderText != null ? senderText : TextFor(viewer);
+            var plain = viewer == user ? senderText : TextFor(viewer);
             var wrapped = Loc.GetString("adt-social-chat", ("message", FormattedMessage.EscapeText(plain)));
             _chatManager.ChatMessageToOne(ChatChannel.Emotes, plain, wrapped, user, false,
                 session.Channel, author: sender.PlayerSession.UserId);

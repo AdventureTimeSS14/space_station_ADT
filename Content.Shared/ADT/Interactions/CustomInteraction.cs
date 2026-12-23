@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
@@ -31,6 +32,7 @@ public sealed partial class CustomInteraction
     [DataField] public List<string> Sounds = new();
 
     [NonSerialized] private string[]? _variants;
+    [NonSerialized] private string? _revision;
 
     public static string[] SplitVariants(string message) =>
         message.Split('/', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries);
@@ -50,12 +52,79 @@ public sealed partial class CustomInteraction
         Name = Clean(Name, MaxNameLength);
         Message = Clean(Message, MaxMessageLength);
         _variants = SplitVariants(Message);
+        _revision = null;
         if (HasTarget(Message))
             Scope = SocialScope.Others;
         User &= ValidRequirements;
         Target &= ValidRequirements;
         Sounds = CleanSounds(Sounds, catalogue);
         return Name.Length != 0 && _variants.Length != 0;
+    }
+
+    public string Revision()
+    {
+        if (_revision != null)
+            return _revision;
+
+        var hash = Fnv128.Create();
+        hash.AddString(Id);
+        hash.AddString(Name);
+        hash.AddString(Message);
+        hash.AddByte((byte) Scope);
+        hash.AddByte((byte) User);
+        hash.AddByte((byte) Target);
+        hash.AddUInt32((uint) Sounds.Count);
+        foreach (var sound in Sounds)
+            hash.AddString(sound);
+
+        _revision = hash.Finish();
+        return _revision;
+    }
+
+    private struct Fnv128
+    {
+        private const ulong BasisHigh = 0x6C62272E07BB0142UL;
+        private const ulong BasisLow = 0x62B821756295C58DUL;
+        private const ulong PrimeHigh = 0x0000000001000000UL;
+        private const ulong PrimeLow = 0x000000000000013BUL;
+
+        private ulong _high;
+        private ulong _low;
+
+        public static Fnv128 Create() => new() { _high = BasisHigh, _low = BasisLow };
+
+        public void AddString(string value)
+        {
+            AddUInt32((uint) value.Length);
+            foreach (var c in value)
+            {
+                AddByte((byte) c);
+                AddByte((byte) (c >> 8));
+            }
+        }
+
+        public void AddUInt32(uint value)
+        {
+            AddByte((byte) value);
+            AddByte((byte) (value >> 8));
+            AddByte((byte) (value >> 16));
+            AddByte((byte) (value >> 24));
+        }
+
+        public void AddByte(byte value)
+        {
+            unchecked
+            {
+                var low = _low ^ value;
+                var carry = Math.BigMul(low, PrimeLow, out var product);
+                _high = _high * PrimeLow + low * PrimeHigh + carry;
+                _low = product;
+            }
+        }
+
+        public readonly string Finish() =>
+            _high.ToString("X16", CultureInfo.InvariantCulture) +
+            _low.ToString("X16", CultureInfo.InvariantCulture);
     }
 
     internal static List<string> CleanSounds(List<string>? sounds, SocialSoundSystem catalogue) =>
