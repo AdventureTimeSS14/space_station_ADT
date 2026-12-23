@@ -227,6 +227,7 @@
         - ADTShadowlingSpecies
         - ADTLesserShadowlingSpecies
         - ADTMobAshWalkerShaman
+        - ADTSuperHuman
         conditions:
         - !type:ReagentCondition
           reagent: AdvancedMutationToxin

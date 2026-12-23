@@ -141,7 +141,10 @@ ent-ADTClothingUniformSwimsuitWinth = фиолетовый купальник
 ent-ADTClothingJumpsuitRadioDemonSuit = комбинезон радио-демона
     .desc = Улыбка, моя дорогая, – ценный инструмент. Она вдохновляет твоих друзей, не даёт врагам раскусить твои планы и гарантирует, что, что бы ни случилось, именно ТЫ держишь всё под контролем.
 
-ent-ADTClothingUniformJumpsuitSovietSoldier = форма солдата СССР 
+ent-ADTClothingUniformJumpsuitSovietSoldier = форма солдата СССР
     .desc = Точно воссозданная в честь праздника форма солдата когда-то существовавшего СССР времён Великой Отечественной войны.
     .suffix = { "Праздник, День победы" }
 
+ent-ADTClothingUniformJumpsuitProstak = костюм простака
+    .suffix = Хеллоуин
+    .desc = Обычный серый пиджак.
