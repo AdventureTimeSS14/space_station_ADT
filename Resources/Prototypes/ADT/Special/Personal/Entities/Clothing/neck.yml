@@ -334,3 +334,16 @@
   components:
   - type: Sprite
     sprite: ADT/Special/Personal/atmosian_mantle_shoulder.rsi
+
+#Misirable
+- type: entity
+  parent: ADTSponsorClothingNeckBase
+  id: ADTClothingNeckCloakMisirable
+  name: Misirable cloak
+  description: Misirable cloak
+  suffix: Personal, Misirable
+  components:
+  - type: Sprite
+    sprite: ADT/Special/Personal/Misirable/misirable_cloak.rsi
+  - type: Clothing
+    sprite: ADT/Special/Personal/Misirable/misirable_cloak.rsi
