@@ -835,9 +835,6 @@ namespace Content.Server.ADT.Chemistry
                 if (totalSelectedAmount <= 0)
                     return;
 
-                var scale = totalNeeded / totalSelectedAmount;
-
-                var perPillAmounts = new Dictionary<ReagentId, FixedPoint2>();
                 var proportionalAmounts = new Dictionary<ReagentId, FixedPoint2>();
                 var totalForWithdrawal = FixedPoint2.Zero;
                 var reagentList = chemMaster.Comp.SelectedReagentAmounts.ToList();
@@ -846,9 +843,9 @@ namespace Content.Server.ADT.Chemistry
                 for (int i = 0; i < reagentList.Count - 1; i++)
                 {
                     var (reagent, selectedAmount) = reagentList[i];
-                    var scaledAmount = FixedPoint2.New(selectedAmount) * scale;
+                    var normalized = FixedPoint2.New(selectedAmount).Double();
+                    var scaledAmount = FixedPoint2.New(normalized * totalNeeded.Double() / totalSelectedAmount.Double());
                     proportionalAmounts[reagent] = scaledAmount;
-                    perPillAmounts[reagent] = scaledAmount / actualPillsToCreate;
                     totalForWithdrawal += scaledAmount;
                 }
 
@@ -858,7 +855,6 @@ namespace Content.Server.ADT.Chemistry
                     var lastReagent = reagentList[reagentList.Count - 1].Key;
                     var remaining = totalNeeded - totalForWithdrawal;
                     proportionalAmounts[lastReagent] = remaining;
-                    perPillAmounts[lastReagent] = remaining / actualPillsToCreate;
                 }
 
                 // Withdraw proportional amounts from buffer
@@ -897,11 +893,7 @@ namespace Content.Server.ADT.Chemistry
                 // Update selected reagent amounts after withdrawal - use actual amounts withdrawn
                 UpdateSelectedReagentAmountsAfterWithdrawal(chemMaster, withdrawnAmountsDict, bufferSolution);
 
-                var distributedPillAmounts = new Dictionary<ReagentId, FixedPoint2>();
-                foreach (var reagent in proportionalAmounts.Keys)
-                {
-                    distributedPillAmounts[reagent] = FixedPoint2.Zero;
-                }
+                var remainingPillAmounts = new Dictionary<ReagentId, FixedPoint2>(proportionalAmounts);
 
                 var pillIndex = 0;
 
@@ -922,29 +914,21 @@ namespace Content.Server.ADT.Chemistry
                         _solutionContainerSystem.EnsureSolution(item, ADTADTChemMaster.PillSolutionName, out var itemSolution);
                         itemSolution.Comp.Solution.MaxVolume = message.Dosage;
 
-                        // For the last pill, add any remaining amount due to rounding
-                        bool isLastPill = pillIndex == actualPillsToCreate - 1;
-
-                        // Create a new solution for this pill with exact proportional amounts
                         var pillSolution = new Solution();
-                        foreach (var (reagent, amountPerPill) in perPillAmounts)
+                        var pillShare = TakeUnitShare(remainingPillAmounts, actualPillsToCreate - pillIndex, FixedPoint2.New((int)message.Dosage));
+                        foreach (var (reagent, amountToAdd) in pillShare)
                         {
-                            var amountToAdd = amountPerPill;
-
-                            if (isLastPill)
-                            {
-                                // Add any remaining amount that wasn't distributed due to rounding
-                                var totalDistributed = distributedPillAmounts[reagent] + amountPerPill;
-                                var remaining = proportionalAmounts[reagent] - totalDistributed;
-                                amountToAdd += remaining;
-                            }
-
-                            pillSolution.AddReagent(reagent, amountToAdd);
-                            distributedPillAmounts[reagent] += amountToAdd;
+                            if (amountToAdd > FixedPoint2.Zero)
+                                pillSolution.AddReagent(reagent, amountToAdd);
                         }
                         pillSolution.Temperature = withdrawalSolution.Temperature;
 
-                        _solutionContainerSystem.TryAddSolution(itemSolution, pillSolution);
+                        if (!_solutionContainerSystem.TryAddSolution(itemSolution, pillSolution))
+                        {
+                            QueueDel(item);
+                            pillIndex++;
+                            continue;
+                        }
 
                         var pill = EnsureComp<PillComponent>(item);
                         pill.PillType = chemMaster.Comp.PillType;
@@ -1154,11 +1138,7 @@ namespace Content.Server.ADT.Chemistry
                 if (totalSelectedAmount <= 0)
                     return;
 
-                // Scale selected amounts to match totalNeeded
-                var scale = totalNeeded / totalSelectedAmount;
-
                 // Calculate amount to withdraw for each reagent and amount per bottle
-                var perBottleAmounts = new Dictionary<ReagentId, FixedPoint2>();
                 var proportionalAmounts = new Dictionary<ReagentId, FixedPoint2>();
                 var totalForWithdrawal = FixedPoint2.Zero;
                 var reagentList = chemMaster.Comp.SelectedReagentAmounts.ToList();
@@ -1167,9 +1147,9 @@ namespace Content.Server.ADT.Chemistry
                 for (int i = 0; i < reagentList.Count - 1; i++)
                 {
                     var (reagent, selectedAmount) = reagentList[i];
-                    var scaledAmount = FixedPoint2.New(selectedAmount) * scale;
+                    var normalized = FixedPoint2.New(selectedAmount).Double();
+                    var scaledAmount = FixedPoint2.New(normalized * totalNeeded.Double() / totalSelectedAmount.Double());
                     proportionalAmounts[reagent] = scaledAmount;
-                    perBottleAmounts[reagent] = scaledAmount / actualBottlesToCreate;
                     totalForWithdrawal += scaledAmount;
                 }
 
@@ -1179,7 +1159,6 @@ namespace Content.Server.ADT.Chemistry
                     var lastReagent = reagentList[reagentList.Count - 1].Key;
                     var remaining = totalNeeded - totalForWithdrawal;
                     proportionalAmounts[lastReagent] = remaining;
-                    perBottleAmounts[lastReagent] = remaining / actualBottlesToCreate;
                 }
 
                 // Withdraw proportional amounts from buffer
@@ -1220,13 +1199,8 @@ namespace Content.Server.ADT.Chemistry
                 // Update selected reagent amounts after withdrawal - use actual amounts withdrawn
                 UpdateSelectedReagentAmountsAfterWithdrawal(chemMaster, withdrawnAmountsDict, bufferSolution);
 
-                // Use perBottleAmounts calculated earlier - each bottle gets exact dosage distributed proportionally
-                // Track how much we've actually distributed to handle rounding errors
-                var distributedAmounts = new Dictionary<ReagentId, FixedPoint2>();
-                foreach (var reagent in proportionalAmounts.Keys)
-                {
-                    distributedAmounts[reagent] = FixedPoint2.Zero;
-                }
+                var remainingBottleAmounts = new Dictionary<ReagentId, FixedPoint2>(proportionalAmounts);
+                var bottlesLeft = validTargets.Count;
 
                 for (int i = 0; i < validTargets.Count; i++)
                 {
@@ -1234,33 +1208,19 @@ namespace Content.Server.ADT.Chemistry
                     if (!_solutionContainerSystem.TryGetSolution(bottle, ADTADTChemMaster.BottleSolutionName, out var soln, out var solution))
                         continue;
 
-                    // Create a new solution for this bottle with exact proportional amounts
                     var bottleSolution = new Solution();
-                    // For the last bottle, add any remaining amount due to rounding
-                    bool isLastBottle = i == validTargets.Count - 1;
+                    var actualAmountsInBottle = TakeUnitShare(remainingBottleAmounts, bottlesLeft, FixedPoint2.New((int)message.Dosage));
+                    bottlesLeft--;
 
-                    // Track actual amounts added for label
-                    var actualAmountsInBottle = new Dictionary<ReagentId, FixedPoint2>();
-
-                    foreach (var (reagent, amountPerBottle) in perBottleAmounts)
+                    foreach (var (reagent, amountToAdd) in actualAmountsInBottle)
                     {
-                        var amountToAdd = amountPerBottle;
-
-                        if (isLastBottle)
-                        {
-                            // Add any remaining amount that wasn't distributed due to rounding
-                            var totalDistributed = distributedAmounts[reagent] + amountPerBottle;
-                            var remaining = proportionalAmounts[reagent] - totalDistributed;
-                            amountToAdd += remaining;
-                        }
-
-                        bottleSolution.AddReagent(reagent, amountToAdd);
-                        distributedAmounts[reagent] += amountToAdd;
-                        actualAmountsInBottle[reagent] = amountToAdd;
+                        if (amountToAdd > FixedPoint2.Zero)
+                            bottleSolution.AddReagent(reagent, amountToAdd);
                     }
                     bottleSolution.Temperature = withdrawalSolution.Temperature;
 
-                    _solutionContainerSystem.TryAddSolution(soln.Value, bottleSolution);
+                    if (!_solutionContainerSystem.TryAddSolution(soln.Value, bottleSolution))
+                        continue;
 
                     // Format and apply label
                     var label = FormatReagentLabel(actualAmountsInBottle, message.Label);
@@ -1533,6 +1493,46 @@ namespace Content.Server.ADT.Chemistry
             return compositionLabel;
         }
         // ADT-Tweak End
+
+        /// <summary>
+        /// Отрезает долю одной таблетки или бутылочки из <paramref name="remaining"/> и вычитает её оттуда.
+        /// Требует remainingUnits больше нуля, иначе падает.
+        /// Пока сумма <paramref name="remaining"/> равна remainingUnits * unitVolume, доля в сумме равна <paramref name="unitVolume"/>.
+        /// </summary>
+        private Dictionary<ReagentId, FixedPoint2> TakeUnitShare(
+            Dictionary<ReagentId, FixedPoint2> remaining,
+            int remainingUnits,
+            FixedPoint2 unitVolume)
+        {
+            var share = new Dictionary<ReagentId, FixedPoint2>();
+            var total = FixedPoint2.Zero;
+
+            foreach (var (reagent, amount) in remaining)
+            {
+                var part = FixedPoint2.FromCents(amount.Value / remainingUnits);
+                share[reagent] = part;
+                total += part;
+            }
+
+            var shortfall = (unitVolume - total).Value;
+
+            foreach (var (reagent, amount) in remaining)
+            {
+                if (shortfall <= 0)
+                    break;
+
+                if (amount <= share[reagent])
+                    continue;
+
+                share[reagent] += FixedPoint2.FromCents(1);
+                shortfall--;
+            }
+
+            foreach (var (reagent, amount) in share)
+                remaining[reagent] -= amount;
+
+            return share;
+        }
 
         private void ClickSound(Entity<ADTChemMasterComponent> chemMaster)
         {

@@ -22,6 +22,7 @@ public abstract partial class SharedChaplainSystem
 
     private void InitializeHoly()
     {
+        SubscribeLocalEvent<ADTCursedComponent, MapInitEvent>(OnCursedMapInit);
         SubscribeLocalEvent<HolyAffectedComponent, DamageDealtEvent>(OnHolyAffectedDamageDealt);
         SubscribeLocalEvent<HolySuppressionComponent, RejuvenateEvent>(OnSuppressionRejuvenate);
         SubscribeLocalEvent<HolyShieldComponent, BeforeCastTouchSpellEvent>(OnShieldTouchSpell);
@@ -62,6 +63,18 @@ public abstract partial class SharedChaplainSystem
         var damage = new DamageSpecifier();
         damage.DamageDict.Add(HolyBurnDamageType, holy * multiplier);
         return _damageable.TryChangeDamage(target, damage, ignoreResistances: true, origin: origin);
+    }
+
+    private void OnCursedMapInit(Entity<ADTCursedComponent> ent, ref MapInitEvent args)
+    {
+        if (EnsureComp<HolyAffectedComponent>(ent, out var holy))
+        {
+            RemCompDeferred<ADTCursedComponent>(ent);
+            return;
+        }
+
+        holy.BibleSmite = true;
+        Dirty(ent, holy);
     }
 
     private void OnShieldTouchSpell(Entity<HolyShieldComponent> ent, ref BeforeCastTouchSpellEvent args)

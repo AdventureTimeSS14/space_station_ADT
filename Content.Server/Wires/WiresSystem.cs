@@ -443,6 +443,9 @@ public sealed partial class WiresSystem : SharedWiresSystem
         if (!IsPanelOpen(uid))
             return;
 
+        if (!CanInteractWithOwnPanel(uid, args.User)) // ADT-Tweak
+            return;
+
         if (Tool.HasQuality(args.Used, CuttingQuality, tool) ||
             Tool.HasQuality(args.Used, PulsingQuality, tool))
         {

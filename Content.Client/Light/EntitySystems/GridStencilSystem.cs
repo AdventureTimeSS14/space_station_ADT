@@ -1,5 +1,6 @@
 using System.Numerics;
 using System.Runtime.InteropServices;
+using Content.Client.ADT.Shuttles.Systems;
 using Content.Client.Graphics;
 using Content.Shared.Maps;
 using Robust.Client.Graphics;
@@ -23,6 +24,7 @@ public sealed partial class GridStencilSystem : EntitySystem
     [Dependency] private SharedMapSystem _map = default!;
     [Dependency] private SharedTransformSystem _xform = default!;
     [Dependency] private TurfSystem _turf = default!;
+    [Dependency] private ADTGridCloakSystem _cloak = default!; // ADT-Tweak
 
     private readonly OverlayResourceCache<CachedResources> _resources = new();
     private List<Entity<MapGridComponent>> _grids = new();
@@ -81,6 +83,7 @@ public sealed partial class GridStencilSystem : EntitySystem
             {
                 _grids.Clear();
                 _map.FindGridsIntersecting(mapId, worldBounds, ref _grids);
+                _cloak.RemoveHiddenGrids(_grids, viewport.Eye); // ADT-Tweak
 
                 foreach (var grid in _grids)
                 {
@@ -150,6 +153,7 @@ public sealed partial class GridStencilSystem : EntitySystem
             {
                 _grids.Clear();
                 _map.FindGridsIntersecting(mapId, worldBounds, ref _grids);
+                _cloak.RemoveHiddenGrids(_grids, viewport.Eye); // ADT-Tweak
 
                 foreach (var grid in _grids)
                 {

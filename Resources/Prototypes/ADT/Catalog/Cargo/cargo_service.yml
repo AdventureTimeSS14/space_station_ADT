@@ -1,5 +1,7 @@
 - type: cargoProduct
   id: ADTCargoPlantBox
+  corporation: ADTKosmologistika
+  requiredReputationLevel: -3
   icon:
     sprite:  /Textures/ADT/Structures/Storage/plantbox.rsi
     state: plantbox
@@ -10,6 +12,8 @@
 
 - type: cargoProduct
   id: ADTFishingGoodies
+  corporation: ADTKosmologistika
+  requiredReputationLevel: -3
   icon:
     sprite: ADT/Objects/Specific/Fishing/fishing_rod.rsi
     state: icon
@@ -20,6 +24,8 @@
 
 - type: cargoProduct
   id: ADTCargoHookah
+  corporation: ADTKosmologistika
+  requiredReputationLevel: -3
   icon:
     sprite: ADT/Objects/Consumable/Smokeables/Hookah/hookah.rsi
     state: kalik_truba

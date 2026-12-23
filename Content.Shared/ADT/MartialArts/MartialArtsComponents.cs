@@ -47,6 +47,10 @@ public sealed partial class MartialArtsKnowledgeComponent : GrabStagesOverrideCo
 
     [DataField]
     [AutoNetworkedField]
+    public bool GrantsStrength;
+
+    [DataField]
+    [AutoNetworkedField]
     public List<EntProtoId<AreaComponent>>? AllowedAreas;
 
     [DataField]

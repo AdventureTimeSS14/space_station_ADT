@@ -31,6 +31,7 @@ public sealed class ADTArenaTvOverlay : Overlay
     protected override void Draw(in OverlayDrawArgs args)
     {
         var handle = args.WorldHandle;
+        var rotation = -(args.Viewport.Eye?.Rotation ?? Angle.Zero);
 
         var query = _entities.EntityQueryEnumerator<ADTArenaTvComponent, TransformComponent>();
         while (query.MoveNext(out var uid, out var tv, out var xform))
@@ -38,10 +39,14 @@ public sealed class ADTArenaTvOverlay : Overlay
             if (tv.Screen != ADTArenaTvScreen.Live || xform.MapID != args.MapId)
                 continue;
 
-            var box = tv.ScreenBox.Translated(_transform.GetWorldPosition(xform));
+            var box = tv.ScreenBox;
+            var position = _transform.GetWorldPosition(xform);
+            var bounds = new Box2Rotated(box.Translated(position), rotation, position).CalcBoundingBox();
 
-            if (!args.WorldAABB.Intersects(box))
+            if (!args.WorldAABB.Intersects(bounds))
                 continue;
+
+            handle.SetTransform(position, rotation);
 
             if (_system.Views.TryGetValue(uid, out var view))
             {
@@ -65,5 +70,7 @@ public sealed class ADTArenaTvOverlay : Overlay
 
             _tanks.Renderer.Draw(_canvas, tanks, _tanks.GetView(console), _timing.CurTime, _timing.RealTime);
         }
+
+        handle.SetTransform(Matrix3x2.Identity);
     }
 }

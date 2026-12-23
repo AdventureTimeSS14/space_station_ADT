@@ -219,7 +219,8 @@ namespace Content.Server.Preferences.Managers
                 profile.OOCNotes,
                 profile.HeadshotUrl,
                 profile.ExploitableInfo,
-                HumanoidCharacterProfile.ResolveLegacyHeight(speciesPrototype, profile.Height, profile.Traits.Select(t => t.TraitName))); // ADT-Tweak
+                HumanoidCharacterProfile.ResolveLegacyHeight(speciesPrototype, profile.Height, profile.Traits.Select(t => t.TraitName)),
+                profile.BloodType); // ADT-Tweak
         }
 
         private async void HandleSelectCharacterMessage(MsgSelectCharacter message)

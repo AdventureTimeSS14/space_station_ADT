@@ -84,9 +84,9 @@
   description: Majestic and blue.
   components:
   - type: Sprite
-    sprite: ADT/Clothing/Hands/Gloves/empress_of_light_gloves.rsi
+    sprite: ADT/Season/Clothing/Hands/Gloves/empress_of_light_gloves.rsi
   - type: Clothing
-    sprite: ADT/Clothing/Hands/Gloves/empress_of_light_gloves.rsi
+    sprite: ADT/Season/Clothing/Hands/Gloves/empress_of_light_gloves.rsi
   - type: Fiber
     fiberMaterial: fibers-synthetic
   - type: FingerprintMask

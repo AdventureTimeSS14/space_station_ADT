@@ -1,5 +1,4 @@
 using System.Linq;
-using System.Text.Json;
 using System.Threading.Tasks;
 using Content.Server.Discord;
 using Content.Server.GameTicking;
@@ -29,8 +28,14 @@ public sealed class DiscordBanInfoSender : IDiscordBanInfoSender
         if (await _discord.GetWebhook(webhookUrl) is not { } webhookData)
             return;
 
-        AddAdditionalInfo(info);
-        LocalizeAdditionalInfo(info);
+        if (await info.Source.GetSavedId() is not { } banId)
+            return;
+
+        info.BanId = banId.ToString();
+        info.ServerName = _cfg.GetCVar(CCVars.GameHostName);
+        info.Round = GetRoundName();
+        FillJobs(info);
+        FillAntags(info);
 
         var identifier = webhookData.ToIdentifier();
 
@@ -39,116 +44,72 @@ public sealed class DiscordBanInfoSender : IDiscordBanInfoSender
         await _discord.CreateMessage(identifier, payload);
     }
 
-    private void AddAdditionalInfo(BanInfo info)
+    private string GetRoundName()
     {
         var gameTicker = _entitySystemManager.GetEntitySystem<GameTicker>();
 
-        info.AdditionalInfo["serverName"] = _cfg.GetCVar(CCVars.GameHostName);
-        info.AdditionalInfo["round"] = gameTicker.RunLevel switch
+        return gameTicker.RunLevel switch
         {
             GameRunLevel.PreRoundLobby => gameTicker.RoundId == 0
-                ? "pre-round lobby after server restart"
-                : $"pre-round lobby for round {gameTicker.RoundId + 1}",
-            GameRunLevel.InRound => $"round {gameTicker.RoundId}",
-            GameRunLevel.PostRound => $"post-round {gameTicker.RoundId}",
+                ? Loc.GetString("discord-ban-round-lobby-restart")
+                : Loc.GetString("discord-ban-round-lobby", ("round", (gameTicker.RoundId + 1).ToString())),
+            GameRunLevel.InRound => Loc.GetString("discord-ban-round-in-round", ("round", gameTicker.RoundId.ToString())),
+            GameRunLevel.PostRound => Loc.GetString("discord-ban-round-post-round", ("round", gameTicker.RoundId.ToString())),
             _ => throw new ArgumentOutOfRangeException(nameof(gameTicker.RunLevel),
                 $"{gameTicker.RunLevel} was not matched."),
         };
     }
 
-    private void LocalizeAdditionalInfo(BanInfo info)
+    private void FillJobs(BanInfo info)
     {
-        LocalizeRole(info);
-        LocalizeDepartment(info);
-        LocalizeBanPanelData(info);
+        var jobs = info.Roles
+            .Where(role => _protoManager.HasIndex<JobPrototype>(role))
+            .ToHashSet();
+
+        if (jobs.Count == 0)
+            return;
+
+        var remaining = new HashSet<string>(jobs);
+        var departments = _protoManager.EnumeratePrototypes<DepartmentPrototype>()
+            .OrderByDescending(department => department.Primary)
+            .ThenByDescending(department => department.Roles.Count)
+            .ThenBy(department => department.ID);
+
+        foreach (var department in departments)
+        {
+            if (!department.Roles.All(role => jobs.Contains(role.Id)))
+                continue;
+
+            if (!department.Roles.Any(role => remaining.Contains(role.Id)))
+                continue;
+
+            remaining.ExceptWith(department.Roles.Select(role => role.Id));
+            info.Departments.Add(Loc.GetString(department.Name));
+        }
+
+        info.Jobs = remaining
+            .Select(role => _protoManager.Index<JobPrototype>(role).LocalizedName)
+            .Distinct()
+            .Order()
+            .ToList();
     }
 
-    private void LocalizeRole(BanInfo info)
+    private void FillAntags(BanInfo info)
     {
-        info.AdditionalInfo["localizedRole"] = string.Empty;
+        var antags = info.Roles
+            .Where(role => _protoManager.HasIndex<AntagPrototype>(role))
+            .ToHashSet();
 
-        if (info.AdditionalInfo.ContainsKey("role"))
-        {
-            var jobFound = _protoManager.TryIndex<JobPrototype>(info.AdditionalInfo["role"], out var jobProto);
-            info.AdditionalInfo["localizedRole"] = jobFound ? jobProto!.LocalizedName : info.AdditionalInfo["role"];
-        }
-    }
+        if (antags.Count == 0)
+            return;
 
-    private void LocalizeDepartment(BanInfo info)
-    {
-        info.AdditionalInfo["localizedDepartment"] = string.Empty;
+        info.AllAntags = _protoManager.EnumeratePrototypes<AntagPrototype>()
+            .All(antag => antags.Contains(antag.ID));
 
-        if (info.AdditionalInfo.ContainsKey("department"))
-        {
-            var departmentFound = _protoManager
-                .TryIndex<DepartmentPrototype>(info.AdditionalInfo["department"],
-                out var departmentProto);
-
-            info.AdditionalInfo["localizedDepartment"] = departmentFound
-                ? Loc.GetString($"department-{departmentProto!.ID}")
-                : info.AdditionalInfo["department"];
-        }
-    }
-
-    //Не трогай, а то убьёт
-    private void LocalizeBanPanelData(BanInfo info)
-    {
-        info.AdditionalInfo["localizedPanelData"] = string.Empty;
-
-        if (info.AdditionalInfo.ContainsKey("roles"))
-        {
-            var bannedRolesAndDepartments = new List<string>();
-
-            var roles = info.AdditionalInfo["roles"]
-                .Split(", ")
-                .Select(x => new
-                {
-                    Role = x.Split(':')[0],
-                    BanId = x.Split(':')[1]
-                });
-
-            var rolesPrototypes = _protoManager.EnumeratePrototypes<JobPrototype>();
-            var departmentPrototypes = _protoManager.EnumeratePrototypes<DepartmentPrototype>();
-
-            var applicableRolesPrototypes = rolesPrototypes.Where(x => roles.Select(y => y.Role).Contains(x.ID));
-            var applicableRolesProtoIds = applicableRolesPrototypes.Select(x => x.ID);
-
-            var applicableDepartmentPrototypes = departmentPrototypes
-            .Where(dep => dep.Roles.All(roleProtoId => applicableRolesProtoIds.Contains(roleProtoId.ToString())))
-            .Select(dep => new
-            {
-                DepartmentProto = dep,
-                BanIds = roles.Where(roleData => dep.Roles.Select(role => role.Id.ToString())
-                .Contains(roleData.Role)).Select(x => x.BanId)
-            });
-
-            var rolesPrototypesWithBanIds = applicableRolesPrototypes.Where(role => !applicableDepartmentPrototypes
-            .SelectMany(dep => dep.DepartmentProto.Roles.Select(z => z.Id)).Contains(role.ID))
-            .Select(roleProto => new
-            {
-                Role = roleProto,
-                BanId = roles.FirstOrDefault(roleData => roleData.Role == roleProto.ID)!.BanId
-            });
-
-            var localizedDepartments = applicableDepartmentPrototypes
-            .Select(x => new
-            {
-                LocalizedDepName = Loc.GetString($"department-{x.DepartmentProto.ID}"),
-                BanIds = x.BanIds
-            })
-            .Select(x => Loc.GetString("discord-ban-panel-ban-department-wrapper",
-                ("department", x.LocalizedDepName),
-                ("banIds", string.Join(", ", x.BanIds))));
-
-            var localizedRoles = rolesPrototypesWithBanIds
-            .Select(x => Loc.GetString("discord-ban-panel-ban-role-wrapper",
-                ("role", x.Role.LocalizedName),
-                ("banId", x.BanId)));
-
-            bannedRolesAndDepartments.AddRange(localizedDepartments);
-            bannedRolesAndDepartments.AddRange(localizedRoles);
-
-            info.AdditionalInfo["localizedPanelData"] = string.Join(", ", bannedRolesAndDepartments);
-        }
+        info.Antags = antags
+            .Select(role => Loc.GetString(_protoManager.Index<AntagPrototype>(role).Name))
+            .Distinct()
+            .Order()
+            .ToList();
     }
 }

@@ -1,4 +1,5 @@
 using Content.Client.Shuttles.UI;
+using Content.Shared.ADT.Shuttles.Events;
 using Content.Shared.Shuttles.BUIStates;
 using Content.Shared.Shuttles.Events;
 using JetBrains.Annotations;
@@ -23,6 +24,7 @@ public sealed class IFFConsoleBoundUserInterface : BoundUserInterface
 
         _window = this.CreateWindowCenteredLeft<IFFConsoleWindow>();
         _window.ShowIFF += SendIFFMessage;
+        _window.CloakControl.SetConsole(Owner, enabled => SendMessage(new ADTGridCloakToggleMessage(enabled))); // ADT-Tweak
     }
 
     protected override void UpdateState(BoundUserInterfaceState state)

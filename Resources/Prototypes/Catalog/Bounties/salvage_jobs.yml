@@ -159,7 +159,7 @@
 
 - type: cargoBounty
   id: BountySalvageDiamond
-  reward: 20000
+  reward: 13275 # ADT-Tweak
   description: bounty-description-diamond
   group: SalvageJobTier3
   sprite:

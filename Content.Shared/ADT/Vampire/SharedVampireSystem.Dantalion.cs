@@ -8,6 +8,7 @@
 // Modified by Adventure Time SS14 in 2026
 
 using Content.Shared.ADT.Chaplain.Components;
+using Content.Shared.ADT.HolyDamage;
 using Content.Shared.ADT.Vampire.Components;
 using Content.Shared.Bible.Components;
 using Content.Shared.Body;
@@ -17,7 +18,6 @@ using Content.Shared.DoAfter;
 using Content.Shared.FixedPoint;
 using Content.Shared.Humanoid;
 using Content.Shared.IdentityManagement;
-using Content.Shared.Mindshield.Components;
 using Content.Shared.Popups;
 using Content.Shared.Stealth;
 using Content.Shared.Stealth.Components;
@@ -52,10 +52,16 @@ public abstract partial class SharedVampireSystem
     private bool CanBeEnthralled(EntityUid target)
     {
         return !HasComp<VampireComponent>(target)
-            && !HasComp<MindShieldComponent>(target)
+            && !IsMindShielded(target)
             && !HasComp<BibleUserComponent>(target)
             && !HasComp<ChaplainComponent>(target)
             && HasComp<HumanoidProfileComponent>(target);
+    }
+
+    private bool IsMindShielded(EntityUid target)
+    {
+        MindShield.GetMindshieldStatus(target, out var isMindshielded, out _);
+        return isMindshielded;
     }
 
     private void OnEnthrall(Entity<VampireComponent> ent, ref VampireEnthrallActionEvent args)
@@ -131,8 +137,13 @@ public abstract partial class SharedVampireSystem
         if (!TryUseBlood(ent, args.BloodCost))
             return;
 
+        var cursed = RemComp<ADTCursedComponent>(target);
+        if (cursed)
+            RemComp<HolyAffectedComponent>(target);
+
         MakeUnholy(target);
         var thrall = EnsureComp<ThrallComponent>(target);
+        thrall.Cursed = cursed;
         thrall.VampireOwner = ent.Owner;
         thrall.CollectiveMind = owner.CollectiveMind;
         Language.AddSpokenLanguage(target, owner.CollectiveMind);

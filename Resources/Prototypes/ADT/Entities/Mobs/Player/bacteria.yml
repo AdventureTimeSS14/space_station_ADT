@@ -1,0 +1,183 @@
+- type: entity
+  abstract: true
+  save: false
+  parent:
+  - BaseMob
+  - MobCombat
+  - MobDamageable
+  - MobBloodstream
+  - MobFlammable
+  - BaseMobDestructible
+  id: ADTBaseMobBacteria
+  components:
+  - type: Icon
+    sprite: ADT/Mobs/Aliens/bacteria.rsi
+    state: icon
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.35
+        density: 185
+        restitution: 0.0
+        mask:
+        - MobMask
+        layer:
+        - MobLayer
+  - type: RotationVisuals
+    defaultRotation: -90
+    horizontalRotation: -90
+  - type: StandingState
+  - type: Crawler
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      200: Critical
+      250: Dead
+  - type: StatusEffects
+    allowed:
+    - Weakness
+    - Electrocution
+    - Pacified
+    - Flashed
+    - Adrenaline
+    - Stutter
+  - type: Body
+  - type: Hands
+    showInHands: false
+    startingHands:
+      hand_right:
+        location: Right
+  - type: ComplexInteraction
+  - type: Climbing
+  - type: Puller
+  - type: Emoting
+  - type: BodyEmotes
+    soundsId: GeneralBodyEmotes
+  - type: Speech
+    speechSounds: Alto
+    speechVerb: Default
+  - type: DamageForceSay
+  - type: LanguageSpeaker
+    languages:
+      GalacticCommon: Speak
+  - type: Grammar
+    attributes:
+      proper: true
+  - type: Tag
+    tags:
+    - DoorBumpOpener
+    - FootstepSound
+    - CannotSuicide
+  - type: GhostRole
+    allowMovement: true
+    allowSpeech: true
+    makeSentient: true
+    name: ghost-role-information-bacteria-name
+    description: ghost-role-information-bacteria-description
+    rules: ghost-role-information-antagonist-rules
+  - type: GhostTakeoverAvailable
+
+- type: entity
+  parent: [ ADTBaseMobBacteria, MobPolymorphable ]
+  id: ADTMobBacteria
+  name: мужчина среднего возраста
+  description: Он странно на вас смотрит.
+  components:
+  - type: Sprite
+    drawdepth: Mobs
+    noRot: true
+    sprite: ADT/Mobs/Aliens/bacteria.rsi
+    layers:
+    - map: ["enum.DamageStateVisualLayers.Base", "body"]
+      state: assistant
+    - map: ["transform"]
+      state: transform_back
+      loop: false
+      visible: false
+  - type: PolymorphAnimation
+    animationLayer: transform
+    baseLayer: body
+    duration: 0.45
+  - type: ActionGrant
+    actions:
+    - ADTActionBacteriaTransform
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 2.5
+    baseSprintSpeed: 4.5
+  - type: MeleeWeapon
+    hidden: true
+    angle: 30
+    animation: WeaponArcFist
+    soundHit:
+      collection: Punch
+    damage:
+      types:
+        Blunt: 5
+  - type: Vocal
+    emoteSounds: MaleHuman
+  - type: NpcFactionMember
+    factions:
+    - NanoTrasen
+
+- type: entity
+  parent: ADTBaseMobBacteria
+  id: ADTMobBacteriaMonster
+  name: бактерия
+  description: Это точно не человек.
+  components:
+  - type: Sprite
+    drawdepth: Mobs
+    noRot: true
+    sprite: ADT/Mobs/Aliens/bacteria.rsi
+    layers:
+    - map: ["enum.DamageStateVisualLayers.Base", "body"]
+      state: monster_idle
+    - map: ["transform"]
+      state: transform
+      loop: false
+      visible: false
+  - type: SpriteMovement
+    movementLayers:
+      body:
+        state: monster_walk
+    noMovementLayers:
+      body:
+        state: monster_idle
+  - type: PolymorphAnimation
+    animationLayer: transform
+    baseLayer: body
+    duration: 0.45
+  - type: ActionGrant
+    actions:
+    - ADTActionBacteriaRevert
+    - ADTActionBacteriaJump
+    - ADTActionBacteriaStun
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 3.2
+    baseSprintSpeed: 5.2
+  - type: Prying
+    pryPowered: true
+    force: true
+    speedModifier: 1.5
+    useSound:
+      path: /Audio/Items/crowbar.ogg
+  - type: MeleeWeapon
+    hidden: true
+    altDisarm: false
+    angle: 30
+    attackRate: 1.2
+    animation: WeaponArcClaw
+    soundHit:
+      path: /Audio/Weapons/Xeno/alien_claw_flesh3.ogg
+    damage:
+      types:
+        Blunt: 15
+  - type: StaminaDamageOnHit
+    damage: 25
+  - type: Vocal
+    emoteSounds: ADTBacteria
+  - type: NpcFactionMember
+    factions:
+    - SimpleHostile

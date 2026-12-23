@@ -12,6 +12,7 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization;
 
 namespace Content.Shared.ADT.MartialArts;
@@ -26,10 +27,19 @@ public sealed partial class JudoCombatGrabPerformedEvent : EntityEventArgs;
 public sealed partial class JudoEyeGougePerformedEvent : EntityEventArgs
 {
     [DataField]
-    public int EyeDamageAmount = 2;
+    public EntProtoId BlurEffect = "ADTStatusEffectBlurryVision";
 
     [DataField]
-    public float BlindDuration = 10f;
+    public float BlurMagnitude = 3f;
+
+    [DataField]
+    public float BlurDuration = 6f;
+
+    [DataField]
+    public float MaxBlurDuration = 24f;
+
+    [DataField]
+    public float BlindDuration = 3f;
 }
 
 [Serializable, NetSerializable, DataDefinition]
