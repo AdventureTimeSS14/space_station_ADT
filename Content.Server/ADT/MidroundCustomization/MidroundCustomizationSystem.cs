@@ -14,6 +14,7 @@ using Content.Shared.Mobs.Components;
 using Content.Shared.Preferences;
 using Robust.Server.GameObjects;
 using Robust.Shared.Audio.Systems;
+using Robust.Shared.Configuration;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Prototypes;
 using Content.Server.Actions;
@@ -29,6 +30,7 @@ public sealed class MidroundCustomizationSystem : EntitySystem
     [Dependency] private SharedVisualBodySystem _visualBody = default!;
     [Dependency] private UserInterfaceSystem _uiSystem = default!;
     [Dependency] private ActionsSystem _action = default!;
+    [Dependency] private IConfigurationManager _cfg = default!;
     [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] private SharedPointLightSystem _pointLight = default!;
     [Dependency] private SponsorsManager _sponsors = default!;
@@ -88,7 +90,7 @@ public sealed class MidroundCustomizationSystem : EntitySystem
 
         var doAfter = new MidroundCustomizationSelectDoAfterEvent()
         {
-            Markings = args.Markings,
+            Markings = FilterAllowedLayers(args.Markings, ent.Comp.AllowedLayers),
         };
 
         _doAfterSystem.TryStartDoAfter(new DoAfterArgs(EntityManager, args.Actor, ent.Comp.SelectSlotTime, doAfter, ent, target: target, used: ent)
@@ -211,6 +213,7 @@ public sealed class MidroundCustomizationSystem : EntitySystem
         data.Pitch = args.Pitch;
         data.MinVar = args.MinVar;
         data.MaxVar = args.MaxVar;
+        data = data.Validated(_cfg, _proto);
         data.Sound = barkProto.Sound;
         barks.Data = data;
 
@@ -505,6 +508,17 @@ public sealed class MidroundCustomizationSystem : EntitySystem
         }
 
         return filtered;
+    }
+
+    private static Dictionary<ProtoId<OrganCategoryPrototype>, Dictionary<HumanoidVisualLayers, List<Marking>>> FilterAllowedLayers(
+        Dictionary<ProtoId<OrganCategoryPrototype>, Dictionary<HumanoidVisualLayers, List<Marking>>> markings,
+        HashSet<HumanoidVisualLayers> allowedLayers)
+    {
+        return markings.ToDictionary(
+            organ => organ.Key,
+            organ => organ.Value
+                .Where(layer => allowedLayers.Contains(layer.Key))
+                .ToDictionary(layer => layer.Key, layer => layer.Value));
     }
 
     private static Dictionary<ProtoId<OrganCategoryPrototype>, OrganProfileData> FilterProfiles(

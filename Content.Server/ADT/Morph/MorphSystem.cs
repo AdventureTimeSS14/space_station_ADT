@@ -187,7 +187,7 @@ public sealed class MorphSystem : SharedMorphSystem
         if (!TryComp<ChameleonProjectorComponent>(uid, out var chamel))
             return;
         var targ = GetEntity(args.Target);
-        if (targ == null)
+        if (targ == null || !component.MemoryObjects.Contains(targ.Value))
             return;
 
         if (_container.IsEntityInContainer(uid))
