@@ -1,5 +1,6 @@
 using System.Collections.Immutable;
 using System.Net;
+using Content.Shared.Administration;
 using Content.Shared.Database;
 using Robust.Shared.Network;
 
@@ -122,3 +123,13 @@ public sealed record PlayerRecord(
 public sealed record RoundRecord(int Id, DateTimeOffset? StartDate, ServerRecord Server);
 
 public sealed record ServerRecord(int Id, string Name);
+
+// ADT-Tweak
+public sealed record DiscordChatIdentity(
+    string DiscordId,
+    NetUserId UserId,
+    string UserName,
+    string? CustomTitle,
+    string? RankName,
+    bool IsActiveAdmin,
+    AdminFlags AdminFlags);

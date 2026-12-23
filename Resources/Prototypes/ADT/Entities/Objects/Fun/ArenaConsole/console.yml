@@ -353,6 +353,8 @@
   - type: Action
     priority: -4
     itemIconStyle: BigAction
+    checkCanInteract: false
+    checkConsciousness: false
   - type: Sprite
     sprite: ADT/Interface/Actions/xenobiology_console.rsi
     layers:

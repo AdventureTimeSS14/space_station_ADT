@@ -301,6 +301,20 @@
       - Hide
       - HideLabel
     hideOnInit: true
+  # ADT-Tweak-Start
+  - type: ADTGridCloakConsole
+    cooldown: 60
+    cloakTime: 3
+    decloakTime: 2.5
+    revealDelay: 0.2
+    revealTime: 1.5
+    concealTime: 1
+    maxTiles: 2000
+    cloakSound:
+      path: /Audio/ADT/Effects/Cloak/cloak_scout_on.ogg
+    decloakSound:
+      path: /Audio/ADT/Effects/Cloak/cloak_scout_off.ogg
+  # ADT-Tweak-End
   - type: ActivatableUI
     key: enum.IFFConsoleUiKey.Key
   - type: UserInterface

@@ -1,8 +1,7 @@
-//
-
 using Content.Shared.ADT.Heretic.SpriteOverlay;
 using Robust.Shared.Audio;
 using Robust.Shared.GameStates;
+using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
 
 namespace Content.Shared.Heretic;
@@ -26,6 +25,18 @@ public sealed partial class HereticCombatMarkComponent : BaseSpriteOverlayCompon
 
     [DataField]
     public SoundSpecifier? TriggerSound = new SoundPathSpecifier("/Audio/ADT/Heretic/repulse.ogg");
+
+    [DataField]
+    public float LockBoltRange = 5f;
+
+    [DataField]
+    public EntProtoId LockStatus = "LockMarkedStatusEffect";
+
+    [DataField]
+    public TimeSpan LockStatusTime = TimeSpan.FromSeconds(20);
+
+    [DataField]
+    public SoundSpecifier LockSound = new SoundPathSpecifier("/Audio/ADT/Heretic/hereticknock.ogg");
 
     [DataField]
     public override SpriteSpecifier? Sprite { get; set; } =

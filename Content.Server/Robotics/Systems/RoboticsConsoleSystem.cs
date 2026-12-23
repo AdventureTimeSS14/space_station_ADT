@@ -109,7 +109,7 @@ public sealed partial class RoboticsConsoleSystem : SharedRoboticsConsoleSystem
             [DeviceNetworkConstants.Command] = RoboticsConsoleConstants.NET_DISABLE_COMMAND
         };
 
-        _deviceNetwork.QueuePacket(ent, args.Address, payload);
+        _deviceNetwork.QueuePacket(ent, args.Address, payload, data.ControlFrequency, data.ControlNetworkId); // ADT-Tweak
         _adminLogger.Add(LogType.Action, LogImpact.High, $"{ToPrettyString(args.Actor):user} disabled borg {data.Name} with address {args.Address}");
     }
 
@@ -133,7 +133,7 @@ public sealed partial class RoboticsConsoleSystem : SharedRoboticsConsoleSystem
             [DeviceNetworkConstants.Command] = RoboticsConsoleConstants.NET_DESTROY_COMMAND
         };
 
-        _deviceNetwork.QueuePacket(ent, args.Address, payload);
+        _deviceNetwork.QueuePacket(ent, args.Address, payload, data.ControlFrequency, data.ControlNetworkId); // ADT-Tweak
 
         var message = Loc.GetString(ent.Comp.DestroyMessage, ("name", data.Name));
         _radio.SendRadioMessage(ent, message, ent.Comp.RadioChannel, ent);

@@ -14,4 +14,5 @@ adt-borg-wires-popup-ai-cut = AI link severed. The cyborg no longer obeys the AI
 adt-borg-wires-popup-lawsync-cut = Law sync disabled.
 adt-borg-wires-popup-lawsync-mended = Law sync enabled.
 adt-borg-wires-popup-laws-reset = Laws reset to default.
+adt-borg-wires-popup-laws-reset-ai = Only the station AI can change B.O.R.I.S. laws.
 adt-borg-wires-popup-reset-module = The borg type has been reset - the cyborg can choose a new type.

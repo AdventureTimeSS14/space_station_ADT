@@ -14,4 +14,5 @@ adt-borg-wires-popup-ai-cut = Связь с ИИ разорвана. Кибор�
 adt-borg-wires-popup-lawsync-cut = Синхронизация законов отключена.
 adt-borg-wires-popup-lawsync-mended = Синхронизация законов включена.
 adt-borg-wires-popup-laws-reset = Законы сброшены до стандартных.
+adt-borg-wires-popup-laws-reset-ai = Законы Б.О.Р.И.С. меняет только станционный ИИ.
 adt-borg-wires-popup-reset-module = Тип киборга сброшен. Киборг может выбрать новый тип.

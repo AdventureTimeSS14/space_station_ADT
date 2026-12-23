@@ -11,6 +11,7 @@ using Content.Server.ADT;
 using Content.Server.ADT.Antag;
 using Content.Server.ADT.Thunderdome;
 using Content.Server.Administration.Logs;
+using Content.Shared.Administration;
 using Content.Shared.ADT.Thunderdome;
 using Content.Shared.Administration.Logs;
 using Content.Shared.Construction.Prototypes;
@@ -372,6 +373,66 @@ namespace Content.Server.Database
                 .FirstOrDefaultAsync(p => p.DiscordId == discordId);
 
             return discordPlayer?.UserId;
+        }
+
+        public Task<DiscordChatIdentity[]> GetDiscordChatIdentitiesAsync(CancellationToken cancel)
+        {
+            return QueryDiscordChatIdentitiesAsync(null, cancel);
+        }
+
+        public async Task<DiscordChatIdentity?> GetDiscordChatIdentityAsync(string discordId, CancellationToken cancel)
+        {
+            var identities = await QueryDiscordChatIdentitiesAsync(discordId, cancel);
+            return identities.SingleOrDefault();
+        }
+
+        private async Task<DiscordChatIdentity[]> QueryDiscordChatIdentitiesAsync(string? discordId, CancellationToken cancel)
+        {
+            await using var db = await GetDb(cancel);
+
+            var rows = await (
+                from discordUser in db.DbContext.DiscordUser
+                where discordId == null || discordUser.DiscordId == discordId
+                join player in db.DbContext.Player on discordUser.UserId equals player.UserId
+                join admin in db.DbContext.Admin on player.UserId equals admin.UserId into adminGroup
+                from admin in adminGroup.DefaultIfEmpty()
+                select new
+                {
+                    discordUser.DiscordId,
+                    discordUser.UserId,
+                    player.LastSeenUserName,
+                    CustomTitle = admin != null ? admin.Title : null,
+                    RankName = admin != null && admin.AdminRank != null ? admin.AdminRank.Name : null,
+                    RankFlags = admin != null && admin.AdminRank != null
+                        ? admin.AdminRank.Flags.Select(flag => flag.Flag).ToArray()
+                        : null,
+                    AdminFlags = admin != null
+                        ? admin.Flags.Select(flag => new { flag.Flag, flag.Negative }).ToArray()
+                        : null, // ADT-Tweak
+                    IsActiveAdmin = admin != null && !admin.Deadminned && !admin.Suspended,
+                }).AsNoTracking().AsSplitQuery().ToListAsync(cancel);
+
+            return rows.Select(row =>
+            {
+                var flags = AdminFlagsHelper.NamesToFlags(row.RankFlags ?? Array.Empty<string>());
+                if (row.AdminFlags != null)
+                {
+                    foreach (var dbFlag in row.AdminFlags)
+                    {
+                        var flag = AdminFlagsHelper.NameToFlag(dbFlag.Flag);
+                        flags = dbFlag.Negative ? flags & ~flag : flags | flag;
+                    }
+                }
+
+                return new DiscordChatIdentity(
+                    row.DiscordId,
+                    new NetUserId(row.UserId),
+                    row.LastSeenUserName,
+                    row.CustomTitle,
+                    row.RankName,
+                    row.IsActiveAdmin,
+                    flags);
+            }).ToArray();
         }
         #endregion
         #region Bans
