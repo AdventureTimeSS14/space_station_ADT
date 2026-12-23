@@ -1281,3 +1281,6 @@ ADTMagazineBoxReactive30CanUranium: ADTMagazineBoxReactive30Can
 
 SpearReinforcedPlasma: ADTSpearReinforcedPlasma
 SpearReinforcedUran: ADTSpearReinforcedUranium
+
+Bloodpack1: ADTBloodPackTransfusionFull
+ADTBloodpack1: ADTBloodPackTransfusionFull

@@ -39,3 +39,6 @@ alerts-borg-selfrepair-desc = Нажмите, чтобы выпустить ил
 
 alerts-borg-jetpack-name = Джетпак
 alerts-borg-jetpack-desc = Нажмите, чтобы включить или выключить встроенный джетпак.
+
+alerts-adt-apnea-name = Апноэ
+alerts-adt-apnea-desc = Вы не можете вдохнуть.

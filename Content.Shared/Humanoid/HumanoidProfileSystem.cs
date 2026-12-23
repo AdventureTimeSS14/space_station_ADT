@@ -1,3 +1,4 @@
+using Content.Shared.ADT.BloodTypes;
 using Content.Shared.ADT.TTS;
 using Content.Shared.ADT.SpeechBarks;
 using Content.Shared.ADT.Language;
@@ -15,6 +16,7 @@ public sealed partial class HumanoidProfileSystem : EntitySystem
 {
     [Dependency] private GrammarSystem _grammar = default!;
     [Dependency] private SharedLanguageSystem _language = default!; // ADT-Tweak
+    [Dependency] private SharedADTBloodTypeSystem _bloodType = default!; // ADT-Tweak
 
     public override void Initialize()
     {
@@ -86,6 +88,8 @@ public sealed partial class HumanoidProfileSystem : EntitySystem
 
         _language.SelectDefaultLanguage(ent);
         _language.UpdateUi(ent);
+
+        _bloodType.ApplyProfile(ent, profile);
 
         var profileLoaded = new HumanoidProfileLoadedEvent(profile);
         RaiseLocalEvent(ent, ref profileLoaded);
