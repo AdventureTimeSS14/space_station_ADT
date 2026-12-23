@@ -63,7 +63,7 @@ public abstract class SharedCharacterFlavorSystem : EntitySystem
         if (string.IsNullOrWhiteSpace(url))
             return false;
 
-        if (url.Length > 500)
+        if (url.Length > HeadshotHashHelper.MaxHeadshotUrlLength)
             return false;
 
         // Простая проверка: URL должен начинаться с http:// или https://
@@ -80,6 +80,8 @@ public abstract class SharedCharacterFlavorSystem : EntitySystem
 /// </summary>
 public static class HeadshotHashHelper
 {
+    public const int MaxHeadshotUrlLength = 500;
+
     /// <summary>
     /// Вычисление простого хэша байтового массива для кэширования
     /// </summary>
@@ -105,7 +107,7 @@ public static class HeadshotHashHelper
         if (string.IsNullOrWhiteSpace(url))
             return false;
 
-        if (url.Length > 500)
+        if (url.Length > MaxHeadshotUrlLength)
             return false;
 
         // Простая проверка: URL должен начинаться с http:// или https://
