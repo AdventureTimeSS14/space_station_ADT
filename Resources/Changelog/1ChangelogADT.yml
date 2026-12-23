@@ -18929,3 +18929,13 @@ Entries:
     id: 2225
     pr_number: 3612
     time: '2026-12-22T21:29:40Z'
+  - author: Пётр
+    changes:
+      - {message: что добавили, type: Add}
+      - {message: что убрали, type: Remove}
+      - {message: что подправили, type: Tweak}
+      - {message: что исправили, type: Fix}
+      - {message: Добавлены персональные вещи спонсоров, type: Add}
+    id: 2226
+    pr_number: 3852
+    time: '2026-12-23T06:29:43Z'
