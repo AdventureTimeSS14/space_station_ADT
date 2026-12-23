@@ -1,3 +1,4 @@
+using Content.Server.ADT.Nuke;
 using Content.Server.Audio;
 using Content.Server.Chat.Systems;
 using Content.Server.Explosion.EntitySystems;
@@ -497,11 +498,11 @@ public sealed partial class NukeSystem : EntitySystem
         var posText = $"({x}, {y})";
 
         // We are collapsing the randomness here, otherwise we would get separate random song picks for checking duration and when actually playing the song afterwards
-        // ADT-tweak-start
+        // ADT-Tweak-Start
         var musicEv = new NukeArmMusicEvent(stationUid, component.ArmMusic);
-        RaiseLocalEvent(uid, musicEv, broadcast: true);
+        RaiseLocalEvent(uid, ref musicEv, broadcast: true);
         _selectedNukeSong = _audio.ResolveSound(musicEv.ArmMusic);
-        // ADT-tweak-end
+        // ADT-Tweak-End
 
         // warn a crew
         var announcement = Loc.GetString("nuke-component-announcement-armed",
@@ -694,12 +695,4 @@ public sealed class NukeDisarmSuccessEvent : EntityEventArgs
 {
 
 }
-
-// ADT-tweak-start
-public sealed class NukeArmMusicEvent(EntityUid? station, SoundSpecifier armMusic) : EntityEventArgs
-{
-    public EntityUid? Station { get; } = station;
-    public SoundSpecifier ArmMusic { get; set; } = armMusic;
-}
-// ADT-tweak-end
 

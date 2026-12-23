@@ -63,9 +63,6 @@ public sealed partial class EnergyShieldSystem : EntitySystem
 
                 break;
             }
-
-            if (ent.Comp.Wearer == null && modSuit.TempUser is { } tempUser && Exists(tempUser))
-                ent.Comp.Wearer = tempUser;
         }
 
         RefreshShield(ent.Owner, ent.Comp);

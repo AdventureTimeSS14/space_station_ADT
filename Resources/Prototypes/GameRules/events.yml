@@ -624,10 +624,10 @@
     gridPath: /Maps/Shuttles/ShuttleEvent/striker.yml
   - type: NukeopsRule
     roundEndBehavior: Nothing
-    # ADT-tweak-start
+    # ADT-Tweak-Start
     armMusic:
       path: /Audio/ADT/StationEvent/one_against_all.ogg
-    # ADT-tweak-end
+    # ADT-Tweak-End
   - type: AntagSelection
     antags:
     - !type:FixedAntagCount
