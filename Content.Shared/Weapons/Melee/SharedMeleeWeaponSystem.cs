@@ -8,6 +8,7 @@ using Content.Shared.Administration.Components;
 using Content.Shared.Administration.Logs;
 using Content.Shared.ADT.Implants;
 using Content.Shared.ADT.MartialArts;
+using Content.Shared.ADT.Utility;
 using Content.Shared.ADT.Weapons.Melee;
 using Content.Shared.CombatMode;
 using Content.Shared.Damage;
@@ -439,7 +440,7 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
             return false;
 
         // ADT-Tweak-Start
-        if (attack is HeavyAttackEvent && HasComp<ADTNoWideAttackComponent>(weaponUid))
+        if (!attack.Coordinates.IsSafe() || attack is HeavyAttackEvent && HasComp<ADTNoWideAttackComponent>(weaponUid))
             return false;
         // ADT-Tweak-End
 

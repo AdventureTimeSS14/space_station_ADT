@@ -142,7 +142,7 @@ public sealed partial class JukeboxSystem : SharedJukeboxSystem
                 return;
             }
 
-            if (!ent.Comp.AudioStream.HasValue)
+            if (!ent.Comp.AudioStream.HasValue || !float.IsFinite(args.SongTime) || args.SongTime < 0f)
                 return;
             // ADT-Tweak end
 

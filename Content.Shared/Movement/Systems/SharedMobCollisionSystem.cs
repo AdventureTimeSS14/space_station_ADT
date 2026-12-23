@@ -1,4 +1,5 @@
 using System.Numerics;
+using Content.Shared.ADT.Utility;
 using Content.Shared.CCVar;
 using Content.Shared.Movement.Components;
 using Robust.Shared;
@@ -151,7 +152,7 @@ public abstract partial class SharedMobCollisionSystem : EntitySystem
     {
         var player = args.SenderSession.AttachedEntity;
 
-        if (!MobQuery.TryComp(player, out var comp))
+        if (!MobQuery.TryComp(player, out var comp) || !msg.Direction.IsSafe()) // ADT-Tweak
             return;
 
         var xform = Transform(player.Value);

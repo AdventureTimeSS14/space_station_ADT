@@ -3,6 +3,7 @@ using System.Numerics;
 using Content.Shared.ActionBlocker;
 using Content.Shared.Actions;
 using Content.Shared.Administration.Logs;
+using Content.Shared.ADT.Utility;
 using Content.Shared.Audio;
 using Content.Shared.CombatMode;
 using Content.Shared.Containers.ItemSlots;
@@ -170,7 +171,7 @@ public abstract partial class SharedGunSystem : EntitySystem
             return;
 
         // ADT TWEAK START
-        if (HasComp<MultishotComponent>(gunUid))
+        if (HasComp<MultishotComponent>(gunUid) || !msg.Coordinates.IsSafe())
             return;
         // ADT TWEAK END
 
@@ -514,6 +515,9 @@ public abstract partial class SharedGunSystem : EntitySystem
     {
         var physics = EnsureComp<PhysicsComponent>(uid);
         Physics.SetBodyStatus(uid, physics, BodyStatus.InAir);
+
+        if (!direction.IsValid() || direction.IsLengthZero()) // ADT-Tweak
+            direction = TransformSystem.GetWorldRotation(uid).ToWorldVec();
 
         var targetMapVelocity = gunVelocity + direction.Normalized() * speed;
         var currentMapVelocity = Physics.GetMapLinearVelocity(uid, physics);

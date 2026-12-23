@@ -1,4 +1,5 @@
 using System.Diagnostics.CodeAnalysis;
+using Content.Shared.ADT.Utility;
 using Content.Shared.ADT.Weapons.Misc.Components;
 using Content.Shared.ActionBlocker;
 using Content.Shared.Buckle.Components;
@@ -109,7 +110,7 @@ public abstract partial class SharedTetherGunSystem : EntitySystem
     {
         var user = args.SenderSession.AttachedEntity;
 
-        if (user == null)
+        if (user == null || !msg.Coordinates.IsSafe()) // ADT-Tweak
             return;
 
         if (!TryGetTetherGun(user.Value, out var gunUid, out var gun) || gun.TetherEntity == null)
