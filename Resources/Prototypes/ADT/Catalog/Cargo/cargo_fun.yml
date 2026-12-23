@@ -1,5 +1,7 @@
 - type: cargoProduct
   id: ADTFunATV
+  corporation: ADTKosmologistika
+  requiredReputationLevel: -3
   icon:
     sprite: Objects/Vehicles/atv.rsi
     state: keys
@@ -10,6 +12,8 @@
 
 - type: cargoProduct
   id: ADTFunCrateWedding
+  corporation: ADTKosmologistika
+  requiredReputationLevel: -3
   icon:
     sprite: ADT/Objects/Specific/Service/white_bouquet.rsi
     state: icon
@@ -19,6 +23,8 @@
 
 - type: cargoProduct
   id: ADTFunRingBox
+  corporation: ADTKosmologistika
+  requiredReputationLevel: -3
   icon:
     sprite: ADT/Objects/Specific/Service/RingBox.rsi
     state: box
@@ -27,6 +33,8 @@
   cost: 8000
 - type: cargoProduct
   id: ADTFunSprayPaints
+  corporation: ADTKosmologistika
+  requiredReputationLevel: -3
   icon:
     sprite: ADT/Objects/Fun/spraycans.rsi
     state: death2_cap
@@ -37,6 +45,8 @@
 
 - type: cargoProduct
   id: ADTFunBoxMusicDisks
+  corporation: ADTKosmologistika
+  requiredReputationLevel: -3
   icon:
     sprite: Objects/Storage/boxes.rsi
     state: box
@@ -46,15 +56,19 @@
 
 - type: cargoProduct
   id: ADTFunJukeBoxPlayer
+  corporation: ADTKosmologistika
+  requiredReputationLevel: -3
   icon:
     sprite: ADT/Objects/Devices/music_player.rsi
     state: icon
-  product: ADTJukeBoxPlayer
+  product: ADTCrateJukeBoxPlayer
   category: cargoproduct-category-name-fun
   cost: 500
 
 - type: cargoProduct
   id: ADTCargoPendants
+  corporation: ADTKosmologistika
+  requiredReputationLevel: -3
   icon:
     sprite: ADT/Clothing/Neck/medallion.rsi
     state: heart-silver

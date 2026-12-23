@@ -7,12 +7,12 @@ namespace Content.Shared.Lock;
 /// Adds whitelist and blacklist for this mob to lock things.
 /// The whitelist and blacklist are checked against the object being locked, not the mob.
 /// </summary>
-[RegisterComponent, NetworkedComponent, Access(typeof(LockingWhitelistSystem))]
+[RegisterComponent, NetworkedComponent, AutoGenerateComponentState, Access(typeof(LockingWhitelistSystem))] // ADT-Tweak
 public sealed partial class LockingWhitelistComponent : Component
 {
-    [DataField]
+    [DataField, AutoNetworkedField] // ADT-Tweak
     public EntityWhitelist? Whitelist;
 
-    [DataField]
+    [DataField, AutoNetworkedField] // ADT-Tweak
     public EntityWhitelist? Blacklist;
 }

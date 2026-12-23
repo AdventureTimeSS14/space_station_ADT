@@ -163,6 +163,12 @@
   id: MobVox
   name: Urist McVox
   components:
+  # ADT-Tweak start
+  - type: ADTBloodType
+    species: Vox
+  - type: Strength
+    maxLevel: ADTStrengthStrong
+  # ADT-Tweak end
   - type: Damageable
     damageModifierSet: Vox
   - type: Injurable

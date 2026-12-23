@@ -1,5 +1,9 @@
 - type: cargoProduct
   id: HydroponicsSeedsExotic
+  # ADT-Tweak start
+  corporation: ADTNanotrasen
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Objects/Specific/Hydroponics/banana.rsi
     state: seed
@@ -10,6 +14,10 @@
 
 - type: cargoProduct
   id: HydroponicsSeedsMedicinal
+  # ADT-Tweak start
+  corporation: ADTInterdyne
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Objects/Specific/Hydroponics/galaxythistle.rsi
     state: seed
@@ -20,6 +28,10 @@
 
 - type: cargoProduct
   id: HydroponicsTools
+  # ADT-Tweak start
+  corporation: ADTKosmologistika
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Objects/Tools/Hydroponics/hoe.rsi
     state: icon
@@ -30,6 +42,10 @@
 
 - type: cargoProduct
   id: HydroponicsSeeds
+  # ADT-Tweak start
+  corporation: ADTKosmologistika
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Objects/Specific/Hydroponics/apple.rsi
     state: seed
@@ -40,6 +56,10 @@
 
 - type: cargoProduct
   id: BulkPlantBGone
+  # ADT-Tweak start
+  corporation: ADTInterdyne
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Objects/Specific/Chemistry/jug.rsi
     state: icon_empty
@@ -50,6 +70,10 @@
 
 - type: cargoProduct
   id: HydroponicsTray
+  # ADT-Tweak start
+  corporation: ADTKosmologistika
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Structures/Hydroponics/containers.rsi
     state: hydrotray3

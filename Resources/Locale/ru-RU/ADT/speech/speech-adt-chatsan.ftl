@@ -1,15 +1,15 @@
 accent-adt_chatsanitize-words-1-1 = фурри
 accent-adt_chatsanitize-words-1-2 = фури
-accent-adt_chatsanitize-replace-1 = ксенорасовец
+accent-adt_chatsanitize-replace-1 = ксено
 
 accent-adt_chatsanitize-words-2-1 = фурриёб
 accent-adt_chatsanitize-words-2-2 = фуриёб
 accent-adt_chatsanitize-words-2-3 = фуриеб
 accent-adt_chatsanitize-words-2-4 = фурриеб
-accent-adt_chatsanitize-replace-2 = любитель ксенорас
+accent-adt_chatsanitize-replace-2 = любитель ксено
 
-accent-adt_chatsanitize-words-3 = фембой
-accent-adt_chatsanitize-replace-3 = трансвестит
+accent-adt_chatsanitize-words-3 = фембо\w*
+accent-adt_chatsanitize-replace-3 = феминный мужчина
 
 accent-adt_chatsanitize-words-4 = соло
 accent-adt_chatsanitize-replace-4 = в одиночку

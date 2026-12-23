@@ -1,8 +1,20 @@
-cm-iv-attach-self = Подключает капельницу к { $target }.
-cm-iv-detach-self = Отсоединяет капельницу от { $target }.
-cm-iv-detach-others = Капельница отсоединена от { $target }.
-cm-iv-rip = Капельница вырвана из { $target }!
-cm-iv-now-injecting = Капельница теперь вводит раствор.
-cm-iv-now-taking = Капельница теперь забирает кровь.
+cm-iv-attach-start-self = Вы начинаете вводить иглу в руку { $target }.
+cm-iv-attach-start-others = { $user } начинает вводить иглу в руку { $target }.
+cm-iv-attach-self = Вы ввели иглу в руку { $target }.
+cm-iv-attach-others = { $user } вводит иглу в руку { $target }.
+cm-iv-detach-start-self = Вы начинаете вынимать иглу из руки { $target }.
+cm-iv-detach-start-others = { $user } начинает вынимать иглу из руки { $target }.
+cm-iv-detach-self = Вы вынули иглу из руки { $target }.
+cm-iv-detach-others = { $user } вынимает иглу из руки { $target }.
+cm-iv-rip = Игла вырвана из руки { $target }!
+cm-iv-slip = Игла вышла из руки { $target }.
+cm-iv-already-attached = Игла уже введена другому пациенту.
+cm-iv-now-injecting = Теперь раствор вводится.
+cm-iv-now-taking = Теперь кровь забирается.
 cm-iv-verb-toggle-inject = Переключить режим капельницы
 cm-iv-attach-fail = Кровь этого существа не подходит для капельницы.
+cm-iv-pack-examine-injecting = Настроен на введение.
+cm-iv-pack-examine-taking = Настроен на забор крови.
+cm-iv-pack-examine-attached = Игла введена в руку { $target }.
+cm-iv-pack-examine-blood = Содержит кровь группы [color=#e5484d]{ $blood }[/color].
+adt-blood-pack-wrong-reagent = Пакет подходит только для крови и физраствора.

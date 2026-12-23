@@ -75,6 +75,10 @@
   id: MobSkeletonPerson
   name: Urist McBones
   components:
+  # ADT-Tweak start
+  - type: Strength
+    canTrain: false
+  # ADT-Tweak end
   - type: Damageable
     damageModifierSet: Skeleton
   - type: Injurable

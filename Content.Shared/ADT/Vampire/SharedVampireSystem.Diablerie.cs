@@ -19,7 +19,6 @@ using Content.Shared.IdentityManagement;
 using Content.Shared.IdentityManagement.Components;
 using Content.Shared.Inventory;
 using Content.Shared.Humanoid;
-using Content.Shared.Mindshield.Components;
 using Content.Shared.Popups;
 using Content.Shared.Weapons.Melee.Events;
 using Robust.Shared.Prototypes;
@@ -176,7 +175,7 @@ public abstract partial class SharedVampireSystem
         if (!MobState.IsDead(target)
             || !HasComp<HumanoidProfileComponent>(target)
             || HasComp<VampireComponent>(target)
-            || HasComp<MindShieldComponent>(target)
+            || IsMindShielded(target)
             || HasComp<BibleUserComponent>(target))
         {
             Popup.PopupEntity(Loc.GetString("vampire-initiation-failed"), ent, ent, PopupType.SmallCaution);

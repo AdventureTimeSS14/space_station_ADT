@@ -62,6 +62,7 @@
   suffix: Human, NukeOps
   components:
   - type: NukeOperative
+  - type: StartingStrength # ADT-Tweak
   - type: RandomMetadata
     nameSegments:
     - NamesSyndicateNormal
@@ -77,6 +78,7 @@
   id: MobHumanNukeOp
   components:
   - type: NukeOperative
+  - type: StartingStrength # ADT-Tweak
   - type: RandomHumanoidAppearance
 
 - type: entity
@@ -88,6 +90,7 @@
   - type: RandomHumanoidAppearance
     randomizeName: false
   - type: NukeOperative
+  - type: StartingStrength # ADT-Tweak
   - type: Loadout
     prototypes: [SyndicateLoneOperativeGearFull]
     roleLoadout: [ RoleSurvivalSyndicate ]

@@ -87,20 +87,24 @@ public sealed class BanMassCommand : LocalizedCommands
                     continue;
             }
 
-            //Start логи банов для диса
-            var lastServerBan = await _dbManager.GetLastServerBanAsync();
-            var newServerBanId = lastServerBan is not null ? lastServerBan + 1 : 1;
-            //End
+            var createBanInfo = new CreateServerBanInfo(reason);
+            createBanInfo.AddUser(targetUid, trimmedTarget);
+            createBanInfo.AddHWId(targetHWid);
+            createBanInfo.WithBanningAdmin(player?.UserId);
+            createBanInfo.WithSeverity(severity);
+            if (minutes > 0)
+                createBanInfo.WithMinutes(minutes);
 
-            _bans.CreateServerBan(targetUid, trimmedTarget, player?.UserId, null, targetHWid, minutes, severity, reason);
+            _bans.CreateServerBan(createBanInfo);
             //Start логи банов для диса
             var banInfo = new BanInfo
             {
-                BanId = newServerBanId.ToString()!,
-                Target = target,
+                Source = createBanInfo,
+                Target = located.Username,
                 Player = player,
                 Minutes = minutes,
                 Reason = reason,
+                Severity = severity,
                 Expires = DateTimeOffset.Now + TimeSpan.FromMinutes(minutes)
             };
             await _discordBanInfoSender.SendBanInfoAsync<ServerBanPayloadGenerator>(banInfo);

@@ -117,6 +117,8 @@
   - BaseSpeciesMobOrganic
   id: MobDemon
   components:
+  - type: ADTBloodType
+    species: Demon
   - type: MobThresholds
     thresholds:
       0: Alive

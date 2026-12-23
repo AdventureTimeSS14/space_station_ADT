@@ -1,6 +1,7 @@
 # ПКА
 
 construction-graph-tag-pka = ПКА
+construction-graph-tag-genericborgmodule = базовый модуль киборга
 
 # осколки
 
