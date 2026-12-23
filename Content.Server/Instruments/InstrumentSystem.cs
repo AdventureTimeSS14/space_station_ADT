@@ -149,7 +149,7 @@ public sealed partial class InstrumentSystem : SharedInstrumentSystem
         if (!TryComp(uid, out InstrumentComponent? instrument))
             return;
 
-        if (args.SenderSession.AttachedEntity != GetInstrumentPlayer(uid)) // ADT-Fix
+        if (args.SenderSession.AttachedEntity != GetInstrumentPlayer(uid)) // ADT-Tweak
             return;
 
         instrument.MinVolume = msg.MinVolume;

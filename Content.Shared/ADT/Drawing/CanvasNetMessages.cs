@@ -111,7 +111,7 @@ public static class CanvasNetIO
     public static bool TryReadLayers(NetIncomingMessage buffer, out List<CanvasLayerInfo> layers)
     {
         var count = buffer.ReadVariableInt32();
-        if (count < 0 || count > CanvasConstants.MaxSessionLayers)
+        if (count < 0 || count > CanvasConstants.MaxSessionLayers || !HasBits(buffer, count * 20L))
         {
             layers = new List<CanvasLayerInfo>();
             return false;

@@ -114,6 +114,9 @@ public abstract class SharedStarGazerSystem : EntitySystem
 
         var dir = pos.Position - ourPos;
         var len = dir.Length();
+        if (!float.IsFinite(len) || len <= 0f)
+            return;
+
         var newLen = Math.Clamp(len, starGaze.MinMaxLaserRange.X, starGaze.MinMaxLaserRange.Y);
         if (Math.Abs(len - newLen) > 0.01f)
             pos = new MapCoordinates(ourPos + dir * newLen / len, xform.MapID);
