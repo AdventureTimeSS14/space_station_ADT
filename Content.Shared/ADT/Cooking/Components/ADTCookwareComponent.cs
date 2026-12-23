@@ -72,6 +72,9 @@ public sealed partial class ADTCookwareComponent : Component
     public ADTCookingTargetKind TargetKind = ADTCookingTargetKind.None;
 
     [ViewVariables]
+    public int Batches = 1;
+
+    [ViewVariables]
     public float CookTime;
 
     [ViewVariables]

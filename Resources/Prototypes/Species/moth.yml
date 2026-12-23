@@ -12,6 +12,9 @@
   maleLastNames: last_moth
   femaleLastNames: last_moth
   # ADT start
+  minHeight: 0.8888
+  maxHeight: 1.1112
+  baseHeight: 153
   shortDesc: species-short-desc-moth
   description: "/ServerInfo/ADT/SpeciesDescriptions/Nian.xml"
   pros:
@@ -21,6 +24,7 @@
   special:
   - Могут есть ткань.
   - Могут совершать "рывок" перелетая вплоть до 5 тайлов.
+  - Изначально имеют слабое телосложение, слабо поддающееся тренировкам.
   cons:
   - Не могут переваривать мясную пищу.
   - Получают повышенный урон во время горения в 3 раза по сравнению с человеком

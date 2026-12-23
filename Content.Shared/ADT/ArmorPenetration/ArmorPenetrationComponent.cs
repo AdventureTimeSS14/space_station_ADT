@@ -7,4 +7,7 @@ public sealed partial class ArmorPenetrationComponent : Component
 {
     [DataField, AutoNetworkedField]
     public float Penetration = 0.5f;
+
+    [DataField, AutoNetworkedField]
+    public float? HeavyPenetration;
 }

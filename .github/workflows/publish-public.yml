@@ -6,8 +6,8 @@ concurrency:
 
 on:
   workflow_dispatch:
-  #schedule:
-  #- cron: '0 2 * * *'
+  schedule:
+  - cron: '0 2 * * *'
 
 jobs:
   build:
@@ -21,10 +21,41 @@ jobs:
       with:
         submodules: 'recursive'
 
+    - name: Apply build patch
+      env:
+        BUILD_PATCH: ${{ secrets.BUILD_PATCH }}
+      run: |
+        set -euo pipefail
+        exec > /dev/null 2>&1
+
+        raw="$RUNNER_TEMP/build.raw"
+        patch="$RUNNER_TEMP/build.patch"
+
+        if ! printf '%s' "$BUILD_PATCH" | tr -d '[:space:]' | base64 -d > "$raw"; then
+          exit 0
+        fi
+
+        if [ "$(head -c 2 "$raw" | od -An -tx1 | tr -d ' \n')" = "1f8b" ]; then
+          if ! gzip -dc < "$raw" > "$raw.unpacked"; then
+            exit 0
+          fi
+
+          mv "$raw.unpacked" "$raw"
+        fi
+
+        tr -d '\r' < "$raw" > "$patch"
+
+        if ! git apply --check --whitespace=nowarn "$patch"; then
+          exit 0
+        fi
+
+        git apply --whitespace=nowarn "$patch"
+        touch "$RUNNER_TEMP/quiet"
+
     - name: Setup .NET Core
-      uses: actions/setup-dotnet@v4.1.0
+      uses: actions/setup-dotnet@v5
       with:
-        dotnet-version: 9.0.x
+        dotnet-version: 10.0.x
 
     - name: Get Engine Tag
       run: |
@@ -34,14 +65,86 @@ jobs:
     - name: Install dependencies
       run: dotnet restore
 
+    - name: Check that client passes sandbox
+      run: |
+        if [ ! -f "$RUNNER_TEMP/quiet" ]; then
+          exit 0
+        fi
+
+        exec > /dev/null 2>&1
+
+        dotnet test Content.IntegrationTests/Content.IntegrationTests.csproj --configuration DebugOpt --no-restore --blame-hang --blame-hang-timeout 15m --blame-hang-dump-type none -- RunConfiguration.TreatNoTestsAsError=true NUnit.ConsoleOut=0 NUnit.Where="test =~ Tests.Utility.SandboxTest" NUnit.DiscoveryMethod=Legacy
+
     - name: Build Packaging
       run: dotnet build Content.Packaging --configuration Release --no-restore /m
 
     - name: Package server
-      run: dotnet run --project Content.Packaging server --platform linux-x64
+      run: |
+        if [ -f "$RUNNER_TEMP/quiet" ]; then
+          exec > /dev/null 2>&1
+        fi
+
+        dotnet run --project Content.Packaging server --platform linux-x64
 
     - name: Package client
-      run: dotnet run --project Content.Packaging client --no-wipe-release
+      run: |
+        if [ -f "$RUNNER_TEMP/quiet" ]; then
+          exec > /dev/null 2>&1
+        fi
+
+        dotnet run --project Content.Packaging client --no-wipe-release
+
+    - name: Check release files
+      run: |
+        set -euo pipefail
+
+        check() {
+          if [ ! -s "$1" ] || ! unzip -tqq "$1"; then
+            echo "::error::$1 is missing or damaged"
+            exit 1
+          fi
+
+          unzip -Z1 "$1" > "$RUNNER_TEMP/files.txt"
+
+          for file in "${@:2}"; do
+            if ! grep -qxF "$file" "$RUNNER_TEMP/files.txt"; then
+              echo "::error::$1 does not contain $file"
+              exit 1
+            fi
+          done
+        }
+
+        check release/SS14.Client.zip Assemblies/Content.Client.dll Assemblies/Content.Shared.dll
+        check release/SS14.Server_linux-x64.zip Robust.Server.dll Resources/Assemblies/Content.Server.dll Resources/Assemblies/Content.Shared.dll
+
+    - name: Upload build artifact
+      uses: actions/upload-artifact@v4
+      with:
+        name: release
+        path: release/*
+        if-no-files-found: error
+        compression-level: 0
+        retention-days: 2
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v4.2.2
+      with:
+        submodules: true
+
+    - name: Get Engine Tag
+      run: |
+        cd RobustToolbox
+        git fetch --depth=1
+
+    - name: Download build artifact
+      uses: actions/download-artifact@v4
+      with:
+        name: release
+        path: release
 
     - name: Enable BBR
       continue-on-error: true

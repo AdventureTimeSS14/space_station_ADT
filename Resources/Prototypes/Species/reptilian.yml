@@ -10,6 +10,9 @@
   femaleFirstNames: NamesReptilianFemale
   naming: FirstDashFirst
   # ADT start
+  minHeight: 0.9329
+  maxHeight: 1.12
+  baseHeight: 180
   shortDesc: species-short-desc-reptilian
   description: "/ServerInfo/ADT/SpeciesDescriptions/Unath.xml"
   pros:
@@ -18,6 +21,7 @@
   - Имеют высокую комфортную температуру до 127 единиц по цельсию.
   special:
   - Имеют общий язык с таярами.
+  - Мужчины изначально обладают стандартным телосложением, а женщины сильным, оба одинаково поддаются тренировкам.
   cons:
   - Получают на 30% больше урона от холода.
   - Имеет низкую комфортную температуру до 12 единиц по цельсию.

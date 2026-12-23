@@ -78,6 +78,10 @@
           - MobLayer
   - type: TypingIndicator
     proto: gingerbread
+  # ADT-Tweak start
+  - type: Strength
+    canTrain: false
+  # ADT-Tweak end
 
 - type: entity
   parent: OrganBaseOrganic

@@ -5,6 +5,12 @@
   light_mode: normal
 
 - type: shader
+  id: Datamosh
+  kind: source
+  path: "/Textures/ADT/Shaders/datamosh.swsl"
+  light_mode: normal
+
+- type: shader
   id: ADTStencilUnmask
   kind: source
   path: "/Textures/Shaders/stencil_mask.swsl"
@@ -12,3 +18,8 @@
     ref: 0
     op: Replace
     func: Always
+
+- type: shader
+  id: ADTGridCloak
+  kind: source
+  path: "/Textures/ADT/Shaders/grid_cloak.swsl"

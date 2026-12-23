@@ -13,6 +13,25 @@
     - BasicStationEventScheduler
     - MeteorSwarmScheduler
     - CrewTransferScheduler
+    - ADTDiseaseAlertRule
+
+# - type: gamePreset
+#   showInVote: false # secret
+#   id: Changeling
+#   alias:
+#     - ling
+#     - lings
+#     - changeling
+#   name: adt-changeling-gamemode-title
+#   description: adt-changeling-gamemode-description
+#   rules:
+#     - Changeling
+#     - BasicRoundstartVariation
+#     - SubGamemodesRule
+#     - BasicStationEventScheduler
+#     - MeteorSwarmScheduler
+#     - CrewTransferScheduler
+#     - ADTDiseaseAlertRule
 
 - type: gamePreset
   showInVote: false # secret
@@ -29,6 +48,7 @@
     - BasicStationEventScheduler
     - MeteorSwarmScheduler
     - CrewTransferScheduler
+    - ADTDiseaseAlertRule
 
 - type: gamePreset
   id: TraitorLight
@@ -37,13 +57,14 @@
     - tatorlight
   name: traitorlight-title
   description: traitorlight-description
-  showInVote: false
+  showInVote: true
+  minPlayers: 20
   rules:
     - TraitorLightGameRule
-    - SubGamemodesRuleNoXenoborg
-    - TraitorLightStationEventScheduler
+    - ExtendedStationEventScheduler
     - MeteorSwarmScheduler
     - BasicRoundstartVariation
+    - ADTDiseaseAlertRule
     - CrewTransferScheduler #ADT tweak
 
 #Версия всего понемногу
@@ -57,8 +78,9 @@
   rules:
     - TraitorTripleGameRule
     - HereticTripleGameRule
+    - ChangelingTripleGameRule
     - ThiefSecretGameRule
-    # - ChangelingDuo # ADT tweak
+    - ADTDiseaseAlertRule
     # - TraitorDuoGameRule
     # - HereticDuoGameRule
     # - SubGamemodesRule
@@ -80,6 +102,7 @@
     - BasicStationEventScheduler
     - MeteorSwarmScheduler
     - BasicRoundstartVariation
+    - ADTDiseaseAlertRule
     - CrewTransferScheduler #ADT tweak
 
 

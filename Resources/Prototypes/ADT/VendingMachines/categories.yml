@@ -119,6 +119,13 @@
   priority: 1
 
 - type: vendingMachineCategory
+  id: ADTVendingCategoryBlood
+  name: vending-category-blood
+  icon: ADTBloodPackTransfusionFull
+  accentColor: "#b91c1c"
+  priority: 2
+
+- type: vendingMachineCategory
   id: ADTVendingCategoryMedEquipment
   name: vending-category-med-equipment
   icon: Defibrillator

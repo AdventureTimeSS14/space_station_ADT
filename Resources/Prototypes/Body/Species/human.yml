@@ -97,6 +97,10 @@
   id: MobHuman
   name: Urist McHands
   components:
+  # ADT-Tweak-Start
+  - type: ADTBloodType
+    species: Human
+  # ADT-Tweak-End
   - type: Butcherable
     spawned:
     - id: FoodMeatHuman
@@ -106,11 +110,6 @@
     languages:
       GalacticCommon: Speak
       SolCommon: Speak
-  - type: SizeAttributeWhitelist # Frontier
-    tall: true
-    tallscale: 1.08
-    short: true
-    shortscale: 0.92
   # ADT-Tweak end
 
 - type: entity

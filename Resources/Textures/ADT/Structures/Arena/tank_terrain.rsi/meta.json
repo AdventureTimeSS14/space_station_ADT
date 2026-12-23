@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "license": "CC0-1.0",
+  "copyright": "Tank Town by zironid (OpenGameArt, CC0, https://opengameart.org/content/tanks)",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "brick"
+    },
+    {
+      "name": "brick_cracked"
+    },
+    {
+      "name": "steel"
+    },
+    {
+      "name": "bush"
+    },
+    {
+      "name": "water"
+    },
+    {
+      "name": "base"
+    },
+    {
+      "name": "base_dead"
+    }
+  ]
+}

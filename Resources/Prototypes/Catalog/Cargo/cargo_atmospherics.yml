@@ -1,5 +1,8 @@
 - type: cargoProduct
   id: AtmosphericsAir
+  # ADT-Tweak start
+  corporation: ADTNakamura
+  requiredReputationLevel: -3
   icon:
     sprite: Structures/Storage/canister.rsi
     state: grey
@@ -10,6 +13,10 @@
 
 - type: cargoProduct
   id: AtmosphericsOxygen
+  # ADT-Tweak start
+  corporation: ADTNakamura
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Structures/Storage/canister.rsi
     state: blue
@@ -20,6 +27,10 @@
 
 - type: cargoProduct
   id: AtmosphericsNitrogen
+  # ADT-Tweak start
+  corporation: ADTNakamura
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Structures/Storage/canister.rsi
     state: red
@@ -30,6 +41,10 @@
 
 - type: cargoProduct
   id: AtmosphericsCarbonDioxide
+  # ADT-Tweak start
+  corporation: ADTNakamura
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Structures/Storage/canister.rsi
     state: black
@@ -40,6 +55,10 @@
 
 - type: cargoProduct
   id: AtmosphericsStorage
+  # ADT-Tweak start
+  corporation: ADTNakamura
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Structures/Storage/canister.rsi
     state: yellow
@@ -60,6 +79,10 @@
 
 - type: cargoProduct
   id: AtmosphericsPlasma
+  # ADT-Tweak start
+  corporation: ADTNanotrasen
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Structures/Storage/canister.rsi
     state: orange

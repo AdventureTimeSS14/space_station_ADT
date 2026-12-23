@@ -232,28 +232,6 @@
   suffix: Personal, AroJan
   description: "No"
 
-- type: entity
-  parent: ClothingMaskNeckGaiter
-  id: ADTClothingMaskNeckGaiterModShinoba
-  name: modified neck gaiter
-  description: Breathable gaiters — what more could you ask for?
-  suffix: sponsor, shinoba
-  components:
-  - type: Sprite
-    sprite: Clothing/Mask/neckgaiter.rsi
-  - type: Clothing
-    sprite: Clothing/Mask/neckgaiter.rsi
-  - type: IdentityBlocker
-    coverage: MOUTH
-  - type: BreathMask
-  - type: Armor
-    modifiers:
-      coefficients:
-        Blunt: 0.9
-        Slash: 0.9
-        Piercing: 0.9
-        Heat: 0.9
-
 # Darkiich
 - type: entity
   parent: ADTSponsorClothingNeckBase
@@ -273,7 +251,7 @@
   id: ADTClothingNeckNikSANCloak
   name: scientist parade cloak
   description: scientist parade cloak
-  suffix: Personal, NikSAN
+  suffix: Personal, NikSAN, Renkot
   components:
   - type: Sprite
     sprite: ADT/Special/Personal/niksan_cloak.rsi
@@ -291,3 +269,119 @@
     state: icon
   - type: Clothing
     sprite: ADT/Special/Personal/IronLotus/iron_lotus_cloak.rsi
+
+- type: entity
+  parent: ClothingNeckBase
+  id: ADTClothingNeckMantleBlueShieldShinoba
+  name: officer "Blueshield"'s mantle
+  description: A mantle specially tailored for Blueshield officers. On the inside of the cloak you can see a tag with the worn inscription “SecInstuct”.
+  suffix: sponsor, shinoba
+  components:
+  - type: Sprite
+    sprite: ADT/Special/Personal/Shinoba/blueshield.rsi
+  - type: Clothing
+    sprite: ADT/Special/Personal/Shinoba/blueshield.rsi
+  - type: Item
+    size: Normal
+
+#Oliver28
+- type: entity
+  parent: ClothingNeckBase
+  id: ADTClothingNeckDesignerOliver28
+  name: designer cloak
+  description: A thick cloak impregnated with gunpowder and soot, a testament to great perseverance on the path toward an equally great goal. Sewn into the inside of the cloak is a label reading Property of Olifer Rechler.
+  components:
+  - type: Sprite
+    sprite: ADT/Special/Personal/Oliver28/cloak.rsi
+  - type: ToggleableClothing
+    clothingPrototype: ADTClothingHeadHatHoodOliver28
+    requiredSlot:
+    - neck
+    slot: head
+  - type: HideLayerClothing
+    layers:
+      Tail: NECK
+  - type: ContainerContainer
+    containers:
+      toggleable-clothing: !type:ContainerSlot {}
+
+- type: entity
+  parent: ClothingHeadHatHoodWinterBase
+  id: ADTClothingHeadHatHoodOliver28
+  categories: [ HideSpawnMenu ]
+  name: web coat hood
+  components:
+  - type: Sprite
+    sprite: ADT/Special/Personal/Oliver28/cloak_helmet.rsi
+  - type: Clothing
+    sprite: ADT/Special/Personal/Oliver28/cloak_helmet.rsi
+  - type: Tag
+    tags:
+    - WhitelistChameleon
+  - type: HideLayerClothing
+    slots:
+    - Hair
+
+#sad_boi1337
+- type: entity
+  parent: ADTSponsorClothingNeckBase
+  id: ADTClothingNeckScarfSadBoi
+  name: M.E.R.C. scarf
+  description: M.E.R.C. scarf
+  suffix: Personal, sad_boi1337
+  components:
+  - type: Sprite
+    sprite: ADT/Special/Personal/SadBoi1337/scarf.rsi
+  - type: Clothing
+    sprite: ADT/Special/Personal/SadBoi1337/scarf.rsi
+
+#Glide
+- type: entity
+  parent: ADTSponsorClothingNeckBase
+  id: ADTClothingNeckGlide
+  name: heroic cape
+  description: A short black cape with a red trim, fastened at the chest with a yellow decorative fastener. Perhaps the most symbolic part of the entire outfit.
+  suffix: Personal, Glide
+  components:
+  - type: Sprite
+    sprite: ADT/Special/Personal/Glide/Glide_neck.rsi
+  - type: Clothing
+    sprite: ADT/Special/Personal/Glide/Glide_neck.rsi
+
+#Cethet
+- type: entity
+  parent: ADTSponsorClothingNeckBase
+  id: ADTClothingNeckFurOvercoatCethet
+  name: fur's overcoat
+  description: A special family coat, designed to be worn over most spacesuits and outfits. Its synthetic fur will warm even a heart of stone.
+  suffix: Personal, Cethet, Minokaa
+  components:
+  - type: Sprite
+    sprite: ADT/Special/Personal/Cethet/neckovercoat.rsi
+  - type: Clothing
+    sprite: ADT/Special/Personal/Cethet/neckovercoat.rsi
+  - type: Item
+    size: Normal
+
+- type: entity
+  parent: ADTSponsorClothingNeckBase
+  id: ADTClothingNeckAtmosianMantleShoulder
+  name: atmosian mantle shoulder
+  description: The mantle of a legendary Atmosian. Adds some flair while you burn tritium in the combustion chamber once again.
+  suffix: Sponsor, Elirat1, Wollfee, AlivePillow
+  components:
+  - type: Sprite
+    sprite: ADT/Special/Personal/atmosian_mantle_shoulder.rsi
+
+#Misirable
+- type: entity
+  parent: ADTSponsorClothingNeckBase
+  id: ADTClothingNeckCloakMisirable
+  name: Misirable cloak
+  description: Misirable cloak
+  suffix: Personal, Misirable
+  components:
+  - type: Sprite
+    sprite: ADT/Special/Personal/Misirable/misirable_cloak.rsi
+  - type: Clothing
+    sprite: ADT/Special/Personal/Misirable/misirable_cloak.rsi

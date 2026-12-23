@@ -1,7 +1,8 @@
 //
 
-using Content.Shared.ADT.Silicon.Components;
+using Content.Server.Heretic.Components.PathSpecific;
 using Content.Shared.ADT.Heretic.Components;
+using Content.Shared.ADT.IPC;
 using Content.Shared.Atmos.Rotting;
 using Content.Shared.Heretic.Prototypes;
 using Robust.Server.GameObjects;
@@ -48,5 +49,8 @@ public sealed partial class RitualRustAscendBehavior : RitualSacrificeBehavior
 
         rustBringer.RustSpreader = args.EntityManager.Spawn(AscensionSpreader,
             args.EntityManager.System<TransformSystem>().GetMapCoordinates(args.Platform));
+
+        if (args.EntityManager.TryGetComponent(rustBringer.RustSpreader, out RustSpreaderComponent? spreader))
+            spreader.Source = args.Performer;
     }
 }

@@ -163,7 +163,7 @@ public sealed partial class HumanoidCharacterAppearance : IEquatable<HumanoidCha
         var protoMan = IoCManager.Resolve<IPrototypeManager>();
 
         var skinType = protoMan.Index(species.SkinColoration);
-        var palette = GetRandomClampedPalette(skinType, random);
+        var palette = GetNaturalPalette(species, skinType, random); // ADT-Tweak
 
         // squash Cfg as necessary
         palette = palette with
@@ -175,13 +175,13 @@ public sealed partial class HumanoidCharacterAppearance : IEquatable<HumanoidCha
         };
 
         var markings = ((charEditorRandomizeConfig & RandomizeCfg.Markings) != 0 || baseAppearance is null)
-            ? RandomizeMarkings(species, sex, palette, protoMan, random)
+            ? RandomizeNaturalMarkings(species, sex, palette, protoMan, random) // ADT-Tweak
             : baseAppearance.Markings;
         // TODO if someone really cares they can probably regenerate the old markings with new colors but im too tired to figure that out
 
         // ADT-Tweak-Start
         var hairColor = baseAppearance is null || (charEditorRandomizeConfig & RandomizeCfg.Markings) != 0
-            ? new List<Color> { RandomHairColor(random) }
+            ? new List<Color> { palette.HairColor }
             : baseAppearance.HairColor;
         // ADT-Tweak-End
 
@@ -196,22 +196,6 @@ public sealed partial class HumanoidCharacterAppearance : IEquatable<HumanoidCha
         // In the future it could *maybe* be removed, but it's probably worth the extra CPU cycles to validate this info.
         return EnsureValid(appearance, species, sex);
     }
-
-    // ADT-Tweak-Start
-    private static Color RandomHairColor(IRobustRandom random)
-    {
-        var color = random.Pick(HairStyles.RealisticHairColors);
-        return color
-            .WithRed(RandomizeColor(color.R))
-            .WithGreen(RandomizeColor(color.G))
-            .WithBlue(RandomizeColor(color.B));
-
-        float RandomizeColor(float channel)
-        {
-            return MathHelper.Clamp01(channel + random.Next(-25, 25) / 100f);
-        }
-    }
-    // ADT-Tweak-End
 
     public static Color ClampColor(Color color)
     {

@@ -118,9 +118,7 @@
         Piercing: 0.3
         Heat: 0.3
   - type: MechEquipment
-    canBeUsed: false
-  - type: MechMagazine
-    magazinetype: lightrifle
+  - type: MechPassiveEquipment
 
 - type: entity
   name: противопульная броня меха
@@ -139,21 +137,7 @@
         Piercing: 0.01
         Heat: 0.01
   - type: MechEquipment
-    canBeUsed: false
-
-# - type: entity
-#   name: гравитационная катапульта
-#   parent: BaseMechEquipment
-#   id: MechEquipmentGravipult
-#   description: Запустите себя в полёт!
-#   components:
-#   - type: Sprite
-#     sprite: Objects/Specific/Mech/mecha_equipment.rsi
-#     state: mecha_teleport
-#   - type: MechCatapult
-#   - type: Tag
-#     tags:
-#       - ADTMechEquipmentGeneral
+  - type: MechPassiveEquipment
 
 - type: entity
   name: навесной слипер

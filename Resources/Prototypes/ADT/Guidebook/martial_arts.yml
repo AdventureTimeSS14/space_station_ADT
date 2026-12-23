@@ -4,14 +4,6 @@
   priority: -10
   text: "/ServerInfo/ADT/MartialArts/MartialArts.xml"
   children:
-  - ADTMartialArtsUnarmed
-  - ADTMartialArtsWeapons
-
-- type: guideEntry
-  id: ADTMartialArtsUnarmed
-  name: guide-entry-martialarts-unarmed-ADT
-  text: "/ServerInfo/ADT/MartialArts/MartialArts.xml"
-  children:
   - ADTMaCqc
   - ADTMaCarp
   - ADTMaCapoeira
@@ -20,8 +12,8 @@
   - ADTMaHellRip
   - ADTMaJudo
   - ADTMaPtsd
-  - ADTMaCookbook
   - ADTMaKravMaga
+  - ADTMartialArtsWeapons
 
 - type: guideEntry
   id: ADTMaCqc
@@ -62,11 +54,6 @@
   id: ADTMaPtsd
   name: guide-entry-martialarts-ptsd-ADT
   text: "/ServerInfo/ADT/MartialArts/Ptsd.xml"
-
-- type: guideEntry
-  id: ADTMaCookbook
-  name: guide-entry-martialarts-cookbook-ADT
-  text: "/ServerInfo/ADT/MartialArts/Cookbook.xml"
 
 - type: guideEntry
   id: ADTMaKravMaga

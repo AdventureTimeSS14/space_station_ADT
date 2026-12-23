@@ -19,6 +19,11 @@
         Vape: 1
         PackPaperRollingFilters: 3
         ADTHoloCigar: 1 # ADT Tweak
+        # ADT-Tweak-Start
+        ADTHookahFlatpack: 1
+        ADTHookahTobaccoPackDoubleApple: 1
+        ADTHookahCoalBox: 1
+        # ADT-Tweak-End
     ADTVendingCategoryLighters: # ADT-Tweak
         # ADT Tweak Start
         # Matchbox: 5

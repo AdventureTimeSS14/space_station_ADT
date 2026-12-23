@@ -1,0 +1,11 @@
+- type: entity
+  parent: ADTClothingUnderwearTopBase
+  id: ADTClothingUnderwearGlide
+  name: chest winding
+  description: A long strip of elastic fabric designed to compress the chest. Nothing extraordinary, except for the remarkable patience of the person who wraps it up every time.
+  suffix: Personal, Glide
+  components:
+  - type: Sprite
+    sprite: ADT/Special/Personal/Glide/Glide_underwear.rsi
+  - type: Clothing
+    sprite: ADT/Special/Personal/Glide/Glide_underwear.rsi

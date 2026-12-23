@@ -2,7 +2,7 @@
   id: ADT_Saltern
   mapName: 'Saltern'
   mapPath: /Maps/ADTMaps/ADTStations/adt_saltern.yml
-  minPlayers: 20
+  minPlayers: 0
   maxPlayers: 35
   fallback: true
   stations:
@@ -44,6 +44,7 @@
             #medical
             ChiefMedicalOfficer: [ 1, 1 ]
             Chemist: [ 2, 2 ]
+            ADTVirologist: [ 2, 2 ]
             MedicalDoctor: [ 3, 3 ]
             MedicalIntern: [ 3, 3 ]
             Paramedic: [ 1, 1 ]

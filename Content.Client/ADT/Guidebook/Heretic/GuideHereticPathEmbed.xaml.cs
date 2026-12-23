@@ -81,6 +81,7 @@ public sealed partial class GuideHereticPathEmbed : BoxContainer, IDocumentTag, 
 
         var shown = 0;
         var total = 0;
+        var countedExclusive = new HashSet<string>();
 
         foreach (var entry in knowledge)
         {
@@ -93,10 +94,16 @@ public sealed partial class GuideHereticPathEmbed : BoxContainer, IDocumentTag, 
             StageContainer.AddChild(new GuideHereticStageRow(entry, listing, accent, _sprite));
             shown++;
 
-            foreach (var (_, amount) in listing.Cost)
+            var alreadyCounted = entry.IncompatibleKnowledge != null &&
+                entry.IncompatibleKnowledge.Any(k => countedExclusive.Contains(k.Id));
+            if (!alreadyCounted)
             {
-                total += amount.Int();
-                break;
+                countedExclusive.Add(entry.ID);
+                foreach (var (_, amount) in listing.Cost)
+                {
+                    total += amount.Int();
+                    break;
+                }
             }
         }
 

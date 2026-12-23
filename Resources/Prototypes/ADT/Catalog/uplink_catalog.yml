@@ -434,6 +434,21 @@
 #UplinkChemicals
 
 - type: listing
+  id: ADTUplinkAntiviralMedipen
+  name: uplink-adt-antiviral-medipen-name
+  description: uplink-adt-antiviral-medipen-desc
+  productEntity: ADTSyndicateAntiviralMedipen
+  cost:
+    Telecrystal: 1
+  categories:
+  - UplinkChemicals
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - NukeOpsUplink
+
+- type: listing
   id: ADTUplinkAdvancedChemistBundle
   name: uplink-advanced-chemist-bundle-name
   description: uplink-advanced-chemist-bundle-desc
@@ -1109,6 +1124,17 @@
   categories:
   - UplinkWearables
 
+- type: listing
+  id: ADTUplinkDexterousCombatGloves
+  name: uplink-dexterous-combat-gloves-name
+  description: uplink-dexterous-combat-gloves-description
+  icon: { sprite: /Textures/Clothing/Hands/Gloves/combat.rsi, state: icon }
+  productEntity: ADTClothingHandsGlovesCombatDexterous
+  cost:
+    Telecrystal: 2
+  categories:
+  - UplinkWearables
+
 ## Disruption
 - type: listing
   id: UplinkNuclearPhysicistKit
@@ -1515,3 +1541,170 @@
     Telecrystal: 1
   categories:
   - UplinkWeaponry
+
+- type: listing
+  id: ADTUplinkAmmoBulldogBeanbag
+  name: uplink-adt-ammo-bulldog-beanbag-name
+  description: uplink-adt-ammo-bulldog-beanbag-desc
+  productEntity: MagazineShotgunBeanbag
+  cost:
+    Telecrystal: 2
+  categories:
+  - UplinkAmmo
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - NukeOpsUplink
+
+- type: listing
+  id: ADTUplinkAmmoBulldogIncendiary
+  name: uplink-adt-ammo-bulldog-incendiary-name
+  description: uplink-adt-ammo-bulldog-incendiary-desc
+  productEntity: MagazineShotgunIncendiary
+  cost:
+    Telecrystal: 3
+  categories:
+  - UplinkAmmo
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - NukeOpsUplink
+
+- type: listing
+  id: ADTUplinkAmmoRevolver
+  name: uplink-adt-ammo-revolver-name
+  description: uplink-adt-ammo-revolver-desc
+  productEntity: ADTSpeedLoaderMagnumLesser
+  cost:
+    Telecrystal: 2
+  categories:
+  - UplinkAmmo
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - NukeOpsUplink
+
+- type: listing
+  id: ADTUplinkAmmoRevolverIncendiary
+  name: uplink-adt-ammo-revolver-incendiary-name
+  description: uplink-adt-ammo-revolver-incendiary-desc
+  productEntity: ADTSpeedLoaderMagnumLesserIncendiary
+  cost:
+    Telecrystal: 3
+  categories:
+  - UplinkAmmo
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - NukeOpsUplink
+
+- type: listing
+  id: ADTUplinkAmmoAkIncendiary
+  name: uplink-adt-ammo-ak-incendiary-name
+  description: uplink-adt-ammo-ak-incendiary-desc
+  productEntity: MagazineLightRifleIncendiary
+  cost:
+    Telecrystal: 3
+  categories:
+  - UplinkAmmo
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - NukeOpsUplink
+
+- type: listing
+  id: ADTUplinkExGrenadeBox
+  name: uplink-adt-ex-grenade-box-name
+  description: uplink-adt-ex-grenade-box-desc
+  icon: { sprite: Objects/Storage/boxes.rsi, state: box }
+  productEntity: ADTNukeopsBoxExGrenades
+  cost:
+    Telecrystal: 6
+  categories:
+  - UplinkExplosives
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - NukeOpsUplink
+
+- type: listing
+  id: ADTUplinkMiniBombBox
+  name: uplink-adt-minibomb-box-name
+  description: uplink-adt-minibomb-box-desc
+  icon: { sprite: Objects/Storage/boxes.rsi, state: box }
+  productEntity: ADTNukeopsBoxMiniBombs
+  cost:
+    Telecrystal: 6
+  categories:
+  - UplinkExplosives
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - NukeOpsUplink
+
+- type: listing
+  id: ADTUplinkIncendiaryGrenadeBox
+  name: uplink-adt-incendiary-grenade-box-name
+  description: uplink-adt-incendiary-grenade-box-desc
+  icon: { sprite: Objects/Storage/boxes.rsi, state: box }
+  productEntity: ADTNukeopsBoxIncendiaryGrenades
+  cost:
+    Telecrystal: 7
+  categories:
+  - UplinkExplosives
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - NukeOpsUplink
+
+- type: listing
+  id: ADTUplinkShrapnelGrenadeBox
+  name: uplink-adt-shrapnel-grenade-box-name
+  description: uplink-adt-shrapnel-grenade-box-desc
+  icon: { sprite: Objects/Storage/boxes.rsi, state: box }
+  productEntity: ADTNukeopsBoxShrapnelGrenades
+  cost:
+    Telecrystal: 7
+  categories:
+  - UplinkExplosives
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - NukeOpsUplink
+
+- type: listing
+  id: ADTUplinkModsuitEnergyShield
+  name: uplink-adt-modsuit-energy-shield-name
+  description: uplink-adt-modsuit-energy-shield-desc
+  icon: { sprite: ADT/Objects/Specific/Modsuits/modules.rsi, state: energy_shield }
+  productEntity: ADTModsuitModEnergyShield
+  discountCategory: usualDiscounts
+  discountDownTo:
+    Telecrystal: 3
+  cost:
+    Telecrystal: 6
+  categories:
+  - UplinkWearables
+
+- type: listing
+  id: ADTUplinkHardsuitSyndieShield
+  name: uplink-adt-hardsuit-syndie-shield-name
+  description: uplink-adt-hardsuit-syndie-shield-desc
+  icon: { sprite: /Textures/Clothing/OuterClothing/Hardsuits/syndicate.rsi, state: icon }
+  productEntity: ADTClothingBackpackDuffelSyndicateShieldHardsuitBundle
+  discountCategory: rareDiscounts
+  discountDownTo:
+    Telecrystal: 7
+  cost:
+    Telecrystal: 10
+  categories:
+  - UplinkWearables

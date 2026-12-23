@@ -92,6 +92,8 @@
   - ADTAppearanceKobolt
   id: MobKobolt
   components:
+  - type: ADTBloodType
+    species: Kobolt
   - type: MobThresholds
     thresholds:
       0: Alive
@@ -112,7 +114,10 @@
         Blunt: -0.08
         Slash: -0.08
         Piercing: -0.08
+  - type: Strength
+    baseLevel: ADTStrengthWeak
   - type: Bloodstream
+    maxBleedAmount: 6
     bloodReferenceSolution:
       reagents:
       - ReagentId: ADTCorelanderBlood
@@ -176,11 +181,6 @@
       CintaTaj: Speak
   - type: Sprite
     scale: 0.85, 0.85
-  - type: SizeAttributeWhitelist # Frontier
-    tall: true
-    tallscale: 0.9
-    short: true
-    shortscale: 0.8
   - type: Thieving
     stealthy: false
     hideStealthyAlert: true

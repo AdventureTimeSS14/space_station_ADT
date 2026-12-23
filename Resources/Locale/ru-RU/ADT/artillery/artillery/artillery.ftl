@@ -1,16 +1,35 @@
-artillery-console-title = Монитор наведения блюспейс артиллерии
-artillery-console-beacons = Цели
-artillery-console-fire = ОГОНЬ!
-artillery-console-fire-controls = Система управления огнём
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Adventure Space
+# Copyright (c) 2026 AdventureTimeSS14
+
+artillery-console-title = Наведение блюспейс артиллерии
+artillery-console-fire = ОГОНЬ
+artillery-console-fire-controls = Управление огнём
 artillery-console-ready = Орудие готово к стрельбе
-artillery-console-cooldown = Перезарядка: {$time}
-artillery-console-no-cannon = Пушка не найдена
-artillery-console-no-beacons = Маяки не найдены
-artillery-console-warning = Рекомендуем не стоять напротив ствола в момент выстрела.
-artillery-console-toggle = СТАТУС
-artillery-console-toggle-on = СТАТУС: ЗАПУЩЕНА
-artillery-console-toggle-off = СТАТУС: ОТКЛЮЧЕНА
-artillery-console-power-status = Питание: {0}W / {1}W
+artillery-console-cooldown = Перезарядка: { $time }
+artillery-console-no-cannon = Орудие не найдено
+artillery-console-warning = Не стойте напротив ствола во время выстрела.
+artillery-console-toggle-on = ОРУДИЕ ВКЛЮЧЕНО
+artillery-console-toggle-off = ВКЛЮЧИТЬ ОРУДИЕ
+
+adt-artillery-target-heading = Целевые координаты
+adt-artillery-coordinate-x = X
+adt-artillery-coordinate-y = Y
+adt-artillery-coordinate-placeholder = 0.0
+adt-artillery-no-target = Точка не выбрана
+adt-artillery-target-selected = Точка выбрана
+adt-artillery-invalid-coordinates = Неверные координаты
+adt-artillery-center-target = К цели
+adt-artillery-clear-target = Сбросить
+adt-artillery-system-heading = Состояние орудия
+adt-artillery-disabled = Орудие отключено
+adt-artillery-charging = Подготовка выстрела
+adt-artillery-insufficient-power = Недостаточно мощности
+adt-artillery-power = Питание: { $received } / { $required } кВт
+adt-artillery-map-heading = Карта
+adt-artillery-map-name = Карта { $id }
+adt-artillery-no-map = Карта недоступна
+adt-artillery-no-map-data = План станции недоступен
 
 artillery-fire-announcement = ВНИМАНИЕ, ОБНАРУЖЕН ВЫСТРЕЛ БЛЮСПЕЙС АРТИЛЛЕРИИ! ПРИГОТОВЬТЕСЬ К УДАРУ!
 artillery-announcement-sender = Центральное Командование
@@ -49,4 +68,4 @@ ent-ArtilleryConsole = консоль управления артиллерие�
 # Взрыв
 ent-BSAExplosion = прилет от Блюспейс артиллерии
 
-bluespace-artillery-permission-denied = Отказано в доступе!
+bluespace-artillery-permission-denied = Нет доступа.

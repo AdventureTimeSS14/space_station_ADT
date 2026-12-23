@@ -25,6 +25,11 @@ public sealed partial class CargoSystem
 
     private void OnWithdrawFunds(Entity<CargoOrderConsoleComponent> ent, ref CargoConsoleWithdrawFundsMessage args)
     {
+        // ADT-Tweak start
+        if (!AdtIsOrderConsoleMessage(ent, args.UiKey))
+            return;
+        // ADT-Tweak end
+
         if (_station.GetOwningStation(ent) is not { } station ||
             !TryComp<StationBankAccountComponent>(station, out var bank))
             return;
@@ -53,9 +58,15 @@ public sealed partial class CargoSystem
                    ?? Loc.GetString("cargo-console-fund-transfer-user-unknown");
         if (args.Account == null)
         {
+            // ADT-Tweak start
+            if (!_emag.CheckFlag(ent, EmagType.Interaction))
+                return;
+            // ADT-Tweak end
+
             var stackPrototype = ProtoMan.Index(ent.Comp.CashType);
             _stack.SpawnAtPosition(args.Amount, stackPrototype, Transform(ent).Coordinates);
 
+            /* ADT-Tweak start
             if (!_emag.CheckFlag(ent, EmagType.Interaction))
             {
                 var msg = Loc.GetString("cargo-console-fund-withdraw-broadcast",
@@ -65,6 +76,7 @@ public sealed partial class CargoSystem
                     ("code1", Loc.GetString(ourAccount.Code)));
                 _radio.SendRadioMessage(ent, msg, ourAccount.RadioChannel, ent, escapeMarkup: false);
             }
+            ADT-Tweak end */
         }
         else
         {
@@ -88,6 +100,11 @@ public sealed partial class CargoSystem
 
     private void OnToggleLimit(Entity<CargoOrderConsoleComponent> ent, ref CargoConsoleToggleLimitMessage args)
     {
+        // ADT-Tweak start
+        if (!AdtIsOrderConsoleMessage(ent, args.UiKey))
+            return;
+        // ADT-Tweak end
+
         if (!_accessReaderSystem.FindAccessTags(args.Actor).Intersect(ent.Comp.RemoveLimitAccess).Any())
         {
             _popup.PopupCursor(Loc.GetString("cargo-console-order-not-allowed"), args.Actor);

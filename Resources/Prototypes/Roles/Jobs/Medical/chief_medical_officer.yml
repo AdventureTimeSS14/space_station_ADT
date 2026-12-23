@@ -36,6 +36,7 @@
   - Maintenance
   - Chemistry
   - ChiefMedicalOfficer
+  - Virology # ADT-Tweak
   - Brig
   - Cryogenics
   special:
@@ -44,6 +45,12 @@
   - !type:AddComponentSpecial
     components:
       - type: CommandStaff
+  # ADT-Tweak-Start
+  - !type:AddComponentSpecial
+    components:
+      - type: ADTVirusImmune
+        absolute: true
+  # ADT-Tweak-End
 
 - type: startingGear
   id: CMOGear

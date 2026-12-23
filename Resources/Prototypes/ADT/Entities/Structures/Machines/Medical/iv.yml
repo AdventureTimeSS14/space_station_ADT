@@ -29,6 +29,8 @@
     - state: reagent0
       map: ["enum.IVDripVisualLayers.Reagent"]
   - type: IVDrip
+    tube: ADT/Structures/Machines/Medical/iv_tube.png
+    tubeOffset: 0.45, -0.05
     reagentStates:
     - 0: reagent0
     - 10: reagent10

@@ -20,6 +20,8 @@ namespace Content.Shared.Fluids.Components;
 [Access(typeof(DrainSystem))]
 public sealed partial class DrainComponent : Component
 {
+    public override bool SessionSpecific => true; // ADT-Tweak
+
     public const string SolutionName = "drainBuffer";
 
     public static readonly ProtoId<TagPrototype> PlungerTag = "Plunger";

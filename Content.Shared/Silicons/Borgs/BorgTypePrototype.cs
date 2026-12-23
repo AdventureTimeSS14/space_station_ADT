@@ -1,10 +1,12 @@
-﻿using Content.Shared.Interaction.Components;
+﻿using Content.Shared.ADT.TTS;
+using Content.Shared.Interaction.Components;
 using Content.Shared.Inventory;
 using Content.Shared.Radio;
 using Content.Shared.Silicons.Borgs.Components;
 using Content.Shared.Whitelist;
 using Robust.Shared.Audio;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Utility;
 
 namespace Content.Shared.Silicons.Borgs;
 
@@ -98,6 +100,11 @@ public sealed partial class BorgTypePrototype : IPrototype
     [DataField]
     public string SpriteBodyState { get; set; } = "robot";
 
+    // ADT-Tweak start
+    [DataField]
+    public ResPath? SpriteRsi { get; set; }
+    // ADT-Tweak end
+
     /// <summary>
     /// An optional movement sprite state for the main borg body.
     /// </summary>
@@ -157,6 +164,6 @@ public sealed partial class BorgTypePrototype : IPrototype
     /// TTS voice.
     /// </summary>
     [DataField]
-    public string? VoicePrototypeId { get; set; } = "TrainingRobot";
+    public ProtoId<TTSVoicePrototype>? VoicePrototypeId { get; set; }
     // ADT-Tweak-End
 }

@@ -242,6 +242,10 @@ namespace Content.Shared.Preferences
             Eyes = 1 << 5,
             Skin = 1 << 6,
             Markings = 1 << 7,
+            // ADT-Tweak-Start
+            Height = 1 << 8,
+            Voice = 1 << 9,
+            // ADT-Tweak-End
         }
 
         /// <summary>
@@ -255,7 +259,11 @@ namespace Content.Shared.Preferences
             | RandomizeCfg.Gender
             | RandomizeCfg.Eyes
             | RandomizeCfg.Skin
-            | RandomizeCfg.Markings;
+            | RandomizeCfg.Markings
+            // ADT-Tweak-Start
+            | RandomizeCfg.Height
+            | RandomizeCfg.Voice;
+            // ADT-Tweak-End
 
         /// <summary>
         /// Picks a random species from roundstart species.
@@ -372,7 +380,7 @@ namespace Content.Shared.Preferences
             profile.Age = (randomizeCfg & RandomizeCfg.Age) != 0 ? RandomAge(speciesProto) : baseProfile.Age;
 
             profile.Appearance = HumanoidCharacterAppearance.Random(speciesProto, profile.Sex, randomizeCfg, baseProfile.Appearance);
-            profile.RandomizeADT(speciesProto); // ADT-Tweak
+            profile.RandomizeADT(speciesProto, randomizeCfg, baseProfile); // ADT-Tweak
 
             return profile;
         }

@@ -39,6 +39,9 @@ public abstract partial class GrantMartialArtKnowledgeComponent : Component
     public bool MultiUse;
 
     [DataField]
+    public bool GrantStrength = true;
+
+    [DataField]
     public string? SpawnedProto = "Ash";
 
     [DataField]
@@ -139,13 +142,4 @@ public sealed partial class GrantPtsdComponent : GrantMartialArtKnowledgeCompone
     public override MartialArtsForms MartialArtsForm { get; set; } = MartialArtsForms.PTSD;
 
     public override LocId? LearnMessage { get; set; } = "ptsd-success-learned";
-}
-
-[RegisterComponent]
-public sealed partial class GrantCookbookTechniqueComponent : GrantMartialArtKnowledgeComponent
-{
-    [DataField]
-    public override MartialArtsForms MartialArtsForm { get; set; } = MartialArtsForms.CookbookTechnique;
-
-    public override LocId? LearnMessage { get; set; } = "cookbook-technic-success-learned";
 }

@@ -1,4 +1,22 @@
 - type: Tag
+  id: ADTBountyPowerCellMedium
+
+- type: Tag
+  id: ADTBountyPowerCellHigh
+
+- type: Tag
+  id: ADTBountyPowerCellHyper
+
+- type: Tag
+  id: BorgModuleBasic
+
+- type: Tag
+  id: FunnyNoiseWhenWalkedOn
+
+- type: Tag
+  id: RollerBed
+
+- type: Tag
   id: ADTMothFriendlyFood
 
 - type: Tag
@@ -557,6 +575,9 @@
 
 - type: Tag
   id: ADTGoldPlatedDrinkShakerTag
+
+- type: Tag
+  id: ADTKeyOulosBike
 #sponsor_items - End
 
 - type: Tag
@@ -669,9 +690,6 @@
 
 - type: Tag
   id: ADTBSCrystal
-
-- type: Tag
-  id: ADTDoNotMakeOrigami
 
 - type: Tag
   id: YV2Pistol
@@ -919,11 +937,13 @@
 
 # XENOBIO - END
 
+# Adventure Space MIT
 - type: Tag
   id: BoardBSA
 
 - type: Tag
   id: BlueprintBSA
+# Adventure Space MIT
 
 - type: Tag
   id: ConstantTemperatureThresholds # make entity ignore parent temperature thresholds from TemperatureContainerComponent
@@ -1104,3 +1124,24 @@
 
 - type: Tag
   id: ADTCoaltreeLog
+
+- type: Tag
+  id: AnomalyCore
+
+- type: Tag
+  id: ADTVirusCulture
+
+- type: Tag
+  id: ADTMinigunAmmoBackpack # Used by ADTWeaponMinigun
+
+- type: Tag
+  id: ADTMagazine40mmGrenadeDrum
+
+- type: Tag
+  id: ADTCartridgeLightRifleCaseless
+
+- type: Tag
+  id: ADTFlareGun
+
+- type: Tag
+  id: ADTPowerEventImmune

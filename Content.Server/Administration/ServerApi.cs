@@ -935,12 +935,17 @@ public sealed partial class ServerApi : IPostInjectInit
                 return;
             }
 
-            var lastServerBan = await _dbManager.GetLastServerBanAsync();
-            var newServerBanId = lastServerBan is not null ? lastServerBan + 1 : 1;
+            var createBanInfo = new CreateServerBanInfo(reason);
+            createBanInfo.AddUser(targetUid, target);
+            createBanInfo.AddHWId(targetHWid);
+            createBanInfo.WithBanningAdmin(adminUserId);
+            createBanInfo.WithSeverity(severity);
+            if (minutes > 0)
+                createBanInfo.WithMinutes(minutes);
 
             try
             {
-                _bans.CreateServerBan(targetUid, target, adminUserId, null, targetHWid, minutes, severity, reason);
+                _bans.CreateServerBan(createBanInfo);
             }
             catch (Exception ex)
             {
@@ -950,11 +955,12 @@ public sealed partial class ServerApi : IPostInjectInit
 
             var banInfo = new BanInfo
             {
-                BanId = newServerBanId.ToString()!,
-                Target = target,
+                Source = createBanInfo,
+                Target = locatedTarget.Username,
                 AdminName = adminName,
                 Minutes = minutes,
                 Reason = reason,
+                Severity = severity,
                 Expires = DateTimeOffset.Now + TimeSpan.FromMinutes(minutes)
             };
 

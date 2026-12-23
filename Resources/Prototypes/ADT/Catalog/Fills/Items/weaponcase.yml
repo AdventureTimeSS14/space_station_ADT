@@ -161,15 +161,15 @@
         children:
         - id: ADTAttachmentM90UnderbarrelShotgun
         - id: MagazineShotgun
-          amount: 2
+          amount: 3
         - id: MagazineShotgunBeanbag
           amount: 1
         - id: MagazineShotgunIncendiary
           amount: 1
         - id: MagazineShotgunSlug
           amount: 1
-        - id: MagazineShotgunUranium
-          amount: 1
+        # - id: MagazineShotgunUranium
+        #   amount: 1
 
 #Энергетическое основное
 - type: entity
@@ -334,6 +334,52 @@
           amount: 6
 
 - type: entity
+  id: WeaponCaseNT40mmGrenadeDrumBlast
+  name: weapon Case
+  suffix: 40 mm grenade
+  description: Case with weapons.
+  parent: WeaponCaseNT
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: ADTMagazine40mmGrenadeDrumBlast
+          amount: 8
+
+- type: entity
+  id: WeaponCaseNT40mmGrenadeDrumEMPBaton
+  name: weapon Case
+  suffix: 40 mm grenade
+  description: Case with weapons.
+  parent: WeaponCaseNT
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: ADTMagazine40mmGrenadeDrumEMP
+          amount: 4
+        - id: ADTMagazine40mmGrenadeDrumBaton
+          amount: 4
+
+- type: entity
+  id: WeaponCaseNT40mmGrenadeDrumBlastHEAT
+  name: weapon Case
+  suffix: 40 mm grenade
+  description: Case with weapons.
+  parent: WeaponCaseNT
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: ADTMagazine40mmGrenadeDrumBlast
+          amount: 4
+        - id: ADTMagazine40mmGrenadeDrumHEAT
+          amount: 4
+
+- type: entity
   id: WeaponCaseNTAPAmmo
   name: weapon case
   description: Case with weapons.
@@ -372,15 +418,15 @@
       storagebase: !type:AllSelector
         children:
         - id: MagazineShotgun
-          amount: 2
+          amount: 4
         - id: MagazineShotgunSlug
           amount: 2
         - id: MagazineShotgunIncendiary
           amount: 2
         - id: MagazineShotgunBeanbag
           amount: 2
-        - id: MagazineShotgunUranium
-          amount: 2
+        # - id: MagazineShotgunUranium
+        #   amount: 2
 
 - type: entity
   id: ADTWeaponCaseMagazine

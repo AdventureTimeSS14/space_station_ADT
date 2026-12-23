@@ -5,6 +5,7 @@ using Content.Shared.Administration.Managers;
 using Content.Shared.Chat.Prototypes;
 using Content.Shared.Containers.ItemSlots;
 using Content.Shared.ADT.Silicons.Borgs;
+using Content.Shared.ADT.Silicons.Borgs.Components;
 using Content.Shared.Database;
 using Content.Shared.Destructible;
 using Content.Shared.Doors.Systems;
@@ -64,7 +65,6 @@ public abstract partial class SharedStationAiSystem : EntitySystem
     [Dependency] private SharedUserInterfaceSystem _uiSystem = default!;
     [Dependency] private StationAiVisionSystem _vision = default!;
     [Dependency] private MobStateSystem _mobState = default!;
-    [Dependency] private readonly SharedAiRemoteControlSystem _remoteSystem = default!; // ADT-Tweak
 
     // StationAiHeld is added to anything inside of an AI core.
     // StationAiHolder indicates it can hold an AI positronic brain (e.g. holocard / core).
@@ -240,14 +240,14 @@ public abstract partial class SharedStationAiSystem : EntitySystem
         // Try to insert our thing into them
         if (_slots.CanEject(ent.Owner, ent.Comp.Slot, args.User))
         {
-            // ADT-Tweak - AiRemoteControl-Start
-            if (ent.Comp.Slot.Item != null
-                && TryComp<StationAiHeldComponent>(ent.Comp.Slot.Item, out var stationAiHeldComp)
-                && stationAiHeldComp.CurrentConnectedEntity != null)
-                _remoteSystem.ReturnMindIntoAi(stationAiHeldComp.CurrentConnectedEntity.Value);
-            // ADT-Tweak - AiRemoteControl-End
+            // ADT-Tweak start
+            if (ent.Comp.Slot.Item is not { } item)
+                return;
 
-            if (!_slots.TryInsert(args.Args.Target.Value, targetHolder.Slot, ent.Comp.Slot.Item!.Value, args.User, excludeUserAudio: true))
+            ReturnAiFromRemoteDevice(item);
+            // ADT-Tweak end
+
+            if (!_slots.TryInsert(args.Args.Target.Value, targetHolder.Slot, item, args.User, excludeUserAudio: true)) // ADT-Tweak
             {
                 return;
             }
@@ -259,7 +259,14 @@ public abstract partial class SharedStationAiSystem : EntitySystem
         // Otherwise try to take from them
         if (_slots.CanEject(args.Args.Target.Value, targetHolder.Slot, args.User))
         {
-            if (!_slots.TryInsert(ent.Owner, ent.Comp.Slot, targetHolder.Slot.Item!.Value, args.User, excludeUserAudio: true))
+            // ADT-Tweak start
+            if (targetHolder.Slot.Item is not { } item)
+                return;
+
+            ReturnAiFromRemoteDevice(item);
+            // ADT-Tweak end
+
+            if (!_slots.TryInsert(ent.Owner, ent.Comp.Slot, item, args.User, excludeUserAudio: true)) // ADT-Tweak
             {
                 return;
             }
@@ -267,6 +274,32 @@ public abstract partial class SharedStationAiSystem : EntitySystem
             args.Handled = true;
         }
     }
+
+    // ADT-Tweak start
+    private void ReturnAiFromRemoteDevice(EntityUid ai)
+    {
+        if (!TryComp<StationAiHeldComponent>(ai, out var held))
+            return;
+
+        if (held.CurrentConnectedEntity is { } connected
+            && TryComp<AiRemoteControllerComponent>(connected, out var controller)
+            && controller.AiHolder == ai)
+        {
+            RaiseLocalEvent(connected, new ReturnMindIntoAiEvent { Key = RemoteDevicesUiKey.Key, RewriteLaws = false }, true);
+            return;
+        }
+
+        var controllers = EntityQueryEnumerator<AiRemoteControllerComponent>();
+        while (controllers.MoveNext(out var device, out var remote))
+        {
+            if (remote.AiHolder != ai)
+                continue;
+
+            RaiseLocalEvent(device, new ReturnMindIntoAiEvent { Key = RemoteDevicesUiKey.Key, RewriteLaws = false }, true);
+            return;
+        }
+    }
+    // ADT-Tweak end
 
     private void OnHolderInteract(Entity<StationAiHolderComponent> ent, ref AfterInteractEvent args)
     {

@@ -15,6 +15,15 @@ public sealed partial class ModSuitSystem
 
     private void OnToggleAllAction(Entity<ModSuitComponent> ent, ref ToggleAllModPartsActionEvent args)
     {
+        if (!CanUseMod(ent, args.Performer, false))
+            return;
+
+        if (ent.Comp.UserName != null && (!_id.TryFindIdCard(args.Performer, out var id) || ent.Comp.UserName != id.Comp.FullName))
+        {
+            _popupSystem.PopupPredicted(Loc.GetString("modsuit-locked-popup"), args.Performer, args.Performer);
+            return;
+        }
+
         if (!TryComp<WiresPanelComponent>(ent, out var panel) || panel.Open)
         {
             _popupSystem.PopupEntity(Loc.GetString("modsuit-close-wires"), args.Performer, args.Performer);

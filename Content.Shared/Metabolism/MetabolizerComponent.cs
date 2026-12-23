@@ -13,6 +13,8 @@ namespace Content.Shared.Metabolism;
 [AutoGenerateComponentState, AutoGenerateComponentPause, Access(typeof(MetabolizerSystem))]
 public sealed partial class MetabolizerComponent : Component
 {
+    public override bool SessionSpecific => true; // ADT-Tweak
+
     /// <summary>
     ///     The next time that reagents will be metabolized.
     /// </summary>

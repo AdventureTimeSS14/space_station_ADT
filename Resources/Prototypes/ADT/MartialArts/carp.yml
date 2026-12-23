@@ -27,13 +27,29 @@
   - carp-saying-see
   - carp-saying-time
   - carp-saying-cowabunga
+  projectileParry:
+    catchChance: 0.9
+    deflectChance: 0.3
+  strengthModifier: ADTStrengthMartialArts
+  reflectProb: 1
+  reflectSpread: 60
+  addictionBlockedPopup: carp-scroll-addiction
+  blockingAddictions:
+  - Alcohol
+  - Nicotine
+  - Drug
+  - Medicine
+  - Omnizine
 
 - type: comboList
   id: SleepingCarpMoves
   combos:
   - SleepingCarpGnashingTeeth
   - SleepingCarpCrashingWaves
+  - SleepingCarpThroatRip
   - SleepingCarpDisarmCatch
+  - SleepingCarpHarmGrab
+  - SleepingCarpGrabHarm
 
 - type: combo
   id: SleepingCarpGnashingTeeth
@@ -57,6 +73,18 @@
   extraDamage: 15
 
 - type: combo
+  id: SleepingCarpThroatRip
+  name: carp-combo-throat-rip
+  martialArtsForm: SleepingCarp
+  attacks:
+  - Disarm
+  - Grab
+  - Harm
+  event: !type:SleepingCarpThroatRipPerformedEvent
+  damageType: Asphyxiation
+  extraDamage: 20
+
+- type: combo
   id: SleepingCarpDisarmCatch
   name: carp-combo-disarm-catch
   martialArtsForm: SleepingCarp
@@ -66,3 +94,29 @@
   event: !type:SleepingCarpDisarmCatchPerformedEvent
   damageType: Blunt
   extraDamage: 10
+
+- type: combo
+  id: SleepingCarpHarmGrab
+  name: carp-combo-harm-grab
+  martialArtsForm: SleepingCarp
+  attacks:
+  - Harm
+  - Grab
+  event: !type:SleepingCarpHarmGrabPerformedEvent
+  damageType: Blunt
+  extraDamage: 10
+  staminaDamage: -20
+  paralyzeTime: 6
+  thrownSpeed: 15
+
+- type: combo
+  id: SleepingCarpGrabHarm
+  name: carp-combo-knee-to-chest
+  martialArtsForm: SleepingCarp
+  attacks:
+  - Grab
+  - Harm
+  event: !type:SleepingCarpGrabHarmPerformedEvent
+  damageType: Asphyxiation
+  extraDamage: 20
+  staminaDamage: 35

@@ -129,60 +129,62 @@ entity-effect-guidebook-status-effect-old =
        *[other] секунды
     } без накопления
         *[remove]{ $chance ->
-                    [1] Удаляет
-                    *[other] удаляет
-                } {NATURALFIXED($time, 3)} { $time ->
+                    [1] Сокращает
+                    *[other] сокращает
+                } {LOC($key)} на {NATURALFIXED($time, 3)} { $time ->
         [one] секунду
         [few] секунды
         [many] секунд
        *[other] секунды
-    } от {LOC($key)}
+    }
     }
 
 entity-effect-guidebook-status-effect =
     { $type ->
-        [update]{ $chance ->
-                    [1] Вызывает
-                    *[other] вызывает
-                 } {$key} минимум на {NATURALFIXED($time, 3)} { $time ->
-                [one] секунду
-                [few] секунды
-               *[other] секунд
-            }, эффект не накапливается
-        [add]
-            { $chance ->
+        [update] { $chance ->
                 [1] Вызывает
                *[other] вызывает
             } {$key} минимум на { NATURALFIXED($time, 3) } { $time ->
                 [one] секунду
                 [few] секунды
-               *[other] секунд
-            }, эффект накапливается
-        [set]
-            { $chance ->
+                [many] секунд
+               *[other] секунды
+            } без накопления
+        [add] { $chance ->
                 [1] Вызывает
                *[other] вызывает
-            } {$key} минимум на { NATURALFIXED($time, 3) } { $time ->
+            } {$key} на { NATURALFIXED($time, 3) } { $time ->
                 [one] секунду
                 [few] секунды
-               *[other] секунд
-            }, эффект не накапливается
-        *[remove]
-            { $chance ->
-                [1] Удаляет
-               *[other] удаляет
-            } { NATURALFIXED($time, 3) } { $time ->
+                [many] секунд
+               *[other] секунды
+            } с накоплением
+        [set] { $chance ->
+                [1] Вызывает
+               *[other] вызывает
+            } {$key} ровно на { NATURALFIXED($time, 3) } { $time ->
                 [one] секунду
                 [few] секунды
-               *[other] секунд
-            } от {$key}
-    } { $delay ->
-        [0] немедленно
-        *[other] после { NATURALFIXED($delay, 3) } { $delay ->
+                [many] секунд
+               *[other] секунды
+            }
+       *[remove] { $chance ->
+                [1] Сокращает
+               *[other] сокращает
+            } {$key} на { NATURALFIXED($time, 3) } { $time ->
+                [one] секунду
+                [few] секунды
+                [many] секунд
+               *[other] секунды
+            }
+    }{ $delay ->
+        [0] {""}
+       *[other] {" "}через { NATURALFIXED($delay, 3) } { $delay ->
             [one] секунду
             [few] секунды
-            *[other] секунд
-        } задержки
+            [many] секунд
+           *[other] секунды
+        }
     }
 
 entity-effect-guidebook-status-effect-indef =
@@ -194,22 +196,22 @@ entity-effect-guidebook-status-effect-indef =
         [add]   { $chance ->
                     [1] Вызывает
                     *[other] вызывает
-                } постоянный{$key}
+                } постоянный {$key}
         [set]  { $chance ->
                     [1] Вызывает
                     *[other] вызывает
-                } постоянный{$key}
+                } постоянный {$key}
         *[remove]{ $chance ->
                     [1] Убирает
                     *[other] убирает
                 } {$key}
-    } { $delay ->
-        [0] мгновенно
-        *[other] после { NATURALFIXED($delay, 3) } { $delay ->
+    }{ $delay ->
+        [0] {""}
+        *[other] {" "}через { NATURALFIXED($delay, 3) } { $delay ->
             [one] секунду
             [few] секунды
             *[other] секунд
-        } задержки
+        }
     }
 
 entity-effect-guidebook-knockdown =
@@ -242,14 +244,14 @@ entity-effect-guidebook-knockdown =
        *[other] секунды
     } без накопления
         [remove]{ $chance ->
-                    [1] Удаляет
-                    *[other] удаляет
-                } {NATURALFIXED($time, 3)} { $time ->
+                    [1] Сокращает
+                    *[other] сокращает
+                } оглушение на {NATURALFIXED($time, 3)} { $time ->
         [one] секунду
         [few] секунды
         [many] секунд
        *[other] секунды
-    } оглушения
+    }
     }
 
 entity-effect-guidebook-plant-remove-kudzu =
@@ -293,33 +295,25 @@ entity-effect-guidebook-adjust-reagent-reagent =
     { $chance ->
         [1] { $deltasign ->
                 [1] Добавляет
-                *[-1] Убавляет
+               *[-1] Выводит
             }
-        *[other]
-            { $deltasign ->
+       *[other] { $deltasign ->
                 [1] добавляет
-                *[-1] убавляет
+               *[-1] выводит
             }
-    } {NATURALFIXED($amount, 2)}u  {$reagent} { $deltasign ->
-        [1] к
-        *[-1] из
-    } раствор
+    } {NATURALFIXED($amount, 2)} ед. {$reagent}
 
 entity-effect-guidebook-adjust-reagent-group =
     { $chance ->
         [1] { $deltasign ->
                 [1] Добавляет
-                *[-1] Убавляет
+               *[-1] Выводит
             }
-        *[other]
-            { $deltasign ->
+       *[other] { $deltasign ->
                 [1] добавляет
-                *[-1] убавляет
+               *[-1] выводит
             }
-    } {NATURALFIXED($amount, 2)}u реагентов из группы {$group} { $deltasign ->
-            [1] к
-            *[-1] из
-        } раствор
+    } {NATURALFIXED($amount, 2)} ед. реагентов группы {$group}
 
 entity-effect-guidebook-adjust-temperature =
     { $chance ->
@@ -652,3 +646,9 @@ entity-effect-disarm =
         [1] Обезоруживает
        *[other] обезоруживают
     } цель
+
+entity-effect-guidebook-make-trap-in-container =
+    { $chance ->
+        [1] Запирает
+        *[other] запирает
+    } метаболизирующего внутри { $entityname }

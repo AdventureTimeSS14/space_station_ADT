@@ -181,6 +181,11 @@
   - type: Fiber
     fiberMaterial: fibers-latex
   - type: FingerprintMask
+  - type: ADTVirusProtection
+    permeability: 0.01
+    zones:
+    - arms
+    - hands
 
 # Тактические перчатки горничной (проводят электричество)
 - type: entity
@@ -252,3 +257,22 @@
     fiberColor: fibers-black
   - type: StaticPrice
     price: 45
+
+- type: entity
+  parent: ClothingHandsChameleon
+  id: ADTClothingHandsGlovesCombatDexterous
+  name: combat gloves
+  description: These tactical gloves are fireproof and shock resistant.
+  suffix: Chameleon, Dexterous
+  components:
+  - type: Sprite
+    sprite: Clothing/Hands/Gloves/combat.rsi
+  - type: Clothing
+    sprite: Clothing/Hands/Gloves/combat.rsi
+  - type: ChameleonClothing
+    slot: [gloves]
+    default: ClothingHandsGlovesCombat
+  - type: Insulated
+  - type: ADTProjectileParry
+    parry:
+      catchChance: 0.8

@@ -115,7 +115,7 @@ namespace Content.Client.ADT.Chemistry
         private void HandleCreateBottlePressed()
         {
             if (_window == null) return;
-            var bottleLabel = _window.GenerateBottleLabel();
+            var bottleLabel = _window.GetLabelForBottling();
             SendMessage(new ADTChemMasterOutputToBottleMessage(
                 (uint)_window.BottleDosage.Value,
                 (uint)_window.BottleNumber.Value,
