@@ -4,3 +4,5 @@
   name: apnea
   components:
   - type: ADTBreathBlockedStatusEffect
+  - type: StatusEffectAlert
+    alert: ADTApnea

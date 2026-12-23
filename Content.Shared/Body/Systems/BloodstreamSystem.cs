@@ -78,7 +78,7 @@ public sealed partial class BloodstreamSystem : EntitySystem
                 if (bloodPercentage < bloodstream.BloodlossThreshold)
                 {
                     // bloodloss damage is based on the base value, and modified by how low your blood level is.
-                    var amt = bloodstream.BloodlossDamage / (0.1f + bloodPercentage);
+                    var amt = GetBloodlossDamage(bloodstream, bloodPercentage); // ADT-Tweak
 
                     _damageableSystem.TryChangeDamage(uid, amt, ignoreResistances: false, interruptsDoAfters: false);
 
@@ -610,6 +610,8 @@ public sealed partial class BloodstreamSystem : EntitySystem
                     break;
             }
         }
+
+        SolutionContainer.UpdateChemicals(ent.Comp.BloodSolution.Value, needsReactionsProcessing: false);
     }
 
     public void TryAddBlood(Entity<BloodstreamComponent?> ent, FixedPoint2 amountToAdd)
@@ -646,6 +648,8 @@ public sealed partial class BloodstreamSystem : EntitySystem
             if (availableSpace <= 0)
                 break;
         }
+
+        SolutionContainer.UpdateChemicals(ent.Comp.BloodSolution.Value, needsReactionsProcessing: false);
     }
     // ADT-Tweak end
 
@@ -745,6 +749,7 @@ public sealed partial class BloodstreamSystem : EntitySystem
         cloneComp.BloodlossThreshold = source.Comp.BloodlossThreshold;
         cloneComp.BloodlossDamage = new DamageSpecifier(source.Comp.BloodlossDamage);
         cloneComp.BloodlossHealDamage = new DamageSpecifier(source.Comp.BloodlossHealDamage);
+        cloneComp.BloodlossStages = new(source.Comp.BloodlossStages); // ADT-Tweak
         cloneComp.BloodRefreshAmount =  source.Comp.BloodRefreshAmount;
         cloneComp.BleedPuddleThreshold = source.Comp.BleedPuddleThreshold;
         cloneComp.DamageBleedModifiers = source.Comp.DamageBleedModifiers;
