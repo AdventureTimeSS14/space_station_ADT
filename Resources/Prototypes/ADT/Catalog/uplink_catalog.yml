@@ -1618,11 +1618,11 @@
       - NukeOpsUplink
 
 - type: listing
-  id: ADTUplinkFragBox
-  name: uplink-adt-frag-box-name
-  description: uplink-adt-frag-box-desc
+  id: ADTUplinkExGrenadeBox
+  name: uplink-adt-ex-grenade-box-name
+  description: uplink-adt-ex-grenade-box-desc
   icon: { sprite: Objects/Storage/boxes.rsi, state: box }
-  productEntity: ADTNukeopsBoxFragGrenades
+  productEntity: ADTNukeopsBoxExGrenades
   cost:
     Telecrystal: 6
   categories:

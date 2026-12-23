@@ -14,8 +14,8 @@ ent-ADTBoxMusicDisks = коробка музыкальных дисков
 ent-ADTBoxJukeBoxPlayer = коробка музыкального проигрывателя
     .desc = Коробка содержащая в себе набор бумбокс и диски к нему.
 
-ent-ADTNukeopsBoxFragGrenades = коробка осколочных гранат
-    .desc = Семь осколочных гранат. Просто. Разрушительно.
+ent-ADTNukeopsBoxExGrenades = коробка разрывных гранат
+    .desc = Четыре разрывные гранаты. Просто. Разрушительно.
 
 ent-ADTNukeopsBoxMiniBombs = коробка мини-бомб
     .desc = Три мини-бомбы Синдиката с пятисекундными взрывателями.
@@ -23,5 +23,5 @@ ent-ADTNukeopsBoxMiniBombs = коробка мини-бомб
 ent-ADTNukeopsBoxIncendiaryGrenades = коробка зажигательных гранат
     .desc = Четыре гранаты, после которых всё становится заметно теплее.
 
-ent-ADTNukeopsBoxShrapnelGrenades = коробка шрапнельных гранат
-    .desc = Четыре гранаты, набитые острой мотивацией.
+ent-ADTNukeopsBoxShrapnelGrenades = коробка осколочных гранат
+    .desc = Четыре осколочные гранаты, набитые острой мотивацией.

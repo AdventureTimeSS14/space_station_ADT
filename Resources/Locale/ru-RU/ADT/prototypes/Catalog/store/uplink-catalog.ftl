@@ -287,17 +287,17 @@ uplink-adt-ammo-revolver-incendiary-desc = Спидлоадер на 6 зажи�
 uplink-adt-ammo-ak-incendiary-name = Магазин для штурмовой винтовки (7.62x39 мм зажигательные)
 uplink-adt-ammo-ak-incendiary-desc = Магазин с зажигательными патронами 7.62x39 мм для штурмовой винтовки "АКМС".
 
-uplink-adt-frag-box-name = Коробка осколочных гранат
-uplink-adt-frag-box-desc = Семь осколочных гранат. Просто. Разрушительно.
+uplink-adt-ex-grenade-box-name = Коробка разрывных гранат
+uplink-adt-ex-grenade-box-desc = Четыре разрывные гранаты. Просто. Разрушительно.
 
 uplink-adt-minibomb-box-name = Коробка мини-бомб
-uplink-adt-minibomb-box-desc = Три минибомбы синдиката с пятисекундным фитилём. Небольшие пробоины обшивки прилагаются.
+uplink-adt-minibomb-box-desc = Три мини-бомбы синдиката с пятисекундным фитилём. Небольшие пробоины обшивки прилагаются.
 
 uplink-adt-incendiary-grenade-box-name = Коробка зажигательных гранат
 uplink-adt-incendiary-grenade-box-desc = Четыре зажигательные гранаты. Не оставляют невредимым ничего и никого.
 
-uplink-adt-shrapnel-grenade-box-name = Коробка шрапнельных гранат
-uplink-adt-shrapnel-grenade-box-desc = Четыре гранаты с осколками. Острая мотивация во все стороны.
+uplink-adt-shrapnel-grenade-box-name = Коробка осколочных гранат
+uplink-adt-shrapnel-grenade-box-desc = Четыре осколочные гранаты. Острая мотивация во все стороны.
 
 uplink-adt-modsuit-energy-shield-name = Модуль энергощита MOD
 uplink-adt-modsuit-energy-shield-desc = Модуль МОДа, окружающий носителя личным дефлекторным полем. Поле полностью гасит 10 любых попаданий, после чего схлопывается и перезаряжается 15 секунд.
