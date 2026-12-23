@@ -5,18 +5,7 @@ namespace Content.Client.ADT.Medical.IV;
 
 public sealed class IvDripSystem : SharedIvDripSystem
 {
-    // TODO: Добавить оверлей для капельницы, добавляет нитку от капельницы к пациенту. https://github.com/RMC-14/RMC-14
-    // [Dependency] private SpriteSystem _spriteSystem = default!;
-    // [Dependency] private IOverlayManager _overlay = default!;
-    //
-    // public override void Initialize()
-    // {
-    //     base.Initialize();
-    //     if (!_overlay.HasOverlay<IVDripOverlay>())
-    //         _overlay.AddOverlay(new IVDripOverlay());
-    //
-    //     SubscribeNetworkEvent<DialysisDetachedEvent>(OnDialysisDetachedEvent);
-    // }
+    [Dependency] private SpriteSystem _sprite = default!;
 
     protected override void UpdateIVAppearance(Entity<IVDripComponent> iv)
     {
@@ -26,7 +15,7 @@ public sealed class IvDripSystem : SharedIvDripSystem
         var hookedState = iv.Comp.AttachedTo is null
             ? iv.Comp.UnattachedState
             : iv.Comp.AttachedState;
-        sprite.LayerSetState(IVDripVisualLayers.Base, hookedState);
+        _sprite.LayerSetRsiState((iv.Owner, sprite), IVDripVisualLayers.Base, hookedState);
 
         string? reagentState = null;
         for (var i = iv.Comp.ReagentStates.Count - 1; i >= 0; i--)
@@ -41,13 +30,13 @@ public sealed class IvDripSystem : SharedIvDripSystem
 
         if (reagentState == null)
         {
-            sprite.LayerSetVisible(IVDripVisualLayers.Reagent, false);
+            _sprite.LayerSetVisible((iv.Owner, sprite), IVDripVisualLayers.Reagent, false);
             return;
         }
 
-        sprite.LayerSetVisible(IVDripVisualLayers.Reagent, true);
-        sprite.LayerSetState(IVDripVisualLayers.Reagent, reagentState);
-        sprite.LayerSetColor(IVDripVisualLayers.Reagent, iv.Comp.FillColor);
+        _sprite.LayerSetVisible((iv.Owner, sprite), IVDripVisualLayers.Reagent, true);
+        _sprite.LayerSetRsiState((iv.Owner, sprite), IVDripVisualLayers.Reagent, reagentState);
+        _sprite.LayerSetColor((iv.Owner, sprite), IVDripVisualLayers.Reagent, iv.Comp.FillColor);
     }
 
     protected override void UpdatePackAppearance(Entity<BloodPackComponent> pack)
@@ -55,8 +44,12 @@ public sealed class IvDripSystem : SharedIvDripSystem
         if (!TryComp(pack, out SpriteComponent? sprite))
             return;
 
-        // TODO CM14 blood types
-        if (sprite.LayerMapTryGet(BloodPackVisuals.Label, out var labelLayer))
-            sprite.LayerSetVisible(labelLayer, false); // у наших пакетов нет состояние Laber
+        if (!_sprite.LayerMapTryGet((pack.Owner, sprite), BloodPackVisuals.Label, out _, false))
+            return;
+
+        _sprite.LayerSetVisible((pack.Owner, sprite), BloodPackVisuals.Label, pack.Comp.Label != null);
+
+        if (pack.Comp.Label != null)
+            _sprite.LayerSetRsiState((pack.Owner, sprite), BloodPackVisuals.Label, pack.Comp.Label);
     }
 }

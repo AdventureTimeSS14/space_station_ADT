@@ -1,0 +1,38 @@
+- type: reaction
+  id: ADTPerfluorodecalin
+  minTemp: 373
+  reactants:
+    Hydrogen:
+      amount: 1
+    Fluorine:
+      amount: 1
+    Oil:
+      amount: 1
+  products:
+    ADTPerfluorodecalin: 3
+
+- type: reaction
+  id: ADTSyntheticBloodOxygen
+  priority: 1
+  requiredMixerCategories:
+  - Centrifuge
+  reactants:
+    Blood:
+      amount: 1
+    ADTPerfluorodecalin:
+      amount: 1
+  products:
+    ADTSyntheticBloodOxygen: 1
+
+- type: reaction
+  id: ADTSyntheticBloodNitrogen
+  priority: 1
+  requiredMixerCategories:
+  - Centrifuge
+  reactants:
+    AmmoniaBlood:
+      amount: 1
+    ADTPerfluorodecalin:
+      amount: 1
+  products:
+    ADTSyntheticBloodNitrogen: 1
