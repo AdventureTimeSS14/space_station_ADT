@@ -20,6 +20,8 @@ public abstract partial class SharedSubdermalImplantSystem
         SubscribeLocalEvent<ImplantedComponent, SeeIdentityAttemptEvent>(RelayToImplantEvent);
         SubscribeLocalEvent<ImplantedComponent, VoiceMaskToggledEvent>(RelayToImplantEvent);
         SubscribeLocalEvent<ImplantedComponent, FakeMindShieldToggleEvent>(RelayToImplantEvent);
+        SubscribeLocalEvent<ImplantedComponent, Content.Shared.ADT.TTS.TransformSpeakerVoiceEvent>(RelayToImplantEvent); // ADT-Tweak
+        SubscribeLocalEvent<ImplantedComponent, Content.Shared.ADT.SpeechBarks.TransformSpeakerBarkEvent>(RelayToImplantEvent); // ADT-Tweak
 
         // Ref relays, for when you need to write to the event!
         SubscribeLocalEvent<ImplantedComponent, CurrencyInsertAttemptEvent>(RefRelayToImplantEvent);
