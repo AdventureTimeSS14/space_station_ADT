@@ -679,7 +679,7 @@
   name: tactical energy rifle
   parent: BaseWeaponBattery
   id: ADTBorgWeaponEnergyTac
-  description: A compact energy rifle with three firing modes - stun, disable and lethal. Designed for cyborgs, recharges on its own.
+  description: A compact energy rifle with two firing modes - stun and lethal. Designed for cyborgs, recharges on its own.
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
