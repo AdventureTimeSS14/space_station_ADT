@@ -122,7 +122,7 @@ public sealed partial class InstrumentSystem : SharedInstrumentSystem
         if (!TryComp(uid, out InstrumentComponent? instrument))
             return;
 
-        if (args.SenderSession.AttachedEntity != GetInstrumentPlayer(uid))
+        if (args.SenderSession.AttachedEntity is not { } sender || sender != GetInstrumentPlayer(uid)) // ADT-Tweak
             return;
 
         instrument.Playing = true;
@@ -136,7 +136,7 @@ public sealed partial class InstrumentSystem : SharedInstrumentSystem
         if (!TryComp(uid, out InstrumentComponent? instrument))
             return;
 
-        if (args.SenderSession.AttachedEntity != GetInstrumentPlayer(uid))
+        if (args.SenderSession.AttachedEntity is not { } sender || sender != GetInstrumentPlayer(uid)) // ADT-Tweak
             return;
 
         Clean(uid, instrument);
@@ -149,7 +149,7 @@ public sealed partial class InstrumentSystem : SharedInstrumentSystem
         if (!TryComp(uid, out InstrumentComponent? instrument))
             return;
 
-        if (args.SenderSession.AttachedEntity != GetInstrumentPlayer(uid)) // ADT-Tweak
+        if (args.SenderSession.AttachedEntity is not { } sender || sender != GetInstrumentPlayer(uid)) // ADT-Tweak
             return;
 
         instrument.MinVolume = msg.MinVolume;
@@ -164,7 +164,7 @@ public sealed partial class InstrumentSystem : SharedInstrumentSystem
         if (!TryComp(uid, out InstrumentComponent? instrument) || !TryComp(uid, out ActiveInstrumentComponent? activeInstrument))
             return;
 
-        if (args.SenderSession.AttachedEntity != GetInstrumentPlayer(uid))
+        if (args.SenderSession.AttachedEntity is not { } sender || sender != GetInstrumentPlayer(uid)) // ADT-Tweak
             return;
 
         if (msg.Tracks.Length > RobustMidiEvent.MaxChannels)
@@ -208,7 +208,7 @@ public sealed partial class InstrumentSystem : SharedInstrumentSystem
         if (!TryComp(uid, out InstrumentComponent? instrument))
             return;
 
-        if (args.SenderSession.AttachedEntity != GetInstrumentPlayer(uid))
+        if (args.SenderSession.AttachedEntity is not { } sender || sender != GetInstrumentPlayer(uid)) // ADT-Tweak
             return;
 
         if (master != null)
@@ -240,7 +240,7 @@ public sealed partial class InstrumentSystem : SharedInstrumentSystem
         if (!TryComp(uid, out InstrumentComponent? instrument))
             return;
 
-        if (args.SenderSession.AttachedEntity != GetInstrumentPlayer(uid))
+        if (args.SenderSession.AttachedEntity is not { } sender || sender != GetInstrumentPlayer(uid)) // ADT-Tweak
             return;
 
         if (msg.Channel == RobustMidiEvent.PercussionChannel && !instrument.AllowPercussion)
