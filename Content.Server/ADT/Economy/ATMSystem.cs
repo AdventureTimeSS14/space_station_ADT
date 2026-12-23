@@ -3,7 +3,10 @@ using Content.Server.Stack;
 using Content.Server.Store.Components;
 using Content.Shared.Emag.Components;
 using Content.Shared.Emag.Systems;
+using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Interaction;
+using Content.Shared.Maps;
+using Content.Shared.Physics;
 using Content.Shared.Popups;
 using Content.Shared.Stacks;
 using Content.Shared.ADT.Economy;
@@ -11,6 +14,7 @@ using Robust.Server.Containers;
 using Robust.Server.GameObjects;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Containers;
+using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Content.Shared.Store.Components;
@@ -27,6 +31,9 @@ public sealed class ATMSystem : SharedATMSystem
     [Dependency] private SharedAudioSystem _audioSystem = default!;
     [Dependency] private ContainerSystem _container = default!;
     [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private SharedHandsSystem _hands = default!;
+    [Dependency] private SharedInteractionSystem _interaction = default!;
+    [Dependency] private TurfSystem _turf = default!;
 
 
     public override void Initialize()
@@ -71,7 +78,7 @@ public sealed class ATMSystem : SharedATMSystem
         if (_random.Prob(component.ErrorChance))
         {
             Del(args.Used);
-            _stackSystem.SpawnAtPosition(amount, _prototypeManager.Index<StackPrototype>(component.CreditStackPrototype), Transform(uid).Coordinates);
+            DispenseCash((uid, component), args.User, amount);
             _audioSystem.PlayPvs(component.SoundWithdrawCurrency, uid);
             _popupSystem.PopupEntity(Loc.GetString("atm-error"), uid);
             return;
@@ -127,10 +134,35 @@ public sealed class ATMSystem : SharedATMSystem
             return;
         }
 
-        _stackSystem.SpawnAtPosition(args.Amount, _prototypeManager.Index<StackPrototype>(component.CreditStackPrototype), Transform(uid).Coordinates);
+        DispenseCash((uid, component), args.Actor, args.Amount);
         _audioSystem.PlayPvs(component.SoundWithdrawCurrency, uid);
 
         UpdateUiState(uid, account.Balance, true, Loc.GetString("atm-ui-select-withdraw-amount"));
+    }
+
+    private void DispenseCash(Entity<ATMComponent> ent, EntityUid user, int amount)
+    {
+        var stack = _prototypeManager.Index<StackPrototype>(ent.Comp.CreditStackPrototype);
+
+        if (!_interaction.InRangeUnobstructed(user, ent.Owner))
+        {
+            _stackSystem.SpawnAtPosition(amount, stack, GetFrontCoordinates(ent));
+            return;
+        }
+
+        var cash = _stackSystem.SpawnAtPosition(amount, stack, Transform(user).Coordinates);
+        _hands.PickupOrDrop(user, cash);
+    }
+
+    private EntityCoordinates GetFrontCoordinates(EntityUid uid)
+    {
+        var xform = Transform(uid);
+        var front = new EntityCoordinates(xform.ParentUid, xform.LocalPosition + xform.LocalRotation.ToWorldVec());
+
+        if (!_turf.TryGetTileRef(front, out var tile) || _turf.IsTileBlocked(tile.Value, CollisionGroup.Impassable))
+            return xform.Coordinates;
+
+        return front;
     }
 
     private void UpdateUiState(EntityUid uid, int balance, bool hasCard, string infoMessage)

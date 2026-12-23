@@ -156,6 +156,8 @@
     innate: true
     shader: ADTModernNightVisionShader
     effectPrototype: ADTEffectNightVisionLow
+  - type: Strength
+    femaleBaseLevel: ADTStrengthNormal
   # ADT-Tweak end
   - type: CreamPied
     sprite:

@@ -11,9 +11,19 @@
     snapCardinals: true
     layers:
     - state: mixer_empty
+    # ADT-Tweak-Start
+    - state: mixer_loaded
+      visible: false
+      map: ["mixer_loaded"]
+    # ADT-Tweak-End
     - state: mixer_screens
       shader: unshaded
       map: ["enum.PowerDeviceVisualLayers.Powered"]
+    # ADT-Tweak-Start
+    - state: mixer_empty
+      visible: false
+      map: ["unpowered"]
+    # ADT-Tweak-End
   - type: Icon
     sprite: Structures/Machines/mixer.rsi
     state: mixer_empty
@@ -63,6 +73,11 @@
         enum.PowerDeviceVisualLayers.Powered:
           True: { visible: true }
           False: { visible: false }
+        # ADT-Tweak-Start
+        unpowered:
+          True: { visible: false }
+          False: { visible: true }
+        # ADT-Tweak-End
   # Machine / Construction stuff
   - type: WiresPanel
   - type: Machine

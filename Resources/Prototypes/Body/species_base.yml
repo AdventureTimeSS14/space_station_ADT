@@ -21,6 +21,8 @@
       200: Dead
   - type: ADTLavalandHumanResists
     reference: MobHuman
+  - type: Strength
+    femaleBaseLevel: ADTStrengthWeak
   # ADT-Tweak end
   - type: DamageVisuals
     thresholds: [ 10, 20, 30, 50, 70, 100 ]

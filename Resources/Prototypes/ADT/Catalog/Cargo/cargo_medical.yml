@@ -1,8 +1,10 @@
 - type: cargoProduct
   id: ADTChemistryAllInOne
+  corporation: ADTInterdyne
+  requiredReputationLevel: -3
   icon:
-    sprite: Structures/Storage/Crates/chemcrate_secure.rsi
-    state: icon
+    sprite: Objects/Specific/Chemistry/jug.rsi
+    state: jug
   product: ADTCrateChemistryAllInOne
   cost: 2000
   category: cargoproduct-category-name-medical

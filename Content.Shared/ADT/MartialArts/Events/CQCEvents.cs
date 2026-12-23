@@ -11,7 +11,17 @@ using Robust.Shared.Serialization;
 namespace Content.Shared.ADT.MartialArts;
 
 [Serializable, NetSerializable, DataDefinition]
-public sealed partial class CqcSlamPerformedEvent : EntityEventArgs;
+public sealed partial class CqcSlamPerformedEvent : EntityEventArgs
+{
+    [DataField]
+    public TimeSpan SlowdownTime = TimeSpan.FromSeconds(5);
+
+    [DataField]
+    public float WalkSpeedModifier = 0.8f;
+
+    [DataField]
+    public float SprintSpeedModifier = 0.8f;
+}
 
 [Serializable, NetSerializable, DataDefinition]
 public sealed partial class  CqcKickPerformedEvent : EntityEventArgs;

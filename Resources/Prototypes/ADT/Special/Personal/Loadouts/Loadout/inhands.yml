@@ -85,6 +85,12 @@
 
 - type: loadout
   sponsorOnly: true
+  id: ADTBriefcaseDesignerOliver28
+  inhand:
+  - ADTBriefcaseBrownDesignerOliver28
+
+- type: loadout
+  sponsorOnly: true
   id: ADTBriefcaseArbitratorCapeIllumy
   inhand:
   - ADTBriefcaseBrownArbitratorCapeIllumy
