@@ -107,8 +107,6 @@ public sealed partial class SocialPanelWindow
             for (var i = 0; i < Math.Min(_system.Actions.Count, _system.Limit); i++)
             {
                 var action = _system.Actions[i];
-                if (action.Scope == SocialScope.Self)
-                    continue;
                 option.AddItem(action.Name, i + 1);
                 if (selections.GetValueOrDefault(_system.Slot) == action.Id)
                     selected = i + 1;

@@ -45,6 +45,7 @@ using Content.Shared.Speech.EntitySystems;
 using Content.Shared.Storage.EntitySystems;
 using Content.Shared.Stunnable;
 using Robust.Client.GameObjects;
+using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controls;
 using Robust.Shared.Audio;
 using Robust.Shared.Audio.Components;
@@ -61,12 +62,14 @@ namespace Content.IntegrationTests.Tests.ADT.Interactions;
 
 public abstract class SocialPanelTestBase : InteractionTest
 {
+    private const float FullListPanelHeight = 6000;
+
     [SidedDependency(Side.Client)] protected readonly ClientInteractions Social = null!;
     [SidedDependency(Side.Server)] private readonly SharedVisualBodySystem _body = null!;
 
     protected override string PlayerPrototype => "MobHuman";
     protected SocialPanelWindow Panel { get; private set; } = default!;
-    protected BoxContainer Rows { get; private set; } = default!;
+    protected SocialActionList Rows { get; private set; } = default!;
     protected int ActionDelayTicks => (int) Math.Ceiling(Social.Rules.ActionCooldown.TotalSeconds / TickPeriod);
     protected int RefreshTicks => (int) Math.Ceiling(Social.Rules.CheckInterval.TotalSeconds / TickPeriod) + 5;
     protected string LastEmote => EmoteMessages(Player).Last();
@@ -82,7 +85,9 @@ public abstract class SocialPanelTestBase : InteractionTest
         await PressKey(key, coordinates: target is { } uid ? NetPosition(uid) : null, cursorEntity: target);
         await RunTicks(ticks);
         Panel = GetWindow<SocialPanelWindow>();
-        Rows = Panel.FindControl<BoxContainer>("Rows");
+        Rows = Panel.FindControl<SocialActionList>("Rows");
+        await Client.WaitPost(() => Panel.SetHeight = FullListPanelHeight);
+        await RunTicks(2);
     }
 
     protected Button? FindAction(string key) =>
@@ -150,7 +155,18 @@ public sealed class SocialPanelTest : SocialPanelTestBase
     private TextEdit Message => Panel.FindControl<TextEdit>("Message");
 
     private bool HasAction(string key) => FindAction(key) != null;
-    private IEnumerable<string?> ActionKeys => Rows.Children.SelectMany(row => row.Children).OfType<Button>().Select(button => button.Name);
+    private IEnumerable<string?> ActionKeys => Buttons(Rows).Select(button => button.Name);
+
+    private static IEnumerable<Button> Buttons(Control root)
+    {
+        foreach (var child in root.Children)
+        {
+            if (child is Button button)
+                yield return button;
+            foreach (var nested in Buttons(child))
+                yield return nested;
+        }
+    }
     private bool HasActionsWithPrefix(string prefix) =>
         TryGetControlFromChildren<Button>(b => b.Name?.StartsWith(prefix, StringComparison.Ordinal) == true, Rows, out _);
 
@@ -453,25 +469,43 @@ public sealed class SocialPanelTest : SocialPanelTestBase
         var favorite = Panel.FindControl<ContainerButton>("Favorites");
         var searchIcon = Panel.FindControl<TextureRect>("SearchIcon");
         var add = Panel.FindControl<ContainerButton>("CompactButton");
-        var scroll = (ScrollContainer) Rows.Parent!;
 
         Assert.That(add.VisibleInTree, Is.EqualTo(compact));
-        Assert.That(Rows.Height, Is.GreaterThan(scroll.Height), "The full action list should show a scrollbar.");
+        Assert.That(Rows.HasScrollBar, Is.True, "The full action list should show a scrollbar.");
+        var key = Buttons(Rows).First().Name!;
+        var text = GetAction(key).Text!;
 
         void AssertAligned()
         {
-            Assert.That(searchIcon.GlobalRect.Center.X, Is.EqualTo(RowButton("HandWave", "Edit").GlobalRect.Center.X));
-            Assert.That(search.GlobalPosition.X, Is.EqualTo(GetAction("HandWave").GlobalPosition.X));
-            Assert.That(favorite.GlobalRect.Center.X, Is.EqualTo(RowButton("HandWave", "Favorite").GlobalRect.Center.X));
+            Assert.That(searchIcon.GlobalRect.Center.X, Is.EqualTo(RowButton(key, "Edit").GlobalRect.Center.X));
+            Assert.That(search.GlobalPosition.X, Is.EqualTo(GetAction(key).GlobalPosition.X));
+            Assert.That(favorite.GlobalRect.Center.X, Is.EqualTo(RowButton(key, "Favorite").GlobalRect.Center.X));
             if (compact)
-                Assert.That(add.GlobalRect.Center.X, Is.EqualTo(RowButton("HandWave", "Hidden").GlobalRect.Center.X));
+                Assert.That(add.GlobalRect.Center.X, Is.EqualTo(RowButton(key, "Hidden").GlobalRect.Center.X));
         }
 
         AssertAligned();
-        await Client.WaitPost(() => search.SetText(GetAction("HandWave").Text!, true));
+        await Client.WaitPost(() => search.SetText(text, true));
         await RunTicks(3);
-        Assert.That(Rows.Height, Is.LessThanOrEqualTo(scroll.Height), "A single search result should hide the scrollbar.");
+        Assert.That(Rows.HasScrollBar, Is.False, "A single search result should hide the scrollbar.");
         AssertAligned();
+    }
+
+    [Test]
+    public async Task ActionListBuildsOnlyVisibleRows()
+    {
+        await OpenTargetPanel();
+        await Client.WaitPost(() =>
+        {
+            Panel.SetHeight = Panel.MinHeight;
+            Rows.DirtyList();
+        });
+        await RunTicks(3);
+
+        Assert.That(Rows.HasScrollBar, Is.True);
+        var visible = Buttons(Rows).Count();
+        Assert.That(visible, Is.GreaterThan(0));
+        Assert.That(visible, Is.LessThan(Rows.Data.Count));
     }
 
     [Test]
@@ -480,12 +514,11 @@ public sealed class SocialPanelTest : SocialPanelTestBase
         var target = await OpenTargetPanel("MobTajaran");
         var search = Panel.FindControl<LineEdit>("Search");
         var pet = GetAction("HeadPat");
-        var wave = GetAction("HandWave");
         await Client.WaitPost(() => search.SetText(pet.Text!, true));
         await RunTicks(2);
-        Assert.That(pet.Parent!.Visible, Is.True);
-        Assert.That(wave.Parent!.Visible, Is.False);
-        await ClickControl(pet);
+        Assert.That(FindAction("HeadPat"), Is.Not.Null);
+        Assert.That(FindAction("HandWave"), Is.Null);
+        await ClickControl(GetAction("HeadPat"));
         await RunTicks(5);
         await Server.WaitPost(() => Assert.That(SEntMan.GetEntities().Any(uid =>
             Meta(uid).EntityPrototype?.ID == "EffectHearts" && Xform(uid).ParentUid == ToServer(target)), Is.True));
@@ -1147,9 +1180,14 @@ public sealed class SocialPanelLogTest : SocialPanelTestBase
 
     private async Task<ServerSocialPanelEui> GetServerPanel(NetEntity target)
     {
-        ServerSocialPanelEui? panel = null;
-        await Server.WaitPost(() => panel = SEntMan.System<SocialInteractionSystem>().OpenPanel(ServerSession!, ToServer(target)));
-        return panel!;
+        return await OpenServerPanel(ServerSession!, ToServer(target));
+    }
+
+    private async Task<ServerSocialPanelEui> OpenServerPanel(ICommonSession session, EntityUid target)
+    {
+        ServerSocialPanelEui panel = default!;
+        await Server.WaitPost(() => panel = SEntMan.System<SocialInteractionSystem>().OpenPanel(session, target));
+        return panel;
     }
 
     [Test]
@@ -1188,13 +1226,8 @@ public sealed class SocialPanelLogTest : SocialPanelTestBase
         await OpenPanel();
         var ourPanel = await GetServerPanel(target);
         var targetUid = ToServer(target);
-        ServerSocialPanelEui? targetPanel = null;
-        await Server.WaitPost(() =>
-        {
-            targetPanel = SEntMan.System<SocialInteractionSystem>().OpenPanel(partner, SPlayer);
-            Assert.That(targetPanel, Is.Not.Null);
-            targetPanel!.HandleMessage(new SocialPanelCommand("HighFive", false));
-        });
+        var targetPanel = await OpenServerPanel(partner, SPlayer);
+        await Server.WaitPost(() => targetPanel.HandleMessage(new SocialPanelCommand("HighFive", false)));
         await RunTicks(6);
 
         var staleId = 0u;
@@ -1215,7 +1248,7 @@ public sealed class SocialPanelLogTest : SocialPanelTestBase
         await Server.WaitPost(() =>
         {
             SEntMan.RemoveComponent<PendingGestureComponent>(targetUid);
-            targetPanel!.HandleMessage(new SocialPanelCommand("HighFive", false));
+            targetPanel.HandleMessage(new SocialPanelCommand("HighFive", false));
             var current = SEntMan.GetComponent<PendingGestureComponent>(targetUid);
             Assert.That(current.OfferId, Is.Not.EqualTo(staleId));
 
@@ -1355,6 +1388,48 @@ public sealed class SocialPanelLogTest : SocialPanelTestBase
         await RunTicks(5);
         await ClickAction("Cuddle", ticks: 6);
         Assert.That(EmoteMessages(target).Count(), Is.EqualTo(4));
+    }
+
+    [Test]
+    public async Task SelfScopedUserOnlyActionCanBeReaction()
+    {
+        var target = await SpawnTarget("MobHuman");
+        var partner = await AttachPartner(target);
+        var action = CustomAction("Smile back", "USER smiles back.");
+        action.Scope = SocialScope.Self;
+        action.User = SocialRequirement.Hands;
+
+        await Server.WaitPost(() => ApplyPreferences(new SocialPreferencesEvent(target, true, [action])
+        {
+            Reactions = { [SocialReaction.Hug] = new(action.Id) },
+        }));
+        await OpenPanel(ticks: 6);
+        await ClickAction("Cuddle", ticks: 6);
+        var response = EmoteMessages(target).Single();
+        Assert.That(response, Does.Contain("smiles back"));
+        await AssertSocialLog("reaction:Cuddle:" + action.Id, hidden: false, response);
+
+        var own = CustomAction("Own smile", "USER grins.");
+        own.Scope = SocialScope.Self;
+        own.User = SocialRequirement.Hands;
+        await Client.WaitPost(() =>
+        {
+            Social.Actions.Add(own);
+            Assert.That(Social.Save(true), Is.True);
+        });
+        await OpenPanel(target: Player);
+        await ClickControl(Panel.FindControl<BaseButton>("SettingsTab"));
+        var option = Panel.FindControl<OptionButton>("HugReaction");
+        Assert.That(option.ItemCount, Is.EqualTo(2));
+        await ClickControl(option);
+        await ClickControl(GetControlFromChildren<Button>(b => b.Text == "Own smile", option.OptionsScroll));
+        await RunTicks(8);
+        Assert.That(Social.Settings.HugReactions.GetValueOrDefault(Social.Slot), Is.EqualTo(own.Id));
+
+        var partnerPanel = await OpenServerPanel(partner, SPlayer);
+        await Server.WaitPost(() => partnerPanel.HandleMessage(new SocialPanelCommand("Cuddle", false)));
+        await RunTicks(8);
+        Assert.That(EmoteMessages(Player).Last(), Does.Contain("grins."));
     }
 
     [TestCase("HandWave", false)]

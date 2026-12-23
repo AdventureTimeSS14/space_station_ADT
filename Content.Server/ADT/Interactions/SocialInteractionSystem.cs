@@ -166,7 +166,7 @@ public sealed partial class SocialInteractionSystem : EntitySystem
         foreach (var (kind, selection) in msg.Reactions)
         {
             if (kind == SocialReaction.None || !Enum.IsDefined(kind) || selection.Id == null ||
-                !incoming.TryGetValue(selection.Id, out var reaction) || reaction.Scope == SocialScope.Self)
+                !incoming.TryGetValue(selection.Id, out var reaction))
                 continue;
 
             comp.Reactions[kind] = (reaction, selection.Hidden);

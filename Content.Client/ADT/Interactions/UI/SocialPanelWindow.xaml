@@ -1,5 +1,6 @@
 <controls:FancyWindow xmlns="https://spacestation14.io"
     xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+    xmlns:ui="clr-namespace:Content.Client.ADT.Interactions.UI"
     Title="{Loc 'adt-social-title'}" MinSize="460 420" SetSize="548 582" Resizable="True">
     <BoxContainer Orientation="Vertical" Margin="10" SeparationOverride="6">
         <BoxContainer SeparationOverride="2" MinHeight="30">
@@ -23,9 +24,7 @@
                 <Label Name="RowCount" StyleClasses="font-small" HorizontalExpand="True" ClipText="True" Margin="4 0"/>
             </BoxContainer>
             <PanelContainer VerticalExpand="True" StyleClasses="PanelDeep">
-                <ScrollContainer VerticalExpand="True" HScrollEnabled="False">
-                    <BoxContainer Name="Rows" Orientation="Vertical" HorizontalExpand="True" SeparationOverride="1"/>
-                </ScrollContainer>
+                <ui:SocialActionList Name="Rows" SeparationOverride="1"/>
             </PanelContainer>
         </BoxContainer>
         <BoxContainer Name="CustomPage" Orientation="Vertical" VerticalExpand="True" Visible="False" SeparationOverride="6">

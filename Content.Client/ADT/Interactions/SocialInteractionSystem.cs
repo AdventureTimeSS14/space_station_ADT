@@ -14,6 +14,7 @@ using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
 using Robust.Client.Input;
 using Robust.Client.Player;
+using Robust.Client.ResourceManagement;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Configuration;
 using Robust.Shared.ContentPack;
@@ -42,10 +43,13 @@ public sealed partial class SocialInteractionSystem : EntitySystem
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private SocialSoundSystem _sounds = default!;
     [Dependency] private SpriteSystem _sprites = default!;
+    [Dependency] private IResourceCache _cache = default!;
 
     private ResPath _path;
     private ResPath BackupPath => _path.WithExtension("yml.bak");
     private EntityUid? _user;
+    private readonly Dictionary<string, Texture> _glyphIcons = new();
+    private readonly Dictionary<string, Texture> _emoteIcons = new();
     public IPrototypeManager Prototypes => ProtoMan;
     public SocialPanelPrototype Rules => ProtoMan.Index(SocialPanelPrototype.Default);
     public SocialSoundSystem Sounds => _sounds;
@@ -63,6 +67,7 @@ public sealed partial class SocialInteractionSystem : EntitySystem
         SubscribeLocalEvent<LocalPlayerAttachedEvent>(OnAttached);
         SubscribeLocalEvent<LocalPlayerDetachedEvent>(OnDetached);
         SubscribeLocalEvent<MobStateComponent, GetVerbsEvent<ExamineVerb>>(OnExamine);
+        SubscribeLocalEvent<PrototypesReloadedEventArgs>(OnPrototypesReloaded);
         _preferences.OnServerDataLoaded += Load;
         CommandBinds.Builder
             .Bind(ContentKeyFunctions.OpenSocialPanel, new PointerInputCmdHandler(OnClick, outsidePrediction: true))
@@ -85,6 +90,12 @@ public sealed partial class SocialInteractionSystem : EntitySystem
     private void OnDetached(LocalPlayerDetachedEvent args)
     {
         _user = null;
+    }
+
+    private void OnPrototypesReloaded(PrototypesReloadedEventArgs args)
+    {
+        if (args.WasModified<EmotePrototype>())
+            _emoteIcons.Clear();
     }
 
     private void OnLimitChanged(int value)
@@ -116,7 +127,25 @@ public sealed partial class SocialInteractionSystem : EntitySystem
             RaiseNetworkEvent(new OpenSocialPanelEvent(GetNetEntity(target)));
     }
 
-    public Texture EmoteIcon(EmotePrototype emote) => _sprites.Frame0(emote.Icon);
+    public Texture Icon(string name)
+    {
+        if (_glyphIcons.TryGetValue(name, out var texture))
+            return texture;
+
+        texture = _cache.GetResource<TextureResource>(SocialPanelState.IconPath(name)).Texture;
+        _glyphIcons[name] = texture;
+        return texture;
+    }
+
+    public Texture EmoteIcon(EmotePrototype emote)
+    {
+        if (_emoteIcons.TryGetValue(emote.ID, out var texture))
+            return texture;
+
+        texture = _sprites.Frame0(emote.Icon);
+        _emoteIcons[emote.ID] = texture;
+        return texture;
+    }
 
     public void ToggleEmoteBind(string key, bool visibilityOnly = false) =>
         RaiseNetworkEvent(new RequestBindEmoteMessage(key, Settings.Hidden.Contains(key), visibilityOnly));
