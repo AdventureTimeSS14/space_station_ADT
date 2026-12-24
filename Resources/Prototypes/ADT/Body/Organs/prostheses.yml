@@ -422,7 +422,7 @@
   parent: ADTOrganProsthesisRegularArmLeft
   id: ADTOrganProsthesisAugmentedArmLeft
   name: augmented prosthetic left arm
-  description: A reinforced cybernetic limb. It absorbs part of every hit and handles EMP better.
+  description: A reinforced cybernetic limb.
   components:
   - type: Sprite
     sprite: ADT/Mobs/Customization/augments/augmented_prosthesis.rsi
@@ -443,7 +443,7 @@
   parent: ADTOrganProsthesisRegularHandLeft
   id: ADTOrganProsthesisAugmentedHandLeft
   name: augmented prosthetic left hand
-  description: A reinforced cybernetic limb. It absorbs part of every hit and handles EMP better.
+  description: A reinforced cybernetic limb.
   components:
   - type: Sprite
     sprite: ADT/Mobs/Customization/augments/augmented_prosthesis.rsi
@@ -464,7 +464,7 @@
   parent: ADTOrganProsthesisRegularLegLeft
   id: ADTOrganProsthesisAugmentedLegLeft
   name: augmented prosthetic left leg
-  description: A reinforced cybernetic limb. It absorbs part of every hit and handles EMP better.
+  description: A reinforced cybernetic limb.
   components:
   - type: Sprite
     sprite: ADT/Mobs/Customization/augments/augmented_prosthesis.rsi
@@ -485,7 +485,7 @@
   parent: ADTOrganProsthesisRegularFootLeft
   id: ADTOrganProsthesisAugmentedFootLeft
   name: augmented prosthetic left foot
-  description: A reinforced cybernetic limb. It absorbs part of every hit and handles EMP better.
+  description: A reinforced cybernetic limb.
   components:
   - type: Sprite
     sprite: ADT/Mobs/Customization/augments/augmented_prosthesis.rsi
@@ -506,7 +506,7 @@
   parent: ADTProsthesisRegularArmLeft
   id: ADTProsthesisAugmentedArmLeft
   name: augmented prosthetic left arm assembly
-  description: A reinforced cybernetic limb. It absorbs part of every hit and handles EMP better.
+  description: A reinforced cybernetic limb.
   components:
   - type: InitialBody
     organs:
@@ -519,7 +519,7 @@
   parent: ADTProsthesisRegularLegLeft
   id: ADTProsthesisAugmentedLegLeft
   name: augmented prosthetic left leg assembly
-  description: A reinforced cybernetic limb. It absorbs part of every hit and handles EMP better.
+  description: A reinforced cybernetic limb.
   components:
   - type: InitialBody
     organs:
@@ -532,7 +532,7 @@
   parent: ADTOrganProsthesisRegularArmRight
   id: ADTOrganProsthesisAugmentedArmRight
   name: augmented prosthetic right arm
-  description: A reinforced cybernetic limb. It absorbs part of every hit and handles EMP better.
+  description: A reinforced cybernetic limb.
   components:
   - type: Sprite
     sprite: ADT/Mobs/Customization/augments/augmented_prosthesis.rsi
@@ -553,7 +553,7 @@
   parent: ADTOrganProsthesisRegularHandRight
   id: ADTOrganProsthesisAugmentedHandRight
   name: augmented prosthetic right hand
-  description: A reinforced cybernetic limb. It absorbs part of every hit and handles EMP better.
+  description: A reinforced cybernetic limb.
   components:
   - type: Sprite
     sprite: ADT/Mobs/Customization/augments/augmented_prosthesis.rsi
@@ -574,7 +574,7 @@
   parent: ADTOrganProsthesisRegularLegRight
   id: ADTOrganProsthesisAugmentedLegRight
   name: augmented prosthetic right leg
-  description: A reinforced cybernetic limb. It absorbs part of every hit and handles EMP better.
+  description: A reinforced cybernetic limb.
   components:
   - type: Sprite
     sprite: ADT/Mobs/Customization/augments/augmented_prosthesis.rsi
@@ -595,7 +595,7 @@
   parent: ADTOrganProsthesisRegularFootRight
   id: ADTOrganProsthesisAugmentedFootRight
   name: augmented prosthetic right foot
-  description: A reinforced cybernetic limb. It absorbs part of every hit and handles EMP better.
+  description: A reinforced cybernetic limb.
   components:
   - type: Sprite
     sprite: ADT/Mobs/Customization/augments/augmented_prosthesis.rsi
@@ -616,7 +616,7 @@
   parent: ADTProsthesisRegularArmRight
   id: ADTProsthesisAugmentedArmRight
   name: augmented prosthetic right arm assembly
-  description: A reinforced cybernetic limb. It absorbs part of every hit and handles EMP better.
+  description: A reinforced cybernetic limb.
   components:
   - type: InitialBody
     organs:
@@ -629,7 +629,7 @@
   parent: ADTProsthesisRegularLegRight
   id: ADTProsthesisAugmentedLegRight
   name: augmented prosthetic right leg assembly
-  description: A reinforced cybernetic limb. It absorbs part of every hit and handles EMP better.
+  description: A reinforced cybernetic limb.
   components:
   - type: InitialBody
     organs:

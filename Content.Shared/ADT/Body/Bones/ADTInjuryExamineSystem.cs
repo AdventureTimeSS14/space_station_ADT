@@ -24,19 +24,27 @@ public sealed class ADTInjuryExamineSystem : EntitySystem
         if (!args.IsInDetailsRange)
             return;
 
+        var splinted = new List<string>();
+        var open = new List<string>();
+        foreach (var (bone, _) in _bones.EnumerateBones(ent))
+        {
+            if (bone.Comp.Splinted)
+            {
+                splinted.Add(Name(bone.Owner));
+                continue;
+            }
+
+            if (_bones.GetFractureType(bone.Comp) is { Open: true })
+                open.Add(Name(bone.Owner));
+        }
+
         using (args.PushGroup(nameof(ADTFracturedComponent)))
         {
-            foreach (var (bone, _) in _bones.EnumerateBones(ent))
-            {
-                if (bone.Comp.Splinted)
-                {
-                    args.PushMarkup(Loc.GetString("adt-fracture-examine-splint", ("target", ent.Owner), ("limb", bone.Owner)));
-                    continue;
-                }
+            if (splinted.Count > 0)
+                args.PushMarkup(Loc.GetString("adt-fracture-examine-splint", ("target", ent.Owner), ("count", splinted.Count), ("limbs", string.Join(", ", splinted))));
 
-                if (_bones.GetFractureType(bone.Comp) is { Open: true })
-                    args.PushMarkup(Loc.GetString("adt-fracture-examine-open", ("target", ent.Owner), ("limb", bone.Owner)));
-            }
+            if (open.Count > 0)
+                args.PushMarkup(Loc.GetString("adt-fracture-examine-open", ("target", ent.Owner), ("count", open.Count), ("limbs", string.Join(", ", open))));
         }
     }
 
@@ -45,16 +53,25 @@ public sealed class ADTInjuryExamineSystem : EntitySystem
         if (!args.IsInDetailsRange)
             return;
 
+        var limbs = new List<string>();
+        var total = 0;
+        foreach (var organ in _body.EnumerateOrgans<ADTEmbeddedObjectsComponent>(ent.Owner))
+        {
+            if (!_container.TryGetContainer(organ.Owner, ADTEmbeddedObjectsComponent.ContainerId, out var container)
+                || container.ContainedEntities.Count == 0)
+                continue;
+
+            var count = container.ContainedEntities.Count;
+            total += count;
+            limbs.Add(Loc.GetString("adt-shrapnel-examine-limb", ("limb", Name(organ.Owner)), ("count", count)));
+        }
+
+        if (limbs.Count == 0)
+            return;
+
         using (args.PushGroup(nameof(ADTEmbeddedCarrierComponent)))
         {
-            foreach (var organ in _body.EnumerateOrgans<ADTEmbeddedObjectsComponent>(ent.Owner))
-            {
-                if (!_container.TryGetContainer(organ.Owner, ADTEmbeddedObjectsComponent.ContainerId, out var container)
-                    || container.ContainedEntities.Count == 0)
-                    continue;
-
-                args.PushMarkup(Loc.GetString("adt-shrapnel-examine", ("target", ent.Owner), ("limb", organ.Owner), ("count", container.ContainedEntities.Count)));
-            }
+            args.PushMarkup(Loc.GetString("adt-shrapnel-examine", ("target", ent.Owner), ("count", total), ("limbs", string.Join(", ", limbs))));
         }
     }
 }

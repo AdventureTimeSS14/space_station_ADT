@@ -2,7 +2,7 @@
   parent: OrganBase
   id: ADTOrganGodEye
   name: eye of god
-  description: A strange eye, said to have been torn from an omniscient creature that used to roam the wastes. It is implanted next to the eyes, not instead of them.
+  description: A strange eye, said to have been torn from an omniscient creature that used to roam the wastes.
   components:
   - type: Organ
     category: ADTGodEye

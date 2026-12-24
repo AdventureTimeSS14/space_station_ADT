@@ -14,8 +14,14 @@ adt-fracture-reattach-start = { CAPITALIZE($user) } пытается вправ�
 adt-fracture-reattach-success = Вам удаётся вправить кость, перелом стал закрытым. Затронуто: { $limb }.
 adt-fracture-reattach-fail = Кость соскальзывает обратно, причиняя ужасную боль. Затронуто: { $limb }.
 
-adt-fracture-examine-splint = [color=lightblue]На конечности { $target } наложена шина: { $limb }.[/color]
-adt-fracture-examine-open = [color=red]Из тела { $target } торчит сломанная кость: { $limb }![/color]
+adt-fracture-examine-splint = [color=lightblue]{ $count ->
+    [one] На конечности { $target } наложена шина
+   *[other] На конечностях { $target } наложены шины
+}: { $limbs }.[/color]
+adt-fracture-examine-open = [color=red]{ $count ->
+    [one] Из тела { $target } торчит сломанная кость
+   *[other] Из тела { $target } торчат сломанные кости
+}: { $limbs }![/color]
 
 adt-splint-start = { CAPITALIZE($user) } начинает накладывать вам шину. Затронуто: { $limb }.
 adt-splint-applied = { CAPITALIZE($user) } накладывает шину. Затронуто: { $limb }.
@@ -29,7 +35,8 @@ adt-shrapnel-fall = Из тела { $target } выпадает { $item }!
 adt-shrapnel-remove-start = { CAPITALIZE($user) } пытается извлечь осколок. Затронуто: { $limb }.
 adt-shrapnel-remove-fail = Осколок срывается и глубже впивается в плоть. Затронуто: { $limb }.
 adt-shrapnel-removed = { CAPITALIZE($user) } извлекает { $item }. Затронуто: { $limb }.
-adt-shrapnel-examine = [color=red]В теле { $target } застряли осколки ({ $count } шт.): { $limb }.[/color]
+adt-shrapnel-examine = [color=red]В теле { $target } застряли осколки ({ $count } шт.): { $limbs }.[/color]
+adt-shrapnel-examine-limb = { $limb } ({ $count })
 
 ent-ADTMedicalSplint = медицинская шина
     .desc = Стандартная медицинская шина, предназначенная для иммобилизации сломанных конечностей до получения полноценной медицинской помощи.
