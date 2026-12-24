@@ -3,7 +3,6 @@ using System.Linq;
 using Content.Shared.ActionBlocker;
 using Content.Shared.Administration.Logs;
 using Content.Shared.ADT.Interaction.Components;
-using Content.Shared.ADT.Utility;
 using Content.Shared.CCVar;
 using Content.Shared.Chat;
 using Content.Shared.CombatMode;
@@ -1411,7 +1410,7 @@ namespace Content.Shared.Interaction
         {
             userEntity = null;
 
-            if (!coords.IsValid(EntityManager) || !coords.IsSafe()) // ADT-Tweak
+            if (!coords.IsValid(EntityManager))
             {
                 Log.Info($"Invalid Coordinates: client={session}, coords={coords}");
                 return false;
