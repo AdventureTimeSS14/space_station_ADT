@@ -181,6 +181,7 @@ public sealed partial class VoiceMaskSystem : EntitySystem
 
     private void OnImplantRemovedEventEvent(Entity<VoiceMaskComponent> entity, ref ImplantRemovedEvent ev)
     {
+        _radioJobIcon.RefreshCachedJobIcon(ev.Implanted); // ADT-Tweak
         _identity.QueueIdentityUpdate(ev.Implanted);
     }
 
@@ -236,6 +237,7 @@ public sealed partial class VoiceMaskSystem : EntitySystem
     private void OnChangeJobIcon(Entity<VoiceMaskComponent> entity, ref VoiceMaskChangeJobIconMessage msg)
     {
         entity.Comp.VoiceMaskJobIcon = msg.JobIconId;
+        _radioJobIcon.RefreshCachedJobIcon(msg.Actor);
 
         var iconText = msg.JobIconId.HasValue && ProtoMan.TryIndex(msg.JobIconId.Value, out var proto)
             ? proto.LocalizedJobName
@@ -253,6 +255,7 @@ public sealed partial class VoiceMaskSystem : EntitySystem
     {
         _popupSystem.PopupEntity(Loc.GetString("voice-mask-popup-toggle"), entity, args.Actor);
         entity.Comp.Active = !entity.Comp.Active;
+        _radioJobIcon.RefreshCachedJobIcon(args.Actor); // ADT-Tweak
 
         var ev = new VoiceMaskToggledEvent(entity.Owner, args.Actor, entity.Comp.Active);
         RaiseLocalEvent(entity.Owner, ev);
@@ -286,6 +289,7 @@ public sealed partial class VoiceMaskSystem : EntitySystem
     {
         _actions.RemoveAction(component.ActionEntity);
         component.ActionEntity = null;
+        _radioJobIcon.RefreshCachedJobIcon(args.Wearer);
     }
     // ADT-Tweak end
 

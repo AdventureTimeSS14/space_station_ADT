@@ -1,6 +1,7 @@
 ghost-teleport-menu-antagonists-label = Антагонисты
 ghost-teleport-menu-dead-antagonists-label = Мёртвые антагонисты
 ghost-teleport-menu-alive-label = Живые
+ghost-teleport-menu-silicons-label = Киборги
 ghost-teleport-menu-dead-label = Мертвые
 ghost-teleport-menu-ghosts-label = Призраки
 ghost-teleport-menu-left-label = Вышедшие из тела

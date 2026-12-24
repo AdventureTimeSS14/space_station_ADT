@@ -10,16 +10,24 @@
   moduleWhitelist:
     tags:
     - BorgModuleGeneric
-    - BorgModuleScience #until sciborgs are added
+    - BorgModuleBasic # ADT-Tweak
+    # - BorgModuleScience #until sciborgs are added
 
   defaultModules:
 #  - BorgModulePrying
+  - ADTBorgModuleStorage # ADT-Tweak
   - BorgModuleTool
   - BorgModuleInflatable
-  - BorgModuleArtifact
-  - BorgModuleAnomaly
+  # - BorgModuleArtifact
+  # - BorgModuleAnomaly
   radioChannels:
   - Science
+
+  # ADT-Tweak start
+  addComponents:
+  - type: RadioJobIconOverride
+    iconId: JobIconBorg
+  # ADT-Tweak end
 
   # Visual
   inventoryTemplateId: borgShort
@@ -49,14 +57,25 @@
 
   defaultModules:
 #  - BorgModulePrying
+  - ADTBorgModuleStorage # ADT-Tweak
   - BorgModuleTool
-  - BorgModuleConstruction
+#  - BorgModuleConstruction
   - BorgModuleRCD
   - BorgModuleCable
 
   radioChannels:
   - Engineering
   - Science
+
+  # ADT-Tweak start
+  addComponents:
+  - type: RadioJobIconOverride
+    iconId: JobIconBorgEngineering
+  - type: LockingWhitelist
+    blacklist:
+      components:
+      - RoboticsConsole
+  # ADT-Tweak end
 
   # Visual
   inventoryTemplateId: borgShort
@@ -93,10 +112,17 @@
 # ADT-Tweak-End
   - BorgModuleAppraisal
   - ADTBorgModuleSalvage #ADT-Tweak
+  - ADTBorgModuleStorage # ADT-Tweak
 
   radioChannels:
   - Supply
   - Science
+
+  # ADT-Tweak start
+  addComponents:
+  - type: RadioJobIconOverride
+    iconId: JobIconBorgCargo
+  # ADT-Tweak end
 
   # Visual
   inventoryTemplateId: borgTall
@@ -127,6 +153,7 @@
 
   defaultModules:
 #  - BorgModulePrying
+  - ADTBorgModuleStorage # ADT-Tweak
   - BorgModuleTool # ADT-Tweak
   - BorgModuleCleaning
   - BorgModuleCustodial
@@ -134,6 +161,12 @@
   radioChannels:
   - Science
   - Service
+
+  # ADT-Tweak start
+  addComponents:
+  - type: RadioJobIconOverride
+    iconId: JobIconBorgService
+  # ADT-Tweak end
 
   # Visual
   inventoryTemplateId: borgShort
@@ -168,7 +201,8 @@
   # ADT-Tweak-Start: "MedborgModuleUpdate"
   - ADTBorgModuleChemical
   - BorgModuleTopicals
-  - ADTBorgModuleRescue
+  - BorgModuleRescue
+  - ADTBorgModuleStorage
   # ADT-Tweak-end
 
   radioChannels:
@@ -176,6 +210,10 @@
   - Medical
 
   addComponents:
+  # ADT-Tweak start
+  - type: RadioJobIconOverride
+    iconId: JobIconBorgMedical
+  # ADT-Tweak end
   - type: SolutionScanner
   - type: ShowHealthBars
     damageContainers:
@@ -225,6 +263,7 @@
 
   defaultModules:
 #  - BorgModulePrying
+  - ADTBorgModuleStorage # ADT-Tweak
   - BorgModuleTool
   - BorgModuleMusique
   - BorgModuleService
@@ -234,6 +273,12 @@
   radioChannels:
   - Science
   - Service
+
+  # ADT-Tweak start
+  addComponents:
+  - type: RadioJobIconOverride
+    iconId: JobIconBorgService
+  # ADT-Tweak end
 
   # Visual
   inventoryTemplateId: borgTall

@@ -228,6 +228,7 @@ public sealed partial class HumanoidProfileEditor
         UpdateSpeciesGuidebookIcon();
         UpdateBodyTypeControls(); // ADT-Tweak
         UpdateHeightControls(); // ADT-Tweak
+        UpdateBloodTypeControls(); // ADT-Tweak
         ReloadPreview();
     }
 

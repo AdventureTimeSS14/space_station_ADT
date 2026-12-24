@@ -6,6 +6,36 @@
   suffix: Empty
   components:
   - type: BloodPack
+    tube: ADT/Structures/Machines/Medical/iv_tube.png
+    ripDamage:
+      types:
+        Piercing: 5
+  - type: ADTReagentWhitelist
+    popup: adt-blood-pack-wrong-reagent
+    reagents:
+    - Blood
+    - InsectBlood
+    - CopperBlood
+    - AmmoniaBlood
+    - SulfurBlood
+    - ShadekinBlood
+    - ResomiBlood
+    - ADTCorelanderBlood
+    - ADTZessulsBlood
+    - Slime
+    - Sap
+    - Plasma
+    - Cryoxadone
+    - Saline
+    - ADTSyntheticBloodOxygen
+    - ADTSyntheticBloodNitrogen
+    machineBlacklist:
+      components:
+      - ChemMaster
+      - ADTChemMaster
+      - EnergyReagentDispenser
+      - ReagentGrinder
+      - Lathe
   - type: Sprite
     sprite: ADT/Objects/Medical/blood_pack.rsi
     layers:
@@ -13,6 +43,9 @@
       map: ["enum.SolutionContainerLayers.Fill"]
       visible: false
     - state: bloodpack
+    - state: blank
+      map: ["enum.BloodPackVisuals.Label"]
+      visible: false
   - type: Item
     sprite: ADT/Objects/Medical/blood_pack.rsi
   - type: SolutionManager
@@ -27,8 +60,6 @@
   - type: ExaminableSolution
     solution: pack
   - type: DrawableSolution
-    solution: pack
-  - type: InjectableSolution
     solution: pack
   - type: SolutionTransfer
     canChangeTransferAmount: true
@@ -69,10 +100,17 @@
 - type: entity
   parent: ADTBloodPackTransfusion
   id: ADTBloodPackTransfusionFull
-  name: blood pack
-  description: An empty blood pack ready to be filled.
+  name: O- blood pack
   suffix: Full
   components:
+  - type: Sprite
+    layers:
+    - state: bloodpack7
+      map: ["enum.SolutionContainerLayers.Fill"]
+      color: "#730000"
+    - state: bloodpack
+    - state: o-
+      map: ["enum.BloodPackVisuals.Label"]
   - type: SolutionManager
     solutions:
     - ADTBloodPackTransfusionFullSolution
@@ -118,3 +156,7 @@
       reagents:
       - ReagentId: Blood
         Quantity: 100
+        data:
+        - !type:ADTBloodTypeData
+          bloodType: OMinus
+          species: Human

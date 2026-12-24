@@ -3,7 +3,10 @@ using Content.Shared.Access.Components;
 using Content.Shared.ADT.Radio;
 using Content.Shared.ADT.Radio.Components;
 using Content.Shared.ADT.Radio.EntitySystems;
+using Content.Shared.ADT.Silicons.Borgs;
+using Content.Shared.Implants.Components;
 using Content.Shared.Inventory;
+using Content.Shared.Silicons.Borgs.Components;
 using Content.Shared.StatusIcon;
 using Robust.Shared.Containers;
 using Robust.Shared.GameObjects;
@@ -20,6 +23,12 @@ public sealed class ServerRadioJobIconSystem : SharedRadioJobIconSystem
 
         SubscribeLocalEvent<IdCardComponent, EntInsertedIntoContainerMessage>(OnIdCardInserted);
         SubscribeLocalEvent<IdCardComponent, EntRemovedFromContainerMessage>(OnIdCardRemoved);
+        SubscribeLocalEvent<BorgSwitchableTypeComponent, AfterBorgTypeSelectEvent>(OnBorgTypeSelected);
+    }
+
+    private void OnBorgTypeSelected(Entity<BorgSwitchableTypeComponent> ent, ref AfterBorgTypeSelectEvent args)
+    {
+        UpdateRadioJobIcon(ent.Owner);
     }
 
     private void OnIdCardInserted(EntityUid uid, IdCardComponent component, EntInsertedIntoContainerMessage args)
@@ -69,26 +78,50 @@ public sealed class ServerRadioJobIconSystem : SharedRadioJobIconSystem
         iconId = string.Empty;
         jobName = string.Empty;
 
-        if (!TryComp<InventoryComponent>(entity, out var _))
-            return false;
-
-        var enumerator = InventorySystem.GetSlotEnumerator(entity);
-        while (enumerator.NextItem(out var item, out var slot))
+        if (HasComp<InventoryComponent>(entity))
         {
-            if (slot == null || !Exists(item) || Deleted(item) || Terminating(item))
-                continue;
-
-            if (TryComp<VoiceMaskComponent>(item, out var voiceMask) && voiceMask.VoiceMaskJobIcon.HasValue)
+            var enumerator = InventorySystem.GetSlotEnumerator(entity);
+            while (enumerator.NextItem(out var item, out var slot))
             {
-                iconId = voiceMask.VoiceMaskJobIcon.Value;
-                jobName = Prototype.TryIndex<JobIconPrototype>(iconId, out var proto)
-                    ? proto.LocalizedJobName
-                    : Loc.GetString("voice-mask-job-icon-none");
-                return true;
+                if (slot != null && TryGetMaskJobIcon(item, out iconId, out jobName))
+                    return true;
             }
         }
 
+        if (!TryComp<ImplantedComponent>(entity, out var implanted))
+            return false;
+
+        foreach (var implant in implanted.ImplantContainer.ContainedEntities)
+        {
+            if (TryGetMaskJobIcon(implant, out iconId, out jobName))
+                return true;
+        }
+
         return false;
+    }
+
+    private bool TryGetMaskJobIcon(EntityUid mask, out string iconId, out string jobName)
+    {
+        iconId = string.Empty;
+        jobName = string.Empty;
+
+        if (TerminatingOrDeleted(mask))
+            return false;
+
+        if (!TryComp<VoiceMaskComponent>(mask, out var voiceMask) || !voiceMask.Active || voiceMask.VoiceMaskJobIcon == null)
+            return false;
+
+        iconId = voiceMask.VoiceMaskJobIcon.Value;
+        jobName = Prototype.TryIndex<JobIconPrototype>(iconId, out var proto)
+            ? proto.LocalizedJobName
+            : Loc.GetString("voice-mask-job-icon-none");
+        return true;
+    }
+
+    public void RefreshCachedJobIcon(EntityUid uid)
+    {
+        if (HasComp<RadioJobIconComponent>(uid))
+            UpdateRadioJobIcon(uid);
     }
 
     public void UpdateWearerRadioJobIcon(EntityUid voiceMaskUid)

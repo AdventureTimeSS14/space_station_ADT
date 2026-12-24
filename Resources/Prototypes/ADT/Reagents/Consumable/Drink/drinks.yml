@@ -594,7 +594,7 @@
     Bloodstream:
       effects:
       - !type:ModifyBloodLevel
-        amount: 2
+        amount: 0.2
       - !type:EvenHealthChange
         damage:
           Brute: -1

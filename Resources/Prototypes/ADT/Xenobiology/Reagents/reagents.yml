@@ -226,6 +226,7 @@
         - IPC
         - ADTShadowlingSpecies
         - ADTLesserShadowlingSpecies
+        - ADTSuperHuman
         conditions:
         - !type:ReagentCondition
           reagent: AdvancedMutationToxin

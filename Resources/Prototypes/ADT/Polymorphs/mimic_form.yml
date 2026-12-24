@@ -1,0 +1,18 @@
+- type: polymorph
+  id: ADTMimicForm
+  configuration:
+    entity: ADTMobMimicForm
+    forced: true
+    inventory: None
+    transferName: true
+    transferDamage: true
+    transferLanguageSpeaker: true
+    transferTTS: true
+    transferSpeechBarks: true
+    revertOnCrit: false
+    revertOnDeath: false
+    revertOnDelete: false
+    polymorphSound:
+      path: /Audio/ADT/Mobs/Bacteria/scream.ogg
+    polymorphPopup: adt-mimic-transform-popup
+    exitPolymorphPopup: null

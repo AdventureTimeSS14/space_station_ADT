@@ -63,6 +63,7 @@
   - RoleSurvivalNukie
   components:
   - type: NukeOperative
+  - type: StartingStrength # ADT-Tweak
   - type: NpcFactionMember
     factions:
     - Syndicate

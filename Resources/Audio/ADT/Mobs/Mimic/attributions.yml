@@ -1,0 +1,10 @@
+- files:
+  - step1.ogg
+  - step2.ogg
+  - step3.ogg
+  - step4.ogg
+  - step5.ogg
+  - step6.ogg
+  license: "CC-BY-SA-3.0"
+  copyright: "Taken from tgstation, hardclaw1-4 and woodclaw1-3 mixed together, repitched and trimmed"
+  source: "https://github.com/tgstation/tgstation/tree/2c71bb8e1e755844317bd7f9b942d1bcffdaea8e/sound/effects/footstep"

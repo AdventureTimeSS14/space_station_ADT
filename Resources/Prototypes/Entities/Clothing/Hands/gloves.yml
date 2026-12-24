@@ -309,12 +309,12 @@
     abilities:
     - components:
       - type: BatteryDrainer
-      - type: StunProvider
-        cooldown: 10
-        noPowerPopup: ninja-no-power
-        whitelist:
-          components:
-          - Stamina
+      # - type: StunProvider Пока уберем
+      #   cooldown: 10
+      #   noPowerPopup: ninja-no-power
+      #   whitelist:
+      #     components:
+      #     - Stamina
       - type: EmagProvider
         whitelist:
           components:

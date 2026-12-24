@@ -39,7 +39,7 @@ public sealed class BarbellBenchSystem : SharedBarbellBenchSystem
     [Dependency] private AlertsSystem _alerts = default!;
     [Dependency] private SharedVirtualItemSystem _virtualItem = default!;
     [Dependency] private StatusEffectsSystem _statusEffects = default!;
-    [Dependency] private TrainingProgressSystem _training = default!;
+    [Dependency] private StrengthSystem _strength = default!;
 
     private static readonly TimeSpan PinDuration = TimeSpan.FromSeconds(27);
     private static readonly TimeSpan PinnedTickInterval = TimeSpan.FromSeconds(1);
@@ -151,7 +151,7 @@ public sealed class BarbellBenchSystem : SharedBarbellBenchSystem
             _popup.PopupEntity(Loc.GetString(lift.EmoteLocSelf), performer, performer, PopupType.Medium);
         }
 
-        _training.AddTrainingProgress(performer, barbell);
+        _strength.TryExercise(performer, barbell);
     }
 
     private void UpdateReps(TimeSpan now)
