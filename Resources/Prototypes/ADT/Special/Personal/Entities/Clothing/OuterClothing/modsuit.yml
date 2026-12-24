@@ -1,0 +1,69 @@
+
+- type: entity
+  parent: ADTClothingModsuitBackBlueShield
+  id: ADTClothingModsuitBlueShieldKirill1004
+  name: blueshield MOD control unit
+  description: A lightweight NanoTrasen combat suit, with technology not at all stolen from the Syndicate, specifically for the Blue Shield Officer and the protection of his shielding body chapters. I assure you, all of this is ABSOLUTELY legal.
+  suffix: Personal, Kirill1004
+  components:
+  - type: Sprite
+    sprite: ADT/Special/Personal/Kirill1004/backblueshield.rsi
+  - type: ModSuit
+    fullyEnabledSound:
+      path: /Audio/ADT/Mecha/nominalnano.ogg
+    clothingPrototypes:
+      head: ADTClothingHeadHelmetModsuitBlueShieldKirill1004
+      gloves: ADTClothingHandsModsuitBso
+      outerClothing: ADTClothingOuterModsuitBodyBlueShieldKirill1004
+      shoes: ADTClothingModsuitBso
+    startingModules:
+      - ADTModsuitModStorageLarge
+      - ADTModsuitModLight
+      - ADTModsuitModJetpack
+      - ADTModsuitModEmpProtection
+      - ADTModsuitModIsulation
+
+- type: entity
+  parent: ADTClothingHeadHelmetModsuitBso
+  id: ADTClothingHeadHelmetModsuitBlueShieldKirill1004
+  categories: [ HideSpawnMenu ]
+  name: bso MOD helmet
+  description: A helmet for a MODsuit.
+  components:
+  - type: Sprite
+    sprite: ADT/Special/Personal/Kirill1004/capitanblueshieldhardsuithelmet.rsi
+    layers:
+    - state: icon
+    - state: light-overlay
+      visible: false
+      shader: unshaded
+      map: [ "light" ]
+  - type: ToggleableVisuals
+    spriteLayer: light
+    clothingVisuals:
+      head:
+      - state: equipped-HELMET-light
+        shader: unshaded
+  - type: Clothing
+    clothingVisuals:
+      head:
+      - state: equipped-HELMET
+      - state: equipped-HELMET-unshading
+        shader: unshaded
+
+- type: entity
+  parent: ADTClothingOuterModsuitBodyBso
+  id: ADTClothingOuterModsuitBodyBlueShieldKirill1004
+  categories: [ HideSpawnMenu ]
+  name: bso MOD chestplate
+  description: A chestplate for a MODsuit.
+  components:
+  - type: Sprite
+    sprite: ADT/Special/Personal/Kirill1004/capitanblueshieldhardsuit.rsi
+  - type: Clothing
+    equipDelay: 3
+    unequipDelay: 3
+    sprite: ADT/Special/Personal/Kirill1004/capitanblueshieldhardsuit.rsi
+    slots: [ OUTERCLOTHING ]
+    equipSound: /Audio/Mecha/mechmove03.ogg
+    unequipSound: /Audio/Mecha/mechmove03.ogg
