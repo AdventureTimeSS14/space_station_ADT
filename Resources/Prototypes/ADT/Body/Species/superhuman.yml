@@ -446,7 +446,7 @@
         Poison: -0.1
         Shock: -0.1
         Caustic: -0.02
-        Cellular: 0.1
+        Cellular: 0.25
   - type: Respirator
     damage:
       types:
