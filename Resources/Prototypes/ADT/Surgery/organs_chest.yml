@@ -14,7 +14,7 @@
           conditions:
             - !type:ClothingCondition
               inverted: true
-              slots: [ jumpsuit, outerClothing ]
+              slots: [ jumpsuit, outerClothing, underweart ]
           steps:
             - name: surgery-edge-chest-cut-label
               quality: Incision

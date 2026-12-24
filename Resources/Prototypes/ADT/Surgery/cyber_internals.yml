@@ -314,7 +314,7 @@
           conditions:
             - !type:ClothingCondition
               inverted: true
-              slots: [ jumpsuit, outerClothing ]
+              slots: [ jumpsuit, outerClothing, underweart ]
           steps:
             - name: surgery-edge-cyber-unscrew-label
               quality: Screwdriving
@@ -446,7 +446,7 @@
           conditions:
             - !type:ClothingCondition
               inverted: true
-              slots: [ jumpsuit, outerClothing ]
+              slots: [ jumpsuit, outerClothing, underwearb ]
           steps:
             - name: surgery-edge-cyber-unscrew-label
               quality: Screwdriving

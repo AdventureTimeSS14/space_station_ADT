@@ -14,7 +14,7 @@
           conditions:
             - !type:ClothingCondition
               inverted: true
-              slots: [ jumpsuit, outerClothing ]
+              slots: [ jumpsuit, outerClothing, underwearb ]
           steps:
             - name: surgery-edge-abdomen-cut-label
               quality: Incision

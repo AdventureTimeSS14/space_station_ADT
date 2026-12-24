@@ -162,7 +162,7 @@
               organId: Torso
             - !type:ClothingCondition
               inverted: true
-              slots: [ jumpsuit, outerClothing ]
+              slots: [ jumpsuit, outerClothing, underweart ]
           steps:
             - name: surgery-edge-limb-cut-label
               quality: Incision
