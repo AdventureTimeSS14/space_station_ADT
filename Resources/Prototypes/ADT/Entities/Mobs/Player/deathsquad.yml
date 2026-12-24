@@ -50,9 +50,18 @@
   id: ADTMobDeathSquadMiniGunner
   parent: ADTMobDeathSquadBase
   components:
-    - type: Loadout
-      prototypes: [ ADTDeathSquadGearMiniGunner ]
-      roleLoadout: [ RoleSurvivalEVA ]
+  - type: Loadout
+    prototypes: [ ADTDeathSquadGearMiniGunner ]
+    roleLoadout: [ RoleSurvivalEVA ]
+  - type: GhostRole
+    name: ghost-role-information-Death-Squad-minigunner-name
+    description: ghost-role-information-Death-Squad-description
+    rules: ghost-role-information-Death-Squad-rules
+    raffle:
+      settings: short
+    mindRoles:
+    - MindRoleGhostRoleFamiliar
+    job: DeathSquad
 
 - type: startingGear
   id: ADTDeathSquadGearMiniGunner
@@ -62,7 +71,6 @@
     mask: ClothingMaskGasDeathSquad
     eyes: ADTClothingEyesGlassesSunglassesDeathSquad
     ears: ClothingHeadsetAltCentCom
-    neck: ADTClothingBeltHolsterN1984Fill
     gloves: ClothingHandsGlovesCombat
     outerClothing: ClothingOuterHardsuitDeathsquad
     shoes: ClothingShoesBootsMagAdv
@@ -72,11 +80,8 @@
     belt: ADTClothingWarBeltDeathSquadFilled
   storage:
     back:
-    - WeaponPulsePistol
     - SpeedLoaderMagnumAP
     - SpeedLoaderMagnumAP
-    - EnergySword
-    - EnergyShield
     - ToolDebug # spanish army knife
     - ADTSyringeCaseAltCombatMed
     - ADTSyringeCaseAltAirloss
@@ -93,43 +98,52 @@
   id: ADTMobDeathSquadPaladine
   parent: ADTMobDeathSquadBase
   components:
-    - type: Loadout
-      prototypes: [ ADTDeathSquadGearPaladine ]
-      roleLoadout: [ RoleSurvivalEVA ]
-    - type: Chaplain
-      statusIcon: ChaplainFaction
-      faith: 25
-      maxFaith: 25
-      baseRegen: 2
-      regenDelay: 20
-      maxFollowers: 0
-      believerCost: 2
-      makeBelieverDuration: 4.7
-      shieldCost: 3.3
-      shieldDuration: 90
-      exorcismCost: 2
-      exorcismDamage:
-        types:
-          Holy: 22.5
-      exorcismSuppression: 37.5
-      exorcismSlowdown: 6
-      exorcismSlowdownMultiplier: 0.33
-      blessingCost: 1.3
-      blessingHeal:
-        groups:
-          Brute: -22.5
-          Burn: -22.5
-      revenantDamage: 75
-      revenantSelfDamage: 15
-      actions:
-      - ActionChaplainHolyShield
-      - ActionChaplainHolyWater
-      - ActionChaplainExorcism
-      - ActionChaplainBlessing
-      - ADTActionCrusaderKnock
-    - type: BibleUser
-    - type: Crusader
-      master: true
+  - type: Loadout
+    prototypes: [ ADTDeathSquadGearPaladine ]
+    roleLoadout: [ RoleSurvivalEVA ]
+  - type: Chaplain
+    statusIcon: ChaplainFaction
+    faith: 25
+    maxFaith: 25
+    baseRegen: 2
+    regenDelay: 20
+    maxFollowers: 0
+    believerCost: 2
+    makeBelieverDuration: 4.7
+    shieldCost: 3.3
+    shieldDuration: 90
+    exorcismCost: 2
+    exorcismDamage:
+      types:
+        Holy: 22.5
+    exorcismSuppression: 37.5
+    exorcismSlowdown: 6
+    exorcismSlowdownMultiplier: 0.33
+    blessingCost: 1.3
+    blessingHeal:
+      groups:
+        Brute: -22.5
+        Burn: -22.5
+    revenantDamage: 75
+    revenantSelfDamage: 15
+    actions:
+    - ActionChaplainHolyShield
+    - ActionChaplainHolyWater
+    - ActionChaplainExorcism
+    - ActionChaplainBlessing
+    - ADTActionCrusaderKnock
+  - type: BibleUser
+  - type: Crusader
+    master: true
+  - type: GhostRole
+    name: ghost-role-information-Death-Squad-paladine-name
+    description: ghost-role-information-Death-Squad-description
+    rules: ghost-role-information-Death-Squad-rules
+    raffle:
+      settings: short
+    mindRoles:
+    - MindRoleGhostRoleFamiliar
+    job: DeathSquad
 
 - type: startingGear
   id: ADTDeathSquadGearPaladine
@@ -145,23 +159,17 @@
     shoes: ClothingShoesBootsMagAdv
     id: DeathsquadPDA
     pocket1: DoubleEmergencyOxygenTankFilled
-    pocket2: WeaponRevolverMatebaAP
-    belt: ADTClothingWarBeltDeathSquadFilled
+    pocket2: ADTWeaponsTacticalAxeDeathsquad
+    belt: ADTHeavyShieldDeathSquad
   storage:
     back:
-    - WeaponPulsePistol
-    - WeaponRevolverMatebaAP
-    - SpeedLoaderMagnumAP
-    - SpeedLoaderMagnumAP
-    - EnergySword
-    - EnergyShield
     - ToolDebug # spanish army knife
     - ADTSyringeCaseAltCombatMed
     - ADTSyringeCaseAltAirloss
     - ADTSyringeCaseAltStabilizide
     - WelderExperimental
     - Hypospray
-    - ADTWeaponsTacticalAxe
+    - ADTWeaponsTacticalAxeDeathsquad
     - ADTMedkitERTFilled
     - ADTFultonDeathSquad
   inhand:
@@ -171,9 +179,18 @@
   id: ADTMobDeathSquadPulseRifle
   parent: ADTMobDeathSquadBase
   components:
-    - type: Loadout
-      prototypes: [ ADTDeathSquadGearPulseRifle ]
-      roleLoadout: [ RoleSurvivalEVA ]
+  - type: Loadout
+    prototypes: [ ADTDeathSquadGearPulseRifle ]
+    roleLoadout: [ RoleSurvivalEVA ]
+  - type: GhostRole
+    name: ghost-role-information-Death-Squad-scout-name
+    description: ghost-role-information-Death-Squad-description
+    rules: ghost-role-information-Death-Squad-rules
+    raffle:
+      settings: short
+    mindRoles:
+    - MindRoleGhostRoleFamiliar
+    job: DeathSquad
 
 - type: startingGear
   id: ADTDeathSquadGearPulseRifle
@@ -189,14 +206,12 @@
     shoes: ClothingShoesBootsMagAdv
     id: DeathsquadPDA
     pocket1: DoubleEmergencyOxygenTankFilled
-    pocket2: WeaponRevolverMatebaAP
+    pocket2: ADTWeaponPulsePistolDeathsquad
     belt: ADTClothingWarBeltDeathSquadFilled
   storage:
     back:
-    - WeaponPulsePistol
-    - WeaponRevolverMatebaAP
-    - SpeedLoaderMagnumAP
-    - SpeedLoaderMagnumAP
+    - ADTWeaponPulsePistolDeathsquad
+    - ADTWeaponPulsePistolDeathsquad
     - EnergySword
     - EnergyShield
     - ToolDebug # spanish army knife
@@ -215,9 +230,18 @@
   id: ADTMobDeathSquadGrenader
   parent: ADTMobDeathSquadBase
   components:
-    - type: Loadout
-      prototypes: [ ADTDeathSquadGearGrenader ]
-      roleLoadout: [ RoleSurvivalEVA ]
+  - type: Loadout
+    prototypes: [ ADTDeathSquadGearGrenader ]
+    roleLoadout: [ RoleSurvivalEVA ]
+  - type: GhostRole
+    name: ghost-role-information-Death-Squad-grenadier-name
+    description: ghost-role-information-Death-Squad-description
+    rules: ghost-role-information-Death-Squad-rules
+    raffle:
+      settings: short
+    mindRoles:
+    - MindRoleGhostRoleFamiliar
+    job: DeathSquad
 
 - type: startingGear
   id: ADTDeathSquadGearGrenader
@@ -237,12 +261,9 @@
     belt: ADTClothingWarBeltDeathSquadGrenaderFilled
   storage:
     back:
-    - WeaponPulsePistol
-    - WeaponRevolverMatebaAP
     - SpeedLoaderMagnumAP
     - SpeedLoaderMagnumAP
     - EnergySword
-    - EnergyShield
     - ToolDebug # spanish army knife
     - ADTSyringeCaseAltCombatMed
     - ADTSyringeCaseAltAirloss
@@ -262,9 +283,18 @@
   id: ADTMobDeathSquadCommandos
   parent: ADTMobDeathSquadBase
   components:
-    - type: Loadout
-      prototypes: [ ADTDeathSquadGearCommandos ]
-      roleLoadout: [ RoleSurvivalEVA ]
+  - type: Loadout
+    prototypes: [ ADTDeathSquadGearCommandos ]
+    roleLoadout: [ RoleSurvivalEVA ]
+  - type: GhostRole
+    name: ghost-role-information-Death-Squad-commandos-name
+    description: ghost-role-information-Death-Squad-description
+    rules: ghost-role-information-Death-Squad-rules
+    raffle:
+      settings: short
+    mindRoles:
+    - MindRoleGhostRoleFamiliar
+    job: DeathSquad
 
 - type: startingGear
   id: ADTDeathSquadGearCommandos
@@ -288,8 +318,6 @@
     - WeaponPulsePistol
     - SpeedLoaderMagnumAP
     - SpeedLoaderMagnumAP
-    - EnergySword
-    - EnergyShield
     - ToolDebug # spanish army knife
     - ADTSyringeCaseAltCombatMed
     - ADTSyringeCaseAltAirloss

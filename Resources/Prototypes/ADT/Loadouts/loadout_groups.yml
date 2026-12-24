@@ -432,6 +432,15 @@
   - ADTBlueshieldDuffel
 
 - type: loadoutGroup
+  id: ADTBlueshieldBelt
+  name: loadout-group-blueshield-belt
+  minLimit: 1
+  maxLimit: 1
+  loadouts:
+  - ADTBlueshieldBelt
+  - ADTBlueshieldBeltWebbing
+
+- type: loadoutGroup
   id: ADTBlueshieldOuterClothing
   name: loadout-group-blueshield-outer-clothing
   minLimit: 1
