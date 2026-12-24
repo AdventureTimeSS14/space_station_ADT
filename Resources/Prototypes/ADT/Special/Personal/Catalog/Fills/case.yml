@@ -480,12 +480,12 @@
     containers:
       storagebase: !type:AllSelector
         children:
-        - id: ADTClothingOuterArmorKirill1004BlueShield
-        - id: ADTClothingMaskKirill1004BlueShield
+        - id: ADTClothingOuterArmorBlueShieldKirill1004
+        - id: ADTClothingMaskBlueShieldKirill1004
         - id: ADTClothingHeadBeretBlueshieldKirill1004
         - id: ADTClothingHeadCapBlueshieldKirill1004
-        - id: ADTClothingEyesHudKirill1004Blueshield
-        - id: ADTClothingNeckKirill1004BlueShield
+        - id: ADTClothingEyesHudBlueshieldKirill1004
+        - id: ADTClothingNeckBlueShieldKirill1004
         - id: ADTBlueshieldVoucherKirill1004
         - id: ADTSpawnCubeKirill1004Belt
 
@@ -504,7 +504,7 @@
     typeDrop: Rocket
   - type: Construction
     graph: ADTBlueShieldVoucherTransforms
-    node: target
+    node: icon
 
 - type: thiefBackpackSet
   id: ADTDevilsModsuitKirill1004
@@ -514,7 +514,7 @@
     sprite: ADT/Special/Personal/Kirill1004/backblueshield.rsi
     state: icon
   content:
-  - ADTClothingModsuitKirill1004BlueShield
+  - ADTClothingModsuitBlueShieldKirill1004
 
 - type: thiefBackpackSet
   id: ADTDevilsHardsuitKirill1004
@@ -524,4 +524,4 @@
     sprite: ADT/Special/Personal/Kirill1004/capitanblueshieldhardsuit.rsi
     state: icon
   content:
-  - ADTClothingOuterHardsuitKirill1004BlueShield
+  - ADTClothingOuterHardsuitBlueShieldKirill1004
