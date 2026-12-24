@@ -52,3 +52,18 @@ reagent-effect-guidebook-vampire-garlic =
         [1] Ослабляет
        *[other] ослабляют
     } вампиров-неклассиков: роняет с ног и вызывает дрожь
+reagent-effect-guidebook-adt-cure-disease =
+    { $chance ->
+        [1] Излечивает
+       *[other] излечивают
+    } болезнь { $disease }
+reagent-effect-guidebook-adt-contract-disease =
+    { $chance ->
+        [1] Заражает
+       *[other] заражают
+    } болезнью { $disease }
+reagent-effect-guidebook-adt-cure-zombie =
+    { $chance ->
+        [1] Возвращает
+       *[other] возвращают
+    } обратившегося зомби в человека

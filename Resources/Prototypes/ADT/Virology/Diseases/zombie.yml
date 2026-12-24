@@ -1,0 +1,89 @@
+- type: adtDisease
+  id: ADTDiseaseZombie
+  parent: ADTBaseVirus
+  name: adt-disease-zombie
+  description: adt-disease-zombie-desc
+  agent: adt-disease-agent-zombie
+  cureText: adt-disease-zombie-cure
+  maxStages: 6
+  stageProb: 4.2
+  visibility: HiddenHud, HiddenScanner, Undetectable
+  deadStageProb: 25
+  spread: Bites, Blood
+  permeability: 0.5
+  severity: Biohazard
+  canProgressInDead: true
+  canContractDead: true
+  canImmunity: false
+  ignoreImmunity: true
+  noVaccine: true
+  announce: false
+  infectable:
+    components:
+    - MobState
+  notInfectable:
+    components:
+    - ZombieImmune
+  preventedBy:
+  - ADTStatusEffectZombieProtection
+  serumPool:
+  - Dermaline
+  - DexalinPlus
+  - Arithrazine
+  - Leporazine
+  - Phalanximine
+  - Cryoxadone
+  - Insuzine
+  - TranexamicAcid
+  - Haloperidol
+  - Romerodone
+  serums:
+  - reagent: Ambuzol
+    components: 3
+    dose: 15
+    doses: 3
+  - reagent: AmbuzolPlus
+    components: 6
+    dose: 5
+    doses: 3
+    dispersalAmount: 60
+  stages:
+  - minStage: 2
+    maxStage: 5
+    effects:
+    - !type:PopupMessage
+      type: Local
+      visualType: MediumCaution
+      messages: [ zombie-infection-warning, zombie-infection-underway ]
+      probability: 0.05
+  - minStage: 3
+    maxStage: 5
+    effects:
+    - !type:Emote
+      emote: Cough
+      showInChat: true
+      probability: 0.05
+  - minStage: 3
+    maxStage: 3
+    effects:
+    - !type:HealthChange
+      damage:
+        types:
+          Poison: 0.5
+  - minStage: 4
+    maxStage: 4
+    effects:
+    - !type:HealthChange
+      damage:
+        types:
+          Poison: 1
+  - minStage: 5
+    maxStage: 5
+    effects:
+    - !type:HealthChange
+      damage:
+        types:
+          Poison: 1.5
+  - minStage: 6
+    effects:
+    - !type:ADTZombify

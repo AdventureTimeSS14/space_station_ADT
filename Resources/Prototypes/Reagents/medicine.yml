@@ -869,18 +869,27 @@
   metabolisms:
     Bloodstream:
       effects:
-        - !type:CureZombieInfection
+        - !type:ADTCureDiseases # ADT-Tweak
+          disease: ADTDiseaseZombie # ADT-Tweak
           conditions:
             - !type:ReagentCondition
               reagent: Ambuzol
-              min: 15
+              min: 10 # ADT-Tweak
+        # ADT-Tweak-Start
+        - !type:ADTCureZombie
+          conditions:
+          - !type:ReagentCondition
+            reagent: Ambuzol
+            min: 10
+        # ADT-Tweak-End
     Digestion:
       effects:
-        - !type:CureZombieInfection
+        - !type:ADTCureDiseases # ADT-Tweak
+          disease: ADTDiseaseZombie # ADT-Tweak
           conditions:
             - !type:ReagentCondition
               reagent: Ambuzol
-              min: 15
+              min: 10 # ADT-Tweak
 
 - type: reagent
   id: AmbuzolPlus
@@ -892,21 +901,45 @@
   color: "#1274b5"
   metabolisms:
     Bloodstream:
+      metabolismRate: 0.01 # ADT-Tweak
       effects:
-        - !type:CureZombieInfection
-          innoculate: true
+        - !type:ADTCureDiseases # ADT-Tweak
+          disease: ADTDiseaseZombie # ADT-Tweak
           conditions:
             - !type:ReagentCondition
               reagent: AmbuzolPlus
               min: 5
+        # ADT-Tweak-Start
+        - !type:ADTCureZombie
+          conditions:
+          - !type:ReagentCondition
+            reagent: AmbuzolPlus
+            min: 5
+        - !type:ModifyStatusEffect
+          effectProto: ADTStatusEffectZombieProtection
+          time: 1800
+          conditions:
+          - !type:ReagentCondition
+            reagent: AmbuzolPlus
+            min: 5
+        # ADT-Tweak-End
     Digestion:
       effects:
-      - !type:CureZombieInfection
-        innoculate: true
+      - !type:ADTCureDiseases # ADT-Tweak
+        disease: ADTDiseaseZombie # ADT-Tweak
         conditions:
         - !type:ReagentCondition
           reagent: AmbuzolPlus
           min: 5
+      # ADT-Tweak-Start
+      - !type:ModifyStatusEffect
+        effectProto: ADTStatusEffectZombieProtection
+        time: 1800
+        conditions:
+        - !type:ReagentCondition
+          reagent: AmbuzolPlus
+          min: 5
+      # ADT-Tweak-End
 
 - type: reagent
   id: PulpedBananaPeel

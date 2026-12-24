@@ -517,7 +517,11 @@
   metabolisms:
     Bloodstream:
       effects:
-        - !type:CauseZombieInfection
+        # ADT-Tweak-Start
+        - !type:ADTContractDisease
+          disease: ADTDiseaseZombie
+          hidden: true
+        # ADT-Tweak-End
           conditions:
             - !type:ReagentCondition
               reagent: Romerol

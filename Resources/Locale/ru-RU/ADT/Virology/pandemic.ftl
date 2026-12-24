@@ -49,3 +49,21 @@ adt-pandemic-form-responsibility = Вирусолог несёт ответст�
 adt-pandemic-form-label = выпуск вируса «{ $name }»
 adt-pandemic-symptom-stats = Уровень: { $level } | Скрытность: { $stealth } | Устойчивость: { $resistance } | Скорость стадий: { $stageSpeed } | Заразность: { $transmittable } | Тяжесть: { $severity }
 adt-disease-viewer-verb = Сканировать кровь
+
+adt-pandemic-scan = Сканировать
+adt-pandemic-scan-done = Состав открыт
+adt-pandemic-scan-studied = Кровь уже изучена
+adt-pandemic-scan-no-blood = Для сканирования нужно { $amount } ед. крови ещё не изученного заражённого.
+adt-pandemic-scan-found = Найден компонент сыворотки { $name }.
+
+adt-pandemic-serum-composition = Состав сыворотки, открыто { $known } из { $limit }
+adt-pandemic-serum-recipe =
+    { CAPITALIZE($name) }, первые { $count } { $count ->
+        [one] компонент
+        [few] компонента
+       *[other] компонентов
+    } по { $amount } ед. и { $blood } ед. заражённой крови
+adt-pandemic-serum-create = Создать
+adt-pandemic-serum-disperse = Распылить сыворотку
+adt-pandemic-dispersal-started = ПанД.Е.М.И.К готовится выпустить облако сыворотки.
+adt-pandemic-dispersal-announcement = Начата подготовка к распылению сыворотки рядом с локацией { $location }. Распыление начнётся через { $seconds } секунд.
