@@ -66,7 +66,7 @@
   name: stack-adt-medical-splint
   icon: { sprite: ADT/Objects/Specific/Medical/splints.rsi, state: medical }
   spawn: ADTMedicalSplint1
-  maxCount: 10
+  maxCount: 6
 
 - type: stack
   id: ADTMakeshiftSplint

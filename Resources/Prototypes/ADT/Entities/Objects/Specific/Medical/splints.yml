@@ -29,7 +29,7 @@
     otherDelay: 3
   - type: Stack
     stackType: ADTMedicalSplint
-    count: 5
+    count: 6
   - type: StackPrice
     price: 20
 
