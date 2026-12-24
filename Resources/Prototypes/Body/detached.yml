@@ -14,4 +14,8 @@
   - type: Item
   - type: InteractionOutline
   - type: InputMover
-  - type: ADTDetachedLimb # ADT-Tweak
+  # ADT-Tweak start
+  - type: ADTDetachedLimb
+  - type: Physics
+    bodyType: KinematicController
+  # ADT-Tweak end
