@@ -62,6 +62,8 @@ public sealed partial class SurgerySystem : SharedSurgerySystem
         var beforeInteract = new[] { typeof(WiresSystem), typeof(EncryptionKeySystem), typeof(RepairableSystem) };
         SubscribeLocalEvent<OperatedComponent, InteractUsingEvent>(OnInteractUsing, before: beforeInteract);
         SubscribeLocalEvent<BodyComponent, InteractUsingEvent>(OnBodyInteractUsing, before: beforeInteract);
+
+        InitializeCancel();
     }
 
     private void OnAfterInteract(EntityUid uid, SurgeryToolComponent component, AfterInteractEvent args)
@@ -110,6 +112,9 @@ public sealed partial class SurgerySystem : SharedSurgerySystem
             return;
 
         args.Handled = true;
+
+        if (TryStartCancel(args.User, ent, args.Used))
+            return;
 
         OpenGraphChoice(args.User, ent);
     }
