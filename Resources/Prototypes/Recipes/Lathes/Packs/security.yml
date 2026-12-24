@@ -135,6 +135,30 @@
   # - SpeedLoaderMagnumUranium # ADT-Tweak - вырезан крафт урановых патронов
   - ADTSpeedLoaderMagnumLesserIncendiary # ADT tweak
   # - ADTSpeedLoaderMagnumLesserUranium # ADT tweak # ADT-Tweak - вырезан крафт урановых патронов
+  - MagazineBoxPistolHP
+  - MagazineBoxPistolFMJ
+  - MagazineBoxPistolAP
+  - MagazineBoxMagnumHP
+  - MagazineBoxMagnumFMJ
+  - MagazineBoxMagnumAP
+  - MagazineBoxLightRifleHP
+  - MagazineBoxLightRifleFMJ
+  - MagazineBoxLightRifleAP
+  - MagazineBoxRifleHP
+  - MagazineBoxRifleFMJ
+  - MagazineBoxRifleAP
+  - MagazinePistolHP
+  - MagazinePistolFMJ
+  - MagazinePistolAP
+  - MagazineLightRifleHP
+  - MagazineLightRifleFMJ
+  - MagazineLightRifleAP
+  - MagazineRifleHP
+  - MagazineRifleFMJ
+  - MagazineRifleAP
+  - SpeedLoaderMagnumHP
+  - SpeedLoaderMagnumFMJ
+  - SpeedLoaderMagnumAP
 
 - type: latheRecipePack
   id: SecurityWeapons

@@ -1,0 +1,5 @@
+- type: !PartialOnly entity
+  id: WeaponRifleLecter
+  components:
+  - type: Gun
+    fireRate: 6

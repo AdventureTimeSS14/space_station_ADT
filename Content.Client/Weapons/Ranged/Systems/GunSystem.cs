@@ -3,9 +3,15 @@ using Content.Shared.Vehicle.Components; // ADT-Tweak
 using System.Numerics;
 using Content.Client.Animations;
 using Content.Client.Clickable;
+using Content.Client.DisplacementMap;
 using Content.Client.Items;
 using Content.Client.Weapons.Ranged.Components;
+using Content.Shared.ADT.CCVar;
+using Content.Shared.ADT.Combat.Ranged.Pierce;
+using Content.Shared.ADT.Effects;
 using Content.Shared.ADT.Hallucinations.Components;
+using Content.Shared.ADT.Utility;
+using Content.Shared.ADT.Weapons.Hitscan.Events;
 using Content.Shared.Camera;
 using Content.Shared.CCVar;
 using Content.Shared.CombatMode;
@@ -13,6 +19,7 @@ using Content.Shared.Damage;
 using Content.Shared.Mech.Components;
 using Content.Shared.Mech.Equipment.Components;
 using Content.Shared._RMC14.Weapons.Ranged.Flamer; // ADT-Tweak
+using Content.Shared.Mobs.Components;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Physics;
 using Content.Shared.Weapons.Hitscan.Components;
@@ -35,6 +42,8 @@ using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Physics;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Random;
+using Robust.Shared.Timing;
 using Robust.Shared.Utility;
 using SharedGunSystem = Content.Shared.Weapons.Ranged.Systems.SharedGunSystem;
 using TimedDespawnComponent = Robust.Shared.Spawners.TimedDespawnComponent;
@@ -51,6 +60,7 @@ public sealed partial class GunSystem : SharedGunSystem
     [Dependency] private IOverlayManager _overlayManager = default!;
     [Dependency] private IPlayerManager _player = default!;
     [Dependency] private IConfigurationManager _cfg = default!;
+    [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] private AnimationPlayerSystem _animPlayer = default!;
     [Dependency] private SharedRMCFlamerSystem _rmcFlamer = default!; // ADT-Tweak
     [Dependency] private ClickableSystem _clickable = default!;
@@ -60,8 +70,14 @@ public sealed partial class GunSystem : SharedGunSystem
     [Dependency] private SharedTransformSystem _xform = default!;
     [Dependency] private SpriteSystem _sprite = default!;
     [Dependency] private SpriteTreeSystem _spriteTree = default!;
+    [Dependency] private DisplacementMapSystem _displacement = default!;
+    [Dependency] private IRobustRandom _random = default!;
 
     public static readonly EntProtoId HitscanProto = "HitscanEffect";
+    public const string ImpactProto = "ImpactEffect";
+    public const string BulletHoleProto = "BulletHoleEffect";
+    public const string SparksProto = "ImpactSparksEffect";
+    private DisplacementEffect _displacementEffect = null!;
     private GunTargetEntityComparer _comparer = default!;
 
     public bool SpreadOverlay
@@ -93,6 +109,9 @@ public sealed partial class GunSystem : SharedGunSystem
     }
 
     private bool _spreadOverlay;
+    private bool _tracesEnabled = true;
+    private bool _holesEnabled = true;
+    private bool _sparksEnabled = true;
 
     public override void Initialize()
     {
@@ -103,12 +122,25 @@ public sealed partial class GunSystem : SharedGunSystem
 
         // Plays animated effects on the client.
         SubscribeNetworkEvent<HitscanEvent>(OnHitscan);
+        _cfg.OnValueChanged(ADTCCVars.TracesEnabled, OnTracesEnabledChanged, true);
+        _displacementEffect = _proto.Index<DisplacementEffect>("displacementEffect");
 
         InitializeMagazineVisuals();
-        InitializeSpentAmmo();
+// ADT-Tweak Start
+//         InitializeSpentAmmo();
+// ADT-Tweak End
+        InitializePrediction();
 
         _comparer = new GunTargetEntityComparer();
     }
+
+    public override void Shutdown()
+    {
+        _cfg.UnsubValueChanged(ADTCCVars.TracesEnabled, OnTracesEnabledChanged);
+        base.Shutdown();
+    }
+
+    private void OnTracesEnabledChanged(bool enabled) => _tracesEnabled = enabled;
 
 
     private void OnMuzzleFlash(MuzzleFlashEvent args)
@@ -120,14 +152,32 @@ public sealed partial class GunSystem : SharedGunSystem
 
     private void OnHitscan(HitscanEvent ev)
     {
-        // ALL I WANT IS AN ANIMATED EFFECT
+// ADT-Tweak Start
+//         // ALL I WANT IS AN ANIMATED EFFECT
+//
+//         // TODO EFFECTS
+//         // This is very jank
+//         // because the effect consists of three unrelatd entities, the hitscan beam can be split appart.
+//         // E.g., if a grid rotates while part of the beam is parented to the grid, and part of it is parented to the map.
+//         // Ideally, there should only be one entity, with one sprite that has multiple layers
+//         // Or at the very least, have the other entities parented to the same entity to make sure they stick together.
+// ADT-Tweak End
+        // Starlight Shooting 2.0 multi-segment traces
+        if (ev.Traces is { Count: > 0 } traces)
+        {
+            var skip = TryConsumePredictedHitscan(ev);
+            if (skip == 0 && IsOwnPredictedShot(ev))
+                PlayPredictedImpactSound(ev);
+            var delay = 0f;
+            for (var i = skip; i < traces.Count; i++)
+                delay = FireTraceEffect(ev, delay, traces[i]);
+            return;
+        }
 
-        // TODO EFFECTS
-        // This is very jank
-        // because the effect consists of three unrelatd entities, the hitscan beam can be split appart.
-        // E.g., if a grid rotates while part of the beam is parented to the grid, and part of it is parented to the map.
-        // Ideally, there should only be one entity, with one sprite that has multiple layers
-        // Or at the very least, have the other entities parented to the same entity to make sure they stick together.
+        // Legacy sprite list (BSA / lasers)
+        if (ev.Sprites is null || !_tracesEnabled)
+            return;
+
         foreach (var a in ev.Sprites)
         {
             if (a.Sprite is not SpriteSpecifier.Rsi rsi)
@@ -152,11 +202,17 @@ public sealed partial class GunSystem : SharedGunSystem
             _sprite.SetScale((ent, sprite), new Vector2(a.Distance, 1f));
             sprite[EffectLayers.Unshaded].Visible = true;
 
-            var lifetime = ev.Lifetime > 0f ? ev.Lifetime : 0.48f; // ADT-Tweak BSA
+// ADT-Tweak Start
+//             var lifetime = ev.Lifetime > 0f ? ev.Lifetime : 0.48f; // ADT-Tweak BSA
+// ADT-Tweak End
+            var lifetime = ev.Lifetime > 0f ? ev.Lifetime : 0.48f;
 
             var anim = new Animation()
             {
-                Length = TimeSpan.FromSeconds(lifetime), // ADT-Tweak BSA
+// ADT-Tweak Start
+//                 Length = TimeSpan.FromSeconds(lifetime), // ADT-Tweak BSA
+// ADT-Tweak End
+                Length = TimeSpan.FromSeconds(lifetime),
                 AnimationTracks =
                 {
                     new AnimationTrackSpriteFlick()
@@ -174,21 +230,282 @@ public sealed partial class GunSystem : SharedGunSystem
         }
     }
 
+// ADT-Tweak Start
+//     public override void Update(float frameTime)
+// ADT-Tweak End
+    /// <summary>
+    /// Starlight FireEffect. Beam, bullet head and impact use the same timings as upstream.
+    /// </summary>
+    private float FireTraceEffect(HitscanEvent visuals, float delay, HitscanTrace trace, PredictedHitscanEffects? predicted = null)
+    {
+        _recordingEffects = predicted;
+        // The real bullet speed is so high that the bullet isn't visible at all. So, let's slow it down 5x.
+        var length = trace.Distance / (visuals.Speed / 5000);
+        if (trace.MuzzleCoordinates is { } muzzleCoordinates)
+        {
+            if (visuals.MuzzleFlash is { } muzzle && (_tracesEnabled || visuals.Bullet is null))
+                RenderFlash(muzzleCoordinates, trace.Angle, muzzle, 1f, false, false, length, delay);
+
+            if (visuals.Bullet is { } bullet)
+                RenderBullet(muzzleCoordinates, trace.Angle, bullet, trace.Distance - 1.5f, length, delay);
+        }
+
+        if (visuals.TravelFlash is { } travel && trace.TravelCoordinates is { } travelCoordinates && (_tracesEnabled || visuals.Bullet is null))
+            RenderFlash(travelCoordinates, trace.Angle, travel, trace.Distance - 1.5f, true, false, length, delay);
+
+        delay += length;
+        _recordingEffects = null;
+
+        if ((visuals.ImpactFlash is not null || trace.ImpactedEnt is not null) && (_tracesEnabled || visuals.Bullet is null))
+            Timer.Spawn((int) delay, () =>
+            {
+                if (predicted?.Cancelled == true)
+                    return;
+
+                _recordingEffects = predicted;
+                if (visuals.ImpactFlash is { } impact)
+                    RenderFlash(trace.ImpactCoordinates, trace.Angle, impact, 1f, false, true, length, delay);
+
+                if (trace.ImpactedEnt is { } netEnt && GetEntity(netEnt) is { Valid: true } ent)
+                    RenderDisplacements(GetCoordinates(trace.ImpactCoordinates), trace.Angle, ent);
+                _recordingEffects = null;
+            });
+
+        return delay;
+    }
+
+    private void RenderDisplacements(EntityCoordinates coords, Angle angle, EntityUid target)
+    {
+        if (!TryComp<SpriteComponent>(target, out var sprite)
+            || !TryComp(coords.EntityId, out TransformComponent? relativeXform))
+            return;
+
+        if (!sprite.AllLayers.TryFirstOrDefault(x => (x.ActualRsi ?? x.Rsi) != null && x.RsiState != null, out var layer))
+            return;
+
+        if (layer.PixelSize.X != 32 || layer.PixelSize.Y != 32)
+            return;
+
+        var ent = Spawn(ImpactProto, coords);
+        RecordPredictedEffect(ent);
+        var spriteComp = Comp<SpriteComponent>(ent);
+
+        var xform = Transform(ent);
+        var targetWorldRot = angle + _xform.GetWorldRotation(relativeXform);
+        var delta = targetWorldRot - _xform.GetWorldRotation(xform);
+        _xform.SetLocalRotationNoLerp(ent, xform.LocalRotation + delta, xform);
+
+        _sprite.LayerSetRsi((ent, spriteComp), "unshaded", (layer!.ActualRsi ?? layer.Rsi)!);
+        _sprite.LayerSetRsiState((ent, spriteComp), "unshaded", layer.RsiState);
+        spriteComp["unshaded"].Visible = true;
+        _displacement.TryAddDisplacement(_displacementEffect.Displacement, (ent, spriteComp), 0, "unshaded", out _);
+
+        if (_holesEnabled && !HasComp<MobStateComponent>(target))
+        {
+            var radians = MathF.PI / 180f * (float) angle.Degrees;
+            var holeCoords = coords.Offset(new Vector2(MathF.Cos(radians), MathF.Sin(radians)) * _random.NextFloat(0f, 0.5f));
+            RecordPredictedEffect(Spawn(BulletHoleProto, holeCoords));
+        }
+
+        if (_sparksEnabled
+            && TryComp<PierceableComponent>(target, out var pierceable)
+            && pierceable.Level >= PierceLevel.Metal)
+            RecordPredictedEffect(Spawn(SparksProto, coords));
+    }
+
+    private void RenderBullet(NetCoordinates coordinates, Angle angle, ExtendedSpriteSpecifier sprite, float distance, float length, float delay)
+    {
+        if (sprite.Sprite is not SpriteSpecifier.Rsi rsi)
+            return;
+
+        var coords = GetCoordinates(coordinates);
+        if (!TryComp(coords.EntityId, out TransformComponent? relativeXform))
+            return;
+
+        var ent = Spawn(HitscanProto, coords);
+        RecordPredictedEffect(ent);
+        var spriteComp = Comp<SpriteComponent>(ent);
+        var spriteEnt = (ent, spriteComp);
+
+        var xform = Transform(ent);
+        var targetWorldRot = angle + _xform.GetWorldRotation(relativeXform);
+        var delta = targetWorldRot - _xform.GetWorldRotation(xform);
+        _xform.SetLocalRotationNoLerp(ent, xform.LocalRotation + delta, xform);
+
+        spriteComp[EffectLayers.Unshaded].AutoAnimated = false;
+        spriteComp[EffectLayers.Unshaded].Visible = true;
+        _sprite.LayerSetSprite(spriteEnt, EffectLayers.Unshaded, rsi);
+        _sprite.LayerSetRsiState(spriteEnt, EffectLayers.Unshaded, rsi.RsiState);
+        _sprite.SetOffset(spriteEnt, new Vector2(1f, 0f));
+        _sprite.SetRotation(spriteEnt, 1.5708f);
+        _sprite.SetColor(spriteEnt, sprite.SpriteColor);
+        _sprite.SetVisible(spriteEnt, delay == 0);
+
+        var time = delay + length;
+        var despawn = Comp<TimedDespawnComponent>(ent);
+        despawn.Lifetime = (time / 1000) + 1;
+
+        if (delay != 0)
+            Timer.Spawn((int) delay, () =>
+            {
+                if (TryComp(ent, out spriteComp))
+                    _sprite.SetVisible((ent, spriteComp), true);
+            });
+
+        Timer.Spawn((int) time, () =>
+        {
+            if (TryComp(ent, out spriteComp))
+                _sprite.SetVisible((ent, spriteComp), false);
+        });
+
+        var anim = new Animation()
+        {
+            Length = TimeSpan.FromMilliseconds(time),
+            AnimationTracks =
+            {
+                new AnimationTrackComponentProperty()
+                {
+                    ComponentType = typeof(SpriteComponent),
+                    Property = nameof(SpriteComponent.Offset),
+                    KeyFrames =
+                    {
+                        new AnimationTrackProperty.KeyFrame(new Vector2(1f, 0f), delay / 1000),
+                        new AnimationTrackProperty.KeyFrame(new Vector2(distance + 1.0f, 0f), time / 1000),
+                        new AnimationTrackProperty.KeyFrame(new Vector2(distance + 1.0f, 0f), (time + 1000) / 1000),
+                    },
+                    InterpolationMode = AnimationInterpolationMode.Linear
+                }
+            }
+        };
+
+        _animPlayer.Play(ent, anim, "hitscan-effect");
+    }
+
+    private void RenderFlash(NetCoordinates coordinates, Angle angle, SpriteSpecifier sprite, float distance, bool travel, bool end, float length, float delay)
+    {
+        if (end)
+            length = 0;
+
+        var time = delay + length + 100;
+
+        if (sprite is not SpriteSpecifier.Rsi rsi)
+            return;
+
+        var coords = GetCoordinates(coordinates);
+        if (!TryComp(coords.EntityId, out TransformComponent? relativeXform))
+            return;
+
+        var ent = Spawn(HitscanProto, coords);
+        RecordPredictedEffect(ent);
+        var spriteEnt = (ent, Comp<SpriteComponent>(ent));
+
+        var xform = Transform(ent);
+        var targetWorldRot = angle + _xform.GetWorldRotation(relativeXform);
+        var delta = targetWorldRot - _xform.GetWorldRotation(xform);
+        _xform.SetLocalRotationNoLerp(ent, xform.LocalRotation + delta, xform);
+
+        if (_sprite.TryGetLayer(spriteEnt, EffectLayers.Unshaded, out var unshaded, false))
+            _sprite.LayerSetAutoAnimated(unshaded, false);
+
+        _sprite.LayerSetSprite(spriteEnt, EffectLayers.Unshaded, rsi);
+        _sprite.LayerSetRsiState(spriteEnt, EffectLayers.Unshaded, rsi.RsiState);
+        if (travel)
+        {
+            _sprite.SetScale(spriteEnt, new Vector2(0.05f, 0.5f));
+            _sprite.SetOffset(spriteEnt, new Vector2(distance * -0.5f, 0f));
+        }
+        else
+            _sprite.SetScale(spriteEnt, new Vector2(1f, 0.5f));
+
+        _sprite.LayerSetVisible(spriteEnt, EffectLayers.Unshaded, true);
+
+        _sprite.SetVisible(spriteEnt, end || delay == 0);
+
+        var despawn = Comp<TimedDespawnComponent>(ent);
+        despawn.Lifetime = (time / 1000) + 1;
+
+        if (delay != 0)
+            Timer.Spawn((int) delay, () =>
+            {
+                if (!Deleted(ent))
+                    _sprite.SetVisible(spriteEnt, true);
+            });
+
+        Timer.Spawn((int) time, () =>
+        {
+            if (!Deleted(ent))
+                _sprite.SetVisible(spriteEnt, false);
+        });
+
+        var anim = new Animation()
+        {
+            Length = TimeSpan.FromMilliseconds(time),
+            AnimationTracks =
+            {
+                new AnimationTrackSpriteFlick()
+                {
+                    LayerKey = EffectLayers.Unshaded,
+                    KeyFrames =
+                    {
+                        new AnimationTrackSpriteFlick.KeyFrame(rsi.RsiState, (time - 100) / 1000),
+                    }
+                }
+            }
+        };
+
+        if (travel)
+        {
+            anim.AnimationTracks.Add(new AnimationTrackComponentProperty()
+            {
+                ComponentType = typeof(SpriteComponent),
+                Property = nameof(SpriteComponent.Scale),
+                KeyFrames =
+                {
+                    new AnimationTrackProperty.KeyFrame(new Vector2(0.05f, 0.5f), delay / 1000),
+                    new AnimationTrackProperty.KeyFrame(new Vector2(distance, 0.5f), (time - 100) / 1000),
+                    new AnimationTrackProperty.KeyFrame(new Vector2(distance, 0.5f), time / 1000),
+                },
+                InterpolationMode = AnimationInterpolationMode.Cubic
+            });
+            anim.AnimationTracks.Add(new AnimationTrackComponentProperty()
+            {
+                ComponentType = typeof(SpriteComponent),
+                Property = nameof(SpriteComponent.Offset),
+                KeyFrames =
+                {
+                    new AnimationTrackProperty.KeyFrame(new Vector2(distance * -0.5f, 0f), delay / 1000),
+                    new AnimationTrackProperty.KeyFrame(new Vector2(0, 0f), (time - 100) / 1000),
+                    new AnimationTrackProperty.KeyFrame(new Vector2(0, 0f), time / 1000),
+                },
+                InterpolationMode = AnimationInterpolationMode.Cubic
+            });
+        }
+
+        _animPlayer.Play(ent, anim, "hitscan-effect");
+    }
+
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
+        ExpirePendingHitscans(Timing.RealTime);
 
+        if (_player.LocalEntity is not EntityUid entity)
+            return;
+
+        foreach (var heldGun in EnumerateGuns(entity))
+        {
+            if (heldGun.Comp.NextFire <= Timing.CurTime && heldGun.Comp.BurstActivated)
+                ContinueBurst(entity, heldGun);
+        }
+
+// ADT-Tweak Start
+//         var entity = entityNull.Value;
+// ADT-Tweak End
         if (!Timing.IsFirstTimePredicted)
             return;
 
-        var entityNull = _player.LocalEntity;
-
-        if (entityNull == null || !TryComp<CombatModeComponent>(entityNull, out var combat) || !combat.IsInCombatMode)
-        {
+        if (!TryComp<CombatModeComponent>(entity, out var combat) || !combat.IsInCombatMode)
             return;
-        }
-
-        var entity = entityNull.Value;
 
         if (!TryGetGun(entity, out var gun))
         {
@@ -197,7 +514,10 @@ public sealed partial class GunSystem : SharedGunSystem
 
         var useKey = gun.Comp.UseKey ? EngineKeyFunctions.Use : EngineKeyFunctions.UseSecondary;
 
-        if (_inputSystem.CmdStates.GetState(useKey) != BoundKeyState.Down && !gun.Comp.BurstActivated)
+// ADT-Tweak Start
+//         if (_inputSystem.CmdStates.GetState(useKey) != BoundKeyState.Down && !gun.Comp.BurstActivated)
+// ADT-Tweak End
+        if (_inputSystem.CmdStates.GetState(useKey) != BoundKeyState.Down) // Starlight-edit
         {
             if (gun.Comp.ShotCounter != 0)
                 RaisePredictiveEvent(new RequestStopShootEvent { Gun = GetNetEntity(gun) });
@@ -224,13 +544,13 @@ public sealed partial class GunSystem : SharedGunSystem
 
         Log.Debug($"Sending shoot request tick {Timing.CurTick} / {Timing.CurTime}");
 
-
         RaisePredictiveEvent(new RequestShootEvent
         {
             Target = target,
             Coordinates = GetNetCoordinates(coordinates),
             Gun = GetNetEntity(gun),
             Continuous = _cfg.GetCVar(CCVars.ControlHoldToAttackRanged),
+            Tick = Timing.CurTick, // Starlight
         });
     }
 
@@ -242,11 +562,20 @@ public sealed partial class GunSystem : SharedGunSystem
         // Rather than splitting client / server for every ammo provider it's easier
         // to just delete the spawned entities. This is for programmer sanity despite the wasted perf.
         // This also means any ammo specific stuff can be grabbed as necessary.
-        var direction = TransformSystem.ToMapCoordinates(fromCoordinates).Position - TransformSystem.ToMapCoordinates(toCoordinates).Position;
-        var worldAngle = direction.ToAngle().Opposite();
+// ADT-Tweak Start
+//         var direction = TransformSystem.ToMapCoordinates(fromCoordinates).Position - TransformSystem.ToMapCoordinates(toCoordinates).Position;
+//         var worldAngle = direction.ToAngle().Opposite();
+// ADT-Tweak End
+        var fromMap = TransformSystem.ToMapCoordinates(fromCoordinates);
+        var toMap = TransformSystem.ToMapCoordinates(toCoordinates).Position;
+        var mapDirection = GetShotMapDirection(gun, fromMap.Position, toMap);
+        var direction = -mapDirection;
+        var worldAngle = mapDirection.ToAngle();
+        var ammoIndex = -1;
 
         foreach (var (ent, shootable) in ammo)
         {
+            ammoIndex++;
             if (throwItems)
             {
                 Recoil(user, direction, gun.Comp.CameraRecoilScalarModified);
@@ -264,6 +593,7 @@ public sealed partial class GunSystem : SharedGunSystem
                     if (!cartridge.Spent)
                     {
                         SetCartridgeSpent(ent!.Value, cartridge, true);
+                        PredictCartridge(gun, cartridge.Prototype, ammoIndex, fromMap, mapDirection, user);
                         MuzzleFlash(gun, cartridge, worldAngle, user);
                         if (TryComp<MechComponent>(user, out var cmech))    // ADT Mechs
                         {
@@ -284,6 +614,11 @@ public sealed partial class GunSystem : SharedGunSystem
                         userImpulse = false;
                         Audio.PlayPredicted(gun.Comp.SoundEmpty, gun, user);
                     }
+
+                    // Starlight-start
+                    if (!cartridge.DeleteOnSpawn && !Containers.IsEntityInContainer(ent!.Value) && !gun.Comp.Pump)
+                        Audio.PlayPredicted(cartridge.EjectSound, gun, user, EjectSoundParams);
+                    // Starlight-end
 
                     if (IsClientSide(ent!.Value))
                         Del(ent.Value);
@@ -307,6 +642,9 @@ public sealed partial class GunSystem : SharedGunSystem
                         RemoveShootable(ent.Value);
                     break;
                 case HitscanAmmoComponent:
+                    if (ent != null && mapDirection.LengthSquared() > 0.0001f)
+                        PredictHitscan(gun, ent.Value, GetHitscanSeed(gun, ammoIndex, 0), fromMap, mapDirection.Normalized(), mapDirection.Length(), user);
+
                     if (HasComp<MechComponent>(user)) // ADT-tweak
                     {
                         Audio.PlayPredicted(gun.Comp.SoundGunshotModified, gun, CompOrNull<VehicleComponent>(user)?.Operator);
@@ -317,6 +655,10 @@ public sealed partial class GunSystem : SharedGunSystem
                         Audio.PlayPredicted(gun.Comp.SoundGunshotModified, gun, user);
                         Recoil(user, direction, gun.Comp.CameraRecoilScalarModified);
                     }
+
+                    // Starlight #6369: client hitscan ammo left invisible entities on mechs.
+                    if (ent != null && IsClientSide(ent.Value))
+                        Del(ent.Value);
                     break;
                 // ADT-Tweak-start
                 case RMCFlamerAmmoProviderComponent flamer:
@@ -335,7 +677,11 @@ public sealed partial class GunSystem : SharedGunSystem
         if (!Timing.IsFirstTimePredicted || user == null || recoil == Vector2.Zero || recoilScalar == 0)
             return;
 
-        _recoil.KickCamera(user.Value, recoil.Normalized() * 0.5f * recoilScalar);
+// ADT-Tweak Start
+//         _recoil.KickCamera(user.Value, recoil.Normalized() * 0.5f * recoilScalar);
+// ADT-Tweak End
+        var shakeIntensity = _cfg.GetCVar(CCVars.ScreenShakeIntensity);
+        _recoil.KickCamera(user.Value, recoil.Normalized() * (0.5f + ((0.13f - 0.5f) * shakeIntensity)) * recoilScalar); // ADT screenshake
     }
 
     protected override void CreateEffect(EntityUid gunUid, MuzzleFlashEvent message, EntityUid? tracked = null)

@@ -1,0 +1,20 @@
+- type: !PartialOnly entityTable
+  id: FillGunSafeRifleLecter
+  table: !type:AllSelector
+    children: !Clear
+    - id: WeaponRifleLecter
+      amount: 3
+    - id: MagazineRifleHP
+      amount: 4
+    - id: MagazineRifle
+      amount: 4
+    - id: MagazineLightRifle
+      amount: 1
+    - id: MagazineLightRifleHP
+      amount: 1
+
+- type: !PartialOnly entityTable
+  id: FillLockerWarden
+  table:
+    children:
+    - id: MaterialSandbag12
