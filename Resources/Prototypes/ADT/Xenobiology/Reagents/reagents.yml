@@ -226,7 +226,8 @@
         - IPC
         - ADTShadowlingSpecies
         - ADTLesserShadowlingSpecies
-        - ADTMobAshWalkerShaman
+        - ADTAshWalkerShamanSpecies
+        - ADTDraconidSpecies
         - ADTSuperHuman
         conditions:
         - !type:ReagentCondition
