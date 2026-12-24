@@ -32,9 +32,9 @@ public sealed class ADTCargoBountyConsoleBoundUserInterface : BoundUserInterface
                 SendMessage(new ADTBountyAcceptMessage(bounty.Id));
         };
 
-        _menu.OnSkipButtonPressed += id =>
+        _menu.OnFreezeButtonPressed += id =>
         {
-            SendMessage(new ADTBountySkipMessage(id));
+            SendMessage(new ADTBountyFreezeMessage(id));
         };
     }
 
@@ -52,6 +52,6 @@ public sealed class ADTCargoBountyConsoleBoundUserInterface : BoundUserInterface
             if (bounty.Accepted)
                 _acceptedBounties.Add(bounty.Id);
         }
-        _menu?.UpdateEntries(state.Bounties, state.History, state.NextSkipTime);
+        _menu?.UpdateEntries(state.Bounties, state.History, state.NextFreezeTime);
     }
 }

@@ -30,8 +30,8 @@
                         ClipText="True"
                         MinHeight="26"
                         StyleClasses="CargoCompactButton"/>
-                <Button Name="SkipButton"
-                        Text="{Loc 'bounty-console-skip-button-text'}"
+                <Button Name="FreezeButton"
+                        Text="{Loc 'adt-cargo-bounty-freeze-button'}"
                         HorizontalExpand="True"
                         ClipText="True"
                         MinHeight="26"

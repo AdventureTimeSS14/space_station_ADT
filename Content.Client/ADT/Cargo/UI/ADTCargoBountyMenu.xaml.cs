@@ -14,7 +14,7 @@ namespace Content.Client.ADT.Cargo.UI;
 public sealed partial class ADTCargoBountyMenu : FancyWindow
 {
     public Action<ADTCargoBountyData>? OnLabelButtonPressed;
-    public Action<string>? OnSkipButtonPressed;
+    public Action<string>? OnFreezeButtonPressed;
     private string? _expandedBountyId;
     private ADTCargoBountyEntry? _expandedBountyRow;
 
@@ -27,7 +27,7 @@ public sealed partial class ADTCargoBountyMenu : FancyWindow
         MasterTabContainer.SetTabTitle(1, Loc.GetString("bounty-console-tab-history-label"));
     }
 
-    public void UpdateEntries(List<ADTCargoBountyData> bounties, List<ADTCargoBountyHistoryData> history, TimeSpan nextSkipTime)
+    public void UpdateEntries(List<ADTCargoBountyData> bounties, List<ADTCargoBountyHistoryData> history, TimeSpan nextFreezeTime)
     {
         var available = bounties.Where(bounty => !bounty.Accepted || bounty.IsPromotion)
             .OrderByDescending(bounty => bounty.IsPromotion).ToList();
@@ -38,7 +38,7 @@ public sealed partial class ADTCargoBountyMenu : FancyWindow
 
         foreach (var b in available)
         {
-            var entry = new ADTCargoBountyEntry(b, nextSkipTime);
+            var entry = new ADTCargoBountyEntry(b, nextFreezeTime);
             entry.OnDetailsToggled += expanded =>
             {
                 if (expanded)
@@ -59,7 +59,7 @@ public sealed partial class ADTCargoBountyMenu : FancyWindow
                 _expandedBountyRow = entry;
             }
             entry.OnLabelButtonPressed += () => OnLabelButtonPressed?.Invoke(b);
-            entry.OnSkipButtonPressed += () => OnSkipButtonPressed?.Invoke(b.Id);
+            entry.OnFreezeButtonPressed += () => OnFreezeButtonPressed?.Invoke(b.Id);
 
             BountyEntriesContainer.AddChild(entry);
         }

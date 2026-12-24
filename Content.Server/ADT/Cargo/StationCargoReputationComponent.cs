@@ -26,8 +26,6 @@ public sealed partial class StationCargoReputationComponent : Component
     {
         ["ADTSyndicate"] = new()
         {
-            MinRiskBonus = 0.1f,
-            MaxRiskBonus = 0.5f,
             PenalizeOtherCorporations = true,
             PenaltyExemptCorporations = new() { "ADTCybersun" },
         },

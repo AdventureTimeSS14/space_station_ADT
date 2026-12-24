@@ -1,6 +1,6 @@
 adt-cargo-promotion-permanent = Mandatory promotion contract.
 adt-cargo-promotion-level = [color=gold]Promotion: level { $from } → { $to }[/color]
-adt-cargo-promotion-no-skip = This promotion contract cannot be skipped.
+adt-cargo-promotion-no-freeze = This promotion contract cannot be frozen.
 adt-cargo-promotion-contract-progress = Eligible contracts completed since acceptance: { $count }
 
 adt-cargo-promotion-biotech-1 = Deliver 5 cyborg chassis.

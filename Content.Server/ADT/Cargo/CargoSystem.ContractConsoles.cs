@@ -15,7 +15,7 @@ public sealed partial class CargoSystem
     private ADTCargoBountyConsoleState AdtGetBountyConsoleState(EntityUid station, ADTCargoBountyDatabaseComponent database)
     {
         return new ADTCargoBountyConsoleState(GetNetEntity(station), database.Bounties.ToList(),
-            database.History.ToList(), database.NextSkipTime);
+            database.History.ToList(), database.NextFreezeTime);
     }
 
     private void AdtOnBountyConsoleOpened(EntityUid uid, ADTCargoBountyConsoleComponent component, BoundUIOpenedEvent args)
@@ -38,10 +38,14 @@ public sealed partial class CargoSystem
         if (index < 0)
             return;
 
-        var accepted = database.Bounties[index] with
+        var bounty = database.Bounties[index];
+        if (AdtIsBountyExpired(bounty))
+            return;
+
+        var accepted = bounty with
         {
             Accepted = true,
-            CompletionDeadline = database.Bounties[index].IsPromotion ? null : Timing.CurTime + database.Bounties[index].TimeLimit,
+            CompletionDeadline = bounty.IsPromotion ? null : bounty.CompletionDeadline ?? Timing.CurTime + bounty.TimeLimit,
         };
         if (!AdtTryPrintBountyLabel(uid, station, accepted, component.BountyLabelId))
             return;
@@ -67,18 +71,18 @@ public sealed partial class CargoSystem
         _audio.PlayPvs(component.PrintSound, uid);
     }
 
-    private void AdtOnSkipBountyMessage(EntityUid uid, ADTCargoBountyConsoleComponent component, ADTBountySkipMessage args)
+    private void AdtOnFreezeBountyMessage(EntityUid uid, ADTCargoBountyConsoleComponent component, ADTBountyFreezeMessage args)
     {
         if (args.UiKey is not ADTCargoBountyConsoleUiKey.Key || !AdtCanUseBountyConsole(uid, args.Actor) ||
             _station.GetOwningStation(uid) is not { } station ||
-            !TryComp<ADTCargoBountyDatabaseComponent>(station, out var database) || Timing.CurTime < database.NextSkipTime ||
+            !TryComp<ADTCargoBountyDatabaseComponent>(station, out var database) || Timing.CurTime < database.NextFreezeTime ||
             !AdtTryGetBountyFromId(station, args.BountyId, out var bounty, database) ||
-            !AdtTryRemoveBounty((station, database), bounty.Value, true, args.Actor, false))
+            !AdtTryFreezeBounty((station, database), bounty.Value))
             return;
 
-        database.NextSkipTime = Timing.CurTime + database.SkipDelay;
-        AdtFillBountyDatabase(station, database);
-        _audio.PlayPvs(component.SkipSound, uid);
+        database.NextFreezeTime = Timing.CurTime + database.FreezeDelay;
+        AdtUpdateBountyConsoles(station);
+        _audio.PlayPvs(component.FreezeSound, uid);
     }
 
     private void AdtOnReprintSupplyBountyMessage(EntityUid uid, CargoOrderConsoleComponent component, ADTBountyPrintLabelMessage args)
@@ -96,18 +100,18 @@ public sealed partial class CargoSystem
         _audio.PlayPvs(component.PrintSound, uid);
     }
 
-    private void AdtOnSkipSupplyBountyMessage(EntityUid uid, CargoOrderConsoleComponent component, ADTBountySkipMessage args)
+    private void AdtOnFreezeSupplyBountyMessage(EntityUid uid, CargoOrderConsoleComponent component, ADTBountyFreezeMessage args)
     {
         if (args.UiKey is not ADTCargoOrderConsoleUiKey.Key || !HasComp<ADTCargoOrderConsoleComponent>(uid) ||
             component.Mode != CargoOrderConsoleMode.DirectOrder || !AdtCanUseBountyConsole(uid, args.Actor) ||
             _station.GetOwningStation(uid) is not { } station ||
-            !TryComp<ADTCargoBountyDatabaseComponent>(station, out var database) || Timing.CurTime < database.NextSkipTime ||
+            !TryComp<ADTCargoBountyDatabaseComponent>(station, out var database) || Timing.CurTime < database.NextFreezeTime ||
             !AdtTryGetBountyFromId(station, args.BountyId, out var bounty, database) || !bounty.Value.Accepted ||
-            !AdtTryRemoveBounty((station, database), bounty.Value, true, args.Actor, false))
+            !AdtTryFreezeBounty((station, database), bounty.Value))
             return;
 
-        database.NextSkipTime = Timing.CurTime + database.SkipDelay;
-        AdtFillBountyDatabase(station, database);
+        database.NextFreezeTime = Timing.CurTime + database.FreezeDelay;
+        AdtUpdateBountyConsoles(station);
         _audio.PlayPvs(component.ScanSound, uid);
     }
 

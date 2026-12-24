@@ -27,8 +27,11 @@ public sealed partial class ADTCargoBountyDatabaseComponent : Component
     public ProtoId<CargoBountyGroupPrototype> Group = "StationBounty";
 
     [DataField(customTypeSerializer: typeof(TimeOffsetSerializer)), AutoPausedField]
-    public TimeSpan NextSkipTime;
+    public TimeSpan NextFreezeTime;
 
     [DataField]
-    public TimeSpan SkipDelay = TimeSpan.FromMinutes(15);
+    public TimeSpan FreezeDelay = TimeSpan.FromMinutes(10);
+
+    [DataField]
+    public TimeSpan FreezeDuration = TimeSpan.FromMinutes(10);
 }

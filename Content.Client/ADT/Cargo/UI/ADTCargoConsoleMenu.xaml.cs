@@ -42,7 +42,7 @@ namespace Content.Client.ADT.Cargo.UI
         public event Action<CargoOrderData?>? OnOrderApproved;
         public event Action<CargoOrderData?>? OnOrderCanceled;
         public event Action<ADTCargoBountyData>? OnBountyLabelPrinted;
-        public event Action<string>? OnBountySkipped;
+        public event Action<string>? OnBountyFrozen;
         public event Action<ProtoId<CargoAccountPrototype>?, int>? OnAccountAction;
         public event Action<ButtonEventArgs>? OnToggleUnboundedLimit;
 
@@ -461,7 +461,7 @@ namespace Content.Client.ADT.Cargo.UI
             UpdateConsoleStatus();
         }
 
-        public void PopulateAcceptedBounties(IEnumerable<ADTCargoBountyData> bounties, TimeSpan nextSkipTime)
+        public void PopulateAcceptedBounties(IEnumerable<ADTCargoBountyData> bounties, TimeSpan nextFreezeTime)
         {
             AcceptedBounties.RemoveAllChildren();
             _acceptedBountyRows.Clear();
@@ -473,7 +473,7 @@ namespace Content.Client.ADT.Cargo.UI
             var count = 0;
             foreach (var bounty in acceptedBounties)
             {
-                var entry = new ADTCargoBountyEntry(bounty, nextSkipTime);
+                var entry = new ADTCargoBountyEntry(bounty, nextFreezeTime);
                 entry.OnDetailsToggled += expanded =>
                 {
                     if (expanded)
@@ -494,7 +494,7 @@ namespace Content.Client.ADT.Cargo.UI
                     _expandedBountyRow = entry;
                 }
                 entry.OnLabelButtonPressed += () => OnBountyLabelPrinted?.Invoke(bounty);
-                entry.OnSkipButtonPressed += () => OnBountySkipped?.Invoke(bounty.Id);
+                entry.OnFreezeButtonPressed += () => OnBountyFrozen?.Invoke(bounty.Id);
                 AcceptedBounties.AddChild(entry);
                 _acceptedBountyRows.Add(entry);
                 count++;

@@ -22,9 +22,9 @@ public sealed partial class CargoSystem
         SubscribeLocalEvent<ADTCargoBountyConsoleComponent, BoundUIOpenedEvent>(AdtOnBountyConsoleOpened);
         SubscribeLocalEvent<ADTCargoBountyConsoleComponent, ADTBountyAcceptMessage>(AdtOnAcceptBountyMessage);
         SubscribeLocalEvent<ADTCargoBountyConsoleComponent, ADTBountyPrintLabelMessage>(AdtOnPrintBountyMessage);
-        SubscribeLocalEvent<ADTCargoBountyConsoleComponent, ADTBountySkipMessage>(AdtOnSkipBountyMessage);
+        SubscribeLocalEvent<ADTCargoBountyConsoleComponent, ADTBountyFreezeMessage>(AdtOnFreezeBountyMessage);
         SubscribeLocalEvent<CargoOrderConsoleComponent, ADTBountyPrintLabelMessage>(AdtOnReprintSupplyBountyMessage);
-        SubscribeLocalEvent<CargoOrderConsoleComponent, ADTBountySkipMessage>(AdtOnSkipSupplyBountyMessage);
+        SubscribeLocalEvent<CargoOrderConsoleComponent, ADTBountyFreezeMessage>(AdtOnFreezeSupplyBountyMessage);
         SubscribeLocalEvent<ADTCargoBountyLabelComponent, PriceCalculationEvent>(AdtOnGetBountyPrice);
         SubscribeLocalEvent<ADTCargoBountyDatabaseComponent, EntityTerminatingEvent>(AdtOnBountyDatabaseTerminating);
         SubscribeLocalEvent<StationCargoBountyDatabaseComponent, EntityTerminatingEvent>(AdtOnStationBountyDatabaseTerminating);
@@ -154,13 +154,16 @@ public sealed partial class CargoSystem
         out ADTCargoBountyData bounty)
     {
         _nameIdentifier.GenerateUniqueNameModifier(BountyNameIdentifierGroup, out var randomVal);
-        var (reward, riskBonus) = GetCargoBountyReward(station, prototype, corporation);
+        var timeMinutes = _random.Next(5, 16);
+        var timeLimit = TimeSpan.FromMinutes(timeMinutes);
+        var (reward, riskBonus) = GetCargoBountyReward(prototype, timeMinutes);
         bounty = new ADTCargoBountyData(prototype, randomVal, corporation)
         {
             Reward = reward,
             RiskBonus = riskBonus,
             ReputationReward = _random.Next(1, 121),
-            TimeLimit = TimeSpan.FromMinutes(_random.Next(5, 16)),
+            TimeLimit = timeLimit,
+            CompletionDeadline = Timing.CurTime + timeLimit,
         };
         var id = bounty.Id;
         if (database.Bounties.All(existing => existing.Id != id))
@@ -222,6 +225,17 @@ public sealed partial class CargoSystem
             return false;
 
         var expired = AdtIsBountyExpired(active.Value);
+        if (expired && !active.Value.Accepted)
+        {
+            if (!AdtRemoveExpiredUnacceptedBounty((station.Owner, station.Comp), active.Value.Id))
+                return false;
+
+            AdtFillBounties((station.Owner, station.Comp));
+            if (updateConsoles)
+                AdtUpdateBountyConsoles(station);
+            return false;
+        }
+
         var result = expired
             ? ADTCargoBountyHistoryData.BountyResult.Failed
             : skipped ? ADTCargoBountyHistoryData.BountyResult.Skipped : ADTCargoBountyHistoryData.BountyResult.Completed;
@@ -238,7 +252,32 @@ public sealed partial class CargoSystem
 
     private bool AdtIsBountyExpired(ADTCargoBountyData bounty)
     {
-        return !bounty.IsPromotion && bounty.Accepted && bounty.CompletionDeadline is { } deadline && Timing.CurTime >= deadline;
+        return !bounty.IsPromotion && bounty.CompletionDeadline is { } deadline && Timing.CurTime >= deadline;
+    }
+
+    private bool AdtRemoveExpiredUnacceptedBounty(Entity<ADTCargoBountyDatabaseComponent> station, string bountyId)
+    {
+        var index = station.Comp.Bounties.FindIndex(bounty => bounty.Id == bountyId);
+        if (index < 0)
+            return false;
+
+        station.Comp.Bounties.RemoveAt(index);
+        return true;
+    }
+
+    private bool AdtTryFreezeBounty(Entity<ADTCargoBountyDatabaseComponent> station, ADTCargoBountyData data)
+    {
+        var index = station.Comp.Bounties.FindIndex(bounty => bounty.Id == data.Id);
+        if (index < 0)
+            return false;
+
+        var bounty = station.Comp.Bounties[index];
+        if (bounty.IsPromotion || AdtIsBountyExpired(bounty))
+            return false;
+
+        var deadline = bounty.CompletionDeadline ?? Timing.CurTime;
+        station.Comp.Bounties[index] = bounty with { CompletionDeadline = deadline + station.Comp.FreezeDuration };
+        return true;
     }
 
     private bool AdtTryFinishBounty(Entity<ADTCargoBountyDatabaseComponent> station,
@@ -289,16 +328,23 @@ public sealed partial class CargoSystem
         while (query.MoveNext(out var station, out var database))
         {
             database.CheckedBounties.Clear();
-            var expired = false;
+            var expiredAny = false;
             for (var i = database.Bounties.Count - 1; i >= 0; i--)
             {
                 var bounty = database.Bounties[i];
-                if (AdtIsBountyExpired(bounty) &&
-                    AdtTryFinishBounty((station, database), bounty, ADTCargoBountyHistoryData.BountyResult.Failed))
-                    expired = true;
+                if (!AdtIsBountyExpired(bounty))
+                    continue;
+
+                if (bounty.Accepted)
+                {
+                    if (AdtTryFinishBounty((station, database), bounty, ADTCargoBountyHistoryData.BountyResult.Failed))
+                        expiredAny = true;
+                }
+                else if (AdtRemoveExpiredUnacceptedBounty((station, database), bounty.Id))
+                    expiredAny = true;
             }
 
-            if (expired)
+            if (expiredAny)
                 AdtFillBountyDatabase(station, database);
         }
     }

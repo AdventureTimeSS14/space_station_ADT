@@ -1,6 +1,6 @@
 adt-cargo-promotion-permanent = Обязательный контракт на повышение.
 adt-cargo-promotion-level = [color=gold]Повышение: уровень { $from } → { $to }[/color]
-adt-cargo-promotion-no-skip = Этот контракт на повышение нельзя пропустить.
+adt-cargo-promotion-no-freeze = Этот контракт на повышение нельзя заморозить.
 adt-cargo-promotion-contract-progress = Выполнено подходящих контрактов с момента принятия: { $count }
 
 adt-cargo-promotion-biotech-1 = Предоставьте 5 корпусов боргов.

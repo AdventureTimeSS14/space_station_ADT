@@ -76,7 +76,7 @@ namespace Content.Client.ADT.Cargo.BUI
             _menu.OnOrderApproved += ApproveOrder;
             _menu.OnOrderCanceled += RemoveOrder;
             _menu.OnBountyLabelPrinted += bounty => SendMessage(new ADTBountyPrintLabelMessage(bounty.Id, bounty.PromotionId, _station));
-            _menu.OnBountySkipped += id => SendMessage(new ADTBountySkipMessage(id));
+            _menu.OnBountyFrozen += id => SendMessage(new ADTBountyFreezeMessage(id));
             _orderMenu.SubmitButton.OnPressed += _ =>
             {
                 if (AddOrder())
@@ -207,7 +207,7 @@ namespace Content.Client.ADT.Cargo.BUI
 
             _menu.UpdateStation(station);
             Populate(cState.Orders);
-            _menu.PopulateAcceptedBounties(cState.AcceptedBounties, cState.NextSkipTime);
+            _menu.PopulateAcceptedBounties(cState.AcceptedBounties, cState.NextFreezeTime);
             UpdateProductRequirement();
         }
 

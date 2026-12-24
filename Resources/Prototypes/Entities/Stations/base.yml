@@ -22,8 +22,6 @@
     - type: StationCargoReputation
       corporationSettings:
         ADTSyndicate:
-          minRiskBonus: 0.1
-          maxRiskBonus: 0.5
           reputationPenaltyMultiplier: 0
           penalizeOtherCorporations: true
         ADTNanotrasen:
