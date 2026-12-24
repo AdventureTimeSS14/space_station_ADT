@@ -48,6 +48,6 @@ public sealed partial class DoSmokeEntityEffectSystem : EntityEffectSystem<Trans
             return;
         }
 
-        _smoke.StartSmoke(ent, effect.Solution, effect.Duration, effect.SpreadAmount, smoke);
+        _smoke.StartSmoke(ent, effect.Solution.Clone(), effect.Duration, effect.SpreadAmount, smoke);
     }
 }

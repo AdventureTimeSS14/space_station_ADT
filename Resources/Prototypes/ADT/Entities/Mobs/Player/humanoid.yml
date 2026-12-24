@@ -582,6 +582,9 @@
   id: ADTCmndCBURNAgent
   components:
     - type: MindShield
+    - type: ADTVirusImmune
+      absolute: true
+    - type: ZombieImmune
     - type: ADTTenCodeKnowledge
     - type: Loadout
       prototypes: [ADTCmndCBURNGear]

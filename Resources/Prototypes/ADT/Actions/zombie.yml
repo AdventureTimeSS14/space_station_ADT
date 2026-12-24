@@ -1,0 +1,150 @@
+- type: entity
+  parent: BaseMentalAction
+  id: ADTActionZombieSelectClass
+  name: Select class
+  description: Choose what kind of zombie to become.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Action
+    itemIconStyle: NoItem
+  - type: Sprite
+    sprite: ADT/Zombies/placeholder.rsi
+    layers:
+    - state: placeholder
+  - type: InstantAction
+    event: !type:ADTZombieClassMenuEvent
+
+- type: entity
+  parent: BaseAction
+  id: ADTActionZombieStomp
+  name: Shockwave
+  description: Stomp the ground and throw everyone around.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Action
+    useDelay: 25
+    itemIconStyle: NoItem
+  - type: Sprite
+    sprite: ADT/Zombies/placeholder.rsi
+    layers:
+    - state: placeholder
+  - type: InstantAction
+    event: !type:ADTZombieStompActionEvent
+      effect: EffectVampireSeismicStomp
+      sound:
+        path: /Audio/ADT/Bubblegum/meteorimpact.ogg
+
+- type: entity
+  parent: BaseAction
+  id: ADTActionZombieSmoke
+  name: Stench cloud
+  description: Release a stinking cloud that makes the living vomit and heals zombies.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Action
+    useDelay: 30
+    itemIconStyle: NoItem
+    raiseOnAction: true
+  - type: Sprite
+    sprite: ADT/Zombies/placeholder.rsi
+    layers:
+    - state: placeholder
+  - type: InstantAction
+    event: !type:EntityEffectInstantActionEvent
+  - type: EntityEffectAction
+    effects:
+    - !type:DoSmokeEntityEffect
+      duration: 6
+      spreadAmount: 13
+      smokePrototype: ADTZombieStenchSmoke
+      solution:
+        reagents:
+        - ReagentId: ADTZombieStench
+          Quantity: 20
+
+- type: entity
+  parent: BaseAction
+  id: ADTActionZombieSpit
+  name: Acid spit
+  description: Spit acid that deals toxin damage.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Action
+    useDelay: 4
+    itemIconStyle: NoItem
+    sound:
+      collection: ADTZombieSpit
+  - type: Sprite
+    sprite: ADT/Zombies/placeholder.rsi
+    layers:
+    - state: placeholder
+  - type: TargetAction
+    checkCanAccess: false
+    range: 0
+  - type: WorldTargetAction
+    event: !type:ProjectileSpellEvent
+      prototype: ADTBulletZombieAcid
+      projectileSpeed: 30
+
+- type: entity
+  parent: ActionZombieJump
+  id: ADTActionZombieCharge
+  name: Ram
+  description: Charge at the chosen point and knock down whoever you hit.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Action
+    useDelay: 18
+    itemIconStyle: NoItem
+  - type: Sprite
+    sprite: ADT/Zombies/placeholder.rsi
+    layers:
+    - state: placeholder
+
+- type: entity
+  parent: BaseAction
+  id: ADTActionZombieHowl
+  name: Howl
+  description: Speed up every zombie nearby.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Action
+    useDelay: 35
+    itemIconStyle: NoItem
+  - type: Sprite
+    sprite: ADT/Zombies/placeholder.rsi
+    layers:
+    - state: placeholder
+  - type: InstantAction
+    event: !type:ADTZombieHowlActionEvent
+      sound:
+        path: /Audio/Corvax/Effects/howl.ogg
+
+- type: entity
+  parent: BaseAction
+  id: ADTActionZombieVeil
+  name: Darkness
+  description: Put out every light nearby.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Action
+    useDelay: 25
+    itemIconStyle: NoItem
+  - type: Sprite
+    sprite: ADT/Zombies/placeholder.rsi
+    layers:
+    - state: placeholder
+  - type: InstantAction
+    event: !type:ADTShadowlingVeilEvent
+  - type: ADTShadowlingVeilAction
+    range: 6
+    sound:
+      path: /Audio/ADT/Shadowling/ghost2.ogg
+
+- type: entity
+  parent: ActionTurnUndead
+  id: ADTActionTurnUndead
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: ConfirmableAction
+    popup: adt-zombie-turn-confirm
