@@ -59,6 +59,9 @@
   components:
   - type: RoboticPart
   - type: Prosthesis
+    empDamage:
+      types:
+        Heat: 8
   - type: VisualOrganMarkings
     markingData:
       group: None
@@ -414,3 +417,223 @@
       sprite: ADT/Mobs/Species/IPC/parts.rsi
       state: r_foot
       color: "#FFFFFF"
+
+- type: entity
+  parent: ADTOrganProsthesisRegularArmLeft
+  id: ADTOrganProsthesisAugmentedArmLeft
+  name: augmented prosthetic left arm
+  description: A reinforced cybernetic limb. It absorbs part of every hit and handles EMP better.
+  components:
+  - type: Sprite
+    sprite: ADT/Mobs/Customization/augments/augmented_prosthesis.rsi
+    state: l_arm
+  - type: VisualOrgan
+    data:
+      sprite: ADT/Mobs/Customization/augments/augmented_prosthesis.rsi
+      state: l_arm
+      color: "#FFFFFF"
+  - type: Prosthesis
+    flatBruteReduction: 0.5
+    flatBurnReduction: 0.4
+    empDamage:
+      types:
+        Heat: 4
+
+- type: entity
+  parent: ADTOrganProsthesisRegularHandLeft
+  id: ADTOrganProsthesisAugmentedHandLeft
+  name: augmented prosthetic left hand
+  description: A reinforced cybernetic limb. It absorbs part of every hit and handles EMP better.
+  components:
+  - type: Sprite
+    sprite: ADT/Mobs/Customization/augments/augmented_prosthesis.rsi
+    state: l_hand
+  - type: VisualOrgan
+    data:
+      sprite: ADT/Mobs/Customization/augments/augmented_prosthesis.rsi
+      state: l_hand
+      color: "#FFFFFF"
+  - type: Prosthesis
+    flatBruteReduction: 0.5
+    flatBurnReduction: 0.4
+    empDamage:
+      types:
+        Heat: 4
+
+- type: entity
+  parent: ADTOrganProsthesisRegularLegLeft
+  id: ADTOrganProsthesisAugmentedLegLeft
+  name: augmented prosthetic left leg
+  description: A reinforced cybernetic limb. It absorbs part of every hit and handles EMP better.
+  components:
+  - type: Sprite
+    sprite: ADT/Mobs/Customization/augments/augmented_prosthesis.rsi
+    state: l_leg
+  - type: VisualOrgan
+    data:
+      sprite: ADT/Mobs/Customization/augments/augmented_prosthesis.rsi
+      state: l_leg
+      color: "#FFFFFF"
+  - type: Prosthesis
+    flatBruteReduction: 0.5
+    flatBurnReduction: 0.4
+    empDamage:
+      types:
+        Heat: 4
+
+- type: entity
+  parent: ADTOrganProsthesisRegularFootLeft
+  id: ADTOrganProsthesisAugmentedFootLeft
+  name: augmented prosthetic left foot
+  description: A reinforced cybernetic limb. It absorbs part of every hit and handles EMP better.
+  components:
+  - type: Sprite
+    sprite: ADT/Mobs/Customization/augments/augmented_prosthesis.rsi
+    state: l_foot
+  - type: VisualOrgan
+    data:
+      sprite: ADT/Mobs/Customization/augments/augmented_prosthesis.rsi
+      state: l_foot
+      color: "#FFFFFF"
+  - type: Prosthesis
+    flatBruteReduction: 0.5
+    flatBurnReduction: 0.4
+    empDamage:
+      types:
+        Heat: 4
+
+- type: entity
+  parent: ADTProsthesisRegularArmLeft
+  id: ADTProsthesisAugmentedArmLeft
+  name: augmented prosthetic left arm assembly
+  description: A reinforced cybernetic limb. It absorbs part of every hit and handles EMP better.
+  components:
+  - type: InitialBody
+    organs:
+      ArmLeft: ADTOrganProsthesisAugmentedArmLeft
+      HandLeft: ADTOrganProsthesisAugmentedHandLeft
+    relationships:
+      ArmLeft: [ HandLeft ]
+
+- type: entity
+  parent: ADTProsthesisRegularLegLeft
+  id: ADTProsthesisAugmentedLegLeft
+  name: augmented prosthetic left leg assembly
+  description: A reinforced cybernetic limb. It absorbs part of every hit and handles EMP better.
+  components:
+  - type: InitialBody
+    organs:
+      LegLeft: ADTOrganProsthesisAugmentedLegLeft
+      FootLeft: ADTOrganProsthesisAugmentedFootLeft
+    relationships:
+      LegLeft: [ FootLeft ]
+
+- type: entity
+  parent: ADTOrganProsthesisRegularArmRight
+  id: ADTOrganProsthesisAugmentedArmRight
+  name: augmented prosthetic right arm
+  description: A reinforced cybernetic limb. It absorbs part of every hit and handles EMP better.
+  components:
+  - type: Sprite
+    sprite: ADT/Mobs/Customization/augments/augmented_prosthesis.rsi
+    state: r_arm
+  - type: VisualOrgan
+    data:
+      sprite: ADT/Mobs/Customization/augments/augmented_prosthesis.rsi
+      state: r_arm
+      color: "#FFFFFF"
+  - type: Prosthesis
+    flatBruteReduction: 0.5
+    flatBurnReduction: 0.4
+    empDamage:
+      types:
+        Heat: 4
+
+- type: entity
+  parent: ADTOrganProsthesisRegularHandRight
+  id: ADTOrganProsthesisAugmentedHandRight
+  name: augmented prosthetic right hand
+  description: A reinforced cybernetic limb. It absorbs part of every hit and handles EMP better.
+  components:
+  - type: Sprite
+    sprite: ADT/Mobs/Customization/augments/augmented_prosthesis.rsi
+    state: r_hand
+  - type: VisualOrgan
+    data:
+      sprite: ADT/Mobs/Customization/augments/augmented_prosthesis.rsi
+      state: r_hand
+      color: "#FFFFFF"
+  - type: Prosthesis
+    flatBruteReduction: 0.5
+    flatBurnReduction: 0.4
+    empDamage:
+      types:
+        Heat: 4
+
+- type: entity
+  parent: ADTOrganProsthesisRegularLegRight
+  id: ADTOrganProsthesisAugmentedLegRight
+  name: augmented prosthetic right leg
+  description: A reinforced cybernetic limb. It absorbs part of every hit and handles EMP better.
+  components:
+  - type: Sprite
+    sprite: ADT/Mobs/Customization/augments/augmented_prosthesis.rsi
+    state: r_leg
+  - type: VisualOrgan
+    data:
+      sprite: ADT/Mobs/Customization/augments/augmented_prosthesis.rsi
+      state: r_leg
+      color: "#FFFFFF"
+  - type: Prosthesis
+    flatBruteReduction: 0.5
+    flatBurnReduction: 0.4
+    empDamage:
+      types:
+        Heat: 4
+
+- type: entity
+  parent: ADTOrganProsthesisRegularFootRight
+  id: ADTOrganProsthesisAugmentedFootRight
+  name: augmented prosthetic right foot
+  description: A reinforced cybernetic limb. It absorbs part of every hit and handles EMP better.
+  components:
+  - type: Sprite
+    sprite: ADT/Mobs/Customization/augments/augmented_prosthesis.rsi
+    state: r_foot
+  - type: VisualOrgan
+    data:
+      sprite: ADT/Mobs/Customization/augments/augmented_prosthesis.rsi
+      state: r_foot
+      color: "#FFFFFF"
+  - type: Prosthesis
+    flatBruteReduction: 0.5
+    flatBurnReduction: 0.4
+    empDamage:
+      types:
+        Heat: 4
+
+- type: entity
+  parent: ADTProsthesisRegularArmRight
+  id: ADTProsthesisAugmentedArmRight
+  name: augmented prosthetic right arm assembly
+  description: A reinforced cybernetic limb. It absorbs part of every hit and handles EMP better.
+  components:
+  - type: InitialBody
+    organs:
+      ArmRight: ADTOrganProsthesisAugmentedArmRight
+      HandRight: ADTOrganProsthesisAugmentedHandRight
+    relationships:
+      ArmRight: [ HandRight ]
+
+- type: entity
+  parent: ADTProsthesisRegularLegRight
+  id: ADTProsthesisAugmentedLegRight
+  name: augmented prosthetic right leg assembly
+  description: A reinforced cybernetic limb. It absorbs part of every hit and handles EMP better.
+  components:
+  - type: InitialBody
+    organs:
+      LegRight: ADTOrganProsthesisAugmentedLegRight
+      FootRight: ADTOrganProsthesisAugmentedFootRight
+    relationships:
+      LegRight: [ FootRight ]

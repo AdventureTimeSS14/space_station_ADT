@@ -99,3 +99,52 @@
     Glass: 200
     Plastic: 200
     Plasma: 200
+
+- type: latheRecipe
+  id: ADTOrganCyberEars
+  result: ADTOrganCyberEars
+  completetime: 10
+  materials:
+    Steel: 300
+    Glass: 200
+    Plastic: 200
+    Silver: 100
+
+- type: latheRecipe
+  id: ADTOrganCyberHeartUpgraded
+  result: ADTOrganCyberHeartUpgraded
+  completetime: 20
+  materials:
+    Steel: 600
+    Glass: 300
+    Plastic: 300
+    Silver: 400
+    Gold: 300
+    Plasma: 200
+    Uranium: 200
+
+- type: latheRecipe
+  id: ADTOrganCyberLiverUpgraded
+  result: ADTOrganCyberLiverUpgraded
+  completetime: 20
+  materials:
+    Steel: 500
+    Glass: 300
+    Plastic: 400
+    Silver: 300
+    Gold: 300
+    Plasma: 200
+    Uranium: 200
+
+- type: latheRecipe
+  id: ADTOrganCyberLungsUpgraded
+  result: ADTOrganCyberLungsUpgraded
+  completetime: 20
+  materials:
+    Steel: 500
+    Glass: 400
+    Plastic: 400
+    Silver: 300
+    Gold: 200
+    Plasma: 200
+    Uranium: 200

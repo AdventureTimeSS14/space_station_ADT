@@ -10,9 +10,11 @@
     - state: heart-on
   - type: OrganHealth
     kind: Robotic
-    maxDamage: 37.5
     healRate: 0
   - type: CyberOrgan
+    empFailureChance: 0
+    empOrganDamageChance: 1
+    empOrganDamage: 10
     effectCooldown: 15
     empJitter: 15
     empDamage:
@@ -31,9 +33,11 @@
     - state: lungs
   - type: OrganHealth
     kind: Robotic
-    maxDamage: 25
     healRate: 0
   - type: CyberOrgan
+    empFailureChance: 0
+    empOrganDamageChance: 1
+    empOrganDamage: 10
     effectCooldown: 30
     empDamage:
       types:
@@ -53,9 +57,11 @@
     updateInterval: 1.11
   - type: OrganHealth
     kind: Robotic
-    maxDamage: 25
     healRate: 0
   - type: CyberOrgan
+    empFailureChance: 0
+    empOrganDamageChance: 1
+    empOrganDamage: 10
     effectCooldown: 10
     empDamage:
       types:
@@ -73,9 +79,11 @@
     - state: kidneys
   - type: OrganHealth
     kind: Robotic
-    maxDamage: 25
     healRate: 0
   - type: CyberOrgan
+    empFailureChance: 0
+    empOrganDamageChance: 1
+    empOrganDamage: 10
     effectCooldown: 10
     empDamage:
       types:
@@ -95,9 +103,11 @@
     updateInterval: 1.43
   - type: OrganHealth
     kind: Robotic
-    maxDamage: 25
     healRate: 0
   - type: CyberOrgan
+    empFailureChance: 0
+    empOrganDamageChance: 1
+    empOrganDamage: 10
     effectCooldown: 10
     empVomit: true
 
@@ -116,12 +126,78 @@
       group: Human
   - type: OrganHealth
     kind: Robotic
-    maxDamage: 25
     healRate: 0
   - type: OrganGrantComponents
     components:
     - type: FlashModifier
       modifier: 1.5
   - type: CyberOrgan
-    empOrganDamageChance: 0.1
+    empFailureChance: 0
+    empOrganDamageChance: 1
+    empOrganDamage: 10
+
+- type: entity
+  id: ADTOrganCyberEars
+  parent: OrganBaseEars
+  name: cybernetic ears
+  description: A pair of acoustic sensors that replace biological ears.
+  components:
+  - type: Sprite
+    sprite: ADT/Objects/Specific/Medical/Organs/cyber_organs_upgraded.rsi
+    layers:
+    - state: ears
+  - type: OrganHealth
+    kind: Robotic
+    healRate: 0
+  - type: CyberOrgan
+    empFailureChance: 0
+    empOrganDamageChance: 1
+    empOrganDamage: 30
+
+- type: entity
+  id: ADTOrganCyberHeartUpgraded
+  parent: ADTOrganCyberHeart
+  name: upgraded cybernetic heart
+  description: An advanced cybernetic heart. It speeds up stamina recovery, but an EMP burns it out completely.
+  components:
+  - type: Sprite
+    sprite: ADT/Objects/Specific/Medical/Organs/cyber_organs_upgraded.rsi
+    layers:
+    - state: heart-on
+  - type: CyberOrgan
+    staminaCooldownMultiplier: 0.5
+    empOrganDamage: 1000
+
+- type: entity
+  id: ADTOrganCyberLiverUpgraded
+  parent: ADTOrganCyberLiver
+  name: upgraded cybernetic liver
+  description: An advanced cybernetic liver. It slowly repairs itself while there are no toxins in the body.
+  components:
+  - type: Sprite
+    sprite: ADT/Objects/Specific/Medical/Organs/cyber_organs_upgraded.rsi
+    layers:
+    - state: liver
+  - type: CyberOrgan
+    selfRepairRate: 0.1
+    poisonHealRate: 0.1
+
+- type: entity
+  id: ADTOrganCyberLungsUpgraded
+  parent: ADTOrganCyberLungs
+  name: upgraded cybernetic lungs
+  description: Advanced cybernetic lungs with a filter that removes toxic gases and carbon dioxide. Very vulnerable to EMP.
+  components:
+  - type: Sprite
+    sprite: ADT/Objects/Specific/Medical/Organs/cyber_organs_upgraded.rsi
+    layers:
+    - state: lungs
+  - type: CyberOrgan
     empOrganDamage: 20
+    coldBreathTemperature: 120
+    filterRate: 1
+    filteredReagents:
+    - Plasma
+    - Tritium
+    - CarbonDioxide
+    - Frezon

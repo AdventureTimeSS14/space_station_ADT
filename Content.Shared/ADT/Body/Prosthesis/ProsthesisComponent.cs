@@ -24,4 +24,10 @@ public sealed partial class ProsthesisComponent : Component
 
     [DataField]
     public TimeSpan EmpKnockdown = TimeSpan.FromSeconds(5);
+
+    [DataField]
+    public float FlatBruteReduction;
+
+    [DataField]
+    public float FlatBurnReduction;
 }

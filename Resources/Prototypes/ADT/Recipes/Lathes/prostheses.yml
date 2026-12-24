@@ -145,3 +145,95 @@
     Plastic: 150
     Glass: 50
     Silver: 100
+
+- type: latheRecipe
+  id: ADTProsthesisAugmentedArmLeft
+  result: ADTProsthesisAugmentedArmLeft
+  completetime: 18
+  materials:
+    Steel: 1350
+    Plastic: 525
+    Glass: 225
+    Silver: 375
+    Gold: 150
+    Plasteel: 200
+
+- type: latheRecipe
+  id: ADTOrganProsthesisAugmentedHandLeft
+  result: ADTOrganProsthesisAugmentedHandLeft
+  completetime: 18
+  materials:
+    Steel: 525
+    Plastic: 225
+    Glass: 75
+    Silver: 150
+    Plasteel: 200
+
+- type: latheRecipe
+  id: ADTProsthesisAugmentedLegLeft
+  result: ADTProsthesisAugmentedLegLeft
+  completetime: 18
+  materials:
+    Steel: 1350
+    Plastic: 525
+    Glass: 225
+    Silver: 375
+    Gold: 150
+    Plasteel: 200
+
+- type: latheRecipe
+  id: ADTOrganProsthesisAugmentedFootLeft
+  result: ADTOrganProsthesisAugmentedFootLeft
+  completetime: 18
+  materials:
+    Steel: 525
+    Plastic: 225
+    Glass: 75
+    Silver: 150
+    Plasteel: 200
+
+- type: latheRecipe
+  id: ADTProsthesisAugmentedArmRight
+  result: ADTProsthesisAugmentedArmRight
+  completetime: 18
+  materials:
+    Steel: 1350
+    Plastic: 525
+    Glass: 225
+    Silver: 375
+    Gold: 150
+    Plasteel: 200
+
+- type: latheRecipe
+  id: ADTOrganProsthesisAugmentedHandRight
+  result: ADTOrganProsthesisAugmentedHandRight
+  completetime: 18
+  materials:
+    Steel: 525
+    Plastic: 225
+    Glass: 75
+    Silver: 150
+    Plasteel: 200
+
+- type: latheRecipe
+  id: ADTProsthesisAugmentedLegRight
+  result: ADTProsthesisAugmentedLegRight
+  completetime: 18
+  materials:
+    Steel: 1350
+    Plastic: 525
+    Glass: 225
+    Silver: 375
+    Gold: 150
+    Plasteel: 200
+
+- type: latheRecipe
+  id: ADTOrganProsthesisAugmentedFootRight
+  result: ADTOrganProsthesisAugmentedFootRight
+  completetime: 18
+  materials:
+    Steel: 525
+    Plastic: 225
+    Glass: 75
+    Silver: 150
+    Plasteel: 200

@@ -1,4 +1,7 @@
+using Content.Shared.Chemistry.Reagent;
 using Content.Shared.Damage;
+using Content.Shared.FixedPoint;
+using Robust.Shared.Prototypes;
 
 namespace Content.Shared.ADT.Body.OrganHealth;
 
@@ -28,6 +31,24 @@ public sealed partial class CyberOrganComponent : Component
 
     [DataField]
     public float EmpOrganDamage;
+
+    [DataField]
+    public float StaminaCooldownMultiplier = 1f;
+
+    [DataField]
+    public float SelfRepairRate;
+
+    [DataField]
+    public float PoisonHealRate;
+
+    [DataField]
+    public float? ColdBreathTemperature;
+
+    [DataField]
+    public List<ProtoId<ReagentPrototype>> FilteredReagents = new();
+
+    [DataField]
+    public FixedPoint2 FilterRate = FixedPoint2.Zero;
 
     [ViewVariables]
     public bool Decaying;

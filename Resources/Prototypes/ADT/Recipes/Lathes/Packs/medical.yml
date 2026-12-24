@@ -1,6 +1,7 @@
 - type: latheRecipePack
   id: ADTMedicalMiscStaticPack
   recipes:
+  - ADTMedicalSplint1
   - ADTAntibioticOintment
   - ADTBloodPackTransfusionLatheRecipe
   - ADTSmallSyringe
@@ -29,6 +30,18 @@
   - ADTOrganCyberKidneys
   - ADTOrganCyberStomach
   - ADTOrganCyberEyes
+  - ADTOrganCyberEars
+  - ADTOrganCyberHeartUpgraded
+  - ADTOrganCyberLiverUpgraded
+  - ADTOrganCyberLungsUpgraded
+  - ADTProsthesisAugmentedArmLeft
+  - ADTOrganProsthesisAugmentedHandLeft
+  - ADTProsthesisAugmentedLegLeft
+  - ADTOrganProsthesisAugmentedFootLeft
+  - ADTProsthesisAugmentedArmRight
+  - ADTOrganProsthesisAugmentedHandRight
+  - ADTProsthesisAugmentedLegRight
+  - ADTOrganProsthesisAugmentedFootRight
   - ADTProsthesisRegularArmLeft
   - ADTOrganProsthesisRegularHandLeft
   - ADTProsthesisRegularLegLeft
@@ -88,7 +101,6 @@
   recipes:
   - ADTBoneSetter
   - ADTBoneGel
-  - ADTMedicalSplint1
   - ADTSurgicalTape
   - ADTBloodFilter
   - ADTSurgicalDrapes

@@ -1,13 +1,17 @@
 using Content.Shared.ADT.Body.Limbs;
 using Content.Shared.ADT.IPC;
 using Content.Shared.Body;
+using Content.Shared.Damage;
+using Content.Shared.Damage.Prototypes;
 using Content.Shared.Damage.Systems;
 using Content.Shared.Emp;
+using Content.Shared.FixedPoint;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Movement.Components;
 using Content.Shared.Movement.Systems;
 using Content.Shared.Stunnable;
 using Content.Shared.Weapons.Melee.Events;
+using Robust.Shared.Prototypes;
 
 namespace Content.Shared.ADT.Body.Prosthesis;
 
@@ -19,6 +23,9 @@ public sealed class ProsthesisSystem : EntitySystem
     [Dependency] private SharedHandsSystem _hands = default!;
     [Dependency] private SharedStunSystem _stun = default!;
 
+    private static readonly ProtoId<DamageTypePrototype>[] BruteTypes = { "Blunt", "Slash", "Piercing" };
+    private static readonly ProtoId<DamageTypePrototype>[] BurnTypes = { "Heat", "Cold", "Shock", "Caustic" };
+
     public override void Initialize()
     {
         base.Initialize();
@@ -28,6 +35,43 @@ public sealed class ProsthesisSystem : EntitySystem
         SubscribeLocalEvent<ProsthesisComponent, BodyRelayedEvent<EmpPulseEvent>>(OnEmpPulse);
         SubscribeLocalEvent<ProsthesisUserComponent, RefreshMovementSpeedModifiersEvent>(OnRefreshSpeed);
         SubscribeLocalEvent<ProsthesisUserComponent, GetMeleeDamageEvent>(OnGetMeleeDamage);
+        SubscribeLocalEvent<ProsthesisUserComponent, DamageModifyEvent>(OnDamageModify);
+    }
+
+    private void OnDamageModify(Entity<ProsthesisUserComponent> ent, ref DamageModifyEvent args)
+    {
+        var brute = 0f;
+        var burn = 0f;
+        foreach (var organ in _body.EnumerateOrgans<ProsthesisComponent>(ent.Owner))
+        {
+            brute += organ.Comp2.FlatBruteReduction;
+            burn += organ.Comp2.FlatBurnReduction;
+        }
+
+        if (brute <= 0f && burn <= 0f)
+            return;
+
+        var damage = new DamageSpecifier(args.Damage);
+        Reduce(damage, BruteTypes, brute);
+        Reduce(damage, BurnTypes, burn);
+        args.Damage = damage;
+    }
+
+    private static void Reduce(DamageSpecifier damage, ProtoId<DamageTypePrototype>[] types, float amount)
+    {
+        var remaining = FixedPoint2.New(amount);
+        foreach (var type in types)
+        {
+            if (remaining <= FixedPoint2.Zero)
+                return;
+
+            if (!damage.DamageDict.TryGetValue(type, out var value) || value <= FixedPoint2.Zero)
+                continue;
+
+            var taken = FixedPoint2.Min(value, remaining);
+            damage.DamageDict[type] = value - taken;
+            remaining -= taken;
+        }
     }
 
     private void OnGotInserted(Entity<ProsthesisComponent> ent, ref OrganGotInsertedEvent args)

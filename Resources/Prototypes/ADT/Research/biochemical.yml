@@ -239,6 +239,7 @@
   - ADTOrganCyberKidneys
   - ADTOrganCyberStomach
   - ADTOrganCyberEyes
+  - ADTOrganCyberEars
   - ADTProsthesisRegularArmLeft
   - ADTOrganProsthesisRegularHandLeft
   - ADTProsthesisRegularLegLeft
@@ -308,7 +309,6 @@
   - ADTSurgicalDrapes
   - ADTSurgicalTape
   - ADTBoneSetter
-  - ADTMedicalSplint1
   requiredTech:
   - ADTChemDisp
   position: 2,0
@@ -326,3 +326,28 @@
   - ADTPandemicMachineCircuitboard
   - ADTBorgModuleVirology
   position: 4,2
+
+- type: technology
+  id: ADTAdvancedCybernetics
+  name: research-technology-advanced-cybernetics
+  icon:
+    sprite: ADT/Objects/Specific/Medical/Organs/cyber_organs_upgraded.rsi
+    state: lungs
+  discipline: Biochemical
+  tier: 3
+  cost: 15000
+  recipeUnlocks:
+  - ADTOrganCyberHeartUpgraded
+  - ADTOrganCyberLiverUpgraded
+  - ADTOrganCyberLungsUpgraded
+  - ADTProsthesisAugmentedArmLeft
+  - ADTOrganProsthesisAugmentedHandLeft
+  - ADTProsthesisAugmentedLegLeft
+  - ADTOrganProsthesisAugmentedFootLeft
+  - ADTProsthesisAugmentedArmRight
+  - ADTOrganProsthesisAugmentedHandRight
+  - ADTProsthesisAugmentedLegRight
+  - ADTOrganProsthesisAugmentedFootRight
+  requiredTech:
+  - ADTCyberneticOrgans
+  position: 6,0
