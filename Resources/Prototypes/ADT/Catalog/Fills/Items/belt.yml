@@ -13,6 +13,21 @@
         - id: Handcuffs
         - id: Handcuffs
 
+- type: entity
+  id: ADTClothingBeltMedicalSecurityWebbingFilled
+  parent: ADTClothingBeltMedicalSecurityWebbing
+  suffix: Filled
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: GrenadeFlashBang
+        - id: TearGasGrenade
+        - id: Stunbaton
+        - id: Handcuffs
+        - id: Handcuffs
+
 #кобура следователя СБ
 - type: entity
   id: ADTClothingBeltInvestigatorHolsterFill
