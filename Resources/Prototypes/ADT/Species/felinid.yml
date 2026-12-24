@@ -3,8 +3,8 @@
   name: species-name-felinid
   roundStart: true
   prototype: MobFelinid
-  minHeight: 0.9
-  maxHeight: 1.1
+  minHeight: 0.85
+  maxHeight: 1.05
   baseHeight: 155
   dollPrototype: ADTAppearanceFelinid
   skinColoration: HumanToned
@@ -12,13 +12,13 @@
   pros:
   - Имеют способность к зализыванию открытых ран.
   special:
-  - Имеют нестандартные возрастные рамки (Зрелые 18-26, Старые 26-50).
+  - Имеют нестандартные возрастные рамки (Молодые 18-28, Зрелые 29-39, Старые 40-70).
   - Изначально имеют слабое телосложение, слабо поддающееся тренировкам.
   cons:
   - Повышен урон от нехватки крови в 2 раза.
-  maxAge: 50
-  oldAge: 26
-  youngAge: 18
+  maxAge: 70
+  oldAge: 40
+  youngAge: 29
   defaultSoundsBySex:
   - MaleFelinid
   - FemaleFelinid

@@ -44,7 +44,7 @@
   name: species-name-adt-ashwalker-shaman
   roundStart: false
   prototype: ADTMobAshWalkerShaman
-  minHeight: 0.9329
+  minHeight: 0.9
   maxHeight: 1.12
   baseHeight: 180
   dollPrototype: ADTAppearanceAshWalkerShaman
@@ -120,7 +120,7 @@
   voices:
   - MaleReptilian
   - FemaleReptilian
-  maxAge: 90
-  oldAge: 50
-  youngAge: 30
+  maxAge: 120
+  oldAge: 81
+  youngAge: 41
   minAge: 12

@@ -12,9 +12,9 @@
   sexes:
   - Unsexed
   # ADT start
-  minHeight: 0.87
-  maxHeight: 1.0754
-  baseHeight: 160
+  minHeight: 0.95
+  maxHeight: 1.05
+  baseHeight: 150
   shortDesc: species-short-desc-vox
   description: "/ServerInfo/ADT/SpeciesDescriptions/Vox.xml"
   pros:
@@ -22,7 +22,7 @@
   - После смерти не могут гнить.
   - Ходьба является невероятно тихой.
   special:
-  - Имеют нестандартные возрастные рамки (Молодые 20-30, Зрелые 31-45, Старые 46-60).
+  - Имеют нестандартные возрастные рамки (Молодые 20-30, Зрелые 31-45, Старые 46-75).
   - Изначально имеют нормальное телосложение, слабо поддающееся тренировкам.
   cons:
   - Получают урон при вдыхании кислорода.
@@ -34,7 +34,7 @@
   uniqueLanguages:
   - VoxPidgin
   minAge: 20
-  maxAge: 60
+  maxAge: 75
   oldAge: 46
   youngAge: 31
   # ADT end

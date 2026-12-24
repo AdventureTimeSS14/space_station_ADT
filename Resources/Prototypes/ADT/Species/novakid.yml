@@ -3,9 +3,9 @@
   name: species-name-novakid
   roundStart: true
   prototype: MobNovakid
-  minHeight: 0.9
+  minHeight: 0.8
   maxHeight: 1.1
-  baseHeight: 170
+  baseHeight: 150
   defaultSkinTone: "#34a223"
   dollPrototype: ADTAppearanceNovakid
   shortDesc: species-short-desc-novakid
@@ -28,7 +28,7 @@
   - Получают на 20% меньше урона радиацией.
   - Получают на 20% меньше урона клеточного.
   special:
-  - Имеют нестандартные возрастные рамки (Молодые 18-40, Зрелые 41-?).
+  - Имеют нестандартные возрастные рамки (Молодые 18-40, Зрелые 41-70, Старые 71-100).
   - Излучают свет цвета своего тела вне зависимости от обстоятельств.
   - Изначально оба пола имеют стандартное телосложение, не поддающееся тренировкам.
   cons:
@@ -42,7 +42,7 @@
   - Fire
   uniqueLanguages:
   - Fire
-  maxAge: 70
+  maxAge: 100
   oldAge: 71
   youngAge: 41
   defaultSoundsBySex:

@@ -4,8 +4,8 @@
   roundStart: true
   prototype: MobTajaran
   minHeight: 0.85
-  maxHeight: 1.0549
-  baseHeight: 165
+  maxHeight: 1.05
+  baseHeight: 140
   dollPrototype: ADTAppearanceTajaran
   skinColoration: Hues
   shortDesc: species-short-desc-tajaran
@@ -21,7 +21,7 @@
   - Получают на 10% меньше урона порезами.
   - Получают на 40% меньше урона обморожением.
   special:
-  - Имеют нестандартные возрастные рамки (Молодые 18-21, Зрелые 22-35, Старые 36-45).
+  - Имеют нестандартные возрастные рамки (Молодые 18-21, Зрелые 22-65, Старые 66-100).
   - Имеют общий язык с унатхами.
   - Имеют сильное ночное зрение.
   cons:
@@ -38,6 +38,6 @@
   voices:
   - ADTMaleTajaran
   - ADTFemaleTajaran
-  maxAge: 45
-  oldAge: 36
+  maxAge: 100
+  oldAge: 66
   youngAge: 22
