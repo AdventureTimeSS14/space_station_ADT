@@ -5,7 +5,7 @@ meta:
   forkId: ""
   forkVersion: ""
   time: 08/11/2026 00:16:48
-  entityCount: 1236
+  entityCount: 1233
 maps: []
 grids:
 - 1
@@ -6556,23 +6556,6 @@ entities:
     - type: Transform
       rot: 3.141592653589793 rad
       pos: 6.074436,-16.543743
-      parent: 1
-- proto: PillAmbuzolPlus
-  entities:
-  - uid: 699
-    components:
-    - type: Transform
-      pos: 3.6440797,-10.261805
-      parent: 1
-  - uid: 700
-    components:
-    - type: Transform
-      pos: 3.3055167,-10.262888
-      parent: 1
-  - uid: 701
-    components:
-    - type: Transform
-      pos: 3.4409547,-10.574305
       parent: 1
 - proto: PlushieSpawner50
   entities:

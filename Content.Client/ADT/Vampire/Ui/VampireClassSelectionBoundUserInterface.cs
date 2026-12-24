@@ -1,4 +1,5 @@
 using System.Linq;
+using Content.Client.ADT.UserInterface.Controls;
 using Content.Shared.ADT.Vampire;
 using Content.Shared.ADT.Vampire.Prototypes;
 using JetBrains.Annotations;
@@ -16,17 +17,24 @@ public sealed partial class VampireClassSelectionBoundUserInterface(EntityUid ow
     [Dependency] private IResourceCache _cache = default!;
     [Dependency] private IUserInterfaceManager _ui = default!;
 
-    private VampireClassRadialMenu? _menu;
+    private ADTClassRadialMenu? _menu;
 
     protected override void Open()
     {
         base.Open();
 
-        var classes = _proto.EnumeratePrototypes<VampireClassPrototype>()
+        var sprite = EntMan.System<SpriteSystem>();
+        var options = _proto.EnumeratePrototypes<VampireClassPrototype>()
             .Where(c => c.Selectable)
-            .OrderBy(c => c.Order);
+            .OrderBy(c => c.Order)
+            .Select(c => new ADTClassRadialOption(
+                c.ID,
+                Loc.GetString(c.Name),
+                c.Description is { } description ? Loc.GetString(description) : string.Empty,
+                c.Color,
+                c.Icon is { } icon ? sprite.Frame0(icon) : null));
 
-        _menu = new VampireClassRadialMenu(classes, EntMan.System<SpriteSystem>(), _cache);
+        _menu = new ADTClassRadialMenu(options, Loc.GetString("vampire-class-menu-hint"), _cache);
         _menu.OnClassSelected += Select;
         _menu.OnPopupHide += Close;
 
@@ -34,7 +42,7 @@ public sealed partial class VampireClassSelectionBoundUserInterface(EntityUid ow
         _menu.OpenAtScreenPosition(_ui.MousePositionScaled.Position);
     }
 
-    private void Select(ProtoId<VampireClassPrototype> classId)
+    private void Select(string classId)
     {
         SendPredictedMessage(new VampireClassSelectedMessage(classId));
     }
