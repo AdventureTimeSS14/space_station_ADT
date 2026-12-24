@@ -23,6 +23,18 @@ public sealed partial class ADTBonesComponent : Component
     public float MinBreakDamage = 10f;
 
     [DataField]
+    public float ExplosionDismemberHeavy = 80f;
+
+    [DataField]
+    public float ExplosionDismemberDevastating = 150f;
+
+    [DataField]
+    public float ExplosionDismemberProtectionStep = 0.25f;
+
+    [DataField]
+    public List<ProtoId<OrganCategoryPrototype>> ExplosionDismemberZones = new() { "ArmLeft", "ArmRight", "LegLeft", "LegRight" };
+
+    [DataField]
     public TimeSpan IgnoreDuration = TimeSpan.FromSeconds(10);
 
     [DataField]

@@ -101,7 +101,8 @@ public sealed partial class ADTFractureSystem : SharedADTBoneSystem
 
     private void OnBeforeExplode(Entity<ADTBonesComponent> ent, ref BeforeExplodeEvent args)
     {
-        var damage = GetBruteSpecifier(args.Damage).GetTotal().Float() * ent.Comp.ExplosionLimbFactor;
+        var brute = GetBruteSpecifier(args.Damage).GetTotal().Float();
+        var damage = brute * ent.Comp.ExplosionLimbFactor;
         if (damage < ent.Comp.MinBreakDamage)
             return;
 
@@ -110,6 +111,8 @@ public sealed partial class ADTFractureSystem : SharedADTBoneSystem
             if (category is { } zone)
                 HandleZoneHit(ent, zone, damage);
         }
+
+        TryExplosionDismember(ent, brute, args.Id);
     }
 
     private void OnRejuvenate(Entity<ADTBonesComponent> ent, ref RejuvenateEvent args)
