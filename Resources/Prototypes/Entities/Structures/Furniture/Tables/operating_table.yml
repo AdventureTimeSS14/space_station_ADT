@@ -15,6 +15,23 @@
   - type: OperatingTable
   - type: Machine
     board: ADTOperatingTableMachineCircuitboard
+  - type: ADTOperatingTableInternals
+  - type: ItemSlots
+    slots:
+      tank:
+        name: adt-optable-slot-tank
+        whitelist:
+          components:
+          - GasTank
+      mask:
+        name: adt-optable-slot-mask
+        whitelist:
+          components:
+          - BreathMask
+  - type: EmptyOnMachineDeconstruct
+    containers:
+    - tank
+    - mask
   # ADT-Tweak end
   - type: AmbientMusicMarkerMedical
   - type: GuideHelp
