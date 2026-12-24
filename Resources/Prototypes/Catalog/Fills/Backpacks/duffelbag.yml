@@ -16,6 +16,7 @@
         - id: Scalpel
         # ADT-Tweak start
         - id: ADTBoneSetter
+        - id: ADTBoneGel
         - id: ADTSurgicalTape
         - id: ADTBloodFilter
         - id: ADTSurgicalDrapes
