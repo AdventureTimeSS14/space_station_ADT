@@ -1,3 +1,4 @@
+using Content.Server.ADT.Nuke;
 using Content.Server.Antag;
 using Content.Server.Communications;
 using Content.Server.GameTicking.Rules.Components;
@@ -85,6 +86,7 @@ public sealed partial class NukeopsRuleSystem : GameRuleSystem<NukeopsRuleCompon
         SubscribeLocalEvent<NukeExplodedEvent>(OnNukeExploded);
         SubscribeLocalEvent<GameRunLevelChangedEvent>(OnRunLevelChanged);
         SubscribeLocalEvent<NukeDisarmSuccessEvent>(OnNukeDisarm);
+        SubscribeLocalEvent<NukeArmMusicEvent>(OnNukeArmMusic); // ADT-Tweak
 
         SubscribeLocalEvent<NukeOperativeComponent, ComponentRemove>(OnComponentRemove);
         SubscribeLocalEvent<NukeOperativeComponent, MobStateChangedEvent>(OnMobStateChanged);
@@ -364,6 +366,27 @@ public sealed partial class NukeopsRuleSystem : GameRuleSystem<NukeopsRuleCompon
     {
         CheckRoundShouldEnd();
     }
+
+    // ADT-Tweak-Start
+    private void OnNukeArmMusic(ref NukeArmMusicEvent ev)
+    {
+        var query = QueryActiveRules();
+        while (query.MoveNext(out _, out _, out var nukeops, out _))
+        {
+            if (nukeops.ArmMusic == null)
+                continue;
+
+            if (nukeops.WinType is WinType.CrewMajor or WinType.OpsMajor)
+                continue;
+
+            if (nukeops.TargetStation != null && ev.Station != null && nukeops.TargetStation != ev.Station)
+                continue;
+
+            ev.ArmMusic = nukeops.ArmMusic;
+            return;
+        }
+    }
+    // ADT-Tweak-End
 
     private void OnComponentRemove(EntityUid uid, NukeOperativeComponent component, ComponentRemove args)
     {

@@ -1,5 +1,6 @@
 //
 
+using Content.Shared.ADT.Heretic.Prototypes;
 using Content.Shared.Tag;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
@@ -27,10 +28,12 @@ public sealed partial class HereticRitualPrototype : IPrototype
     /// </summary>
     [DataField] public Dictionary<ProtoId<TagPrototype>, int>? RequiredTags;
 
+    [DataField] public Dictionary<ProtoId<HereticRitualItemPrototype>, int>? RequiredItems;
+
     /// <summary>
     ///     Is there a custom behavior that needs to be executed?
     /// </summary>
-    [DataField] public List<RitualCustomBehavior>? CustomBehaviors;
+    [DataField(serverOnly: true)] public List<RitualCustomBehavior>? CustomBehaviors;
 
     /// <summary>
     ///     How many other entities will be created from the ritual?

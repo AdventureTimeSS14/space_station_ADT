@@ -39,6 +39,7 @@ using Robust.Shared.Serialization;
 using Robust.Shared.Timing;
 using Robust.Shared.Utility;
 using Content.Server.ADT.Antag;
+using Content.Server.ADT.Discord.Chat;
 using Content.Server.ADT.Export;
 using Content.Server.ADT.JoinQueue;
 using Content.Server.ADT.MapRotation;
@@ -57,6 +58,7 @@ namespace Content.Server.Entry
         [Dependency] private ContentLocalizationManager _loc = default!;
         [Dependency] private ContentNetworkResourceManager _netResMan = default!;
         [Dependency] private DiscordChatLink _discordChatLink = default!;
+        [Dependency] private DiscordChatIdentityManager _discordChatIdentity = default!; // ADT-Tweak
         [Dependency] private DiscordLink _discordLink = default!;
         [Dependency] private EuiManager _euiManager = default!;
         [Dependency] private GhostKickManager _ghostKick = default!;
@@ -131,6 +133,7 @@ namespace Content.Server.Entry
             _log.GetSawmill("db.ef").Level = LogLevel.Info;
 
             _adminLog.Initialize();
+            IoCManager.Resolve<SponsorsManager>().Initialize(); // Corvax-Sponsors
             _connection.Initialize();
             _dbManager.Init();
             _preferences.Init();
@@ -147,7 +150,6 @@ namespace Content.Server.Entry
             _rateLimit.Initialize();
             IoCManager.Resolve<ExportManager>().Initialize(); // ADT-tweak: export
             IoCManager.Resolve<TTSManager>().Initialize(); // ADT-Tweak
-            IoCManager.Resolve<SponsorsManager>().Initialize(); // Corvax-Sponsors
             IoCManager.Resolve<Content.Server.ADT.Sponsors.SponsorManager>().Initialize(); // ADT-Tweak
             IoCManager.Resolve<JoinQueueManager>().Initialize(); // Corvax-Queue
             IoCManager.Resolve<QueueGamesManager>().Initialize(); // ADT-Tweak: queue games
@@ -198,6 +200,7 @@ namespace Content.Server.Entry
             _admin.Initialize();
             _afk.Initialize();
             _rules.Initialize();
+            _discordChatIdentity.Initialize(); // ADT-Tweak
             _discordLink.Initialize();
             _discordChatLink.Initialize();
             _euiManager.Initialize();
@@ -259,6 +262,7 @@ namespace Content.Server.Entry
             // We don't care when or how this finishes, just spin the task off into the void.
             _ = _discordLink.Shutdown();
             _discordChatLink.Shutdown();
+            _discordChatIdentity.Shutdown(); // ADT-Tweak
         }
 
         private static void LoadConfigPresets(IConfigurationManager cfg, IResourceManager res, ISawmill sawmill)

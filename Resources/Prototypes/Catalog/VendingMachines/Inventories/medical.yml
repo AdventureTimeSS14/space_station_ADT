@@ -46,7 +46,6 @@
         Gauze: 5
         ADTPatchPackFilled: 3
         ADTAntibioticOintment: 4
-        ADTBloodPackTransfusionFull: 5
         ADTSprayBottleStypticPowder: 5
         ADTSprayBottleSilverSulfadiazine: 5
         # ADT tweak end
@@ -54,6 +53,34 @@
         Ointment: 4
 #        Bloodpack: 4  # ADT-Tweak
         PillCanisterTricordrazine: 4
+    # ADT-Tweak-Start
+    ADTVendingCategoryBlood:
+        ADTBloodPackTransfusionFull: 5
+        ADTBloodPackOPlus: 4
+        ADTBloodPackAMinus: 2
+        ADTBloodPackAPlus: 2
+        ADTBloodPackBMinus: 2
+        ADTBloodPackBPlus: 2
+        ADTBloodPackABMinus: 2
+        ADTBloodPackABPlus: 2
+        ADTBloodPackReptilian: 3
+        ADTBloodPackTajaran: 3
+        ADTBloodPackUrsus: 3
+        ADTBloodPackDemon: 3
+        ADTBloodPackCelecern: 3
+        ADTBloodPackVulpkanin: 3
+        ADTBloodPackMoth: 3
+        ADTBloodPackArachnid: 3
+        ADTBloodPackDiona: 3
+        ADTBloodPackVox: 3
+        ADTBloodPackKobolt: 3
+        ADTBloodPackShadekin: 3
+        ADTBloodPackResomi: 3
+        ADTBloodPackSyntheticOxygen: 2
+        ADTBloodPackSyntheticNitrogen: 2
+        ADTBloodPackSlime: 2
+        ADTBloodPackTransfusion: 4
+    # ADT-Tweak-End
     ADTVendingCategoryMedEquipment: # ADT-Tweak
         # Medical Essential Gear
         ClothingBeltMedicalFilled: 2

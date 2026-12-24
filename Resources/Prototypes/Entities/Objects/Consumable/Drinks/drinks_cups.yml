@@ -65,6 +65,7 @@
     size: Small
   - type: Sprite
     sprite: Objects/Consumable/Drinks/glass_coupe_shape.rsi
+  - type: ADTFlamingDrink # ADT-Tweak
   - type: SolutionContainerVisuals
     inHandsMaxFillLevels: 1
   - type: Destructible

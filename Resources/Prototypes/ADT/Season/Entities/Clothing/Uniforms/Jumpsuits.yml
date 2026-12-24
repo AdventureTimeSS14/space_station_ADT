@@ -439,4 +439,14 @@
   - type: Clothing
     sprite: ADT/Season/Clothing/Uniforms/Jumpsuit/soviet_tunic.rsi
 
-
+- type: entity
+  parent: ClothingUniformBase
+  id: ADTClothingUniformJumpsuitProstak
+  name: simpleton suit
+  description: simpleton suit
+  suffix: Halloween
+  components:
+  - type: Sprite
+    sprite: ADT/Season/Clothing/Uniforms/Jumpsuit/prostak_suit.rsi
+  - type: Clothing
+    sprite: ADT/Season/Clothing/Uniforms/Jumpsuit/prostak_suit.rsi

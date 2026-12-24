@@ -1,0 +1,83 @@
+- type: adtBloodSpecies
+  id: Human
+  name: adt-blood-species-human
+  reagent: Blood
+  synthetic: ADTSyntheticBloodOxygen
+
+- type: adtBloodSpecies
+  id: Reptilian
+  name: adt-blood-species-reptilian
+  reagent: Blood
+  synthetic: ADTSyntheticBloodOxygen
+
+- type: adtBloodSpecies
+  id: Tajaran
+  name: adt-blood-species-tajaran
+  reagent: Blood
+  synthetic: ADTSyntheticBloodOxygen
+
+- type: adtBloodSpecies
+  id: Ursus
+  name: adt-blood-species-ursus
+  reagent: Blood
+  synthetic: ADTSyntheticBloodOxygen
+
+- type: adtBloodSpecies
+  id: Demon
+  name: adt-blood-species-demon
+  reagent: Blood
+  synthetic: ADTSyntheticBloodOxygen
+
+- type: adtBloodSpecies
+  id: Celecern
+  name: adt-blood-species-celecern
+  reagent: Blood
+  synthetic: ADTSyntheticBloodOxygen
+
+- type: adtBloodSpecies
+  id: Vulpkanin
+  name: adt-blood-species-vulpkanin
+  reagent: SulfurBlood
+  synthetic: ADTSyntheticBloodOxygen
+
+- type: adtBloodSpecies
+  id: Moth
+  name: adt-blood-species-moth
+  reagent: InsectBlood
+  synthetic: ADTSyntheticBloodOxygen
+
+- type: adtBloodSpecies
+  id: Arachnid
+  name: adt-blood-species-arachnid
+  reagent: CopperBlood
+  synthetic: ADTSyntheticBloodOxygen
+
+- type: adtBloodSpecies
+  id: Diona
+  name: adt-blood-species-diona
+  reagent: Sap
+  synthetic: ADTSyntheticBloodOxygen
+
+- type: adtBloodSpecies
+  id: Vox
+  name: adt-blood-species-vox
+  reagent: AmmoniaBlood
+  synthetic: ADTSyntheticBloodNitrogen
+
+- type: adtBloodSpecies
+  id: Kobolt
+  name: adt-blood-species-kobolt
+  reagent: ADTCorelanderBlood
+  synthetic: ADTSyntheticBloodOxygen
+
+- type: adtBloodSpecies
+  id: Shadekin
+  name: adt-blood-species-shadekin
+  reagent: ShadekinBlood
+  synthetic: ADTSyntheticBloodOxygen
+
+- type: adtBloodSpecies
+  id: Resomi
+  name: adt-blood-species-resomi
+  reagent: ResomiBlood
+  synthetic: ADTSyntheticBloodOxygen

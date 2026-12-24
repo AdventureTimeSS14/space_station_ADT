@@ -57,3 +57,4 @@
     name: Lung Punch
     staminaDamage: 40
     effectTime: 10
+    effect: ADTStatusEffectBreathBlocked

@@ -307,8 +307,12 @@ namespace Content.Client.Lobby.UI
             };
             // ADT Species Window end
 
-            InitializeBodyTypes(); // ADT-Tweak
-            InitializeHeight(); // ADT-Tweak
+            // ADT-Tweak-Start
+            InitializeBodyTypes();
+            InitializeHeight();
+            InitializeBloodTypes();
+            InitializeLanguages();
+            // ADT-Tweak-End
 
             #region Skin
 
@@ -577,6 +581,7 @@ namespace Content.Client.Lobby.UI
             UpdateMarkings();
             UpdateBodyTypeControls(); // ADT-Tweak
             UpdateHeightControls(); // ADT-Tweak
+            UpdateBloodTypeControls(); // ADT-Tweak
             UpdateTTSVoicesControls(); // ADT-Tweak
             UpdateBarkVoicesControls(); // ADT Barks
 

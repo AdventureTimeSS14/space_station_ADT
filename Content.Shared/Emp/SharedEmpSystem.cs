@@ -126,7 +126,11 @@ public abstract partial class SharedEmpSystem : EntitySystem
             return ev.Affected;
 
         var disabled = EnsureComp<EmpDisabledComponent>(uid);
-        disabled.DisabledUntil = Timing.CurTime + duration * durMultiplier;
+        // ADT-Tweak start
+        var disabledUntil = Timing.CurTime + duration * durMultiplier;
+        if (disabled.DisabledUntil < disabledUntil)
+            disabled.DisabledUntil = disabledUntil;
+        // ADT-Tweak end
         Dirty(uid, disabled);
 
         return ev.Affected;

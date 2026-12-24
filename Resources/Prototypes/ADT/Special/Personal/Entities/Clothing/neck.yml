@@ -284,6 +284,44 @@
   - type: Item
     size: Normal
 
+#Oliver28
+- type: entity
+  parent: ClothingNeckBase
+  id: ADTClothingNeckDesignerOliver28
+  name: designer cloak
+  description: A thick cloak impregnated with gunpowder and soot, a testament to great perseverance on the path toward an equally great goal. Sewn into the inside of the cloak is a label reading Property of Olifer Rechler.
+  components:
+  - type: Sprite
+    sprite: ADT/Special/Personal/Oliver28/cloak.rsi
+  - type: ToggleableClothing
+    clothingPrototype: ADTClothingHeadHatHoodOliver28
+    requiredSlot:
+    - neck
+    slot: head
+  - type: HideLayerClothing
+    layers:
+      Tail: NECK
+  - type: ContainerContainer
+    containers:
+      toggleable-clothing: !type:ContainerSlot {}
+
+- type: entity
+  parent: ClothingHeadHatHoodWinterBase
+  id: ADTClothingHeadHatHoodOliver28
+  categories: [ HideSpawnMenu ]
+  name: web coat hood
+  components:
+  - type: Sprite
+    sprite: ADT/Special/Personal/Oliver28/cloak_helmet.rsi
+  - type: Clothing
+    sprite: ADT/Special/Personal/Oliver28/cloak_helmet.rsi
+  - type: Tag
+    tags:
+    - WhitelistChameleon
+  - type: HideLayerClothing
+    slots:
+    - Hair
+
 #sad_boi1337
 - type: entity
   parent: ADTSponsorClothingNeckBase
@@ -347,3 +385,16 @@
     sprite: ADT/Special/Personal/Kirill1004/neckblueshield.rsi
   - type: Clothing
     sprite: ADT/Special/Personal/Kirill1004/neckblueshield.rsi
+
+#Misirable
+- type: entity
+  parent: ADTSponsorClothingNeckBase
+  id: ADTClothingNeckCloakMisirable
+  name: Misirable cloak
+  description: Misirable cloak
+  suffix: Personal, Misirable
+  components:
+  - type: Sprite
+    sprite: ADT/Special/Personal/Misirable/misirable_cloak.rsi
+  - type: Clothing
+    sprite: ADT/Special/Personal/Misirable/misirable_cloak.rsi
