@@ -187,7 +187,7 @@ public sealed class MorphSystem : SharedMorphSystem
         if (!TryComp<ChameleonProjectorComponent>(uid, out var chamel))
             return;
         var targ = GetEntity(args.Target);
-        if (targ == null)
+        if (targ == null || !component.MemoryObjects.Contains(targ.Value))
             return;
 
         if (_container.IsEntityInContainer(uid))
@@ -320,6 +320,8 @@ public sealed class MorphSystem : SharedMorphSystem
         //делаю отдельный код т.к. уже готовая система дракона совсем не подходити
         if (_whitelistSystem.IsWhitelistFailOrNull(component.DevourWhitelist, args.Target))
             return;
+        if (Transform(args.Target).Anchored)
+            return;
         if (args.Handled)
             return;
         args.Handled = true;
@@ -380,6 +382,8 @@ public sealed class MorphSystem : SharedMorphSystem
     private void OnDoDevourAfter(EntityUid uid, MorphComponent component, MorphDevourDoAfterEvent args)
     {
         if (args.Handled || args.Cancelled || args.Target == null)
+            return;
+        if (Transform(args.Target.Value).Anchored)
             return;
         if (!TryComp<SatiationComponent>(uid, out var hunger))
             return;

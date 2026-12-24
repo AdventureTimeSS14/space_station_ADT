@@ -194,6 +194,9 @@ namespace Content.Server.ADT.Chemistry.EntitySystems
 
         private void OnSetDispenseAmountMessage(Entity<EnergyReagentDispenserComponent> reagentDispenser, ref EnergyReagentDispenserSetDispenseAmountMessage message)
         {
+            if (!Enum.IsDefined(message.EnergyReagentDispenserDispenseAmount))
+                return;
+
             reagentDispenser.Comp.DispenseAmount = message.EnergyReagentDispenserDispenseAmount;
             UpdateUiState(reagentDispenser);
             ClickSound(reagentDispenser);

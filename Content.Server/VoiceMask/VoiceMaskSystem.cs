@@ -236,6 +236,9 @@ public sealed partial class VoiceMaskSystem : EntitySystem
     // ADT-Tweak start
     private void OnChangeJobIcon(Entity<VoiceMaskComponent> entity, ref VoiceMaskChangeJobIconMessage msg)
     {
+        if (msg.JobIconId is { } iconId && !ProtoMan.HasIndex(iconId))
+            return;
+
         entity.Comp.VoiceMaskJobIcon = msg.JobIconId;
         _radioJobIcon.RefreshCachedJobIcon(msg.Actor);
 
