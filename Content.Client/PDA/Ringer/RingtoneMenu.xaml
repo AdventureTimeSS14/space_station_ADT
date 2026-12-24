@@ -1,20 +1,21 @@
-<controls:FancyWindow xmlns="https://spacestation14.io"
-                      xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
-                      Title="{Loc 'comp-ringer-ui-menu-title'}"
-            MinSize="320 100"
-            SetSize="320 100">
+<BoxContainer xmlns="https://spacestation14.io"
+              Orientation="Vertical"
+              HorizontalExpand="True"
+              VerticalExpand="True">
+        <Control VerticalExpand="True"/>
         <BoxContainer Orientation="Vertical"
-                    VerticalExpand="True"
                     HorizontalExpand="True"
-                    HorizontalAlignment="Center"
-                    MinSize="50 50">
+                    HorizontalAlignment="Center">
             <PanelContainer>
                 <BoxContainer Orientation="Horizontal"
                         VerticalExpand="True"
                         HorizontalExpand="True"
-                        HorizontalAlignment="Center"
-                        MinSize="180 0">
-                    <Label Name = "Indent_0Label"
+                        Align="Center"
+                        Margin="12 0">
+                    <Label Name="NoteLabel"
+                            ClipText="False"
+                            MinWidth="18"
+                            Margin="0 0 8 0"
                             HorizontalAlignment="Center"
                             VerticalAlignment="Center"
                             Text="♪" />
@@ -74,21 +75,21 @@
                 <BoxContainer Orientation="Horizontal"
                             VerticalExpand="True"
                             HorizontalExpand="True"
-                            HorizontalAlignment="Center"
-                            MinSize="120 50">
+                            Align="Center"
+                            SeparationOverride="12"
+                            MinSize="0 50">
                     <Button Name = "TestRingerButton"
                             Access="Public"
                             Text="{Loc 'comp-ringer-ui-test-ringtone-button'}"
                             HorizontalAlignment="Center"
-                            VerticalAlignment="Center"
-                            StyleClasses="OpenRight" />
+                            VerticalAlignment="Center" />
                     <Button Name = "SetRingerButton"
                             Access="Public"
                             Text="{Loc 'comp-ringer-ui-set-ringtone-button'}"
                             HorizontalAlignment="Center"
-                            VerticalAlignment="Center"
-                            StyleClasses="OpenLeft" />
+                            VerticalAlignment="Center" />
                 </BoxContainer>
             </PanelContainer>
         </BoxContainer>
-</controls:FancyWindow>
+        <Control VerticalExpand="True"/>
+</BoxContainer>

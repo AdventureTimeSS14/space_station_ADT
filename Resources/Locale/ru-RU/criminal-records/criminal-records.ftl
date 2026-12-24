@@ -60,4 +60,6 @@ criminal-records-species-filter = Вид
 ## Arrest auto history lines
 
 criminal-records-console-auto-history = АРЕСТОВАН: { $reason }
+criminal-records-console-status-history = { $status }
+criminal-records-console-status-history-reason = { $status }: { $reason }
 criminal-records-console-unspecified-reason = <причина не указана>

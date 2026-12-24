@@ -23,6 +23,9 @@ public sealed partial class CartridgeLoaderSystem
                 UninstallProgram(ent, cartridge);
                 break;
             case CartridgeUiMessageAction.UIReady:
+                if (HasProgram(ent, cartridge) && ent.Comp.ActiveProgram != cartridge)
+                    ActivateProgram(ent, cartridge);
+
                 if (ent.Comp.ActiveProgram is { } foreground)
                 {
                     var evt = new CartridgeUiReadyEvent(ent);
