@@ -10,7 +10,7 @@ namespace Content.Server.Cargo.Systems;
 
 public sealed partial class CargoSystem
 {
-    private static (int Reward, float RiskBonus) GetCargoBountyReward(CargoBountyPrototype bounty, int timeMinutes)
+    internal static (int Reward, float RiskBonus) GetCargoBountyReward(CargoBountyPrototype bounty, int timeMinutes)
     {
         var riskBonus = Math.Clamp((10 - timeMinutes) * 0.1f, 0f, 0.5f);
         var reward = (int) Math.Clamp(Math.Round((double) bounty.Reward * (1d + riskBonus)), 0d, int.MaxValue);

@@ -436,6 +436,10 @@ public sealed partial class CargoSystem
             return false;
 
         _nameIdentifier.GenerateUniqueNameModifier(BountyNameIdentifierGroup, out var randomVal);
+        // ADT-Tweak start
+        if (randomVal < 0)
+            return false;
+        // ADT-Tweak end
         var newBounty = new CargoBountyData(bounty, randomVal);
         // This bounty id already exists! Probably because NameIdentifierSystem ran out of ids.
         if (component.Bounties.Any(b => b.Id == newBounty.Id))

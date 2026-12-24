@@ -33,13 +33,24 @@ public sealed partial class CargoSystem
     private void AdtOnBountyDatabaseTerminating(EntityUid uid, ADTCargoBountyDatabaseComponent component, EntityTerminatingEvent args)
     {
         foreach (var bounty in component.Bounties)
-            AdtReleaseBountyIdentifier(bounty.Bounty, bounty.Id);
+            AdtReleaseBountyIdentifier(bounty);
     }
 
     private void AdtOnStationBountyDatabaseTerminating(EntityUid uid, StationCargoBountyDatabaseComponent component, EntityTerminatingEvent args)
     {
         foreach (var bounty in component.Bounties)
+            AdtReleaseBountyIdentifier(bounty);
+    }
+
+    private void AdtReleaseBountyIdentifier(ADTCargoBountyData bounty)
+    {
+        if (!bounty.IsPromotion)
             AdtReleaseBountyIdentifier(bounty.Bounty, bounty.Id);
+    }
+
+    private void AdtReleaseBountyIdentifier(CargoBountyData bounty)
+    {
+        AdtReleaseBountyIdentifier(bounty.Bounty, bounty.Id);
     }
 
     private void AdtReleaseBountyIdentifier(ProtoId<CargoBountyPrototype> prototypeId, string id)
@@ -50,14 +61,13 @@ public sealed partial class CargoSystem
         var prefix = prototype.IdPrefix;
         if (!id.StartsWith(prefix, StringComparison.Ordinal) ||
             !int.TryParse(id.AsSpan(prefix.Length), out var identifier) ||
-            identifier < 0)
-            return;
-
-        if (!_nameIdentifier.CurrentIds.TryGetValue(BountyNameIdentifierGroup.Id, out var available))
+            !_nameIdentifier.CurrentIds.TryGetValue(BountyNameIdentifierGroup.Id, out var available) ||
+            !ProtoMan.TryIndex(BountyNameIdentifierGroup, out var group) ||
+            identifier < group.MinValue || identifier > group.MaxValue)
             return;
 
         if (!available.Contains(identifier))
-            available.Add(identifier);
+            available.Insert(0, identifier);
     }
 
     private void AdtOnBountyDatabaseMapInit(EntityUid uid, ADTCargoBountyDatabaseComponent component, MapInitEvent args)
@@ -97,7 +107,16 @@ public sealed partial class CargoSystem
         if (!Resolve(station, ref station.Comp))
             return;
 
-        station.Comp.Bounties.RemoveAll(bounty => !bounty.IsPromotion);
+        for (var i = station.Comp.Bounties.Count - 1; i >= 0; i--)
+        {
+            var bounty = station.Comp.Bounties[i];
+            if (bounty.IsPromotion)
+                continue;
+
+            station.Comp.Bounties.RemoveAt(i);
+            AdtReleaseBountyIdentifier(bounty);
+        }
+
         AdtFillBountyDatabase(station, station.Comp);
     }
 
@@ -154,6 +173,14 @@ public sealed partial class CargoSystem
         out ADTCargoBountyData bounty)
     {
         _nameIdentifier.GenerateUniqueNameModifier(BountyNameIdentifierGroup, out var randomVal);
+        if (randomVal < 0)
+        {
+            bounty = default;
+            Log.Warning("Failed to create corporate bounty because the {Group} identifier pool is exhausted.",
+                BountyNameIdentifierGroup.Id);
+            return false;
+        }
+
         var timeMinutes = _random.Next(5, 16);
         var timeLimit = TimeSpan.FromMinutes(timeMinutes);
         var (reward, riskBonus) = GetCargoBountyReward(prototype, timeMinutes);
@@ -169,6 +196,7 @@ public sealed partial class CargoSystem
         if (database.Bounties.All(existing => existing.Id != id))
             return true;
 
+        AdtReleaseBountyIdentifier(bounty);
         Log.Error("Failed to add corporate bounty {ID} because another one with the same ID already existed!", bounty.Id);
         return false;
     }
@@ -218,7 +246,8 @@ public sealed partial class CargoSystem
         bool updateConsoles,
         bool promotionValidated = false)
     {
-        if (!Resolve(station, ref station.Comp) || !AdtTryGetBountyFromId(station, data.Id, out var active, station.Comp))
+        if (!Resolve(station, ref station.Comp) || !AdtTryGetBountyFromId(station, data.Id, out var active, station.Comp) ||
+            active.Value.InstanceId != data.InstanceId)
             return false;
 
         if (active.Value.IsPromotion && (skipped || !promotionValidated))
@@ -261,7 +290,9 @@ public sealed partial class CargoSystem
         if (index < 0)
             return false;
 
+        var bounty = station.Comp.Bounties[index];
         station.Comp.Bounties.RemoveAt(index);
+        AdtReleaseBountyIdentifier(bounty);
         return true;
     }
 
@@ -290,6 +321,10 @@ public sealed partial class CargoSystem
             return false;
 
         var bounty = station.Comp.Bounties[index];
+        if (bounty.InstanceId != data.InstanceId ||
+            result == ADTCargoBountyHistoryData.BountyResult.Completed && !bounty.Accepted)
+            return false;
+
         if (bounty.PromotionId is { } promotionId)
         {
             if (result != ADTCargoBountyHistoryData.BountyResult.Completed || !bounty.Accepted)
@@ -305,6 +340,7 @@ public sealed partial class CargoSystem
 
         var oldReputation = GetCorporationReputation(station.Owner, bounty.Corporation);
         station.Comp.Bounties.RemoveAt(index);
+        AdtReleaseBountyIdentifier(bounty);
         var reward = Math.Max(0, bounty.ReputationReward);
         var change = result == ADTCargoBountyHistoryData.BountyResult.Completed ? reward : bounty.Accepted ? -reward : 0;
         TryChangeCargoReputation(station.Owner, bounty.Corporation, change);

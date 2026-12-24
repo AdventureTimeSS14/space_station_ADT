@@ -56,8 +56,7 @@ public sealed partial class CargoSystem
     private bool AdtCanSellPromotion(EntityUid uid)
     {
         if (_adtPalletStation is not { } station || !AdtTryGetBountyLabel(uid, out var label) ||
-            label.AssociatedStationId != station || !AdtTryGetBountyFromId(station, label.Id, out var bounty) ||
-            !bounty.Value.IsPromotion)
+            !AdtTryGetBountyForLabel(station, label, out var bounty) || !bounty.Value.IsPromotion)
             return true;
 
         if (_adtPromotionDeliveries.TryGetValue(label.Id, out var delivery) && delivery.Contains(uid))
@@ -69,7 +68,7 @@ public sealed partial class CargoSystem
     private bool AdtHasMechManifest(EntityUid uid, EntityUid? station)
     {
         return station is { } owningStation && AdtTryGetBountyLabel(uid, out var label) &&
-            label.AssociatedStationId == owningStation && AdtTryGetBountyFromId(owningStation, label.Id, out _) &&
+            AdtTryGetBountyForLabel(owningStation, label, out _) &&
             _container.TryGetContainer(uid, LabelSystem.ContainerName, out var container) &&
             container.ContainedEntities.Any(paper => AdtHasPrototype(paper, AdtBountyManifestPrototype));
     }
@@ -105,7 +104,7 @@ public sealed partial class CargoSystem
         {
             if (Transform(entity).Anchored || _cargoSellBlacklistQuery.HasComponent(entity) ||
                 AdtContainsMechPilot(entity) || !AdtTryGetBountyLabel(entity, out var label) ||
-                label.AssociatedStationId != station || !AdtTryGetBountyFromId(station, label.Id, out var bounty) ||
+                !AdtTryGetBountyForLabel(station, label, out var bounty) ||
                 !bounty.Value.IsPromotion || !bounty.Value.Accepted)
                 continue;
 
