@@ -52,7 +52,7 @@
                 </BoxContainer>
             </ui:SurgeryConsolePanel>
 
-            <ScrollContainer VerticalExpand="True" HScrollEnabled="False">
+            <ScrollContainer VerticalExpand="True" HScrollEnabled="False" MinHeight="200">
                 <BoxContainer Orientation="Horizontal" SeparationOverride="6">
                     <BoxContainer Orientation="Vertical" HorizontalExpand="True" SeparationOverride="6">
                         <ui:SurgeryConsolePanel>
