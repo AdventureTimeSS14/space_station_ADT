@@ -251,7 +251,7 @@
   - CommonBackpack
   - ChaplainOuterClothing
   - ADTChaplainShoes #ADT-Tweak
-  - ChaplainBible
+  # - ChaplainBible # ADT-Tweak
   - Glasses
   - ADTChaplainPDA # ADT tweak
   # ADT underwear tweak start
@@ -802,7 +802,7 @@
   - ADTBottom
   - ADTSocks
   # ADT underwear tweak end
-  - SecurityShoes
+  # - SecurityShoes # ADT-Tweak
   - AssistiveItems
   - SurvivalSecurity
   - Trinkets
