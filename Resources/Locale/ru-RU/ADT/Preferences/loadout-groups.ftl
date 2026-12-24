@@ -14,6 +14,7 @@ loadout-group-blueshield-head = ОСЩ, голова
 loadout-group-blueshield-neck = ОСЩ, шея
 loadout-blueshield-ears-adt = ОСЩ, ухо
 loadout-group-blueshield-back = ОСЩ, рюкзак
+loadout-group-blueshield-belt = ОСЩ, пояс
 loadout-group-blueshield-outer-clothing = ОСЩ, верхняя одежда
 
 # Civilian
