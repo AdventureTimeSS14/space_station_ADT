@@ -1512,10 +1512,6 @@ ent-ADTClothingHeadHelmetHardsuitBlueshieldKirill1004 = шлем скафанд�
     .desc = { ent-ADTClothingHeadHelmetHardsuitBlueshield.desc }
     .suffix = { "Именное, Kirill1004" }
 
-ent-ADTClothingHeadHelmetHardsuitBlueshieldKirill1004 = шлем скафандра офицера синего щита
-    .desc = { ent-ADTClothingHeadHelmetHardsuitBlueshield.desc }
-    .suffix = { "Именное, Kirill1004" }
-
 ent-ADTClothingOuterArmorBlueShieldKirill1004 = бронежилет офицера синего щита
     .desc = { ent-ADTClothingBlueshieldArmor.desc }
     .suffix = { "Именное, Kirill1004" }
@@ -1558,7 +1554,7 @@ ent-ADTClothingNeckCloakMisirable = мантия Консилиума «Санк
     .desc = Глубокий винно-бордовый плащ с жёстким воротником, планкой на груди и серебристым символом на спине, напоминающим одновременно кадуцей. Внутри обшит дорогостоящим материалом, которые подстраиваются под форму тела своего владельца, кажется будто этот плащ обладает своим собственным разумом.
     .suffix = { "Именное, Misirable" }
 
-ent-ADTClothingUniformJumpsuitMisirable = строгий комплект врачебной комиссии 
+ent-ADTClothingUniformJumpsuitMisirable = строгий комплект врачебной комиссии
     .desc = Полевой костюм высшего медицинского персонала NanoTrasen: светло-серая рубашка с засученными рукавами и узким бордовым галстуком в паре с тёмными брюками прямого кроя и усиленной посадкой. Лёгкая ткань верха не сковывает движения и сохраняет опрятный вид перед переговорами, а прочный низ выдерживает долгие смены у операционного стола, кислотные ожоги, работу с криогенными материалами, сидячую работу с документами и случайные падения в шлюз — позволяя спасать экипаж и делать вид, что всё идёт по протоколу.
     .suffix = { "Именное, Misirable" }
 
