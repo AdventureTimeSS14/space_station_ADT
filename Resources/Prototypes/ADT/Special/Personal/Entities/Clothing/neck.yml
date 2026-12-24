@@ -398,3 +398,19 @@
     sprite: ADT/Special/Personal/Misirable/misirable_cloak.rsi
   - type: Clothing
     sprite: ADT/Special/Personal/Misirable/misirable_cloak.rsi
+
+#Cyrex5386
+- type: entity
+  parent: ADTSponsorClothingNeckBase
+  id: ADTClothingNeckScarfCyrex5386Niko
+  name: long commemorative scarf
+  description: A long, soft, and pleasant-to-the-touch scarf that you just want to wrap yourself in and never take off.
+  suffix: Personal, Cyrex5386
+  components:
+  - type: Sprite
+    sprite: ADT/Special/Personal/Cyrex5386/scarf.rsi
+  - type: Clothing
+    sprite: ADT/Special/Personal/Cyrex5386/scarf.rsi
+  - type: Tag
+    tags:
+    - ADTNikoCyrex5386

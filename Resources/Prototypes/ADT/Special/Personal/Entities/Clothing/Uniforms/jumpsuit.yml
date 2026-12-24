@@ -412,3 +412,28 @@
     state: icon
   - type: Clothing
     sprite: ADT/Special/Personal/Misirable/misirable_suit.rsi
+
+#Cyrex5386
+- type: entity
+  parent: ADTSponsorClothingUniformBase
+  id: ADTClothingUniformJumpsuitCyrex5386Niko
+  name: memorable sweater
+  description: An old, worn-out jumpsuit, clearly having been through a long adventure... Small yellow specks are visible on it, and they make it practically glow.
+  suffix: Personal, Cyrex5386
+  components:
+  - type: Sprite
+    sprite: ADT/Special/Personal/Cyrex5386/uniform.rsi
+    state: icon
+  - type: Clothing
+    sprite: ADT/Special/Personal/Cyrex5386/uniform.rsi
+  - type: TemperatureProtection
+    coefficient: 0.8
+  - type: PointLight
+    enabled: true
+    radius: 1.4
+    energy: 1.4
+    color: "#F1E5AC"
+    castShadows: false
+  - type: Tag
+    tags:
+    - ADTNikoCyrex5386

@@ -301,3 +301,32 @@
     state: icon
   - type: Clothing
     sprite: ADT/Special/Personal/Kirill1004/blueshield_captainhat.rsi
+
+#Cyrex5386
+- type: entity
+  parent: ADTSponsorClothingHeadBase
+  id: ADTClothingHeadHatCyrex5386Niko
+  name: memorable hat
+  description: An unusual hat with special inserts to make it more comfortable for those who have ears on their head, yet it’s still beautiful.
+  suffix: Personal, Cyrex5386
+  components:
+  - type: Sprite
+    sprite: ADT/Special/Personal/Cyrex5386/hat.rsi
+    state: icon
+  - type: Clothing
+    sprite: ADT/Special/Personal/Cyrex5386/hat.rsi
+  - type: Item
+    size: Normal
+  - type: Storage
+    grid:
+    - 0,0,0,1
+  - type: UserInterface
+    interfaces:
+      enum.StorageUiKey.Key:
+        type: StorageBoundUserInterface
+  - type: ContainerContainer
+    containers:
+      storagebase: !type:Container
+  - type: Tag
+    tags:
+    - ADTNikoCyrex5386

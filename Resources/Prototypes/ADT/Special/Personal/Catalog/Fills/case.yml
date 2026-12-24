@@ -538,3 +538,47 @@
     state: icon
   content:
   - ADTClothingOuterHardsuitBlueShieldKirill1004
+
+#Cyrex5386
+- type: entity
+  parent: BaseStorageItem
+  id: ADTNotebookNikoCyrex5386
+  name: notebook with сlover
+  description: An unusual, yet surprisingly warm notebook—or perhaps it’s someone’s diary…
+  suffix: Filled, Personal, Cyrex5386
+  components:
+  - type: Sprite
+    sprite: ADT/Special/Personal/Cyrex5386/book.rsi
+    layers:
+    - map: [ base ]
+      state: icon
+    - map: [ unshaded ]
+      state: icon-unshaded
+      shader: unshaded
+      visible: false
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: ADTClothingUniformJumpsuitCyrex5386Niko
+        - id: ADTClothingHeadHatCyrex5386Niko
+        - id: ADTClothingNeckScarfCyrex5386Niko
+        - id: ADTClothingShoesCyrex5386Niko
+        - id: ADTPlushieNiko
+  - type: Item
+    size: Small
+  - type: Storage
+    maxItemSize: Large
+    grid:
+    - 0,0,7,1
+    whitelist:
+      tags:
+      - ADTNikoCyrex5386
+  - type: GenericVisualizer
+    visuals:
+      enum.StorageVisuals.Open:
+        unshaded:
+          True: { visible: true }
+          False: { visible: false }
+  - type: Appearance
+
