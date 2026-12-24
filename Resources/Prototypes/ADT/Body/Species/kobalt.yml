@@ -92,6 +92,8 @@
   - ADTAppearanceKobolt
   id: MobKobolt
   components:
+  - type: ADTBloodType
+    species: Kobolt
   - type: MobThresholds
     thresholds:
       0: Alive
@@ -115,6 +117,7 @@
   - type: Strength
     baseLevel: ADTStrengthWeak
   - type: Bloodstream
+    maxBleedAmount: 6
     bloodReferenceSolution:
       reagents:
       - ReagentId: ADTCorelanderBlood

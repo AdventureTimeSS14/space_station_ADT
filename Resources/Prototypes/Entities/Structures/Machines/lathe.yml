@@ -353,6 +353,7 @@
     - ADTVirologyBoards
     - BluespaceArtilleryBoards # Adventure Space MIT
     - ReactorCircuitboards
+    - ADTStationAiBoards # ADT-Tweak
     # ADT-tweak-end
   - type: EmagLatheRecipes
     emagDynamicPacks:

@@ -63,13 +63,14 @@ public sealed partial class GuideHereticRitualEmbed : BoxContainer, IDocumentTag
 
         args.TryGetValue("Path", out var path);
         args.TryGetValue("CycleOutput", out var cycle);
-        GenerateControl(ritual, HereticGuideColors.ForPath(path), cycle);
+        args.TryGetValue("ExtraOutput", out var extraOutput);
+        GenerateControl(ritual, HereticGuideColors.ForPath(path), cycle, extraOutput);
 
         control = this;
         return true;
     }
 
-    private void GenerateControl(HereticRitualPrototype ritual, Color accent, string? cycle)
+    private void GenerateControl(HereticRitualPrototype ritual, Color accent, string? cycle, string? extraOutput)
     {
         AccentBar.PanelOverride = new StyleBoxFlat { BackgroundColor = accent };
         RitualIcon.Texture = _sprite.Frame0(ritual.Icon);
@@ -88,7 +89,7 @@ public sealed partial class GuideHereticRitualEmbed : BoxContainer, IDocumentTag
 
         BuildInputs(ritual, accent);
         BuildConditions(ritual);
-        BuildOutputs(ritual, accent, cycle);
+        BuildOutputs(ritual, accent, cycle, extraOutput);
     }
 
     private void BuildInputs(HereticRitualPrototype ritual, Color accent)
@@ -98,6 +99,14 @@ public sealed partial class GuideHereticRitualEmbed : BoxContainer, IDocumentTag
             foreach (var (tag, count) in ritual.RequiredTags.OrderBy(x => x.Key.Id))
             {
                 InputContainer.AddChild(new GuideHereticIngredient(GetTagName(tag.Id), count, accent, false));
+            }
+        }
+
+        if (ritual.RequiredItems != null)
+        {
+            foreach (var (item, count) in ritual.RequiredItems.OrderBy(x => x.Key.Id))
+            {
+                InputContainer.AddChild(new GuideHereticIngredient(GetTagName(item.Id), count, accent, false));
             }
         }
 
@@ -118,9 +127,6 @@ public sealed partial class GuideHereticRitualEmbed : BoxContainer, IDocumentTag
 
     private void BuildConditions(HereticRitualPrototype ritual)
     {
-        if (ritual.CustomBehaviors == null || ritual.CustomBehaviors.Count == 0)
-            return;
-
         if (!Loc.TryGetString($"heretic-guide-behavior-{ritual.ID}", out var text))
             return;
 
@@ -129,7 +135,7 @@ public sealed partial class GuideHereticRitualEmbed : BoxContainer, IDocumentTag
         ConditionLabel.SetMarkupPermissive($"[color={HereticGuideColors.ToMarkup(HereticGuideColors.Ascension)}]{text}[/color]");
     }
 
-    private void BuildOutputs(HereticRitualPrototype ritual, Color accent, string? cycle)
+    private void BuildOutputs(HereticRitualPrototype ritual, Color accent, string? cycle, string? extraOutput)
     {
         if (cycle != null)
         {
@@ -140,21 +146,35 @@ public sealed partial class GuideHereticRitualEmbed : BoxContainer, IDocumentTag
             return;
         }
 
-        if (ritual.Output == null || ritual.Output.Count == 0)
-            return;
-
-        foreach (var (proto, count) in ritual.Output)
+        if (ritual.Output != null)
         {
-            if (!_prototype.HasIndex(proto))
+            foreach (var (proto, count) in ritual.Output)
             {
-                _sawmill.Error($"Ritual {ritual.ID} outputs unknown prototype \"{proto}\"");
-                continue;
+                if (!_prototype.HasIndex(proto))
+                {
+                    _sawmill.Error($"Ritual {ritual.ID} outputs unknown prototype \"{proto}\"");
+                    continue;
+                }
+
+                OutputContainer.AddChild(new GuideEntityEmbed(proto, true, false));
+
+                if (count > 1)
+                    OutputContainer.AddChild(new GuideHereticIngredient(Loc.GetString("heretic-guide-ritual-output-count"), count, accent, true));
             }
+        }
 
-            OutputContainer.AddChild(new GuideEntityEmbed(proto, true, false));
+        if (!string.IsNullOrWhiteSpace(extraOutput))
+        {
+            foreach (var proto in extraOutput.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
+            {
+                if (!_prototype.HasIndex(proto))
+                {
+                    _sawmill.Error($"Ritual {ritual.ID} has unknown guide extra output \"{proto}\"");
+                    continue;
+                }
 
-            if (count > 1)
-                OutputContainer.AddChild(new GuideHereticIngredient(Loc.GetString("heretic-guide-ritual-output-count"), count, accent, true));
+                OutputContainer.AddChild(new GuideEntityEmbed(proto, true, false));
+            }
         }
 
         if (OutputContainer.ChildCount == 0)

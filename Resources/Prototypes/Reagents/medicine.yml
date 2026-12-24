@@ -932,16 +932,23 @@
   color: "#0064C8"
   metabolisms:
     Bloodstream:
+      metabolismRate: 0.15 # ADT-Tweak
       effects:
         - !type:Satiate
           satiationType: Thirst
-          factor: 6
+          factor: 2 # ADT-Tweak
         - !type:ModifyBloodLevel
           conditions:
           - !type:MetabolizerTypeCondition
             type: [ Drask ]
             inverted: true
-          amount: 6
+          amount: 0.17 # ADT-Tweak
+        # ADT-Tweak-Start
+        - !type:EvenHealthChange
+          damage:
+            Brute: -0.17
+            Burn: -0.17
+        # ADT-Tweak-End
 
 
 - type: reagent

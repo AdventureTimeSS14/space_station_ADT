@@ -39,3 +39,22 @@
         doAfter: 1
   - node: icon
     entity: ADTClothingBeltPrazatSheath
+
+- type: constructionGraph
+  id: ADTBlueShieldVoucherTransforms
+  start: start
+  graph:
+  - node: start
+    entity: ADTBlueshieldVoucher
+    edges:
+    - to: icon
+      completed:
+      - !type:AdminLog
+        message: "Construction"
+        impact: High
+      steps:
+      - tag: ADTKirill1004
+        name: construction-graph-tag-trans-cube
+        doAfter: 1
+  - node: icon
+    entity: ADTBlueshieldVoucherKirill1004

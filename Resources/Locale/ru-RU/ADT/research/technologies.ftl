@@ -28,3 +28,4 @@ research-technology-adt-nanopaste = Робототехническая нано�
 research-technology-adt-sec-borg-energytac = Тактическое энерговооружение охранного киборга
 research-technology-adt-borg-emp-protection = Защита киборгов от ЭМИ
 research-technology-advanced-sec-borg-modifiers = Продвинутые модификаторы охранного киборга
+research-technology-adt-station-ai-systems = Системы станционного ИИ

@@ -390,11 +390,8 @@ namespace Content.Server.ADT.Chemistry
 
         private void OnReagentButtonMessage(Entity<ADTChemMasterComponent> chemMaster, ref ADTChemMasterReagentAmountButtonMessage message)
         {
-            // ADT-Tweak Start: Cutted
-            // // Ensure the amount corresponds to one of the reagent amount buttons.
-            // if (!Enum.IsDefined(typeof(ADTChemMasterReagentAmount), message.Amount))
-            //     return;
-            // ADT-Tweak End
+            if (message.Amount <= 0)
+                return;
 
             switch (chemMaster.Comp.Mode)
             {
@@ -1781,6 +1778,9 @@ namespace Content.Server.ADT.Chemistry
         // ADT-Tweak: Reagent amount selection handlers
         private void OnSelectReagentAmountMessage(Entity<ADTChemMasterComponent> chemMaster, ref ADTChemMasterSelectReagentAmountMessage message)
         {
+            if (message.Amount <= 0)
+                return;
+
             // Validate: check if the user is trying to select more than available in buffer
             if (!_solutionContainerSystem.TryGetSolution((EntityUid)chemMaster, ADTADTChemMaster.BufferSolutionName, out _, out var bufferSolution))
                 return;
@@ -1863,6 +1863,9 @@ namespace Content.Server.ADT.Chemistry
 
         private void OnRemoveReagentAmountMessage(Entity<ADTChemMasterComponent> chemMaster, ref ADTChemMasterRemoveReagentAmountMessage message)
         {
+            if (message.Amount <= 0)
+                return;
+
             // First try direct lookup
             if (chemMaster.Comp.SelectedReagentAmounts.TryGetValue(message.Reagent, out var currentAmount))
             {

@@ -130,3 +130,9 @@
   id: ADTBriefcaseBrownSuperheroineGlide
   inhand:
   - ADTBriefcaseBrownSuperheroineGlide
+
+- type: loadout
+  sponsorOnly: true
+  id: ADTBriefcaseBrownBlueShieldKirill1004
+  inhand:
+  - ADTBriefcaseBrownBlueShieldKirill1004

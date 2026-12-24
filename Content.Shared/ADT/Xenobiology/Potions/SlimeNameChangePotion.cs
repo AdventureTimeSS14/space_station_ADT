@@ -1,3 +1,5 @@
+using Content.Shared.CCVar;
+using Robust.Shared.Configuration;
 using Robust.Shared.GameStates;
 using Robust.Shared.Serialization;
 
@@ -15,6 +17,8 @@ public sealed partial class SlimeNameChangePotionComponent : Component
 
 public sealed partial class SlimeNameChangePotionSystem : EntitySystem
 {
+    [Dependency] private IConfigurationManager _cfg = default!;
+
     public override void Initialize()
     {
         base.Initialize();
@@ -23,7 +27,8 @@ public sealed partial class SlimeNameChangePotionSystem : EntitySystem
 
     private void OnNewNameChanged(Entity<SlimeNameChangePotionComponent> ent, ref SlimeNameChangePotionNewNameChangedMessage args)
     {
-        ent.Comp.AssignedName = args.NewName;
+        var maxLength = _cfg.GetCVar(CCVars.MaxNameLength);
+        ent.Comp.AssignedName = args.NewName.Length > maxLength ? args.NewName[..maxLength] : args.NewName;
         Dirty(ent);
     }
 }

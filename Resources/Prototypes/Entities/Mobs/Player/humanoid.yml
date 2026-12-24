@@ -637,6 +637,7 @@
     - type: RandomHumanoidAppearance
       randomizeName: false
     - type: NukeOperative
+    - type: StartingStrength # ADT-Tweak
 
 - type: entity
   id: RandomHumanoidSpawnerCluwne

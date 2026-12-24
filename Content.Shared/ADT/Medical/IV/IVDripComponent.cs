@@ -1,7 +1,9 @@
+using System.Numerics;
 using Content.Shared.Damage;
 using Content.Shared.FixedPoint;
 using Robust.Shared.GameStates;
 using Robust.Shared.Serialization;
+using Robust.Shared.Utility;
 
 namespace Content.Shared.ADT.Medical.IV;
 
@@ -56,6 +58,15 @@ public sealed partial class IVDripComponent : Component
 
     [DataField, AutoNetworkedField]
     public bool Injecting = true;
+
+    [DataField]
+    public TimeSpan NeedleDelay = TimeSpan.FromSeconds(3);
+
+    [DataField]
+    public SpriteSpecifier? Tube;
+
+    [DataField]
+    public Vector2 TubeOffset;
 }
 
 [Serializable, NetSerializable]

@@ -1,5 +1,6 @@
 //
 
+using Content.Shared.ADT.Heretic.Components;
 using Content.Shared.Heretic.Prototypes;
 using Content.Shared.Heretic;
 using Content.Shared.Mind;
@@ -47,6 +48,15 @@ public sealed partial class HereticSystem
             && ent.Comp.CurrentPath != data.Path)
             return false;
 
+        if (data.IncompatibleKnowledge != null)
+        {
+            foreach (var incompatible in data.IncompatibleKnowledge)
+            {
+                if (ent.Comp.LearnedKnowledge.Contains(incompatible.Id))
+                    return false;
+            }
+        }
+
         if (data.Event != null && body != null)
         {
             RaiseKnowledgeEvent(body.Value, data.Event, false);
@@ -73,12 +83,17 @@ public sealed partial class HereticSystem
         if (string.IsNullOrWhiteSpace(ent.Comp.CurrentPath) && !data.SideKnowledge)
             ent.Comp.CurrentPath = data.Path;
 
+        if (body is { } auraBody)
+            RemComp<HereticAuraComponent>(auraBody);
+
         // make sure we only progress when buying current path knowledge
         if (data.Stage > ent.Comp.PathStage && data.Path == ent.Comp.CurrentPath)
             ent.Comp.PathStage = data.Stage;
 
         if (body is { } holyBody)
             _chaplain.SetHolyPower(holyBody, ent.Comp.PathStage);
+
+        ent.Comp.LearnedKnowledge.Add(id.Id);
 
         // ADT: Dirty after CurrentPath/PathStage write, not before
         Dirty(ent);
