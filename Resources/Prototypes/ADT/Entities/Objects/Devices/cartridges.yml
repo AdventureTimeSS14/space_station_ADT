@@ -11,8 +11,8 @@
   - type: Cartridge
     programName: adt-cargo-bounty-program-name
     icon:
-      sprite: Structures/Machines/computers.rsi
-      state: bounty
+      sprite: Objects/Misc/qm_clipboard.rsi
+      state: qm_clipboard
   - type: ADTCargoBountyCartridge
 
 - type: entity
