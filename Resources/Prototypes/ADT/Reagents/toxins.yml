@@ -104,15 +104,14 @@
     Bloodstream:
       metabolismRate: 1
       effects:
-      - !type:HealthChange
+      - !type:EvenHealthChange
         conditions:
         - !type:HasComponentCondition
           components: [ Zombie ]
           guidebookComponentName: adt-zombie-guidebook-component
         damage:
-          groups:
-            Brute: -1.5
-            Burn: -1
+          Brute: -1.5
+          Burn: -1
       - !type:Vomit
         probability: 0.3
         conditions:
