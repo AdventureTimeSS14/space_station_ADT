@@ -3,16 +3,12 @@ using Content.Server.SurveillanceCamera;
 using Content.Shared.Emp;
 using Content.Shared.Projectiles;
 using Content.Shared.ADT.EMP;
-using Content.Shared.ADT.EnergyShield; // ADT-Tweak
-using Content.Shared.Inventory; // ADT-Tweak
 using Content.Shared.Radio;
 
 namespace Content.Server.Emp;
 
 public sealed partial class EmpSystem : SharedEmpSystem
 {
-    [Dependency] private readonly InventorySystem _inventory = default!; // ADT-Tweak
-
     public override void Initialize()
     {
         base.Initialize();
@@ -47,17 +43,7 @@ public sealed partial class EmpSystem : SharedEmpSystem
     // ADT-Tweak-Start
     private void OnProjectileHit(EntityUid uid, EmpOnCollideComponent component, ref ProjectileHitEvent args)
     {
-        var duration = TimeSpan.FromSeconds(component.DisableDuration);
-        TryEmpEffects(args.Target, component.EnergyConsumption, duration);
-
-        if (!_inventory.TryGetContainerSlotEnumerator(args.Target, out var enumerator, SlotFlags.WITHOUT_POCKET))
-            return;
-
-        while (enumerator.NextItem(out var item))
-        {
-            if (HasComp<EnergyShieldComponent>(item))
-                TryEmpEffects(item, component.EnergyConsumption, duration, args.Shooter);
-        }
+        TryEmpEffects(args.Target, component.EnergyConsumption, TimeSpan.FromSeconds(component.DisableDuration));
     }
     // ADT-Tweak-End
 }

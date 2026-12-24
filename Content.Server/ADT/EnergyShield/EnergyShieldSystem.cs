@@ -126,20 +126,31 @@ public sealed partial class EnergyShieldSystem : EntitySystem
 
     private void OnProjectileReflectAttempt(Entity<EnergyShieldComponent> ent, ref InventoryRelayedEvent<ProjectileReflectAttemptEvent> args)
     {
-        if (args.Args.Cancelled || args.Args.Component.Shooter != null)
-            return;
-
-        if (args.Args.Component.Damage.Empty || !args.Args.Component.Damage.AnyPositive())
+        if (args.Args.Cancelled)
             return;
 
         if (!TryGetWearer(ent.Owner, ent.Comp, out var wearer))
             return;
 
-        if (!TryBlockHit(ent, wearer))
-            return;
+        var wasActive = (ent.Comp.Health ?? ent.Comp.MaxHealth) > 0f;
 
         if (TryComp<EmpOnCollideComponent>(args.Args.ProjUid, out var empOnCollide))
-            _emp.TryEmpEffects(ent.Owner, empOnCollide.EnergyConsumption, TimeSpan.FromSeconds(empOnCollide.DisableDuration));
+        {
+            _emp.TryEmpEffects(ent.Owner, empOnCollide.EnergyConsumption, TimeSpan.FromSeconds(empOnCollide.DisableDuration), args.Args.Component.Shooter);
+            if (wasActive && (ent.Comp.Health ?? ent.Comp.MaxHealth) <= 0f)
+            {
+                args.Args.Component.ProjectileSpent = true;
+                QueueDel(args.Args.ProjUid);
+                args.Args.Cancelled = true;
+                return;
+            }
+        }
+
+        if (args.Args.Component.Damage.Empty || !args.Args.Component.Damage.AnyPositive())
+            return;
+
+        if (!TryBlockHit(ent, wearer))
+            return;
 
         args.Args.Component.ProjectileSpent = true;
         QueueDel(args.Args.ProjUid);
