@@ -388,8 +388,7 @@ public sealed partial class MinesweeperWindow : FancyWindow
             _boundUserInterface.SendMessage(
                 new MinesweeperWinMessage(
                     _difficulties[DifficultySelect.SelectedId].name,
-                    (float)_stopwatch.Elapsed.TotalSeconds,
-                    nameUser));
+                    (float)_stopwatch.Elapsed.TotalSeconds));
         }
     }
 

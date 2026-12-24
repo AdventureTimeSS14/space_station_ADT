@@ -43,7 +43,7 @@ public sealed partial class ModSuitSystem
     private void OnEject(Entity<ModSuitComponent> ent, ref ModModuleRemoveMessage args)
     {
         var module = GetEntity(args.Module);
-        if (!TryComp<ModSuitModComponent>(module, out var mod))
+        if (!TryComp<ModSuitModComponent>(module, out var mod) || !ent.Comp.ModuleContainer.Contains(module))
             return;
 
         if (TryComp<WiresPanelComponent>(ent, out var panel) && !panel.Open)
@@ -70,7 +70,7 @@ public sealed partial class ModSuitSystem
     private void OnActivate(Entity<ModSuitComponent> ent, ref ModModuleActivateMessage args)
     {
         var module = GetEntity(args.Module);
-        if (!TryComp<ModSuitModComponent>(module, out var mod))
+        if (!TryComp<ModSuitModComponent>(module, out var mod) || !ent.Comp.ModuleContainer.Contains(module))
             return;
 
         if (mod.Active)
@@ -82,7 +82,7 @@ public sealed partial class ModSuitSystem
     private void OnDeactivate(Entity<ModSuitComponent> ent, ref ModModuleDeactivateMessage args)
     {
         var module = GetEntity(args.Module);
-        if (!TryComp<ModSuitModComponent>(module, out var mod))
+        if (!TryComp<ModSuitModComponent>(module, out var mod) || !ent.Comp.ModuleContainer.Contains(module))
             return;
 
         if (!mod.Active)

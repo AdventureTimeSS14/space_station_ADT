@@ -1492,6 +1492,60 @@ ent-ADTClothingHandsSadBoiArmChairs = золотые цепи
     .desc = Выглядят конечно стильно, но очень непрактично, когда дело касается работы. Только с набитыми руками можно работать вместе с таким ограничителями.
     .suffix = { "Именное, sad_boi1337" }
 
+ent-ADTClothingHeadBeretBlueshieldKirill1004 = берет офицера "Синий Щит"
+    .desc = Серый берет с кокардой подразделения "Синий Щит".
+    .suffix = { "Именное, Kirill1004" }
+
+ent-ADTClothingHeadCapBlueshieldKirill1004 = фуражка офицера "Синий Щит"
+    .desc = Ты явно элитный охранник.
+    .suffix = { "Именное, Kirill1004" }
+
+ent-ADTClothingNeckBlueShieldKirill1004 = наплечная мантия Офицера "Синий Щит"
+    .desc = Она используется наилучшими телохранителями.
+    .suffix = { "Именное, Kirill1004" }
+
+ent-ADTClothingOuterHardsuitBlueShieldKirill1004 = скафандр офицера синего щита
+    .desc = { ent-ADTBlueshieldSuit.desc }
+    .suffix = { "Именное, Kirill1004" }
+
+ent-ADTClothingHeadHelmetHardsuitBlueshieldKirill1004 = шлем скафандра офицера синего щита
+    .desc = { ent-ADTClothingHeadHelmetHardsuitBlueshield.desc }
+    .suffix = { "Именное, Kirill1004" }
+
+ent-ADTClothingHeadHelmetHardsuitBlueshieldKirill1004 = шлем скафандра офицера синего щита
+    .desc = { ent-ADTClothingHeadHelmetHardsuitBlueshield.desc }
+    .suffix = { "Именное, Kirill1004" }
+
+ent-ADTClothingOuterArmorBlueShieldKirill1004 = бронежилет офицера синего щита
+    .desc = { ent-ADTClothingBlueshieldArmor.desc }
+    .suffix = { "Именное, Kirill1004" }
+
+ent-ADTClothingEyesHudBlueshieldKirill1004 = тактический визор офицера "Синий Щит"
+    .desc = Продвинутый визор, оснащённый не только охранным HUD, но и медицинским, давая не только полные показатели здоровья цели, но и защищая от вспышек.
+    .suffix = { "Именное, Kirill1004" }
+
+ent-ADTClothingMaskBlueShieldKirill1004 = чёрный боевой противогаз офицера корпуса "Синий Щит"
+    .desc = Высокопрочная дыхательная маска с возможностью подключения к дыхательному баллону.
+    .suffix = { "Именное, Kirill1004" }
+
+ent-ADTClothingBeltBlueShieldKirill1004 = РПС офицера "Синий Щит"
+    .desc = Набор подсумков и карманов для различных магазинов, а также емкостей.
+    .suffix = { "Именное, Kirill1004" }
+
+ent-ADTClothingModsuitBlueShieldKirill1004 = модифицированный рюкзак офицера корпуса "Синий Щит"
+    .desc = Модифицированый рюкзак офицера "Синий Щит" с функцией РИГ.
+    .suffix = { "Именное, Kirill1004" }
+
+ent-ADTBlueshieldVoucherKirill1004 = РВИ "Чертей"
+    .desc = { ent-ADTBlueshieldVoucher.desc }
+    .suffix = { "Именное, Kirill1004" }
+
+blueshield-voucher-modsuit-kirill1004-name = модифицированный рюкзак офицера корпуса "Синий Щит"
+blueshield-voucher-modsuit-kirill1004-description = Модифицированый рюкзак офицера "Синий Щит" с функцией РИГ.
+
+blueshield-voucher-hardsuit-kirill1004-name = Скафандр офицера синего щита
+blueshield-voucher-hardsuit-kirill1004-description = Легкий боевой скафандр NanoTrasen, с совсем не украденными у Синдиката технологиями, специально для Офицера Синего Щита и защиты его защищающего глав тела. Уверяю вас, всё это АБСОЛЮТНО легально.
+
 ent-ADTVehicleKeyOulosBike = ключ от Мора-3469
     .desc = Ключ для замка зажигания гравицикла Мора-3469.
     .suffix = { "Именное, Oulos" }

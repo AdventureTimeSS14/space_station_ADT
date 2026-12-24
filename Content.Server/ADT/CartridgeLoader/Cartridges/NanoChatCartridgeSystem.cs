@@ -38,6 +38,7 @@ public sealed class NanoChatCartridgeSystem : EntitySystem
     // Messages in notifications get cut off after this point
     // no point in storing it on the comp
     private const int NotificationMaxLength = 64;
+    private const int MaxContactTextLength = 96;
 
     public override void Initialize()
     {
@@ -147,12 +148,16 @@ public sealed class NanoChatCartridgeSystem : EntitySystem
         if (!string.IsNullOrWhiteSpace(name))
         {
             name = name.Trim();
+            if (name.Length > MaxContactTextLength)
+                name = name[..MaxContactTextLength];
         }
 
         var jobTitle = recipientJob;
         if (!string.IsNullOrWhiteSpace(jobTitle))
         {
             jobTitle = jobTitle.Trim();
+            if (jobTitle.Length > MaxContactTextLength)
+                jobTitle = jobTitle[..MaxContactTextLength];
         }
 
         // Add new recipient
