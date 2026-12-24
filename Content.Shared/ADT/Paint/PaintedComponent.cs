@@ -6,7 +6,7 @@ namespace Content.Shared.ADT.Paint;
 /// <summary>
 /// Component applied to target entity when painted.
 /// </summary>
-[RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
+[RegisterComponent, NetworkedComponent, AutoGenerateComponentState(true)]
 public sealed partial class ColorPaintedComponent : Component
 {
     /// <summary>
