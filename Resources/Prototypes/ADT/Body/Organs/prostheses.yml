@@ -3,6 +3,8 @@
   parent: DetachedBody
   id: ADTProsthesisAssemblyBase
   components:
+  - type: ADTDetachedLimb
+    named: true
   - type: Sprite
     layers:
     - map: [ "enum.HumanoidVisualLayers.Chest" ]
