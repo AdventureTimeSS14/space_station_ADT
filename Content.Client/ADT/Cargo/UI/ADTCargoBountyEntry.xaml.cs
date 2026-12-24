@@ -106,8 +106,6 @@ public sealed partial class ADTCargoBountyEntry : BoxContainer
             ? Loc.GetString(bountyPrototype.Description)
             : Loc.GetString("bounty-console-manifest-label", ("item", string.Join(
                 Loc.GetString("adt-cargo-supply-list-separator"), items)));
-        if (_promotion && bounty.Accepted && bountyPrototype.PromotionRequirement is CargoPromotionAny)
-            manifest += "\n" + Loc.GetString("adt-cargo-promotion-contract-progress", ("count", bounty.ContractProgress));
         ManifestLabel.SetMarkup(manifest);
 
         RewardLabel.SetMarkup(Loc.GetString("bounty-console-reward-label", ("reward", bounty.Reward)));

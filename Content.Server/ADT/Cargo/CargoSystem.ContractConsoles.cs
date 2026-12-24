@@ -52,7 +52,6 @@ public sealed partial class CargoSystem
             return;
 
         database.Bounties[index] = accepted;
-        AdtAcceptPromotion(station, accepted);
         component.NextPrintTime = Timing.CurTime + component.PrintDelay;
         _audio.PlayPvs(component.PrintSound, uid);
         AdtUpdateBountyConsoles(station);

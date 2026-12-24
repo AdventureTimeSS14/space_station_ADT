@@ -16,12 +16,6 @@ public sealed partial class StationCargoReputationComponent : Component
     public HashSet<string> ActivatedPromotions = new();
 
     [DataField]
-    public Dictionary<ProtoId<CargoCorporationPrototype>, int> CompletedContracts = new();
-
-    [DataField]
-    public Dictionary<string, Dictionary<ProtoId<CargoCorporationPrototype>, int>> PromotionContractBaselines = new();
-
-    [DataField]
     public Dictionary<ProtoId<CargoCorporationPrototype>, CargoCorporationContractSettings> CorporationSettings = new()
     {
         ["ADTSyndicate"] = new()

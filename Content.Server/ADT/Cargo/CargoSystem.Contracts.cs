@@ -376,7 +376,6 @@ public sealed partial class CargoSystem
                 return false;
 
             reputation.ActivatedPromotions.Remove(promotionId);
-            reputation.PromotionContractBaselines.Remove(promotionId);
         }
 
         var oldReputation = GetCorporationReputation(station.Owner, bounty.Corporation);
@@ -386,10 +385,7 @@ public sealed partial class CargoSystem
         var change = result == ADTCargoBountyHistoryData.BountyResult.Completed ? reward : bounty.Accepted ? -reward : 0;
         TryChangeCargoReputation(station.Owner, bounty.Corporation, change);
         if (result == ADTCargoBountyHistoryData.BountyResult.Completed && !bounty.IsPromotion)
-        {
             ApplyContractReputationPenalties(station.Owner, bounty.Corporation, reward);
-            AdtRecordCompletedContract(station.Owner, bounty);
-        }
 
         var actorName = actor is { } user ? _identity.GetIdentityShortInfo(user, station.Owner) : null;
         station.Comp.History.Add(new ADTCargoBountyHistoryData(bounty, result, Timing.CurTime, actorName)
