@@ -70,7 +70,7 @@ loadout-miner-outerclothing-adt = Шахтёр, верхняя одежда
 loadout-miner-shoes-adt = Шахтёр, обувь
 loadout-miner-id-adt = Шахтёр, ID
 # Chaplain
-loadout-chaplain-blessedbook-adt = Священник, священная книга
+loadout-chaplain-blessedbook-adt = Священная книга
 loadout-group-chaplain-id-adt = Священник, ID
 loadout-group-chaplain-shoes-adt = Священник, обувь
 # Engineering
@@ -104,6 +104,7 @@ loadout-corrections-officer-head-adt = Надзиратель СБ, голова
 loadout-corrections-officer-jumpsuit-adt = Надзиратель СБ, комбинезон
 loadout-corrections-officer-outerclothing-adt = Надзиратель СБ, верхняя одежда
 loadout-group-detective-id-adt = Детектив, ID
+loadout-group-detective-shoes-adt = Детектив, обувь
 loadout-security-officer-neck-adt = Офицер СБ, шея
 loadout-security-officer-glasses-adt = Офицер СБ, очки
 loadout-security-cadet-neck-adt = Кадет СБ, шея

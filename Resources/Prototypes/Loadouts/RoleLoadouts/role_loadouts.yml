@@ -252,6 +252,7 @@
   - ChaplainOuterClothing
   - ADTChaplainShoes #ADT-Tweak
   # - ChaplainBible # ADT-Tweak
+  - ADTChaplainBelt # ADT-Tweak
   - Glasses
   - ADTChaplainPDA # ADT tweak
   # ADT underwear tweak start
@@ -266,8 +267,6 @@
   - ADTRacialItems # ADT-Tweak
   #- ChaplainJobTrinkets
   - GroupSpeciesBreathTool
-  # ADT chaplain update
-  - ADTChaplainBelt
   - ADTPersonalLoadoutCivilian # ADT-Tweak personal
   - ADTPersonalLoadoutPlushie # ADT-Tweak personal
 
