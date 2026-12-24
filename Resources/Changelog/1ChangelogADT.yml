@@ -19019,3 +19019,14 @@ Entries:
     id: 2231
     pr_number: 3675
     time: '2026-12-24T09:04:53Z'
+  - author: Filo
+    changes:
+      - {message: что добавили, type: Add}
+      - {message: что убрали, type: Remove}
+      - {message: что подправили, type: Tweak}
+      - {message: что исправили, type: Fix}
+      - {message: Добавлен выбор РПС для синего щита, type: Add}
+      - {message: Теперь Арахниды могут кушать сырое мясо ну подобную тему, type: Tweak}
+    id: 2232
+    pr_number: 3845
+    time: '2026-12-24T10:47:41Z'
