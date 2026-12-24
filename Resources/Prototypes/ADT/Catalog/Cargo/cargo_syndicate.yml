@@ -95,18 +95,6 @@
   group: market
 
 - type: cargoProduct
-  id: ADTSyndicateCobra
-  corporation: ADTSyndicate
-  requiredReputationLevel: 1
-  icon:
-    sprite: Objects/Weapons/Guns/Pistols/cobra.rsi
-    state: icon
-  product: ADTCrateSyndicateCobra
-  cost: 12000
-  category: cargoproduct-category-name-armory
-  group: market
-
-- type: cargoProduct
   id: ADTSyndicatePistolPizza
   corporation: ADTSyndicate
   requiredReputationLevel: 1

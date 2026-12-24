@@ -103,18 +103,6 @@
 
 - type: entity
   parent: CrateSyndicate
-  id: ADTCrateSyndicateCobra
-  name: Cobra personal protection kit
-  description: Contains two compact Cobra sidearms, approved for private security contracts.
-  components:
-  - type: EntityTableContainerFill
-    containers:
-      entity_storage:
-        id: WeaponPistolCobra
-        amount: 2
-
-- type: entity
-  parent: CrateSyndicate
   id: ADTCrateSyndicatePistolPizza
   name: Pistol Pizza delivery crate
   description: Contains one pizza box with a Cobra pistol under the toppings.
