@@ -2,7 +2,10 @@ using Content.Server.Antag;
 using Content.Shared.ADT.FSI654;
 using Content.Shared.GameTicking;
 using Content.Shared.Hands.EntitySystems;
+using Content.Shared.Preferences;
 using Content.Shared.Roles;
+using Robust.Server.Player;
+using Robust.Shared.Network;
 using Robust.Shared.Prototypes;
 
 namespace Content.Server.ADT.FSI654;
@@ -14,6 +17,7 @@ namespace Content.Server.ADT.FSI654;
 public sealed class FSI654WhitelistSystem : EntitySystem
 {
     [Dependency] private AntagSelectionSystem _antag = default!;
+    [Dependency] private IPlayerManager _player = default!;
     [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] private SharedHandsSystem _hands = default!;
 
@@ -39,9 +43,46 @@ public sealed class FSI654WhitelistSystem : EntitySystem
 
     public bool SetJobRestricted(ProtoId<JobPrototype> jobId, bool restricted)
     {
+        if (!AllWlJobs.Contains(jobId))
+            return false;
+
         if (restricted)
             return RestrictedJobs.Add(jobId);
         return RestrictedJobs.Remove(jobId);
+    }
+
+    /// <summary>
+    /// Removes WL-locked FSI-654 jobs from players' priority copies before roundstart assignment
+    /// so non-whitelisted players fall back cleanly to open roles instead of failing to spawn.
+    /// </summary>
+    public Dictionary<NetUserId, HumanoidCharacterProfile> FilterRoundstartProfiles(
+        Dictionary<NetUserId, HumanoidCharacterProfile> profiles)
+    {
+        var result = new Dictionary<NetUserId, HumanoidCharacterProfile>(profiles.Count);
+        foreach (var (userId, profile) in profiles)
+        {
+            if (!_player.TryGetSessionById(userId, out var session))
+            {
+                result[userId] = profile;
+                continue;
+            }
+
+            var filteredPriorities = new Dictionary<ProtoId<JobPrototype>, JobPriority>(profile.JobPriorities.Count);
+            var changed = false;
+            foreach (var (jobId, priority) in profile.JobPriorities)
+            {
+                if (!IsAllowedForJob(session.Name, jobId))
+                {
+                    changed = true;
+                    continue;
+                }
+                filteredPriorities[jobId] = priority;
+            }
+
+            result[userId] = changed ? profile.WithJobPriorities(filteredPriorities) : profile;
+        }
+
+        return result;
     }
 
     public void SetAllRestricted(bool restricted)
@@ -123,6 +164,11 @@ public sealed class FSI654WhitelistSystem : EntitySystem
     {
         var matched = FindEntry(args.Player.Name);
         if (matched == null)
+            return;
+
+        // Only apply FSI-654 perks when the player actually spawned on their assigned event job.
+        if (!string.IsNullOrWhiteSpace(matched.JobId) &&
+            !string.Equals(args.JobId, matched.JobId, StringComparison.OrdinalIgnoreCase))
             return;
 
         var mob = args.Mob;

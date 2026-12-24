@@ -104,10 +104,16 @@ public sealed class FSI654TattooSystem : EntitySystem
         args.Handled = true;
 
         if (_mobState.IsDead(target) || _mobState.IsCritical(target))
+        {
+            _popup.PopupEntity(Loc.GetString("fsi654-tattoo-bad-state"), args.User, args.User);
             return;
+        }
 
-        if (HasComp<FSI654GangMemberComponent>(target))
+        if (TryComp<FSI654GangMemberComponent>(target, out var existing))
+        {
+            _popup.PopupEntity(Loc.GetString("fsi654-tattoo-already-has", ("gang", existing.GangName)), args.User, args.User);
             return;
+        }
 
         if (ent.Comp.Charges <= 0)
         {
@@ -120,13 +126,18 @@ public sealed class FSI654TattooSystem : EntitySystem
         var member = EnsureComp<FSI654GangMemberComponent>(target);
         member.GangId = ent.Comp.GangId;
         member.GangName = ent.Comp.GangName;
-        member.TattooDescription = ent.Comp.TattooDescription;
+        member.TattooDescription = string.IsNullOrWhiteSpace(ent.Comp.TattooDescription)
+            ? Loc.GetString("fsi654-tattoo-default-desc")
+            : ent.Comp.TattooDescription;
         Dirty(target, member);
 
         if (TryComp<ActorComponent>(target, out var actor))
         {
             var col = Color.TryFromHex(ent.Comp.ColorHex, out var parsed) ? parsed : Color.Red;
-            _antag.SendBriefing(actor.PlayerSession, ent.Comp.Briefing, col, ent.Comp.Sound);
+            var briefing = string.IsNullOrWhiteSpace(ent.Comp.Briefing)
+                ? Loc.GetString("fsi654-tattoo-default-briefing")
+                : ent.Comp.Briefing;
+            _antag.SendBriefing(actor.PlayerSession, briefing, col, ent.Comp.Sound);
         }
 
         _popup.PopupEntity(Loc.GetString("fsi654-tattoo-done-user", ("gang", ent.Comp.GangName), ("charges", ent.Comp.Charges)), args.User, args.User);

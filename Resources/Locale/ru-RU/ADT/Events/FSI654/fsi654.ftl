@@ -78,6 +78,8 @@ fsi654-verdict-stamp-name = БЮРО КОЛОНИАЛЬНЫХ МАРШАЛОВ �
 
 # --- Тату-машинки (C#) ---
 fsi654-whitelist-denied = Роль «{$job}» доступна только по вайтлисту ФСИ № 654 (ваш ckey не найден в списке).
+fsi654-tattoo-default-desc = На предплечье видна свежая тюремная татуировка.
+fsi654-tattoo-default-briefing = Вы теперь состоите в тюремной группировке. Держитесь своих.
 fsi654-tattoo-not-in-gang = Вы не состоите в «{$gang}».
 fsi654-tattoo-bad-state = Цель не в том состоянии для нанесения татуировки.
 fsi654-tattoo-already-has = У цели уже есть татуировка ({$gang}).
@@ -86,6 +88,28 @@ fsi654-tattoo-start-user = Вы начинаете набивать татуир
 fsi654-tattoo-start-target = Вам начинают набивать тюремную татуировку...
 fsi654-tattoo-done-user = Татуировка «{$gang}» нанесена. Осталось зарядов: {$charges}.
 fsi654-tattoo-done-target = Татуировка завершена. Теперь вы в «{$gang}».
+
+# --- Админ-команды ---
+fsi654-cmd-wl-desc = Управление вайтлистом ролей ФСИ № 654 (снять/вернуть ВЛ с любой роли).
+fsi654-cmd-wl-help = fsi654_wl <list | unlock <jobId> | lock <jobId> | unlockall | lockall>
+fsi654-cmd-wl-header = Статус ВЛ ролей ФСИ № 654:
+fsi654-cmd-wl-status-locked = LOCKED (только ВЛ)
+fsi654-cmd-wl-status-open = OPEN (для всех)
+fsi654-cmd-wl-unlocked-all = ВЛ снят со всех ролей ФСИ № 654.
+fsi654-cmd-wl-locked-all = ВЛ включён обратно на все 10 ролей ФСИ № 654.
+fsi654-cmd-wl-missing-job = Укажите ID роли. Пример: fsi654_wl {$action} FSI654SeniorGuardJob
+fsi654-cmd-wl-unknown-job = Неизвестная WL-роль: {$job}. Используйте fsi654_wl list.
+fsi654-cmd-wl-locked = ВЛ включён для роли {$job}.
+fsi654-cmd-wl-unlocked = ВЛ снят с роли {$job} — теперь доступна всем.
+fsi654-cmd-wl-hint-action = действие
+fsi654-cmd-wl-hint-job = ID роли
+
+fsi654-cmd-verdict-desc = Сбросить выданный приговор на всех терминалах БКМ (чтобы игрок мог распечатать заново).
+fsi654-cmd-verdict-help = fsi654_verdict_reset <all | ckey>
+fsi654-cmd-verdict-reset-all = Сброшены все выданные приговоры на {$terminals} терминал(ах).
+fsi654-cmd-verdict-not-found = Игрок с ckey '{$target}' не найден онлайн.
+fsi654-cmd-verdict-reset-user = Сброшен приговор для {$player}: удалено из {$removed}/{$terminals} терминал(ов).
+fsi654-cmd-verdict-hint = all или ckey игрока онлайн
 
 # --- Сущности: форма (RMC14) ---
 ent-ClothingUniformFSI654PrisonerMedSec = роба заключённого общего режима (ФСИ № 654)

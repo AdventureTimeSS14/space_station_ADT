@@ -1698,6 +1698,7 @@
     sprite: /Textures/ADT/CMB/swatgoggles.rsi
   - type: Clothing
     sprite: /Textures/ADT/CMB/swatgoggles.rsi
+  - type: FlashImmunity
 
 - type: entity
   parent: ClothingEyesHudSecurity
@@ -1710,6 +1711,7 @@
     sprite: /Textures/ADT/CMB/security_glasses.rsi
   - type: Clothing
     sprite: /Textures/ADT/CMB/security_glasses.rsi
+  - type: FlashImmunity
 
 - type: entity
   parent: ClothingEyesHudSecurity
@@ -1722,6 +1724,7 @@
     sprite: /Textures/ADT/CMB/security_glasses_blue.rsi
   - type: Clothing
     sprite: /Textures/ADT/CMB/security_glasses_blue.rsi
+  - type: FlashImmunity
 
 - type: entity
   parent: ClothingEyesGlassesSunglasses
@@ -2244,7 +2247,6 @@
   startingGear: CMBMarshalGear
   icon: "JobIconCMBMarshal"
   supervisors: job-supervisors-centcom
-  canBeAntag: false
   accessGroups:
   - AllAccess
   access:
@@ -2272,7 +2274,6 @@
   startingGear: CMBDeputyMarshalGear
   icon: "JobIconCMBMarshal"
   supervisors: job-supervisors-hos
-  canBeAntag: false
   access:
   - Command
   - HeadOfSecurity
@@ -2302,7 +2303,6 @@
   startingGear: CMBWardenGear
   icon: "JobIconCMBWarden"
   supervisors: job-supervisors-hos
-  canBeAntag: false
   access:
   - Security
   - Brig
@@ -2328,7 +2328,6 @@
   startingGear: CMBDeputyGear
   icon: "JobIconCMBDeputy"
   supervisors: job-supervisors-security
-  canBeAntag: false
   access:
   - Security
   - Brig
@@ -2352,7 +2351,6 @@
   startingGear: CMBSergeantGear
   icon: "JobIconCMBSergeant"
   supervisors: job-supervisors-security
-  canBeAntag: false
   access:
   - Security
   - Brig
@@ -2377,7 +2375,6 @@
   startingGear: CMBRiotLeaderGear
   icon: "JobIconCMBRiotLeader"
   supervisors: job-supervisors-hos
-  canBeAntag: false
   access:
   - Security
   - Brig
@@ -2402,7 +2399,6 @@
   startingGear: CMBRiotGear
   icon: "JobIconCMBRiot"
   supervisors: job-supervisors-security
-  canBeAntag: false
   access:
   - Security
   - Brig
@@ -2427,7 +2423,6 @@
   startingGear: CMBMedicGear
   icon: "JobIconCMBMedic"
   supervisors: job-supervisors-security
-  canBeAntag: false
   access:
   - Security
   - Brig
@@ -2453,7 +2448,6 @@
   startingGear: CMBDetectiveGear
   icon: "JobIconCMBDetective"
   supervisors: job-supervisors-hos
-  canBeAntag: false
   access:
   - Security
   - Brig

@@ -20,17 +20,19 @@ public sealed class FSI654WhitelistCommand : LocalizedEntityCommands
     [Dependency] private FSI654WhitelistSystem _wl = default!;
 
     public override string Command => "fsi654_wl";
-    public override string Description => "Управление вайтлистом ролей ФСИ № 654 (снять/вернуть ВЛ с любой роли).";
-    public override string Help => "fsi654_wl <list | unlock <jobId> | lock <jobId> | unlockall | lockall>";
+    public override string Description => Loc.GetString("fsi654-cmd-wl-desc");
+    public override string Help => Loc.GetString("fsi654-cmd-wl-help");
 
     public override void Execute(IConsoleShell shell, string argStr, string[] args)
     {
         if (args.Length == 0 || args[0].Equals("list", StringComparison.OrdinalIgnoreCase))
         {
-            shell.WriteLine("Статус ВЛ ролей ФСИ № 654:");
+            shell.WriteLine(Loc.GetString("fsi654-cmd-wl-header"));
             foreach (var jobId in FSI654WhitelistSystem.AllWlJobs)
             {
-                var status = FSI654WhitelistSystem.RestrictedJobs.Contains(jobId) ? "LOCKED (только ВЛ)" : "OPEN (для всех)";
+                var status = FSI654WhitelistSystem.RestrictedJobs.Contains(jobId)
+                    ? Loc.GetString("fsi654-cmd-wl-status-locked")
+                    : Loc.GetString("fsi654-cmd-wl-status-open");
                 shell.WriteLine($"  {jobId}: {status}");
             }
             return;
@@ -41,28 +43,34 @@ public sealed class FSI654WhitelistCommand : LocalizedEntityCommands
         {
             case "unlockall":
                 _wl.SetAllRestricted(false);
-                shell.WriteLine("ВЛ снят со всех ролей ФСИ № 654.");
+                shell.WriteLine(Loc.GetString("fsi654-cmd-wl-unlocked-all"));
                 return;
 
             case "lockall":
                 _wl.SetAllRestricted(true);
-                shell.WriteLine("ВЛ включён обратно на все 10 ролей ФСИ № 654.");
+                shell.WriteLine(Loc.GetString("fsi654-cmd-wl-locked-all"));
                 return;
 
             case "unlock":
             case "lock":
                 if (args.Length < 2)
                 {
-                    shell.WriteError($"Укажите ID роли. Пример: fsi654_wl {action} FSI654SeniorGuardJob");
+                    shell.WriteError(Loc.GetString("fsi654-cmd-wl-missing-job", ("action", action)));
                     return;
                 }
 
                 var targetJob = args[1];
+                if (!FSI654WhitelistSystem.AllWlJobs.Contains(targetJob))
+                {
+                    shell.WriteError(Loc.GetString("fsi654-cmd-wl-unknown-job", ("job", targetJob)));
+                    return;
+                }
+
                 var shouldLock = action == "lock";
                 _wl.SetJobRestricted(targetJob, shouldLock);
-                shell.WriteLine(shouldLock
-                    ? $"ВЛ включён для роли {targetJob}."
-                    : $"ВЛ снят с роли {targetJob} — теперь доступна всем.");
+                shell.WriteLine(Loc.GetString(
+                    shouldLock ? "fsi654-cmd-wl-locked" : "fsi654-cmd-wl-unlocked",
+                    ("job", targetJob)));
                 return;
 
             default:
@@ -77,7 +85,7 @@ public sealed class FSI654WhitelistCommand : LocalizedEntityCommands
         {
             return CompletionResult.FromHintOptions(
                 new[] { "list", "unlock", "lock", "unlockall", "lockall" },
-                "действие");
+                Loc.GetString("fsi654-cmd-wl-hint-action"));
         }
 
         if (args.Length == 2 &&
@@ -86,7 +94,7 @@ public sealed class FSI654WhitelistCommand : LocalizedEntityCommands
         {
             return CompletionResult.FromHintOptions(
                 FSI654WhitelistSystem.AllWlJobs.Select(j => j.Id),
-                "ID роли");
+                Loc.GetString("fsi654-cmd-wl-hint-job"));
         }
 
         return CompletionResult.Empty;

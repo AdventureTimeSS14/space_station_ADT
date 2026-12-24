@@ -18,8 +18,8 @@ public sealed class FSI654VerdictCommand : LocalizedEntityCommands
     [Dependency] private IPlayerManager _player = default!;
 
     public override string Command => "fsi654_verdict_reset";
-    public override string Description => "Сбросить выданный приговор на всех терминалах БКМ (чтобы игрок мог распечатать заново).";
-    public override string Help => "fsi654_verdict_reset <all | ckey>";
+    public override string Description => Loc.GetString("fsi654-cmd-verdict-desc");
+    public override string Help => Loc.GetString("fsi654-cmd-verdict-help");
 
     public override void Execute(IConsoleShell shell, string argStr, string[] args)
     {
@@ -42,13 +42,13 @@ public sealed class FSI654VerdictCommand : LocalizedEntityCommands
                 terminals++;
             }
 
-            shell.WriteLine($"Сброшены все выданные приговоры на {terminals} терминал(ах).");
+            shell.WriteLine(Loc.GetString("fsi654-cmd-verdict-reset-all", ("terminals", terminals)));
             return;
         }
 
         if (!_player.TryGetSessionByUsername(target, out var session))
         {
-            shell.WriteError($"Игрок с ckey '{target}' не найден онлайн.");
+            shell.WriteError(Loc.GetString("fsi654-cmd-verdict-not-found", ("target", target)));
             return;
         }
 
@@ -60,13 +60,16 @@ public sealed class FSI654VerdictCommand : LocalizedEntityCommands
             terminals++;
         }
 
-        shell.WriteLine($"Сброшен приговор для {session.Name}: удалено из {removed}/{terminals} терминал(ов).");
+        shell.WriteLine(Loc.GetString("fsi654-cmd-verdict-reset-user",
+            ("player", session.Name),
+            ("removed", removed),
+            ("terminals", terminals)));
     }
 
     public override CompletionResult GetCompletion(IConsoleShell shell, string[] args)
     {
         if (args.Length == 1)
-            return CompletionResult.FromHintOptions(new[] { "all" }, "all или ckey игрока онлайн");
+            return CompletionResult.FromHintOptions(new[] { "all" }, Loc.GetString("fsi654-cmd-verdict-hint"));
 
         return CompletionResult.Empty;
     }

@@ -32,6 +32,7 @@ public sealed partial class SpawnPointSystem : EntitySystem
             if (args.Station != null && _stationSystem.GetOwningStation(uid, xform) != args.Station)
                 continue;
 
+            // ADT-Tweak-Start
             if (_gameTicker.RunLevel == GameRunLevel.InRound &&
                 spawnPoint.SpawnType == SpawnPointType.Job &&
                 args.Job is { } fsiJob &&
@@ -40,6 +41,7 @@ public sealed partial class SpawnPointSystem : EntitySystem
             {
                 possiblePositions.Add(xform.Coordinates);
             }
+            // ADT-Tweak-End
 
             if (_gameTicker.RunLevel == GameRunLevel.InRound && spawnPoint.SpawnType == SpawnPointType.LateJoin)
             {

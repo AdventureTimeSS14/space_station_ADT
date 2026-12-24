@@ -88,7 +88,11 @@ namespace Content.Server.GameTicking
             }
 
             var spawnableStations = GetSpawnableStations();
-            var assignedJobs = _stationJobs.AssignJobsByPriority(profiles, spawnableStations); // ADT-Tweak
+            // ADT-Tweak-Start
+            var filteredProfiles = EntityManager.System<Content.Server.ADT.FSI654.FSI654WhitelistSystem>()
+                .FilterRoundstartProfiles(profiles);
+            var assignedJobs = _stationJobs.AssignJobsByPriority(filteredProfiles, spawnableStations);
+            // ADT-Tweak-End
 
             _stationJobs.AssignOverflowJobs(ref assignedJobs, playerNetIds, profiles, spawnableStations);
 

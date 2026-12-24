@@ -1,5 +1,5 @@
 # Режим и карта ивента «Федеральный следственный изолятор № 654»
-# Запуск админом: forcemap FSI654Prison  ->  setpreset FSI654Event  ->  restartroundnow
+# Запуск админом: forcemap FSI654Prison  ->  setgamepreset FSI654Event  ->  restartroundnow
 # Расчёт примерно на 80 человек онлайна (обычные заключённые без лимита).
 
 - type: gamePreset
@@ -28,8 +28,6 @@
             !type:NanotrasenNameGenerator
             prefixCreator: '14'
         - type: StationJobs
-          overflowJobs:
-            - FSI654PrisonerJob
           availableJobs:
             # --- Администрация и БКМ (40 мест: 9 ВЛ + 31 открытых) ---
             FSI654WardenChiefJob: [ 1, 1 ]

@@ -212,7 +212,6 @@
   startingGear: CMBMarshalGear
   icon: JobIconCMBMarshal
   supervisors: fsi654-supervisors-tsf
-  canBeAntag: false
   accessGroups:
   - AllAccess
   access:
@@ -231,7 +230,6 @@
   startingGear: CMBDeputyGear
   icon: JobIconCMBDeputy
   supervisors: fsi654-supervisors-warden
-  canBeAntag: false
   accessGroups:
   - AllAccess
   access:
@@ -250,7 +248,6 @@
   startingGear: CMBDetectiveGear
   icon: JobIconCMBDetective
   supervisors: fsi654-supervisors-warden
-  canBeAntag: false
   access:
   - SpaceSecOfficial
   - SpaceSecMaintenance
@@ -269,7 +266,6 @@
   startingGear: CMBWardenGear
   icon: JobIconCMBWarden
   supervisors: fsi654-supervisors-warden
-  canBeAntag: false
   access:
   - SpaceSecOfficial
   - SpaceSecMaintenance
@@ -289,7 +285,6 @@
   startingGear: CMBRiotGear
   icon: JobIconCMBRiot
   supervisors: fsi654-supervisors-guard
-  canBeAntag: false
   access:
   - SpaceSecOfficial
   - SpaceSecMaintenance
@@ -307,7 +302,6 @@
   startingGear: FSI654EngineerGear
   icon: JobIconStationEngineer
   supervisors: fsi654-supervisors-warden
-  canBeAntag: false
   access:
   - SpaceSecMaintenance
   - SpaceSecExternal
@@ -322,7 +316,6 @@
   startingGear: FSI654MedicGear
   icon: JobIconCMBMedic
   supervisors: fsi654-supervisors-warden
-  canBeAntag: false
   access:
   - SpaceSecOfficial
   - SpaceSecMaintenance
@@ -339,7 +332,6 @@
   startingGear: FSI654ChefGear
   icon: JobIconChef
   supervisors: fsi654-supervisors-warden
-  canBeAntag: false
   access:
   - SpaceSecMaintenance
   - Kitchen
@@ -353,7 +345,6 @@
   startingGear: FSI654PrisonerGear
   icon: JobIconPrisoner
   supervisors: fsi654-supervisors-prisoner
-  canBeAntag: true
   access: []
 
 # --- Стартовое снаряжение ФСИ № 654 (с формой из RMC14) ---
@@ -432,7 +423,6 @@
   startingGear: FSI654PrisonerMaxSecGear
   icon: JobIconFSI654Elysium
   supervisors: fsi654-supervisors-prisoner
-  canBeAntag: true
   access: []
   special:
   - !type:AddComponentSpecial
@@ -450,7 +440,6 @@
   startingGear: FSI654ElysiumLeaderGear
   icon: JobIconFSI654ElysiumLeader
   supervisors: fsi654-supervisors-prisoner
-  canBeAntag: true
   access: []
   special:
   - !type:AddComponentSpecial
@@ -469,7 +458,6 @@
   startingGear: FSI654PrisonerMaxSecGear
   icon: JobIconFSI654Syndicate
   supervisors: fsi654-supervisors-prisoner
-  canBeAntag: true
   access: []
   special:
   - !type:AddComponentSpecial
@@ -487,7 +475,6 @@
   startingGear: FSI654SyndicateLeaderGear
   icon: JobIconFSI654SyndicateLeader
   supervisors: fsi654-supervisors-prisoner
-  canBeAntag: true
   access: []
   special:
   - !type:AddComponentSpecial
@@ -506,7 +493,6 @@
   startingGear: FSI654PrisonerMaxSecGear
   icon: JobIconFSI654Logists
   supervisors: fsi654-supervisors-prisoner
-  canBeAntag: true
   access: []
   special:
   - !type:AddComponentSpecial
@@ -524,7 +510,6 @@
   startingGear: FSI654LogistsLeaderGear
   icon: JobIconFSI654Logists
   supervisors: fsi654-supervisors-prisoner
-  canBeAntag: true
   access: []
   special:
   - !type:AddComponentSpecial
