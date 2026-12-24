@@ -50,9 +50,7 @@
     typeDrop: Portal
   - type: Construction
     graph: ADTBlueShieldVoucherTransforms
-    node: icon
-
-
+    node: start
 
 - type: entity
   parent: BaseItem

@@ -499,7 +499,7 @@
         - id: ADTClothingHeadCapBlueshieldKirill1004
         - id: ADTClothingEyesHudBlueshieldKirill1004
         - id: ADTClothingNeckBlueShieldKirill1004
-        - id: ADTBlueshieldVoucherKirill1004
+        - id: ADTTransCubeKirill1004
         - id: ADTSpawnCubeKirill1004Belt
 
 - type: entity
