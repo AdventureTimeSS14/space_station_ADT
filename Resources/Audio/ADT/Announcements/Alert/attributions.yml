@@ -10,5 +10,5 @@
 
 - files: ["violet.ogg"]
   license: "CC-BY-SA-3.0"
-  copyright: "Taken from SCP - Containment Breach, converted to mono, trimmed and volume adjusted"
-  source: "https://github.com/Regalis11/scpcb/blob/edb8fe0/SFX/Room/LockroomSiren.ogg"
+  copyright: "Mixed from LockroomSiren.ogg and GateB/Siren.ogg of SCP - Containment Breach"
+  source: "https://github.com/Regalis11/scpcb/tree/edb8fe0/SFX"
