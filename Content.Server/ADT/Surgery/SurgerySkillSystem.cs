@@ -1,4 +1,5 @@
 using Content.Shared.ADT.Surgery.Components;
+using Content.Shared.Mind;
 using Content.Shared.Mind.Components;
 using Content.Shared.Roles;
 
@@ -13,7 +14,7 @@ public sealed partial class SurgerySkillSystem : EntitySystem
         base.Initialize();
 
         SubscribeLocalEvent<RoleAddedEvent>(OnRoleAdded);
-        SubscribeLocalEvent<MindContainerComponent, MindAddedMessage>(OnMindAdded);
+        SubscribeLocalEvent<MindComponent, MindGotAddedEvent>(OnMindAdded);
     }
 
     private void OnRoleAdded(RoleAddedEvent args)
@@ -22,9 +23,9 @@ public sealed partial class SurgerySkillSystem : EntitySystem
             EnsureComp<SurgerySkillComponent>(body);
     }
 
-    private void OnMindAdded(Entity<MindContainerComponent> ent, ref MindAddedMessage args)
+    private void OnMindAdded(Entity<MindComponent> ent, ref MindGotAddedEvent args)
     {
-        if (_role.MindIsAntagonist(args.Mind))
-            EnsureComp<SurgerySkillComponent>(ent);
+        if (_role.MindIsAntagonist(ent.Owner))
+            EnsureComp<SurgerySkillComponent>(args.Container);
     }
 }
