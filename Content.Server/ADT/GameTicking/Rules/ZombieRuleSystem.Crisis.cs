@@ -30,7 +30,7 @@ public sealed partial class ZombieRuleSystem
         var query = QueryActiveRules();
         while (query.MoveNext(out _, out _, out var zombies, out _))
         {
-            if (zombies.SerumReleased || zombies.CrisisStage == 0)
+            if (zombies.SerumReleased)
                 continue;
 
             if (!ProtoMan.Index(zombies.Disease).Serums.Contains(ev.Serum))

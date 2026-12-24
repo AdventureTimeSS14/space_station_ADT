@@ -253,7 +253,7 @@ public sealed partial class ADTPandemicSystem : EntitySystem
             .FirstOrDefault()?.DNA ?? Loc.GetString("adt-pandemic-unknown");
 
         FillDiseases(state, data.Diseases, data.Resistances, false);
-        FillSerums(state, data, solution);
+        FillSerums(ent, state, data, solution);
 
         if (ent.Comp.CandidatesForDisease >= 0)
         {

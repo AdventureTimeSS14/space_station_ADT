@@ -7,6 +7,11 @@ public sealed partial class ZombieJumpSystem : SharedZombieJumpSystem
     [Dependency] private SharedAppearanceSystem _appearance = default!;
     [Dependency] private SharedStunSystem _stun = default!;
 
+    public bool CanJump(EntityUid uid)
+    {
+        return !Standing.IsDown(uid) && !Gravity.IsWeightless(uid);
+    }
+
     protected override void TryStunAndKnockdown(EntityUid uid, TimeSpan duration)
     {
         _stun.TryAddStunDuration(uid, TimeSpan.FromSeconds(1));

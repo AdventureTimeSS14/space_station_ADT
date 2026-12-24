@@ -73,7 +73,7 @@ public sealed partial class ZombieJumpAttackOperator : HTNOperator
 
         var owner = blackboard.GetValue<EntityUid>(NPCBlackboard.Owner);
 
-        if (!_entManager.HasComponent<ZombieJumpComponent>(owner))
+        if (!_entManager.HasComponent<ZombieJumpComponent>(owner) || !_jumpSystem.CanJump(owner))
             return (false, null);
 
         if (blackboard.TryGetValue<double>("LastJumpTime", out var lastJumpTime, _entManager))

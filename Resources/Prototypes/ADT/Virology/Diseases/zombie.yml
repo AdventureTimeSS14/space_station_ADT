@@ -24,6 +24,7 @@
   notInfectable:
     components:
     - ZombieImmune
+  carrierOnly: null
   preventedBy:
   - ADTStatusEffectZombieProtection
   serumPool:

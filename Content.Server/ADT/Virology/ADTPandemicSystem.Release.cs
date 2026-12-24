@@ -16,10 +16,10 @@ public sealed partial class ADTPandemicSystem
     [Dependency] private BloodstreamSystem _bloodstream = default!;
     [Dependency] private StationSystem _station = default!;
 
-    private void StartRelease(Entity<ADTPandemicComponent> ent, EntityUid smoke, ADTDiseaseSerum serum)
+    private bool StartRelease(Entity<ADTPandemicComponent> ent, EntityUid smoke, ADTDiseaseSerum serum)
     {
         if (_station.GetOwningStation(ent.Owner) is not { } station)
-            return;
+            return false;
 
         var disease = _proto.EnumeratePrototypes<ADTDiseasePrototype>().First(p => p.Serums.Contains(serum));
 
@@ -34,6 +34,8 @@ public sealed partial class ADTPandemicSystem
         {
             _popup.PopupEntity(Loc.GetString(ent.Comp.ReleaseMessage), uid, uid, PopupType.Medium);
         }
+
+        return true;
     }
 
     private void UpdateReleases()

@@ -890,6 +890,13 @@
             - !type:ReagentCondition
               reagent: Ambuzol
               min: 10 # ADT-Tweak
+        # ADT-Tweak-Start
+        - !type:ADTCureZombie
+          conditions:
+          - !type:ReagentCondition
+            reagent: Ambuzol
+            min: 10
+        # ADT-Tweak-End
 
 - type: reagent
   id: AmbuzolPlus
@@ -932,6 +939,11 @@
           reagent: AmbuzolPlus
           min: 5
       # ADT-Tweak-Start
+      - !type:ADTCureZombie
+        conditions:
+        - !type:ReagentCondition
+          reagent: AmbuzolPlus
+          min: 5
       - !type:ModifyStatusEffect
         effectProto: ADTStatusEffectZombieProtection
         time: 1800

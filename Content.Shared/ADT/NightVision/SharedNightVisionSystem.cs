@@ -244,9 +244,13 @@ public abstract class SharedNightVisionSystem : EntitySystem
                 if (item.Comp.PreviousEffectPrototype != null)
                     nightVision.EffectPrototype = item.Comp.PreviousEffectPrototype.Value;
 
-                nightVision.Tint = item.Comp.PreviousTint;
-                nightVision.Overlay = item.Comp.PreviousOverlay;
-                Dirty(user.Value, nightVision);
+                if (wasActive)
+                {
+                    nightVision.Tint = item.Comp.PreviousTint;
+                    nightVision.Overlay = item.Comp.PreviousOverlay;
+                    Dirty(user.Value, nightVision);
+                }
+
                 RemCompDeferred<DamageEyesOnFlashedComponent>(user.Value);
             }
         }

@@ -3,6 +3,7 @@ using Content.Server.Popups;
 using Content.Server.Storage.EntitySystems;
 using Content.Shared.Administration.Logs;
 using Content.Shared.ADT.Chemistry;
+using Content.Shared.ADT.Virology;
 using Content.Shared.Chemistry.Components;
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Chemistry.Reagent;
@@ -702,6 +703,8 @@ namespace Content.Server.ADT.Chemistry
 
             if (!_solutionContainerSystem.TryGetSolution((EntityUid)chemMaster, ADTADTChemMaster.BufferSolutionName, out _, out var bufferSolution))
                 return;
+
+            id = (fromBuffer ? bufferSolution : containerSolution).GetStoredId(id);
 
             if (fromBuffer) // Buffer to container
             {
@@ -1785,7 +1788,8 @@ namespace Content.Server.ADT.Chemistry
             if (!_solutionContainerSystem.TryGetSolution((EntityUid)chemMaster, ADTADTChemMaster.BufferSolutionName, out _, out var bufferSolution))
                 return;
 
-            var availableInBuffer = bufferSolution.GetReagentQuantity(message.Reagent);
+            var selected = bufferSolution.GetStoredId(message.Reagent);
+            var availableInBuffer = bufferSolution.GetReagentQuantity(selected);
 
             // Get currently selected amount for this reagent
             float currentlySelected = 0;
@@ -1848,11 +1852,11 @@ namespace Content.Server.ADT.Chemistry
                     if (!(currentlySelected + message.Amount > availableInBuffer))
                     {
                         // No existing entry - create new
-                        chemMaster.Comp.SelectedReagentAmounts[message.Reagent] = message.Amount;
+                        chemMaster.Comp.SelectedReagentAmounts[selected] = message.Amount;
                     }
                     else
                     {
-                        chemMaster.Comp.SelectedReagentAmounts[message.Reagent] = (float)availableInBuffer;
+                        chemMaster.Comp.SelectedReagentAmounts[selected] = (float)availableInBuffer;
                     }
                 }
             }

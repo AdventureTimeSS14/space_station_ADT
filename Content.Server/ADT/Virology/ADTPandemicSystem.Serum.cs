@@ -153,7 +153,7 @@ public sealed partial class ADTPandemicSystem
         return composition;
     }
 
-    private void FillSerums(ADTPandemicBoundUserInterfaceState state, ADTVirusData data, Solution solution)
+    private void FillSerums(Entity<ADTPandemicComponent> ent, ADTPandemicBoundUserInterfaceState state, ADTVirusData data, Solution solution)
     {
         FillDispersal(state, solution);
 
@@ -168,7 +168,7 @@ public sealed partial class ADTPandemicSystem
                 .Select(c => _proto.Index(c).LocalizedName)
                 .ToList();
             info.CanScan = info.Components.Count < info.ScanLimit
-                && GetInfectedBlood(proto, solution).Any(r => GetDna(r) is { } dna && !IsStudied(proto, dna));
+                && TryGetFreshBlood(ent, proto, solution, out _, out _);
 
             for (var i = 0; i < proto.Serums.Count; i++)
             {
@@ -333,7 +333,8 @@ public sealed partial class ADTPandemicSystem
         var smoke = Spawn(ent.Comp.DispersalSmoke, Transform(ent).Coordinates.SnapToGrid(EntityManager));
         _smoke.StartSmoke(smoke, new Solution(serum.Reagent, ent.Comp.DispersalDose), ent.Comp.DispersalDuration, ent.Comp.DispersalSpread);
         _audio.PlayPvs(ent.Comp.DispersalSound, ent.Owner);
-        StartRelease(ent, smoke, serum);
+        if (!StartRelease(ent, smoke, serum))
+            return;
 
         var ev = new ADTSerumDispersedEvent(serum);
         RaiseLocalEvent(ref ev);
