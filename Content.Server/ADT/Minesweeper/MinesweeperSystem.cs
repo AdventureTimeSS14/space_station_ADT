@@ -72,7 +72,10 @@ public sealed partial class MinesweeperSystem : EntitySystem
         if (!TryStartResult(component))
             return;
 
-        var difficulty = msg.Difficulty.Length > MaxDifficultyLength ? msg.Difficulty[..MaxDifficultyLength] : msg.Difficulty;
+        var difficulty = msg.Difficulty ?? string.Empty;
+        if (difficulty.Length > MaxDifficultyLength)
+            difficulty = difficulty[..MaxDifficultyLength];
+
         var time = Math.Clamp(msg.TimeSeconds, 0f, MaxRecordTime);
         var winner = Name(msg.Actor);
 

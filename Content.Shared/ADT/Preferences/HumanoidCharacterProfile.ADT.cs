@@ -232,6 +232,9 @@ public sealed partial class HumanoidCharacterProfile
             _languages.Remove(lang);
         }
 
+        if (_languages.Count <= 0)
+            _languages = new(speciesPrototype.DefaultLanguages);
+
         var maxLanguages = speciesPrototype.MaxLanguages + LanguageSlotsBonus;
         if (_languages.Count > maxLanguages)
         {

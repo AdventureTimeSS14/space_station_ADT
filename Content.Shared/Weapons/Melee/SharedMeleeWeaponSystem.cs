@@ -165,7 +165,7 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
         if (!component.ResetOnHandSelected && !HasComp<GunComponent>(uid)) // ADT-Tweak
             return;
 
-        if (Paused(uid))
+        if (Paused(uid) || Timing.ApplyingState) // ADT-Tweak
             return;
 
         // If someone swaps to this weapon then reset its cd.
