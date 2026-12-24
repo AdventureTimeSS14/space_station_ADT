@@ -32,14 +32,45 @@ public sealed partial class CargoSystem
 
     private void AdtOnBountyDatabaseTerminating(EntityUid uid, ADTCargoBountyDatabaseComponent component, EntityTerminatingEvent args)
     {
-        foreach (var bounty in component.Bounties)
-            AdtReleaseBountyIdentifier(bounty);
+        AdtReleaseBountyIdentifiers(component.Bounties);
     }
 
     private void AdtOnStationBountyDatabaseTerminating(EntityUid uid, StationCargoBountyDatabaseComponent component, EntityTerminatingEvent args)
     {
-        foreach (var bounty in component.Bounties)
-            AdtReleaseBountyIdentifier(bounty);
+        AdtReleaseBountyIdentifiers(component.Bounties);
+    }
+
+    private void AdtReleaseBountyIdentifiers(IEnumerable<ADTCargoBountyData> bounties)
+    {
+        var released = false;
+        foreach (var bounty in bounties)
+        {
+            if (!bounty.IsPromotion)
+                released |= AdtTryReleaseBountyIdentifier(bounty.Bounty, bounty.Id);
+        }
+        if (released)
+            AdtRefillVanillaBounties();
+    }
+
+    private void AdtReleaseBountyIdentifiers(IEnumerable<CargoBountyData> bounties)
+    {
+        var released = false;
+        foreach (var bounty in bounties)
+            released |= AdtTryReleaseBountyIdentifier(bounty.Bounty, bounty.Id);
+        if (released)
+            AdtRefillVanillaBounties();
+    }
+
+    private void AdtRefillVanillaBounties()
+    {
+        var query = EntityQueryEnumerator<StationCargoBountyDatabaseComponent>();
+        while (query.MoveNext(out var station, out var database))
+        {
+            if (database.Bounties.Count >= database.MaxBounties || TerminatingOrDeleted(station))
+                continue;
+
+            FillBountyDatabase(station, database);
+        }
     }
 
     private void AdtReleaseBountyIdentifier(ADTCargoBountyData bounty)
@@ -55,19 +86,26 @@ public sealed partial class CargoSystem
 
     private void AdtReleaseBountyIdentifier(ProtoId<CargoBountyPrototype> prototypeId, string id)
     {
+        if (AdtTryReleaseBountyIdentifier(prototypeId, id))
+            AdtRefillVanillaBounties();
+    }
+
+    private bool AdtTryReleaseBountyIdentifier(ProtoId<CargoBountyPrototype> prototypeId, string id)
+    {
         if (!ProtoMan.TryIndex(prototypeId, out var prototype))
-            return;
+            return false;
 
         var prefix = prototype.IdPrefix;
         if (!id.StartsWith(prefix, StringComparison.Ordinal) ||
             !int.TryParse(id.AsSpan(prefix.Length), out var identifier) ||
             !_nameIdentifier.CurrentIds.TryGetValue(BountyNameIdentifierGroup.Id, out var available) ||
             !ProtoMan.TryIndex(BountyNameIdentifierGroup, out var group) ||
-            identifier < group.MinValue || identifier > group.MaxValue)
-            return;
+            identifier < group.MinValue || identifier > group.MaxValue ||
+            available.Contains(identifier))
+            return false;
 
-        if (!available.Contains(identifier))
-            available.Insert(0, identifier);
+        available.Insert(0, identifier);
+        return true;
     }
 
     private void AdtOnBountyDatabaseMapInit(EntityUid uid, ADTCargoBountyDatabaseComponent component, MapInitEvent args)
@@ -107,6 +145,7 @@ public sealed partial class CargoSystem
         if (!Resolve(station, ref station.Comp))
             return;
 
+        var removed = new List<ADTCargoBountyData>();
         for (var i = station.Comp.Bounties.Count - 1; i >= 0; i--)
         {
             var bounty = station.Comp.Bounties[i];
@@ -114,8 +153,9 @@ public sealed partial class CargoSystem
                 continue;
 
             station.Comp.Bounties.RemoveAt(i);
-            AdtReleaseBountyIdentifier(bounty);
+            removed.Add(bounty);
         }
+        AdtReleaseBountyIdentifiers(removed);
 
         AdtFillBountyDatabase(station, station.Comp);
     }
@@ -256,7 +296,7 @@ public sealed partial class CargoSystem
         var expired = AdtIsBountyExpired(active.Value);
         if (expired && !active.Value.Accepted)
         {
-            if (!AdtRemoveExpiredUnacceptedBounty((station.Owner, station.Comp), active.Value.Id))
+            if (!AdtRemoveExpiredUnacceptedBounty((station.Owner, station.Comp), active.Value))
                 return false;
 
             AdtFillBounties((station.Owner, station.Comp));
@@ -284,9 +324,9 @@ public sealed partial class CargoSystem
         return !bounty.IsPromotion && bounty.CompletionDeadline is { } deadline && Timing.CurTime >= deadline;
     }
 
-    private bool AdtRemoveExpiredUnacceptedBounty(Entity<ADTCargoBountyDatabaseComponent> station, string bountyId)
+    private bool AdtRemoveExpiredUnacceptedBounty(Entity<ADTCargoBountyDatabaseComponent> station, ADTCargoBountyData data)
     {
-        var index = station.Comp.Bounties.FindIndex(bounty => bounty.Id == bountyId);
+        var index = station.Comp.Bounties.FindIndex(bounty => bounty.Id == data.Id && bounty.InstanceId == data.InstanceId);
         if (index < 0)
             return false;
 
@@ -298,7 +338,7 @@ public sealed partial class CargoSystem
 
     private bool AdtTryFreezeBounty(Entity<ADTCargoBountyDatabaseComponent> station, ADTCargoBountyData data)
     {
-        var index = station.Comp.Bounties.FindIndex(bounty => bounty.Id == data.Id);
+        var index = station.Comp.Bounties.FindIndex(bounty => bounty.Id == data.Id && bounty.InstanceId == data.InstanceId);
         if (index < 0)
             return false;
 
@@ -316,13 +356,12 @@ public sealed partial class CargoSystem
         ADTCargoBountyHistoryData.BountyResult result,
         EntityUid? actor = null)
     {
-        var index = station.Comp.Bounties.FindIndex(bounty => bounty.Id == data.Id);
+        var index = station.Comp.Bounties.FindIndex(bounty => bounty.Id == data.Id && bounty.InstanceId == data.InstanceId);
         if (index < 0)
             return false;
 
         var bounty = station.Comp.Bounties[index];
-        if (bounty.InstanceId != data.InstanceId ||
-            result == ADTCargoBountyHistoryData.BountyResult.Completed && !bounty.Accepted)
+        if (result == ADTCargoBountyHistoryData.BountyResult.Completed && !bounty.Accepted)
             return false;
 
         if (bounty.PromotionId is { } promotionId)
@@ -376,7 +415,7 @@ public sealed partial class CargoSystem
                     if (AdtTryFinishBounty((station, database), bounty, ADTCargoBountyHistoryData.BountyResult.Failed))
                         expiredAny = true;
                 }
-                else if (AdtRemoveExpiredUnacceptedBounty((station, database), bounty.Id))
+                else if (AdtRemoveExpiredUnacceptedBounty((station, database), bounty))
                     expiredAny = true;
             }
 

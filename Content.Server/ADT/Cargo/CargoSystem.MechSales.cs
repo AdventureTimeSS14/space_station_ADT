@@ -53,11 +53,17 @@ public sealed partial class CargoSystem
         return !AdtHasMechPilot(uid) && AdtHasMechManifest(uid, _adtPalletStation) && AdtIsBountyComplete(uid, out _);
     }
 
-    private bool AdtCanSellPromotion(EntityUid uid)
+    private bool AdtCanSellBounty(EntityUid uid)
     {
-        if (_adtPalletStation is not { } station || !AdtTryGetBountyLabel(uid, out var label) ||
-            !AdtTryGetBountyForLabel(station, label, out var bounty) || !bounty.Value.IsPromotion)
-            return true;
+        if (!AdtTryGetBountyLabel(uid, out var label))
+            return !TryGetBountyLabel(uid, out _, out _) || IsBountyComplete(uid, out _);
+
+        if (_adtPalletStation is not { } station || label.AssociatedStationId != station ||
+            !AdtTryGetBountyForLabel(station, label, out var bounty))
+            return false;
+
+        if (!bounty.Value.IsPromotion)
+            return AdtIsBountyComplete(uid, bounty.Value);
 
         if (_adtPromotionDeliveries.TryGetValue(label.Id, out var delivery) && delivery.Contains(uid))
             return AdtCheckPromotionDelivery(station, label.Id, delivery, out _);

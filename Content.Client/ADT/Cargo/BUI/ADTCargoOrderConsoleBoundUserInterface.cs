@@ -75,8 +75,8 @@ namespace Content.Client.ADT.Cargo.BUI
             };
             _menu.OnOrderApproved += ApproveOrder;
             _menu.OnOrderCanceled += RemoveOrder;
-            _menu.OnBountyLabelPrinted += bounty => SendMessage(new ADTBountyPrintLabelMessage(bounty.Id, bounty.PromotionId, _station));
-            _menu.OnBountyFrozen += id => SendMessage(new ADTBountyFreezeMessage(id));
+            _menu.OnBountyLabelPrinted += bounty => SendMessage(new ADTBountyPrintLabelMessage(bounty.Id, bounty.InstanceId, bounty.PromotionId, _station));
+            _menu.OnBountyFrozen += bounty => SendMessage(new ADTBountyFreezeMessage(bounty.Id, bounty.InstanceId, _station));
             _orderMenu.SubmitButton.OnPressed += _ =>
             {
                 if (AddOrder())

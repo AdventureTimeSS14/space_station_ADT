@@ -26,15 +26,15 @@ public sealed class ADTCargoBountyConsoleBoundUserInterface : BoundUserInterface
 
         _menu.OnLabelButtonPressed += bounty =>
         {
-            if (_acceptedBounties.Contains(bounty.Id))
-                SendMessage(new ADTBountyPrintLabelMessage(bounty.Id, bounty.PromotionId, _station));
+            if (_acceptedBounties.Contains(bounty.InstanceId))
+                SendMessage(new ADTBountyPrintLabelMessage(bounty.Id, bounty.InstanceId, bounty.PromotionId, _station));
             else
-                SendMessage(new ADTBountyAcceptMessage(bounty.Id));
+                SendMessage(new ADTBountyAcceptMessage(bounty.Id, bounty.InstanceId));
         };
 
-        _menu.OnFreezeButtonPressed += id =>
+        _menu.OnFreezeButtonPressed += bounty =>
         {
-            SendMessage(new ADTBountyFreezeMessage(id));
+            SendMessage(new ADTBountyFreezeMessage(bounty.Id, bounty.InstanceId, _station));
         };
     }
 
@@ -50,7 +50,7 @@ public sealed class ADTCargoBountyConsoleBoundUserInterface : BoundUserInterface
         foreach (var bounty in state.Bounties)
         {
             if (bounty.Accepted)
-                _acceptedBounties.Add(bounty.Id);
+                _acceptedBounties.Add(bounty.InstanceId);
         }
         _menu?.UpdateEntries(state.Bounties, state.History, state.NextFreezeTime);
     }

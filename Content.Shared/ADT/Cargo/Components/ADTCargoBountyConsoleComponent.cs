@@ -58,21 +58,25 @@ public sealed class ADTCargoBountyConsoleState : BoundUserInterfaceState
 }
 
 [Serializable, NetSerializable]
-public sealed class ADTBountyAcceptMessage(string bountyId) : BoundUserInterfaceMessage
+public sealed class ADTBountyAcceptMessage(string bountyId, string instanceId) : BoundUserInterfaceMessage
 {
     public string BountyId = bountyId;
+    public string InstanceId = instanceId;
 }
 
 [Serializable, NetSerializable]
-public sealed class ADTBountyPrintLabelMessage(string bountyId, string? promotionId, NetEntity station) : BoundUserInterfaceMessage
+public sealed class ADTBountyPrintLabelMessage(string bountyId, string instanceId, string? promotionId, NetEntity station) : BoundUserInterfaceMessage
 {
     public string BountyId = bountyId;
+    public string InstanceId = instanceId;
     public string? PromotionId = promotionId;
     public NetEntity Station = station;
 }
 
 [Serializable, NetSerializable]
-public sealed class ADTBountyFreezeMessage(string bountyId) : BoundUserInterfaceMessage
+public sealed class ADTBountyFreezeMessage(string bountyId, string instanceId, NetEntity station) : BoundUserInterfaceMessage
 {
     public string BountyId = bountyId;
+    public string InstanceId = instanceId;
+    public NetEntity Station = station;
 }

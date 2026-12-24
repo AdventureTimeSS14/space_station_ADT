@@ -42,7 +42,7 @@ namespace Content.Client.ADT.Cargo.UI
         public event Action<CargoOrderData?>? OnOrderApproved;
         public event Action<CargoOrderData?>? OnOrderCanceled;
         public event Action<ADTCargoBountyData>? OnBountyLabelPrinted;
-        public event Action<string>? OnBountyFrozen;
+        public event Action<ADTCargoBountyData>? OnBountyFrozen;
         public event Action<ProtoId<CargoAccountPrototype>?, int>? OnAccountAction;
         public event Action<ButtonEventArgs>? OnToggleUnboundedLimit;
 
@@ -494,7 +494,7 @@ namespace Content.Client.ADT.Cargo.UI
                     _expandedBountyRow = entry;
                 }
                 entry.OnLabelButtonPressed += () => OnBountyLabelPrinted?.Invoke(bounty);
-                entry.OnFreezeButtonPressed += () => OnBountyFrozen?.Invoke(bounty.Id);
+                entry.OnFreezeButtonPressed += () => OnBountyFrozen?.Invoke(bounty);
                 AcceptedBounties.AddChild(entry);
                 _acceptedBountyRows.Add(entry);
                 count++;

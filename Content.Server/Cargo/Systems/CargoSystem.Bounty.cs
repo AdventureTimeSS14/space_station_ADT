@@ -237,7 +237,11 @@ public sealed partial class CargoSystem
         if (!Resolve(entity, ref entity.Comp))
             return;
 
+        // ADT-Tweak start
+        var removed = entity.Comp.Bounties.ToArray();
         entity.Comp.Bounties.Clear();
+        AdtReleaseBountyIdentifiers(removed);
+        // ADT-Tweak end
         FillBountyDatabase(entity);
     }
 
@@ -487,7 +491,9 @@ public sealed partial class CargoSystem
                         : CargoBountyHistoryData.BountyResult.Completed,
                     Timing.CurTime,
                     actorName));
+                var removed = ent.Comp.Bounties[i]; // ADT-Tweak
                 ent.Comp.Bounties.RemoveAt(i);
+                AdtReleaseBountyIdentifier(removed); // ADT-Tweak
                 return true;
             }
         }

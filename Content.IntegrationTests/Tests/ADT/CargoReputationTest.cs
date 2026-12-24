@@ -29,6 +29,7 @@ using Content.Shared.Paper;
 using Content.Shared.Station.Components;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Localization;
+using Robust.Shared.Map;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
 
@@ -47,7 +48,10 @@ public sealed partial class CargoReputationTest : InteractionTest
     private const string TimedBountyGroup = "ADTCargoReputationTimedTestGroup";
     private const string MaxRewardBountyPrototype = "ADTCargoReputationMaxRewardTestBounty";
     private const string MaxRewardBountyGroup = "ADTCargoReputationMaxRewardTestGroup";
-    private static ProtoId<CargoCorporationPrototype> TestCorporation => "ADTCargoReputationFutureTestCorporation";
+    private const string TestCorporationId = "ADTCargoReputationFutureTestCorporation";
+    private const string BountyIdGroup = "Bounty";
+    private const string VanillaBountyGroup = "ADTCargoReputationTestGroup";
+    private static ProtoId<CargoCorporationPrototype> TestCorporation => TestCorporationId;
     private static readonly ProtoId<CargoAccountPrototype> CargoAccount = "Cargo";
 
     [SidedDependency(Side.Server)] private readonly CargoSystem _cargo = null!;
@@ -376,7 +380,7 @@ public sealed partial class CargoReputationTest : InteractionTest
         await Server.WaitAssertion(() =>
         {
             var station = CreateStation();
-            var bounty = AcceptTestBounty(station, AddTestBounty(station));
+            var bounty = AddAcceptedTestBounty(station);
             var (crate, _) = CreateBountyCrate(station, bounty, attachLabel: true, papers: 0);
             var nestedCrate = SEntMan.SpawnEntity("CrateGenericSteel", MapData.GridCoords);
             Assert.That(_storage.Insert(nestedCrate, crate), Is.True);
@@ -408,7 +412,7 @@ public sealed partial class CargoReputationTest : InteractionTest
         {
             var station = CreateStation();
             Assert.That(_cargo.TryAddCargoReputation(station, TestCorporation, 940), Is.True);
-            var bounty = AcceptTestBounty(station, AddTestBounty(station));
+            var bounty = AddAcceptedTestBounty(station);
             var (crate, _) = CreateBountyCrate(station, bounty, attachLabel: true, papers: 2);
             RaiseSold(station, crate);
             Assert.That(_cargo.GetCorporationReputation(station, TestCorporation), Is.EqualTo(1060));
@@ -436,7 +440,7 @@ public sealed partial class CargoReputationTest : InteractionTest
 
         await Activate();
         Assert.That(IsUiOpen(ADTCargoBountyConsoleUiKey.Key), Is.True);
-        await SendBui(ADTCargoBountyConsoleUiKey.Key, new ADTBountyFreezeMessage(bounty.Id));
+        await SendBui(ADTCargoBountyConsoleUiKey.Key, new ADTBountyFreezeMessage(bounty.Id, bounty.InstanceId, FromServer(station)));
         await Server.WaitAssertion(() =>
         {
             var database = SComp<ADTCargoBountyDatabaseComponent>(station);
@@ -448,7 +452,7 @@ public sealed partial class CargoReputationTest : InteractionTest
             Assert.That(database.NextFreezeTime, Is.GreaterThan(STiming.CurTime));
         });
 
-        await SendBui(ADTCargoBountyConsoleUiKey.Key, new ADTBountyFreezeMessage(bounty.Id));
+        await SendBui(ADTCargoBountyConsoleUiKey.Key, new ADTBountyFreezeMessage(bounty.Id, bounty.InstanceId, FromServer(station)));
         await Server.WaitAssertion(() =>
         {
             var database = SComp<ADTCargoBountyDatabaseComponent>(station);
@@ -474,9 +478,7 @@ public sealed partial class CargoReputationTest : InteractionTest
         {
             bounty = AddRandomBountyFor(station, TestCorporation);
             Assert.That(bounty.CompletionDeadline, Is.Not.Null);
-            var expectedRisk = ExpectedRiskBonus(bounty.TimeLimit);
-            Assert.That(bounty.RiskBonus, Is.EqualTo(expectedRisk));
-            Assert.That(bounty.Reward, Is.EqualTo(ExpectedReward(SProtoMan.Index(bounty.Bounty), expectedRisk)));
+            AssertTimedBountyReward(bounty);
             deadline = bounty.CompletionDeadline!.Value;
             balance = _cargo.GetBalanceFromAccount(station, CargoAccount);
         });
@@ -487,9 +489,9 @@ public sealed partial class CargoReputationTest : InteractionTest
         NetEntity[] bountyConsoles = [firstBountyConsole, secondBountyConsole];
         NetEntity[] supplyConsoles = [firstSupplyConsole, secondSupplyConsole];
 
-        await SendBui(ADTCargoBountyConsoleUiKey.Key, new ADTBountyPrintLabelMessage(bounty.Id, bounty.PromotionId, FromServer(station)), firstBountyConsole);
-        await SendBui(ADTCargoOrderConsoleUiKey.Key, new ADTBountyPrintLabelMessage(bounty.Id, bounty.PromotionId, FromServer(station)), firstSupplyConsole);
-        await SendBui(ADTCargoOrderConsoleUiKey.Key, new ADTBountyFreezeMessage(bounty.Id), firstSupplyConsole);
+        await SendBui(ADTCargoBountyConsoleUiKey.Key, new ADTBountyPrintLabelMessage(bounty.Id, bounty.InstanceId, bounty.PromotionId, FromServer(station)), firstBountyConsole);
+        await SendBui(ADTCargoOrderConsoleUiKey.Key, new ADTBountyPrintLabelMessage(bounty.Id, bounty.InstanceId, bounty.PromotionId, FromServer(station)), firstSupplyConsole);
+        await SendBui(ADTCargoOrderConsoleUiKey.Key, new ADTBountyFreezeMessage(bounty.Id, bounty.InstanceId, FromServer(station)), firstSupplyConsole);
         await Server.WaitAssertion(() =>
         {
             Assert.That(GetPrintedBountyLabels(station, bounty.Id), Is.Empty);
@@ -498,7 +500,7 @@ public sealed partial class CargoReputationTest : InteractionTest
             Assert.That(pending.CompletionDeadline, Is.EqualTo(deadline));
         });
 
-        await SendBui(ADTCargoBountyConsoleUiKey.Key, new ADTBountyAcceptMessage(bounty.Id), firstBountyConsole);
+        await SendBui(ADTCargoBountyConsoleUiKey.Key, new ADTBountyAcceptMessage(bounty.Id, bounty.InstanceId), firstBountyConsole);
         await Server.WaitAssertion(() =>
         {
             var database = SComp<ADTCargoBountyDatabaseComponent>(station);
@@ -520,9 +522,9 @@ public sealed partial class CargoReputationTest : InteractionTest
         });
         await AssertContractViews(bountyConsoles, supplyConsoles, bounty, active: true);
 
-        await SendBui(ADTCargoBountyConsoleUiKey.Key, new ADTBountyAcceptMessage(bounty.Id), secondBountyConsole);
+        await SendBui(ADTCargoBountyConsoleUiKey.Key, new ADTBountyAcceptMessage(bounty.Id, bounty.InstanceId), secondBountyConsole);
         await Server.WaitAssertion(() => SComp<ADTCargoBountyConsoleComponent>(console).NextPrintTime = TimeSpan.Zero);
-        await SendBui(ADTCargoBountyConsoleUiKey.Key, new ADTBountyAcceptMessage(bounty.Id), firstBountyConsole);
+        await SendBui(ADTCargoBountyConsoleUiKey.Key, new ADTBountyAcceptMessage(bounty.Id, bounty.InstanceId), firstBountyConsole);
         await Server.WaitAssertion(() =>
         {
             Assert.That(GetPrintedBountyLabels(station, bounty.Id), Has.Length.EqualTo(1));
@@ -530,7 +532,7 @@ public sealed partial class CargoReputationTest : InteractionTest
                 "Replayed acceptance must not restart the deadline.");
         });
 
-        await SendBui(ADTCargoOrderConsoleUiKey.Key, new ADTBountyPrintLabelMessage(bounty.Id, bounty.PromotionId, FromServer(station)), firstSupplyConsole);
+        await SendBui(ADTCargoOrderConsoleUiKey.Key, new ADTBountyPrintLabelMessage(bounty.Id, bounty.InstanceId, bounty.PromotionId, FromServer(station)), firstSupplyConsole);
         await Server.WaitAssertion(() =>
         {
             var labels = GetPrintedBountyLabels(station, bounty.Id);
@@ -541,7 +543,7 @@ public sealed partial class CargoReputationTest : InteractionTest
             Assert.That(SComp<ADTCargoBountyDatabaseComponent>(station).Bounties.Single().CompletionDeadline, Is.EqualTo(deadline),
                 "Reprinting must preserve the original deadline.");
         });
-        await SendBui(ADTCargoOrderConsoleUiKey.Key, new ADTBountyPrintLabelMessage(bounty.Id, bounty.PromotionId, FromServer(station)), firstSupplyConsole);
+        await SendBui(ADTCargoOrderConsoleUiKey.Key, new ADTBountyPrintLabelMessage(bounty.Id, bounty.InstanceId, bounty.PromotionId, FromServer(station)), firstSupplyConsole);
         await Server.WaitAssertion(() =>
         {
             Assert.That(GetPrintedBountyLabels(station, bounty.Id), Has.Length.EqualTo(2),
@@ -555,9 +557,7 @@ public sealed partial class CargoReputationTest : InteractionTest
             AssertOtherCargoReputation(station, bounty.Corporation);
             Assert.That(_cargo.GetCorporationReputation(station, bounty.Corporation), Is.EqualTo(-380));
             var next = AddRandomBountyFor(station, TestCorporation);
-            var nextRisk = ExpectedRiskBonus(next.TimeLimit);
-            Assert.That(next.RiskBonus, Is.EqualTo(nextRisk));
-            Assert.That(next.Reward, Is.EqualTo(ExpectedReward(SProtoMan.Index(next.Bounty), nextRisk)));
+            AssertTimedBountyReward(next);
         });
     }
 
@@ -574,17 +574,17 @@ public sealed partial class CargoReputationTest : InteractionTest
             deadline = bounty.CompletionDeadline!.Value;
         });
         await Activate();
-        await SendBui(ADTCargoBountyConsoleUiKey.Key, new ADTBountyAcceptMessage("missing-contract"));
+        await SendBui(ADTCargoBountyConsoleUiKey.Key, new ADTBountyAcceptMessage("missing-contract", "missing-instance"));
         await Server.WaitAssertion(() =>
         {
-            SEntMan.EventBus.RaiseLocalEvent(console, new ADTBountyAcceptMessage(bounty.Id) { UiKey = ADTCargoBountyConsoleUiKey.Key });
+            SEntMan.EventBus.RaiseLocalEvent(console, new ADTBountyAcceptMessage(bounty.Id, bounty.InstanceId) { UiKey = ADTCargoBountyConsoleUiKey.Key });
             Assert.That(SComp<ADTCargoBountyDatabaseComponent>(station).Bounties.Single().Accepted, Is.False);
             Assert.That(SComp<ADTCargoBountyDatabaseComponent>(station).Bounties.Single().CompletionDeadline, Is.EqualTo(deadline));
             Assert.That(GetPrintedBountyLabels(station, bounty.Id), Is.Empty);
             var reader = SEntMan.EnsureComponent<AccessReaderComponent>(console);
             _accessReader.TrySetAccesses((console, reader), new List<ProtoId<AccessLevelPrototype>> { "Cargo" });
         });
-        await SendBui(ADTCargoBountyConsoleUiKey.Key, new ADTBountyAcceptMessage(bounty.Id));
+        await SendBui(ADTCargoBountyConsoleUiKey.Key, new ADTBountyAcceptMessage(bounty.Id, bounty.InstanceId));
         await Server.WaitAssertion(() =>
         {
             Assert.That(SComp<ADTCargoBountyDatabaseComponent>(station).Bounties.Single().Accepted, Is.False);
@@ -593,7 +593,7 @@ public sealed partial class CargoReputationTest : InteractionTest
             SEntMan.RemoveComponent<AccessReaderComponent>(console);
             SComp<ADTCargoBountyConsoleComponent>(console).NextPrintTime = STiming.CurTime + TimeSpan.FromMinutes(1);
         });
-        await SendBui(ADTCargoBountyConsoleUiKey.Key, new ADTBountyAcceptMessage(bounty.Id));
+        await SendBui(ADTCargoBountyConsoleUiKey.Key, new ADTBountyAcceptMessage(bounty.Id, bounty.InstanceId));
         await Server.WaitAssertion(() =>
         {
             Assert.That(SComp<ADTCargoBountyDatabaseComponent>(station).Bounties.Single().Accepted, Is.False);
@@ -603,7 +603,7 @@ public sealed partial class CargoReputationTest : InteractionTest
             printer.NextPrintTime = TimeSpan.Zero;
             printer.BountyLabelId = "Paper";
         });
-        await SendBui(ADTCargoBountyConsoleUiKey.Key, new ADTBountyAcceptMessage(bounty.Id));
+        await SendBui(ADTCargoBountyConsoleUiKey.Key, new ADTBountyAcceptMessage(bounty.Id, bounty.InstanceId));
         await Server.WaitAssertion(() =>
         {
             Assert.That(SComp<ADTCargoBountyDatabaseComponent>(station).Bounties.Single().Accepted, Is.False);
@@ -612,7 +612,7 @@ public sealed partial class CargoReputationTest : InteractionTest
             Assert.That(SComp<ADTCargoBountyConsoleComponent>(console).NextPrintTime, Is.EqualTo(TimeSpan.Zero));
             SComp<ADTCargoBountyConsoleComponent>(console).BountyLabelId = "PaperCargoBountyManifest";
         });
-        await SendBui(ADTCargoBountyConsoleUiKey.Key, new ADTBountyAcceptMessage(bounty.Id));
+        await SendBui(ADTCargoBountyConsoleUiKey.Key, new ADTBountyAcceptMessage(bounty.Id, bounty.InstanceId));
         await Server.WaitAssertion(() =>
         {
             var accepted = SComp<ADTCargoBountyDatabaseComponent>(station).Bounties.Single();
@@ -642,22 +642,18 @@ public sealed partial class CargoReputationTest : InteractionTest
         var supplyConsole = await SetupAdditionalConsole("ADTComputerCargoOrders", ADTCargoOrderConsoleUiKey.Key);
         var secondSupplyConsole = await SetupAdditionalConsole("ADTComputerCargoOrders", ADTCargoOrderConsoleUiKey.Key);
         NetEntity[] supplyConsoles = [supplyConsole, secondSupplyConsole];
-        await SendBui(ADTCargoBountyConsoleUiKey.Key, new ADTBountyAcceptMessage(bounty.Id), bountyConsole);
+        await SendBui(ADTCargoBountyConsoleUiKey.Key, new ADTBountyAcceptMessage(bounty.Id, bounty.InstanceId), bountyConsole);
         await Server.WaitAssertion(() => bounty = SComp<ADTCargoBountyDatabaseComponent>(station).Bounties.Single());
         await AssertContractViews([bountyConsole], supplyConsoles, bounty, active: true);
         await Server.WaitAssertion(() =>
         {
             var label = GetPrintedBountyLabels(station, bounty.Id).Single();
-            crate = SEntMan.SpawnEntity("CrateGenericSteel", MapData.GridCoords);
-            var slot = SComp<PaperLabelComponent>(crate).LabelSlot;
-            Assert.That(_slots.TryInsert(crate, slot, label, null), Is.True);
-            InsertPaper(crate);
-            InsertPaper(crate);
+            crate = CreateCrateWithLabel(label);
             Assert.That(_cargo.AdtIsBountyComplete(crate, out _), Is.True,
                 "The paper issued by acceptance must remain a working cargo bounty label.");
         });
 
-        await SendBui(ADTCargoOrderConsoleUiKey.Key, new ADTBountyFreezeMessage(bounty.Id), supplyConsole);
+        await SendBui(ADTCargoOrderConsoleUiKey.Key, new ADTBountyFreezeMessage(bounty.Id, bounty.InstanceId, FromServer(station)), supplyConsole);
         await Server.WaitAssertion(() =>
         {
             var database = SComp<ADTCargoBountyDatabaseComponent>(station);
@@ -674,7 +670,7 @@ public sealed partial class CargoReputationTest : InteractionTest
         });
         await AssertContractViews([bountyConsole], supplyConsoles, bounty, active: true, freezeCooldown: true);
 
-        await SendBui(ADTCargoOrderConsoleUiKey.Key, new ADTBountyFreezeMessage(bounty.Id), secondSupplyConsole);
+        await SendBui(ADTCargoOrderConsoleUiKey.Key, new ADTBountyFreezeMessage(bounty.Id, bounty.InstanceId, FromServer(station)), secondSupplyConsole);
         await Server.WaitAssertion(() =>
         {
             var database = SComp<ADTCargoBountyDatabaseComponent>(station);
@@ -708,7 +704,7 @@ public sealed partial class CargoReputationTest : InteractionTest
             Assert.That(_cargo.GetCorporationReputation(station, bounty.Corporation), Is.EqualTo(bounty.ReputationReward));
         });
         await AssertContractViews([bountyConsole], supplyConsoles, bounty, active: false, freezeCooldown: true);
-        await SendBui(ADTCargoOrderConsoleUiKey.Key, new ADTBountyPrintLabelMessage(bounty.Id, bounty.PromotionId, FromServer(station)), supplyConsole);
+        await SendBui(ADTCargoOrderConsoleUiKey.Key, new ADTBountyPrintLabelMessage(bounty.Id, bounty.InstanceId, bounty.PromotionId, FromServer(station)), supplyConsole);
         await Server.WaitAssertion(() => Assert.That(GetPrintedBountyLabels(station, bounty.Id), Has.Length.EqualTo(1),
             "A completed contract can no longer be reprinted."));
     }
@@ -762,7 +758,7 @@ public sealed partial class CargoReputationTest : InteractionTest
             deadline = bounty.CompletionDeadline!.Value;
         });
 
-        await SendBui(ADTCargoBountyConsoleUiKey.Key, new ADTBountyAcceptMessage(bounty.Id));
+        await SendBui(ADTCargoBountyConsoleUiKey.Key, new ADTBountyAcceptMessage(bounty.Id, bounty.InstanceId));
         await Server.WaitAssertion(() =>
         {
             var accepted = SComp<ADTCargoBountyDatabaseComponent>(station).Bounties.Single();
@@ -771,10 +767,7 @@ public sealed partial class CargoReputationTest : InteractionTest
                 "Accepting a contract must keep its initial deadline.");
             bounty = accepted;
             var label = GetPrintedBountyLabels(station, bounty.Id).Single();
-            crate = SEntMan.SpawnEntity("CrateGenericSteel", MapData.GridCoords);
-            Assert.That(_slots.TryInsert(crate, SComp<PaperLabelComponent>(crate).LabelSlot, label, null), Is.True);
-            InsertPaper(crate);
-            InsertPaper(crate);
+            crate = CreateCrateWithLabel(label);
             Assert.That(_cargo.AdtIsBountyComplete(crate, out _), Is.True);
         });
         await RunSeconds(1);
@@ -898,20 +891,16 @@ public sealed partial class CargoReputationTest : InteractionTest
     public async Task ExpiredUnacceptedBountiesRecycleIdentifiers()
     {
         EntityUid station = default;
-        List<int> pool = null!;
-        List<int> saved = null!;
+        (List<int> Pool, List<int> Saved) pool = default;
         await Server.WaitAssertion(() =>
         {
             station = CreateStation();
             var database = SComp<ADTCargoBountyDatabaseComponent>(station);
             database.Group = TimedBountyGroup;
             database.MaxBounties = 1;
-            pool = _nameIdentifier.CurrentIds["Bounty"];
-            saved = pool.ToList();
-            pool.Clear();
-            pool.Add(42);
+            pool = OverrideBountyIdPool(42);
             Assert.That(_cargo.AdtTryAddBounty(station, TimedBountyPrototype), Is.True);
-            Assert.That(pool, Is.Empty);
+            Assert.That(pool.Pool, Is.Empty);
             Assert.That(database.Bounties.Single().Id, Is.EqualTo("NT042"));
         });
 
@@ -942,7 +931,7 @@ public sealed partial class CargoReputationTest : InteractionTest
                     Assert.That(replacement.InstanceId, Is.Not.EqualTo(previous.InstanceId));
                     Assert.That(replacement.Accepted, Is.False);
                     Assert.That(replacement.CompletionDeadline, Is.GreaterThan(STiming.CurTime));
-                    Assert.That(pool, Is.Empty);
+                    Assert.That(pool.Pool, Is.Empty);
                 });
             }
         }
@@ -953,8 +942,7 @@ public sealed partial class CargoReputationTest : InteractionTest
                 var database = SComp<ADTCargoBountyDatabaseComponent>(station);
                 database.MaxBounties = 0;
                 database.Bounties.Clear();
-                pool.Clear();
-                pool.AddRange(saved);
+                RestoreBountyIdPool(pool);
             });
         }
     }
@@ -969,11 +957,9 @@ public sealed partial class CargoReputationTest : InteractionTest
             database.Group = TimedBountyGroup;
             database.MaxBounties = 1;
             var vanillaDatabase = SComp<StationCargoBountyDatabaseComponent>(station);
-            var pool = _nameIdentifier.CurrentIds["Bounty"];
-            var saved = pool.ToList();
+            var pool = OverrideBountyIdPool();
             try
             {
-                pool.Clear();
                 Assert.That(_cargo.AdtTryAddBounty(station, TimedBountyPrototype), Is.False);
                 _cargo.AdtFillBountyDatabase(station);
                 Assert.That(database.Bounties, Is.Empty);
@@ -982,7 +968,7 @@ public sealed partial class CargoReputationTest : InteractionTest
                 Assert.That(_cargo.TryAddBounty(station, TimedBountyPrototype), Is.False);
                 Assert.That(vanillaDatabase.Bounties, Is.Empty);
 
-                pool.Add(500);
+                pool.Pool.Add(500);
                 Assert.That(_cargo.AdtTryAddBounty(station, TimedBountyPrototype), Is.True);
                 var created = database.Bounties.Single();
                 Assert.That(created.Id, Is.EqualTo("NT500"));
@@ -994,8 +980,7 @@ public sealed partial class CargoReputationTest : InteractionTest
                 database.Bounties.Clear();
                 vanillaDatabase.MaxBounties = 0;
                 vanillaDatabase.Bounties.Clear();
-                pool.Clear();
-                pool.AddRange(saved);
+                RestoreBountyIdPool(pool);
             }
         });
     }
@@ -1007,21 +992,10 @@ public sealed partial class CargoReputationTest : InteractionTest
         {
             var station = CreateStation();
             var database = SComp<ADTCargoBountyDatabaseComponent>(station);
-            var pool = _nameIdentifier.CurrentIds["Bounty"];
-            var saved = pool.ToList();
+            var pool = OverrideBountyIdPool(42);
             try
             {
-                pool.Clear();
-                pool.Add(42);
-                var oldBounty = AcceptTestBounty(station, AddTestBounty(station));
-                var (oldCrate, _) = CreateBountyCrate(station, oldBounty, attachLabel: true, papers: 2);
-                RaiseSold(station, oldCrate);
-                Assert.That(database.History, Has.Count.EqualTo(1));
-                Assert.That(database.History.Single().Result, Is.EqualTo(ADTCargoBountyHistoryData.BountyResult.Completed));
-
-                var replacement = database.Bounties.Single();
-                Assert.That(replacement.Id, Is.EqualTo(oldBounty.Id));
-                Assert.That(replacement.InstanceId, Is.Not.EqualTo(oldBounty.InstanceId));
+                var replacement = CompleteTestBountyAndGetReplacement(station, out _, out var oldCrate);
                 replacement = AcceptTestBounty(station, replacement);
 
                 var reputation = _cargo.GetCorporationReputation(station, TestCorporation);
@@ -1043,8 +1017,142 @@ public sealed partial class CargoReputationTest : InteractionTest
             {
                 database.MaxBounties = 0;
                 database.Bounties.Clear();
-                pool.Clear();
-                pool.AddRange(saved);
+                RestoreBountyIdPool(pool);
+            }
+        });
+    }
+
+    [Test]
+    public async Task StaleBountyUiMessagesDoNotModifyReplacementInstance()
+    {
+        var (station, console) = await SetupConsole("ADTComputerCargoBounty");
+        var bountyConsole = Target!.Value;
+        ADTCargoBountyData oldBounty = default;
+        ADTCargoBountyData replacement = default;
+        EntityUid otherStation = default;
+        (List<int> Pool, List<int> Saved) pool = default;
+        await Server.WaitAssertion(() =>
+        {
+            pool = OverrideBountyIdPool(42);
+            replacement = CompleteTestBountyAndGetReplacement(station, out var completed, out _);
+            oldBounty = completed;
+            otherStation = CreateStation();
+        });
+
+        await Activate();
+        var supplyConsole = await SetupAdditionalConsole("ADTComputerCargoOrders", ADTCargoOrderConsoleUiKey.Key);
+        try
+        {
+            await SendBui(ADTCargoBountyConsoleUiKey.Key,
+                new ADTBountyAcceptMessage(oldBounty.Id, oldBounty.InstanceId), bountyConsole);
+            await SendBui(ADTCargoOrderConsoleUiKey.Key,
+                new ADTBountyPrintLabelMessage(oldBounty.Id, oldBounty.InstanceId,
+                    oldBounty.PromotionId, FromServer(station)), supplyConsole);
+            await SendBui(ADTCargoOrderConsoleUiKey.Key,
+                new ADTBountyFreezeMessage(oldBounty.Id, oldBounty.InstanceId, FromServer(station)), supplyConsole);
+            await Server.WaitAssertion(() =>
+            {
+                var database = SComp<ADTCargoBountyDatabaseComponent>(station);
+                Assert.That(database.Bounties.Single(), Is.EqualTo(replacement),
+                    "Stale UI commands must not modify the replacement contract.");
+                Assert.That(SComp<ADTCargoBountyConsoleComponent>(console).NextPrintTime, Is.EqualTo(TimeSpan.Zero));
+                Assert.That(database.NextFreezeTime, Is.EqualTo(TimeSpan.Zero));
+                replacement = AcceptTestBounty(station, replacement);
+            });
+
+            await SendBui(ADTCargoOrderConsoleUiKey.Key,
+                new ADTBountyPrintLabelMessage(oldBounty.Id, oldBounty.InstanceId,
+                    oldBounty.PromotionId, FromServer(station)), supplyConsole);
+            await SendBui(ADTCargoOrderConsoleUiKey.Key,
+                new ADTBountyFreezeMessage(replacement.Id, replacement.InstanceId, FromServer(otherStation)), supplyConsole);
+            await Server.WaitAssertion(() =>
+            {
+                var database = SComp<ADTCargoBountyDatabaseComponent>(station);
+                Assert.That(database.Bounties.Single(), Is.EqualTo(replacement));
+                Assert.That(database.NextFreezeTime, Is.EqualTo(TimeSpan.Zero),
+                    "Stale and foreign-station freeze commands must not consume the freeze cooldown.");
+                Assert.That(SEntMan.GetEntities().Any(entity =>
+                    SEntMan.TryGetComponent<ADTCargoBountyLabelComponent>(entity, out var label) &&
+                    label.InstanceId == replacement.InstanceId), Is.False,
+                    "A stale print command must not create a manifest for the replacement contract.");
+            });
+
+            await SendBui(ADTCargoOrderConsoleUiKey.Key,
+                new ADTBountyFreezeMessage(replacement.Id, replacement.InstanceId, FromServer(station)), supplyConsole);
+            await Server.WaitAssertion(() =>
+            {
+                var database = SComp<ADTCargoBountyDatabaseComponent>(station);
+                var frozen = database.Bounties.Single();
+                Assert.That(frozen.Id, Is.EqualTo(replacement.Id));
+                Assert.That(frozen.CompletionDeadline, Is.EqualTo(replacement.CompletionDeadline + database.FreezeDuration),
+                    "A matching UI command must still be able to freeze the active contract.");
+                Assert.That(database.NextFreezeTime, Is.GreaterThan(STiming.CurTime));
+            });
+        }
+        finally
+        {
+            await Server.WaitAssertion(() =>
+            {
+                var database = SComp<ADTCargoBountyDatabaseComponent>(station);
+                database.MaxBounties = 0;
+                database.Bounties.Clear();
+                RestoreBountyIdPool(pool);
+            });
+        }
+    }
+
+    [Test]
+    public async Task VanillaBountyIdentifiersAreReleasedAndRefilled()
+    {
+        await Server.WaitAssertion(() =>
+        {
+            var station = CreateStation();
+            var adtStation = CreateStation();
+            var vanillaDatabase = SComp<StationCargoBountyDatabaseComponent>(station);
+            var adtDatabase = SComp<ADTCargoBountyDatabaseComponent>(adtStation);
+            var pool = OverrideBountyIdPool(42);
+            try
+            {
+                vanillaDatabase.Group = VanillaBountyGroup;
+                vanillaDatabase.MaxBounties = 1;
+                adtDatabase.MaxBounties = 1;
+
+                Assert.That(_cargo.AdtTryAddBounty(adtStation, BountyPrototype), Is.True);
+                var adtBounty = adtDatabase.Bounties.Single();
+                Assert.That(adtBounty.Id, Is.EqualTo("NT042"));
+                Assert.That(pool.Pool, Is.Empty);
+
+                Assert.That(_cargo.TryAddBounty(station, BountyPrototype), Is.False,
+                    "A vanilla database must not create a contract when the shared identifier pool is empty.");
+                Assert.That(vanillaDatabase.Bounties, Is.Empty);
+
+                adtDatabase.MaxBounties = 0;
+                Assert.That(_cargo.AdtTryRemoveBounty((adtStation, adtDatabase), adtBounty, true), Is.True);
+                Assert.That(vanillaDatabase.Bounties, Has.Count.EqualTo(1),
+                    "Releasing an ADT identifier must refill an underfilled vanilla database.");
+                var first = vanillaDatabase.Bounties.Single();
+                Assert.That(first.Id, Is.EqualTo("NT042"));
+                Assert.That(pool.Pool, Is.Empty);
+
+                Assert.That(_cargo.TryRemoveBounty((station, vanillaDatabase), first, true), Is.True);
+                Assert.That(vanillaDatabase.Bounties, Has.Count.EqualTo(1),
+                    "Removing a vanilla contract must return its identifier and refill the database.");
+                var second = vanillaDatabase.Bounties.Single();
+                Assert.That(second.Id, Is.EqualTo("NT042"));
+
+                _cargo.RerollBountyDatabase((station, vanillaDatabase));
+                Assert.That(vanillaDatabase.Bounties, Has.Count.EqualTo(1),
+                    "Rerolling a vanilla database must return removed identifiers and refill it.");
+                Assert.That(vanillaDatabase.Bounties.Single().Id, Is.EqualTo("NT042"));
+                Assert.That(pool.Pool, Is.Empty);
+            }
+            finally
+            {
+                adtDatabase.MaxBounties = 0;
+                adtDatabase.Bounties.Clear();
+                vanillaDatabase.MaxBounties = 0;
+                vanillaDatabase.Bounties.Clear();
+                RestoreBountyIdPool(pool);
             }
         });
     }
@@ -1129,7 +1237,7 @@ public sealed partial class CargoReputationTest : InteractionTest
             Assert.That(adtBounty.CompletionDeadline, Is.Not.Null);
             deadline = adtBounty.CompletionDeadline!.Value;
             var vanillaDatabase = SComp<StationCargoBountyDatabaseComponent>(station);
-            vanillaDatabase.Group = "ADTCargoReputationTestGroup";
+            vanillaDatabase.Group = VanillaBountyGroup;
             vanillaDatabase.MaxBounties = 1;
             Assert.That(_cargo.TryAddBounty(station, BountyPrototype), Is.True);
             vanillaBounty = vanillaDatabase.Bounties.Single();
@@ -1158,7 +1266,7 @@ public sealed partial class CargoReputationTest : InteractionTest
         });
 
         await SendBui(ADTCargoBountyConsoleUiKey.Key, new BountySkipMessage(vanillaBounty.Id), adtTarget);
-        await SendBui(CargoConsoleUiKey.Bounty, new ADTBountyFreezeMessage(adtBounty.Id), vanillaTarget);
+        await SendBui(CargoConsoleUiKey.Bounty, new ADTBountyFreezeMessage(adtBounty.Id, adtBounty.InstanceId, FromServer(station)), vanillaTarget);
         await Server.WaitAssertion(() =>
         {
             Assert.That(SComp<ADTCargoBountyDatabaseComponent>(station).Bounties.Single().CompletionDeadline, Is.EqualTo(deadline));
@@ -1173,7 +1281,7 @@ public sealed partial class CargoReputationTest : InteractionTest
             Assert.That(SComp<StationCargoBountyDatabaseComponent>(station).History.Single().Id, Is.EqualTo(vanillaBounty.Id));
             Assert.That(SComp<ADTCargoBountyDatabaseComponent>(station).History, Is.Empty);
         });
-        await SendBui(ADTCargoBountyConsoleUiKey.Key, new ADTBountyFreezeMessage(adtBounty.Id), adtTarget);
+        await SendBui(ADTCargoBountyConsoleUiKey.Key, new ADTBountyFreezeMessage(adtBounty.Id, adtBounty.InstanceId, FromServer(station)), adtTarget);
         await Server.WaitAssertion(() =>
         {
             var adtDatabase = SComp<ADTCargoBountyDatabaseComponent>(station);
@@ -1348,9 +1456,7 @@ public sealed partial class CargoReputationTest : InteractionTest
     {
         await Server.WaitAssertion(() =>
         {
-            var corporations = SProtoMan.EnumeratePrototypes<CargoCorporationPrototype>()
-                .OrderBy(prototype => prototype.ID, StringComparer.Ordinal)
-                .ToArray();
+            var corporations = GetCorporations();
             var productionCorporations = corporations.Where(prototype => prototype.ID != TestCorporation.Id).ToArray();
             Assert.That(productionCorporations, Is.Not.Empty);
             foreach (var corporation in productionCorporations)
@@ -1359,11 +1465,8 @@ public sealed partial class CargoReputationTest : InteractionTest
                 var otherStation = CreateStation();
                 var reputation = SEntMan.EnsureComponent<StationCargoReputationComponent>(station);
                 reputation.CorporationSettings.TryGetValue(corporation.ID, out var settings);
-                var bounty = AcceptTestBounty(station, AddRandomBountyFor(station, corporation.ID));
-                var expectedRisk = ExpectedRiskBonus(bounty.TimeLimit);
-                Assert.That(bounty.RiskBonus, Is.EqualTo(expectedRisk), corporation.ID);
-                Assert.That(bounty.Reward,
-                    Is.EqualTo(ExpectedReward(SProtoMan.Index(bounty.Bounty), expectedRisk)), corporation.ID);
+                var bounty = AddAcceptedRandomBountyFor(station, corporation.ID);
+                AssertTimedBountyReward(bounty);
 
                 if (atPrototypeMaximum)
                     SetReputation(station, corporation.ID, corporation.MaxReputation);
@@ -1412,9 +1515,7 @@ public sealed partial class CargoReputationTest : InteractionTest
     {
         await Server.WaitAssertion(() =>
         {
-            var corporations = SProtoMan.EnumeratePrototypes<CargoCorporationPrototype>()
-                .OrderBy(prototype => prototype.ID, StringComparer.Ordinal)
-                .ToArray();
+            var corporations = GetCorporations();
             var otherCorporations = corporations.Where(prototype => prototype.ID != TestCorporation.Id).ToArray();
             Assert.That(otherCorporations, Has.Length.GreaterThanOrEqualTo(2));
             ProtoId<CargoCorporationPrototype> explicitTarget = otherCorporations[0].ID;
@@ -1432,11 +1533,8 @@ public sealed partial class CargoReputationTest : InteractionTest
                 PenalizedCorporations = new() { explicitTarget, exempt, TestCorporation },
                 PenaltyExemptCorporations = new() { exempt },
             };
-            var bounty = AcceptTestBounty(station, AddRandomBountyFor(station, TestCorporation));
-            var expectedRisk = ExpectedRiskBonus(bounty.TimeLimit);
-            Assert.That(bounty.RiskBonus, Is.EqualTo(expectedRisk));
-            Assert.That(bounty.Reward, Is.EqualTo(ExpectedReward(SProtoMan.Index(bounty.Bounty), expectedRisk)),
-                "The effective cash reward must round to a whole credit.");
+            var bounty = AddAcceptedRandomBountyFor(station, TestCorporation);
+            var expectedRisk = AssertTimedBountyReward(bounty);
             var expected = corporations.ToDictionary(prototype => prototype.ID, prototype =>
             {
                 var targeted = prototype.ID != exempt.Id && (penalizeAllOthers || prototype.ID == explicitTarget.Id);
@@ -1464,21 +1562,17 @@ public sealed partial class CargoReputationTest : InteractionTest
     [Test]
     public async Task StoredTimedRiskRewardIsCreditedByPalletSaleOnce()
     {
-        var (station, _) = await SetupConsole("ComputerPalletConsole");
-        await SetupPallet("CargoPalletSell");
+        var (station, _) = await SetupPalletConsole();
         ADTCargoBountyData bounty = default;
         EntityUid crate = default;
         var balance = 0;
         await Server.WaitAssertion(() =>
         {
-            SComp<StationBankAccountComponent>(station).PrimaryCut = 1;
-            bounty = AcceptTestBounty(station, AddRandomBountyFor(station, TestCorporation));
-            var expectedRisk = ExpectedRiskBonus(bounty.TimeLimit);
-            Assert.That(bounty.Reward, Is.EqualTo(ExpectedReward(SProtoMan.Index(bounty.Bounty), expectedRisk)));
-            Assert.That(bounty.RiskBonus, Is.EqualTo(expectedRisk));
+            bounty = AddAcceptedRandomBountyFor(station, TestCorporation);
+            AssertTimedBountyReward(bounty);
 
             (crate, _) = CreateBountyCrate(station, bounty, attachLabel: true, papers: 2);
-            Transform.SetCoordinates(crate, MapData.GridCoords.Offset(new Vector2(4.5f, 0.5f)));
+            PlaceOnSellPallet(crate);
             balance = _cargo.GetBalanceFromAccount(station, CargoAccount);
         });
 
@@ -1503,6 +1597,42 @@ public sealed partial class CargoReputationTest : InteractionTest
                 Assert.That(history.RiskBonus, Is.EqualTo(bounty.RiskBonus));
             });
         }
+    }
+
+    [Test]
+    public async Task ExpiredBountyLabelPreventsSellingPreparedCargoWithoutCredit()
+    {
+        var (station, _) = await SetupPalletConsole();
+        EntityUid crate = default;
+        ADTCargoBountyData bounty = default;
+        var balance = 0;
+        await Server.WaitAssertion(() =>
+        {
+            bounty = AddAcceptedRandomBountyFor(station, TestCorporation);
+            (crate, _) = CreateBountyCrate(station, bounty, attachLabel: true, papers: 2);
+            PlaceOnSellPallet(crate);
+            var database = SComp<ADTCargoBountyDatabaseComponent>(station);
+            database.Bounties[0] = bounty with
+            {
+                TimeLimit = TimeSpan.FromSeconds(1),
+                CompletionDeadline = STiming.CurTime - TimeSpan.FromSeconds(1),
+            };
+            balance = _cargo.GetBalanceFromAccount(station, CargoAccount);
+        });
+
+        await RunSeconds(1);
+        await Activate();
+        Assert.That(IsUiOpen(CargoPalletConsoleUiKey.Sale), Is.True);
+        await SendBui(CargoPalletConsoleUiKey.Sale, new CargoPalletSellMessage());
+        await Server.WaitAssertion(() =>
+        {
+            var database = SComp<ADTCargoBountyDatabaseComponent>(station);
+            Assert.That(database.History.Single().Result, Is.EqualTo(ADTCargoBountyHistoryData.BountyResult.Failed));
+            Assert.That(SEntMan.Deleted(crate), Is.False,
+                "An expired labelled crate must stay on the pallet instead of being sold without credit.");
+            Assert.That(_cargo.GetBalanceFromAccount(station, CargoAccount), Is.EqualTo(balance),
+                "A rejected contract must not turn prepared cargo into a normal market sale.");
+        });
     }
 
     [Test]
@@ -1567,7 +1697,7 @@ public sealed partial class CargoReputationTest : InteractionTest
         var initialReputation = 0;
         await Server.WaitAssertion(() =>
         {
-            bounty = AcceptTestBounty(station, AddRandomBountyFor(station, TestCorporation));
+            bounty = AddAcceptedRandomBountyFor(station, TestCorporation);
             var corporation = SProtoMan.Index(bounty.Corporation);
             initialReputation = corporation.InitialReputation;
             EntityUid label;
@@ -1647,7 +1777,7 @@ public sealed partial class CargoReputationTest : InteractionTest
     {
         await Server.WaitAssertion(() =>
         {
-            var corporations = SProtoMan.EnumeratePrototypes<CargoCorporationPrototype>().ToArray();
+            var corporations = GetCorporations();
             Assert.That(corporations, Is.Not.Empty, "No corporation prototypes were loaded.");
             var station = CreateStation();
             var reputation = SEntMan.EnsureComponent<StationCargoReputationComponent>(station);
@@ -1716,12 +1846,10 @@ public sealed partial class CargoReputationTest : InteractionTest
     [TestCase(2)]
     public async Task PalletAppraisalAndSaleInOneTickKeepOneRewardPerContract(int copies)
     {
-        var (station, console) = await SetupConsole("ComputerPalletConsole");
-        await SetupPallet("CargoPalletSell");
+        var (station, console) = await SetupPalletConsole();
         await Server.WaitAssertion(() =>
         {
-            SComp<StationBankAccountComponent>(station).PrimaryCut = 1;
-            var bounty = AcceptTestBounty(station, AddTestBounty(station));
+            var bounty = AddAcceptedTestBounty(station);
             var crates = new List<EntityUid>();
             var extraValue = 0d;
             for (var i = 0; i < copies; i++)
@@ -1734,7 +1862,7 @@ public sealed partial class CargoReputationTest : InteractionTest
                     extraValue += _pricing.GetPrice(crate);
                     manifest.AssociatedStationId = station;
                 }
-                Transform.SetCoordinates(crate, MapData.GridCoords.Offset(new Vector2(4.5f, 0.5f)));
+                PlaceOnSellPallet(crate);
                 crates.Add(crate);
             }
 
@@ -1765,7 +1893,7 @@ public sealed partial class CargoReputationTest : InteractionTest
         await Server.WaitAssertion(() =>
         {
             var station = CreateStation();
-            var first = AcceptTestBounty(station, AddTestBounty(station));
+            var first = AddAcceptedTestBounty(station);
             var database = SComp<ADTCargoBountyDatabaseComponent>(station);
             database.MaxBounties = 2;
             Assert.That(_cargo.AdtTryAddBounty(station, BountyPrototype), Is.True);
@@ -1829,6 +1957,37 @@ public sealed partial class CargoReputationTest : InteractionTest
     private static int ExpectedReward(CargoBountyPrototype bounty, float riskBonus)
     {
         return (int) Math.Clamp(Math.Round((double) bounty.Reward * (1d + riskBonus)), 0d, int.MaxValue);
+    }
+
+    private float AssertTimedBountyReward(ADTCargoBountyData bounty)
+    {
+        var expectedRisk = ExpectedRiskBonus(bounty.TimeLimit);
+        Assert.That(bounty.RiskBonus, Is.EqualTo(expectedRisk), bounty.Corporation.Id);
+        Assert.That(bounty.Reward, Is.EqualTo(ExpectedReward(SProtoMan.Index(bounty.Bounty), expectedRisk)),
+            $"The effective reward for {bounty.Id} must match its risk bonus.");
+        return expectedRisk;
+    }
+
+    private (List<int> Pool, List<int> Saved) OverrideBountyIdPool(params int[] ids)
+    {
+        var pool = _nameIdentifier.CurrentIds[BountyIdGroup];
+        var saved = pool.ToList();
+        pool.Clear();
+        pool.AddRange(ids);
+        return (pool, saved);
+    }
+
+    private static void RestoreBountyIdPool((List<int> Pool, List<int> Saved) state)
+    {
+        state.Pool.Clear();
+        state.Pool.AddRange(state.Saved);
+    }
+
+    private CargoCorporationPrototype[] GetCorporations()
+    {
+        return SProtoMan.EnumeratePrototypes<CargoCorporationPrototype>()
+            .OrderBy(prototype => prototype.ID, StringComparer.Ordinal)
+            .ToArray();
     }
 
     private async Task<NetEntity> SetupAdditionalConsole(string prototype, Enum key)
@@ -1937,7 +2096,7 @@ public sealed partial class CargoReputationTest : InteractionTest
             await SetTile(Plating, SEntMan.GetNetCoordinates(tileCoords), MapData.Grid);
         }
 
-        var coords = MapData.GridCoords.Offset(new Vector2(4.5f, 0.5f));
+        var coords = SellPalletCoords;
         await Server.WaitAssertion(() =>
         {
             SEntMan.EnsureComponent<TradeStationComponent>(MapData.Grid);
@@ -1945,6 +2104,21 @@ public sealed partial class CargoReputationTest : InteractionTest
             Assert.That(Transform.AnchorEntity((pallet, null, null), coords), Is.True);
         });
         await RunTicks(5);
+    }
+
+    private EntityCoordinates SellPalletCoords => MapData.GridCoords.Offset(new Vector2(4.5f, 0.5f));
+
+    private void PlaceOnSellPallet(EntityUid entity)
+    {
+        Transform.SetCoordinates(entity, SellPalletCoords);
+    }
+
+    private async Task<(EntityUid Station, EntityUid Console)> SetupPalletConsole()
+    {
+        var (station, console) = await SetupConsole("ComputerPalletConsole");
+        await SetupPallet("CargoPalletSell");
+        await Server.WaitAssertion(() => SComp<StationBankAccountComponent>(station).PrimaryCut = 1);
+        return (station, console);
     }
 
     private ADTCargoBountyData AddRandomBountyFor(EntityUid station, ProtoId<CargoCorporationPrototype> corporation)
@@ -1973,6 +2147,16 @@ public sealed partial class CargoReputationTest : InteractionTest
         return database.Bounties[0];
     }
 
+    private ADTCargoBountyData AddAcceptedTestBounty(EntityUid station)
+    {
+        return AcceptTestBounty(station, AddTestBounty(station));
+    }
+
+    private ADTCargoBountyData AddAcceptedRandomBountyFor(EntityUid station, ProtoId<CargoCorporationPrototype> corporation)
+    {
+        return AcceptTestBounty(station, AddRandomBountyFor(station, corporation));
+    }
+
     private ADTCargoBountyData AcceptTestBounty(EntityUid station, ADTCargoBountyData bounty)
     {
         var database = SComp<ADTCargoBountyDatabaseComponent>(station);
@@ -1983,22 +2167,47 @@ public sealed partial class CargoReputationTest : InteractionTest
         return accepted;
     }
 
-    private (EntityUid Crate, EntityUid Label) CreateBountyCrate(EntityUid station, ADTCargoBountyData bounty, bool attachLabel, int papers)
+    private ADTCargoBountyData CompleteTestBountyAndGetReplacement(EntityUid station,
+        out ADTCargoBountyData completed, out EntityUid crate)
     {
-        var crate = SEntMan.SpawnEntity("CrateGenericSteel", MapData.GridCoords);
+        var database = SComp<ADTCargoBountyDatabaseComponent>(station);
+        completed = AddAcceptedTestBounty(station);
+        crate = CreateBountyCrate(station, completed, attachLabel: true, papers: 2).Crate;
+        RaiseSold(station, crate);
+        Assert.That(database.History, Has.Count.EqualTo(1));
+        Assert.That(database.History.Single().Result, Is.EqualTo(ADTCargoBountyHistoryData.BountyResult.Completed));
+        var replacement = database.Bounties.Single();
+        Assert.That(replacement.Id, Is.EqualTo(completed.Id));
+        Assert.That(replacement.InstanceId, Is.Not.EqualTo(completed.InstanceId));
+        return replacement;
+    }
+
+    private (EntityUid Crate, EntityUid Label) CreateBountyCrate(EntityUid station, ADTCargoBountyData bounty,
+        bool attachLabel = true, int papers = 2)
+    {
         var label = SEntMan.SpawnEntity("PaperCargoBountyManifest", MapData.GridCoords);
         _cargo.AdtSetupBountyLabel(label, station, bounty);
         Assert.That(SComp<ADTCargoBountyLabelComponent>(label).AssociatedStationId, Is.EqualTo(station));
         Assert.That(SComp<ADTCargoBountyLabelComponent>(label).Id, Is.EqualTo(bounty.Id));
-        if (attachLabel)
-        {
-            var slot = SComp<PaperLabelComponent>(crate).LabelSlot;
-            Assert.That(_slots.TryInsert(crate, slot, label, null), Is.True);
-            Assert.That(slot.Item, Is.EqualTo(label), "The manifest must actually be attached to the crate.");
-        }
+        var crate = attachLabel ? CreateCrateWithLabel(label, papers) : CreateCrate(papers);
+        return (crate, label);
+    }
+
+    private EntityUid CreateCrateWithLabel(EntityUid label, int papers = 2)
+    {
+        var crate = CreateCrate(papers);
+        var slot = SComp<PaperLabelComponent>(crate).LabelSlot;
+        Assert.That(_slots.TryInsert(crate, slot, label, null), Is.True);
+        Assert.That(slot.Item, Is.EqualTo(label), "The manifest must actually be attached to the crate.");
+        return crate;
+    }
+
+    private EntityUid CreateCrate(int papers = 2)
+    {
+        var crate = SEntMan.SpawnEntity("CrateGenericSteel", MapData.GridCoords);
         for (var i = 0; i < papers; i++)
             InsertPaper(crate);
-        return (crate, label);
+        return crate;
     }
 
     private void InsertPaper(EntityUid crate)
