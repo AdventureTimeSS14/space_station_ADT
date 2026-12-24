@@ -17,6 +17,18 @@ public sealed partial class CargoSystem
         return (reward, riskBonus);
     }
 
+    internal static (int Min, int Max) GetCargoBountyReputationRange(int timeMinutes)
+    {
+        return timeMinutes switch
+        {
+            <= 6 => (110, 120),
+            7 => (100, 110),
+            8 => (90, 100),
+            9 => (80, 90),
+            _ => (10, 60),
+        };
+    }
+
     private void ApplyContractReputationPenalties(EntityUid station,
         ProtoId<CargoCorporationPrototype> corporation,
         int reputationReward)

@@ -224,11 +224,12 @@ public sealed partial class CargoSystem
         var timeMinutes = _random.Next(5, 16);
         var timeLimit = TimeSpan.FromMinutes(timeMinutes);
         var (reward, riskBonus) = GetCargoBountyReward(prototype, timeMinutes);
+        var (reputationMin, reputationMax) = GetCargoBountyReputationRange(timeMinutes);
         bounty = new ADTCargoBountyData(prototype, randomVal, corporation)
         {
             Reward = reward,
             RiskBonus = riskBonus,
-            ReputationReward = _random.Next(1, 121),
+            ReputationReward = _random.Next(reputationMin, reputationMax + 1),
             TimeLimit = timeLimit,
             CompletionDeadline = Timing.CurTime + timeLimit,
         };
