@@ -77,14 +77,17 @@ public sealed class SurgeryToolQualitySystem : EntitySystem
 
     public string FormatQualities(List<ProtoId<SurgeryToolQualityPrototype>> qualities)
     {
-        var names = new List<string>();
+        var names = new SortedSet<string>(StringComparer.Ordinal);
         foreach (var id in qualities)
         {
             if (_proto.TryIndex(id, out var quality))
                 names.Add(Loc.GetString(quality.Name));
         }
 
-        return names.Count > 0 ? string.Join(", ", names) : Loc.GetString("surgery-tool-examine-none");
+        if (names.Count == 0)
+            return Loc.GetString("surgery-tool-examine-none");
+
+        return string.Join(", ", names);
     }
 
     public bool EntryMatches(SurgeryToolQualityEntry entry, EntityUid item)
