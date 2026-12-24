@@ -3,6 +3,7 @@
 using Content.Shared.ADT.Heretic.Common;
 using Content.Server.Heretic.Components;
 using Content.Server.Weapons.Ranged.Systems;
+using Content.Shared.ADT.Utility;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Systems;
 using Content.Shared.Follower;
@@ -99,7 +100,7 @@ public sealed class ProtectiveBladeSystem : EntitySystem
     private bool HandleThrowBlade(ICommonSession? session, EntityCoordinates coords, EntityUid uid)
     {
         if (session?.AttachedEntity is not { Valid: true } player || !Exists(player) ||
-            !coords.IsValid(EntityManager) || !_heretic.IsHereticOrGhoul(player) ||
+            !coords.IsValid(EntityManager) || !coords.IsSafe() || !_heretic.IsHereticOrGhoul(player) ||
             HasComp<BlockProtectiveBladeShootComponent>(player))
             return false;
 

@@ -2,6 +2,7 @@
 
 using System.Linq;
 using Content.Goobstation.Common.Weapons.Multishot;
+using Content.Shared.ADT.Utility;
 using Content.Shared.CombatMode;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Prototypes;
@@ -43,6 +44,7 @@ public sealed class SharedMultishotSystem : EntitySystem
         var user = args.SenderSession.AttachedEntity;
 
         if (user == null ||
+            !msg.Coordinates.IsSafe() || // ADT-Tweak
             !_combatSystem.IsInCombatMode(user))
             return;
 

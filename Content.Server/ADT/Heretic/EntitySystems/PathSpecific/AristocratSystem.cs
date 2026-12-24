@@ -114,7 +114,7 @@ public sealed class AristocratSystem : EntitySystem
             !TryComp(args.OtherEntity, out PhysicsComponent? physics))
             return;
 
-        if (affected.OldVelocity != null)
+        if (affected.OldVelocity != null && !physics.LinearVelocity.IsLengthZero())
         {
             var velocity = physics.LinearVelocity.Normalized() * affected.OldVelocity.Value;
             _physics.SetLinearVelocity(args.OtherEntity, velocity, body: physics);

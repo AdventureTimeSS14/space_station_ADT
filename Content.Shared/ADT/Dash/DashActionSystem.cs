@@ -32,9 +32,11 @@ public sealed class DashActionSystem : EntitySystem
         if (args.NeedsGravity && _gravity.IsWeightless(args.Performer))
             return;
 
-        var vec = (_transform.ToMapCoordinates(args.Target).Position -
-                   _transform.GetMapCoordinates(args.Performer).Position).Normalized() *
-                   args.Distance;
+        var delta = _transform.ToMapCoordinates(args.Target).Position - _transform.GetMapCoordinates(args.Performer).Position;
+        if (delta.IsLengthZero())
+            return;
+
+        var vec = delta.Normalized() * args.Distance;
 
         var speed = args.Speed;
 
