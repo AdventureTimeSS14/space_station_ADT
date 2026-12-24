@@ -1287,3 +1287,6 @@ SpearReinforcedUran: ADTSpearReinforcedUranium
 
 Bloodpack1: ADTBloodPackTransfusionFull
 ADTBloodpack1: ADTBloodPackTransfusionFull
+
+# ADT 2026-12-25: Глаз бога стал органом
+ADTClothingEyesGodEye: ADTOrganGodEye

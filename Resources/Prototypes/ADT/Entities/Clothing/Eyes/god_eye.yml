@@ -1,16 +1,18 @@
 - type: entity
-  parent: [ ClothingEyesBase, ShowMedicalIcons ]
-  id: ADTClothingEyesGodEye
+  parent: OrganBase
+  id: ADTOrganGodEye
   name: eye of god
-  description: A strange eye, said to have been torn from an omniscient creature that used to roam the wastes.
+  description: A strange eye, said to have been torn from an omniscient creature that used to roam the wastes. It is implanted next to the eyes, not instead of them.
   components:
+  - type: Organ
+    category: ADTGodEye
   - type: Sprite
     sprite: ADT/Clothing/Eyes/Glasses/godeye.rsi
     layers:
     - state: icon
       map: [ "icon" ]
-  - type: Clothing
-    sprite: ADT/Clothing/Eyes/Glasses/godeye.rsi
+  - type: Item
+    size: Small
   - type: Appearance
   - type: GenericVisualizer
     visuals:
@@ -19,17 +21,20 @@
           True: { state: icon-double }
           False: { state: icon }
   - type: ADTGodEye
-  - type: SolutionScanner
-  - type: ShowHealthBars
-    damageContainers:
-    - Biological
-    - ADTBiologicalShadekin
-    - ADTBiologicalDrask
-  - type: ShowHealthIcons
-    damageContainers:
-    - Biological
-    - ADTBiologicalShadekin
-    - ADTBiologicalDrask
+  - type: OrganGrantComponents
+    components:
+    - type: ADTGodEyeVision
+    - type: SolutionScanner
+    - type: ShowHealthBars
+      damageContainers:
+      - Biological
+      - ADTBiologicalShadekin
+      - ADTBiologicalDrask
+    - type: ShowHealthIcons
+      damageContainers:
+      - Biological
+      - ADTBiologicalShadekin
+      - ADTBiologicalDrask
 
 - type: entity
   id: ADTEffectGodEyeLight

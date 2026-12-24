@@ -584,6 +584,46 @@
             - !type:InsertOrganEffect
               organId: Eyes
 
+        - id: RemoveGodEye
+          target: SkullOpen
+          label: surgery-edge-head-remove-god-eye-label
+          conditions:
+            - !type:OrganPresentCondition
+              organId: ADTGodEye
+          steps:
+            - name: surgery-edge-head-remove-god-eye-label
+              quality: OrganManipulation
+              successChance: 0.65
+              duration: 4
+              sound:
+                path: /Audio/ADT/Medical/Surgery/organ2.ogg
+              effects:
+                - !type:DamageEffect
+                  damage:
+                    types:
+                      Bloodloss: 1
+          effects:
+            - !type:RemoveOrganEffect
+              organId: ADTGodEye
+
+        - id: InsertGodEye
+          target: SkullOpen
+          label: surgery-edge-head-insert-god-eye-label
+          conditions:
+            - !type:OrganPresentCondition
+              organId: ADTGodEye
+              inverted: true
+          steps:
+            - name: surgery-edge-head-insert-god-eye-label
+              organ: ADTGodEye
+              successChance: 0.75
+              duration: 4
+              sound:
+                path: /Audio/ADT/Medical/Surgery/organ2.ogg
+          effects:
+            - !type:InsertOrganEffect
+              organId: ADTGodEye
+
     - name: SkullCavityOpen
       label: surgery-node-cavity-open-label
       edges:

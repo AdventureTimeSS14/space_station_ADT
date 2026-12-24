@@ -22,8 +22,8 @@ ent-ADTEffectThunderbolt = молния
 ent-ADTEffectStormStaffElectricity = электричество
     .desc = { "" }
 
-ent-ADTClothingEyesGodEye = око бога
-    .desc = Странный глаз, говорят, вырванный у всевидящего существа, что когда-то бродило по пустошам.
+ent-ADTOrganGodEye = око бога
+    .desc = Странный глаз, говорят, вырванный у всевидящего существа, что когда-то бродило по пустошам. Его вживляют рядом с глазами, а не вместо них.
 
 ent-ADTEffectGodEyeLight = зрение ока бога
     .desc = { "" }
