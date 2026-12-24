@@ -20,7 +20,6 @@ public sealed partial class EnergyShieldSystem : EntitySystem
 {
     [Dependency] private readonly AudioSystem _audio = default!;
     [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly InventorySystem _inventory = default!;
     [Dependency] private readonly PopupSystem _popup = default!;
     [Dependency] private readonly SharedEmpSystem _emp = default!;
     [Dependency] private readonly SharedTransformSystem _transform = default!;
@@ -36,7 +35,6 @@ public sealed partial class EnergyShieldSystem : EntitySystem
         SubscribeLocalEvent<EnergyShieldComponent, InventoryRelayedEvent<DamageModifyEvent>>(OnDamageModify);
         SubscribeLocalEvent<EnergyShieldComponent, InventoryRelayedEvent<ProjectileReflectAttemptEvent>>(OnProjectileReflectAttempt);
         SubscribeLocalEvent<EnergyShieldComponent, EmpPulseEvent>(OnEmpPulse);
-        SubscribeLocalEvent<EmpOnCollideComponent, ProjectileHitEvent>(OnEmpProjectileHit);
     }
 
     private void OnShieldStartup(Entity<EnergyShieldComponent> ent, ref ComponentStartup args)
@@ -146,19 +144,6 @@ public sealed partial class EnergyShieldSystem : EntitySystem
         args.Args.Component.ProjectileSpent = true;
         QueueDel(args.Args.ProjUid);
         args.Args.Cancelled = true;
-    }
-
-    private void OnEmpProjectileHit(Entity<EmpOnCollideComponent> ent, ref ProjectileHitEvent args)
-    {
-        if (!_inventory.TryGetContainerSlotEnumerator(args.Target, out var enumerator, SlotFlags.WITHOUT_POCKET))
-            return;
-
-        var duration = TimeSpan.FromSeconds(ent.Comp.DisableDuration);
-        while (enumerator.NextItem(out var item))
-        {
-            if (HasComp<EnergyShieldComponent>(item))
-                _emp.TryEmpEffects(item, ent.Comp.EnergyConsumption, duration, args.Shooter);
-        }
     }
 
     private void OnEmpPulse(Entity<EnergyShieldComponent> ent, ref EmpPulseEvent args)
