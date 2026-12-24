@@ -1,4 +1,3 @@
-using Content.Shared.ActionBlocker;
 using Content.Shared.ADT.Silicons;
 using Content.Shared.Doors.Components;
 using Content.Shared.Electrocution;
@@ -11,7 +10,6 @@ using Robust.Shared.Player;
 namespace Content.Server.ADT.Silicons;
 public sealed class DoorClickSystem : EntitySystem
 {
-    [Dependency] private ActionBlockerSystem _actionBlocker = default!;
     [Dependency] private SharedInteractionSystem _interaction = default!;
 
     public override void Initialize()
@@ -29,7 +27,6 @@ public sealed class DoorClickSystem : EntitySystem
         if (!TryComp<DoorComponent>(target, out var door) ||
             !TryComp<StationAiWhitelistComponent>(target, out var whitelist) ||
             !whitelist.Enabled ||
-            !_actionBlocker.CanInteract(user, target) ||
             !_interaction.InRangeUnobstructed(user, target))
         {
             return;
