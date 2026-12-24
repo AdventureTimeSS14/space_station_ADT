@@ -354,7 +354,12 @@
   - type: GibbableOrgan
   - type: Organ
     category: Brain
-  - type: OrganHealth # ADT-Tweak
+  # ADT-Tweak-Start
+  - type: OrganHealth
+    maxDamage: 120
+    lowThreshold: 0.25
+    highThreshold: 0.75
+  # ADT-Tweak-End
   - type: Sprite
     layers:
     - state: brain
@@ -394,7 +399,12 @@
   - type: GibbableOrgan
   - type: Organ
     category: Eyes
-  - type: OrganHealth # ADT-Tweak
+  # ADT-Tweak-Start
+  - type: OrganHealth
+    maxDamage: 90
+    lowThreshold: 0.112
+    highThreshold: 0.5
+  # ADT-Tweak-End
   - type: Sprite
     layers:
     - state: eyeball-l
@@ -424,7 +434,12 @@
   - type: GibbableOrgan
   - type: Organ
     category: Tongue
-  - type: OrganHealth # ADT-Tweak
+  # ADT-Tweak-Start
+  - type: OrganHealth
+    maxDamage: 60
+    lowThreshold: 0.167
+    highThreshold: 0.5
+  # ADT-Tweak-End
   - type: Sprite
     layers:
     - state: tongue
@@ -455,7 +470,12 @@
   - type: GibbableOrgan
   - type: Organ
     category: Ears
-  - type: OrganHealth # ADT-Tweak
+  # ADT-Tweak-Start
+  - type: OrganHealth
+    maxDamage: 60
+    lowThreshold: 0.167
+    highThreshold: 0.5
+  # ADT-Tweak-End
   - type: Sprite
     layers:
     - state: ears
@@ -471,7 +491,12 @@
   - type: GibbableOrgan
   - type: Organ
     category: Lungs
-  - type: OrganHealth # ADT-Tweak
+  # ADT-Tweak-Start
+  - type: OrganHealth
+    maxDamage: 60
+    lowThreshold: 0.167
+    highThreshold: 0.5
+  # ADT-Tweak-End
   - type: Lung
   - type: Metabolizer
     stages: [ Respiration ]
@@ -511,7 +536,12 @@
   - type: GibbableOrgan
   - type: Organ
     category: Heart
-  - type: OrganHealth # ADT-Tweak
+  # ADT-Tweak-Start
+  - type: OrganHealth
+    maxDamage: 60
+    lowThreshold: 0.167
+    highThreshold: 0.5
+  # ADT-Tweak-End
   - type: Sprite
 #    sprite: Mobs/Species/Human/organs.rsi ADT-Tweak
     layers:
@@ -535,7 +565,12 @@
   - type: GibbableOrgan
   - type: Organ
     category: Stomach
-  - type: OrganHealth # ADT-Tweak
+  # ADT-Tweak-Start
+  - type: OrganHealth
+    maxDamage: 60
+    lowThreshold: 0.167
+    highThreshold: 0.5
+  # ADT-Tweak-End
   - type: Stomach
   - type: SolutionManager
     solutions:
@@ -574,7 +609,12 @@
   - type: GibbableOrgan
   - type: Organ
     category: Liver
-  - type: OrganHealth # ADT-Tweak
+  # ADT-Tweak-Start
+  - type: OrganHealth
+    maxDamage: 120
+    lowThreshold: 0.25
+    highThreshold: 0.75
+  # ADT-Tweak-End
   - type: Sprite
     layers:
     - state: liver
@@ -599,7 +639,12 @@
   - type: GibbableOrgan
   - type: Organ
     category: Kidneys
-  - type: OrganHealth # ADT-Tweak
+  # ADT-Tweak-Start
+  - type: OrganHealth
+    maxDamage: 60
+    lowThreshold: 0.167
+    highThreshold: 0.5
+  # ADT-Tweak-End
   - type: Sprite
     layers:
       - state: kidney-l

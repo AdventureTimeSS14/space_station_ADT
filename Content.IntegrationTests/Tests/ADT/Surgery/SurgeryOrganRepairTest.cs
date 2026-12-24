@@ -47,7 +47,7 @@ public sealed class SurgeryOrganRepairTest : GameTest
         var comp = StartGraph(patient, "ChestOpen");
 
         Assert.That(_organHealth.TryGetOrgan(patient, "Heart", out var heart), Is.True);
-        _organHealth.SetDamage((heart.Owner, heart.Comp), 30f);
+        _organHealth.SetDamage((heart.Owner, heart.Comp), heart.Comp.MaxDamage * 0.75f);
         Assert.That(heart.Comp.Stage, Is.EqualTo(OrganStage.Damaged));
 
         RaiseStep(patient, surgeon, "RepairHeart", 0, SSpawn("Hemostat"));
@@ -138,7 +138,7 @@ public sealed class SurgeryOrganRepairTest : GameTest
         Assert.That(_organHealth.TryGetOrgan(patient, "Lungs", out var lungs), Is.True);
         Assert.That(_organHealth.TryGetOrgan(patient, "Ears", out var ears), Is.True);
 
-        for (var i = 0; i < 200; i++)
+        for (var i = 0; i < 400; i++)
         {
             trauma.UpdateBarotrauma((patient, comp));
         }
@@ -193,7 +193,7 @@ public sealed class SurgeryOrganRepairTest : GameTest
         Assert.That(_body.TryInsertOrgan(patient, SSpawn("ADTOrganCyberHeart")), Is.True);
         Assert.That(_organHealth.TryGetOrgan(patient, "Heart", out var heart), Is.True);
         Assert.That(heart.Comp.Kind, Is.EqualTo(OrganKind.Robotic));
-        Assert.That(heart.Comp.MaxDamage, Is.EqualTo(37.5f));
+        Assert.That(heart.Comp.MaxDamage, Is.EqualTo(60f));
 
         var cyber = SComp<CyberOrganComponent>(heart.Owner);
         cyber.EmpFailureChance = 1f;

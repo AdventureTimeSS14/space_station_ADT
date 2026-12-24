@@ -3,6 +3,7 @@ using Content.Server.Body.Systems;
 using Content.Shared.ADT.Body.OrganHealth;
 using Content.Shared.Body;
 using Content.Shared.Body.Components;
+using Content.Shared.Chemistry.Reagent;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Components;
 using Content.Shared.Damage.Prototypes;
@@ -33,6 +34,8 @@ public sealed partial class OrganTraumaSystem : EntitySystem
     private static readonly ProtoId<OrganCategoryPrototype> Ears = "Ears";
     private static readonly ProtoId<OrganCategoryPrototype> Brain = "Brain";
 
+    private static readonly ProtoId<ReagentPrototype> PoisonBlocker = "Charcoal";
+
     private static readonly ProtoId<DamageTypePrototype> Asphyxiation = "Asphyxiation";
     private static readonly ProtoId<DamageTypePrototype> Poison = "Poison";
     private static readonly ProtoId<DamageTypePrototype> Radiation = "Radiation";
@@ -55,7 +58,8 @@ public sealed partial class OrganTraumaSystem : EntitySystem
 
     private void OnGasInhaled(Entity<OrganHealthComponent> ent, ref BodyRelayedEvent<InhaledGasEvent> args)
     {
-        if (ent.Comp.Kind != OrganKind.Organic
+        var cyber = CompOrNull<CyberOrganComponent>(ent);
+        if (ent.Comp.Kind != OrganKind.Organic && cyber == null
             || !HasComp<LungComponent>(ent)
             || CompOrNull<OrganComponent>(ent)?.Body is not { } body
             || !TryComp<OrganTraumaComponent>(body, out var trauma))
@@ -65,7 +69,8 @@ public sealed partial class OrganTraumaSystem : EntitySystem
         if (gas.TotalMoles < trauma.MinBreathMoles)
             return;
 
-        if (gas.Temperature >= trauma.HotBreathTemperature || gas.Temperature <= trauma.ColdBreathTemperature)
+        var coldThreshold = cyber?.ColdBreathTemperature ?? trauma.ColdBreathTemperature;
+        if (gas.Temperature >= trauma.HotBreathTemperature || gas.Temperature <= coldThreshold)
             _organHealth.ChangeDamage((ent.Owner, ent.Comp), trauma.BreathBurnDamage);
     }
 
@@ -95,14 +100,30 @@ public sealed partial class OrganTraumaSystem : EntitySystem
         if (GetPositive(damage, Asphyxiation) >= ent.Comp.HypoxiaThreshold)
             _organHealth.ChangeDamage(ent, Brain, ent.Comp.HypoxiaBrainDamage, OrganKind.Organic);
 
-        if (GetPositive(damage, Poison) >= ent.Comp.PoisonThreshold)
-        {
-            _organHealth.ChangeDamage(ent, Liver, ent.Comp.PoisonOrganDamage, OrganKind.Organic);
-            _organHealth.ChangeDamage(ent, Kidneys, ent.Comp.PoisonOrganDamage, OrganKind.Organic);
-        }
+        if (GetPositive(damage, Poison) >= ent.Comp.PoisonThreshold && !HasPoisonBlocker(ent))
+            DamagePoisonOrgans(ent);
 
         if (GetPositive(damage, Radiation) >= ent.Comp.RadiationThreshold)
             _organHealth.ChangeDamage(ent, _random.Pick(ent.Comp.RadiationOrgans), ent.Comp.RadiationOrganDamage, OrganKind.Organic);
+    }
+
+    private void DamagePoisonOrgans(Entity<OrganTraumaComponent> ent)
+    {
+        if (!_organHealth.TryGetOrgan(ent, Liver, out var liver) || liver.Comp.Stage < OrganStage.Damaged)
+        {
+            _organHealth.ChangeDamage(ent, Liver, ent.Comp.PoisonOrganDamage, OrganKind.Organic);
+            return;
+        }
+
+        _organHealth.ChangeDamage(ent, Kidneys, ent.Comp.PoisonOrganDamage, OrganKind.Organic);
+    }
+
+    private bool HasPoisonBlocker(EntityUid body)
+    {
+        if (!TryComp<BloodstreamComponent>(body, out var blood) || blood.BloodSolution is not { } solution)
+            return false;
+
+        return solution.Comp.Solution.GetTotalPrototypeQuantity(PoisonBlocker) > FixedPoint2.Zero;
     }
 
     public void UpdateBarotrauma(Entity<OrganTraumaComponent> ent)

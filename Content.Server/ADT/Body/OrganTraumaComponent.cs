@@ -57,4 +57,10 @@ public sealed partial class OrganTraumaComponent : Component
 
     [DataField]
     public float BarotraumaEarsDamage = 0.25f;
+
+    [DataField]
+    public float OverdoseLiverDamage = 0.35f;
+
+    [DataField]
+    public float FlashEyesDamage = 3f;
 }

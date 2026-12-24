@@ -156,7 +156,11 @@ public sealed class OrganFunctionsSystem : EntitySystem
 
     private void OnFlashed(Entity<OrganFunctionsComponent> ent, ref AfterFlashedEvent args)
     {
-        _organHealth.ChangeDamage(ent, Eyes, FlashEyesDamage, OrganKind.Organic);
+        if (args.Target != ent.Owner)
+            return;
+
+        var damage = CompOrNull<OrganTraumaComponent>(ent)?.FlashEyesDamage ?? FlashEyesDamage;
+        _organHealth.ChangeDamage(ent, Eyes, damage, OrganKind.Organic);
     }
 
     private void OnDefibrillated(Entity<OrganFunctionsComponent> ent, ref TargetDefibrillatedEvent args)
@@ -236,8 +240,8 @@ public sealed class OrganFunctionsSystem : EntitySystem
     private void UpdateSenses(Entity<OrganFunctionsComponent> ent)
     {
         var eyes = GetCategoryStage(ent, ent.Comp, Eyes);
-        var blind = eyes == OrganStage.Failing;
-        var blur = eyes == OrganStage.Damaged ? DamagedEyesBlur : 0f;
+        var blind = eyes is OrganStage.Damaged or OrganStage.Failing;
+        var blur = eyes == OrganStage.Bruised ? DamagedEyesBlur : 0f;
         var mute = GetCategoryStage(ent, ent.Comp, Tongue) == OrganStage.Failing;
 
         if (blind != ent.Comp.Blind || !MathHelper.CloseTo(blur, ent.Comp.Blur) || mute != ent.Comp.Mute)

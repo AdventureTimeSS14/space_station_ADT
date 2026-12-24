@@ -55,8 +55,11 @@ public sealed class OverdoseLiverSystem : EntitySystem
                     overdosed++;
             }
 
-            if (overdosed > 0)
-                _organHealth.ChangeDamage(uid, Liver, DamagePerReagent * overdosed, OrganKind.Organic);
+            if (overdosed == 0)
+                continue;
+
+            var damage = CompOrNull<OrganTraumaComponent>(uid)?.OverdoseLiverDamage ?? DamagePerReagent;
+            _organHealth.ChangeDamage(uid, Liver, damage * overdosed, OrganKind.Organic);
         }
     }
 
