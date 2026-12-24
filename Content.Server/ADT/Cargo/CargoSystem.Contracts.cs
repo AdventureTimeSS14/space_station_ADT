@@ -18,6 +18,7 @@ public sealed partial class CargoSystem
 {
     private void AdtInitializeCargoContracts()
     {
+        AdtInitializeBountyCartridge();
         SubscribeLocalEvent<ADTCargoBountyDatabaseComponent, MapInitEvent>(AdtOnBountyDatabaseMapInit);
         SubscribeLocalEvent<ADTCargoBountyConsoleComponent, BoundUIOpenedEvent>(AdtOnBountyConsoleOpened);
         SubscribeLocalEvent<ADTCargoBountyConsoleComponent, ADTBountyAcceptMessage>(AdtOnAcceptBountyMessage);
@@ -221,7 +222,7 @@ public sealed partial class CargoSystem
             return false;
         }
 
-        var timeMinutes = _random.Next(5, 16);
+        var timeMinutes = _random.Next(BountyMinTimeMinutes, BountyMaxTimeMinutes + 1);
         var timeLimit = TimeSpan.FromMinutes(timeMinutes);
         var (reward, riskBonus) = GetCargoBountyReward(prototype, timeMinutes);
         var (reputationMin, reputationMax) = GetCargoBountyReputationRange(timeMinutes);

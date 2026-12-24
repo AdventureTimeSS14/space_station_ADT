@@ -15,6 +15,7 @@ adt-cargo-bounty-time-format = { $minutes }:{ $seconds }
 adt-cargo-bounty-time-limit = Срок выполнения: { $time }
 adt-cargo-bounty-time-remaining = Осталось: { $time }
 adt-cargo-bounty-history-notice-failed-label = [color=red]Контракт провален: срок выполнения истёк.[/color]
+adt-cargo-bounty-program-name = Запросы карго
 adt-cargo-bounty-console-heading = Корпоративные заявки
 adt-cargo-bounty-risk-bonus = Надбавка за риск: +{ $percent }%
 adt-cargo-console-catalogue = Каталог поставок

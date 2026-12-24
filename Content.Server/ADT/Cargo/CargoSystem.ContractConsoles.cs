@@ -162,6 +162,7 @@ public sealed partial class CargoSystem
             _uiSystem.SetUiState((uid, ui), ADTCargoBountyConsoleUiKey.Key, state);
         }
 
+        AdtUpdateBountyCartridges(station, database, state);
         UpdateOrders(station);
     }
 }

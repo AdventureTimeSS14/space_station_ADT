@@ -38,15 +38,18 @@ public sealed partial class ADTCargoBountyEntry : BoxContainer
     private TimeSpan _nextTimeUpdate;
     private bool _deadlineReached;
     private readonly bool _promotion;
+    private readonly bool _readOnly;
 
-    public ADTCargoBountyEntry(ADTCargoBountyData bounty, TimeSpan nextFreezeTime)
+    public ADTCargoBountyEntry(ADTCargoBountyData bounty, TimeSpan nextFreezeTime, bool readOnly = false)
     {
         RobustXamlLoader.Load(this);
         IoCManager.InjectDependencies(this);
         _sprites = _entityManager.System<SpriteSystem>();
 
+        _readOnly = readOnly;
         _nextFreezeTime = nextFreezeTime;
         _promotion = bounty.IsPromotion;
+        ActionButtons.Visible = !_readOnly;
         if (_promotion)
         {
             CardPanel.PanelOverride = new StyleBoxFlat
@@ -56,16 +59,18 @@ public sealed partial class ADTCargoBountyEntry : BoxContainer
                 BorderThickness = new Thickness(2),
             };
         }
-        UpdateFreezeButton();
+        if (!_readOnly)
+        {
+            UpdateFreezeButton();
+            PrintButton.Text = Loc.GetString(bounty.Accepted
+                ? "adt-cargo-bounty-copy-button" : "adt-cargo-bounty-accept-button");
+        }
         DetailsButton.ToolTip = Loc.GetString("adt-cargo-supply-details");
         DetailsButton.OnPressed += _ =>
         {
             SetExpanded(DetailsButton.Pressed);
             OnDetailsToggled?.Invoke(Details.Visible);
         };
-
-        PrintButton.Text = Loc.GetString(bounty.Accepted
-            ? "adt-cargo-bounty-copy-button" : "adt-cargo-bounty-accept-button");
 
         if (!_prototype.Resolve<CargoBountyPrototype>(bounty.Bounty, out var bountyPrototype))
             return;
@@ -113,8 +118,11 @@ public sealed partial class ADTCargoBountyEntry : BoxContainer
         DescriptionLabel.SetMarkup(Loc.GetString("bounty-console-description-label", ("description", Loc.GetString(bountyPrototype.Description))));
         IdLabel.SetMarkup(Loc.GetString("bounty-console-id-label", ("id", bounty.Id)));
 
-        PrintButton.OnPressed += _ => OnLabelButtonPressed?.Invoke();
-        FreezeButton.OnPressed += _ => OnFreezeButtonPressed?.Invoke();
+        if (!_readOnly)
+        {
+            PrintButton.OnPressed += _ => OnLabelButtonPressed?.Invoke();
+            FreezeButton.OnPressed += _ => OnFreezeButtonPressed?.Invoke();
+        }
     }
 
     public void SetExpanded(bool expanded)
@@ -126,6 +134,9 @@ public sealed partial class ADTCargoBountyEntry : BoxContainer
 
     public void SetActionsEnabled(bool allowed, string? reason)
     {
+        if (_readOnly)
+            return;
+
         _canManage = allowed;
         _nextFreezeTextUpdate = TimeSpan.Zero;
         PrintButton.Disabled = !allowed || _deadlineReached;
@@ -136,6 +147,9 @@ public sealed partial class ADTCargoBountyEntry : BoxContainer
 
     private void UpdateFreezeButton()
     {
+        if (_readOnly)
+            return;
+
         var now = _timing.CurTime;
         var remaining = _nextFreezeTime - now;
         var coolingDown = remaining > TimeSpan.Zero;
@@ -169,7 +183,7 @@ public sealed partial class ADTCargoBountyEntry : BoxContainer
         _deadlineReached = remaining <= TimeSpan.Zero;
         TimeLabel.Text = Loc.GetString("adt-cargo-bounty-time-remaining", ("time", FormatTime(remaining)));
         _nextTimeUpdate = _timing.CurTime + TimeSpan.FromSeconds(1);
-        if (_deadlineReached)
+        if (_deadlineReached && !_readOnly)
         {
             PrintButton.Disabled = true;
             FreezeButton.Disabled = true;
@@ -190,7 +204,7 @@ public sealed partial class ADTCargoBountyEntry : BoxContainer
         if (_completionDeadline != null && !_deadlineReached && _timing.CurTime >= _nextTimeUpdate)
             UpdateDeadline();
 
-        if (_timing.RealTime >= _nextFreezeTextUpdate)
+        if (!_readOnly && _timing.RealTime >= _nextFreezeTextUpdate)
             UpdateFreezeButton();
     }
 }

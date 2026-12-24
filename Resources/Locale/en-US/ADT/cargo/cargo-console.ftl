@@ -15,6 +15,7 @@ adt-cargo-bounty-time-format = { $minutes }:{ $seconds }
 adt-cargo-bounty-time-limit = Time limit: { $time }
 adt-cargo-bounty-time-remaining = Time remaining: { $time }
 adt-cargo-bounty-history-notice-failed-label = [color=red]Contract failed: the time limit expired.[/color]
+adt-cargo-bounty-program-name = Cargo requests
 adt-cargo-bounty-console-heading = Corporate requests
 adt-cargo-bounty-risk-bonus = Risk bonus: +{ $percent }%
 adt-cargo-console-catalogue = Supply catalogue

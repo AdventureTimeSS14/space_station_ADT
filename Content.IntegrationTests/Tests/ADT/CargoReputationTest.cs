@@ -730,9 +730,12 @@ public sealed partial class CargoReputationTest : InteractionTest
             bounty = database.Bounties.Single();
             Assert.That(bounty.Accepted, Is.False);
             Assert.That(bounty.CompletionDeadline, Is.Not.Null, "The deadline must start when the request appears.");
-            Assert.That(bounty.TimeLimit, Is.InRange(TimeSpan.FromMinutes(5), TimeSpan.FromMinutes(15)));
-            Assert.That(bounty.CompletionDeadline!.Value,
-                Is.InRange(STiming.CurTime + TimeSpan.FromMinutes(5), STiming.CurTime + TimeSpan.FromMinutes(15)));
+            Assert.That(bounty.TimeLimit, Is.InRange(
+                TimeSpan.FromMinutes(CargoSystem.BountyMinTimeMinutes),
+                TimeSpan.FromMinutes(CargoSystem.BountyMaxTimeMinutes)));
+            Assert.That(bounty.CompletionDeadline!.Value, Is.InRange(
+                STiming.CurTime + TimeSpan.FromMinutes(CargoSystem.BountyMinTimeMinutes),
+                STiming.CurTime + TimeSpan.FromMinutes(CargoSystem.BountyMaxTimeMinutes)));
             if (initialReputation != 0)
                 Assert.That(_cargo.TryAddCargoReputation(station, TestCorporation, initialReputation), Is.True);
             balance = _cargo.GetBalanceFromAccount(station, CargoAccount);
@@ -1640,12 +1643,13 @@ public sealed partial class CargoReputationTest : InteractionTest
     {
         await Server.WaitAssertion(() =>
         {
-            Assert.That(CargoSystem.GetCargoBountyReputationRange(5), Is.EqualTo((110, 120)));
-            Assert.That(CargoSystem.GetCargoBountyReputationRange(6), Is.EqualTo((110, 120)));
-            Assert.That(CargoSystem.GetCargoBountyReputationRange(7), Is.EqualTo((100, 110)));
-            Assert.That(CargoSystem.GetCargoBountyReputationRange(8), Is.EqualTo((90, 100)));
-            Assert.That(CargoSystem.GetCargoBountyReputationRange(9), Is.EqualTo((80, 90)));
-            for (var time = 10; time <= 15; time++)
+            var minTime = CargoSystem.BountyMinTimeMinutes;
+            Assert.That(CargoSystem.GetCargoBountyReputationRange(minTime), Is.EqualTo((110, 120)));
+            Assert.That(CargoSystem.GetCargoBountyReputationRange(minTime + 1), Is.EqualTo((110, 120)));
+            Assert.That(CargoSystem.GetCargoBountyReputationRange(minTime + 2), Is.EqualTo((100, 110)));
+            Assert.That(CargoSystem.GetCargoBountyReputationRange(minTime + 3), Is.EqualTo((90, 100)));
+            Assert.That(CargoSystem.GetCargoBountyReputationRange(minTime + 4), Is.EqualTo((80, 90)));
+            for (var time = CargoSystem.RiskBonusZeroMinutes; time <= CargoSystem.BountyMaxTimeMinutes; time++)
                 Assert.That(CargoSystem.GetCargoBountyReputationRange(time), Is.EqualTo((10, 60)));
         });
     }
@@ -1656,9 +1660,11 @@ public sealed partial class CargoReputationTest : InteractionTest
         await Server.WaitAssertion(() =>
         {
             var prototype = SProtoMan.Index<CargoBountyPrototype>(MaxRewardBountyPrototype);
-            var (timedReward, timedRiskBonus) = CargoSystem.GetCargoBountyReward(prototype, 5);
-            Assert.That(TimeSpan.FromMinutes(5), Is.LessThan(TimeSpan.FromMinutes(10)));
-            Assert.That(timedRiskBonus, Is.EqualTo(ExpectedRiskBonus(TimeSpan.FromMinutes(5))));
+            var minTime = TimeSpan.FromMinutes(CargoSystem.BountyMinTimeMinutes);
+            var (timedReward, timedRiskBonus) = CargoSystem.GetCargoBountyReward(
+                prototype, CargoSystem.BountyMinTimeMinutes);
+            Assert.That(minTime, Is.LessThan(TimeSpan.FromMinutes(CargoSystem.RiskBonusZeroMinutes)));
+            Assert.That(timedRiskBonus, Is.EqualTo(ExpectedRiskBonus(minTime)));
             Assert.That(timedRiskBonus, Is.GreaterThan(0f));
             Assert.That(timedReward, Is.EqualTo(int.MaxValue));
 
@@ -1695,7 +1701,9 @@ public sealed partial class CargoReputationTest : InteractionTest
             Assert.That(database.Bounties.All(bounty => bounty.Bounty.Id == RandomBountyPrototype), Is.True);
             foreach (var bounty in database.Bounties)
                 AssertTimedReputationReward(bounty);
-            Assert.That(database.Bounties.All(bounty => bounty.TimeLimit >= TimeSpan.FromMinutes(5) && bounty.TimeLimit <= TimeSpan.FromMinutes(15)), Is.True);
+            Assert.That(database.Bounties.All(bounty =>
+                bounty.TimeLimit >= TimeSpan.FromMinutes(CargoSystem.BountyMinTimeMinutes) &&
+                bounty.TimeLimit <= TimeSpan.FromMinutes(CargoSystem.BountyMaxTimeMinutes)), Is.True);
             Assert.That(database.Bounties.Select(bounty => bounty.Corporation).Distinct(), Is.SubsetOf(corporations));
             Assert.That(database.Bounties.Take(corporations.Length).Select(bounty => bounty.Corporation),
                 Is.EquivalentTo(corporations), "Reuse the same bounty prototype with different unrepresented corporations.");
@@ -1967,7 +1975,7 @@ public sealed partial class CargoReputationTest : InteractionTest
     private static float ExpectedRiskBonus(TimeSpan timeLimit)
     {
         var timeMinutes = (int) timeLimit.TotalMinutes;
-        return Math.Clamp((10 - timeMinutes) * 0.1f, 0f, 0.5f);
+        return Math.Clamp((CargoSystem.RiskBonusZeroMinutes - timeMinutes) * 0.1f, 0f, 0.5f);
     }
 
     private static int ExpectedReward(CargoBountyPrototype bounty, float riskBonus)

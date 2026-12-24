@@ -10,9 +10,13 @@ namespace Content.Server.Cargo.Systems;
 
 public sealed partial class CargoSystem
 {
+    internal const int BountyMinTimeMinutes = 8;
+    internal const int BountyMaxTimeMinutes = 18;
+    internal const int RiskBonusZeroMinutes = BountyMinTimeMinutes + 5;
+
     internal static (int Reward, float RiskBonus) GetCargoBountyReward(CargoBountyPrototype bounty, int timeMinutes)
     {
-        var riskBonus = Math.Clamp((10 - timeMinutes) * 0.1f, 0f, 0.5f);
+        var riskBonus = Math.Clamp((RiskBonusZeroMinutes - timeMinutes) * 0.1f, 0f, 0.5f);
         var reward = (int) Math.Clamp(Math.Round((double) bounty.Reward * (1d + riskBonus)), 0d, int.MaxValue);
         return (reward, riskBonus);
     }
@@ -21,10 +25,10 @@ public sealed partial class CargoSystem
     {
         return timeMinutes switch
         {
-            <= 6 => (110, 120),
-            7 => (100, 110),
-            8 => (90, 100),
-            9 => (80, 90),
+            <= BountyMinTimeMinutes + 1 => (110, 120),
+            BountyMinTimeMinutes + 2 => (100, 110),
+            BountyMinTimeMinutes + 3 => (90, 100),
+            BountyMinTimeMinutes + 4 => (80, 90),
             _ => (10, 60),
         };
     }
