@@ -49,6 +49,7 @@ public sealed partial class ZombieSystem
 
         _disease.ReplaceAll(ent, disease);
         GrantClassMenu(ent);
+        GrantNightVision(ent);
         DirtyInitialInfected();
     }
 

@@ -1,6 +1,7 @@
 using System.Numerics;
 using Content.Server.ADT.Shadowling;
 using Content.Server.Examine;
+using Content.Shared.ADT.NightVision;
 using Content.Shared.ADT.Shadowling;
 using Content.Shared.ADT.ZombieJump;
 using Content.Shared.ADT.Zombies;
@@ -9,6 +10,7 @@ using Content.Shared.Humanoid;
 using Content.Shared.Maps;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Movement.Systems;
+using Content.Shared.Overlays;
 using Content.Shared.Popups;
 using Content.Shared.StatusEffectNew;
 using Content.Shared.Stunnable;
@@ -30,6 +32,7 @@ public sealed partial class ZombieSystem
     [Dependency] private MovementModStatusSystem _movementMod = default!;
     [Dependency] private SharedEnsnareableSystem _ensnareable = default!;
     [Dependency] private SharedMapSystem _map = default!;
+    [Dependency] private SharedNightVisionSystem _nightVision = default!;
     [Dependency] private SharedStunSystem _stun = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private StatusEffectsSystem _statusEffects = default!;
@@ -54,6 +57,19 @@ public sealed partial class ZombieSystem
         var ui = EnsureComp<UserInterfaceComponent>(ent);
         _ui.SetUi((ent.Owner, ui), ADTZombieClassUiKey.Key, new InterfaceData(ent.Comp.ClassInterface));
         AddClassAction(ent, ent.Comp.ClassAction);
+    }
+
+    private void GrantNightVision(Entity<ZombieComponent> ent)
+    {
+        if (HasComp<OverlayNightVisionComponent>(ent))
+            return;
+
+        _nightVision.DisableDevices(ent);
+
+        var vision = EnsureComp<NightVisionComponent>(ent);
+        _nightVision.SetVision((ent.Owner, vision), ent.Comp.NightVisionShader, ent.Comp.NightVisionEffect, ent.Comp.NightVisionTint, true, true);
+        _nightVision.SetToggleAction((ent.Owner, vision), ent.Comp.NightVisionAction);
+        _nightVision.SetActive((ent.Owner, vision), true);
     }
 
     private void AddClassAction(Entity<ZombieComponent> ent, EntProtoId action)

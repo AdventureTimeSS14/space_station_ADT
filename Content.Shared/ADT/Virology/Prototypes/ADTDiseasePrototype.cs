@@ -165,10 +165,10 @@ public sealed partial class ADTDiseaseSerum
     public FixedPoint2 BloodAmount = 10;
 
     [DataField]
-    public FixedPoint2 Dose = 15;
+    public FixedPoint2 Amount = 75;
 
     [DataField]
-    public int Doses = 3;
+    public FixedPoint2 Dose = 30;
 
     [DataField]
     public FixedPoint2 DispersalAmount;

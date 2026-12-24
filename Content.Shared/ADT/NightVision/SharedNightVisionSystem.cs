@@ -199,6 +199,16 @@ public abstract class SharedNightVisionSystem : EntitySystem
         _actions.SetToggled(item.Comp.Action, true);
     }
 
+    public void DisableDevices(EntityUid user)
+    {
+        var query = EntityQueryEnumerator<NightVisionItemComponent>();
+        while (query.MoveNext(out var uid, out var item))
+        {
+            if (item.User == user)
+                DisableNightVisionItem((uid, item), user, playSound: false);
+        }
+    }
+
     protected virtual void NightVisionChanged(Entity<NightVisionComponent> ent)
     {
     }

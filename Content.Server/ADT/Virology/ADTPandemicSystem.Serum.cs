@@ -155,7 +155,7 @@ public sealed partial class ADTPandemicSystem
 
     private void FillSerums(ADTPandemicBoundUserInterfaceState state, ADTVirusData data, Solution solution)
     {
-        state.CanDisperse = TryGetDispersal(solution, out _);
+        FillDispersal(state, solution);
 
         foreach (var info in state.Diseases)
         {
@@ -197,6 +197,20 @@ public sealed partial class ADTPandemicSystem
         return GetComposition(proto)
             .Take(serum.Components)
             .All(c => solution.GetTotalPrototypeQuantity(c) >= serum.ComponentAmount);
+    }
+
+    private void FillDispersal(ADTPandemicBoundUserInterfaceState state, Solution solution)
+    {
+        foreach (var serum in _proto.EnumeratePrototypes<ADTDiseasePrototype>().SelectMany(p => p.Serums))
+        {
+            var amount = solution.GetTotalPrototypeQuantity(serum.Reagent);
+            if (serum.DispersalAmount <= FixedPoint2.Zero || amount <= FixedPoint2.Zero)
+                continue;
+
+            state.DispersalAmount = amount.Float();
+            state.DispersalRequired = serum.DispersalAmount.Float();
+            return;
+        }
     }
 
     private bool TryGetDispersal(Solution solution, [NotNullWhen(true)] out ADTDiseaseSerum? serum)
@@ -304,11 +318,11 @@ public sealed partial class ADTPandemicSystem
 
     private void SpawnDoses(Entity<ADTPandemicComponent> ent, ADTDiseaseSerum serum)
     {
-        for (var i = 0; i < serum.Doses; i++)
+        for (var left = serum.Amount; left > FixedPoint2.Zero; left -= serum.Dose)
         {
             var bottle = Spawn(ent.Comp.VaccineBottle, _transform.GetMapCoordinates(ent.Owner));
             if (_solution.TryGetDrainableSolution(bottle, out var soln, out _))
-                _solution.TryAddReagent(soln.Value, serum.Reagent.Id, serum.Dose, out _);
+                _solution.TryAddReagent(soln.Value, serum.Reagent.Id, FixedPoint2.Min(left, serum.Dose), out _);
 
             _label.Label(bottle, _proto.Index(serum.Reagent).LocalizedName);
         }
@@ -319,6 +333,10 @@ public sealed partial class ADTPandemicSystem
         var smoke = Spawn(ent.Comp.DispersalSmoke, Transform(ent).Coordinates.SnapToGrid(EntityManager));
         _smoke.StartSmoke(smoke, new Solution(serum.Reagent, ent.Comp.DispersalDose), ent.Comp.DispersalDuration, ent.Comp.DispersalSpread);
         _audio.PlayPvs(ent.Comp.DispersalSound, ent.Owner);
+        StartRelease(ent, smoke, serum);
+
+        var ev = new ADTSerumDispersedEvent(serum);
+        RaiseLocalEvent(ref ev);
     }
 
     private bool TryGetSolution(

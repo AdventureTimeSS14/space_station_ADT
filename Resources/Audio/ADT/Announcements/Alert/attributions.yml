@@ -7,3 +7,8 @@
   license: "CC-BY-SA-3.0"
   copyright: "Sounds by https://github.com/Fluffy-Frontier/FluffySTG"
   source: "https://github.com/Fluffy-Frontier/FluffySTG"
+
+- files: ["violet.ogg"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Taken from SCP - Containment Breach, converted to mono, trimmed and volume adjusted"
+  source: "https://github.com/Regalis11/scpcb/blob/edb8fe0/SFX/Room/LockroomSiren.ogg"

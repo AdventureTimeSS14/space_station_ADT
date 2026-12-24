@@ -88,7 +88,9 @@ public sealed class ADTPandemicBoundUserInterfaceState : BoundUserInterfaceState
 
     public List<ADTPandemicAntibodyInfo> Antibodies = new();
 
-    public bool CanDisperse;
+    public float DispersalAmount;
+
+    public float DispersalRequired;
 
     public List<(string Id, string Name)> SymptomCandidates = new();
 

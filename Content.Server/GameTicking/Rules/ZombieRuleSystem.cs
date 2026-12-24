@@ -64,6 +64,7 @@ public sealed partial class ZombieRuleSystem : GameRuleSystem<ZombieRuleComponen
         ref RoundEndTextAppendEvent args)
     {
         base.AppendRoundEndText(uid, component, gameRule, ref args);
+        AppendSerumText(component, ref args); // ADT-Tweak
 
         // This is just the general condition thing used for determining the win/lose text
         var fraction = GetInfectedFraction(true, true);

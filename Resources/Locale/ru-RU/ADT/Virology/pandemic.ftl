@@ -64,6 +64,7 @@ adt-pandemic-serum-recipe =
        *[other] компонентов
     } по { $amount } ед. и { $blood } ед. заражённой крови
 adt-pandemic-serum-create = Создать
-adt-pandemic-serum-disperse = Распылить сыворотку
+adt-pandemic-serum-disperse = Распылить сыворотку ({ $amount } из { $required } ед.)
 adt-pandemic-dispersal-started = ПанД.Е.М.И.К готовится выпустить облако сыворотки.
 adt-pandemic-dispersal-announcement = Начата подготовка к распылению сыворотки рядом с локацией { $location }. Распыление начнётся через { $seconds } секунд.
+adt-pandemic-release-felt = Сыворотка проникает в вашу кровь.

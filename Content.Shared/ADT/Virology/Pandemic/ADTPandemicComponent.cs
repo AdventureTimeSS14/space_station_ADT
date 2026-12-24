@@ -40,6 +40,9 @@ public sealed partial class ADTPandemicComponent : Component
     public LocId DispersalSender = "adt-pandemic-title";
 
     [DataField]
+    public LocId ReleaseMessage = "adt-pandemic-release-felt";
+
+    [DataField]
     public float DispersalDuration = 30f;
 
     [DataField]

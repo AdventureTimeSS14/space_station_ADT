@@ -40,12 +40,12 @@
   serums:
   - reagent: Ambuzol
     components: 3
-    dose: 15
-    doses: 3
+    amount: 75
+    dose: 30
   - reagent: AmbuzolPlus
     components: 6
-    dose: 5
-    doses: 3
+    amount: 15
+    dose: 30
     dispersalAmount: 60
   stages:
   - minStage: 2

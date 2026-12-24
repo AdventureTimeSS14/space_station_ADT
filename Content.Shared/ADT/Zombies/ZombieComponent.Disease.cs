@@ -20,6 +20,18 @@ public sealed partial class ZombieComponent
     public string ClassInterface = "ADTZombieClassBoundUserInterface";
 
     [DataField]
+    public string NightVisionShader = "ADTModernNightVisionShaderMedium";
+
+    [DataField]
+    public EntProtoId NightVisionEffect = "ADTEffectNightVisionVampireStrong";
+
+    [DataField]
+    public EntProtoId NightVisionAction = "ADTActionToggleNightVision";
+
+    [DataField]
+    public Color NightVisionTint = Color.FromHex("#a6c77f");
+
+    [DataField]
     public List<string> CureResetComponents = new()
     {
         "ADTDarkStealth",
@@ -33,6 +45,7 @@ public sealed partial class ZombieComponent
         "LightDetection",
         "MeleeWeapon",
         "MovementSpeedModifier",
+        "NightVision",
         "NpcFactionMember",
         "Prying",
         "ReplacementAccent",

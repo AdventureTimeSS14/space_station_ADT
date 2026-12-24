@@ -149,6 +149,8 @@ public sealed partial class ADTPandemicSystem : EntitySystem
     {
         base.Update(frameTime);
 
+        UpdateReleases();
+
         var query = EntityQueryEnumerator<ADTPandemicComponent>();
         while (query.MoveNext(out var uid, out var comp))
         {
@@ -238,8 +240,8 @@ public sealed partial class ADTPandemicSystem : EntitySystem
         var data = ADTDiseaseSystem.FindVirusData(solution, out var carrier);
         if (data == null)
         {
-            state.CanDisperse = TryGetDispersal(solution, out _);
-            if (!state.CanDisperse)
+            FillDispersal(state, solution);
+            if (state.DispersalAmount <= 0f)
                 state.ErrorMessage = "adt-pandemic-error-no-blood";
 
             _ui.SetUiState(ent.Owner, ADTPandemicUiKey.Key, state);

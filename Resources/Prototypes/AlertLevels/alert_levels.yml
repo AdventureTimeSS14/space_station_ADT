@@ -49,7 +49,10 @@
   name: alert-level-violet
   announcement: alert-level-violet-announcement
   instructions: alert-level-violet-instructions
-  sound: /Audio/Misc/notice1.ogg
+  sound:
+    path: /Audio/ADT/Announcements/Alert/violet.ogg # ADT-Tweak
+    params:
+      volume: -3 # ADT-Tweak
   color: Violet
   emergencyLightColor: Violet
   forceEnableEmergencyLights: true

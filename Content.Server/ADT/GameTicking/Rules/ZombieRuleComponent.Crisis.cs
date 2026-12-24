@@ -20,7 +20,10 @@ public sealed partial class ZombieRuleComponent
     public LocId ContainedMessage = "adt-zombie-crisis-contained";
 
     [DataField]
-    public ProtoId<AlertLevelPrototype> ContainedAlertLevel = "Green";
+    public LocId SerumReleasedMessage = "adt-zombie-crisis-serum-released";
+
+    [DataField]
+    public ProtoId<AlertLevelPrototype> UnlockedAlertLevel = "Violet";
 
     [DataField]
     public LocId QuarantineReason = "adt-zombie-crisis-shuttle-blocked";
@@ -42,6 +45,9 @@ public sealed partial class ZombieRuleComponent
 
     [ViewVariables]
     public bool Quarantine;
+
+    [ViewVariables]
+    public bool SerumReleased;
 }
 
 [DataDefinition]

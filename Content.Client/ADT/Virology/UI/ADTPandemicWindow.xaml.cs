@@ -56,8 +56,11 @@ public sealed partial class ADTPandemicWindow : DefaultWindow
         ClearButton.Disabled = !state.HasBeaker;
         EjectButton.Visible = !state.ReadOnly;
         ClearButton.Visible = !state.ReadOnly;
-        DisperseButton.Visible = state.CanDisperse;
-        DisperseButton.Disabled = state.Busy;
+        DisperseButton.Visible = state.DispersalAmount > 0f;
+        DisperseButton.Disabled = state.Busy || state.DispersalAmount < state.DispersalRequired;
+        DisperseButton.Text = Loc.GetString("adt-pandemic-serum-disperse",
+            ("amount", state.DispersalAmount),
+            ("required", state.DispersalRequired));
 
         DnaLabel.Text = state.HasBeaker && state.BloodDna.Length > 0
             ? Loc.GetString("adt-pandemic-dna", ("dna", state.BloodDna))
@@ -319,24 +322,17 @@ public sealed partial class ADTPandemicWindow : DefaultWindow
 
         foreach (var serum in disease.Serums)
         {
-            var row = new BoxContainer
+            var recipe = new RichTextLabel
             {
-                Orientation = LayoutOrientation.Horizontal,
                 HorizontalExpand = true,
-                SeparationOverride = 4,
-            };
-
-            row.AddChild(new Label
-            {
-                Text = Loc.GetString("adt-pandemic-serum-recipe",
-                    ("name", serum.Name),
-                    ("count", serum.Components),
-                    ("amount", serum.ComponentAmount),
-                    ("blood", serum.BloodAmount)),
                 StyleClasses = { "LabelSubText" },
-                HorizontalExpand = true,
-            });
-            box.AddChild(row);
+            };
+            recipe.SetMessage(Loc.GetString("adt-pandemic-serum-recipe",
+                ("name", serum.Name),
+                ("count", serum.Components),
+                ("amount", serum.ComponentAmount),
+                ("blood", serum.BloodAmount)));
+            box.AddChild(recipe);
 
             if (!serum.CanSynthesize)
                 continue;
@@ -345,12 +341,13 @@ public sealed partial class ADTPandemicWindow : DefaultWindow
             {
                 Text = Loc.GetString("adt-pandemic-serum-create"),
                 Disabled = busy,
+                HorizontalAlignment = HAlignment.Left,
             };
 
             var diseaseIndex = disease.Index;
             var serumIndex = serum.Index;
             createButton.OnPressed += _ => OnSynthesizeSerum?.Invoke(diseaseIndex, serumIndex);
-            row.AddChild(createButton);
+            box.AddChild(createButton);
         }
     }
 }

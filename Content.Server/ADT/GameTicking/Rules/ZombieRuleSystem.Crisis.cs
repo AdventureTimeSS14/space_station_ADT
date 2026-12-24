@@ -22,6 +22,44 @@ public sealed partial class ZombieRuleSystem
     private void InitializeCrisis()
     {
         SubscribeLocalEvent<CommunicationConsoleCallShuttleAttemptEvent>(OnShuttleCallAttempt);
+        SubscribeLocalEvent<ADTSerumDispersedEvent>(OnSerumDispersed);
+    }
+
+    private void OnSerumDispersed(ref ADTSerumDispersedEvent ev)
+    {
+        var query = QueryActiveRules();
+        while (query.MoveNext(out _, out _, out var zombies, out _))
+        {
+            if (zombies.SerumReleased || zombies.CrisisStage == 0)
+                continue;
+
+            if (!ProtoMan.Index(zombies.Disease).Serums.Contains(ev.Serum))
+                continue;
+
+            zombies.SerumReleased = true;
+            EndCrisis(zombies, zombies.SerumReleasedMessage);
+        }
+    }
+
+    private void EndCrisis(ZombieRuleComponent comp, LocId message)
+    {
+        comp.Quarantine = false;
+        AnnounceCrisis(comp, message, Color.LimeGreen, null, null);
+
+        foreach (var station in _station.GetStations())
+        {
+            if (!TryComp<AlertLevelComponent>(station, out var alert) || !alert.IsLevelLocked)
+                continue;
+
+            if (comp.CrisisStages.Any(s => s.AlertLevel == alert.CurrentAlertLevel))
+                _alertLevel.SetLevel((station, alert), comp.UnlockedAlertLevel, playSound: false, force: true);
+        }
+    }
+
+    private void AppendSerumText(ZombieRuleComponent comp, ref RoundEndTextAppendEvent args)
+    {
+        if (comp.SerumReleased)
+            args.AddLine(Loc.GetString("adt-zombie-round-end-serum"));
     }
 
     private void OnShuttleCallAttempt(ref CommunicationConsoleCallShuttleAttemptEvent ev)
@@ -46,7 +84,7 @@ public sealed partial class ZombieRuleSystem
 
     private void UpdateCrisis(ZombieRuleComponent comp)
     {
-        if (GameTicker.RunLevel != GameRunLevel.InRound || _emergency.EmergencyShuttleArrived)
+        if (GameTicker.RunLevel != GameRunLevel.InRound || _emergency.EmergencyShuttleArrived || comp.SerumReleased)
             return;
 
         var fraction = GetInfectedFraction(false);
@@ -65,8 +103,7 @@ public sealed partial class ZombieRuleSystem
         else if (comp.CrisisStage > 0 && fraction <= 0 && !HasInfectedCrew(comp.Disease))
         {
             comp.CrisisStage = 0;
-            comp.Quarantine = false;
-            AnnounceCrisis(comp, comp.ContainedMessage, Color.LimeGreen, comp.ContainedAlertLevel, null);
+            EndCrisis(comp, comp.ContainedMessage);
         }
 
         if (comp.Quarantine && (fraction < comp.QuarantineLiftFraction || _timing.CurTime >= comp.QuarantineEnd))
@@ -105,21 +142,21 @@ public sealed partial class ZombieRuleSystem
     {
         foreach (var station in _station.GetStations())
         {
+            var changed = alertLevel != null
+                && TryComp<AlertLevelComponent>(station, out var alert)
+                && alert.CurrentAlertLevel != alertLevel
+                && (!alert.IsLevelLocked || comp.CrisisStages.Any(s => s.AlertLevel == alert.CurrentAlertLevel));
+
             _chat.DispatchStationAnnouncement(
                 station,
                 Loc.GetString(message),
                 Loc.GetString(comp.CrisisSender),
-                playDefaultSound: sound != null || alertLevel == null,
+                playDefaultSound: sound != null || !changed,
                 announcementSound: sound,
                 colorOverride: color);
 
-            if (alertLevel is not { } level || !TryComp<AlertLevelComponent>(station, out var alert))
-                continue;
-
-            if (alert.IsLevelLocked && comp.CrisisStages.All(s => s.AlertLevel != alert.CurrentAlertLevel))
-                continue;
-
-            _alertLevel.SetLevel((station, alert), level, playSound: sound == null, force: true);
+            if (changed && alertLevel is { } level)
+                _alertLevel.SetLevel(station, level, playSound: sound == null, force: true);
         }
     }
 

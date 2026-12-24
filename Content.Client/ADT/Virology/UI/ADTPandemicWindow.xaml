@@ -19,7 +19,6 @@
             <Label Name="StatusLabel" Text="" StyleClasses="LabelSubText" HorizontalExpand="True"/>
             <Button Name="DisperseButton"
                     Access="Public"
-                    Text="{Loc 'adt-pandemic-serum-disperse'}"
                     Visible="False"/>
         </BoxContainer>
         <Label Text="{Loc 'adt-pandemic-diseases-header'}" StyleClasses="LabelKeyText"/>
@@ -28,7 +27,7 @@
                 <PanelContainer.PanelOverride>
                     <gfx:StyleBoxFlat BackgroundColor="#1b1b1e"/>
                 </PanelContainer.PanelOverride>
-                <BoxContainer Name="DiseasesContainer" Orientation="Vertical" HorizontalExpand="True" SeparationOverride="4"/>
+                <BoxContainer Name="DiseasesContainer" Orientation="Vertical" HorizontalExpand="True" SeparationOverride="4" Margin="6 4"/>
             </PanelContainer>
         </ScrollContainer>
         <Label Text="{Loc 'adt-pandemic-antibodies-header'}" StyleClasses="LabelKeyText"/>
@@ -37,7 +36,7 @@
                 <PanelContainer.PanelOverride>
                     <gfx:StyleBoxFlat BackgroundColor="#1b1b1e"/>
                 </PanelContainer.PanelOverride>
-                <BoxContainer Name="AntibodiesContainer" Orientation="Vertical" HorizontalExpand="True" SeparationOverride="4"/>
+                <BoxContainer Name="AntibodiesContainer" Orientation="Vertical" HorizontalExpand="True" SeparationOverride="4" Margin="6 4"/>
             </PanelContainer>
         </ScrollContainer>
     </BoxContainer>

@@ -32,6 +32,7 @@ public sealed partial class ZombieSystem
 
         _npc.SleepNPC(ent);
         RemComp<ZombieComponent>(ent);
+        _nightVision.DisableDevices(ent);
         ResetComponents(ent, prototype, zombie.CureResetComponents);
 
         if (prototype.TryComp<DamageableComponent>(out var damageable, Factory))
