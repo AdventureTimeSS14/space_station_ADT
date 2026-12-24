@@ -113,7 +113,7 @@ public sealed partial class RespiratorSystem : EntitySystem
 
             UpdateSaturation(uid, (float)respirator.UpdateInterval.TotalSeconds * multiplier, respirator);
             // ADT tweak end
-            if (!_mobState.IsIncapacitated(uid) && !(TryComp<PullableComponent>(uid, out var pullable) && TryComp<GrabIntentComponent>(pullable.Puller, out var grabIntent) && grabIntent.GrabStage == GrabStage.Suffocate)) // cannot breathe in crit. // ADT grab tweak
+            if (!_mobState.IsIncapacitated(uid) && !(TryComp<PullableComponent>(uid, out var pullable) && TryComp<GrabIntentComponent>(pullable.Puller, out var grabIntent) && grabIntent.GrabStage == GrabStage.Suffocate) && !IsBreathBlocked(uid)) // cannot breathe in crit. // ADT grab tweak
             {
                 switch (respirator.Status)
                 {

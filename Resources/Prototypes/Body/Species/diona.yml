@@ -75,6 +75,8 @@
   - type: ADTBones # ADT-Tweak
     canBreak: false
   # ADT-Tweak start
+  - type: ADTBloodType
+    species: Diona
   - type: MobThresholds
     thresholds:
       0: Alive

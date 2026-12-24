@@ -309,3 +309,11 @@
   parent: BorgBatteryNone
   id: ADTSiliconBatteryNone
   clientHandled: false
+
+- type: alert
+  id: ADTApnea
+  icons:
+  - sprite: /Textures/ADT/Interface/Alerts/apnea.rsi
+    state: icon
+  name: alerts-adt-apnea-name
+  description: alerts-adt-apnea-desc

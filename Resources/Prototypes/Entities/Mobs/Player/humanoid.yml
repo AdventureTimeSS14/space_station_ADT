@@ -532,6 +532,11 @@
   id: CBURNAgent
   parent: EventHumanoidCentcomm
   components:
+    # ADT-Tweak-Start
+    - type: ADTVirusImmune
+      absolute: true
+    - type: ZombieImmune
+    # ADT-Tweak-End
     - type: Loadout
       prototypes: [ADTCBURNGear] # ADT tweak
       # roleLoadout: [ RoleSurvivalEVA ] # ADT tweak

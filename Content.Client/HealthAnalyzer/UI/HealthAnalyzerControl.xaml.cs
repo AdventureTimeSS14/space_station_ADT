@@ -132,6 +132,7 @@ public sealed partial class HealthAnalyzerControl : BoxContainer
         }
 
         // ADT-Tweak-Start
+        UpdateBloodType(state.BloodType);
         bool allergic = _entityManager.HasComponent<AllergicComponent>(target.Value);
         AllergyText.Visible = allergic;
         // ADT-Tweak-End

@@ -58,6 +58,8 @@ public sealed class BankCardSystem : EntitySystem
     [Dependency] private IConfigurationManager _configManager = default!;
     [Dependency] private AccessReaderSystem _accessReader = default!;
 
+    private static readonly TimeSpan PinRetryDelay = TimeSpan.FromSeconds(1);
+
     private SalaryPrototype _salaries = default!;
     private readonly List<BankAccount> _accounts = new();
     private readonly Dictionary<string, ProtoId<CargoAccountPrototype>> _jobDepartments = new();
@@ -702,6 +704,18 @@ public sealed class BankCardSystem : EntitySystem
     {
         account = _accounts.FirstOrDefault(x => x.AccountId == accountId);
         return account != null;
+    }
+
+    public bool CheckPin(BankAccount account, int pin, ref TimeSpan nextAttempt)
+    {
+        if (_timing.CurTime < nextAttempt)
+            return false;
+
+        if (account.AccountPin == pin)
+            return true;
+
+        nextAttempt = _timing.CurTime + PinRetryDelay;
+        return false;
     }
 
     public IReadOnlyList<BankAccount> GetAllAccounts() => _accounts;

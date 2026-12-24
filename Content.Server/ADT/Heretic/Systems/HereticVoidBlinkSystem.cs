@@ -44,6 +44,7 @@ public sealed partial class HereticVoidBlinkSystem : EntitySystem
 
     private const float BlinkDamage = 15f;
     private const float BlinkRadius = 1.5f;
+    private const float MaxRequestRange = 25f;
     private const float KnockdownTime = 2f;
     private static readonly TimeSpan BlinkCooldown = TimeSpan.FromSeconds(10);
     private static readonly TimeSpan ConduitBlinkCooldown = TimeSpan.FromSeconds(30);
@@ -70,7 +71,18 @@ public sealed partial class HereticVoidBlinkSystem : EntitySystem
         var target = GetEntity(msg.Target);
         var coords = GetCoordinates(msg.Coordinates);
 
+        if (!IsInRequestRange(user, coords))
+            return;
+
+        if (TerminatingOrDeleted(target) || !IsInRequestRange(user, Transform(target).Coordinates))
+            target = EntityUid.Invalid;
+
         BlinkToBestTarget(user, target, coords);
+    }
+
+    private bool IsInRequestRange(EntityUid user, EntityCoordinates coords)
+    {
+        return coords.IsValid(EntityManager) && _xform.InRange(Transform(user).Coordinates, coords, MaxRequestRange);
     }
 
     private void OnAltVerbs(Entity<HereticCombatMarkComponent> ent, ref GetVerbsEvent<AlternativeVerb> args)

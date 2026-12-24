@@ -358,6 +358,21 @@
       min: 600
       max: 900
   - type: ZombieRule
+    # ADT-Tweak-Start
+    crisisStages:
+    - fraction: 0.1
+      message: adt-zombie-crisis-outbreak
+      alertLevel: Violet
+    - fraction: 0.2
+      message: adt-zombie-crisis-quarantine
+      quarantine: true
+      sound:
+        path: /Audio/Announcements/outbreak7.ogg
+    - fraction: 0.45
+      message: adt-zombie-crisis-critical
+      alertLevel: Gamma
+      revealComponents: 1
+    # ADT-Tweak-End
   - type: AntagSelection
     antags:
     - !type:LinearAntagCount

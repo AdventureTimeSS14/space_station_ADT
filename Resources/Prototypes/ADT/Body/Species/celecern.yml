@@ -152,6 +152,8 @@
   - BaseSpeciesMobOrganic
   id: MobCelecern
   components:
+  - type: ADTBloodType
+    species: Celecern
   - type: Wagging
   - type: Speech
     speechSounds: Lizard

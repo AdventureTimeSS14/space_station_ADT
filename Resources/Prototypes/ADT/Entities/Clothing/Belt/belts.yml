@@ -99,6 +99,17 @@
     sprite: ADT/Clothing/Belt/medical_security_belt.rsi
 
 - type: entity
+  parent: ADTClothingBeltMedicalSecurity
+  id: ADTClothingBeltMedicalSecurityWebbing
+  name: medical-security belt
+  description: Special medical-security belt.
+  components:
+  - type: Sprite
+    sprite: ADT/Clothing/Belt/medical_security_belt_webbing.rsi
+  - type: Clothing
+    sprite: ADT/Clothing/Belt/medical_security_belt_webbing.rsi
+
+- type: entity
   parent: [ClothingBeltBase, ClothingSlotBase]
   id: ADTClothingBeltSheathOCK
   name: sabre sheath OCK

@@ -34,4 +34,4 @@ public sealed partial class ZombieJumpComponent : Component
     [DataField(customTypeSerializer: typeof(TimeOffsetSerializer)), AutoNetworkedField]
     public TimeSpan NextJumpTime;
 }
-public sealed partial class ZombieJumpEvent : InstantActionEvent;
+public sealed partial class ZombieJumpEvent : WorldTargetActionEvent;
