@@ -57,7 +57,7 @@ public sealed partial class ZombieJumpAttackOperator : HTNOperator
             return;
         }
 
-        _jumpSystem.ExecuteJump(owner, jumpComp);
+        _jumpSystem.TryJump((owner, jumpComp), targetXform.Coordinates);
         blackboard.SetValue("LastJumpTime", _gameTiming.CurTime.TotalSeconds);
     }
 

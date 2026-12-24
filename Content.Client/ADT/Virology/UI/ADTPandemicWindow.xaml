@@ -15,7 +15,13 @@
                     Text="{Loc 'adt-pandemic-eject-button'}"
                     StyleClasses="OpenLeft"/>
         </BoxContainer>
-        <Label Name="StatusLabel" Text="" StyleClasses="LabelSubText"/>
+        <BoxContainer Orientation="Horizontal" SeparationOverride="4">
+            <Label Name="StatusLabel" Text="" StyleClasses="LabelSubText" HorizontalExpand="True"/>
+            <Button Name="DisperseButton"
+                    Access="Public"
+                    Text="{Loc 'adt-pandemic-serum-disperse'}"
+                    Visible="False"/>
+        </BoxContainer>
         <Label Text="{Loc 'adt-pandemic-diseases-header'}" StyleClasses="LabelKeyText"/>
         <ScrollContainer HScrollEnabled="False" HorizontalExpand="True" VerticalExpand="True" MinSize="0 220">
             <PanelContainer VerticalExpand="True">

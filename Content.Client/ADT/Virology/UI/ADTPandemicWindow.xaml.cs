@@ -17,6 +17,8 @@ public sealed partial class ADTPandemicWindow : DefaultWindow
     public event Action<int>? OnCreateCulture;
     public event Action<int>? OnCreateVaccine;
     public event Action<int>? OnPrintForm;
+    public event Action<int>? OnScanSerum;
+    public event Action<int, int>? OnSynthesizeSerum;
     public event Action<int>? OnRequestSymptoms;
     public event Action<int, string>? OnAddSymptom;
     public event Action<int, string>? OnRemoveSymptom;
@@ -54,6 +56,8 @@ public sealed partial class ADTPandemicWindow : DefaultWindow
         ClearButton.Disabled = !state.HasBeaker;
         EjectButton.Visible = !state.ReadOnly;
         ClearButton.Visible = !state.ReadOnly;
+        DisperseButton.Visible = state.CanDisperse;
+        DisperseButton.Disabled = state.Busy;
 
         DnaLabel.Text = state.HasBeaker && state.BloodDna.Length > 0
             ? Loc.GetString("adt-pandemic-dna", ("dna", state.BloodDna))
@@ -155,7 +159,23 @@ public sealed partial class ADTPandemicWindow : DefaultWindow
             header.AddChild(renameButton);
         }
 
-        if (!state.ReadOnly)
+        if (!state.ReadOnly && disease.Serums.Count > 0)
+        {
+            var scanText = "adt-pandemic-scan";
+            if (disease.Components.Count >= disease.ScanLimit)
+                scanText = "adt-pandemic-scan-done";
+            else if (!disease.CanScan)
+                scanText = "adt-pandemic-scan-studied";
+
+            var scanButton = new Button
+            {
+                Text = Loc.GetString(scanText),
+                Disabled = state.Busy || !disease.CanScan,
+            };
+            scanButton.OnPressed += _ => OnScanSerum?.Invoke(index);
+            header.AddChild(scanButton);
+        }
+        else if (!state.ReadOnly)
         {
             var cultureButton = new Button
             {
@@ -205,6 +225,9 @@ public sealed partial class ADTPandemicWindow : DefaultWindow
                 ("value", Loc.GetString(disease.CanImmunity ? "adt-pandemic-present" : "adt-pandemic-absent"))),
             StyleClasses = { "LabelSubText" },
         });
+
+        if (disease.Serums.Count > 0)
+            AddSerums(box, disease, state.Busy);
 
         if (!disease.IsAdvance)
             return box;
@@ -279,5 +302,55 @@ public sealed partial class ADTPandemicWindow : DefaultWindow
         }
 
         return box;
+    }
+
+    private void AddSerums(BoxContainer box, ADTPandemicDiseaseInfo disease, bool busy)
+    {
+        box.AddChild(new Label
+        {
+            Text = Loc.GetString("adt-pandemic-serum-composition", ("known", disease.Components.Count), ("limit", disease.ScanLimit)),
+            StyleClasses = { "LabelSubText" },
+        });
+
+        foreach (var component in disease.Components)
+        {
+            box.AddChild(new Label { Text = component });
+        }
+
+        foreach (var serum in disease.Serums)
+        {
+            var row = new BoxContainer
+            {
+                Orientation = LayoutOrientation.Horizontal,
+                HorizontalExpand = true,
+                SeparationOverride = 4,
+            };
+
+            row.AddChild(new Label
+            {
+                Text = Loc.GetString("adt-pandemic-serum-recipe",
+                    ("name", serum.Name),
+                    ("count", serum.Components),
+                    ("amount", serum.ComponentAmount),
+                    ("blood", serum.BloodAmount)),
+                StyleClasses = { "LabelSubText" },
+                HorizontalExpand = true,
+            });
+            box.AddChild(row);
+
+            if (!serum.CanSynthesize)
+                continue;
+
+            var createButton = new Button
+            {
+                Text = Loc.GetString("adt-pandemic-serum-create"),
+                Disabled = busy,
+            };
+
+            var diseaseIndex = disease.Index;
+            var serumIndex = serum.Index;
+            createButton.OnPressed += _ => OnSynthesizeSerum?.Invoke(diseaseIndex, serumIndex);
+            row.AddChild(createButton);
+        }
     }
 }

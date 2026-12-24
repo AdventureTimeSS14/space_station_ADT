@@ -34,6 +34,14 @@ public sealed class ADTPandemicDiseaseInfo
 
     public bool IsAdvance;
 
+    public bool CanScan;
+
+    public int ScanLimit;
+
+    public List<string> Components = new();
+
+    public List<ADTPandemicSerumInfo> Serums = new();
+
     public List<(string Id, string Name)> Symptoms = new();
 }
 
@@ -45,6 +53,22 @@ public sealed class ADTPandemicAntibodyInfo
     public string Name = string.Empty;
 
     public bool CanVaccine;
+}
+
+[Serializable, NetSerializable]
+public sealed class ADTPandemicSerumInfo
+{
+    public int Index;
+
+    public string Name = string.Empty;
+
+    public int Components;
+
+    public float ComponentAmount;
+
+    public float BloodAmount;
+
+    public bool CanSynthesize;
 }
 
 [Serializable, NetSerializable]
@@ -63,6 +87,8 @@ public sealed class ADTPandemicBoundUserInterfaceState : BoundUserInterfaceState
     public List<ADTPandemicDiseaseInfo> Diseases = new();
 
     public List<ADTPandemicAntibodyInfo> Antibodies = new();
+
+    public bool CanDisperse;
 
     public List<(string Id, string Name)> SymptomCandidates = new();
 
@@ -115,6 +141,23 @@ public sealed class ADTPandemicCreateVaccineMessage : BoundUserInterfaceMessage
         Index = index;
     }
 }
+
+[Serializable, NetSerializable]
+public sealed class ADTPandemicScanSerumMessage(int index) : BoundUserInterfaceMessage
+{
+    public readonly int Index = index;
+}
+
+[Serializable, NetSerializable]
+public sealed class ADTPandemicSynthesizeSerumMessage(int disease, int serum) : BoundUserInterfaceMessage
+{
+    public readonly int Disease = disease;
+
+    public readonly int Serum = serum;
+}
+
+[Serializable, NetSerializable]
+public sealed class ADTPandemicDisperseSerumMessage : BoundUserInterfaceMessage;
 
 [Serializable, NetSerializable]
 public sealed class ADTPandemicPrintFormMessage : BoundUserInterfaceMessage

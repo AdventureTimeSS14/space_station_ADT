@@ -8,13 +8,27 @@ namespace Content.Shared.ADT.Virology;
 [ImplicitDataDefinitionForInheritors, Serializable, NetSerializable]
 public sealed partial class ADTVirusData : ReagentData
 {
-    [DataField]
-    [ViewVariables(VVAccess.ReadWrite)]
-    public List<ADTDisease> Diseases = new();
+    [NonSerialized]
+    private List<ADTDisease>? _diseases;
+
+    [NonSerialized]
+    private HashSet<string>? _resistances;
 
     [DataField]
     [ViewVariables(VVAccess.ReadWrite)]
-    public HashSet<string> Resistances = new();
+    public List<ADTDisease> Diseases
+    {
+        get => _diseases ??= new List<ADTDisease>();
+        set => _diseases = value;
+    }
+
+    [DataField]
+    [ViewVariables(VVAccess.ReadWrite)]
+    public HashSet<string> Resistances
+    {
+        get => _resistances ??= new HashSet<string>();
+        set => _resistances = value;
+    }
 
     [ViewVariables]
     public string DiseaseIds => string.Join(", ", Diseases.Select(d => d.GetId()));
