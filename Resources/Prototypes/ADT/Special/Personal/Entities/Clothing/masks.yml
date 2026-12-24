@@ -60,7 +60,7 @@
 #Kirill1004
 - type: entity
   parent: ClothingMaskGasSecurity
-  id: ADTClothingMaskKirill1004BlueShield
+  id: ADTClothingMaskBlueShieldKirill1004
   name: black combat gas mask officer “BlueShield”
   description: A high‑strength breathing mask with the option to connect to a breathing cylinder.
   suffix: Personal, Kirill1004

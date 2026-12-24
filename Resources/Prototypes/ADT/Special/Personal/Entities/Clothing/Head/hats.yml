@@ -278,7 +278,7 @@
 #Kirill1004
 - type: entity
   parent: ADTSponsorClothingHeadBase
-  id: ADTClothingHandsKirill1004BeretBlueshield
+  id: ADTClothingHeadBeretBlueshieldKirill1004
   name: officer’s beret “BlueShield”
   description: A gray beret with the badge of the “BlueShield” unit.
   suffix: Personal, Kirill1004
@@ -291,7 +291,7 @@
 
 - type: entity
   parent: ADTSponsorClothingHeadBase
-  id: ADTClothingHandsKirill1004CapBlueshield
+  id: ADTClothingHeadCapBlueshieldKirill1004
   name: officer cap “BlueShield”
   description: You’re clearly an elite security guard.
   suffix: Personal, Kirill1004

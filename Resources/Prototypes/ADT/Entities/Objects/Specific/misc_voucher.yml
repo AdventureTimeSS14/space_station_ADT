@@ -48,6 +48,9 @@
     - WeaponTonfaBlueshield
     typeDropPlace: ThisPlace
     typeDrop: Rocket
+  - type: Construction
+    graph: ADTBlueShieldVoucherTransforms
+    node: icon
 
 - type: entity
   parent: BaseItem

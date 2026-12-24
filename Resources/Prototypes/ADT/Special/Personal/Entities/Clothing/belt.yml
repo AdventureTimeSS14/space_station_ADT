@@ -369,7 +369,7 @@
 #Kirill1004
 - type: entity
   parent: ADTClothingBeltMedicalSecurity
-  id: ADTClothingBeltKirill1004BlueShield
+  id: ADTClothingBeltBlueShieldKirill1004
   name: webbing officer “BlueShield”
   description: A set of pouches and pockets for various magazines, as well as containers.
   suffix: Personal, Kirill1004

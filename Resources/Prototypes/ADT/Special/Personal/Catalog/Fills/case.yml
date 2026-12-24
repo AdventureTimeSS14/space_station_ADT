@@ -469,7 +469,7 @@
         - id: ADTClothingShoesGlide
         - id: ADTClothingUnderwearGlide
         - id: ADTSpawnCubeGlideBelt
-  
+
 - type: entity
   id: ADTBriefcaseBrownBlueShieldKirill1004
   name: climber briefcase
@@ -482,11 +482,12 @@
         children:
         - id: ADTClothingOuterArmorKirill1004BlueShield
         - id: ADTClothingMaskKirill1004BlueShield
-        - id: ADTClothingHandsKirill1004BeretBlueshield
-        - id: ADTClothingHandsKirill1004CapBlueshield
+        - id: ADTClothingHeadBeretBlueshieldKirill1004
+        - id: ADTClothingHeadCapBlueshieldKirill1004
         - id: ADTClothingEyesHudKirill1004Blueshield
         - id: ADTClothingNeckKirill1004BlueShield
         - id: ADTBlueshieldVoucherKirill1004
+        - id: ADTSpawnCubeKirill1004Belt
 
 - type: entity
   parent: ADTBlueshieldVoucher
@@ -501,6 +502,9 @@
     - ADTDevilsHardsuitKirill1004
     typeDropPlace: ThisPlace
     typeDrop: Rocket
+  - type: Construction
+    graph: ADTBlueShieldVoucherTransforms
+    node: target
 
 - type: thiefBackpackSet
   id: ADTDevilsModsuitKirill1004

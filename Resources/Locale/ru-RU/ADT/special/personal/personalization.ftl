@@ -1480,47 +1480,47 @@ ent-ADTClothingHandsSadBoiArmChairs = золотые цепи
     .desc = Выглядят конечно стильно, но очень непрактично, когда дело касается работы. Только с набитыми руками можно работать вместе с таким ограничителями.
     .suffix = { "Именное, sad_boi1337" }
 
-ent-ADTClothingHandsKirill1004BeretBlueshield = берет офицера "Синий Щит"
+ent-ADTClothingHeadBeretBlueshieldKirill1004 = берет офицера "Синий Щит"
     .desc = Серый берет с кокардой подразделения "Синий Щит".
     .suffix = { "Именное, Kirill1004" }
 
-ent-ADTClothingHandsKirill1004CapBlueshield = фуражка офицера "Синий Щит"
+ent-ADTClothingHeadCapBlueshieldKirill1004 = фуражка офицера "Синий Щит"
     .desc = Ты явно элитный охранник.
     .suffix = { "Именное, Kirill1004" }
 
-ent-ADTClothingNeckKirill1004BlueShield = наплечная мантия Офицера "Синий Щит"
+ent-ADTClothingNeckBlueShieldKirill1004 = наплечная мантия Офицера "Синий Щит"
     .desc = Она используется наилучшими телохранителями.
     .suffix = { "Именное, Kirill1004" }
 
-ent-ADTClothingOuterHardsuitKirill1004BlueShield = скафандр офицера синего щита
+ent-ADTClothingOuterHardsuitBlueShieldKirill1004 = скафандр офицера синего щита
     .desc = { ent-ADTBlueshieldSuit.desc }
     .suffix = { "Именное, Kirill1004" }
 
-ent-ADTClothingHeadHelmetHardsuitKirill1004Blueshield = шлем скафандра офицера синего щита
+ent-ADTClothingHeadHelmetHardsuitBlueshieldKirill1004 = шлем скафандра офицера синего щита
     .desc = { ent-ADTClothingHeadHelmetHardsuitBlueshield.desc }
     .suffix = { "Именное, Kirill1004" }
 
-ent-ADTClothingHeadHelmetHardsuitKirill1004Blueshield = шлем скафандра офицера синего щита
+ent-ADTClothingHeadHelmetHardsuitBlueshieldKirill1004 = шлем скафандра офицера синего щита
     .desc = { ent-ADTClothingHeadHelmetHardsuitBlueshield.desc }
     .suffix = { "Именное, Kirill1004" }
 
-ent-ADTClothingOuterArmorKirill1004BlueShield = бронежилет офицера синего щита
+ent-ADTClothingOuterArmorBlueShieldKirill1004 = бронежилет офицера синего щита
     .desc = { ent-ADTClothingBlueshieldArmor.desc }
     .suffix = { "Именное, Kirill1004" }
 
-ent-ADTClothingEyesHudKirill1004Blueshield = тактический визор офицера "Синий Щит"
+ent-ADTClothingEyesHudBlueshieldKirill1004 = тактический визор офицера "Синий Щит"
     .desc = Продвинутый визор, оснащённый не только охранным HUD, но и медицинским, давая не только полные показатели здоровья цели, но и защищая от вспышек.
     .suffix = { "Именное, Kirill1004" }
 
-ent-ADTClothingMaskKirill1004BlueShield = чёрный боевой противогаз офицера корпуса "Синий Щит"
+ent-ADTClothingMaskBlueShieldKirill1004 = чёрный боевой противогаз офицера корпуса "Синий Щит"
     .desc = Высокопрочная дыхательная маска с возможностью подключения к дыхательному баллону.
     .suffix = { "Именное, Kirill1004" }
 
-ent-ADTClothingBeltKirill1004BlueShield = РПС офицера "Синий Щит"
+ent-ADTClothingBeltBlueShieldKirill1004 = РПС офицера "Синий Щит"
     .desc = Набор подсумков и карманов для различных магазинов, а также емкостей.
     .suffix = { "Именное, Kirill1004" }
 
-ent-ADTClothingModsuitKirill1004BlueShield = модифицированный рюкзак офицера корпуса "Синий Щит"
+ent-ADTClothingModsuitBlueShieldKirill1004 = модифицированный рюкзак офицера корпуса "Синий Щит"
     .desc = Модифицированый рюкзак офицера "Синий Щит" с функцией РИГ.
     .suffix = { "Именное, Kirill1004" }
 

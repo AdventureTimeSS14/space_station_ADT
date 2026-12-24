@@ -117,7 +117,7 @@
 #Kirill1004
 - type: entity
   parent: ADTClothingBlueshieldArmor
-  id: ADTClothingOuterArmorKirill1004BlueShield
+  id: ADTClothingOuterArmorBlueShieldKirill1004
   name: blueshield bulletproof vest
   description: A Type III heavy bulletproof vest that excels in protecting the wearer against traditional projectile weaponry and explosives to a minor extent.
   suffix: Personal, Kirill1004

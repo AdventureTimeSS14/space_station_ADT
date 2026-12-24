@@ -338,7 +338,7 @@
 #Kirill1004
 - type: entity
   parent: ADTSponsorClothingNeckBase
-  id: ADTClothingNeckKirill1004BlueShield
+  id: ADTClothingNeckBlueShieldKirill1004
   name: shoulder cape officer “BlueShield”
   description: It is used by the best bodyguards.
   suffix: Personal, Kirill1004

@@ -88,7 +88,7 @@
 #Kirill1004
 - type: entity
   parent: ADTClothingEyesGlassesBlueshield
-  id: ADTClothingEyesHudKirill1004Blueshield
+  id: ADTClothingEyesHudBlueshieldKirill1004
   name: tactical visor of the officer “BlueShield”
   description: Upgraded visor that provide flash immunity and a medical-security HUDs.
   suffix: Personal, Kirill1004
