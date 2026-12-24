@@ -1,0 +1,3175 @@
+# uploadfolder cmb  →  /Textures/ADT/CMB/...
+
+# ==========================================
+# ТЕГИ БКМ
+# ==========================================
+
+- type: Tag
+  id: CMBSpeedLoader357
+
+- type: Tag
+  id: CMBCartridge357
+
+# ==========================================
+# ТАЗЕР И ДУБИНКИ БКМ
+# ==========================================
+
+- type: Tag
+  id: CMBMagazineRifleM16
+
+- type: Tag
+  id: CMBCartridgeRifleM16
+
+# ==========================================
+# ПИСТОЛЕТ-ПУЛЕМЁТ MP5, МАГАЗИН И ПАТРОНЫ (9мм)
+# ==========================================
+
+- type: Tag
+  id: CMBMagazineSMGMP5
+
+- type: Tag
+  id: CMBCartridgeSMG9mm
+
+# ==========================================
+# ПИСТОЛЕТЫ GLOCK 75 / GLOCK 77, ТРАВМАТЫ И ПОДСТВОЛЬНЫЙ ТЕЙЗЕР
+# ==========================================
+
+- type: Tag
+  id: CMBMagazinePistolGlock75
+
+- type: Tag
+  id: CMBMagazinePistolGlock77
+
+- type: Tag
+  id: CMBCartridgePistolGlockRubber
+
+- type: Tag
+  id: CMBAttachmentUnderbarrelTaser
+
+# ==========================================
+# БУМАГИ (CMB, FBI, IHRO, Orbital Arbiter)
+# ==========================================
+
+# ==========================================
+# ФОРМА БКМ (CMB)
+# ==========================================
+
+- type: entity
+  parent: ClothingUniformBase
+  id: CMBMarshalUniform
+  name: униформа маршала колонии
+  description: Пара бежевых брюк и голубая рубашка на пуговицах с тёмно-коричневым галстуком.
+  suffix: CMB
+  components:
+  - type: Sprite
+    sprite: /Textures/ADT/CMB/cmb_marshal_uniform.rsi
+    layers:
+    - state: icon
+  - type: Clothing
+    sprite: /Textures/ADT/CMB/cmb_marshal_uniform.rsi
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.9
+        Slash: 0.9
+        Piercing: 0.9
+
+- type: entity
+  parent: ClothingUniformBase
+  id: CMBRiotUniform
+  name: униформа отряда подавления беспорядков БКМ
+  description: Тёмный тактический комплект униформы, предназначенный для подразделений по подавлению беспорядков на отдалённых мирах.
+  suffix: CMB
+  components:
+  - type: Sprite
+    sprite: /Textures/ADT/CMB/cmb_swat_uniform.rsi
+    layers:
+    - state: icon
+  - type: Clothing
+    sprite: /Textures/ADT/CMB/cmb_swat_uniform.rsi
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.9
+        Slash: 0.9
+        Piercing: 0.9
+
+- type: entity
+  parent: ClothingUniformBase
+  id: CMBRiotLeaderUniform
+  name: униформа маршала отряда подавления беспорядков БКМ
+  description: Тёмный тактический комплект униформы, предназначенный для маршалов спецподразделений БКМ.
+  suffix: CMB
+  components:
+  - type: Sprite
+    sprite: /Textures/ADT/CMB/cmb_swatleader_uniform.rsi
+    layers:
+    - state: icon
+  - type: Clothing
+    sprite: /Textures/ADT/CMB/cmb_swatleader_uniform.rsi
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.9
+        Slash: 0.9
+        Piercing: 0.9
+
+# ==========================================
+# РЕВОЛЬВЕР БКМ (CMB Spearhead) И СПИДЛОАДЕР
+# ==========================================
+
+- type: soundCollection
+  id: CMBSpearheadShoot
+  files:
+  - /Audio/ADT/CMB/gun_cmb_1.ogg
+  - /Audio/ADT/CMB/gun_cmb_2.ogg
+  - /Audio/ADT/CMB/gun_cmb_rattle.ogg
+
+- type: entity
+  parent: BaseWeaponRevolver
+  id: CMBWeaponRevolverSpearhead
+  name: авторевольвер "Копьё"
+  description: Массивный револьвер, который носят сотрудники БКМ. Использует патроны .357 Магнум.
+  suffix: CMB
+  components:
+  - type: Sprite
+    sprite: /Textures/ADT/CMB/spearhead.rsi
+    layers:
+    - state: icon
+  - type: Clothing
+    sprite: /Textures/ADT/CMB/spearhead.rsi
+  - type: Gun
+    selectedMode: SemiAuto
+    fireRate: 1.67
+    availableModes:
+    - SemiAuto
+    soundGunshot:
+      collection: CMBSpearheadShoot
+    soundEmpty:
+      path: /Audio/ADT/CMB/gun_cmb_click1.ogg
+  - type: RevolverAmmoProvider
+    whitelist:
+      tags:
+      - CMBSpeedLoader357
+      - CMBCartridge357
+    proto: CMBCartridge357
+    capacity: 6
+    chambers: [ True, True, True, True, True, True ]
+    ammoSlots: [ null, null, null, null, null, null ]
+    soundEject:
+      path: /Audio/ADT/CMB/gun_44mag_open_chamber.ogg
+    soundInsert:
+      path: /Audio/ADT/CMB/gun_44mag_speed_loader.ogg
+
+- type: entity
+  parent: BaseSpeedLoaderMagnum
+  id: CMBSpeedLoader357
+  name: спидлоадер (.357)
+  description: Револьверный спидлоадер, снаряженный патронами .357 Магнум.
+  suffix: CMB
+  components:
+  - type: Tag
+    tags:
+    - CMBSpeedLoader357
+  - type: BallisticAmmoProvider
+    whitelist:
+      tags:
+      - CMBCartridge357
+    proto: CMBCartridge357
+    capacity: 6
+  - type: Sprite
+    sprite: /Textures/ADT/CMB/spearhead_speedloader.rsi
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+    - state: base-5
+      map: [ "enum.GunVisualLayers.Mag" ]
+  - type: MagazineVisuals
+    magState: base
+    steps: 6
+    zeroVisible: false
+  - type: Appearance
+
+- type: entity
+  parent: BaseCartridgeMagnum
+  id: CMBCartridge357
+  name: патрон (.357)
+  description: Револьверный патрон калибра .357 Магнум.
+  suffix: CMB
+  components:
+  - type: Tag
+    tags:
+    - Cartridge
+    - CMBCartridge357
+  - type: CartridgeAmmo
+    proto: CMBBullet357
+
+- type: entity
+  parent: BulletMagnum
+  id: CMBBullet357
+  name: пуля (.357)
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Piercing: 42
+
+- type: entity
+  parent: WeaponTaser
+  id: CMBWeaponTaser
+  name: тазер БКМ
+  description: Штатный электрошокер сотрудников БКМ для дистанционного задержания нарушителей.
+  suffix: CMB
+  components:
+  - type: Sprite
+    sprite: /Textures/ADT/CMB/taser.rsi
+    layers:
+    - state: taser
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-unshaded-0
+      map: ["enum.GunVisualLayers.MagUnshaded"]
+      shader: unshaded
+  - type: Item
+    sprite: /Textures/ADT/CMB/taser.rsi
+
+- type: entity
+  parent: Stunbaton
+  id: CMBStunbaton
+  name: электродубинка БКМ
+  description: Усиленная полицейская электродубинка БКМ для разгона беспорядков.
+  suffix: CMB
+  components:
+  - type: Sprite
+    sprite: /Textures/ADT/CMB/stun_baton.rsi
+    layers:
+    - state: stunbaton_off
+      map: [ "enum.ToggleableVisuals.Layer" ]
+  - type: Clothing
+    sprite: /Textures/ADT/CMB/stun_baton.rsi
+
+- type: entity
+  parent: BaseItem
+  id: CMBTelebaton
+  name: телескопическая дубинка БКМ
+  description: Компактная стальная телескопическая дубинка маршала. Удобна для скрытого ношения и быстрого приведения в боевую готовность.
+  suffix: CMB
+  components:
+  - type: Sprite
+    sprite: /Textures/ADT/CMB/telebaton.rsi
+    layers:
+    - state: telebaton_off
+      map: [ "enum.ToggleableVisuals.Layer" ]
+  - type: Item
+    size: Small
+    sprite: /Textures/ADT/CMB/telebaton.rsi
+  - type: MeleeWeapon
+    attackRate: 1.2
+    damage:
+      types:
+        Blunt: 6
+  - type: ItemToggle
+    onActivate: false
+  - type: ItemTogglePrefix
+    prefixOn: on
+  - type: ItemToggleSize
+    activatedSize: Normal
+  - type: ItemToggleMeleeWeapon
+    activatedDamage:
+      types:
+        Blunt: 12
+  - type: StaminaDamageOnHit
+    damage: 25
+  - type: GenericVisualizer
+    visuals:
+      enum.ToggleableVisuals.Enabled:
+        enum.ToggleableVisuals.Layer:
+          True: { state: telebaton_on }
+          False: { state: telebaton_off }
+  - type: Appearance
+
+# ==========================================
+# ВИНТОВКА M16, МАГАЗИН И ПАТРОНЫ (5.56x45мм)
+# ==========================================
+
+- type: entity
+  parent: BaseWeaponRifle
+  id: CMBWeaponRifleM16
+  name: винтовка M16
+  description: Старая винтовка, принятая на вооружение США в 1960-х годах. Использует патрон 5.56x45мм.
+  suffix: CMB
+  components:
+  - type: Sprite
+    sprite: /Textures/ADT/CMB/m16.rsi
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-1
+      map: ["enum.GunVisualLayers.Mag"]
+  - type: Item
+    sprite: /Textures/ADT/CMB/m16_inhand.rsi
+    shape:
+    - 0,0,4,1
+  - type: Clothing
+    sprite: /Textures/ADT/CMB/m16.rsi
+  - type: Gun
+    fireRate: 4.5
+    shotsPerBurst: 3
+    burstFireRate: 8
+    burstCooldown: 0.3
+    selectedMode: SemiAuto
+    availableModes:
+    - SemiAuto
+    - Burst
+    soundGunshot:
+      path: /Audio/ADT/CMB/gun_m16.ogg
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        name: Magazine
+        startingItem: CMBMagazineRifleM16
+        insertSound: /Audio/ADT/CMB/gun_m16_reload.ogg
+        ejectSound: /Audio/ADT/CMB/gun_m16_unload.ogg
+        priority: 2
+        whitelist:
+          tags:
+          - CMBMagazineRifleM16
+      gun_chamber:
+        name: Chamber
+        startingItem: CMBCartridgeRifleM16
+        priority: 1
+        whitelist:
+          tags:
+          - CMBCartridgeRifleM16
+  - type: MagazineVisuals
+    magState: mag
+    steps: 1
+    zeroVisible: true
+  - type: Appearance
+
+- type: entity
+  parent: BaseMagazineLightRifle
+  id: CMBMagazineRifleM16
+  name: магазин M16 (5.56x45мм)
+  description: Магазин для винтовки M16 с патронами 5.56x45мм.
+  suffix: CMB
+  components:
+  - type: Tag
+    tags:
+    - CMBMagazineRifleM16
+  - type: BallisticAmmoProvider
+    whitelist:
+      tags:
+      - CMBCartridgeRifleM16
+    proto: CMBCartridgeRifleM16
+    capacity: 20
+  - type: Sprite
+    sprite: /Textures/ADT/CMB/mag_m16.rsi
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-1
+      map: ["enum.GunVisualLayers.Mag"]
+  - type: MagazineVisuals
+    magState: mag
+    steps: 3
+    zeroVisible: false
+  - type: Appearance
+
+- type: entity
+  parent: BaseCartridgeLightRifle
+  id: CMBCartridgeRifleM16
+  name: патрон (5.56x45мм)
+  description: Винтовочный патрон 5.56x45мм.
+  suffix: CMB
+  components:
+  - type: Tag
+    tags:
+    - Cartridge
+    - CMBCartridgeRifleM16
+  - type: CartridgeAmmo
+    proto: CMBBulletRifle556x45mm
+
+- type: entity
+  parent: BulletLightRifle
+  id: CMBBulletRifle556x45mm
+  name: пуля (5.56x45мм)
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Piercing: 22
+
+- type: entity
+  parent: [BaseWeaponSubMachineGun, BaseGunWieldable]
+  id: CMBWeaponSMGMP5
+  name: пистолет-пулемёт MP5
+  description: Старый немецкий пистолет-пулемёт на вооружении полицейских. Использует патроны 9мм.
+  suffix: CMB
+  components:
+  - type: Sprite
+    sprite: /Textures/ADT/CMB/mp5.rsi
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-1
+      map: ["enum.GunVisualLayers.Mag"]
+  - type: Clothing
+    sprite: /Textures/ADT/CMB/mp5.rsi
+  - type: GunWieldBonus
+    minAngle: -5
+    maxAngle: -10
+  - type: Gun
+    minAngle: 6
+    maxAngle: 16
+    fireRate: 7
+    shotsPerBurst: 3
+    burstFireRate: 10
+    burstCooldown: 0.25
+    selectedMode: FullAuto
+    availableModes:
+    - SemiAuto
+    - Burst
+    - FullAuto
+    soundGunshot:
+      path: /Audio/ADT/CMB/smg_light.ogg
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        name: Magazine
+        startingItem: CMBMagazineSMGMP5
+        insertSound: /Audio/ADT/CMB/smg_reload.ogg
+        ejectSound: /Audio/ADT/CMB/smg_unload.ogg
+        priority: 2
+        whitelist:
+          tags:
+          - CMBMagazineSMGMP5
+      gun_chamber:
+        name: Chamber
+        startingItem: CMBCartridgeSMG9mm
+        priority: 1
+        whitelist:
+          tags:
+          - CMBCartridgeSMG9mm
+  - type: MagazineVisuals
+    magState: mag
+    steps: 1
+    zeroVisible: true
+  - type: Appearance
+
+- type: entity
+  parent: BaseMagazinePistolSubMachineGun
+  id: CMBMagazineSMGMP5
+  name: магазин MP5 (9мм)
+  description: Магазин для ПП MP5 с патронами 9мм.
+  suffix: CMB
+  components:
+  - type: Tag
+    tags:
+    - CMBMagazineSMGMP5
+  - type: BallisticAmmoProvider
+    whitelist:
+      tags:
+      - CMBCartridgeSMG9mm
+    proto: CMBCartridgeSMG9mm
+    capacity: 30
+  - type: Sprite
+    sprite: /Textures/ADT/CMB/mag_mp5.rsi
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-1
+      map: ["enum.GunVisualLayers.Mag"]
+  - type: MagazineVisuals
+    magState: mag
+    steps: 3
+    zeroVisible: false
+  - type: Appearance
+
+- type: entity
+  parent: BaseCartridgePistol
+  id: CMBCartridgeSMG9mm
+  name: патрон (9мм)
+  description: Патрон калибра 9мм.
+  suffix: CMB
+  components:
+  - type: Tag
+    tags:
+    - Cartridge
+    - CMBCartridgeSMG9mm
+  - type: CartridgeAmmo
+    proto: CMBBulletSMG9mm
+
+- type: entity
+  parent: BulletPistol
+  id: CMBBulletSMG9mm
+  name: пуля (9мм)
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Piercing: 15
+
+- type: soundCollection
+  id: CMBGlockShoot
+  files:
+  - /Audio/ADT/CMB/gun_m1984_1.ogg
+  - /Audio/ADT/CMB/gun_m1984_2.ogg
+  - /Audio/ADT/CMB/gun_m1984_3.ogg
+  - /Audio/ADT/CMB/gun_m1984_4.ogg
+  - /Audio/ADT/CMB/gun_m1984_5.ogg
+
+- type: entity
+  parent: [ BaseWeaponPistol, ADTBaseAttachableHolder ]
+  id: CMBWeaponPistolGlock75
+  name: пистолет Glock 75
+  description: Австрийский полимерный пистолет калибра 9мм. Надёжный и компактный, с планкой под подствольный тазер.
+  suffix: CMB
+  components:
+  - type: Sprite
+    sprite: /Textures/ADT/CMB/glock.rsi
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-0
+      map: ["enum.GunVisualLayers.Mag"]
+      visible: false
+  - type: Clothing
+    sprite: /Textures/ADT/CMB/glock.rsi
+  - type: Gun
+    fireRate: 6
+    selectedMode: SemiAuto
+    availableModes:
+    - SemiAuto
+    soundGunshot:
+      collection: CMBGlockShoot
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        name: Magazine
+        startingItem: CMBMagazinePistolGlock75
+        insertSound: /Audio/ADT/CMB/gun_mk80_reload.ogg
+        ejectSound: /Audio/ADT/CMB/gun_88m4_unload.ogg
+        priority: 2
+        whitelist:
+          tags:
+          - CMBMagazinePistolGlock75
+          - CMBMagazinePistolGlock77
+      gun_chamber:
+        name: Chamber
+        startingItem: CMBCartridgeSMG9mm
+        priority: 1
+        whitelist:
+          tags:
+          - CMBCartridgeSMG9mm
+          - CMBCartridgePistolGlockRubber
+  - type: AttachableHolder
+    slots:
+      rmc-aslot-underbarrel:
+        whitelist:
+          tags:
+          - CMBAttachmentUnderbarrelTaser
+  - type: AttachableHolderVisuals
+    offsets:
+      rmc-aslot-underbarrel: 0, 0
+  - type: MagazineVisuals
+    magState: mag
+    steps: 1
+    zeroVisible: true
+  - type: Appearance
+
+- type: entity
+  parent: CMBWeaponPistolGlock75
+  id: CMBWeaponPistolGlock75Taser
+  suffix: Taser
+  components:
+  - type: AttachableHolder
+    slots:
+      rmc-aslot-underbarrel:
+        startingAttachable: CMBAttachmentUnderbarrelTaser
+        whitelist:
+          tags:
+          - CMBAttachmentUnderbarrelTaser
+
+- type: entity
+  parent: [ BaseWeaponPistol, ADTBaseAttachableHolder ]
+  id: CMBWeaponPistolGlock77
+  name: пистолет Glock 77
+  description: Автоматическая модификация Glock 75 с увеличенным магазином на 33 патрона 9мм и планкой под подствольный тазер.
+  suffix: CMB
+  components:
+  - type: Sprite
+    sprite: /Textures/ADT/CMB/glock77.rsi
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-1
+      map: ["enum.GunVisualLayers.Mag"]
+  - type: Clothing
+    sprite: /Textures/ADT/CMB/glock77.rsi
+  - type: Gun
+    fireRate: 8
+    selectedMode: SemiAuto
+    availableModes:
+    - SemiAuto
+    - FullAuto
+    soundGunshot:
+      collection: CMBGlockShoot
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        name: Magazine
+        startingItem: CMBMagazinePistolGlock77
+        insertSound: /Audio/ADT/CMB/gun_mk80_reload.ogg
+        ejectSound: /Audio/ADT/CMB/gun_88m4_unload.ogg
+        priority: 2
+        whitelist:
+          tags:
+          - CMBMagazinePistolGlock75
+          - CMBMagazinePistolGlock77
+      gun_chamber:
+        name: Chamber
+        startingItem: CMBCartridgeSMG9mm
+        priority: 1
+        whitelist:
+          tags:
+          - CMBCartridgeSMG9mm
+          - CMBCartridgePistolGlockRubber
+  - type: AttachableHolder
+    slots:
+      rmc-aslot-underbarrel:
+        whitelist:
+          tags:
+          - CMBAttachmentUnderbarrelTaser
+  - type: AttachableHolderVisuals
+    offsets:
+      rmc-aslot-underbarrel: 0, 0
+  - type: MagazineVisuals
+    magState: mag
+    steps: 1
+    zeroVisible: true
+  - type: Appearance
+
+- type: entity
+  parent: CMBWeaponPistolGlock77
+  id: CMBWeaponPistolGlock77Taser
+  suffix: Taser
+  components:
+  - type: AttachableHolder
+    slots:
+      rmc-aslot-underbarrel:
+        startingAttachable: CMBAttachmentUnderbarrelTaser
+        whitelist:
+          tags:
+          - CMBAttachmentUnderbarrelTaser
+
+- type: entity
+  parent: BaseMagazinePistol
+  id: CMBMagazinePistolGlock75
+  name: магазин Glock 75 (9мм)
+  description: Стандартный магазин на 17 патронов 9мм для пистолетов Glock 75/77.
+  suffix: CMB
+  components:
+  - type: Tag
+    tags:
+    - CMBMagazinePistolGlock75
+  - type: BallisticAmmoProvider
+    whitelist:
+      tags:
+      - CMBCartridgeSMG9mm
+      - CMBCartridgePistolGlockRubber
+    proto: CMBCartridgeSMG9mm
+    capacity: 17
+  - type: Sprite
+    sprite: /Textures/ADT/CMB/mag_glock.rsi
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-1
+      map: ["enum.GunVisualLayers.Mag"]
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: false
+  - type: Appearance
+
+- type: entity
+  parent: BaseMagazinePistolHighCapacity
+  id: CMBMagazinePistolGlock77
+  name: магазин Glock 77 (9мм)
+  description: Увеличенный магазин на 33 патрона 9мм для пистолетов Glock 75/77.
+  suffix: CMB
+  components:
+  - type: Tag
+    tags:
+    - CMBMagazinePistolGlock77
+  - type: BallisticAmmoProvider
+    whitelist:
+      tags:
+      - CMBCartridgeSMG9mm
+      - CMBCartridgePistolGlockRubber
+    proto: CMBCartridgeSMG9mm
+    capacity: 33
+  - type: Sprite
+    sprite: /Textures/ADT/CMB/mag_glock.rsi
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-1
+      map: ["enum.GunVisualLayers.Mag"]
+    - state: ammo_band
+      color: "#9c6c19"
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: false
+  - type: Appearance
+
+# --- Травматические патроны и магазины для Glock (9мм) ---
+
+- type: entity
+  parent: ADTBaseBulletRubber
+  id: CMBBulletPistolGlockRubber
+  name: травматическая пуля (9мм)
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Blunt: 3
+  - type: StaminaDamageOnCollide
+    damage: 28
+
+- type: entity
+  parent: BaseCartridgePistol
+  id: CMBCartridgePistolGlockRubber
+  name: травматический патрон Glock (9мм)
+  description: Нелетальный травматический патрон с резиновой пулей калибра 9мм для пистолетов Glock 75/77.
+  suffix: CMB
+  components:
+  - type: Tag
+    tags:
+    - Cartridge
+    - CMBCartridgePistolGlockRubber
+  - type: CartridgeAmmo
+    proto: CMBBulletPistolGlockRubber
+  - type: Sprite
+    layers:
+    - state: base
+      map: [ "enum.AmmoVisualLayers.Base" ]
+    - state: tip
+      map: [ "enum.AmmoVisualLayers.Tip" ]
+      color: "#3b35ab"
+
+- type: entity
+  parent: BaseMagazinePistol
+  id: CMBMagazinePistolGlock75Rubber
+  name: травматический магазин Glock 75 (9мм)
+  description: Магазин на 17 травматических патронов 9мм для пистолетов Glock 75/77.
+  suffix: CMB
+  components:
+  - type: Tag
+    tags:
+    - CMBMagazinePistolGlock75
+  - type: BallisticAmmoProvider
+    whitelist:
+      tags:
+      - CMBCartridgePistolGlockRubber
+    proto: CMBCartridgePistolGlockRubber
+    capacity: 17
+  - type: Sprite
+    sprite: /Textures/ADT/CMB/mag_glock.rsi
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-1
+      map: ["enum.GunVisualLayers.Mag"]
+    - state: ammo_band
+      color: "#3b35ab"
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: false
+  - type: Appearance
+
+- type: entity
+  parent: BaseMagazinePistolHighCapacity
+  id: CMBMagazinePistolGlock77Rubber
+  name: травматический магазин Glock 77 (9мм)
+  description: Увеличенный магазин на 33 травматических патрона 9мм для пистолетов Glock 75/77.
+  suffix: CMB
+  components:
+  - type: Tag
+    tags:
+    - CMBMagazinePistolGlock77
+  - type: BallisticAmmoProvider
+    whitelist:
+      tags:
+      - CMBCartridgePistolGlockRubber
+    proto: CMBCartridgePistolGlockRubber
+    capacity: 33
+  - type: Sprite
+    sprite: /Textures/ADT/CMB/mag_glock.rsi
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-1
+      map: ["enum.GunVisualLayers.Mag"]
+    - state: ammo_band
+      color: "#3b35ab"
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: false
+  - type: Appearance
+
+# --- Подствольный тейзер (модификация для Glock 75/77) ---
+
+- type: entity
+  parent: BulletTaser
+  id: CMBBulletGlockTaser
+  name: электрошоковый заряд Glock
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: TimedDespawn
+    lifetime: 0.45
+  - type: StunOnCollide
+    stunAmount: 3.5
+    knockdownAmount: 3.5
+    drop: false
+    slowdownAmount: 4.5
+    walkSpeedModifier: 0.5
+    sprintSpeedModifier: 0.5
+
+- type: entity
+  parent: [ ADTUnderAttachmentBase, ADTAttachableToggleableBase ]
+  id: CMBAttachmentUnderbarrelTaser
+  name: подствольный тейзер Glock
+  description: Подствольный электрошокер для пистолетов Glock 75/77. Переключается кнопкой действия прямо на оружии, стреляет зарядами увеличенной дальности со станом.
+  suffix: CMB
+  components:
+  - type: Sprite
+    sprite: /Textures/ADT/CMB/underbarreltaser.rsi
+    state: underbarreltaser
+  - type: Tag
+    tags:
+    - Taser
+    - ADTAttachmentUnderbarrel
+    - CMBAttachmentUnderbarrelTaser
+  - type: Gun
+    fireRate: 0.75
+    projectileSpeed: 25
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/taser.ogg
+  - type: Battery
+    maxCharge: 800
+    startingCharge: 800
+  - type: BatteryAmmoProvider
+    proto: CMBBulletGlockTaser
+    fireCost: 100
+  - type: AttachableToggleable
+    userOnly: true
+    attachedOnly: true
+    supercedeHolder: true
+    wieldedUseOnly: false
+    activatePopupText: attachable-popup-switch-to-generic
+    deactivatePopupText: attachable-popup-switch-from-generic
+    activateSound:
+      path: /Audio/Weapons/flash.ogg
+      params:
+        volume: -2
+    actionName: Переключиться на подствольный тейзер
+    actionDesc: Переключиться на использование подствольного тейзера.
+    icon:
+      sprite: /Textures/ADT/CMB/underbarreltaser.rsi
+      state: underbarreltaser
+    iconActive:
+      sprite: /Textures/ADT/CMB/underbarreltaser.rsi
+      state: underbarreltaser-on
+    doAfter: 0
+  - type: AttachableVisuals
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: Paper
+  id: CMUPaperCMB
+  name: бумага БКМ
+  description: Лист бумаги с бланком Бюро Колониальных Маршалов.
+  suffix: CMB
+  components:
+  - type: Sprite
+    sprite: /Textures/ADT/CMB/paper.rsi
+    layers:
+    - state: paper
+    - state: paper_words
+      map: ["enum.PaperVisualLayers.Writing"]
+      visible: false
+    - state: paper_stamped
+      map: ["enum.PaperVisualLayers.Stamp"]
+      visible: false
+  - type: PaperVisuals
+    headerImagePath: "/Textures/ADT/CMB/CMBHeader.png"
+    backgroundImagePath: "/Textures/ADT/CMB/paper_bkg.png"
+    backgroundModulate: "#ffffff"
+    contentImageModulate: "#ffffff"
+    backgroundPatchMargin: 16.0, 16.0, 16.0, 16.0
+    footerImagePath: "/Textures/ADT/CMB/CMBFooter.png"
+    footerMargin: 0, 40, 0, 0
+
+- type: entity
+  parent: Paper
+  id: CMUPaperFBI
+  name: бумага ФБР
+  description: Лист бумаги с бланком Федерального бюро расследований.
+  suffix: CMB
+  components:
+  - type: Sprite
+    sprite: /Textures/ADT/CMB/paper.rsi
+    layers:
+    - state: paper
+    - state: paper_faction_words
+      map: ["enum.PaperVisualLayers.Writing"]
+      visible: false
+    - state: fbi_letterhead
+      visible: true
+    - state: paper_stamped
+      map: ["enum.PaperVisualLayers.Stamp"]
+      visible: false
+  - type: PaperVisuals
+    headerImagePath: "/Textures/ADT/CMB/FederalHeader.png"
+    backgroundImagePath: "/Textures/ADT/CMB/paper_bkg.png"
+    backgroundModulate: "#ffffff"
+    contentImageModulate: "#ffffff"
+    backgroundPatchMargin: 16.0, 16.0, 16.0, 16.0
+
+- type: entity
+  parent: Paper
+  id: CMUPaperIHRO
+  name: бумага IHRO
+  description: Лист бумаги с бланком Независимой организации по правам человека.
+  suffix: CMB
+  components:
+  - type: Sprite
+    sprite: /Textures/ADT/CMB/paper.rsi
+    layers:
+    - state: paper
+    - state: paper_faction_words
+      map: ["enum.PaperVisualLayers.Writing"]
+      visible: false
+    - state: ihro_letterhead
+      visible: true
+    - state: paper_stamped
+      map: ["enum.PaperVisualLayers.Stamp"]
+      visible: false
+  - type: PaperVisuals
+    headerImagePath: "/Textures/ADT/CMB/IHROHeader2.png"
+    backgroundImagePath: "/Textures/ADT/CMB/paper_bkg.png"
+    backgroundModulate: "#ffffff"
+    contentImageModulate: "#ffffff"
+    backgroundPatchMargin: 16.0, 16.0, 16.0, 16.0
+
+- type: entity
+  parent: Paper
+  id: CMUPaperARBITER
+  name: бумага судьи
+  description: Лист бумаги с бланком Орбитального Арбитра.
+  suffix: CMB
+  components:
+  - type: Sprite
+    sprite: /Textures/ADT/CMB/paper.rsi
+    layers:
+    - state: paper
+    - state: paper_faction_words
+      map: ["enum.PaperVisualLayers.Writing"]
+      visible: false
+    - state: arbiter_letterhead
+      visible: true
+    - state: paper_stamped
+      map: ["enum.PaperVisualLayers.Stamp"]
+      visible: false
+  - type: PaperVisuals
+    headerImagePath: "/Textures/ADT/CMB/OrbArbiterHeader.png"
+    backgroundImagePath: "/Textures/ADT/CMB/paper_bkg.png"
+    backgroundModulate: "#ffffff"
+    contentImageModulate: "#ffffff"
+    backgroundPatchMargin: 16.0, 16.0, 16.0, 16.0
+
+# ==========================================
+# КУРТКИ, КЕПКА И ТУФЛИ БКМ (CMB)
+# ==========================================
+
+- type: entity
+  parent: ClothingOuterBase
+  id: CMBCoatMarshal
+  name: куртка маршала БКМ
+  description: Чёрная кожаная куртка с прикреплённым значком маршала. На спине выведены буквы «МАРШАЛ». Законы Земли простираются дальше Солнца.
+  suffix: CMB
+  components:
+  - type: Sprite
+    sprite: /Textures/ADT/CMB/coat_marshal.rsi
+  - type: Clothing
+    sprite: /Textures/ADT/CMB/coat_marshal.rsi
+
+- type: entity
+  parent: ClothingOuterBase
+  id: CMBCoatDeputy
+  name: куртка заместителя БКМ
+  description: Чёрная кожаная куртка с прикреплённым значком заместителя маршала. На спине выведены буквы «ЗАМЕСТИТЕЛЬ». Законы Земли простираются дальше Солнца.
+  suffix: CMB
+  components:
+  - type: Sprite
+    sprite: /Textures/ADT/CMB/coat_deputy.rsi
+  - type: Clothing
+    sprite: /Textures/ADT/CMB/coat_deputy.rsi
+
+- type: entity
+  parent: ClothingOuterBase
+  id: CMBMarshalWindbreaker
+  name: ветровка маршала БКМ
+  description: Ветровка для маршалов БКМ.
+  suffix: CMB
+  components:
+  - type: Sprite
+    sprite: /Textures/ADT/CMB/cmbmarshalwindbreaker.rsi
+  - type: Clothing
+    sprite: /Textures/ADT/CMB/cmbmarshalwindbreaker.rsi
+
+- type: entity
+  parent: ClothingOuterBase
+  id: CMBDeputyWindbreaker
+  name: бомбер заместителя БКМ
+  description: Ветровка для заместителей БКМ. В подкладку вшиты кевларовые вставки, помогающие защитить от ударов ножом.
+  suffix: CMB
+  components:
+  - type: Sprite
+    sprite: /Textures/ADT/CMB/cmbdeputywindbreaker.rsi
+  - type: Clothing
+    sprite: /Textures/ADT/CMB/cmbdeputywindbreaker.rsi
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.9
+        Slash: 0.75
+        Piercing: 0.85
+
+- type: entity
+  parent: ClothingHeadBase
+  id: CMBHeadCapBureau
+  name: фуражка БКМ
+  description: Тёмная фуражка с мощными буквами «МАРШАЛ», олицетворяющими правосудие, власть и защиту на внешнем рубеже. Законы Земли простираются дальше Солнца.
+  suffix: CMB
+  components:
+  - type: Sprite
+    sprite: /Textures/ADT/CMB/bureau_cap.rsi
+  - type: Clothing
+    sprite: /Textures/ADT/CMB/bureau_cap.rsi
+
+- type: entity
+  parent: ClothingShoesBase
+  id: CMBShoesLaceup
+  name: шнурованные туфли
+  description: Вершина моды, и они уже начищены!
+  suffix: CMB
+  components:
+  - type: Sprite
+    sprite: /Textures/ADT/CMB/laceup.rsi
+  - type: Clothing
+    sprite: /Textures/ADT/CMB/laceup.rsi
+
+- type: entity
+  parent: CMUPaperCMB
+  id: CMBPaperWarrantAO442
+  name: бумага БКМ
+  description: Лист бумаги с бланком Бюро Колониальных Маршалов.
+  suffix: CMB Warrant
+  components:
+  - type: Paper
+    contentSize: 20000
+    stampState: paper_stamp-cmb
+    stampedBy:
+    - stampedColor: "#b0901b"
+      stampedName: Бюро Колониальных Маршалов
+    content: |2-
+           [color=#0f2042]⬢[/color] [head=2]Федеральный окружной суд Фронтира[/head] [color=#0f2042]⬢[/color]
+            [color=#e2b842]★[/color] [italic][color=#8a9baf]Бюро Колониальных Маршалов (БКМ) // Сектор[/color][/italic] [color=#e2b842]★[/color]
+      [head=2][bold][color=#0f2042]=============================[/color][/bold][/head]
+      [bold]РЕГИСТР:[/bold] [bold]Форма [/bold][color=#0f2042]AO-442-КМ[/color] | [color=#b31b1b][bold]ОРДЕР НА АРЕСТ[/bold][/color]
+      [bold]Дело №:[/bold] 2186-CR-0474-USM | [bold]Статус:[/bold] [color=#b31b1b][bold]БЕЗ ЗАЛОГА[/bold][/color]
+
+      [mono]Настоящее постановление является официальным судебным актом, санкционированным [bold][color=#0f2042]Межзвёздным Советом Маршалов[/color][/bold]. Все протоколы юрисдикции, изъятие активов и оперативные задержания подлежат строгому исполнению.[/mono]
+      [color=#0f2042]▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬[/color]
+      [bold]Кому:[/bold] [italic]Маршалам БКМ и приданным силам[/italic]
+      [bold]От:[/bold] [bold]Окружной суд Фронтира / Штаб БКМ[/bold] ||
+      [mono][color=#134975]‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾[/color][/mono]
+
+      [bold]ОБЪЕКТ АРЕСТА (ФИО / псевдоним):[/bold] ___________________________
+      [bold]Текущее прикрытие / должность:[/bold] Глава Персонала (либо иное лицо)
+      [bold]Последнее местонахождение:[/bold] Станция _________________________
+
+      [bold]ОСНОВАНИЕ — НАРУШЕНИЕ РАЗДЕЛА 18 ФЕДЕРАЛЬНОГО КОДЕКСА:[/bold]
+      • [bold]18 U.A.C. § 471 (Фальшивомонетничество):[/bold] умышленное изготовление, подделка и эмиссия несанкционированных казначейских кредитных чипов, векселей и голографических номиналов.
+      • [bold]18 U.A.C. § 474(a) (Незаконные клише и матрицы):[/bold] хранение, сокрытие и эксплуатация цифровых шаблонов, нано-матриц и модифицированных станционных принтеров с целью воспроизведения валюты.
+      • [bold]18 U.A.C. § 472 & § 1956(a)(1)(B)(i) (Сбыт и отмывание):[/bold] сбыт заведомо поддельных платёжных средств и легализация преступных доходов через коммерческие и грузовые терминалы.
+      • [bold]18 U.A.C. § 1028(a)(7) (Уклонение и подлог):[/bold] использование служебных ID-карт, печатей и фиктивных трудовых контрактов для сокрытия от федерального розыска.
+
+      [bold]ПОСТАНОВЛЕНИЕ СУДА:[/bold]
+      ПРИКАЗЫВАЮ немедленно задержать вышеуказанное лицо в любой точке сектора и доставить под конвоем на борт патрульного судна БКМ для последующей передачи Большому Жюри. Разрешён обыск рабочего места и личного отсека на предмет изъятия поддельных кредитов, матриц и носителей данных (приложение №18-S).
+
+      [color=#b31b1b][bold]УВЕДОМЛЕНИЕ ДЛЯ АДМИНИСТРАЦИИ И СБ СТАНЦИИ:[/bold][/color]
+      Настоящий ордер имеет прямой федеральный приоритет над внутренним уставом корпорации. Отказ в выдаче подозреваемого, попытка сокрытия улик или вооружённое воспрепятствование сотрудникам БКМ квалифицируются по [bold]18 U.A.C. § 1071 (Укрывательство беглого преступника)[/bold] и [bold]§ 111 (Нападение на федерального офицера)[/bold] и влекут немедленный арест должностных лиц станции.
+
+      [italic]Задержанному при аресте зачитывается правило Миранды. Сопротивление приравнивается к отягчающему обстоятельству.[/italic]
+
+      [bold]Выдан:[/bold]
+      [color=#dfc189][bolditalic]Федеральный судья-магистрат Р. Х. Вэнс[/bolditalic][/color] [color=black]|[/color] [color=#0f2042][bold][ М.П. ОКРУЖНОЙ СУД / БКМ ][/bold][/color]
+      [color=#0f2042]====================================[/color]
+      [bold]ОТМЕТКА ОБ ИСПОЛНЕНИИ (заполняется Маршалом):[/bold]
+      • Дата и время ареста: ___________________________
+      • Изъятые улики: _________________________________
+      • Исполнитель (звание, жетон, подпись): __________
+
+
+# ==========================================
+# ЖЕТОН МАРШАЛА БКМ И ИКОНКА ДОЛЖНОСТИ
+# ==========================================
+
+- type: nameIdentifierGroup
+  id: CMBBadgeNumber
+  format: name-identifier-format-parens
+  minValue: 1000
+  maxValue: 9999
+
+- type: jobIcon
+  parent: JobIcon
+  id: JobIconCMBMarshal
+  icon: /Textures/ADT/CMB/cmb_mar.png
+  jobName: Маршал БКМ
+
+- type: jobIcon
+  parent: JobIcon
+  id: JobIconCMBWarden
+  icon: /Textures/ADT/CMB/cmb_warden.png
+  jobName: Надзиратель БКМ
+
+- type: jobIcon
+  parent: JobIcon
+  id: JobIconCMBRiot
+  icon: /Textures/ADT/CMB/cmb_riot.png
+  jobName: Боец RIOT БКМ
+
+- type: jobIcon
+  parent: JobIcon
+  id: JobIconCMBRiotLeader
+  icon: /Textures/ADT/CMB/cmb_riot_leader.png
+  jobName: Командир RIOT БКМ
+
+- type: jobIcon
+  parent: JobIcon
+  id: JobIconCMBSergeant
+  icon: /Textures/ADT/CMB/cmb_sergeant.png
+  jobName: Сержант БКМ
+
+- type: jobIcon
+  parent: JobIcon
+  id: JobIconCMBMedic
+  icon: /Textures/ADT/CMB/cmb_medic.png
+  jobName: Врач БКМ
+
+- type: jobIcon
+  parent: JobIcon
+  id: JobIconCMBDetective
+  icon: /Textures/ADT/CMB/cmb_detective.png
+  jobName: Инспектор БКМ
+
+- type: entity
+  parent: IDCardStandard
+  id: CMBMarshalIDCard
+  name: золотой жетон маршала БКМ
+  description: Заветный золотой жетон, означающий, что его владелец — один из немногих маршалов БКМ, патрулирующих внешний рубеж. Это символ справедливости, власти и защиты. Защита тех, кто не может защитить себя. Этот жетон олицетворяет приверженность данной присяге, которая всегда соблюдается.
+  suffix: CMB
+  components:
+  - type: NameIdentifier
+    group: CMBBadgeNumber
+  - type: Sprite
+    sprite: /Textures/ADT/CMB/cmb_marshal_id.rsi
+    layers:
+    - state: icon
+  - type: Clothing
+    slots:
+    - idcard
+    sprite: /Textures/ADT/CMB/cmb_marshal_id.rsi
+  - type: IdCard
+    jobIcon: JobIconCMBMarshal
+  - type: Access
+    groups:
+    - AllAccess
+    tags:
+    - SpaceSecOfficial
+    - SpaceSecMaintenance
+    - SpaceSecExternal
+    - SpaceSecSecurity
+    - SpaceSecArmory
+    - SpaceSecCommand
+
+
+# ==========================================
+# ПЕЧАТЬ БКМ (CMB)
+# ==========================================
+
+- type: entity
+  parent: RubberStampBase
+  id: CMBStamp
+  name: печать Бюро Колониальных Маршалов
+  description: Резиновая печать для заверения важных документов.
+  suffix: CMB
+  components:
+  - type: Sprite
+    sprite: /Textures/ADT/CMB/paper.rsi
+    state: stamp-cmb
+  - type: Stamp
+    stampedName: Бюро колониального маршала
+    stampedColor: "#b0901b"
+    stampState: "paper_stamp-cmb"
+
+# ==========================================
+# БРОНЯ И ШЛЕМЫ БКМ (CMB)
+# ==========================================
+
+- type: entity
+  parent: ClothingOuterArmorBase
+  id: CMBArmorM4RLight
+  name: лёгкая броня CMB схемы M4R
+  description: Тёмный комплект брони, представляющий собой модификацию варианта безопасности брони M3 от Aegis Battlefield Armaments. Разработан с учётом контроля беспорядков и подавления протестов. На боку металлическая эмблема с надписью «CMB RIOT CONTROL». Законы Земли простираются дальше Солнца.
+  suffix: CMB
+  components:
+  - type: Sprite
+    sprite: /Textures/ADT/CMB/cmb_light_armor.rsi
+  - type: Clothing
+    sprite: /Textures/ADT/CMB/cmb_light_armor.rsi
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.65
+        Slash: 0.65
+        Piercing: 0.55
+        Heat: 0.75
+  - type: ExplosionResistance
+    damageCoefficient: 0.85
+  - type: ClothingSpeedModifier
+    walkModifier: 0.92
+    sprintModifier: 0.92
+
+- type: entity
+  parent: ClothingOuterArmorBase
+  id: CMBArmorM4RMedium
+  name: броня CMB схемы M4R
+  description: Тёмный комплект брони, представляющий собой модификацию варианта безопасности брони M3 от Aegis Battlefield Armaments. Разработан с учётом контроля беспорядков и подавления протестов. На боку металлическая эмблема с надписью «CMB RIOT CONTROL». Законы Земли простираются дальше Солнца.
+  suffix: CMB
+  components:
+  - type: Sprite
+    sprite: /Textures/ADT/CMB/cmb_heavy_armor.rsi
+  - type: Clothing
+    sprite: /Textures/ADT/CMB/cmb_heavy_armor.rsi
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.55
+        Slash: 0.55
+        Piercing: 0.45
+        Heat: 0.65
+        Caustic: 0.85
+  - type: ExplosionResistance
+    damageCoefficient: 0.75
+  - type: ClothingSpeedModifier
+    walkModifier: 0.88
+    sprintModifier: 0.88
+
+- type: entity
+  parent: ClothingOuterArmorBase
+  id: CMBArmorM4RMarshal
+  name: броня маршала CMB схемы M4R
+  description: Индивидуально подогнанная вариация штурмовой брони CMB, предназначенная для ношения самими маршалами, имеет золотую окантовку со знаками различия. Имеет дополнительный слой лёгких защитных материалов.
+  suffix: CMB
+  components:
+  - type: Sprite
+    sprite: /Textures/ADT/CMB/cmb_sheriff_armor.rsi
+  - type: Clothing
+    sprite: /Textures/ADT/CMB/cmb_sheriff_armor.rsi
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.45
+        Slash: 0.45
+        Piercing: 0.35
+        Heat: 0.55
+        Caustic: 0.8
+  - type: ExplosionResistance
+    damageCoefficient: 0.65
+  - type: ClothingSpeedModifier
+    walkModifier: 0.9
+    sprintModifier: 0.9
+
+- type: entity
+  parent: ClothingOuterArmorBase
+  id: CMBCIUArmor
+  name: броня ОГ БКМ
+  description: Комплект брони Отряда группового реагирования Бюро колониальных маршаллов.
+  suffix: CMB
+  components:
+  - type: Sprite
+    sprite: /Textures/ADT/CMB/uacgarmor.rsi
+  - type: Clothing
+    sprite: /Textures/ADT/CMB/uacgarmor.rsi
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.45
+        Slash: 0.45
+        Piercing: 0.4
+        Heat: 0.55
+        Caustic: 0.8
+  - type: ExplosionResistance
+    damageCoefficient: 0.65
+  - type: ClothingSpeedModifier
+    walkModifier: 0.85
+    sprintModifier: 0.85
+
+- type: entity
+  parent: ClothingHeadHelmetBase
+  id: CMBHelmetM11R
+  name: штурмовой шлем БКМ схемы M11R
+  description: Вариант БКМ стандартной схемы M10. Передняя пластина усилена.
+  suffix: CMB
+  components:
+  - type: Sprite
+    sprite: /Textures/ADT/CMB/cmb_helmet.rsi
+  - type: Clothing
+    sprite: /Textures/ADT/CMB/cmb_helmet.rsi
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.65
+        Slash: 0.65
+        Piercing: 0.6
+        Heat: 0.7
+  - type: ExplosionResistance
+    damageCoefficient: 0.8
+
+- type: entity
+  parent: ClothingHeadHelmetBase
+  id: CMBCIUHelmet
+  name: шлем ОГ БКМ
+  description: Противоударный шлем Отряда группового реагирования Бюро колониальных маршаллов.
+  suffix: CMB
+  components:
+  - type: Sprite
+    sprite: /Textures/ADT/CMB/uacghelmet.rsi
+  - type: Clothing
+    sprite: /Textures/ADT/CMB/uacghelmet.rsi
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.6
+        Slash: 0.6
+        Piercing: 0.55
+        Heat: 0.65
+  - type: ExplosionResistance
+    damageCoefficient: 0.75
+
+# ==========================================
+# РЕМЕНЬ, ЖЕТОН ЗАМЕСТИТЕЛЯ, ГАРНИТУРА, ПОСТЕРЫ
+# ==========================================
+
+- type: entity
+  parent: ClothingBeltSecurity
+  id: CMBBeltSecurityMarshal
+  name: пояс маршала
+  description: Чёрный пояс, используемый для ношения инструментов маршала. Имеет несколько подсумков.
+  suffix: CMB
+  components:
+  - type: Sprite
+    sprite: /Textures/ADT/CMB/belt_security.rsi
+  - type: Clothing
+    sprite: /Textures/ADT/CMB/belt_security.rsi
+
+- type: jobIcon
+  parent: JobIcon
+  id: JobIconCMBDeputy
+  icon: /Textures/ADT/CMB/cmb_dep.png
+  jobName: Заместитель БКМ
+
+- type: entity
+  parent: IDCardStandard
+  id: CMBDeputyIDCard
+  name: серебряный жетон заместителя БКМ
+  description: Серебряный жетон, обозначающий, что его владелец является заместителем БКМ. Это символ справедливости, власти и защиты. Защита тех, кто не может защитить себя. Этот жетон олицетворяет приверженность данной присяге, которая всегда соблюдается.
+  suffix: CMB
+  components:
+  - type: NameIdentifier
+    group: CMBBadgeNumber
+  - type: Sprite
+    sprite: /Textures/ADT/CMB/cmb_deputy_id.rsi
+    layers:
+    - state: icon
+  - type: Clothing
+    slots:
+    - idcard
+    sprite: /Textures/ADT/CMB/cmb_deputy_id.rsi
+  - type: IdCard
+    jobIcon: JobIconCMBDeputy
+  - type: Access
+    tags:
+    - SpaceSecOfficial
+    - SpaceSecMaintenance
+    - SpaceSecExternal
+    - SpaceSecSecurity
+    - Security
+    - Brig
+    - Maintenance
+    - External
+
+- type: entity
+  parent: CMBMarshalIDCard
+  id: CMBDeputyMarshalIDCard
+  name: золотой жетон заместителя маршала БКМ
+  description: Золотой жетон заместителя руководителя контингента Бюро Колониальных Маршалов.
+  components:
+  - type: IdCard
+    jobIcon: JobIconCMBMarshal
+  - type: Access
+    groups:
+    - AllAccess
+    tags:
+    - SpaceSecOfficial
+    - SpaceSecMaintenance
+    - SpaceSecExternal
+    - SpaceSecSecurity
+    - SpaceSecArmory
+    - SpaceSecCommand
+
+- type: entity
+  parent: CMBMarshalIDCard
+  id: CMBWardenIDCard
+  name: жетон надзирателя БКМ
+  description: Офицерский жетон начальника тюремного блока Бюро Колониальных Маршалов.
+  components:
+  - type: IdCard
+    jobIcon: JobIconCMBWarden
+
+- type: entity
+  parent: CMBDeputyIDCard
+  id: CMBSergeantIDCard
+  name: жетон сержанта БКМ
+  description: Жетон старшего смены охраны Бюро Колониальных Маршалов.
+  components:
+  - type: IdCard
+    jobIcon: JobIconCMBSergeant
+
+- type: entity
+  parent: CMBMarshalIDCard
+  id: CMBRiotLeaderIDCard
+  name: жетон командира RIOT БКМ
+  description: Офицерский жетон командира штурмового подразделения RIOT Бюро Колониальных Маршалов.
+  components:
+  - type: IdCard
+    jobIcon: JobIconCMBRiotLeader
+
+- type: entity
+  parent: CMBDeputyIDCard
+  id: CMBRiotIDCard
+  name: жетон бойца RIOT БКМ
+  description: Жетон бойца штурмового подразделения RIOT Бюро Колониальных Маршалов.
+  components:
+  - type: IdCard
+    jobIcon: JobIconCMBRiot
+
+- type: entity
+  parent: CMBDeputyIDCard
+  id: CMBMedicIDCard
+  name: жетон врача БКМ
+  description: Жетон тюремного врача Бюро Колониальных Маршалов.
+  components:
+  - type: IdCard
+    jobIcon: JobIconCMBMedic
+  - type: Access
+    tags:
+    - SpaceSecOfficial
+    - SpaceSecMaintenance
+    - SpaceSecExternal
+    - SpaceSecSecurity
+    - Security
+    - Brig
+    - Medical
+    - Maintenance
+    - External
+
+- type: entity
+  parent: CMBDeputyIDCard
+  id: CMBDetectiveIDCard
+  name: жетон инспектора БКМ
+  description: Жетон следователя-инспектора Бюро Колониальных Маршалов.
+  components:
+  - type: IdCard
+    jobIcon: JobIconCMBDetective
+  - type: Access
+    tags:
+    - SpaceSecOfficial
+    - SpaceSecMaintenance
+    - SpaceSecExternal
+    - SpaceSecSecurity
+    - Security
+    - Brig
+    - Detective
+    - Maintenance
+    - External
+
+- type: radioChannel
+  id: CMB
+  name: ADT-Close-Channel-name
+  keycode: 'б'
+  frequency: 1449
+  color: "#d4af37"
+  longRange: true
+
+- type: entity
+  parent: EncryptionKey
+  id: EncryptionKeyCMB
+  name: ключ шифрования БКМ
+  description: Ключ шифрования для связи сотрудников Бюро Колониальных Маршалов.
+  suffix: CMB
+  components:
+  - type: EncryptionKey
+    channels:
+    - CMB
+    defaultChannel: CMB
+  - type: Sprite
+    layers:
+    - state: crypt_silver
+    - state: sec_label
+
+- type: entity
+  parent: ClothingHeadset
+  id: CMBHeadset
+  name: гарнитура БКМ
+  description: Гарнитура для связи сотрудников БКМ.
+  suffix: CMB
+  components:
+  - type: ContainerFill
+    containers:
+      key_slots:
+      - EncryptionKeyCMB
+      - EncryptionKeyCommon
+      - EncryptionKeyCommand
+  - type: Sprite
+    sprite: /Textures/ADT/CMB/cmb_headset.rsi
+    state: icon
+  - type: Clothing
+    sprite: /Textures/ADT/CMB/cmb_headset.rsi
+
+- type: entity
+  parent: PosterBase
+  id: CMBPoster1
+  name: плакат "Вступай в БКМ!"
+  description: Законы Земли простираются дальше солнечной системы.
+  suffix: CMB
+  components:
+  - type: Sprite
+    sprite: /Textures/ADT/CMB/posters.rsi
+    state: CMB_1
+
+- type: entity
+  parent: PosterBase
+  id: CMBPoster2
+  name: плакат "Вступай в БКМ!"
+  description: Законы Земли простираются дальше солнечной системы.
+  suffix: CMB
+  components:
+  - type: Sprite
+    sprite: /Textures/ADT/CMB/posters.rsi
+    state: CMB_2
+
+
+# ==========================================
+# РЮКЗАК И СУМКИ БКМ / ПОЛИЦИИ
+# ==========================================
+
+- type: entity
+  parent: ClothingBackpackSecurity
+  id: CMBBackpackSecurity
+  name: рюкзак службы безопасности
+  description: Это очень прочный рюкзак.
+  suffix: CMB
+  components:
+  - type: Sprite
+    sprite: /Textures/ADT/CMB/backpack_security.rsi
+
+- type: entity
+  parent: ClothingBackpackSatchel
+  id: CMBSatchelSecurity
+  name: сумка СБ
+  description: Прочная сумка, состоящая из двух подсумков и одного внутреннего кармана.
+  suffix: CMB
+  components:
+  - type: Sprite
+    sprite: /Textures/ADT/CMB/satchel_security.rsi
+
+- type: entity
+  parent: ClothingBackpackSatchel
+  id: CMBSatchelPolice
+  name: полицейский ранец ИТМ-4
+  description: Стандартный ранец ПДСН.
+  suffix: CMB
+  components:
+  - type: Sprite
+    sprite: /Textures/ADT/CMB/satchel_police.rsi
+
+# ==========================================
+# КОБУРА БКМ И ЗАПОЛНЕННЫЕ НАБОРЫ
+# ==========================================
+
+- type: entity
+  parent: ClothingBeltHolster
+  id: CMBHolsterSpearhead
+  name: кобура БКМ "Копьё"
+  description: Кожаная наплечная и поясная кобура для авторевольвера «Копьё» и спидлоадеров .357.
+  suffix: CMB
+  components:
+  - type: Sprite
+    sprite: /Textures/ADT/CMB/holster_spearhead.rsi
+  - type: Clothing
+    sprite: /Textures/ADT/CMB/holster_spearhead.rsi
+    slots:
+    - belt
+  - type: Storage
+    grid:
+    - 0,0,3,1
+    whitelist:
+      components:
+      - Gun
+      tags:
+      - CMBSpeedLoader357
+      - CMBCartridge357
+      - SpeedLoaderMagnum
+
+- type: entity
+  parent: CMBHolsterSpearhead
+  id: CMBHolsterSpearheadFilled
+  suffix: CMB, Filled
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: CMBWeaponRevolverSpearhead
+        - id: CMBSpeedLoader357
+          amount: 2
+
+- type: entity
+  parent: CMBBeltSecurityMarshal
+  id: CMBBeltSecurityMarshalFilled
+  suffix: CMB, Filled
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: Handcuffs
+          amount: 2
+        - id: Flash
+        - id: CMBStunbaton
+        - id: CMBSpeedLoader357
+          amount: 2
+
+# ==========================================
+# ОЧКИ И ПЕРЧАТКИ БКМ (CMB)
+# ==========================================
+
+- type: entity
+  parent: ClothingEyesHudSecurity
+  id: CMBGlassesSWAT
+  name: тактические очки ОГ БКМ
+  description: Защитные баллистические очки со встроенным визором СБ и защитой от вспышек.
+  suffix: CMB
+  components:
+  - type: Sprite
+    sprite: /Textures/ADT/CMB/swatgoggles.rsi
+  - type: Clothing
+    sprite: /Textures/ADT/CMB/swatgoggles.rsi
+
+- type: entity
+  parent: ClothingEyesHudSecurity
+  id: CMBGlassesSecurity
+  name: очки БКМ (красные)
+  description: Очки со встроенным сканером СБ и защитой от вспышек.
+  suffix: CMB
+  components:
+  - type: Sprite
+    sprite: /Textures/ADT/CMB/security_glasses.rsi
+  - type: Clothing
+    sprite: /Textures/ADT/CMB/security_glasses.rsi
+
+- type: entity
+  parent: ClothingEyesHudSecurity
+  id: CMBGlassesSecurityBlue
+  name: очки БКМ (синие)
+  description: Очки с синей оправой, сканером СБ и защитой от вспышек.
+  suffix: CMB
+  components:
+  - type: Sprite
+    sprite: /Textures/ADT/CMB/security_glasses_blue.rsi
+  - type: Clothing
+    sprite: /Textures/ADT/CMB/security_glasses_blue.rsi
+
+- type: entity
+  parent: ClothingEyesGlassesSunglasses
+  id: CMBGlassesAviators
+  name: очки-авиаторы маршала
+  description: Стильные тёмные авиаторы, защищающие глаза от вспышек и яркого солнца Фронтира.
+  suffix: CMB
+  components:
+  - type: Sprite
+    sprite: /Textures/ADT/CMB/aviators.rsi
+  - type: Clothing
+    sprite: /Textures/ADT/CMB/aviators.rsi
+
+- type: entity
+  parent: ClothingEyesGlassesSunglasses
+  id: CMBGlassesAviatorsSilver
+  name: серебряные авиаторы маршала
+  description: Стильные серебристые авиаторы с защитой от вспышек.
+  suffix: CMB
+  components:
+  - type: Sprite
+    sprite: /Textures/ADT/CMB/aviators_silver.rsi
+  - type: Clothing
+    sprite: /Textures/ADT/CMB/aviators_silver.rsi
+
+- type: entity
+  parent: ClothingHandsGlovesCombat
+  id: CMBGlovesVeteran
+  name: тактические перчатки ветерана БКМ
+  description: Усиленные боевые перчатки с изолированной подкладкой, используемые ветеранами Бюро Колониальных Маршалов.
+  suffix: CMB
+  components:
+  - type: Sprite
+    sprite: /Textures/ADT/CMB/veteran_gloves.rsi
+  - type: Clothing
+    sprite: /Textures/ADT/CMB/veteran_gloves.rsi
+
+# ==========================================
+# ЛОДАУТЫ БКМ (startingGear)
+# ==========================================
+
+- type: startingGear
+  id: CMBMarshalGear
+  equipment:
+    jumpsuit: CMBMarshalUniform
+    outerClothing: CMBCoatMarshal
+    head: CMBHeadCapBureau
+    eyes: CMBGlassesAviators
+    gloves: CMBGlovesVeteran
+    shoes: CMBShoesLaceup
+    belt: CMBHolsterSpearheadFilled
+    ears: CMBHeadset
+    back: CMBSatchelSecurity
+    id: CMBMarshalIDCard
+    pocket1: Flash
+    pocket2: Handcuffs
+  storage:
+    back:
+    - CMBTelebaton
+    - CMBStamp
+    - CMBSpeedLoader357
+    - CMBSpeedLoader357
+    - CMBPaperWarrantAO442
+
+- type: startingGear
+  id: CMBDeputyGear
+  equipment:
+    jumpsuit: CMBMarshalUniform
+    outerClothing: CMBCoatDeputy
+    head: CMBHeadCapBureau
+    eyes: CMBGlassesSecurity
+    gloves: CMBGlovesVeteran
+    shoes: CMBShoesLaceup
+    belt: CMBHolsterSpearheadFilled
+    ears: CMBHeadset
+    back: CMBSatchelPolice
+    id: CMBDeputyIDCard
+    pocket1: Flash
+    pocket2: Handcuffs
+  storage:
+    back:
+    - CMBTelebaton
+    - CMBWeaponTaser
+    - CMBSpeedLoader357
+    - CMBSpeedLoader357
+    - CMUPaperCMB
+
+- type: startingGear
+  id: CMBRiotGear
+  equipment:
+    jumpsuit: CMBRiotUniform
+    outerClothing: CMBArmorM4RMedium
+    head: CMBHelmetM11R
+    eyes: CMBGlassesSWAT
+    gloves: CMBGlovesVeteran
+    shoes: ClothingShoesBootsJackFilled
+    belt: CMBBeltSecurityMarshalFilled
+    ears: CMBHeadset
+    back: CMBBackpackSecurity
+    id: CMBRiotIDCard
+    pocket1: Flash
+    pocket2: Handcuffs
+
+- type: startingGear
+  id: CMBRiotLeaderGear
+  equipment:
+    jumpsuit: CMBRiotLeaderUniform
+    outerClothing: CMBArmorM4RMarshal
+    head: CMBHelmetM11R
+    eyes: CMBGlassesSWAT
+    gloves: CMBGlovesVeteran
+    shoes: ClothingShoesBootsJackFilled
+    belt: CMBHolsterSpearheadFilled
+    ears: CMBHeadset
+    back: CMBBackpackSecurity
+    id: CMBRiotLeaderIDCard
+    pocket1: Flash
+    pocket2: Handcuffs
+  storage:
+    back:
+    - CMBTelebaton
+    - CMBStamp
+    - CMBSpeedLoader357
+    - CMBSpeedLoader357
+
+- type: startingGear
+  id: CMBDeputyMarshalGear
+  equipment:
+    jumpsuit: CMBMarshalUniform
+    outerClothing: CMBCoatMarshal
+    head: CMBHeadCapBureau
+    eyes: CMBGlassesAviators
+    gloves: CMBGlovesVeteran
+    shoes: CMBShoesLaceup
+    belt: CMBHolsterSpearheadFilled
+    ears: CMBHeadset
+    back: CMBSatchelSecurity
+    id: CMBDeputyMarshalIDCard
+    pocket1: Flash
+    pocket2: Handcuffs
+  storage:
+    back:
+    - CMBTelebaton
+    - CMBStamp
+    - CMBSpeedLoader357
+    - CMBSpeedLoader357
+    - CMBPaperWarrantAO442
+
+- type: startingGear
+  id: CMBWardenGear
+  equipment:
+    jumpsuit: CMBRiotLeaderUniform
+    outerClothing: CMBArmorM4RMarshal
+    head: CMBHelmetM11R
+    eyes: CMBGlassesSWAT
+    gloves: CMBGlovesVeteran
+    shoes: ClothingShoesBootsJackFilled
+    belt: CMBHolsterSpearheadFilled
+    ears: CMBHeadset
+    back: CMBBackpackSecurity
+    id: CMBWardenIDCard
+    pocket1: Flash
+    pocket2: Handcuffs
+  storage:
+    back:
+    - CMBTelebaton
+    - CMBStamp
+    - CMBSpeedLoader357
+    - CMBSpeedLoader357
+
+- type: startingGear
+  id: CMBSergeantGear
+  equipment:
+    jumpsuit: CMBMarshalUniform
+    outerClothing: CMBCoatDeputy
+    head: CMBHeadCapBureau
+    eyes: CMBGlassesSecurity
+    gloves: CMBGlovesVeteran
+    shoes: CMBShoesLaceup
+    belt: CMBHolsterSpearheadFilled
+    ears: CMBHeadset
+    back: CMBSatchelPolice
+    id: CMBSergeantIDCard
+    pocket1: Flash
+    pocket2: Handcuffs
+  storage:
+    back:
+    - CMBTelebaton
+    - CMBWeaponTaser
+    - CMBSpeedLoader357
+    - CMBSpeedLoader357
+
+- type: startingGear
+  id: CMBMedicGear
+  equipment:
+    jumpsuit: CMBMarshalUniform
+    outerClothing: CMBCoatDeputy
+    head: CMBHeadCapBureau
+    eyes: CMBGlassesSecurityBlue
+    gloves: CMBGlovesVeteran
+    shoes: CMBShoesLaceup
+    belt: CMBHolsterSpearheadFilled
+    ears: CMBHeadset
+    back: CMBSatchelPolice
+    id: CMBMedicIDCard
+    pocket1: Flash
+    pocket2: Handcuffs
+  storage:
+    back:
+    - CMBTelebaton
+    - CMBSpeedLoader357
+    - CMBSpeedLoader357
+
+- type: startingGear
+  id: CMBDetectiveGear
+  equipment:
+    jumpsuit: CMBMarshalUniform
+    outerClothing: CMBCoatDeputy
+    head: CMBHeadCapBureau
+    eyes: CMBGlassesSecurity
+    gloves: CMBGlovesVeteran
+    shoes: CMBShoesLaceup
+    belt: CMBHolsterSpearheadFilled
+    ears: CMBHeadset
+    back: CMBSatchelPolice
+    id: CMBDetectiveIDCard
+    pocket1: Flash
+    pocket2: Handcuffs
+  storage:
+    back:
+    - CMBTelebaton
+    - CMBSpeedLoader357
+    - CMBSpeedLoader357
+    - CMUPaperCMB
+
+# ==========================================
+# ВЕЩЕВЫЕ ШКАФЫ, ОХРАНШКАФ И БЕСПЛАТНЫЕ АВТОМАТЫ БКМ
+# ==========================================
+
+- type: entity
+  id: CMBWardrobeDeputyFilled
+  parent: WardrobeBase
+  name: вещевой шкаф помощника маршала БКМ
+  description: Стандартный вещевой шкаф со снаряжением и формой помощника маршала Бюро Колониальных Маршалов.
+  suffix: CMB
+  components:
+  - type: Sprite
+    noRot: true
+    sprite: /Textures/ADT/CMB/armory_locker.rsi
+    layers:
+    - state: base
+      map: ["enum.StorageVisualLayers.Base"]
+    - state: closed
+      map: ["enum.StorageVisualLayers.Door"]
+    - state: welded
+      visible: false
+      map: ["enum.WeldableLayers.BaseWelded"]
+    - state: paper
+      visible: false
+      sprite: Structures/Storage/closet_labels.rsi
+      map: ["enum.PaperLabelVisuals.Layer"]
+  - type: Appearance
+  - type: EntityStorageVisuals
+    stateBaseClosed: base
+    stateDoorOpen: open
+    stateDoorClosed: closed
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:NestedSelector
+        tableId: FillCMBWardrobeDeputy
+
+- type: entityTable
+  id: FillCMBWardrobeDeputy
+  table: !type:AllSelector
+    children:
+    - id: CMBMarshalUniform
+    - id: CMBDeputyWindbreaker
+    - id: CMBCoatDeputy
+    - id: CMBHeadCapBureau
+    - id: CMBShoesLaceup
+    - id: CMBGlassesSecurity
+    - id: CMBGlovesVeteran
+    - id: CMBHeadset
+    - id: CMBBeltSecurityMarshalFilled
+    - id: CMBSatchelPolice
+    - id: CMBDeputyIDCard
+
+- type: entity
+  id: CMBWardrobeMarshalFilled
+  parent: WardrobeBase
+  name: вещевой шкаф маршала БКМ
+  description: Вещевой шкаф со снаряжением, бронёй и формой маршала Бюро Колониальных Маршалов.
+  suffix: CMB
+  components:
+  - type: Sprite
+    noRot: true
+    sprite: /Textures/ADT/CMB/armory_locker.rsi
+    layers:
+    - state: base
+      map: ["enum.StorageVisualLayers.Base"]
+    - state: closed
+      map: ["enum.StorageVisualLayers.Door"]
+    - state: welded
+      visible: false
+      map: ["enum.WeldableLayers.BaseWelded"]
+    - state: paper
+      visible: false
+      sprite: Structures/Storage/closet_labels.rsi
+      map: ["enum.PaperLabelVisuals.Layer"]
+  - type: Appearance
+  - type: EntityStorageVisuals
+    stateBaseClosed: base
+    stateDoorOpen: open
+    stateDoorClosed: closed
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:NestedSelector
+        tableId: FillCMBWardrobeMarshal
+
+- type: entityTable
+  id: FillCMBWardrobeMarshal
+  table: !type:AllSelector
+    children:
+    - id: CMBMarshalUniform
+    - id: CMBMarshalWindbreaker
+    - id: CMBCoatMarshal
+    - id: CMBArmorM4RMarshal
+    - id: CMBHeadCapBureau
+    - id: ClothingShoesBootsJackFilled
+    - id: CMBGlassesAviators
+    - id: CMBGlovesVeteran
+    - id: CMBHeadset
+    - id: CMBHolsterSpearheadFilled
+    - id: CMBTelebaton
+    - id: CMBSatchelSecurity
+    - id: CMBMarshalIDCard
+    - id: CMBStamp
+
+- type: entity
+  id: CMBWardrobeRiotFilled
+  parent: WardrobeBase
+  name: вещевой шкаф RIOT БКМ
+  description: Тактический вещевой шкаф со снаряжением отряда подавления беспорядков БКМ.
+  suffix: CMB
+  components:
+  - type: Sprite
+    noRot: true
+    sprite: /Textures/ADT/CMB/armory_locker.rsi
+    layers:
+    - state: base
+      map: ["enum.StorageVisualLayers.Base"]
+    - state: closed
+      map: ["enum.StorageVisualLayers.Door"]
+    - state: welded
+      visible: false
+      map: ["enum.WeldableLayers.BaseWelded"]
+    - state: paper
+      visible: false
+      sprite: Structures/Storage/closet_labels.rsi
+      map: ["enum.PaperLabelVisuals.Layer"]
+  - type: Appearance
+  - type: EntityStorageVisuals
+    stateBaseClosed: base
+    stateDoorOpen: open
+    stateDoorClosed: closed
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:NestedSelector
+        tableId: FillCMBWardrobeRiot
+
+- type: entityTable
+  id: FillCMBWardrobeRiot
+  table: !type:AllSelector
+    children:
+    - id: CMBRiotUniform
+    - id: CMBRiotLeaderUniform
+    - id: CMBArmorM4RLight
+    - id: CMBArmorM4RMedium
+    - id: CMBCIUArmor
+    - id: CMBHelmetM11R
+    - id: CMBCIUHelmet
+    - id: CMBGlassesSWAT
+    - id: CMBGlovesVeteran
+    - id: ClothingShoesBootsJackFilled
+    - id: CMBBeltSecurityMarshalFilled
+    - id: CMBHeadset
+    - id: CMBBackpackSecurity
+    - id: CMBWeaponTaser
+    - id: CMBStunbaton
+
+- type: entity
+  id: CMBLockerSecurityFilled
+  parent: LockerBase
+  name: шкаф охраны БКМ
+  description: Армированный шкаф со снаряжением охраны и спецсредствами Бюро Колониальных Маршалов.
+  suffix: CMB
+  components:
+  - type: Sprite
+    noRot: true
+    sprite: /Textures/ADT/CMB/armory_locker.rsi
+    layers:
+    - state: base
+      map: ["enum.StorageVisualLayers.Base"]
+    - state: closed
+      map: ["enum.StorageVisualLayers.Door"]
+    - state: locked
+      map: ["enum.LockVisualLayers.Lock"]
+      shader: unshaded
+    - state: welded
+      visible: false
+      map: ["enum.WeldableLayers.BaseWelded"]
+    - state: paper
+      visible: false
+      sprite: Structures/Storage/closet_labels.rsi
+      offset: "-0.065,0"
+      map: ["enum.PaperLabelVisuals.Layer"]
+  - type: Appearance
+  - type: EntityStorageVisuals
+    stateBaseClosed: base
+    stateDoorOpen: open
+    stateDoorClosed: closed
+  - type: AccessReader
+    access: [["SpaceSecSecurity"], ["Security"]]
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:NestedSelector
+        tableId: FillCMBLockerSecurity
+
+- type: entityTable
+  id: FillCMBLockerSecurity
+  table: !type:AllSelector
+    children:
+    - id: CMBRiotUniform
+    - id: CMBArmorM4RMedium
+    - id: CMBHelmetM11R
+    - id: CMBGlassesSWAT
+    - id: CMBGlovesVeteran
+    - id: ClothingShoesBootsJackFilled
+    - id: CMBBeltSecurityMarshalFilled
+    - id: CMBHeadset
+    - id: CMBWeaponTaser
+    - id: CMBStunbaton
+    - id: Handcuffs
+    - id: Flash
+    - id: CMBDeputyIDCard
+
+- type: entity
+  parent: ADTSignalingLoudspeak
+  id: CMBSignalingLoudspeak
+  name: сигнальная громкоговорящая установка БКМ (СГУ)
+  description: Мощный громкоговоритель БКМ для экстренных оповещений, работающий на частоте БКМ с дальностью слышимости до 500 метров.
+  suffix: CMB
+  components:
+  - type: SignalingLoudspeak
+    audioVolume: 9
+    audioMaxDistance: 500
+    broadcastChannel: CMB
+  - type: RadioMicrophone
+    broadcastChannel: CMB
+  - type: RadioSpeaker
+    channels:
+    - CMB
+
+# ==========================================
+# ДЖОБКИ, ПОЗДНИЙ ДЖОИН И ТОЧКИ СПАВНА БКМ
+# ==========================================
+
+- type: department
+  id: CMBDepartmentUploaded
+  name: department-Security
+  description: department-Security-description
+  color: "#d4af37"
+  weight: 120
+  roles:
+  - CMBMarshalJob
+  - CMBDeputyMarshalJob
+  - CMBWardenJob
+  - CMBDeputyJob
+  - CMBSergeantJob
+  - CMBRiotLeaderJob
+  - CMBRiotJob
+  - CMBMedicJob
+  - CMBDetectiveJob
+
+- type: playTimeTracker
+  id: JobCMBMarshal
+
+- type: playTimeTracker
+  id: JobCMBDeputyMarshal
+
+- type: playTimeTracker
+  id: JobCMBWarden
+
+- type: playTimeTracker
+  id: JobCMBDeputy
+
+- type: playTimeTracker
+  id: JobCMBSergeant
+
+- type: playTimeTracker
+  id: JobCMBRiotLeader
+
+- type: playTimeTracker
+  id: JobCMBRiot
+
+- type: playTimeTracker
+  id: JobCMBMedic
+
+- type: playTimeTracker
+  id: JobCMBDetective
+
+# --- Должности БКМ ---
+
+- type: job
+  id: CMBMarshalJob
+  name: Маршал БКМ
+  description: Руководитель контингента Бюро Колониальных Маршалов на тюремном объекте.
+  playTimeTracker: JobCMBMarshal
+  setPreference: false
+  startingGear: CMBMarshalGear
+  icon: "JobIconCMBMarshal"
+  supervisors: job-supervisors-centcom
+  canBeAntag: false
+  accessGroups:
+  - AllAccess
+  access:
+  - CentralCommand
+  - Command
+  - HeadOfSecurity
+  - Security
+  - Brig
+  - Armory
+  - Maintenance
+  special:
+  - !type:AddImplantSpecial
+    implants: [ TrackingImplant ]
+  - !type:AddComponentSpecial
+    components:
+    - type: SecurityStaff
+    - type: ADTTenCodeKnowledge
+
+- type: job
+  id: CMBDeputyMarshalJob
+  name: Заместитель Маршала БКМ
+  description: Заместитель руководителя контингента Бюро Колониальных Маршалов на тюремном объекте.
+  playTimeTracker: JobCMBDeputyMarshal
+  setPreference: false
+  startingGear: CMBDeputyMarshalGear
+  icon: "JobIconCMBMarshal"
+  supervisors: job-supervisors-hos
+  canBeAntag: false
+  access:
+  - Command
+  - HeadOfSecurity
+  - Security
+  - Brig
+  - Armory
+  - Maintenance
+  - External
+  - Detective
+  - Cryogenics
+  - GenpopEnter
+  - GenpopLeave
+  special:
+  - !type:AddImplantSpecial
+    implants: [ TrackingImplant ]
+  - !type:AddComponentSpecial
+    components:
+    - type: SecurityStaff
+    - type: ADTTenCodeKnowledge
+
+- type: job
+  id: CMBWardenJob
+  name: Надзиратель БКМ
+  description: Начальник тюремного блока БКМ. Отвечает за порядок в камерах, оружейную и контроль над заключёнными.
+  playTimeTracker: JobCMBWarden
+  setPreference: false
+  startingGear: CMBWardenGear
+  icon: "JobIconCMBWarden"
+  supervisors: job-supervisors-hos
+  canBeAntag: false
+  access:
+  - Security
+  - Brig
+  - Armory
+  - Maintenance
+  - External
+  - Detective
+  - Cryogenics
+  - GenpopEnter
+  - GenpopLeave
+  special:
+  - !type:AddComponentSpecial
+    components:
+    - type: SecurityStaff
+    - type: ADTTenCodeKnowledge
+
+- type: job
+  id: CMBDeputyJob
+  name: Помощник маршала БКМ
+  description: Сотрудник Бюро Колониальных Маршалов, поддерживающий порядок и конвоирующий заключённых.
+  playTimeTracker: JobCMBDeputy
+  setPreference: false
+  startingGear: CMBDeputyGear
+  icon: "JobIconCMBDeputy"
+  supervisors: job-supervisors-security
+  canBeAntag: false
+  access:
+  - Security
+  - Brig
+  - Maintenance
+  - External
+  - Cryogenics
+  - GenpopEnter
+  - GenpopLeave
+  special:
+  - !type:AddComponentSpecial
+    components:
+    - type: SecurityStaff
+    - type: ADTTenCodeKnowledge
+
+- type: job
+  id: CMBSergeantJob
+  name: Сержант БКМ
+  description: Старший смены охраны БКМ, координирующий патрули и охрану тюремных блоков.
+  playTimeTracker: JobCMBSergeant
+  setPreference: false
+  startingGear: CMBSergeantGear
+  icon: "JobIconCMBSergeant"
+  supervisors: job-supervisors-security
+  canBeAntag: false
+  access:
+  - Security
+  - Brig
+  - Armory
+  - Maintenance
+  - External
+  - Cryogenics
+  - GenpopEnter
+  - GenpopLeave
+  special:
+  - !type:AddComponentSpecial
+    components:
+    - type: SecurityStaff
+    - type: ADTTenCodeKnowledge
+
+- type: job
+  id: CMBRiotLeaderJob
+  name: Командир RIOT БКМ
+  description: Командир штурмового отряда подавления беспорядков БКМ.
+  playTimeTracker: JobCMBRiotLeader
+  setPreference: false
+  startingGear: CMBRiotLeaderGear
+  icon: "JobIconCMBRiotLeader"
+  supervisors: job-supervisors-hos
+  canBeAntag: false
+  access:
+  - Security
+  - Brig
+  - Armory
+  - Maintenance
+  - External
+  - Cryogenics
+  - GenpopEnter
+  - GenpopLeave
+  special:
+  - !type:AddComponentSpecial
+    components:
+    - type: SecurityStaff
+    - type: ADTTenCodeKnowledge
+
+- type: job
+  id: CMBRiotJob
+  name: Боец RIOT БКМ
+  description: Боец отряда подавления беспорядков БКМ в тяжёлой экипировке.
+  playTimeTracker: JobCMBRiot
+  setPreference: false
+  startingGear: CMBRiotGear
+  icon: "JobIconCMBRiot"
+  supervisors: job-supervisors-security
+  canBeAntag: false
+  access:
+  - Security
+  - Brig
+  - Armory
+  - Maintenance
+  - External
+  - Cryogenics
+  - GenpopEnter
+  - GenpopLeave
+  special:
+  - !type:AddComponentSpecial
+    components:
+    - type: SecurityStaff
+    - type: ADTTenCodeKnowledge
+
+- type: job
+  id: CMBMedicJob
+  name: Врач БКМ
+  description: Тюремный врач БКМ, отвечающий за медицинский блок и лечение персонала и заключённых.
+  playTimeTracker: JobCMBMedic
+  setPreference: false
+  startingGear: CMBMedicGear
+  icon: "JobIconCMBMedic"
+  supervisors: job-supervisors-security
+  canBeAntag: false
+  access:
+  - Security
+  - Brig
+  - Medical
+  - Chemistry
+  - Paramedic
+  - Maintenance
+  - Cryogenics
+  - GenpopEnter
+  - GenpopLeave
+  special:
+  - !type:AddComponentSpecial
+    components:
+    - type: SecurityStaff
+    - type: ADTTenCodeKnowledge
+
+- type: job
+  id: CMBDetectiveJob
+  name: Инспектор БКМ
+  description: Следователь Бюро Колониальных Маршалов, ведущий допросы и расследования инцидентов в тюрьме.
+  playTimeTracker: JobCMBDetective
+  setPreference: false
+  startingGear: CMBDetectiveGear
+  icon: "JobIconCMBDetective"
+  supervisors: job-supervisors-hos
+  canBeAntag: false
+  access:
+  - Security
+  - Brig
+  - Detective
+  - Maintenance
+  - External
+  - Cryogenics
+  - GenpopEnter
+  - GenpopLeave
+  special:
+  - !type:AddComponentSpecial
+    components:
+    - type: SecurityStaff
+    - type: ADTTenCodeKnowledge
+
+# --- Точки спавна для позднего джоина (ставятся на карту) ---
+
+- type: entity
+  parent: SpawnPointJobBase
+  id: SpawnPointCMBMarshal
+  name: точка спавна Маршала БКМ
+  suffix: CMB
+  components:
+  - type: SpawnPoint
+    job_id: CMBMarshalJob
+  - type: Sprite
+    layers:
+    - state: green
+    - state: hos
+
+- type: entity
+  parent: SpawnPointJobBase
+  id: SpawnPointCMBWarden
+  name: точка спавна Надзирателя БКМ
+  suffix: CMB
+  components:
+  - type: SpawnPoint
+    job_id: CMBWardenJob
+  - type: Sprite
+    layers:
+    - state: green
+    - state: warden
+
+- type: entity
+  parent: SpawnPointJobBase
+  id: SpawnPointCMBDeputy
+  name: точка спавна Помощника маршала БКМ
+  suffix: CMB
+  components:
+  - type: SpawnPoint
+    job_id: CMBDeputyJob
+  - type: Sprite
+    layers:
+    - state: green
+    - state: security_officer
+
+- type: entity
+  parent: SpawnPointJobBase
+  id: SpawnPointCMBSergeant
+  name: точка спавна Сержанта БКМ
+  suffix: CMB
+  components:
+  - type: SpawnPoint
+    job_id: CMBSergeantJob
+  - type: Sprite
+    layers:
+    - state: green
+    - state: security_officer
+
+- type: entity
+  parent: SpawnPointJobBase
+  id: SpawnPointCMBRiotLeader
+  name: точка спавна Командира RIOT БКМ
+  suffix: CMB
+  components:
+  - type: SpawnPoint
+    job_id: CMBRiotLeaderJob
+  - type: Sprite
+    layers:
+    - state: green
+    - state: warden
+
+- type: entity
+  parent: SpawnPointJobBase
+  id: SpawnPointCMBRiot
+  name: точка спавна Бойца RIOT БКМ
+  suffix: CMB
+  components:
+  - type: SpawnPoint
+    job_id: CMBRiotJob
+  - type: Sprite
+    layers:
+    - state: green
+    - state: security_officer
+
+- type: entity
+  parent: SpawnPointJobBase
+  id: SpawnPointCMBMedic
+  name: точка спавна Врача БКМ
+  suffix: CMB
+  components:
+  - type: SpawnPoint
+    job_id: CMBMedicJob
+  - type: Sprite
+    layers:
+    - state: green
+    - state: brigmedic
+
+- type: entity
+  parent: SpawnPointJobBase
+  id: SpawnPointCMBDetective
+  name: точка спавна Инспектора БКМ
+  suffix: CMB
+  components:
+  - type: SpawnPoint
+    job_id: CMBDetectiveJob
+  - type: Sprite
+    layers:
+    - state: green
+    - state: detective
+
+- type: entity
+  parent: SpawnPointJobBase
+  id: SpawnPointCMBDeputyMarshal
+  name: точка спавна Заместителя Маршала БКМ
+  suffix: CMB
+  components:
+  - type: SpawnPoint
+    job_id: CMBDeputyMarshalJob
+  - type: Sprite
+    layers:
+    - state: green
+    - state: hos
+
+# ==========================================
+# ГОСТ-РОЛИ БКМ (ОБРовские позывные)
+# ==========================================
+
+- type: randomHumanoidSettings
+  id: CMBGhostRoleBase
+  parent: EventHumanoid
+  randomizeName: false
+  abstract: true
+  speciesBlacklist:
+    - Diona
+    - Vox
+    - KoboltSpecies
+    - DemonSpecies
+    - CelecernSpecies
+    - NovakidSpecies
+    - TajaranSpecies
+    - UrsusSpecies
+    - Moth
+    - VulpkaninSpecies
+    - Shadekin
+    - Arachnid
+    - Reptilian
+    - SlimePerson
+    - Felinid
+    - Resomi
+    - Dwarf
+    - IPC
+    - DraskSpecies
+  components:
+    - type: ADTTenCodeKnowledge
+    - type: SecurityStaff
+    - type: RandomMetadata
+      nameSegments:
+      - NamesLastERTCallsign
+      nameFormat: random-metadata-name-format-default
+
+- type: entity
+  id: CMBRandomHumanoidSpawnerMarshal
+  name: Маршал БКМ (гост-роль)
+  suffix: CMB, GhostRole
+  components:
+    - type: Sprite
+      sprite: Markers/jobs.rsi
+      state: ertleader
+    - type: RandomMetadata
+      nameSegments:
+      - NamesLastERTCallsign
+      nameFormat: random-metadata-name-format-default
+    - type: RandomHumanoidSpawner
+      settings: CMBGhostMarshal
+
+- type: randomHumanoidSettings
+  id: CMBGhostMarshal
+  parent: CMBGhostRoleBase
+  components:
+    - type: GhostRole
+      name: Маршал БКМ
+      description: Руководитель контингента Бюро Колониальных Маршалов на тюремном объекте.
+      rules: ghost-role-information-nonantagonist-rules
+      job: CMBMarshalJob
+      raffle:
+        settings: short
+    - type: Loadout
+      prototypes: [ CMBMarshalGear ]
+
+- type: entity
+  id: CMBRandomHumanoidSpawnerDeputyMarshal
+  name: Заместитель Маршала БКМ (гост-роль)
+  suffix: CMB, GhostRole
+  components:
+    - type: Sprite
+      sprite: Markers/jobs.rsi
+      state: ertleader
+    - type: RandomMetadata
+      nameSegments:
+      - NamesLastERTCallsign
+      nameFormat: random-metadata-name-format-default
+    - type: RandomHumanoidSpawner
+      settings: CMBGhostDeputyMarshal
+
+- type: randomHumanoidSettings
+  id: CMBGhostDeputyMarshal
+  parent: CMBGhostRoleBase
+  components:
+    - type: GhostRole
+      name: Заместитель Маршала БКМ
+      description: Заместитель руководителя контингента Бюро Колониальных Маршалов на тюремном объекте.
+      rules: ghost-role-information-nonantagonist-rules
+      job: CMBDeputyMarshalJob
+      raffle:
+        settings: short
+    - type: Loadout
+      prototypes: [ CMBDeputyMarshalGear ]
+
+- type: entity
+  id: CMBRandomHumanoidSpawnerWarden
+  name: Надзиратель БКМ (гост-роль)
+  suffix: CMB, GhostRole
+  components:
+    - type: Sprite
+      sprite: Markers/jobs.rsi
+      state: warden
+    - type: RandomMetadata
+      nameSegments:
+      - NamesLastERTCallsign
+      nameFormat: random-metadata-name-format-default
+    - type: RandomHumanoidSpawner
+      settings: CMBGhostWarden
+
+- type: randomHumanoidSettings
+  id: CMBGhostWarden
+  parent: CMBGhostRoleBase
+  components:
+    - type: GhostRole
+      name: Надзиратель БКМ
+      description: Начальник тюремного блока БКМ. Отвечает за порядок в камерах, оружейную и контроль над заключёнными.
+      rules: ghost-role-information-nonantagonist-rules
+      job: CMBWardenJob
+      raffle:
+        settings: short
+    - type: Loadout
+      prototypes: [ CMBWardenGear ]
+
+- type: entity
+  id: CMBRandomHumanoidSpawnerDeputy
+  name: Помощник маршала БКМ (гост-роль)
+  suffix: CMB, GhostRole
+  components:
+    - type: Sprite
+      sprite: Markers/jobs.rsi
+      state: ertsecurity
+    - type: RandomMetadata
+      nameSegments:
+      - NamesLastERTCallsign
+      nameFormat: random-metadata-name-format-default
+    - type: RandomHumanoidSpawner
+      settings: CMBGhostDeputy
+
+- type: randomHumanoidSettings
+  id: CMBGhostDeputy
+  parent: CMBGhostRoleBase
+  components:
+    - type: GhostRole
+      name: Помощник маршала БКМ
+      description: Сотрудник Бюро Колониальных Маршалов, поддерживающий порядок и конвоирующий заключённых.
+      rules: ghost-role-information-nonantagonist-rules
+      job: CMBDeputyJob
+      raffle:
+        settings: short
+    - type: Loadout
+      prototypes: [ CMBDeputyGear ]
+
+
+- type: entity
+  id: CMBRandomHumanoidSpawnerSergeant
+  name: Сержант БКМ (гост-роль)
+  suffix: CMB, GhostRole
+  components:
+    - type: Sprite
+      sprite: Markers/jobs.rsi
+      state: ertsecurity
+    - type: RandomMetadata
+      nameSegments:
+      - NamesLastERTCallsign
+      nameFormat: random-metadata-name-format-default
+    - type: RandomHumanoidSpawner
+      settings: CMBGhostSergeant
+
+- type: randomHumanoidSettings
+  id: CMBGhostSergeant
+  parent: CMBGhostRoleBase
+  components:
+    - type: GhostRole
+      name: Сержант БКМ
+      description: Старший смены охраны БКМ, координирующий патрули и охрану тюремных блоков.
+      rules: ghost-role-information-nonantagonist-rules
+      job: CMBSergeantJob
+      raffle:
+        settings: short
+    - type: Loadout
+      prototypes: [ CMBSergeantGear ]
+
+
+- type: entity
+  id: CMBRandomHumanoidSpawnerRiotLeader
+  name: Командир RIOT БКМ (гост-роль)
+  suffix: CMB, GhostRole
+  components:
+    - type: Sprite
+      sprite: Markers/jobs.rsi
+      state: ertleader
+    - type: RandomMetadata
+      nameSegments:
+      - NamesLastERTCallsign
+      nameFormat: random-metadata-name-format-default
+    - type: RandomHumanoidSpawner
+      settings: CMBGhostRiotLeader
+
+- type: randomHumanoidSettings
+  id: CMBGhostRiotLeader
+  parent: CMBGhostRoleBase
+  components:
+    - type: GhostRole
+      name: Командир RIOT БКМ
+      description: Командир штурмового подразделения RIOT Бюро Колониальных Маршалов по подавлению бунтов.
+      rules: ghost-role-information-nonantagonist-rules
+      job: CMBRiotLeaderJob
+      raffle:
+        settings: short
+    - type: Loadout
+      prototypes: [ CMBRiotLeaderGear ]
+
+- type: entity
+  id: CMBRandomHumanoidSpawnerRiot
+  name: Боец RIOT БКМ (гост-роль)
+  suffix: CMB, GhostRole
+  components:
+    - type: Sprite
+      sprite: Markers/jobs.rsi
+      state: ertsecurity
+    - type: RandomMetadata
+      nameSegments:
+      - NamesLastERTCallsign
+      nameFormat: random-metadata-name-format-default
+    - type: RandomHumanoidSpawner
+      settings: CMBGhostRiot
+
+- type: randomHumanoidSettings
+  id: CMBGhostRiot
+  parent: CMBGhostRoleBase
+  components:
+    - type: GhostRole
+      name: Боец RIOT БКМ
+      description: Штурмовик подразделения RIOT БКМ, оснащённый тяжёлой бронёй и средствами подавления беспорядков.
+      rules: ghost-role-information-nonantagonist-rules
+      job: CMBRiotJob
+      raffle:
+        settings: short
+    - type: Loadout
+      prototypes: [ CMBRiotGear ]
+
+- type: entity
+  id: CMBRandomHumanoidSpawnerMedic
+  name: Врач БКМ (гост-роль)
+  suffix: CMB, GhostRole
+  components:
+    - type: Sprite
+      sprite: Markers/jobs.rsi
+      state: brigmedic
+    - type: RandomMetadata
+      nameSegments:
+      - NamesLastERTCallsign
+      nameFormat: random-metadata-name-format-default
+    - type: RandomHumanoidSpawner
+      settings: CMBGhostMedic
+
+- type: randomHumanoidSettings
+  id: CMBGhostMedic
+  parent: CMBGhostRoleBase
+  components:
+    - type: GhostRole
+      name: Врач БКМ
+      description: Тюремный врач БКМ, отвечающий за медицинский блок и лечение персонала и заключённых.
+      rules: ghost-role-information-nonantagonist-rules
+      job: CMBMedicJob
+      raffle:
+        settings: short
+    - type: Loadout
+      prototypes: [ CMBMedicGear ]
+
+
+- type: entity
+  id: CMBRandomHumanoidSpawnerDetective
+  name: Инспектор БКМ (гост-роль)
+  suffix: CMB, GhostRole
+  components:
+    - type: Sprite
+      sprite: Markers/jobs.rsi
+      state: detective
+    - type: RandomMetadata
+      nameSegments:
+      - NamesLastERTCallsign
+      nameFormat: random-metadata-name-format-default
+    - type: RandomHumanoidSpawner
+      settings: CMBGhostDetective
+
+- type: randomHumanoidSettings
+  id: CMBGhostDetective
+  parent: CMBGhostRoleBase
+  components:
+    - type: GhostRole
+      name: Инспектор БКМ
+      description: Следователь Бюро Колониальных Маршалов, ведущий допросы и расследования инцидентов в тюрьме.
+      rules: ghost-role-information-nonantagonist-rules
+      job: CMBDetectiveJob
+      raffle:
+        settings: short
+    - type: Loadout
+      prototypes: [ CMBDetectiveGear ]
+
+# ==========================================
+# ПЕРЕХВАТЧИК БКМ «СЕЙБР» (СГУ + СКАНЕР МАССЫ)
+# ==========================================
+
+- type: entity
+  id: CMBMechSabreInterceptor
+  parent: ADTMechTSFSabreFighter
+  name: перехватчик БКМ «Сейбр»
+  description: Патрульно-перехватный космический истребитель Бюро Колониальных Маршалов. Оснащён встроенным СГУ дальнего действия и портативным сканером массы.
+  suffix: CMB
+  components:
+  - type: Sprite
+    drawdepth: Mobs
+    noRot: true
+    sprite: /Textures/ADT/CMB/sabre_cmb.rsi
+    layers:
+    - map: [ "enum.MechVisualLayers.Base" ]
+      state: sabre_cmb
+  - type: Mech
+    maxIntegrity: 600
+    baseState: sabre_cmb
+    openState: sabre_cmb-open
+    brokenState: sabre_cmb-broken
+    equipmentWhitelist:
+      tags:
+      - ADTMechEquipmentGeneral
+      - ADTMechEquipmentShuttleGun
+    maxEquipmentAmount: 3
+  - type: TTS
+    voice: officer_enclave
+  - type: SignalingLoudspeak
+    audioVolume: 9
+    audioMaxDistance: 500
+  - type: RadioMicrophone
+    broadcastChannel: CMB
+  - type: RadioSpeaker
+    channels:
+    - CMB
+  - type: Speech
+    speechVerb: Robotic
+  - type: RadarConsole
+    maxRange: 256
+    followEntity: true
+  - type: ActivatableUI
+    key: enum.RadarConsoleUiKey.Key
+    inHandsOnly: false
+    singleUser: false
+  - type: UserInterface
+    interfaces:
+      enum.RadarConsoleUiKey.Key:
+        type: RadarConsoleBoundUserInterface
+
+# ==========================================
+# СКАФАНДРЫ БКМ (SWAT И ПАТРУЛЬНЫЙ)
+# ==========================================
+
+- type: entity
+  parent: [ ClothingOuterHardsuitBase, AllowSuitStorageClothing ]
+  id: CMBClothingOuterHardsuitSWAT
+  name: штурмовой скафандр SWAT БКМ
+  description: Тяжёлый тактический скафандр штурмовых подразделений Бюро Колониальных Маршалов с золотой маркировкой, наплечными маячками и усиленным композитным бронированием.
+  suffix: CMB
+  components:
+  - type: Sprite
+    sprite: /Textures/ADT/CMB/cmb_police_hardsuit.rsi
+  - type: Clothing
+    sprite: /Textures/ADT/CMB/cmb_police_hardsuit.rsi
+  - type: PressureProtection
+    highPressureMultiplier: 0.25
+    lowPressureMultiplier: 10000
+  - type: TemperatureProtection
+    coefficient: 0.01
+  - type: ClothingSpeedModifier
+    walkModifier: 0.92
+    sprintModifier: 0.92
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.45
+        Slash: 0.45
+        Piercing: 0.45
+        Heat: 0.5
+        Radiation: 0.3
+        Caustic: 0.6
+  - type: StaminaResistance
+    damageCoefficient: 0.6
+  - type: ExplosionResistance
+    damageCoefficient: 0.6
+  - type: ToggleableClothing
+    clothingPrototype: CMBClothingHeadHelmetHardsuitSWAT
+  - type: Storage
+    grid:
+    - 0,0,3,1
+    maxItemSize: Small
+  - type: ContainerContainer
+    containers:
+      storagebase: !type:Container
+        ents: []
+  - type: UserInterface
+    interfaces:
+      enum.StorageUiKey.Key:
+        type: StorageBoundUserInterface
+
+- type: entity
+  parent: [ ClothingHeadHardsuitBase, ClothingHeadSuitWithLightBase, ShowSecurityIcons ]
+  id: CMBClothingHeadHelmetHardsuitSWAT
+  categories: [ HideSpawnMenu ]
+  name: шлем штурмового скафандра SWAT БКМ
+  description: Герметичный штурмовой шлем Бюро Колониальных Маршалов с золотым визором, встроенным фонарём, защитой от вспышек и сканером СБ.
+  suffix: CMB
+  components:
+  - type: Sprite
+    sprite: /Textures/ADT/CMB/cmb_police_hardsuit_head.rsi
+    layers:
+    - state: icon
+    - state: icon-light
+      shader: unshaded
+      map: [ "light" ]
+  - type: HandheldLight
+    addPrefix: false
+  - type: ToggleableVisuals
+    spriteLayer: light
+    clothingVisuals:
+      head:
+      - state: equipped-HELMET
+      - state: equipped-HELMET-unshading
+        shader: unshaded
+      - state: equipped-HELMET-light
+        shader: unshaded
+  - type: Clothing
+    clothingVisuals:
+      head:
+      - state: equipped-HELMET
+      - state: equipped-HELMET-unshading
+        shader: unshaded
+  - type: PointLight
+    color: "#ffd97d"
+    radius: 5
+  - type: FlashImmunity
+  - type: EyeProtection
+  - type: PressureProtection
+    highPressureMultiplier: 0.08
+    lowPressureMultiplier: 10000
+  - type: TemperatureProtection
+    coefficient: 0.005
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.8
+        Slash: 0.8
+        Piercing: 0.85
+        Heat: 0.85
+        Radiation: 0.8
+        Caustic: 0.9
+  - type: ExplosionResistance
+    damageCoefficient: 0.85
+
+- type: entity
+  parent: [ ClothingOuterHardsuitBase, AllowSuitStorageClothing ]
+  id: CMBClothingOuterHardsuitPatrol
+  name: патрульный полицейский скафандр БКМ
+  description: Лёгкий мобильный скафандр патрульных офицеров и маршалов БКМ в форме синего кителя с золотой портупеей и полицейскими маячками на плечах.
+  suffix: CMB
+  components:
+  - type: Sprite
+    sprite: /Textures/ADT/CMB/cmb_patrol_hardsuit.rsi
+  - type: Clothing
+    sprite: /Textures/ADT/CMB/cmb_patrol_hardsuit.rsi
+  - type: PressureProtection
+    highPressureMultiplier: 0.3
+    lowPressureMultiplier: 10000
+  - type: TemperatureProtection
+    coefficient: 0.01
+  - type: ClothingSpeedModifier
+    walkModifier: 0.96
+    sprintModifier: 0.96
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.55
+        Slash: 0.55
+        Piercing: 0.55
+        Heat: 0.55
+        Radiation: 0.4
+        Caustic: 0.65
+  - type: StaminaResistance
+    damageCoefficient: 0.7
+  - type: ExplosionResistance
+    damageCoefficient: 0.7
+  - type: ToggleableClothing
+    clothingPrototype: CMBClothingHeadHelmetHardsuitPatrol
+  - type: Storage
+    grid:
+    - 0,0,3,1
+    maxItemSize: Small
+  - type: ContainerContainer
+    containers:
+      storagebase: !type:Container
+        ents: []
+  - type: UserInterface
+    interfaces:
+      enum.StorageUiKey.Key:
+        type: StorageBoundUserInterface
+  - type: ItemToggle
+    predictable: false
+    onUse: false
+    onActivate: false
+    soundActivate:
+      path: /Audio/Items/flashlight_on.ogg
+    soundDeactivate:
+      path: /Audio/Items/flashlight_off.ogg
+  - type: ItemToggleActiveSound
+    activeSound:
+      path: /Audio/Effects/Vehicle/policesiren.ogg
+      params:
+        volume: -4
+  - type: UseDelay
+    delay: 1.0
+  - type: ToggleClothing
+    action: ActionToggleJusticeHelm
+  - type: ItemTogglePointLight
+  - type: PointLight
+    enabled: false
+    radius: 1.8
+    energy: 2.5
+    color: red
+    netsync: false
+    lightMask: ConeDouble
+  - type: RotatingLight
+    speed: 360
+
+- type: entity
+  parent: [ ClothingHeadHardsuitBase, ClothingHeadSuitWithLightBase, ShowSecurityIcons ]
+  id: CMBClothingHeadHelmetHardsuitPatrol
+  categories: [ HideSpawnMenu ]
+  name: шлем патрульного скафандра БКМ
+  description: Герметичный патрульный шлем-фуражка Бюро Колониальных Маршалов с золотой кокардой, встроенным фонарём, защитой от вспышек и сканером СБ.
+  suffix: CMB
+  components:
+  - type: Sprite
+    sprite: /Textures/ADT/CMB/cmb_patrol_hardsuit_head.rsi
+    layers:
+    - state: icon
+    - state: icon-light
+      shader: unshaded
+      map: [ "light" ]
+  - type: HandheldLight
+    addPrefix: false
+  - type: ToggleableVisuals
+    spriteLayer: light
+    clothingVisuals:
+      head:
+      - state: equipped-HELMET
+      - state: equipped-HELMET-unshading
+        shader: unshaded
+      - state: equipped-HELMET-light
+        shader: unshaded
+  - type: Clothing
+    clothingVisuals:
+      head:
+      - state: equipped-HELMET
+      - state: equipped-HELMET-unshading
+        shader: unshaded
+  - type: PointLight
+    color: "#ffd97d"
+    radius: 5
+  - type: FlashImmunity
+  - type: EyeProtection
+  - type: PressureProtection
+    highPressureMultiplier: 0.1
+    lowPressureMultiplier: 10000
+  - type: TemperatureProtection
+    coefficient: 0.005
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.85
+        Slash: 0.85
+        Piercing: 0.88
+        Heat: 0.85
+        Radiation: 0.85
+        Caustic: 0.9
+  - type: ExplosionResistance
+    damageCoefficient: 0.88

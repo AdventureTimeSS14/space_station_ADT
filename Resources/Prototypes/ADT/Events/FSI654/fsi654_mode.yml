@@ -1,0 +1,53 @@
+# Режим и карта ивента «Федеральный следственный изолятор № 654»
+# Запуск админом: forcemap FSI654Prison  ->  setpreset FSI654Event  ->  restartroundnow
+# Расчёт примерно на 80 человек онлайна (обычные заключённые без лимита).
+
+- type: gamePreset
+  id: FSI654Event
+  alias:
+    - fsi654
+    - prison
+  name: fsi654-preset-title
+  description: fsi654-preset-description
+  showInVote: false
+  rules: []
+
+- type: gameMap
+  id: FSI654Prison
+  mapName: 'ФСИ № 654 (ADT-1649)'
+  mapPath: /Maps/ADT/Events/adt_prison.yml
+  minPlayers: 1
+  maxPlayers: 100
+  stations:
+    ADT_Prison:
+      stationProto: StandardNanotrasenStation
+      components:
+        - type: StationNameSetup
+          mapNameTemplate: 'ФСИ № 654 (ADT-1649)'
+          nameGenerator:
+            !type:NanotrasenNameGenerator
+            prefixCreator: '14'
+        - type: StationJobs
+          overflowJobs:
+            - FSI654PrisonerJob
+          availableJobs:
+            # --- Администрация и БКМ (40 мест: 9 ВЛ + 31 открытых) ---
+            FSI654WardenChiefJob: [ 1, 1 ]
+            FSI654DeputyChiefJob: [ 1, 1 ]
+            FSI654InvestigatorJob: [ 3, 3 ]
+            FSI654SeniorGuardJob: [ 4, 4 ]
+            FSI654GuardJob: [ 20, 20 ]
+            FSI654EngineerJob: [ 4, 4 ]
+            FSI654MedicJob: [ 4, 4 ]
+            FSI654ChefJob: [ 3, 3 ]
+
+            # --- Группировки спецконтингента (17 ВЛ мест, тату-машинка только у боссов) ---
+            FSI654ElysiumLeaderJob: [ 1, 1 ]
+            FSI654ElysiumJob: [ 4, 4 ]
+            FSI654SyndicateLeaderJob: [ 1, 1 ]
+            FSI654SyndicateJob: [ 5, 5 ]
+            FSI654LogistsLeaderJob: [ 1, 1 ]
+            FSI654LogistsJob: [ 5, 5 ]
+
+            # --- Обычные заключённые (без лимита, под 80+ онлайна) ---
+            FSI654PrisonerJob: [ -1, -1 ]

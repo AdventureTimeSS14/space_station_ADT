@@ -1,0 +1,193 @@
+# Вайтлист ивента ФСИ № 654 (26.12.2026)
+# Автоматически выдаёт татуировку группировки и брифинг на спавне по ckey (без учёта регистра).
+# Тату-машинку (giveTattooGun: true) выдаём ТОЛЬКО боссам (главам группировок).
+
+- type: fsi654Whitelist
+  id: FSI654Event2026
+  entries:
+  # --- Администрация и БКМ ---
+  - ckey: Yuko
+    roleName: "Начальник тюрьмы"
+    jobId: FSI654WardenChiefJob
+    briefing: "Вы — начальник ФСИ № 654. Под вашей ответственностью весь федеральный изолятор, охрана и следствие."
+    colorHex: "#2b5b84"
+    notes: "Discord: @Yuko | Шими шими я | Эш"
+
+  - ckey: Halemane1
+    roleName: "Зам. Начальника Тюрьмы"
+    jobId: FSI654DeputyChiefJob
+    characterName: "Мансур Алейбан"
+    race: "Человек"
+    briefing: "Вы — заместитель начальника ФСИ № 654. Поддерживайте порядок, координируйте охрану и следствие."
+    colorHex: "#2b5b84"
+    notes: "Опыт на капитане/смотрителе и командных ролях. Рекомендация от Trude."
+
+  - ckey: Chipsnik
+    roleName: "Следователь БКМ"
+    jobId: FSI654InvestigatorJob
+    characterName: "Джон Савельев"
+    race: "Человек"
+    briefing: "Вы — следователь БКМ в ФСИ № 654. Ведите допросы, оформляйте дела по федеральным законам ТСФ."
+    colorHex: "#2b5b84"
+    notes: "Discord: @Chipsnik / Джон Савельев"
+
+  - ckey: pashtets
+    roleName: "Следователь БКМ"
+    jobId: FSI654InvestigatorJob
+    characterName: "Кристинарра Розенбергрраск"
+    race: "Вульпканин"
+    briefing: "Вы — следователь БКМ в ФСИ № 654. Ведите допросы, проверяйте дела и выявляйте подпольные ячейки."
+    colorHex: "#2b5b84"
+    notes: "Сотни часов игры на джайлах, мейн-роль."
+
+  - ckey: YUM1ch
+    roleName: "Следователь БКМ"
+    jobId: FSI654InvestigatorJob
+    characterName: "Джеймс Никешин"
+    race: "Человек"
+    briefing: "Вы — следователь БКМ в ФСИ № 654. Ведите допросы, проверяйте дела и выявляйте подпольные ячейки."
+    colorHex: "#2b5b84"
+    notes: "Опыт в микро-ивентах БКМ и роли следователя."
+
+  # --- Элизиумцы «Чистая Кровь» (тату-машинка только у босса: Pustotnik1) ---
+  - ckey: Pustotnik1
+    roleName: "Глава Элизиумцев «Чистая Кровь»"
+    jobId: FSI654ElysiumLeaderJob
+    characterName: "Дукнос Инбелум дер Налис"
+    race: "Человек"
+    gangId: Elysium
+    gangName: "Элизиумцы «Чистая Кровь»"
+    tattooDescription: "[color=#5da9ff]На предплечье выбит аккуратный знак Элизиумцев «Чистая Кровь».[/color]"
+    briefing: |
+      Вы — глава Элизиумцев «Чистая Кровь». Тату-машинка выдаётся вашей ролью (FSI654ElysiumLeaderJob) — только вы можете вербовать новых людей в ячейку.
+      Держите связь с братьями и не выдавайте ячейку надзору БКМ.
+    colorHex: "#5da9ff"
+    # Тату-машинка уже входит в стартовое снаряжение FSI654ElysiumLeaderGear (чтобы не выдало вторую).
+    isLeader: true
+    giveTattooGun: false
+    notes: "Босс Элизиумцев «Чистая Кровь». Своя статья настроена в CMBVerdictTerminal."
+
+  # --- Картель «Логисты» (тату-машинка только у босса: DerTropsicheInsel) ---
+  - ckey: DerTropsicheInsel
+    roleName: "Глава картеля «Логисты»"
+    jobId: FSI654LogistsLeaderJob
+    gangId: Logists
+    gangName: "Картель «Логисты»"
+    tattooDescription: "[color=#d4a64a]На запястье видна охристая печать картеля «Логисты».[/color]"
+    briefing: |
+      Вы — глава картеля «Логисты». Тату-машинка выдаётся вашей ролью (FSI654LogistsLeaderJob) — только вы можете вербовать новых людей в картель.
+      Держите связь с ячейкой и контролируйте подпольный оборот внутри ФСИ № 654.
+    colorHex: "#d4a64a"
+    # Тату-машинка уже входит в стартовое снаряжение FSI654LogistsLeaderGear (чтобы не выдало вторую).
+    isLeader: true
+    giveTattooGun: false
+    notes: "Босс картеля «Логисты». Свои статьи настроены в CMBVerdictTerminal."
+
+  - ckey: Alivepillow
+    roleName: "Член картеля «Логисты»"
+    jobId: FSI654LogistsJob
+    characterName: "Руно Гарибашвили"
+    race: "Человек"
+    gangId: Logists
+    gangName: "Картель «Логисты»"
+    tattooDescription: "[color=#d4a64a]На запястье видна охристая печать картеля «Логисты».[/color]"
+    briefing: "Вы состоите в картеле «Логисты». Держите связь со своими и контролируйте подпольный оборот."
+    colorHex: "#d4a64a"
+    notes: "Сильный упор на РП."
+
+  - ckey: Borshevik
+    roleName: "Член картеля «Логисты»"
+    jobId: FSI654LogistsJob
+    characterName: "Виктор Сосновч"
+    race: "Диона"
+    gangId: Logists
+    gangName: "Картель «Логисты»"
+    tattooDescription: "[color=#d4a64a]На запястье видна охристая печать картеля «Логисты».[/color]"
+    briefing: "Вы состоите в картеле «Логисты». Держите связь со своими и контролируйте подпольный оборот."
+    colorHex: "#d4a64a"
+    notes: "Discord: @Hachan. Химия/стимуляторы, персонаж родом из СССП."
+
+  - ckey: Zvizdun
+    roleName: "Член картеля «Логисты» (мед. товар)"
+    jobId: FSI654LogistsJob
+    characterName: "Алексо Эндвуат"
+    race: "Человек"
+    gangId: Logists
+    gangName: "Картель «Логисты»"
+    tattooDescription: "[color=#d4a64a]На запястье видна охристая печать картеля «Логисты».[/color]"
+    briefing: "Вы состоите в картеле «Логисты» и отвечаете за товар медицинской направленности."
+    colorHex: "#d4a64a"
+    notes: "Медицина, химия, вирусология."
+
+  # --- Синдикат (тату-машинка только у босса: ASGARIC12345) ---
+  - ckey: ASGARIC12345
+    roleName: "Глава Синдиката"
+    jobId: FSI654SyndicateLeaderJob
+    characterName: "Азгарик / Джон Физ"
+    race: "Человек"
+    gangId: Syndicate
+    gangName: "Синдикат"
+    tattooDescription: "[color=#e0483e]На коже заметна чёткая алая метка ячейки Синдиката.[/color]"
+    briefing: |
+      Вы — глава ячейки Синдиката. Тату-машинка выдаётся вашей ролью (FSI654SyndicateLeaderJob) — только вы можете вербовать новых людей в ячейку.
+      Действуйте тихо, координируйтесь со своими и используйте любую слабость охраны.
+    colorHex: "#e0483e"
+    # Тату-машинка уже входит в стартовое снаряжение FSI654SyndicateLeaderGear (чтобы не выдало вторую).
+    isLeader: true
+    giveTattooGun: false
+    notes: "Босс Синдиката. РП, координация людей и боевой опыт."
+
+  - ckey: Illumy
+    roleName: "Член Синдиката"
+    jobId: FSI654SyndicateJob
+    characterName: "Рэйган Мёрли"
+    race: "Человек"
+    gangId: Syndicate
+    gangName: "Синдикат"
+    tattooDescription: "[color=#e0483e]На коже заметна чёткая алая метка ячейки Синдиката.[/color]"
+    briefing: "Вы состоите в тюремной ячейке Синдиката. Действуйте тихо и используйте любую слабость охраны."
+    colorHex: "#e0483e"
+    notes: "Discord: @...___... Ролька актёра, опыт подобного отыгрыша."
+
+  - ckey: Pozhiratel_arbuzov
+    roleName: "Член Синдиката"
+    jobId: FSI654SyndicateJob
+    characterName: "Олифер Харт"
+    race: "Вульпканин"
+    gangId: Syndicate
+    gangName: "Синдикат"
+    tattooDescription: "[color=#e0483e]На коже заметна чёткая алая метка ячейки Синдиката.[/color]"
+    briefing: "Вы состоите в тюремной ячейке Синдиката. Действуйте тихо и используйте любую слабость охраны."
+    colorHex: "#e0483e"
+    notes: "Discord: @Lashok/Вильгельм В./Олифер Х. Опыт похожих ивентов, командная работа."
+
+  - ckey: Oliver28
+    roleName: "Член Синдиката"
+    jobId: FSI654SyndicateJob
+    characterName: "Олифер Рехлер"
+    race: "Вульпканин"
+    gangId: Syndicate
+    gangName: "Синдикат"
+    tattooDescription: "[color=#e0483e]На коже заметна чёткая алая метка ячейки Синдиката.[/color]"
+    briefing: "Вы состоите в тюремной ячейке Синдиката. Действуйте тихо и используйте любую слабость охраны."
+    colorHex: "#e0483e"
+    notes: "Discord: @Night_Wolf. Свой лор, умеет организовывать людей."
+
+  - ckey: Fineter75
+    roleName: "Член Синдиката"
+    jobId: FSI654SyndicateJob
+    gangId: Syndicate
+    gangName: "Синдикат"
+    tattooDescription: "[color=#e0483e]На коже заметна чёткая алая метка ячейки Синдиката.[/color]"
+    briefing: "Вы состоите в тюремной ячейке Синдиката. Действуйте тихо и используйте любую слабость охраны."
+    colorHex: "#e0483e"
+
+  # --- Свободный заключённый со своей статьёй ---
+  - ckey: I_N0nven_n0men
+    roleName: "Свободный заключённый (своя статья)"
+    jobId: FSI654PrisonerJob
+    characterName: "Ветус Муншайн"
+    race: "Человек"
+    briefing: "Ваша статья закреплена в терминале приговоров БКМ: 18 U.A.C. § 2381 (ч. 2) — попытка организации мятежа против ТСФ."
+    colorHex: "#b0652d"
+    notes: "Панк и революционер против ТСФ. Своя статья настроена в CMBVerdictTerminal."

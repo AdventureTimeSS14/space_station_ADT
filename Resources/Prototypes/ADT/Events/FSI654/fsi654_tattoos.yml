@@ -1,0 +1,87 @@
+# Тюремные тату-машинки вербовки (ФСИ № 654 — по механике CLF из RUMC4)
+# Тату-машинки выдаются ТОЛЬКО главам (боссам) группировок.
+# Иконки фракций: Элизиум = CLF (hudCLF), Синдикат = Syndicate, Логисты = hudsquad_liaison.
+
+- type: entity
+  parent: BaseItem
+  id: FSI654TattooGunElysium
+  suffix: FSI654
+  components:
+  - type: Sprite
+    layers:
+    - sprite: ADT/FSI654/tattoogun.rsi
+      state: inkgon
+    - sprite: ADT/FSI654/fsi654_icons.rsi
+      state: elysium
+      scale: "0.75, 0.75"
+      offset: "0.22, -0.22"
+  - type: Item
+    size: Small
+    sprite: ADT/FSI654/tattoogun.rsi
+  - type: FSI654TattooGun
+    gangId: Elysium
+    gangName: Элизиумцы «Чистая Кровь»
+    tattooDescription: "[color=#5da9ff]На предплечье выбит аккуратный знак Элизиумцев «Чистая Кровь».[/color]"
+    briefing: |
+      Вы приняли метку Элизиумцев «Чистая Кровь».
+      Держитесь своих, выполняйте указания старших ячейки и не выдавайте братьев надзору БКМ.
+    colorHex: "#5da9ff"
+    charges: 4
+    doAfterDuration: 5
+    requireSameGang: false
+
+- type: entity
+  parent: BaseItem
+  id: FSI654TattooGunSyndicate
+  suffix: FSI654
+  components:
+  - type: Sprite
+    layers:
+    - sprite: ADT/FSI654/tattoogun.rsi
+      state: inkgon
+    - sprite: ADT/FSI654/fsi654_icons.rsi
+      state: syndicate
+      scale: "0.9, 0.9"
+      offset: "0.22, -0.22"
+  - type: Item
+    size: Small
+    sprite: ADT/FSI654/tattoogun.rsi
+  - type: FSI654TattooGun
+    gangId: Syndicate
+    gangName: Синдикат
+    tattooDescription: "[color=#e0483e]На коже заметна чёткая алая метка ячейки Синдиката.[/color]"
+    briefing: |
+      Вы вступили в тюремную ячейку Синдиката.
+      Действуйте тихо, координируйтесь со своим главой и используйте любую слабость охраны.
+    colorHex: "#e0483e"
+    charges: 5
+    doAfterDuration: 5
+    requireSameGang: false
+
+- type: entity
+  parent: BaseItem
+  id: FSI654TattooGunLogists
+  suffix: FSI654
+  components:
+  - type: Sprite
+    layers:
+    - sprite: ADT/FSI654/tattoogun.rsi
+      state: inkgon
+    - sprite: ADT/FSI654/fsi654_icons.rsi
+      state: logists
+      scale: "0.75, 0.75"
+      offset: "0.22, -0.22"
+  - type: Item
+    size: Small
+    sprite: ADT/FSI654/tattoogun.rsi
+  - type: FSI654TattooGun
+    gangId: Logists
+    gangName: Картель «Логисты»
+    tattooDescription: "[color=#d4a64a]На запястье видна охристая печать картеля «Логисты».[/color]"
+    briefing: |
+      Вы получили метку картеля «Логисты».
+      Всё продаётся и покупается — держите связь с главой картеля и контролируйте подпольный оборот.
+    colorHex: "#d4a64a"
+    charges: 5
+    doAfterDuration: 5
+    requireSameGang: false

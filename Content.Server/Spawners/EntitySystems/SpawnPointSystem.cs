@@ -32,6 +32,15 @@ public sealed partial class SpawnPointSystem : EntitySystem
             if (args.Station != null && _stationSystem.GetOwningStation(uid, xform) != args.Station)
                 continue;
 
+            if (_gameTicker.RunLevel == GameRunLevel.InRound &&
+                spawnPoint.SpawnType == SpawnPointType.Job &&
+                args.Job is { } fsiJob &&
+                fsiJob.Id.StartsWith("FSI654") &&
+                spawnPoint.Job == fsiJob)
+            {
+                possiblePositions.Add(xform.Coordinates);
+            }
+
             if (_gameTicker.RunLevel == GameRunLevel.InRound && spawnPoint.SpawnType == SpawnPointType.LateJoin)
             {
                 possiblePositions.Add(xform.Coordinates);
