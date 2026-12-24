@@ -77,12 +77,6 @@ public sealed partial class ADTPandemicSystem : EntitySystem
         ent.Comp.Candidates.Clear();
         ent.Comp.CandidatesForDisease = -1;
 
-        if (TryGetSample(ent, out _, out var data) && data != null)
-        {
-            data.Resistances.RemoveWhere(id =>
-                _proto.TryIndex<ADTDiseasePrototype>(id, out var proto) && proto.NoVaccine);
-        }
-
         UpdateLightVisuals(ent);
         UpdateUi(ent);
     }
@@ -314,6 +308,9 @@ public sealed partial class ADTPandemicSystem : EntitySystem
 
             if (_proto.TryIndex<ADTDiseasePrototype>(id, out var proto))
             {
+                if (proto.NoVaccine && !state.ReadOnly)
+                    continue;
+
                 name = Loc.GetString(proto.Name);
                 canVaccine = !proto.NoVaccine;
             }
