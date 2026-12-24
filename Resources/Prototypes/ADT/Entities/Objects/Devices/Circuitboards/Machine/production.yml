@@ -427,7 +427,8 @@
       partRequirements:
         Servo: 1
         Capacitor: 1
-\n- type: entity
+
+- type: entity
   id: CrystallizerMachineCircuitboard
   parent: BaseMachineCircuitboard
   name: crystallizer machine board

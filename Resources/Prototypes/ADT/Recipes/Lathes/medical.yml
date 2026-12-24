@@ -275,7 +275,8 @@
     Steel: 400
     Plastic: 200
     Silver: 100
-\n- type: latheRecipe
+
+- type: latheRecipe
   parent: BaseRoboticsRecipe
   id: NanopasteRecipe
   result: Nanopaste1

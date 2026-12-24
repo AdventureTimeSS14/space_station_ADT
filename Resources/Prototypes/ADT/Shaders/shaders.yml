@@ -224,7 +224,8 @@
   path: "/Textures/ADT/Shaders/limb_clip_displaced_unshaded.swsl"
   params:
     displacementSize: 127
-\n- type: shader
+
+- type: shader
   id: ADTHolySuppressionShader
   kind: source
   path: "/Textures/ADT/Shaders/holy_suppression.swsl"

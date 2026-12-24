@@ -1160,7 +1160,8 @@
 
 - type: Tag
   id: ADTHominizable
-\n- type: Tag
+
+- type: Tag
   id: AnomalyCore
 
 - type: Tag
