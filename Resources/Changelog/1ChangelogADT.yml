@@ -19069,3 +19069,9 @@ Entries:
     id: 2236
     pr_number: 3848
     time: '2026-12-25T11:42:57Z'
+  - author: Fineter75
+    changes:
+      - {message: Добавлена новая мегафауна на Лаваленд - Вендиго., type: Add}
+    id: 2237
+    pr_number: 3812
+    time: '2026-12-25T13:07:29Z'
