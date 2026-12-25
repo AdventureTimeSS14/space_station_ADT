@@ -1,4 +1,5 @@
 using Content.Shared.ADT.Virology;
+using Content.Shared.ADT.Virology.Prototypes;
 
 namespace Content.Server.ADT.Virology;
 
@@ -29,3 +30,6 @@ public record struct ADTDiseaseCuredEvent(ADTDisease Disease);
 
 [ByRefEvent]
 public record struct ADTDiseasesChangedEvent;
+
+[ByRefEvent]
+public record struct ADTSerumDispersedEvent(ADTDiseaseSerum Serum);

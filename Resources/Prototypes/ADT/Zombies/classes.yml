@@ -1,0 +1,96 @@
+- type: adtZombieClass
+  id: ADTZombieClassHunter
+  name: adt-zombie-class-hunter
+  description: adt-zombie-class-hunter-desc
+  order: 0
+  color: "#8f8a2a"
+  icon:
+    sprite: ADT/Zombies/placeholder.rsi
+    state: placeholder
+  modifierSet: ADTZombieHunter
+  damageModifier: 0.6
+  healingModifier: 1.1
+  speedModifier: 1.5
+  infectionModifier: 0.5
+  actions:
+  - ADTActionZombieHowl
+  components:
+  - type: ZombieJump
+    jumpDistance: 6
+    collideKnockdown: 2
+  - type: StaminaResistance
+    damageCoefficient: 1.3
+    worn: false
+
+- type: adtZombieClass
+  id: ADTZombieClassTank
+  name: adt-zombie-class-tank
+  description: adt-zombie-class-tank-desc
+  order: 1
+  color: "#4f7a2c"
+  icon:
+    sprite: ADT/Zombies/placeholder.rsi
+    state: placeholder
+  modifierSet: ADTZombieTank
+  damageModifier: 1.5
+  bonusDamage:
+    types:
+      Structural: 45
+  healingModifier: 1.2
+  speedModifier: 0.85
+  actions:
+  - ADTActionZombieStomp
+  components:
+  - type: ZombieJump
+    action: ADTActionZombieCharge
+    jumpDistance: 6
+    jumpThrowSpeed: 12
+    collideKnockdown: 2.5
+  - type: SlowOnDamage
+    speedModifierThresholds: {}
+  - type: StaminaResistance
+    damageCoefficient: 0.4
+    worn: false
+
+- type: adtZombieClass
+  id: ADTZombieClassShadow
+  name: adt-zombie-class-shadow
+  description: adt-zombie-class-shadow-desc
+  order: 2
+  color: "#5a3f8f"
+  icon:
+    sprite: ADT/Zombies/placeholder.rsi
+    state: placeholder
+  modifierSet: Zombie
+  healingModifier: 1.5
+  speedModifier: 1.1
+  infectionModifier: 1.5
+  biteStatusEffect: StatusEffectMuted
+  biteStatusDuration: 5
+  actions:
+  - ADTActionZombieVeil
+  components:
+  - type: LightDetection
+  - type: Stealth
+    examineThreshold: 0
+  - type: ADTDarkStealth
+
+- type: adtZombieClass
+  id: ADTZombieClassSpitter
+  name: adt-zombie-class-spitter
+  description: adt-zombie-class-spitter-desc
+  order: 3
+  color: "#1f8f3a"
+  icon:
+    sprite: ADT/Zombies/placeholder.rsi
+    state: placeholder
+  modifierSet: ADTZombieTough
+  damageModifier: 0.8
+  healingModifier: 1.5
+  actions:
+  - ADTActionZombieSpit
+  - ADTActionZombieSmoke
+  components:
+  - type: StaminaResistance
+    damageCoefficient: 0.6
+    worn: false

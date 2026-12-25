@@ -1,17 +1,14 @@
 using System.Numerics;
-using Content.Shared.ADT.Vampire.Prototypes;
-using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
 using Robust.Client.ResourceManagement;
 using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controls;
 using Robust.Shared.Input;
-using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
 
-namespace Content.Client.ADT.Vampire.Ui;
+namespace Content.Client.ADT.UserInterface.Controls;
 
-public sealed class VampireClassRadialMenu : Popup
+public sealed class ADTClassRadialMenu : Popup
 {
     private const float OuterRadius = 190f;
     private const float InnerRadius = 92f;
@@ -30,28 +27,31 @@ public sealed class VampireClassRadialMenu : Popup
     private readonly Font _titleFont;
     private readonly Font _bodyFont;
     private readonly Font _hintFont;
+    private readonly string _hint;
 
     private int? _hovered;
     private float _openProgress;
     private float _time;
     private Vector2 _mouse;
 
-    public event Action<ProtoId<VampireClassPrototype>>? OnClassSelected;
+    public event Action<string>? OnClassSelected;
 
-    public VampireClassRadialMenu(IEnumerable<VampireClassPrototype> classes, SpriteSystem sprite, IResourceCache cache)
+    public Color AccentColor = Color.FromHex("#8a0f1a");
+    public Color CenterColor = Color.FromHex("#120608");
+    public Color HintColor = Color.FromHex("#c9a3a3");
+    public Color TextColor = Color.FromHex("#e6d6d6");
+
+    public ADTClassRadialMenu(IEnumerable<ADTClassRadialOption> options, string hint, IResourceCache cache)
     {
         MouseFilter = MouseFilterMode.Stop;
         CloseOnClick = true;
         CloseOnEscape = true;
 
-        foreach (var vampireClass in classes)
+        _hint = hint;
+
+        foreach (var option in options)
         {
-            _entries.Add(new Entry(
-                vampireClass.ID,
-                Loc.GetString(vampireClass.Name),
-                vampireClass.Description is { } description ? Loc.GetString(description) : string.Empty,
-                vampireClass.Color,
-                vampireClass.Icon is { } icon ? sprite.Frame0(icon) : null));
+            _entries.Add(new Entry(option));
         }
 
         _titleFont = new VectorFont(cache.GetResource<FontResource>("/Fonts/NotoSans/NotoSans-Bold.ttf"), 15);
@@ -111,7 +111,7 @@ public sealed class VampireClassRadialMenu : Popup
             return;
         }
 
-        OnClassSelected?.Invoke(_entries[index].Id);
+        OnClassSelected?.Invoke(_entries[index].Option.Id);
         Close();
     }
 
@@ -144,7 +144,7 @@ public sealed class VampireClassRadialMenu : Popup
         var spin = (1f - EaseOutCubic(_openProgress)) * -0.9f;
         var sweep = MathF.Tau / _entries.Count;
 
-        var accent = _hovered is { } hoveredIndex ? _entries[hoveredIndex].Color : Color.FromHex("#8a0f1a");
+        var accent = _hovered is { } hoveredIndex ? _entries[hoveredIndex].Color : AccentColor;
 
         DrawBackdrop(handle, center, scale * open, fade, accent);
 
@@ -216,7 +216,7 @@ public sealed class VampireClassRadialMenu : Popup
     private void DrawCenter(DrawingHandleScreen handle, Vector2 center, float scale, float fade, Color accent)
     {
         var radius = (InnerRadius - 8f) * scale;
-        handle.DrawCircle(center, radius, Color.FromHex("#120608").WithAlpha(0.94f * fade));
+        handle.DrawCircle(center, radius, CenterColor.WithAlpha(0.94f * fade));
 
         var pulse = 0.5f + 0.5f * MathF.Sin(_time * 2.4f);
         handle.DrawCircle(center, radius, accent.WithAlpha((0.55f + 0.3f * pulse) * fade), false);
@@ -230,8 +230,8 @@ public sealed class VampireClassRadialMenu : Popup
 
         if (_hovered is not { } index)
         {
-            DrawCenteredLines(handle, center, _hintFont, Loc.GetString("vampire-class-menu-hint"), maxWidth,
-                Color.FromHex("#c9a3a3").WithAlpha(textAlpha), 0f);
+            DrawCenteredLines(handle, center, _hintFont, _hint, maxWidth,
+                HintColor.WithAlpha(textAlpha), 0f);
             return;
         }
 
@@ -249,7 +249,7 @@ public sealed class VampireClassRadialMenu : Popup
         foreach (var line in bodyLines)
         {
             var width = handle.GetDimensions(_bodyFont, line, UIScale).X;
-            handle.DrawString(_bodyFont, new Vector2(center.X - width / 2, y), line, UIScale, Color.FromHex("#e6d6d6").WithAlpha(textAlpha));
+            handle.DrawString(_bodyFont, new Vector2(center.X - width / 2, y), line, UIScale, TextColor.WithAlpha(textAlpha));
             y += _bodyFont.GetLineHeight(UIScale);
         }
     }
@@ -340,13 +340,15 @@ public sealed class VampireClassRadialMenu : Popup
         return 1f + c3 * MathF.Pow(t - 1f, 3f) + c1 * MathF.Pow(t - 1f, 2f);
     }
 
-    private sealed class Entry(ProtoId<VampireClassPrototype> id, string name, string description, Color color, Texture? icon)
+    private sealed class Entry(ADTClassRadialOption option)
     {
-        public readonly ProtoId<VampireClassPrototype> Id = id;
-        public readonly string Name = name;
-        public readonly string Description = description;
-        public readonly Color Color = color;
-        public readonly Texture? Icon = icon;
+        public readonly ADTClassRadialOption Option = option;
+        public string Name => Option.Name;
+        public string Description => Option.Description;
+        public Color Color => Option.Color;
+        public Texture? Icon => Option.Icon;
         public float Hover;
     }
 }
+
+public sealed record ADTClassRadialOption(string Id, string Name, string Description, Color Color, Texture? Icon);
