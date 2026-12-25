@@ -9,6 +9,13 @@
   id: ADTBaseSpeciesMobNonBreathing
   save: false
   components:
+  - type: OrganTrauma
+    hypoxiaBrainDamage: 0.1
+    poisonThreshold: 60
+    poisonOrganDamage: 0.1
+    radiationOrganDamage: 0.1
+    overdoseLiverDamage: 0.1
+    flashEyesDamage: 0.4
   - type: MobState
   - type: OfferItem
   - type: RadiationPopup
