@@ -140,7 +140,7 @@
     changeColor: false
     emptySpriteName: hyper_empty
   - type: Injector
-    currentTransferAmount: 38
+    currentTransferAmount: 40
     activeModeProtoId: ADTSlowMedipenInjectMode
     allowedModes:
     - HyposprayInjectMode
@@ -150,7 +150,7 @@
     normalMode: ADTSlowMedipenInjectMode
   - type: Solution
     solution:
-      maxVol: 38
+      maxVol: 40
       reagents:
       - ReagentId: Saline
         Quantity: 3
@@ -177,6 +177,8 @@
       - ReagentId: Dermaline
         Quantity: 1
       - ReagentId: Vitamin
+        Quantity: 2
+      - ReagentId: ADTMetabolicCatalyst
         Quantity: 2
   - type: Tag
     tags:

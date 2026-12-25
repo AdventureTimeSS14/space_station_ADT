@@ -208,76 +208,73 @@ public sealed partial class ShadekinSystem : EntitySystem
         if (!Resolve(uid, ref comp))
             return;
 
-        var coordsValid = false;
-        var coords = Transform(uid).Coordinates;
+        comp.MaxedPowerAccumulator = 0f;
 
         if (TryComp<CuffableComponent>(uid, out var cuffable) &&
         _cuffable.IsCuffed((uid, cuffable), true) ||
         HasComp<MechPilotComponent>(uid) ||
         HasComp<BeingVentCrawlerComponent>(uid))
         {
-            comp.MaxedPowerAccumulator = 0f;
+            return;
+        }
+
+        if (!TryFindRandomCoords(uid, comp.RandomTeleportRange, comp.RandomTeleportAttempts, out var newCoords))
+        {
+            Log.Info($"No free spot for a random teleport of {ToPrettyString(uid)} at {Transform(uid).Coordinates}");
             return;
         }
 
         if (TryComp<PullableComponent>(uid, out var mainEntityPullable) && _pulling.IsPulled(uid, mainEntityPullable))
             _pulling.TryStopPull(uid, mainEntityPullable);
 
-        while (!coordsValid)
-        {
-            var newCoords = new EntityCoordinates(Transform(uid).ParentUid, coords.X + _random.NextFloat(-5f, 5f), coords.Y + _random.NextFloat(-5f, 5f));
-            if (!_interaction.InRangeUnobstructed(uid, newCoords, -1f))
-                continue;
+        TryUseAbility(uid, 40, false);
+        if (TryComp<PullerComponent>(uid, out var puller) && puller.Pulling != null &&
+            TryComp<PullableComponent>(puller.Pulling, out var pullable))
+            _pulling.TryStopPull(puller.Pulling.Value, pullable);
 
-            var targetPosition = newCoords.ToMap(EntityManager, _transform).Position;
-
-            if (HasTeleportCollision(uid, targetPosition, excludeTables: true))
-                continue;
-
-
-            TryUseAbility(uid, 40, false);
-            if (TryComp<PullerComponent>(uid, out var puller) && puller.Pulling != null &&
-                TryComp<PullableComponent>(puller.Pulling, out var pullable))
-                _pulling.TryStopPull(puller.Pulling.Value, pullable);
-
-            _alert.ShowAlert(uid, _proto.Index<AlertPrototype>("ShadekinPower"), (short)Math.Clamp(Math.Round(comp.PowerLevel / 50f), 0, 4));
-            _transform.SetCoordinates(uid, newCoords);
-            _transform.AttachToGridOrMap(uid, Transform(uid));
-            _colorFlash.RaiseEffect(Color.DarkCyan, new List<EntityUid>() { uid }, Filter.Pvs(uid, entityManager: EntityManager));
-            _audio.PlayPvs(comp.SoundTransition, uid);
-            comp.MaxedPowerAccumulator = 0f;
-
-            coordsValid = true;
-        }
+        _alert.ShowAlert(uid, _proto.Index<AlertPrototype>("ShadekinPower"), (short)Math.Clamp(Math.Round(comp.PowerLevel / 50f), 0, 4));
+        _transform.SetCoordinates(uid, newCoords);
+        _transform.AttachToGridOrMap(uid, Transform(uid));
+        _colorFlash.RaiseEffect(Color.DarkCyan, new List<EntityUid>() { uid }, Filter.Pvs(uid, entityManager: EntityManager));
+        _audio.PlayPvs(comp.SoundTransition, uid);
     }
 
-    public void TeleportRandomlyNoComp(EntityUid uid, float range = 5f)
+    public void TeleportRandomlyNoComp(EntityUid uid, float range = 5f, int attempts = 30)
     {
-        var coordsValid = false;
-        var coords = Transform(uid).Coordinates;
+        if (!TryFindRandomCoords(uid, range, attempts, out var newCoords))
+            return;
 
-        while (!coordsValid)
+        if (TryComp<PullerComponent>(uid, out var puller) && puller.Pulling != null &&
+            TryComp<PullableComponent>(puller.Pulling, out var pullable))
+            _pulling.TryStopPull(puller.Pulling.Value, pullable);
+
+        _transform.SetCoordinates(uid, newCoords);
+        _transform.AttachToGridOrMap(uid, Transform(uid));
+        _colorFlash.RaiseEffect(Color.DarkCyan, new List<EntityUid>() { uid }, Filter.Pvs(uid, entityManager: EntityManager));
+        _audio.PlayPvs(new SoundPathSpecifier("/Audio/ADT/Shadekin/shadekin-transition.ogg"), uid);
+    }
+
+    private bool TryFindRandomCoords(EntityUid uid, float range, int attempts, out EntityCoordinates found)
+    {
+        found = EntityCoordinates.Invalid;
+        var xform = Transform(uid);
+        var coords = xform.Coordinates;
+
+        for (var i = 0; i < attempts; i++)
         {
-            var newCoords = new EntityCoordinates(Transform(uid).ParentUid, coords.X + _random.NextFloat(-range, range), coords.Y + _random.NextFloat(-range, range));
+            var newCoords = new EntityCoordinates(xform.ParentUid, coords.X + _random.NextFloat(-range, range), coords.Y + _random.NextFloat(-range, range));
             if (!_interaction.InRangeUnobstructed(uid, newCoords, -1f))
                 continue;
 
-            var targetPosition = newCoords.ToMap(EntityManager, _transform).Position;
-
+            var targetPosition = _transform.ToMapCoordinates(newCoords).Position;
             if (HasTeleportCollision(uid, targetPosition, excludeTables: true))
                 continue;
 
-            if (TryComp<PullerComponent>(uid, out var puller) && puller.Pulling != null &&
-                TryComp<PullableComponent>(puller.Pulling, out var pullable))
-                _pulling.TryStopPull(puller.Pulling.Value, pullable);
-
-            _transform.SetCoordinates(uid, newCoords);
-            _transform.AttachToGridOrMap(uid, Transform(uid));
-            _colorFlash.RaiseEffect(Color.DarkCyan, new List<EntityUid>() { uid }, Filter.Pvs(uid, entityManager: EntityManager));
-            _audio.PlayPvs(new SoundPathSpecifier("/Audio/ADT/Shadekin/shadekin-transition.ogg"), uid);
-
-            coordsValid = true;
+            found = newCoords;
+            return true;
         }
+
+        return false;
     }
 
     public bool TryUseAbility(EntityUid uid, FixedPoint2 cost, bool allowBlackeye = true, ShadekinComponent? comp = null)
