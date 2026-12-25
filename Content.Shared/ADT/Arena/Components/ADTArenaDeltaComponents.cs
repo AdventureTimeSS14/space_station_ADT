@@ -16,7 +16,7 @@ public sealed partial class ADTArenaDeltaRuleComponent : Component
     public int Skill = 2;
 
     [DataField]
-    public ResPath Sounds = new("/Audio/ADT/Arena/Delta");
+    public string Sounds = "/Audio/ADT/Arena/Delta";
 
     [DataField]
     public int SlackTics = 105;

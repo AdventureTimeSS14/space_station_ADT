@@ -46,7 +46,7 @@ public sealed class ADTArenaDeltaSystem : EntitySystem
         state.Wad = ent.Comp.Wad.ToString();
         state.Maps = new List<string>(ent.Comp.Maps);
         state.Skill = ent.Comp.Skill;
-        state.Sounds = ent.Comp.Sounds.ToString();
+        state.Sounds = ent.Comp.Sounds;
         state.Players.Clear();
         state.Pilot = null;
 
