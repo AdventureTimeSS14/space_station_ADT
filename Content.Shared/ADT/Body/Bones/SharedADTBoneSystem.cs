@@ -2,6 +2,11 @@ using System.Diagnostics.CodeAnalysis;
 using Content.Shared.ADT.Body.Prosthesis;
 using Content.Shared.ADT.Heretic.Common;
 using Content.Shared.Body;
+using Content.Shared.Damage;
+using Content.Shared.Damage.Components;
+using Content.Shared.Damage.Prototypes;
+using Content.Shared.Damage.Systems;
+using Content.Shared.FixedPoint;
 using Content.Shared.Hands;
 using Content.Shared.Hands.Components;
 using Content.Shared.Hands.EntitySystems;
@@ -23,6 +28,7 @@ public abstract class SharedADTBoneSystem : EntitySystem
     [Dependency] protected IPrototypeManager Proto = default!;
     [Dependency] protected BodySystem Body = default!;
     [Dependency] protected RoboticPartSystem RoboticPart = default!;
+    [Dependency] private DamageableSystem _damageableShared = default!;
     [Dependency] private MovementSpeedModifierSystem _movement = default!;
     [Dependency] private SharedHandsSystem _hands = default!;
     [Dependency] private SharedGunSystem _gun = default!;
@@ -40,6 +46,9 @@ public abstract class SharedADTBoneSystem : EntitySystem
     public static readonly ProtoId<OrganCategoryPrototype> FootLeft = "FootLeft";
     public static readonly ProtoId<OrganCategoryPrototype> FootRight = "FootRight";
 
+    private static readonly ProtoId<DamageTypePrototype>[] BruteTypes = { "Blunt", "Slash", "Piercing" };
+    private static readonly ProtoId<DamageTypePrototype> LockedType = "Blunt";
+
     public override void Initialize()
     {
         base.Initialize();
@@ -51,7 +60,32 @@ public abstract class SharedADTBoneSystem : EntitySystem
         SubscribeLocalEvent<ADTFracturedComponent, GetDoAfterDelayMultiplierEvent>(OnDoAfterDelay);
         SubscribeLocalEvent<ADTFracturedComponent, DidEquipHandEvent>(OnDidEquipHand);
         SubscribeLocalEvent<ADTFracturedComponent, DidUnequipHandEvent>(OnDidUnequipHand);
+        SubscribeLocalEvent<ADTFracturedComponent, DamageChangedEvent>(OnFracturedDamageChanged);
         SubscribeLocalEvent<GunComponent, GunRefreshModifiersEvent>(OnGunRefresh);
+    }
+
+    private void OnFracturedDamageChanged(Entity<ADTFracturedComponent> ent, ref DamageChangedEvent args)
+    {
+        if (Timing.ApplyingState || args.DamageIncreased || args.DamageDelta == null || ent.Comp.LockedDamage <= 0f)
+            return;
+
+        if (!TryComp<DamageableComponent>(ent, out var damageable))
+            return;
+
+        var damage = new DamageSpecifier(damageable.Damage);
+        var brute = FixedPoint2.Zero;
+        foreach (var type in BruteTypes)
+        {
+            if (damage.DamageDict.TryGetValue(type, out var value) && value > FixedPoint2.Zero)
+                brute += value;
+        }
+
+        var missing = FixedPoint2.New(ent.Comp.LockedDamage) - brute;
+        if (missing <= FixedPoint2.New(0.01f))
+            return;
+
+        damage.DamageDict[LockedType] = damage.DamageDict.GetValueOrDefault(LockedType) + missing;
+        _damageableShared.SetDamage((ent.Owner, damageable), damage);
     }
 
     private void OnBoneInserted(Entity<ADTBoneComponent> ent, ref OrganGotInsertedEvent args)
