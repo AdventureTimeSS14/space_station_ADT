@@ -27,7 +27,7 @@ public sealed partial class ADTFracturedComponent : Component
     [DataField]
     public float FallChance;
 
-    [DataField]
+    [DataField, AutoNetworkedField]
     public float LockedDamage;
 
     [DataField]

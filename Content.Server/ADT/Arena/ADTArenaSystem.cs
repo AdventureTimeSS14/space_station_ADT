@@ -63,6 +63,7 @@ public sealed partial class ADTArenaSystem : EntitySystem
         InitializeHardware();
         InitializeSession();
         InitializeRules();
+        InitializeRealWorld();
     }
 
     public override void Update(float frameTime)

@@ -116,6 +116,9 @@ public sealed partial class SurgerySystem : SharedSurgerySystem
         if (TryStartCancel(args.User, ent, args.Used))
             return;
 
+        if (IsSelfSurgery(args.User, ent))
+            return;
+
         OpenGraphChoice(args.User, ent);
     }
 }

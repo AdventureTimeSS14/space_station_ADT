@@ -1,3 +1,4 @@
+using Content.Shared.ADT.Surgery.Components;
 using Robust.Shared.Containers;
 using Robust.Shared.Serialization;
 
@@ -17,5 +18,7 @@ public sealed partial class StoreItemEffect : SurgeryStepEffect
         var containers = entityManager.System<SharedContainerSystem>();
         var container = containers.EnsureContainer<Container>(patient, CavityId);
         containers.Insert(item, container);
+
+        entityManager.EnsureComponent<SurgeryCavityComponent>(patient).Cavities.Add(CavityId);
     }
 }

@@ -234,7 +234,7 @@ public sealed partial class ChatUIController
 
         if (mode == EmoteMode.Do)
         {
-            _consoleHost.ExecuteCommand($"do \"{CommandParsing.Escape(text)}\"");
+            _consoleHost.ExecuteCommand($"doemote \"{CommandParsing.Escape(text)}\"");
             return true;
         }
 
