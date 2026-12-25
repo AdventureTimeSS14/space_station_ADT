@@ -1,3 +1,4 @@
+using Content.Shared.ADT.Explosion;
 using Content.Shared.ADT.Salvage;
 using Content.Shared.Camera;
 using Robust.Shared.Map;
@@ -11,6 +12,16 @@ public sealed partial class MegafaunaSystem
     [Dependency] private SharedCameraRecoilSystem _recoil = default!;
 
     private readonly HashSet<Entity<ActorComponent>> _screenActors = new();
+
+    public void ShakeScreens(MapCoordinates center, float range, float duration, float strength)
+    {
+        if (center.MapId == MapId.Nullspace)
+            return;
+
+        RaiseNetworkEvent(
+            new ADTScreenShakeEvent(center, range, duration, strength),
+            Filter.Empty().AddInRange(center, range));
+    }
 
     public void FlashAndShakeScreens(EntityUid source, int range, Color color, TimeSpan flashDuration, float shakeStrength)
     {

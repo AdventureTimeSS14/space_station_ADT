@@ -76,7 +76,7 @@
       MeleeRange: !type:Single "1.5"
       MeleeMissChance: !type:Single "0"
     rootTask:
-      task: ADTColossusCompound
+      task: ADTMegafaunaCompound
   - type: Megafauna
     speechFont: Default
     speechFontSize: 16
