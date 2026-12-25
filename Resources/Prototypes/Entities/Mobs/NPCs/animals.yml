@@ -275,6 +275,15 @@
     holidays:
       ADTNewYearSeason:
       - type: ToolRefinable
+        qualityNeeded: Slicing
+        verbText: refined-slice-verb-name
+        verbDefaultTooltip: refined-slice-verb-message-default
+        toolMissingQualityTooltip: refined-slice-verb-message-tool
+        popupForUser: refined-butchered-success
+        popupForOther: refined-butchered-success-others
+        verbIcon: Interface/VerbIcons/cutlery.svg.192dpi.png
+        sound: !type:SoundPathSpecifier
+          path: /Audio/Items/Culinary/chop.ogg
         refineResult:
         - id: ADTChickenBody
           amount: 1
@@ -1813,6 +1822,11 @@
   parent: MobBaseAncestor
   description: New church of neo-darwinists actually believe that EVERY animal evolved from a monkey. Tastes like pork, and killing them is both fun and relaxing.
   components:
+  # ADT-Tweak-Start
+  - type: ADTBloodType
+    species: Human
+    bloodType: APlus
+  # ADT-Tweak-End
   - type: NameIdentifier
     group: Monkey
   - type: Speech
@@ -2012,6 +2026,9 @@
   description: Cousins to the sentient race of lizard people, kobolds blend in with their natural habitat and are as nasty as monkeys; ready to pull out your hair and stab you to death.
   components:
   # ADT-Tweak start
+  - type: ADTBloodType
+    species: Reptilian
+    bloodType: APlus
   - type: VentCrawler
     allowInventory: false
   # ADT-Tweak end

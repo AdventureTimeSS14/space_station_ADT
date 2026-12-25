@@ -105,12 +105,16 @@
   components:
   - type: Action
     useDelay: 10
+    itemIconStyle: NoItem
   - type: Sprite
-    sprite: Interface/Actions/jump.rsi
+    sprite: ADT/Zombies/placeholder.rsi
     layers:
-    - state: icon
-  - type: InstantAction
-    event: !type:ZombieJumpEvent {}
+    - state: placeholder
+  - type: TargetAction
+    checkCanAccess: false
+    range: 0
+  - type: WorldTargetAction
+    event: !type:ZombieJumpEvent
 
 - type: entity
   id: ADTActionToggleAntigrav

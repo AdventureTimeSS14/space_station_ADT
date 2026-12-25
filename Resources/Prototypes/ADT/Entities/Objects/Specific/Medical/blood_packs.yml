@@ -1,0 +1,795 @@
+- type: entity
+  parent: ADTBloodPackTransfusion
+  id: ADTBloodPackOPlus
+  name: O+ blood pack
+  suffix: Full
+  components:
+  - type: Sprite
+    layers:
+    - state: bloodpack7
+      map: ["enum.SolutionContainerLayers.Fill"]
+      color: "#730000"
+    - state: bloodpack
+    - state: o+
+      map: ["enum.BloodPackVisuals.Label"]
+  - type: SolutionManager
+    solutions:
+    - ADTBloodPackOPlusSolution
+
+- type: entity
+  parent: Solution
+  id: ADTBloodPackOPlusSolution
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: pack
+    solution:
+      maxVol: 100
+      reagents:
+      - ReagentId: Blood
+        Quantity: 100
+        data:
+        - !type:ADTBloodTypeData
+          bloodType: OPlus
+          species: Human
+
+- type: entity
+  parent: ADTBloodPackTransfusion
+  id: ADTBloodPackAMinus
+  name: A- blood pack
+  suffix: Full
+  components:
+  - type: Sprite
+    layers:
+    - state: bloodpack7
+      map: ["enum.SolutionContainerLayers.Fill"]
+      color: "#730000"
+    - state: bloodpack
+    - state: a-
+      map: ["enum.BloodPackVisuals.Label"]
+  - type: SolutionManager
+    solutions:
+    - ADTBloodPackAMinusSolution
+
+- type: entity
+  parent: Solution
+  id: ADTBloodPackAMinusSolution
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: pack
+    solution:
+      maxVol: 100
+      reagents:
+      - ReagentId: Blood
+        Quantity: 100
+        data:
+        - !type:ADTBloodTypeData
+          bloodType: AMinus
+          species: Human
+
+- type: entity
+  parent: ADTBloodPackTransfusion
+  id: ADTBloodPackAPlus
+  name: A+ blood pack
+  suffix: Full
+  components:
+  - type: Sprite
+    layers:
+    - state: bloodpack7
+      map: ["enum.SolutionContainerLayers.Fill"]
+      color: "#730000"
+    - state: bloodpack
+    - state: a+
+      map: ["enum.BloodPackVisuals.Label"]
+  - type: SolutionManager
+    solutions:
+    - ADTBloodPackAPlusSolution
+
+- type: entity
+  parent: Solution
+  id: ADTBloodPackAPlusSolution
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: pack
+    solution:
+      maxVol: 100
+      reagents:
+      - ReagentId: Blood
+        Quantity: 100
+        data:
+        - !type:ADTBloodTypeData
+          bloodType: APlus
+          species: Human
+
+- type: entity
+  parent: ADTBloodPackTransfusion
+  id: ADTBloodPackBMinus
+  name: B- blood pack
+  suffix: Full
+  components:
+  - type: Sprite
+    layers:
+    - state: bloodpack7
+      map: ["enum.SolutionContainerLayers.Fill"]
+      color: "#730000"
+    - state: bloodpack
+    - state: b-
+      map: ["enum.BloodPackVisuals.Label"]
+  - type: SolutionManager
+    solutions:
+    - ADTBloodPackBMinusSolution
+
+- type: entity
+  parent: Solution
+  id: ADTBloodPackBMinusSolution
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: pack
+    solution:
+      maxVol: 100
+      reagents:
+      - ReagentId: Blood
+        Quantity: 100
+        data:
+        - !type:ADTBloodTypeData
+          bloodType: BMinus
+          species: Human
+
+- type: entity
+  parent: ADTBloodPackTransfusion
+  id: ADTBloodPackBPlus
+  name: B+ blood pack
+  suffix: Full
+  components:
+  - type: Sprite
+    layers:
+    - state: bloodpack7
+      map: ["enum.SolutionContainerLayers.Fill"]
+      color: "#730000"
+    - state: bloodpack
+    - state: b+
+      map: ["enum.BloodPackVisuals.Label"]
+  - type: SolutionManager
+    solutions:
+    - ADTBloodPackBPlusSolution
+
+- type: entity
+  parent: Solution
+  id: ADTBloodPackBPlusSolution
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: pack
+    solution:
+      maxVol: 100
+      reagents:
+      - ReagentId: Blood
+        Quantity: 100
+        data:
+        - !type:ADTBloodTypeData
+          bloodType: BPlus
+          species: Human
+
+- type: entity
+  parent: ADTBloodPackTransfusion
+  id: ADTBloodPackABMinus
+  name: AB- blood pack
+  suffix: Full
+  components:
+  - type: Sprite
+    layers:
+    - state: bloodpack7
+      map: ["enum.SolutionContainerLayers.Fill"]
+      color: "#730000"
+    - state: bloodpack
+    - state: ab-
+      map: ["enum.BloodPackVisuals.Label"]
+  - type: SolutionManager
+    solutions:
+    - ADTBloodPackABMinusSolution
+
+- type: entity
+  parent: Solution
+  id: ADTBloodPackABMinusSolution
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: pack
+    solution:
+      maxVol: 100
+      reagents:
+      - ReagentId: Blood
+        Quantity: 100
+        data:
+        - !type:ADTBloodTypeData
+          bloodType: ABMinus
+          species: Human
+
+- type: entity
+  parent: ADTBloodPackTransfusion
+  id: ADTBloodPackABPlus
+  name: AB+ blood pack
+  suffix: Full
+  components:
+  - type: Sprite
+    layers:
+    - state: bloodpack7
+      map: ["enum.SolutionContainerLayers.Fill"]
+      color: "#730000"
+    - state: bloodpack
+    - state: ab+
+      map: ["enum.BloodPackVisuals.Label"]
+  - type: SolutionManager
+    solutions:
+    - ADTBloodPackABPlusSolution
+
+- type: entity
+  parent: Solution
+  id: ADTBloodPackABPlusSolution
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: pack
+    solution:
+      maxVol: 100
+      reagents:
+      - ReagentId: Blood
+        Quantity: 100
+        data:
+        - !type:ADTBloodTypeData
+          bloodType: ABPlus
+          species: Human
+
+- type: entity
+  parent: ADTBloodPackTransfusion
+  id: ADTBloodPackReptilian
+  name: reptilian blood pack
+  suffix: Full
+  components:
+  - type: Sprite
+    layers:
+    - state: bloodpack7
+      map: ["enum.SolutionContainerLayers.Fill"]
+      color: "#730000"
+    - state: bloodpack
+    - state: o-
+      map: ["enum.BloodPackVisuals.Label"]
+  - type: SolutionManager
+    solutions:
+    - ADTBloodPackReptilianSolution
+
+- type: entity
+  parent: Solution
+  id: ADTBloodPackReptilianSolution
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: pack
+    solution:
+      maxVol: 100
+      reagents:
+      - ReagentId: Blood
+        Quantity: 100
+        data:
+        - !type:ADTBloodTypeData
+          bloodType: OMinus
+          species: Reptilian
+
+- type: entity
+  parent: ADTBloodPackTransfusion
+  id: ADTBloodPackTajaran
+  name: tajaran blood pack
+  suffix: Full
+  components:
+  - type: Sprite
+    layers:
+    - state: bloodpack7
+      map: ["enum.SolutionContainerLayers.Fill"]
+      color: "#730000"
+    - state: bloodpack
+    - state: o-
+      map: ["enum.BloodPackVisuals.Label"]
+  - type: SolutionManager
+    solutions:
+    - ADTBloodPackTajaranSolution
+
+- type: entity
+  parent: Solution
+  id: ADTBloodPackTajaranSolution
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: pack
+    solution:
+      maxVol: 100
+      reagents:
+      - ReagentId: Blood
+        Quantity: 100
+        data:
+        - !type:ADTBloodTypeData
+          bloodType: OMinus
+          species: Tajaran
+
+- type: entity
+  parent: ADTBloodPackTransfusion
+  id: ADTBloodPackUrsus
+  name: ursus blood pack
+  suffix: Full
+  components:
+  - type: Sprite
+    layers:
+    - state: bloodpack7
+      map: ["enum.SolutionContainerLayers.Fill"]
+      color: "#730000"
+    - state: bloodpack
+    - state: o-
+      map: ["enum.BloodPackVisuals.Label"]
+  - type: SolutionManager
+    solutions:
+    - ADTBloodPackUrsusSolution
+
+- type: entity
+  parent: Solution
+  id: ADTBloodPackUrsusSolution
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: pack
+    solution:
+      maxVol: 100
+      reagents:
+      - ReagentId: Blood
+        Quantity: 100
+        data:
+        - !type:ADTBloodTypeData
+          bloodType: OMinus
+          species: Ursus
+
+- type: entity
+  parent: ADTBloodPackTransfusion
+  id: ADTBloodPackDemon
+  name: demon blood pack
+  suffix: Full
+  components:
+  - type: Sprite
+    layers:
+    - state: bloodpack7
+      map: ["enum.SolutionContainerLayers.Fill"]
+      color: "#730000"
+    - state: bloodpack
+    - state: o-
+      map: ["enum.BloodPackVisuals.Label"]
+  - type: SolutionManager
+    solutions:
+    - ADTBloodPackDemonSolution
+
+- type: entity
+  parent: Solution
+  id: ADTBloodPackDemonSolution
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: pack
+    solution:
+      maxVol: 100
+      reagents:
+      - ReagentId: Blood
+        Quantity: 100
+        data:
+        - !type:ADTBloodTypeData
+          bloodType: OMinus
+          species: Demon
+
+- type: entity
+  parent: ADTBloodPackTransfusion
+  id: ADTBloodPackCelecern
+  name: celecern blood pack
+  suffix: Full
+  components:
+  - type: Sprite
+    layers:
+    - state: bloodpack7
+      map: ["enum.SolutionContainerLayers.Fill"]
+      color: "#730000"
+    - state: bloodpack
+    - state: o-
+      map: ["enum.BloodPackVisuals.Label"]
+  - type: SolutionManager
+    solutions:
+    - ADTBloodPackCelecernSolution
+
+- type: entity
+  parent: Solution
+  id: ADTBloodPackCelecernSolution
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: pack
+    solution:
+      maxVol: 100
+      reagents:
+      - ReagentId: Blood
+        Quantity: 100
+        data:
+        - !type:ADTBloodTypeData
+          bloodType: OMinus
+          species: Celecern
+
+- type: entity
+  parent: ADTBloodPackTransfusion
+  id: ADTBloodPackVulpkanin
+  name: vulpkanin blood pack
+  suffix: Full
+  components:
+  - type: Sprite
+    layers:
+    - state: bloodpack7
+      map: ["enum.SolutionContainerLayers.Fill"]
+      color: "#ccac1f"
+    - state: bloodpack
+    - state: o-
+      map: ["enum.BloodPackVisuals.Label"]
+  - type: SolutionManager
+    solutions:
+    - ADTBloodPackVulpkaninSolution
+
+- type: entity
+  parent: Solution
+  id: ADTBloodPackVulpkaninSolution
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: pack
+    solution:
+      maxVol: 100
+      reagents:
+      - ReagentId: SulfurBlood
+        Quantity: 100
+        data:
+        - !type:ADTBloodTypeData
+          bloodType: OMinus
+          species: Vulpkanin
+
+- type: entity
+  parent: ADTBloodPackTransfusion
+  id: ADTBloodPackMoth
+  name: moth blood pack
+  suffix: Full
+  components:
+  - type: Sprite
+    layers:
+    - state: bloodpack7
+      map: ["enum.SolutionContainerLayers.Fill"]
+      color: "#808A51"
+    - state: bloodpack
+    - state: o-
+      map: ["enum.BloodPackVisuals.Label"]
+  - type: SolutionManager
+    solutions:
+    - ADTBloodPackMothSolution
+
+- type: entity
+  parent: Solution
+  id: ADTBloodPackMothSolution
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: pack
+    solution:
+      maxVol: 100
+      reagents:
+      - ReagentId: InsectBlood
+        Quantity: 100
+        data:
+        - !type:ADTBloodTypeData
+          bloodType: OMinus
+          species: Moth
+
+- type: entity
+  parent: ADTBloodPackTransfusion
+  id: ADTBloodPackArachnid
+  name: arachnid blood pack
+  suffix: Full
+  components:
+  - type: Sprite
+    layers:
+    - state: bloodpack7
+      map: ["enum.SolutionContainerLayers.Fill"]
+      color: "#162581"
+    - state: bloodpack
+    - state: o-
+      map: ["enum.BloodPackVisuals.Label"]
+  - type: SolutionManager
+    solutions:
+    - ADTBloodPackArachnidSolution
+
+- type: entity
+  parent: Solution
+  id: ADTBloodPackArachnidSolution
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: pack
+    solution:
+      maxVol: 100
+      reagents:
+      - ReagentId: CopperBlood
+        Quantity: 100
+        data:
+        - !type:ADTBloodTypeData
+          bloodType: OMinus
+          species: Arachnid
+
+- type: entity
+  parent: ADTBloodPackTransfusion
+  id: ADTBloodPackDiona
+  name: diona blood pack
+  suffix: Full
+  components:
+  - type: Sprite
+    layers:
+    - state: bloodpack7
+      map: ["enum.SolutionContainerLayers.Fill"]
+      color: "#cd7314"
+    - state: bloodpack
+    - state: o-
+      map: ["enum.BloodPackVisuals.Label"]
+  - type: SolutionManager
+    solutions:
+    - ADTBloodPackDionaSolution
+
+- type: entity
+  parent: Solution
+  id: ADTBloodPackDionaSolution
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: pack
+    solution:
+      maxVol: 100
+      reagents:
+      - ReagentId: Sap
+        Quantity: 100
+        data:
+        - !type:ADTBloodTypeData
+          bloodType: OMinus
+          species: Diona
+
+- type: entity
+  parent: ADTBloodPackTransfusion
+  id: ADTBloodPackVox
+  name: vox blood pack
+  suffix: Full
+  components:
+  - type: Sprite
+    layers:
+    - state: bloodpack7
+      map: ["enum.SolutionContainerLayers.Fill"]
+      color: "#7a8bf2"
+    - state: bloodpack
+    - state: o-
+      map: ["enum.BloodPackVisuals.Label"]
+  - type: SolutionManager
+    solutions:
+    - ADTBloodPackVoxSolution
+
+- type: entity
+  parent: Solution
+  id: ADTBloodPackVoxSolution
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: pack
+    solution:
+      maxVol: 100
+      reagents:
+      - ReagentId: AmmoniaBlood
+        Quantity: 100
+        data:
+        - !type:ADTBloodTypeData
+          bloodType: OMinus
+          species: Vox
+
+- type: entity
+  parent: ADTBloodPackTransfusion
+  id: ADTBloodPackKobolt
+  name: kobolt blood pack
+  suffix: Full
+  components:
+  - type: Sprite
+    layers:
+    - state: bloodpack7
+      map: ["enum.SolutionContainerLayers.Fill"]
+      color: "#801900"
+    - state: bloodpack
+    - state: o-
+      map: ["enum.BloodPackVisuals.Label"]
+  - type: SolutionManager
+    solutions:
+    - ADTBloodPackKoboltSolution
+
+- type: entity
+  parent: Solution
+  id: ADTBloodPackKoboltSolution
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: pack
+    solution:
+      maxVol: 100
+      reagents:
+      - ReagentId: ADTCorelanderBlood
+        Quantity: 100
+        data:
+        - !type:ADTBloodTypeData
+          bloodType: OMinus
+          species: Kobolt
+
+- type: entity
+  parent: ADTBloodPackTransfusion
+  id: ADTBloodPackShadekin
+  name: shadekin blood pack
+  suffix: Full
+  components:
+  - type: Sprite
+    layers:
+    - state: bloodpack7
+      map: ["enum.SolutionContainerLayers.Fill"]
+      color: "#2e0f24"
+    - state: bloodpack
+    - state: o-
+      map: ["enum.BloodPackVisuals.Label"]
+  - type: SolutionManager
+    solutions:
+    - ADTBloodPackShadekinSolution
+
+- type: entity
+  parent: Solution
+  id: ADTBloodPackShadekinSolution
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: pack
+    solution:
+      maxVol: 100
+      reagents:
+      - ReagentId: ShadekinBlood
+        Quantity: 100
+        data:
+        - !type:ADTBloodTypeData
+          bloodType: OMinus
+          species: Shadekin
+
+- type: entity
+  parent: ADTBloodPackTransfusion
+  id: ADTBloodPackResomi
+  name: resomi blood pack
+  suffix: Full
+  components:
+  - type: Sprite
+    layers:
+    - state: bloodpack7
+      map: ["enum.SolutionContainerLayers.Fill"]
+      color: "#c048c2"
+    - state: bloodpack
+    - state: o-
+      map: ["enum.BloodPackVisuals.Label"]
+  - type: SolutionManager
+    solutions:
+    - ADTBloodPackResomiSolution
+
+- type: entity
+  parent: Solution
+  id: ADTBloodPackResomiSolution
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: pack
+    solution:
+      maxVol: 100
+      reagents:
+      - ReagentId: ResomiBlood
+        Quantity: 100
+        data:
+        - !type:ADTBloodTypeData
+          bloodType: OMinus
+          species: Resomi
+
+- type: entity
+  parent: ADTBloodPackTransfusion
+  id: ADTBloodPackSyntheticOxygen
+  name: synthetic blood pack
+  suffix: Full
+  components:
+  - type: Sprite
+    layers:
+    - state: bloodpack7
+      map: ["enum.SolutionContainerLayers.Fill"]
+      color: "#e8479d"
+    - state: bloodpack
+    - state: blank
+      map: ["enum.BloodPackVisuals.Label"]
+      visible: false
+  - type: SolutionManager
+    solutions:
+    - ADTBloodPackSyntheticOxygenSolution
+
+- type: entity
+  parent: Solution
+  id: ADTBloodPackSyntheticOxygenSolution
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: pack
+    solution:
+      maxVol: 100
+      reagents:
+      - ReagentId: ADTSyntheticBloodOxygen
+        Quantity: 100
+
+- type: entity
+  parent: ADTBloodPackTransfusion
+  id: ADTBloodPackSyntheticNitrogen
+  name: synthetic nitrogen blood pack
+  suffix: Full
+  components:
+  - type: Sprite
+    layers:
+    - state: bloodpack7
+      map: ["enum.SolutionContainerLayers.Fill"]
+      color: "#6093dc"
+    - state: bloodpack
+    - state: blank
+      map: ["enum.BloodPackVisuals.Label"]
+      visible: false
+  - type: SolutionManager
+    solutions:
+    - ADTBloodPackSyntheticNitrogenSolution
+
+- type: entity
+  parent: Solution
+  id: ADTBloodPackSyntheticNitrogenSolution
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: pack
+    solution:
+      maxVol: 100
+      reagents:
+      - ReagentId: ADTSyntheticBloodNitrogen
+        Quantity: 100
+
+- type: entity
+  parent: ADTBloodPackTransfusion
+  id: ADTBloodPackSlime
+  name: slime jelly pack
+  suffix: Full
+  components:
+  - type: Sprite
+    layers:
+    - state: bloodpack7
+      map: ["enum.SolutionContainerLayers.Fill"]
+      color: "#2cf274"
+    - state: bloodpack
+    - state: blank
+      map: ["enum.BloodPackVisuals.Label"]
+      visible: false
+  - type: SolutionManager
+    solutions:
+    - ADTBloodPackSlimeSolution
+
+- type: entity
+  parent: Solution
+  id: ADTBloodPackSlimeSolution
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: pack
+    solution:
+      maxVol: 100
+      reagents:
+      - ReagentId: Slime
+        Quantity: 100

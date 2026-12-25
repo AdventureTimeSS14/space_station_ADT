@@ -12,10 +12,13 @@
   - type: Healing
     damageContainers:
     - Silicon
+    - ADTSiliconDamageContainer
     damage:
       types:
-        Heat: -15
-        Shock: -15
+        Heat: -10
+        Cold: -10
+        Shock: -10
+        Caustic: -5
         Blunt: -15
         Slash: -15
         Piercing: -15

@@ -126,9 +126,15 @@ public partial record struct CyborgControlData
     // ADT-Tweak start
     [DataField]
     public bool IsAiControllable;
+
+    [DataField]
+    public int ControlNetworkId;
+
+    [DataField]
+    public uint ControlFrequency;
     // ADT-Tweak end
 
-    public CyborgControlData(SpriteSpecifier? chassisSprite, string chassisName, string name, float charge, float hpPercent, int moduleCount, bool hasBrain, bool canDisable, bool isAiControllable) // ADT-Tweak
+    public CyborgControlData(SpriteSpecifier? chassisSprite, string chassisName, string name, float charge, float hpPercent, int moduleCount, bool hasBrain, bool canDisable, bool isAiControllable, int controlNetworkId, uint controlFrequency) // ADT-Tweak
     {
         ChassisSprite = chassisSprite;
         ChassisName = chassisName;
@@ -138,7 +144,11 @@ public partial record struct CyborgControlData
         ModuleCount = moduleCount;
         HasBrain = hasBrain;
         CanDisable = canDisable;
-        IsAiControllable = isAiControllable; // ADT-Tweak
+        // ADT-Tweak start
+        IsAiControllable = isAiControllable;
+        ControlNetworkId = controlNetworkId;
+        ControlFrequency = controlFrequency;
+        // ADT-Tweak end
     }
 }
 

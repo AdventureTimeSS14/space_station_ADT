@@ -1,0 +1,64 @@
+- type: entity
+  parent: BoxStamps
+  id: ADTBoxCaptainStamps
+  name: captain's stamp box
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: RubberStampApproved
+        - id: RubberStampDenied
+        - id: RubberStampCaptain
+
+- type: entity
+  parent: BoxStamps
+  id: ADTBoxCEStamps
+  name: chief engineer's stamp box
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: RubberStampApproved
+        - id: RubberStampDenied
+        - id: RubberStampCE
+
+- type: entity
+  parent: BoxStamps
+  id: ADTBoxCMOStamps
+  name: chief medical officer's stamp box
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: RubberStampApproved
+        - id: RubberStampDenied
+        - id: RubberStampCMO
+
+- type: entity
+  parent: BoxStamps
+  id: ADTBoxRDStamps
+  name: research director's stamp box
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: RubberStampApproved
+        - id: RubberStampDenied
+        - id: RubberStampRd
+
+- type: entity
+  parent: BoxStamps
+  id: ADTBoxHoSStamps
+  name: head of security's stamp box
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: RubberStampApproved
+        - id: RubberStampDenied
+        - id: RubberStampHos

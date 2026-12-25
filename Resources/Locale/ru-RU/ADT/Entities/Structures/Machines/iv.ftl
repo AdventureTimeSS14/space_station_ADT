@@ -4,6 +4,6 @@ ent-ADTIVDrip = капельница
 ent-ADTBloodPackTransfusion = пакет крови
     .desc = Пакет для сбора или переливания крови.
     .suffix = Пустой, Переливания
-ent-ADTBloodPackTransfusionFull = { ent-ADTBloodPackTransfusion }
+ent-ADTBloodPackTransfusionFull = пакет крови O-
     .desc = { ent-ADTBloodPackTransfusion.desc }
     .suffix = Полный, Переливания

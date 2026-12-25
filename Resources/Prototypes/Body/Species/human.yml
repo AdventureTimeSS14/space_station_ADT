@@ -97,6 +97,10 @@
   id: MobHuman
   name: Urist McHands
   components:
+  # ADT-Tweak-Start
+  - type: ADTBloodType
+    species: Human
+  # ADT-Tweak-End
   - type: Butcherable
     spawned:
     - id: FoodMeatHuman

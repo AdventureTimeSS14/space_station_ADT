@@ -174,7 +174,9 @@ public sealed partial class ADTDiseaseSystem : EntitySystem
             return;
 
         var prob = disease.StageProb;
-        if (proto.IsVirus && HasReagent(ent, Spaceacillin))
+        if (proto.DeadStageProb is { } deadProb && _mobState.IsDead(ent))
+            prob = deadProb;
+        else if (proto.IsVirus && HasReagent(ent, Spaceacillin))
             prob /= 2f;
 
         if (!ev.Forced && !_random.Prob(Math.Clamp(prob, 0f, 100f) / 100f))
@@ -363,6 +365,9 @@ public sealed partial class ADTDiseaseSystem : EntitySystem
         if (_mobState.IsDead(uid) && !proto.CanContractDead)
             return false;
 
+        if (proto.PreventedBy.Any(e => _statusEffects.HasStatusEffect(uid, e)))
+            return false;
+
         if (TryComp<ADTDiseaseCarrierComponent>(uid, out var carrier))
         {
             if (carrier.Resistances.Contains(disease.GetId()))
@@ -383,6 +388,9 @@ public sealed partial class ADTDiseaseSystem : EntitySystem
 
     public bool IsInfectable(EntityUid uid, ADTDiseasePrototype proto)
     {
+        if (proto.NotInfectable != null && _whitelist.IsWhitelistPass(proto.NotInfectable, uid))
+            return false;
+
         if (proto.Infectable == null)
         {
             if (HasComp<HumanoidProfileComponent>(uid) || HasComp<ADTVirusSusceptibleComponent>(uid))
@@ -465,8 +473,25 @@ public sealed partial class ADTDiseaseSystem : EntitySystem
 
         foreach (var disease in carrier.Diseases.ToList())
         {
-            Cure((uid, carrier), disease, needImmunity);
+            if (!disease.Incurable)
+                Cure((uid, carrier), disease, needImmunity);
         }
+    }
+
+    public void ReplaceAll(EntityUid uid, ADTDisease? disease)
+    {
+        var carrier = EnsureComp<ADTDiseaseCarrierComponent>(uid);
+        foreach (var old in carrier.Diseases.ToList())
+        {
+            carrier.Diseases.Remove(old);
+            EndSymptoms(uid, old);
+        }
+
+        if (disease != null)
+            carrier.Diseases.Add(disease);
+
+        UpdateBloodData(uid);
+        RaiseDiseasesChanged(uid);
     }
 
     public void AddResistances(EntityUid uid, IEnumerable<string> ids)
@@ -613,6 +638,9 @@ public sealed partial class ADTDiseaseSystem : EntitySystem
         foreach (var disease in carrier.Diseases)
         {
             if (!ignoreStealth && (disease.Visibility & ADTDiseaseVisibility.HiddenScanner) != 0)
+                continue;
+
+            if ((disease.Visibility & ADTDiseaseVisibility.Undetectable) != 0)
                 continue;
 
             if (!_proto.TryIndex(disease.Prototype, out var proto))

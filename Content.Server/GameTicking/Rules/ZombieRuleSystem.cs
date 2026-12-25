@@ -40,6 +40,7 @@ public sealed partial class ZombieRuleSystem : GameRuleSystem<ZombieRuleComponen
     public override void Initialize()
     {
         base.Initialize();
+        InitializeCrisis(); // ADT-Tweak
 
         SubscribeLocalEvent<InitialInfectedRoleComponent, GetBriefingEvent>(OnGetBriefing);
         SubscribeLocalEvent<ZombieRoleComponent, GetBriefingEvent>(OnGetBriefing);
@@ -63,6 +64,7 @@ public sealed partial class ZombieRuleSystem : GameRuleSystem<ZombieRuleComponen
         ref RoundEndTextAppendEvent args)
     {
         base.AppendRoundEndText(uid, component, gameRule, ref args);
+        AppendSerumText(component, ref args); // ADT-Tweak
 
         // This is just the general condition thing used for determining the win/lose text
         var fraction = GetInfectedFraction(true, true);
@@ -116,15 +118,17 @@ public sealed partial class ZombieRuleSystem : GameRuleSystem<ZombieRuleComponen
     /// </summary>
     private void CheckRoundEnd(ZombieRuleComponent zombieRuleComponent)
     {
+        UpdateCrisis(zombieRuleComponent); // ADT-Tweak
+
         var healthy = GetHealthyHumans();
-        if (healthy.Count == 1) // Only one human left. spooky
+        if (healthy.Count == 1 && GetInfectedFraction() > 0) // Only one human left. spooky // ADT-Tweak
             _popup.PopupEntity(Loc.GetString("zombie-alone"), healthy[0], healthy[0]);
 
         if (GetInfectedFraction(false) > zombieRuleComponent.ZombieShuttleCallPercentage && !_roundEnd.IsRoundEndRequested())
         {
             foreach (var station in _station.GetStations())
             {
-                _chat.DispatchStationAnnouncement(station, Loc.GetString("zombie-shuttle-call"), colorOverride: Color.Crimson);
+                _chat.DispatchStationAnnouncement(station, Loc.GetString("zombie-shuttle-call"), Loc.GetString(zombieRuleComponent.CrisisSender), colorOverride: Color.Crimson); // ADT-Tweak
             }
             _roundEnd.RequestRoundEnd(checkCooldown: false);
         }
@@ -169,10 +173,15 @@ public sealed partial class ZombieRuleSystem : GameRuleSystem<ZombieRuleComponen
         var players = GetHealthyHumans(includeOffStation);
         var zombieCount = 0;
         var query = EntityQueryEnumerator<HumanoidProfileComponent, ZombieComponent, MobStateComponent>();
-        while (query.MoveNext(out _, out _, out _, out var mob))
+        while (query.MoveNext(out var uid, out _, out _, out var mob)) // ADT-Tweak
         {
             if (!includeDead && mob.CurrentState == MobState.Dead)
                 continue;
+
+            // ADT-Tweak-Start
+            if (!includeOffStation && !IsOnStation(uid))
+                continue;
+            // ADT-Tweak-End
             zombieCount++;
         }
 
@@ -201,7 +210,7 @@ public sealed partial class ZombieRuleSystem : GameRuleSystem<ZombieRuleComponen
         var players = AllEntityQuery<HumanoidProfileComponent, ActorComponent, MobStateComponent, TransformComponent>();
         while (players.MoveNext(out var uid, out _, out _, out var mob, out var xform))
         {
-            if (!_mobState.IsAlive(uid, mob))
+            if (_mobState.IsDead(uid, mob)) // ADT-Tweak
                 continue;
 
             if (_zombieQuery.HasComponent(uid))

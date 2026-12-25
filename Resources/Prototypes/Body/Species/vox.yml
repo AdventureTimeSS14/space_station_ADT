@@ -164,6 +164,8 @@
   name: Urist McVox
   components:
   # ADT-Tweak start
+  - type: ADTBloodType
+    species: Vox
   - type: Strength
     maxLevel: ADTStrengthStrong
   # ADT-Tweak end

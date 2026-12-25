@@ -1,6 +1,7 @@
 //
 
 
+using Content.Shared.ADT.Heretic.Components.Moon;
 using Content.Shared.Damage.Components;
 using System.Linq;
 using System.Numerics;
@@ -8,7 +9,7 @@ using System.Text;
 using Content.Shared.ADT.Heretic.Common;
 using Content.Shared.ADT.Heretic.Components;
 using Content.Shared.ADT.Heretic.Systems;
-using Content.Shared.ADT.Heretic.Components;
+using Content.Shared.ADT.Heretic.Systems.Moon;
 using Content.Shared.Atmos.Rotting;
 using Content.Shared.Body.Components;
 using Content.Shared.Body.Systems;
@@ -40,6 +41,7 @@ namespace Content.Shared.ADT.Heretic.Systems;
 
 public abstract class SharedHereticBladeSystem : EntitySystem
 {
+    [Dependency] private SharedHereticMoonSystem _moon = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private SharedTransformSystem _xform = default!;
     [Dependency] private SharedHereticCombatMarkSystem _combatMark = default!;
@@ -56,6 +58,11 @@ public abstract class SharedHereticBladeSystem : EntitySystem
     [Dependency] private SharedHereticSystem _heretic = default!;
     [Dependency] private BloodstreamSystem _bloodstream = default!;
 
+    private bool AmuletEquipped(EntityUid user)
+    {
+        return TryComp<MoonPassiveComponent>(user, out var passive) && passive.AmuletEquipped;
+    }
+
     private const float BleedHealPerLivingHit = 0.5f;
 
     [Dependency] private IGameTiming _timing = default!;
@@ -68,6 +75,7 @@ public abstract class SharedHereticBladeSystem : EntitySystem
         SubscribeLocalEvent<HereticBladeComponent, UseInHandEvent>(OnInteract);
         SubscribeLocalEvent<HereticBladeComponent, ExaminedEvent>(OnExamine);
         SubscribeLocalEvent<HereticBladeComponent, MeleeHitEvent>(OnMeleeHit);
+        SubscribeLocalEvent<HereticBladeComponent, GetMeleeDamageEvent>(OnGetMeleeDamage);
         SubscribeLocalEvent<HereticBladeComponent, GetLightAttackRangeEvent>(OnGetRange);
         SubscribeLocalEvent<HereticBladeComponent, LightAttackSpecialInteractionEvent>(OnSpecial);
         SubscribeLocalEvent<HereticBladeComponent, AfterInteractEvent>(OnAfterInteract);
@@ -226,7 +234,10 @@ public abstract class SharedHereticBladeSystem : EntitySystem
             case "Rust":
                 if (_mobState.IsDead(target))
                     _rotting.ReduceAccumulator(target, -TimeSpan.FromMinutes(1f));
-                // ADT: no Goob Disgust/SecondSkin, skip living-target effect
+                break;
+
+            case "Moon":
+                _moon.ApplyBladeEffect(performer, target);
                 break;
 
             default:
@@ -270,6 +281,14 @@ public abstract class SharedHereticBladeSystem : EntitySystem
         args.PushMarkup(Loc.GetString("heretic-blade-examine"));
     }
 
+    private void OnGetMeleeDamage(Entity<HereticBladeComponent> ent, ref GetMeleeDamageEvent args)
+    {
+        if (ent.Comp.AmuletModifiers == null || !AmuletEquipped(args.User))
+            return;
+
+        args.ResistanceBypass = true;
+    }
+
     private void OnMeleeHit(Entity<HereticBladeComponent> ent, ref MeleeHitEvent args)
     {
         if (!args.IsHit || string.IsNullOrWhiteSpace(ent.Comp.Path))
@@ -298,6 +317,9 @@ public abstract class SharedHereticBladeSystem : EntitySystem
 
         if (hereticComp.PathStage >= 7)
         {
+            if (ent.Comp.UpgradedBonusDamage is { } upgraded)
+                args.BonusDamage += upgraded;
+
             switch (hereticComp.CurrentPath)
             {
                 case "Rust":
@@ -341,6 +363,9 @@ public abstract class SharedHereticBladeSystem : EntitySystem
                     break;
             }
         }
+
+        if (ent.Comp.AmuletModifiers is { } modifiers && AmuletEquipped(args.User))
+            args.ModifiersList.Add(modifiers);
 
         var aliveMobsCount = 0;
 

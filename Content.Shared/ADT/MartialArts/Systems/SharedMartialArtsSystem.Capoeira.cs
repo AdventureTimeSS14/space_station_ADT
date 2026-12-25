@@ -199,11 +199,15 @@ public abstract partial class SharedMartialArtsSystem
             proto.DropItems);
 
         _audio.PlayPvs(args.Sound, target);
-        _grabThrown.Throw(target,
-            ent,
-            dir.Normalized() * args.ThrowRange * power,
-            proto.ThrownSpeed,
-            behavior: proto.DropItems);
+        if (!dir.IsLengthZero())
+        {
+            _grabThrown.Throw(target,
+                ent,
+                dir.Normalized() * args.ThrowRange * power,
+                proto.ThrownSpeed,
+                behavior: proto.DropItems);
+        }
+
         ComboPopup(ent, target, proto.Name);
         ent.Comp.LastAttacks.Clear();
     }

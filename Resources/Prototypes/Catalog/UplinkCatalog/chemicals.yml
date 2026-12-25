@@ -42,25 +42,27 @@
   categories:
   - UplinkChemicals
 
-- type: listing
-  id: UplinkZombieBundle
-  name: uplink-zombie-bundle-name
-  description: uplink-zombie-bundle-desc
-  icon: { sprite: /Textures/Structures/Wallmounts/signs.rsi, state: bio }
-  productEntity: ClothingBackpackDuffelZombieBundle
-  cost:
-    Telecrystal: 35 # ADT-Tweak (40 > 35)
-  categories:
-  - UplinkChemicals
-  conditions:
-  - !type:StoreWhitelistCondition
-    whitelist:
-      tags:
-      - NukeOpsUplink
-  - !type:BuyerWhitelistCondition
-    blacklist:
-      components:
-      - SurplusBundle
+# ADT-Tweak-Start: временно отключено
+# - type: listing
+#   id: UplinkZombieBundle
+#   name: uplink-zombie-bundle-name
+#   description: uplink-zombie-bundle-desc
+#   icon: { sprite: /Textures/Structures/Wallmounts/signs.rsi, state: bio }
+#   productEntity: ClothingBackpackDuffelZombieBundle
+#   cost:
+#     Telecrystal: 35 # ADT-Tweak (40 > 35)
+#   categories:
+#   - UplinkChemicals
+#   conditions:
+#   - !type:StoreWhitelistCondition
+#     whitelist:
+#       tags:
+#       - NukeOpsUplink
+#   - !type:BuyerWhitelistCondition
+#     blacklist:
+#       components:
+#       - SurplusBundle
+# ADT-Tweak-End
 
 - type: listing
   id: UplinkNocturineChemistryBottle

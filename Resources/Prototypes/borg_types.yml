@@ -23,6 +23,12 @@
   radioChannels:
   - Science
 
+  # ADT-Tweak start
+  addComponents:
+  - type: RadioJobIconOverride
+    iconId: JobIconBorg
+  # ADT-Tweak end
+
   # Visual
   inventoryTemplateId: borgShort
   spriteBodyState: robot
@@ -53,13 +59,23 @@
 #  - BorgModulePrying
   - ADTBorgModuleStorage # ADT-Tweak
   - BorgModuleTool
-  - BorgModuleConstruction
+#  - BorgModuleConstruction
   - BorgModuleRCD
   - BorgModuleCable
 
   radioChannels:
   - Engineering
   - Science
+
+  # ADT-Tweak start
+  addComponents:
+  - type: RadioJobIconOverride
+    iconId: JobIconBorgEngineering
+  - type: LockingWhitelist
+    blacklist:
+      components:
+      - RoboticsConsole
+  # ADT-Tweak end
 
   # Visual
   inventoryTemplateId: borgShort
@@ -102,6 +118,12 @@
   - Supply
   - Science
 
+  # ADT-Tweak start
+  addComponents:
+  - type: RadioJobIconOverride
+    iconId: JobIconBorgCargo
+  # ADT-Tweak end
+
   # Visual
   inventoryTemplateId: borgTall
   spriteBodyState: miner
@@ -139,6 +161,12 @@
   radioChannels:
   - Science
   - Service
+
+  # ADT-Tweak start
+  addComponents:
+  - type: RadioJobIconOverride
+    iconId: JobIconBorgService
+  # ADT-Tweak end
 
   # Visual
   inventoryTemplateId: borgShort
@@ -182,6 +210,10 @@
   - Medical
 
   addComponents:
+  # ADT-Tweak start
+  - type: RadioJobIconOverride
+    iconId: JobIconBorgMedical
+  # ADT-Tweak end
   - type: SolutionScanner
   - type: ShowHealthBars
     damageContainers:
@@ -241,6 +273,12 @@
   radioChannels:
   - Science
   - Service
+
+  # ADT-Tweak start
+  addComponents:
+  - type: RadioJobIconOverride
+    iconId: JobIconBorgService
+  # ADT-Tweak end
 
   # Visual
   inventoryTemplateId: borgTall

@@ -40,6 +40,12 @@
         whitelist:
           tags:
             - PlushieSharkGrey
+      # ADT-Tweak-Start
+      mopbucket_shark_black:
+        whitelist:
+          tags:
+            - PlushieSharkBlack
+      # ADT-Tweak-End
       mopbucket_carpplush:
         whitelist:
           tags:
@@ -65,6 +71,7 @@
             - PlushieSharkBlue
             - PlushieSharkPink
             - PlushieSharkGrey
+            - PlushieSharkBlack # ADT-Tweak
             - PlushieCarp
             - PlushieCarpHolo
             - PlushieCarpMagi

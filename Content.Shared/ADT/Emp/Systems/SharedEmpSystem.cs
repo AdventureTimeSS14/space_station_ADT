@@ -18,6 +18,7 @@ public abstract partial class SharedEmpSystem
         SubscribeLocalEvent<EmpContainerProtectionComponent, EntInsertedIntoContainerMessage>(OnInserted);
         SubscribeLocalEvent<EmpContainerProtectionComponent, EntRemovedFromContainerMessage>(OnEjected);
         SubscribeLocalEvent<EmpContainerProtectionComponent, MapInitEvent>(OnInit);
+        SubscribeLocalEvent<EmpContainerProtectionComponent, ComponentStartup>(OnStartup);
         SubscribeLocalEvent<EmpContainerProtectionComponent, ComponentShutdown>(OnShutdown);
     }
 
@@ -119,6 +120,16 @@ public abstract partial class SharedEmpSystem
     }
 
     private void OnInit(Entity<EmpContainerProtectionComponent> ent, ref MapInitEvent args)
+    {
+        InitializeProtection(ent);
+    }
+
+    private void OnStartup(Entity<EmpContainerProtectionComponent> ent, ref ComponentStartup args)
+    {
+        InitializeProtection(ent);
+    }
+
+    private void InitializeProtection(Entity<EmpContainerProtectionComponent> ent)
     {
         if (!_container.TryGetContainer(ent.Owner, ent.Comp.ContainerId, out var container))
             return;

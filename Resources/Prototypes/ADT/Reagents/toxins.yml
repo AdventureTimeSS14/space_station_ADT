@@ -91,3 +91,40 @@
           inverted: true
         walkSpeedModifier: 0.7
         sprintSpeedModifier: 0.7
+
+- type: reagent
+  id: ADTZombieStench
+  name: reagent-name-adt-zombie-stench
+  group: Toxins
+  desc: reagent-desc-adt-zombie-stench
+  physicalDesc: reagent-physical-desc-necrotic
+  flavor: bitter
+  color: "#752424"
+  metabolisms:
+    Bloodstream:
+      metabolismRate: 1
+      effects:
+      - !type:EvenHealthChange
+        conditions:
+        - !type:HasComponentCondition
+          components: [ Zombie ]
+          guidebookComponentName: adt-zombie-guidebook-component
+        damage:
+          Brute: -1.5
+          Burn: -1
+      - !type:Vomit
+        probability: 0.3
+        conditions:
+        - !type:HasComponentCondition
+          components: [ Zombie ]
+          guidebookComponentName: adt-zombie-guidebook-component
+          inverted: true
+      - !type:Emote
+        emote: Cough
+        showInChat: true
+        probability: 0.3
+        conditions:
+        - !type:HasComponentCondition
+          components: [ Zombie ]
+          guidebookComponentName: adt-zombie-guidebook-component
+          inverted: true

@@ -575,6 +575,9 @@
 
 - type: Tag
   id: ADTGoldPlatedDrinkShakerTag
+
+- type: Tag
+  id: ADTKeyOulosBike
 #sponsor_items - End
 
 - type: Tag

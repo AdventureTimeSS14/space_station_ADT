@@ -80,7 +80,7 @@ public sealed class ArmorPenetrationSystem : EntitySystem
         return DamageSpecifier.ApplyModifierSet(damage, compensator);
     }
 
-    private bool TryGetCompensator(float rawPenetration, EntityUid target, [NotNullWhen(true)] out DamageModifierSet? compensator)
+    public bool TryGetCompensator(float rawPenetration, EntityUid target, [NotNullWhen(true)] out DamageModifierSet? compensator)
     {
         compensator = null;
 
