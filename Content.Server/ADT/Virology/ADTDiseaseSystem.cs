@@ -19,6 +19,7 @@ using Content.Shared.StatusEffectNew;
 using Content.Shared.FixedPoint;
 using Content.Shared.Humanoid;
 using Content.Shared.Mobs.Systems;
+using Content.Shared.Polymorph;
 using Content.Shared.Popups;
 using Content.Shared.Rejuvenate;
 using Content.Shared.Standing;
@@ -62,6 +63,7 @@ public sealed partial class ADTDiseaseSystem : EntitySystem
         InitializeAdvance();
 
         SubscribeLocalEvent<ADTDiseaseCarrierComponent, RejuvenateEvent>(OnRejuvenate);
+        SubscribeLocalEvent<ADTDiseaseCarrierComponent, PolymorphedEvent>(OnPolymorphed);
     }
 
     private void OnRejuvenate(Entity<ADTDiseaseCarrierComponent> ent, ref RejuvenateEvent args)
@@ -492,6 +494,48 @@ public sealed partial class ADTDiseaseSystem : EntitySystem
 
         UpdateBloodData(uid);
         RaiseDiseasesChanged(uid);
+    }
+
+    private void OnPolymorphed(Entity<ADTDiseaseCarrierComponent> ent, ref PolymorphedEvent args)
+    {
+        TransferDiseases(ent, args.NewEntity);
+    }
+
+    public void TransferDiseases(Entity<ADTDiseaseCarrierComponent> from, EntityUid to)
+    {
+        if (from.Owner == to)
+            return;
+
+        var target = EnsureComp<ADTDiseaseCarrierComponent>(to);
+        target.Resistances.UnionWith(from.Comp.Resistances);
+
+        var oldNet = GetNetEntity(from.Owner);
+        var newNet = GetNetEntity(to);
+
+        foreach (var disease in from.Comp.Diseases.ToList())
+        {
+            from.Comp.Diseases.Remove(disease);
+            EndSymptoms(from.Owner, disease);
+
+            foreach (var existing in target.Diseases.Where(d => d.Prototype == disease.Prototype).ToList())
+            {
+                target.Diseases.Remove(existing);
+                EndSymptoms(to, existing);
+            }
+
+            if (disease.Master == oldNet)
+                disease.Master = newNet;
+
+            target.Diseases.Add(disease);
+        }
+
+        if (target.NextUpdate == TimeSpan.Zero)
+            target.NextUpdate = _timing.CurTime + target.UpdateInterval;
+
+        UpdateBloodData(from.Owner);
+        RaiseDiseasesChanged(from.Owner);
+        UpdateBloodData(to);
+        RaiseDiseasesChanged(to);
     }
 
     public void AddResistances(EntityUid uid, IEnumerable<string> ids)
