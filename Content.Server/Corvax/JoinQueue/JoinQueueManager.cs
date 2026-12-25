@@ -85,6 +85,9 @@ public sealed class JoinQueueManager
             }
 
             var isPrivileged = await _connectionManager.HavePrivilegedJoin(e.Session.UserId);
+            if (e.Session.Status != SessionStatus.Connected) // ADT-Tweak
+                return;
+
             var softMax = _cfg.GetCVar(CCVars.SoftMaxPlayers);
             var online = ActualPlayersCount - 1;
             var freeSlot = online < softMax;
@@ -156,6 +159,14 @@ public sealed class JoinQueueManager
 
     private void SendToGame(ICommonSession session)
     {
-        Timer.Spawn(0, () => _playerManager.JoinGame(session));
+        // ADT-Tweak-Start
+        Timer.Spawn(0, () =>
+        {
+            if (session.Status != SessionStatus.Connected)
+                return;
+
+            _playerManager.JoinGame(session);
+        });
+        // ADT-Tweak-End
     }
 }
