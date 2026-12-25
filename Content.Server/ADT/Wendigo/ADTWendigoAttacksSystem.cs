@@ -10,7 +10,6 @@ using Content.Shared.Light;
 using Content.Shared.Light.Components;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Mobs.Systems;
-using Content.Shared.Movement.Systems;
 using Content.Shared.Physics;
 using Content.Shared.StatusEffectNew;
 using Content.Shared.Stunnable;
@@ -20,7 +19,6 @@ using Robust.Shared.Map;
 using Robust.Shared.Physics;
 using Robust.Shared.Physics.Components;
 using Robust.Shared.Physics.Systems;
-using Robust.Shared.Player;
 using Robust.Shared.Random;
 using Robust.Shared.Spawners;
 using Robust.Shared.Timing;
@@ -31,13 +29,13 @@ public sealed partial class ADTWendigoAttacksSystem : EntitySystem
 {
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private ADTMegafaunaChargeSystem _charge = default!;
     [Dependency] private ADTWendigoSystem _wendigo = default!;
     [Dependency] private BloodstreamSystem _blood = default!;
     [Dependency] private DamageableSystem _damageable = default!;
     [Dependency] private EntityLookupSystem _lookup = default!;
     [Dependency] private MegafaunaSystem _megafauna = default!;
     [Dependency] private MobStateSystem _mobState = default!;
-    [Dependency] private MovementSpeedModifierSystem _speed = default!;
     [Dependency] private SharedAppearanceSystem _appearance = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private SharedJitteringSystem _jitter = default!;
@@ -48,7 +46,7 @@ public sealed partial class ADTWendigoAttacksSystem : EntitySystem
     [Dependency] private ThrowingSystem _throwing = default!;
 
     private readonly HashSet<Entity<MobStateComponent>> _hitMobs = new();
-    private readonly HashSet<EntityUid> _pounceHit = new();
+    private readonly HashSet<Entity<PhysicsComponent>> _obstacles = new();
     private readonly List<MapCoordinates> _candidates = new();
 
     public override void Initialize()
@@ -56,52 +54,13 @@ public sealed partial class ADTWendigoAttacksSystem : EntitySystem
         base.Initialize();
 
         SubscribeLocalEvent<ADTWendigoComponent, ADTMegafaunaOpenFireEvent>(OnOpenFire);
+        SubscribeLocalEvent<ADTWendigoComponent, ADTMegafaunaChargeTrampledEvent>(OnPounceHit);
+        SubscribeLocalEvent<ADTWendigoComponent, ADTMegafaunaChargeEndedEvent>(OnPounceEnded);
         SubscribeLocalEvent<ADTWendigoComponent, ADTWendigoWhiteoutStalkActionEvent>(OnStalkAction);
         SubscribeLocalEvent<ADTWendigoComponent, ADTWendigoPounceActionEvent>(OnPounceAction);
         SubscribeLocalEvent<ADTWendigoComponent, ADTWendigoFrostRuptureActionEvent>(OnFrostRuptureAction);
         SubscribeLocalEvent<ADTWendigoComponent, ADTWendigoHowlActionEvent>(OnHowlAction);
         SubscribeLocalEvent<ADTWendigoComponent, ADTWendigoFeastActionEvent>(OnFeastAction);
-    }
-
-    public override void Update(float frameTime)
-    {
-        base.Update(frameTime);
-
-        var now = _timing.CurTime;
-        var query = EntityQueryEnumerator<ADTWendigoComponent>();
-        while (query.MoveNext(out var uid, out var comp))
-        {
-            if (comp.StalkUntil > TimeSpan.Zero && now >= comp.StalkUntil)
-                _wendigo.EndStalk((uid, comp));
-
-            if (comp.BloodFrenzyUntil > TimeSpan.Zero && now >= comp.BloodFrenzyUntil)
-            {
-                comp.BloodFrenzyUntil = TimeSpan.Zero;
-                _wendigo.RefreshVisuals((uid, comp));
-                _speed.RefreshMovementSpeedModifiers(uid);
-            }
-
-            if (comp.PounceUntil > TimeSpan.Zero)
-            {
-                if (now >= comp.PounceUntil || _mobState.IsDead(uid))
-                {
-                    comp.PounceUntil = TimeSpan.Zero;
-                }
-                else
-                {
-                    CheckPounceImpact((uid, comp));
-                }
-            }
-
-            if (comp.PendingStomp)
-            {
-                comp.PendingStomp = false;
-                if (!_mobState.IsDead(uid))
-                    Stomp((uid, comp));
-            }
-
-            _wendigo.UpdateBlockedTrees((uid, comp), now);
-        }
     }
 
     private void OnStalkAction(Entity<ADTWendigoComponent> ent, ref ADTWendigoWhiteoutStalkActionEvent args)
@@ -135,9 +94,7 @@ public sealed partial class ADTWendigoAttacksSystem : EntitySystem
             return;
 
         args.Handled = true;
-        _wendigo.UpdateEnraged(ent);
-        var count = ent.Comp.Enraged ? ent.Comp.FrostEnragedTrapCount : ent.Comp.FrostTrapCount;
-        SpawnFrostRuptures(ent, target, count);
+        SpawnFrostRuptures(ent, target, GetTrapCount(ent));
     }
 
     private void OnHowlAction(Entity<ADTWendigoComponent> ent, ref ADTWendigoHowlActionEvent args)
@@ -165,7 +122,6 @@ public sealed partial class ADTWendigoAttacksSystem : EntitySystem
         if (!TryComp<ADTMegafaunaAIComponent>(ent, out var ai) || _mobState.IsDead(args.Target))
             return;
 
-        _wendigo.UpdateEnraged(ent);
         var now = _timing.CurTime;
         var origin = _transform.GetMapCoordinates(ent);
         var targetCoords = _transform.GetMapCoordinates(args.Target);
@@ -199,8 +155,7 @@ public sealed partial class ADTWendigoAttacksSystem : EntitySystem
         if (now >= ent.Comp.NextFrostAt)
         {
             ent.Comp.NextFrostAt = now + ent.Comp.FrostRuptureCooldown;
-            var count = ent.Comp.Enraged ? ent.Comp.FrostEnragedTrapCount : ent.Comp.FrostTrapCount;
-            SpawnFrostRuptures(ent, targetCoords, count);
+            SpawnFrostRuptures(ent, targetCoords, GetTrapCount(ent));
             return;
         }
 
@@ -217,12 +172,7 @@ public sealed partial class ADTWendigoAttacksSystem : EntitySystem
         if (origin.MapId == MapId.Nullspace)
             return;
 
-        _audio.PlayPvs(ent.Comp.SlamSound, _transform.ToCoordinates(origin));
-
-        foreach (var tile in ADTMegafaunaGeometry.RingTiles(origin, ent.Comp.StompRange))
-        {
-            Spawn(ent.Comp.SlamSmokeProto, tile);
-        }
+        var hit = false;
 
         _hitMobs.Clear();
         _lookup.GetEntitiesInRange(origin, ent.Comp.StompRange * MathF.Sqrt(2f) + 0.5f, _hitMobs);
@@ -236,18 +186,31 @@ public sealed partial class ADTWendigoAttacksSystem : EntitySystem
             if (ADTMegafaunaGeometry.ChebyshevDistance(origin, mobCoords) > ent.Comp.StompRange + 0.5f)
                 continue;
 
+            hit = true;
+
             var dir = mobCoords.Position - origin.Position;
             dir = dir.LengthSquared() < 0.001f ? _random.NextAngle().ToVec() : Vector2.Normalize(dir);
 
             _damageable.TryChangeDamage(mob.Owner, ent.Comp.StompDamage, origin: ent.Owner);
             _throwing.TryThrow(mob.Owner, dir * ent.Comp.StompThrowDistance, ent.Comp.StompThrowSpeed, ent.Owner);
 
-            if (TryComp<ActorComponent>(mob.Owner, out var actor))
-            {
-                RaiseNetworkEvent(
-                    new ADTScreenShakeEvent(mobCoords, ent.Comp.SlamShakeRange, ent.Comp.SlamShakeDuration, ent.Comp.SlamShakeStrength),
-                    actor.PlayerSession);
-            }
+            RaiseNetworkEvent(
+                new ADTScreenShakeEvent(mobCoords, ent.Comp.SlamShakeRange, ent.Comp.SlamShakeDuration, ent.Comp.SlamShakeStrength),
+                mob.Owner);
+        }
+
+        if (!hit)
+        {
+            _audio.PlayPvs(ent.Comp.StepSound, ent);
+            Spawn(ent.Comp.SlamSmokeProto, origin);
+            return;
+        }
+
+        _audio.PlayPvs(ent.Comp.SlamSound, _transform.ToCoordinates(origin));
+
+        foreach (var tile in ADTMegafaunaGeometry.RingTiles(origin, ent.Comp.StompRange))
+        {
+            Spawn(ent.Comp.SlamSmokeProto, tile);
         }
     }
 
@@ -288,21 +251,28 @@ public sealed partial class ADTWendigoAttacksSystem : EntitySystem
         _candidates.Clear();
         foreach (var tile in ADTMegafaunaGeometry.RingTiles(focus, ent.Comp.StalkRepositionRadius))
         {
-            if (IsInsideArena(ent, tile) && IsSpotClear(ent, tile))
-                _candidates.Add(tile);
+            _candidates.Add(tile);
         }
 
-        if (_candidates.Count == 0)
-            return;
+        while (_candidates.Count > 0)
+        {
+            var dest = _random.PickAndTake(_candidates);
 
-        var dest = _random.Pick(_candidates);
-        _transform.SetMapCoordinates(ent.Owner, dest);
-        SpawnBlizzardBurst(ent, dest);
+            if (!IsInsideArena(ent, dest) || !IsSpotClear(ent, dest))
+                continue;
+
+            _transform.SetMapCoordinates(ent.Owner, dest);
+            SpawnBlizzardBurst(ent, dest);
+            return;
+        }
     }
 
     private bool IsSpotClear(Entity<ADTWendigoComponent> ent, MapCoordinates spot)
     {
-        foreach (var entity in _lookup.GetEntitiesInRange<PhysicsComponent>(spot, 0.45f))
+        _obstacles.Clear();
+        _lookup.GetEntitiesInRange(spot, 0.45f, _obstacles);
+
+        foreach (var entity in _obstacles)
         {
             if (entity.Owner == ent.Owner || !entity.Comp.CanCollide || entity.Comp.BodyType != BodyType.Static)
                 continue;
@@ -335,66 +305,57 @@ public sealed partial class ADTWendigoAttacksSystem : EntitySystem
             return false;
 
         var dir = diff / dist;
-        var dashDist = MathF.Min(dist, ent.Comp.PounceRange);
-
-        var ray = new CollisionRay(origin.Position, dir, (int) CollisionGroup.Impassable);
-        foreach (var hit in _physics.IntersectRay(origin.MapId, ray, dashDist, ent.Owner, false))
-        {
-            if (_wendigo.IsSmashableTree(ent, hit.HitEntity))
-                continue;
-
-            dashDist = MathF.Min(dashDist, hit.Distance - 0.6f);
-        }
-
-        if (dashDist < 0.5f)
-            return false;
-
-        if (!_throwing.TryThrow(ent.Owner, dir * dashDist, ent.Comp.PounceSpeed, animated: false, playSound: false, doSpin: false, compensateFriction: true))
+        var clear = _charge.GetClearDistance(ent, origin, dir, MathF.Min(dist, ent.Comp.PounceRange), ent.Comp.PounceClearance, true);
+        if (clear < 0.5f)
             return false;
 
         _wendigo.EndStalk(ent);
-        _pounceHit.Clear();
-        ent.Comp.PounceUntil = _timing.CurTime + ent.Comp.PounceMaxDuration;
+        _charge.BeginCharge(
+            ent,
+            new MapCoordinates(origin.Position + dir * clear, origin.MapId),
+            0f,
+            ent.Comp.PounceSpeed,
+            null,
+            0f,
+            expireOnHit: true,
+            options: new ADTMegafaunaChargeOptions
+            {
+                Overshoot = 0f,
+                MinDistance = 0f,
+                LeadTarget = false,
+                SmashWalls = false,
+                TrampleRadius = ent.Comp.PounceCollisionRadius,
+                Damage = ent.Comp.PounceDamage,
+            });
 
         _audio.PlayPvs(ent.Comp.PounceSound, ent);
         return true;
     }
 
-    private void CheckPounceImpact(Entity<ADTWendigoComponent> ent)
+    private void OnPounceHit(Entity<ADTWendigoComponent> ent, ref ADTMegafaunaChargeTrampledEvent args)
     {
-        var origin = _transform.GetMapCoordinates(ent);
-        if (origin.MapId == MapId.Nullspace)
+        if (TerminatingOrDeleted(args.Target))
             return;
 
-        _hitMobs.Clear();
-        _lookup.GetEntitiesInRange(origin, ent.Comp.PounceCollisionRadius, _hitMobs);
+        _blood.TryModifyBleedAmount(args.Target, ent.Comp.PounceBleed);
+        _stun.TryKnockdown(args.Target, ent.Comp.PounceKnockdown, autoStand: true);
+        Spawn(ent.Comp.ClawSlashProto, Transform(args.Target).Coordinates);
+    }
 
-        var impacted = false;
-        foreach (var mob in _hitMobs)
-        {
-            if (mob.Owner == ent.Owner || HasComp<MegafaunaComponent>(mob.Owner) || _mobState.IsDead(mob.Owner))
-                continue;
-
-            if (!_pounceHit.Add(mob.Owner))
-                continue;
-
-            impacted = true;
-            _damageable.TryChangeDamage(mob.Owner, ent.Comp.PounceDamage, origin: ent.Owner);
-            _blood.TryModifyBleedAmount(mob.Owner, ent.Comp.PounceBleed);
-            _stun.TryKnockdown(mob.Owner, ent.Comp.PounceKnockdown, autoStand: true);
-
-            if (TryComp<TransformComponent>(mob.Owner, out var mobXform))
-                Spawn(ent.Comp.ClawSlashProto, mobXform.Coordinates);
-        }
-
-        if (!impacted)
+    private void OnPounceEnded(Entity<ADTWendigoComponent> ent, ref ADTMegafaunaChargeEndedEvent args)
+    {
+        if (args.Reason != ADTMegafaunaChargeEndReason.Hit)
             return;
 
-        ent.Comp.PounceUntil = TimeSpan.Zero;
         _wendigo.ActivateBloodFrenzy(ent);
 
         if (ent.Comp.Enraged)
-            SpawnFrostRuptures(ent, origin, ent.Comp.EnragedPounceFrostCount);
+            SpawnFrostRuptures(ent, _transform.GetMapCoordinates(ent), ent.Comp.EnragedPounceFrostCount);
+    }
+
+    private static int GetTrapCount(Entity<ADTWendigoComponent> ent)
+    {
+        return ent.Comp.Enraged ? ent.Comp.FrostEnragedTrapCount : ent.Comp.FrostTrapCount;
     }
 
     private void SpawnFrostRuptures(Entity<ADTWendigoComponent> ent, MapCoordinates center, int count)
@@ -408,29 +369,28 @@ public sealed partial class ADTWendigoAttacksSystem : EntitySystem
             if ((tile.Position - center.Position).Length() > ent.Comp.FrostSpreadRadius)
                 continue;
 
-            if (!IsInsideArena(ent, tile))
-                continue;
-
             _candidates.Add(tile);
         }
 
-        if (_candidates.Count == 0)
-            return;
-
-        _audio.PlayPvs(ent.Comp.FrostCrackSound, _transform.ToCoordinates(center));
-
         var chosen = new List<MapCoordinates>();
-        for (var i = 0; i < count && _candidates.Count > 0; i++)
+        while (chosen.Count < count && _candidates.Count > 0)
         {
-            var idx = _random.Next(_candidates.Count);
-            var spot = _candidates[idx];
-            _candidates.RemoveAt(idx);
+            var spot = _random.PickAndTake(_candidates);
+
+            if (!IsInsideArena(ent, spot))
+                continue;
+
             chosen.Add(spot);
 
             var telegraph = Spawn(ent.Comp.FrostTelegraphProto, spot);
             if (TryComp<TimedDespawnComponent>(telegraph, out var despawn))
                 despawn.Lifetime = (float) ent.Comp.FrostTelegraphDelay.TotalSeconds;
         }
+
+        if (chosen.Count == 0)
+            return;
+
+        _audio.PlayPvs(ent.Comp.FrostCrackSound, _transform.ToCoordinates(center));
 
         _megafauna.Schedule(ent, ent.Comp.FrostTelegraphDelay, () =>
         {
@@ -465,7 +425,7 @@ public sealed partial class ADTWendigoAttacksSystem : EntitySystem
 
             _audio.PlayPvs(ent.Comp.HowlSound, ent);
             _megafauna.FlashAndShakeScreens(ent, ent.Comp.HowlEffectRange, ent.Comp.HowlFlashColor, ent.Comp.HowlFlashDuration, 0f);
-            RaiseNetworkEvent(new ADTScreenShakeEvent(origin, ent.Comp.HowlEffectRange, ent.Comp.HowlShakeDuration, ent.Comp.HowlShakeStrength));
+            _megafauna.ShakeScreens(origin, ent.Comp.HowlEffectRange, ent.Comp.HowlShakeDuration, ent.Comp.HowlShakeStrength);
 
             foreach (var light in _lookup.GetEntitiesInRange<PoweredLightComponent>(origin, ent.Comp.HowlRange))
             {
@@ -531,10 +491,11 @@ public sealed partial class ADTWendigoAttacksSystem : EntitySystem
         _blood.TryModifyBleedAmount(target, ent.Comp.FeastBleed);
         _damageable.TryChangeDamage(ent.Owner, ent.Comp.FeastHeal, true);
 
-        if (TryComp<TransformComponent>(target, out var xform))
+        if (!TerminatingOrDeleted(target))
         {
-            Spawn(ent.Comp.ClawSlashProto, xform.Coordinates);
-            Spawn(ent.Comp.BloodPuddleProto, xform.Coordinates);
+            var coords = Transform(target).Coordinates;
+            Spawn(ent.Comp.ClawSlashProto, coords);
+            Spawn(ent.Comp.BloodPuddleProto, coords);
         }
 
         _wendigo.ActivateBloodFrenzy(ent);

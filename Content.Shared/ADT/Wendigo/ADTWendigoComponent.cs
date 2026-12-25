@@ -1,5 +1,4 @@
 using Content.Shared.Damage;
-using Content.Shared.Tag;
 using Robust.Shared.Audio;
 using Robust.Shared.GameStates;
 using Robust.Shared.Map;
@@ -87,7 +86,7 @@ public sealed partial class ADTWendigoComponent : Component
     public float PounceSpeed = 20f;
 
     [DataField]
-    public TimeSpan PounceMaxDuration = TimeSpan.FromSeconds(0.6);
+    public float PounceClearance = 0.6f;
 
     [DataField]
     public float PounceCollisionRadius = 1.35f;
@@ -125,9 +124,6 @@ public sealed partial class ADTWendigoComponent : Component
 
     [DataField]
     public TimeSpan FrostTrapLifetime = TimeSpan.FromSeconds(7);
-
-    [DataField]
-    public TimeSpan FrostbiteDuration = TimeSpan.FromSeconds(4);
 
     [DataField]
     public int HowlRange = 8;
@@ -259,32 +255,13 @@ public sealed partial class ADTWendigoComponent : Component
     public SoundSpecifier FeastSound = new SoundPathSpecifier("/Audio/ADT/Vampire/Effects/Vampire/bite_crunch.ogg");
 
     [DataField]
+    public SoundSpecifier StepSound = new SoundCollectionSpecifier("FootstepHeavy");
+
+    [DataField]
     public SoundSpecifier SlamSound = new SoundPathSpecifier("/Audio/ADT/Shadowling/bamf.ogg");
 
     [DataField]
     public SoundSpecifier DeathSound = new SoundPathSpecifier("/Audio/Effects/demon_dies.ogg");
-
-    [DataField]
-    public ProtoId<TagPrototype> TreeTag = "ADTTree";
-
-    [DataField]
-    public float TreeSmashRange = 1.15f;
-
-    [DataField]
-    public TimeSpan TreeSmashDelay = TimeSpan.FromSeconds(0.15);
-
-    [DataField]
-    public TimeSpan TreeSmashCooldown = TimeSpan.FromSeconds(0.45);
-
-    [DataField]
-    public DamageSpecifier TreeSmashDamage = new()
-    {
-        DamageDict =
-        {
-            { "Slash", 50 },
-            { "Structural", 200 },
-        },
-    };
 
     [ViewVariables]
     public MapCoordinates? StartingCoords;
@@ -320,22 +297,7 @@ public sealed partial class ADTWendigoComponent : Component
     public TimeSpan ImmobilizedUntil;
 
     [ViewVariables]
-    public TimeSpan PounceUntil;
-
-    [ViewVariables]
-    public TimeSpan NextTreeSmashAt;
-
-    [ViewVariables]
-    public EntityUid? BlockedByTree;
-
-    [ViewVariables]
-    public TimeSpan BlockedByTreeAt;
-
-    [ViewVariables]
     public bool Enraged;
-
-    [ViewVariables]
-    public bool PendingStomp;
 }
 
 [Serializable, NetSerializable]

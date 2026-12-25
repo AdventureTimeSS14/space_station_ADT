@@ -1,4 +1,4 @@
-using Content.Shared.ADT.Explosion;
+using Content.Server.ADT.Salvage.Systems;
 using Content.Shared.ADT.Wendigo.Loot;
 using Content.Shared.Examine;
 using Content.Shared.Interaction.Events;
@@ -17,6 +17,7 @@ public sealed partial class ADTWendigoHornSystem : EntitySystem
 {
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private EntityLookupSystem _lookup = default!;
+    [Dependency] private MegafaunaSystem _megafauna = default!;
     [Dependency] private MobStateSystem _mobState = default!;
     [Dependency] private NpcFactionSystem _faction = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
@@ -53,7 +54,7 @@ public sealed partial class ADTWendigoHornSystem : EntitySystem
 
         var coords = _transform.GetMapCoordinates(args.User);
         _audio.PlayPvs(ent.Comp.UseSound, args.User, AudioParams.Default.WithPitchScale(ent.Comp.SoundPitch));
-        RaiseNetworkEvent(new ADTScreenShakeEvent(coords, ent.Comp.ShakeRange, ent.Comp.ShakeDuration, ent.Comp.ShakeStrength));
+        _megafauna.ShakeScreens(coords, ent.Comp.ShakeRange, ent.Comp.ShakeDuration, ent.Comp.ShakeStrength);
 
         _status.TryUpdateStatusEffectDuration(args.User, ent.Comp.FrenzyEffect, ent.Comp.FrenzyDuration);
 

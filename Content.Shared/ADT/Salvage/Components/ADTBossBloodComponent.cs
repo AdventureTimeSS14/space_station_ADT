@@ -2,20 +2,20 @@ using Content.Shared.EntityEffects;
 using Robust.Shared.Audio;
 using Robust.Shared.Prototypes;
 
-namespace Content.Shared.ADT.Drake.Loot;
+namespace Content.Shared.ADT.Salvage.Components;
 
 [RegisterComponent]
-public sealed partial class ADTDragonsBloodComponent : Component
+public sealed partial class ADTBossBloodComponent : Component
 {
     [DataField(required: true)]
-    public List<ADTDragonsBloodOutcome> Outcomes = new();
+    public List<ADTBossBloodOutcome> Outcomes = new();
 
     [DataField]
     public SoundSpecifier? DrinkSound = new SoundPathSpecifier("/Audio/Items/drink.ogg");
 }
 
 [DataDefinition]
-public sealed partial class ADTDragonsBloodOutcome
+public sealed partial class ADTBossBloodOutcome
 {
     [DataField(required: true)]
     public LocId Message;

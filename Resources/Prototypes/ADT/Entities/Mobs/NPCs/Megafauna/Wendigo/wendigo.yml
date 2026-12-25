@@ -83,7 +83,7 @@
       MeleeRange: !type:Single "1.6"
       MeleeMissChance: !type:Single "0"
     rootTask:
-      task: ADTWendigoCompound
+      task: ADTMegafaunaCompound
   - type: Megafauna
     speechFont: Default
     speechFontSize: 16
@@ -92,8 +92,8 @@
     speechUppercase: true
   - type: ADTMegafaunaAI
     decisionInterval: 1.5
-    angerDamageDivisor: 50
-    maxAnger: 20
+    smashCooldown: 0.6
+    smashWidth: 0.4
     actions:
     - ActionADTWendigoWhiteoutStalk
     - ActionADTWendigoPounce
@@ -111,6 +111,51 @@
     exitPortalProto: ADTWendigoExitPortal
     frostbiteEffect: ADTStatusEffectWendigoFrostbite
     bloodPuddleProto: PuddleBloodSmall
+    openFireCooldown: 2.5
+    stalkCooldown: 14
+    pounceCooldown: 5
+    frostRuptureCooldown: 9
+    howlCooldown: 16
+    feastCooldown: 10
+    stompCooldown: 0.7
+    stepSound:
+      collection: FootstepHeavy
+      params:
+        variation: 0.1
+    slamSound:
+      path: /Audio/ADT/Shadowling/bamf.ogg
+      params:
+        volume: -5
+        variation: 0.1
+    pounceRange: 10
+    pounceSpeed: 20
+    pounceDamage:
+      types:
+        Slash: 25
+        Piercing: 10
+    pounceBleed: 3
+    frostTrapCount: 5
+    frostEnragedTrapCount: 8
+    enragedPounceFrostCount: 4
+    howlFrostDuration: 4.5
+    feastDamage:
+      types:
+        Piercing: 30
+        Slash: 15
+    feastBleed: 4
+    feastHeal:
+      types:
+        Blunt: -60
+        Slash: -60
+        Piercing: -60
+        Heat: -60
+        Cold: -60
+    stompDamage:
+      types:
+        Blunt: 10
+        Cold: 5
+    bloodFrenzyDuration: 6
+    bloodFrenzySpeedMultiplier: 1.25
     enrageHealthFraction: 0.5
     enrageSpeedMultiplier: 1.35
     arenaRadius: 12

@@ -15,12 +15,12 @@
     state: icon
   - type: Item
     size: Small
-  - type: ADTDragonsBlood
+  - type: ADTBossBlood
     drinkSound:
       path: /Audio/Items/drink.ogg
     outcomes:
-    - message: adt-wendigo-blood-polar-bear-form
-      knownMessage: adt-wendigo-blood-polar-bear-form-known
+    - message: adt-boss-blood-form
+      knownMessage: adt-boss-blood-form-known
       mindAction: ADTActionPolarBearForm
 
 - type: entity
@@ -143,8 +143,6 @@
       amount: 3
     - id: MaterialBones1
       amount: 2
-  - type: ADTPolarBearForm
-    convertGroup: Brute
   - type: ActionsContainer
   - type: Tag
     tags:
@@ -172,13 +170,15 @@
   - type: Action
     useDelay: 10
     itemIconStyle: BigAction
+    raiseOnAction: true
   - type: Sprite
     sprite: ADT/Mobs/Aliens/Lavaland/polar_bear.rsi
     layers:
     - state: polarbear
   - type: InstantAction
-    event: !type:ADTPolarBearFormActionEvent
-      polymorph: ADTPolymorphMagicPolarBear
-      delay: 3
-      emote: Scream
-      convertGroup: Brute
+    event: !type:ADTShapeshiftActionEvent
+  - type: ADTShapeshift
+    polymorph: ADTPolymorphMagicPolarBear
+    delay: 3
+    emote: Scream
+    convertGroup: Brute

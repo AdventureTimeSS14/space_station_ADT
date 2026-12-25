@@ -1,4 +1,5 @@
 using System.Numerics;
+using Content.Shared.Damage;
 using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
 
@@ -23,11 +24,15 @@ public sealed class ADTMegafaunaChargeOptions
 
     public bool SmashPath = true;
 
+    public bool SmashWalls = true;
+
     public bool PassThroughMobs;
 
     public float TrampleRadius = 1.1f;
 
     public float ArmorPenetration;
+
+    public DamageSpecifier? Damage;
 
     public float? TelegraphLifetime;
 }
@@ -56,7 +61,7 @@ public sealed class ADTMegafaunaPendingCharge
 
     public ADTMegafaunaChargeOptions Options = new();
 
-    public EntProtoId TelegraphProto = "ADTBubblegumChargeTelegraph";
+    public EntProtoId? TelegraphProto = "ADTBubblegumChargeTelegraph";
 }
 
 [RegisterComponent]

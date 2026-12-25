@@ -41,7 +41,6 @@ public sealed partial class WendigoHuntTrophyEffect : TrophyEffect
     {
         return FormattedMessage.FromMarkupOrThrow(Loc.GetString("crusher-effect-wendigo-hunt",
             ("cold", ColdDamage.GetTotal().ToString()),
-            ("bleed", BleedAmount.ToString("0.#")),
             ("frostDuration", FrostbiteDuration.TotalSeconds.ToString("0.#")),
             ("frenzyDuration", FrenzyDuration.TotalSeconds.ToString("0.#"))));
     }
