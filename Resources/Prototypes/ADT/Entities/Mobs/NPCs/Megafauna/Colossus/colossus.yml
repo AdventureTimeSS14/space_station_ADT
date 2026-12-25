@@ -118,7 +118,7 @@
     randomLootPools:
     - pickOne:
       - ADTOrganVoiceOfGod
-      - ADTClothingEyesGodEye
+      - ADTOrganGodEye
   - type: GpsSignal
     tag: adt-gps-signal-colossus
     description: adt-gps-signal-colossus-desc
