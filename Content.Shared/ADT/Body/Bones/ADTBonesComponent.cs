@@ -14,7 +14,7 @@ public sealed partial class ADTBonesComponent : Component
     public float Fragility = 1f;
 
     [DataField]
-    public float AccumulatedFactor = 0.5f;
+    public float AccumulatedFactor = 0.2f;
 
     [DataField]
     public float ExplosionLimbFactor = 0.35f;
@@ -27,9 +27,6 @@ public sealed partial class ADTBonesComponent : Component
 
     [DataField]
     public float ExplosionDismemberDevastating = 150f;
-
-    [DataField]
-    public float ExplosionDismemberProtectionStep = 0.25f;
 
     [DataField]
     public List<ProtoId<OrganCategoryPrototype>> ExplosionDismemberZones = new() { "ArmLeft", "ArmRight", "LegLeft", "LegRight" };
@@ -75,6 +72,9 @@ public sealed partial class ADTBonesComponent : Component
 
     [ViewVariables]
     public float PendingSourceBrute;
+
+    [ViewVariables]
+    public float PendingBodyBrute;
 
     [ViewVariables]
     public ProtoId<OrganCategoryPrototype>? PendingZone;

@@ -66,6 +66,7 @@ public sealed partial class ADTFractureSystem : SharedADTBoneSystem
     {
         ent.Comp.PendingZone = null;
         ent.Comp.PendingSourceBrute = 0f;
+        ent.Comp.PendingBodyBrute = 0f;
 
         if (args.Origin is not { } origin || !TryComp<ADTFractureSourceComponent>(origin, out var source))
             return;
@@ -78,9 +79,10 @@ public sealed partial class ADTFractureSystem : SharedADTBoneSystem
         if (zone == null)
             return;
 
-        brute = ApplyZoneArmor(ent, zone.Value, brute);
+        brute = GetZoneDamage(ent, zone.Value, brute);
         ent.Comp.PendingZone = zone;
         ent.Comp.PendingSourceBrute = brute.GetTotal().Float() * source.DamageMultiplier;
+        ent.Comp.PendingBodyBrute = GetBodyBrute(ent);
     }
 
     private void OnDamageChanged(Entity<ADTBonesComponent> ent, ref DamageChangedEvent args)
@@ -88,11 +90,13 @@ public sealed partial class ADTFractureSystem : SharedADTBoneSystem
         if (ent.Comp.PendingZone is { } zone)
         {
             var damage = ent.Comp.PendingSourceBrute;
+            var bodyBrute = ent.Comp.PendingBodyBrute;
             ent.Comp.PendingZone = null;
             ent.Comp.PendingSourceBrute = 0f;
+            ent.Comp.PendingBodyBrute = 0f;
 
             if (args.DamageIncreased && args.Origin != null)
-                HandleZoneHit(ent, zone, damage);
+                HandleZoneHit(ent, zone, damage, bodyBrute);
         }
 
         if (!args.DamageIncreased && args.DamageDelta != null)
@@ -101,18 +105,23 @@ public sealed partial class ADTFractureSystem : SharedADTBoneSystem
 
     private void OnBeforeExplode(Entity<ADTBonesComponent> ent, ref BeforeExplodeEvent args)
     {
-        var brute = GetBruteSpecifier(args.Damage).GetTotal().Float();
-        var damage = brute * ent.Comp.ExplosionLimbFactor;
-        if (damage < ent.Comp.MinBreakDamage)
+        var bruteSpecifier = GetBruteSpecifier(args.Damage);
+        var brute = bruteSpecifier.GetTotal().Float();
+        if (brute * ent.Comp.ExplosionLimbFactor < ent.Comp.MinBreakDamage)
             return;
 
+        var bodyBrute = GetBodyBrute(ent);
         foreach (var (_, category) in EnumerateBones(ent).ToList())
         {
-            if (category is { } zone)
-                HandleZoneHit(ent, zone, damage);
+            if (category is not { } zone)
+                continue;
+
+            var damage = GetZoneDamage(ent, zone, bruteSpecifier).GetTotal().Float() * ent.Comp.ExplosionLimbFactor;
+            if (damage >= ent.Comp.MinBreakDamage)
+                HandleZoneHit(ent, zone, damage, bodyBrute);
         }
 
-        TryExplosionDismember(ent, brute, args.Id);
+        TryExplosionDismember(ent, bruteSpecifier);
     }
 
     private void OnRejuvenate(Entity<ADTBonesComponent> ent, ref RejuvenateEvent args)
@@ -120,7 +129,7 @@ public sealed partial class ADTFractureSystem : SharedADTBoneSystem
         MendAll(ent);
     }
 
-    private void HandleZoneHit(Entity<ADTBonesComponent> ent, ProtoId<OrganCategoryPrototype> zone, float damage)
+    private void HandleZoneHit(Entity<ADTBonesComponent> ent, ProtoId<OrganCategoryPrototype> zone, float damage, float bodyBrute)
     {
         if (TryGetBone(ent, zone, out var bone))
         {
@@ -131,10 +140,10 @@ public sealed partial class ADTFractureSystem : SharedADTBoneSystem
                 RemoveSplint(ent, bone.Value, true);
         }
 
-        TryFracture(ent, zone, damage);
+        TryFracture(ent, zone, damage, bodyBrute);
     }
 
-    public bool TryFracture(EntityUid body, ProtoId<OrganCategoryPrototype> zone, float damage)
+    public bool TryFracture(EntityUid body, ProtoId<OrganCategoryPrototype> zone, float damage, float? bodyBrute = null)
     {
         if (!TryComp<ADTBonesComponent>(body, out var bones) || !bones.CanBreak || HasComp<GodmodeComponent>(body))
             return false;
@@ -142,7 +151,7 @@ public sealed partial class ADTFractureSystem : SharedADTBoneSystem
         if (damage < bones.MinBreakDamage || !TryGetBone(body, zone, out var bone) || !CanBreak(bone.Value, bone.Value.Comp))
             return false;
 
-        var accumulated = GetBodyBrute(body) * bones.AccumulatedFactor;
+        var accumulated = (bodyBrute ?? GetBodyBrute(body)) * bones.AccumulatedFactor;
         if (accumulated + damage <= bone.Value.Comp.MinBrokenDamage)
             return false;
 

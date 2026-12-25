@@ -1,6 +1,8 @@
 using System.Linq;
-using Content.Shared.Armor;
+using Content.Shared.ADT.Armor;
 using Content.Shared.ADT.Body.Bones;
+using Content.Shared.Armor;
+using Content.Shared.Blocking;
 using Content.Shared.Body;
 using Content.Shared.Buckle;
 using Content.Shared.Damage;
@@ -22,6 +24,7 @@ namespace Content.Server.ADT.Body.Bones;
 
 public sealed partial class ADTFractureSystem
 {
+    [Dependency] private BlockingSystem _blocking = default!;
     [Dependency] private InventorySystem _inventory = default!;
     [Dependency] private StandingStateSystem _standing = default!;
     [Dependency] private SharedBuckleSystem _buckle = default!;
@@ -69,11 +72,21 @@ public sealed partial class ADTFractureSystem
 
         while (enumerator.NextItem(out var item))
         {
-            if (TryComp<ArmorComponent>(item, out var armor))
+            if (!TryComp<ArmorComponent>(item, out var armor))
+                continue;
+
+            var attempt = new ArmorProtectAttemptEvent(body);
+            RaiseLocalEvent(item, ref attempt);
+            if (!attempt.Cancelled)
                 damage = DamageSpecifier.ApplyModifierSet(damage, armor.Modifiers);
         }
 
         return damage;
+    }
+
+    public DamageSpecifier GetZoneDamage(EntityUid body, ProtoId<OrganCategoryPrototype> zone, DamageSpecifier damage)
+    {
+        return _blocking.GetShieldedDamage(body, ApplyZoneArmor(body, zone, damage));
     }
 
     private void OnMove(Entity<ADTFracturedComponent> ent, ref MoveEvent args)
