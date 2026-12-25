@@ -1,32 +1,24 @@
 - type: cargoBounty
   id: ADTBountyNakamuraCalibrationBenches
-  reward: 3500
+  reward: 4500
   description: adt-cargo-bounty-nakamura-calibration-benches-description
   entries:
-  - name: adt-cargo-bounty-nakamura-item-multitool
+  - name: adt-cargo-bounty-nakamura-item-node-scanner
     amount: 2
     whitelist:
-      tags:
-      - Multitool
-  - name: adt-cargo-bounty-nakamura-item-screwdriver
-    amount: 2
-    whitelist:
-      tags:
-      - Screwdriver
-    blacklist:
-      tags:
-      - Multitool
+      components:
+      - NodeScanner
 
 - type: cargoBounty
   id: ADTBountyNakamuraElectricalInstallation
-  reward: 1500
+  reward: 3500
   description: adt-cargo-bounty-nakamura-electrical-installation-description
   entries:
-  - name: adt-cargo-bounty-nakamura-item-wirecutter
+  - name: adt-cargo-bounty-nakamura-item-insulated-gloves
     amount: 2
     whitelist:
       tags:
-      - Wirecutter
+      - ADTBudgetInsuls
   - name: adt-cargo-bounty-nakamura-item-cable
     amount: 3
     whitelist:
@@ -35,7 +27,7 @@
 
 - type: cargoBounty
   id: ADTBountyNakamuraMechanicalWorkshops
-  reward: 2000
+  reward: 7500
   description: adt-cargo-bounty-nakamura-mechanical-workshops-description
   entries:
   - name: adt-cargo-bounty-nakamura-item-wrench
@@ -47,16 +39,15 @@
       tags:
       - Crowbar
       - CrowbarRed
-  - name: adt-cargo-bounty-nakamura-item-crowbar
+  - name: adt-cargo-bounty-nakamura-item-mech-tools
     amount: 2
     whitelist:
-      tags:
-      - Crowbar
-      - CrowbarRed
+      components:
+      - MechTool
 
 - type: cargoBounty
   id: ADTBountyNakamuraAssemblyLineTools
-  reward: 6000
+  reward: 10000
   description: adt-cargo-bounty-nakamura-assembly-line-tools-description
   entries:
   - name: adt-cargo-bounty-nakamura-item-power-drill
@@ -64,11 +55,11 @@
     whitelist:
       tags:
       - Powerdrill
-  - name: adt-cargo-bounty-nakamura-item-machine-part
+  - name: adt-cargo-bounty-nakamura-item-machine-board
     amount: 3
     whitelist:
       components:
-      - StockPart
+      - MachineBoard
 
 - type: cargoBounty
   id: ADTBountyNakamuraRapidConstruction
@@ -90,7 +81,7 @@
 
 - type: cargoBounty
   id: ADTBountyNakamuraSurfaceFinishing
-  reward: 1500
+  reward: 4000
   description: adt-cargo-bounty-nakamura-surface-finishing-description
   entries:
   - name: adt-cargo-bounty-nakamura-item-spray-painter
@@ -106,7 +97,7 @@
 
 - type: cargoBounty
   id: ADTBountyNakamuraConcealedServices
-  reward: 2500
+  reward: 4000
   description: adt-cargo-bounty-nakamura-concealed-services-description
   entries:
   - name: adt-cargo-bounty-nakamura-item-tray-scanner
@@ -114,15 +105,15 @@
     whitelist:
       components:
       - TrayScanner
-  - name: adt-cargo-bounty-nakamura-item-multitool
+  - name: adt-cargo-bounty-nakamura-item-power-sensor
     amount: 2
     whitelist:
-      tags:
-      - Multitool
+      components:
+      - PowerSensor
 
 - type: cargoBounty
   id: ADTBountyNakamuraWeldingStations
-  reward: 1500
+  reward: 5000
   description: adt-cargo-bounty-nakamura-welding-stations-description
   entries:
   - name: adt-cargo-bounty-nakamura-item-welder
@@ -135,15 +126,15 @@
     blacklist:
       tags:
       - Wrench
-  - name: adt-cargo-bounty-nakamura-item-wrench
+  - name: adt-cargo-bounty-nakamura-item-apron
     amount: 2
     whitelist:
       tags:
-      - Wrench
+      - Apron
 
 - type: cargoBounty
   id: ADTBountyNakamuraMachineRefitting
-  reward: 5000
+  reward: 6000
   description: adt-cargo-bounty-nakamura-machine-refitting-description
   entries:
   - name: adt-cargo-bounty-nakamura-item-part-exchanger
@@ -172,8 +163,8 @@
     whitelist:
       tags:
       - JawsOfLife
-  - name: adt-cargo-bounty-nakamura-item-power-drill
+  - name: adt-cargo-bounty-nakamura-item-fulton-beacon
     amount: 2
     whitelist:
-      tags:
-      - Powerdrill
+      components:
+      - FultonBeacon

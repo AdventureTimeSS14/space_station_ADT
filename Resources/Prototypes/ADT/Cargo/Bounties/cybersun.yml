@@ -1,6 +1,6 @@
 - type: cargoBounty
   id: ADTBountyCybersunRifleFeedSystems
-  reward: 4000
+  reward: 7000
   description: adt-cargo-bounty-cybersun-rifle-feed-systems-description
   entries:
   - name: adt-cargo-bounty-cybersun-item-rifle-magazine
@@ -14,7 +14,7 @@
 
 - type: cargoBounty
   id: ADTBountyCybersunCloseQuartersFeeds
-  reward: 4500
+  reward: 7500
   description: adt-cargo-bounty-cybersun-close-quarters-feeds-description
   entries:
   - name: adt-cargo-bounty-cybersun-item-pistol-magazine
@@ -33,7 +33,7 @@
 
 - type: cargoBounty
   id: ADTBountyCybersunMixedCaliberFeeds
-  reward: 3500
+  reward: 5500
   description: adt-cargo-bounty-cybersun-mixed-caliber-feeds-description
   entries:
   - name: adt-cargo-bounty-cybersun-item-light-rifle-magazine
@@ -65,7 +65,7 @@
 
 - type: cargoBounty
   id: ADTBountyCybersunNonlethalEvaluation
-  reward: 4000
+  reward: 7000
   description: adt-cargo-bounty-cybersun-nonlethal-evaluation-description
   entries:
   - name: adt-cargo-bounty-cybersun-item-stunbaton
@@ -73,29 +73,22 @@
     whitelist:
       tags:
       - Stunbaton
-  - name: adt-cargo-bounty-cybersun-item-handheld-flash
+  - name: adt-cargo-bounty-cybersun-item-taser
     amount: 2
     whitelist:
-      requireAll: true
-      components:
-      - Flash
-      - Item
-    blacklist:
       tags:
-      - Stunbaton
-      components:
-      - FlashOnTrigger
+      - Taser
 
 - type: cargoBounty
   id: ADTBountyCybersunRemoteTriggerArrays
   reward: 4000
   description: adt-cargo-bounty-cybersun-remote-trigger-arrays-description
   entries:
-  - name: adt-cargo-bounty-cybersun-item-remote-signaller
+  - name: adt-cargo-bounty-cybersun-item-igniter
     amount: 2
     whitelist:
       tags:
-      - RemoteSignaller
+      - Igniter
   - name: adt-cargo-bounty-cybersun-item-signal-trigger
     amount: 2
     whitelist:
@@ -112,31 +105,15 @@
     whitelist:
       tags:
       - VoiceTrigger
-  - name: adt-cargo-bounty-cybersun-item-remote-signaller
+  - name: adt-cargo-bounty-cybersun-item-voice-sensor
     amount: 3
     whitelist:
-      tags:
-      - RemoteSignaller
-
-- type: cargoBounty
-  id: ADTBountyCybersunSentryInterfaces
-  reward: 8000
-  description: adt-cargo-bounty-cybersun-sentry-interfaces-description
-  entries:
-  - name: adt-cargo-bounty-cybersun-item-turret-control-electronics
-    amount: 2
-    whitelist:
-      tags:
-      - TurretControlElectronics
-  - name: adt-cargo-bounty-cybersun-item-security-hud
-    amount: 2
-    whitelist:
-      tags:
-      - HudSecurity
+      components:
+      - TriggerOnVoice
 
 - type: cargoBounty
   id: ADTBountyCybersunReceiverFabrication
-  reward: 5000
+  reward: 7000
   description: adt-cargo-bounty-cybersun-receiver-fabrication-description
   entries:
   - name: adt-cargo-bounty-cybersun-item-modular-receiver
@@ -167,6 +144,7 @@
     blacklist:
       components:
       - ChemicalPayload
+      - CablePlacer
   - name: adt-cargo-bounty-cybersun-item-chemical-payload
     amount: 2
     whitelist:

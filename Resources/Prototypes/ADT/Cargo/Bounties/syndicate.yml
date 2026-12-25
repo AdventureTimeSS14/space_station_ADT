@@ -116,11 +116,7 @@
     whitelist:
       tags: [Knife]
     blacklist:
-      tags: [ToyKnife, Bandana]
-  - name: adt-cargo-bounty-syndicate-item-bandana
-    amount: 2
-    whitelist:
-      tags: [Bandana]
+      tags: [ToyKnife, Bandana, Shiv]
 
 - type: cargoBounty
   id: ADTBountySyndicateFragmentSupplies
@@ -133,10 +129,10 @@
       tags: [GlassShard]
     blacklist:
       tags: [RemoteSignaller]
-  - name: adt-cargo-bounty-syndicate-item-signaller
+  - name: adt-cargo-bounty-syndicate-item-uranium-glass-shard
     amount: 2
     whitelist:
-      tags: [RemoteSignaller]
+      tags: [UraniumGlassShard]
 
 - type: cargoBounty
   id: ADTBountySyndicateFalseMaintenance
@@ -149,7 +145,7 @@
       tags: [WeldingMask]
     blacklist:
       components: [HandLabeler]
-  - name: adt-cargo-bounty-syndicate-item-labeler
+  - name: adt-cargo-bounty-syndicate-item-stamps
     amount: 2
     whitelist:
-      components: [HandLabeler]
+      tags: [ADTStamp]

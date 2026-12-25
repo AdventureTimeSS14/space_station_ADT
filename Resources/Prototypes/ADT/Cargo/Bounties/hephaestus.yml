@@ -27,12 +27,10 @@
       tags: [ADTQuarzOre]
       components: [Stack]
       requireAll: true
-  - name: adt-cargo-bounty-hephaestus-item-coal
+  - name: adt-cargo-bounty-hephaestus-item-gems
     amount: 30
     whitelist:
-      tags: [ADTCoalOre]
-      components: [Stack]
-      requireAll: true
+      tags: [ADTGemSimple]
 
 - type: cargoBounty
   id: ADTBountyHephaestusBrassFeed
@@ -63,12 +61,10 @@
       tags: [ADTLeadOre]
       components: [Stack]
       requireAll: true
-  - name: adt-cargo-bounty-hephaestus-item-iron-ore
+  - name: adt-cargo-bounty-hephaestus-item-metal-sheets
     amount: 30
     whitelist:
-      tags: [ADTSteelOre]
-      components: [Stack]
-      requireAll: true
+      tags: [Steel]
 
 - type: cargoBounty
   id: ADTBountyHephaestusContactFeed
@@ -93,16 +89,14 @@
   reward: 7500
   description: adt-cargo-bounty-hephaestus-plasma-feed
   entries:
-  - name: adt-cargo-bounty-hephaestus-item-plasma-ore
+  - name: adt-cargo-bounty-hephaestus-item-plasma-sheet
     amount: 30
     whitelist:
-      tags: [OrePlasma]
-      components: [Stack]
-      requireAll: true
-  - name: adt-cargo-bounty-hephaestus-item-iron-ore
+      tags: [SheetPlasma]
+  - name: adt-cargo-bounty-hephaestus-item-bluespace-ore
     amount: 30
     whitelist:
-      tags: [ADTSteelOre]
+      tags: [ADTBSore]
       components: [Stack]
       requireAll: true
 
@@ -117,63 +111,53 @@
       tags: [OreUranium]
       components: [Stack]
       requireAll: true
-  - name: adt-cargo-bounty-hephaestus-item-lead-ore
+  - name: adt-cargo-bounty-hephaestus-item-uranium-sheet
     amount: 30
     whitelist:
-      tags: [ADTLeadOre]
-      components: [Stack]
-      requireAll: true
+      tags: [ADTUraniumSheet]
 
 - type: cargoBounty
   id: ADTBountyHephaestusCableFeed
   reward: 7500
   description: adt-cargo-bounty-hephaestus-cable-feed
   entries:
-  - name: adt-cargo-bounty-hephaestus-item-copper-ore
+  - name: adt-cargo-bounty-hephaestus-item-cotton
     amount: 30
     whitelist:
-      tags: [ADTCopperOre]
-      components: [Stack]
-      requireAll: true
-  - name: adt-cargo-bounty-hephaestus-item-quartz
+      tags: [Boll]
+  - name: adt-cargo-bounty-hephaestus-item-plastic
     amount: 30
     whitelist:
-      tags: [ADTQuarzOre]
-      components: [Stack]
-      requireAll: true
+      tags: [Plastic]
+    blacklist:
+      components: [Utensil]
 
 - type: cargoBounty
   id: ADTBountyHephaestusAlloyTrial
   reward: 7500
   description: adt-cargo-bounty-hephaestus-alloy-trial
   entries:
-  - name: adt-cargo-bounty-hephaestus-item-iron-ore
+  - name: adt-cargo-bounty-hephaestus-item-bananium-ore
     amount: 30
     whitelist:
-      tags: [ADTSteelOre]
+      tags: [OreBananium]
       components: [Stack]
       requireAll: true
-  - name: adt-cargo-bounty-hephaestus-item-copper-ore
+  - name: adt-cargo-bounty-hephaestus-item-bluespace-crystal
     amount: 30
     whitelist:
-      tags: [ADTCopperOre]
-      components: [Stack]
-      requireAll: true
+      tags: [ADTBSCrystal]
 
 - type: cargoBounty
   id: ADTBountyHephaestusFurnaceRebuild
   reward: 7500
   description: adt-cargo-bounty-hephaestus-furnace-rebuild
   entries:
-  - name: adt-cargo-bounty-hephaestus-item-iron-ore
+  - name: adt-cargo-bounty-hephaestus-item-reinforced-glass-shard
     amount: 30
     whitelist:
-      tags: [ADTSteelOre]
-      components: [Stack]
-      requireAll: true
-  - name: adt-cargo-bounty-hephaestus-item-quartz
+      tags: [ReinforcedGlassShard]
+  - name: adt-cargo-bounty-hephaestus-item-plasma-glass-shard
     amount: 30
     whitelist:
-      tags: [ADTQuarzOre]
-      components: [Stack]
-      requireAll: true
+      tags: [PlasmaGlassShard]
