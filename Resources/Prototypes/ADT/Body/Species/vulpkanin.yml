@@ -33,7 +33,7 @@
   - type: HumanoidProfile
     species: VulpkaninSpecies
   - type: Inventory
-    speciesId: vulp
+    speciesId: vulpkanin
     maleDisplacements:
       jumpsuit:
         sizeMaps:
