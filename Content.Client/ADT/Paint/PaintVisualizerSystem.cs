@@ -1,31 +1,31 @@
-using Robust.Client.GameObjects;
-using static Robust.Client.GameObjects.SpriteComponent;
 using Content.Client.ADT.Clothing;
 using Content.Client.ADT.DisplacementMap;
 using Content.Client.GhostTypes;
 using Content.Client.Items.Systems;
+using Content.Shared.ADT.Paint;
 using Content.Shared.Clothing;
 using Content.Shared.Hands;
-using Content.Shared.ADT.Paint;
+using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
-using Robust.Shared.Prototypes;
 using Robust.Shared.GameStates;
+using Robust.Shared.Prototypes;
+using static Robust.Client.GameObjects.SpriteComponent;
 
 namespace Content.Client.ADT.Paint
 {
     public sealed class PaintedVisualizerSystem : VisualizerSystem<ColorPaintedComponent>
     {
-        /// <summary>
-        /// Visualizer for Paint which applies a shader and colors the entity.
-        /// </summary>
-
         [Dependency] private SharedAppearanceSystem _appearance = default!;
         [Dependency] private IPrototypeManager _protoMan = default!;
-
         [Dependency] private ItemSystem _item = default!;
 
-        // Store the pre-paint color of each layer, not the color of the entire sprite.
-        private readonly Dictionary<EntityUid, Dictionary<Layer, (Color Color, ShaderInstance Shader)>> _paintedLayers = new();
+        private readonly Dictionary<EntityUid, Dictionary<Layer, PaintedLayer>> _paintedLayers = new();
+
+        private readonly record struct PaintedLayer(
+            Color OriginalColor,
+            Color AppliedColor,
+            ShaderInstance? AppliedShader,
+            ProtoId<ShaderPrototype>? ShaderPrototype);
 
         public override void Initialize()
         {
@@ -47,7 +47,7 @@ namespace Content.Client.ADT.Paint
 
         private void OnAfterHandleState(Entity<ColorPaintedComponent> ent, ref AfterAutoHandleStateEvent args)
         {
-            // The appearance flag does not change when applying another color.
+            // Repainting does not change the Painted flag.
             if (TryComp(ent, out SpriteComponent? sprite))
                 UpdatePaint(ent, ent.Comp, sprite);
 
@@ -60,17 +60,6 @@ namespace Content.Client.ADT.Paint
                 !TryComp(uid, out SpriteComponent? sprite))
                 return;
 
-            // Replacing sprite layers invalidates the saved colors of the old layers.
-            if (_paintedLayers.TryGetValue(uid, out var originals))
-            {
-                var currentLayers = new HashSet<ISpriteLayer>(sprite.AllLayers);
-                foreach (var layer in originals.Keys)
-                {
-                    if (!currentLayers.Contains(layer))
-                        originals.Remove(layer);
-                }
-            }
-
             UpdatePaint(uid, paint, sprite);
             _item.VisualsChanged(uid);
         }
@@ -82,32 +71,51 @@ namespace Content.Client.ADT.Paint
 
             var shader = _protoMan.Index<ShaderPrototype>(component.ShaderName).Instance();
             if (!_paintedLayers.TryGetValue(uid, out var originals))
+            {
                 _paintedLayers[uid] = originals = new();
+            }
+            else
+            {
+                var currentLayers = new HashSet<ISpriteLayer>(sprite.AllLayers);
+                foreach (var layer in originals.Keys)
+                {
+                    if (!currentLayers.Contains(layer))
+                        originals.Remove(layer);
+                }
+            }
 
             foreach (var spriteLayer in sprite.AllLayers)
             {
-                if (spriteLayer is not Layer layer)
+                if (spriteLayer is not Layer layer || layer.CopyToShaderParameters != null)
                     continue;
 
-                if (originals.TryGetValue(layer, out var original) && layer.Shader == original.Shader &&
-                    layer.ShaderPrototype == null)
+                var wasPainted = originals.TryGetValue(layer, out var original)
+                    && layer.Shader == original.AppliedShader
+                    && layer.ShaderPrototype == original.ShaderPrototype;
+
+                if (!HasStandardLightingShader(layer) &&
+                    (layer.ShaderPrototype != null || (layer.Shader != null && !wasPainted)))
                 {
-                    // Repainting must not overwrite the original color.
-                    originals[layer] = (original.Color, shader);
-                }
-                else if (layer.Shader == null && layer.ShaderPrototype == null)
-                {
-                    originals[layer] = (layer.Color, shader);
-                }
-                else
-                {
-                    // Preserve existing shaders, including the optimized unshaded shader.
+                    originals.Remove(layer);
                     continue;
                 }
 
-                layer.Shader = shader;
+                var originalColor = wasPainted && layer.Color == original.AppliedColor
+                    ? original.OriginalColor
+                    : layer.Color;
+
+                if (layer.ShaderPrototype == null)
+                    layer.Shader = shader;
+
+                originals[layer] = new PaintedLayer(originalColor, component.Color, layer.Shader, layer.ShaderPrototype);
                 layer.Color = component.Color;
             }
+        }
+
+        // Reflective sprites use both shaders on the same texture to control emission.
+        private static bool HasStandardLightingShader(Layer layer)
+        {
+            return layer.ShaderPrototype == SpriteSystem.UnshadedId || layer.ShaderPrototype?.Id == "shaded";
         }
 
         private void OnHeldVisualsUpdated(EntityUid uid, ColorPaintedComponent component, HeldVisualsUpdatedEvent args)
@@ -136,14 +144,16 @@ namespace Content.Client.ADT.Paint
                 string? shader = component.ShaderName;
                 if (revealedLayers.Contains($"{revealed}-displacement"))
                 {
-                    // Keep displacement active while applying the normal greyscale paint effect.
-                    // For other shaders, preserve the existing displacement shader and only tint the layer.
                     shader = (component.ShaderName, layer.ShaderPrototype?.Id) switch
                     {
                         ("Greyscale", "DisplacedDraw") => "ADTDisplacedGreyscale",
                         ("Greyscale", "DisplacedDrawUnshaded") => "ADTDisplacedGreyscaleUnshaded",
                         _ => null,
                     };
+                }
+                else if (HasStandardLightingShader(layer))
+                {
+                    shader = null;
                 }
 
                 if (shader != null)
@@ -165,11 +175,14 @@ namespace Content.Client.ADT.Paint
                 foreach (var spriteLayer in sprite.AllLayers)
                 {
                     if (spriteLayer is not Layer layer || !originals.TryGetValue(layer, out var original) ||
-                        layer.Shader != original.Shader || layer.ShaderPrototype != null)
+                        layer.Shader != original.AppliedShader || layer.ShaderPrototype != original.ShaderPrototype)
                         continue;
 
-                    layer.Shader = null;
-                    layer.Color = original.Color;
+                    if (original.ShaderPrototype == null)
+                        layer.Shader = null;
+
+                    if (layer.Color == original.AppliedColor)
+                        layer.Color = original.OriginalColor;
                 }
             }
 
