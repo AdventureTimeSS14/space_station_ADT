@@ -37,6 +37,9 @@ public sealed partial class SurgerySystem
             return true;
         }
 
+        if (IsSelfSurgery(user, patient))
+            return true;
+
         EntityUid? cautery = null;
         if (graph.PatientKind != OrganKind.Robotic)
         {

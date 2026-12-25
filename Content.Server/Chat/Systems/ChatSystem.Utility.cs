@@ -82,7 +82,7 @@ public sealed partial class ChatSystem
         foreach (var (session, data) in GetRecipients(source, VoiceRange))
         {
             // ADT-Tweak-Start
-            if (session.AttachedEntity is not { Valid: true } listener)
+            if (!TryGetListener(session, data, out var listener))
                 continue;
             
 
@@ -350,7 +350,7 @@ public sealed partial class ChatSystem
         return recipients;
     }
 
-    public readonly record struct ICChatRecipientData(float Range, bool Observer, bool? HideChatOverride = null, bool Muffled = false) // ADT-Tweak
+    public readonly record struct ICChatRecipientData(float Range, bool Observer, bool? HideChatOverride = null, bool Muffled = false, EntityUid? Listener = null) // ADT-Tweak
     {
     }
 
