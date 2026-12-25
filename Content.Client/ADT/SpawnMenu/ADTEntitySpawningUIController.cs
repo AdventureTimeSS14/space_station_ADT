@@ -1,28 +1,46 @@
 using System.Threading.Tasks;
 using Content.Client.ADT.SpawnMenu.UI;
+using Content.Client.UserInterface.Controls;
+using Content.Client.UserInterface.Systems.Gameplay;
+using Content.Client.Viewport;
 using Content.Shared.ADT.SpawnMenu;
 using JetBrains.Annotations;
+using Robust.Client.GameObjects;
+using Robust.Client.Graphics;
 using Robust.Client.Placement;
+using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controllers;
 using Robust.Client.UserInterface.Controllers.Implementations;
 using Robust.Client.UserInterface.Controls;
 using Robust.Shared;
 using Robust.Shared.Configuration;
+using Robust.Shared.ContentPack;
 using Robust.Shared.Enums;
+using Robust.Shared.Input;
+using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
+using SixLabors.ImageSharp;
+using SixLabors.ImageSharp.PixelFormats;
+using SixLabors.ImageSharp.Processing;
 using static Robust.Client.UserInterface.Controls.BaseButton;
 
 namespace Content.Client.ADT.SpawnMenu;
 
 [UsedImplicitly]
-public sealed class ADTEntitySpawningUIController : UIController
+public sealed partial class ADTEntitySpawningUIController : UIController
 {
     [Dependency] private IConfigurationManager _cfg = default!;
+    [Dependency] private IClyde _clyde = default!;
     [Dependency] private ILogManager _log = default!;
     [Dependency] private IPlacementManager _placement = default!;
     [Dependency] private IPrototypeManager _prototypes = default!;
+    [Dependency] private IResourceManager _resources = default!;
 
     private ADTEntitySpawnWindow? _window;
+    private ScalingViewport? _targetViewport;
+    private ICursor? _deliveryCursor;
+    private Control.CursorShape _previousCursor;
+    private ICursor? _previousCustomCursor;
 
     private ADTEntitySpawnIndex? _index;
     private Dictionary<string, string>? _paths;
@@ -57,6 +75,7 @@ public sealed class ADTEntitySpawningUIController : UIController
 
         _placement.DirectionChanged += OnDirectionChanged;
         _placement.PlacementChanged += OnPlacementChanged;
+        UIManager.GetUIController<GameplayStateLoadController>().OnScreenUnload += CancelTargeting;
         _prototypes.PrototypesReloaded += OnPrototypesReloaded;
         _cfg.OnValueChanged(CVars.EntitiesCategoryFilter, _ => OnCategoryFilterChanged());
     }
@@ -108,6 +127,9 @@ public sealed class ADTEntitySpawningUIController : UIController
         _window.EraseButton.OnToggled += OnEraseToggled;
         _window.OverrideMenu.OnItemSelected += OnOverrideSelected;
         _window.OldWindowButton.OnPressed += OnOldWindowPressed;
+        _window.DeliveryButton.OnToggled += OnDeliveryToggled;
+        _window.Delivery.TargetButton.OnToggled += OnTargetToggled;
+        _window.Delivery.OnCargoEmpty += CancelTargeting;
         _window.OnFavoriteToggled += OnFavoriteToggled;
         _window.SetFavoriteChecker(_favorites.Contains);
         _window.SetGridMode(Settings.Grid);
@@ -402,8 +424,14 @@ public sealed class ADTEntitySpawningUIController : UIController
 
         if (prototype == null)
         {
-            _window.SetSelected(null);
-            _placement.Clear();
+            ClearSelection();
+            return;
+        }
+
+        if (_window.Delivery.Visible)
+        {
+            _window.Delivery.AddItem(prototype);
+            _window.SetSelected(prototype);
             return;
         }
 
@@ -459,7 +487,6 @@ public sealed class ADTEntitySpawningUIController : UIController
             IsTile = _placement.CurrentPermission.IsTile,
         };
 
-        _placement.Clear();
         _placement.BeginPlacing(info);
     }
 
@@ -469,25 +496,135 @@ public sealed class ADTEntitySpawningUIController : UIController
         UIManager.GetUIController<EntitySpawningUIController>().ToggleWindow();
     }
 
+    private void OnDeliveryToggled(ButtonToggledEventArgs args)
+    {
+        ClearSelection();
+        _window?.SetDeliveryVisible(args.Pressed);
+    }
+
+    private void ClearSelection()
+    {
+        if (_placement.IsActive)
+            _placement.Clear();
+        else
+            _window?.SetSelected(null);
+    }
+
+    private void OnTargetToggled(ButtonToggledEventArgs args)
+    {
+        if (!args.Pressed || _window is not { IsOpen: true } ||
+            UIManager.ActiveScreen?.GetWidget<MainViewport>()?.Viewport is not { } viewport)
+        {
+            CancelTargeting();
+            return;
+        }
+
+        if (_placement.IsActive)
+            _placement.Clear();
+
+        _targetViewport = viewport;
+        _previousCursor = viewport.DefaultCursorShape;
+        _previousCustomCursor = viewport.CustomCursorShape;
+        if (_window.Delivery.DroppodState is { } pod)
+            _deliveryCursor ??= CreateDeliveryCursor(pod);
+
+        if (_deliveryCursor != null)
+            viewport.CustomCursorShape = _deliveryCursor;
+        else
+            viewport.DefaultCursorShape = Control.CursorShape.Crosshair;
+
+        viewport.OnKeyBindDown += OnDeliveryClick;
+        _window.Delivery.SetTargeting(true);
+    }
+
+    private ICursor? CreateDeliveryCursor(RSI.State pod)
+    {
+        var path = pod.RSI.Path;
+        if (!_resources.TryContentFileRead(path / $"{pod.StateId}.png", out var stream) &&
+            !_resources.TryContentFileRead(path.WithExtension("rsic"), out stream))
+            return null;
+
+        using (stream)
+        {
+            using var sheet = Image.Load<Rgba32>(stream);
+            var size = pod.Size.X;
+            var region = new Rectangle(0, (pod.Size.Y - 1) / 2, size, size);
+            if (region.Bottom > pod.Size.Y)
+                return null;
+
+            using var cursor = sheet.Clone(context => context.Crop(region));
+            return _clyde.CreateCursor(cursor, new Vector2i(size / 2, size / 2));
+        }
+    }
+
+    private void OnDeliveryClick(GUIBoundKeyEventArgs args)
+    {
+        if (_targetViewport == null ||
+            args.Function != EngineKeyFunctions.UIClick && args.Function != EngineKeyFunctions.Use)
+            return;
+
+        args.Handle();
+        DeliverAt(_targetViewport.PixelToMap(args.PointerLocation.Position));
+    }
+
+    internal void DeliverAt(MapCoordinates point)
+    {
+        if (_targetViewport == null || _window is not { IsOpen: true })
+            return;
+
+        var maps = EntityManager.System<MapSystem>();
+        if (!maps.TryGetMap(point.MapId, out var map))
+            return;
+
+        var target = maps.TryFindGridAt(point, out var grid, out _)
+            ? maps.MapToGrid(grid, point)
+            : EntityManager.System<SharedTransformSystem>().ToCoordinates(map.Value, point);
+        var delivery = _window.Delivery;
+        EntityManager.EntityNetManager.SendSystemNetworkMessage(new ADTSpawnDeliveryRequest(
+            EntityManager.GetNetCoordinates(target), delivery.Kind, delivery.GetCargo()));
+    }
+
+    private void CancelTargeting()
+    {
+        if (_targetViewport != null)
+        {
+            _targetViewport.OnKeyBindDown -= OnDeliveryClick;
+            if (_previousCustomCursor != null)
+                _targetViewport.CustomCursorShape = _previousCustomCursor;
+            else
+                _targetViewport.DefaultCursorShape = _previousCursor;
+            _targetViewport = null;
+            _previousCustomCursor = null;
+        }
+
+        if (_window is { Disposed: false })
+            _window.Delivery.SetTargeting(false);
+    }
+
     private void OnWindowClosed()
     {
         if (_window == null || _window.Disposed)
             return;
 
-        _window.SetSelected(null);
-        _placement.Clear();
+        ClearSelection();
 
         Settings.Grid = _window.IsGrid;
         Settings.Details = _window.DetailsButton.Pressed;
         Settings.GroupVariants = _groupVariants;
         Settings.ShowService = _showService;
         Settings.Category = _selectedCategory;
-        Settings.Size = _window.Size;
+        Settings.Size = _window.NormalSize;
+        _window.SetDeliveryVisible(false);
+        _deliveryCursor?.Dispose();
+        _deliveryCursor = null;
         Storage.QueueSave();
     }
 
     private void OnPlacementChanged(object? sender, EventArgs e)
     {
+        if (_targetViewport != null)
+            CancelTargeting();
+
         if (_window == null || _window.Disposed)
             return;
 

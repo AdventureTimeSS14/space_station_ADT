@@ -17,7 +17,7 @@ using Robust.Shared.Timing;
 
 namespace Content.Shared.ADT.DeliveryPortal;
 
-public sealed class ADTDeliveryPortalSystem : EntitySystem
+public sealed partial class ADTDeliveryPortalSystem : EntitySystem
 {
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private INetManager _net = default!;
@@ -62,14 +62,12 @@ public sealed class ADTDeliveryPortalSystem : EntitySystem
             if (portal.NextEject > now)
                 continue;
 
-            if (portal.Items.Count == 0)
+            if (!portal.Items.TryDequeue(out var item))
             {
                 QueueDel(uid);
                 continue;
             }
 
-            var item = portal.Items[0];
-            portal.Items.RemoveAt(0);
             portal.NextEject = now + (portal.Items.Count > 0 ? portal.EjectInterval : portal.CloseDelay);
             Eject((uid, portal), item);
         }
@@ -79,15 +77,25 @@ public sealed class ADTDeliveryPortalSystem : EntitySystem
     {
         var destination = _transform.GetMoverCoordinates(target);
         var hasSpot = TryFindSpot(destination, out var spot);
+        return OpenPortal(proto, spot, destination, target, items, hasSpot);
+    }
 
-        var uid = Spawn(proto, spot);
+    public EntityUid OpenPortalAt(EntProtoId proto, EntityCoordinates spot, IEnumerable<EntProtoId> items)
+    {
+        return OpenPortal(proto, spot, spot, null, items, false);
+    }
+
+    private EntityUid OpenPortal(EntProtoId proto, EntityCoordinates spot, EntityCoordinates destination,
+        EntityUid? target, IEnumerable<EntProtoId> items, bool canCollide)
+    {
+        var uid = SpawnAttachedTo(proto, spot);
         var portal = EnsureComp<ADTDeliveryPortalComponent>(uid);
-        portal.Items = new List<EntProtoId>(items);
+        portal.Items = new Queue<EntProtoId>(items);
         portal.Target = target;
         portal.Destination = destination;
         portal.NextEject = _timing.CurTime + portal.OpenDelay;
 
-        if (!hasSpot)
+        if (!canCollide)
             _physics.SetCanCollide(uid, false);
 
         return uid;
@@ -159,7 +167,7 @@ public sealed class ADTDeliveryPortalSystem : EntitySystem
 
     private void Eject(Entity<ADTDeliveryPortalComponent> portal, EntProtoId proto)
     {
-        var item = Spawn(proto, Transform(portal).Coordinates);
+        var item = SpawnAttachedTo(proto, Transform(portal).Coordinates);
 
         var ev = new ADTDeliveryPortalEjectEvent(item);
         RaiseLocalEvent(portal, ref ev);
@@ -167,30 +175,37 @@ public sealed class ADTDeliveryPortalSystem : EntitySystem
         if (portal.Comp.EjectSound != null)
             _audio.PlayPvs(portal.Comp.EjectSound, portal);
 
-        if (Transform(item).Anchored)
+        if (TerminatingOrDeleted(item) || Transform(item).Anchored)
             return;
 
         if (_gravity.IsWeightless(item))
         {
-            _transform.SetCoordinates(item, portal.Comp.Destination);
+            if (portal.Comp.Target != null)
+                _transform.SetCoordinates(item, portal.Comp.Destination);
             return;
         }
 
-        var destination = portal.Comp.Target is { } target && !TerminatingOrDeleted(target)
+        if (GetThrowVector(portal) is { } vector)
+            _throwing.TryThrow(item, vector, portal.Comp.ThrowSpeed, compensateFriction: true, recoil: false);
+    }
+
+    private Vector2? GetThrowVector(Entity<ADTDeliveryPortalComponent> portal)
+    {
+        if (portal.Comp.Target is not { } target)
+            return _random.NextAngle().ToVec() * portal.Comp.ScatterDistance;
+
+        var destination = !TerminatingOrDeleted(target)
             ? _transform.GetMoverCoordinates(target)
             : portal.Comp.Destination;
 
         var from = _transform.GetMapCoordinates(portal);
         var to = _transform.ToMapCoordinates(destination);
         if (from.MapId != to.MapId)
-            return;
+            return null;
 
         var direction = to.Position - from.Position;
         var length = direction.Length();
         var distance = MathF.Min(length - portal.Comp.StopDistance, portal.Comp.MaxThrowDistance);
-        if (distance < MinThrowDistance)
-            return;
-
-        _throwing.TryThrow(item, direction * (distance / length), portal.Comp.ThrowSpeed, compensateFriction: true, recoil: false);
+        return distance < MinThrowDistance ? null : direction * (distance / length);
     }
 }

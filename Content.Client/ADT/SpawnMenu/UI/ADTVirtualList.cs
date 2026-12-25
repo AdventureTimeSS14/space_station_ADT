@@ -13,12 +13,19 @@ public sealed class ADTVirtualList : ScrollContainer
     private (int Start, int End) _visible = (0, -1);
     private int _count;
     private bool _grid;
+    private bool _scrollToEnd;
     private Vector2 _listSize = new(0, 36);
     private Vector2 _gridSize = new(76, 76);
 
     public Func<int, bool, Control>? Factory;
 
     public bool Grid => _grid;
+
+    public bool RightToLeft
+    {
+        get => _items.RightToLeft;
+        set => _items.RightToLeft = value;
+    }
 
     public IEnumerable<Control> VisibleControls => _controls.Values;
 
@@ -55,6 +62,7 @@ public sealed class ADTVirtualList : ScrollContainer
 
     public void SetCount(int count, bool resetScroll = true)
     {
+        _scrollToEnd = false;
         _count = count;
         _items.TotalItemCount = count;
 
@@ -62,6 +70,25 @@ public sealed class ADTVirtualList : ScrollContainer
             SetScrollValue(Vector2.Zero);
 
         Refresh();
+    }
+
+    public void AppendItem()
+    {
+        _items.TotalItemCount = ++_count;
+        _scrollToEnd = true;
+        UpdateVisible();
+    }
+
+    protected override Vector2 ArrangeOverride(Vector2 finalSize)
+    {
+        var size = base.ArrangeOverride(finalSize);
+        if (_scrollToEnd)
+        {
+            _scrollToEnd = false;
+            VScrollTarget = Math.Max(0, _items.Height - size.Y);
+        }
+
+        return size;
     }
 
     public void Refresh()

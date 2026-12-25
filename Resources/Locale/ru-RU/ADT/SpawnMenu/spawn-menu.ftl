@@ -4,6 +4,15 @@ adt-spawn-menu-clear = Очистить
 adt-spawn-menu-view-list = Список
 adt-spawn-menu-view-grid = Сетка
 adt-spawn-menu-old-window = Старое окно
+adt-spawn-menu-delivery = Доставка
+adt-spawn-menu-delivery-pod = Дроп-под
+adt-spawn-menu-delivery-portal = Портал
+adt-spawn-menu-delivery-count = Груз ({ $count })
+adt-spawn-menu-delivery-empty = Выберите предмет слева
+adt-spawn-menu-delivery-remove = { $name } ({ $id })
+    Нажмите, чтобы убрать из груза
+adt-spawn-menu-delivery-target = Выбрать место
+adt-spawn-menu-delivery-cancel = Отменить выбор места
 adt-spawn-menu-replace = Заменить
 adt-spawn-menu-erase = Удаление
 adt-spawn-menu-override-tooltip = Режим установки

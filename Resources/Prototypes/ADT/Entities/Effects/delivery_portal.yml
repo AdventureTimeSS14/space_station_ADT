@@ -33,6 +33,7 @@
       params:
         volume: -4
   - type: ADTDeliveryPortal
+    scatterDistance: 0.75
     ejectSound:
       path: /Audio/Effects/teleport_departure.ogg
       params:
