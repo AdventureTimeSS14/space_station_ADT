@@ -1,0 +1,14 @@
+- type: entity
+  parent: WeaponTurretSyndicate
+  id: TF2Sentry
+  name: turret
+  components:
+  - type: Sprite
+    sprite: ADT/Objects/Weapons/Guns/Turrets/sentry.rsi
+    drawdepth: FloorObjects
+    granularLayersRendering: true
+    layers:
+      - state: support
+        renderingStrategy: NoRotation
+      - state: base
+        map: [ "base" ]
