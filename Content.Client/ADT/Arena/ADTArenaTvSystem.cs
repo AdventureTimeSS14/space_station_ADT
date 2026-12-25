@@ -16,6 +16,8 @@ public sealed class ADTArenaTvSystem : EntitySystem
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
 
+    public const float DeltaRange = 15f;
+
     private const float PixelsPerTile = 32f;
     private const float RenderDistance = 16f;
 

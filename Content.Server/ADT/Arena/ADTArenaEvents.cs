@@ -1,4 +1,5 @@
 using Content.Shared.ADT.Arena;
+using Content.Shared.Mobs;
 
 namespace Content.Server.ADT.Arena;
 
@@ -19,3 +20,6 @@ public readonly record struct ADTArenaPlayerLeftEvent(ADTArenaTeam Team, EntityU
 
 [ByRefEvent]
 public readonly record struct ADTArenaSessionEndingEvent;
+
+[ByRefEvent]
+public record struct ADTArenaAvatarStateEvent(ADTArenaTeam Team, EntityUid Avatar, MobState State, bool Handled = false);
