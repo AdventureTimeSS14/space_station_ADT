@@ -5,6 +5,7 @@ using Content.Shared.Chat;
 using Content.Shared.ADT.Medical.CrewMonitoring;
 using Content.Shared.ADT.Medical.SuitSensors;
 using Content.Shared.ADT.Medical.SuitSensors;
+using Content.Shared.Mobs.Components;
 using Content.Shared.Popups;
 using Content.Shared.Silicons.StationAi;
 using Content.Shared.Speech;
@@ -103,7 +104,7 @@ public sealed class AiEyeTeleportSystem : EntitySystem
 
         if (requireCamera)
         {
-            if (!IsValidTarget(target, out failReason))
+            if (!IsValidTarget(core.Owner, target, out failReason))
                 return false;
         }
         else if (!HasCoordinatesSensors(target))
@@ -166,11 +167,12 @@ public sealed class AiEyeTeleportSystem : EntitySystem
         return new MsgChatMessage { Message = message };
     }
 
-    private bool IsValidTarget(EntityUid target, out string? failReason)
+    private bool IsValidTarget(EntityUid core, EntityUid target, out string? failReason)
     {
         failReason = null;
 
-        if (HasComp<StationAiVisionComponent>(target))
+        if (HasComp<StationAiVisionComponent>(target) &&
+            (HasComp<MobStateComponent>(target) || Transform(target).MapID == Transform(core).MapID))
             return true;
 
         if (!HasCoordinatesSensors(target))

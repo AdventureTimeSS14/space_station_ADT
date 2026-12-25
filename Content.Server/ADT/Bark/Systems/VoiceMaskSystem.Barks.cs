@@ -53,7 +53,7 @@ public partial class VoiceMaskSystem
 
     private void OnChangePitch(EntityUid uid, VoiceMaskComponent component, VoiceMaskChangeBarkPitchMessage message)
     {
-        if (!float.TryParse(message.Pitch, out var pitchValue))
+        if (!float.TryParse(message.Pitch, out var pitchValue) || !float.IsFinite(pitchValue))
         {
             _popupSystem.PopupEntity(Loc.GetString("voice-mask-voice-popup-invalid-pitch"), uid);
             return;

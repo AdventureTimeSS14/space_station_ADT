@@ -24,6 +24,9 @@
   - type: Tag # ADT-Tweak
     tags:
     - Trash
+  - type: GuideHelp
+    guides:
+    - ADTSurgeryOrgans
 
 - type: entity
   id: OrganBaseOrganic
@@ -57,6 +60,8 @@
   components:
   - type: Organ
     category: Torso
+  - type: ADTBone # ADT-Tweak
+    minBrokenDamage: 35
   - type: Sprite
     state: torso
   - type: VisualOrgan
@@ -86,6 +91,8 @@
   components:
   - type: Organ
     category: Head
+  - type: ADTBone # ADT-Tweak
+    minBrokenDamage: 35
   - type: Sprite
     state: head
   - type: VisualOrgan
@@ -120,6 +127,11 @@
   components:
   - type: Organ
     category: ArmLeft
+  - type: ADTBone # ADT-Tweak
+    minBrokenDamage: 30
+    canSplint: true
+  - type: LimbOrgan # ADT-Tweak
+    part: ArmLeft
   - type: Sprite
     state: l_arm
   - type: VisualOrgan
@@ -142,6 +154,11 @@
   components:
   - type: Organ
     category: ArmRight
+  - type: ADTBone # ADT-Tweak
+    minBrokenDamage: 30
+    canSplint: true
+  - type: LimbOrgan # ADT-Tweak
+    part: ArmRight
   - type: Sprite
     state: r_arm
   - type: VisualOrgan
@@ -163,6 +180,11 @@
   components:
   - type: Organ
     category: HandLeft
+  - type: ADTBone # ADT-Tweak
+    minBrokenDamage: 15
+    canSplint: true
+  - type: LimbOrgan # ADT-Tweak
+    part: HandLeft
   - type: HandOrgan
     handID: left
     data:
@@ -188,6 +210,11 @@
   components:
   - type: Organ
     category: HandRight
+  - type: ADTBone # ADT-Tweak
+    minBrokenDamage: 15
+    canSplint: true
+  - type: LimbOrgan # ADT-Tweak
+    part: HandRight
   - type: HandOrgan
     handID: right
     data:
@@ -214,6 +241,13 @@
   components:
   - type: Organ
     category: LegLeft
+  - type: ADTBone # ADT-Tweak
+    minBrokenDamage: 30
+    canSplint: true
+  - type: LimbOrgan # ADT-Tweak
+    part: LegLeft
+  - type: LegOrgan # ADT-Tweak
+    part: LegLeft
   - type: Sprite
     state: l_leg
   - type: VisualOrgan
@@ -236,6 +270,13 @@
   components:
   - type: Organ
     category: LegRight
+  - type: ADTBone # ADT-Tweak
+    minBrokenDamage: 30
+    canSplint: true
+  - type: LimbOrgan # ADT-Tweak
+    part: LegRight
+  - type: LegOrgan # ADT-Tweak
+    part: LegRight
   - type: Sprite
     state: r_leg
   - type: VisualOrgan
@@ -257,6 +298,13 @@
   components:
   - type: Organ
     category: FootLeft
+  - type: ADTBone # ADT-Tweak
+    minBrokenDamage: 15
+    canSplint: true
+  - type: LimbOrgan # ADT-Tweak
+    part: FootLeft
+  - type: LegOrgan # ADT-Tweak
+    part: FootLeft
   - type: Sprite
     state: l_foot
   - type: VisualOrgan
@@ -278,6 +326,13 @@
   components:
   - type: Organ
     category: FootRight
+  - type: ADTBone # ADT-Tweak
+    minBrokenDamage: 15
+    canSplint: true
+  - type: LimbOrgan # ADT-Tweak
+    part: FootRight
+  - type: LegOrgan # ADT-Tweak
+    part: FootRight
   - type: Sprite
     state: r_foot
   - type: VisualOrgan
@@ -300,6 +355,12 @@
   - type: GibbableOrgan
   - type: Organ
     category: Brain
+  # ADT-Tweak-Start
+  - type: OrganHealth
+    maxDamage: 120
+    lowThreshold: 0.25
+    highThreshold: 0.75
+  # ADT-Tweak-End
   - type: Sprite
     layers:
     - state: brain
@@ -339,6 +400,12 @@
   - type: GibbableOrgan
   - type: Organ
     category: Eyes
+  # ADT-Tweak-Start
+  - type: OrganHealth
+    maxDamage: 90
+    lowThreshold: 0.112
+    highThreshold: 0.5
+  # ADT-Tweak-End
   - type: Sprite
     layers:
     - state: eyeball-l
@@ -368,6 +435,12 @@
   - type: GibbableOrgan
   - type: Organ
     category: Tongue
+  # ADT-Tweak-Start
+  - type: OrganHealth
+    maxDamage: 60
+    lowThreshold: 0.167
+    highThreshold: 0.5
+  # ADT-Tweak-End
   - type: Sprite
     layers:
     - state: tongue
@@ -398,6 +471,12 @@
   - type: GibbableOrgan
   - type: Organ
     category: Ears
+  # ADT-Tweak-Start
+  - type: OrganHealth
+    maxDamage: 60
+    lowThreshold: 0.167
+    highThreshold: 0.5
+  # ADT-Tweak-End
   - type: Sprite
     layers:
     - state: ears
@@ -413,6 +492,12 @@
   - type: GibbableOrgan
   - type: Organ
     category: Lungs
+  # ADT-Tweak-Start
+  - type: OrganHealth
+    maxDamage: 60
+    lowThreshold: 0.167
+    highThreshold: 0.5
+  # ADT-Tweak-End
   - type: Lung
   - type: Metabolizer
     stages: [ Respiration ]
@@ -452,6 +537,12 @@
   - type: GibbableOrgan
   - type: Organ
     category: Heart
+  # ADT-Tweak-Start
+  - type: OrganHealth
+    maxDamage: 60
+    lowThreshold: 0.167
+    highThreshold: 0.5
+  # ADT-Tweak-End
   - type: Sprite
 #    sprite: Mobs/Species/Human/organs.rsi ADT-Tweak
     layers:
@@ -475,6 +566,12 @@
   - type: GibbableOrgan
   - type: Organ
     category: Stomach
+  # ADT-Tweak-Start
+  - type: OrganHealth
+    maxDamage: 60
+    lowThreshold: 0.167
+    highThreshold: 0.5
+  # ADT-Tweak-End
   - type: Stomach
   - type: SolutionManager
     solutions:
@@ -513,6 +610,12 @@
   - type: GibbableOrgan
   - type: Organ
     category: Liver
+  # ADT-Tweak-Start
+  - type: OrganHealth
+    maxDamage: 120
+    lowThreshold: 0.25
+    highThreshold: 0.75
+  # ADT-Tweak-End
   - type: Sprite
     layers:
     - state: liver
@@ -537,6 +640,12 @@
   - type: GibbableOrgan
   - type: Organ
     category: Kidneys
+  # ADT-Tweak-Start
+  - type: OrganHealth
+    maxDamage: 60
+    lowThreshold: 0.167
+    highThreshold: 0.5
+  # ADT-Tweak-End
   - type: Sprite
     layers:
       - state: kidney-l

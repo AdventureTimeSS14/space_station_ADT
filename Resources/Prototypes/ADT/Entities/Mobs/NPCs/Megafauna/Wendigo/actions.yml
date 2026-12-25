@@ -1,0 +1,93 @@
+- type: entity
+  id: ActionADTWendigoWhiteoutStalk
+  name: Whiteout Stalk
+  description: Whiteout Stalk
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Action
+    useDelay: 12
+    checkCanInteract: false
+    raiseOnUser: true
+  - type: Sprite
+    sprite: ADT/Effects/wendigo_smoke.rsi
+    layers:
+    - state: smoke
+  - type: InstantAction
+    event: !type:ADTWendigoWhiteoutStalkActionEvent
+
+- type: entity
+  id: ActionADTWendigoPounce
+  name: Ambush Pounce
+  description: Ambush Pounce
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Action
+    useDelay: 4
+    checkCanInteract: false
+    raiseOnUser: true
+  - type: Sprite
+    sprite: Effects/arcs.rsi
+    layers:
+    - state: claw
+  - type: TargetAction
+    checkCanAccess: false
+    range: 10
+  - type: WorldTargetAction
+    event: !type:ADTWendigoPounceActionEvent
+
+- type: entity
+  id: ActionADTWendigoFrostRupture
+  name: Frost Rupture
+  description: Frost Rupture
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Action
+    useDelay: 8
+    checkCanInteract: false
+    raiseOnUser: true
+  - type: Sprite
+    sprite: ADT/Effects/wendigo_effects.rsi
+    layers:
+    - state: ice_crystal
+  - type: TargetAction
+    checkCanAccess: false
+    range: 14
+  - type: WorldTargetAction
+    event: !type:ADTWendigoFrostRuptureActionEvent
+
+- type: entity
+  id: ActionADTWendigoHowl
+  name: Howl of Starvation
+  description: Howl of Starvation
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Action
+    useDelay: 14
+    checkCanInteract: false
+    raiseOnUser: true
+  - type: Sprite
+    sprite: ADT/Heretic/void_overlay.rsi
+    layers:
+    - state: void_chill_oh_fuck
+  - type: InstantAction
+    event: !type:ADTWendigoHowlActionEvent
+
+- type: entity
+  id: ActionADTWendigoFeast
+  name: Devouring Bite
+  description: Devouring Bite
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Action
+    useDelay: 8
+    checkCanInteract: false
+    raiseOnUser: true
+  - type: Sprite
+    sprite: Effects/arcs.rsi
+    layers:
+    - state: bite
+  - type: TargetAction
+    checkCanAccess: false
+    range: 2.5
+  - type: EntityTargetAction
+    event: !type:ADTWendigoFeastActionEvent

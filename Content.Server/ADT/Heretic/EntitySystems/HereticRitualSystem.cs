@@ -235,7 +235,7 @@ public sealed partial class HereticRitualSystem : EntitySystem
     {
         var user = args.Actor;
 
-        if (!_heretic.TryGetHereticComponent(user, out var heretic, out _))
+        if (!_heretic.TryGetHereticComponent(user, out var heretic, out _) || !heretic.KnownRituals.Contains(args.ProtoId))
             return;
 
         heretic.ChosenRitual = args.ProtoId;

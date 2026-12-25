@@ -60,6 +60,7 @@ namespace Content.Server.Zombies
         public override void Initialize()
         {
             base.Initialize();
+            InitializeDisease(); // ADT-Tweak
 
             SubscribeLocalEvent<ZombieComponent, EmoteEvent>(OnEmote, before:
                 new[] { typeof(VocalSystem), typeof(BodyEmotesSystem) });
@@ -97,9 +98,7 @@ namespace Content.Server.Zombies
             if (HasComp<ZombieComponent>(uid) || HasComp<ZombieImmuneComponent>(uid))
                 return;
 
-            EnsureComp<PendingZombieComponent>(uid, out PendingZombieComponent pendingComp);
-
-            pendingComp.GracePeriod = _random.Next(pendingComp.MinInitialInfectedGrace, pendingComp.MaxInitialInfectedGrace);
+            InfectInitial((uid, component)); // ADT-Tweak
         }
 
         private void OnPendingMapInit(EntityUid uid, PendingZombieComponent component, MapInitEvent args)
@@ -111,7 +110,6 @@ namespace Content.Server.Zombies
             }
 
             component.NextTick = _timing.CurTime + TimeSpan.FromSeconds(1f);
-            component.TimeUntilInevitable = component.InevitableZombificationTime; // ADT-Tweak
         }
 
         public override void Update(float frameTime)
@@ -130,25 +128,10 @@ namespace Content.Server.Zombies
                 comp.NextTick = curTime + TimeSpan.FromSeconds(1f);
 
                 comp.GracePeriod -= TimeSpan.FromSeconds(1f);
-                // ADT-Tweak start
-                comp.TimeUntilInevitable -= TimeSpan.FromSeconds(1f);
-
-                // Check for inevitable zombification
-                if (comp.TimeUntilInevitable <= TimeSpan.Zero)
-                {
-                    ZombifyEntity(uid);
-                    continue;
-                }
-
-                // Show warnings only if not infected by Romerol
-                if (!comp.RomerolInfection && comp.GracePeriod > TimeSpan.Zero && _random.Prob(comp.InfectionWarningChance))
-                    _popup.PopupEntity(Loc.GetString(_random.Pick(comp.InfectionWarnings)), uid, uid);
-                // ADT-Tweak end
-
                 if (comp.GracePeriod > TimeSpan.Zero)
                     continue;
 
-                if (!comp.RomerolInfection && _random.Prob(comp.InfectionWarningChance)) // ADT-Tweak
+                if (_random.Prob(comp.InfectionWarningChance))
                     _popup.PopupEntity(Loc.GetString(_random.Pick(comp.InfectionWarnings)), uid, uid);
 
                 var multiplier = _mobState.IsCritical(uid, mobState)
@@ -275,26 +258,23 @@ namespace Content.Server.Zombies
                     continue;
                 }
 
-                if (_mobState.IsAlive(uid, mobState))
+                if (!_mobState.IsDead(uid, mobState)) // ADT-Tweak
                 {
+                    ApplyClassBite(uid, entity.Comp); // ADT-Tweak
                     _damageable.TryChangeDamage(args.User, entity.Comp.HealingOnBite, true, false);
 
                     // If we cannot infect the living target, the zed will just heal itself.
                     if (HasComp<ZombieImmuneComponent>(uid) || cannotSpread || !_random.Prob(GetZombieInfectionChance(uid, entity.Comp)))
                         continue;
 
-                    var pendingComp = EnsureComp<PendingZombieComponent>(uid);
-                    // Zombie bites are NOT Romerol infections - warnings will show
-                    pendingComp.RomerolInfection = false; // ADT-Tweak
-                    EnsureComp<ZombifyOnDeathComponent>(uid);
+                    TryInfect(uid, entity.Comp); // ADT-Tweak
                 }
                 else
                 {
                     if (HasComp<ZombieImmuneComponent>(uid) || cannotSpread)
                         continue;
 
-                    // If the target is dead and can be infected, infect.
-                    ZombifyEntity(uid);
+                    TryInfect(uid, entity.Comp); // ADT-Tweak
                     args.Handled = true;
                 }
             }

@@ -147,7 +147,7 @@ public sealed partial class ZombieSystem
         RemComp<ReproductiveComponent>(target);
         RemComp<ReproductivePartnerComponent>(target);
         RemComp<LegsParalyzedComponent>(target);
-        RemComp<ComplexInteractionComponent>(target);
+        // RemComp<ComplexInteractionComponent>(target); // ADT-Tweak
         RemComp<SentienceTargetComponent>(target);
 
         //funny voice
@@ -282,7 +282,7 @@ public sealed partial class ZombieSystem
         //NOTE: they are supposed to bleed, just not take damage
         _bloodstream.SetBloodLossThreshold(target, 0f);
         //Give them zombie blood
-        _bloodstream.ChangeBloodReagents(target, zombiecomp.NewBloodReagents);
+        _bloodstream.ChangeBloodReagents(target, ScaleBlood(stream, zombiecomp.NewBloodReagents)); // ADT-Tweak
 
         //This is specifically here to combat insuls, because frying zombies on grilles is funny as shit.
         _inventory.TryUnequip(target, "gloves", true, true);
@@ -353,14 +353,7 @@ public sealed partial class ZombieSystem
         }
 
         if (TryComp<HandsComponent>(target, out var handsComp))
-        {
-            _hands.RemoveHands(target);
-            RemComp(target, handsComp);
-        }
-
-        // Sloth: What the fuck?
-        // How long until compregistry lmao.
-        RemComp<PullerComponent>(target);
+            RestrictHands((target, handsComp), zombiecomp); // ADT-Tweak
 
         // No longer waiting to become a zombie:
         // Requires deferral because this is (probably) the event which called ZombifyEntity in the first place.
