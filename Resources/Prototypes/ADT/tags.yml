@@ -1144,4 +1144,7 @@
   id: ADTFlareGun
 
 - type: Tag
+  id: ADTTree
+
+- type: Tag
   id: ADTPowerEventImmune

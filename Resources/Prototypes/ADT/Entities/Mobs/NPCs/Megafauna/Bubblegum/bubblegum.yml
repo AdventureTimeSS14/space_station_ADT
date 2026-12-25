@@ -69,7 +69,7 @@
       MeleeRange: !type:Single "1.45"
       MeleeMissChance: !type:Single "0"
     rootTask:
-      task: ADTBubblegumCompound
+      task: ADTMegafaunaCompound
   - type: Megafauna
     speechCooldown: 15
     speechChance: 0.3

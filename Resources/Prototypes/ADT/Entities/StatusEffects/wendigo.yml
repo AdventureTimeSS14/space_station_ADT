@@ -1,0 +1,39 @@
+- type: entity
+  parent: StatusEffectSlowdown
+  id: ADTStatusEffectWendigoFrostbite
+  name: frostbite
+  components:
+  - type: MovementModStatusEffect
+    walkSpeedModifier: 0.45
+    sprintSpeedModifier: 0.45
+  - type: ADTCrusherRageOverlayStatusEffect
+    color: "#66D9FF"
+    minAmount: 0.15
+    maxAmount: 0.35
+    pulseFrequency: 1.2
+    flashAmount: 0.45
+    flashDuration: 0.35
+
+- type: entity
+  parent: MobStatusEffectBase
+  id: ADTStatusEffectWendigoFrenzy
+  name: predator frenzy
+  components:
+  - type: StatusEffect
+    whitelist:
+      components:
+      - MobState
+      - MovementSpeedModifier
+      requireAll: true
+  - type: MovementModStatusEffect
+    walkSpeedModifier: 1.15
+    sprintSpeedModifier: 1.15
+  - type: ADTMeleeAttackRateStatusEffect
+    multiplier: 1.2
+  - type: ADTCrusherRageOverlayStatusEffect
+    color: "#E63946"
+    minAmount: 0.1
+    maxAmount: 0.25
+    pulseFrequency: 1.8
+    flashAmount: 0.35
+    flashDuration: 0.25

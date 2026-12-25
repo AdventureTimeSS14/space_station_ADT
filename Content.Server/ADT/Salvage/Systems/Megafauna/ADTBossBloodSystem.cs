@@ -1,6 +1,6 @@
 using Content.Shared.Actions;
 using Content.Shared.Actions.Components;
-using Content.Shared.ADT.Drake.Loot;
+using Content.Shared.ADT.Salvage.Components;
 using Content.Shared.EntityEffects;
 using Content.Shared.Humanoid;
 using Content.Shared.Interaction.Events;
@@ -10,9 +10,9 @@ using Robust.Shared.Audio;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Random;
 
-namespace Content.Server.ADT.Drake.Loot;
+namespace Content.Server.ADT.Salvage.Systems;
 
-public sealed class ADTDragonsBloodSystem : EntitySystem
+public sealed class ADTBossBloodSystem : EntitySystem
 {
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private ActionContainerSystem _actionContainer = default!;
@@ -26,10 +26,10 @@ public sealed class ADTDragonsBloodSystem : EntitySystem
     {
         base.Initialize();
 
-        SubscribeLocalEvent<ADTDragonsBloodComponent, UseInHandEvent>(OnUseInHand);
+        SubscribeLocalEvent<ADTBossBloodComponent, UseInHandEvent>(OnUseInHand);
     }
 
-    private void OnUseInHand(Entity<ADTDragonsBloodComponent> ent, ref UseInHandEvent args)
+    private void OnUseInHand(Entity<ADTBossBloodComponent> ent, ref UseInHandEvent args)
     {
         if (args.Handled || ent.Comp.Outcomes.Count == 0)
             return;

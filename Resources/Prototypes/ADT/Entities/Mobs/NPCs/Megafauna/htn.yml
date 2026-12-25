@@ -1,5 +1,5 @@
 - type: utilityQuery
-  id: ADTColossusMeleeTargets
+  id: ADTMegafaunaMeleeTargets
   query:
     - !type:NearbyHostilesQuery
   considerations:
@@ -12,7 +12,7 @@
       curve: !type:BoolCurve
 
 - type: htnCompound
-  id: ADTColossusAttackTargetCompound
+  id: ADTMegafaunaAttackTargetCompound
   branches:
     - preconditions:
         - !type:KeyExistsPrecondition
@@ -39,11 +39,11 @@
           services:
             - !type:UtilityService
               id: MeleeService
-              proto: ADTColossusMeleeTargets
+              proto: ADTMegafaunaMeleeTargets
               key: Target
 
 - type: htnCompound
-  id: ADTColossusCombatPrecondition
+  id: ADTMegafaunaCombatCompound
   branches:
     - preconditions:
         - !type:BuckledPrecondition
@@ -58,19 +58,32 @@
       tasks:
         - !type:HTNCompoundTask
           task: EscapeCompound
+    - preconditions:
+        - !type:PulledPrecondition
+          isPulled: true
+      tasks:
+        - !type:HTNPrimitiveTask
+          operator: !type:UnPullOperator
+            shutdownState: TaskFinished
     - tasks:
         - !type:HTNPrimitiveTask
           operator: !type:UtilityOperator
-            proto: ADTColossusMeleeTargets
+            proto: ADTMegafaunaMeleeTargets
         - !type:HTNCompoundTask
-          task: ADTColossusAttackTargetCompound
+          task: ADTMegafaunaAttackTargetCompound
 
 - type: htnCompound
-  id: ADTColossusCompound
+  id: ADTMegafaunaCompound
   branches:
+    - preconditions:
+        - !type:KeyExistsPrecondition
+          key: MegafaunaBusy
+      tasks:
+        - !type:HTNCompoundTask
+          task: DoAbsolutelyNothingCompound
     - tasks:
         - !type:HTNCompoundTask
-          task: ADTColossusCombatPrecondition
+          task: ADTMegafaunaCombatCompound
     - tasks:
         - !type:HTNCompoundTask
           task: IdleCompound
