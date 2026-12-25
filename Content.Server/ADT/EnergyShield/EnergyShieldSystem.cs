@@ -1,10 +1,12 @@
 using System.Numerics;
 using Content.Server.Popups;
+using Content.Shared.ADT.EMP;
 using Content.Shared.ADT.EnergyShield;
 using Content.Shared.ADT.ModSuits;
 using Content.Shared.Clothing;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Systems;
+using Content.Shared.Emp;
 using Content.Shared.Inventory;
 using Content.Shared.Popups;
 using Content.Shared.Projectiles;
@@ -19,6 +21,7 @@ public sealed partial class EnergyShieldSystem : EntitySystem
     [Dependency] private readonly AudioSystem _audio = default!;
     [Dependency] private readonly IGameTiming _timing = default!;
     [Dependency] private readonly PopupSystem _popup = default!;
+    [Dependency] private readonly SharedEmpSystem _emp = default!;
     [Dependency] private readonly SharedTransformSystem _transform = default!;
 
     public override void Initialize()
@@ -31,6 +34,7 @@ public sealed partial class EnergyShieldSystem : EntitySystem
         SubscribeLocalEvent<EnergyShieldComponent, ClothingGotUnequippedEvent>(OnShieldUnequipped);
         SubscribeLocalEvent<EnergyShieldComponent, InventoryRelayedEvent<DamageModifyEvent>>(OnDamageModify);
         SubscribeLocalEvent<EnergyShieldComponent, InventoryRelayedEvent<ProjectileReflectAttemptEvent>>(OnProjectileReflectAttempt);
+        SubscribeLocalEvent<EnergyShieldComponent, EmpPulseEvent>(OnEmpPulse);
     }
 
     private void OnShieldStartup(Entity<EnergyShieldComponent> ent, ref ComponentStartup args)
@@ -122,13 +126,27 @@ public sealed partial class EnergyShieldSystem : EntitySystem
 
     private void OnProjectileReflectAttempt(Entity<EnergyShieldComponent> ent, ref InventoryRelayedEvent<ProjectileReflectAttemptEvent> args)
     {
-        if (args.Args.Cancelled || args.Args.Component.Shooter != null)
-            return;
-
-        if (args.Args.Component.Damage.Empty || !args.Args.Component.Damage.AnyPositive())
+        if (args.Args.Cancelled)
             return;
 
         if (!TryGetWearer(ent.Owner, ent.Comp, out var wearer))
+            return;
+
+        var wasActive = (ent.Comp.Health ?? ent.Comp.MaxHealth) > 0f;
+
+        if (TryComp<EmpOnCollideComponent>(args.Args.ProjUid, out var empOnCollide))
+        {
+            _emp.TryEmpEffects(ent.Owner, empOnCollide.EnergyConsumption, TimeSpan.FromSeconds(empOnCollide.DisableDuration), args.Args.Component.Shooter);
+            if (wasActive && (ent.Comp.Health ?? ent.Comp.MaxHealth) <= 0f)
+            {
+                args.Args.Component.ProjectileSpent = true;
+                QueueDel(args.Args.ProjUid);
+                args.Args.Cancelled = true;
+                return;
+            }
+        }
+
+        if (args.Args.Component.Damage.Empty || !args.Args.Component.Damage.AnyPositive())
             return;
 
         if (!TryBlockHit(ent, wearer))
@@ -137,6 +155,28 @@ public sealed partial class EnergyShieldSystem : EntitySystem
         args.Args.Component.ProjectileSpent = true;
         QueueDel(args.Args.ProjUid);
         args.Args.Cancelled = true;
+    }
+
+    private void OnEmpPulse(Entity<EnergyShieldComponent> ent, ref EmpPulseEvent args)
+    {
+        var current = ent.Comp.Health ?? ent.Comp.MaxHealth;
+        var wasActive = current > 0f;
+
+        ent.Comp.Health = 0f;
+
+        var disableUntil = _timing.CurTime + ent.Comp.EmpDisableTime;
+        if (ent.Comp.NextRechargeTime == null || disableUntil > ent.Comp.NextRechargeTime.Value)
+            ent.Comp.NextRechargeTime = disableUntil;
+
+        RemoveBubble(ent.Comp);
+        args.Affected = true;
+
+        if (wasActive && TryGetWearer(ent.Owner, ent.Comp, out var wearer))
+        {
+            SpawnAtPosition(ent.Comp.SparksPrototype, Transform(wearer).Coordinates);
+            _audio.PlayPvs(ent.Comp.BlockSound, wearer);
+            _popup.PopupEntity(Loc.GetString("modsuit-energy-shield-overload"), wearer, wearer, PopupType.MediumCaution);
+        }
     }
 
     private bool TryBlockHit(Entity<EnergyShieldComponent> ent, EntityUid wearer)

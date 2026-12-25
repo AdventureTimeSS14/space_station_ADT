@@ -802,3 +802,4 @@
         maxHealth: 10
         damagePerBlock: 1
         rechargeTime: 15
+        empDisableTime: 40

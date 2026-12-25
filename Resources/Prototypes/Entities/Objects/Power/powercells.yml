@@ -334,6 +334,12 @@
       reagents:
       - ReagentId: Uranium
         Quantity: 5
+  # ADT-Tweak-Start
+  - type: Tag
+    tags:
+      - PowerCell
+      - ADTPowerCellMicroreactor
+  # ADT-Tweak-End
 
 - type: entity
   parent: PowerCellMicroreactor
