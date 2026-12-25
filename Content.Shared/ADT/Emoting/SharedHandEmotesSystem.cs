@@ -4,6 +4,7 @@
 using System.Numerics;
 using Content.Shared.ActionBlocker;
 using Content.Shared.Coordinates;
+using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Humanoid;
 using Content.Shared.IdentityManagement;
 using Content.Shared.Interaction;
@@ -29,6 +30,7 @@ public abstract class SharedHandEmotesSystem : EntitySystem
     [Dependency] private EntityWhitelistSystem _whitelist = default!;
     [Dependency] private RotateToFaceSystem _rotate = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private SharedHandsSystem _hands = default!;
     [Dependency] private SharedInteractionSystem _interaction = default!;
     [Dependency] private SharedMeleeWeaponSystem _melee = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
@@ -76,6 +78,12 @@ public abstract class SharedHandEmotesSystem : EntitySystem
             return;
         }
 
+        if (!HasHands(user))
+        {
+            _popup.PopupClient(Loc.GetString("adt-hand-emotes-no-hands"), user, user);
+            return;
+        }
+
         if (!_interaction.InRangeUnobstructed(user, args.Target, InteractRange))
         {
             _popup.PopupEntity(Loc.GetString("adt-hand-emotes-get-closer"), user, user);
@@ -90,7 +98,7 @@ public abstract class SharedHandEmotesSystem : EntitySystem
         if (user == target)
             return false;
 
-        if (!TryComp(user, out HandEmotesComponent? userComp) || userComp.Active)
+        if (!TryComp(user, out HandEmotesComponent? userComp) || userComp.Active || !HasHands(user))
             return false;
 
         if (!TryComp(target, out HandEmotesComponent? targetComp) || targetComp.Active)
@@ -138,6 +146,12 @@ public abstract class SharedHandEmotesSystem : EntitySystem
         if (!_actionBlocker.CanInteract(user, target))
             return;
 
+        if (!HasHands(user))
+        {
+            _popup.PopupEntity(Loc.GetString("adt-hand-emotes-no-hands"), user, user);
+            return;
+        }
+
         if (!GetAvailableEmotes(target.Value).Exists(emote => emote.ID == args.Emote))
             return;
 
@@ -148,6 +162,11 @@ public abstract class SharedHandEmotesSystem : EntitySystem
         }
 
         AttemptEmote((user, userComp), (target.Value, targetComp), args.Emote);
+    }
+
+    private bool HasHands(EntityUid uid)
+    {
+        return _hands.GetHandCount(uid) > 0;
     }
 
     private bool CanTarget(HandEmotePrototype emote, EntityUid target)

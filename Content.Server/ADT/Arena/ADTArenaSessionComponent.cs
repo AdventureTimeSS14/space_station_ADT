@@ -61,4 +61,7 @@ public sealed partial class ADTArenaPlayerComponent : Component
 
     [ViewVariables]
     public ADTArenaTeam Team;
+
+    [ViewVariables]
+    public TimeSpan NextStripAlert;
 }

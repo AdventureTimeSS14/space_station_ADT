@@ -18,6 +18,9 @@ public sealed partial class LegMobilityComponent : Component
     [DataField]
     public float CrawlModifier = 0.6f;
 
+    [DataField]
+    public float OneArmCrawlModifier = 0.3f;
+
     [ViewVariables]
     public bool ForcedDown;
 }
