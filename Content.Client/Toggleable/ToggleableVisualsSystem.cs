@@ -1,4 +1,5 @@
 using System.Linq;
+using Content.Client.ADT.Clothing; // ADT-Tweak
 using Content.Client.Clothing;
 using Content.Client.Items.Systems;
 using Content.Shared.Clothing;
@@ -82,8 +83,7 @@ public sealed partial class ToggleableVisualsSystem : VisualizerSystem<Toggleabl
         List<PrototypeLayerData>? layers = null;
 
         // attempt to get species specific data
-        if (inventory.SpeciesId != null)
-            component.ClothingVisuals.TryGetValue($"{args.Slot}-{inventory.SpeciesId}", out layers);
+        ADTClothingSpecies.TryGetVisuals(component.ClothingVisuals, args.Slot, inventory.SpeciesId, out layers); // ADT-Tweak
 
         // No species specific data.  Try to default to generic data.
         if (layers == null && !component.ClothingVisuals.TryGetValue(args.Slot, out layers))

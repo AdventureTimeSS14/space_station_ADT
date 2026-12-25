@@ -1,6 +1,8 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
+using Content.Client.ADT.Clothing; // ADT-Tweak
 using Content.Client.DisplacementMap;
+using Content.Client.Toggleable; // ADT-Tweak
 using Content.Client.Inventory;
 using Content.Shared.Clothing;
 using Content.Shared.Clothing.Components;
@@ -12,6 +14,7 @@ using Content.Shared.Item;
 using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
 using Robust.Client.ResourceManagement;
+using Robust.Shared.Serialization.Manager; // ADT-Tweak
 using Robust.Shared.Serialization.TypeSerializers.Implementations;
 using Robust.Shared.Utility;
 using static Robust.Client.GameObjects.SpriteComponent;
@@ -54,6 +57,7 @@ public sealed partial class ClientClothingSystem : ClothingSystem
     };
 
     [Dependency] private IResourceCache _cache = default!;
+    [Dependency] private ISerializationManager _serialization = default!; // ADT-Tweak
     [Dependency] private DisplacementMapSystem _displacement = default!;
     [Dependency] private InventorySystem _inventorySystem = default!;
     [Dependency] private SpriteSystem _sprite = default!;
@@ -104,8 +108,7 @@ public sealed partial class ClientClothingSystem : ClothingSystem
         List<PrototypeLayerData>? layers = null;
 
         // first attempt to get species specific data.
-        if (inventory.SpeciesId != null)
-            ent.Comp.ClothingVisuals.TryGetValue($"{args.Slot}-{inventory.SpeciesId}", out layers);
+        ADTClothingSpecies.TryGetVisuals(ent.Comp.ClothingVisuals, args.Slot, inventory.SpeciesId, out layers); // ADT-Tweak
 
         // if that returned nothing, attempt to find generic data
         if (layers == null && !ent.Comp.ClothingVisuals.TryGetValue(args.Slot, out layers))
@@ -212,6 +215,9 @@ public sealed partial class ClientClothingSystem : ClothingSystem
         // species specific
         if (speciesId != null && rsi.TryGetState($"{state}-{speciesId}", out _))
             state = $"{state}-{speciesId}";
+        else if (ADTClothingSpecies.GetFallbackState(state, speciesId) is { } fallbackState // ADT-Tweak
+                 && rsi.TryGetState(fallbackState, out _))
+            state = fallbackState;
         else if (!rsi.TryGetState(state, out _))
             return false;
 
@@ -245,30 +251,61 @@ public sealed partial class ClientClothingSystem : ClothingSystem
         else
             baseRSI = sprite?.BaseRSI;
 
-        // For each layer, check that a species-specific version exists.
-        foreach (var tuple in layers)
+        // ADT-Tweak-Start: Resolve Vulpkanin fallback states without changing stored layer data.
+        var hasFallback = ADTClothingSpecies.GetFallbackSpeciesId(speciesId) != null;
+        for (var i = 0; i < layers.Count; i++)
         {
-            var layer = tuple.Item2;
+            var (key, layer) = layers[i];
 
-            // Empty or species-specific layer, nothing to do.
-            if (layer.State == null || layer.State.EndsWith(speciesId))
+            if (layer.State == null || layer.State.EndsWith(speciesId)
+                || ADTClothingSpecies.IsFallbackState(layer.State, speciesId))
                 continue;
 
-            // Use a path for the layer if specified, otherwise use the default.
             RSI? rsi;
-            if (layer.RsiPath != null && _cache.TryGetResource<RSIResource>(layer.RsiPath, out var rsiResource))
+            if (hasFallback)
+            {
+                // Match the RSI used by RenderEquipment for explicitly specified layers.
+                if (layer.TexturePath != null)
+                    continue;
+
+                if (layer.RsiPath != null)
+                {
+                    if (!_cache.TryGetResource<RSIResource>(SpriteSpecifierSerializer.TextureRoot / layer.RsiPath, out var fallbackResource))
+                        continue;
+
+                    rsi = fallbackResource.RSI;
+                }
+                else
+                {
+                    rsi = sprite?.BaseRSI;
+                }
+            }
+            else if (layer.RsiPath != null && _cache.TryGetResource<RSIResource>(layer.RsiPath, out var rsiResource))
                 rsi = rsiResource.RSI;
             else
                 rsi = baseRSI;
 
-            // Lookup your state.
-            if (rsi != null)
+            if (rsi == null)
+                continue;
+
+            var speciesState = $"{layer.State}-{speciesId}";
+            if (!rsi.TryGetState(speciesState, out _))
             {
-                var speciesState = $"{layer.State}-{speciesId}";
-                if (rsi.TryGetState(speciesState, out _))
-                    layer.State = speciesState;
+                var fallbackState = ADTClothingSpecies.GetFallbackState(layer.State, speciesId);
+                if (fallbackState == null || !rsi.TryGetState(fallbackState, out _))
+                    continue;
+
+                speciesState = fallbackState;
             }
+
+            // The event can contain references to the original ClothingVisuals data.
+            // Copy successful substitutions for every species to avoid leaking the state
+            // when the same item is equipped by a different species.
+            var copy = _serialization.CreateCopy(layer, notNullableOverride: true);
+            copy.State = speciesState;
+            layers[i] = (key, copy);
         }
+        // ADT-Tweak-End
     }
 
     protected override void OnGotEquipped(EntityUid uid, ClothingComponent component, GotEquippedEvent args)
@@ -389,6 +426,16 @@ public sealed partial class ClientClothingSystem : ClothingSystem
                 //Checking that the state is not tied to the current race. In this case we don't need to use the displacement maps.
                 if (layerData.State is not null && inventory.SpeciesId is not null && layerData.State.EndsWith(inventory.SpeciesId))
                     continue;
+
+                // ADT-Tweak-Start: Vulpkanin fallback layers are already adapted.
+                // Do not disable displacement for unrelated generic layers.
+                if (ADTClothingSpecies.GetFallbackSpeciesId(inventory.SpeciesId) != null
+                    && (ADTClothingSpecies.IsFallbackState(layerData.State, inventory.SpeciesId)
+                        || ADTClothingSpecies.IsFallbackVisualLayer(clothingComponent.ClothingVisuals, slot, inventory.SpeciesId, layerData)
+                        || (TryComp<ToggleableVisualsComponent>(equipment, out var toggleable)
+                            && ADTClothingSpecies.IsFallbackVisualLayer(toggleable.ClothingVisuals, slot, inventory.SpeciesId, layerData))))
+                    continue;
+                // ADT-Tweak-End
 
                 if (_displacement.TryAddDisplacement(displacementData, (equipee, sprite), index, key, out var displacementKey))
                 {
