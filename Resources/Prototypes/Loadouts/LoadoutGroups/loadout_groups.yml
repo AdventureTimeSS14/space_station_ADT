@@ -525,6 +525,7 @@
   minLimit: 0
   loadouts:
   - LawyerNeck
+  - ADTIAAScarfStripedCentcom # ADT-Tweak
 
 #- type: loadoutGroup
 #  id: LawyerJobTrinkets
