@@ -41,12 +41,14 @@ public sealed partial class SpawnPointSystem : EntitySystem
             {
                 possiblePositions.Add(xform.Coordinates);
             }
-            // ADT-Tweak-End
 
-            if (_gameTicker.RunLevel == GameRunLevel.InRound && spawnPoint.SpawnType == SpawnPointType.LateJoin)
+            if (_gameTicker.RunLevel == GameRunLevel.InRound &&
+                spawnPoint.SpawnType == SpawnPointType.LateJoin &&
+                !(args.Job is { } fsiSkipLateJob && fsiSkipLateJob.Id.StartsWith("FSI654")))
             {
                 possiblePositions.Add(xform.Coordinates);
             }
+            // ADT-Tweak-End
 
             if (_gameTicker.RunLevel != GameRunLevel.InRound &&
                 spawnPoint.SpawnType == SpawnPointType.Job &&

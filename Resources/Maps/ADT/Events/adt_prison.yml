@@ -50247,6 +50247,13 @@ entities:
     - type: Transform
       parent: 2
       pos: 14.5,19.5
+- proto: SpawnPointLatejoin
+  entities:
+  - uid: 9125
+    components:
+    - type: Transform
+      parent: 2
+      pos: 14.5,19.5
 - proto: SpawnPointFSI654SeniorGuard
   entities:
   - uid: 9102
