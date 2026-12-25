@@ -1,0 +1,76 @@
+- type: entity
+  parent: BaseItem
+  id: ADTBaseAutoImplanter
+  name: autoimplanter
+  description: A one-use device that installs a cybernetic implant into the user without surgery.
+  abstract: true
+  components:
+  - type: Sprite
+    sprite: ADT/Objects/Specific/Medical/autoimplanter.rsi
+    state: icon-nt
+  - type: Item
+    size: Small
+  - type: AutoImplanter
+    implants: []
+
+- type: entity
+  parent: [ADTBaseAutoImplanter, BaseSyndicateContraband]
+  id: ADTBaseSyndicateAutoImplanter
+  abstract: true
+  components:
+  - type: Sprite
+    state: icon
+
+- type: entity
+  parent: ADTBaseSyndicateAutoImplanter
+  id: ADTAutoImplanterSandevistan
+  name: autoimplanter (sandevistan)
+  components:
+  - type: AutoImplanter
+    implants:
+    - ADTSandevistanImplant
+
+- type: entity
+  parent: ADTBaseSyndicateAutoImplanter
+  id: ADTAutoImplanterMantisDaggerLeft
+  name: autoimplanter (mantis dagger, left arm)
+  components:
+  - type: AutoImplanter
+    implants:
+    - ADTMantisDaggerLeftImplant
+
+- type: entity
+  parent: ADTBaseSyndicateAutoImplanter
+  id: ADTAutoImplanterMantisDaggerRight
+  name: autoimplanter (mantis dagger, right arm)
+  components:
+  - type: AutoImplanter
+    implants:
+    - ADTMantisDaggerRightImplant
+
+- type: entity
+  parent: ADTBaseAutoImplanter
+  id: ADTERTAutoImplanterSandevistan
+  name: ERT autoimplanter (sandevistan)
+  components:
+  - type: AutoImplanter
+    implants:
+    - ADTSandevistanImplant
+
+- type: entity
+  parent: ADTBaseAutoImplanter
+  id: ADTERTAutoImplanterMantisDaggerLeft
+  name: ERT autoimplanter (mantis dagger, left arm)
+  components:
+  - type: AutoImplanter
+    implants:
+    - ADTMantisDaggerLeftImplant
+
+- type: entity
+  parent: ADTBaseAutoImplanter
+  id: ADTERTAutoImplanterMantisDaggerRight
+  name: ERT autoimplanter (mantis dagger, right arm)
+  components:
+  - type: AutoImplanter
+    implants:
+    - ADTMantisDaggerRightImplant

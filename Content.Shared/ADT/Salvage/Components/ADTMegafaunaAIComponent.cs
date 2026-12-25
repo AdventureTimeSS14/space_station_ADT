@@ -1,5 +1,6 @@
 using Content.Shared.Damage;
 using Content.Shared.Damage.Prototypes;
+using Content.Shared.Tag;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
 
@@ -76,6 +77,15 @@ public sealed partial class ADTMegafaunaAIComponent : Component
 
     [DataField]
     public float SmashReach = 0.6f;
+
+    [DataField]
+    public float SmashWidth;
+
+    [DataField]
+    public List<ProtoId<TagPrototype>> SmashTags = new()
+    {
+        "ADTTree",
+    };
 
     [DataField]
     public TimeSpan SmashCooldown = TimeSpan.FromSeconds(1);

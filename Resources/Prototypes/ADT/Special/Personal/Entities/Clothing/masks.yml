@@ -56,3 +56,16 @@
         Slash: 0.9
         Piercing: 0.9
         Heat: 0.9
+
+#Kirill1004
+- type: entity
+  parent: ClothingMaskGasSecurity
+  id: ADTClothingMaskBlueShieldKirill1004
+  name: black combat gas mask officer “BlueShield”
+  description: A high‑strength breathing mask with the option to connect to a breathing cylinder.
+  suffix: Personal, Kirill1004
+  components:
+  - type: Sprite
+    sprite: ADT/Special/Personal/Kirill1004/capitanblueshield_mask.rsi
+  - type: Clothing
+    sprite: ADT/Special/Personal/Kirill1004/capitanblueshield_mask.rsi

@@ -89,7 +89,7 @@ public sealed class ADTMegafaunaChargeSystem : EntitySystem
         MapCoordinates target,
         float delaySeconds,
         float speed,
-        EntProtoId telegraphProto,
+        EntProtoId? telegraphProto,
         float trampleDamage,
         bool expireOnHit = false,
         float telegraphLeadSeconds = 0f,
@@ -126,7 +126,7 @@ public sealed class ADTMegafaunaChargeSystem : EntitySystem
         IReadOnlyList<float> delays,
         float travelBuffer,
         float speed,
-        EntProtoId telegraphProto,
+        EntProtoId? telegraphProto,
         float trampleDamage,
         ADTMegafaunaChargeOptions? options = null,
         bool chained = false)
@@ -179,6 +179,28 @@ public sealed class ADTMegafaunaChargeSystem : EntitySystem
         }
 
         return cumulative;
+    }
+
+    public float GetClearDistance(
+        EntityUid uid,
+        MapCoordinates origin,
+        Vector2 direction,
+        float distance,
+        float clearance,
+        bool throughStructures = false)
+    {
+        var clear = distance;
+        var ray = new CollisionRay(origin.Position, direction, (int) CollisionGroup.Impassable);
+
+        foreach (var hit in _physics.IntersectRay(origin.MapId, ray, distance, uid, false))
+        {
+            if (throughStructures && IsSmashableStructure(uid, hit.HitEntity, false))
+                continue;
+
+            clear = MathF.Min(clear, hit.Distance - clearance);
+        }
+
+        return clear;
     }
 
     private void OnPendingStartup(Entity<ADTMegafaunaPendingChargeComponent> ent, ref ComponentStartup args)
@@ -301,7 +323,7 @@ public sealed class ADTMegafaunaChargeSystem : EntitySystem
             foreach (var result in rayResults)
             {
                 var hit = result.HitEntity;
-                if (!IsSmashableStructure(hit))
+                if (!IsSmashableStructure(user, hit, options.SmashWalls))
                     continue;
 
                 if (active.AlreadySmashed.Add(hit))
@@ -363,8 +385,17 @@ public sealed class ADTMegafaunaChargeSystem : EntitySystem
 
         ent.Comp.AlreadyHit.Add(target);
 
-        var damage = new DamageSpecifier();
-        damage.DamageDict.Add("Blunt", ent.Comp.TrampleDamage);
+        DamageSpecifier damage;
+
+        if (ent.Comp.Options.Damage is { } custom)
+        {
+            damage = new DamageSpecifier(custom);
+        }
+        else
+        {
+            damage = new DamageSpecifier();
+            damage.DamageDict.Add("Blunt", ent.Comp.TrampleDamage);
+        }
 
         if (ent.Comp.Options.ArmorPenetration > 0f)
             damage = _penetration.ApplyPenetration(target, damage, ent.Comp.Options.ArmorPenetration);
@@ -379,16 +410,19 @@ public sealed class ADTMegafaunaChargeSystem : EntitySystem
         if (!ent.Comp.ExpireOnHit)
             return true;
 
-        EndCharge(ent.Owner, ADTMegafaunaChargeEndReason.Hit);
+        EndCharge(ent, ADTMegafaunaChargeEndReason.Hit);
         return true;
     }
 
-    private void EndCharge(EntityUid uid, ADTMegafaunaChargeEndReason reason)
+    private void EndCharge(Entity<ADTMegafaunaActiveChargeComponent> ent, ADTMegafaunaChargeEndReason reason)
     {
-        RemCompDeferred<ADTMegafaunaActiveChargeComponent>(uid);
+        if (ent.Comp.LifeStage > ComponentLifeStage.Running)
+            return;
+
+        RemCompDeferred<ADTMegafaunaActiveChargeComponent>(ent);
 
         var ev = new ADTMegafaunaChargeEndedEvent(reason);
-        RaiseLocalEvent(uid, ref ev);
+        RaiseLocalEvent(ent, ref ev);
     }
 
     private void RefreshTargetFromEntity(ADTMegafaunaPendingCharge item, MapId userMap, TimeSpan now)
@@ -427,7 +461,7 @@ public sealed class ADTMegafaunaChargeSystem : EntitySystem
             return;
         }
 
-        if (IsSmashableStructure(target) && ent.Comp.AlreadySmashed.Add(target))
+        if (IsSmashableStructure(ent, target, ent.Comp.Options.SmashWalls) && ent.Comp.AlreadySmashed.Add(target))
             TrySmashStructure(ent.Owner, ent.Comp, target);
     }
 
@@ -443,7 +477,10 @@ public sealed class ADTMegafaunaChargeSystem : EntitySystem
             return;
         }
 
-        if (!ent.Comp.Options.SmashPath || !IsSmashableStructure(args.OtherEntity))
+        if (!ent.Comp.Options.SmashPath)
+            return;
+
+        if (!IsSmashableStructure(ent, args.OtherEntity, ent.Comp.Options.SmashWalls))
             return;
 
         if (ent.Comp.AlreadySmashed.Add(args.OtherEntity))
@@ -468,8 +505,11 @@ public sealed class ADTMegafaunaChargeSystem : EntitySystem
         return TerminatingOrDeleted(target) || EntityManager.IsQueuedForDeletion(target);
     }
 
-    private bool IsSmashableStructure(EntityUid uid)
+    private bool IsSmashableStructure(EntityUid charger, EntityUid uid, bool smashWalls)
     {
+        if (!smashWalls && !_megafauna.CanBreak(charger, uid))
+            return false;
+
         if (HasComp<ADTMineralComponent>(uid))
             return true;
 
@@ -532,9 +572,13 @@ public sealed class ADTMegafaunaChargeSystem : EntitySystem
                     else
                         RefreshTargetFromEntity(item, userMapId, now);
 
-                    var lifetime = item.Options.TelegraphLifetime ?? (float) (item.ExecuteAt - now).TotalSeconds;
-                    var telegraph = Spawn(item.TelegraphProto, item.Target, rotation: Angle.Zero);
-                    EnsureComp<TimedDespawnComponent>(telegraph).Lifetime = MathF.Max(0.1f, lifetime);
+                    if (item.TelegraphProto is { } telegraphProto)
+                    {
+                        var lifetime = item.Options.TelegraphLifetime ?? (float) (item.ExecuteAt - now).TotalSeconds;
+                        var telegraph = Spawn(telegraphProto, item.Target, rotation: Angle.Zero);
+                        EnsureComp<TimedDespawnComponent>(telegraph).Lifetime = MathF.Max(0.1f, lifetime);
+                    }
+
                     item.TelegraphSpawned = true;
                 }
 
@@ -566,7 +610,7 @@ public sealed class ADTMegafaunaChargeSystem : EntitySystem
             if (now < comp.EndsAt)
                 continue;
 
-            EndCharge(uid, ADTMegafaunaChargeEndReason.Expired);
+            EndCharge((uid, comp), ADTMegafaunaChargeEndReason.Expired);
         }
     }
 }

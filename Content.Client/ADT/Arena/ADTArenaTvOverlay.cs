@@ -13,6 +13,8 @@ public sealed class ADTArenaTvOverlay : Overlay
     private readonly IGameTiming _timing;
     private readonly ADTArenaTvSystem _system;
     private readonly ADTArenaTanksSystem _tanks;
+    private readonly ADTArenaDeltaSystem _delta;
+    private readonly ADTArenaRtaSystem _rta;
     private readonly SharedTransformSystem _transform;
     private readonly ADTArenaTanksWorldCanvas _canvas = new();
 
@@ -24,6 +26,8 @@ public sealed class ADTArenaTvOverlay : Overlay
         _timing = timing;
         _system = system;
         _tanks = entities.System<ADTArenaTanksSystem>();
+        _delta = entities.System<ADTArenaDeltaSystem>();
+        _rta = entities.System<ADTArenaRtaSystem>();
         _transform = entities.System<SharedTransformSystem>();
         ZIndex = 2;
     }
@@ -56,6 +60,18 @@ public sealed class ADTArenaTvOverlay : Overlay
                 continue;
             }
 
+            if (tv.Console is { } deltaConsole && _entities.TryGetComponent<ADTArenaDeltaComponent>(deltaConsole, out var delta))
+            {
+                DrawDelta(handle, box, (deltaConsole, delta), args.Viewport.Eye?.Position.Position ?? position, position);
+                continue;
+            }
+
+            if (tv.Console is { } rtaConsole && _entities.TryGetComponent<ADTArenaRtaComponent>(rtaConsole, out var rta))
+            {
+                DrawFitted(handle, box, _rta.GetTexture((rtaConsole, rta)), 9f / 16f);
+                continue;
+            }
+
             if (tv.Console is not { } console || !_entities.TryGetComponent<ADTArenaTanksComponent>(console, out var tanks) || tanks.Width == 0)
                 continue;
 
@@ -72,5 +88,28 @@ public sealed class ADTArenaTvOverlay : Overlay
         }
 
         handle.SetTransform(Matrix3x2.Identity);
+    }
+
+    private void DrawDelta(DrawingHandleWorld handle, Box2 box, Entity<ADTArenaDeltaComponent> console, Vector2 eye, Vector2 tv)
+    {
+        handle.DrawRect(box, Color.Black);
+
+        if (Vector2.Distance(eye, tv) > ADTArenaTvSystem.DeltaRange)
+            return;
+
+        DrawFitted(handle, box, _delta.GetView(console).Texture, 0.75f);
+    }
+
+    private static void DrawFitted(DrawingHandleWorld handle, Box2 box, Texture? texture, float aspect)
+    {
+        handle.DrawRect(box, Color.Black);
+
+        if (texture == null)
+            return;
+
+        var height = Math.Min(box.Height, box.Width * aspect);
+        var width = height / aspect;
+        var center = box.Center;
+        handle.DrawTextureRect(texture, new Box2(center.X - width / 2f, center.Y - height / 2f, center.X + width / 2f, center.Y + height / 2f));
     }
 }

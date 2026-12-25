@@ -96,7 +96,7 @@
         conditions:
         - !type:HereticOrGhoulCondition
       - !type:ModifyBloodLevel
-        amount: 1
+        amount: 0.5
         conditions:
         - !type:HereticOrGhoulCondition
       - !type:ModifyBleed
@@ -114,6 +114,9 @@
         effectProto: StatusEffectSeeingRainbow
         time: 15.0
         type: Remove
+        conditions:
+        - !type:HereticOrGhoulCondition
+      - !type:CureLobotomy
         conditions:
         - !type:HereticOrGhoulCondition
       - !type:CleanBloodstream

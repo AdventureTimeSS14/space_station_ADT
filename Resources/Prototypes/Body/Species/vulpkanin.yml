@@ -146,6 +146,10 @@
   id: MobVulpkanin
   name: Urist McArfArf
   components:
+  # ADT-Tweak-Start
+  - type: ADTBloodType
+    species: Vulpkanin
+  # ADT-Tweak-End
   - type: DamageVisuals
     damageOverlayGroups:
       Brute:

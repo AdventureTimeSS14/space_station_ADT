@@ -106,6 +106,40 @@
   equipment:
     belt: ADTBibleMoth
 
+- type: loadout
+  id: ADTChaplainNanoTrasen
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: NanoTrasenBibleRequirement
+  equipment:
+    belt: BibleNanoTrasen
+
+- type: loadout
+  id: ADTChaplainDruid
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: DruidBibleRequirement
+  equipment:
+    belt: BibleDruid
+
+- type: loadout
+  id: ADTChaplainHonk
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ClownBibleRequirement
+  equipment:
+    belt: BibleHonk
+
+- type: loadout
+  id: ADTChaplainNarsie
+  equipment:
+    belt: BibleNarsie
+
+- type: loadout
+  id: ADTChaplainRatvar
+  equipment:
+    belt: BibleRatvar
+
 # PDA
 
 - type: loadout

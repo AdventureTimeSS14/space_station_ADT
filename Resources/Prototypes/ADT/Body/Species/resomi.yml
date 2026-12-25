@@ -189,6 +189,8 @@
   - BaseSpeciesMobOrganic
   id: MobResomi
   components:
+  - type: ADTBloodType
+    species: Resomi
   - type: Tag
     tags:
     - ADTResomiEmotes
@@ -237,6 +239,7 @@
   - type: Injurable
     damageContainer: Biological
   - type: Bloodstream
+    maxBleedAmount: 7
     bloodReferenceSolution:
       reagents:
       - ReagentId: ResomiBlood
@@ -345,6 +348,8 @@
   components:
   - type: Sprite
     sprite: ADT/Mobs/Species/Resomi/parts.rsi
+  - type: OrganOrigin
+    species: Resomi
 
 - type: entity
   parent: [ OrganBaseTorsoSexed, OrganBaseTorso, ADTOrganResomiExternal ]

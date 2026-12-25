@@ -48,6 +48,9 @@
     - WeaponTonfaBlueshield
     typeDropPlace: ThisPlace
     typeDrop: Portal
+  - type: Construction
+    graph: ADTBlueShieldVoucherTransforms
+    node: start
 
 - type: entity
   parent: BaseItem

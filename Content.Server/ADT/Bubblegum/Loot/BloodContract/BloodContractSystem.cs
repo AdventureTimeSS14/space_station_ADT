@@ -76,7 +76,7 @@ public sealed class BloodContractSystem : EntitySystem
         if (ent.Comp.Used)
             return;
 
-        if (!ent.Comp.ValidTargets.Contains(args.Target))
+        if (!ent.Comp.ValidTargets.Contains(args.Target) || !_hands.IsHolding(args.Actor, ent.Owner))
             return;
 
         var victim = GetEntity(args.Target);

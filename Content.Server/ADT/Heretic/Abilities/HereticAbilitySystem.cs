@@ -304,6 +304,10 @@ public sealed partial class HereticAbilitySystem : SharedHereticAbilitySystem
 
         var uid = args.Actor;
 
+        if (!Heretic.TryGetHereticComponent(uid, out var heretic, out _) ||
+            !heretic.SacrificeTargets.Any(data => data.Entity == args.Target))
+            return;
+
         var state = mobstate.CurrentState;
         var locstate = state.ToString().ToLower();
 

@@ -245,11 +245,11 @@ uplink-mime-enhanced-book-desc = Эта книга написана велики
 # uplink-contraband-lighter-desc = Таинственный набор, в котором гарантированно будет зажигалка с брендом Syndicate. Не требует заправки топлива.
 
 uplink-sandevistan-implant-name = Сандевистан
-uplink-sandevistan-implant-desc = Данный имплант позволяет вам ускорить ваши реакцию и скорость.
+uplink-sandevistan-implant-desc = Данный имплант позволяет вам ускорить ваши реакцию и скорость. Поставляется в одноразовом автоимплантере.
 uplink-davids-jacket-valid-name = Куртка эджраннера
 uplink-davids-jacket-valid-desc = Ты на самой грани. Покажи им, что ты готов на всё. Имеет защиту от различных типов урона.
 uplink-mantis-daggers-name = Клинки богомола
-uplink-mantis-daggers-desc = Позволяет выпускать из рук клинки богомола.
+uplink-mantis-daggers-desc = Пара имплантов, по одному на каждую руку. Позволяет выпускать из рук клинки богомола. Поставляются в одноразовых автоимплантерах.
 uplink-cyberpsycho-bundle-name = Набор киберпсиха
 uplink-cyberpsycho-bundle-desc = Вы поняли, что плоть слаба? Тогда этот набор для вас! В него входят импланты клинков богомола и сандевистан, а так же куртка эджранера.
 uplink-clothing-no-sound-shoes-name = Бесшумная обувь
@@ -279,7 +279,39 @@ uplink-adt-rapier-desc = Тонкий клинок синдиката, проб�
 
 uplink-grip-module-name = Фиксатор рукояти
 uplink-grip-module-desc = Вставляется в оружие ближнего боя или щит. Предмет не выпадет из рук при толчке, подскальзывании или падении, но его всё ещё можно выбросить самому или выхватить приёмом боевого искусства.
+
+uplink-adt-ammo-bulldog-beanbag-name = Барабанный магазин (12x70 травматические)
+uplink-adt-ammo-bulldog-beanbag-desc = Магазин с травматическими патронами 12x70 для дробовика "Бульдог".
+uplink-adt-ammo-bulldog-incendiary-name = Барабанный магазин (12x70 зажигательные)
+uplink-adt-ammo-bulldog-incendiary-desc = Магазин с зажигательными патронами 12x70 для дробовика "Бульдог".
+uplink-adt-ammo-revolver-name = Спидлоадер (.357 магнум)
+uplink-adt-ammo-revolver-desc = Спидлоадер на 6 патронов .357 магнум для револьвера. Совместим с "Питоном".
+uplink-adt-ammo-revolver-incendiary-name = Спидлоадер (.357 магнум зажигательные)
+uplink-adt-ammo-revolver-incendiary-desc = Спидлоадер на 6 зажигательных патронов .357 магнум для револьвера. Совместим с "Питоном".
+uplink-adt-ammo-ak-incendiary-name = Магазин для штурмовой винтовки (7.62x39 мм зажигательные)
+uplink-adt-ammo-ak-incendiary-desc = Магазин с зажигательными патронами 7.62x39 мм для штурмовой винтовки "АКМС".
+
+uplink-adt-ex-grenade-box-name = Коробка разрывных гранат
+uplink-adt-ex-grenade-box-desc = Четыре разрывные гранаты. Просто. Разрушительно.
+
+uplink-adt-minibomb-box-name = Коробка мини-бомб
+uplink-adt-minibomb-box-desc = Три мини-бомбы синдиката с пятисекундным фитилём. Небольшие пробоины обшивки прилагаются.
+
+uplink-adt-incendiary-grenade-box-name = Коробка зажигательных гранат
+uplink-adt-incendiary-grenade-box-desc = Четыре зажигательные гранаты. Не оставляют невредимым ничего и никого.
+
+uplink-adt-shrapnel-grenade-box-name = Коробка осколочных гранат
+uplink-adt-shrapnel-grenade-box-desc = Четыре осколочные гранаты. Острая мотивация во все стороны.
+
+uplink-adt-modsuit-energy-shield-name = Модуль энергощита MOD
+uplink-adt-modsuit-energy-shield-desc = Модуль МОДа, окружающий носителя личным дефлекторным полем. Поле полностью гасит 10 любых попаданий, после чего схлопывается и перезаряжается 15 секунд.
+
+uplink-adt-hardsuit-syndie-shield-name = Щитовой скафандр Синдиката
+uplink-adt-hardsuit-syndie-shield-desc = Кроваво-красный скафандр ядерного оперативника со встроенным дефлекторным полем. Поле поглощает 3 любых попадания и перезаряжается 5 секунд.
+
 uplink-adt-antiviral-medipen-name = Антивирусный медипен
 uplink-adt-antiviral-medipen-desc = Одноразовый медипен, который излечивает носителя от всех вирусов сразу.
 uplink-dexterous-combat-gloves-name = Ловкие боевые перчатки
 uplink-dexterous-combat-gloves-description = Перчатки-хамелеон, неотличимые от боевых. Если держать Ctrl и иметь свободную руку, позволяют с высоким шансом ловить брошенные в вас болы, пироги и ножи.
+uplink-adt-sanguinius-name = Инъектор с Сангвинием
+uplink-adt-sanguinius-desc = Одноразовый инъектор, содержащий одну дозу "Сангвиния". Препарат используется для быстрого восстановления крови, пригоден для приёма в полевых условиях.
