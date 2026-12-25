@@ -19062,3 +19062,10 @@ Entries:
     id: 2235
     pr_number: 3860
     time: '2026-12-25T11:38:53Z'
+  - author: FriendlyOne
+    changes:
+      - {message: Добавлен шарф центкома юридическим ролям в лоадаут за 50 часов игры
+          на АВД, type: Add}
+    id: 2236
+    pr_number: 3848
+    time: '2026-12-25T11:42:57Z'
