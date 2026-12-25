@@ -34,6 +34,7 @@ using Content.Shared.Labels.EntitySystems;
 using Content.Shared.PDA;
 using Content.Shared.Popups;
 using Content.Shared.Power;
+using Content.Shared.Silicons.StationAi;
 using Content.Shared.Stacks;
 using Content.Shared.Tag;
 using Content.Shared.Throwing;
@@ -368,7 +369,7 @@ namespace Content.Server.ADT.VendingMachines
 
         private bool IsCargoAccountUser(EntityUid user)
         {
-            return _tag.HasTag(user, "ADTVendingCargoAccount");
+            return HasComp<StationAiHeldComponent>(user) || _tag.HasTag(user, "ADTVendingCargoAccount");
         }
 
         private void OnInventoryEjectCountMessage(EntityUid uid, ADTVendingMachineComponent component, VendingMachineEjectCountMessage args)
