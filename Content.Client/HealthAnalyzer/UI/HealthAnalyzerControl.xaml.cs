@@ -105,6 +105,9 @@ public sealed partial class HealthAnalyzerControl : BoxContainer
             : Loc.GetString("health-analyzer-window-entity-unknown-value-text");
 
         // ADT-Tweak start
+        BloodTitle.Visible = !float.IsNaN(state.BloodLevel);
+        BloodLabel.Visible = BloodTitle.Visible;
+
         if (!float.IsNaN(state.BloodLevel))
         {
             var bloodPercent = state.BloodLevel;
