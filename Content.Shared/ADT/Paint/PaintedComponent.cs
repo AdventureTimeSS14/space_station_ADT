@@ -6,7 +6,7 @@ namespace Content.Shared.ADT.Paint;
 /// <summary>
 /// Component applied to target entity when painted.
 /// </summary>
-[RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
+[RegisterComponent, NetworkedComponent, AutoGenerateComponentState(true)]
 public sealed partial class ColorPaintedComponent : Component
 {
     /// <summary>
@@ -14,12 +14,6 @@ public sealed partial class ColorPaintedComponent : Component
     /// </summary>
     [DataField, AutoNetworkedField]
     public Color Color = Color.FromHex("#2cdbd5");
-
-    /// <summary>
-    ///  Used to remove the color when component removed.
-    /// </summary>
-    [DataField, AutoNetworkedField]
-    public Color BeforeColor;
 
     /// <summary>
     /// If paint is enabled.

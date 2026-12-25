@@ -1,121 +1,192 @@
-using System.Linq;
-using Robust.Client.GameObjects;
-using static Robust.Client.GameObjects.SpriteComponent;
+using Content.Client.ADT.Clothing;
 using Content.Client.ADT.DisplacementMap;
+using Content.Client.GhostTypes;
+using Content.Client.Items.Systems;
+using Content.Shared.ADT.Paint;
 using Content.Shared.Clothing;
 using Content.Shared.Hands;
-using Content.Shared.ADT.Paint;
+using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
+using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
+using static Robust.Client.GameObjects.SpriteComponent;
 
 namespace Content.Client.ADT.Paint
 {
     public sealed class PaintedVisualizerSystem : VisualizerSystem<ColorPaintedComponent>
     {
-        /// <summary>
-        /// Visualizer for Paint which applies a shader and colors the entity.
-        /// </summary>
-
         [Dependency] private SharedAppearanceSystem _appearance = default!;
         [Dependency] private IPrototypeManager _protoMan = default!;
+        [Dependency] private ItemSystem _item = default!;
 
-        public ShaderInstance? Shader; // in Robust.Client.Graphics so cannot move to shared component.
+        private readonly Dictionary<EntityUid, Dictionary<Layer, PaintedLayer>> _paintedLayers = new();
+
+        private readonly record struct PaintedLayer(
+            Color OriginalColor,
+            Color AppliedColor,
+            ShaderInstance? AppliedShader,
+            ProtoId<ShaderPrototype>? ShaderPrototype);
 
         public override void Initialize()
         {
             base.Initialize();
 
-            SubscribeLocalEvent<ColorPaintedComponent, HeldVisualsUpdatedEvent>(OnHeldVisualsUpdated);
+            SubscribeLocalEvent<ColorPaintedComponent, AfterAutoHandleStateEvent>(OnAfterHandleState);
+            SubscribeLocalEvent<ColorPaintedComponent, HeldVisualsUpdatedEvent>(OnHeldVisualsUpdated,
+                after: [typeof(ADTOversizedSpriteSystem)]);
             SubscribeLocalEvent<ColorPaintedComponent, ComponentShutdown>(OnShutdown);
-            SubscribeLocalEvent<ColorPaintedComponent, EquipmentVisualsUpdatedEvent>(OnEquipmentVisualsUpdated);
+            SubscribeLocalEvent<ColorPaintedComponent, EquipmentVisualsUpdatedEvent>(OnEquipmentVisualsUpdated,
+                after: [typeof(ADTOversizedSpriteSystem), typeof(GhostBodyVisualsSystem)]);
         }
 
         protected override void OnAppearanceChange(EntityUid uid, ColorPaintedComponent component, ref AppearanceChangeEvent args)
         {
-            // ShaderPrototype sadly in Robust.Client, cannot move to shared component.
-            Shader = _protoMan.Index<ShaderPrototype>(component.ShaderName).Instance();
+            if (args.Sprite != null)
+                UpdatePaint(uid, component, args.Sprite);
+        }
 
-            if (args.Sprite == null)
+        private void OnAfterHandleState(Entity<ColorPaintedComponent> ent, ref AfterAutoHandleStateEvent args)
+        {
+            // Repainting does not change the Painted flag.
+            if (TryComp(ent, out SpriteComponent? sprite))
+                UpdatePaint(ent, ent.Comp, sprite);
+
+            _item.VisualsChanged(ent);
+        }
+
+        internal void RefreshPaintAfterSpriteChange(EntityUid uid)
+        {
+            if (!TryComp(uid, out ColorPaintedComponent? paint) ||
+                !TryComp(uid, out SpriteComponent? sprite))
                 return;
 
-            if (!_appearance.TryGetData<bool>(uid, PaintVisuals.Painted, out bool isPainted))
+            UpdatePaint(uid, paint, sprite);
+            _item.VisualsChanged(uid);
+        }
+
+        private void UpdatePaint(EntityUid uid, ColorPaintedComponent component, SpriteComponent sprite)
+        {
+            if (!_appearance.TryGetData<bool>(uid, PaintVisuals.Painted, out var painted) || !painted)
                 return;
 
-            var sprite = args.Sprite;
-
+            var shader = _protoMan.Index<ShaderPrototype>(component.ShaderName).Instance();
+            if (!_paintedLayers.TryGetValue(uid, out var originals))
+            {
+                _paintedLayers[uid] = originals = new();
+            }
+            else
+            {
+                var currentLayers = new HashSet<ISpriteLayer>(sprite.AllLayers);
+                foreach (var layer in originals.Keys)
+                {
+                    if (!currentLayers.Contains(layer))
+                        originals.Remove(layer);
+                }
+            }
 
             foreach (var spriteLayer in sprite.AllLayers)
             {
-                if (spriteLayer is not Layer layer)
+                if (spriteLayer is not Layer layer || layer.CopyToShaderParameters != null)
                     continue;
 
-                if (layer.Shader == null) // If shader isn't null we dont want to replace the original shader.
+                var wasPainted = originals.TryGetValue(layer, out var original)
+                    && layer.Shader == original.AppliedShader
+                    && layer.ShaderPrototype == original.ShaderPrototype;
+
+                if (!HasStandardLightingShader(layer) &&
+                    (layer.ShaderPrototype != null || (layer.Shader != null && !wasPainted)))
                 {
-                    layer.Shader = Shader;
-                    layer.Color = component.Color;
+                    originals.Remove(layer);
+                    continue;
                 }
+
+                var originalColor = wasPainted && layer.Color == original.AppliedColor
+                    ? original.OriginalColor
+                    : layer.Color;
+
+                if (layer.ShaderPrototype == null)
+                    layer.Shader = shader;
+
+                originals[layer] = new PaintedLayer(originalColor, component.Color, layer.Shader, layer.ShaderPrototype);
+                layer.Color = component.Color;
             }
+        }
+
+        // Reflective sprites use both shaders on the same texture to control emission.
+        private static bool HasStandardLightingShader(Layer layer)
+        {
+            return layer.ShaderPrototype == SpriteSystem.UnshadedId || layer.ShaderPrototype?.Id == "shaded";
         }
 
         private void OnHeldVisualsUpdated(EntityUid uid, ColorPaintedComponent component, HeldVisualsUpdatedEvent args)
         {
-            if (args.RevealedLayers.Count == 0)
-                return;
-
-            if (!TryComp(args.User, out SpriteComponent? sprite))
-                return;
-
-            foreach (var revealed in args.RevealedLayers)
-            {
-                if (!sprite.LayerMapTryGet(revealed, out var layer) || sprite[layer] is not Layer notlayer)
-                    continue;
-
-                sprite.LayerSetShader(layer, component.ShaderName);
-                sprite.LayerSetColor(layer, component.Color);
-            }
+            PaintRevealedLayers(args.User, component, args.RevealedLayers);
         }
 
         private void OnEquipmentVisualsUpdated(EntityUid uid, ColorPaintedComponent component, EquipmentVisualsUpdatedEvent args)
         {
-            if (args.RevealedLayers.Count == 0)
+            PaintRevealedLayers(args.Equipee, component, args.RevealedLayers);
+        }
+
+        private void PaintRevealedLayers(EntityUid wearer, ColorPaintedComponent component, HashSet<string> revealedLayers)
+        {
+            if (component.LifeStage >= ComponentLifeStage.Stopping ||
+                revealedLayers.Count == 0 || !TryComp(wearer, out SpriteComponent? sprite))
                 return;
 
-            if (!TryComp(args.Equipee, out SpriteComponent? sprite))
-                return;
-
-            foreach (var revealed in args.RevealedLayers)
+            foreach (var revealed in revealedLayers)
             {
-                if (DisplacementMapHelper.IsDisplacementKey(revealed) || !sprite.LayerMapTryGet(revealed, out var layer) || sprite[layer] is not Layer notlayer)
+                if (DisplacementMapHelper.IsDisplacementKey(revealed) ||
+                    !sprite.LayerMapTryGet(revealed, out var index) || sprite[index] is not Layer layer ||
+                    layer.CopyToShaderParameters != null)
                     continue;
 
-                sprite.LayerSetShader(layer, component.ShaderName);
-                sprite.LayerSetColor(layer, component.Color);
+                string? shader = component.ShaderName;
+                if (revealedLayers.Contains($"{revealed}-displacement"))
+                {
+                    shader = (component.ShaderName, layer.ShaderPrototype?.Id) switch
+                    {
+                        ("Greyscale", "DisplacedDraw") => "ADTDisplacedGreyscale",
+                        ("Greyscale", "DisplacedDrawUnshaded") => "ADTDisplacedGreyscaleUnshaded",
+                        _ => null,
+                    };
+                }
+                else if (HasStandardLightingShader(layer))
+                {
+                    shader = null;
+                }
+
+                if (shader != null)
+                    sprite.LayerSetShader(index, shader);
+
+                sprite.LayerSetColor(index, component.Color);
             }
         }
 
         private void OnShutdown(EntityUid uid, ColorPaintedComponent component, ref ComponentShutdown args)
         {
-            if (!TryComp(uid, out SpriteComponent? sprite))
+            _paintedLayers.Remove(uid, out var originals);
+
+            if (Terminating(uid))
                 return;
 
-            component.BeforeColor = sprite.Color;
-            Shader = _protoMan.Index<ShaderPrototype>(component.ShaderName).Instance();
-
-            if (!Terminating(uid))
+            if (originals != null && TryComp(uid, out SpriteComponent? sprite))
             {
                 foreach (var spriteLayer in sprite.AllLayers)
                 {
-                    if (spriteLayer is not Layer layer)
+                    if (spriteLayer is not Layer layer || !originals.TryGetValue(layer, out var original) ||
+                        layer.Shader != original.AppliedShader || layer.ShaderPrototype != original.ShaderPrototype)
                         continue;
 
-                    if (layer.Shader == Shader) // If shader isn't same as one in component we need to ignore it.
-                    {
+                    if (original.ShaderPrototype == null)
                         layer.Shader = null;
-                        if (layer.Color == component.Color) // If color isn't the same as one in component we don't want to change it.
-                            layer.Color = component.BeforeColor;
-                    }
+
+                    if (layer.Color == original.AppliedColor)
+                        layer.Color = original.OriginalColor;
                 }
             }
+
+            _item.VisualsChanged(uid);
         }
     }
 }
