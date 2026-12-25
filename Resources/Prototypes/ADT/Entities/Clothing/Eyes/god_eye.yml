@@ -24,6 +24,9 @@
   - type: OrganGrantComponents
     components:
     - type: ADTGodEyeVision
+    - type: ADTRemovedInventorySlots
+      slots:
+      - eyes
     - type: SolutionScanner
     - type: ShowHealthBars
       damageContainers:
