@@ -260,6 +260,9 @@
     layers:
     - state: telebaton_off
       map: [ "enum.ToggleableVisuals.Layer" ]
+  - type: Tag
+    tags:
+    - ADTTelescopicBaton
   - type: Item
     size: Small
     sprite: /Textures/ADT/CMB/telebaton.rsi

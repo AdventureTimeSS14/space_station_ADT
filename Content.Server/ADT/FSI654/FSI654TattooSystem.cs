@@ -49,7 +49,8 @@ public sealed class FSI654TattooSystem : EntitySystem
         if (ent.Comp.RequireSameGang)
         {
             if (!TryComp<FSI654GangMemberComponent>(user, out var userGang) ||
-                userGang.GangId != ent.Comp.GangId)
+                userGang.GangId != ent.Comp.GangId ||
+                !userGang.IsLeader)
             {
                 _popup.PopupEntity(Loc.GetString("fsi654-tattoo-not-in-gang", ("gang", ent.Comp.GangName)), user, user);
                 args.Handled = true;

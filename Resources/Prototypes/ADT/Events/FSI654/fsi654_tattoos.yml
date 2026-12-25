@@ -28,7 +28,7 @@
     colorHex: "#5da9ff"
     charges: 4
     doAfterDuration: 5
-    requireSameGang: false
+    requireSameGang: true
 
 - type: entity
   parent: BaseItem
@@ -56,7 +56,7 @@
     colorHex: "#e0483e"
     charges: 5
     doAfterDuration: 5
-    requireSameGang: false
+    requireSameGang: true
 
 - type: entity
   parent: BaseItem
@@ -84,4 +84,4 @@
     colorHex: "#d4a64a"
     charges: 5
     doAfterDuration: 5
-    requireSameGang: false
+    requireSameGang: true
