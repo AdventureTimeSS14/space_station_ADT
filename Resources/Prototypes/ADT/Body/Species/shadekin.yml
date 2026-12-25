@@ -196,6 +196,8 @@
   components:
   - type: ADTBloodType
     species: Shadekin
+  - type: OrganTrauma
+    flashEyesDamage: 0.65
   - type: OnGhostAttemtpDamage # При суициде будет нормально наносится урон не удушением а кровотечением.
   - type: Butcherable
     spawned:

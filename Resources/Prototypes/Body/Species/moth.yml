@@ -177,6 +177,10 @@
     # ADT-Tweak-Start
     - type: ADTBloodType
       species: Moth
+    - type: FlashModifier
+      modifier: 2
+    - type: OrganTrauma
+      flashEyesDamage: 0.65
     # ADT-Tweak-End
     - type: Damageable
       damageModifierSet: Moth
