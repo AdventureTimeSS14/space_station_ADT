@@ -199,6 +199,16 @@ public abstract class SharedNightVisionSystem : EntitySystem
         _actions.SetToggled(item.Comp.Action, true);
     }
 
+    public void DisableDevices(EntityUid user)
+    {
+        var query = EntityQueryEnumerator<NightVisionItemComponent>();
+        while (query.MoveNext(out var uid, out var item))
+        {
+            if (item.User == user)
+                DisableNightVisionItem((uid, item), user, playSound: false);
+        }
+    }
+
     protected virtual void NightVisionChanged(Entity<NightVisionComponent> ent)
     {
     }
@@ -234,9 +244,13 @@ public abstract class SharedNightVisionSystem : EntitySystem
                 if (item.Comp.PreviousEffectPrototype != null)
                     nightVision.EffectPrototype = item.Comp.PreviousEffectPrototype.Value;
 
-                nightVision.Tint = item.Comp.PreviousTint;
-                nightVision.Overlay = item.Comp.PreviousOverlay;
-                Dirty(user.Value, nightVision);
+                if (wasActive)
+                {
+                    nightVision.Tint = item.Comp.PreviousTint;
+                    nightVision.Overlay = item.Comp.PreviousOverlay;
+                    Dirty(user.Value, nightVision);
+                }
+
                 RemCompDeferred<DamageEyesOnFlashedComponent>(user.Value);
             }
         }

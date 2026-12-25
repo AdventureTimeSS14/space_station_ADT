@@ -5,6 +5,7 @@ using Content.Shared.Item;
 using Content.Shared.Movement.Components;
 using Content.Shared.Movement.Events;
 using Content.Shared.Movement.Systems;
+using Content.Shared.PowerCell;
 
 namespace Content.Server.ADT.Movement.Systems;
 
@@ -13,6 +14,7 @@ public sealed class ADTBorgJetpackSystem : EntitySystem
     [Dependency] private SharedJetpackSystem _jetpack = default!;
     [Dependency] private AlertsSystem _alerts = default!;
     [Dependency] private ActionContainerSystem _actionContainer = default!;
+    [Dependency] private PowerCellSystem _powerCell = default!;
 
     public override void Initialize()
     {
@@ -30,11 +32,17 @@ public sealed class ADTBorgJetpackSystem : EntitySystem
         var query = EntityQueryEnumerator<ADTBorgJetpackComponent, JetpackComponent>();
         while (query.MoveNext(out var uid, out var borgJetpack, out var jetpack))
         {
-            if (!borgJetpack.PendingToggleActionCleanup)
+            if (borgJetpack.PendingToggleActionCleanup)
+            {
+                borgJetpack.PendingToggleActionCleanup = false;
+                TryRemoveToggleAction((uid, jetpack));
+            }
+
+            if (!HasComp<ActiveJetpackComponent>(uid))
                 continue;
 
-            borgJetpack.PendingToggleActionCleanup = false;
-            TryRemoveToggleAction((uid, jetpack));
+            if (borgJetpack.EnergyCost > 0f && !_powerCell.TryUseCharge(uid, borgJetpack.EnergyCost * frameTime))
+                _jetpack.SetEnabled(uid, jetpack, false, uid);
         }
     }
 

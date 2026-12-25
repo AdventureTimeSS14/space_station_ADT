@@ -5,6 +5,7 @@ using Content.Shared.Actions.Components;
 using Content.Shared.Actions.Events;
 using Content.Shared.Administration.Logs;
 using Content.Shared.ADT.Actions;
+using Content.Shared.ADT.Utility;
 using Content.Shared.Database;
 using Content.Shared.DoAfter;
 using Content.Shared.Hands;
@@ -378,8 +379,13 @@ public abstract partial class SharedActionsSystem : EntitySystem
         if (ent.Comp.RotateOnUse)
             _rotateToFace.TryFaceCoordinates(user, targetWorldPos);
 
+        // ADT-Tweak-Start
         if (!ValidateEntityTarget(user, target, ent))
+        {
+            args.Invalid = true;
             return;
+        }
+        // ADT-Tweak-End
 
         _adminLogger.Add(LogType.Action,
             $"{ToPrettyString(user):user} is performing the {Name(ent):action} action (provided by {ToPrettyString(args.Provider):provider}) targeted at {ToPrettyString(target):target}.");
@@ -398,11 +404,24 @@ public abstract partial class SharedActionsSystem : EntitySystem
         var user = args.User;
         var target = GetCoordinates(netTarget);
 
+        // ADT-Tweak-Start
+        if (!target.IsSafe())
+        {
+            args.Invalid = true;
+            return;
+        }
+        // ADT-Tweak-End
+
         if (ent.Comp.RotateOnUse)
             _rotateToFace.TryFaceCoordinates(user, _transform.ToMapCoordinates(target).Position);
 
+        // ADT-Tweak-Start
         if (!ValidateWorldTarget(user, target, ent))
+        {
+            args.Invalid = true;
             return;
+        }
+        // ADT-Tweak-End
 
         // if the client specified an entity it needs to be valid
         var targetEntity = GetEntity(args.Input.EntityTarget);

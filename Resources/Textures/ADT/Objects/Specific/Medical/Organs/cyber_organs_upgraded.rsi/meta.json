@@ -1,0 +1,34 @@
+{
+    "version": 1,
+    "license": "CC-BY-SA-3.0",
+    "copyright": "Taken from ss220-space/Paradise at master220, icons/obj/surgery.dmi",
+    "size": {
+        "x": 32,
+        "y": 32
+    },
+    "states": [
+        {
+            "name": "heart-on",
+            "delays": [
+                [
+                    0.4,
+                    0.2,
+                    0.4,
+                    0.2
+                ]
+            ]
+        },
+        {
+            "name": "heart-off"
+        },
+        {
+            "name": "liver"
+        },
+        {
+            "name": "lungs"
+        },
+        {
+            "name": "ears"
+        }
+    ]
+}

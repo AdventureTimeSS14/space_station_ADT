@@ -455,6 +455,11 @@
           min: 45
         reagent: Histamine
         amount: -5
+      # ADT-Tweak-Start
+      - !type:AdjustOrganDamage
+        category: Brain
+        amount: -0.05
+      # ADT-Tweak-End
       - !type:HealthChange
         conditions:
           # they gotta be in crit first
@@ -869,18 +874,34 @@
   metabolisms:
     Bloodstream:
       effects:
-        - !type:CureZombieInfection
+        - !type:ADTCureDiseases # ADT-Tweak
+          disease: ADTDiseaseZombie # ADT-Tweak
           conditions:
             - !type:ReagentCondition
               reagent: Ambuzol
-              min: 15
+              min: 10 # ADT-Tweak
+        # ADT-Tweak-Start
+        - !type:ADTCureZombie
+          conditions:
+          - !type:ReagentCondition
+            reagent: Ambuzol
+            min: 10
+        # ADT-Tweak-End
     Digestion:
       effects:
-        - !type:CureZombieInfection
+        - !type:ADTCureDiseases # ADT-Tweak
+          disease: ADTDiseaseZombie # ADT-Tweak
           conditions:
             - !type:ReagentCondition
               reagent: Ambuzol
-              min: 15
+              min: 10 # ADT-Tweak
+        # ADT-Tweak-Start
+        - !type:ADTCureZombie
+          conditions:
+          - !type:ReagentCondition
+            reagent: Ambuzol
+            min: 10
+        # ADT-Tweak-End
 
 - type: reagent
   id: AmbuzolPlus
@@ -892,21 +913,50 @@
   color: "#1274b5"
   metabolisms:
     Bloodstream:
+      metabolismRate: 0.01 # ADT-Tweak
       effects:
-        - !type:CureZombieInfection
-          innoculate: true
+        - !type:ADTCureDiseases # ADT-Tweak
+          disease: ADTDiseaseZombie # ADT-Tweak
           conditions:
             - !type:ReagentCondition
               reagent: AmbuzolPlus
               min: 5
+        # ADT-Tweak-Start
+        - !type:ADTCureZombie
+          conditions:
+          - !type:ReagentCondition
+            reagent: AmbuzolPlus
+            min: 5
+        - !type:ModifyStatusEffect
+          effectProto: ADTStatusEffectZombieProtection
+          time: 1800
+          conditions:
+          - !type:ReagentCondition
+            reagent: AmbuzolPlus
+            min: 5
+        # ADT-Tweak-End
     Digestion:
       effects:
-      - !type:CureZombieInfection
-        innoculate: true
+      - !type:ADTCureDiseases # ADT-Tweak
+        disease: ADTDiseaseZombie # ADT-Tweak
         conditions:
         - !type:ReagentCondition
           reagent: AmbuzolPlus
           min: 5
+      # ADT-Tweak-Start
+      - !type:ADTCureZombie
+        conditions:
+        - !type:ReagentCondition
+          reagent: AmbuzolPlus
+          min: 5
+      - !type:ModifyStatusEffect
+        effectProto: ADTStatusEffectZombieProtection
+        time: 1800
+        conditions:
+        - !type:ReagentCondition
+          reagent: AmbuzolPlus
+          min: 5
+      # ADT-Tweak-End
 
 - type: reagent
   id: PulpedBananaPeel
@@ -932,16 +982,23 @@
   color: "#0064C8"
   metabolisms:
     Bloodstream:
+      metabolismRate: 0.15 # ADT-Tweak
       effects:
         - !type:Satiate
           satiationType: Thirst
-          factor: 6
+          factor: 2 # ADT-Tweak
         - !type:ModifyBloodLevel
           conditions:
           - !type:MetabolizerTypeCondition
             type: [ Drask ]
             inverted: true
-          amount: 6
+          amount: 0.17 # ADT-Tweak
+        # ADT-Tweak-Start
+        - !type:EvenHealthChange
+          damage:
+            Brute: -0.17
+            Burn: -0.17
+        # ADT-Tweak-End
 
 
 - type: reagent
@@ -1012,6 +1069,11 @@
         effectProto: StatusEffectSeeingRainbow
         time: 15.0
         type: Remove
+      # ADT-Tweak-Start
+      - !type:AdjustOrganDamage
+        category: Brain
+        amount: -0.25
+      # ADT-Tweak-End
 
 - type: reagent
   id: TranexamicAcid
@@ -1187,6 +1249,14 @@
     Bloodstream:
       effects:
       - !type:EyeDamage
+      # ADT-Tweak-Start
+      - !type:AdjustOrganDamage
+        category: Eyes
+        amount: -1
+      - !type:AdjustOrganDamage
+        category: Ears
+        amount: -0.4
+      # ADT-Tweak-End
 
 - type: reagent
   id: Cognizine
@@ -1682,6 +1752,11 @@
         visualType: Medium
         messages: [ "mannitol-effect-enlightened" ]
         probability: 0.2
+      # ADT-Tweak-Start
+      - !type:AdjustOrganDamage
+        category: Brain
+        amount: -1.5
+      # ADT-Tweak-End
 
 - type: reagent
   id: Psicodine

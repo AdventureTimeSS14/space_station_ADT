@@ -47,7 +47,10 @@
     - WeaponDrozdBlueshield
     - WeaponTonfaBlueshield
     typeDropPlace: ThisPlace
-    typeDrop: Rocket
+    typeDrop: Portal
+  - type: Construction
+    graph: ADTBlueShieldVoucherTransforms
+    node: start
 
 - type: entity
   parent: BaseItem
@@ -72,7 +75,7 @@
     - WeaponR22Rodent
     - WeaponCentcomStockdegen
     typeDropPlace: ThisPlace
-    typeDrop: Rocket
+    typeDrop: Portal
 
 - type: entity
   parent: BaseItem
@@ -97,7 +100,7 @@
     - WeaponHoSMultiphase
     - WeaponHoSBat
     typeDropPlace: ThisPlace
-    typeDrop: Rocket
+    typeDrop: Portal
 
 - type: entity
   parent: BaseItem
@@ -146,7 +149,7 @@
     - ADTWeaponSecMk58
     - ADTWeaponLaserSecPistol
     typeDropPlace: ThisPlace
-    typeDrop: Rocket
+    typeDrop: Portal
 
 - type: entity
   parent: BaseItem
@@ -170,7 +173,8 @@
     - ADTClothingOuterHardsuitSyndie
     - ADTClothingModsuitBackSyndicate
     typeDropPlace: ThisPlace
-    typeDrop: Rocket
+    typeDrop: Portal
+    portal: ADTDeliveryPortalRed
 
 - type: entity
   parent: BaseItem
@@ -196,7 +200,8 @@
     - ADTClothingEliteHardsuitBackSyndicateCommander
     - ADTSyndicateCommanderModSet
     typeDropPlace: ThisPlace
-    typeDrop: Rocket
+    typeDrop: Portal
+    portal: ADTDeliveryPortalRed
 
 - type: entity
   parent: BaseItem
@@ -222,7 +227,8 @@
     - ADTClothingEliteHardsuitBackSyndicateMedic
     - ADTSyndicateMedicModSet
     typeDropPlace: ThisPlace
-    typeDrop: Rocket
+    typeDrop: Portal
+    portal: ADTDeliveryPortalRed
 
 - type: entity
   parent: BaseItem
@@ -246,7 +252,7 @@
     - ADTDeathSquadHardsuitSet
     - ADTCharonModSet
     typeDropPlace: ThisPlace
-    typeDrop: Rocket
+    typeDrop: Portal
 
 - type: entity
   parent: BaseItem
@@ -270,7 +276,7 @@
     - ADTERTLeaderHardsuitSet
     - ADTERTLeaderModSet
     typeDropPlace: ThisPlace
-    typeDrop: Rocket
+    typeDrop: Portal
 
 - type: entity
   parent: BaseItem
@@ -294,7 +300,7 @@
     - ADTERTSecurityHardsuitSet
     - ADTERTSecurityModSet
     typeDropPlace: ThisPlace
-    typeDrop: Rocket
+    typeDrop: Portal
 
 - type: entity
   parent: BaseItem
@@ -318,7 +324,7 @@
     - ADTERTEngineerHardsuitSet
     - ADTERTEngineerModSet
     typeDropPlace: ThisPlace
-    typeDrop: Rocket
+    typeDrop: Portal
 
 - type: entity
   parent: BaseItem
@@ -342,7 +348,7 @@
     - ADTERTMedicalHardsuitSet
     - ADTERTMedicalModSet
     typeDropPlace: ThisPlace
-    typeDrop: Rocket
+    typeDrop: Portal
 
 - type: entity
   parent: BaseItem
@@ -383,3 +389,24 @@
     typeDrop: Rocket
   - type: StaticPrice
     price: 400
+
+- type: entity
+  parent: BaseItem
+  id: ADTSuitStorageVoucher
+  name: suit voucher
+  description: Salvaged from a wrecked suit storage.
+  components:
+  - type: Sprite
+    sprite: ADT/Objects/Specific/Salvage/voucher.rsi
+    state: icon
+  - type: Item
+    size: Small
+  - type: ActivatableUI
+    key: enum.SuitStorageUiKey.Key
+  - type: UserInterface
+    interfaces:
+      enum.SuitStorageUiKey.Key:
+        type: SuitStorageBoundUserInterface
+  - type: SuitStorage
+    options: []
+    portal: ADTDeliveryPortal

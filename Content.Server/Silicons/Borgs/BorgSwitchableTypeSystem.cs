@@ -65,7 +65,12 @@ public sealed partial class BorgSwitchableTypeSystem : SharedBorgSwitchableTypeS
         if (ProtoMan.Resolve(ent.Comp.SelectedBorgType, out var previousPrototype))
         {
             if (previousPrototype.AddComponents is { } removeComponents)
+            // ADT-Tweak start
+            {
                 EntityManager.RemoveComponents(ent, removeComponents);
+                RestoreBaseComponents(ent, removeComponents);
+            }
+            // ADT-Tweak end
         }
 
         if (prototype.AddComponents is { } addComponents)

@@ -50,6 +50,12 @@ public sealed partial class MegafaunaSystem
         SubscribeLocalEvent<ADTMegafaunaAIComponent, MapInitEvent>(OnAIMapInit);
         SubscribeLocalEvent<ADTMegafaunaAIComponent, AttemptMeleeEvent>(OnAIAttemptMelee);
         SubscribeLocalEvent<ADTMegafaunaAIComponent, MeleeHitEvent>(OnAIMeleeHit);
+        SubscribeLocalEvent<MegafaunaComponent, ADTMegafaunaChargeTrampleAttemptEvent>(OnTrampleAttempt);
+    }
+
+    private void OnTrampleAttempt(Entity<MegafaunaComponent> ent, ref ADTMegafaunaChargeTrampleAttemptEvent args)
+    {
+        args.Cancelled = true;
     }
 
     private void OnAIMapInit(Entity<ADTMegafaunaAIComponent> ent, ref MapInitEvent args)

@@ -329,6 +329,15 @@
     - state: ratKingArmy
   - type: InstantAction
     event: !type:RatKingRaiseArmyActionEvent
+  # ADT-Tweak-Start
+  - type: ActionRequirements
+    failPopup: rat-king-army-in-container
+    failPopupType: SmallCaution
+    conditions:
+      Performer:
+      - !type:InContainerCondition
+        inverted: true
+  # ADT-Tweak-End
 
 - type: entity
   parent: BaseAction

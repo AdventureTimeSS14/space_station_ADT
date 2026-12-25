@@ -19,7 +19,7 @@ public sealed partial class RestrictedRangeComponent : Component
     public EntityUid BoundaryEntity;
     //ADT-tweak-start
 
-    [DataField]
+    [DataField, AutoNetworkedField]
     public string Texturepath = "/Textures/Parallaxes/noise.png";
     //ADT-tweak-end
 }

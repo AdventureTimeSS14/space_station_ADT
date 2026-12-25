@@ -29,6 +29,8 @@ public sealed partial class PlayerListControl : BoxContainer
 
     public Comparison<PlayerInfo>? Comparison;
     public Func<PlayerInfo, string, string>? OverrideText;
+    public Func<PlayerInfo, Color?>? BackgroundColorSelector; // ADT-Tweak
+    private Func<PlayerInfo, AHelpTag?>? _tagSelector; // ADT-Tweak
 
     public PlayerListControl()
     {
@@ -72,8 +74,8 @@ public sealed partial class PlayerListControl : BoxContainer
         _selectedPlayer = selectedPlayer;
 
         // update label text. Only required if there is some override (e.g. unread bwoink count).
-        if (OverrideText != null && args.Button.Children.FirstOrDefault()?.Children?.FirstOrDefault() is Label label)
-            label.Text = GetText(selectedPlayer);
+        if (OverrideText != null && args.Button.Children.FirstOrDefault() is PlayerListEntry entry)
+            entry.UpdateText(selectedPlayer, OverrideText); // ADT-Tweak
     }
 
     private void PlayerListItemKeyBindDown(GUIBoundKeyEventArgs? args, ListData? data)
@@ -91,7 +93,32 @@ public sealed partial class PlayerListControl : BoxContainer
     public void StopFiltering()
     {
         FilterLineEdit.Text = string.Empty;
+        // ADT-Tweak start
+        if (TagFilter.Visible)
+            TagFilter.SelectId(0);
+        FilterList();
+        // ADT-Tweak end
     }
+
+    // ADT-Tweak start
+    public void EnableTagFilter(Func<PlayerInfo, AHelpTag?> tagSelector)
+    {
+        _tagSelector = tagSelector;
+        TagFilter.AddItem(Loc.GetString("ahelp-tag-filter-all"), 0);
+        foreach (var tag in Enum.GetValues<AHelpTag>())
+            TagFilter.AddItem(Loc.GetString(tag.GetLocalizationKey()), (int) tag + 1);
+
+        TagFilter.Visible = true;
+        TagFilterSpacing.Visible = true;
+        FilterRow.Margin = new Thickness(0, 0, 0, 6);
+        TagFilter.SelectId(0);
+        TagFilter.OnItemSelected += selected =>
+        {
+            TagFilter.SelectId(selected.Id);
+            FilterList();
+        };
+    }
+    // ADT-Tweak end
 
     private void FilterList()
     {
@@ -104,6 +131,11 @@ public sealed partial class PlayerListControl : BoxContainer
             if (!string.IsNullOrEmpty(FilterLineEdit.Text)
                 && !displayName.ToLowerInvariant().Contains(FilterLineEdit.Text.Trim().ToLowerInvariant()))
                 continue;
+            // ADT-Tweak start
+            if (TagFilter.Visible && TagFilter.SelectedId > 0 &&
+                _tagSelector?.Invoke(info) != (AHelpTag) (TagFilter.SelectedId - 1))
+                continue;
+            // ADT-Tweak end
             _sortedPlayerList.Add(info);
         }
 
@@ -155,7 +187,7 @@ public sealed partial class PlayerListControl : BoxContainer
             return;
 
         var entry = new PlayerListEntry();
-        entry.Setup(info, OverrideText);
+        entry.Setup(info, OverrideText, BackgroundColorSelector?.Invoke(info)); // ADT-Tweak
         entry.OnPinStatusChanged += _ =>
         {
             FilterList();

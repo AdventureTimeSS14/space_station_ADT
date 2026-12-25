@@ -20,7 +20,6 @@
     socks: ADTClothingUnderwearSocksComfyGrey
   storage:
     back:
-    - PillAmbuzolPlus
     - ADTWeaponChainsword
     - FoodSnackNutribrick
     - FoodSnackNutribrick
@@ -56,7 +55,6 @@
   storage:
     back:
     - JawsOfLife
-    - PillAmbuzolPlus
     - ADTWeaponChainsword
     - FoodSnackNutribrick
     - FoodSnackNutribrick
