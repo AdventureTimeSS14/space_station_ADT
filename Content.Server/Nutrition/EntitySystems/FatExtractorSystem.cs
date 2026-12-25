@@ -116,9 +116,14 @@ public sealed partial class FatExtractorSystem : EntitySystem
 
         Entity<SatiationComponent> entity = (firstEntity, satiation);
 
-        if (_satiation.GetValueOrNull(entity, SatiationSystem.Hunger) < component.NutritionPerSecond &&
+        // ADT-Tweak-Start
+        if (_satiation.GetValueOrNull(entity, SatiationSystem.Hunger) is not { } hunger)
+            return false;
+
+        if (hunger < component.NutritionPerSecond &&
             !_emag.CheckFlag(uid, EmagType.Interaction))
             return false;
+        // ADT-Tweak-End
 
         if (_satiation.IsValueInRange(entity, SatiationSystem.Hunger, below: component.MinHungerThreshold) &&
             !HasComp<EmaggedComponent>(uid))

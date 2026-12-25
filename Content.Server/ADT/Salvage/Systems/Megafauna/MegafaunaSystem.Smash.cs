@@ -75,6 +75,13 @@ public sealed partial class MegafaunaSystem
         _smashTargets.Clear();
         CollectSmashTargets(ent.Owner, origin, direction, mask, reach);
 
+        if (ent.Comp.SmashWidth > 0f && _smashTargets.Count == 0)
+        {
+            var side = new Vector2(-direction.Y, direction.X) * ent.Comp.SmashWidth;
+            CollectSmashTargets(ent.Owner, new MapCoordinates(origin.Position + side, origin.MapId), direction, mask, reach);
+            CollectSmashTargets(ent.Owner, new MapCoordinates(origin.Position - side, origin.MapId), direction, mask, reach);
+        }
+
         if (Math.Abs(direction.X) >= SmashCardinalThreshold && Math.Abs(direction.Y) >= SmashCardinalThreshold)
         {
             CollectSmashTargets(ent.Owner, origin, new Vector2(Math.Sign(direction.X), 0f), mask, reach);
@@ -123,7 +130,7 @@ public sealed partial class MegafaunaSystem
             if (HasComp<MobStateComponent>(hit) || !HasComp<DamageableComponent>(hit))
                 continue;
 
-            if (IsWall(hit))
+            if (!CanBreak(uid, hit))
                 continue;
 
             _smashTargets.Add(hit, result.HitPos);

@@ -41,6 +41,7 @@
         - id: Gauze
         - id: PillCanisterIron
         - id: PillCanisterCopper
+        - id: ADTMedicalSplint # ADT-Tweak
 
 - type: entity
   id: MedkitToxinFilled
@@ -98,6 +99,7 @@
         - id: MedicatedSuture
         - id: RegenerativeMesh
         # ADT Tweak start
+        - id: ADTMedicalSplint
         - id: BurnAutoInjector
         - id: BruteAutoInjector
         - id: RadAutoInjector
@@ -125,6 +127,8 @@
         - id: ADTStimulantAutoInjector #Дезоко и диловен
         # - id: SyringeSaline
         - id: ADTHemostasisAutoInjector #Пополняет кровь
+        - id: ADTNanocalciumAutoInjector
+        - id: ADTMedicalSplint
         # ADT Tweak End
         - id: BruteAutoInjector
         - id: BurnAutoInjector

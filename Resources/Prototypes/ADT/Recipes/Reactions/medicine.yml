@@ -375,18 +375,6 @@
     ADTSalbutamol: 4
 
 - type: reaction
-  id: ADTMitocholide
-  reactants:
-    Cryoxadone:
-      amount: 1
-    Plasma:
-      amount: 1
-    Carbon:
-      amount: 1
-  products:
-    ADTMitocholide: 3
-
-- type: reaction
   id: ADTCalomel
   minTemp: 373
   reactants:
@@ -418,3 +406,27 @@
       amount: 2
   products:
     RegenerativeJelly: 1
+
+- type: reaction
+  id: ADTSynthflesh
+  reactants:
+    Blood:
+      amount: 1
+    Carbon:
+      amount: 1
+    Bicaridine:
+      amount: 1
+  products:
+    ADTSynthflesh: 3
+
+- type: reaction
+  id: ADTSanguinius
+  reactants:
+    Omnizine:
+      amount: 1
+    Iron:
+      amount: 2
+    ADTSynthflesh:
+      amount: 2
+  products:
+    ADTSanguinius: 5
