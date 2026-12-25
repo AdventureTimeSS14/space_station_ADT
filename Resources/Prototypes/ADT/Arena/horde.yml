@@ -1,0 +1,1285 @@
+- type: entity
+  parent:
+  - AppearanceHuman
+  - BaseSpeciesMob
+  id: ADTArenaHordeSurvivor
+  name: survivor
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  abstract: true
+  id: ADTArenaHordeEnemyBase
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Mobs
+    noRot: true
+  - type: Appearance
+  - type: Physics
+    bodyType: Dynamic
+    fixedRotation: true
+  - type: TileFrictionModifier
+    modifier: 0
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.25
+        density: 20
+        mask:
+        - MobMask
+        layer:
+        - MobLayer
+  - type: Tag
+    tags:
+    - HideContextMenu
+  - type: ADTArenaHordeEnemy
+
+- type: entity
+  parent: ADTArenaHordeEnemyBase
+  id: ADTArenaHordeRoach
+  name: roach
+  components:
+  - type: Sprite
+    sprite: Mobs/Animals/cockroach.rsi
+    state: cockroach
+  - type: ADTArenaHordeEnemy
+    health: 6
+    speed: 2.3
+    damage: 3
+    xp: 1
+    radius: 0.2
+
+- type: entity
+  parent: ADTArenaHordeEnemyBase
+  id: ADTArenaHordeRat
+  name: rat
+  components:
+  - type: Sprite
+    sprite: Mobs/Animals/rat.rsi
+    state: rat-moving
+  - type: ADTArenaHordeEnemy
+    health: 9
+    speed: 2.7
+    damage: 4
+    xp: 1
+    radius: 0.22
+
+- type: entity
+  parent: ADTArenaHordeEnemyBase
+  id: ADTArenaHordeCarp
+  name: space carp
+  components:
+  - type: Sprite
+    sprite: Mobs/Aliens/Carps/space.rsi
+    layers:
+    - state: alive
+    - state: mouth
+      shader: unshaded
+  - type: ADTArenaHordeEnemy
+    health: 20
+    speed: 2.5
+    damage: 7
+    xp: 2
+    radius: 0.3
+
+- type: entity
+  parent: ADTArenaHordeEnemyBase
+  id: ADTArenaHordeSpider
+  name: space spider
+  components:
+  - type: Sprite
+    sprite: Mobs/Animals/spacespider.rsi
+    layers:
+    - state: spacespider
+    - state: glow
+      shader: unshaded
+  - type: ADTArenaHordeEnemy
+    health: 15
+    speed: 3.4
+    damage: 6
+    xp: 2
+    radius: 0.25
+
+- type: entity
+  parent: ADTArenaHordeEnemyBase
+  id: ADTArenaHordeSlime
+  name: slime
+  components:
+  - type: Sprite
+    sprite: Mobs/Aliens/slimes.rsi
+    state: green_adult_slime
+  - type: ADTArenaHordeEnemy
+    health: 40
+    speed: 1.6
+    damage: 8
+    xp: 4
+    radius: 0.3
+    knockbackResistance: 0.3
+
+- type: entity
+  parent: ADTArenaHordeEnemyBase
+  id: ADTArenaHordeHivebot
+  name: hivebot
+  components:
+  - type: Sprite
+    sprite: Mobs/Aliens/hivebot.rsi
+    state: basic
+  - type: ADTArenaHordeEnemy
+    health: 50
+    speed: 2.1
+    damage: 10
+    xp: 5
+    radius: 0.3
+    knockbackResistance: 0.4
+
+- type: entity
+  parent: ADTArenaHordeEnemyBase
+  id: ADTArenaHordeFlesh
+  name: flesh golem
+  components:
+  - type: Sprite
+    sprite: Mobs/Aliens/flesh.rsi
+    state: golem
+  - type: ADTArenaHordeEnemy
+    health: 72
+    speed: 1.7
+    damage: 12
+    xp: 6
+    radius: 0.35
+    knockbackResistance: 0.6
+
+- type: entity
+  parent: ADTArenaHordeEnemyBase
+  id: ADTArenaHordeRunner
+  name: xeno runner
+  components:
+  - type: Sprite
+    sprite: Mobs/Aliens/Xenos/runner.rsi
+    state: running
+    scale: 0.7, 0.7
+  - type: ADTArenaHordeEnemy
+    health: 50
+    speed: 3.7
+    damage: 12
+    xp: 5
+    radius: 0.3
+
+- type: entity
+  parent: ADTArenaHordeEnemyBase
+  id: ADTArenaHordeDrone
+  name: xeno drone
+  components:
+  - type: Sprite
+    sprite: Mobs/Aliens/Xenos/drone.rsi
+    state: running
+    scale: 0.85, 0.85
+  - type: ADTArenaHordeEnemy
+    health: 100
+    speed: 2.4
+    damage: 15
+    xp: 9
+    radius: 0.35
+    knockbackResistance: 0.5
+
+- type: entity
+  parent: ADTArenaHordeEnemyBase
+  id: ADTArenaHordeRatKing
+  name: rat king
+  components:
+  - type: Sprite
+    sprite: Mobs/Animals/regalrat.rsi
+    layers:
+    - state: regalrat
+    - state: eyes
+      shader: unshaded
+    scale: 1.6, 1.6
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.45
+        density: 80
+        mask:
+        - MobMask
+        layer:
+        - MobLayer
+  - type: ADTArenaHordeEnemy
+    health: 450
+    speed: 2.1
+    damage: 10
+    xp: 60
+    radius: 0.45
+    boss: true
+    banner: adt-arena-horde-banner-rat-king
+
+- type: entity
+  parent: ADTArenaHordeEnemyBase
+  id: ADTArenaHordePraetorian
+  name: xeno praetorian
+  components:
+  - type: Sprite
+    sprite: Mobs/Aliens/Xenos/praetorian.rsi
+    state: running
+    scale: 1.1, 1.1
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.55
+        density: 80
+        mask:
+        - MobMask
+        layer:
+        - MobLayer
+  - type: ADTArenaHordeEnemy
+    health: 1300
+    speed: 2.4
+    damage: 20
+    xp: 150
+    radius: 0.55
+    boss: true
+    banner: adt-arena-horde-banner-praetorian
+
+- type: entity
+  parent: ADTArenaHordeEnemyBase
+  id: ADTArenaHordeAbomination
+  name: abomination
+  components:
+  - type: Sprite
+    sprite: Mobs/Demons/abomination.rsi
+    state: abomination
+    scale: 1.8, 1.8
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.6
+        density: 80
+        mask:
+        - MobMask
+        layer:
+        - MobLayer
+  - type: ADTArenaHordeEnemy
+    health: 3200
+    speed: 2.6
+    damage: 25
+    xp: 300
+    radius: 0.6
+    boss: true
+    banner: adt-arena-horde-banner-abomination
+
+- type: entity
+  abstract: true
+  id: ADTArenaHordeFloatingBase
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Physics
+    bodyType: Kinematic
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.1
+        hard: false
+  - type: Tag
+    tags:
+    - HideContextMenu
+
+- type: entity
+  abstract: true
+  parent: ADTArenaHordeFloatingBase
+  id: ADTArenaHordePickupBase
+  components:
+  - type: Sprite
+    drawdepth: Items
+    noRot: true
+  - type: ADTArenaHordePickup
+
+- type: entity
+  parent: ADTArenaHordePickupBase
+  id: ADTArenaHordeGemSmall
+  name: experience shard
+  components:
+  - type: Sprite
+    sprite: Objects/Materials/Shards/crystal.rsi
+    state: shard1
+    color: "#5fa8ff"
+    scale: 0.7, 0.7
+
+- type: entity
+  parent: ADTArenaHordePickupBase
+  id: ADTArenaHordeGemMedium
+  name: experience shard
+  components:
+  - type: Sprite
+    sprite: Objects/Materials/Shards/crystal.rsi
+    state: shard2
+    color: "#6ee06e"
+    scale: 0.85, 0.85
+
+- type: entity
+  parent: ADTArenaHordePickupBase
+  id: ADTArenaHordeGemLarge
+  name: experience shard
+  components:
+  - type: Sprite
+    sprite: Objects/Materials/Shards/crystal.rsi
+    state: shard3
+    color: "#ff5a5a"
+  - type: PointLight
+    radius: 1.5
+    energy: 1
+    color: "#ff5a5a"
+
+- type: entity
+  parent: ADTArenaHordePickupBase
+  id: ADTArenaHordeHeal
+  name: first aid kit
+  components:
+  - type: Sprite
+    sprite: Objects/Specific/Medical/firstaidkits.rsi
+    state: firstaid
+  - type: ADTArenaHordePickup
+    kind: Heal
+
+- type: entity
+  parent: ADTArenaHordePickupBase
+  id: ADTArenaHordeMagnet
+  name: telecrystal
+  components:
+  - type: Sprite
+    sprite: Objects/Specific/Syndicate/telecrystal.rsi
+    state: telecrystal
+  - type: PointLight
+    radius: 1.5
+    energy: 1.5
+    color: "#ff4040"
+  - type: ADTArenaHordePickup
+    kind: Magnet
+
+- type: entity
+  abstract: true
+  parent: ADTArenaHordeFloatingBase
+  id: ADTArenaHordeProjectileBase
+  components:
+  - type: Sprite
+    drawdepth: Effects
+    noRot: false
+  - type: ADTArenaHordeProjectile
+
+- type: entity
+  parent: ADTArenaHordeProjectileBase
+  id: ADTArenaHordeBoltProjectile
+  name: pulse bolt
+  components:
+  - type: Sprite
+    sprite: Objects/Weapons/Guns/Projectiles/projectiles_tg.rsi
+    layers:
+    - state: omnilaser
+      shader: unshaded
+  - type: ADTArenaHordeProjectile
+    radius: 0.3
+
+- type: entity
+  parent: ADTArenaHordeProjectileBase
+  id: ADTArenaHordeShardProjectile
+  name: glass shard
+  components:
+  - type: Sprite
+    sprite: Objects/Weapons/Guns/Projectiles/projectiles2.rsi
+    layers:
+    - state: shard
+  - type: ADTArenaHordeProjectile
+    radius: 0.25
+
+- type: entity
+  id: ADTArenaHordeOrbitVisual
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Effects
+    noRot: false
+    sprite: Objects/Tools/wrench.rsi
+    state: icon
+
+- type: entity
+  id: ADTArenaHordeAuraVisual
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: FloorObjects
+    noRot: true
+    layers:
+    - sprite: Effects/chronofield.rsi
+      state: chronofield
+      shader: unshaded
+      color: "#6fd0ff55"
+
+- type: entity
+  id: ADTArenaHordeLightningEffect
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: TimedDespawn
+    lifetime: 0.25
+  - type: Sprite
+    drawdepth: Effects
+    noRot: true
+    offset: 0, 0.75
+    scale: 1, 1.5
+    layers:
+    - sprite: Effects/lightning.rsi
+      state: lightning_3
+      shader: unshaded
+  - type: PointLight
+    radius: 2
+    energy: 2
+    color: "#b8dcff"
+  - type: Tag
+    tags:
+    - HideContextMenu
+
+- type: entity
+  id: ADTArenaHordeExplosionEffect
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: TimedDespawn
+    lifetime: 0.45
+  - type: Sprite
+    drawdepth: Effects
+    noRot: true
+    layers:
+    - sprite: Effects/explosion.rsi
+      state: explosionfast
+      shader: unshaded
+  - type: PointLight
+    radius: 3
+    energy: 2
+    color: "#ffa040"
+  - type: ADTArenaHordeScale
+  - type: Tag
+    tags:
+    - HideContextMenu
+
+- type: entity
+  id: ADTArenaHordeBombPrimed
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: TimedDespawn
+    lifetime: 0.5
+  - type: Sprite
+    drawdepth: Items
+    noRot: true
+    sprite: Objects/Weapons/Bombs/pipebomb.rsi
+    state: primed
+  - type: Tag
+    tags:
+    - HideContextMenu
+
+- type: entity
+  parent: ADTArenaHordeEnemyBase
+  id: ADTArenaHordeSlurva
+  name: slurva
+  components:
+  - type: Sprite
+    sprite: Mobs/Aliens/Argocyte/argocyte_common.rsi
+    state: slurva
+  - type: ADTArenaHordeEnemy
+    health: 14
+    speed: 2.4
+    damage: 5
+    xp: 1
+    radius: 0.25
+
+- type: entity
+  parent: ADTArenaHordeEnemyBase
+  id: ADTArenaHordeSkitter
+  name: skitter
+  components:
+  - type: Sprite
+    sprite: Mobs/Aliens/Argocyte/argocyte_common.rsi
+    state: skitter
+  - type: ADTArenaHordeEnemy
+    health: 10
+    speed: 3.8
+    damage: 4
+    xp: 1
+    radius: 0.2
+
+- type: entity
+  parent: ADTArenaHordeEnemyBase
+  id: ADTArenaHordeSwiper
+  name: swiper
+  components:
+  - type: Sprite
+    sprite: Mobs/Aliens/Argocyte/argocyte_common.rsi
+    state: swiper
+  - type: ADTArenaHordeEnemy
+    health: 26
+    speed: 2.9
+    damage: 8
+    xp: 2
+    radius: 0.25
+
+- type: entity
+  parent: ADTArenaHordeEnemyBase
+  id: ADTArenaHordeMolder
+  name: molder
+  components:
+  - type: Sprite
+    sprite: Mobs/Aliens/Argocyte/argocyte_common.rsi
+    state: molder
+  - type: ADTArenaHordeEnemy
+    health: 40
+    speed: 2.0
+    damage: 9
+    xp: 3
+    radius: 0.28
+    knockbackResistance: 0.3
+
+- type: entity
+  parent: ADTArenaHordeEnemyBase
+  id: ADTArenaHordePouncer
+  name: pouncer
+  components:
+  - type: Sprite
+    sprite: Mobs/Aliens/Argocyte/argocyte_common.rsi
+    state: pouncer
+  - type: ADTArenaHordeEnemy
+    health: 34
+    speed: 3.6
+    damage: 10
+    xp: 3
+    radius: 0.25
+
+- type: entity
+  parent: ADTArenaHordeEnemyBase
+  id: ADTArenaHordeGlider
+  name: glider
+  components:
+  - type: Sprite
+    sprite: Mobs/Aliens/Argocyte/argocyte_common.rsi
+    state: glider
+  - type: ADTArenaHordeEnemy
+    health: 30
+    speed: 3.2
+    damage: 8
+    xp: 3
+    radius: 0.25
+
+- type: entity
+  parent: ADTArenaHordeEnemyBase
+  id: ADTArenaHordeBarrier
+  name: barrier
+  components:
+  - type: Sprite
+    sprite: Mobs/Aliens/Argocyte/argocyte_common.rsi
+    state: barrier
+  - type: ADTArenaHordeEnemy
+    health: 120
+    speed: 1.5
+    damage: 8
+    xp: 6
+    radius: 0.35
+    knockbackResistance: 0.8
+
+- type: entity
+  parent: ADTArenaHordeEnemyBase
+  id: ADTArenaHordeHarvester
+  name: harvester
+  components:
+  - type: Sprite
+    sprite: Mobs/Aliens/Argocyte/argocyte_common.rsi
+    state: harvester
+  - type: ADTArenaHordeEnemy
+    health: 85
+    speed: 2.6
+    damage: 14
+    xp: 7
+    radius: 0.3
+    knockbackResistance: 0.5
+
+- type: entity
+  parent: ADTArenaHordeEnemyBase
+  id: ADTArenaHordeCrawler
+  name: crawler
+  components:
+  - type: Sprite
+    sprite: Mobs/Aliens/Argocyte/argocyte_common.rsi
+    state: crawler
+  - type: ADTArenaHordeEnemy
+    health: 110
+    speed: 2.2
+    damage: 16
+    xp: 8
+    radius: 0.3
+    knockbackResistance: 0.5
+
+- type: entity
+  parent: ADTArenaHordeEnemyBase
+  id: ADTArenaHordeEnforcer
+  name: enforcer
+  components:
+  - type: Sprite
+    sprite: Mobs/Aliens/Argocyte/argocyte_common.rsi
+    state: enforcer
+  - type: ADTArenaHordeEnemy
+    health: 220
+    speed: 2.3
+    damage: 20
+    xp: 15
+    radius: 0.38
+    knockbackResistance: 0.7
+
+- type: entity
+  parent: ADTArenaHordeEnemyBase
+  id: ADTArenaHordeFounder
+  name: founder
+  components:
+  - type: Sprite
+    sprite: Mobs/Aliens/Argocyte/argocyte_large.rsi
+    state: founder
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.6
+        density: 80
+        mask:
+        - MobMask
+        layer:
+        - MobLayer
+  - type: ADTArenaHordeEnemy
+    health: 1800
+    speed: 2.3
+    damage: 22
+    xp: 150
+    radius: 0.6
+    boss: true
+    banner: adt-arena-horde-banner-founder
+
+- type: entity
+  parent: ADTArenaHordeEnemyBase
+  id: ADTArenaHordeLeviathing
+  name: leviathing
+  components:
+  - type: Sprite
+    sprite: Mobs/Aliens/Argocyte/argocyte_large.rsi
+    state: leviathing
+    scale: 1.5, 1.5
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.8
+        density: 80
+        mask:
+        - MobMask
+        layer:
+        - MobLayer
+  - type: ADTArenaHordeEnemy
+    health: 5000
+    speed: 2.2
+    damage: 32
+    xp: 400
+    radius: 0.8
+    boss: true
+    banner: adt-arena-horde-banner-leviathing
+
+- type: entity
+  parent: ADTArenaHordeProjectileBase
+  id: ADTArenaHordeDiskProjectile
+  name: nuclear authentication disk
+  components:
+  - type: Sprite
+    sprite: Objects/Misc/nukedisk.rsi
+    layers:
+    - state: icon
+  - type: ADTArenaHordeProjectile
+    radius: 0.35
+
+- type: entity
+  id: ADTArenaHordeFlameEffect
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: TimedDespawn
+    lifetime: 0.3
+  - type: Sprite
+    drawdepth: Effects
+    noRot: true
+    layers:
+    - sprite: Effects/fire.rsi
+      state: fire
+      shader: unshaded
+  - type: Tag
+    tags:
+    - HideContextMenu
+
+- type: entity
+  id: ADTArenaHordeTurretEntity
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Mobs
+    noRot: true
+    sprite: Objects/Weapons/Guns/Turrets/turrets.rsi
+    state: syndie_lethal
+  - type: Tag
+    tags:
+    - HideContextMenu
+
+- type: soundCollection
+  id: ADTArenaHordeMusic
+  files:
+  - /Audio/Lobby/thunderdome.ogg
+  - /Audio/Lobby/lasers_rip_apart_the_bulkhead.ogg
+  - /Audio/Lobby/singuloose.ogg
+  - /Audio/Lobby/atomicamnesiammx.ogg
+  - /Audio/Lobby/every_light_is_blinking_at_once.ogg
+  - /Audio/Lobby/space_asshole.ogg
+  - /Audio/Lobby/the_wizard.ogg
+  - /Audio/StationEvents/running_out.ogg
+  - /Audio/StationEvents/blatantly_nuclear.ogg
+  - /Audio/StationEvents/sound_station_14.ogg
+
+- type: arenaHordeUpgrade
+  id: ADTArenaHordeBolt
+  name: adt-arena-horde-upgrade-bolt
+  description: adt-arena-horde-upgrade-bolt-desc
+  icon:
+    sprite: Objects/Weapons/Guns/Battery/disabler.rsi
+    state: icon
+  weapon: Bolt
+  maxLevel: 7
+  damage: 10
+  damagePerLevel: 0.3
+  cooldown: 1
+  cooldownPerLevel: 0.06
+  amountLevels: [ 3, 5, 7 ]
+  pierceLevels: [ 6 ]
+  speed: 11
+  range: 8
+  duration: 1.2
+  knockback: 0.4
+  projectile: ADTArenaHordeBoltProjectile
+  sound:
+    path: /Audio/Weapons/Guns/Gunshots/taser2.ogg
+    params:
+      volume: -8
+
+- type: arenaHordeUpgrade
+  id: ADTArenaHordeShards
+  name: adt-arena-horde-upgrade-shards
+  description: adt-arena-horde-upgrade-shards-desc
+  icon:
+    sprite: Objects/Materials/Shards/shard.rsi
+    state: shard1
+  weapon: Shards
+  maxLevel: 7
+  damage: 8
+  damagePerLevel: 0.25
+  cooldown: 0.8
+  cooldownPerLevel: 0.05
+  amountLevels: [ 2, 4, 6 ]
+  pierce: 2
+  pierceLevels: [ 5 ]
+  speed: 13
+  duration: 0.9
+  knockback: 0.3
+  projectile: ADTArenaHordeShardProjectile
+  sound:
+    path: /Audio/Effects/toss.ogg
+    params:
+      volume: -6
+
+- type: arenaHordeUpgrade
+  id: ADTArenaHordeOrbit
+  name: adt-arena-horde-upgrade-orbit
+  description: adt-arena-horde-upgrade-orbit-desc
+  icon:
+    sprite: Objects/Tools/wrench.rsi
+    state: icon
+  weapon: Orbit
+  maxLevel: 7
+  damage: 9
+  damagePerLevel: 0.25
+  amount: 2
+  amountLevels: [ 3, 5, 7 ]
+  area: 1.6
+  areaPerLevel: 0.08
+  speed: 3.2
+  knockback: 0.25
+
+- type: arenaHordeUpgrade
+  id: ADTArenaHordeAura
+  name: adt-arena-horde-upgrade-aura
+  description: adt-arena-horde-upgrade-aura-desc
+  icon:
+    sprite: Effects/chronofield.rsi
+    state: chronofield
+  weapon: Aura
+  maxLevel: 6
+  damage: 3
+  damagePerLevel: 0.35
+  cooldown: 0.5
+  area: 1.7
+  areaPerLevel: 0.12
+  knockback: 0.15
+
+- type: arenaHordeUpgrade
+  id: ADTArenaHordeBomb
+  name: adt-arena-horde-upgrade-bomb
+  description: adt-arena-horde-upgrade-bomb-desc
+  icon:
+    sprite: Objects/Weapons/Bombs/pipebomb.rsi
+    state: icon
+  weapon: Bomb
+  maxLevel: 7
+  damage: 18
+  damagePerLevel: 0.3
+  cooldown: 2.6
+  cooldownPerLevel: 0.06
+  amountLevels: [ 3, 5, 7 ]
+  area: 1.3
+  areaPerLevel: 0.1
+  range: 7
+  knockback: 0.9
+  effect: ADTArenaHordeExplosionEffect
+  sound:
+    path: /Audio/Effects/explosion_small1.ogg
+    params:
+      volume: -4
+
+- type: arenaHordeUpgrade
+  id: ADTArenaHordeLightning
+  name: adt-arena-horde-upgrade-lightning
+  description: adt-arena-horde-upgrade-lightning-desc
+  icon:
+    sprite: Structures/Power/Generation/Tesla/coil.rsi
+    state: coil
+  weapon: Lightning
+  maxLevel: 7
+  damage: 16
+  damagePerLevel: 0.3
+  cooldown: 2.2
+  cooldownPerLevel: 0.06
+  amount: 2
+  amountLevels: [ 2, 4, 6 ]
+  range: 7
+  knockback: 0.2
+  effect: ADTArenaHordeLightningEffect
+  sound:
+    path: /Audio/Effects/Lightning/lightningshock.ogg
+    params:
+      volume: -6
+
+- type: arenaHordeUpgrade
+  id: ADTArenaHordeMight
+  name: adt-arena-horde-upgrade-might
+  description: adt-arena-horde-upgrade-might-desc
+  icon:
+    sprite: Objects/Specific/Medical/medipen.rsi
+    state: stimpen
+  passive: Might
+  value: 0.1
+
+- type: arenaHordeUpgrade
+  id: ADTArenaHordeHaste
+  name: adt-arena-horde-upgrade-haste
+  description: adt-arena-horde-upgrade-haste-desc
+  icon:
+    sprite: Objects/Consumable/Drinks/energy_drink.rsi
+    state: icon
+  passive: Haste
+  value: 0.07
+
+- type: arenaHordeUpgrade
+  id: ADTArenaHordeArea
+  name: adt-arena-horde-upgrade-area
+  description: adt-arena-horde-upgrade-area-desc
+  icon:
+    sprite: Objects/Misc/stock_parts.rsi
+    state: subspace_amplifier
+  passive: Area
+  value: 0.1
+
+- type: arenaHordeUpgrade
+  id: ADTArenaHordeSpeed
+  name: adt-arena-horde-upgrade-speed
+  description: adt-arena-horde-upgrade-speed-desc
+  icon:
+    sprite: Clothing/Shoes/Boots/speedboots.rsi
+    state: icon
+  passive: Speed
+  value: 0.08
+
+- type: arenaHordeUpgrade
+  id: ADTArenaHordeMagnetBelt
+  name: adt-arena-horde-upgrade-magnet
+  description: adt-arena-horde-upgrade-magnet-desc
+  icon:
+    sprite: Clothing/Belt/utility.rsi
+    state: icon
+  passive: Magnet
+  value: 0.35
+
+- type: arenaHordeUpgrade
+  id: ADTArenaHordeArmor
+  name: adt-arena-horde-upgrade-armor
+  description: adt-arena-horde-upgrade-armor-desc
+  icon:
+    sprite: Clothing/OuterClothing/Vests/vest.rsi
+    state: icon
+  passive: Armor
+  value: 1
+
+- type: arenaHordeUpgrade
+  id: ADTArenaHordeRegen
+  name: adt-arena-horde-upgrade-regen
+  description: adt-arena-horde-upgrade-regen-desc
+  icon:
+    sprite: Objects/Specific/Medical/medipen.rsi
+    state: medipen
+  passive: Regen
+  value: 0.25
+
+- type: arenaHordeUpgrade
+  id: ADTArenaHordeAmount
+  name: adt-arena-horde-upgrade-amount
+  description: adt-arena-horde-upgrade-amount-desc
+  icon:
+    sprite: Objects/Misc/stock_parts.rsi
+    state: quadratic_capacitor
+  passive: Amount
+  maxLevel: 2
+  value: 1
+
+- type: arenaHordeUpgrade
+  id: ADTArenaHordeGrowth
+  name: adt-arena-horde-upgrade-growth
+  description: adt-arena-horde-upgrade-growth-desc
+  icon:
+    sprite: Objects/Misc/stock_parts.rsi
+    state: rom1
+  passive: Growth
+  value: 0.1
+
+- type: arenaHordeUpgrade
+  id: ADTArenaHordeFlame
+  name: adt-arena-horde-upgrade-flame
+  description: adt-arena-horde-upgrade-flame-desc
+  icon:
+    sprite: ADT/Objects/Weapons/Guns/Flamethrower/makeshift_flamethrower.rsi
+    state: icon
+  weapon: Flame
+  maxLevel: 7
+  damage: 5
+  damagePerLevel: 0.3
+  cooldown: 0.4
+  cooldownPerLevel: 0.04
+  area: 2.2
+  areaPerLevel: 0.1
+  knockback: 0.1
+  effect: ADTArenaHordeFlameEffect
+  sound:
+    path: /Audio/Items/welder.ogg
+    params:
+      volume: -12
+
+- type: arenaHordeUpgrade
+  id: ADTArenaHordeTurret
+  name: adt-arena-horde-upgrade-turret
+  description: adt-arena-horde-upgrade-turret-desc
+  icon:
+    sprite: Objects/Weapons/Guns/Turrets/turrets.rsi
+    state: syndie_lethal
+  weapon: Turret
+  maxLevel: 7
+  damage: 8
+  damagePerLevel: 0.25
+  cooldown: 9
+  cooldownPerLevel: 0.05
+  amountLevels: [ 4, 7 ]
+  pierceLevels: [ 6 ]
+  interval: 0.6
+  duration: 6
+  speed: 12
+  range: 7
+  knockback: 0.2
+  turret: ADTArenaHordeTurretEntity
+  projectile: ADTArenaHordeBoltProjectile
+  sound:
+    path: /Audio/Weapons/Guns/Gunshots/gun_sentry.ogg
+    params:
+      volume: -10
+
+- type: arenaHordeUpgrade
+  id: ADTArenaHordeBoomerang
+  name: adt-arena-horde-upgrade-boomerang
+  description: adt-arena-horde-upgrade-boomerang-desc
+  icon:
+    sprite: Objects/Misc/nukedisk.rsi
+    state: icon
+  weapon: Boomerang
+  maxLevel: 7
+  damage: 12
+  damagePerLevel: 0.3
+  cooldown: 1.6
+  cooldownPerLevel: 0.05
+  amountLevels: [ 3, 5, 7 ]
+  speed: 9
+  range: 8
+  duration: 0.9
+  knockback: 0.3
+  projectile: ADTArenaHordeDiskProjectile
+  sound:
+    path: /Audio/Weapons/bolathrow.ogg
+    params:
+      volume: -6
+
+- type: arenaHordeUpgrade
+  id: ADTArenaHordeDuration
+  name: adt-arena-horde-upgrade-duration
+  description: adt-arena-horde-upgrade-duration-desc
+  icon:
+    sprite: Objects/Devices/wristwatch.rsi
+    state: wristwatch
+  passive: Duration
+  value: 0.15
+
+- type: arenaHordeUpgrade
+  id: ADTArenaHordeVelocity
+  name: adt-arena-horde-upgrade-velocity
+  description: adt-arena-horde-upgrade-velocity-desc
+  icon:
+    sprite: Objects/Misc/stock_parts.rsi
+    state: quadultra_micro_laser
+  passive: Velocity
+  value: 0.12
+
+- type: arenaHordeUpgrade
+  id: ADTArenaHordeLuck
+  name: adt-arena-horde-upgrade-luck
+  description: adt-arena-horde-upgrade-luck-desc
+  icon:
+    sprite: Objects/Fun/dice.rsi
+    state: d6_6
+  passive: Luck
+  value: 0.12
+
+- type: arenaHordeUpgrade
+  id: ADTArenaHordeRevival
+  name: adt-arena-horde-upgrade-revival
+  description: adt-arena-horde-upgrade-revival-desc
+  icon:
+    sprite: Objects/Specific/Medical/defib.rsi
+    state: icon
+  passive: Revival
+  maxLevel: 2
+  value: 1
+
+- type: arenaHordeUpgrade
+  id: ADTArenaHordeBoltEvo
+  name: adt-arena-horde-upgrade-bolt-evo
+  description: adt-arena-horde-upgrade-bolt-evo-desc
+  icon:
+    sprite: Objects/Weapons/Guns/Battery/pulse_rifle.rsi
+    state: icon
+  weapon: Bolt
+  evolvesFrom: ADTArenaHordeBolt
+  requires: ADTArenaHordeHaste
+  maxLevel: 1
+  damage: 24
+  cooldown: 0.45
+  amount: 3
+  pierce: 3
+  speed: 14
+  range: 10
+  duration: 1.2
+  knockback: 0.3
+  projectile: ADTArenaHordeBoltProjectile
+  sound:
+    path: /Audio/Weapons/Guns/Gunshots/taser2.ogg
+    params:
+      volume: -8
+
+- type: arenaHordeUpgrade
+  id: ADTArenaHordeShardsEvo
+  name: adt-arena-horde-upgrade-shards-evo
+  description: adt-arena-horde-upgrade-shards-evo-desc
+  icon:
+    sprite: Objects/Materials/Shards/shrapnel.rsi
+    state: shrapnellarge
+  weapon: Shards
+  evolvesFrom: ADTArenaHordeShards
+  requires: ADTArenaHordeSpeed
+  maxLevel: 1
+  damage: 18
+  cooldown: 0.35
+  amount: 5
+  pierce: 6
+  speed: 15
+  duration: 1
+  knockback: 0.25
+  projectile: ADTArenaHordeShardProjectile
+  sound:
+    path: /Audio/Effects/toss.ogg
+    params:
+      volume: -6
+
+- type: arenaHordeUpgrade
+  id: ADTArenaHordeOrbitEvo
+  name: adt-arena-horde-upgrade-orbit-evo
+  description: adt-arena-horde-upgrade-orbit-evo-desc
+  icon:
+    sprite: Objects/Tools/omnitool.rsi
+    state: omnitool-wrenching
+  weapon: Orbit
+  evolvesFrom: ADTArenaHordeOrbit
+  requires: ADTArenaHordeArea
+  maxLevel: 1
+  damage: 22
+  amount: 8
+  area: 2.4
+  speed: 4
+  knockback: 0.3
+
+- type: arenaHordeUpgrade
+  id: ADTArenaHordeAuraEvo
+  name: adt-arena-horde-upgrade-aura-evo
+  description: adt-arena-horde-upgrade-aura-evo-desc
+  icon:
+    sprite: Effects/medi_holo.rsi
+    state: medi_holo
+  weapon: Aura
+  evolvesFrom: ADTArenaHordeAura
+  requires: ADTArenaHordeRegen
+  maxLevel: 1
+  damage: 12
+  cooldown: 0.4
+  area: 3
+  knockback: 0.2
+
+- type: arenaHordeUpgrade
+  id: ADTArenaHordeBombEvo
+  name: adt-arena-horde-upgrade-bomb-evo
+  description: adt-arena-horde-upgrade-bomb-evo-desc
+  icon:
+    sprite: Objects/Weapons/Bombs/c4gift.rsi
+    state: icon
+  weapon: Bomb
+  evolvesFrom: ADTArenaHordeBomb
+  requires: ADTArenaHordeMight
+  maxLevel: 1
+  damage: 60
+  cooldown: 1.8
+  amount: 5
+  area: 2.4
+  range: 8
+  knockback: 1
+  effect: ADTArenaHordeExplosionEffect
+  sound:
+    path: /Audio/Effects/explosion_small1.ogg
+    params:
+      volume: -4
+
+- type: arenaHordeUpgrade
+  id: ADTArenaHordeLightningEvo
+  name: adt-arena-horde-upgrade-lightning-evo
+  description: adt-arena-horde-upgrade-lightning-evo-desc
+  icon:
+    sprite: Structures/Power/Generation/Tesla/energy_miniball.rsi
+    state: tesla_projectile
+  weapon: Lightning
+  evolvesFrom: ADTArenaHordeLightning
+  requires: ADTArenaHordeAmount
+  maxLevel: 1
+  damage: 40
+  cooldown: 1.2
+  amount: 7
+  range: 9
+  knockback: 0.2
+  effect: ADTArenaHordeLightningEffect
+  sound:
+    path: /Audio/Effects/Lightning/lightningshock.ogg
+    params:
+      volume: -6
+
+- type: arenaHordeUpgrade
+  id: ADTArenaHordeFlameEvo
+  name: adt-arena-horde-upgrade-flame-evo
+  description: adt-arena-horde-upgrade-flame-evo-desc
+  icon:
+    sprite: Objects/Tools/welder_industrialadv.rsi
+    state: icon
+  weapon: Flame
+  evolvesFrom: ADTArenaHordeFlame
+  requires: ADTArenaHordeArmor
+  maxLevel: 1
+  damage: 16
+  cooldown: 0.25
+  area: 3.4
+  knockback: 0.15
+  effect: ADTArenaHordeFlameEffect
+  sound:
+    path: /Audio/Items/welder.ogg
+    params:
+      volume: -12
+
+- type: arenaHordeUpgrade
+  id: ADTArenaHordeTurretEvo
+  name: adt-arena-horde-upgrade-turret-evo
+  description: adt-arena-horde-upgrade-turret-evo-desc
+  icon:
+    sprite: Objects/Weapons/Guns/Turrets/turrets.rsi
+    state: syndie_stun
+  weapon: Turret
+  evolvesFrom: ADTArenaHordeTurret
+  requires: ADTArenaHordeDuration
+  maxLevel: 1
+  damage: 20
+  cooldown: 6
+  amount: 3
+  pierce: 3
+  interval: 0.25
+  duration: 10
+  speed: 14
+  range: 9
+  knockback: 0.2
+  turret: ADTArenaHordeTurretEntity
+  projectile: ADTArenaHordeBoltProjectile
+  sound:
+    path: /Audio/Weapons/Guns/Gunshots/gun_sentry.ogg
+    params:
+      volume: -10
+
+- type: arenaHordeUpgrade
+  id: ADTArenaHordeBoomerangEvo
+  name: adt-arena-horde-upgrade-boomerang-evo
+  description: adt-arena-horde-upgrade-boomerang-evo-desc
+  icon:
+    sprite: ADT/Objects/Misc/nukedisk.rsi
+    state: icon
+  weapon: Boomerang
+  evolvesFrom: ADTArenaHordeBoomerang
+  requires: ADTArenaHordeMagnetBelt
+  maxLevel: 1
+  damage: 30
+  cooldown: 0.9
+  amount: 4
+  speed: 12
+  range: 10
+  duration: 1.1
+  knockback: 0.3
+  projectile: ADTArenaHordeDiskProjectile
+  sound:
+    path: /Audio/Weapons/bolathrow.ogg
+    params:
+      volume: -6
