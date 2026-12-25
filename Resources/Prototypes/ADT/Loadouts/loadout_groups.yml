@@ -849,7 +849,7 @@
 - type: loadoutGroup
   id: ADTChaplainBelt
   name: loadout-chaplain-blessedbook-adt
-  minLimit: 0
+  minLimit: 1
   maxLimit: 1
   loadouts:
   - ADTChaplainBible
@@ -861,6 +861,11 @@
   - ADTChaplainUnathi
   - ADTChaplainMoth
   - ADTChaplainLeatherCodex
+  - ADTChaplainNanoTrasen
+  - ADTChaplainDruid
+  - ADTChaplainHonk
+  - ADTChaplainNarsie
+  - ADTChaplainRatvar
 
 - type: loadoutGroup
   id: ADTSalvageSpecialistJumpsuit
@@ -953,7 +958,7 @@
 #Обувь
 - type: loadoutGroup
   id: DetectiveShoes
-  name: loadout-group-security-shoes
+  name: loadout-group-detective-shoes-adt
   loadouts:
   - JackSecBoots
   - JackBoots
