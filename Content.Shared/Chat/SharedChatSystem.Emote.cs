@@ -93,6 +93,15 @@ public abstract partial class SharedChatSystem
 
         var didEmote = TryEmoteWithoutChat(source, emote, ignoreActionBlocker);
 
+        // ADT-Tweak start
+        if (didEmote && GetEmoteTemplate(source, emote) is { } template)
+        {
+            SendEntityEmote(source, template, range, nameOverride, hideLog: hideLog, checkEmote: false,
+                ignoreActionBlocker: ignoreActionBlocker, customTemplate: true);
+            return true;
+        }
+        // ADT-Tweak end
+
         // check if proto has valid message for chat
         if (didEmote && emote.ChatMessages.Count != 0)
         {
@@ -177,18 +186,32 @@ public abstract partial class SharedChatSystem
     /// <param name="source">The entity that is speaking</param>
     /// <param name="textInput">Formatted emote message.</param>
     /// <returns>True if the chat message should be displayed (because the emote was explicitly cancelled), false if it should not be.</returns>
-    protected bool TryEmoteChatInput(EntityUid source, string textInput)
+    // ADT-Tweak start
+    private string? GetEmoteTemplate(EntityUid source, EmotePrototype emote)
     {
-        var actionTrimmedLower = TrimPunctuation(textInput.ToLower());
-        if (!_wordEmoteDict.TryGetValue(actionTrimmedLower, out var emote))
-            return true;
+        if (!_net.IsServer)
+            return null;
 
-        if (!AllowedToUseEmote(source, emote))
-            return true;
-
-        return TryInvokeEmoteEvent(source, emote);
-
+        var ev = new GetEmoteTemplateEvent(emote.ID);
+        RaiseLocalEvent(source, ref ev);
+        return ev.Template;
     }
+
+    protected bool TryEmoteChatInput(EntityUid source, string textInput, bool manual, out string? template)
+    {
+        template = null;
+        var actionTrimmedLower = TrimPunctuation(textInput.ToLower());
+        if (!_wordEmoteDict.TryGetValue(actionTrimmedLower, out var emote) || !AllowedToUseEmote(source, emote))
+            return true;
+
+        if (!TryInvokeEmoteEvent(source, emote, manual))
+            return false;
+
+        template = GetEmoteTemplate(source, emote);
+        return true;
+    }
+    // ADT-Tweak end
+
     /// <summary>
     /// Checks if we can use this emote based on the emotes whitelist, blacklist, and availability to the entity.
     /// </summary>
@@ -227,7 +250,7 @@ public abstract partial class SharedChatSystem
     /// <param name="uid">The entity which is emoting</param>
     /// <param name="proto">The emote which is being performed</param>
     /// <returns>True if the emote was performed, false otherwise.</returns>
-    private bool TryInvokeEmoteEvent(EntityUid uid, EmotePrototype proto)
+    private bool TryInvokeEmoteEvent(EntityUid uid, EmotePrototype proto, bool manual = false) // ADT-Tweak
     {
         var beforeEv = new BeforeEmoteEvent(uid, proto);
         RaiseLocalEvent(uid, ref beforeEv);
@@ -258,6 +281,16 @@ public abstract partial class SharedChatSystem
 
             return false;
         }
+
+        // ADT-Tweak start
+        if (manual)
+        {
+            var attempt = new ManualEmoteAttemptEvent();
+            RaiseLocalEvent(uid, ref attempt);
+            if (attempt.Cancelled)
+                return false;
+        }
+        // ADT-Tweak end
 
         var ev = new EmoteEvent(GetNetEntity(uid), proto);
         RaiseLocalEvent(uid, ref ev);

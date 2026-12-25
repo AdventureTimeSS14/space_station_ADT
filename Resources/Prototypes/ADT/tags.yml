@@ -1183,6 +1183,9 @@
   id: ADTFlareGun
 
 - type: Tag
+  id: ADTSocialTelekinesis
+
+- type: Tag
   id: ADTTree
 
 - type: Tag

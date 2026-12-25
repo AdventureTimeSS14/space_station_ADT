@@ -1,6 +1,4 @@
 using Content.Shared.Actions;
-using Content.Shared.Chat.Prototypes;
-using Robust.Shared.Prototypes;
 
 namespace Content.Shared.ADT.Actions.Events;
 
@@ -9,9 +7,6 @@ namespace Content.Shared.ADT.Actions.Events;
 /// </summary>
 public sealed partial class PlayEmoteActionEvent : InstantActionEvent
 {
-    /// <summary>
-    /// Contains the prototype ID of the emote to be played.
-    /// </summary>
-    [DataField]
-    public ProtoId<EmotePrototype> ProtoId;
+    [DataField] public string Key = string.Empty;
+    [DataField] public bool Hidden;
 }

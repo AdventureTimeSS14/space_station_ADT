@@ -4,6 +4,6 @@
   id: ADTActionEmoteBindBase
   components:
   - type: Action
-    useDelay: 3
+    temporary: true
   - type: InstantAction
     event: null

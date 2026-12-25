@@ -64,6 +64,7 @@
     - map: [ "enum.HumanoidVisualLayers.Hair" ]
     - map: [ "enum.HumanoidVisualLayers.HeadSide" ]
     - map: [ "enum.HumanoidVisualLayers.HeadTop" ]
+    - map: [ "enum.HumanoidVisualLayers.Wings" ]
     - map: [ "enum.HumanoidVisualLayers.Tail" ]
     - map: [ "enum.HumanoidVisualLayers.TailOverlay" ]
     # Конец
@@ -138,8 +139,9 @@
     - map: [ "id" ]
     - map: [ "outerClothing" ]
     - map: [ "belt" ]
-    - map: [ "enum.HumanoidVisualLayers.Tail" ] # Это у них Крылья и они у них на особом месте
-    - map: [ "enum.HumanoidVisualLayers.TailOverlay" ] #Это у них Крылья и они у них на особом месте
+    - map: [ "enum.HumanoidVisualLayers.Wings" ]
+    - map: [ "enum.HumanoidVisualLayers.Tail" ]
+    - map: [ "enum.HumanoidVisualLayers.TailOverlay" ]
     - map: [ "neck" ]
     - map: [ "back" ]
     - map: [ "suitstorage" ]
