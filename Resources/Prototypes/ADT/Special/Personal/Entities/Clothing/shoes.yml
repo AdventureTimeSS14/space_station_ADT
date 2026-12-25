@@ -206,3 +206,20 @@
     state: icon
   - type: Clothing
     sprite: ADT/Special/Personal/Glide/Glide_shoes.rsi
+
+#Cyrex5386
+- type: entity
+  parent: ADTSponsorClothingShoesBase
+  id: ADTClothingShoesCyrex5386Niko
+  name: memorable boots
+  description: Durable and reliable boots that have been through a lot, endured hardships and misfortunes, but still serve faithfully.
+  suffix: Personal, Cyrex5386
+  components:
+  - type: Sprite
+    sprite: ADT/Special/Personal/Cyrex5386/boots.rsi
+    state: icon
+  - type: Clothing
+    sprite: ADT/Special/Personal/Cyrex5386/boots.rsi
+  - type: Tag
+    tags:
+    - ADTNikoCyrex5386

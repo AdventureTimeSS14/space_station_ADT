@@ -110,6 +110,7 @@
   - ADTBeltHolsterBarCow
   - ADTBeltBarCow
   - ADTBriefcaseBrownSuperheroineGlide
+  - ADTNotebookNikoCyrex5386
 
 - type: loadoutGroup
   id: ADTPersonalLoadoutEngineering
@@ -139,6 +140,7 @@
   - ADTBriefcaseBrownSuperheroineGlide
   - ADTNeckAtmosianMantleShoulder
   - ADTBriefcaseDesignerOliver28
+  - ADTNotebookNikoCyrex5386
 
 - type: loadoutGroup
   id: ADTPersonalLoadoutMedical
@@ -166,6 +168,7 @@
   - ADTBeltHolsterBarCow
   - ADTBeltBarCow
   - ADTBriefcaseBrownSuperheroineGlide
+  - ADTNotebookNikoCyrex5386
 
 - type: loadoutGroup
   id: ADTPersonalLoadoutScience
@@ -193,6 +196,7 @@
   - ADTBeltHolsterBarCow
   - ADTBeltBarCow
   - ADTBriefcaseBrownSuperheroineGlide
+  - ADTNotebookNikoCyrex5386
 
 - type: loadoutGroup
   id: ADTPersonalLoadoutMiners
@@ -220,6 +224,7 @@
   - ADTBeltHolsterBarCow
   - ADTBeltBarCow
   - ADTBriefcaseBrownSuperheroineGlide
+  - ADTNotebookNikoCyrex5386
 
 - type: loadoutGroup
   id: ADTPersonalLoadoutHeadOfSecurity

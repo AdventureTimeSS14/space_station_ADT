@@ -1626,6 +1626,9 @@
     energy: 1.4
     color: "#F1E5AC"
     castShadows: false
+  - type: Tag
+    tags:
+    - ADTNikoCyrex5386
 
 - type: entity
   parent: BasePlushie
