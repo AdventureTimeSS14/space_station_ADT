@@ -373,6 +373,19 @@
   - type: Sprite
     sprite: ADT/Special/Personal/atmosian_mantle_shoulder.rsi
 
+#Kirill1004
+- type: entity
+  parent: ADTSponsorClothingNeckBase
+  id: ADTClothingNeckBlueShieldKirill1004
+  name: shoulder cape officer “BlueShield”
+  description: It is used by the best bodyguards.
+  suffix: Personal, Kirill1004
+  components:
+  - type: Sprite
+    sprite: ADT/Special/Personal/Kirill1004/neckblueshield.rsi
+  - type: Clothing
+    sprite: ADT/Special/Personal/Kirill1004/neckblueshield.rsi
+
 #Misirable
 - type: entity
   parent: ADTSponsorClothingNeckBase

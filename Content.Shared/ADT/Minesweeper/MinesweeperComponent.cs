@@ -50,6 +50,12 @@ public sealed partial class MinesweeperComponent : Component
     /// </summary>
     [ViewVariables(VVAccess.ReadWrite)]
     public int RewardAmount = 0;
+
+    [DataField]
+    public TimeSpan ResultCooldown = TimeSpan.FromSeconds(2);
+
+    [ViewVariables]
+    public TimeSpan NextResult;
 }
 
 [Serializable, NetSerializable]
@@ -75,13 +81,11 @@ public sealed class MinesweeperWinMessage : BoundUserInterfaceMessage
 {
     public string Difficulty { get; }
     public float TimeSeconds { get; }
-    public string NameWin { get; }
 
-    public MinesweeperWinMessage(string difficulty, float timeSeconds, string nameWin)
+    public MinesweeperWinMessage(string difficulty, float timeSeconds)
     {
         Difficulty = difficulty;
         TimeSeconds = timeSeconds;
-        NameWin = nameWin;
     }
 }
 

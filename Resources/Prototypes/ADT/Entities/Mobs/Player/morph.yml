@@ -64,8 +64,6 @@
       components:
         - Item
         - MobState
-      tags:
-        - Structure
   - type: ThermalVision
     color: "#064700"
   - type: NightVision

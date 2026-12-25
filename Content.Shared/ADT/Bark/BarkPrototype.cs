@@ -1,5 +1,7 @@
+using Content.Shared.ADT.CCVar;
 using Content.Shared.Humanoid;
 using JetBrains.Annotations;
+using Robust.Shared.Configuration;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization;
 using Robust.Shared.Audio;
@@ -90,6 +92,18 @@ public sealed partial class BarkData
             MinVar = MinVar,
             MaxVar = MaxVar
         };
+    }
+
+    public BarkData Validated(IConfigurationManager cfg, IPrototypeManager prototypes)
+    {
+        var minDelay = cfg.GetCVar(ADTCCVars.BarksMinDelay);
+        var maxDelay = cfg.GetCVar(ADTCCVars.BarksMaxDelay);
+        var pitch = Math.Clamp(Pitch, cfg.GetCVar(ADTCCVars.BarksMinPitch), cfg.GetCVar(ADTCCVars.BarksMaxPitch));
+        var minVar = Math.Clamp(MinVar, minDelay, maxDelay);
+        var maxVar = Math.Clamp(MaxVar, minVar, maxDelay);
+        var proto = prototypes.HasIndex(Proto) ? Proto : new BarkData().Proto;
+
+        return new BarkData(proto, pitch, minVar, maxVar);
     }
 
     public bool MemberwiseEquals(BarkData other)

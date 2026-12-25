@@ -16,6 +16,15 @@ public sealed partial class ADTArenaSystem
 
     private void OnAvatarMobState(Entity<ADTArenaAvatarComponent> ent, ref MobStateChangedEvent args)
     {
+        if (ent.Comp.Console is { } owner)
+        {
+            var state = new ADTArenaAvatarStateEvent(ent.Comp.Team, ent.Owner, args.NewMobState);
+            RaiseLocalEvent(owner, ref state);
+
+            if (state.Handled)
+                return;
+        }
+
         if (args.NewMobState == MobState.Alive)
             return;
 

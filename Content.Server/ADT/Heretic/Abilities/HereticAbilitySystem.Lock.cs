@@ -36,10 +36,12 @@ public sealed partial class HereticAbilitySystem
 
         _ui.CloseUi(ent.Owner, key);
 
-        if (!Heretic.IsHereticOrGhoul(user))
+        if (!Heretic.IsHereticOrGhoul(user) || !ent.Comp.Polymorphs.Contains(args.ProtoId))
             return;
 
-        if (!TryComp(ent, out ActionComponent? action))
+        if (!TryComp(ent, out ActionComponent? action) ||
+            action.AttachedEntity != user ||
+            _actions.IsCooldownActive(action))
             return;
 
         // We have to do this shit because otherwise actor isn't removed from client ui actors list and ui remains

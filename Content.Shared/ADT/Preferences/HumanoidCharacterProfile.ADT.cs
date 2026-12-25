@@ -8,6 +8,7 @@ using Content.Shared.ADT.TTS;
 using Content.Shared.Humanoid;
 using Content.Shared.Humanoid.Prototypes;
 using Content.Shared.Traits;
+using Robust.Shared.Configuration;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
@@ -200,6 +201,10 @@ public sealed partial class HumanoidCharacterProfile
         if (ExploitableInfo.Length > maxFlavorTextLength)
             ExploitableInfo = ExploitableInfo[..maxFlavorTextLength];
 
+        if (HeadshotUrl.Length > HeadshotHashHelper.MaxHeadshotUrlLength)
+            HeadshotUrl = string.Empty;
+
+        Bark = Bark.Validated(collection.Resolve<IConfigurationManager>(), prototypeManager);
         Height = speciesPrototype.ClampHeight(Height);
         BloodType = ResolveBloodType(prototypeManager, BloodType, Name);
 
@@ -217,7 +222,8 @@ public sealed partial class HumanoidCharacterProfile
         List<ProtoId<LanguagePrototype>> langsInvalid = new();
         foreach (var language in _languages)
         {
-            if (!prototypeManager.Index(language).Roundstart && !speciesPrototype.UniqueLanguages.Contains(language))
+            if (!prototypeManager.TryIndex(language, out var languageProto) ||
+                !languageProto.Roundstart && !speciesPrototype.UniqueLanguages.Contains(language))
                 langsInvalid.Add(language);
         }
 
@@ -225,6 +231,9 @@ public sealed partial class HumanoidCharacterProfile
         {
             _languages.Remove(lang);
         }
+
+        if (_languages.Count <= 0)
+            _languages = new(speciesPrototype.DefaultLanguages);
 
         var maxLanguages = speciesPrototype.MaxLanguages + LanguageSlotsBonus;
         if (_languages.Count > maxLanguages)

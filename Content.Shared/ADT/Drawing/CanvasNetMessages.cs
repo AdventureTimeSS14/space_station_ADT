@@ -111,7 +111,7 @@ public static class CanvasNetIO
     public static bool TryReadLayers(NetIncomingMessage buffer, out List<CanvasLayerInfo> layers)
     {
         var count = buffer.ReadVariableInt32();
-        if (count < 0 || count > CanvasConstants.MaxSessionLayers)
+        if (count < 0 || count > CanvasConstants.MaxSessionLayers || !HasBits(buffer, count * 20L))
         {
             layers = new List<CanvasLayerInfo>();
             return false;
@@ -197,7 +197,7 @@ public sealed class MsgCanvasManifest : NetMessage
         }
 
         var count = buffer.ReadVariableInt32();
-        if (count < 0 || count > CanvasConstants.MaxManifestTiles)
+        if (count < 0 || count > CanvasConstants.MaxManifestTiles || !CanvasNetIO.HasBits(buffer, count * 10L))
         {
             Malformed = true;
             buffer.Position = buffer.LengthBits;
@@ -385,7 +385,7 @@ public sealed class MsgCanvasBlobRequest : NetMessage
         Painting = buffer.ReadGuid();
 
         var count = buffer.ReadVariableInt32();
-        if (count < 0 || count > CanvasConstants.MaxBlobRequest)
+        if (count < 0 || count > CanvasConstants.MaxBlobRequest || !CanvasNetIO.HasBits(buffer, count * 16L))
         {
             Malformed = true;
             buffer.Position = buffer.LengthBits;
@@ -528,7 +528,7 @@ public sealed class MsgCanvasViewInfo : NetMessage
         Thumb = CanvasNetIO.ReadContent(buffer);
 
         var count = buffer.ReadVariableInt32();
-        if (count < 0 || count > CanvasConstants.MaxTiles * 2)
+        if (count < 0 || count > CanvasConstants.MaxTiles * 2 || !CanvasNetIO.HasBits(buffer, count * 7L))
         {
             Malformed = true;
             buffer.Position = buffer.LengthBits;
@@ -580,7 +580,7 @@ public sealed class MsgCanvasInvalidate : NetMessage
         Painting = buffer.ReadGuid();
 
         var count = buffer.ReadVariableInt32();
-        if (count < 0 || count > CanvasConstants.MaxTiles * 2 + 1)
+        if (count < 0 || count > CanvasConstants.MaxTiles * 2 + 1 || !CanvasNetIO.HasBits(buffer, count * 16L))
         {
             Malformed = true;
             buffer.Position = buffer.LengthBits;

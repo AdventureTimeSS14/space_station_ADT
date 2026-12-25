@@ -8,6 +8,7 @@ using Content.Shared.Administration.Components;
 using Content.Shared.Administration.Logs;
 using Content.Shared.ADT.Implants;
 using Content.Shared.ADT.MartialArts;
+using Content.Shared.ADT.Utility;
 using Content.Shared.ADT.Weapons.Melee;
 using Content.Shared.CombatMode;
 using Content.Shared.Damage;
@@ -127,7 +128,7 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
 
     private void OnMeleeShotAttempted(EntityUid uid, MeleeWeaponComponent comp, ref ShotAttemptedEvent args)
     {
-        if (comp.NextAttack > Timing.CurTime)
+        if (comp.NextAttack > Timing.CurTime && comp.NextAttack > comp.SwapDelayEnd) // ADT-Tweak
             args.Cancel();
     }
 
@@ -161,10 +162,10 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
         if (attackRate.Equals(0f))
             return;
 
-        if (!component.ResetOnHandSelected)
+        if (!component.ResetOnHandSelected && !HasComp<GunComponent>(uid)) // ADT-Tweak
             return;
 
-        if (Paused(uid))
+        if (Paused(uid) || Timing.ApplyingState) // ADT-Tweak
             return;
 
         // If someone swaps to this weapon then reset its cd.
@@ -177,6 +178,14 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
         component.NextAttack = minimum;
         ResetUndamagedSwingsCount((uid, component));
         DirtyField(uid, component, nameof(MeleeWeaponComponent.NextAttack));
+
+        // ADT-Tweak-Start
+        if (component.ResetOnHandSelected)
+            return;
+
+        component.SwapDelayEnd = minimum;
+        DirtyField(uid, component, nameof(MeleeWeaponComponent.SwapDelayEnd));
+        // ADT-Tweak-End
     }
 
     private void OnGetBonusMeleeDamage(EntityUid uid, BonusMeleeDamageComponent component, ref GetMeleeDamageEvent args)
@@ -439,7 +448,7 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
             return false;
 
         // ADT-Tweak-Start
-        if (attack is HeavyAttackEvent && HasComp<ADTNoWideAttackComponent>(weaponUid))
+        if (!attack.Coordinates.IsSafe() || attack is HeavyAttackEvent && HasComp<ADTNoWideAttackComponent>(weaponUid))
             return false;
         // ADT-Tweak-End
 

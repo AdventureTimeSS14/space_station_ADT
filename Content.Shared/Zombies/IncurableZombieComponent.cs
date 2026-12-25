@@ -10,7 +10,7 @@ namespace Content.Shared.Zombies;
 public sealed partial class IncurableZombieComponent : Component
 {
     [DataField]
-    public EntProtoId ZombifySelfActionPrototype = "ActionTurnUndead";
+    public EntProtoId ZombifySelfActionPrototype = "ADTActionTurnUndead"; // ADT-Tweak
 
     [DataField]
     public EntityUid? Action;
