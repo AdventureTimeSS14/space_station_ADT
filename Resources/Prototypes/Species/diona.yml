@@ -14,8 +14,8 @@
   sexes:
   - Unsexed
   # ADT start
-  minHeight: 0.92
-  maxHeight: 1.08
+  minHeight: 0.8
+  maxHeight: 1.15
   baseHeight: 185
   shortDesc: species-short-desc-diona
   description: "/ServerInfo/ADT/SpeciesDescriptions/Diona.xml"
@@ -24,7 +24,7 @@
   - Получают на 30% меньше урона ушибами.
   - Получают на 20% меньше урона порезами.
   special:
-  - Имеют нестандартные возрастные рамки (Молодые 18-25, Зрелые 26-90, Старые 90+).
+  - Имеют нестандартные возрастные рамки (Молодые 18-40, Зрелые 41-120, Старые 121-800).
   - В мертвом состоянии дионы могут распасться на нимф, по истечении 10 минут те могут превратиться обратно в диону со случайными внешностью и именем.
   - При употреблении реагента робаст харвест, могут превратиться в дерево.
   - Имеют коллективный разум.
@@ -40,9 +40,9 @@
   - RootSpeak
   forceLanguages:
   - DionaCollectiveMind
-  maxAge: 500
-  oldAge: 91
-  youngAge: 26
+  maxAge: 800
+  oldAge: 121
+  youngAge: 41
   # ADT end
   defaultSoundsBySex:
   - UnisexDiona

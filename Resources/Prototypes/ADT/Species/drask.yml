@@ -3,9 +3,9 @@
   name: species-name-drask
   roundStart: true
   prototype: MobDrask
-  minHeight: 0.9345
-  maxHeight: 1.15
-  baseHeight: 215
+  minHeight: 0.95
+  maxHeight: 1.2
+  baseHeight: 210
   defaultSkinTone: "#a3d4eb"
   dollPrototype: ADTAppearanceDrask
   skinColoration: Hues
@@ -40,10 +40,9 @@
   defaultLanguages:
   - GalacticCommon
   - Drask
-  minAge: 30
-  maxAge: 500
-  oldAge: 502
-  youngAge: 501
+  maxAge: 5000
+  oldAge: 5002
+  youngAge: 5001
   defaultSoundsBySex:
   - MaleDrask
   - FemaleDrask

@@ -6,9 +6,13 @@
   dollPrototype: AppearanceHuman
   skinColoration: HumanToned
   # ADT start
-  minHeight: 0.92
-  maxHeight: 1.08
-  baseHeight: 175
+  minHeight: 0.9
+  maxHeight: 1.15
+  baseHeight: 185
+  minAge: 19
+  maxAge: 220
+  youngAge: 45
+  oldAge: 120
   description: "/ServerInfo/ADT/SpeciesDescriptions/Human.xml"
   defaultLanguages:
   - GalacticCommon

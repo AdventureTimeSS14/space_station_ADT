@@ -3,9 +3,9 @@
   name: species-name-celecern
   roundStart: true
   prototype: MobCelecern
-  minHeight: 0.92
-  maxHeight: 1.08
-  baseHeight: 175
+  minHeight: 0.9
+  maxHeight: 1.15
+  baseHeight: 180
   shortDesc: species-short-desc-celecern
   defaultSkinTone: "#a86a3c"
   dollPrototype: ADTAppearanceCelecern
@@ -21,7 +21,7 @@
   - Получают на 15% меньше урона ожогами.
   - Бегают и ходят быстрее.
   special:
-  - Имеют нестандартные возрастные рамки (Молодёжь 36-89, Средний возраст 90-159, Пожилые 160-179, Старые 180-200).
+  - Имеют нестандартные возрастные рамки (Молодёжь 36-89, Средний возраст 90-159, Пожилые 160-179, Старые 180-210).
   - Могут переносить маленькие предметы хвостом.
   cons:
   - Получают на 20% больше тупого и колотого урона.
@@ -31,7 +31,7 @@
   - GalacticCommon
   - Sondelun
   minAge: 36
-  maxAge: 200
+  maxAge: 210
   oldAge: 160
   youngAge: 90
   defaultSoundsBySex:

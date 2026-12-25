@@ -3,9 +3,9 @@
   name: species-name-resomi
   roundStart: true
   prototype: MobResomi
-  minHeight: 0.9
+  minHeight: 0.85
   maxHeight: 1.1
-  baseHeight: 110
+  baseHeight: 70
   shortDesc: species-short-desc-resomi
   defaultSkinTone: "#faf7f7"
   maleFirstNames: names_resomi_male
@@ -20,7 +20,7 @@
   - Получают на 40% меньше урона от холода.
   special:
   - Имеют способность, позволяющую ускориться и прыгать по столам без задержки взамен на трату стамины(выносливости).
-  - Имеют нестандартные возрастные рамки (Молодые 18-25, Зрелые 26-40, Старые 40-65).
+  - Имеют нестандартные возрастные рамки (Молодые 18-25, Зрелые 26-40, Старые 41-70).
   - Имеют небольшое ночное зрение.
   - Изначально имеют слабое телосложение, слабо поддающееся тренировкам.
   cons:
@@ -32,7 +32,7 @@
   defaultLanguages:
   - GalacticCommon
   - Scratches
-  maxAge: 65
+  maxAge: 70
   oldAge: 41
   youngAge: 26
   defaultSoundsBySex:

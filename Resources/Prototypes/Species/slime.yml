@@ -7,9 +7,12 @@
   dollPrototype: AppearanceSlimePerson
   skinColoration: Hues
   # ADT start
-  minHeight: 0.95
-  maxHeight: 1.05
-  baseHeight: 170
+  minHeight: 0.85
+  maxHeight: 1.12
+  baseHeight: 180
+  maxAge: 280
+  youngAge: 101
+  oldAge: 201
   shortDesc: species-short-desc-slime
   description: "/ServerInfo/ADT/SpeciesDescriptions/Slime.xml"
   pros:

@@ -4,8 +4,8 @@
   roundStart: true
   prototype: MobShadekin
   minHeight: 0.85
-  maxHeight: 1.0504
-  baseHeight: 140
+  maxHeight: 1.05
+  baseHeight: 130
   defaultSkinTone: "#FFFFFF"
   dollPrototype: ADTAppearanceShadekin
   skinColoration: Hues
@@ -47,9 +47,9 @@
   uniqueLanguages:
   - Mar
   maxLanguages: 4
-  maxAge: 500
-  oldAge: 502
-  youngAge: 501
+  maxAge: 400
+  oldAge: 402
+  youngAge: 401
   defaultSoundsBySex:
   - MaleShadekin
   - FemaleShadekin

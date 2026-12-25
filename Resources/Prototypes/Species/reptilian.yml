@@ -10,9 +10,9 @@
   femaleFirstNames: NamesReptilianFemale
   naming: FirstDashFirst
   # ADT start
-  minHeight: 0.9329
-  maxHeight: 1.12
-  baseHeight: 180
+  minHeight: 0.9
+  maxHeight: 1.15
+  baseHeight: 200
   shortDesc: species-short-desc-reptilian
   description: "/ServerInfo/ADT/SpeciesDescriptions/Unath.xml"
   pros:
@@ -30,9 +30,9 @@
   - GalacticCommon
   - Draconic
   - CintaTaj
-  maxAge: 90
-  oldAge: 50
-  youngAge: 30
+  maxAge: 120
+  oldAge: 81
+  youngAge: 41
   # ADT end
   defaultSoundsBySex:
   - MaleReptilian

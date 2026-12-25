@@ -3,8 +3,8 @@
   name: species-name-demon
   roundStart: true
   prototype: MobDemon
-  minHeight: 0.92
-  maxHeight: 1.08
+  minHeight: 0.85
+  maxHeight: 1.12
   baseHeight: 180
   shortDesc: species-short-desc-demon
   defaultSkinTone: "#34a223"
@@ -22,7 +22,7 @@
   - Получают на 15% меньше урона ожогами.
   - Получают на 20% меньше урона ядом.
   special:
-  - Имеют нестандартные возрастные рамки (Молодые 50-150, Зрелые 151-250, Старые 251-350).
+  - Имеют нестандартные возрастные рамки (Молодые 50-90, Зрелые 91-250, Старые 251-300).
   cons:
   - Получают на 10% больше тупого и колотого урона.
   - Получают на 5% больше урона порезами.
@@ -31,9 +31,9 @@
   - GalacticCommon
   - Arkane
   minAge: 50
-  maxAge: 350
+  maxAge: 300
   oldAge: 251
-  youngAge: 151
+  youngAge: 90
   defaultSoundsBySex:
   - MaleHuman
   - FemaleHuman
