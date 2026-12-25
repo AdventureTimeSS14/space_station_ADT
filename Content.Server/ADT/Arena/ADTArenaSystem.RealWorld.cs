@@ -1,10 +1,12 @@
 using System.Diagnostics.CodeAnalysis;
 using Content.Server.ADT.Chat;
+using Content.Server.ADT.Deafness;
 using Content.Server.ADT.Language;
 using Content.Server.Chat.Systems;
 using Content.Shared.ADT.Arena;
 using Content.Shared.ADT.Arena.Components;
 using Content.Shared.ADT.InconnuOS;
+using Content.Shared.Chat;
 using Content.Shared.Popups;
 using Content.Shared.Radio;
 using Content.Shared.Strip.Components;
@@ -15,6 +17,7 @@ namespace Content.Server.ADT.Arena;
 
 public sealed partial class ADTArenaSystem
 {
+    [Dependency] private ADTDeafnessSystem _deafness = default!;
     [Dependency] private INetManager _net = default!;
     [Dependency] private LanguageSystem _language = default!;
 
@@ -39,8 +42,10 @@ public sealed partial class ADTArenaSystem
         if (!TryComp<TransformComponent>(ev.Source, out var sourceXform))
             return;
 
+        var whisper = Math.Abs(ev.VoiceRange - SharedChatSystem.WhisperMuffledRange) < 0.01f;
+
         var query = EntityQueryEnumerator<ADTArenaPlayerComponent, TransformComponent>();
-        while (query.MoveNext(out _, out var player, out var xform))
+        while (query.MoveNext(out var uid, out var player, out var xform))
         {
             if (xform.MapID != sourceXform.MapID || !TryGetAvatarSession(player, out var session))
                 continue;
@@ -48,7 +53,8 @@ public sealed partial class ADTArenaSystem
             if (!sourceXform.Coordinates.TryDistance(EntityManager, xform.Coordinates, out var distance) || distance >= ev.VoiceRange)
                 continue;
 
-            ev.Recipients.TryAdd(session, new ChatSystem.ICChatRecipientData(distance, false));
+            var muffled = whisper && distance >= SharedChatSystem.WhisperClearRange;
+            ev.Recipients[session] = new ChatSystem.ICChatRecipientData(distance, false, Muffled: muffled, Listener: uid);
         }
     }
 
@@ -58,6 +64,9 @@ public sealed partial class ADTArenaSystem
             return;
 
         var radio = args.RelayedEvent;
+        if (_deafness.TryInterceptRadio(ent.Owner, session, radio.Message, radio.MessageSource))
+            return;
+
         var message = _language.CanUnderstand(ent.Owner, radio.Language) ? radio.ChatMsg : radio.UnknownLanguageChatMsg;
         _net.ServerSendMessage(message, session.Channel);
     }
