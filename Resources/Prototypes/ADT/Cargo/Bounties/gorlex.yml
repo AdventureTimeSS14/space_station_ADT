@@ -50,7 +50,7 @@
 
 - type: cargoBounty
   id: ADTBountyGorlexFlashProtection
-  reward: 6000
+  reward: 4000
   description: adt-cargo-bounty-gorlex-flash-protection
   entries:
   - name: adt-cargo-bounty-gorlex-item-handheld-flash

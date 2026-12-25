@@ -11,7 +11,7 @@
 
 - type: cargoBounty
   id: ADTBountySiriusHighCells
-  reward: 5000
+  reward: 4000
   description: adt-cargo-bounty-sirius-high-cells-description
   entries:
   - name: adt-cargo-bounty-sirius-item-high-cell

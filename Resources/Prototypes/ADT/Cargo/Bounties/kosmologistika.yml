@@ -10,7 +10,7 @@
 
 - type: cargoBounty
   id: ADTBountyKosmologistikaRouteLighting
-  reward: 5500
+  reward: 1500
   description: adt-cargo-bounty-kosmologistika-route-lighting
   entries:
   - name: adt-cargo-bounty-kosmologistika-item-flashlight

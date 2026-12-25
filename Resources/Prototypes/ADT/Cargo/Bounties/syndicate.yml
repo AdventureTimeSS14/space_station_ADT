@@ -108,7 +108,7 @@
 
 - type: cargoBounty
   id: ADTBountySyndicateConcealedBlades
-  reward: 9000
+  reward: 2500
   description: adt-cargo-bounty-syndicate-concealed-blades
   entries:
   - name: adt-cargo-bounty-syndicate-item-knife
