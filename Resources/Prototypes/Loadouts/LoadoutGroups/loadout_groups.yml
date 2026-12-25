@@ -525,6 +525,7 @@
   minLimit: 0
   loadouts:
   - LawyerNeck
+  - ADTIAAScarfStripedCentcom # ADT-Tweak
 
 #- type: loadoutGroup
 #  id: LawyerJobTrinkets
@@ -590,17 +591,19 @@
 #  minLimit: 0
 #  loadouts:
 
-- type: loadoutGroup
-  id: ChaplainBible
-  name: loadout-group-chaplain-bible
-  minLimit: 1
-  loadouts:
-  - Bible
-  - BibleNanoTrasen
-  - BibleDruid
-  - BibleHonk
-  - BibleRatvar
-  - BibleNarsie
+# ADT-Tweak-Start
+#- type: loadoutGroup
+#  id: ChaplainBible
+#  name: loadout-group-chaplain-bible
+#  minLimit: 1
+#  loadouts:
+#  - Bible
+#  - BibleNanoTrasen
+#  - BibleDruid
+#  - BibleHonk
+#  - BibleRatvar
+#  - BibleNarsie
+# ADT-Tweak-End
 
 - type: loadoutGroup
   id: JanitorHead
