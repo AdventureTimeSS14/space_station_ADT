@@ -194,6 +194,8 @@
   id: MobShadekin
   name: Урист МакСумеречник
   components:
+  - type: ADTBloodType
+    species: Shadekin
   - type: OnGhostAttemtpDamage # При суициде будет нормально наносится урон не удушением а кровотечением.
   - type: Butcherable
     spawned:
@@ -216,6 +218,9 @@
       SoftCritical: ADTHumanSoftCritNoBreath
       Critical: HumanCrit
       Dead: HumanDead
+  - type: Strength
+    baseLevel: ADTStrengthWeak
+    maxLevel: ADTStrengthStrong
   - type: SoftCrit
     speedModifier: 0.40
   - type: SlowOnDamage
@@ -231,6 +236,7 @@
       types:
         Blunt: 1 # В секунду.
   - type: Bloodstream
+    maxBleedAmount: 6
     bloodReferenceSolution:
       reagents:
       - ReagentId: ShadekinBlood

@@ -118,6 +118,12 @@
   id: MobDrask
   name: Urist McDrask
   components:
+  - type: ADTBones
+    fragility: 0.8
+  - type: Strength
+    baseLevel: ADTStrengthIdeal
+    femaleBaseLevel: ADTStrengthIdeal
+    maxLevel: ADTStrengthSuperhuman
   - type: Sprite
     scale: 1.07, 1.07
   - type: MobThresholds
@@ -140,6 +146,7 @@
     radius: 1.2
   - type: Prying
     speedModifier: 1
+    pryingAlertProtoId: null
   - type: PassiveDamage # Slight passive regen. Assuming one damage type, comes out to about 4 damage a minute.
     allowedStates:
     - Alive
@@ -156,9 +163,9 @@
     animation: WeaponArcPunch
     damage:
       types:
-        Blunt: 10
+        Blunt: 8
   - type: StaminaDamageOnHit
-    damage: 12
+    damage: 10
   - type: Bloodstream
     damageBleedModifiers: BloodlossDrask
     bloodRefreshAmount: 1

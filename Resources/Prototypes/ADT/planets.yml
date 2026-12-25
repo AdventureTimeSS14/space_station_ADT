@@ -8,7 +8,7 @@
   - type: ADTLavalandMap
   - type: RestrictedRange
     range: 350
-    texturepath: "/Textures/ADT/Effects/weather.rsi/ashfal_lvery_light.png"
+    texturepath: "/Textures/ADT/Parallaxes/lavaland_border_ash.png"
   - type: ADTRestrictedZone
     terrainMargin: 8
     spawnBuffer: 8
@@ -144,6 +144,7 @@
     - ADTHierophantArenaSpawner
     - ADTMegaFaunaColossus
     - ADTMegaFaunaVetusSpeculator
+    - WendigoDungeMarker
   # LavalandGenerator.dm port
   - type: ADTLavalandCaves
     closedChance: 45

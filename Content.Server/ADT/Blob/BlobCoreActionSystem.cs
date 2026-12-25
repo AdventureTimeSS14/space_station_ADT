@@ -8,16 +8,22 @@ using Content.Shared.ADT.Blob;
 using Content.Shared.ADT.Blob.Components;
 using Content.Shared.Atmos.Components;
 using Content.Server.Atmos.EntitySystems;
+using Content.Server.ADT.Blob.NPC.BlobPod;
+using Content.Server.Electrocution;
 using Content.Server.Emp;
 using Content.Server.Explosion.EntitySystems;
 using Content.Server.Popups;
 using Content.Shared.Damage.Systems;
 using Content.Shared.Damage.Components;
+using Content.Shared.Fluids.Components;
+using Content.Shared.Humanoid;
 using Content.Shared.Interaction;
+using Content.Shared.Inventory;
 using Content.Shared.Item;
 using Content.Shared.Popups;
 using Content.Shared.SubFloor;
 using Content.Shared.Mobs.Components;
+using Content.Shared.Mobs.Systems;
 using Content.Shared.Body.Components;
 using Content.Shared.Body.Systems;
 using Content.Shared.Chemistry.Components;
@@ -58,6 +64,13 @@ public sealed class BlobCoreActionSystem : SharedBlobCoreActionSystem
     [Dependency] private MapSystem _mapSystem = default!;
     [Dependency] private BlobTileSystem _blobTileSystem = default!;
     [Dependency] private readonly BloodstreamSystem _bloodstream = default!;
+    [Dependency] private EntityLookupSystem _entityLookup = default!;
+    [Dependency] private SharedStaminaSystem _stamina = default!;
+    [Dependency] private ElectrocutionSystem _electrocution = default!;
+    [Dependency] private MobStateSystem _mobState = default!;
+    [Dependency] private BlobPodSystem _blobPod = default!;
+    [Dependency] private BlobFactorySystem _blobFactory = default!;
+    [Dependency] private InventorySystem _inventory = default!;
     //[Dependency] private GridFixtureSystem _gridFixture = default!;
 
     private const double ActionJobTime = 0.005;
@@ -115,7 +128,7 @@ public sealed class BlobCoreActionSystem : SharedBlobCoreActionSystem
         if (!TryComp<MapGridComponent>(gridUid, out var grid))
             return;
 
-        var fromTile = FindNearBlobTile(location, (gridUid.Value, grid));
+        var fromTile = FindNearBlobTile(location, (gridUid.Value, grid), core.Owner);
         if (fromTile == null)
             return;
 
@@ -133,6 +146,7 @@ public sealed class BlobCoreActionSystem : SharedBlobCoreActionSystem
         }
 
         bool growTile = true;
+        EntityUid? ownBlobTile = null;
 
         // First we try to attack some structure on that tile.
         var anchored = _mapSystem.GetAnchoredEntities(gridUid.Value, grid, targetTile.GridIndices);
@@ -143,12 +157,17 @@ public sealed class BlobCoreActionSystem : SharedBlobCoreActionSystem
                 && physics is { Hard: true, CanCollide: true }
                 && HasComp<DamageableComponent>(targetEntity)
                 && !HasComp<SubFloorHideComponent>(targetEntity)
+                && !HasComp<PuddleComponent>(targetEntity)
                 && !_tileQuery.HasComp(targetEntity))
                 anchoredTarget = targetEntity;
 
             // If there's a blob tile here, we can't grow new tiles on top
-            if (_tileQuery.HasComp(targetEntity))
+            if (_tileQuery.TryComp(targetEntity, out var anchoredTile))
+            {
                 growTile = false;
+                if (anchoredTile.Core?.Owner == core.Owner)
+                    ownBlobTile = targetEntity;
+            }
         }
 
         if (anchoredTarget != null)
@@ -166,7 +185,9 @@ public sealed class BlobCoreActionSystem : SharedBlobCoreActionSystem
             // Things that we can't attack, including our own tiles.
             && HasComp<DamageableComponent>(args.Target)
             && !HasComp<ItemComponent>(args.Target)
+            && !HasComp<PuddleComponent>(args.Target)
             && !HasComp<BlobMobComponent>(args.Target)
+            && !(core.Comp.CurrentChem == BlobChemType.SynchronousMesh && _mobState.IsDead(args.Target.Value))
             && !(_tileQuery.TryComp(args.Target, out var targetComp) && targetComp.Core != null))
         {
             BlobTargetAttack(core, fromTile.Value, args.Target.Value, spendPoints);
@@ -174,6 +195,32 @@ public sealed class BlobCoreActionSystem : SharedBlobCoreActionSystem
         }
 
         if (!growTile)
+        {
+            if (spendPoints &&
+                core.Comp.CurrentChem == BlobChemType.NetworkedFibers &&
+                ownBlobTile != null &&
+                _tileQuery.TryComp(ownBlobTile.Value, out var ownTileComp) &&
+                ownTileComp.BlobTileType is BlobTileType.Normal or BlobTileType.Strong or BlobTileType.Reflective)
+            {
+                if (!Transform(ownBlobTile.Value).Coordinates.TryDistance(EntityManager, _transform, Transform(core.Owner).Coordinates, out var dist) || dist > 1.5f)
+                {
+                    _popup.PopupCoordinates(Loc.GetString("blob-networkedfibers-move-adjacent"),
+                        location,
+                        args.User,
+                        PopupType.Large);
+                    return;
+                }
+
+                if (!_blobCoreSystem.TryUseAbility(core, 5, location))
+                    return;
+
+                _blobTileSystem.SwapBlobTiles(core.Owner, ownBlobTile.Value);
+                core.Comp.NextAction = _gameTiming.CurTime + GCd + TimeSpan.FromSeconds(Math.Abs(core.Comp.GrowRate));
+            }
+            return;
+        }
+
+        if (core.Comp.CurrentChem == BlobChemType.NetworkedFibers && !spendPoints)
             return;
 
         var targetTileEmpty = false;
@@ -207,6 +254,45 @@ public sealed class BlobCoreActionSystem : SharedBlobCoreActionSystem
             }
         }
 
+        if (core.Comp.CurrentChem == BlobChemType.NetworkedFibers)
+        {
+            var expander = FindNearExpander(location, core);
+            if (expander == null)
+            {
+                _popup.PopupCoordinates(Loc.GetString("blob-networkedfibers-cant-expand"),
+                    location,
+                    args.User,
+                    PopupType.Large);
+                return;
+            }
+
+            if (spendPoints && !_blobCoreSystem.TryUseAbility(core, cost, location))
+                return;
+
+            if (targetTileEmpty)
+            {
+                var plating = _tileDefinitionManager["Plating"];
+                var platingTile = new Tile(plating.TileId);
+                _mapSystem.SetTile(gridUid.Value, grid, location, platingTile);
+            }
+
+            var oldCoords = Transform(expander.Value).Coordinates;
+            _transform.SetCoordinates(expander.Value, location);
+            var expanderXform = Transform(expander.Value);
+            if (!expanderXform.Anchored)
+                _transform.AnchorEntity(expander.Value, expanderXform);
+
+            _blobCoreSystem.TransformBlobTile(null,
+                core,
+                node,
+                BlobTileType.Normal,
+                oldCoords);
+
+            if (spendPoints)
+                core.Comp.NextAction = _gameTiming.CurTime + GCd + TimeSpan.FromSeconds(Math.Abs(core.Comp.GrowRate));
+            return;
+        }
+
         if (spendPoints)
         {
             if (!_blobCoreSystem.TryUseAbility(core, cost, location))
@@ -220,16 +306,62 @@ public sealed class BlobCoreActionSystem : SharedBlobCoreActionSystem
             _mapSystem.SetTile(gridUid.Value, grid, location, platingTile);
         }
 
-        _blobCoreSystem.TransformBlobTile(null,
-            core,
-            node,
-            BlobTileType.Normal,
-            location);
+        if (core.Comp.CurrentChem == BlobChemType.ShiftingFragments &&
+            _tileQuery.TryComp(fromTile.Value, out var fromTileComp) &&
+            fromTileComp.BlobTileType is BlobTileType.Normal or BlobTileType.Strong)
+        {
+            var oldCoords = Transform(fromTile.Value).Coordinates;
+            _transform.SetCoordinates(fromTile.Value, location);
+            var fromXform = Transform(fromTile.Value);
+            if (!fromXform.Anchored)
+                _transform.AnchorEntity(fromTile.Value, fromXform);
 
-        core.Comp.NextAction = _gameTiming.CurTime + GCd + TimeSpan.FromSeconds(Math.Abs(core.Comp.GrowRate));
+            _blobCoreSystem.TransformBlobTile(null,
+                core,
+                node,
+                BlobTileType.Normal,
+                oldCoords);
+        }
+        else
+        {
+            _blobCoreSystem.TransformBlobTile(null,
+                core,
+                node,
+                BlobTileType.Normal,
+                location);
+
+            if (core.Comp.CurrentChem == BlobChemType.ReplicatingFoam && _random.Prob(0.3f))
+            {
+                foreach (var spawned in _mapSystem.GetAnchoredEntities(gridUid.Value, grid, targetTile.GridIndices))
+                {
+                    if (_tileQuery.TryComp(spawned, out var spawnedComp))
+                    {
+                        _blobTileSystem.TryExpandFreeFromTile((spawned, spawnedComp), core);
+                        break;
+                    }
+                }
+            }
+        }
+
+        if (spendPoints)
+            core.Comp.NextAction = _gameTiming.CurTime + GCd + TimeSpan.FromSeconds(Math.Abs(core.Comp.GrowRate));
     }
 
-    private EntityUid? FindNearBlobTile(EntityCoordinates coords, Entity<MapGridComponent> grid)
+    private EntityUid? FindNearExpander(EntityCoordinates coords, Entity<BlobCoreComponent> core)
+    {
+        foreach (var tile in _entityLookup.GetEntitiesInRange<BlobTileComponent>(coords, 1.5f))
+        {
+            if (tile.Comp.Core?.Owner != core.Owner)
+                continue;
+
+            if (HasComp<BlobCoreComponent>(tile.Owner) || HasComp<BlobNodeComponent>(tile.Owner))
+                return tile.Owner;
+        }
+
+        return null;
+    }
+
+    private EntityUid? FindNearBlobTile(EntityCoordinates coords, Entity<MapGridComponent> grid, EntityUid coreOwner)
     {
         var mobTile = _mapSystem.GetTileRef(grid, grid, coords);
 
@@ -247,8 +379,8 @@ public sealed class BlobCoreActionSystem : SharedBlobCoreActionSystem
                 .Where(_tileQuery.HasComponent)
                 .FirstOrNull();
 
-            // Don't count dead tiles
-            if (uid == null || _tileQuery.Comp(uid.Value).Core == null)
+            // Don't count dead tiles or foreign cores
+            if (uid == null || _tileQuery.Comp(uid.Value).Core?.Owner != coreOwner)
                 continue;
 
             return uid;
@@ -259,6 +391,9 @@ public sealed class BlobCoreActionSystem : SharedBlobCoreActionSystem
 
     private void BlobTargetAttack(Entity<BlobCoreComponent> ent, Entity<BlobTileComponent?> from, EntityUid target, bool spendPoints)
     {
+        if (ent.Comp.CurrentChem == BlobChemType.SynchronousMesh && _mobState.IsDead(target))
+            return;
+
         if (ent.Comp.Observer == null
             || spendPoints
             && !_blobCoreSystem.TryUseAbility(ent, ent.Comp.AttackCost, Transform(target).Coordinates))
@@ -311,9 +446,98 @@ public sealed class BlobCoreActionSystem : SharedBlobCoreActionSystem
                 }
                 break;
             }
+            case BlobChemType.SynchronousMesh:
+            {
+                if (!HasComp<MobStateComponent>(target) || _mobState.IsDead(target))
+                    break;
+
+                var bonusDamage = new DamageSpecifier
+                {
+                    DamageDict = new Dictionary<ProtoId<DamageTypePrototype>, FixedPoint2>
+                    {
+                        { "Blunt", 6 }
+                    }
+                };
+
+                foreach (var nearbyTile in _entityLookup.GetEntitiesInRange<BlobTileComponent>(Transform(target).Coordinates, 1.5f))
+                {
+                    if (nearbyTile.Comp.Core?.Owner != ent.Owner)
+                        continue;
+
+                    if (TerminatingOrDeleted(target))
+                        break;
+
+                    _blobTileSystem.DoLunge(nearbyTile.Owner, target);
+                    _damageableSystem.TryChangeDamage(target, new DamageSpecifier(bonusDamage));
+                }
+                break;
+            }
+            case BlobChemType.BlobSorium:
+            {
+                if (_random.Prob(0.3f))
+                    _blobTileSystem.TriggerSoriumVortex(Transform(target).Coordinates);
+                break;
+            }
+            case BlobChemType.EnergizedJelly:
+            {
+                _stamina.TakeStaminaDamage(target, 28f);
+                if (_random.Prob(0.25f))
+                    _electrocution.TryDoElectrocution(target, from.Owner, 10, TimeSpan.FromSeconds(1.5), true);
+                break;
+            }
+            case BlobChemType.PressurizedSlime:
+            {
+                _stamina.TakeStaminaDamage(target, 20f);
+                if (TryComp<FlammableComponent>(target, out var targetFlammable))
+                    _flammable.Extinguish(target, targetFlammable);
+                if (_random.Prob(0.5f))
+                    _blobTileSystem.ExtinguishAndSplash(Transform(target).Coordinates, 15f, 5f);
+                break;
+            }
+            case BlobChemType.RadioactiveGel:
+            {
+                if (TryComp<BloodstreamComponent>(target, out var radBlood))
+                {
+                    var sol = new Solution("Uranium", FixedPoint2.New(4f));
+                    _bloodstream.TryAddToBloodstream((target, radBlood), sol);
+                }
+                break;
+            }
+            case BlobChemType.DistributedNeurons:
+            {
+                if (!HasComp<HumanoidProfileComponent>(target) || HasComp<ZombieBlobComponent>(target))
+                    break;
+
+                if (_inventory.TryGetSlotEntity(target, "head", out var headItem) && HasComp<BlobMobComponent>(headItem))
+                    break;
+
+                if (_mobState.IsCritical(target))
+                {
+                    var finishDmg = new DamageSpecifier
+                    {
+                        DamageDict = new Dictionary<ProtoId<DamageTypePrototype>, FixedPoint2>
+                        {
+                            { "Poison", 200 }
+                        }
+                    };
+                    _damageableSystem.TryChangeDamage(target, finishDmg);
+                }
+
+                if (_mobState.IsDead(target) &&
+                    !HasComp<ZombieBlobComponent>(target) &&
+                    _blobCoreSystem.TryUseAbility(ent, 5, Transform(target).Coordinates))
+                {
+                    var pod = Spawn("ADTMobBlobPod", Transform(target).Coordinates);
+                    var podComp = _blobFactory.SetupBlobPod(pod, ent.Owner, ent.Comp.CurrentChem);
+                    if (!_blobPod.Zombify((pod, podComp), target))
+                        QueueDel(pod);
+                }
+                break;
+            }
         }
 
-        ent.Comp.NextAction = _gameTiming.CurTime + GCd + TimeSpan.FromSeconds(Math.Abs(ent.Comp.AttackRate));
+        if (spendPoints)
+            ent.Comp.NextAction = _gameTiming.CurTime + GCd + TimeSpan.FromSeconds(Math.Abs(ent.Comp.AttackRate));
         _audioSystem.PlayPvs(ent.Comp.AttackSound, from, AudioParams.Default);
     }
 
@@ -328,7 +552,7 @@ public sealed class BlobCoreActionSystem : SharedBlobCoreActionSystem
             !_blobCoreQuery.TryComp(observerComponent.Core.Value, out var blobCoreComponent))
             return;
 
-        if (_gameTiming.CurTime < blobCoreComponent.NextAction)
+        if (spendPoints && _gameTiming.CurTime < blobCoreComponent.NextAction)
             return;
 
         var location = args.ClickLocation;
@@ -336,7 +560,8 @@ public sealed class BlobCoreActionSystem : SharedBlobCoreActionSystem
             return;
 
         args.Handled = true;
-        blobCoreComponent.NextAction = _gameTiming.CurTime + GCd;
+        if (spendPoints)
+            blobCoreComponent.NextAction = _gameTiming.CurTime + GCd;
 
         _actionJobQueue.EnqueueJob(new BlobMouseActionProcess(
             (uid,observerComponent),

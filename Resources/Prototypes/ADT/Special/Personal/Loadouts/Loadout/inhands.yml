@@ -85,6 +85,12 @@
 
 - type: loadout
   sponsorOnly: true
+  id: ADTBriefcaseDesignerOliver28
+  inhand:
+  - ADTBriefcaseBrownDesignerOliver28
+
+- type: loadout
+  sponsorOnly: true
   id: ADTBriefcaseArbitratorCapeIllumy
   inhand:
   - ADTBriefcaseBrownArbitratorCapeIllumy
@@ -118,3 +124,15 @@
   id: ADTBeltBarCow
   inhand:
   - ADTClothingBeltBarCow
+
+- type: loadout
+  sponsorOnly: true
+  id: ADTBriefcaseBrownSuperheroineGlide
+  inhand:
+  - ADTBriefcaseBrownSuperheroineGlide
+
+- type: loadout
+  sponsorOnly: true
+  id: ADTBriefcaseBrownBlueShieldKirill1004
+  inhand:
+  - ADTBriefcaseBrownBlueShieldKirill1004

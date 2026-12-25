@@ -1,4 +1,22 @@
 - type: Tag
+  id: ADTBountyPowerCellMedium
+
+- type: Tag
+  id: ADTBountyPowerCellHigh
+
+- type: Tag
+  id: ADTBountyPowerCellHyper
+
+- type: Tag
+  id: BorgModuleBasic
+
+- type: Tag
+  id: FunnyNoiseWhenWalkedOn
+
+- type: Tag
+  id: RollerBed
+
+- type: Tag
   id: ADTMothFriendlyFood
 
 - type: Tag
@@ -560,6 +578,9 @@
 
 - type: Tag
   id: ADTGoldPlatedDrinkShakerTag
+
+- type: Tag
+  id: ADTKeyOulosBike
 #sponsor_items - End
 
 - type: Tag
@@ -839,6 +860,42 @@
   id: ADTArchimedesPeripheralsControlModule
 
 - type: Tag
+  id: Scalpel
+
+- type: Tag
+  id: Retractor
+
+- type: Tag
+  id: Hemostat
+
+- type: Tag
+  id: Saw
+
+- type: Tag
+  id: Cautery
+
+- type: Tag
+  id: Drill
+
+- type: Tag
+  id: BoneSetter
+
+- type: Tag
+  id: BoneGel
+
+- type: Tag
+  id: SurgicalTape
+
+- type: Tag
+  id: BoneSplint
+
+- type: Tag
+  id: BloodFilter
+
+- type: Tag
+  id: SurgicalDrapes
+
+- type: Tag
   id: FiringPin
 
 # XENOBIO - START
@@ -1108,6 +1165,15 @@
   id: ADTCoaltreeLog
 
 - type: Tag
+  id: ADTHominizable
+
+- type: Tag
+  id: AnomalyCore
+
+- type: Tag
+  id: ADTVirusCulture
+
+- type: Tag
   id: ADTMinigunAmmoBackpack # Used by ADTWeaponMinigun
 
 - type: Tag
@@ -1133,3 +1199,9 @@
 
 - type: Tag
   id: ADTFlareGun
+
+- type: Tag
+  id: ADTTree
+
+- type: Tag
+  id: ADTPowerEventImmune

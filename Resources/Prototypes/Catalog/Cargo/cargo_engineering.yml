@@ -1,5 +1,9 @@
 - type: cargoProduct
   id: EngineeringCableLv
+  # ADT-Tweak start
+  corporation: ADTNakamura
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Objects/Tools/cable-coils.rsi
     state: coillv-30
@@ -10,6 +14,10 @@
 
 - type: cargoProduct
   id: EngineeringCableMv
+  # ADT-Tweak start
+  corporation: ADTNakamura
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Objects/Tools/cable-coils.rsi
     state: coilmv-30
@@ -20,6 +28,10 @@
 
 - type: cargoProduct
   id: EngineeringCableHv
+  # ADT-Tweak start
+  corporation: ADTNakamura
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Objects/Tools/cable-coils.rsi
     state: coilhv-30
@@ -30,6 +42,10 @@
 
 - type: cargoProduct
   id: EngineeringFoamGrenade
+  # ADT-Tweak start
+  corporation: ADTNakamura
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Objects/Weapons/Grenades/metalfoam.rsi
     state: icon
@@ -40,6 +56,10 @@
 
 - type: cargoProduct
   id: EngineeringCableBulk
+  # ADT-Tweak start
+  corporation: ADTNakamura
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Objects/Tools/cable-coils.rsi
     state: coilall-30
@@ -50,6 +70,10 @@
 
 - type: cargoProduct
   id: EngineeringElectricalSupplies
+  # ADT-Tweak start
+  corporation: ADTNakamura
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Objects/Tools/Toolboxes/toolbox_yellow.rsi
     state: icon
@@ -60,6 +84,10 @@
 
 - type: cargoProduct
   id: StationBeaconBundle
+  # ADT-Tweak start
+  corporation: ADTNanotrasen
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Objects/Devices/station_beacon.rsi
     state: icon
@@ -70,6 +98,10 @@
 
 - type: cargoProduct
   id: AirlockKit
+  # ADT-Tweak start
+  corporation: ADTNakamura
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Objects/Tools/Toolboxes/toolbox_yellow.rsi
     state: icon
@@ -80,6 +112,10 @@
 
 - type: cargoProduct
   id: EngineeringRCDAmmo
+  # ADT-Tweak start
+  corporation: ADTNakamura
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Objects/Tools/rcd.rsi
     state: ammo
@@ -90,6 +126,10 @@
 
 - type: cargoProduct
   id: EngineeringRCD
+  # ADT-Tweak start
+  corporation: ADTNakamura
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Objects/Tools/rcd.rsi
     state: icon
@@ -100,6 +140,10 @@
 
 - type: cargoProduct
   id: EngineeringParticleDecelerators
+  # ADT-Tweak start
+  corporation: ADTSirius
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Objects/Weapons/Guns/Battery/particle_decelerator.rsi
     state: base
@@ -110,6 +154,10 @@
 
 - type: cargoProduct
   id: EngineeringSpaceHeater
+  # ADT-Tweak start
+  corporation: ADTNakamura
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Structures/Piping/Atmospherics/Portable/portable_sheater.rsi
     state: sheaterOff

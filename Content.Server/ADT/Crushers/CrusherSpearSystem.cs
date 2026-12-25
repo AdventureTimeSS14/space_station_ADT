@@ -155,7 +155,7 @@ public sealed class CrusherSpearSystem : SharedCrusherSpearSystem
         var direction = targetPos.Position - userPos.Position;
         var length = direction.Length();
 
-        if (length < 0.01f)
+        if (!float.IsFinite(length) || length < 0.01f)
             return;
 
         if (length > spear.Range)

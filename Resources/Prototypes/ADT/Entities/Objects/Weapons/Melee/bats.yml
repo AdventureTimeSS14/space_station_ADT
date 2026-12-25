@@ -21,6 +21,7 @@
     sizeOpened: Normal
     sizeClosed: Small
   - type: MeleeWeapon
+    wideAnimationRotation: 230
     soundHit: "/Audio/ADT/Weapons/Melee/bat.ogg"
     damage:
       types:

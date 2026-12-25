@@ -986,6 +986,26 @@ namespace Content.Server.Database.Migrations.Postgres
                     b.ToTable("adt_poll_response", (string)null);
                 });
 
+            modelBuilder.Entity("Content.Server.Database.AdtPresetRotation", b =>
+                {
+                    b.Property<string>("Server")
+                        .HasColumnType("text")
+                        .HasColumnName("server");
+
+                    b.Property<int>("IntenseStreak")
+                        .HasColumnType("integer")
+                        .HasColumnName("intense_streak");
+
+                    b.Property<string>("LastPreset")
+                        .HasColumnType("text")
+                        .HasColumnName("last_preset");
+
+                    b.HasKey("Server")
+                        .HasName("PK_adt_preset_rotation");
+
+                    b.ToTable("adt_preset_rotation", (string)null);
+                });
+
             modelBuilder.Entity("Content.Server.Database.AdtSponsorGrant", b =>
                 {
                     b.Property<int>("Id")
@@ -1982,6 +2002,10 @@ namespace Content.Server.Database.Migrations.Postgres
                         .IsRequired()
                         .HasColumnType("text")
                         .HasColumnName("bark_proto");
+
+                    b.Property<string>("BloodType")
+                        .HasColumnType("text")
+                        .HasColumnName("blood_type");
 
                     b.Property<string>("BodyType")
                         .HasColumnType("text")

@@ -261,3 +261,43 @@
   - type: Clothing
     sprite: ADT/Special/Personal/tudibideb_bandana.rsi
   - type: BreathMask
+
+#Cethet
+- type: entity
+  parent: ADTSponsorClothingHeadBase
+  id: ADTClothingHeadHatCamelotCethet
+  name: Camelot's beret
+  description: A hat with a golden symbol, possibly belonging to a specific branch of the military.
+  suffix: Personal, Cethet, Minokaa
+  components:
+  - type: Sprite
+    sprite: ADT/Special/Personal/Cethet/beret_camelot.rsi
+  - type: Clothing
+    sprite: ADT/Special/Personal/Cethet/beret_camelot.rsi
+
+#Kirill1004
+- type: entity
+  parent: ADTSponsorClothingHeadBase
+  id: ADTClothingHeadBeretBlueshieldKirill1004
+  name: officer’s beret “BlueShield”
+  description: A gray beret with the badge of the “BlueShield” unit.
+  suffix: Personal, Kirill1004
+  components:
+  - type: Sprite
+    sprite: ADT/Special/Personal/Kirill1004/beret_blueshield.rsi
+    state: icon
+  - type: Clothing
+    sprite: ADT/Special/Personal/Kirill1004/beret_blueshield.rsi
+
+- type: entity
+  parent: ADTSponsorClothingHeadBase
+  id: ADTClothingHeadCapBlueshieldKirill1004
+  name: officer cap “BlueShield”
+  description: You’re clearly an elite security guard.
+  suffix: Personal, Kirill1004
+  components:
+  - type: Sprite
+    sprite: ADT/Special/Personal/Kirill1004/blueshield_captainhat.rsi
+    state: icon
+  - type: Clothing
+    sprite: ADT/Special/Personal/Kirill1004/blueshield_captainhat.rsi

@@ -105,6 +105,8 @@
   - Hushed
   - Touchy
   - CharacterFlavor
+  - ADTCursed
+  - ADTLockerClimber
   # ADT-fix-clone-end
   eventComponents:
   - Damageable # Sprites and damage modifier
@@ -124,6 +126,10 @@
   - MimePowers
   - SpaceNinja
   - Thieving
+  # ADT-fix-clone-start
+  - ADTVirusImmune
+  - ADTDiseaseCarrier
+  # ADT-fix-clone-end
 
 # antag roles
 - type: cloningSettings

@@ -20,7 +20,7 @@
   - Trinkets
   #- CaptainJobTrinkets
   - GroupSpeciesBreathTool
-  - ADTPersonalLoadoutCapitan # ADT-Tweak personal
+  - ADTPersonalLoadoutCaptain # ADT-Tweak personal
   - ADTPersonalLoadoutPlushie # ADT-Tweak personal
 
 - type: roleLoadout
@@ -251,7 +251,8 @@
   - CommonBackpack
   - ChaplainOuterClothing
   - ADTChaplainShoes #ADT-Tweak
-  - ChaplainBible
+  # - ChaplainBible # ADT-Tweak
+  - ADTChaplainBelt # ADT-Tweak
   - Glasses
   - ADTChaplainPDA # ADT tweak
   # ADT underwear tweak start
@@ -266,8 +267,6 @@
   - ADTRacialItems # ADT-Tweak
   #- ChaplainJobTrinkets
   - GroupSpeciesBreathTool
-  # ADT chaplain update
-  - ADTChaplainBelt
   - ADTPersonalLoadoutCivilian # ADT-Tweak personal
   - ADTPersonalLoadoutPlushie # ADT-Tweak personal
 
@@ -368,6 +367,7 @@
   - MimeBackpack
   - MimeOuterClothing
   - ADTMimeShoes #ADT-Tweak
+  - ADTMimeNeck #ADT-Tweak
   - MimeBelt
   - Glasses
   # ADT underwear tweak start
@@ -377,7 +377,7 @@
   # ADT underwear tweak end
   - SurvivalMime
   - AssistiveItems
-  - Survival
+  # - Survival # ADT-Tweak
   - Trinkets
   - ADTSprayPaints # ADT-Tweak
   - ADTRacialItems # ADT-Tweak
@@ -500,7 +500,7 @@
   - ADTRacialItems # ADT-Tweak
   #- SalvageSpecialistJobTrinkets
   - GroupSpeciesBreathTool
-  - ADTPersonalLoadoutCivilian # ADT-Tweak personal
+  - ADTPersonalLoadoutMiners # ADT-Tweak personal
   - ADTPersonalLoadoutPlushie # ADT-Tweak personal
 
 # Engineering
@@ -529,7 +529,7 @@
   - ADTRacialItems # ADT-Tweak
   #- ChiefEngineerJobTrinkets
   - GroupSpeciesBreathTool
-  - ADTPersonalLoadoutCivilian # ADT-Tweak personal
+  - ADTPersonalLoadoutChiefEngineer # ADT-Tweak personal
   - ADTPersonalLoadoutPlushie # ADT-Tweak personal
 
 - type: roleLoadout
@@ -552,7 +552,7 @@
   - ADTRacialItems # ADT-Tweak
   #- TechnicalAssistantJobTrinkets
   - GroupSpeciesBreathTool
-  - ADTPersonalLoadoutCivilian # ADT-Tweak personal
+  - ADTPersonalLoadoutEngineering # ADT-Tweak personal
   - ADTPersonalLoadoutPlushie # ADT-Tweak personal
 
 - type: roleLoadout
@@ -580,7 +580,7 @@
   - ADTRacialItems # ADT-Tweak
   #- StationEngineerJobTrinkets
   - GroupSpeciesBreathTool
-  - ADTPersonalLoadoutCivilian # ADT-Tweak personal
+  - ADTPersonalLoadoutEngineering # ADT-Tweak personal
   - ADTPersonalLoadoutPlushie # ADT-Tweak personal
 
 - type: roleLoadout
@@ -610,7 +610,7 @@
   - ADTRacialItems # ADT-Tweak
   #- AtmosphericTechnicianJobTrinkets
   - GroupSpeciesBreathTool
-  - ADTPersonalLoadoutCivilian # ADT-Tweak personal
+  - ADTPersonalLoadoutEngineering # ADT-Tweak personal
   - ADTPersonalLoadoutPlushie # ADT-Tweak personal
 
 # Science
@@ -669,7 +669,7 @@
   - ADTRacialItems # ADT-Tweak
   #- ScientistJobTrinkets
   - GroupSpeciesBreathTool
-  - ADTPersonalLoadoutCivilian # ADT-Tweak personal
+  - ADTPersonalLoadoutScience # ADT-Tweak personal
   - ADTPersonalLoadoutPlushie # ADT-Tweak personal
 
 - type: roleLoadout
@@ -692,7 +692,7 @@
   - ADTRacialItems # ADT-Tweak
   #- ResearchAssistantJobTrinkets
   - GroupSpeciesBreathTool
-  - ADTPersonalLoadoutCivilian # ADT-Tweak personal
+  - ADTPersonalLoadoutScience # ADT-Tweak personal
   - ADTPersonalLoadoutPlushie # ADT-Tweak personal
 
 # Security
@@ -801,7 +801,7 @@
   - ADTBottom
   - ADTSocks
   # ADT underwear tweak end
-  - SecurityShoes
+  # - SecurityShoes # ADT-Tweak
   - AssistiveItems
   - SurvivalSecurity
   - Trinkets
@@ -902,7 +902,7 @@
   - ADTSprayPaints # ADT-Tweak
   - ADTRacialItems # ADT-Tweak
   # - PsychologistJobTrinkets
-  - ADTPersonalLoadoutCivilian # ADT-Tweak personal
+  - ADTPersonalLoadoutMedical # ADT-Tweak personal
   - ADTPersonalLoadoutPlushie # ADT-Tweak personal
 
 - type: roleLoadout

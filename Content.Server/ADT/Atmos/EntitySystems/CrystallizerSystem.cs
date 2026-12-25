@@ -76,7 +76,10 @@ public sealed partial class CrystallizerSystem : EntitySystem
 
     private void OnSetGasInputMessage(EntityUid uid, CrystallizerComponent crystallizer, CrystallizerSetGasInputMessage args)
     {
-        crystallizer.GasInput = args.GasInput;
+        if (!float.IsFinite(args.GasInput))
+            return;
+
+        crystallizer.GasInput = Math.Max(0f, args.GasInput);
         DirtyUI(uid, crystallizer);
     }
 

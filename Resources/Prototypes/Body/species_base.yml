@@ -21,6 +21,8 @@
       200: Dead
   - type: ADTLavalandHumanResists
     reference: MobHuman
+  - type: Strength
+    femaleBaseLevel: ADTStrengthWeak
   # ADT-Tweak end
   - type: DamageVisuals
     thresholds: [ 10, 20, 30, 50, 70, 100 ]
@@ -200,6 +202,13 @@
   save: false
   components:
   # ADT-Tweak start
+  - type: OrganTrauma
+    hypoxiaBrainDamage: 0.1
+    poisonThreshold: 60
+    poisonOrganDamage: 0.1
+    radiationOrganDamage: 0.1
+    overdoseLiverDamage: 0.1
+    flashEyesDamage: 0.4
   - type: TryCatchBreath
     doAfterTime: 6
     trySound: /Audio/ADT/Alerts/CatchBreath/catch-breath-try.ogg
@@ -297,6 +306,13 @@
     damageRecovery:
       types:
         Asphyxiation: -1.0
+  # ADT-Tweak-Start
+  - type: Bloodstream
+    bloodlossStages:
+      0.42: 20
+      0.62: 8
+      0.8: 2
+  # ADT-Tweak-End
   - type: FireVisuals
     alternateState: Standing
   - type: StunVisuals

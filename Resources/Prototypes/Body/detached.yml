@@ -1,6 +1,7 @@
 - type: entity
   parent:
   - BaseSpeciesLayers
+  - BaseItem # ADT-Tweak
   id: DetachedBody
   save: false
   components:
@@ -13,3 +14,8 @@
   - type: Item
   - type: InteractionOutline
   - type: InputMover
+  # ADT-Tweak start
+  - type: ADTDetachedLimb
+  - type: Physics
+    bodyType: KinematicController
+  # ADT-Tweak end

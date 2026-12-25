@@ -143,6 +143,8 @@
   - BaseSpeciesMobOrganic
   id: MobTajaran
   components:
+    - type: ADTBloodType
+      species: Tajaran
     - type: MobThresholds
       thresholds:
         0: Alive

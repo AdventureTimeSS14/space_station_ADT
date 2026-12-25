@@ -7,14 +7,12 @@
 // Ported from Wega (https://github.com/wega-team/ss14-wega).
 // Modified by Adventure Time SS14 in 2026
 
-using Content.Shared.ADT.Vampire;
+using Content.Shared.ADT.Vampire.Prototypes;
 using Content.Shared.FixedPoint;
+using Robust.Shared.Prototypes;
 
 namespace Content.Server.GameTicking.Rules.Components;
 
-/// <summary>
-/// Stores data for <see cref="VampireRuleSystem"/>.
-/// </summary>
 [RegisterComponent, Access(typeof(VampireRuleSystem))]
 public sealed partial class VampireRuleComponent : Component
 {
@@ -25,6 +23,6 @@ public sealed partial class VampireRuleComponent : Component
 public sealed partial class VampireRoundInfo
 {
     public string Name = string.Empty;
-    public VampireClassEnum Class = VampireClassEnum.NonSelected;
+    public ProtoId<VampireClassPrototype>? Class;
     public FixedPoint2 TotalBloodDrank = FixedPoint2.Zero;
 }

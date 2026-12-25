@@ -68,3 +68,32 @@
     - Biological
     - ADTBiologicalShadekin
     - ADTBiologicalDrask
+
+#Renkot
+- type: entity
+  parent: ClothingEyesGlassesMercenary
+  id: ADTClothingEyesGlassesRenkot
+  name: golden glasses
+  description: golden glasses
+  suffix: Personal, Renkot
+  components:
+  - type: Sprite
+    sprite: ADT/Special/Personal/Renkot/renkot_sunglasses.rsi
+  - type: Clothing
+    sprite: ADT/Special/Personal/Renkot/renkot_sunglasses.rsi
+  - type: FlashImmunity
+  - type: EyeProtection
+    protectionTime: 5
+
+#Kirill1004
+- type: entity
+  parent: ADTClothingEyesGlassesBlueshield
+  id: ADTClothingEyesHudBlueshieldKirill1004
+  name: tactical visor of the officer “BlueShield”
+  description: Upgraded visor that provide flash immunity and a medical-security HUDs.
+  suffix: Personal, Kirill1004
+  components:
+  - type: Sprite
+    sprite: ADT/Special/Personal/Kirill1004/blueshield_hud.rsi
+  - type: Clothing
+    sprite: ADT/Special/Personal/Kirill1004/blueshield_hud.rsi

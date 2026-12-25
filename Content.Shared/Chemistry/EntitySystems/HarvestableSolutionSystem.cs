@@ -1,3 +1,4 @@
+using Content.Shared.ADT.Chemistry.Systems;
 using Content.Shared.Chemistry.Components;
 using Content.Shared.Chemistry.Events;
 using Content.Shared.DoAfter;
@@ -14,6 +15,7 @@ public sealed partial class HarvestableSolutionSystem : EntitySystem
     [Dependency] private SharedDoAfterSystem _doAfter = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private SharedSolutionContainerSystem _solutionContainer = default!;
+    [Dependency] private ADTReagentWhitelistSystem _reagentWhitelist = default!; // ADT-Tweak
 
     [Dependency] private EntityQuery<RefillableSolutionComponent> _refillableQuery;
     [Dependency] private EntityQuery<HarvestableSolutionComponent> _harvestableQuery;
@@ -108,6 +110,11 @@ public sealed partial class HarvestableSolutionSystem : EntitySystem
 
             return false;
         }
+
+        // ADT-Tweak-Start
+        if (_reagentWhitelist.TryRefuse(container, source, popup ? user : null))
+            return false;
+        // ADT-Tweak-End
 
         if (target.AvailableVolume > 0)
             return true;
