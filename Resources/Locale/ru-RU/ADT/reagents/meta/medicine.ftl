@@ -82,3 +82,9 @@ reagent-desc-silver-ions = Заряженные частицы серебра, �
 
 reagent-name-iron-ions = Ионы железа
 reagent-desc-iron-ions = Заряженные частицы железа, получаемые в центрифуге. Нужны для синтеза кровоостанавливающей пудры.
+reagent-name-adt-synthflesh = синт-плоть
+reagent-desc-adt-synthflesh = Резорбируемая смесь микрофибриллярного коллагена и белков.
+reagent-name-adt-sanguinius = сангвиний
+reagent-desc-adt-sanguinius = Кроваво-красная густая жидкость, предназначенная для использования в случаях острой кровопотери. Временно повышает способности организма к кроветворению.
+adt-sanguinius-effect-red-vision = На мгновение ваше зрение окрашивается в красный цвет.
+adt-sanguinius-effect-heartbeat = Вы слышите, как бьётся ваше сердце.

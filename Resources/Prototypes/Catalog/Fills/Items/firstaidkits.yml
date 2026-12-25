@@ -99,6 +99,7 @@
         - id: MedicatedSuture
         - id: RegenerativeMesh
         # ADT Tweak start
+        - id: ADTMedicalSplint
         - id: BurnAutoInjector
         - id: BruteAutoInjector
         - id: RadAutoInjector
@@ -108,7 +109,6 @@
           amount: 2
         - id: ADTHemostasisAutoInjector
         - id: Syringe
-        - id: ADTMedicalSplint
         # ADT Tweak End
 
 - type: entity

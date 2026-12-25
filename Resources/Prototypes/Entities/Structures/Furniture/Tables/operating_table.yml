@@ -32,6 +32,12 @@
     containers:
     - tank
     - mask
+  - type: ContainerContainer
+    containers:
+      machine_board: !type:Container
+      machine_parts: !type:Container
+      tank: !type:ContainerSlot
+      mask: !type:ContainerSlot
   # ADT-Tweak end
   - type: AmbientMusicMarkerMedical
   - type: GuideHelp
