@@ -519,6 +519,7 @@
         - id: NanoTaskCartridge
         - id: NewsReaderCartridge
         - id: AstroNavCartridge
+        - id: ADTCargoBountyCartridge # ADT-Tweak
         - id: NanoChatCartridge # ADT-tweak: Наночат
         - id: ADTWalletCartridge # ADT-Economy
 
@@ -539,6 +540,19 @@
     borderColor: "#e39751"
   - type: Icon
     state: pda-cargo
+  # ADT-Tweak start
+  - type: EntityTableContainerFill
+    containers:
+      preinstalled-program-container: !type:AllSelector
+        children:
+        - id: CrewManifestCartridge
+        - id: NotekeeperCartridge
+        - id: NanoTaskCartridge
+        - id: NewsReaderCartridge
+        - id: ADTCargoBountyCartridge
+        - id: NanoChatCartridge
+        - id: ADTWalletCartridge
+  # ADT-Tweak end
 
 - type: entity
   parent: BasePDA

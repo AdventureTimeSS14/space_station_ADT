@@ -42,6 +42,6 @@
     sprite: ADT/Objects/Weapons/Guns/Battery/healgun.rsi
     state: icon
   product: ADTCrateInterdyneMedbeam
-  cost: 30000
+  cost: 90000
   category: cargoproduct-category-name-medical
   group: market

@@ -1,4 +1,21 @@
 - type: entity
+  parent: BasePDACartridge
+  id: ADTCargoBountyCartridge
+  name: cargo requests cartridge
+  description: A program for viewing corporate cargo requests.
+  components:
+  - type: Sprite
+    state: cart-ord
+  - type: UIFragment
+    ui: !type:ADTCargoBountyCartridgeUi
+  - type: Cartridge
+    programName: adt-cargo-bounty-program-name
+    icon:
+      sprite: Objects/Misc/qm_clipboard.rsi
+      state: qm_clipboard
+  - type: ADTCargoBountyCartridge
+
+- type: entity
   parent: BaseItem
   id: ADTWalletCartridge
   name: virtual wallet cartridge

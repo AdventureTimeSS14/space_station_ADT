@@ -41,6 +41,7 @@ public sealed partial class CargoSystem
         RemComp<CargoBountyLabelComponent>(uid);
         label ??= EnsureComp<ADTCargoBountyLabelComponent>(uid);
         label.Id = bounty.Id;
+        label.InstanceId = bounty.InstanceId;
         label.AssociatedStationId = station;
 
         var message = new FormattedMessage();
@@ -79,11 +80,33 @@ public sealed partial class CargoSystem
         return HasComp<ADTCargoBountyLabelComponent>(uid);
     }
 
+    private static bool AdtLabelMatchesBounty(ADTCargoBountyLabelComponent label, ADTCargoBountyData bounty)
+    {
+        return label.Id == bounty.Id && label.InstanceId == bounty.InstanceId;
+    }
+
+    private bool AdtTryGetBountyForLabel(EntityUid station,
+        ADTCargoBountyLabelComponent label,
+        [NotNullWhen(true)] out ADTCargoBountyData? bounty,
+        ADTCargoBountyDatabaseComponent? database = null)
+    {
+        bounty = null;
+        if (label.AssociatedStationId != station ||
+            !AdtTryGetBountyFromId(station, label.Id, out bounty, database) ||
+            bounty.Value.InstanceId != label.InstanceId)
+        {
+            bounty = null;
+            return false;
+        }
+
+        return true;
+    }
+
     public bool AdtIsBountyComplete(EntityUid container, out HashSet<EntityUid> bountyEntities)
     {
         bountyEntities = new();
         return AdtTryGetBountyLabel(container, out var label) && label.AssociatedStationId is { } station &&
-               AdtTryGetBountyFromId(station, label.Id, out var bounty) &&
+               AdtTryGetBountyForLabel(station, label, out var bounty) &&
                AdtIsBountyComplete(container, bounty.Value, out bountyEntities);
     }
 
@@ -97,7 +120,7 @@ public sealed partial class CargoSystem
         bountyEntities = new();
         if (bounty.IsPromotion)
         {
-            if (!AdtTryGetBountyLabel(container, out var label) || label.Id != bounty.Id ||
+            if (!AdtTryGetBountyLabel(container, out var label) || !AdtLabelMatchesBounty(label, bounty) ||
                 label.AssociatedStationId is not { } station || AdtContainsMechPilot(container))
                 return false;
 
@@ -107,6 +130,10 @@ public sealed partial class CargoSystem
                 : GetBountyEntities(container);
             return AdtCheckPromotionRequirements(station, bounty, entities, out bountyEntities);
         }
+
+        if (!bounty.Accepted ||
+            AdtTryGetBountyLabel(container, out var attachedLabel) && !AdtLabelMatchesBounty(attachedLabel, bounty))
+            return false;
 
         return !AdtIsBountyExpired(bounty) && ProtoMan.Resolve(bounty.Bounty, out var prototype) &&
                IsBountyComplete(container, prototype.Entries, out bountyEntities);
@@ -119,7 +146,7 @@ public sealed partial class CargoSystem
             component.AssociatedStationId is not { } station ||
             !TryComp<ADTCargoBountyDatabaseComponent>(station, out var database) ||
             database.CheckedBounties.Contains(component.Id) ||
-            !AdtTryGetBountyFromId(station, component.Id, out var bounty, database) ||
+            !AdtTryGetBountyForLabel(station, component, out var bounty, database) ||
             bounty.Value.IsPromotion ||
             !AdtIsBountyComplete(container.Owner, bounty.Value))
             return;
@@ -148,7 +175,8 @@ public sealed partial class CargoSystem
         var deliveries = new Dictionary<string, HashSet<EntityUid>>();
         foreach (var sold in args.Sold)
         {
-            if (!AdtTryGetBountyLabel(sold, out var label) || label.AssociatedStationId != args.Station)
+            if (!AdtTryGetBountyLabel(sold, out var label) || label.AssociatedStationId != args.Station ||
+                !AdtTryGetBountyForLabel(args.Station, label, out var bounty) || !bounty.Value.IsPromotion)
                 continue;
 
             if (!deliveries.TryGetValue(label.Id, out var delivery))
@@ -170,7 +198,7 @@ public sealed partial class CargoSystem
         foreach (var sold in args.Sold)
         {
             if (!AdtTryGetBountyLabel(sold, out var label) || label.AssociatedStationId is not { } station ||
-                station != args.Station || !AdtTryGetBountyFromId(station, label.Id, out var bounty) ||
+                station != args.Station || !AdtTryGetBountyForLabel(station, label, out var bounty) ||
                 bounty.Value.IsPromotion || AdtContainsMechPilot(sold) || AdtContainsInvalidMechManifest(sold, station) ||
                 !AdtIsBountyComplete(sold, bounty.Value) ||
                 !AdtTryRemoveBounty(station, bounty.Value, false, null, false))

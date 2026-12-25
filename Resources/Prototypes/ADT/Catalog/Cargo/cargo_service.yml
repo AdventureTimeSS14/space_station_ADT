@@ -24,7 +24,7 @@
 
 - type: cargoProduct
   id: ADTCargoHookah
-  corporation: ADTKosmologistika
+  corporation: ADTSyndicate
   requiredReputationLevel: -3
   icon:
     sprite: ADT/Objects/Consumable/Smokeables/Hookah/hookah.rsi

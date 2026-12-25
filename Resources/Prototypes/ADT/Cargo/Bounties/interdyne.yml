@@ -3,16 +3,16 @@
   reward: 4500
   description: adt-cargo-bounty-interdyne-triage-stations-description
   entries:
-  - name: adt-cargo-bounty-interdyne-item-health-analyzer
+  - name: adt-cargo-bounty-interdyne-item-stethoscope
+    amount: 2
+    whitelist:
+      components:
+      - Stethoscope
+  - name: adt-cargo-bounty-interdyne-item-roller-bed
     amount: 2
     whitelist:
       tags:
-      - DiscreteHealthAnalyzer
-  - name: adt-cargo-bounty-interdyne-item-medkit
-    amount: 2
-    whitelist:
-      tags:
-      - Medkit
+      - RollerBed
 
 - type: cargoBounty
   id: ADTBountyInterdyneResuscitationStations
@@ -26,11 +26,11 @@
       components:
       - Defibrillator
       - Item
-  - name: adt-cargo-bounty-interdyne-item-gauze
+  - name: adt-cargo-bounty-interdyne-item-blood-pack
     amount: 3
     whitelist:
       tags:
-      - Gauze
+      - Bloodpack
 
 - type: cargoBounty
   id: ADTBountyInterdyneTraumaDressings
@@ -50,7 +50,7 @@
 
 - type: cargoBounty
   id: ADTBountyInterdyneBurnTreatment
-  reward: 3500
+  reward: 4000
   description: adt-cargo-bounty-interdyne-burn-treatment-description
   entries:
   - name: adt-cargo-bounty-interdyne-item-ointment
@@ -58,11 +58,11 @@
     whitelist:
       tags:
       - Ointment
-  - name: adt-cargo-bounty-interdyne-item-glass-beaker
+  - name: adt-cargo-bounty-interdyne-item-aloe-leaf
     amount: 2
     whitelist:
       tags:
-      - GlassBeaker
+      - ADTAloe
 
 - type: cargoBounty
   id: ADTBountyInterdyneSurgicalConsumables
@@ -74,15 +74,15 @@
     whitelist:
       tags:
       - SurgeryTool
-  - name: bounty-item-syringe
+  - name: adt-cargo-bounty-interdyne-item-tourniquet
     amount: 2
     whitelist:
       tags:
-      - Syringe
+      - Tourniquet
 
 - type: cargoBounty
   id: ADTBountyInterdyneDiagnosticTeams
-  reward: 3500
+  reward: 5000
   description: adt-cargo-bounty-interdyne-diagnostic-teams-description
   entries:
   - name: adt-cargo-bounty-interdyne-item-health-analyzer
@@ -98,7 +98,7 @@
 
 - type: cargoBounty
   id: ADTBountyInterdynePharmacyPackaging
-  reward: 3500
+  reward: 5000
   description: adt-cargo-bounty-interdyne-pharmacy-packaging-description
   entries:
   - name: adt-cargo-bounty-interdyne-item-pill-canister
@@ -106,15 +106,15 @@
     whitelist:
       tags:
       - PillCanister
-  - name: adt-cargo-bounty-interdyne-item-dropper
-    amount: 3
+  - name: adt-cargo-bounty-interdyne-item-bottle
+    amount: 15
     whitelist:
       tags:
-      - Dropper
+      - Bottle
 
 - type: cargoBounty
   id: ADTBountyInterdyneInjectionSupplies
-  reward: 1750
+  reward: 3000
   description: adt-cargo-bounty-interdyne-injection-supplies-description
   entries:
   - name: bounty-item-syringe
@@ -122,11 +122,11 @@
     whitelist:
       tags:
       - Syringe
-  - name: adt-cargo-bounty-interdyne-item-pill-canister
+  - name: adt-cargo-bounty-interdyne-item-medipen
     amount: 2
     whitelist:
       tags:
-      - PillCanister
+      - ADTMedipen
 
 - type: cargoBounty
   id: ADTBountyInterdyneFieldHospitalContainers
@@ -149,13 +149,13 @@
   reward: 6000
   description: adt-cargo-bounty-interdyne-wound-care-training-description
   entries:
-  - name: adt-cargo-bounty-interdyne-item-surgical-tool
+  - name: adt-cargo-bounty-interdyne-item-medical-patch
     amount: 2
     whitelist:
       tags:
-      - SurgeryTool
-  - name: adt-cargo-bounty-interdyne-item-gauze
+      - ADTPatch
+  - name: adt-cargo-bounty-interdyne-item-pill
     amount: 3
     whitelist:
       tags:
-      - Gauze
+      - Pill

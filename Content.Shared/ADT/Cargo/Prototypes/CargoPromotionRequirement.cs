@@ -16,12 +16,6 @@ public sealed partial class CargoPromotionAll : CargoPromotionRequirement
     public List<CargoPromotionRequirement> Requirements = new();
 }
 
-public sealed partial class CargoPromotionAny : CargoPromotionRequirement
-{
-    [DataField(required: true)]
-    public List<CargoPromotionRequirement> Requirements = new();
-}
-
 public sealed partial class CargoPromotionItems : CargoPromotionRequirement
 {
     [DataField]
@@ -68,13 +62,4 @@ public sealed partial class CargoPromotionOrgans : CargoPromotionRequirement
 
     [DataField]
     public HashSet<EntProtoId> ExcludedPrototypes = new();
-}
-
-public sealed partial class CargoPromotionContracts : CargoPromotionRequirement
-{
-    [DataField(required: true)]
-    public int Amount;
-
-    [DataField]
-    public HashSet<ProtoId<CargoCorporationPrototype>> ExcludedCorporations = new();
 }

@@ -32,6 +32,7 @@ namespace Content.Client.ADT.Cargo.BUI
             new Dictionary<ProtoId<CargoCorporationPrototype>, int>();
         private string? _orderRequester;
         private IReadOnlySet<string> _completedPromotions = new HashSet<string>();
+        private NetEntity _station;
 
         [ViewVariables]
         public string? AccountName { get; private set; }
@@ -74,8 +75,8 @@ namespace Content.Client.ADT.Cargo.BUI
             };
             _menu.OnOrderApproved += ApproveOrder;
             _menu.OnOrderCanceled += RemoveOrder;
-            _menu.OnBountyLabelPrinted += id => SendMessage(new ADTBountyPrintLabelMessage(id));
-            _menu.OnBountySkipped += id => SendMessage(new ADTBountySkipMessage(id));
+            _menu.OnBountyLabelPrinted += bounty => SendMessage(new ADTBountyPrintLabelMessage(bounty.Id, bounty.InstanceId, bounty.PromotionId, _station));
+            _menu.OnBountyFrozen += bounty => SendMessage(new ADTBountyFreezeMessage(bounty.Id, bounty.InstanceId, _station));
             _orderMenu.SubmitButton.OnPressed += _ =>
             {
                 if (AddOrder())
@@ -183,6 +184,7 @@ namespace Content.Client.ADT.Cargo.BUI
             if (state is not ADTCargoConsoleInterfaceState cState || !EntMan.TryGetComponent<CargoOrderConsoleComponent>(Owner, out var orderConsole))
                 return;
             var station = EntMan.GetEntity(cState.Station);
+            _station = cState.Station;
 
             OrderCapacity = cState.Capacity;
             OrderCount = cState.Count;
@@ -205,7 +207,7 @@ namespace Content.Client.ADT.Cargo.BUI
 
             _menu.UpdateStation(station);
             Populate(cState.Orders);
-            _menu.PopulateAcceptedBounties(cState.AcceptedBounties, cState.NextSkipTime);
+            _menu.PopulateAcceptedBounties(cState.AcceptedBounties, cState.NextFreezeTime);
             UpdateProductRequirement();
         }
 

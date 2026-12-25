@@ -207,7 +207,7 @@ public sealed partial class CargoSystem
     private bool CanSell(EntityUid uid)
     {
         // ADT-Tweak start
-        if (AdtContainsMechPilot(uid) || !AdtCanSellMech(uid) || !AdtCanSellPromotion(uid) ||
+        if (AdtContainsMechPilot(uid) || !AdtCanSellMech(uid) || !AdtCanSellBounty(uid) ||
             _adtPalletStation is { } station && AdtContainsInvalidMechManifest(uid, station))
             return false;
         // ADT-Tweak end

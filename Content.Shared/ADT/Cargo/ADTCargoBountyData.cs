@@ -11,6 +11,9 @@ public readonly partial record struct ADTCargoBountyData
     [DataField, ViewVariables(VVAccess.ReadWrite)]
     public string Id { get; init; } = string.Empty;
 
+    [DataField, ViewVariables(VVAccess.ReadWrite)]
+    public string InstanceId { get; init; } = string.Empty;
+
     [DataField(required: true), ViewVariables(VVAccess.ReadWrite)]
     public ProtoId<CargoBountyPrototype> Bounty { get; init; } = string.Empty;
 
@@ -24,9 +27,6 @@ public readonly partial record struct ADTCargoBountyData
     public string? PromotionId { get; init; }
 
     public bool IsPromotion => PromotionId != null;
-
-    [DataField]
-    public int ContractProgress { get; init; }
 
     [DataField]
     public TimeSpan? CompletionDeadline { get; init; }
@@ -47,6 +47,7 @@ public readonly partial record struct ADTCargoBountyData
     {
         Bounty = bounty.ID;
         Id = $"{bounty.IdPrefix}{uniqueIdentifier:D3}";
+        InstanceId = Guid.NewGuid().ToString("N");
         Corporation = corporation;
         Reward = bounty.Reward;
     }

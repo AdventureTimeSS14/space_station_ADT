@@ -237,7 +237,11 @@ public sealed partial class CargoSystem
         if (!Resolve(entity, ref entity.Comp))
             return;
 
+        // ADT-Tweak start
+        var removed = entity.Comp.Bounties.ToArray();
         entity.Comp.Bounties.Clear();
+        AdtReleaseBountyIdentifiers(removed);
+        // ADT-Tweak end
         FillBountyDatabase(entity);
     }
 
@@ -436,6 +440,10 @@ public sealed partial class CargoSystem
             return false;
 
         _nameIdentifier.GenerateUniqueNameModifier(BountyNameIdentifierGroup, out var randomVal);
+        // ADT-Tweak start
+        if (randomVal < 0)
+            return false;
+        // ADT-Tweak end
         var newBounty = new CargoBountyData(bounty, randomVal);
         // This bounty id already exists! Probably because NameIdentifierSystem ran out of ids.
         if (component.Bounties.Any(b => b.Id == newBounty.Id))
@@ -483,7 +491,9 @@ public sealed partial class CargoSystem
                         : CargoBountyHistoryData.BountyResult.Completed,
                     Timing.CurTime,
                     actorName));
+                var removed = ent.Comp.Bounties[i]; // ADT-Tweak
                 ent.Comp.Bounties.RemoveAt(i);
+                AdtReleaseBountyIdentifier(removed); // ADT-Tweak
                 return true;
             }
         }
