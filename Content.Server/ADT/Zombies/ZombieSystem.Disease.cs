@@ -14,6 +14,7 @@ using Content.Shared.Whitelist;
 using Content.Shared.Zombies;
 using Robust.Shared.GameStates;
 using Robust.Shared.Player;
+using Robust.Shared.Random;
 
 namespace Content.Server.Zombies;
 
