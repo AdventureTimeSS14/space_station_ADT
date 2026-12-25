@@ -26,7 +26,6 @@ public sealed class OsConsoleDashboard : Control
     private readonly OsToastLayer _toasts = new();
     private readonly Dictionary<ProtoId<ADTArenaGamePrototype>, int> _modes = new();
     private readonly OsArenaShelf _shelf;
-    private readonly OsArenaCover _cover;
     private readonly Vector2[] _band = new Vector2[4];
 
     private readonly Label _user;
@@ -178,13 +177,6 @@ public sealed class OsConsoleDashboard : Control
 
         hero.AddChild(info);
 
-        _cover = new OsArenaCover(context)
-        {
-            MinSize = new Vector2(250f, 190f),
-            VerticalAlignment = VAlignment.Top,
-        };
-        hero.AddChild(_cover);
-
         root.AddChild(hero);
 
         var bottom = new BoxContainer
@@ -271,8 +263,6 @@ public sealed class OsConsoleDashboard : Control
 
         if (entry != null)
             _context.Prototypes.TryIndex(entry.Value.Game, out game);
-
-        _cover.SetGame(game, entry?.Installing ?? false);
 
         if (game == null)
         {
@@ -383,7 +373,6 @@ public sealed class OsConsoleDashboard : Control
 
         var progress = console.InstallProgress(_context.Timing.CurTime);
         _status.Text = Loc.GetString("adt-arena-dashboard-installing", ("percent", (int) (progress * 100f)));
-        _cover.Progress = progress;
     }
 
     protected override void FrameUpdate(FrameEventArgs args)
@@ -542,77 +531,6 @@ public sealed class OsArenaChip : Control
         OsDraw.RoundedRect(handle, box, box.Height / 2f, _color.WithAlpha(0.3f));
 
         base.Draw(handle);
-    }
-}
-
-public sealed class OsArenaCover : Control
-{
-    private static readonly SpriteSpecifier Disc = new SpriteSpecifier.Rsi(new ResPath("/Textures/Objects/Misc/cd.rsi"), "icon");
-
-    private readonly OsContext _context;
-    private readonly SpriteSystem _sprites;
-    private readonly Font _name;
-
-    private ADTArenaGamePrototype? _game;
-    private bool _installing;
-
-    public float Progress;
-
-    public OsArenaCover(OsContext context)
-    {
-        _context = context;
-        _sprites = context.Entities.System<SpriteSystem>();
-        _name = OsStyle.CreateBoldFont(context.Cache, 15);
-    }
-
-    public void SetGame(ADTArenaGamePrototype? game, bool installing)
-    {
-        _game = game;
-        _installing = installing;
-    }
-
-    protected override void Draw(DrawingHandleScreen handle)
-    {
-        base.Draw(handle);
-
-        var scale = UIScale;
-        var box = UIBox2.FromDimensions(Vector2.Zero, PixelSize);
-        var radius = 16f * scale;
-        var color = _game?.Color ?? OsStyle.PanelLight;
-        var time = (float) _context.Timing.RealTime.TotalSeconds;
-
-        OsDraw.Shadow(handle, box, radius, 12f * scale, 0.6f);
-        OsDraw.RoundedRect(handle, box, radius, OsStyle.Mix(color, Color.Black, 0.55f));
-        OsDraw.RoundedRect(handle, new UIBox2(box.Left, box.Top, box.Right, box.Top + box.Height * 0.7f), radius, OsStyle.Mix(color, Color.Black, 0.15f));
-
-        for (var i = 0; i < 5; i++)
-        {
-            var y = box.Top + box.Height * 0.7f * (i + 1) / 6f;
-            handle.DrawRect(new UIBox2(box.Left + radius, y, box.Right - radius, y + 1f * scale), Color.White.WithAlpha(0.05f));
-        }
-
-        var bob = MathF.Sin(time * 1.6f) * 4f * scale;
-        var icon = Math.Min(box.Width, box.Height * 0.7f) * 0.7f;
-        var center = new Vector2(box.Center.X, box.Top + box.Height * 0.35f + bob);
-        var iconBox = UIBox2.FromDimensions(center - new Vector2(icon / 2f), new Vector2(icon, icon));
-        var texture = _sprites.Frame0(_game?.Icon ?? Disc);
-
-        handle.DrawTextureRect(texture, iconBox, _game == null || _installing ? Color.White.WithAlpha(0.45f) : Color.White);
-
-        if (_installing)
-        {
-            var bar = new UIBox2(box.Left + 18f * scale, box.Bottom - 26f * scale, box.Right - 18f * scale, box.Bottom - 18f * scale);
-            OsDraw.RoundedRect(handle, bar, 4f * scale, Color.White.WithAlpha(0.2f));
-            OsDraw.RoundedRect(handle, new UIBox2(bar.Left, bar.Top, bar.Left + bar.Width * Progress, bar.Bottom), 4f * scale, Color.White);
-            return;
-        }
-
-        if (_game == null)
-            return;
-
-        var name = Loc.GetString(_game.Name);
-        var size = handle.GetDimensions(_name, name, scale);
-        handle.DrawString(_name, new Vector2(box.Center.X - size.X / 2f, box.Bottom - box.Height * 0.15f - size.Y / 2f), name, scale, Color.White);
     }
 }
 

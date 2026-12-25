@@ -34,6 +34,8 @@ public sealed partial class RandomSpeciesChangeSystem : EntityEffectSystem<Human
 
         if (effect.SpeciesWhitelist != null && effect.SpeciesWhitelist.Count > 0)
             species = species.Where(q => effect.SpeciesWhitelist.Any(w => q.ID == w)).ToList();
+        else
+            species = species.Where(q => q.RoundStart).ToList();
 
         if (effect.SpeciesBlacklist != null && effect.SpeciesBlacklist.Count > 0)
             species = species.Where(q => !effect.SpeciesBlacklist.Any(w => q.ID == w)).ToList();
