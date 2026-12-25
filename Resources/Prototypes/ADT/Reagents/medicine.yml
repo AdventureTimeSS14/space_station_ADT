@@ -902,23 +902,6 @@
             Asphyxiation: -3.0
 
 - type: reagent
-  id: ADTMitocholide
-  name: reagent-name-adt-mitocholide
-  group: Medicine
-  desc: reagent-desc-adt-mitocholide
-  physicalDesc: reagent-physical-desc-viscous
-  flavor: medicine
-  color: "#c8a5dc"
-  metabolisms:
-    Bloodstream:
-      effects:
-      - !type:HealthChange
-        damage:
-          types:
-            Poison: -1.0
-            Cellular: -0.5
-
-- type: reagent
   id: ADTCalomel
   name: reagent-name-adt-calomel
   group: Medicine
@@ -982,3 +965,67 @@
         excluded: ADTStabilizide
         cleanseRate: 1
       - !type:ADTCureDiseases
+
+- type: reagent
+  id: ADTSynthflesh
+  name: reagent-name-adt-synthflesh
+  group: Medicine
+  desc: reagent-desc-adt-synthflesh
+  flavor: metallic
+  color: "#FFEBEB"
+  physicalDesc: reagent-physical-desc-viscous
+
+- type: reagent
+  id: ADTSanguinius
+  name: reagent-name-adt-sanguinius
+  desc: reagent-desc-adt-sanguinius
+  group: Medicine
+  physicalDesc: reagent-physical-desc-viscous
+  flavor: metallic
+  color: "#770101"
+  metabolisms:
+    Bloodstream:
+      metabolismRate: 0.1
+      effects:
+      - !type:ModifyBloodLevel
+        amount: 1
+      - !type:PopupMessage
+        conditions:
+        - !type:ReagentCondition
+          reagent: ADTSanguinius
+          min: 15.01
+          max: 20
+        visualType: Medium
+        messages: [ "adt-sanguinius-effect-red-vision", "adt-sanguinius-effect-heartbeat" ]
+        type: Local
+        probability: 0.05
+      - !type:Vomit
+        conditions:
+        - !type:ReagentCondition
+          reagent: ADTSanguinius
+          min: 15.01
+        probability: 0.05
+      - !type:ModifyBloodLevel
+        conditions:
+        - !type:ReagentCondition
+          reagent: ADTSanguinius
+          min: 15.01
+          max: 20
+        amount: -8
+        probability: 0.05
+      - !type:ModifyBloodLevel
+        conditions:
+        - !type:ReagentCondition
+          reagent: ADTSanguinius
+          min: 20
+        amount: -16
+        probability: 0.05
+      - !type:HealthChange
+        conditions:
+        - !type:ReagentCondition
+          reagent: ADTSanguinius
+          min: 20
+        probability: 0.05
+        damage:
+          types:
+            Asphyxiation: 4

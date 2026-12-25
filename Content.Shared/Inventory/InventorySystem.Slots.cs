@@ -88,10 +88,12 @@ public partial class InventorySystem : EntitySystem
         if (!ProtoMan.Resolve(ent.Comp.TemplateId, out var invTemplate))
             return;
 
+        var templateSlots = GetAvailableSlots(ent.Owner, invTemplate.Slots); // ADT-Tweak
+
         // Remove any containers that aren't in the new template.
         foreach (var container in ent.Comp.Containers)
         {
-            if (invTemplate.Slots.Any(s => s.Name == container.ID))
+            if (templateSlots.Any(s => s.Name == container.ID)) // ADT-Tweak
                 continue;
 
             // Empty container before deletion so the contents don't get deleted.
@@ -101,7 +103,7 @@ public partial class InventorySystem : EntitySystem
         }
 
         // Ensure the containers from the template.
-        ent.Comp.Slots = invTemplate.Slots;
+        ent.Comp.Slots = templateSlots; // ADT-Tweak
         ent.Comp.Containers = new ContainerSlot[ent.Comp.Slots.Length];
         for (var i = 0; i < ent.Comp.Containers.Length; i++)
         {

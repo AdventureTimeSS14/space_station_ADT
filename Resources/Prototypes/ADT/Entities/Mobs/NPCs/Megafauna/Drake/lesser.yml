@@ -78,6 +78,7 @@
     factions:
     - NanoTrasen
   - type: Fauna
+  - type: ADTFractureSource
   - type: AshStormImmune
   - type: ActionsContainer
   - type: ActionGrant
@@ -92,7 +93,6 @@
       amount: 5
     - id: MaterialBones1
       amount: 30
-  - type: ADTLesserDrake
   - type: ADTMegafaunaAI
     decisionInterval: 2
     angerDamageDivisor: 50
@@ -165,16 +165,18 @@
   - type: Action
     useDelay: 10
     itemIconStyle: BigAction
+    raiseOnAction: true
   - type: Sprite
     sprite: ADT/Interface/Actions/dragon_form.rsi
     layers:
     - state: shapeshift
   - type: InstantAction
-    event: !type:ADTDragonFormActionEvent
-      polymorph: ADTPolymorphLesserAshDrake
-      delay: 5
-      emote: Scream
-      convertGroup: Brute
+    event: !type:ADTShapeshiftActionEvent
+  - type: ADTShapeshift
+    polymorph: ADTPolymorphLesserAshDrake
+    delay: 5
+    emote: Scream
+    convertGroup: Brute
 
 - type: entity
   parent: BaseAction

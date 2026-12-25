@@ -1,0 +1,390 @@
+- type: entity
+  id: ADTMegaFaunaWendigo
+  name: wendigo
+  description: wendigo
+  parent: [ ADTBaseMobMegafauna, BaseSlicingRefinable ]
+  components:
+  - type: Sprite
+    sprite: ADT/Mobs/Aliens/Lavaland/wendigo.rsi
+    drawdepth: Mobs
+    noRot: true
+    offset: 0,0.5
+    layers:
+    - map:
+      - enum.DamageStateVisualLayers.Base
+      state: wendigo_noblood
+  - type: DamageStateVisuals
+    states:
+      Alive:
+        Base: wendigo_noblood
+      Dead:
+        Base: wendigo_dead
+  - type: GenericVisualizer
+    visuals:
+      enum.ADTWendigoVisuals.Frenzied:
+        enum.DamageStateVisualLayers.Base:
+          True:
+            state: wendigo
+          False:
+            state: wendigo_noblood
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape: !type:PhysShapeCircle
+          radius: 0.4
+        density: 80
+        mask:
+        - MobMask
+        layer:
+        - MobLayer
+      hitbox:
+        shape: !type:PhysShapeCircle
+          radius: 0.9
+        density: 1
+        hard: true
+        layer:
+        - BulletImpassable
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 2.6
+    baseSprintSpeed: 2.6
+  - type: MovementIgnoreGravity
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      2500: Dead
+  - type: MeleeWeapon
+    attackRate: 0.9
+    damage:
+      types:
+        Slash: 35
+        Structural: 300
+    range: 1.6
+    angle: 0
+    animation: WeaponArcClaw
+    soundHit:
+      path: /Audio/Effects/demon_attack1.ogg
+      params:
+        variation: 0.125
+  - type: ArmorPenetration
+    penetration: 0.4
+  - type: FootstepModifier
+    footstepSoundCollection:
+      collection: FootstepHeavy
+  - type: PointLight
+    radius: 3
+    energy: 1.1
+    color: "#66CCFF"
+  - type: HTN
+    blackboard:
+      VisionRadius: !type:Single "9"
+      AggroVisionRadius: !type:Single "18"
+      NavSmash: !type:Bool "true"
+      NavInteract: !type:Bool "true"
+      MeleeRange: !type:Single "1.6"
+      MeleeMissChance: !type:Single "0"
+    rootTask:
+      task: ADTMegafaunaCompound
+  - type: Megafauna
+    speechFont: Default
+    speechFontSize: 16
+    speechColor: "#88CCFF"
+    speechBold: true
+    speechUppercase: true
+  - type: ADTMegafaunaAI
+    decisionInterval: 1.5
+    smashCooldown: 0.6
+    smashWidth: 0.4
+    actions:
+    - ActionADTWendigoWhiteoutStalk
+    - ActionADTWendigoPounce
+    - ActionADTWendigoFrostRupture
+    - ActionADTWendigoHowl
+    - ActionADTWendigoFeast
+  - type: ADTMegafaunaSequence
+    insertionOrder: true
+  - type: ADTWendigo
+    frostTelegraphProto: ADTWendigoFrostTelegraph
+    frostTrapProto: ADTWendigoFrostTrap
+    clawSlashProto: ADTWendigoClawSlash
+    blizzardBurstProto: ADTWendigoBlizzardBurst
+    slamSmokeProto: ADTWendigoSlamSmoke
+    exitPortalProto: ADTWendigoExitPortal
+    frostbiteEffect: ADTStatusEffectWendigoFrostbite
+    bloodPuddleProto: PuddleBloodSmall
+    openFireCooldown: 2.5
+    stalkCooldown: 14
+    pounceCooldown: 5
+    frostRuptureCooldown: 9
+    howlCooldown: 16
+    feastCooldown: 10
+    stompCooldown: 0.7
+    stepSound:
+      collection: FootstepHeavy
+      params:
+        variation: 0.1
+    slamSound:
+      path: /Audio/ADT/Shadowling/bamf.ogg
+      params:
+        volume: -5
+        variation: 0.1
+    pounceRange: 10
+    pounceSpeed: 20
+    pounceDamage:
+      types:
+        Slash: 25
+        Piercing: 10
+    pounceBleed: 3
+    frostTrapCount: 5
+    frostEnragedTrapCount: 8
+    enragedPounceFrostCount: 4
+    howlFrostDuration: 4.5
+    feastDamage:
+      types:
+        Piercing: 30
+        Slash: 15
+    feastBleed: 4
+    feastHeal:
+      types:
+        Blunt: -60
+        Slash: -60
+        Piercing: -60
+        Heat: -60
+        Cold: -60
+    stompDamage:
+      types:
+        Blunt: 10
+        Cold: 5
+    bloodFrenzyDuration: 6
+    bloodFrenzySpeedMultiplier: 1.25
+    enrageHealthFraction: 0.5
+    enrageSpeedMultiplier: 1.35
+    arenaRadius: 12
+  - type: MegafaunaLoot
+    crateProto: ADTCrateWendigoLoot
+    loot:
+    - proto: ADTKineticTrophyWendigoHorn
+    - proto: GoldOre
+      max: 10
+    - proto: SilverOre
+      max: 10
+    - proto: DiamondOre
+      max: 5
+    - proto: PlasmaOre
+      max: 15
+    - proto: UraniumOre
+      max: 10
+    - proto: SpaceQuartz
+      max: 15
+  - type: ToolRefinable
+    refineResult:
+    - id: ADTWendigoBlood
+      amount: 1
+    - id: ADTWendigoSkull
+      amount: 1
+    - id: MaterialBones1
+      amount: 20
+  - type: GpsSignal
+    tag: adt-gps-signal-wendigo
+    description: adt-gps-signal-wendigo-desc
+    color: "#E63946"
+  - type: StatusIcon
+    bounds: -1,-1.5,1,1
+
+- type: entity
+  id: ADTWendigoFrostTelegraph
+  name: frost telegraph
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Transform
+    anchored: true
+    noRot: true
+  - type: Sprite
+    drawdepth: BelowMobs
+    sprite: ADT/Heretic/void_overlay.rsi
+    color: "#99EEFF"
+    layers:
+    - state: void_chill_partial
+      shader: unshaded
+  - type: PointLight
+    radius: 1.5
+    energy: 1.2
+    color: "#66D9FF"
+  - type: TimedDespawn
+    lifetime: 1.2
+  - type: Tag
+    tags:
+    - HideContextMenu
+
+- type: entity
+  id: ADTWendigoFrostTrap
+  name: frost spikes
+  description: frost spikes
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Transform
+    anchored: true
+    noRot: true
+  - type: Sprite
+    drawdepth: BelowMobs
+    sprite: ADT/Effects/wendigo_effects.rsi
+    layers:
+    - state: ice_crystal
+      shader: unshaded
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.4,-0.4,0.4,0.4"
+        layer:
+        - SlipLayer
+        mask:
+        - ItemMask
+        density: 1000
+        hard: false
+  - type: StepTrigger
+    stepOn: true
+    intersectRatio: 0.1
+    requiredTriggeredSpeed: 0
+  - type: ADTWendigoFrostTrap
+    damage:
+      types:
+        Cold: 14
+    statusEffect: ADTStatusEffectWendigoFrostbite
+    effectDuration: 4
+  - type: PointLight
+    radius: 1.8
+    energy: 1.5
+    color: "#66D9FF"
+  - type: TimedDespawn
+    lifetime: 7
+  - type: Tag
+    tags:
+    - HideContextMenu
+
+- type: entity
+  id: ADTWendigoClawSlash
+  name: claw slash
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Transform
+    anchored: true
+    noRot: true
+  - type: Sprite
+    drawdepth: Effects
+    sprite: Effects/arcs.rsi
+    color: "#CCEEFF"
+    layers:
+    - state: claw
+      shader: unshaded
+  - type: TimedDespawn
+    lifetime: 0.4
+  - type: Tag
+    tags:
+    - HideContextMenu
+
+- type: entity
+  id: ADTWendigoBlizzardBurst
+  name: blizzard burst
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Transform
+    anchored: true
+    noRot: true
+  - type: Sprite
+    drawdepth: Overdoors
+    sprite: ADT/Effects/weather.rsi
+    state: snowfall_heavy
+    color: "#E0F7FFAA"
+  - type: TimedDespawn
+    lifetime: 2.5
+  - type: Tag
+    tags:
+    - HideContextMenu
+
+- type: entity
+  id: ADTWendigoSlamSmoke
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Transform
+    anchored: true
+    noRot: true
+  - type: TimedDespawn
+    lifetime: 0.5
+  - type: Sprite
+    drawdepth: BelowMobs
+    sprite: ADT/Effects/wendigo_smoke.rsi
+    layers:
+    - state: smoke
+  - type: Tag
+    tags:
+    - HideContextMenu
+
+- type: entity
+  id: ADTWendigoIceLight
+  name: frozen crystal
+  description: frozen crystal
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Transform
+    anchored: true
+    noRot: true
+  - type: Sprite
+    drawdepth: BelowMobs
+    sprite: ADT/Effects/wendigo_effects.rsi
+    layers:
+    - state: ice_crystal
+      shader: unshaded
+  - type: PointLight
+    radius: 4.5
+    energy: 1.4
+    color: "#77DDFF"
+  - type: Tag
+    tags:
+    - HideContextMenu
+
+- type: entity
+  id: ADTWendigoArenaPortal
+  parent: PortalBlue
+  name: wendigo arena portal
+  description: wendigo arena portal
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Portal
+    randomTeleport: false
+  - type: ADTWendigoArenaPortal
+
+- type: entity
+  id: ADTWendigoExitPortal
+  parent: PortalRed
+  name: wendigo arena exit
+  description: wendigo arena exit
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Portal
+    randomTeleport: false
+
+- type: entity
+  id: ADTWendigoArenaEntranceMarker
+  parent: MarkerBase
+  name: wendigo arena entrance marker
+  components:
+  - type: ADTWendigoArenaEntranceMarker
+
+- type: entity
+  id: ADTWendigoArenaExitMarker
+  parent: MarkerBase
+  name: wendigo arena exit marker
+  components:
+  - type: ADTWendigoArenaExitMarker
+
+- type: entity
+  id: ADTWendigoArenaSkull
+  parent: ADTAncientAnimalScull
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Physics
+    bodyType: Static
+    canCollide: false
