@@ -16,7 +16,8 @@ namespace Content.Client.ADT.SpawnMenu.UI;
 [GenerateTypedNameReferences]
 public sealed partial class ADTSpawnDeliveryPanel : PanelContainer
 {
-    private readonly List<EntityPrototype> _cargo = new();
+    private readonly List<EntityPrototype> _cargo = new(ADTSpawnDeliveryRules.MaxItems);
+    private readonly IComponentFactory _factory;
     private readonly SpriteSystem _sprites;
     private EntProtoId[]? _cargoSnapshot;
 
@@ -27,7 +28,9 @@ public sealed partial class ADTSpawnDeliveryPanel : PanelContainer
     public ADTSpawnDeliveryPanel()
     {
         RobustXamlLoader.Load(this);
-        _sprites = IoCManager.Resolve<IEntityManager>().System<SpriteSystem>();
+        var entities = IoCManager.Resolve<IEntityManager>();
+        _factory = entities.ComponentFactory;
+        _sprites = entities.System<SpriteSystem>();
 
         PodButton.OnPressed += _ => SelectPortal(false);
         PortalButton.OnPressed += _ => SelectPortal(true);
@@ -51,6 +54,15 @@ public sealed partial class ADTSpawnDeliveryPanel : PanelContainer
 
     public void AddItem(EntityPrototype prototype)
     {
+        if (_cargo.Count >= ADTSpawnDeliveryRules.MaxItems)
+            return;
+
+        if (!ADTSpawnDeliveryRules.CanDeliver(prototype, _factory))
+        {
+            Rejected.Visible = true;
+            return;
+        }
+
         _cargo.Add(prototype);
         Items.AppendItem();
         UpdateCount();
@@ -60,7 +72,7 @@ public sealed partial class ADTSpawnDeliveryPanel : PanelContainer
 
     public void ClearCargo()
     {
-        if (_cargo.Count == 0)
+        if (_cargo.Count == 0 && !Rejected.Visible)
             return;
 
         _cargo.Clear();
@@ -83,7 +95,9 @@ public sealed partial class ADTSpawnDeliveryPanel : PanelContainer
     private void UpdateCount()
     {
         _cargoSnapshot = null;
-        Count.Text = Loc.GetString("adt-spawn-menu-delivery-count", ("count", _cargo.Count));
+        Rejected.Visible = false;
+        Count.Text = Loc.GetString("adt-spawn-menu-delivery-count",
+            ("count", _cargo.Count), ("max", ADTSpawnDeliveryRules.MaxItems));
         EmptyHint.Visible = TargetButton.Disabled = _cargo.Count == 0;
         if (_cargo.Count == 0 && TargetButton.Pressed)
             OnCargoEmpty?.Invoke();

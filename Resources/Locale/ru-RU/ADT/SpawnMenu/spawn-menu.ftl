@@ -7,7 +7,8 @@ adt-spawn-menu-old-window = Старое окно
 adt-spawn-menu-delivery = Доставка
 adt-spawn-menu-delivery-pod = Дроп-под
 adt-spawn-menu-delivery-portal = Портал
-adt-spawn-menu-delivery-count = Груз ({ $count })
+adt-spawn-menu-delivery-count = Груз ({ $count }/{ $max })
+adt-spawn-menu-delivery-rejected = Нельзя добавить в груз
 adt-spawn-menu-delivery-empty = Выберите предмет слева
 adt-spawn-menu-delivery-remove = { $name } ({ $id })
     Нажмите, чтобы убрать из груза

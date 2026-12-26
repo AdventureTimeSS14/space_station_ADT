@@ -19,6 +19,7 @@ using Robust.Shared.Enums;
 using Robust.Shared.Input;
 using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Timing;
 using SixLabors.ImageSharp;
 using SixLabors.ImageSharp.PixelFormats;
 using SixLabors.ImageSharp.Processing;
@@ -35,10 +36,12 @@ public sealed partial class ADTEntitySpawningUIController : UIController
     [Dependency] private IPlacementManager _placement = default!;
     [Dependency] private IPrototypeManager _prototypes = default!;
     [Dependency] private IResourceManager _resources = default!;
+    [Dependency] private IGameTiming _timing = default!;
 
     private ADTEntitySpawnWindow? _window;
     private ScalingViewport? _targetViewport;
     private ICursor? _deliveryCursor;
+    private TimeSpan _nextBatchDelivery;
     private Control.CursorShape _previousCursor;
     private ICursor? _previousCustomCursor;
 
@@ -75,7 +78,7 @@ public sealed partial class ADTEntitySpawningUIController : UIController
 
         _placement.DirectionChanged += OnDirectionChanged;
         _placement.PlacementChanged += OnPlacementChanged;
-        UIManager.GetUIController<GameplayStateLoadController>().OnScreenUnload += CancelTargeting;
+        UIManager.GetUIController<GameplayStateLoadController>().OnScreenUnload += OnScreenUnload;
         _prototypes.PrototypesReloaded += OnPrototypesReloaded;
         _cfg.OnValueChanged(CVars.EntitiesCategoryFilter, _ => OnCategoryFilterChanged());
     }
@@ -572,6 +575,13 @@ public sealed partial class ADTEntitySpawningUIController : UIController
         if (_targetViewport == null || _window is not { IsOpen: true })
             return;
 
+        var delivery = _window.Delivery;
+        var cargo = delivery.GetCargo();
+        var batch = ADTSpawnDeliveryRules.RequiresCooldown(cargo.Length);
+        var now = _timing.CurTime;
+        if (batch && now < _nextBatchDelivery)
+            return;
+
         var maps = EntityManager.System<MapSystem>();
         if (!maps.TryGetMap(point.MapId, out var map))
             return;
@@ -579,9 +589,17 @@ public sealed partial class ADTEntitySpawningUIController : UIController
         var target = maps.TryFindGridAt(point, out var grid, out _)
             ? maps.MapToGrid(grid, point)
             : EntityManager.System<SharedTransformSystem>().ToCoordinates(map.Value, point);
-        var delivery = _window.Delivery;
         EntityManager.EntityNetManager.SendSystemNetworkMessage(new ADTSpawnDeliveryRequest(
-            EntityManager.GetNetCoordinates(target), delivery.Kind, delivery.GetCargo()));
+            EntityManager.GetNetCoordinates(target), delivery.Kind, cargo));
+
+        if (batch)
+            _nextBatchDelivery = now + ADTSpawnDeliveryRules.Cooldown;
+    }
+
+    private void OnScreenUnload()
+    {
+        CancelTargeting();
+        _nextBatchDelivery = default;
     }
 
     private void CancelTargeting()

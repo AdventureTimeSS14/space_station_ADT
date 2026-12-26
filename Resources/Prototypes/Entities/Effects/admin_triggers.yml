@@ -1,6 +1,7 @@
 - type: entity
   abstract: true
   id: AdminInstantEffectBase
+  categories: [ADTSpawnEffect] # ADT
   name: instant effect
   components:
   - type: Sprite
