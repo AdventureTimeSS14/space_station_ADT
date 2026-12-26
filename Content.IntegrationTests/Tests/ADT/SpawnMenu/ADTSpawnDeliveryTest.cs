@@ -1,11 +1,11 @@
 using System.Linq;
 using Content.Client.ADT.SpawnMenu;
 using Content.Client.ADT.SpawnMenu.UI;
-using Content.Client.UserInterface.Controls;
 using Content.IntegrationTests.Tests.Interaction;
 using Content.Shared.ADT.DeliveryPortal;
 using Content.Shared.ADT.Droppods.Components;
 using Content.Shared.ADT.SpawnMenu;
+using Robust.Client.Placement;
 using Robust.Client.UserInterface.Controls;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Prototypes;
@@ -42,22 +42,21 @@ public sealed class ADTSpawnDeliveryTest : InteractionTest
     }
 
     [Test]
-    public async Task RepeatedClicksKeepCursorAndCargo()
+    public async Task RepeatedClicksKeepTargetingAndCargo()
     {
         var controller = UiMan.GetUIController<ADTEntitySpawningUIController>();
         await Client.WaitPost(controller.ToggleWindow);
         await RunTicks(2);
         var window = GetWindow<ADTEntitySpawnWindow>();
         var panel = window.Delivery;
-        var viewport = UiMan.ActiveScreen!.GetWidget<MainViewport>()!.Viewport;
+        var placement = Client.ResolveDependency<IPlacementManager>();
         await ClickControl(window.DeliveryButton);
         await Client.WaitPost(() => panel.AddItem(CProtoMan.Index<EntityPrototype>(Wrench)));
         await ClickControl(panel.TargetButton);
-        var cursor = viewport.CustomCursorShape;
-        Assert.That(cursor, Is.Not.Null);
+        Assert.That(placement.IsActive, Is.True);
 
         Task Deliver() => Client.WaitPost(() =>
-            controller.DeliverAt(CEntMan.System<SharedTransformSystem>().ToMapCoordinates(TargetCoords)));
+            controller.DeliverAt(CEntMan.GetCoordinates(TargetCoords)));
 
         await Deliver();
         await Deliver();
@@ -70,15 +69,15 @@ public sealed class ADTSpawnDeliveryTest : InteractionTest
         await RunSeconds(0.25f);
         await Server.WaitAssertion(() => Assert.That(OnMap<ADTDeliveryPortalComponent>(), Is.Empty));
         Assert.That(panel.TargetButton.Pressed, Is.True);
-        Assert.That(viewport.CustomCursorShape, Is.SameAs(cursor));
+        Assert.That(placement.IsActive, Is.True);
         Assert.That(panel.GetCargo(), Is.EqualTo(new EntProtoId[] { Wrench, Screw }));
 
         await RunSeconds(2.75f);
         await Deliver();
         await RunSeconds(0.25f);
         await Server.WaitAssertion(() => Assert.That(OnMap<ADTDeliveryPortalComponent>(), Has.Length.EqualTo(1)));
-        Assert.That(viewport.CustomCursorShape, Is.SameAs(cursor));
         await Client.WaitPost(controller.CloseWindow);
+        Assert.That(placement.IsActive, Is.False);
     }
 
     [Test]

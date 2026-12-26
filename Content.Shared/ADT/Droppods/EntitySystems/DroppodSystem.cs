@@ -1,14 +1,11 @@
 using Content.Shared.ADT.Droppods.Components;
 using Robust.Shared.Map;
-using Robust.Shared.Prototypes;
 using Robust.Shared.Spawners;
-
+using Robust.Shared.Prototypes;
 namespace Content.Shared.ADT.Droppods.EntitySystems;
 
-public sealed partial class DroppodSystem : EntitySystem
+public sealed class DroppodSystem : EntitySystem
 {
-    private static readonly EntProtoId<DroppodComponent> DefaultDroppod = "ADTDroppodDropping";
-
     public override void Initialize()
     {
         base.Initialize();
@@ -16,17 +13,28 @@ public sealed partial class DroppodSystem : EntitySystem
         SubscribeLocalEvent<DroppodComponent, TimedDespawnEvent>(OnDespawn);
     }
 
-    private void OnDespawn(Entity<DroppodComponent> ent, ref TimedDespawnEvent args)
+    private void OnDespawn(EntityUid uid, DroppodComponent comp, ref TimedDespawnEvent args)
     {
-        var coordinates = Transform(ent).Coordinates;
-        foreach (var prototype in ent.Comp.Prototypes)
-            SpawnAttachedTo(prototype, coordinates);
+        if (!TryComp(uid, out TransformComponent? xform))
+            return;
+
+        if (comp.Prototypes != null)
+        {
+            foreach (var spawned in comp.Prototypes)
+            {
+                SpawnAttachedTo(spawned.Id, xform.Coordinates);
+            }
+        }
     }
 
-    public void CreateDroppod(EntityCoordinates coords, IEnumerable<EntProtoId> spawns,
-        EntProtoId<DroppodComponent>? prototype = null)
+    public void CreateDroppod(EntityCoordinates coords, IEnumerable<EntProtoId> spawns, string prototype = "ADTDroppodDropping")
     {
-        var pod = SpawnAttachedTo(prototype ?? DefaultDroppod, coords);
-        Comp<DroppodComponent>(pod).Prototypes.AddRange(spawns);
+        var droppod = SpawnAttachedTo(prototype, coords);
+        if (!TryComp<DroppodComponent>(droppod, out var pod))
+            return;
+        foreach (var proto in spawns)
+        {
+            pod.Prototypes.Add(proto);
+        }
     }
 }

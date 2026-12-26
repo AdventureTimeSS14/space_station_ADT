@@ -1,5 +1,4 @@
 <PanelContainer xmlns="https://spacestation14.io"
-                xmlns:ui="clr-namespace:Content.Client.ADT.SpawnMenu.UI"
                 StyleClasses="PanelDark">
     <BoxContainer Orientation="Vertical" Margin="6" SeparationOverride="5">
         <BoxContainer Orientation="Horizontal" SeparationOverride="0">
@@ -17,7 +16,7 @@
         <Label Name="Rejected" Visible="False" StyleClasses="LabelSubText" Align="Center"
                Text="{Loc 'adt-spawn-menu-delivery-rejected'}" />
         <PanelContainer StyleClasses="PanelInsetDeep" VerticalExpand="True" MinHeight="44">
-            <ui:ADTVirtualList Name="Items" RightToLeft="True" Margin="2" />
+            <GridContainer Name="Items" Columns="5" HSeparationOverride="2" VSeparationOverride="2" Margin="2" />
             <Label Name="EmptyHint" StyleClasses="LabelSubText" Align="Center" VerticalAlignment="Center"
                    Text="{Loc 'adt-spawn-menu-delivery-empty'}" MouseFilter="Ignore" />
         </PanelContainer>

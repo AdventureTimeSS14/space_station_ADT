@@ -193,11 +193,7 @@ public sealed partial class ADTEntitySpawnDetails : BoxContainer
                     ClipText = true,
                 };
                 var target = variant.Prototype;
-                button.OnPressed += _ =>
-                {
-                    button.Pressed = true;
-                    OnVariantSelected?.Invoke(target);
-                };
+                button.OnPressed += _ => OnVariantSelected?.Invoke(target);
                 _variants.AddChild(button);
             }
         }

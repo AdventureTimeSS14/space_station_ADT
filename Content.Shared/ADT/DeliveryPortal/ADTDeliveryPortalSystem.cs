@@ -62,12 +62,14 @@ public sealed partial class ADTDeliveryPortalSystem : EntitySystem
             if (portal.NextEject > now)
                 continue;
 
-            if (!portal.Items.TryDequeue(out var item))
+            if (portal.Items.Count == 0)
             {
                 QueueDel(uid);
                 continue;
             }
 
+            var item = portal.Items[0];
+            portal.Items.RemoveAt(0);
             portal.NextEject = now + (portal.Items.Count > 0 ? portal.EjectInterval : portal.CloseDelay);
             Eject((uid, portal), item);
         }
@@ -77,22 +79,20 @@ public sealed partial class ADTDeliveryPortalSystem : EntitySystem
     {
         var destination = _transform.GetMoverCoordinates(target);
         var hasSpot = TryFindSpot(destination, out var spot);
-        return OpenPortal(proto, spot, destination, target, items, hasSpot);
+
+        var uid = OpenPortalAt(proto, spot, items, hasSpot);
+        var portal = Comp<ADTDeliveryPortalComponent>(uid);
+        portal.Target = target;
+        portal.Destination = destination;
+
+        return uid;
     }
 
-    public EntityUid OpenPortalAt(EntProtoId proto, EntityCoordinates spot, IEnumerable<EntProtoId> items)
-    {
-        return OpenPortal(proto, spot, spot, null, items, false);
-    }
-
-    private EntityUid OpenPortal(EntProtoId proto, EntityCoordinates spot, EntityCoordinates destination,
-        EntityUid? target, IEnumerable<EntProtoId> items, bool canCollide)
+    public EntityUid OpenPortalAt(EntProtoId proto, EntityCoordinates spot, IEnumerable<EntProtoId> items, bool canCollide = false)
     {
         var uid = SpawnAttachedTo(proto, spot);
         var portal = EnsureComp<ADTDeliveryPortalComponent>(uid);
-        portal.Items = new Queue<EntProtoId>(items);
-        portal.Target = target;
-        portal.Destination = destination;
+        portal.Items = new List<EntProtoId>(items);
         portal.NextEject = _timing.CurTime + portal.OpenDelay;
 
         if (!canCollide)
@@ -178,21 +178,19 @@ public sealed partial class ADTDeliveryPortalSystem : EntitySystem
         if (TerminatingOrDeleted(item) || Transform(item).Anchored)
             return;
 
-        if (_gravity.IsWeightless(item))
+        if (portal.Comp.Target is not { } target)
         {
-            if (portal.Comp.Target != null)
-                _transform.SetCoordinates(item, portal.Comp.Destination);
+            if (!_gravity.IsWeightless(item))
+                _throwing.TryThrow(item, _random.NextAngle().ToVec() * portal.Comp.ScatterDistance, portal.Comp.ThrowSpeed, compensateFriction: true, recoil: false);
+
             return;
         }
 
-        if (GetThrowVector(portal) is { } vector)
-            _throwing.TryThrow(item, vector, portal.Comp.ThrowSpeed, compensateFriction: true, recoil: false);
-    }
-
-    private Vector2? GetThrowVector(Entity<ADTDeliveryPortalComponent> portal)
-    {
-        if (portal.Comp.Target is not { } target)
-            return _random.NextAngle().ToVec() * portal.Comp.ScatterDistance;
+        if (_gravity.IsWeightless(item))
+        {
+            _transform.SetCoordinates(item, portal.Comp.Destination);
+            return;
+        }
 
         var destination = !TerminatingOrDeleted(target)
             ? _transform.GetMoverCoordinates(target)
@@ -201,11 +199,14 @@ public sealed partial class ADTDeliveryPortalSystem : EntitySystem
         var from = _transform.GetMapCoordinates(portal);
         var to = _transform.ToMapCoordinates(destination);
         if (from.MapId != to.MapId)
-            return null;
+            return;
 
         var direction = to.Position - from.Position;
         var length = direction.Length();
         var distance = MathF.Min(length - portal.Comp.StopDistance, portal.Comp.MaxThrowDistance);
-        return distance < MinThrowDistance ? null : direction * (distance / length);
+        if (distance < MinThrowDistance)
+            return;
+
+        _throwing.TryThrow(item, direction * (distance / length), portal.Comp.ThrowSpeed, compensateFriction: true, recoil: false);
     }
 }
