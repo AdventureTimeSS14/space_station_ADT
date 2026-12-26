@@ -75,7 +75,7 @@ public sealed partial class BanCommand : LocalizedCommands
 
                 if (!TryParseBoolFlag(args[3], out banIp))
                 {
-                    shell.WriteLine("Неверный параметр бана по IP. Укажи 0 или 1.");
+                    shell.WriteLine(Loc.GetString("cmd-ban-invalid-banIp"));
                     shell.WriteLine(Help);
                     return;
                 }
