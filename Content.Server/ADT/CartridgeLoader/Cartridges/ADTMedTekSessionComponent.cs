@@ -9,5 +9,8 @@ public sealed partial class ADTMedTekSessionComponent : Component
     public bool UiReady;
 
     [ViewVariables]
+    public int ScanId;
+
+    [ViewVariables]
     public HealthAnalyzerUiState? LastScan;
 }

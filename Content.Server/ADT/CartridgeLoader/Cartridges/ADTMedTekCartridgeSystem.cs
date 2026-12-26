@@ -25,6 +25,8 @@ public sealed partial class ADTMedTekCartridgeSystem : EntitySystem
         if (!TryGetMedTek(analyzer, out var loader, out var program))
             return false;
 
+        EnsureComp<ADTMedTekSessionComponent>(program).ScanId++;
+
         if (loader.Comp.ActiveProgram != program)
             _cartridgeLoader.ActivateProgram(loader, program);
 
@@ -41,7 +43,7 @@ public sealed partial class ADTMedTekCartridgeSystem : EntitySystem
         session.LastScan = scan;
 
         if (session.UiReady && loader.Comp.ActiveProgram == program)
-            _cartridgeLoader.UpdateCartridgeUiState(loader, new ADTMedTekUiState(scan));
+            _cartridgeLoader.UpdateCartridgeUiState(loader, new ADTMedTekUiState(scan, session.ScanId));
 
         return true;
     }
@@ -65,8 +67,8 @@ public sealed partial class ADTMedTekCartridgeSystem : EntitySystem
         var session = EnsureComp<ADTMedTekSessionComponent>(ent);
         session.UiReady = true;
 
-        if (session.LastScan is { } scan)
-            _cartridgeLoader.UpdateCartridgeUiState(args.Loader, new ADTMedTekUiState(scan));
+        var scan = session.LastScan ?? default;
+        _cartridgeLoader.UpdateCartridgeUiState(args.Loader, new ADTMedTekUiState(scan, session.ScanId));
     }
 
     private bool TryGetMedTek(EntityUid uid, out Entity<CartridgeLoaderComponent> loader, out EntityUid program)

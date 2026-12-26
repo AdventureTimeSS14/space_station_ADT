@@ -19,6 +19,11 @@ public sealed partial class PdaMenu
             SetAccentOverlays(border.AccentOverlays);
     }
 
+    public void ShowProgram()
+    {
+        ToProgramView(ProgramTitle.LabelText ?? string.Empty);
+    }
+
     public void ShowPage(Control page, string title, Action closed)
     {
         ClosePage();

@@ -15,6 +15,7 @@ using Robust.Client.Graphics;
 using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controls;
 using Robust.Client.UserInterface.XAML;
+using Robust.Shared.Enums;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
 
@@ -121,7 +122,7 @@ public sealed partial class ADTWantedListUiFragment : BoxContainer
         SetMarkup(TargetJob, "wanted-list-job-label", ("job", info.JobTitle.ToLower()));
         SetJobIcon(info.JobIcon);
         SetMarkup(TargetSpecies, "wanted-list-species-label", ("species", GetSpeciesName(info.Species)));
-        SetMarkup(TargetGender, "wanted-list-gender-label", ("gender", GetSexName(info)));
+        SetMarkup(TargetGender, "wanted-list-gender-label", ("gender", GetGenderName(info.Gender)));
 
         var unknown = Loc.GetString("generic-not-available-shorthand");
         SetMarkup(TargetFingerprint, "adt-wanted-list-fingerprint-label", ("fingerprint", info.Fingerprint ?? unknown));
@@ -217,9 +218,9 @@ public sealed partial class ADTWantedListUiFragment : BoxContainer
             : id;
     }
 
-    private static string GetSexName(GeneralStationRecord info)
+    private static string GetGenderName(Gender gender)
     {
-        return Loc.GetString($"station-records-sex-{info.Profile.Sex.ToString().ToLower()}");
+        return Loc.GetString($"humanoid-profile-editor-pronouns-{gender.ToString().ToLower()}-text");
     }
 
     private static void SetMarkup(RichTextLabel label, string id, params (string, object)[] args)

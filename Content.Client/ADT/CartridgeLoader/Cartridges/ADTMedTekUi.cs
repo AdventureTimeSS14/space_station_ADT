@@ -21,6 +21,6 @@ public sealed partial class ADTMedTekUi : UIFragment
     public override void UpdateState(BoundUserInterfaceState state)
     {
         if (state is ADTMedTekUiState cast)
-            _fragment?.UpdateState(cast.Scan);
+            _fragment?.UpdateState(cast);
     }
 }
