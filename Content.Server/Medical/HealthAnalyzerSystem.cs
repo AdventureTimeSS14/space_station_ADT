@@ -286,7 +286,10 @@ public sealed partial class HealthAnalyzerSystem : EntitySystem
             _solutionContainerSystem.ResolveSolution(entity, bloodstream.BloodSolutionName,
                 ref bloodstream.BloodSolution, out var bloodSolution))
         {
-            bloodAmount = _bloodstreamSystem.GetBloodLevel(entity);
+            // ADT-Tweak-Start
+            if (bloodstream.BloodReferenceSolution.Volume > 0)
+                bloodAmount = _bloodstreamSystem.GetBloodLevel(entity);
+            // ADT-Tweak-End
             bleeding = bloodstream.BleedAmount > 0;
         }
 

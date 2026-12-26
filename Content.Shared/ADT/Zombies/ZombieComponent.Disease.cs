@@ -64,6 +64,12 @@ public sealed partial class ZombieComponent
     [ViewVariables]
     public List<EntityUid> ClassActionEntities = new();
 
+    [DataField]
+    public float ClassChoiceChance = 0.1f;
+
+    [ViewVariables]
+    public bool CanChooseClass;
+
     [ViewVariables]
     public ProtoId<ADTZombieClassPrototype>? Class;
 }

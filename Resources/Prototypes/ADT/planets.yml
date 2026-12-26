@@ -144,6 +144,7 @@
     - ADTHierophantArenaSpawner
     - ADTMegaFaunaColossus
     - ADTMegaFaunaVetusSpeculator
+    - WendigoDungeMarker
   # LavalandGenerator.dm port
   - type: ADTLavalandCaves
     closedChance: 45

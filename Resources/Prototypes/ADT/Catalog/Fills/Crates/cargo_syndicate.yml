@@ -272,10 +272,10 @@
 - type: entity
   parent: CrateSyndicate
   id: ADTCrateSyndicateMantisDaggers
-  name: mantis daggers autosurgeon crate
-  description: Contains one mantis daggers autosurgeon.
+  name: mantis daggers crate
+  description: Contains a pair of mantis dagger autoimplanters.
   components:
   - type: EntityTableContainerFill
     containers:
       entity_storage:
-        id: ADTMantisDaggersAutoSurgeon
+        id: ADTBoxMantisDaggers

@@ -168,6 +168,20 @@
       - ADTMegaFaunaDrake
 
 - type: entity
+  name: Wendigo Spawner
+  id: ADTSpawnWendigo
+  parent: MarkerBase
+  components:
+  - type: Sprite
+    layers:
+      - state: green
+      - sprite: ADT/Mobs/Aliens/Lavaland/wendigo.rsi
+        state: wendigo
+  - type: ConditionalSpawner
+    prototypes:
+      - ADTMegaFaunaWendigo
+
+- type: entity
   name: Abomination Spawner
   id: ADTSpawnAbomination
   parent: MarkerBase
