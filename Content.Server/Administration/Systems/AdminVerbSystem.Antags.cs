@@ -1,4 +1,5 @@
 using Content.Server.ADT.Blob.GameTicking;
+using Content.Server.ADT.Devil;
 using Content.Server.ADT.Shadowling;
 using Content.Server.Antag;
 using Content.Server.GameTicking;
@@ -40,6 +41,7 @@ public sealed partial class AdminVerbSystem
     private static readonly EntProtoId DefaultBlobRule = "BlobGameMode"; // ADT-tweak
     private static readonly EntProtoId DefaultShadowlingRule = "ADTShadowlingSpawn"; // ADT-tweak
     private static readonly EntProtoId DefaultVampireRule = "Vampire"; // ADT-Tweak
+    private static readonly EntProtoId DefaultDevilRule = "ADTDevilRoundstart"; // ADT-Tweak
     private static readonly ProtoId<StartingGearPrototype> PirateGearId = "PirateGear";
 
     // All antag verbs have names so invokeverb works.
@@ -57,16 +59,6 @@ public sealed partial class AdminVerbSystem
             return;
 
         var targetPlayer = targetActor.PlayerSession;
-        var target = args.Target;
-
-        args.Verbs.Add(new Verb
-        {
-            Text = Loc.GetString("player-panel-make-devil"),
-            Category = VerbCategory.Antag,
-            Icon = new SpriteSpecifier.Texture(new ResPath("/Textures/ADT/Interface/Devil/devil_menu.png")),
-            Act = () => _adminSystem.TryMakeDevil(player, targetPlayer.UserId, target),
-            Impact = LogImpact.High,
-        });
 
         var traitorName = Loc.GetString("admin-verb-text-make-traitor");
         Verb traitor = new()
@@ -254,6 +246,23 @@ public sealed partial class AdminVerbSystem
         };
         args.Verbs.Add(vampire);
         // ADT-Tweak end
+
+        // ADT-Tweak-Start
+        var devilName = Loc.GetString("admin-verb-text-make-adt-devil");
+        Verb devil = new()
+        {
+            Text = devilName,
+            Category = VerbCategory.Antag,
+            Icon = new SpriteSpecifier.Texture(new ResPath("/Textures/ADT/Interface/Devil/devil_menu.png")),
+            Act = () =>
+            {
+                _antag.ForceMakeAntag<ADTDevilRuleComponent>(targetPlayer, DefaultDevilRule);
+            },
+            Impact = LogImpact.High,
+            Message = string.Join(": ", devilName, Loc.GetString("admin-verb-make-adt-devil")),
+        };
+        args.Verbs.Add(devil);
+        // ADT-Tweak-End
 
         var paradoxCloneName = Loc.GetString("admin-verb-text-make-paradox-clone");
         Verb paradox = new()

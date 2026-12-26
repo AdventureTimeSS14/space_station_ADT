@@ -30,7 +30,6 @@ public sealed partial class ADTEntitySpawningUIController : UIController
     private TimeSpan _nextBatchDelivery;
 
     private ADTEntitySpawnIndex? _index;
-    private Task<ADTEntitySpawnIndex?>? _pickerIndex;
     private Dictionary<string, string>? _paths;
     private int _buildVersion;
     private ISawmill _sawmill = default!;
@@ -130,23 +129,6 @@ public sealed partial class ADTEntitySpawningUIController : UIController
             _window.ShowLoading();
         else
             PopulateWindow();
-    }
-
-    internal async Task<ADTEntitySpawnIndex?> GetPickerIndex()
-    {
-        if (_pickerIndex == null)
-        {
-            var index = new ADTEntitySpawnIndex();
-            var paths = _paths;
-            _pickerIndex = Task.Run(() => BuildIndex(index, paths));
-        }
-
-        var build = _pickerIndex;
-        var built = await build;
-        if (built == null && _pickerIndex == build)
-            _pickerIndex = null;
-
-        return built;
     }
 
     private async void RebuildIndex()
@@ -410,7 +392,6 @@ public sealed partial class ADTEntitySpawningUIController : UIController
 
         _indexDirty = true;
         _paths = null;
-        _pickerIndex = null;
 
         if (_window is { Disposed: false, IsOpen: true })
             RebuildIndex();

@@ -46,6 +46,3 @@ public sealed class TemperatureChangeAttemptEvent : CancellableEntityEventArgs, 
     }
 }
 
-
-[ByRefEvent]
-public record struct TemperatureThresholdsEvent(float Cold, float Heat);

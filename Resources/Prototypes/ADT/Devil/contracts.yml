@@ -1,0 +1,248 @@
+- type: adtDevilContractCard
+  id: SummonItem
+  section: Spawn
+
+- type: adtDevilContractCard
+  id: Sparks
+  section: Effect
+  cost: 0.1
+  duration: 0.5
+  visual: EffectSparks
+
+- type: adtDevilContractCard
+  id: Exclamation
+  section: Effect
+  cost: 0.1
+  duration: 1
+  visual: Exclamation
+
+- type: adtDevilContractCard
+  id: Hearts
+  section: Effect
+  cost: 0.1
+  duration: 0.85
+  visual: EffectHearts
+
+- type: adtDevilContractCard
+  id: GravityPulse
+  section: Effect
+  cost: 0.2
+  duration: 0.32
+  visual: EffectGravityPulse
+
+- type: adtDevilContractCard
+  id: EmpVisual
+  section: Effect
+  cost: 0.2
+  duration: 0.8
+  visual: EffectEmpPulse
+
+- type: adtDevilContractCard
+  id: VoidBlink
+  section: Effect
+  cost: 0.3
+  duration: 1
+  visual: EffectVoidBlink
+
+- type: adtDevilContractCard
+  id: TeslaSparks
+  section: Effect
+  cost: 0.3
+  duration: 0.5
+  visual: EffectTeslaSparks
+
+- type: adtDevilContractCard
+  id: Flash
+  section: Effect
+  cost: 0.5
+  duration: 1
+  icon: /Textures/Interface/VerbIcons/smite.svg.192dpi.png
+  visual: EffectFlashBluespace
+
+- type: adtDevilContractCard
+  id: Bell
+  section: Effect
+  cost: 0.2
+  sound:
+    path: /Audio/Effects/church_bell1.ogg
+    params:
+      volume: -10
+
+- type: adtDevilContractCard
+  id: EtherealSound
+  section: Effect
+  cost: 0.3
+  sound:
+    path: /Audio/Magic/ethereal_enter.ogg
+    params:
+      volume: -10
+
+- type: adtDevilContractCard
+  id: WhiteFlash
+  section: Effect
+  cost: 0.8
+  duration: 2
+  icon: /Textures/Interface/VerbIcons/smite.svg.192dpi.png
+
+- type: adtDevilContractCard
+  id: SmokeCloud
+  section: Effect
+  cost: 0.9
+  duration: 6
+  visual: ADTDevilContractSmoke
+
+- type: adtDevilContractCard
+  id: MouseForm
+  section: Effect
+  cost: 1.5
+  duration: 8
+  icon:
+    sprite: /Textures/Mobs/Animals/mouse.rsi
+    state: icon-0
+
+- type: adtDevilContractCard
+  id: LizardForm
+  section: Effect
+  cost: 1.3
+  duration: 8
+  icon:
+    sprite: /Textures/Objects/Fun/Plushies/lizard.rsi
+    state: icon
+
+- type: adtDevilContractCard
+  id: Silence
+  section: Effect
+  cost: 0.8
+  duration: 8
+  icon:
+    sprite: /Textures/Clothing/Mask/gas.rsi
+    state: icon
+
+- type: adtDevilContractCard
+  id: BloodHaste
+  section: Effect
+  cost: 1.1
+  duration: 8
+  icon: /Textures/ADT/Vampire/Interface/Actions/rush.png
+
+- type: adtDevilContractCard
+  id: ChronoSlow
+  section: Effect
+  cost: 0.9
+  duration: 5
+  visual: EffectDesynchronizer
+
+- type: adtDevilContractCard
+  id: ChronoEcho
+  section: Effect
+  cost: 0.2
+  duration: 0.8
+  visual: EffectDesynchronizer
+
+- type: adtDevilContractCard
+  id: Sparkle
+  section: Effect
+  cost: 0.2
+  duration: 1
+  visual: PuddleSparkle
+
+- type: adtDevilContractCard
+  id: MagicRumble
+  section: Effect
+  cost: 0.2
+  sound:
+    path: /Audio/Magic/rumble.ogg
+    params:
+      volume: -10
+
+- type: adtDevilContractCard
+  id: CreamPie
+  section: Punishment
+  cost: 0.3
+  duration: 8
+  icon:
+    sprite: /Textures/Objects/Consumable/Food/Baked/pie.rsi
+    state: plain-slice
+
+- type: adtDevilContractCard
+  id: BackwardsSpeech
+  section: Punishment
+  cost: 0.4
+  duration: 10
+  icon: /Textures/Interface/AdminActions/help-backwards.png
+
+- type: adtDevilContractCard
+  id: Knockdown
+  section: Punishment
+  cost: 0.5
+  duration: 3
+  icon: /Textures/Interface/Actions/disarm.png
+
+- type: adtDevilContractCard
+  id: SuperSlip
+  section: Punishment
+  cost: 0.8
+  duration: 5
+  icon:
+    sprite: /Textures/Objects/Specific/Janitorial/soap.rsi
+    state: omega-4
+
+- type: adtDevilContractCard
+  id: Stun
+  section: Punishment
+  cost: 1
+  duration: 4
+  icon: /Textures/Interface/VerbIcons/smite.svg.192dpi.png
+
+- type: adtDevilContractCard
+  id: Burn
+  section: Punishment
+  cost: 1
+  icon: /Textures/Interface/Alerts/Fire/fire.png
+
+- type: adtDevilContractCard
+  id: Electrocute
+  section: Punishment
+  cost: 2.5
+  duration: 3
+  icon:
+    sprite: /Textures/Clothing/Hands/Gloves/Color/yellow.rsi
+    state: icon
+
+- type: adtDevilContractCard
+  id: RestoreLeftHand
+  section: Change
+  cost: 2
+
+- type: adtDevilContractCard
+  id: RestoreRightHand
+  section: Change
+  cost: 2
+
+- type: adtDevilContractCard
+  id: BodyChange
+  section: Change
+
+- type: adtDevilContractCard
+  id: Roleplay
+  section: Roleplay
+
+- type: adtDevilContractCard
+  id: Love
+  section: Roleplay
+  cost: 2
+
+- type: adtDevilContractCard
+  id: Separation
+  section: Roleplay
+  cost: 2
+
+- type: adtDevilContractCard
+  id: Hatred
+  section: Roleplay
+  cost: 3
+
+- type: adtDevilContractCard
+  id: CancelContracts
+  section: Cancellation
+  cost: 1

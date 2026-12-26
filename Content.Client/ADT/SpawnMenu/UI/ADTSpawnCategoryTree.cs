@@ -1,4 +1,3 @@
-using Content.Shared.ADT.SpawnMenu;
 using Content.Client.UserInterface.Controls.FancyTree;
 
 namespace Content.Client.ADT.SpawnMenu.UI;

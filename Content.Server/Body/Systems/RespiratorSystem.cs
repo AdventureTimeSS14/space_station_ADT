@@ -1,4 +1,3 @@
-using Content.Shared.ADT.Devil;
 using Content.Server.Administration.Logs;
 using Content.Server.Atmos.EntitySystems;
 using Content.Server.Body.Components;
@@ -36,7 +35,6 @@ namespace Content.Server.Body.Systems;
 [UsedImplicitly]
 public sealed partial class RespiratorSystem : EntitySystem
 {
-    [Dependency] private DevilBodyModifierSystem _bodyModifiers = default!;
     [Dependency] private IAdminLogManager _adminLogger = default!;
     [Dependency] private IGameTiming _gameTiming = default!;
     [Dependency] private AlertsSystem _alertsSystem = default!;
@@ -113,7 +111,7 @@ public sealed partial class RespiratorSystem : EntitySystem
                 continue;
             }
 
-            UpdateSaturation(uid, (float)respirator.UpdateInterval.TotalSeconds * multiplier * _bodyModifiers.Get(uid, DevilBodyChangeKind.AirUse), respirator);
+            UpdateSaturation(uid, (float)respirator.UpdateInterval.TotalSeconds * multiplier, respirator);
             // ADT tweak end
             if (!_mobState.IsIncapacitated(uid) && !(TryComp<PullableComponent>(uid, out var pullable) && TryComp<GrabIntentComponent>(pullable.Puller, out var grabIntent) && grabIntent.GrabStage == GrabStage.Suffocate) && !IsBreathBlocked(uid)) // cannot breathe in crit. // ADT grab tweak
             {
@@ -389,7 +387,7 @@ public sealed partial class RespiratorSystem : EntitySystem
 
         respirator.Saturation += amount;
         respirator.Saturation =
-            Math.Clamp(respirator.Saturation, respirator.MinSaturation, respirator.MaxSaturation * _bodyModifiers.Get(uid, DevilBodyChangeKind.AirReserve));
+            Math.Clamp(respirator.Saturation, respirator.MinSaturation, respirator.MaxSaturation);
     }
 
     private void OnApplyMetabolicMultiplier(Entity<RespiratorComponent> ent, ref ApplyMetabolicMultiplierEvent args)

@@ -1,0 +1,206 @@
+- type: conjurerFilter
+  id: ADTConjurerSafety
+  requireAllComponents:
+  - Physics
+  forbiddenIds:
+  - Productunit
+  - Productunit1
+  forbiddenCategories:
+  - DoNotMap
+  - Mapping
+  forbiddenComponents:
+  - MindContainer
+  - MobState
+  - Actor
+  - Body
+  - HTN
+  - Ghost
+  - GhostRole
+  - GhostRoleMobSpawner
+  - GhostTakeoverAvailable
+  - Revenant
+  - BorgChassis
+  - StationAiCore
+  - StationAiHolder
+  - RandomSpawner
+  - EntityTableSpawner
+  - ConditionalSpawner
+  - TimedSpawner
+  - SpawnPoint
+  - SpawnItemsOnUse
+  - SpawnOnDespawn
+  - SpawnOnTrigger
+  - SpawnAfterInteract
+  - StorageFill
+  - ContainerFill
+  - EntityTableContainerFill
+  - Singularity
+  - SingularityGenerator
+  - EventHorizon
+  - GravityWell
+  - ContainmentFieldGenerator
+  - TeslaEnergyBall
+  - Lightning
+  - Supermatter
+  - Explosive
+  - ExplodeOnTrigger
+  - SmokeOnTrigger
+  - EmpOnTrigger
+  - PolymorphOnTrigger
+  - TriggerOnSpawn
+  - TimerTrigger
+  - ScatteringGrenade
+  - ProjectileGrenade
+  - Nuke
+  - NukeDisk
+  - Anomaly
+  - XenoArtifact
+  - Portal
+  - HandTeleporter
+  - LinkedEntity
+  - BluespaceLocker
+  - RandomTeleport
+  - Kudzu
+  - EdgeSpreader
+  - Puddle
+  - Smoke
+  - TimedDespawn
+  - MapGrid
+  - GravityGenerator
+  - StealTarget
+  - Store
+  - Uplink
+  - Implanter
+  - SubdermalImplant
+  - IdCard
+  - Access
+  - Conjurer
+  - MobCaller
+  - Emag
+  - AccessOverrider
+  - ThermalVision
+  - MiningVoucher
+  - ThiefUndeterminedBackpack
+  - SpawnTableOnUse
+  - SiliconLawProvider
+  - ComputerBoard
+  - MachineBoard
+  - Blueprint
+  - Flatpack
+  - Computer
+  - CommunicationsConsole
+  - ShuttleConsole
+  - Emitter
+  - AmeController
+  - ParticleAcceleratorControlBox
+  - RCD
+  - Action
+  - GameRule
+  - Objective
+  - Mind
+  - StatusEffect
+  exceptions:
+  - match:
+      requireAnyComponents:
+      - ChameleonClothing
+    skip:
+    - Contraband
+  forbiddenContraband:
+  - Major
+  - GrandTheft
+  - HighlyIllegal
+  - Syndicate
+  - Magical
+  - Magic
+  forbiddenReagents:
+  - Adminordrazine
+  - Romerol
+  - UnstableMutagen
+  forbiddenIdWords:
+  - Debug
+  - DEBUG
+  - Test
+  - Testing
+  - Admin
+  - Admeme
+  - Centcom
+  - Centcomm
+  - CentCom
+  - CentComm
+  - ERT
+  - DeathSquad
+  - Deathsquad
+  - Sponsor
+  - Syndicate
+  - Syndie
+  - Nukie
+  - NukeOps
+  - Wizard
+  - Ninja
+  - Unique
+  - Infinite
+  forbiddenSuffixWords:
+  - Debug
+  - Test
+  - Testing
+  - Admin
+  - Admeme
+  - Centcom
+  - Centcomm
+  - CentCom
+  - CentComm
+  - ERT
+  - DeathSquad
+  - Deathsquad
+  - Sponsor
+  - Ghost
+  - NoLimits
+  - Unique
+  - Infinite
+  - AutoRecharge
+  - Event
+
+- type: conjurerFilter
+  id: ADTConjurerItems
+  requireAnyComponents:
+  - Item
+  forbiddenComponents:
+  - Gun
+  maxPrice: 1500
+  exceptions:
+  - match:
+      requireAnyComponents:
+      - Currency
+    skip:
+    - Price
+  - match:
+      requireAnyParents:
+      - MaterialBase
+    skip:
+    - Price
+  - match:
+      requireAnyComponents:
+      - Clothing
+      forbiddenComponents:
+      - Armor
+      - PressureProtection
+      - ExplosionResistance
+      - ClothingSpeedModifier
+    skip:
+    - Price
+
+- type: conjurerFilter
+  id: ADTConjurerNoGuns
+  forbiddenComponents:
+  - Gun
+
+- type: conjurerFilter
+  id: ADTConjurerValuableCurrency
+  requireAnyComponents:
+  - Currency
+
+- type: conjurerFilter
+  id: ADTConjurerValuableExpensive
+  minPrice: 1000
+  forbiddenParents:
+  - MaterialBase

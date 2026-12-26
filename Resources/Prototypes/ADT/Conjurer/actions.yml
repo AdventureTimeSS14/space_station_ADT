@@ -1,0 +1,13 @@
+- type: entity
+  id: ActionADTConjure
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Action
+    itemIconStyle: BigAction
+    useDelay: 1
+  - type: Sprite
+    sprite: Objects/Magic/magicactions.rsi
+    layers:
+    - state: spell_default
+  - type: InstantAction
+    event: !type:ConjurerActionEvent

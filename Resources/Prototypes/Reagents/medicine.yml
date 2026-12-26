@@ -1561,28 +1561,10 @@
         - !type:ChaplainCondition
       - !type:ADTHolyDamage
         amount: 2
-      - !type:HealthChange
-        conditions:
-        - !type:HasComponentCondition
-          components: [ ADTDevilStatus, Vampire ]
-          guidebookComponentName: adt-devil-role-name
-        ignoreResistances: true
-        damage:
-          types:
-            Heat: 2
     Bloodstream:
       effects:
       - !type:ADTHolyDamage
         amount: 2
-      - !type:HealthChange
-        conditions:
-        - !type:HasComponentCondition
-          components: [ ADTDevilStatus, Vampire ]
-          guidebookComponentName: adt-devil-role-name
-        ignoreResistances: true
-        damage:
-          types:
-            Heat: 2
       # ADT-Tweak-End
   reactiveEffects:
     Extinguish:

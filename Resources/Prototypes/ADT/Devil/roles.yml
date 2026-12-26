@@ -1,0 +1,78 @@
+- type: entity
+  parent: BaseGameRule
+  id: ADTDevilRoundstart
+  components:
+  - type: ADTDevilRule
+  - type: GameRule
+    cancelPresetOnTooFewPlayers: false
+  - type: AntagSelection
+    selectionTime: JobsAssigned
+    agentName: adt-devil-role-name
+    antags:
+    - !type:FixedAntagCount
+      proto: ADTDevil
+      count: 1
+
+- type: antag
+  id: ADTDevil
+  name: adt-devil-role-name
+  objective: adt-devil-role-description
+  antagonist: true
+  setPreference: true
+  tags:
+  - OnStation
+  - Roundstart
+
+- type: antagSpecifier
+  parent: BaseAntagSpecifier
+  id: ADTDevil
+  prefRoles: [ ADTDevil ]
+  jobBlacklist: [ Chaplain, ERTChaplain ]
+  blacklist:
+    components:
+    - AntagImmune
+    - MindShieldStatus
+  mindRoles: [ ADTMindRoleDevil ]
+
+- type: entity
+  parent: BaseMindRoleAntag
+  id: ADTMindRoleDevil
+  name: Devil Role
+  components:
+  - type: MindRole
+    antagPrototype: ADTDevil
+    subtype: adt-devil-role-name
+  - type: ADTDevilRole
+    itemFilters:
+    - ADTConjurerDevilItems
+
+- type: alert
+  id: ADTDevilSouls
+  icons:
+  - sprite: /Textures/ADT/Interface/Devil/counters.rsi
+    state: souls
+  name: adt-devil-hud-souls
+  description: adt-devil-hud-souls-desc
+
+- type: factionIcon
+  id: ADTDevilFaction
+  priority: 11
+  locationPreference: Left
+  showTo:
+    components:
+    - ShowAntagIcons
+    - ADTDevilStatus
+  icon: /Textures/ADT/Interface/Devil/devil_status.png
+
+- type: factionIcon
+  id: ADTDevilSoldSoul
+  visibleToOwner: false
+  visibleToGhosts: true
+  priority: 12
+  locationPreference: Left
+  icon: /Textures/ADT/Interface/Devil/soul_sold.png
+
+- type: conjurerFilter
+  id: ADTConjurerDevilItems
+  requireAnyComponents:
+  - Item

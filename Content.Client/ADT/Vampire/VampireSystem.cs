@@ -13,6 +13,7 @@ using Content.Client.Ghost;
 using Content.Shared.Administration;
 using Content.Shared.ADT.Vampire;
 using Content.Shared.ADT.Vampire.Components;
+using Content.Shared.Antag;
 using Content.Shared.StatusIcon;
 using Content.Shared.StatusIcon.Components;
 using Robust.Client.GameObjects;
@@ -42,7 +43,7 @@ public sealed partial class VampireSystem : SharedVampireSystem
 
     private void GetVampireIcons(Entity<VampireComponent> ent, ref GetStatusIconsEvent args)
     {
-        if (HasComp<Content.Shared.Antag.ShowAntagIconsComponent>(_playerManager.LocalEntity))
+        if (HasComp<ShowAntagIconsComponent>(_playerManager.LocalEntity))
         {
             ShowIcon(ProtoMan.Index(ent.Comp.StatusIcon), ref args);
             return;
@@ -76,7 +77,7 @@ public sealed partial class VampireSystem : SharedVampireSystem
         if (HasComp<VampireComponent>(ent))
             return;
 
-        if (HasComp<Content.Shared.Antag.ShowAntagIconsComponent>(_playerManager.LocalEntity))
+        if (HasComp<ShowAntagIconsComponent>(_playerManager.LocalEntity))
         {
             ShowIcon(ProtoMan.Index(ent.Comp.StatusIcon), ref args);
             return;

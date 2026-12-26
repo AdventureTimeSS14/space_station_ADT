@@ -1,4 +1,3 @@
-using Content.Shared.ADT.SpawnMenu;
 using Content.Client.ADT.SpawnMenu.UI;
 using Content.Client.Gameplay;
 using Content.Client.UserInterface.Systems.DecalPlacer;

@@ -26,9 +26,6 @@ public sealed partial class PaperComponent : Component
     [DataField, AutoNetworkedField]
     public bool EditingDisabled;
 
-    [DataField, AutoNetworkedField]
-    public bool AllowGhostSignature;
-
     /// <summary>
     /// Sound played after writing to the paper.
     /// </summary>

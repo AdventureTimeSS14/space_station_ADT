@@ -1,4 +1,5 @@
 using System.Linq;
+using Content.Server.ADT.Devil;
 using Content.Server.Administration.Logs;
 using Content.Server.Administration.Managers;
 using Content.Server.EUI;
@@ -568,8 +569,10 @@ public sealed partial class GhostRoleSystem : EntitySystem
     /// <returns>True if takeover was successful, otherwise false.</returns>
     public bool Takeover(ICommonSession player, uint identifier)
     {
-        if (EntityManager.System<Content.Server.ADT.Devil.ADTDevilSystem>().IsSoulClaimed(player))
+        // ADT-Tweak-Start
+        if (EntityManager.System<ADTDevilSystem>().IsSoulClaimed(player))
             return false;
+        // ADT-Tweak-End
 
         if (!_ghostRoles.TryGetValue(identifier, out var role))
             return false;
