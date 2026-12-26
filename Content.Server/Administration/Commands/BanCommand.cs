@@ -33,6 +33,9 @@ public sealed partial class BanCommand : LocalizedCommands
         string target;
         string reason;
         uint minutes;
+        bool banIp = false;
+        bool banHwid = true;
+
         if (!Enum.TryParse(_cfg.GetCVar(CCVars.ServerBanDefaultSeverity), out NoteSeverity severity))
         {
             _logManager.GetSawmill("admin.server_ban")
@@ -70,9 +73,68 @@ public sealed partial class BanCommand : LocalizedCommands
                     return;
                 }
 
-                if (!Enum.TryParse(args[3], ignoreCase: true, out severity))
+                if (!TryParseBoolFlag(args[3], out banIp))
                 {
-                    shell.WriteLine(Loc.GetString("cmd-ban-invalid-severity", ("severity", args[3])));
+                    shell.WriteLine("Неверный параметр бана по IP. Укажи 0 или 1.");
+                    shell.WriteLine(Help);
+                    return;
+                }
+
+                break;
+            case 5:
+                target = args[0];
+                reason = args[1];
+
+                if (!uint.TryParse(args[2], out minutes))
+                {
+                    shell.WriteLine(Loc.GetString("cmd-ban-invalid-minutes", ("minutes", args[2])));
+                    shell.WriteLine(Help);
+                    return;
+                }
+
+                if (!TryParseBoolFlag(args[3], out banIp))
+                {
+                    shell.WriteLine(Loc.GetString("cmd-ban-invalid-banIp"));
+                    shell.WriteLine(Help);
+                    return;
+                }
+
+                if (!TryParseBoolFlag(args[4], out banHwid))
+                {
+                    shell.WriteLine(Loc.GetString("cmd-ban-invalid-banHwid"));
+                    shell.WriteLine(Help);
+                    return;
+                }
+
+                break;
+            case 6:
+                target = args[0];
+                reason = args[1];
+
+                if (!uint.TryParse(args[2], out minutes))
+                {
+                    shell.WriteLine(Loc.GetString("cmd-ban-invalid-minutes", ("minutes", args[2])));
+                    shell.WriteLine(Help);
+                    return;
+                }
+
+                if (!TryParseBoolFlag(args[3], out banIp))
+                {
+                    shell.WriteLine(Loc.GetString("cmd-ban-invalid-banIp"));
+                    shell.WriteLine(Help);
+                    return;
+                }
+
+                if (!TryParseBoolFlag(args[4], out banHwid))
+                {
+                    shell.WriteLine(Loc.GetString("cmd-ban-invalid-banHwid"));
+                    shell.WriteLine(Help);
+                    return;
+                }
+
+                if (!Enum.TryParse(args[5], ignoreCase: true, out severity))
+                {
+                    shell.WriteLine(Loc.GetString("cmd-ban-invalid-severity", ("severity", args[5])));
                     shell.WriteLine(Help);
                     return;
                 }
@@ -109,7 +171,21 @@ public sealed partial class BanCommand : LocalizedCommands
         var banInfo = new CreateServerBanInfo(reason);
         banInfo.WithBanningAdmin(player?.UserId);
         banInfo.AddUser(targetUid, target);
-        banInfo.AddHWId(targetHWid);
+
+        // ADT-Tweak-Start: Бан по Ip или Hwid
+        if (banHwid && targetHWid != null)
+            banInfo.AddHWId(targetHWid);
+        if (banIp && located.LastAddress != null)
+        {
+            var address = located.LastAddress;
+            if (address.IsIPv4MappedToIPv6)
+                address = address.MapToIPv4();
+
+            var mask = address.AddressFamily == System.Net.Sockets.AddressFamily.InterNetworkV6 ? 64 : 32;
+            banInfo.AddAddressRange((address, mask));
+        }
+        // ADT-Tweak-End
+
         if (minutes > 0)
             banInfo.WithMinutes(minutes);
         banInfo.WithSeverity(severity);
@@ -131,6 +207,26 @@ public sealed partial class BanCommand : LocalizedCommands
         await _discordBanInfoSender.SendBanInfoAsync<ServerBanPayloadGenerator>(discordBanInfo);
         //End-ADT-Tweak
     }
+
+    //Start-ADT-Tweak: парсер для 0 или 1 из консоли
+    private static bool TryParseBoolFlag(string arg, out bool value)
+    {
+        if (arg == "1")
+        {
+            value = true;
+            return true;
+        }
+
+        if (arg == "0")
+        {
+            value = false;
+            return true;
+        }
+
+        value = false;
+        return false;
+    }
+    //End-ADT-Tweak
 
     public override CompletionResult GetCompletion(IConsoleShell shell, string[] args)
     {
@@ -159,6 +255,28 @@ public sealed partial class BanCommand : LocalizedCommands
         }
 
         if (args.Length == 4)
+        {
+            var ipOptions = new CompletionOption[]
+            {
+                new("0", LocalizationManager.GetString("cmd-ban-hint-banIp-0")),
+                new("1", LocalizationManager.GetString("cmd-ban-hint-banIp-1"))
+            };
+
+            return CompletionResult.FromHintOptions(ipOptions, LocalizationManager.GetString("cmd-ban-hint-hwidOption"));
+        }
+
+        if (args.Length == 5)
+        {
+            var hwidOptions = new CompletionOption[]
+            {
+                new("0", LocalizationManager.GetString("cmd-ban-hint-banHwid-0")),
+                new("1", LocalizationManager.GetString("cmd-ban-hint-banHwid-1")),
+            };
+
+            return CompletionResult.FromHintOptions(hwidOptions, LocalizationManager.GetString("cmd-ban-hint-ipOption"));
+        }
+
+        if (args.Length == 6)
         {
             var severities = new CompletionOption[]
             {

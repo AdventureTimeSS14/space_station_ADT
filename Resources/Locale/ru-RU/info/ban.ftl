@@ -4,17 +4,29 @@ cmd-ban-help = Использование: ban <name or user ID> <reason> [пр�
 cmd-ban-player = Не удалось найти игрока с таким именем.
 cmd-ban-invalid-minutes = { $minutes } не является допустимым количеством минут!
 cmd-ban-invalid-severity = { $severity } не является допустимой тяжестью!
+cmd-ban-invalid-banIp = Неверный параметр бана по IP. Укажи 0 или 1!
+cmd-ban-invalid-banHwid = Неверный параметр бана по HWID. Укажи 0 или 1!
 cmd-ban-invalid-arguments = Недопустимое число аргументов
 cmd-ban-hint = <name/user ID>
 cmd-ban-hint-reason = <reason>
 cmd-ban-hint-duration = [продолжительность]
 cmd-ban-hint-severity = [тяжесть]
+cmd-ban-hint-ipOption = [флаг]
+cmd-ban-hint-hwidOption = [флаг]
+
 cmd-ban-hint-duration-1 = Навсегда
 cmd-ban-hint-duration-2 = 1 день
 cmd-ban-hint-duration-3 = 3 дня
 cmd-ban-hint-duration-4 = 1 неделя
 cmd-ban-hint-duration-5 = 2 недели
 cmd-ban-hint-duration-6 = 1 месяц
+
+cmd-ban-hint-banIp-0 = 0 : не банить по ip
+cmd-ban-hint-banIp-1 = 1 : банить по ip
+
+cmd-ban-hint-banHwid-0 = 0 : не банить по HWID
+cmd-ban-hint-banHwid-1 = 1 : банить по HWID
+
 # ban panel
 cmd-banpanel-desc = Открыть панель банов
 cmd-banpanel-help = Использование: banpanel [имя или guid игрока]
