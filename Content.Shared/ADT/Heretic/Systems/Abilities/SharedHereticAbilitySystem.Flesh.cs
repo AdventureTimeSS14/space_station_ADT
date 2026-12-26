@@ -1,3 +1,5 @@
+using Content.Shared.ADT.Body.Bones;
+using Content.Shared.ADT.Body.OrganHealth;
 using Content.Shared.ADT.Heretic.Components;
 using Content.Shared.Damage;
 using Content.Shared.DoAfter;
@@ -14,6 +16,8 @@ namespace Content.Shared.ADT.Heretic.Systems.Abilities;
 public abstract partial class SharedHereticAbilitySystem
 {
     [Dependency] private SatiationSystem _satiation = default!;
+    [Dependency] private OrganHealthSystem _organHealth = default!;
+    [Dependency] private SharedADTBoneSystem _bones = default!;
 
     private static readonly SatiationValue StarvingThreshold = "Starving";
     private static readonly SatiationValue ParchedThreshold = "Parched";
@@ -55,6 +59,9 @@ public abstract partial class SharedHereticAbilitySystem
             heal.DamageDict["Slash"] = FixedPoint2.New(-20);
             heal.DamageDict["Piercing"] = FixedPoint2.New(-10);
             IHateWoundMed(target, heal, null, null, null, null, null);
+            HealOrgansAndBones(target, ent.Comp.OrganHeal);
+            if (target != args.User)
+                HealOrgansAndBones(args.User, ent.Comp.OrganHeal);
         }
         else
         {
@@ -72,6 +79,19 @@ public abstract partial class SharedHereticAbilitySystem
         }
 
         InvokeTouchSpell<FleshSurgeryComponent>((ent.Owner, ent.Comp), args.User);
+    }
+
+    private void HealOrgansAndBones(EntityUid target, float organHeal)
+    {
+        if (organHeal > 0f)
+        {
+            foreach (var organ in _body.EnumerateOrgans<OrganHealthComponent>(target))
+            {
+                _organHealth.ChangeDamage((organ.Owner, organ.Comp2), -organHeal);
+            }
+        }
+
+        _bones.MendAll(target);
     }
 
     private void OnFleshSurgery(EventHereticFleshSurgery args)

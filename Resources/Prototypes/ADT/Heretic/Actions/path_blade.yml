@@ -41,7 +41,7 @@
   components:
   - type: Action
     checkCanInteract: false
-    useDelay: 60
+    useDelay: 75
     itemIconStyle: NoItem
   - type: Sprite
     sprite: ADT/Heretic/abilities_heretic.rsi
@@ -54,7 +54,7 @@
   - type: SpeakOnAction
     sentence: heretic-speech-blade-furioussteel
   - type: ChangeUseDelayOnAscension
-    newUseDelay: 30
+    newUseDelay: 40
     requiredPath: Blade
 
 - type: entity
@@ -66,7 +66,7 @@
   components:
   - type: Action
     checkCanInteract: false
-    useDelay: 60
+    useDelay: 75
     itemIconStyle: NoItem
   - type: Sprite
     sprite: ADT/Heretic/abilities_heretic.rsi
@@ -86,7 +86,7 @@
   components:
   - type: Action
     checkCanInteract: false
-    useDelay: 90
+    useDelay: 105
     itemIconStyle: NoItem
   - type: Sprite
     sprite: ADT/Heretic/abilities_heretic.rsi

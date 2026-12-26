@@ -71,7 +71,7 @@ public sealed class MawedCrucibleSystem : EntitySystem
 
     private void OnUiAttempt(Entity<MawedCrucibleComponent> ent, ref ActivatableUIOpenAttemptEvent args)
     {
-        if (!Transform(ent).Anchored || ent.Comp.CurrentMass < ent.Comp.MaxMass)
+        if (!Transform(ent).Anchored || ent.Comp.CurrentMass < ent.Comp.BrewMassCost)
             args.Cancel();
     }
 
@@ -84,11 +84,18 @@ public sealed class MawedCrucibleSystem : EntitySystem
             return;
 
         var xform = Transform(ent);
-        if (!xform.Anchored || ent.Comp.CurrentMass < ent.Comp.MaxMass)
+        if (!xform.Anchored || ent.Comp.CurrentMass < ent.Comp.BrewMassCost)
             return;
 
+        if (_timing.CurTime < ent.Comp.NextBrewTime)
+        {
+            _popup.PopupEntity(Loc.GetString("heretic-ability-fail-cooldown"), ent, args.Actor);
+            return;
+        }
+
+        ent.Comp.NextBrewTime = _timing.CurTime + ent.Comp.BrewCooldown;
         Spawn(args.Proto, xform.Coordinates);
-        SetMass(ent, ent.Comp.CurrentMass - 1);
+        SetMass(ent, ent.Comp.CurrentMass - ent.Comp.BrewMassCost);
         _audio.PlayPvs(ent.Comp.BrewSound, ent);
     }
 

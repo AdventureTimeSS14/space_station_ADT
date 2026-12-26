@@ -3,6 +3,7 @@ using Content.Shared.Heretic.Components.PathSpecific.Lock;
 using Content.Shared.ADT.Heretic.Systems;
 using Content.Shared.Interaction;
 using Content.Shared.Popups;
+using Content.Shared.Singularity.Events;
 using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
@@ -21,6 +22,13 @@ public sealed partial class LabyrinthHandbookSystem : EntitySystem
     {
         base.Initialize();
         SubscribeLocalEvent<LabyrinthHandbookComponent, BeforeRangedInteractEvent>(OnBeforeInteract);
+        SubscribeLocalEvent<ContainmentFieldThrowEvent>(OnFieldThrow);
+    }
+
+    private void OnFieldThrow(ref ContainmentFieldThrowEvent args)
+    {
+        if (HasComp<LabyrinthWallComponent>(args.Field) && _heretic.IsHereticOrGhoul(args.Entity))
+            args.Cancelled = true;
     }
 
     private void OnBeforeInteract(Entity<LabyrinthHandbookComponent> ent, ref BeforeRangedInteractEvent args)

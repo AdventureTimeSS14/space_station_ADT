@@ -69,7 +69,6 @@
         hard: false
   - type: Physics
     bodyType: Static
-    canCollide: false
   - type: Tag
     tags:
     - HideContextMenu
@@ -107,6 +106,8 @@
     - state: icon
   - type: LabyrinthWall
   - type: ContainmentField
+    throwForce: 10
+    destroyGarbage: false
   - type: Clickable
 
 - type: entity

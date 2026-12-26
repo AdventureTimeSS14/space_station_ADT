@@ -80,6 +80,7 @@ heretic-ability-fail-mirror-jaunt-no-mirrors = Рядом нет отражаю�
 heretic-ability-fail-not-enough-space = Недостаточно места для заклинания!
 heretic-ability-fail-arena-nearby = Рядом другая арена!
 heretic-ability-fail-too-close = Цель слишком близко!
+heretic-ability-fail-cooldown = Способность ещё перезаряжается!
 heretic-ability-lose-focus-shadow-cloak = Когда вы теряете фокус, тени вытягивают вас наружу!
 heretic-ability-lose-focus-pale-cloak = Когда вы теряете фокус, свет вытягивает вас наружу!
 heretic-cosmic-rune-fail-star-mark = Заблокировано звёздной меткой!
