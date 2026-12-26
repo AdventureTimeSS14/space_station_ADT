@@ -45,6 +45,9 @@
               duration: 3
               sound:
                 path: /Audio/ADT/Medical/Surgery/hemostat1.ogg
+              effects:
+                - !type:StopBleedingEffect
+                  popup: surgery-effect-bleeders-clamped
 
     - name: BleedersClamped
       label: surgery-node-limb-bleeders-clamped-label
@@ -168,6 +171,9 @@
               duration: 3
               sound:
                 path: /Audio/ADT/Medical/Surgery/hemostat1.ogg
+              effects:
+                - !type:StopBleedingEffect
+                  popup: surgery-effect-bleeders-clamped
 
     - name: BleedersClamped
       label: surgery-node-limb-bleeders-clamped-label
@@ -294,6 +300,9 @@
               duration: 3
               sound:
                 path: /Audio/ADT/Medical/Surgery/hemostat1.ogg
+              effects:
+                - !type:StopBleedingEffect
+                  popup: surgery-effect-bleeders-clamped
 
     - name: BleedersClamped
       label: surgery-node-limb-bleeders-clamped-label
@@ -421,6 +430,9 @@
               duration: 3
               sound:
                 path: /Audio/ADT/Medical/Surgery/hemostat1.ogg
+              effects:
+                - !type:StopBleedingEffect
+                  popup: surgery-effect-bleeders-clamped
 
     - name: BleedersClamped
       label: surgery-node-limb-bleeders-clamped-label
@@ -545,6 +557,9 @@
               duration: 3
               sound:
                 path: /Audio/ADT/Medical/Surgery/hemostat1.ogg
+              effects:
+                - !type:StopBleedingEffect
+                  popup: surgery-effect-bleeders-clamped
 
     - name: BleedersClamped
       label: surgery-node-limb-bleeders-clamped-label
@@ -668,6 +683,9 @@
               duration: 3
               sound:
                 path: /Audio/ADT/Medical/Surgery/hemostat1.ogg
+              effects:
+                - !type:StopBleedingEffect
+                  popup: surgery-effect-bleeders-clamped
 
     - name: BleedersClamped
       label: surgery-node-limb-bleeders-clamped-label
@@ -794,6 +812,9 @@
               duration: 3
               sound:
                 path: /Audio/ADT/Medical/Surgery/hemostat1.ogg
+              effects:
+                - !type:StopBleedingEffect
+                  popup: surgery-effect-bleeders-clamped
 
     - name: BleedersClamped
       label: surgery-node-limb-bleeders-clamped-label
@@ -921,6 +942,9 @@
               duration: 3
               sound:
                 path: /Audio/ADT/Medical/Surgery/hemostat1.ogg
+              effects:
+                - !type:StopBleedingEffect
+                  popup: surgery-effect-bleeders-clamped
 
     - name: BleedersClamped
       label: surgery-node-limb-bleeders-clamped-label
@@ -1042,6 +1066,9 @@
               duration: 3
               sound:
                 path: /Audio/ADT/Medical/Surgery/hemostat1.ogg
+              effects:
+                - !type:StopBleedingEffect
+                  popup: surgery-effect-bleeders-clamped
 
     - name: BleedersClamped
       label: surgery-node-limb-bleeders-clamped-label

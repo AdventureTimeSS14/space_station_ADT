@@ -151,6 +151,9 @@
               duration: 3
               sound:
                 path: /Audio/ADT/Medical/Surgery/hemostat1.ogg
+              effects:
+                - !type:StopBleedingEffect
+                  popup: surgery-effect-bleeders-clamped
 
     - name: ThroatBleedersClamped
       label: surgery-node-head-throat-bleeders-clamped-label
@@ -291,6 +294,9 @@
               duration: 3
               sound:
                 path: /Audio/ADT/Medical/Surgery/hemostat1.ogg
+              effects:
+                - !type:StopBleedingEffect
+                  popup: surgery-effect-bleeders-clamped
 
     - name: ScalpBleedersClamped
       label: surgery-node-head-scalp-bleeders-clamped-label
@@ -683,7 +689,7 @@
                   damage:
                     types:
                       Heat: 1
-                - !type:CauterizeEffect
+                - !type:StopBleedingEffect
 
     - name: SkullBoneGelled
       label: surgery-node-head-skull-bone-gelled-label
