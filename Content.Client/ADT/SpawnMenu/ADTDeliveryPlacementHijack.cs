@@ -1,5 +1,6 @@
 using Content.Shared.ADT.SpawnMenu;
 using Robust.Client.GameObjects;
+using Robust.Client.Graphics;
 using Robust.Client.Placement;
 using Robust.Shared.Map;
 
@@ -14,7 +15,9 @@ public sealed class ADTDeliveryPlacementHijack(Action<EntityCoordinates> deliver
         base.StartHijack(manager);
 
         var sprites = manager.EntityManager.System<SpriteSystem>();
-        manager.CurrentTextures = [sprites.GetPrototypeIcon(ADTSpawnDeliveryPrototypes.Droppod).Default];
+        var textures = new List<IDirectionalTextureProvider>();
+        textures.Add(sprites.GetPrototypeIcon(ADTSpawnDeliveryPrototypes.Droppod).Default);
+        manager.CurrentTextures = textures;
     }
 
     public override bool HijackPlacementRequest(EntityCoordinates coordinates)
