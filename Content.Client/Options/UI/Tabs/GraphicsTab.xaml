@@ -2,7 +2,7 @@
           xmlns:tabs="clr-namespace:Content.Client.Options.UI.Tabs"
           xmlns:ui="clr-namespace:Content.Client.Options.UI">
     <BoxContainer Orientation="Vertical">
-        <ScrollContainer VerticalExpand="True">
+        <ScrollContainer VerticalExpand="True" HScrollEnabled="False"> <!-- ADT-Tweak -->
             <BoxContainer Orientation="Vertical" Margin="8 8 8 8">
                 <!-- Display -->
                 <Label Text="{Loc 'ui-options-display-label'}" StyleClasses="LabelKeyText"/>

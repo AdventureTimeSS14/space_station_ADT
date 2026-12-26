@@ -19,10 +19,6 @@
   - Salvage
   - Maintenance
   - External
-  special:
-  - !type:AddComponentSpecial
-    components:
-    - type: SurgerySkill
 
 - type: startingGear
   id: ADTMinerGear

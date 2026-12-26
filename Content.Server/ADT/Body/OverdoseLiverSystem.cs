@@ -63,7 +63,7 @@ public sealed class OverdoseLiverSystem : EntitySystem
         }
     }
 
-    private static bool IsBloodReagent(BloodstreamComponent blood, string reagent)
+    public static bool IsBloodReagent(BloodstreamComponent blood, string reagent)
     {
         foreach (var (id, _) in blood.BloodReferenceSolution)
         {

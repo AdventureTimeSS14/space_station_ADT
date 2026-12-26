@@ -1,4 +1,5 @@
 using Content.Shared.Body;
+using Content.Shared.Chemistry.Reagent;
 using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
@@ -32,8 +33,50 @@ public sealed partial class OrganFunctionsComponent : Component
     [DataField(customTypeSerializer: typeof(TimeOffsetSerializer)), AutoPausedField]
     public TimeSpan HeartAttackSuppressedUntil;
 
-    [DataField(customTypeSerializer: typeof(TimeOffsetSerializer)), AutoPausedField]
-    public TimeSpan? LiverFailingSince;
+    [ViewVariables]
+    public TimeSpan LiverDamagedTime;
+
+    [DataField]
+    public float FailingLiverPoison = 2f;
+
+    [DataField]
+    public TimeSpan CirrhosisDelay = TimeSpan.FromSeconds(200);
+
+    [DataField]
+    public float CirrhosisPoison = 0.5f;
+
+    [DataField]
+    public float CirrhosisLiverDamage = 0.1f;
+
+    [DataField]
+    public float LiverDetox = 0.2f;
+
+    [DataField]
+    public float LiverActiveDetox = 0.4f;
+
+    [DataField]
+    public float LiverActiveDetoxThreshold = 40f;
+
+    [DataField]
+    public float LiverOverwhelmedThreshold = 80f;
+
+    [DataField]
+    public float KidneyPoisonPerReagent = 0.5f;
+
+    [DataField]
+    public float KidneyMaxPoison = 2f;
+
+    [DataField]
+    public HashSet<ProtoId<ReagentPrototype>> KidneySafeReagents = new()
+    {
+        "Charcoal",
+        "ADTMitocholide",
+        "Omnizine",
+        "ADTSalbutamol",
+        "ADTPerfluorodecalin",
+        "Oculine",
+        "Mannitol",
+    };
 
     [ViewVariables]
     public List<TimeSpan> DefibrillatorZaps = new();

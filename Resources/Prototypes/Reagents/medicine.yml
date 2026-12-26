@@ -1551,6 +1551,8 @@
         conditions:
         - !type:ChaplainCondition
       - !type:ADTCureDiseases
+        exceptions:
+        - ADTDiseaseZombie
         conditions:
         - !type:ChaplainCondition
       - !type:ADTHolyDamage

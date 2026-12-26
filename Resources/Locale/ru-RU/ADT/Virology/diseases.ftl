@@ -12,7 +12,7 @@ adt-disease-agent-wizarditis = магические микробы
 adt-disease-agent-babylon = вавилонские микробы
 adt-disease-agent-cadaver = трупные микробы
 adt-disease-agent-rhumba = ритмичные микробы
-adt-disease-agent-loyalty = микробы лояльности
+adt-disease-agent-loyalty = халомонас миномай
 adt-disease-agent-gbs = микробы ГБС
 
 adt-disease-cold = Простуда
@@ -88,9 +88,7 @@ adt-disease-rhumba-beat-desc = Вирус, который заставляет �
 adt-disease-rhumba-beat-1 = Ваше тело дёргается само собой.
 
 adt-disease-loyalty = Синдром лояльности
-adt-disease-loyalty-desc = Вирус, который вызывает у носителя беспричинную преданность начальству.
-adt-disease-loyalty-1 = Вам хочется выполнить приказ.
-adt-disease-loyalty-2 = Начальство всегда право.
+adt-disease-loyalty-desc = Вирус, который вызывает острую одержимость одним человеком и навязчивые идеи.
 
 adt-disease-gbs = ГБС
 adt-disease-gbs-desc = Крайне опасный вирус, который убивает носителя за считанные минуты.
@@ -235,29 +233,88 @@ adt-disease-rhumba-beat-3 = Вам хочется чик-чики-бум...
 adt-disease-rhumba-beat-4 = Вы чувствуете горячий ритм внутри...
 adt-disease-rhumba-beat-5 = Ваше тело не может сдержать ритм румбы...
 
-adt-disease-loyalty-say-1 = Начальство всегда право.
-adt-disease-loyalty-say-2 = Я выполню любой приказ.
-adt-disease-loyalty-say-3 = Доверяйте Центральному Командованию.
-
 adt-disease-gbs-3 = Вам становится очень плохо!
 adt-disease-gbs-4 = Ваше тело разваливается изнутри!
 
-adt-disease-loyalty-3 = Вы не можете думать ни о чём, кроме одного человека.
-adt-disease-loyalty-master-dead = Внезапно всё ваше тело пронзает боль от осознания одной мысли: { $name } больше нет с нами.
+adt-disease-loyalty-master-dead = Внезапно всё ваше тело пронзает боль от осознания того, что { $name } больше нет с нами!
 adt-disease-loyalty-admire-1 = Вы... слишком прекрасны, { $name }...
-adt-disease-loyalty-admire-2 = Я не достоин вас, { $name }...
-adt-disease-loyalty-admire-3 = Вы выглядите сногсшибательно, { $name }!
+adt-disease-loyalty-admire-2 = Ох...
+adt-disease-loyalty-admire-3 = Я не { GENDER($ent) ->
+        [male] достоин
+        [female] достойна
+        [epicene] достойны
+       *[neuter] достойно
+    } вас...
+adt-disease-loyalty-admire-4 = Вы выглядите сногсшибательно!
 adt-disease-loyalty-present-1 = { $name }, мне не хватает вашего внимания...
-adt-disease-loyalty-present-2 = Рядом с вами я чувствую тепло в своём сердце, { $name }.
-adt-disease-loyalty-present-3 = Позвольте мне пасть у ваших ног, { $name }!
+adt-disease-loyalty-present-2 = { $name }, ваше присутствие вселяет в меня радость!
+adt-disease-loyalty-present-3 = Вы так прекрасны, { $name }!
+adt-disease-loyalty-present-4 = Рядом с вами я чувствую тепло в своём сердце, { $name }.
+adt-disease-loyalty-present-5 = Позвольте мне пасть у ваших ног, { $name }!
+adt-disease-loyalty-present-6 = Я тону в ваших бескрайних глазах, { $name }!
+adt-disease-loyalty-present-7 = Я заполучу вашу любовь, { $name }... любой ценой!
 adt-disease-loyalty-miss-soft-1 = Мне не следует отдаляться от { $name }...
-adt-disease-loyalty-miss-soft-2 = Я должен вернуться к { $name }, пока не поздно!
-adt-disease-loyalty-miss-1 = Где же { $name }...
-adt-disease-loyalty-miss-2 = Никто не видел { $name }?
-adt-disease-loyalty-miss-hard-1 = Я не могу без { $name }!
-adt-disease-loyalty-miss-hard-2 = { $name }, прошу, вернитесь!
-adt-disease-loyalty-miss-dying-1 = Я умираю без { $name }!
-adt-disease-loyalty-miss-dying-2 = { $name }, умоляю, вернитесь! Я найду вас!
+adt-disease-loyalty-miss-soft-2 = Я { GENDER($ent) ->
+        [male] должен
+        [female] должна
+        [epicene] должны
+       *[neuter] должно
+    } вернуться, пока не поздно!
+adt-disease-loyalty-miss-1-1 = Где же { $name }...
+adt-disease-loyalty-miss-1-2 = Вы же тут, { $name }?
+adt-disease-loyalty-miss-1-3 = Никто не видел { $name }?
+adt-disease-loyalty-miss-2-1 = Я не могу без { $name }!
+adt-disease-loyalty-miss-2-2 = { $name }, где вы?!
+adt-disease-loyalty-miss-2-3 = { $name }, прошу, вернитесь!
+adt-disease-loyalty-miss-3-1 = Я умираю без { $name }!
+adt-disease-loyalty-miss-3-2 = { $name }, умоляю, вернитесь!
+adt-disease-loyalty-miss-3-3 = Я найду вас!
+adt-disease-loyalty-found-1 = Вот и вы, { $name }.
+adt-disease-loyalty-found-2 = Я { GENDER($ent) ->
+        [male] нашёл
+        [female] нашла
+        [epicene] нашли
+       *[neuter] нашло
+    } вас, { $name }!
+adt-disease-loyalty-found-3 = Наконец-то я снова { GENDER($ent) ->
+        [male] обрёл
+        [female] обрела
+        [epicene] обрели
+       *[neuter] обрело
+    } вас, { $name }!
+adt-disease-loyalty-voice-1 = Странный голос шепчет { $direction ->
+        [north] откуда-то с севера
+        [northeast] откуда-то с северо-востока
+        [east] откуда-то с востока
+        [southeast] откуда-то с юго-востока
+        [south] откуда-то с юга
+        [southwest] откуда-то с юго-запада
+        [west] откуда-то с запада
+        [northwest] откуда-то с северо-запада
+       *[far] где-то далеко отсюда
+    }.
+adt-disease-loyalty-voice-2 = Странный голос зовёт вас { $direction ->
+        [north] откуда-то с севера
+        [northeast] откуда-то с северо-востока
+        [east] откуда-то с востока
+        [southeast] откуда-то с юго-востока
+        [south] откуда-то с юга
+        [southwest] откуда-то с юго-запада
+        [west] откуда-то с запада
+        [northwest] откуда-то с северо-запада
+       *[far] где-то далеко отсюда
+    }!
+adt-disease-loyalty-voice-3 = Странный голос жалобно стонет { $direction ->
+        [north] где-то на севере
+        [northeast] где-то на северо-востоке
+        [east] где-то на востоке
+        [southeast] где-то на юго-востоке
+        [south] где-то на юге
+        [southwest] где-то на юго-западе
+        [west] где-то на западе
+        [northwest] где-то на северо-западе
+       *[far] где-то далеко отсюда
+    }!!
 
 adt-disease-agent-zombie = ромероловый вирус
 adt-disease-zombie = Зомби-вирус

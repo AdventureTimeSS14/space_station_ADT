@@ -13,6 +13,12 @@
   access:
   - Research
   - Maintenance
+# ADT-Tweak-Start
+  special:
+  - !type:AddComponentSpecial
+    components:
+    - type: SurgerySkill
+# ADT-Tweak-End
 
 - type: startingGear
   id: ADTRoboticistGear

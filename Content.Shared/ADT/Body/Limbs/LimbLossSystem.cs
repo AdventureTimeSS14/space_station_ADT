@@ -1,3 +1,4 @@
+using Content.Shared.ADT.Body.Legs;
 using Content.Shared.Body;
 using Content.Shared.Humanoid;
 using Content.Shared.Inventory;
@@ -12,9 +13,11 @@ public sealed partial class LimbLossSystem : EntitySystem
     private const string ShoesSlot = "shoes";
     private const LimbParts BothHands = LimbParts.HandLeft | LimbParts.HandRight;
     private const LimbParts BothFeet = LimbParts.FootLeft | LimbParts.FootRight;
+    private const LimbParts ArmParts = LimbParts.ArmLeft | LimbParts.ArmRight;
 
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private InventorySystem _inventory = default!;
+    [Dependency] private LegMobilitySystem _legMobility = default!;
     [Dependency] private SharedAppearanceSystem _appearance = default!;
 
     public override void Initialize()
@@ -34,6 +37,9 @@ public sealed partial class LimbLossSystem : EntitySystem
         loss.Missing &= ~ent.Comp.Part;
         Dirty(args.Target, loss);
 
+        if ((ent.Comp.Part & ArmParts) != 0)
+            _legMobility.RefreshMobility(args.Target);
+
         SetLayerDisabled(ent, args.Target, false);
     }
 
@@ -47,6 +53,9 @@ public sealed partial class LimbLossSystem : EntitySystem
         var loss = EnsureComp<LimbLossComponent>(args.Target);
         loss.Missing |= ent.Comp.Part;
         Dirty(args.Target, loss);
+
+        if ((ent.Comp.Part & ArmParts) != 0)
+            _legMobility.RefreshMobility(args.Target);
 
         SetLayerDisabled(ent, args.Target, true);
 

@@ -342,7 +342,7 @@ public sealed partial class ADTDiseaseSystem : EntitySystem
 
     public bool CanContractDisease(EntityUid uid, ADTDisease disease, ADTDiseasePrototype proto)
     {
-        if (TryComp<ADTVirusImmuneComponent>(uid, out var immune))
+        if (TryComp<ADTVirusImmuneComponent>(uid, out var immune) && !immune.Exceptions.Contains(proto.ID))
         {
             if (immune.Absolute || !proto.IgnoreImmunity)
                 return false;
@@ -375,7 +375,7 @@ public sealed partial class ADTDiseaseSystem : EntitySystem
             if (carrier.Resistances.Contains(disease.GetId()))
                 return false;
 
-            if (carrier.Diseases.Any(d => d.IsSame(disease)))
+            if (carrier.Diseases.Any(d => d.IsSame(disease) || d.ConflictsWith(disease)))
                 return false;
         }
 
@@ -480,6 +480,17 @@ public sealed partial class ADTDiseaseSystem : EntitySystem
         }
     }
 
+    public void CureAdvance(EntityUid uid)
+    {
+        if (!TryComp<ADTDiseaseCarrierComponent>(uid, out var carrier))
+            return;
+
+        foreach (var disease in carrier.Diseases.Where(d => d.IsAdvance && !d.Incurable).ToList())
+        {
+            Cure((uid, carrier), disease, needImmunity: false);
+        }
+    }
+
     public void ReplaceAll(EntityUid uid, ADTDisease? disease)
     {
         var carrier = EnsureComp<ADTDiseaseCarrierComponent>(uid);
@@ -521,7 +532,7 @@ public sealed partial class ADTDiseaseSystem : EntitySystem
                 proto.EndsOnTransformationTo is { } result && Prototype(to)?.ID == result.Id)
                 continue;
 
-            foreach (var existing in target.Diseases.Where(d => d.Prototype == disease.Prototype).ToList())
+            foreach (var existing in target.Diseases.Where(d => IsReplacedBy(d, disease)).ToList())
             {
                 target.Diseases.Remove(existing);
                 EndSymptoms(to, existing);
@@ -540,6 +551,14 @@ public sealed partial class ADTDiseaseSystem : EntitySystem
         RaiseDiseasesChanged(from.Owner);
         UpdateBloodData(to);
         RaiseDiseasesChanged(to);
+    }
+
+    private static bool IsReplacedBy(ADTDisease existing, ADTDisease disease)
+    {
+        if (existing.IsAdvance || disease.IsAdvance)
+            return existing.IsSame(disease) || existing.ConflictsWith(disease);
+
+        return existing.Prototype == disease.Prototype;
     }
 
     public void AddResistances(EntityUid uid, IEnumerable<string> ids)
@@ -561,13 +580,16 @@ public sealed partial class ADTDiseaseSystem : EntitySystem
         if (!_proto.TryIndex(target, out var targetProto))
             return false;
 
-        ent.Comp.Diseases.Remove(disease);
-        EndSymptoms(ent.Owner, disease);
-        RaiseDiseasesChanged(ent);
-
         var mutated = targetProto.Symptoms.Count > 0
             ? CreatePresetAdvance(targetProto)
             : ADTDisease.FromPrototype(targetProto);
+
+        if (ent.Comp.Diseases.Any(d => d != disease && d.ConflictsWith(mutated)))
+            return false;
+
+        ent.Comp.Diseases.Remove(disease);
+        EndSymptoms(ent.Owner, disease);
+        RaiseDiseasesChanged(ent);
 
         Contract(ent, mutated);
         return true;

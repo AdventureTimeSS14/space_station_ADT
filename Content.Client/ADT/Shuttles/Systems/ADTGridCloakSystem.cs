@@ -18,10 +18,7 @@ public sealed partial class ADTGridCloakSystem : SharedADTGridCloakSystem
     private const float SettleTime = 1f;
     private const float ViewerRadius = 1.3f;
     private const float HiddenRadius = -0.5f;
-    private const float WaveMargin = 1.2f;
-    private const float WaveMinEdge = 0.3f;
-    private const float WaveMaxEdge = 0.8f;
-    private const float WaveStrengthScale = 6f;
+    private const float WaveMargin = 0.5f;
 
     private static readonly TimeSpan ThermalCoverLinger = TimeSpan.FromSeconds(2);
 
@@ -146,7 +143,7 @@ public sealed partial class ADTGridCloakSystem : SharedADTGridCloakSystem
         IEye eye,
         out ADTGridCloakCover cover)
     {
-        cover = new ADTGridCloakCover(cloak, Vector2.Zero, FullCoverRadius, 0f, 0f, false);
+        cover = new ADTGridCloakCover(cloak, Vector2.Zero, FullCoverRadius, false);
 
         if (eye != _eyeManager.CurrentEye)
         {
@@ -236,10 +233,8 @@ public sealed partial class ADTGridCloakSystem : SharedADTGridCloakSystem
             MathF.Max(MathF.Abs(center.X - box.Left), MathF.Abs(center.X - box.Right)),
             MathF.Max(MathF.Abs(center.Y - box.Bottom), MathF.Abs(center.Y - box.Top)));
         var radius = MathHelper.Lerp(minimum, farthest.Length() + WaveMargin, visibility);
-        var strength = Math.Clamp(visibility * WaveStrengthScale, 0f, 1f);
-        var edge = MathHelper.Lerp(WaveMinEdge, WaveMaxEdge, strength);
 
-        return new ADTGridCloakCover(uid, center, radius, edge, strength, true);
+        return new ADTGridCloakCover(uid, center, radius, true);
     }
 
     private bool HasThermalVision()
@@ -266,6 +261,4 @@ public readonly record struct ADTGridCloakCover(
     EntityUid Grid,
     Vector2 Center,
     float Radius,
-    float Edge,
-    float Strength,
     bool AboveEntities);
