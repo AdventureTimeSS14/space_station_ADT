@@ -15,26 +15,30 @@
                 <Button Name="GridModeButton" ToggleMode="True" Text="{Loc 'adt-spawn-menu-view-grid'}" StyleClasses="OpenLeft" />
             </BoxContainer>
             <CheckBox Name="GroupCheckBox" Access="Public" Text="{Loc 'adt-spawn-menu-group-variants'}" ToolTip="{Loc 'adt-spawn-menu-group-variants-tooltip'}" />
-            <Label Name="CountLabel" HorizontalExpand="True" Align="Right" Margin="4 0" StyleClasses="LabelSubText" />
+            <Label Name="CountLabel" HorizontalExpand="True" ClipText="True" Align="Right" Margin="4 0" StyleClasses="LabelSubText" />
             <Button Name="DetailsButton" Access="Public" ToggleMode="True" Pressed="True" Text="{Loc 'adt-spawn-menu-details'}" />
             <Button Name="OldWindowButton" Access="Public" Text="{Loc 'adt-spawn-menu-old-window'}" />
+            <Button Name="DeliveryButton" Access="Public" ToggleMode="True" Text="{Loc 'adt-spawn-menu-delivery'}" />
         </BoxContainer>
         <ui:ADTFlowContainer Name="TagBar" />
-        <SplitContainer Name="Split" Orientation="Horizontal" VerticalExpand="True">
-            <BoxContainer Orientation="Vertical" MinWidth="160">
-                <ui:ADTClampedContainer VerticalExpand="True">
-                    <tree:FancyTree Name="CategoryTree" />
-                </ui:ADTClampedContainer>
-                <CheckBox Name="ShowServiceCheckBox" Access="Public" Text="{Loc 'adt-spawn-menu-show-service'}" ToolTip="{Loc 'adt-spawn-menu-show-service-tooltip'}" />
-            </BoxContainer>
-            <BoxContainer Orientation="Horizontal" SeparationOverride="4" MinWidth="260">
-                <ui:ADTVirtualList Name="ItemsView" MinWidth="200" />
-                <ScrollContainer Name="DetailsScroll" SetWidth="240" HScrollEnabled="False">
-                    <ui:ADTEntitySpawnDetails Name="Details" Margin="4 0" />
-                </ScrollContainer>
-            </BoxContainer>
-        </SplitContainer>
-        <BoxContainer Orientation="Horizontal" SeparationOverride="4">
+        <BoxContainer Name="SpawnContent" Orientation="Horizontal" VerticalExpand="True" SeparationOverride="4">
+            <SplitContainer Name="Split" Orientation="Horizontal" HorizontalExpand="True">
+                <BoxContainer Orientation="Vertical" MinWidth="160">
+                    <ui:ADTClampedContainer VerticalExpand="True">
+                        <tree:FancyTree Name="CategoryTree" />
+                    </ui:ADTClampedContainer>
+                    <CheckBox Name="ShowServiceCheckBox" Access="Public" Text="{Loc 'adt-spawn-menu-show-service'}" ToolTip="{Loc 'adt-spawn-menu-show-service-tooltip'}" />
+                </BoxContainer>
+                <BoxContainer Orientation="Horizontal" SeparationOverride="4" MinWidth="260">
+                    <ui:ADTVirtualList Name="ItemsView" MinWidth="200" />
+                    <ScrollContainer Name="DetailsScroll" SetWidth="240" HScrollEnabled="False">
+                        <ui:ADTEntitySpawnDetails Name="Details" Margin="4 0" />
+                    </ScrollContainer>
+                </BoxContainer>
+            </SplitContainer>
+            <ui:ADTSpawnDeliveryPanel Name="Delivery" Access="Public" Visible="False" SetWidth="228" />
+        </BoxContainer>
+        <BoxContainer Name="PlacementBar" Orientation="Horizontal" SeparationOverride="4">
             <Button Name="ReplaceButton" Access="Public" ToggleMode="True" Text="{Loc 'adt-spawn-menu-replace'}" />
             <Button Name="EraseButton" Access="Public" ToggleMode="True" Text="{Loc 'adt-spawn-menu-erase'}" />
             <OptionButton Name="OverrideMenu" Access="Public" HorizontalExpand="True" ToolTip="{Loc 'adt-spawn-menu-override-tooltip'}" />

@@ -1,0 +1,27 @@
+<PanelContainer xmlns="https://spacestation14.io"
+                xmlns:ui="clr-namespace:Content.Client.ADT.SpawnMenu.UI"
+                StyleClasses="PanelDark">
+    <BoxContainer Orientation="Vertical" Margin="6" SeparationOverride="5">
+        <BoxContainer Orientation="Horizontal" SeparationOverride="0">
+            <Button Name="PodButton" ToggleMode="True" Pressed="True" HorizontalExpand="True"
+                    StyleClasses="OpenRight" Text="{Loc 'adt-spawn-menu-delivery-pod'}" />
+            <Button Name="PortalButton" ToggleMode="True" HorizontalExpand="True"
+                    StyleClasses="OpenLeft" Text="{Loc 'adt-spawn-menu-delivery-portal'}" />
+        </BoxContainer>
+        <Control SetHeight="112" RectClipContent="True">
+            <TextureRect Name="PodPreview" Stretch="KeepCentered" TextureScale="2 2" CanShrink="True" />
+            <AnimatedTextureRect Name="PortalPreview" Visible="False" SetSize="80 80"
+                                 HorizontalAlignment="Center" VerticalAlignment="Center" />
+        </Control>
+        <Label Name="Count" StyleClasses="LabelKeyText" ClipText="True" />
+        <Label Name="Rejected" Visible="False" StyleClasses="LabelSubText" Align="Center"
+               Text="{Loc 'adt-spawn-menu-delivery-rejected'}" />
+        <PanelContainer StyleClasses="PanelInsetDeep" VerticalExpand="True" MinHeight="44">
+            <ui:ADTVirtualList Name="Items" RightToLeft="True" Margin="2" />
+            <Label Name="EmptyHint" StyleClasses="LabelSubText" Align="Center" VerticalAlignment="Center"
+                   Text="{Loc 'adt-spawn-menu-delivery-empty'}" MouseFilter="Ignore" />
+        </PanelContainer>
+        <Button Name="TargetButton" Access="Public" ToggleMode="True" MinHeight="34"
+                Text="{Loc 'adt-spawn-menu-delivery-target'}" />
+    </BoxContainer>
+</PanelContainer>

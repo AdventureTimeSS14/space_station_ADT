@@ -8,7 +8,7 @@ namespace Content.Shared.ADT.DeliveryPortal;
 public sealed partial class ADTDeliveryPortalComponent : Component
 {
     [DataField]
-    public List<EntProtoId> Items = new();
+    public Queue<EntProtoId> Items = new();
 
     [DataField]
     public TimeSpan OpenDelay = TimeSpan.FromSeconds(1);
@@ -24,6 +24,9 @@ public sealed partial class ADTDeliveryPortalComponent : Component
 
     [DataField]
     public float MaxThrowDistance = 2.5f;
+
+    [DataField]
+    public float ScatterDistance;
 
     [DataField]
     public float StopDistance = 0.8f;

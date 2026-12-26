@@ -7,7 +7,7 @@ using Robust.Shared.Utility;
 
 namespace Content.Client.ADT.SpawnMenu.UI;
 
-public sealed class ADTEntitySpawnDetails : BoxContainer
+public sealed partial class ADTEntitySpawnDetails : BoxContainer
 {
     [Dependency] private IClipboardManager _clipboard = default!;
 
@@ -193,7 +193,11 @@ public sealed class ADTEntitySpawnDetails : BoxContainer
                     ClipText = true,
                 };
                 var target = variant.Prototype;
-                button.OnPressed += _ => OnVariantSelected?.Invoke(target);
+                button.OnPressed += _ =>
+                {
+                    button.Pressed = true;
+                    OnVariantSelected?.Invoke(target);
+                };
                 _variants.AddChild(button);
             }
         }

@@ -13,6 +13,8 @@ public sealed class ADTSpawnItemContainer : Container
 {
     public const float Separation = 2;
 
+    public bool RightToLeft { get; set; }
+
     private int _totalItemCount;
     private int _columns = 1;
     private Vector2 _itemSize = new(32, 32);
@@ -84,7 +86,11 @@ public sealed class ADTSpawnItemContainer : Container
 
             var row = item.Index / _columns;
             var column = item.Index % _columns;
-            child.Arrange(UIBox2.FromDimensions(column * (width + Separation), row * RowHeight, width, _itemSize.Y));
+            var x = column * (width + Separation);
+            if (RightToLeft)
+                x = finalSize.X - width - x;
+
+            child.Arrange(UIBox2.FromDimensions(x, row * RowHeight, width, _itemSize.Y));
         }
 
         return finalSize;
