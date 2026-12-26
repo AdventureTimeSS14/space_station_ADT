@@ -351,6 +351,11 @@ public sealed partial class ArrivalsSystem : EntitySystem
         // }
         // // ADT station AI tweak end
 
+        // ADT-Tweak-Start
+        if (ev.Job is { } fsiJob && fsiJob.Id.StartsWith("FSI654"))
+            return;
+        // ADT-Tweak-End
+
         if (!HasComp<StationArrivalsComponent>(ev.Station))
             return;
 

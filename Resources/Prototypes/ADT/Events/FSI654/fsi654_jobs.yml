@@ -1,0 +1,521 @@
+# Федеральный следственный изолятор общего режима №654 — Точки спавна и стартовое снаряжение
+# Спрайты БКМ вшиты в сборку: /Textures/ADT/CMB/...
+
+- type: department
+  id: FSI654AdminDepartment
+  name: fsi654-department-admin-name
+  description: fsi654-department-admin-description
+  color: "#2b5b84"
+  roles:
+  - FSI654WardenChiefJob
+  - FSI654DeputyChiefJob
+  - FSI654InvestigatorJob
+  - FSI654SeniorGuardJob
+  - FSI654GuardJob
+  - FSI654EngineerJob
+  - FSI654MedicJob
+  - FSI654ChefJob
+
+- type: department
+  id: FSI654PrisonersDepartment
+  name: fsi654-department-prisoners-name
+  description: fsi654-department-prisoners-description
+  color: "#b0652d"
+  roles:
+  - FSI654PrisonerJob
+  - FSI654ElysiumJob
+  - FSI654ElysiumLeaderJob
+  - FSI654SyndicateJob
+  - FSI654SyndicateLeaderJob
+  - FSI654LogistsJob
+  - FSI654LogistsLeaderJob
+
+# --- Маркеры спавна (Администрация и БКМ) ---
+- type: entity
+  id: SpawnPointFSI654WardenChief
+  parent: SpawnPointJobBase
+  suffix: FSI654
+  components:
+  - type: SpawnPoint
+    job_id: FSI654WardenChiefJob
+
+- type: entity
+  id: SpawnPointFSI654DeputyChief
+  parent: SpawnPointJobBase
+  suffix: FSI654
+  components:
+  - type: SpawnPoint
+    job_id: FSI654DeputyChiefJob
+
+- type: entity
+  id: SpawnPointFSI654Investigator
+  parent: SpawnPointJobBase
+  suffix: FSI654
+  components:
+  - type: SpawnPoint
+    job_id: FSI654InvestigatorJob
+
+- type: entity
+  id: SpawnPointFSI654SeniorGuard
+  parent: SpawnPointJobBase
+  suffix: FSI654
+  components:
+  - type: SpawnPoint
+    job_id: FSI654SeniorGuardJob
+
+- type: entity
+  id: SpawnPointFSI654Guard
+  parent: SpawnPointJobBase
+  suffix: FSI654
+  components:
+  - type: SpawnPoint
+    job_id: FSI654GuardJob
+
+- type: entity
+  id: SpawnPointFSI654Engineer
+  parent: SpawnPointJobBase
+  suffix: FSI654
+  components:
+  - type: SpawnPoint
+    job_id: FSI654EngineerJob
+
+- type: entity
+  id: SpawnPointFSI654Medic
+  parent: SpawnPointJobBase
+  suffix: FSI654
+  components:
+  - type: SpawnPoint
+    job_id: FSI654MedicJob
+
+- type: entity
+  id: SpawnPointFSI654Chef
+  parent: SpawnPointJobBase
+  suffix: FSI654
+  components:
+  - type: SpawnPoint
+    job_id: FSI654ChefJob
+
+# --- Маркеры спавна (Спецконтингент) ---
+- type: entity
+  id: SpawnPointFSI654Prisoner
+  parent: SpawnPointJobBase
+  suffix: FSI654
+  components:
+  - type: SpawnPoint
+    job_id: FSI654PrisonerJob
+
+- type: entity
+  id: SpawnPointFSI654Elysium
+  parent: SpawnPointJobBase
+  suffix: FSI654
+  components:
+  - type: SpawnPoint
+    job_id: FSI654ElysiumJob
+
+- type: entity
+  id: SpawnPointFSI654ElysiumLeader
+  parent: SpawnPointJobBase
+  suffix: FSI654
+  components:
+  - type: SpawnPoint
+    job_id: FSI654ElysiumLeaderJob
+
+- type: entity
+  id: SpawnPointFSI654Syndicate
+  parent: SpawnPointJobBase
+  suffix: FSI654
+  components:
+  - type: SpawnPoint
+    job_id: FSI654SyndicateJob
+
+- type: entity
+  id: SpawnPointFSI654SyndicateLeader
+  parent: SpawnPointJobBase
+  suffix: FSI654
+  components:
+  - type: SpawnPoint
+    job_id: FSI654SyndicateLeaderJob
+
+- type: entity
+  id: SpawnPointFSI654Logists
+  parent: SpawnPointJobBase
+  suffix: FSI654
+  components:
+  - type: SpawnPoint
+    job_id: FSI654LogistsJob
+
+- type: entity
+  id: SpawnPointFSI654LogistsLeader
+  parent: SpawnPointJobBase
+  suffix: FSI654
+  components:
+  - type: SpawnPoint
+    job_id: FSI654LogistsLeaderJob
+
+# --- Сущности-контейнеры меток группировок (для стартовой выдачи татуировки) ---
+- type: entity
+  id: FSI654GearTagElysium
+  parent: BaseItem
+  name: метка Элизиумцев
+  abstract: true
+
+- type: entity
+  id: FSI654GearTagSyndicate
+  parent: BaseItem
+  name: метка Синдиката
+  abstract: true
+
+- type: entity
+  id: FSI654GearTagLogists
+  parent: BaseItem
+  name: метка Логистов
+  abstract: true
+
+# --- Уникальные playTimeTracker для всех ролей ФСИ № 654 ---
+- type: playTimeTracker
+  id: JobFSI654WardenChief
+- type: playTimeTracker
+  id: JobFSI654DeputyChief
+- type: playTimeTracker
+  id: JobFSI654Investigator
+- type: playTimeTracker
+  id: JobFSI654SeniorGuard
+- type: playTimeTracker
+  id: JobFSI654Guard
+- type: playTimeTracker
+  id: JobFSI654Engineer
+- type: playTimeTracker
+  id: JobFSI654Medic
+- type: playTimeTracker
+  id: JobFSI654Chef
+- type: playTimeTracker
+  id: JobFSI654Prisoner
+- type: playTimeTracker
+  id: JobFSI654Elysium
+- type: playTimeTracker
+  id: JobFSI654ElysiumLeader
+- type: playTimeTracker
+  id: JobFSI654Syndicate
+- type: playTimeTracker
+  id: JobFSI654SyndicateLeader
+- type: playTimeTracker
+  id: JobFSI654Logists
+- type: playTimeTracker
+  id: JobFSI654LogistsLeader
+
+# --- Базовые должности ---
+- type: job
+  id: FSI654WardenChiefJob
+  name: fsi654-job-warden-chief-name
+  description: fsi654-job-warden-chief-desc
+  playTimeTracker: JobFSI654WardenChief
+  startingGear: CMBMarshalGear
+  icon: JobIconCMBMarshal
+  supervisors: fsi654-supervisors-tsf
+  accessGroups:
+  - AllAccess
+  access:
+  - SpaceSecOfficial
+  - SpaceSecMaintenance
+  - SpaceSecExternal
+  - SpaceSecSecurity
+  - SpaceSecArmory
+  - SpaceSecCommand
+
+- type: job
+  id: FSI654DeputyChiefJob
+  name: fsi654-job-deputy-chief-name
+  description: fsi654-job-deputy-chief-desc
+  playTimeTracker: JobFSI654DeputyChief
+  startingGear: CMBDeputyGear
+  icon: JobIconCMBDeputy
+  supervisors: fsi654-supervisors-warden
+  accessGroups:
+  - AllAccess
+  access:
+  - SpaceSecOfficial
+  - SpaceSecMaintenance
+  - SpaceSecExternal
+  - SpaceSecSecurity
+  - SpaceSecArmory
+  - SpaceSecCommand
+
+- type: job
+  id: FSI654InvestigatorJob
+  name: fsi654-job-investigator-name
+  description: fsi654-job-investigator-desc
+  playTimeTracker: JobFSI654Investigator
+  startingGear: CMBDetectiveGear
+  icon: JobIconCMBDetective
+  supervisors: fsi654-supervisors-warden
+  access:
+  - SpaceSecOfficial
+  - SpaceSecMaintenance
+  - SpaceSecExternal
+  - SpaceSecSecurity
+  - Security
+  - Brig
+  - Detective
+  - Maintenance
+
+- type: job
+  id: FSI654SeniorGuardJob
+  name: fsi654-job-senior-guard-name
+  description: fsi654-job-senior-guard-desc
+  playTimeTracker: JobFSI654SeniorGuard
+  startingGear: CMBWardenGear
+  icon: JobIconCMBWarden
+  supervisors: fsi654-supervisors-warden
+  access:
+  - SpaceSecOfficial
+  - SpaceSecMaintenance
+  - SpaceSecExternal
+  - SpaceSecSecurity
+  - SpaceSecArmory
+  - Security
+  - Brig
+  - Armory
+  - Maintenance
+
+- type: job
+  id: FSI654GuardJob
+  name: fsi654-job-guard-name
+  description: fsi654-job-guard-desc
+  playTimeTracker: JobFSI654Guard
+  startingGear: CMBRiotGear
+  icon: JobIconCMBRiot
+  supervisors: fsi654-supervisors-guard
+  access:
+  - SpaceSecOfficial
+  - SpaceSecMaintenance
+  - SpaceSecExternal
+  - SpaceSecSecurity
+  - Security
+  - Brig
+  - Maintenance
+
+- type: job
+  id: FSI654EngineerJob
+  name: fsi654-job-engineer-name
+  description: fsi654-job-engineer-desc
+  playTimeTracker: JobFSI654Engineer
+  startingGear: FSI654EngineerGear
+  icon: JobIconStationEngineer
+  supervisors: fsi654-supervisors-warden
+  access:
+  - SpaceSecMaintenance
+  - SpaceSecExternal
+  - Engineering
+  - Maintenance
+
+- type: job
+  id: FSI654MedicJob
+  name: fsi654-job-medic-name
+  description: fsi654-job-medic-desc
+  playTimeTracker: JobFSI654Medic
+  startingGear: FSI654MedicGear
+  icon: JobIconCMBMedic
+  supervisors: fsi654-supervisors-warden
+  access:
+  - SpaceSecOfficial
+  - SpaceSecMaintenance
+  - SpaceSecSecurity
+  - Medical
+  - Brig
+  - Maintenance
+
+- type: job
+  id: FSI654ChefJob
+  name: fsi654-job-chef-name
+  description: fsi654-job-chef-desc
+  playTimeTracker: JobFSI654Chef
+  startingGear: FSI654ChefGear
+  icon: JobIconChef
+  supervisors: fsi654-supervisors-warden
+  access:
+  - SpaceSecMaintenance
+  - Kitchen
+  - Service
+
+- type: job
+  id: FSI654PrisonerJob
+  name: fsi654-job-prisoner-name
+  description: fsi654-job-prisoner-desc
+  playTimeTracker: JobFSI654Prisoner
+  startingGear: FSI654PrisonerGear
+  icon: JobIconPrisoner
+  supervisors: fsi654-supervisors-prisoner
+  access: []
+
+# --- Стартовое снаряжение ФСИ № 654 (с формой из RMC14) ---
+- type: startingGear
+  id: FSI654EngineerGear
+  equipment:
+    jumpsuit: ClothingUniformFSI654Engineer
+    shoes: ClothingShoesColorBlack
+    id: EngineerPDA
+    ears: ClothingHeadsetEngineering
+
+- type: startingGear
+  id: FSI654MedicGear
+  equipment:
+    jumpsuit: ClothingUniformFSI654MedicScrubs
+    shoes: ClothingShoesColorWhite
+    id: MedicalPDA
+    ears: ClothingHeadsetMedical
+
+- type: startingGear
+  id: FSI654ChefGear
+  equipment:
+    jumpsuit: ClothingUniformFSI654Chef
+    outerClothing: ClothingOuterCoatFSI654Chef
+    shoes: ClothingShoesColorBlack
+    id: ChefPDA
+    ears: ClothingHeadsetService
+
+- type: startingGear
+  id: FSI654PrisonerGear
+  equipment:
+    jumpsuit: ClothingUniformFSI654PrisonerMedSec
+    shoes: ClothingShoesFSI654PrisonerOrange
+    id: PrisonerIDCard
+
+- type: startingGear
+  id: FSI654PrisonerMaxSecGear
+  equipment:
+    jumpsuit: ClothingUniformFSI654PrisonerMaxSec
+    shoes: ClothingShoesFSI654PrisonerOrange
+    id: PrisonerIDCard
+
+# --- Стартовое снаряжение глав группировок (тату-машинка ТОЛЬКО у боссов) ---
+- type: startingGear
+  id: FSI654ElysiumLeaderGear
+  equipment:
+    jumpsuit: ClothingUniformFSI654PrisonerMaxSec
+    shoes: ClothingShoesFSI654PrisonerOrange
+    id: PrisonerIDCard
+  inhand:
+  - FSI654TattooGunElysium
+
+- type: startingGear
+  id: FSI654SyndicateLeaderGear
+  equipment:
+    jumpsuit: ClothingUniformFSI654PrisonerMaxSec
+    shoes: ClothingShoesFSI654PrisonerOrange
+    id: PrisonerIDCard
+  inhand:
+  - FSI654TattooGunSyndicate
+
+- type: startingGear
+  id: FSI654LogistsLeaderGear
+  equipment:
+    jumpsuit: ClothingUniformFSI654PrisonerMaxSec
+    shoes: ClothingShoesFSI654PrisonerOrange
+    id: PrisonerIDCard
+  inhand:
+  - FSI654TattooGunLogists
+
+- type: job
+  id: FSI654ElysiumJob
+  name: fsi654-job-elysium-name
+  description: fsi654-job-elysium-desc
+  playTimeTracker: JobFSI654Elysium
+  startingGear: FSI654PrisonerMaxSecGear
+  icon: JobIconFSI654Elysium
+  supervisors: fsi654-supervisors-prisoner
+  access: []
+  special:
+  - !type:AddComponentSpecial
+    components:
+    - type: FSI654GangMember
+      gangId: Elysium
+      gangName: Элизиумцы «Чистая Кровь»
+      tattooDescription: "[color=#5da9ff]На предплечье выбит аккуратный знак Элизиумцев «Чистая Кровь».[/color]"
+
+- type: job
+  id: FSI654ElysiumLeaderJob
+  name: fsi654-job-elysium-leader-name
+  description: fsi654-job-elysium-leader-desc
+  playTimeTracker: JobFSI654ElysiumLeader
+  startingGear: FSI654ElysiumLeaderGear
+  icon: JobIconFSI654ElysiumLeader
+  supervisors: fsi654-supervisors-prisoner
+  access: []
+  special:
+  - !type:AddComponentSpecial
+    components:
+    - type: FSI654GangMember
+      gangId: Elysium
+      gangName: Элизиумцы «Чистая Кровь»
+      isLeader: true
+      tattooDescription: "[color=#5da9ff]На предплечье выбит аккуратный знак Элизиумцев «Чистая Кровь».[/color]"
+
+- type: job
+  id: FSI654SyndicateJob
+  name: fsi654-job-syndicate-name
+  description: fsi654-job-syndicate-desc
+  playTimeTracker: JobFSI654Syndicate
+  startingGear: FSI654PrisonerMaxSecGear
+  icon: JobIconFSI654Syndicate
+  supervisors: fsi654-supervisors-prisoner
+  access: []
+  special:
+  - !type:AddComponentSpecial
+    components:
+    - type: FSI654GangMember
+      gangId: Syndicate
+      gangName: Синдикат
+      tattooDescription: "[color=#e0483e]На коже заметна чёткая алая метка ячейки Синдиката.[/color]"
+
+- type: job
+  id: FSI654SyndicateLeaderJob
+  name: fsi654-job-syndicate-leader-name
+  description: fsi654-job-syndicate-leader-desc
+  playTimeTracker: JobFSI654SyndicateLeader
+  startingGear: FSI654SyndicateLeaderGear
+  icon: JobIconFSI654SyndicateLeader
+  supervisors: fsi654-supervisors-prisoner
+  access: []
+  special:
+  - !type:AddComponentSpecial
+    components:
+    - type: FSI654GangMember
+      gangId: Syndicate
+      gangName: Синдикат
+      isLeader: true
+      tattooDescription: "[color=#e0483e]На коже заметна чёткая алая метка ячейки Синдиката.[/color]"
+
+- type: job
+  id: FSI654LogistsJob
+  name: fsi654-job-logists-name
+  description: fsi654-job-logists-desc
+  playTimeTracker: JobFSI654Logists
+  startingGear: FSI654PrisonerMaxSecGear
+  icon: JobIconFSI654Logists
+  supervisors: fsi654-supervisors-prisoner
+  access: []
+  special:
+  - !type:AddComponentSpecial
+    components:
+    - type: FSI654GangMember
+      gangId: Logists
+      gangName: Картель «Логисты»
+      tattooDescription: "[color=#d4a64a]На запястье видна охристая печать картеля «Логисты».[/color]"
+
+- type: job
+  id: FSI654LogistsLeaderJob
+  name: fsi654-job-logists-leader-name
+  description: fsi654-job-logists-leader-desc
+  playTimeTracker: JobFSI654LogistsLeader
+  startingGear: FSI654LogistsLeaderGear
+  icon: JobIconFSI654Logists
+  supervisors: fsi654-supervisors-prisoner
+  access: []
+  special:
+  - !type:AddComponentSpecial
+    components:
+    - type: FSI654GangMember
+      gangId: Logists
+      gangName: Картель «Логисты»
+      isLeader: true
+      tattooDescription: "[color=#d4a64a]На запястье видна охристая печать картеля «Логисты».[/color]"

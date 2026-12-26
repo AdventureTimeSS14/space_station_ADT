@@ -1,0 +1,159 @@
+# Загружать ПОСЛЕ !!!cmb.yml (или после !!!cmb_1_gear.yml + !!!cmb_2_gun.yml)
+# ==========================================
+# БЕСПЛАТНЫЕ АВТОМАТЫ БКМ (СБТЕХ, ВЕЩЕВОЙ, RIOT)
+# ==========================================
+
+- type: vendingMachineInventory
+  id: CMBSecTechInventory
+  startingInventory:
+    ADTVendingCategoryProtection:
+      CMBWeaponTaser: 4
+      CMBStunbaton: 4
+      CMBTelebaton: 2
+      GrenadeFlashBang: 4
+      TearGasGrenade: 4
+      Flash: 5
+      RiotShield: 4
+      SecurityBola: 5
+      Handcuffs: 10
+      Zipties: 12
+    ADTVendingCategorySecEquipment:
+      CMBGlassesSWAT: 4
+      CMBGlassesSecurity: 4
+      CMBGlassesAviators: 4
+      CMBGlovesVeteran: 4
+      CMBHeadset: 6
+      CMBBeltSecurityMarshalFilled: 4
+      CMBHolsterSpearhead: 2
+      FlashlightSeclite: 6
+      SecurityWhistle: 4
+      Tourniquet: 6
+      ClothingEyesHudSecurity: 4
+
+- type: entity
+  parent: VendingMachine
+  id: CMBVendingSecTech
+  name: БКМ-Тех
+  description: Автомат выдачи спецсредств и снаряжения Бюро Колониальных Маршалов.
+  suffix: CMB
+  components:
+  - type: ADTVendingMachine
+    pack: CMBSecTechInventory
+    allForFree: true
+    priceMultiplier: 0
+  - type: VendingMachineVisuals
+    ejectState: eject-unshaded
+    denyState: deny-unshaded
+  - type: Sprite
+    sprite: /Textures/ADT/CMB/sec_vendor.rsi
+    layers:
+    - state: "off"
+      map: ["enum.VendingMachineVisualLayers.Base"]
+    - state: "off"
+      map: ["enum.VendingMachineVisualLayers.BaseUnshaded"]
+      shader: unshaded
+    - state: panel
+      map: ["enum.WiresVisualLayers.MaintenancePanel"]
+  - type: PointLight
+    radius: 1
+    energy: 2.0
+    color: "#78645c"
+
+- type: vendingMachineInventory
+  id: CMBWardrobeVendorInventory
+  startingInventory:
+    ADTVendingCategorySecEquipment:
+      CMBMarshalUniform: 10
+      CMBRiotUniform: 10
+      CMBRiotLeaderUniform: 4
+      CMBDeputyWindbreaker: 8
+      CMBMarshalWindbreaker: 4
+      CMBCoatDeputy: 6
+      CMBCoatMarshal: 4
+      CMBHeadCapBureau: 10
+      CMBShoesLaceup: 8
+      ClothingShoesBootsJackFilled: 8
+      CMBGlassesSecurity: 6
+      CMBGlassesSecurityBlue: 6
+      CMBGlassesAviators: 4
+      CMBGlassesAviatorsSilver: 4
+      CMBGlovesVeteran: 10
+      CMBBackpackSecurity: 8
+      CMBSatchelPolice: 8
+      CMBSatchelSecurity: 8
+
+- type: entity
+  parent: VendingMachine
+  id: CMBVendingWardrobe
+  name: вещевой автомат БКМ
+  description: Гардеробный автомат выдачи униформы и экипировки Бюро Колониальных Маршалов.
+  suffix: CMB
+  components:
+  - type: ADTVendingMachine
+    pack: CMBWardrobeVendorInventory
+    allForFree: true
+    priceMultiplier: 0
+  - type: VendingMachineVisuals
+    offState: base
+    normalState: base
+    brokenState: base
+    ejectState: base
+    denyState: base
+  - type: Sprite
+    sprite: /Textures/ADT/CMB/corp_wardrobe.rsi
+    layers:
+    - state: base
+      map: ["enum.VendingMachineVisualLayers.Base"]
+    - state: base
+      map: ["enum.VendingMachineVisualLayers.BaseUnshaded"]
+      visible: false
+    - state: base
+      map: ["enum.WiresVisualLayers.MaintenancePanel"]
+      visible: false
+
+- type: vendingMachineInventory
+  id: CMBRiotVendorInventory
+  startingInventory:
+    ADTVendingCategoryProtection:
+      CMBArmorM4RLight: 6
+      CMBArmorM4RMedium: 6
+      CMBArmorM4RMarshal: 2
+      CMBCIUArmor: 4
+      CMBHelmetM11R: 10
+      CMBCIUHelmet: 4
+      CMBGlassesSWAT: 10
+      CMBRiotUniform: 8
+      CMBRiotLeaderUniform: 2
+      ClothingShoesBootsJackFilled: 8
+      CMBGlovesVeteran: 8
+      CMBBeltSecurityMarshalFilled: 8
+      CMBWeaponTaser: 6
+      CMBStunbaton: 6
+
+- type: entity
+  parent: VendingMachine
+  id: CMBVendingRiot
+  name: арсенал-автомат RIOT БКМ
+  description: Автомат выдачи брони, шлемов и тактического снаряжения отряда подавления беспорядков БКМ.
+  suffix: CMB
+  components:
+  - type: ADTVendingMachine
+    pack: CMBRiotVendorInventory
+    allForFree: true
+    priceMultiplier: 0
+  - type: VendingMachineVisuals
+    offState: off
+    normalState: base
+    brokenState: broken
+    ejectState: base
+    denyState: base
+  - type: Sprite
+    sprite: /Textures/ADT/CMB/pmc_vendor.rsi
+    layers:
+    - state: base
+      map: ["enum.VendingMachineVisualLayers.Base"]
+    - state: base
+      map: ["enum.VendingMachineVisualLayers.BaseUnshaded"]
+      visible: false
+    - state: panel
+      map: ["enum.WiresVisualLayers.MaintenancePanel"]

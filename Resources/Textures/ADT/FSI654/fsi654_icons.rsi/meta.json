@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Icons from RMC14/CMU14 and SS14/ADT for FSI-654 event.",
+  "size": {
+    "x": 16,
+    "y": 16
+  },
+  "states": [
+    {
+      "name": "elysium"
+    },
+    {
+      "name": "elysium_leader"
+    },
+    {
+      "name": "syndicate"
+    },
+    {
+      "name": "syndicate_leader"
+    },
+    {
+      "name": "logists"
+    }
+  ]
+}

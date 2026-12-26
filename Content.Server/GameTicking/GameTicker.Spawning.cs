@@ -88,7 +88,11 @@ namespace Content.Server.GameTicking
             }
 
             var spawnableStations = GetSpawnableStations();
-            var assignedJobs = _stationJobs.AssignJobsByPriority(profiles, spawnableStations); // ADT-Tweak
+            // ADT-Tweak-Start
+            var filteredProfiles = EntityManager.System<Content.Server.ADT.FSI654.FSI654WhitelistSystem>()
+                .FilterRoundstartProfiles(profiles);
+            var assignedJobs = _stationJobs.AssignJobsByPriority(filteredProfiles, spawnableStations);
+            // ADT-Tweak-End
 
             _stationJobs.AssignOverflowJobs(ref assignedJobs, playerNetIds, profiles, spawnableStations);
 
@@ -236,6 +240,15 @@ namespace Content.Server.GameTicking
             if (jobBans != null)
                 restrictedRoles.UnionWith(jobBans);
 
+            // Strict ckey-only whitelist check for FSI-654 WL jobs (no localhost/admin bypass).
+            var fsiWl = EntityManager.System<Content.Server.ADT.FSI654.FSI654WhitelistSystem>();
+            fsiWl.AddDisallowedJobs(player.Name, restrictedRoles);
+            if (jobId != null && !fsiWl.IsAllowedForJob(player.Name, jobId))
+            {
+                _chatManager.DispatchServerMessage(player, fsiWl.GetDeniedMessage(jobId));
+                return;
+            }
+
             // Pick best job best on prefs.
             jobId ??= _stationJobs.PickBestAvailableJobWithPriority(station,
                 character.JobPriorities,
@@ -259,7 +272,7 @@ namespace Content.Server.GameTicking
 
             DoSpawn(player, character, station, jobId, silent, out var mob, out var jobPrototype, out var jobName);
 
-            if (lateJoin && !silent)
+            if (lateJoin && !silent && CurrentPreset?.ID != "FSI654Event" && !jobPrototype.ID.StartsWith("FSI654"))
             {
                 if (jobPrototype.JoinNotifyCrew)
                 {

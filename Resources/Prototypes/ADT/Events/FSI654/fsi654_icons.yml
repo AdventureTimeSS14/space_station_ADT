@@ -1,0 +1,61 @@
+# Иконки фракций (сбоку над головой, как у революционеров) — видны только своим и админам/гостам с ShowAntagIcons.
+
+- type: factionIcon
+  id: FSI654ElysiumFaction
+  isShaded: false
+  priority: 11
+  showTo:
+    components:
+      - ShowAntagIcons
+      - FSI654GangMember
+  icon:
+    sprite: /Textures/ADT/FSI654/fsi654_icons.rsi
+    state: elysium
+
+- type: factionIcon
+  id: FSI654ElysiumLeaderFaction
+  isShaded: false
+  priority: 10
+  showTo:
+    components:
+      - ShowAntagIcons
+      - FSI654GangMember
+  icon:
+    sprite: /Textures/ADT/FSI654/fsi654_icons.rsi
+    state: elysium_leader
+
+- type: factionIcon
+  id: FSI654SyndicateFaction
+  isShaded: false
+  priority: 11
+  showTo:
+    components:
+      - ShowAntagIcons
+      - FSI654GangMember
+  icon:
+    sprite: /Textures/ADT/FSI654/fsi654_icons.rsi
+    state: syndicate
+
+- type: factionIcon
+  id: FSI654SyndicateLeaderFaction
+  isShaded: false
+  priority: 10
+  showTo:
+    components:
+      - ShowAntagIcons
+      - FSI654GangMember
+  icon:
+    sprite: /Textures/ADT/FSI654/fsi654_icons.rsi
+    state: syndicate_leader
+
+- type: factionIcon
+  id: FSI654LogistsFaction
+  isShaded: false
+  priority: 11
+  showTo:
+    components:
+      - ShowAntagIcons
+      - FSI654GangMember
+  icon:
+    sprite: /Textures/ADT/FSI654/fsi654_icons.rsi
+    state: logists

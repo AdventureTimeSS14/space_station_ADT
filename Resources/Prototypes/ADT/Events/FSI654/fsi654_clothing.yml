@@ -1,0 +1,111 @@
+# Форма с маринов (RMC14) и иконки группировок для ивента ФСИ № 654
+
+# --- Иконки должностей / группировок ---
+- type: jobIcon
+  parent: JobIcon
+  id: JobIconFSI654Elysium
+  icon:
+    sprite: /Textures/ADT/FSI654/fsi654_icons.rsi
+    state: elysium
+
+- type: jobIcon
+  parent: JobIcon
+  id: JobIconFSI654ElysiumLeader
+  icon:
+    sprite: /Textures/ADT/FSI654/fsi654_icons.rsi
+    state: elysium_leader
+
+- type: jobIcon
+  parent: JobIcon
+  id: JobIconFSI654Syndicate
+  icon:
+    sprite: /Textures/ADT/FSI654/fsi654_icons.rsi
+    state: syndicate
+
+- type: jobIcon
+  parent: JobIcon
+  id: JobIconFSI654SyndicateLeader
+  icon:
+    sprite: /Textures/ADT/FSI654/fsi654_icons.rsi
+    state: syndicate_leader
+
+- type: jobIcon
+  parent: JobIcon
+  id: JobIconFSI654Logists
+  icon:
+    sprite: /Textures/ADT/FSI654/fsi654_icons.rsi
+    state: logists
+
+# --- Форма заключённых (общий / строгий режим) ---
+- type: entity
+  parent: ClothingUniformBase
+  id: ClothingUniformFSI654PrisonerMedSec
+  suffix: FSI654
+  components:
+  - type: Sprite
+    sprite: ADT/FSI654/Clothing/prisoner_medsec.rsi
+  - type: Clothing
+    sprite: ADT/FSI654/Clothing/prisoner_medsec.rsi
+
+- type: entity
+  parent: ClothingUniformBase
+  id: ClothingUniformFSI654PrisonerMaxSec
+  suffix: FSI654
+  components:
+  - type: Sprite
+    sprite: ADT/FSI654/Clothing/prisoner_maxsec.rsi
+  - type: Clothing
+    sprite: ADT/FSI654/Clothing/prisoner_maxsec.rsi
+
+- type: entity
+  parent: ClothingShoesBaseButcherable
+  id: ClothingShoesFSI654PrisonerOrange
+  suffix: FSI654
+  components:
+  - type: Sprite
+    sprite: ADT/FSI654/Clothing/shoes_orange.rsi
+  - type: Clothing
+    sprite: ADT/FSI654/Clothing/shoes_orange.rsi
+
+# --- Форма инженеров ---
+- type: entity
+  parent: ClothingUniformBase
+  id: ClothingUniformFSI654Engineer
+  suffix: FSI654
+  components:
+  - type: Sprite
+    sprite: ADT/FSI654/Clothing/engineer_mt.rsi
+  - type: Clothing
+    sprite: ADT/FSI654/Clothing/engineer_mt.rsi
+
+# --- Форма медиков ---
+- type: entity
+  parent: ClothingUniformBase
+  id: ClothingUniformFSI654MedicScrubs
+  suffix: FSI654
+  components:
+  - type: Sprite
+    sprite: ADT/FSI654/Clothing/medic_scrubs_blue.rsi
+  - type: Clothing
+    sprite: ADT/FSI654/Clothing/medic_scrubs_blue.rsi
+
+# --- Форма поваров ---
+- type: entity
+  parent: ClothingUniformBase
+  id: ClothingUniformFSI654Chef
+  suffix: FSI654
+  components:
+  - type: Sprite
+    sprite: ADT/FSI654/Clothing/chef_uniform.rsi
+  - type: Clothing
+    sprite: ADT/FSI654/Clothing/chef_uniform.rsi
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: ClothingOuterCoatFSI654Chef
+  suffix: FSI654
+  components:
+  - type: Sprite
+    sprite: ADT/FSI654/Clothing/chef_coat.rsi
+  - type: Clothing
+    sprite: ADT/FSI654/Clothing/chef_coat.rsi
