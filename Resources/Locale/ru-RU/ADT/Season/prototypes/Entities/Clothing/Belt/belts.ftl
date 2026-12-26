@@ -6,3 +6,6 @@ ent-ADTClothingBeltQuiverCupidon = колчан купидона
     .desc = Для доставки влюбленностей, и пусть никто не уйдет без стрелы в сердце!
     .suffix = { "День Святого Валентина" }
 
+ent-ADTClothingBeltProstakBag = сумка простака
+    .suffix = Хеллоуин
+    .desc = Самая обычная сумка, верьте наслово.

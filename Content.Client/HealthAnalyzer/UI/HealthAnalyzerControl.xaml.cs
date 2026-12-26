@@ -1,6 +1,7 @@
 using System.Linq;
 using System.Numerics;
 using Content.Client.UserInterface.Controls;
+using Content.Client.ADT.Body.Bones;
 using Content.Shared.ADT.Addiction;
 using Content.Shared.ADT.Virology;
 using Content.Shared.ADT.Body.Allergies;
@@ -105,6 +106,9 @@ public sealed partial class HealthAnalyzerControl : BoxContainer
             : Loc.GetString("health-analyzer-window-entity-unknown-value-text");
 
         // ADT-Tweak start
+        BloodTitle.Visible = !float.IsNaN(state.BloodLevel);
+        BloodLabel.Visible = BloodTitle.Visible;
+
         if (!float.IsNaN(state.BloodLevel))
         {
             var bloodPercent = state.BloodLevel;
@@ -131,6 +135,7 @@ public sealed partial class HealthAnalyzerControl : BoxContainer
         }
 
         // ADT-Tweak-Start
+        UpdateBloodType(state.BloodType);
         bool allergic = _entityManager.HasComponent<AllergicComponent>(target.Value);
         AllergyText.Visible = allergic;
         // ADT-Tweak-End
@@ -146,7 +151,8 @@ public sealed partial class HealthAnalyzerControl : BoxContainer
 
         // Alerts
 
-        var showAlerts = state.Unrevivable == true || state.Bleeding == true;
+        var injuries = ADTInjuryReport.GetLines(_entityManager, _prototypes, target.Value); // ADT-Tweak
+        var showAlerts = state.Unrevivable == true || state.Bleeding == true || injuries.Count > 0; // ADT-Tweak
 
         AlertsDivider.Visible = showAlerts;
         AlertsContainer.Visible = showAlerts;
@@ -155,32 +161,32 @@ public sealed partial class HealthAnalyzerControl : BoxContainer
             AlertsContainer.RemoveAllChildren();
 
         if (state.Unrevivable == true)
-        {
-            // ADT-Tweak Start - new formatter
-            var label = new RichTextLabel
+            AlertsContainer.AddChild(new RichTextLabel
             {
-                HorizontalExpand = true,
-                Margin = new Thickness(4, 4),
-            };
-            label.SetMessage(FormattedMessage.FromMarkupPermissive(
-                $"[color=yellow]{FormattedMessage.EscapeText(Loc.GetString("health-analyzer-window-entity-unrevivable-text"))}[/color]"));
-            AlertsContainer.AddChild(label);
-            // ADT-Tweak End
-        }
+                Text = Loc.GetString("health-analyzer-window-entity-unrevivable-text"),
+                Margin = new Thickness(0, 4),
+                MaxWidth = 300
+            });
 
         if (state.Bleeding == true)
-        {
-            // ADT-Tweak Start - new formatter
-            var label = new RichTextLabel
+            AlertsContainer.AddChild(new RichTextLabel
             {
-                HorizontalExpand = true,
-                Margin = new Thickness(4, 4),
-            };
-            label.SetMessage(FormattedMessage.FromMarkupPermissive(
-                $"[color=red]{FormattedMessage.EscapeText(Loc.GetString("health-analyzer-window-entity-bleeding-text"))}[/color]"));
-            AlertsContainer.AddChild(label);
-            // ADT-Tweak End
+                Text = Loc.GetString("health-analyzer-window-entity-bleeding-text"),
+                Margin = new Thickness(0, 4),
+                MaxWidth = 300
+            });
+
+        // ADT-Tweak start
+        foreach (var injury in injuries)
+        {
+            AlertsContainer.AddChild(new RichTextLabel
+            {
+                Text = injury,
+                Margin = new Thickness(0, 4),
+                MaxWidth = 300
+            });
         }
+        // ADT-Tweak end
 
         // Damage Groups
 

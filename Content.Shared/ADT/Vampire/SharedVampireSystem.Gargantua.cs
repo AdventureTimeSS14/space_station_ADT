@@ -282,7 +282,11 @@ public abstract partial class SharedVampireSystem
 
         var position = TransformSys.GetWorldPosition(ent);
         var target = TransformSys.ToMapCoordinates(args.Target).Position;
-        var direction = (target - position).Normalized();
+        var delta = target - position;
+        if (delta.IsLengthZero())
+            return;
+
+        var direction = delta.Normalized();
         var distance = args.Distance;
 
         if (Net.IsServer)

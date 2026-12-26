@@ -214,9 +214,31 @@
   name: uplink-pirate-bullet-magnum-name
   description: uplink-pirate-bullet-magnum-desc
   icon: { sprite: /Textures/Objects/Weapons/Guns/Ammunition/SpeedLoaders/Magnum/magnum_speed_loader.rsi, state: base }
-  productEntity: SpeedLoaderMagnum
+  productEntity: SpeedLoaderMagnumEmpty
   cost:
-    Piastre: 900
+    Piastre: 200
+  categories:
+  - ADTPirate
+
+- type: listing
+  id: ADTPirateBoxMagnum
+  name: uplink-pirate-box-magnum-name
+  description: uplink-pirate-box-magnum-desc
+  icon: { sprite: /Textures/Objects/Weapons/Guns/Ammunition/Boxes/magnum.rsi, state: base }
+  productEntity: MagazineBoxMagnum
+  cost:
+    Piastre: 1500
+  categories:
+  - ADTPirate
+
+- type: listing
+  id: ADTPirateBoxAntiMateriel
+  name: uplink-pirate-box-antimateriel-name
+  description: uplink-pirate-box-antimateriel-desc
+  icon: { sprite: /Textures/Objects/Weapons/Guns/Ammunition/Boxes/anti_materiel.rsi, state: base }
+  productEntity: MagazineBoxAntiMateriel
+  cost:
+    Piastre: 3000
   categories:
   - ADTPirate
 

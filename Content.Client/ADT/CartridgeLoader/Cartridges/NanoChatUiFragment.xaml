@@ -186,7 +186,6 @@
                         </BoxContainer>
                     </BoxContainer>
                 </BoxContainer>
-                <cartridges:NewChatPopup Name="NewChatView" Access="Public" />
             </PanelContainer>
         </BoxContainer>
         <cartridges:NanoChatLookupView Name="LookupView"

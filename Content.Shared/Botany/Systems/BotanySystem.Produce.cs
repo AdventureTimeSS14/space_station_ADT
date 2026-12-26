@@ -1,4 +1,5 @@
 using JetBrains.Annotations;
+using Content.Shared.ADT.Botany.Components;
 using Content.Shared.Botany.Components;
 using Content.Shared.Botany.Items.Components;
 using Content.Shared.EntityEffects;
@@ -55,9 +56,11 @@ public sealed partial class BotanySystem
             if (quantity.PotencyDivisor > 0 && plant.Potency > 0)
                 amount += plant.Potency / quantity.PotencyDivisor;
             amount = FixedPoint2.Clamp(amount, quantity.Min, quantity.Max);
-            solution.Comp.Solution.MaxVolume += amount;
+            solution.Comp.Solution.MaxVolume += HasComp<ADTFixedProduceVolumeComponent>(ent) ? FixedPoint2.Zero : amount; // ADT-Tweak
             solution.Comp.Solution.AddReagent(chem, amount);
         }
+
+        solution.Comp.Solution.RemoveSolution(solution.Comp.Solution.Volume - solution.Comp.Solution.MaxVolume); // ADT-Tweak
     }
 
     /// <summary>

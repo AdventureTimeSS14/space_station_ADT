@@ -2,6 +2,7 @@ using Content.Server.Chemistry.Components;
 using Content.Server.Popups;
 using Content.Server.Storage.EntitySystems;
 using Content.Shared.Administration.Logs;
+using Content.Shared.ADT.Virology; // ADT-Tweak
 using Content.Shared.Chemistry;
 using Content.Shared.Chemistry.Components;
 using Content.Shared.Chemistry.EntitySystems;
@@ -160,6 +161,8 @@ namespace Content.Server.Chemistry.EntitySystems
             {
                 return;
             }
+
+            id = (fromBuffer ? bufferSolution : containerSolution).GetStoredId(id); // ADT-Tweak
 
             if (fromBuffer) // Buffer to container
             {

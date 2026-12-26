@@ -67,6 +67,8 @@ namespace Content.Server.Database
         #region Discord ADT
         Task<string?> GetDiscordIdAsync(Guid userId);
         Task<Guid?> GetUserIdByDiscordIdAsync(string discordId);
+        Task<DiscordChatIdentity[]> GetDiscordChatIdentitiesAsync(CancellationToken cancel = default);
+        Task<DiscordChatIdentity?> GetDiscordChatIdentityAsync(string discordId, CancellationToken cancel = default);
         #endregion
 
         #region Bans
@@ -573,6 +575,18 @@ namespace Content.Server.Database
         {
             DbReadOpsMetric.Inc();
             return RunDbCommand(() => _db.GetUserIdByDiscordIdAsync(discordId));
+        }
+
+        public Task<DiscordChatIdentity[]> GetDiscordChatIdentitiesAsync(CancellationToken cancel = default)
+        {
+            DbReadOpsMetric.Inc();
+            return RunDbCommand(() => _db.GetDiscordChatIdentitiesAsync(cancel));
+        }
+
+        public Task<DiscordChatIdentity?> GetDiscordChatIdentityAsync(string discordId, CancellationToken cancel = default)
+        {
+            DbReadOpsMetric.Inc();
+            return RunDbCommand(() => _db.GetDiscordChatIdentityAsync(discordId, cancel));
         }
         // ADT-Tweak-end
 

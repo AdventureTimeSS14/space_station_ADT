@@ -1,4 +1,5 @@
 using System.Linq;
+using Content.Server.ADT.CrewManifest;
 using Content.Server.Administration;
 using Content.Server.EUI;
 using Content.Server.Station.Systems;
@@ -113,19 +114,20 @@ public sealed partial class CrewManifestSystem : EntitySystem
     /// <returns>The name and crew manifest entries (unordered) of the station.</returns>
     public (string name, CrewManifestEntries? entries) GetCrewManifest(EntityUid station)
     {
-        // The cache is filled only when a record changes. A PDA opened after that
-        // otherwise gets a null manifest and draws an empty page.
-        if (!_cachedEntries.ContainsKey(station) && HasComp<StationDataComponent>(station))
-        {
-            if (HasComp<StationRecordsComponent>(station))
-                BuildCrewManifest(station);
-            else
-                _cachedEntries[station] = new CrewManifestEntries();
-        }
-
         var valid = _cachedEntries.TryGetValue(station, out var manifest);
         return (valid ? MetaData(station).EntityName : string.Empty, valid ? manifest : null);
     }
+
+    // ADT-Tweak start
+    public void RefreshCrewManifests()
+    {
+        foreach (var station in _cachedEntries.Keys.ToArray())
+        {
+            BuildCrewManifest(station);
+            UpdateEuis(station);
+        }
+    }
+    // ADT-Tweak end
 
     private void UpdateEuis(EntityUid station)
     {
@@ -243,6 +245,11 @@ public sealed partial class CrewManifestSystem : EntitySystem
             ProtoMan.TryIndex(record.JobPrototype, out JobPrototype? job);
             entriesSort.Add((job, entry));
         }
+
+        // ADT-Tweak start
+        var crewEntriesCollectEv = new CrewManifestEntriesCollectEvent(station, entriesSort);
+        RaiseLocalEvent(crewEntriesCollectEv);
+        // ADT-Tweak end
 
         var jobWeights = Comp<StationDataComponent>(station).JobWeights;
         if (JobUIComparer.TryCreate(ProtoMan, jobWeights, out var comparer))

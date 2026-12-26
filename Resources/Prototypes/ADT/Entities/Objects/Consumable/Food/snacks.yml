@@ -266,6 +266,7 @@
     sound:
       path: /Audio/Effects/unwrap.ogg
 
+
 - type: entity
   name: chocolate bar
   parent: ADTFoodSnackChocolateBarsBase
@@ -279,6 +280,22 @@
     items:
       - id: ADTFoodPacketChocolateTrashChoco
       - id: ADTFoodSnackChocolateBarChoco
+  - type: Destructible
+    thresholdsOverride:
+    - trigger:
+        !type:DamageTrigger
+        damage: 12
+      behaviors:
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          ADTFoodPacketChocolateTrashChoco:
+            min: 1
+            max: 1
+          ADTFoodSnackChocolateBarChoco:
+            min: 1
+            max: 1
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
 
 - type: entity
   name: chocolate bar
@@ -293,6 +310,22 @@
     items:
       - id: ADTFoodPacketChocolateTrashCoconut
       - id: ADTFoodSnackChocolateBarCoconut
+  - type: Destructible
+    thresholdsOverride:
+    - trigger:
+        !type:DamageTrigger
+        damage: 12
+      behaviors:
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          ADTFoodPacketChocolateTrashCoconut:
+            min: 1
+            max: 1
+          ADTFoodSnackChocolateBarCoconut:
+            min: 1
+            max: 1
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
 
 - type: entity
   name: chocolate bar
@@ -307,6 +340,24 @@
     items:
       - id: ADTFoodPacketChocolateTrashEnergy
       - id: ADTFoodSnackChocolateBarEnergy
+  - type: Destructible
+    thresholdsOverride:
+    - trigger:
+        !type:DamageTrigger
+        damage: 12
+      behaviors:
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          ADTFoodPacketChocolateTrashEnergy:
+            min: 1
+            max: 1
+          ADTFoodSnackChocolateBarEnergy:
+            min: 1
+            max: 1
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: StaticPrice
+    price: 75
 
 - type: entity
   name: chocolate bar
@@ -321,6 +372,22 @@
     items:
       - id: ADTFoodPacketChocolateTrashNuts
       - id: ADTFoodSnackChocolateBarNuts
+  - type: Destructible
+    thresholdsOverride:
+    - trigger:
+        !type:DamageTrigger
+        damage: 12
+      behaviors:
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          ADTFoodPacketChocolateTrashNuts:
+            min: 1
+            max: 1
+          ADTFoodSnackChocolateBarNuts:
+            min: 1
+            max: 1
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
 
 - type: entity
   name: chocolate bar
@@ -335,6 +402,22 @@
     items:
       - id: ADTFoodPacketChocolateTrashPink
       - id: ADTFoodSnackChocolateBarPink
+  - type: Destructible
+    thresholdsOverride:
+    - trigger:
+        !type:DamageTrigger
+        damage: 12
+      behaviors:
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          ADTFoodPacketChocolateTrashPink:
+            min: 1
+            max: 1
+          ADTFoodSnackChocolateBarPink:
+            min: 1
+            max: 1
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
 
 - type: entity
   name: chocolate bar
@@ -349,6 +432,22 @@
     items:
       - id: ADTFoodPacketChocolateTrashTwo
       - id: ADTFoodSnackChocolateBarTwo
+  - type: Destructible
+    thresholdsOverride:
+    - trigger:
+        !type:DamageTrigger
+        damage: 12
+      behaviors:
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          ADTFoodPacketChocolateTrashTwo:
+            min: 1
+            max: 1
+          ADTFoodSnackChocolateBarTwo:
+            min: 1
+            max: 1
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
 
 - type: entity
   name: hematogen
@@ -363,6 +462,22 @@
     items:
       - id: ADTFoodPacketHematogenTrash
       - id: ADTFoodSnackHematogenBar
+  - type: Destructible
+    thresholdsOverride:
+    - trigger:
+        !type:DamageTrigger
+        damage: 12
+      behaviors:
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          ADTFoodPacketHematogenTrash:
+            min: 1
+            max: 1
+          ADTFoodSnackHematogenBar:
+            min: 1
+            max: 1
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
 
 - type: entity
   name: chocolate bar
@@ -378,6 +493,22 @@
     items:
       - id: ADTFoodPacketChocolateTrashMedal
       - id: ADTFoodSnackChocolateBarMedal
+  - type: Destructible
+    thresholdsOverride:
+    - trigger:
+        !type:DamageTrigger
+        damage: 12
+      behaviors:
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          ADTFoodPacketChocolateTrashMedal:
+            min: 1
+            max: 1
+          ADTFoodSnackChocolateBarMedal:
+            min: 1
+            max: 1
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
   - type: Clothing
     sprite: ADT/Clothing/Neck/Misc/chocolate_medal.rsi
     quickEquip: false
@@ -431,13 +562,21 @@
     state: bar-coconut
 
 - type: entity
-  name: chocolate bar
+  name: chocolate energy bar
   parent: ADTFoodSnackChocolateBarBase
   id: ADTFoodSnackChocolateBarEnergy
   description: Tastes like cardboard.
   components:
   - type: Sprite
     state: bar-energy
+  - type: Solution
+    solution:
+      maxVol: 30
+      reagents:
+      - ReagentId: ADTNutrientMixture
+        Quantity: 7.5
+      - ReagentId: Theobromine
+        Quantity: 2.5
 
 - type: entity
   name: chocolate bar

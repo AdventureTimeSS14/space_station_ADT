@@ -1,0 +1,37 @@
+<BoxContainer xmlns="https://spacestation14.io"
+              Orientation="Vertical"
+              HorizontalExpand="True"
+              SeparationOverride="0">
+    <BoxContainer HorizontalExpand="True" SeparationOverride="4" Margin="4 2">
+        <TextureRect Name="Icon" Access="Public" SetSize="32 32" Stretch="KeepAspectCentered" VerticalAlignment="Center" />
+        <ContainerButton Name="DetailsButton" Access="Public" ToggleMode="True" HorizontalExpand="True" MinWidth="0">
+            <BoxContainer SeparationOverride="4" MouseFilter="Ignore">
+                <Label Name="Chevron" Access="Public" Text="›" MinWidth="12" VerticalAlignment="Center" MouseFilter="Ignore" />
+                <Label Name="ProductName" Access="Public" HorizontalExpand="True" ClipText="True" VerticalAlignment="Center" MouseFilter="Ignore" />
+            </BoxContainer>
+        </ContainerButton>
+        <PanelContainer Name="AccessBadge" Access="Public" StyleClasses="CargoBadge" SetWidth="64" VerticalAlignment="Center">
+            <Label Text="{Loc 'adt-cargo-supply-access-badge'}" StyleClasses="CargoBadgeText LabelSubText" Align="Center" ClipText="True" />
+        </PanelContainer>
+        <PanelContainer Name="ReputationBadge" Access="Public" StyleClasses="CargoBadge" SetWidth="56" VerticalAlignment="Center" Visible="False">
+            <Label Name="ReputationBadgeText" Access="Public" StyleClasses="CargoBadgeText LabelSubText" Align="Center" ClipText="True" />
+        </PanelContainer>
+        <PanelContainer StyleClasses="CargoBadge" VerticalAlignment="Center" SetWidth="60">
+            <Label Name="SupplierLabel" Access="Public" StyleClasses="CargoBadgeText LabelSubText" Align="Center" ClipText="True" />
+        </PanelContainer>
+        <ContainerButton Name="MainButton" Access="Public" StyleClasses="button CargoCompactButton" SetWidth="132" MinHeight="26" VerticalAlignment="Center">
+            <BoxContainer HorizontalExpand="True" SeparationOverride="4" MouseFilter="Ignore">
+                <Label Name="BuyLabel" Text="{Loc 'adt-cargo-supply-buy-label'}" StyleClasses="CargoCompactButtonText" VerticalAlignment="Center" MouseFilter="Ignore" />
+                <Label Name="PriceLabel" Access="Public" StyleClasses="CargoCompactButtonText" HorizontalExpand="True" Align="Right" ClipText="True" VerticalAlignment="Center" MouseFilter="Ignore" />
+            </BoxContainer>
+        </ContainerButton>
+    </BoxContainer>
+    <BoxContainer Name="Details" Access="Public" Orientation="Vertical" Visible="False" HorizontalExpand="True" SeparationOverride="3" Margin="40 2 8 8">
+        <RichTextLabel Name="Description" Access="Public" HorizontalExpand="True" />
+        <Label Name="SupplierCategory" Access="Public" StyleClasses="LabelSubText" ClipText="True" />
+        <Label Name="AccessText" Access="Public" StyleClasses="LabelSubText" ClipText="True" />
+        <Label Name="ReputationText" Access="Public" StyleClasses="LabelSubText" ClipText="True" />
+        <RichTextLabel Name="LockReasonText" Access="Public" Visible="False" HorizontalExpand="True" />
+    </BoxContainer>
+    <PanelContainer StyleClasses="LowDivider" />
+</BoxContainer>

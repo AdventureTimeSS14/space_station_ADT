@@ -7,7 +7,7 @@
 ## Медицинская помощь
 <Box>
 <GuideEntityEmbed Entity="Brutepack"/>
-<GuideEntityEmbed Entity="Bloodpack"/>
+<GuideEntityEmbed Entity="ADTBloodPackTransfusionFull"/>
 <GuideEntityEmbed Entity="Ointment"/>
 <GuideEntityEmbed Entity="Gauze"/>
 <GuideEntityEmbed Entity="HandheldHealthAnalyzer"/>

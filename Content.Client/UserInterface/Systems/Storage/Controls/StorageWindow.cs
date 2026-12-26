@@ -142,7 +142,7 @@ public sealed partial class StorageWindow : BaseWindow
                     Children =
                     {
                         _sidebar,
-                        new Control
+                        new StorageGridViewport // ADT-Tweak
                         {
                             Children =
                             {
@@ -156,6 +156,7 @@ public sealed partial class StorageWindow : BaseWindow
         };
 
         AddChild(container);
+        SetupScrollBars(); // ADT-Tweak
     }
 
     protected override void OnThemeUpdated()
@@ -225,7 +226,7 @@ public sealed partial class StorageWindow : BaseWindow
 
         #region Sidebar
         _sidebar.Children.Clear();
-        var rows = boundingGrid.Height + 1;
+        var rows = GetVisibleRows(boundingGrid.Height + 1); // ADT-Tweak
         _sidebar.Rows = rows;
 
         var exitButton = new TextureButton
@@ -331,6 +332,8 @@ public sealed partial class StorageWindow : BaseWindow
             });
         }
 
+        UpdateLargeStorage(boundingGrid); // ADT-Tweak
+
         #endregion
 
         FlagDirty();
@@ -427,7 +430,8 @@ public sealed partial class StorageWindow : BaseWindow
                 {
                     var control = new Control
                     {
-                        MinSize = size
+                        MinSize = size,
+                        RectDrawClipMargin = PieceClipMargin, // ADT-Tweak
                     };
 
                     _controlGrid.Add(control);
@@ -485,6 +489,7 @@ public sealed partial class StorageWindow : BaseWindow
                 {
                     MinSize = size,
                     Marked = IsMarked(ent),
+                    RectDrawClipMargin = PieceClipMargin, // ADT-Tweak
                 };
                 gridPiece.OnPiecePressed += OnPiecePressed;
                 gridPiece.OnPieceUnpressed += OnPieceUnpressed;

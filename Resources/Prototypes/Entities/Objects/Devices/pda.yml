@@ -217,7 +217,7 @@
        pda-interntech
   - type: PdaBorderColor
     borderColor: "#717059"
-    accentVColor: "#CECA2B"
+    accentVColor: "#949137"
   - type: Icon
     state: pda-interntech
 
@@ -361,32 +361,6 @@
        pda-clown
   - type: PdaBorderColor
     borderColor: "#C18199"
-    accentOverlays:
-    - color: "#A92323"
-      axis: Horizontal
-      bandInset: 170
-      start: 0
-      end: 0.143
-    - color: "#A92323"
-      axis: Horizontal
-      bandInset: 170
-      start: 0.214
-      end: 0.357
-    - color: "#A92323"
-      axis: Horizontal
-      bandInset: 170
-      start: 0.429
-      end: 0.571
-    - color: "#A92323"
-      axis: Horizontal
-      bandInset: 170
-      start: 0.643
-      end: 0.786
-    - color: "#A92323"
-      axis: Horizontal
-      bandInset: 170
-      start: 0.857
-      end: 1
   - type: Icon
     state: pda-clown
   - type: Slippery # secretly made of bananium
@@ -474,30 +448,8 @@
        !type:String
        pda-mime
   - type: PdaBorderColor
-    borderColor: "#1A1A1A"
-    accentHColor: ""
-    interfaceColor: "#3C3C38"
-    accentOverlays:
-    - color: "#E2E2E2"
-      axis: Horizontal
-      bandInset: 0
-      start: 0.111
-      end: 0.222
-    - color: "#E2E2E2"
-      axis: Horizontal
-      bandInset: 0
-      start: 0.333
-      end: 0.444
-    - color: "#E2E2E2"
-      axis: Horizontal
-      bandInset: 0
-      start: 0.555
-      end: 0.666
-    - color: "#E2E2E2"
-      axis: Horizontal
-      bandInset: 0
-      start: 0.777
-      end: 0.888
+    borderColor: "#d7d7d0"
+    accentHColor: "#333333"
   - type: Icon
     state: pda-mime
 
@@ -552,9 +504,8 @@
        !type:String
        pda-qm
   - type: PdaBorderColor
-    borderColor: "#E8883A"
-    accentVColor: "#A92323"
-    interfaceColor: "#e39751"
+    borderColor: "#e39751"
+    accentVColor: "#a23e3e"
   - type: Icon
     state: pda-qm
   - type: CartridgeLoader
@@ -568,6 +519,7 @@
         - id: NanoTaskCartridge
         - id: NewsReaderCartridge
         - id: AstroNavCartridge
+        - id: ADTCargoBountyCartridge # ADT-Tweak
         - id: NanoChatCartridge # ADT-tweak: Наночат
         - id: ADTWalletCartridge # ADT-Economy
 
@@ -586,9 +538,21 @@
        pda-cargo
   - type: PdaBorderColor
     borderColor: "#e39751"
-    interfaceColor: "#e39751"
   - type: Icon
     state: pda-cargo
+  # ADT-Tweak start
+  - type: EntityTableContainerFill
+    containers:
+      preinstalled-program-container: !type:AllSelector
+        children:
+        - id: CrewManifestCartridge
+        - id: NotekeeperCartridge
+        - id: NanoTaskCartridge
+        - id: NewsReaderCartridge
+        - id: ADTCargoBountyCartridge
+        - id: NanoChatCartridge
+        - id: ADTWalletCartridge
+  # ADT-Tweak end
 
 - type: entity
   parent: BasePDA
@@ -606,7 +570,6 @@
   - type: PdaBorderColor
     borderColor: "#af9366"
     accentVColor: "#8900c9"
-    interfaceColor: "#af9366"
   - type: Icon
     state: pda-miner
   - type: CartridgeLoader
@@ -750,25 +713,7 @@
        !type:String
        pda-captain
   - type: PdaBorderColor
-    borderColor: "#163246"
-    accentHColor: ""
-    accentVColor: ""
-    interfaceColor: "#D4A046"
-    accentOverlays:
-    - color: "#D4A046"
-      axis: Vertical
-      start: 0.1
-      end: 0.47
-    - color: "#D4A046"
-      axis: Horizontal
-      bandInset: 138
-      start: 0
-      end: 0.26
-    - color: "#D4A046"
-      axis: Horizontal
-      bandInset: 138
-      start: 0.74
-      end: 1
+    borderColor: "#7C5D00"
   - type: Icon
     state: pda-captain
 
@@ -794,11 +739,6 @@
   - type: PdaBorderColor
     borderColor: "#789876"
     accentHColor: "#447987"
-    accentOverlays:
-    - color: "#CCCC00"
-      bandInset: 170
-      start: 0.5
-      end: 1
   - type: Icon
     state: pda-hop
 
@@ -824,7 +764,7 @@
        !type:String
        pda-ce
   - type: PdaBorderColor
-    borderColor: "#CECA2B"
+    borderColor: "#949137"
     accentHColor: "#447987"
   - type: Icon
     state: pda-ce
@@ -843,7 +783,7 @@
        !type:String
        pda-engineer
   - type: PdaBorderColor
-    borderColor: "#CECA2B"
+    borderColor: "#949137"
     accentVColor: "#A32D26"
   - type: Icon
     state: pda-engineer
@@ -873,11 +813,6 @@
     borderColor: "#d7d7d0"
     accentHColor: "#447987"
     accentVColor: "#447987"
-    accentOverlays:
-    - color: "#CCCC00"
-      bandInset: 170
-      start: 0.5
-      end: 1
   - type: Icon
     state: pda-cmo
 
@@ -896,16 +831,7 @@
        pda-medical
   - type: PdaBorderColor
     borderColor: "#d7d7d0"
-    accentHColor: "#E2E2E2"
-    accentOverlays:
-    - color: "#E2E2E2"
-      bandInset: 170
-      start: 0
-      end: 0.16
-    - color: "#E2E2E2"
-      bandInset: 170
-      start: 0.84
-      end: 1
+    accentVColor: "#447987"
   - type: Icon
     state: pda-medical
   - type: GuideHelp
@@ -938,18 +864,7 @@
        pda-paramedic
   - type: PdaBorderColor
     borderColor: "#d7d7d0"
-    accentHColor: ""
-    accentVColor: "#2E687A"
-    interfaceColor: "#3C3C38"
-    accentOverlays:
-    - color: "#d7d7d0"
-      axis: Vertical
-      start: 0.14
-      end: 0.26
-    - color: "#d7d7d0"
-      axis: Vertical
-      start: 0.74
-      end: 0.86
+    accentVColor: "#2a4b5b"
   - type: Icon
     state: pda-paramedic
 
@@ -971,40 +886,6 @@
     accentVColor: "#B34200"
   - type: Icon
     state: pda-chemistry
-
-- type: entity
-  parent: BaseMedicalPDA
-  id: VirologistPDA
-  name: virologist PDA
-  description: The casing is sealed a little tighter than a normal medical PDA.
-  components:
-  - type: Pda
-    id: VirologistIDCard
-  - type: Appearance
-    appearanceDataInit:
-     enum.PdaVisuals.PdaType:
-       !type:String
-       pda-virology
-  - type: PdaBorderColor
-    borderColor: "#E2E2E2"
-    accentVColor: "#3C9A3C"
-  - type: Icon
-    state: pda-virology
-  - type: ADTDiseaseViewer
-  - type: UserInterface
-    interfaces:
-      enum.PdaUiKey.Key:
-        type: PdaBoundUserInterface
-      enum.StoreUiKey.Key:
-        type: StoreBoundUserInterface
-      enum.RingerUiKey.Key:
-        type: RingerBoundUserInterface
-      enum.InstrumentUiKey.Key:
-        type: InstrumentBoundUserInterface
-      enum.HealthAnalyzerUiKey.Key:
-        type: HealthAnalyzerBoundUserInterface
-      enum.ADTPandemicUiKey.Key:
-        type: ADTPandemicBoundUserInterface
 
 - type: entity
   parent: BasePDA
@@ -1031,11 +912,6 @@
     borderColor: "#d7d7d0"
     accentHColor: "#447987"
     accentVColor: "#8900c9"
-    accentOverlays:
-    - color: "#CCCC00"
-      bandInset: 170
-      start: 0.5
-      end: 1
   - type: Icon
     state: pda-rd
 
@@ -1082,11 +958,6 @@
   - type: PdaBorderColor
     borderColor: "#A32D26"
     accentHColor: "#447987"
-    accentOverlays:
-    - color: "#CCCC00"
-      bandInset: 170
-      start: 0.5
-      end: 1
   - type: Icon
     state: pda-hos
   - type: EntityTableContainerFill
@@ -1117,14 +988,7 @@
        pda-warden
   - type: PdaBorderColor
     borderColor: "#A32D26"
-    accentVColor: ""
-    interfaceColor: "#4D4B1C"
-    accentOverlays:
-    - color: "#949137"
-      axis: Vertical
-      bandInset: 130
-      start: 0
-      end: 0.18
+    accentVColor: "#949137"
   - type: Icon
     state: pda-warden
 
@@ -1167,24 +1031,6 @@
        pda-centcom
   - type: PdaBorderColor
     borderColor: "#00842e"
-    accentHColor: ""
-    accentVColor: ""
-    interfaceColor: "#4C3E1C"
-    accentOverlays:
-    - color: "#FFCE5B"
-      axis: Vertical
-      start: 0.1
-      end: 0.47
-    - color: "#FFCE5B"
-      axis: Horizontal
-      bandInset: 138
-      start: 0
-      end: 0.26
-    - color: "#FFCE5B"
-      axis: Horizontal
-      bandInset: 138
-      start: 0.74
-      end: 1
   - type: Icon
     state: pda-centcom
   - type: CartridgeLoader
@@ -1312,7 +1158,7 @@
        !type:String
        pda-atmos
   - type: PdaBorderColor
-    borderColor: "#CECA2B"
+    borderColor: "#949137"
     accentVColor: "#447987"
   - type: Icon
     state: pda-atmos
@@ -1331,8 +1177,7 @@
        !type:String
        pda-clear
   - type: PdaBorderColor
-    borderColor: "#548DA5"
-    interfaceColor: "#288e4d"
+    borderColor: "#288e4d"
   - type: Icon
     state: pda-clear
 
@@ -1361,8 +1206,6 @@
        pda-syndi
   - type: PdaBorderColor
     borderColor: "#891417"
-    accentVColor: ""
-    interfaceColor: "#330C00"
   - type: Icon
     state: pda-syndi
   - type: CartridgeLoader
@@ -1390,11 +1233,6 @@
        pda-syndi-operative
   - type: Icon
     state: pda-syndi-operative
-  - type: PdaBorderColor
-    borderColor: "#891417"
-    accentVColor: ""
-    accentHColor: "#DBDBDB"
-    interfaceColor: "#330C00"
 
 - type: entity
   parent: [ SyndiOperativePDA, BaseSyndicateContraband ]
@@ -1411,20 +1249,6 @@
        pda-syndi-corpsman
   - type: Icon
     state: pda-syndi-corpsman
-  - type: PdaBorderColor
-    borderColor: "#891417"
-    accentHColor: ""
-    accentVColor: "#DBDBDB"
-    interfaceColor: "#330C00"
-    accentOverlays:
-    - color: "#891417"
-      axis: Vertical
-      start: 0.11
-      end: 0.22
-    - color: "#891417"
-      axis: Vertical
-      start: 0.78
-      end: 0.89
   - type: EntityTableContainerFill
     containers:
       preinstalled-program-container: !type:AllSelector
@@ -1448,23 +1272,6 @@
        pda-syndi-commander
   - type: Icon
     state: pda-syndi-commander
-  - type: PdaBorderColor
-    borderColor: "#891417"
-    accentHColor: "#DBDBDB"
-    accentVColor: ""
-    accentEdgeColor: ""
-    interfaceColor: "#330C00"
-    accentOverlays:
-    - color: "#DBDBDB"
-      axis: Vertical
-      bandInset: 130
-      start: 0
-      end: 0.11
-    - color: "#DBDBDB"
-      axis: Vertical
-      bandInset: 130
-      start: 0.3
-      end: 0.41
 
 - type: entity
   parent: BaseSecurityPDA
@@ -1654,7 +1461,7 @@
        !type:String
        pda-zookeeper
   - type: PdaBorderColor
-    borderColor: "#EBD478"
+    borderColor: "#ffe685"
   - type: Icon
     state: pda-zookeeper
 
@@ -1692,7 +1499,6 @@
        pda-detective
   - type: PdaBorderColor
     borderColor: "#774705"
-    interfaceColor: "#774705"
   - type: Icon
     state: pda-detective
   - type: EntityTableContainerFill
@@ -1781,7 +1587,7 @@
        !type:String
        pda-seniorengineer
   - type: PdaBorderColor
-    borderColor: "#CECA2B"
+    borderColor: "#949137"
     accentVColor: "#CD6900"
   - type: Icon
     state: pda-seniorengineer
@@ -1803,12 +1609,6 @@
     borderColor: "#d7d7d0"
     accentHColor: "#8900c9"
     accentVColor: "#8900c9"
-    accentOverlays:
-    - color: "#CCCC00"
-      axis: Horizontal
-      bandInset: 170
-      start: 0.6
-      end: 1
   - type: Icon
     state: pda-seniorresearcher
 
@@ -1828,19 +1628,7 @@
   - type: PdaBorderColor
     borderColor: "#d7d7d0"
     accentHColor: "#447987"
-    accentVColor: ""
-    interfaceColor: "#4C1F04"
-    accentOverlays:
-    - color: "#B34200"
-      axis: Vertical
-      bandInset: 130
-      start: 0
-      end: 0.11
-    - color: "#B34200"
-      axis: Vertical
-      bandInset: 130
-      start: 0.3
-      end: 0.41
+    accentVColor: "#B34200"
   - type: Icon
     state: pda-seniorphysician
 
@@ -1879,7 +1667,6 @@
   - type: PdaBorderColor
     borderColor: "#e39751"
     accentVColor: "#DFDFDF"
-    interfaceColor: "#e39751"
   - type: Icon
     state: pda-seniorcourier
 
@@ -1898,11 +1685,6 @@
         pda-ninja
   - type: Icon
     state: pda-ninja
-  - type: PdaBorderColor
-    borderColor: "#0C0D0B"
-    accentVColor: ""
-    interfaceColor: "#0B1C10"
-    textColor: "#4CFF70"
 
 - type: entity
   parent: [ BaseMajorContraband, SyndiPDA ]
@@ -1917,13 +1699,19 @@
      enum.PdaVisuals.PdaType:
        !type:String
        pda-pirate
-  - type: PdaBorderColor
-    borderColor: "#292929"
-    accentHColor: ""
-    accentVColor: ""
-    interfaceColor: "#4A5840"
   - type: Icon
     state: pda-pirate
+  - type: CartridgeLoader
+    uiKey: enum.PdaUiKey.Key
+    diskSpace: 8 # ADT tweak
+  - type: EntityTableContainerFill
+    containers:
+      preinstalled-program-container: !type:AllSelector
+        children:
+        - id: CrewManifestCartridge
+        - id: NotekeeperCartridge
+        - id: NewsReaderCartridge
+        - id: AstroNavCartridge
 
 - type: entity
   parent: [BasePDA, SelectableLock]
@@ -1985,7 +1773,6 @@
        pda-wizard
   - type: PdaBorderColor
     borderColor: "#7F3300"
-    interfaceColor: "#7F3300"
   - type: Icon
     state: pda-wizard
 

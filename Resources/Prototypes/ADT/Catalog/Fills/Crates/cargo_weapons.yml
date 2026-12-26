@@ -1,0 +1,456 @@
+- type: entity
+  abstract: true
+  parent: CrateGenericSteel
+  id: ADTBaseCrateCargoWeapon
+  components:
+  - type: Icon
+    sprite: Structures/Storage/Crates/weapon.rsi
+  - type: Sprite
+    sprite: Structures/Storage/Crates/weapon.rsi
+
+- type: entity
+  parent: ADTBaseCrateCargoWeapon
+  id: ADTCrateCybersunHristovBibis
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: WeaponSniperHristovBibis
+        amount: 1
+
+- type: entity
+  parent: ADTBaseCrateCargoWeapon
+  id: ADTCrateCybersunAtreidesBibis
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: WeaponSubMachineGunAtreidesBibis
+        amount: 1
+
+- type: entity
+  parent: ADTBaseCrateCargoWeapon
+  id: ADTCrateCybersunAKBibis
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: WeaponRifleAkBibis
+        amount: 1
+
+- type: entity
+  parent: ADTBaseCrateCargoWeapon
+  id: ADTCrateCybersunWT550Bibis
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: WeaponSubMachineGunWt550Bibis
+        amount: 1
+
+- type: entity
+  parent: ADTBaseCrateCargoWeapon
+  id: ADTCrateCybersunC20rBibis
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: WeaponSubMachineGunC20rBibis
+        amount: 1
+
+- type: entity
+  parent: ADTBaseCrateCargoWeapon
+  id: ADTCrateCybersunM90Bibis
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: WeaponRifleM90GrenadeLauncherBibis
+        amount: 1
+
+- type: entity
+  parent: ADTBaseCrateCargoWeapon
+  id: ADTCrateCybersunL6Bibis
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: WeaponLightMachineGunL6Bibis
+        amount: 1
+
+- type: entity
+  parent: ADTBaseCrateCargoWeapon
+  id: ADTCrateCybersunAirsoft
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: ClothingOuterArmorAirsoftRed
+          amount: 2
+        - id: ClothingOuterArmorAirsoftBlue
+          amount: 2
+        - id: ADTCartridgeStrikeballBibis
+          amount: 2
+        - id: ADTCartridgeStrikeballBibisSoft
+          amount: 2
+        - id: ADTCartridgeStrikeballBibisReinforced
+          amount: 2
+        - id: ShellShotgunBibis
+          amount: 2
+        - id: MagazineBoxLightRiflePracticeBibis
+          amount: 2
+        - id: MagazineBoxRiflePracticeBibis
+          amount: 2
+        - id: MagazineBoxPistolPracticeBibis
+          amount: 2
+        - id: BoxShotgunPracticeBibis
+          amount: 2
+        - id: ADTMagazineRifleBibis
+          amount: 2
+        - id: ADTMagazineRifleBibisSoft
+          amount: 2
+        - id: MagazineLightRifleBoxBibis
+          amount: 2
+
+- type: entity
+  parent: ADTBaseCrateCargoWeapon
+  id: ADTCrateCybersunDoubleBarreled
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: WeaponShotgunDoubleBarreled
+        amount: 1
+
+- type: entity
+  parent: ADTBaseCrateCargoWeapon
+  id: ADTCrateCybersunSawn
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: WeaponShotgunSawn
+        amount: 1
+
+- type: entity
+  parent: CrateWeaponSecure
+  id: ADTCrateCybersunDeckard
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: WeaponRevolverDeckard
+          amount: 2
+        - id: SpeedLoaderMagnum
+          amount: 4
+
+- type: entity
+  parent: CrateWeaponSecure
+  id: ADTCrateCybersunInspector
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: WeaponRevolverInspector
+          amount: 2
+        - id: ADTSpeedLoaderMagnumLesser
+          amount: 4
+
+- type: entity
+  parent: CrateWeaponSecure
+  id: ADTCrateCybersunDesertEagle
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: ADTWeaponPistolDesertEagle
+          amount: 2
+        - id: MagazineMagnum
+          amount: 4
+
+- type: entity
+  parent: CrateWeaponSecure
+  id: ADTCrateCybersunForged
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: ADTWeaponPistolForged
+          amount: 2
+        - id: MagazinePistol
+          amount: 4
+
+- type: entity
+  parent: CrateWeaponSecure
+  id: ADTCrateCybersunMosin
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: WeaponSniperMosin
+          amount: 2
+        - id: SpeedLoaderLightRifle
+          amount: 4
+
+- type: entity
+  parent: CrateWeaponSecure
+  id: ADTCrateCybersunAK
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: WeaponRifleAk
+          amount: 2
+        - id: MagazineLightRifle
+          amount: 4
+
+- type: entity
+  parent: CrateWeaponSecure
+  id: ADTCrateCybersunM90
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: WeaponRifleM90GrenadeLauncher
+          amount: 2
+        - id: MagazineRifle
+          amount: 4
+
+- type: entity
+  parent: CrateWeaponSecure
+  id: ADTCrateCybersunMateba
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: WeaponRevolverMateba
+          amount: 2
+        - id: SpeedLoaderMagnum
+          amount: 4
+
+- type: entity
+  parent: CrateWeaponSecure
+  id: ADTCrateCybersunAR12
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: ADTWeaponRifleAR12
+          amount: 2
+        - id: ADTMagazineRifleAR12
+          amount: 4
+
+- type: entity
+  parent: CrateWeaponSecure
+  id: ADTCrateCybersunTAR60SF
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: ADTWeaponRifleTAR60SF
+          amount: 2
+        - id: ADTMagazineRifleAR12
+          amount: 4
+
+- type: entity
+  parent: CrateWeaponSecure
+  id: ADTCrateCybersunAKTac
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: ADTWeaponRifleAKTac
+          amount: 2
+        - id: MagazineLightRifle
+          amount: 4
+
+- type: entity
+  parent: CrateWeaponSecure
+  id: ADTCrateCybersunSTR55
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: ADTWeaponRifleSTR55
+          amount: 2
+        - id: MagazineRifle
+          amount: 4
+
+- type: entity
+  parent: CrateWeaponSecure
+  id: ADTCrateCybersunHristov
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: WeaponSniperHristov
+          amount: 1
+        - id: MagazineBoxAntiMateriel
+          amount: 2
+
+- type: entity
+  parent: CrateWeaponSecure
+  id: ADTCrateCybersunUnica
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: ADTWeaponRevolverLesserUnica
+          amount: 1
+        - id: SpeedLoaderMagnum
+          amount: 2
+
+- type: entity
+  parent: CrateWeaponSecure
+  id: ADTCrateNanotrasenSvalinn
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: WeaponLaserSvalinn
+        amount: 3
+
+- type: entity
+  parent: CrateWeaponSecure
+  id: ADTCrateNanotrasenMakeshiftLaser
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: WeaponMakeshiftLaser
+        amount: 3
+
+- type: entity
+  parent: CrateWeaponSecure
+  id: ADTCrateNanotrasenLaserGun
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: WeaponLaserGun
+        amount: 3
+
+- type: entity
+  parent: CrateWeaponSecure
+  id: ADTCrateNanotrasenSvalinnRifle
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: ADTWeaponLaserSvalinnRifle
+        amount: 3
+
+- type: entity
+  parent: CrateWeaponSecure
+  id: ADTCrateNanotrasenAdvancedLaser
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: WeaponAdvancedLaser
+        amount: 2
+
+- type: entity
+  parent: CrateWeaponSecure
+  id: ADTCrateNanotrasenXrayCannon
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: WeaponXrayCannon
+        amount: 2
+
+- type: entity
+  parent: CrateWeaponSecure
+  id: ADTCrateNanotrasenCC7Arbiter
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: ADTWeaponBlasterCC7Arbiter
+        amount: 2
+
+- type: entity
+  parent: CrateWeaponSecure
+  id: ADTCrateNanotrasenIonRifle
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: ADTWeaponIonRifle
+        amount: 2
+
+- type: entity
+  parent: CrateWeaponSecure
+  id: ADTCrateNanotrasenIonCarbine
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: ADTWeaponIonCarbine
+        amount: 2
+
+- type: entity
+  parent: CrateWeaponSecure
+  id: ADTCrateNanotrasenEnergyShotgun
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: WeaponEnergyShotgun
+        amount: 1
+
+- type: entity
+  parent: CrateWeaponSecure
+  id: ADTCrateNanotrasenEnergyMagnum
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: WeaponEnergyMagnum
+        amount: 1
+
+- type: entity
+  parent: CrateWeaponSecure
+  id: ADTCrateNanotrasenLaserCarbine
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: WeaponLaserCarbine
+        amount: 3
+
+- type: entity
+  parent: CrateWeaponSecure
+  id: ADTCrateNanotrasenLaserSecPistol
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: ADTWeaponLaserSecPistol
+        amount: 3
+
+- type: entity
+  parent: CrateWeaponSecure
+  id: ADTCrateGorlexDisablerSMG
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: WeaponDisablerSMG
+        amount: 2

@@ -17,6 +17,7 @@ using Content.Shared.Inventory;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Nutrition.Components;
 using Content.Shared.Weapons.Melee.Events;
+using Content.Shared.Zombies;
 using Robust.Shared.Containers;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
@@ -358,7 +359,7 @@ public sealed partial class ADTDiseaseSystem
         if (args.User != ent.Owner || args.Weapon != ent.Owner || !args.IsHit)
             return;
 
-        if (HasComp<HumanoidProfileComponent>(ent))
+        if (HasComp<HumanoidProfileComponent>(ent) || HasComp<ZombieComponent>(ent))
             return;
 
         foreach (var target in args.HitEntities)

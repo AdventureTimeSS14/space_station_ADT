@@ -36,6 +36,7 @@ using Content.Shared.Inventory;
 using Content.Shared.Maps;
 using Content.Shared.Metabolism;
 using Content.Shared.Mind;
+using Content.Shared.Mindshield;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Movement.Systems;
 using Content.Shared.Nutrition.EntitySystems;
@@ -73,6 +74,7 @@ public abstract partial class SharedVampireSystem : EntitySystem
     [Dependency] protected DamageableSystem Damage = default!;
     [Dependency] protected SharedDoAfterSystem DoAfter = default!;
     [Dependency] protected EntityLookupSystem Lookup = default!;
+    [Dependency] protected MindShieldSystem MindShield = default!;
     [Dependency] protected SharedEyeSystem Eye = default!;
     [Dependency] protected GroupHealSystem GroupHeal = default!;
     [Dependency] protected SharedInteractionSystem Interaction = default!;

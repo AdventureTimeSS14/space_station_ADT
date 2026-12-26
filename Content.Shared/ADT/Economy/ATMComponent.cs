@@ -33,6 +33,9 @@ public sealed partial class ATMComponent : Component
 
     [DataField("errorChance")]
     public float ErrorChance = 0.25f;
+
+    [ViewVariables]
+    public TimeSpan NextPinAttempt;
 }
 
 

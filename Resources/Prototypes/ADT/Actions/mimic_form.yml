@@ -1,0 +1,34 @@
+- type: entity
+  parent: BaseAction
+  id: ADTActionMimicTransform
+  name: Превращение
+  description: Сбросить маскировку.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Action
+    useDelay: 18
+    itemIconStyle: BigAction
+  - type: Sprite
+    sprite: Interface/Actions/changeling.rsi
+    layers:
+    - state: transform
+  - type: InstantAction
+    event: !type:ADTMimicTransformActionEvent
+
+- type: entity
+  parent: BaseAction
+  id: ADTActionMimicRevert
+  name: Маскировка
+  description: Снова притвориться человеком.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Action
+    useDelay: 5
+    startDelay: true
+    itemIconStyle: BigAction
+  - type: Sprite
+    sprite: Interface/Actions/changeling.rsi
+    layers:
+    - state: transform
+  - type: InstantAction
+    event: !type:ADTMimicRevertActionEvent

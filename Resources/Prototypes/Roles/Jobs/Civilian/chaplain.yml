@@ -18,8 +18,6 @@
     - type: BibleUser #Lets them heal with bibles
     # ADT-Tweak-Start
     - type: AntagImmune
-    - type: ADTVirusImmune
-      absolute: true
     # ADT-Tweak-End
 
 

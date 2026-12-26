@@ -207,6 +207,27 @@
     game: ADTArenaGameFootball
 
 - type: entity
+  parent: ADTArenaDiscBase
+  id: ADTArenaDiscDelta
+  components:
+  - type: ADTArenaDisc
+    game: ADTArenaGameDelta
+
+- type: entity
+  parent: ADTArenaDiscBase
+  id: ADTArenaDiscRta
+  components:
+  - type: ADTArenaDisc
+    game: ADTArenaGameRta
+
+- type: entity
+  parent: ADTArenaDiscBase
+  id: ADTArenaDiscHorde
+  components:
+  - type: ADTArenaDisc
+    game: ADTArenaGameHorde
+
+- type: entity
   parent: BaseStorageItem
   id: ADTArenaConsoleBox
   name: Inconnu Arena One box
@@ -221,7 +242,7 @@
   - type: Storage
     maxItemSize: Large
     grid:
-    - 0,0,4,5
+    - 0,0,4,7
   - type: EntityTableContainerFill
     containers:
       storagebase: !type:AllSelector
@@ -236,6 +257,9 @@
         - id: ADTArenaDiscTanks
         - id: ADTArenaDiscRace
         - id: ADTArenaDiscFootball
+        - id: ADTArenaDiscDelta
+        - id: ADTArenaDiscRta
+        - id: ADTArenaDiscHorde
   - type: StaticPrice
     price: 30
 
@@ -353,6 +377,8 @@
   - type: Action
     priority: -4
     itemIconStyle: BigAction
+    checkCanInteract: false
+    checkConsciousness: false
   - type: Sprite
     sprite: ADT/Interface/Actions/xenobiology_console.rsi
     layers:

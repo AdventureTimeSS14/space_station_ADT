@@ -59,7 +59,8 @@ public sealed partial class VampireSystem : SharedVampireSystem
         SubscribeLocalEvent<VampireComponent, VampireCreatedEvent>(OnVampireCreated);
         SubscribeLocalEvent<VampireComponent, VampireVitaeGainedEvent>(OnVitaeGained);
         SubscribeLocalEvent<VampireComponent, VampireClassSelectedEvent>(OnClassSelected);
-        SubscribeLocalEvent<VampireComponent, VampireThrallEnslavedEvent>(OnThrallEnslaved);
+
+        InitializeThrallRole();
     }
 
     private void OnVampireCreated(Entity<VampireComponent> vampire, ref VampireCreatedEvent args)
@@ -78,11 +79,6 @@ public sealed partial class VampireSystem : SharedVampireSystem
     private void OnClassSelected(Entity<VampireComponent> vampire, ref VampireClassSelectedEvent args)
     {
         _vampireRule.RecordClassSelected(vampire, args.Class);
-    }
-
-    private void OnThrallEnslaved(Entity<VampireComponent> vampire, ref VampireThrallEnslavedEvent args)
-    {
-        _antag.SendBriefing(args.Thrall, Loc.GetString("thrall-greeting"), Color.Red, vampire.Comp.ConversionSound);
     }
 
     protected override bool TryPolymorphVampire(EntityUid uid, ProtoId<PolymorphPrototype> proto, out EntityUid? polymorphed)

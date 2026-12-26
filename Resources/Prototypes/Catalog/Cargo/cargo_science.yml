@@ -1,5 +1,9 @@
 - type: cargoProduct
   id: ArtifactContainer
+  # ADT-Tweak start
+  corporation: ADTNanotrasen
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Structures/Storage/Crates/artifact.rsi
     state: base
@@ -10,6 +14,10 @@
 
 - type: cargoProduct
   id: HandheldArtifactContainer
+  # ADT-Tweak start
+  corporation: ADTNanotrasen
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Objects/Storage/artifact_container.rsi
     state: icon
@@ -20,6 +28,10 @@
 
 - type: cargoProduct
   id: RandomArtifact
+  # ADT-Tweak start
+  corporation: ADTNanotrasen
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Objects/Specific/Xenoarchaeology/xeno_artifacts.rsi
     state: ano13
@@ -30,6 +42,10 @@
 
 - type: cargoProduct
   id: ScienceBiosuit
+  # ADT-Tweak start
+  corporation: ADTNanotrasen
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Clothing/Head/Hoods/Bio/scientist.rsi
     state: icon
@@ -40,6 +56,10 @@
 
 - type: cargoProduct
   id: CrewMonitoring
+  # ADT-Tweak start
+  corporation: ADTNanotrasen
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Structures/Machines/server.rsi
     state: server
@@ -50,6 +70,10 @@
 
 - type: cargoProduct
   id: StationAiCore
+  # ADT-Tweak start
+  corporation: ADTBioTech
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Mobs/Silicon/station_ai.rsi
     state: frame_4

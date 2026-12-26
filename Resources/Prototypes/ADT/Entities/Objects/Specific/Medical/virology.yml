@@ -32,6 +32,9 @@
           True: { visible: False }
           False: { visible: True }
   - type: Label
+  - type: Tag
+    tags:
+    - ADTVirusCulture
 
 - type: entity
   parent: BaseChemistryEmptyBottle
@@ -236,7 +239,7 @@
   parent: ADTVirusCultureBottleBase
   id: ADTVirusCultureBottleLoyalty
   name: культура синдрома лояльности
-  description: Бутылка с культурой микробов лояльности.
+  description: Бутылка с культурой синдрома лояльности.
   components:
   - type: ADTDiseaseCulture
     disease: ADTDiseaseLoyalty

@@ -30,7 +30,7 @@
 - type: guideEntry
   id: Zombies
   name: guide-entry-zombies
-  text: "/ServerInfo/Guidebook/Antagonist/Zombies.xml"
+  text: "/ServerInfo/ADT/Guidebook/Antagonist/Zombies.xml" # ADT-Tweak
 
 - type: guideEntry
   id: Revolutionaries

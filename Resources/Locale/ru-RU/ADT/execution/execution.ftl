@@ -9,3 +9,5 @@ suicide-popup-gun-initial-internal = Вы кладёте в рот дуло { $w
 suicide-popup-gun-initial-external = { $attacker } кладёт дуло { $weapon } в рот { $attacker }.
 suicide-popup-gun-complete-internal = Вы стреляет в свою голову!
 suicide-popup-gun-complete-external = { $attacker } стреляет в голову { $attacker }!
+execution-popup-gun-harmless-internal = Выстрел не причиняет никакого вреда.
+execution-popup-gun-harmless-external = { $attacker } стреляет в упор, но выстрел не причиняет вреда.

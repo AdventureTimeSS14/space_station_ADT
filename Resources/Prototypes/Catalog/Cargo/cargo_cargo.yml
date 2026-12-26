@@ -1,5 +1,9 @@
 - type: cargoProduct
   id: CargoOreBox
+  # ADT-Tweak start
+  corporation: ADTHephaestus
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite:  /Textures/Structures/Storage/orebox.rsi
     state: orebox
@@ -10,6 +14,10 @@
 
 - type: cargoProduct
   id: CargoLuxuryHardsuit
+  # ADT-Tweak start
+  corporation: ADTHephaestus
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Clothing/Head/Hardsuits/luxury.rsi
     state: icon
@@ -20,6 +28,10 @@
 
 - type: cargoProduct
   id: CargoParcelWrap
+  # ADT-Tweak start
+  corporation: ADTKosmologistika
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Objects/Misc/ParcelWrap/parcel_wrap.rsi
     state: brown
@@ -30,6 +42,10 @@
 
 - type: cargoProduct
   id: CargoCrusherDagger
+  # ADT-Tweak start
+  corporation: ADTHephaestus
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Objects/Weapons/Melee/crusher_dagger.rsi
     state: icon
@@ -40,6 +56,10 @@
 
 - type: cargoProduct
   id: CargoMailCart
+  # ADT-Tweak start
+  corporation: ADTKosmologistika
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
       sprite: Objects/Specific/Cargo/mailcart.rsi
       state: icon

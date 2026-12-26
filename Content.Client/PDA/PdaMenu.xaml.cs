@@ -1,7 +1,4 @@
-using Content.Client.ADT.PDA;
-using Content.Client.CartridgeLoader.Cartridges;
 using Content.Client.GameTicking.Managers;
-using Content.Shared.MedicalScanner;
 using Content.Shared.PDA;
 using Robust.Shared.Utility;
 using Content.Shared.CartridgeLoader;
@@ -32,8 +29,6 @@ namespace Content.Client.PDA
         public const int ProgramListView = 1;
         public const int SettingsView = 2;
         public const int ProgramContentView = 3;
-        public const int HealthScanViewIndex = 4; // ADT-Tweak
-        public const int RingtoneViewIndex = 5;
 
 
         private string _pdaOwner = Loc.GetString("comp-pda-ui-unknown");
@@ -49,18 +44,6 @@ namespace Content.Client.PDA
         public event Action<EntityUid>? OnProgramItemPressed;
         public event Action<EntityUid>? OnUninstallButtonPressed;
         public event Action<EntityUid>? OnInstallButtonPressed;
-        // ADT-Tweak Start
-        public event Action? OnLeftMedTekView;
-        public event Action? OnHomePressed;
-        public event Action? OnHistoryTabSelected;
-        public event Action? OnHistoryCloseRequested;
-        public event Action? OnProgramTitleSelected;
-        public event Action? OnRingtoneCloseRequested;
-        public event Action<int>? OnViewChanged;
-
-        private PdaInteriorPalette? _interiorPalette;
-        // ADT-Tweak End
-
         public PdaMenu()
         {
             IoCManager.InjectDependencies(this);
@@ -76,28 +59,18 @@ namespace Content.Client.PDA
             EjectIdButton.IconTexture = new SpriteSpecifier.Texture(new("/Textures/Interface/eject.png"));
             EjectPaiButton.IconTexture = new SpriteSpecifier.Texture(new("/Textures/Interface/pai.png"));
             ProgramCloseButton.IconTexture = new SpriteSpecifier.Texture(new("/Textures/Interface/Nano/cross.svg.png"));
-            HistoryCloseButton.IconTexture = new SpriteSpecifier.Texture(new("/Textures/Interface/Nano/cross.svg.png"));
-            RingtoneCloseButton.IconTexture = new SpriteSpecifier.Texture(new("/Textures/Interface/Nano/cross.svg.png"));
 
 
             /// Переменная для получения <see cref="SharedPopupSystem"/>
             var popupsystem = _entMan.System<SharedPopupSystem>(); // ADT-Tweak
-            HomeButton.OnPressed += _ =>
-            {
-                NotifyLeftMedTek(); // ADT-Tweak
-                HideProgramHeader();
-                ToHomeScreen();
-                OnHomePressed?.Invoke();
-            };
+            HomeButton.OnPressed += _ => ToHomeScreen();
 
             ProgramListButton.OnPressed += _ =>
             {
-                NotifyLeftMedTek(); // ADT-Tweak
                 HomeButton.IsCurrent = false;
                 ProgramListButton.IsCurrent = true;
                 SettingsButton.IsCurrent = false;
                 ProgramTitle.IsCurrent = false;
-                RingtoneTab.IsCurrent = false;
 
                 ChangeView(ProgramListView);
             };
@@ -105,53 +78,13 @@ namespace Content.Client.PDA
 
             SettingsButton.OnPressed += _ =>
             {
-                NotifyLeftMedTek(); // ADT-Tweak
-                if (RingtoneTab.Visible)
-                {
-                    if (OnRingtoneCloseRequested != null)
-                        OnRingtoneCloseRequested.Invoke();
-                    else
-                        HideRingtone();
-                    return;
-                }
-
                 HomeButton.IsCurrent = false;
                 ProgramListButton.IsCurrent = false;
                 SettingsButton.IsCurrent = true;
                 ProgramTitle.IsCurrent = false;
-                RingtoneTab.IsCurrent = false;
 
                 ChangeView(SettingsView);
             };
-
-            RingtoneTab.OnPressed += _ =>
-            {
-                if (!RingtoneTab.Visible)
-                    return;
-
-                NotifyLeftMedTek();
-                HomeButton.IsCurrent = false;
-                ProgramListButton.IsCurrent = false;
-                SettingsButton.IsCurrent = false;
-                ProgramTitle.IsCurrent = false;
-                RingtoneTab.IsCurrent = true;
-                ChangeView(RingtoneViewIndex);
-            };
-
-            RingtoneCloseButton.OnPressed += _ => OnRingtoneCloseRequested?.Invoke();
-
-            HistoryTab.OnPressed += _ =>
-            {
-                if (!HistoryTab.Visible)
-                    return;
-
-                ShowHistoryTab();
-            };
-
-            HistoryCloseButton.OnPressed += _ => CloseHistoryTab();
-
-            HealthScanTab.OnPressed += _ => SetHealthSubTab(false);
-            HealthThreatsTab.OnPressed += _ => SetHealthSubTab(true);
 
             ProgramTitle.OnPressed += _ =>
             {
@@ -159,21 +92,12 @@ namespace Content.Client.PDA
                 ProgramListButton.IsCurrent = false;
                 SettingsButton.IsCurrent = false;
                 ProgramTitle.IsCurrent = true;
-                RingtoneTab.IsCurrent = false;
-                HistoryTab.IsCurrent = false;
-                OnProgramTitleSelected?.Invoke();
-
-                // ADT-Tweak Start: MedTek uses the program title tab
-                if (_currentView == HealthScanViewIndex)
-                    return;
-                // ADT-Tweak End
 
                 ChangeView(ProgramContentView);
             };
 
             ProgramCloseButton.OnPressed += _ =>
             {
-                NotifyLeftMedTek(); // ADT-Tweak
                 HideProgramHeader();
                 ToHomeScreen();
             };
@@ -219,7 +143,7 @@ namespace Content.Client.PDA
 
 
             HideAllViews();
-            HomeButton.IsCurrent = false;   //ADT-Tweak
+            ToHomeScreen();
         }
 
         public void UpdateState(PdaUpdateState state)
@@ -296,8 +220,7 @@ namespace Content.Client.PDA
                     Text = Loc.GetString("comp-pda-io-no-programs-available"),
                     HorizontalAlignment = HAlignment.Center,
                     VerticalAlignment = VAlignment.Center,
-                    VerticalExpand = true,
-                    FontColorOverride = _interiorPalette?.Fg ?? Color.FromHex("#1A1A1A"), // ADT-Tweak
+                    VerticalExpand = true
                 });
 
                 return;
@@ -334,12 +257,12 @@ namespace Content.Client.PDA
                 item.OnProgramItemPressed += uid => OnProgramItemPressed?.Invoke(uid);
                 item.OnUninstallButtonPressed += uid => OnUninstallButtonPressed?.Invoke(uid);
                 item.OnInstallButtonPressed += uid => OnInstallButtonPressed?.Invoke(uid);
-                ApplyProgramItemTheme(item); // ADT-Tweak
                 ProgramList.AddChild(item);
             }
 
-            if (programs.Count % 2 == 1)
-                ProgramList.AddChild(new Control { HorizontalExpand = true });
+            //Add a filler item to the last row when it only contains one item
+            if (programs.Count % 2 == 0)
+                 ProgramList.AddChild(new Control() { HorizontalExpand = true });
         }
 
         /// <summary>
@@ -351,51 +274,8 @@ namespace Content.Client.PDA
             ProgramListButton.IsCurrent = false;
             SettingsButton.IsCurrent = false;
             ProgramTitle.IsCurrent = false;
-            RingtoneTab.IsCurrent = false;
 
             ChangeView(HomeView);
-        }
-
-        public void ShowRingtone(Control ringtone)
-        {
-            if (ringtone.Parent != RingtoneView)
-            {
-                ringtone.Orphan();
-                RingtoneView.AddChild(ringtone);
-            }
-
-            ringtone.HorizontalExpand = true;
-            ringtone.VerticalExpand = true;
-
-            NotifyLeftMedTek();
-            HomeButton.IsCurrent = false;
-            ProgramListButton.IsCurrent = false;
-            SettingsButton.IsCurrent = false;
-            ProgramTitle.IsCurrent = false;
-            RingtoneTab.Visible = true;
-            RingtoneTab.IsCurrent = true;
-            RingtoneCloseButton.Visible = true;
-            ThemeRingtone();
-            ChangeView(RingtoneViewIndex);
-        }
-
-        /// Closes the ringtone tab and returns to Settings.
-        public void HideRingtone()
-        {
-            while (RingtoneView.ChildCount > 0)
-                RingtoneView.GetChild(0).Orphan();
-
-            RingtoneTab.Visible = false;
-            RingtoneTab.IsCurrent = false;
-            RingtoneCloseButton.Visible = false;
-            SettingsButton.Visible = true;
-            ProgramListButton.Visible = true;
-
-            HomeButton.IsCurrent = false;
-            ProgramListButton.IsCurrent = false;
-            SettingsButton.IsCurrent = true;
-            ProgramTitle.IsCurrent = false;
-            ChangeView(SettingsView);
         }
 
         /// <summary>
@@ -408,32 +288,6 @@ namespace Content.Client.PDA
             ProgramCloseButton.Visible = false;
             ProgramListButton.Visible = true;
             SettingsButton.Visible = true;
-            CloseHistoryTab();
-            SetHealthSubTabsVisible(false);
-        }
-
-        /// Opens the crime-history tab beside the current program. The program tab stays.
-        public void ShowHistoryTab()
-        {
-            HistoryTab.Visible = true;
-            HistoryTab.IsCurrent = true;
-            ProgramTitle.IsCurrent = false;
-            RingtoneTab.IsCurrent = false;
-            OnHistoryTabSelected?.Invoke();
-        }
-
-        /// Closes the crime-history tab and returns to the program.
-        public void CloseHistoryTab()
-        {
-            if (!HistoryTab.Visible && !HistoryCloseButton.Visible)
-                return;
-
-            HistoryTab.Visible = false;
-            HistoryTab.IsCurrent = false;
-            HistoryCloseButton.Visible = false;
-            if (ProgramTitle.Visible)
-                ProgramTitle.IsCurrent = true;
-            OnHistoryCloseRequested?.Invoke();
         }
 
         /// <summary>
@@ -441,7 +295,6 @@ namespace Content.Client.PDA
         /// </summary>
         public void ToProgramView(string title)
         {
-            CloseHistoryTab();
             HomeButton.IsCurrent = false;
             ProgramListButton.IsCurrent = false;
             SettingsButton.IsCurrent = false;
@@ -451,258 +304,11 @@ namespace Content.Client.PDA
             ProgramCloseButton.Visible = true;
             ProgramListButton.Visible = false;
             SettingsButton.Visible = false;
-            RingtoneTab.IsCurrent = false;
 
             ProgramTitle.LabelText = title;
-            SetHealthSubTabsVisible(false);
             ChangeView(ProgramContentView);
         }
 
-        public bool IsProgramOpen(string programName)
-        {
-            return _currentView == ProgramContentView
-                   && ProgramTitle.Visible
-                   && ProgramTitle.LabelText == Loc.GetString(programName);
-        }
-
-        public bool TryGetProgram(string programName, out EntityUid cartridge)
-        {
-            foreach (var child in ProgramList.Children)
-            {
-                if (child is PdaProgramItem item && item.CartridgeProgramName == programName)
-                {
-                    cartridge = item.CartridgeUid;
-                    return true;
-                }
-            }
-
-            cartridge = default;
-            return false;
-        }
-
-        // ADT-Tweak start
-        public bool IsOnHealthScanView => _currentView == HealthScanViewIndex;
-        public bool IsOnRingtoneView => _currentView == RingtoneViewIndex;
-        public int CurrentView => _currentView;
-
-        private void NotifyLeftMedTek()
-        {
-            if (_currentView == HealthScanViewIndex)
-                OnLeftMedTekView?.Invoke();
-        }
-
-        /// Updates MedTek contents without changing the current PDA view.
-        public void UpdateHealthScanData(HealthAnalyzerUiState state)
-        {
-            HealthScanView.Populate(state);
-        }
-
-        /// Shows built-in health analyzer data inside the PDA instead of a separate window.
-        public void ShowHealthScan(HealthAnalyzerUiState state)
-        {
-            HealthScanView.Populate(state);
-
-            if (_currentView == HealthScanViewIndex)
-                return;
-
-            CloseHistoryTab();
-            HomeButton.IsCurrent = false;
-            ProgramListButton.IsCurrent = false;
-            SettingsButton.IsCurrent = false;
-            ProgramTitle.IsCurrent = false;
-            ProgramTitle.Visible = false;
-            ProgramCloseButton.Visible = true;
-            ProgramListButton.Visible = false;
-            SettingsButton.Visible = false;
-            RingtoneTab.IsCurrent = false;
-            SetHealthSubTabsVisible(true);
-            SetHealthSubTab(false);
-            ChangeView(HealthScanViewIndex);
-        }
-
-        private void SetHealthSubTabsVisible(bool visible)
-        {
-            HealthScanTab.Visible = visible;
-            HealthThreatsTab.Visible = visible;
-            if (!visible)
-            {
-                HealthScanTab.IsCurrent = false;
-                HealthThreatsTab.IsCurrent = false;
-            }
-        }
-
-        private void SetHealthSubTab(bool threats)
-        {
-            HealthScanView.ShowThreats(threats);
-            HealthScanTab.IsCurrent = !threats;
-            HealthThreatsTab.IsCurrent = threats;
-        }
-
-        /// Restores a non-MedTek view before the PDA becomes visible again.
-        public void RestoreView(int view)
-        {
-            if (view is < HomeView or > ProgramContentView)
-                view = HomeView;
-
-            switch (view)
-            {
-                case HomeView:
-                    HideProgramHeader();
-                    ToHomeScreen();
-                    break;
-                case ProgramListView:
-                    HomeButton.IsCurrent = false;
-                    ProgramListButton.IsCurrent = true;
-                    SettingsButton.IsCurrent = false;
-                    ProgramTitle.IsCurrent = false;
-                    RingtoneTab.IsCurrent = false;
-                    ChangeView(ProgramListView);
-                    break;
-                case SettingsView:
-                    HomeButton.IsCurrent = false;
-                    ProgramListButton.IsCurrent = false;
-                    SettingsButton.IsCurrent = true;
-                    ProgramTitle.IsCurrent = false;
-                    RingtoneTab.IsCurrent = false;
-                    ChangeView(SettingsView);
-                    break;
-                case ProgramContentView:
-                    if (ProgramView.ChildCount == 0)
-                    {
-                        HideProgramHeader();
-                        ToHomeScreen();
-                        break;
-                    }
-
-                    HomeButton.IsCurrent = false;
-                    ProgramListButton.IsCurrent = false;
-                    SettingsButton.IsCurrent = false;
-                    ProgramTitle.IsCurrent = true;
-                    ProgramTitle.Visible = true;
-                    ProgramCloseButton.Visible = true;
-                    ProgramListButton.Visible = false;
-                    SettingsButton.Visible = false;
-                    RingtoneTab.IsCurrent = false;
-                    ChangeView(ProgramContentView);
-                    break;
-            }
-        }
-
-        public void ApplyHealthScanDividerColor(Color color)
-        {
-            HealthScanView.ApplyDividerColor(color);
-        }
-
-        private void ApplyHomeText(Color? text)
-        {
-            PdaOwnerLabel.ModulateSelfOverride = text;
-            IdInfoLabel.ModulateSelfOverride = text;
-            StationNameLabel.ModulateSelfOverride = text;
-            StationTimeLabel.ModulateSelfOverride = text;
-            StationAlertLevelInstructions.ModulateSelfOverride = text;
-        }
-
-        /// Paints everything inside the PDA content frame from the secondary accent.
-        public void ApplyInteriorTheme(Color secondary, Color _, bool literal = false, Color? text = null)
-        {
-            var palette = PdaInteriorTheme.FromSecondary(secondary, literal, text);
-            _interiorPalette = palette;
-
-            ApplyMonitorTheme(palette);
-
-            foreach (var child in NavigationBar.Children)
-            {
-                if (child is not PdaNavigationButton nav)
-                    continue;
-
-                var wasCurrent = nav.IsCurrent;
-                var wasActive = nav.IsActive;
-                nav.InactiveBgColor = palette.NavInactive.ToHex();
-                nav.ActiveBgColor = palette.NavActive.ToHex();
-                nav.InactiveFgColor = palette.FgMuted.ToHex();
-                if (nav != FlashLightToggleButton || text != null)
-                    nav.ActiveFgColor = palette.Fg.ToHex();
-                else
-                    nav.ActiveFgColor = "#EAEFBB";
-
-                nav.IsCurrent = wasCurrent;
-                nav.IsActive = wasActive;
-                nav.SetBorderColor(palette.NavBorder);
-            }
-
-            ApplySettingsButtonTheme(AccessRingtoneButton, palette);
-            ApplySettingsButtonTheme(ActivateMusicButton, palette);
-            ApplySettingsButtonTheme(ShowUplinkButton, palette);
-            ApplySettingsButtonTheme(LockUplinkButton, palette);
-
-            ApplyHomeText(text);
-
-            OsLabel.FontColorOverride = palette.FooterFg;
-            ProductLabel.FontColorOverride = palette.FooterFg;
-            AddressLabel.FontColorOverride = palette.FooterFg;
-            ContentFooterPanel.PanelOverride = null;
-            FooterStripe.ModulateSelfOverride = palette.FooterStripe;
-            NavAccentLine.PanelOverride = new StyleBoxFlat { BackgroundColor = palette.NavInactive };
-
-            ApplyHealthScanDividerColor(palette.Divider);
-            HealthScanView.ApplyMonitorTextTheme(palette.Fg);
-
-            foreach (var child in ProgramList.Children)
-            {
-                if (child is PdaProgramItem item)
-                    ApplyProgramItemTheme(item);
-                else if (child is Label emptyLabel)
-                    emptyLabel.FontColorOverride = palette.Fg;
-            }
-
-            ThemeProgramView();
-            ThemeRingtone();
-        }
-
-        /// Re-applies the interior palette to the ringtone tab.
-        private void ThemeRingtone()
-        {
-            if (_interiorPalette is not { } palette)
-                return;
-
-            PdaInteriorTheme.ApplyTo(RingtoneView, palette);
-        }
-
-        /// Re-applies the interior palette to the active cartridge UI.
-        public void ThemeProgramView()
-        {
-            if (_interiorPalette is not { } palette)
-                return;
-
-            foreach (var child in ProgramView.Children)
-            {
-                PdaInteriorTheme.ApplyTo(child, palette);
-                if (child is WantedListUiFragment wanted)
-                    wanted.ApplyInteriorPalette(palette);
-                if (child is CrewManifestUiFragment manifest)
-                    manifest.ApplyInteriorPalette(palette);
-            }
-        }
-
-        private void ApplyProgramItemTheme(PdaProgramItem item)
-        {
-            if (_interiorPalette is not { } palette)
-                return;
-
-            item.ThemeNormalBg = palette.ItemBg;
-            item.ThemeHoverBg = Color.InterpolateBetween(palette.ItemBg, palette.Fg, 0.14f);
-            item.ThemeFg = palette.Fg;
-            item.InstallButton.ModulateSelfOverride = null;
-        }
-
-        private static void ApplySettingsButtonTheme(PdaSettingsButton button, in PdaInteriorPalette palette)
-        {
-            button.ThemeNormalBg = palette.ItemBg;
-            button.ThemeHoverBg = Color.InterpolateBetween(palette.ItemBg, palette.ItemHover, 0.28f);
-            button.ThemeFg = palette.Fg;
-            button.ThemeDisabledFg = palette.FgMuted;
-        }
-        // ADT-Tweak end
 
         /// <summary>
         /// Changes the current view to the given view number
@@ -715,7 +321,6 @@ namespace Content.Client.PDA
             ViewContainer.GetChild(_currentView).Visible = false;
             ViewContainer.GetChild(view).Visible = true;
             _currentView = view;
-            OnViewChanged?.Invoke(view);    //ADT-Tweak
         }
 
         private void HideAllViews()

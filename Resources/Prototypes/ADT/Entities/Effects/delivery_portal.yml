@@ -1,0 +1,50 @@
+- type: entity
+  id: ADTDeliveryPortal
+  name: delivery portal
+  description: Strictly one-way.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Clickable
+  - type: Sprite
+    sprite: Effects/portal.rsi
+    drawdepth: Effects
+    layers:
+    - state: portal-blue
+      shader: unshaded
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      portal:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.25,-0.48,0.25,0.48"
+        layer:
+        - TableLayer
+  - type: PointLight
+    radius: 3
+    energy: 3
+    color: SkyBlue
+    netsync: false
+    lightMask: ADTLightMaskCircleRings
+  - type: EmitSoundOnSpawn
+    sound:
+      path: /Audio/Effects/teleport_arrival.ogg
+      params:
+        volume: -4
+  - type: ADTDeliveryPortal
+    ejectSound:
+      path: /Audio/Effects/teleport_departure.ogg
+      params:
+        volume: -6
+
+- type: entity
+  parent: ADTDeliveryPortal
+  id: ADTDeliveryPortalRed
+  components:
+  - type: Sprite
+    layers:
+    - state: portal-red
+      shader: unshaded
+  - type: PointLight
+    color: OrangeRed

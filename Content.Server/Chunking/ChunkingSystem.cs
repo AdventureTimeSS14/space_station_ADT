@@ -1,3 +1,4 @@
+using Content.Server.ADT.Shuttles.Systems;
 using Microsoft.Extensions.ObjectPool;
 using Robust.Shared;
 using Robust.Shared.Configuration;
@@ -18,6 +19,7 @@ public sealed partial class ChunkingSystem : EntitySystem
     [Dependency] private IConfigurationManager _configurationManager = default!;
     [Dependency] private SharedMapSystem _maps = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private ADTGridCloakSystem _cloak = default!; // ADT-Tweak
 
     private Box2 _baseViewBounds;
 
@@ -52,6 +54,7 @@ public sealed partial class ChunkingSystem : EntitySystem
             AddViewerChunks(uid, chunks, indexPool, chunkSize, enlargement);
         }
 
+        _cloak.RemoveHiddenGrids(session, chunks, indexPool); // ADT-Tweak
         return chunks;
     }
 

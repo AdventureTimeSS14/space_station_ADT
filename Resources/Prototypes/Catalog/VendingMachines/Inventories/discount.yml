@@ -6,8 +6,8 @@
     FoodSnackBoritos: 3
     DrinkEnergyDrinkCan: 4
     FoodSnackPopcorn: 3
-    FoodSnackEnergy: 1 # ADT-tweak 3 > 1
-    ADTFoodSnackChocolateBarEnergyPack: 1 # ADT-tweak
+    FoodSnackEnergy: 2 # ADT-tweak 3 > 2
+    ADTFoodSnackChocolateBarEnergyPack: 2 # ADT-tweak
     CigPackMixed: 2
     DiscountDanLighter: 1
   contrabandInventory:

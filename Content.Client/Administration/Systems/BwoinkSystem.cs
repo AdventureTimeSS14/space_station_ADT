@@ -19,13 +19,25 @@ namespace Content.Client.Administration.Systems
             OnBwoinkTextMessageRecieved?.Invoke(this, message);
         }
 
-        public void Send(NetUserId channelId, string text, bool playSound, bool adminOnly)
+        public void Send(NetUserId channelId, string text, bool playSound, bool adminOnly, AHelpTag? tag = null) // ADT-Tweak
         {
             // Reuse the channel ID as the 'true sender'.
             // Server will ignore this and if someone makes it not ignore this (which is bad, allows impersonation!!!), that will help.
-            RaiseNetworkEvent(new BwoinkTextMessage(channelId, channelId, text, playSound: playSound, adminOnly: adminOnly));
+            RaiseNetworkEvent(new BwoinkTextMessage(channelId, channelId, text, playSound: playSound, adminOnly: adminOnly, tag: tag)); // ADT-Tweak
             SendInputTextUpdated(channelId, false);
         }
+
+        // ADT-Tweak start
+        public void SendTag(NetUserId channelId, AHelpTag tag)
+        {
+            RaiseNetworkEvent(new BwoinkTagChanged(channelId, tag));
+        }
+
+        public void RequestTags()
+        {
+            RaiseNetworkEvent(new BwoinkTagsRequest());
+        }
+        // ADT-Tweak end
 
         public void SendInputTextUpdated(NetUserId channel, bool typing)
         {

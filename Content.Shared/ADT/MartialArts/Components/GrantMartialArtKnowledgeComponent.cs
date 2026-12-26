@@ -39,6 +39,9 @@ public abstract partial class GrantMartialArtKnowledgeComponent : Component
     public bool MultiUse;
 
     [DataField]
+    public bool GrantStrength = true;
+
+    [DataField]
     public string? SpawnedProto = "Ash";
 
     [DataField]

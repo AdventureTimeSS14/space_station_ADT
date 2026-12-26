@@ -4,24 +4,51 @@
     <PanelContainer VerticalExpand="True" StyleClasses="BackgroundDark">
         <BoxContainer Orientation="Vertical"
                       HorizontalExpand="True"
-                      VerticalExpand="True"
                       Margin="5 5 5 5">
             <customControls:HSeparator Margin="0 5 0 5"/>
-            <BoxContainer Orientation="Horizontal" HorizontalExpand="True" VerticalExpand="True">
+            <BoxContainer Orientation="Horizontal" HorizontalExpand="True">
                 <PanelContainer VerticalExpand="True">
                     <BoxContainer HorizontalAlignment="Center" VerticalAlignment="Center">
                         <TextureRect Name="DeviceSprite" TextureScale="2 2"/>
                     </BoxContainer>
                 </PanelContainer>
-                <PanelContainer VerticalExpand="True" HorizontalExpand="True">
-                    <RichTextLabel Name="DeviceName"/>
-                </PanelContainer>
+                <BoxContainer Name="DeviceInfoBox"
+                              Orientation="Vertical"
+                              HorizontalExpand="True"
+                              VerticalExpand="True"
+                              Margin="8 0 5 0">
+                    <Label Name="NameLabel" ClipText="True"/>
+                    <BoxContainer Name="ChargeBox" Orientation="Horizontal" HorizontalExpand="True" Margin="0 4 0 0">
+                        <ProgressBar Name="ChargeBar" HorizontalExpand="True" MinValue="0" MaxValue="1" MinHeight="14"/>
+                        <Label Name="ChargeLabel" Margin="6 0 0 0"/>
+                    </BoxContainer>
+                    <Label Name="NoBatteryLabel"
+                           StyleClasses="LabelSubText"
+                           Text="{Loc ai-remote-device-no-battery}"
+                           Visible="False"
+                           Margin="0 4 0 0"/>
+                </BoxContainer>
             </BoxContainer>
-            <Label Name="OccupiedLabel" StyleClasses="LabelSubText" Text="{Loc ai-remote-device-occupied}" Visible="False" Margin="0 3 0 0"/>
-            <BoxContainer Name="RemoteControlButtons" Orientation="Horizontal" HorizontalExpand="True" Margin="0 5 0 0">
-                <Button Name="MoveButton" StyleClasses="chatSelectorOptionButton" Text="{Loc ai-remote-ui-menu-moveto}"/>
-                <Control Margin="2 0 0 0"/>
-                <Button Name="TakeControlButton" StyleClasses="chatSelectorOptionButton" Text="{Loc ai-remote-control}"/>
+            <BoxContainer Orientation="Horizontal" HorizontalExpand="True" Margin="0 5 0 0">
+                <Button Name="MoveButton"
+                        StyleClasses="chatSelectorOptionButton"
+                        Text="{Loc ai-remote-ui-menu-moveto}"
+                        HorizontalExpand="True"/>
+                <Button Name="TakeControlButton"
+                        StyleClasses="chatSelectorOptionButton"
+                        Text="{Loc ai-remote-control}"
+                        HorizontalExpand="True"
+                        Margin="4 0 0 0"/>
+                <Button Name="RenameButton"
+                        StyleClasses="chatSelectorOptionButton"
+                        Text="{Loc ai-remote-ui-menu-rename}"
+                        Margin="4 0 0 0"/>
+            </BoxContainer>
+            <BoxContainer Name="RenameBox" Orientation="Horizontal" HorizontalExpand="True" Margin="0 5 0 0" Visible="False">
+                <LineEdit Name="NameEdit"
+                          HorizontalExpand="True"
+                          PlaceHolder="{Loc ai-remote-ui-menu-rename-placeholder}"/>
+                <Button Name="ApplyNameButton" Text="{Loc ai-remote-ui-menu-rename-apply}" Margin="4 0 0 0"/>
             </BoxContainer>
         </BoxContainer>
     </PanelContainer>

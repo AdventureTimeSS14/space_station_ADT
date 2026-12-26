@@ -32,3 +32,13 @@
   - type: Tag
     tags:
     - ADTPrazatCool
+
+- type: entity
+  parent: ADTBaseTransCube
+  id: ADTTransCubeKirill1004
+  components:
+  - type: Sprite
+    state: wrapper
+  - type: Tag
+    tags:
+    - ADTKirill1004

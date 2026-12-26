@@ -16,8 +16,6 @@ namespace Content.Shared.Silicons.Borgs;
 /// <seealso cref="BorgSwitchableTypeComponent"/>
 public abstract partial class SharedBorgSwitchableTypeSystem : EntitySystem
 {
-    // TODO: Allow borgs to be reset to default configuration.
-
     [Dependency] private SharedActionsSystem _actionsSystem = default!;
     [Dependency] private SharedUserInterfaceSystem _userInterface = default!;
     [Dependency] private InteractionPopupSystem _interactionPopup = default!;

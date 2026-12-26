@@ -385,3 +385,48 @@
     # - CorgiWearable
     - HelmetEVA
     # - WhitelistChameleon
+
+- type: entity
+  parent: ADTBlueshieldSuit
+  id: ADTClothingOuterHardsuitBlueShieldKirill1004
+  name: blueshield's hardsuit
+  description: A rugged and mobile spacesuit for the lives of high-ranking members of Nanotrasen.
+  suffix: Personal, Kirill1004
+  components:
+  - type: Sprite
+    sprite: ADT/Special/Personal/Kirill1004/capitanblueshieldhardsuit.rsi
+  - type: Clothing
+    sprite: ADT/Special/Personal/Kirill1004/capitanblueshieldhardsuit.rsi
+  - type: ToggleableClothing
+    clothingPrototype: ADTClothingHeadHelmetHardsuitBlueshieldKirill1004
+
+- type: entity
+  parent: ADTClothingHeadHelmetHardsuitBlueshield
+  id: ADTClothingHeadHelmetHardsuitBlueshieldKirill1004
+  categories: [ HideSpawnMenu ]
+  suffix: Personal, Kirill1004
+  name: blueshield hardsuit helmet
+  description: A dense and sturdy helmet for the BlueShield Officer, based on the helmets of the Rapid Response Unit. Designed to keep air inside and bullets outside.
+  components:
+  - type: Sprite
+    sprite: ADT/Special/Personal/Kirill1004/capitanblueshieldhardsuithelmet.rsi
+    layers:
+    - state: icon
+    - state: icon-light
+      shader: unshaded
+      map: [ "light" ]
+  - type: ToggleableVisuals
+    spriteLayer: light
+    clothingVisuals:
+      head:
+      - state: equipped-HELMET
+      - state: equipped-HELMET-unshading
+        shader: unshaded
+      - state: equipped-HELMET-light
+        shader: unshaded
+  - type: Clothing
+    clothingVisuals:
+      head:
+      - state: equipped-HELMET
+      - state: equipped-HELMET-unshading
+        shader: unshaded

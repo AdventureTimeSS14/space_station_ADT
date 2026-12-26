@@ -13,6 +13,21 @@
         - id: Handcuffs
         - id: Handcuffs
 
+- type: entity
+  id: ADTClothingBeltMedicalSecurityWebbingFilled
+  parent: ADTClothingBeltMedicalSecurityWebbing
+  suffix: Filled
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: GrenadeFlashBang
+        - id: TearGasGrenade
+        - id: Stunbaton
+        - id: Handcuffs
+        - id: Handcuffs
+
 #кобура следователя СБ
 - type: entity
   id: ADTClothingBeltInvestigatorHolsterFill
@@ -104,7 +119,7 @@
         - id: ADTCombatHypospray
         - id: MedicatedSuture
         - id: RegenerativeMesh
-        - id: ADTBloodPackTransfusionFull # ADT tweak: Blood IV
+        - id: ADTBloodPackSyntheticOxygen
         - id: ChemistryBottleOmnizine
         - id: ChemistryBottleEpinephrine
         - id: ChemistryBottleEpinephrine
@@ -166,7 +181,7 @@
         - id: ADTCombatHypospray
         - id: MedicatedSuture
         - id: RegenerativeMesh
-        - id: ADTBloodPackTransfusionFull # ADT tweak: Blood IV
+        - id: ADTBloodPackSyntheticOxygen
         - id: ChemistryBottleOmnizine
         - id: ChemistryBottleEpinephrine
         - id: ChemistryBottleEpinephrine

@@ -228,7 +228,7 @@
   id: ADTClothingMaskCoif
   parent: BaseItem
   name: heat absorbent coif
-  description: A close-fitting cap that covers the top, back, and sides of the head. Can also be adjusted to cover the lower part of the face so it keeps the user warm in harsh conditions.
+  description: standard balaclava for specops
   components:
   - type: Sprite
     sprite: ADT/Clothing/Mask/coif.rsi
@@ -251,6 +251,18 @@
   - type: Tag
     tags:
     - WhitelistChameleon
+
+- type: entity
+  id: ADTClothingMaskCoifSkull
+  parent: ADTClothingMaskCoif
+  name: heat absorbent coif
+  description: balaclava with a skull
+  components:
+  - type: Sprite
+    sprite: ADT/Clothing/Mask/coif_skull.rsi
+    state: icon
+  - type: Clothing
+    sprite: ADT/Clothing/Mask/coif_skull.rsi
 
 # USSP USSP
 

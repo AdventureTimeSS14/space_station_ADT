@@ -55,6 +55,7 @@
   - type: GrantCqc
     allowedAreas:
     - AreaKitchen
+    grantStrength: false
 
 - type: entity
   id: ADTScrollCapoeira

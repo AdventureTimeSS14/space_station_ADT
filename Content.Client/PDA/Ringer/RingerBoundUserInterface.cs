@@ -1,9 +1,7 @@
-using Content.Client.PDA;
 using Content.Shared.PDA;
 using Content.Shared.PDA.Ringer;
 using JetBrains.Annotations;
 using Robust.Client.UserInterface;
-using Robust.Shared.GameObjects;
 using Robust.Shared.Timing;
 
 namespace Content.Client.PDA.Ringer
@@ -14,51 +12,16 @@ namespace Content.Client.PDA.Ringer
         [ViewVariables]
         private RingtoneMenu? _menu;
 
-        private bool _detached;
-
         protected override void Open()
         {
             base.Open();
-            _menu = this.CreateDisposableControl<RingtoneMenu>();
+            _menu = this.CreateWindow<RingtoneMenu>();
+            _menu.OpenToLeft();
 
             _menu.TestRingtoneButtonPressed += OnTestRingtoneButtonPressed;
             _menu.SetRingtoneButtonPressed += OnSetRingtoneButtonPressed;
 
-            if (!EntMan.System<SharedUserInterfaceSystem>()
-                    .TryGetOpenUi<PdaBoundUserInterface>(Owner, PdaUiKey.Key, out var pda))
-            {
-                Close();
-                return;
-            }
-
-            pda.AttachRingtone(_menu, RequestClose);
             Update();
-        }
-
-        private void RequestClose()
-        {
-            DetachFromPda();
-            Close();
-        }
-
-        private void DetachFromPda()
-        {
-            if (_detached)
-                return;
-
-            _detached = true;
-
-            if (EntMan.System<SharedUserInterfaceSystem>()
-                .TryGetOpenUi<PdaBoundUserInterface>(Owner, PdaUiKey.Key, out var pda))
-                pda.DetachRingtone();
-        }
-
-        protected override void Dispose(bool disposing)
-        {
-            if (disposing)
-                DetachFromPda();
-
-            base.Dispose(disposing);
         }
 
         private bool TryGetRingtone(out Note[] ringtone)

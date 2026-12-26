@@ -99,6 +99,17 @@
     sprite: ADT/Clothing/Belt/medical_security_belt.rsi
 
 - type: entity
+  parent: ADTClothingBeltMedicalSecurity
+  id: ADTClothingBeltMedicalSecurityWebbing
+  name: medical-security belt
+  description: Special medical-security belt.
+  components:
+  - type: Sprite
+    sprite: ADT/Clothing/Belt/medical_security_belt_webbing.rsi
+  - type: Clothing
+    sprite: ADT/Clothing/Belt/medical_security_belt_webbing.rsi
+
+- type: entity
   parent: [ClothingBeltBase, ClothingSlotBase]
   id: ADTClothingBeltSheathOCK
   name: sabre sheath OCK
@@ -385,7 +396,30 @@
   - type: ClothingGrantTag
     tag: ADTBatonBlocker
   - type: GrantCorporateJudo
-
+  - type: Storage
+    whitelist:
+      tags:
+      - CigPack
+      - Taser
+      - SecBeltEquip
+      - Radio
+      - Sidearm
+      - MagazinePistol
+      - MagazineMagnum
+      - CombatKnife
+      - Truncheon
+      - HandGrenade
+      - ADTBola
+      components:
+      - FlashOnTrigger
+      - SmokeOnTrigger
+      - Flash
+      - Handcuff
+      - BallisticAmmoProvider
+      - CartridgeAmmo
+      - DoorRemote
+      - Whistle
+      - BalloonPopper
 # USSP
 
 

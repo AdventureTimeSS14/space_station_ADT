@@ -15,9 +15,11 @@ public sealed class BorgSwitchableSubtypeSystem : SharedBorgSwitchableSubtypeSys
 
     private void OnSubtypeSelected(Entity<BorgSwitchableSubtypeComponent> ent, ref BorgSelectSubtypeMessage args)
     {
+        if (!Prototypes.TryIndex(args.Subtype, out var subtype))
+            return;
+
         if (TryComp<BorgSwitchableTypeComponent>(ent.Owner, out var typeComp)
             && typeComp.SelectedBorgType is { } selected
-            && Prototypes.TryIndex(args.Subtype, out var subtype)
             && subtype.ParentBorgType != selected)
             return;
 

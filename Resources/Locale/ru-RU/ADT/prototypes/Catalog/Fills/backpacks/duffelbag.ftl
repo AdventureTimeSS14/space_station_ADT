@@ -41,3 +41,5 @@ ent-ADTClothingBackpackDuffelSyndicateFilledAdvancedChemist = набор про�
 ent-ADTClothingBackpackChameleonThiefFill = { ent-ClothingBackpackDuffelSyndicate }
     .suffix = Заполненный, Хамелеон, Вор
     .desc = { ent-ClothingBackpackDuffelSyndicate.desc }
+ent-ADTClothingBackpackDuffelSyndicateShieldHardsuitBundle = набор щитового скафандра Синдиката
+    .desc = Содержит кроваво-красный скафандр Синдиката со встроенным энергетическим щитом и всё необходимое для выхода в космос.

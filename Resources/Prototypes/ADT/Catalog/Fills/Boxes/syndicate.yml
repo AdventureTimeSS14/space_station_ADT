@@ -13,6 +13,32 @@
         - id: DnaScramblerImplanter
 - type: entity
   parent: BoxCardboard
+  id: ADTBoxMantisDaggers
+  name: mantis daggers box
+  description: A pair of mantis dagger autoimplanters, one for each arm.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: ADTAutoImplanterMantisDaggerLeft
+        - id: ADTAutoImplanterMantisDaggerRight
+
+- type: entity
+  parent: BoxCardboard
+  id: ADTBoxMantisDaggersERT
+  name: ERT mantis daggers box
+  description: A pair of mantis dagger autoimplanters, one for each arm.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: ADTERTAutoImplanterMantisDaggerLeft
+        - id: ADTERTAutoImplanterMantisDaggerRight
+
+- type: entity
+  parent: BoxCardboard
   id: ADTBoxSyndicateCyberpsycho
   name: cyberpsycho bundle
   description: Have you realized that the flesh is weak? Then this bundle is for you!
@@ -29,6 +55,7 @@
     containers:
       storagebase: !type:AllSelector
         children:
-        - id: ADTSandevistanAutoSurgeon
-        - id: ADTMantisDaggersAutoSurgeon
+        - id: ADTAutoImplanterSandevistan
+        - id: ADTAutoImplanterMantisDaggerLeft
+        - id: ADTAutoImplanterMantisDaggerRight
         - id: ADTClothingOuterDavidsJacketValid

@@ -1,0 +1,15 @@
+- type: entity
+  parent: BulletAcid
+  id: ADTBulletZombieAcid
+  categories: [ HideSpawnMenu ]
+  name: acid spit
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Poison: 15
+  - type: StunOnCollide
+    slowdownAmount: 3
+    walkSpeedModifier: 0.6
+    sprintSpeedModifier: 0.6
+    drop: false

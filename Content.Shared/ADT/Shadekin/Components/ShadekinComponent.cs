@@ -20,6 +20,12 @@ public sealed partial class ShadekinComponent : Component
     [ViewVariables(VVAccess.ReadWrite)]
     public float MaxedPowerRoof = 60f;
 
+    [DataField]
+    public float RandomTeleportRange = 5f;
+
+    [DataField]
+    public int RandomTeleportAttempts = 30;
+
     /// <summary>
     /// Accumulator that indicates how long shadekin were with min energy level
     /// </summary>

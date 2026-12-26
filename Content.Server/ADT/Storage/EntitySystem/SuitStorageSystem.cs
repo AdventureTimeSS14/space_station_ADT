@@ -29,6 +29,8 @@ public sealed partial class SuitStorageSystem : EntitySystem
 
         SubscribeLocalEvent<SuitStorageComponent, GetVerbsEvent<ActivationVerb>>(OnGetVerbs);
         SubscribeLocalEvent<SuitStorageComponent, SuitStorageMessage>(OnSelect);
+
+        InitializeVoucher();
     }
 
     /// <summary>
@@ -36,7 +38,7 @@ public sealed partial class SuitStorageSystem : EntitySystem
     /// </summary>
     private void OnGetVerbs(EntityUid uid, SuitStorageComponent component, GetVerbsEvent<ActivationVerb> args)
     {
-        if (!args.CanAccess || !args.CanInteract)
+        if (component.Portal != null || !args.CanAccess || !args.CanInteract)
             return;
 
         if (!HasComp<ActorComponent>(args.User))
@@ -67,6 +69,12 @@ public sealed partial class SuitStorageSystem : EntitySystem
 
         if (TryComp<LockComponent>(ent.Owner, out var locker) && locker.Locked)
             return;
+
+        if (ent.Comp.Portal is { } portal)
+        {
+            RedeemVoucher(ent, portal, args.Actor, ent.Comp.Options[args.Index], args.StorageModule);
+            return;
+        }
 
         ent.Comp.Selected = args.Index;
         Dirty(ent);

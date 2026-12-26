@@ -408,6 +408,19 @@
         - id: ADTClothingUniformArbitratorJumpsuitIllumy
 
 - type: entity
+  id: ADTBriefcaseBrownDesignerOliver28
+  name: designer briefcase
+  parent: BriefcaseBrown
+  suffix: Filled, Oliver28
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: ADTClothingHandsGlovesCombatOliver28
+        - id: ADTClothingNeckDesignerOliver28
+
+- type: entity
   id: ADTBriefcaseBrownDeadLamentMarksman
   name: marksman briefcase
   parent: BriefcaseBrown
@@ -469,3 +482,59 @@
         - id: ADTClothingShoesGlide
         - id: ADTClothingUnderwearGlide
         - id: ADTSpawnCubeGlideBelt
+
+- type: entity
+  id: ADTBriefcaseBrownBlueShieldKirill1004
+  name: climber briefcase
+  parent: BriefcaseBrown
+  suffix: Filled
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: ADTClothingOuterArmorBlueShieldKirill1004
+        - id: ADTClothingMaskBlueShieldKirill1004
+        - id: ADTClothingHeadBeretBlueshieldKirill1004
+        - id: ADTClothingHeadCapBlueshieldKirill1004
+        - id: ADTClothingEyesHudBlueshieldKirill1004
+        - id: ADTClothingNeckBlueShieldKirill1004
+        - id: ADTTransCubeKirill1004
+        - id: ADTSpawnCubeKirill1004Belt
+
+- type: entity
+  parent: ADTBlueshieldVoucher
+  id: ADTBlueshieldVoucherKirill1004
+  suffix: Personal, Kirill1004
+  name: RSI "Devils"
+  description: The Radial Selective Interface is a device for transporting the latest weapon prototypes directly to the duty station. NT was developed specifically for the blue shield case.
+  components:
+  - type: MiningVoucher
+    kits:
+    - ADTDevilsModsuitKirill1004
+    - ADTDevilsHardsuitKirill1004
+    typeDropPlace: ThisPlace
+    typeDrop: Rocket
+  - type: Construction
+    graph: ADTBlueShieldVoucherTransforms
+    node: icon
+
+- type: thiefBackpackSet
+  id: ADTDevilsModsuitKirill1004
+  name: blueshield-voucher-modsuit-kirill1004-name
+  description: blueshield-voucher-modsuit-kirill1004-description
+  sprite:
+    sprite: ADT/Special/Personal/Kirill1004/backblueshield.rsi
+    state: icon
+  content:
+  - ADTClothingModsuitBlueShieldKirill1004
+
+- type: thiefBackpackSet
+  id: ADTDevilsHardsuitKirill1004
+  name: blueshield-voucher-hardsuit-kirill1004-name
+  description: blueshield-voucher-hardsuit-kirill1004-description
+  sprite:
+    sprite: ADT/Special/Personal/Kirill1004/capitanblueshieldhardsuit.rsi
+    state: icon
+  content:
+  - ADTClothingOuterHardsuitBlueShieldKirill1004

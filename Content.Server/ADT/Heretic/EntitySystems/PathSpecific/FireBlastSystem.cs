@@ -179,7 +179,11 @@ public sealed class FireBlastSystem : SharedFireBlastSystem
         var originPos = Xform.GetMapCoordinates(origin);
         var targetPos = Xform.GetMapCoordinates(target);
 
-        var dir = (originPos.Position - targetPos.Position).Normalized();
+        var delta = originPos.Position - targetPos.Position;
+        if (delta.IsLengthZero())
+            return;
+
+        var dir = delta.Normalized();
 
         var ray = new CollisionRay(originPos.Position, dir, (int) CollisionGroup.Opaque);
         var result = _physics.IntersectRay(originPos.MapId, ray, origin.Comp.FireBlastRange, origin, false);

@@ -7,9 +7,9 @@
   description: wearing it, you feel the illusion of security
   components:
   - type: Sprite
-    sprite: ADT/Clothing/Head/hoods/redhat.rsi
+    sprite: ADT/Season/Clothing/Head/Hoods/redhat.rsi
   - type: Clothing
-    sprite: ADT/Clothing/Head/hoods/redhat.rsi
+    sprite: ADT/Season/Clothing/Head/Hoods/redhat.rsi
   - type: HideLayerClothing
     slots:
     - Hair

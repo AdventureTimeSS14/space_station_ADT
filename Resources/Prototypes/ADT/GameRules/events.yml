@@ -181,7 +181,7 @@
     reoccurrenceDelay: 30
     maxOccurrences: 7
     minimumPlayers: 10
-  - type: CargoCategorySurgeRule
+  - type: CargoCorporationSurgeRule
 
 - type: entity
   id: ADTRevSalaryCutEvent

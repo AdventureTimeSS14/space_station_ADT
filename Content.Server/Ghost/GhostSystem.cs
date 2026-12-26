@@ -42,8 +42,12 @@ using Content.Shared.Mobs.Systems;
 using Content.Shared.Movement.Events;
 using Content.Shared.Movement.Systems;
 using Content.Shared.NameModifier.EntitySystems;
+using Content.Shared.NPC.Prototypes;
+using Content.Shared.NPC.Systems;
 using Content.Shared.Popups;
 using Content.Shared.Roles;
+using Content.Shared.Silicons.Borgs.Components;
+using Content.Shared.Silicons.StationAi;
 using Content.Shared.SSDIndicator;
 using Content.Shared.StationRecords;
 using Content.Shared.StationRecords.Components;
@@ -96,6 +100,7 @@ namespace Content.Server.Ghost
         [Dependency] private InventorySystem _inventory = default!;
         [Dependency] private SharedIdCardSystem _idCard = default!; // ADT-TWEAK
         [Dependency] private StationRecordsSystem _records = default!; // ADT-TWEAK
+        [Dependency] private NpcFactionSystem _npcFaction = default!; // ADT-TWEAK
         [Dependency] private HumanoidProfileSystem _humanoidProfile = default!;
         [Dependency] private StoreBodyAppearanceOnMindSystem _bodyAppearance = default!;
 
@@ -106,6 +111,7 @@ namespace Content.Server.Ghost
         private static readonly ProtoId<TagPrototype> AllowGhostShownByEventTag = "AllowGhostShownByEvent";
         private static readonly ProtoId<DamageTypePrototype> AsphyxiationDamageType = "Asphyxiation";
         public static readonly Color AntagonistButtonColor = Color.FromHex("#7F4141"); // ADT-TWEAK
+        private static readonly ProtoId<NpcFactionPrototype> NanoTrasenFactionId = "NanoTrasen"; // ADT-TWEAK
 
         public override void Initialize()
         {
@@ -439,6 +445,10 @@ namespace Content.Server.Ghost
 
                 TryComp<RoleCacheComponent>(entity, out var roleCacheComponent);
 
+                var siliconJobId = GetSiliconJobId(entity);
+                if (siliconJobId != null && mindContainer.Mind == null)
+                    continue;
+
                 ProtoId<JobPrototype>? jobId = null;
                 DepartmentPrototype? cardDepartment = null;
                 string? cardJobName = null;
@@ -465,6 +475,8 @@ namespace Content.Server.Ghost
                     if (ProtoMan.TryIndex(idCard.Comp.JobIcon, out JobIconPrototype? jobIcon))
                         cardJobName = jobIcon.LocalizedJobName;
                 }
+
+                jobId ??= siliconJobId;
 
                 if (jobId is { } job &&
                     ProtoMan.TryIndex(job, out var jobPrototype) &&
@@ -509,6 +521,19 @@ namespace Content.Server.Ghost
             }
 
             return warps;
+        }
+
+        private ProtoId<JobPrototype>? GetSiliconJobId(EntityUid entity)
+        {
+            if (HasComp<StationAiBrainComponent>(entity) || HasComp<StationAiHeldComponent>(entity))
+                return "StationAi";
+
+            if (HasComp<BorgChassisComponent>(entity) &&
+                HasComp<BorgTransponderComponent>(entity) &&
+                _npcFaction.IsMember(entity, NanoTrasenFactionId))
+                return "Borg";
+
+            return null;
         }
 
         private IEnumerable<GhostWarp> GetPlayerWarps(EntityUid? except = null)

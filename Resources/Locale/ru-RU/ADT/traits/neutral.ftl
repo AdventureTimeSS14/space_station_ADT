@@ -75,3 +75,7 @@ trait-invert-run-desc = Вы Pangaari? Нет? Не включайте.
 
 trait-polyglot-name = Полиглот
 trait-polyglot-desc = Вы знаете один дополнительный язык: в редакторе персонажа доступен ещё один слот языка.
+
+trait-adt-locker-climber-name = Ловкий
+trait-adt-locker-climber-desc = Вы мгновенно забираетесь в незапертый шкаф, если перетащить себя на него.
+adt-locker-climber-verb = Забраться внутрь

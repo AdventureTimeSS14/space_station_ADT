@@ -230,6 +230,8 @@ public abstract partial class SharedVampireSystem
 
     protected void MakeUnholy(EntityUid uid)
     {
+        RemComp<ADTCursedComponent>(uid);
+
         if (!TryComp<VampireComponent>(uid, out var vampire))
         {
             Chaplain.SetHolyAffected(uid, false, true, true);

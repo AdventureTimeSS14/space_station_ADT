@@ -127,10 +127,6 @@ public sealed partial class CartridgeLoaderSystem : EntitySystem
 
     private void OnCartridgeState(Entity<CartridgeComponent> ent, ref AfterAutoHandleStateEvent args)
     {
-
-        if (_timing.ApplyingState)
-            return;
-
         if (ent.Comp.LoaderUid is not { } loader)
             return;
 

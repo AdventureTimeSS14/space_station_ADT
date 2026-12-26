@@ -4,14 +4,6 @@
   priority: -10
   text: "/ServerInfo/ADT/MartialArts/MartialArts.xml"
   children:
-  - ADTMartialArtsUnarmed
-  - ADTMartialArtsWeapons
-
-- type: guideEntry
-  id: ADTMartialArtsUnarmed
-  name: guide-entry-martialarts-unarmed-ADT
-  text: "/ServerInfo/ADT/MartialArts/MartialArts.xml"
-  children:
   - ADTMaCqc
   - ADTMaCarp
   - ADTMaCapoeira
@@ -21,6 +13,7 @@
   - ADTMaJudo
   - ADTMaPtsd
   - ADTMaKravMaga
+  - ADTMartialArtsWeapons
 
 - type: guideEntry
   id: ADTMaCqc

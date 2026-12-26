@@ -14,6 +14,7 @@ public sealed partial class NanoChatUiFragment : BoxContainer
 {
     [Dependency] private IGameTiming _timing = default!;
 
+    private readonly NewChatPopup _newChatPopup;
     private uint? _currentChat;
     private uint? _pendingChat;
     private uint _ownNumber;
@@ -29,22 +30,21 @@ public sealed partial class NanoChatUiFragment : BoxContainer
         IoCManager.InjectDependencies(this);
         RobustXamlLoader.Load(this);
 
+        _newChatPopup = new NewChatPopup();
         SetupEventHandlers();
     }
 
     private void SetupEventHandlers()
     {
-        NewChatView.OnChatCreated += (number, name, job) =>
+        _newChatPopup.OnChatCreated += (number, name, job) =>
         {
             OnMessageSent?.Invoke(NanoChatUiMessageType.NewChat, number, name, job);
         };
 
         NewChatButton.OnPressed += _ =>
         {
-            if (LookupView.Visible)
-                ToggleView();
-
-            NewChatView.Open();
+            _newChatPopup.ClearInputs();
+            _newChatPopup.OpenCentered();
         };
 
         MuteButton.OnPressed += _ =>
@@ -102,10 +102,7 @@ public sealed partial class NanoChatUiFragment : BoxContainer
         LookupButton.Pressed = LookupView.Visible;
 
         if (LookupView.Visible)
-        {
-            NewChatView.Close();
             LookupView.FocusSearch();
-        }
     }
 
     private void SendMessage()
@@ -150,11 +147,10 @@ public sealed partial class NanoChatUiFragment : BoxContainer
 
     private void SelectChat(uint number)
     {
-        NewChatView.Close();
-
         // Don't reselect the same chat
         if (_currentChat == number && _pendingChat == null)
             return;
+
         _pendingChat = number;
 
         // Predict marking messages as read
