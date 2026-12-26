@@ -21,9 +21,9 @@
   - type: EmitSoundOnTrigger
     sound: *BasePlushieSound
   - type: UseDelay
-    delay: 3.0
+    delay: 2.0 # ADT-Tweak
   - type: MeleeWeapon
-    attackRate: 0.333
+    attackRate: 0.5 # ADT-Tweak
     wideAnimationRotation: 180
     soundHit: *BasePlushieSound
     damage:
@@ -669,6 +669,7 @@
     wideAnimationRotation: 90
     soundHit: *PlushieSharkSound
     animation: WeaponArcBite
+    attackRate: 1.333 # ADT-Tweak
   - type: Edible
     useSound: *PlushieSharkSound
   - type: Item
@@ -798,6 +799,7 @@
     soundHit: *PlushieCarpSound
     angle: 0
     animation: WeaponArcBite # Rrrr!
+    attackRate: 1.333 # ADT-Tweak
   - type: FoodSequenceElement
     entries:
       CottonBurger: CarpPlushie
@@ -1136,6 +1138,9 @@
     useSound: *PlushieHuman1
   - type: MeleeWeapon
     soundHit: *PlushieHuman4
+    attackRate: 0.333 # ADT-Tweak
+  - type: UseDelay # ADT-Tweak
+    delay: 3.0
   - type: EmitSoundOnTrigger
     sound:
       path: /Audio/Voice/Human/malescream_5.ogg
@@ -1284,6 +1289,9 @@
         volume: -5
   - type: MeleeWeapon
     soundHit: *PlushieVulpSound
+    attackRate: 0.333 # ADT-Tweak
+  - type: UseDelay # ADT-Tweak
+    delay: 3.0
   - type: Clothing
     quickEquip: false
     sprite: Objects/Fun/Plushies/vulp.rsi

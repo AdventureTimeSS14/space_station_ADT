@@ -72,6 +72,8 @@ namespace Content.Client.Voting.UI
                     _voteButtons[i].Text = Loc.GetString("ui-vote-button-no-votes", ("text", entry.Text));
                 }
 
+                _voteButtons[i].Disabled = entry.Disabled; // ADT-Tweak
+
                 if (_vote.OurVote == i)
                     _voteButtons[i].Pressed = true;
             }

@@ -7,8 +7,9 @@
 // Ported from Wega (https://github.com/wega-team/ss14-wega).
 // Modified by Adventure Time SS14 in 2026
 
-using Content.Server.ADT.Virology;
 using Content.Shared.ADT.Projectiles;
+using Content.Shared.Body.Systems;
+using Content.Shared.Chemistry.Components;
 using Content.Shared.Projectiles;
 using Robust.Shared.Random;
 
@@ -16,7 +17,7 @@ namespace Content.Server.ADT.Projectiles;
 
 public sealed partial class ProjectileInfectSystem : EntitySystem
 {
-    [Dependency] private ADTDiseaseSystem _disease = default!;
+    [Dependency] private BloodstreamSystem _bloodstream = default!;
     [Dependency] private IRobustRandom _random = default!;
 
     public override void Initialize()
@@ -34,6 +35,6 @@ public sealed partial class ProjectileInfectSystem : EntitySystem
         if (!_random.Prob(component.Prob))
             return;
 
-        _disease.Contract(ev.Target, component.Infection);
+        _bloodstream.TryAddToBloodstream(ev.Target, new Solution(component.Reagent, component.Quantity));
     }
 }

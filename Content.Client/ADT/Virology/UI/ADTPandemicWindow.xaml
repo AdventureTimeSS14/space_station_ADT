@@ -15,14 +15,19 @@
                     Text="{Loc 'adt-pandemic-eject-button'}"
                     StyleClasses="OpenLeft"/>
         </BoxContainer>
-        <Label Name="StatusLabel" Text="" StyleClasses="LabelSubText"/>
+        <BoxContainer Orientation="Horizontal" SeparationOverride="4">
+            <Label Name="StatusLabel" Text="" StyleClasses="LabelSubText" HorizontalExpand="True"/>
+            <Button Name="DisperseButton"
+                    Access="Public"
+                    Visible="False"/>
+        </BoxContainer>
         <Label Text="{Loc 'adt-pandemic-diseases-header'}" StyleClasses="LabelKeyText"/>
         <ScrollContainer HScrollEnabled="False" HorizontalExpand="True" VerticalExpand="True" MinSize="0 220">
             <PanelContainer VerticalExpand="True">
                 <PanelContainer.PanelOverride>
                     <gfx:StyleBoxFlat BackgroundColor="#1b1b1e"/>
                 </PanelContainer.PanelOverride>
-                <BoxContainer Name="DiseasesContainer" Orientation="Vertical" HorizontalExpand="True" SeparationOverride="4"/>
+                <BoxContainer Name="DiseasesContainer" Orientation="Vertical" HorizontalExpand="True" SeparationOverride="4" Margin="6 4"/>
             </PanelContainer>
         </ScrollContainer>
         <Label Text="{Loc 'adt-pandemic-antibodies-header'}" StyleClasses="LabelKeyText"/>
@@ -31,7 +36,7 @@
                 <PanelContainer.PanelOverride>
                     <gfx:StyleBoxFlat BackgroundColor="#1b1b1e"/>
                 </PanelContainer.PanelOverride>
-                <BoxContainer Name="AntibodiesContainer" Orientation="Vertical" HorizontalExpand="True" SeparationOverride="4"/>
+                <BoxContainer Name="AntibodiesContainer" Orientation="Vertical" HorizontalExpand="True" SeparationOverride="4" Margin="6 4"/>
             </PanelContainer>
         </ScrollContainer>
     </BoxContainer>

@@ -1,0 +1,14 @@
+- type: entity
+  id: ActionADTPlaySkullInstrument
+  name: Play the instrument
+  description: Play the instrument hidden inside your skull.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Action
+    itemIconStyle: NoItem
+  - type: Sprite
+    sprite: Objects/Fun/Instruments/h_synthesizer.rsi
+    layers:
+    - state: icon
+  - type: InstantAction
+    event: !type:ADTPlaySkullInstrumentEvent

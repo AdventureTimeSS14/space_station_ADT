@@ -38,4 +38,13 @@ public sealed partial class ADTCCVars
     /// </summary>
     public static readonly CVarDef<string> DiscordAdminchatWebhook =
         CVarDef.Create("discord.adminchat_webhook", string.Empty, CVar.SERVERONLY | CVar.CONFIDENTIAL | CVar.ARCHIVE);
+
+    public static readonly CVarDef<string> DiscordAChatModerationRoleId =
+        CVarDef.Create("discord.achat_moderation_role_id", "1248667383334178902", CVar.SERVERONLY | CVar.ARCHIVE);
+
+    public static readonly CVarDef<string> DiscordAChatEventRoleId =
+        CVarDef.Create("discord.achat_event_role_id", "1395296010573582437", CVar.SERVERONLY | CVar.ARCHIVE);
+
+    public static readonly CVarDef<string> DiscordAChatManagementRoleId =
+        CVarDef.Create("discord.achat_management_role_id", "1054908932868538449", CVar.SERVERONLY | CVar.ARCHIVE);
 }

@@ -143,28 +143,28 @@
       - state: inhand-right-stripe
         color: "#9b171a"
 
-- type: entity
-  parent: ADTMagazineReactive30Base
-  id: ADTMagazineReactive30Uranium
-  components:
-  - type: BallisticAmmoProvider
-    proto: ADTCartridgeReactive30Uranium
-  - type: Sprite
-    layers:
-    - state: uranium
-      map: ["enum.GunVisualLayers.Base"]
-    - state: mag-1
-      map: ["enum.GunVisualLayers.Mag"]
-  - type: Item
-    inhandVisuals:
-      left:
-      - state: inhand-left-mag
-      - state: inhand-left-stripe
-        color: "#65fe08"
-      right:
-      - state: inhand-right-mag
-      - state: inhand-right-stripe
-        color: "#65fe08"
+# - type: entity
+#   parent: ADTMagazineReactive30Base
+#   id: ADTMagazineReactive30Uranium
+#   components:
+#   - type: BallisticAmmoProvider
+#     proto: ADTCartridgeReactive30Uranium
+#   - type: Sprite
+#     layers:
+#     - state: uranium
+#       map: ["enum.GunVisualLayers.Base"]
+#     - state: mag-1
+#       map: ["enum.GunVisualLayers.Mag"]
+#   - type: Item
+#     inhandVisuals:
+#       left:
+#       - state: inhand-left-mag
+#       - state: inhand-left-stripe
+#         color: "#65fe08"
+#       right:
+#       - state: inhand-right-mag
+#       - state: inhand-right-stripe
+#         color: "#65fe08"
 
 - type: entity
   parent: ADTMagazineReactive30Base
@@ -325,28 +325,28 @@
       - state: inhand-right-stripe
         color: "#9b171a"
 
-- type: entity
-  parent: ADTMagazineReactive30DrumBase
-  id: ADTMagazineReactive30DrumUranium
-  components:
-  - type: BallisticAmmoProvider
-    proto: ADTCartridgeReactive30Uranium
-  - type: Sprite
-    layers:
-    - state: uranium
-      map: ["enum.GunVisualLayers.Base"]
-    - state: mag-1
-      map: ["enum.GunVisualLayers.Mag"]
-  - type: Item
-    inhandVisuals:
-      left:
-      - state: inhand-left-mag
-      - state: inhand-left-stripe
-        color: "#65fe08"
-      right:
-      - state: inhand-right-mag
-      - state: inhand-right-stripe
-        color: "#65fe08"
+# - type: entity
+#   parent: ADTMagazineReactive30DrumBase
+#   id: ADTMagazineReactive30DrumUranium
+#   components:
+#   - type: BallisticAmmoProvider
+#     proto: ADTCartridgeReactive30Uranium
+#   - type: Sprite
+#     layers:
+#     - state: uranium
+#       map: ["enum.GunVisualLayers.Base"]
+#     - state: mag-1
+#       map: ["enum.GunVisualLayers.Mag"]
+#   - type: Item
+#     inhandVisuals:
+#       left:
+#       - state: inhand-left-mag
+#       - state: inhand-left-stripe
+#         color: "#65fe08"
+#       right:
+#       - state: inhand-right-mag
+#       - state: inhand-right-stripe
+#         color: "#65fe08"
 
 - type: entity
   parent: ADTMagazineReactive30DrumBase
@@ -507,28 +507,28 @@
       - state: inhand-right-stripe
         color: "#9b171a"
 
-- type: entity
-  parent: ADTMagazineReactive30DrumHeavyBase
-  id: ADTMagazineReactive30DrumHeavyUranium
-  components:
-  - type: BallisticAmmoProvider
-    proto: ADTCartridgeReactive30Uranium
-  - type: Sprite
-    layers:
-    - state: uranium
-      map: ["enum.GunVisualLayers.Base"]
-    - state: mag-1
-      map: ["enum.GunVisualLayers.Mag"]
-  - type: Item
-    inhandVisuals:
-      left:
-      - state: inhand-left-mag
-      - state: inhand-left-stripe
-        color: "#65fe08"
-      right:
-      - state: inhand-right-mag
-      - state: inhand-right-stripe
-        color: "#65fe08"
+# - type: entity
+#   parent: ADTMagazineReactive30DrumHeavyBase
+#   id: ADTMagazineReactive30DrumHeavyUranium
+#   components:
+#   - type: BallisticAmmoProvider
+#     proto: ADTCartridgeReactive30Uranium
+#   - type: Sprite
+#     layers:
+#     - state: uranium
+#       map: ["enum.GunVisualLayers.Base"]
+#     - state: mag-1
+#       map: ["enum.GunVisualLayers.Mag"]
+#   - type: Item
+#     inhandVisuals:
+#       left:
+#       - state: inhand-left-mag
+#       - state: inhand-left-stripe
+#         color: "#65fe08"
+#       right:
+#       - state: inhand-right-mag
+#       - state: inhand-right-stripe
+#         color: "#65fe08"
 
 - type: entity
   parent: ADTMagazineReactive30DrumHeavyBase

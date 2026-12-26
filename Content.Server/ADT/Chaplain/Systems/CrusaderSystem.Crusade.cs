@@ -154,7 +154,7 @@ public sealed partial class CrusaderSystem
 
     private void Empower(EntityUid uid, bool announce)
     {
-        if (HasComp<UnholyFervorComponent>(uid))
+        if (HasComp<UnholyFervorComponent>(uid) || HasComp<ADTCursedComponent>(uid))
             return;
 
         var fervor = AddComp<UnholyFervorComponent>(uid);

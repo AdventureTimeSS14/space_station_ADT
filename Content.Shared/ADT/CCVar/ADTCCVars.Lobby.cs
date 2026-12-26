@@ -23,6 +23,9 @@ public sealed partial class ADTCCVars
     public static readonly CVarDef<int> MapRotationMinPlayers =
         CVarDef.Create("game.map_rotation_min_players", 20, CVar.SERVERONLY | CVar.ARCHIVE);
 
+    public static readonly CVarDef<string> PresetRotation =
+        CVarDef.Create("game.preset_rotation", "Default", CVar.SERVERONLY | CVar.ARCHIVE);
+
     public static readonly CVarDef<bool> LobbyWarmupEnabled =
         CVarDef.Create("game.lobby_warmup_enabled", true, CVar.SERVERONLY | CVar.ARCHIVE);
 

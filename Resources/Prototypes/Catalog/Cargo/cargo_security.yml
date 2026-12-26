@@ -1,5 +1,9 @@
 - type: cargoProduct
   id: SecurityArmor
+  # ADT-Tweak start
+  corporation: ADTGorlexSecurities
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Clothing/OuterClothing/Armor/bulletproof.rsi
     state: icon
@@ -11,6 +15,8 @@
 # ADT-Tweak-Start
 - type: cargoProduct
   id: SecurityHelmet
+  corporation: ADTGorlexSecurities
+  requiredReputationLevel: -3
   icon:
     sprite: ADT/Clothing/Head/Helmets/assault.rsi
     state: icon
@@ -22,6 +28,10 @@
 
 - type: cargoProduct
   id: SecurityNonLethal
+  # ADT-Tweak start
+  corporation: ADTGorlexSecurities
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Objects/Weapons/Guns/Battery/disabler.rsi
     state: base
@@ -32,6 +42,10 @@
 
 - type: cargoProduct
   id: SecurityRestraints
+  # ADT-Tweak start
+  corporation: ADTGorlexSecurities
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Objects/Misc/handcuffs.rsi
     state: handcuff
@@ -42,6 +56,10 @@
 
 - type: cargoProduct
   id: SecurityBiosuit
+  # ADT-Tweak start
+  corporation: ADTGorlexSecurities
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Clothing/Head/Hoods/Bio/security.rsi
     state: icon
@@ -52,6 +70,10 @@
 
 - type: cargoProduct
   id: SecurityBarrier
+  # ADT-Tweak start
+  corporation: ADTGorlexSecurities
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Objects/Specific/Security/barrier.rsi
     state: idle
@@ -62,6 +84,10 @@
 
 - type: cargoProduct
   id: SecurityNonlethalThrowables
+  # ADT-Tweak start
+  corporation: ADTGorlexSecurities
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Objects/Weapons/Grenades/stingergrenade.rsi
     state: icon
@@ -72,6 +98,10 @@
 
 - type: cargoProduct
   id: SecurityGenPopCloset
+  # ADT-Tweak start
+  corporation: ADTGorlexSecurities
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Structures/Storage/closet.rsi
     state: genpop

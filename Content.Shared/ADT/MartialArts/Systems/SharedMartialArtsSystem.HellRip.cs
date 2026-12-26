@@ -83,13 +83,9 @@ public partial class SharedMartialArtsSystem
         if (!TryComp<PullableComponent>(target, out var pullable))
             return;
 
-        DoDamage(ent, target, proto.DamageType, proto.ExtraDamage, out _);
+        DoDamage(ent, target, proto.DamageType, proto.ExtraDamage, out _, ignoreResistances: proto.IgnoreResistances);
 
         _pulling.TryStopPull(target, pullable, ent, true);
-
-        var damage = new DamageSpecifier();
-        damage.DamageDict.Add("Blunt", 300);
-        _damageable.TryChangeDamage(target, damage, true, origin: ent);
 
         _audio.PlayPvs(new SoundPathSpecifier("/Audio/Effects/gib1.ogg"), target);
         _audio.PlayPvs(new SoundPathSpecifier("/Audio/Effects/demon_attack1.ogg"), ent);

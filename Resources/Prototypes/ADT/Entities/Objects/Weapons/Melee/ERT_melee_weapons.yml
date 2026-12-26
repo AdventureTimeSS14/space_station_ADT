@@ -225,3 +225,16 @@
     shape:
     - 0,0,1,3
   - type: ADTGripModuleHolder
+
+- type: entity
+  name: tactical axe
+  parent: ADTWeaponsTacticalAxe
+  id: ADTWeaponsTacticalAxeDeathsquad
+  description: A very sharp axe blade.
+  components:
+  - type: Multihit
+    damageMultiplier: 1
+  - type: ArmorPenetration
+    penetration: 0.15
+  - type: MeleeWeapon
+    attackRate: 1.25

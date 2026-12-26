@@ -1,17 +1,13 @@
 using Content.Shared.Clothing.Components;
 using Content.Shared.Inventory.Events;
-using Robust.Shared.Serialization.Manager;
 using Content.Shared.Tag;
-using Robust.Shared.Log;
+using Robust.Shared.Prototypes;
 
 namespace Content.Shared.ADT.Clothing;
 
 public sealed class ClothingGrantingSystem : EntitySystem
 {
-    [Dependency] private IComponentFactory _componentFactory = default!;
-    [Dependency] private ISerializationManager _serializationManager = default!;
     [Dependency] private TagSystem _tagSystem = default!;
-    [Dependency] private ILogManager _logManager = default!;
 
     public override void Initialize()
     {
@@ -24,47 +20,38 @@ public sealed class ClothingGrantingSystem : EntitySystem
         SubscribeLocalEvent<ClothingGrantTagComponent, GotUnequippedEvent>(OnTagUnequip);
     }
 
-    private void OnCompEquip(EntityUid uid, ClothingGrantComponentComponent component, GotEquippedEvent args)
+    private void OnCompEquip(Entity<ClothingGrantComponentComponent> ent, ref GotEquippedEvent args)
     {
-        if (!TryComp<ClothingComponent>(uid, out var clothing)) return;
-
-        if (!clothing.Slots.HasFlag(args.SlotFlags)) return;
-
-        if (component.Components.Count > 1)
-        {
-            _logManager.GetSawmill("clothing.granting").Error("Although a component registry supports multiple components, we cannot bookkeep more than 1 component for ClothingGrantComponent at this time.");
+        if (!TryComp<ClothingComponent>(ent, out var clothing) || !clothing.Slots.HasFlag(args.SlotFlags))
             return;
-        }
 
-        foreach (var (name, data) in component.Components)
+        var missing = new ComponentRegistry();
+        foreach (var (name, entry) in ent.Comp.Components)
         {
-            var newComp = (Component) _componentFactory.GetComponent(name);
-
-            if (HasComp(args.EquipTarget, newComp.GetType()))
+            if (HasComp(args.EquipTarget, entry.Component.GetType()))
                 continue;
 
-            var temp = (object) newComp;
-            _serializationManager.CopyTo(data.Component, ref temp);
-            AddComp(args.EquipTarget, (Component)temp!);
-
-            component.IsActive = true;
+            missing.Add(name, entry);
+            ent.Comp.Added.Add(name);
         }
+
+        EntityManager.AddComponents(args.EquipTarget, missing);
     }
 
-    private void OnCompUnequip(EntityUid uid, ClothingGrantComponentComponent component, GotUnequippedEvent args)
+    private void OnCompUnequip(Entity<ClothingGrantComponentComponent> ent, ref GotUnequippedEvent args)
     {
-        if (!component.IsActive) return;
+        if (ent.Comp.Added.Count == 0)
+            return;
 
-        foreach (var (name, data) in component.Components)
+        var added = new ComponentRegistry();
+        foreach (var name in ent.Comp.Added)
         {
-            var newComp = (Component) _componentFactory.GetComponent(name);
-
-            RemComp(args.EquipTarget, newComp.GetType());
+            added.Add(name, ent.Comp.Components[name]);
         }
 
-        component.IsActive = false;
+        ent.Comp.Added.Clear();
+        EntityManager.RemoveComponents(args.EquipTarget, added);
     }
-
 
     private void OnTagEquip(EntityUid uid, ClothingGrantTagComponent component, GotEquippedEvent args)
     {

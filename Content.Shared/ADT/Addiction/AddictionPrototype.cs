@@ -33,7 +33,7 @@ public sealed partial class AddictionPrototype : IPrototype
     public int Priority;
 
     [DataField]
-    public float GainPerDose = 0.04f;
+    public float GainPerDose = 0.1f;
 
     [DataField]
     public float DecayPerSecond = 100f / 6000f;

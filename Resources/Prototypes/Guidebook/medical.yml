@@ -7,7 +7,9 @@
   - Chemist
   - Cloning
   - Cryogenics
+  - ADTSurgery # ADT-Tweak
   - ADTVirology # ADT-Tweak
+  - ADTBlood # ADT-Tweak
 
 - type: guideEntry
   id: MedicalDoctor

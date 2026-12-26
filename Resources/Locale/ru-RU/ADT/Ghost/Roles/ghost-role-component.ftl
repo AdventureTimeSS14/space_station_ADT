@@ -71,3 +71,9 @@ ghost-role-information-monkey-advanced-description = Думаю вы бы отк
 
 ghost-role-information-kobold-advanced-name = Продвинутый кобольт
 ghost-role-information-kobold-advanced-description = Можно сказать что вы очень близки к своим более развитым сородичам.
+
+ghost-role-information-Death-Squad-minigunner-name = Пулемётчик Эскадрона смерти
+ghost-role-information-Death-Squad-paladine-name = Танк Эскадрона смерти
+ghost-role-information-Death-Squad-scout-name = Скаут Эскадрона смерти
+ghost-role-information-Death-Squad-grenadier-name = Гранатомётчик Эскадрона смерти
+ghost-role-information-Death-Squad-commandos-name = Коммандос Эскадрона смерти

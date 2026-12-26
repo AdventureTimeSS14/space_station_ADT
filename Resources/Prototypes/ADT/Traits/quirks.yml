@@ -68,7 +68,6 @@
                 density: 50
                 mask:
                 - Impassable
-                - LowImpassable
                 - BlobImpassable
                 layer:
                 - None
@@ -220,3 +219,14 @@
       components:
         - type: FoodConsumptionSpeedModifier
           modifier: 0.5
+
+- type: trait
+  id: ADTLockerClimber
+  name: trait-adt-locker-climber-name
+  description: trait-adt-locker-climber-desc
+  category: Quirks
+  cost: 1
+  effects:
+    - !type:AddCompsEffect
+      components:
+        - type: ADTLockerClimber

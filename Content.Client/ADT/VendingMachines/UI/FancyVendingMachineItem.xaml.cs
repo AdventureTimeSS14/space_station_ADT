@@ -15,13 +15,7 @@ namespace Content.Client.ADT.VendingMachines.UI;
 public sealed partial class FancyVendingMachineItem : PanelContainer
 {
     private const int MaxSelectable = 5;
-
-    private static readonly StyleBoxFlat StripeBox = new() { BackgroundColor = Color.FromHex("#1F1F23") };
-
-    private static readonly Color ButtonBackground = Color.FromHex("#2E2E36");
-    private static readonly Color ButtonHovered = Color.FromHex("#383840");
-    private static readonly Color ButtonDisabled = Color.FromHex("#222228");
-    private static readonly Color ButtonBorder = Color.FromHex("#4A4A52");
+    private static readonly StyleBoxFlat StripedBackground = new() { BackgroundColor = Color.FromHex("#151517") };
 
     public Action? BuyPressed;
     public Action? OnAmountChanged;
@@ -30,7 +24,6 @@ public sealed partial class FancyVendingMachineItem : PanelContainer
     private int _rawPrice;
     private double _priceMultiplier = 1;
     private float _discount;
-    private StyleBoxFlat _buyBox = default!;
 
     public Color? PaintColor { get; private set; }
 
@@ -52,7 +45,8 @@ public sealed partial class FancyVendingMachineItem : PanelContainer
         _priceMultiplier = priceMultiplier;
         _discount = discount;
 
-        EntryPanel.PanelOverride = striped ? StripeBox : null;
+        if (striped)
+            EntryPanel.PanelOverride = StripedBackground;
 
         if (proto != null)
         {
@@ -61,24 +55,8 @@ public sealed partial class FancyVendingMachineItem : PanelContainer
         }
 
         NameLabel.Text = text;
-
-        _buyBox = (StyleBoxFlat) BuyPanel.PanelOverride!;
-        BuyButton.StyleBoxOverride = new StyleBoxFlat { BackgroundColor = Color.Transparent };
-        BuyButton.OnMouseEntered += _ => _buyBox.BackgroundColor = BuyButton.Disabled ? ButtonDisabled : ButtonHovered;
-        BuyButton.OnMouseExited += _ => _buyBox.BackgroundColor = BuyButton.Disabled ? ButtonDisabled : ButtonBackground;
-
-        AmountSelector.StyleBoxOverride = MakeFlatButtonStyle(AmountSelector);
         AmountSelector.PrefixMargin = false;
-
-        ColorButton.Visible = true;
         ColorButton.Disabled = !canPaint;
-        PaletteIcon.Visible = canPaint;
-        ColorButton.StyleBoxOverride = new StyleBoxFlat
-        {
-            BackgroundColor = Color.Transparent,
-            BorderColor = Color.Transparent,
-            BorderThickness = new Thickness(1),
-        };
 
         AmountSelector.OnItemSelected += args =>
         {
@@ -97,22 +75,6 @@ public sealed partial class FancyVendingMachineItem : PanelContainer
         _discount = discount;
         NameLabel.Text = name;
         UpdateCount(count, maxAmount);
-    }
-
-    private static StyleBoxFlat MakeFlatButtonStyle(BaseButton button)
-    {
-        var box = new StyleBoxFlat
-        {
-            BackgroundColor = ButtonBackground,
-            BorderColor = ButtonBorder,
-            BorderThickness = new Thickness(1),
-        };
-
-        button.ModulateSelfOverride = Color.White;
-        button.OnMouseEntered += _ => box.BackgroundColor = button.Disabled ? ButtonDisabled : ButtonHovered;
-        button.OnMouseExited += _ => box.BackgroundColor = button.Disabled ? ButtonDisabled : ButtonBackground;
-
-        return box;
     }
 
     private void SetupInfoTooltip(EntityPrototype proto, string text)
@@ -176,15 +138,14 @@ public sealed partial class FancyVendingMachineItem : PanelContainer
     public void SetBuyDisabled(bool disabled)
     {
         BuyButton.Disabled = disabled;
-        _buyBox.BackgroundColor = disabled ? ButtonDisabled : ButtonBackground;
     }
 
     public void SetPaintColor(Color? color)
     {
         PaintColor = color;
-
-        var box = (StyleBoxFlat) ColorButton.StyleBoxOverride!;
-        box.BackgroundColor = color ?? Color.Transparent;
-        box.BorderColor = color == null ? Color.Transparent : color.Value;
+        PaintSwatch.Visible = color != null;
+        PaintSwatch.PanelOverride = color is { } paintColor
+            ? new StyleBoxFlat { BackgroundColor = paintColor }
+            : null;
     }
 }

@@ -5,7 +5,7 @@ using Robust.Shared.Physics.Events;
 
 namespace Content.Server.ADT.Vampire;
 
-public sealed class VampirePoolSystem : EntitySystem
+public sealed partial class VampirePoolSystem : EntitySystem
 {
     [Dependency] private SharedSolutionContainerSystem _solution = default!;
 

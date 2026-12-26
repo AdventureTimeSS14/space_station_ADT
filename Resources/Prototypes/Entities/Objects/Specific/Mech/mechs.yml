@@ -1,5 +1,6 @@
 - type: entity
   id: BaseMech
+  parent: BasePaperLabelable # ADT paper :D
   save: false
   abstract: true
   components:
@@ -95,6 +96,7 @@
       mech-pilot-slot: !type:ContainerSlot
       mech-equipment-container: !type:Container
       mech-battery-slot: !type:ContainerSlot
+      paper_label: !type:ContainerSlot # ADT-Tweak
       storagebase: !type:Container #ADT edit
         ents: []
   - type: Damageable

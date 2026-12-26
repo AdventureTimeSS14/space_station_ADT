@@ -64,7 +64,14 @@ ent-ADTClothingHeadRomanticHat = широкая красно-белая шляп
     .desc = Снимаю шляпу из уважения к вам!
     .suffix = { "День Святого Валентина" }
 
-ent-ADTClothingHeadHatSovietGarrisonCap = пилотка солдата СССР 
+ent-ADTClothingHeadHatSovietGarrisonCap = пилотка солдата СССР
     .desc = Пилотка солдата когда-то существовавшего СССР воссозданная в честь праздника
     .suffix = { "Праздник, День победы" }
 
+ent-ADTClothingHeadHatProstak = шляпа простака
+    .suffix = Хеллоуин
+    .desc = Обычная широкополая чёрная шляпа.
+
+ent-ADTClothingHeadHatProstakCap = кепка простака
+    .suffix = Хеллоуин
+    .desc = Обычная кепка-плюшка.

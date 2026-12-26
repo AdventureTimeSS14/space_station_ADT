@@ -152,3 +152,11 @@
   sprites:
     - sprite: ADT/Mobs/Customization/Ipc/ipc_antenna.rsi
       state: ipc_antenna_tvalt
+
+- type: marking
+  groupWhitelist: [Ipc]
+  id: ADTIPCAntennaRounded
+  bodyPart: Hair
+  sprites:
+    - sprite: ADT/Mobs/Customization/Ipc/ipc_antenna.rsi
+      state: ipc_antenna_rounded

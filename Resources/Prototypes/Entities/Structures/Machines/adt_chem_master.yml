@@ -11,9 +11,15 @@
     snapCardinals: true
     layers:
     - state: mixer_empty
+    - state: mixer_loaded
+      visible: false
+      map: ["mixer_loaded"]
     - state: mixer_screens
       shader: unshaded
       map: ["enum.PowerDeviceVisualLayers.Powered"]
+    - state: mixer_empty
+      visible: false
+      map: ["unpowered"]
   - type: Icon
     sprite: Structures/Machines/mixer.rsi
     state: mixer_empty
@@ -66,6 +72,9 @@
         enum.PowerDeviceVisualLayers.Powered:
           True: { visible: true }
           False: { visible: false }
+        unpowered:
+          True: { visible: false }
+          False: { visible: true }
   # Machine / Construction stuff
   - type: WiresPanel
   - type: Machine

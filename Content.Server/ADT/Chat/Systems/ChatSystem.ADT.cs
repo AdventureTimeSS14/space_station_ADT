@@ -11,7 +11,25 @@ namespace Content.Server.Chat.Systems;
 
 public sealed partial class ChatSystem
 {
-    public Dictionary<ICommonSession, ICChatRecipientData> GetWhisperRecipients(EntityUid source, float clearRange, float muffledRange)
+    public static bool TryGetListener(ICommonSession session, ICChatRecipientData data, out EntityUid listener)
+    {
+        if (data.Listener is { Valid: true } custom)
+        {
+            listener = custom;
+            return true;
+        }
+
+        if (session.AttachedEntity is { Valid: true } attached)
+        {
+            listener = attached;
+            return true;
+        }
+
+        listener = default;
+        return false;
+    }
+
+        public Dictionary<ICommonSession, ICChatRecipientData> GetWhisperRecipients(EntityUid source, float clearRange, float muffledRange)
     {
         var recipients = new Dictionary<ICommonSession, ICChatRecipientData>();
         var ghostHearing = GetEntityQuery<GhostHearingComponent>();
@@ -73,6 +91,7 @@ public sealed partial class ChatSystem
     public void SendWhisper(
                             EntityUid source, ProtoId<LanguagePrototype> language, ChatTransmitRange range,
                             string message, string obfuscatedMessage,
+                            string languageMessage, string obfuscatedLanguageMessage,
                             string wrappedMessage, string wrappedobfuscatedMessage, string wrappedUnknownMessage,
                             string wrappedLanguageMessage, string wrappedobfuscatedLanguageMessage, string wrappedUnknownLanguageMessage)
     {
@@ -80,11 +99,8 @@ public sealed partial class ChatSystem
 
         foreach (var (session, data) in GetWhisperRecipients(source, WhisperClearRange, WhisperMuffledRange))
         {
-            EntityUid listener;
-
-            if (session.AttachedEntity is not { Valid: true } playerEntity)
+            if (!TryGetListener(session, data, out var listener))
                 continue;
-            listener = session.AttachedEntity.Value;
 
             if (!data.Observer && !HasLineOfSight(listener, source, WhisperMuffledRange))
                 continue;
@@ -101,21 +117,21 @@ public sealed partial class ChatSystem
             if (MessageRangeCheck(session, data, range) != MessageRangeCheckResult.Full)
                 continue; // Won't get logged to chat, and ghosts are too far away to see the pop-up, so we just won't send it to them.
 
-            var (langMessage, wrappedLangMessage, wrappedUnknownLangMessage) =
+            var (plainMessage, plainObfuscatedMessage, langMessage, wrappedLangMessage, wrappedUnknownLangMessage) =
                     _language.CanUnderstand(listener, language) ?
-                    (wrappedMessage, wrappedobfuscatedMessage, wrappedUnknownMessage) :
-                    (wrappedLanguageMessage, wrappedobfuscatedLanguageMessage, wrappedUnknownLanguageMessage);
+                    (message, obfuscatedMessage, wrappedMessage, wrappedobfuscatedMessage, wrappedUnknownMessage) :
+                    (languageMessage, obfuscatedLanguageMessage, wrappedLanguageMessage, wrappedobfuscatedLanguageMessage, wrappedUnknownLanguageMessage);
 
             if (!data.Muffled)
-                _chatManager.ChatMessageToOne(ChatChannel.Whisper, message, langMessage, source, false, session.Channel);
+                _chatManager.ChatMessageToOne(ChatChannel.Whisper, plainMessage, langMessage, source, false, session.Channel);
 
             //If listener is too far, they only hear fragments of the message
             else if (_examineSystem.InRangeUnOccluded(source, listener, WhisperMuffledRange))
-                _chatManager.ChatMessageToOne(ChatChannel.Whisper, obfuscatedMessage, wrappedLangMessage, source, false, session.Channel);
+                _chatManager.ChatMessageToOne(ChatChannel.Whisper, plainObfuscatedMessage, wrappedLangMessage, source, false, session.Channel);
 
             //If listener is too far and has no line of sight, they can't identify the whisperer's identity
             else
-                _chatManager.ChatMessageToOne(ChatChannel.Whisper, obfuscatedMessage, wrappedUnknownLangMessage, source, false, session.Channel);
+                _chatManager.ChatMessageToOne(ChatChannel.Whisper, plainObfuscatedMessage, wrappedUnknownLangMessage, source, false, session.Channel);
         }
     }
 }

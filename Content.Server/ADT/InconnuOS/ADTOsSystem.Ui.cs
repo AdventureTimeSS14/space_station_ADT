@@ -169,7 +169,8 @@ public sealed partial class ADTOsSystem
             GetLimits(comp),
             comp.BootedAt,
             comp.Activated,
-            comp.Crashed);
+            comp.Crashed,
+            comp.Shell);
 
         _ui.SetUiState(ent.Owner, ADTComputerUiKey.Key, state);
     }

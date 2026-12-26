@@ -3194,8 +3194,6 @@ entities:
     - type: Transform
       parent: 2
       pos: 48.534206,-24.720003
-- proto: ADTPresentRandomInsaneSyndicate
-  entities:
   - uid: 13185
     components:
     - type: Transform

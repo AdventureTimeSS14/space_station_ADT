@@ -3,26 +3,31 @@ using Content.Client.ADT.SpawnMenu.UI;
 using Content.Shared.ADT.SpawnMenu;
 using JetBrains.Annotations;
 using Robust.Client.Placement;
+using Robust.Client.Placement.Modes;
 using Robust.Client.UserInterface.Controllers;
 using Robust.Client.UserInterface.Controllers.Implementations;
 using Robust.Client.UserInterface.Controls;
 using Robust.Shared;
 using Robust.Shared.Configuration;
 using Robust.Shared.Enums;
+using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Timing;
 using static Robust.Client.UserInterface.Controls.BaseButton;
 
 namespace Content.Client.ADT.SpawnMenu;
 
 [UsedImplicitly]
-public sealed class ADTEntitySpawningUIController : UIController
+public sealed partial class ADTEntitySpawningUIController : UIController
 {
     [Dependency] private IConfigurationManager _cfg = default!;
     [Dependency] private ILogManager _log = default!;
     [Dependency] private IPlacementManager _placement = default!;
     [Dependency] private IPrototypeManager _prototypes = default!;
+    [Dependency] private IGameTiming _timing = default!;
 
     private ADTEntitySpawnWindow? _window;
+    private TimeSpan _nextBatchDelivery;
 
     private ADTEntitySpawnIndex? _index;
     private Task<ADTEntitySpawnIndex?>? _pickerIndex;
@@ -109,6 +114,9 @@ public sealed class ADTEntitySpawningUIController : UIController
         _window.EraseButton.OnToggled += OnEraseToggled;
         _window.OverrideMenu.OnItemSelected += OnOverrideSelected;
         _window.OldWindowButton.OnPressed += OnOldWindowPressed;
+        _window.DeliveryButton.OnToggled += OnDeliveryToggled;
+        _window.Delivery.TargetButton.OnToggled += OnTargetToggled;
+        _window.Delivery.OnCargoEmpty += _placement.Clear;
         _window.OnFavoriteToggled += OnFavoriteToggled;
         _window.SetFavoriteChecker(_favorites.Contains);
         _window.SetGridMode(Settings.Grid);
@@ -426,6 +434,15 @@ public sealed class ADTEntitySpawningUIController : UIController
             return;
         }
 
+        if (_window.Delivery.Visible)
+        {
+            if (_window.Delivery.AddItem(prototype))
+                _recent.Push(prototype.ID);
+
+            _window.SetSelected(prototype);
+            return;
+        }
+
         var overrideMode = _placement.AllModeNames[_window.OverrideMenu.SelectedId];
         var info = new PlacementInformation
         {
@@ -488,6 +505,47 @@ public sealed class ADTEntitySpawningUIController : UIController
         UIManager.GetUIController<EntitySpawningUIController>().ToggleWindow();
     }
 
+    private void OnDeliveryToggled(ButtonToggledEventArgs args)
+    {
+        _placement.Clear();
+        _window?.SetDeliveryVisible(args.Pressed);
+    }
+
+    private void OnTargetToggled(ButtonToggledEventArgs args)
+    {
+        if (!args.Pressed)
+        {
+            _placement.Clear();
+            return;
+        }
+
+        var info = new PlacementInformation
+        {
+            PlacementOption = nameof(PlaceFree),
+        };
+
+        _placement.BeginPlacing(info, new ADTDeliveryPlacementHijack(DeliverAt));
+        _window?.Delivery.SetTargeting(true);
+    }
+
+    internal void DeliverAt(EntityCoordinates target)
+    {
+        if (_window is not { IsOpen: true })
+            return;
+
+        var cargo = _window.Delivery.GetCargo();
+        var batch = ADTSpawnDeliveryRules.RequiresCooldown(cargo.Length);
+        var now = _timing.CurTime;
+        if (batch && now < _nextBatchDelivery)
+            return;
+
+        EntityManager.EntityNetManager.SendSystemNetworkMessage(new ADTSpawnDeliveryRequest(
+            EntityManager.GetNetCoordinates(target), _window.Delivery.Kind, cargo));
+
+        if (batch)
+            _nextBatchDelivery = now + ADTSpawnDeliveryRules.Cooldown;
+    }
+
     private void OnWindowClosed()
     {
         if (_window == null || _window.Disposed)
@@ -495,13 +553,15 @@ public sealed class ADTEntitySpawningUIController : UIController
 
         _window.SetSelected(null);
         _placement.Clear();
+        _window.SetDeliveryVisible(false);
+        _nextBatchDelivery = default;
 
         Settings.Grid = _window.IsGrid;
         Settings.Details = _window.DetailsButton.Pressed;
         Settings.GroupVariants = _groupVariants;
         Settings.ShowService = _showService;
         Settings.Category = _selectedCategory;
-        Settings.Size = _window.Size;
+        Settings.Size = _window.SetSize;
         Storage.QueueSave();
     }
 
@@ -511,6 +571,7 @@ public sealed class ADTEntitySpawningUIController : UIController
             return;
 
         _window.SetSelected(null);
+        _window.Delivery.SetTargeting(false);
         _window.EraseButton.Pressed = false;
         _window.OverrideMenu.Disabled = false;
     }

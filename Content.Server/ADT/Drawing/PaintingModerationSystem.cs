@@ -39,6 +39,7 @@ public sealed class PaintingModerationSystem : EntitySystem
     [Dependency] private readonly IConfigurationManager _cfg = default!;
     [Dependency] private readonly CanvasSessionSystem _canvas = default!;
     [Dependency] private readonly PaintingFrameSystem _frames = default!;
+    [Dependency] private readonly PaintingWhitelistManager _paintingWhitelist = default!;
 
     private int _draftTtlDays;
     private int _rejectTtlDays;
@@ -265,6 +266,7 @@ public sealed class PaintingModerationSystem : EntitySystem
         if (!await _db.AddPaintingWhitelistAsync(userId, admin?.UserId.UserId ?? Guid.Empty, DateTime.UtcNow))
             return Loc.GetString("adt-canvas-mod-whitelist-exists", ("name", name));
 
+        _paintingWhitelist.SetWhitelisted(new NetUserId(userId), true);
         _adminLog.Add(LogType.CanvasWhitelist, LogImpact.Medium,
             $"{admin?.Name ?? "Server"} added {name} ({userId}) to painting whitelist");
         return Loc.GetString("adt-canvas-mod-whitelist-added", ("name", name));
@@ -275,6 +277,7 @@ public sealed class PaintingModerationSystem : EntitySystem
         if (!await _db.RemovePaintingWhitelistAsync(userId))
             return Loc.GetString("adt-canvas-mod-whitelist-missing", ("name", name));
 
+        _paintingWhitelist.SetWhitelisted(new NetUserId(userId), false);
         _adminLog.Add(LogType.CanvasWhitelist, LogImpact.Medium,
             $"{admin?.Name ?? "Server"} removed {name} ({userId}) from painting whitelist");
 

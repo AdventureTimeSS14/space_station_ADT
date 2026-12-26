@@ -20,6 +20,7 @@ public enum ADTDiseaseVisibility : byte
     HiddenHud = 1 << 0,
     HiddenScanner = 1 << 1,
     HiddenPandemic = 1 << 2,
+    Undetectable = 1 << 3,
 }
 
 [Serializable, NetSerializable]

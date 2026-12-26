@@ -1,2 +1,2 @@
-objective-condition-blood-description = Вам необходимо испить { $condition } единиц крови.
-objective-dilebry-description = Вы должны стать Диаблери. Необходимый уровень: { $condition }.
+objective-condition-blood-description = Вам нужно накопить { $condition } жизненной силы.
+objective-dilebry-description = Вам нужно стать диаблери и достичь уровня { $condition }.

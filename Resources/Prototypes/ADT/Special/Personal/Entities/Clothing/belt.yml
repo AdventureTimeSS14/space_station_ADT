@@ -351,3 +351,30 @@
       - BallisticAmmoProvider
       - CartridgeAmmo
       - Explosive
+
+#Glide
+- type: entity
+  parent: ClothingBeltStorageWaistbag
+  id: ADTClothingBeltStorageGlide
+  name: superheroine's belt
+  description: A gray belt with several small pockets for all sorts of heroic accessories. However, their contents often hardly differ from the contents of the pockets of an ordinary passerby.
+  suffix: Personal, Glide
+  components:
+  - type: Sprite
+    sprite: ADT/Special/Personal/Glide/Glide_belt.rsi
+    state: icon
+  - type: Clothing
+    sprite: ADT/Special/Personal/Glide/Glide_belt.rsi
+
+#Kirill1004
+- type: entity
+  parent: ADTClothingBeltMedicalSecurity
+  id: ADTClothingBeltBlueShieldKirill1004
+  name: webbing officer “BlueShield”
+  description: A set of pouches and pockets for various magazines, as well as containers.
+  suffix: Personal, Kirill1004
+  components:
+  - type: Sprite
+    sprite: ADT/Special/Personal/Kirill1004/webbing_blueshield.rsi
+  - type: Clothing
+    sprite: ADT/Special/Personal/Kirill1004/webbing_blueshield.rsi

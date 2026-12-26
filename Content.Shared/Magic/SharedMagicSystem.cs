@@ -1,6 +1,7 @@
 using System.Numerics;
 using Content.Shared.ActionBlocker;
 using Content.Shared.ADT.Chaplain.Components;
+using Content.Shared.ADT.Projectiles; // ADT-Tweak
 using Content.Shared.Charges.Components;
 using Content.Shared.Charges.Systems;
 using Content.Shared.Coordinates.Helpers;
@@ -273,6 +274,7 @@ public abstract partial class SharedMagicSystem : EntitySystem
         var ent = Spawn(ev.Prototype, fromMap);
         var direction = _transform.ToMapCoordinates(toCoords).Position -
                          fromMap.Position;
+        userVelocity = userVelocity.KeepAim(_physics.GetMapLinearVelocity(ent), direction); // ADT-Tweak
         _gunSystem.ShootProjectile(ent, direction, userVelocity, ev.Performer, ev.Performer, ev.ProjectileSpeed);
     }
     // End Projectile Spells

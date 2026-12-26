@@ -1,6 +1,7 @@
 using Content.Server.ADT.Economy;
 using Content.Server.Cargo.Components;
 using Content.Server.Cargo.Systems;
+using Content.Shared.ADT.Cargo.Prototypes;
 using Content.Shared.ADT.CCVar;
 using Content.Shared.Cargo.Components;
 using Content.Shared.Cargo.Prototypes;
@@ -27,7 +28,7 @@ public sealed partial class CargoSystem
         if (market != null)
             cost *= market.GetSellMultiplier(product.ID, Timing.CurTime);
 
-        cost *= AdtCategoryMultiplier(station, product.Category);
+        cost *= AdtCorporationMultiplier(station, product.Corporation);
 
         return (int) Math.Round(cost);
     }
@@ -42,10 +43,11 @@ public sealed partial class CargoSystem
         return market;
     }
 
-    private double AdtCategoryMultiplier(EntityUid station, string category)
+    private double AdtCorporationMultiplier(EntityUid station, ProtoId<CargoCorporationPrototype>? corporation)
     {
-        if (TryComp<StationCategorySurgeComponent>(station, out var surge) &&
-            surge.Multipliers.TryGetValue(category, out var multiplier))
+        if (corporation is { } corporationId &&
+            TryComp<StationCorporationSurgeComponent>(station, out var surge) &&
+            surge.Multipliers.TryGetValue(corporationId, out var multiplier))
             return multiplier;
 
         return 1;
@@ -101,7 +103,7 @@ public sealed partial class CargoSystem
             if (market != null)
                 cost *= market.GetSellMultiplier(id, now);
 
-            cost *= AdtCategoryMultiplier(station, product.Category);
+            cost *= AdtCorporationMultiplier(station, product.Corporation);
 
             costs[id] = (int) Math.Round(cost);
         }
@@ -109,6 +111,36 @@ public sealed partial class CargoSystem
         return costs;
     }
 
+
+    public double AdtGetSellPrice(EntityUid ent)
+    {
+        var price = _pricing.GetPrice(ent);
+
+        if (price <= 0 || !_cfg.GetCVar(ADTCCVars.MarketDeflation))
+            return price;
+
+        var market = AdtDeflationMarket();
+        if (market == null)
+            return price;
+
+        var topLevel = new HashSet<EntityUid> { ent };
+        var mults = AdtGetBatchMultipliers(topLevel, market, Timing.CurTime);
+
+        return AdtDeflatePrice(ent, price, mults, topLevel);
+    }
+
+    private Dictionary<string, double> AdtGetBatchMultipliers(HashSet<EntityUid> topLevel, StationMarketData market, TimeSpan now)
+    {
+        var batch = new Dictionary<string, int>();
+        foreach (var ent in topLevel)
+            AdtCountGoods(ent, batch, topLevel);
+
+        var mults = new Dictionary<string, double>();
+        foreach (var (protoId, units) in batch)
+            mults[protoId] = market.GetBatchMultiplier(protoId, units, now);
+
+        return mults;
+    }
 
     private void AdtAdjustMarketPrices(EntityUid gridUid, List<(EntityUid Ent, OverrideSellComponent? Sell, double Price)> pending)
     {
@@ -124,18 +156,15 @@ public sealed partial class CargoSystem
             topLevel.Add(ent);
 
         // размер партии по прототипам - чтобы скидка учитывала саму партию
-        var batch = new Dictionary<string, int>();
-        foreach (var (ent, _, _) in pending)
-            AdtCountGoods(ent, batch, topLevel);
-
-        var now = Timing.CurTime;
-        var mults = new Dictionary<string, double>();
-        foreach (var (protoId, units) in batch)
-            mults[protoId] = market.GetBatchMultiplier(protoId, units, now);
+        var mults = AdtGetBatchMultipliers(topLevel, market, Timing.CurTime);
 
         for (var i = 0; i < pending.Count; i++)
         {
             var (ent, sell, price) = pending[i];
+
+            if (AdtIsBountyComplete(ent, out _))
+                continue;
+
             pending[i] = (ent, sell, AdtDeflatePrice(ent, price, mults, topLevel));
         }
     }
@@ -197,15 +226,7 @@ public sealed partial class CargoSystem
 
     public void AdtRefreshOrderConsoles(EntityUid station)
     {
-        var query = AllEntityQuery<CargoOrderConsoleComponent>();
-
-        while (query.MoveNext(out var console, out _))
-        {
-            if (_station.GetOwningStation(console) != station)
-                continue;
-
-            UpdateOrderState(console, station);
-        }
+        UpdateOrders(station);
     }
 
     /// <summary>

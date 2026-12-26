@@ -12,6 +12,7 @@ public sealed class OsContext
     public readonly IResourceCache Cache;
     public readonly IGameTiming Timing;
     public readonly IEntityManager Entities;
+    public readonly EntityUid Owner;
 
     public ADTOsBuiState State { get; private set; }
 
@@ -43,12 +44,14 @@ public sealed class OsContext
         IResourceCache cache,
         IGameTiming timing,
         IEntityManager entities,
+        EntityUid owner,
         ADTOsBuiState state)
     {
         Prototypes = prototypes;
         Cache = cache;
         Timing = timing;
         Entities = entities;
+        Owner = owner;
         State = state;
     }
 

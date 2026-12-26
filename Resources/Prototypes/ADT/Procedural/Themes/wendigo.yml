@@ -1,0 +1,13 @@
+- type: entity
+  id: WendigoDungeMarker
+  parent: ADTBaseRoomMarker
+  name: wendigo cave spawner
+  components:
+  - type: ADTRoomFill
+    clearExisting: true
+    roomWhitelist:
+      tags:
+      - LavaDungeonWendigo
+
+- type: Tag
+  id: LavaDungeonWendigo

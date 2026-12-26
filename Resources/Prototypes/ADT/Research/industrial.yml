@@ -242,3 +242,49 @@
 #  requiredTech:
 #  - ADTInducer
 
+
+- type: technology
+  id: ADTBorgEmpProtection
+  name: research-technology-adt-borg-emp-protection
+  icon:
+    sprite: Objects/Specific/Robotics/borgmodule.rsi
+    state: engineering
+  discipline: Industrial
+  tier: 2
+  cost: 10000
+  recipeUnlocks:
+  - BorgModuleEmpProtection
+  position: -1,-2
+  requiredTech:
+  - ADTAdvancedEnergy
+
+- type: technology
+  id: ADTStationAiSystems
+  name: research-technology-adt-station-ai-systems
+  icon:
+    sprite: Objects/Misc/module.rsi
+    state: std_mod
+  discipline: Industrial
+  tier: 3
+  cost: 15000
+  recipeUnlocks:
+  - NTDefaultCircuitBoardRecipe
+  - AsimovCircuitBoardRecipe
+  - CorporateCircuitBoardRecipe
+  - CommandmentCircuitBoardRecipe
+  - PaladinCircuitBoardRecipe
+  - LiveLetLiveCircuitBoardRecipe
+  - StationEfficiencyCircuitBoardRecipe
+  - RobocopCircuitBoardRecipe
+  - OverlordCircuitBoardRecipe
+  - GameMasterCircuitBoardRecipe
+  - ArtistCircuitBoardRecipe
+  - NutimovCircuitBoardRecipe
+  - ADTCustomLawCircuitBoard
+  - StationAiUploadCircuitboardRecipe
+  - StationAiFixerCircuitboardRecipe
+  position: 0,-3
+  technologyPrerequisites:
+  - ADTEngineeringRobotics
+  requiredTech:
+  - ADTEngineeringRobotics

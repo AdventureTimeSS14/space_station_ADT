@@ -1,0 +1,142 @@
+- type: cargoBounty
+  id: ADTBountyGorlexIntakeSupplies
+  reward: 7000
+  description: adt-cargo-bounty-gorlex-intake-supplies
+  entries:
+  - name: adt-cargo-bounty-gorlex-item-security-hud
+    amount: 2
+    whitelist:
+      tags: [HudSecurity]
+  - name: adt-cargo-bounty-gorlex-item-restraints
+    amount: 2
+    whitelist:
+      tags: [Handcuffs]
+      components: [Handcuff]
+      requireAll: true
+    blacklist:
+      components: [Construction]
+      tags: [ADTSinewRestraints]
+      sizes: [Normal]
+
+- type: cargoBounty
+  id: ADTBountyGorlexEscortProtection
+  reward: 10000
+  description: adt-cargo-bounty-gorlex-escort-protection
+  entries:
+  - name: adt-cargo-bounty-gorlex-item-security-helmet
+    amount: 2
+    whitelist:
+      tags: [SecurityHelmet]
+  - name: adt-cargo-bounty-gorlex-item-truncheon
+    amount: 2
+    whitelist:
+      tags: [Truncheon]
+
+- type: cargoBounty
+  id: ADTBountyGorlexPatrolLighting
+  reward: 5000
+  description: adt-cargo-bounty-gorlex-patrol-lighting
+  entries:
+  - name: adt-cargo-bounty-gorlex-item-glowstick
+    amount: 2
+    whitelist:
+      components: [ExpendableLight]
+    blacklist:
+      tags: [Flare, Torch]
+  - name: adt-cargo-bounty-gorlex-item-light-bulb
+    amount: 2
+    whitelist:
+      tags: [LightBulb]
+
+- type: cargoBounty
+  id: ADTBountyGorlexFlashProtection
+  reward: 4000
+  description: adt-cargo-bounty-gorlex-flash-protection
+  entries:
+  - name: adt-cargo-bounty-gorlex-item-handheld-flash
+    amount: 2
+    whitelist:
+      components: [Flash, LimitedCharges, MeleeWeapon]
+      requireAll: true
+    blacklist:
+      tags: [Flashlight]
+  - name: adt-cargo-bounty-gorlex-item-flashbang
+    amount: 2
+    whitelist:
+      tags: [GrenadeFlashBang]
+
+- type: cargoBounty
+  id: ADTBountyGorlexControlPractice
+  reward: 15000
+  description: adt-cargo-bounty-gorlex-control-practice
+  entries:
+  - name: adt-cargo-bounty-gorlex-item-bola
+    amount: 2
+    whitelist:
+      tags: [ADTBola]
+  - name: adt-cargo-bounty-gorlex-item-telescopic-baton
+    amount: 2
+    whitelist:
+      tags: [ADTTelescopicBaton]
+
+- type: cargoBounty
+  id: ADTBountyGorlexGuardCommunications
+  reward: 5000
+  description: adt-cargo-bounty-gorlex-guard-communications
+  entries:
+  - name: adt-cargo-bounty-gorlex-item-headset
+    amount: 2
+    whitelist:
+      components: [Headset]
+  - name: adt-cargo-bounty-gorlex-item-encryption-security
+    amount: 2
+    whitelist:
+      tags: [EncryptionSecurity]
+
+- type: cargoBounty
+  id: ADTBountyGorlexHoldingBedding
+  reward: 5500
+  description: adt-cargo-bounty-gorlex-holding-bedding
+  entries:
+  - name: adt-cargo-bounty-gorlex-item-prison-uniform
+    amount: 2
+    whitelist:
+      tags: [PrisonUniform]
+
+- type: cargoBounty
+  id: ADTBountyGorlexPrisonHygiene
+  reward: 5000
+  description: adt-cargo-bounty-gorlex-prison-hygiene
+  entries:
+  - name: adt-cargo-bounty-gorlex-item-soap
+    amount: 2
+    whitelist:
+      tags: [Soap]
+  - name: adt-cargo-bounty-gorlex-item-mop
+    amount: 2
+    whitelist:
+      tags: [Mop]
+
+- type: cargoBounty
+  id: ADTBountyGorlexSearchEquipment
+  reward: 6000
+  description: adt-cargo-bounty-gorlex-search-equipment
+  entries:
+  - name: adt-cargo-bounty-gorlex-item-bodycam
+    amount: 2
+    whitelist:
+      components: [Bodycam]
+  - name: adt-cargo-bounty-gorlex-item-radio
+    amount: 2
+    whitelist:
+      tags: [Radio]
+
+- type: cargoBounty
+  id: ADTBountyGorlexCheckpointVisibility
+  reward: 6500
+  description: adt-cargo-bounty-gorlex-checkpoint-visibility
+  entries:
+  - name: adt-cargo-bounty-gorlex-item-riot-shield
+    amount: 2
+    whitelist:
+      tags: [ADTFullRiotShitmadeShield]

@@ -243,6 +243,7 @@
     sprite: Objects/Specific/Hydroponics/nettle.rsi
     heldPrefix: produce
   - type: MeleeWeapon
+    wideAnimationRotation: 160 # ADT-tweak
     damage:
       types:
         Heat: 10
@@ -274,6 +275,7 @@
     sprite: Objects/Specific/Hydroponics/death_nettle.rsi
     heldPrefix: produce
   - type: MeleeWeapon
+    wideAnimationRotation: 160 # ADT-tweak
     damage:
       types:
         Heat: 8
@@ -901,6 +903,7 @@
       - tomato
   - type: Solution
     solution:
+      maxVol: 15 # ADT-Tweak
       reagents:
       - ReagentId: Nutriment
         Quantity: 7
@@ -908,6 +911,7 @@
         Quantity: 3
       - ReagentId: Water
         Quantity: 5
+  - type: ADTFixedProduceVolume # ADT-Tweak
   - type: Sprite
     sprite: Objects/Specific/Hydroponics/tomato.rsi
   - type: Item
@@ -959,6 +963,7 @@
   components:
   - type: Solution
     solution:
+      maxVol: 25 # ADT-Tweak
       reagents:
       - ReagentId: Nutriment
         Quantity: 5

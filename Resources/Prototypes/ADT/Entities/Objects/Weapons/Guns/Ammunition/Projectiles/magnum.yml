@@ -73,17 +73,17 @@
         Piercing: 26 # 20% decrease
     ignoreResistances: true
 
-- type: entity
-  id: ADTBulletMagnumLesserUranium
-  name: bullet (.357 magnum uranium)
-  parent: BaseBulletUranium
-  categories: [ HideSpawnMenu ]
-  components:
-  - type: Projectile
-    damage:
-      types:
-        Radiation: 15
-        Piercing: 20
+# - type: entity
+#   id: ADTBulletMagnumLesserUranium
+#   name: bullet (.357 magnum uranium)
+#   parent: BaseBulletUranium
+#   categories: [ HideSpawnMenu ]
+#   components:
+#   - type: Projectile
+#     damage:
+#       types:
+#         Radiation: 15
+#         Piercing: 20
 
 #HW
 - type: entity

@@ -28,13 +28,16 @@ public sealed partial class HandEmotePrototype : IPrototype
     public EntProtoId? PerformEffect;
 
     [DataField]
+    public EntProtoId? InitiatorPerformEffect;
+
+    [DataField]
     public SoundSpecifier? Sound;
 
-    [DataField(required: true)]
-    public LocId AttemptSelfMessage;
+    [DataField]
+    public LocId? AttemptSelfMessage;
 
-    [DataField(required: true)]
-    public LocId AttemptOthersMessage;
+    [DataField]
+    public LocId? AttemptOthersMessage;
 
     [DataField(required: true)]
     public LocId InitiatorMessage;
@@ -47,6 +50,12 @@ public sealed partial class HandEmotePrototype : IPrototype
 
     [DataField]
     public bool ResponderLunge = true;
+
+    [DataField]
+    public bool RequiresConsent = true;
+
+    [DataField]
+    public bool Fallback;
 
     [DataField]
     public EntityWhitelist? TargetWhitelist;

@@ -1,4 +1,5 @@
 using System.Numerics;
+using Content.Client.ADT.Shuttles.Systems;
 using Content.Shared.Light.Components;
 using Content.Shared.Light.EntitySystems;
 using Content.Shared.Maps;
@@ -58,6 +59,7 @@ public sealed partial class RoofOverlay : Overlay
 
         _grids.Clear();
         _mapSystem.FindGridsIntersecting(args.MapId, bounds, ref _grids, approx: true, includeMap: true);
+        _entManager.System<ADTGridCloakSystem>().RemoveHiddenGrids(_grids, eye); // ADT-Tweak
         var lightScale = viewport.LightRenderTarget.Size / (Vector2) viewport.Size;
         var scale = viewport.RenderScale / (Vector2.One / lightScale);
 

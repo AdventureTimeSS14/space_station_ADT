@@ -79,3 +79,9 @@
   - type: Construction
     graph: makeshiftstunprod
     node: msstunprod
+  # ADT tweak start
+  - type: MeleeBlacklist
+    blacklist:
+      tags:
+      - ADTBatonBlocker
+  # ADT tweak end

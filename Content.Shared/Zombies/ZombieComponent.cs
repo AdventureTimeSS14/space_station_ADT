@@ -20,7 +20,7 @@ public sealed partial class ZombieComponent : Component
     /// The baseline infection chance you have if you have no protective gear
     /// </summary>
     [DataField]
-    public float BaseZombieInfectionChance = 0.75f;
+    public float BaseZombieInfectionChance = 0.5f; // ADT-Tweak
 
     /// <summary>
     /// The minimum infection chance possible. This is simply to prevent

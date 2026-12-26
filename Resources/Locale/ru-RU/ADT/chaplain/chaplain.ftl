@@ -39,3 +39,8 @@ chaplain-relic-required = Без святого креста вы бессиль
 
 reagent-comp-condition-chaplain = священник
 unholy-ward-examine = [color=gold]Освящённый доспех ослабляет удары нечисти, пока на носителе святой крест.[/color]
+reagent-effect-guidebook-holy-damage =
+    { $chance ->
+        [1] Наносит
+       *[other] наносят
+    } нечисти { $amount } единиц святого урона

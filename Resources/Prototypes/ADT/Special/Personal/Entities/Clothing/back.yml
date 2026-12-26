@@ -52,3 +52,25 @@
     sprite: ADT/Special/Personal/Darkiich/erich_satchel.rsi
   - type: Clothing
     sprite: ADT/Special/Personal/Darkiich/erich_satchel.rsi
+
+#Renkot
+- type: entity
+  parent: ADTSponsorClothingBackpackSatchel
+  id: ADTClothingBackpackRenkotSatchel
+  suffix: Personal, Renkot
+  name: book of retribution
+  description: book of retribution
+  components:
+  - type: Sprite
+    sprite: ADT/Special/Personal/Renkot/renkot_book_backpack.rsi
+
+#sad_boi1337
+- type: entity
+  parent: ClothingBackpack
+  id: ADTClothingBackpackSadBoi
+  suffix: Personal, sad_boi1337
+  name: sadboi backpack
+  description: sadboi backpack
+  components:
+  - type: Sprite
+    sprite: ADT/Special/Personal/SadBoi1337/sadboi_backpack.rsi

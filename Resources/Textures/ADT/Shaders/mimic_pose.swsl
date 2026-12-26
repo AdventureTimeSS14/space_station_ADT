@@ -1,0 +1,12 @@
+uniform sampler2D mimicSource;
+
+void fragment() {
+    highp vec4 pose = texture2D(TEXTURE, UV);
+    highp vec2 pixel = floor(pose.xy * 255.0 + vec2(0.5));
+    highp vec2 sourceUV = vec2(pixel.x + 0.5, 127.5 - pixel.y) / 128.0;
+    highp vec4 color = zTextureSpec(mimicSource, sourceUV);
+
+    color.rgb /= max(color.a, 0.001);
+    color.a *= step(0.01, pose.a);
+    COLOR = color;
+}

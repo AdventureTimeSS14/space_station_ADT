@@ -110,12 +110,17 @@
   - BaseSpeciesMobOrganic
   id: MobFelinid
   components:
+  - type: ADTBloodType
+    species: Human
   - type: Satiation
     satiations:
       Hunger:
         prototype: ADTFelinidHunger
       Thirst:
         prototype: NormalSatiationThirst
+  - type: Strength
+    baseLevel: ADTStrengthWeak
+    maxLevel: ADTStrengthStrong
   - type: Respirator
     damage:
       types:
@@ -180,6 +185,7 @@
       48: 0.85
       64: 0.65
   - type: Bloodstream
+    maxBleedAmount: 6
     bloodReferenceSolution:
       reagents:
       - ReagentId: Blood

@@ -25,4 +25,7 @@ public sealed partial class RustSpreaderComponent : Component
 
     [DataField]
     public EntProtoId TileRune = "TileHereticRustRune";
+
+    [ViewVariables]
+    public EntityUid? Source;
 }

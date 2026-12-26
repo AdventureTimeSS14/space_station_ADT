@@ -25,7 +25,8 @@ public sealed class DamageOverTimeSystem : EntitySystem
             component.NextTickTime = currentTime + component.Interval;
             _damageSys.TryChangeDamage(uid,
                 component.Damage * component.Multiplier,
-                ignoreResistances: component.IgnoreResistances);
+                ignoreResistances: component.IgnoreResistances,
+                interruptsDoAfters: false);
             component.Multiplier += component.MultiplierIncrease;
             Dirty(uid, component);
         }

@@ -1,19 +1,23 @@
 - type: cargoProduct
   id: ADTArmoryHeavySMG
+  corporation: ADTCybersun
+  requiredReputationLevel: 1
   icon:
     sprite: Objects/Weapons/Guns/SMGs/drozd.rsi
     state: icon
   product: ADTCrateArmoryHeavySMG
-  cost: 7500
+  cost: 18000
   category: cargoproduct-category-name-armory
   group: market
 
 - type: cargoProduct
   id: ADTArmoryLaserPistol
+  corporation: ADTNanotrasen
+  requiredReputationLevel: 1
   icon:
     sprite: ADT/Objects/Weapons/Guns/Battery/sec_laser_pistol.rsi
     state: icon
-  product: ADTCrateArmoryLaserPistol
-  cost: 3800
+  product: ADTCrateNanotrasenLaserSecPistol
+  cost: 14000
   category: cargoproduct-category-name-armory
   group: market

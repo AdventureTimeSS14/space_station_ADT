@@ -131,7 +131,7 @@ public sealed class RustSpreaderSystem : EntitySystem
 
                 foreach (var ent in toRust)
                 {
-                    _ability.TryMakeRustWall(ent);
+                    _ability.TryMakeRustWall(ent, null, null, spreader.Source);
                 }
 
                 for (var j = 0; j < 4; j++)
@@ -150,7 +150,7 @@ public sealed class RustSpreaderSystem : EntitySystem
                 var tileDef = (ContentTileDefinition) _tileDefinitionManager[tile.Tile.TypeId];
 
                 if (_ability.CanRustTile(tileDef))
-                    _ability.MakeRustTile(tile.GridUid, mapGrid, tile, spreader.TileRune);
+                    _ability.MakeRustTile(tile.GridUid, mapGrid, tile, spreader.TileRune, spreader.Source);
             }
 
             if (spreader.TilesToRust.Count > 0)

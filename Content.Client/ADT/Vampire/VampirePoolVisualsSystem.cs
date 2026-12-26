@@ -4,7 +4,7 @@ using Robust.Client.GameObjects;
 
 namespace Content.Client.ADT.Vampire;
 
-public sealed class VampirePoolVisualsSystem : EntitySystem
+public sealed partial class VampirePoolVisualsSystem : EntitySystem
 {
     [Dependency] private AnimationPlayerSystem _animation = default!;
     [Dependency] private SpriteSystem _sprite = default!;

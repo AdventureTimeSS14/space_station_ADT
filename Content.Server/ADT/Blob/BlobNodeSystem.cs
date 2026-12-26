@@ -154,11 +154,11 @@ public sealed class BlobNodeSystem : EntitySystem
         switch (chemType)
         {
             case BlobChemType.SinewyTendons:
-                return 2.5f;
+                return 3.2f;
             case BlobChemType.ChainCoating:
-                return 6.0f;
+                return 7.5f;
             default:
-                return 4.0f;
+                return 5.0f;
         }
     }
 

@@ -274,3 +274,16 @@
   - type: Tag
     tags:
     - Defibrillator
+
+#sad_boi1337
+- type: entity
+  parent: BookBase
+  id: ADTBookSadBoi
+  name: sadboi book
+  description: sadboi book
+  suffix: Personal, sad_boi1337
+  components:
+  - type: Sprite
+    sprite: ADT/Special/Personal/SadBoi1337/sadboi_book.rsi
+    layers:
+    - state: icon

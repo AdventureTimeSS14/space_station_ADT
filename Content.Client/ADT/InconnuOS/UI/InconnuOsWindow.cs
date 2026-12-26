@@ -19,6 +19,7 @@ public sealed class InconnuOsWindow : DefaultWindow
         IResourceCache cache,
         IGameTiming timing,
         IEntityManager entities,
+        EntityUid owner,
         OsAppRegistry registry,
         ADTOsBuiState state,
         OsSession? session)
@@ -26,7 +27,7 @@ public sealed class InconnuOsWindow : DefaultWindow
         MinSize = new Vector2(760f, 520f);
         SetSize = new Vector2(1040f, 700f);
 
-        _root = new OsRoot(prototypes, cache, timing, entities, registry, state, session)
+        _root = new OsRoot(prototypes, cache, timing, entities, owner, registry, state, session)
         {
             HorizontalExpand = true,
             VerticalExpand = true,

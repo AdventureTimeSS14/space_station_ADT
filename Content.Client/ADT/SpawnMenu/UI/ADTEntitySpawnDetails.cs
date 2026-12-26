@@ -8,7 +8,7 @@ using Robust.Shared.Utility;
 
 namespace Content.Client.ADT.SpawnMenu.UI;
 
-public sealed class ADTEntitySpawnDetails : BoxContainer
+public sealed partial class ADTEntitySpawnDetails : BoxContainer
 {
     [Dependency] private IClipboardManager _clipboard = default!;
 

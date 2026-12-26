@@ -28,6 +28,9 @@ using Content.Shared.Weapons.Melee;
 using Robust.Shared.Prototypes;
 using Content.Shared.Weapons.Melee.Events;
 using Robust.Shared.Audio;
+using Content.Shared.StatusEffectNew;
+using Content.Shared.Eye.Blinding.Systems;
+using Content.Shared.ADT.Eye;
 
 namespace Content.Shared.ADT.MartialArts;
 
@@ -112,6 +115,7 @@ public partial class SharedMartialArtsSystem
         knockdownTime *= ev.Value;
 
         _stun.TryKnockdown(target, knockdownTime, true, true, proto.DropItems);
+        _stamina.TakeStaminaDamage(target, proto.StaminaDamage);
         DoDamage(ent, target, proto.DamageType, proto.ExtraDamage, out _);
 
         if (TryComp<PullableComponent>(target, out var pullable))
@@ -135,6 +139,7 @@ public partial class SharedMartialArtsSystem
             return;
         }
 
+        _stun.RefreshKnockdownTime(target, TimeSpan.FromSeconds(proto.ParalyzeTime));
         _stamina.TakeStaminaDamage(target, proto.StaminaDamage);
         DoDamage(ent, target, proto.DamageType, proto.ExtraDamage, out _);
 
@@ -146,29 +151,48 @@ public partial class SharedMartialArtsSystem
     private void OnJudoEyeGouge(Entity<CanPerformComboComponent> ent, ref JudoEyeGougePerformedEvent args)
     {
         if (!_proto.TryIndex(ent.Comp.BeingPerformed, out var proto)
-            || !TryUseMartialArt(ent, proto, out var target, out _)
-            || !TryComp(target, out StatusEffectsComponent? status))
+            || !TryUseMartialArt(ent, proto, out var target, out _))
             return;
 
         DoDamage(ent, target, proto.DamageType, proto.ExtraDamage, out _);
 
-        var flashAttempt = new FlashAttemptEvent(target, ent.Owner, null);
-        RaiseLocalEvent(target, ref flashAttempt, true);
+        ApplyStackingBlur(target, args.BlurEffect, args.BlurDuration, args.MaxBlurDuration, args.BlurMagnitude);
 
-        if (!flashAttempt.Cancelled)
-        {
-            _status.TryAddStatusEffect<BlurryVisionComponent>(target,
-                "BlurryVision",
-                TimeSpan.FromSeconds(args.BlindDuration),
-                true,
-                status);
-
-            _blindable.AdjustEyeDamage((target, null), args.EyeDamageAmount);
-        }
+        _newStatus.TrySetStatusEffectDuration(
+            target,
+            BlindnessSystem.BlindingStatusEffect,
+            TimeSpan.FromSeconds(MathF.Max(0f, args.BlindDuration)));
 
         _audio.PlayPvs(new SoundPathSpecifier("/Audio/Weapons/genhit3.ogg"), target);
         ComboPopup(ent, target, proto.Name);
         ent.Comp.LastAttacks.Clear();
+    }
+
+    private void ApplyStackingBlur(EntityUid target, EntProtoId effect, float addSeconds, float maxSeconds, float magnitude)
+    {
+        var add = TimeSpan.FromSeconds(MathF.Max(0f, addSeconds));
+        var max = TimeSpan.FromSeconds(MathF.Max((float) add.TotalSeconds, maxSeconds));
+
+        var remaining = TimeSpan.Zero;
+        if (_newStatus.TryGetTime(target, effect, out var blurTime)
+            && blurTime.EndEffectTime is { } endTime
+            && endTime > _timing.CurTime)
+        {
+            remaining = endTime - _timing.CurTime;
+        }
+
+        var duration = remaining + add;
+        if (duration > max)
+            duration = max;
+
+        _newStatus.TrySetStatusEffectDuration(target, effect, duration);
+
+        if (_newStatus.TryGetStatusEffect(target, effect, out var blurEffect)
+            && TryComp(blurEffect.Value, out ADTBlurryVisionStatusEffectComponent? blur))
+        {
+            blur.Blur = Math.Clamp(magnitude, 0f, BlurryVisionComponent.MaxMagnitude);
+            Dirty(blurEffect.Value, blur);
+        }
     }
 
     private void OnJudoNageWaza(Entity<CanPerformComboComponent> ent, ref JudoNageWazaPerformedEvent args)
@@ -177,26 +201,25 @@ public partial class SharedMartialArtsSystem
             || !TryUseMartialArt(ent, proto, out var target, out _))
             return;
 
-        if (!TryComp<PullerComponent>(target, out var targetPuller)
-            || targetPuller.Pulling != ent.Owner)
-        {
-            _popupSystem.PopupEntity(Loc.GetString("martial-arts-fail-not-grabbed"), ent, ent);
-            ent.Comp.LastAttacks.Clear();
-            return;
-        }
-
-        if (TryComp<PullableComponent>(ent, out var selfPullable))
-            _pulling.TryStopPull(ent, selfPullable, target, true);
-
         var mapPos = _transform.GetMapCoordinates(ent).Position;
         var hitPos = _transform.GetMapCoordinates(target).Position;
-        var dir = hitPos - mapPos;
+        var dir = mapPos - hitPos;
 
-        if (TryComp<PullableComponent>(target, out var targetPullable))
+        if (TryComp<PullerComponent>(target, out var targetPuller)
+            && targetPuller.Pulling == ent.Owner
+            && TryComp<PullableComponent>(ent, out var selfPullable))
+        {
+            _pulling.TryStopPull(ent, selfPullable, target, true);
+        }
+
+        if (TryComp<PullableComponent>(target, out var targetPullable)
+            && targetPullable.Puller == ent.Owner)
             _pulling.TryStopPull(target, targetPullable, ent, true);
 
-        _grabThrown.Throw(target, ent, dir, proto.ThrownSpeed, behavior: proto.DropItems);
         DoDamage(ent, target, proto.DamageType, proto.ExtraDamage, out _);
+        _stamina.TakeStaminaDamage(target, proto.StaminaDamage, source: ent);
+        _stun.TryKnockdown(target, TimeSpan.FromSeconds(proto.ParalyzeTime), true, true, proto.DropItems);
+        _grabThrown.Throw(target, ent, dir, proto.ThrownSpeed, behavior: proto.DropItems);
 
         _audio.PlayPvs(new SoundPathSpecifier("/Audio/Weapons/genhit3.ogg"), target);
         ComboPopup(ent, target, proto.Name);

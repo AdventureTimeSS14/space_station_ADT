@@ -205,14 +205,6 @@
     state: enthrall
 
 - type: entity
-  id: GuidebookVampireCommune
-  categories: [ HideSpawnMenu ]
-  components:
-  - type: Sprite
-    sprite: ADT/Vampire/Interface/Actions/actions_vampire.rsi
-    state: communication
-
-- type: entity
   id: GuidebookVampirePacify
   categories: [ HideSpawnMenu ]
   components:
