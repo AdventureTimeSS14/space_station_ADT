@@ -17,7 +17,7 @@ using Robust.Shared.Timing;
 
 namespace Content.Shared.ADT.DeliveryPortal;
 
-public sealed class ADTDeliveryPortalSystem : EntitySystem
+public sealed partial class ADTDeliveryPortalSystem : EntitySystem
 {
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private INetManager _net = default!;
@@ -80,14 +80,22 @@ public sealed class ADTDeliveryPortalSystem : EntitySystem
         var destination = _transform.GetMoverCoordinates(target);
         var hasSpot = TryFindSpot(destination, out var spot);
 
-        var uid = Spawn(proto, spot);
-        var portal = EnsureComp<ADTDeliveryPortalComponent>(uid);
-        portal.Items = new List<EntProtoId>(items);
+        var uid = OpenPortalAt(proto, spot, items, hasSpot);
+        var portal = Comp<ADTDeliveryPortalComponent>(uid);
         portal.Target = target;
         portal.Destination = destination;
+
+        return uid;
+    }
+
+    public EntityUid OpenPortalAt(EntProtoId proto, EntityCoordinates spot, IEnumerable<EntProtoId> items, bool canCollide = false)
+    {
+        var uid = SpawnAttachedTo(proto, spot);
+        var portal = EnsureComp<ADTDeliveryPortalComponent>(uid);
+        portal.Items = new List<EntProtoId>(items);
         portal.NextEject = _timing.CurTime + portal.OpenDelay;
 
-        if (!hasSpot)
+        if (!canCollide)
             _physics.SetCanCollide(uid, false);
 
         return uid;
@@ -159,7 +167,7 @@ public sealed class ADTDeliveryPortalSystem : EntitySystem
 
     private void Eject(Entity<ADTDeliveryPortalComponent> portal, EntProtoId proto)
     {
-        var item = Spawn(proto, Transform(portal).Coordinates);
+        var item = SpawnAttachedTo(proto, Transform(portal).Coordinates);
 
         var ev = new ADTDeliveryPortalEjectEvent(item);
         RaiseLocalEvent(portal, ref ev);
@@ -167,8 +175,16 @@ public sealed class ADTDeliveryPortalSystem : EntitySystem
         if (portal.Comp.EjectSound != null)
             _audio.PlayPvs(portal.Comp.EjectSound, portal);
 
-        if (Transform(item).Anchored)
+        if (TerminatingOrDeleted(item) || Transform(item).Anchored)
             return;
+
+        if (portal.Comp.Target is not { } target)
+        {
+            if (!_gravity.IsWeightless(item))
+                _throwing.TryThrow(item, _random.NextAngle().ToVec() * portal.Comp.ScatterDistance, portal.Comp.ThrowSpeed, compensateFriction: true, recoil: false);
+
+            return;
+        }
 
         if (_gravity.IsWeightless(item))
         {
@@ -176,7 +192,7 @@ public sealed class ADTDeliveryPortalSystem : EntitySystem
             return;
         }
 
-        var destination = portal.Comp.Target is { } target && !TerminatingOrDeleted(target)
+        var destination = !TerminatingOrDeleted(target)
             ? _transform.GetMoverCoordinates(target)
             : portal.Comp.Destination;
 
