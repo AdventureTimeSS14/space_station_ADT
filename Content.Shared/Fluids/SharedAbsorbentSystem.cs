@@ -109,6 +109,10 @@ public abstract partial class SharedAbsorbentSystem : EntitySystem
             || !absorbEnt.Comp.UseAbsorberSolution)
             return;
 
+        // ADT-Tweak
+        if (TryDrainableInteract((absorbEnt.Owner, absorbEnt.Comp, useDelay), absorberSoln.Value, user, target))
+            return;
+
         // If it's refillable try to transfer
         TryRefillableInteract((absorbEnt.Owner, absorbEnt.Comp, useDelay), absorberSoln.Value, user, target);
     }
