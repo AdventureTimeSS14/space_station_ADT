@@ -1,0 +1,176 @@
+- type: cargoBounty
+  id: ADTBountyCybersunRifleFeedSystems
+  reward: 4000
+  description: adt-cargo-bounty-cybersun-rifle-feed-systems-description
+  entries:
+  - name: adt-cargo-bounty-cybersun-item-rifle-magazine
+    amount: 4
+    whitelist:
+      requireAll: true
+      tags:
+      - MagazineRifle
+      components:
+      - BallisticAmmoProvider
+
+- type: cargoBounty
+  id: ADTBountyCybersunCloseQuartersFeeds
+  reward: 4500
+  description: adt-cargo-bounty-cybersun-close-quarters-feeds-description
+  entries:
+  - name: adt-cargo-bounty-cybersun-item-pistol-magazine
+    amount: 2
+    whitelist:
+      tags:
+      - MagazinePistol
+    blacklist:
+      tags:
+      - MagazinePistolSubMachineGun
+  - name: adt-cargo-bounty-cybersun-item-smg-magazine
+    amount: 3
+    whitelist:
+      tags:
+      - MagazinePistolSubMachineGun
+
+- type: cargoBounty
+  id: ADTBountyCybersunMixedCaliberFeeds
+  reward: 3500
+  description: adt-cargo-bounty-cybersun-mixed-caliber-feeds-description
+  entries:
+  - name: adt-cargo-bounty-cybersun-item-light-rifle-magazine
+    amount: 2
+    whitelist:
+      tags:
+      - MagazineLightRifle
+  - name: adt-cargo-bounty-cybersun-item-magnum-speedloader
+    amount: 2
+    whitelist:
+      tags:
+      - SpeedLoaderMagnum
+
+- type: cargoBounty
+  id: ADTBountyCybersunShotgunTrials
+  reward: 17000
+  description: adt-cargo-bounty-cybersun-shotgun-trials-description
+  entries:
+  - name: adt-cargo-bounty-cybersun-item-kammerer
+    amount: 2
+    whitelist:
+      tags:
+      - WeaponShotgunKammerer
+  - name: adt-cargo-bounty-cybersun-item-shotgun-shell
+    amount: 3
+    whitelist:
+      tags:
+      - ShellShotgun
+
+- type: cargoBounty
+  id: ADTBountyCybersunNonlethalEvaluation
+  reward: 4000
+  description: adt-cargo-bounty-cybersun-nonlethal-evaluation-description
+  entries:
+  - name: adt-cargo-bounty-cybersun-item-stunbaton
+    amount: 2
+    whitelist:
+      tags:
+      - Stunbaton
+  - name: adt-cargo-bounty-cybersun-item-handheld-flash
+    amount: 2
+    whitelist:
+      requireAll: true
+      components:
+      - Flash
+      - Item
+    blacklist:
+      tags:
+      - Stunbaton
+      components:
+      - FlashOnTrigger
+
+- type: cargoBounty
+  id: ADTBountyCybersunRemoteTriggerArrays
+  reward: 4000
+  description: adt-cargo-bounty-cybersun-remote-trigger-arrays-description
+  entries:
+  - name: adt-cargo-bounty-cybersun-item-remote-signaller
+    amount: 2
+    whitelist:
+      tags:
+      - RemoteSignaller
+  - name: adt-cargo-bounty-cybersun-item-signal-trigger
+    amount: 2
+    whitelist:
+      tags:
+      - SignalTrigger
+
+- type: cargoBounty
+  id: ADTBountyCybersunVoiceControlTrials
+  reward: 6000
+  description: adt-cargo-bounty-cybersun-voice-control-trials-description
+  entries:
+  - name: adt-cargo-bounty-cybersun-item-voice-trigger
+    amount: 2
+    whitelist:
+      tags:
+      - VoiceTrigger
+  - name: adt-cargo-bounty-cybersun-item-remote-signaller
+    amount: 3
+    whitelist:
+      tags:
+      - RemoteSignaller
+
+- type: cargoBounty
+  id: ADTBountyCybersunSentryInterfaces
+  reward: 8000
+  description: adt-cargo-bounty-cybersun-sentry-interfaces-description
+  entries:
+  - name: adt-cargo-bounty-cybersun-item-turret-control-electronics
+    amount: 2
+    whitelist:
+      tags:
+      - TurretControlElectronics
+  - name: adt-cargo-bounty-cybersun-item-security-hud
+    amount: 2
+    whitelist:
+      tags:
+      - HudSecurity
+
+- type: cargoBounty
+  id: ADTBountyCybersunReceiverFabrication
+  reward: 5000
+  description: adt-cargo-bounty-cybersun-receiver-fabrication-description
+  entries:
+  - name: adt-cargo-bounty-cybersun-item-modular-receiver
+    amount: 2
+    whitelist:
+      tags:
+      - ModularReceiver
+  - name: adt-cargo-bounty-cybersun-item-rifle-stock
+    amount: 2
+    whitelist:
+      tags:
+      - RifleStock
+
+- type: cargoBounty
+  id: ADTBountyCybersunPayloadEngineering
+  reward: 13000
+  description: adt-cargo-bounty-cybersun-payload-engineering-description
+  entries:
+  - name: adt-cargo-bounty-cybersun-item-explosive-payload
+    amount: 2
+    whitelist:
+      requireAll: true
+      tags:
+      - Payload
+      components:
+      - Explosive
+      - Item
+    blacklist:
+      components:
+      - ChemicalPayload
+  - name: adt-cargo-bounty-cybersun-item-chemical-payload
+    amount: 2
+    whitelist:
+      requireAll: true
+      components:
+      - ChemicalPayload
+      - Item

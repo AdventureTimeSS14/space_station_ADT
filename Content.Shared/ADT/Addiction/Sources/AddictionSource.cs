@@ -15,13 +15,27 @@ namespace Content.Shared.ADT.Addiction.Sources;
 [ImplicitDataDefinitionForInheritors, UsedImplicitly(ImplicitUseTargetFlags.WithInheritors)]
 public abstract partial class AddictionSource
 {
+    [DataField]
+    public float GainMultiplier = 1f;
+
+    public abstract int Specificity { get; }
+
     public abstract bool Matches(ReagentId reagent, ReagentPrototype? proto);
+}
+
+public static class AddictionSpecificity
+{
+    public const int Parent = 0;
+    public const int Group = 1;
+    public const int Reagent = 2;
 }
 
 public sealed partial class AddictionReagentSource : AddictionSource
 {
     [DataField(required: true)]
     public ProtoId<ReagentPrototype> Reagent;
+
+    public override int Specificity => AddictionSpecificity.Reagent;
 
     public override bool Matches(ReagentId reagent, ReagentPrototype? proto)
         => reagent.Prototype == Reagent.Id;
@@ -35,6 +49,8 @@ public sealed partial class AddictionReagentGroupSource : AddictionSource
     [DataField(required: true)]
     public string Group = string.Empty;
 
+    public override int Specificity => AddictionSpecificity.Group;
+
     public override bool Matches(ReagentId reagent, ReagentPrototype? proto)
         => proto != null && proto.Group == Group;
 }
@@ -46,6 +62,8 @@ public sealed partial class AddictionReagentParentSource : AddictionSource
 {
     [DataField(required: true)]
     public string Parent = string.Empty;
+
+    public override int Specificity => AddictionSpecificity.Parent;
 
     public override bool Matches(ReagentId reagent, ReagentPrototype? proto)
         => proto?.Parents != null && proto.Parents.Contains(Parent);

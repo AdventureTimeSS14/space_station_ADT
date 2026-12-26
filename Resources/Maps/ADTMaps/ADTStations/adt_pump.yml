@@ -1661,24 +1661,6 @@ entities:
     - type: Transform
       parent: 2
       pos: -9.53783,72.3593
-- proto: ActionToggleBlock
-  entities:
-  - uid: 5
-    mapInit: true
-    paused: true
-    components:
-    - type: Transform
-      parent: 4
-    - type: Action
-      container: 4
-  - uid: 7
-    mapInit: true
-    paused: true
-    components:
-    - type: Transform
-      parent: 6
-    - type: Action
-      container: 6
 - proto: ADTAnts1
   entities:
   - uid: 8
@@ -63955,14 +63937,6 @@ entities:
     - type: Transform
       parent: 2
       pos: -52.676285,60.38582
-    - type: Blocking
-      blockingToggleActionEntity: 7
-    - type: ActionsContainer
-    - type: ContainerContainer
-      containers:
-        actions: !type:Container
-          ents:
-          - 7
   - uid: 7776
     components:
     - type: Transform

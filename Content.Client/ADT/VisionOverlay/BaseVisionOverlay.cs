@@ -1,3 +1,4 @@
+using Content.Shared.Eye.Blinding.Components;
 using Robust.Client.Graphics;
 using Robust.Client.Player;
 using Robust.Shared.Enums;
@@ -30,6 +31,9 @@ public abstract partial class BaseVisionOverlay : Robust.Client.Graphics.Overlay
             return false;
 
         if (args.Viewport.Eye != eyeComp.Eye)
+            return false;
+
+        if (_entityManager.TryGetComponent(_playerManager.LocalEntity, out BlindableComponent? blindable) && blindable.IsBlind)
             return false;
 
         return _playerManager.LocalSession?.AttachedEntity != null;

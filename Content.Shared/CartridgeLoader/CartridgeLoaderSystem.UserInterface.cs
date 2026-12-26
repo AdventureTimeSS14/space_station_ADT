@@ -17,7 +17,8 @@ public sealed partial class CartridgeLoaderSystem
                 DeactivateProgram(ent, cartridge);
                 break;
             case CartridgeUiMessageAction.Install:
-                InstallCartridge(ent, cartridge);
+                if (ent.Comp.CartridgeSlot.Item == cartridge) // ADT-Tweak
+                    InstallCartridge(ent, cartridge);
                 break;
             case CartridgeUiMessageAction.Uninstall:
                 UninstallProgram(ent, cartridge);

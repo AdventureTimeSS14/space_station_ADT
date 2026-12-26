@@ -1,0 +1,124 @@
+- type: cargoBounty
+  id: ADTBountyBioTechModsuits
+  reward: 15000
+  description: adt-cargo-bounty-biotech-modsuits-description
+  entries:
+  - name: adt-cargo-bounty-biotech-item-modsuit
+    amount: 3
+    whitelist:
+      components:
+      - ModSuit
+
+- type: cargoBounty
+  id: ADTBountyBioTechMmi
+  reward: 5000
+  description: adt-cargo-bounty-biotech-mmi-description
+  entries:
+  - name: adt-cargo-bounty-biotech-item-mmi
+    amount: 3
+    whitelist:
+      components:
+      - MMI
+
+- type: cargoBounty
+  id: ADTBountyBioTechRemoteBrains
+  reward: 15000
+  description: adt-cargo-bounty-biotech-remote-brains-description
+  entries:
+  - name: adt-cargo-bounty-biotech-item-remote-brain
+    amount: 2
+    whitelist:
+      components:
+      - AiRemoteBrain
+
+- type: cargoBounty
+  id: ADTBountyBioTechBorgEquipment
+  reward: 5000
+  description: adt-cargo-bounty-biotech-borg-equipment-description
+  entries:
+  - name: adt-cargo-bounty-biotech-item-borg-module
+    amount: 2
+    whitelist:
+      components:
+      - BorgModule
+  - name: adt-cargo-bounty-biotech-item-proximity-sensor
+    amount: 2
+    whitelist:
+      tags:
+      - ProximitySensor
+
+- type: cargoBounty
+  id: ADTBountyBioTechSensorAssemblies
+  reward: 3500
+  description: adt-cargo-bounty-biotech-sensor-assemblies-description
+  entries:
+  - name: adt-cargo-bounty-biotech-item-proximity-sensor
+    amount: 3
+    whitelist:
+      tags:
+      - ProximitySensor
+  - name: adt-cargo-bounty-biotech-item-micro-manipulator
+    amount: 2
+    whitelist:
+      tags:
+      - ADTMicroManipulatorStockPart
+
+- type: cargoBounty
+  id: ADTBountyBioTechHonkerControllers
+  reward: 10000
+  description: adt-cargo-bounty-biotech-honker-controllers-description
+  entries:
+  - name: adt-cargo-bounty-biotech-item-honker-controller
+    amount: 2
+    whitelist:
+      tags:
+      - HonkerCentralControlModule
+
+- type: cargoBounty
+  id: ADTBountyBioTechRipleyControllers
+  reward: 10000
+  description: adt-cargo-bounty-biotech-ripley-controllers-description
+  entries:
+  - name: adt-cargo-bounty-biotech-item-ripley-controller
+    amount: 3
+    whitelist:
+      tags:
+      - RipleyCentralControlModule
+
+- type: cargoBounty
+  id: ADTBountyBioTechRipleyPeripherals
+  reward: 10000
+  description: adt-cargo-bounty-biotech-ripley-peripherals-description
+  entries:
+  - name: adt-cargo-bounty-biotech-item-ripley-peripherals
+    amount: 3
+    whitelist:
+      tags:
+      - RipleyPeripheralsControlModule
+
+- type: cargoBounty
+  id: ADTBountyBioTechActuatorRefits
+  reward: 5000
+  description: adt-cargo-bounty-biotech-actuator-refits-description
+  entries:
+  - name: adt-cargo-bounty-biotech-item-micro-manipulator
+    amount: 3
+    whitelist:
+      tags:
+      - ADTMicroManipulatorStockPart
+  - name: adt-cargo-bounty-biotech-item-borg-module
+    amount: 2
+    whitelist:
+      components:
+      - BorgModule
+
+- type: cargoBounty
+  id: ADTBountyBioTechPicoServos
+  reward: 3000
+  description: adt-cargo-bounty-biotech-pico-servos-description
+  entries:
+  - name: adt-cargo-bounty-biotech-item-pico-servo
+    amount: 3
+    whitelist:
+      tags:
+      - ADTPicoServoStockPart

@@ -1,4 +1,5 @@
 using Content.Shared.ADT.Addiction; // ADT-Tweak
+using Content.Shared.ADT.BloodTypes;
 using Content.Shared.ADT.Virology;
 using Content.Shared.FixedPoint; // ADT-Tweak
 using Robust.Shared.Serialization;
@@ -34,8 +35,9 @@ public struct HealthAnalyzerUiState
     public List<(string ReagentId, FixedPoint2 Quantity)>? MetabolizingReagents; // ADT-Tweak - list of metabolizing reagents inside scanned user
     public List<AddictionInfo>? Addictions; // ADT-Tweak - list of addictions inside scanned user
     public List<ADTDiseaseInfo>? Diseases; // ADT-Tweak
+    public ADTBloodTypeData? BloodType; // ADT-Tweak
 
-    public HealthAnalyzerUiState(NetEntity? targetEntity, float temperature, float bloodLevel, bool? scanMode, bool? bleeding, bool? unrevivable, List<(string ReagentId, FixedPoint2 Quantity)>? metabolizingReagents = null, List<AddictionInfo>? addictions = null, List<ADTDiseaseInfo>? diseases = null) // Starlight - added metabolizingReagents parameter
+    public HealthAnalyzerUiState(NetEntity? targetEntity, float temperature, float bloodLevel, bool? scanMode, bool? bleeding, bool? unrevivable, List<(string ReagentId, FixedPoint2 Quantity)>? metabolizingReagents = null, List<AddictionInfo>? addictions = null, List<ADTDiseaseInfo>? diseases = null, ADTBloodTypeData? bloodType = null) // Starlight - added metabolizingReagents parameter
     {
         TargetEntity = targetEntity;
         Temperature = temperature;
@@ -46,5 +48,6 @@ public struct HealthAnalyzerUiState
         MetabolizingReagents = metabolizingReagents; // ADT-Tweak
         Addictions = addictions; // ADT-Tweak
         Diseases = diseases; // ADT-Tweak
+        BloodType = bloodType; // ADT-Tweak
     }
 }

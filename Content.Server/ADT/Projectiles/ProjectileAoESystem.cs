@@ -12,6 +12,7 @@ using Content.Shared.ADT.Projectiles;
 using Content.Shared.Damage.Components;
 using Content.Shared.Damage.Systems;
 using Content.Shared.Projectiles;
+using Robust.Shared.Spawners;
 
 namespace Content.Server.ADT.Projectiles;
 
@@ -24,6 +25,26 @@ public sealed partial class ProjectileAoESystem : EntitySystem
     {
         base.Initialize();
         SubscribeLocalEvent<ProjectileAoEComponent, ProjectileHitEvent>(OnProjectileHit);
+        SubscribeLocalEvent<ProjectileAoEComponent, TimedDespawnEvent>(OnDespawn);
+    }
+
+    private void OnDespawn(Entity<ProjectileAoEComponent> ent, ref TimedDespawnEvent args)
+    {
+        if (!ent.Comp.ExplodeOnDespawn || !TryComp<ProjectileComponent>(ent, out var projectile))
+            return;
+
+        var coords = Transform(ent).Coordinates;
+        if (ent.Comp.DespawnEffect is { } effect)
+            Spawn(effect, coords);
+
+        var shooter = projectile.Shooter;
+        foreach (var target in _lookup.GetEntitiesInRange<DamageableComponent>(coords, ent.Comp.DamageRadius))
+        {
+            if (target.Owner == shooter)
+                continue;
+
+            _damage.TryChangeDamage(target.Owner, projectile.Damage * ent.Comp.DamageMultiplier, origin: shooter);
+        }
     }
 
     private void OnProjectileHit(EntityUid entity, ProjectileAoEComponent component, ref ProjectileHitEvent ev)

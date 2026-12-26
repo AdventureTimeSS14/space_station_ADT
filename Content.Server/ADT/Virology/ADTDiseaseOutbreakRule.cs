@@ -143,7 +143,7 @@ public sealed class ADTDiseaseOutbreakRule : StationEventSystem<ADTDiseaseOutbre
     {
         foreach (var disease in carrier.Diseases)
         {
-            if (!_proto.TryIndex(disease.Prototype, out var proto) || !proto.IsVirus)
+            if (!_proto.TryIndex(disease.Prototype, out var proto) || !proto.IsVirus || !proto.Announce)
                 continue;
 
             if (disease.Severity < minSeverity)

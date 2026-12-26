@@ -430,15 +430,15 @@
     - SpeedLoaderMagnum
     - ADTMagazineReactive30DrumHeavyShrapnel
 
-- type: startingGear
-  id: ADTSmugglerBossGearUranium
-  parent: ADTSmugglerBossGear
-  storage:
-    belt:
-    - CombatKnife
-    - ADTWeaponRevolverForged
-    - SpeedLoaderMagnum
-    - ADTMagazineReactive30DrumHeavyUranium
+# - type: startingGear
+#   id: ADTSmugglerBossGearUranium
+#   parent: ADTSmugglerBossGear
+#   storage:
+#     belt:
+#     - CombatKnife
+#     - ADTWeaponRevolverForged
+#     - SpeedLoaderMagnum
+#     - ADTMagazineReactive30DrumHeavyUranium
 
 - type: startingGear
   id: ADTSmugglerTraderGear

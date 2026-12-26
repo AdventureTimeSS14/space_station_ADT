@@ -7,6 +7,7 @@ using Content.Shared.Coordinates;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Systems;
 using Content.Shared.IdentityManagement;
+using Content.Shared.IdentityManagement.Components;
 using Content.Shared.Movement.Systems;
 using Content.Shared.Rotation;
 using Content.Shared.Standing;
@@ -33,6 +34,7 @@ public abstract class SharedShadowCloakSystem : EntitySystem
     [Dependency] private MovementSpeedModifierSystem _modifier = default!;
     [Dependency] private DamageableSystem _dmg = default!;
     [Dependency] private StandingStateSystem _standing = default!;
+    [Dependency] private IdentitySystem _identity = default!;
 
     private EntityQuery<ShadowCloakEntityComponent> _cloakQuery;
 
@@ -48,7 +50,7 @@ public abstract class SharedShadowCloakSystem : EntitySystem
         SubscribeLocalEvent<ShadowCloakedComponent, DamageChangedEvent>(OnDamageChanged);
         SubscribeLocalEvent<ShadowCloakedComponent, TransformSpeakerNameEvent>(OnTransformName);
         SubscribeLocalEvent<ShadowCloakedComponent, TryGetIdentityShortInfoEvent>(OnGetIdentity);
-        SubscribeLocalEvent<ShadowCloakedComponent, GetIdentityRepresentationEntityEvent>(OnGetIdentityEntity);
+        SubscribeLocalEvent<ShadowCloakedComponent, SeeIdentityAttemptEvent>(OnSeeIdentityAttempt);
         SubscribeLocalEvent<ShadowCloakedComponent, GetSpeechSoundEvent>(OnGetSpeechSound);
         SubscribeLocalEvent<ShadowCloakedComponent, GetEmoteSoundsEvent>(OnGetEmoteSound);
         SubscribeLocalEvent<ShadowCloakedComponent, GetBarkSourceEntityEvent>(OnGetBark);
@@ -105,10 +107,10 @@ public abstract class SharedShadowCloakSystem : EntitySystem
         args.SpeechSoundProtoId = cloak.Comp.SpeechSounds;
     }
 
-    private void OnGetIdentityEntity(Entity<ShadowCloakedComponent> ent, ref GetIdentityRepresentationEntityEvent args)
+    private void OnSeeIdentityAttempt(Entity<ShadowCloakedComponent> ent, ref SeeIdentityAttemptEvent args)
     {
         if (GetShadowCloakEntity(ent) is { } cloak)
-            args.Uid = cloak;
+            args.NameOverride = Name(cloak);
     }
 
     private void OnGetIdentity(Entity<ShadowCloakedComponent> ent, ref TryGetIdentityShortInfoEvent args)
@@ -224,6 +226,7 @@ public abstract class SharedShadowCloakSystem : EntitySystem
             return;
 
         Shutdown(ent);
+        _identity.QueueIdentityUpdate(ent);
 
         var xform = Transform(ent);
 
@@ -276,6 +279,8 @@ public abstract class SharedShadowCloakSystem : EntitySystem
         _appearance.SetData(cloakEntity,
             RotationVisuals.RotationState,
             _standing.IsDown(ent.Owner) ? RotationState.Horizontal : RotationState.Vertical);
+
+        _identity.QueueIdentityUpdate(ent);
     }
 
     private void ResetAbilityCooldown(EntityUid uid, TimeSpan cooldown)

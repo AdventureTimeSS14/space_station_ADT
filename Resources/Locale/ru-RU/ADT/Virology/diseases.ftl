@@ -258,3 +258,8 @@ adt-disease-loyalty-miss-hard-1 = Я не могу без { $name }!
 adt-disease-loyalty-miss-hard-2 = { $name }, прошу, вернитесь!
 adt-disease-loyalty-miss-dying-1 = Я умираю без { $name }!
 adt-disease-loyalty-miss-dying-2 = { $name }, умоляю, вернитесь! Я найду вас!
+
+adt-disease-agent-zombie = ромероловый вирус
+adt-disease-zombie = Зомби-вирус
+adt-disease-zombie-desc = Вирус, который убивает носителя и поднимает его тело.
+adt-disease-zombie-cure = сыворотка из ПанД.Е.М.И.К

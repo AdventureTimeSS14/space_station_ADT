@@ -50,7 +50,7 @@
     - id: PinpointerNuclear
     - id: PlushieNuke
       prob: 0.1
-    - id: RubberStampCaptain
+    - id: ADTBoxCaptainStamps # ADT-Tweak
     - id: SpaceCash1000
     - id: WeaponDisabler
     - id: ClothingEyesGlassesCommand
@@ -195,7 +195,7 @@
     - id: RCDAmmo
       amount: !type:RangeNumberSelector
         range: 1, 3
-    - id: RubberStampCE
+    - id: ADTBoxCEStamps # ADT-Tweak
     - id: MetalFoamGrenade
     # ADT-Tweak-Start
     - id: OxygenTankFilled
@@ -275,7 +275,7 @@
     - id: Hypospray
     - id: BoxCMOCircuitboards
     - id: MedkitFilled
-    - id: RubberStampCMO
+    - id: ADTBoxCMOStamps # ADT-Tweak
     - id: MedTekCartridge
     # ADT-Tweak Start
     - id: ADTReagentAnalyzer
@@ -350,7 +350,7 @@
     - id: DoorRemoteResearch
     - id: EncryptionKeyBinary
     - id: HandTeleporter
-    - id: RubberStampRd
+    - id: ADTBoxRDStamps # ADT-Tweak
     # ADT-Tweak-Start
     - id: ADTAiRemoteBrain
     - id: ADTtelescopicBaton
@@ -426,7 +426,7 @@
     - id: FlashlightSeclite
     - id: DoorRemoteSecurity
     # - id: HoloprojectorSecurity # ADT-tweak
-    - id: RubberStampHos
+    - id: ADTBoxHoSStamps # ADT-Tweak
     - id: BoxHoSCircuitboards
     - id: WeaponDisabler
     - id: WantedListCartridge

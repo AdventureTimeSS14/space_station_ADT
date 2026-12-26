@@ -1,5 +1,7 @@
 - type: cargoProduct
   id: ADTResearchAndDevelopmentServer
+  corporation: ADTNanotrasen
+  requiredReputationLevel: -3
   icon:
     sprite: Structures/Machines/server.rsi
     state: server
@@ -10,6 +12,8 @@
 
 - type: cargoProduct
   id: ADTComputerInconnuOS
+  corporation: ADTBioTech
+  requiredReputationLevel: -3
   icon:
     sprite: ADT/Structures/Decoration/desktop.rsi
     state: desktop

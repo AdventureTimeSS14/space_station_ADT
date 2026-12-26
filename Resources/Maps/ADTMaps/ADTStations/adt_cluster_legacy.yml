@@ -1275,12 +1275,6 @@ entities:
     - type: Transform
       parent: 2
       pos: -20.5,-33.5
-- proto: ActionToggleInternals
-  entities:
-  - uid: 10
-    components:
-    - type: Transform
-      parent: 9
 - proto: ADTArmchairWhite2
   entities:
   - uid: 11
@@ -27659,14 +27653,6 @@ entities:
     - type: Transform
       parent: 2
       pos: 6.511446,13.450174
-    - type: GasTank
-      toggleActionEntity: 10
-    - type: ActionsContainer
-    - type: ContainerContainer
-      containers:
-        actions: !type:Container
-          ents:
-          - 10
   - uid: 3664
     components:
     - type: Transform

@@ -1,5 +1,7 @@
 - type: cargoProduct
   id: ADTCargoChocolateGorilla
+  corporation: ADTKosmologistika
+  requiredReputationLevel: -3
   icon:
     sprite: ADT/Season/NewYears/Objects/Consumable/Food/new-years/chocogorilla.rsi
     state: chocogorilla
@@ -10,6 +12,8 @@
 
 - type: cargoProduct
   id: ADTFunChristmasTree
+  corporation: ADTKosmologistika
+  requiredReputationLevel: -3
   icon:
     sprite: ADT/Season/NewYears/Structures/Furniture/Tree/christmas_tree.rsi
     state: christmas_tree

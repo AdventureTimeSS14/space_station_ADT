@@ -72,7 +72,11 @@
   id: MobDiona
   name: Urist McPlants
   components:
+  - type: ADTBones # ADT-Tweak
+    canBreak: false
   # ADT-Tweak start
+  - type: ADTBloodType
+    species: Diona
   - type: MobThresholds
     thresholds:
       0: Alive
@@ -174,6 +178,11 @@
       RootSpeak: Speak
       DionaCollectiveMind: Speak
   - type: CollectiveMindRank
+  - type: Strength
+    femaleBaseLevel: ADTStrengthStrong
+    baseLevel: ADTStrengthStrong
+    maxLevel: ADTStrengthStrong
+    canTrain: false
   # ADT-Tweak end
   - type: Vocal
     emoteSounds: UnisexDiona

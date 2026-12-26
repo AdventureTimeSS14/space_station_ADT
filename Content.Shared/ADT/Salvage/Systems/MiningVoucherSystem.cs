@@ -1,5 +1,6 @@
-using Content.Shared.ADT.Salvage.Components;
+using Content.Shared.ADT.DeliveryPortal;
 using Content.Shared.ADT.Droppods.EntitySystems;
+using Content.Shared.ADT.Salvage.Components;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Interaction;
 using Content.Shared.Popups;
@@ -22,6 +23,7 @@ public sealed class MiningVoucherSystem : EntitySystem
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private SharedPowerReceiverSystem _power = default!;
     [Dependency] private DroppodSystem _droppod = default!;
+    [Dependency] private ADTDeliveryPortalSystem _portal = default!;
     [Dependency] private SharedHandsSystem _handsSystem = default!;
 
     public override void Initialize()
@@ -106,7 +108,7 @@ public sealed class MiningVoucherSystem : EntitySystem
 
     public void Redeem(Entity<MiningVoucherComponent> ent, int index, EntityUid user)
     {
-        if (_net.IsClient)
+        if (_net.IsClient || EntityManager.IsQueuedForDeletion(ent))
             return;
 
         var kit = _proto.Index(ent.Comp.Kits[index]);
@@ -139,6 +141,11 @@ public sealed class MiningVoucherSystem : EntitySystem
 
             case MiningVoucherTypeDrop.Rocket:
                 _droppod.CreateDroppod(xform.Coordinates, kit.Content);
+                QueueDel(ent);
+                break;
+
+            case MiningVoucherTypeDrop.Portal:
+                _portal.OpenPortal(ent.Comp.Portal, user, kit.Content);
                 QueueDel(ent);
                 break;
         }

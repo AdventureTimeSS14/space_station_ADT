@@ -30,7 +30,7 @@
       - state: on-equipped-HELMET
 
 - type: entity
-  parent: ClothingHeadHelmetRiot
+  parent: ADTClothingHeadHelmetBlueShield
   id: ADTClothingHeadBSHelmet
   name: worn-out ceremonial helmet of an officer of the "Blue Shield"
   description: A helmet protected from impacts and cuts. The cap symbolizes the power of capitalism and war crimes.

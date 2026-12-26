@@ -5,7 +5,7 @@
   maxRandomOffset: 0
   minPlayers: 60
   stations:
-    ADT_Avrit:
+    ADT_Avrite:
       stationProto: StandardNanotrasenStation
       components:
         - type: StationNameSetup
@@ -61,6 +61,7 @@
             # security
             HeadOfSecurity: [ 1, 1 ]
             Warden: [ 1, 1 ]
+            ADTCorrectionsOfficer: [ 1, 1 ] # ADT-Roles
             Detective: [ 1, 1 ]
             SecurityOfficer: [ 7, 8 ]
             SecurityCadet: [ 4, 6 ]

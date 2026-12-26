@@ -1,0 +1,155 @@
+- type: cargoBounty
+  id: ADTBountySyndicateCivilianCover
+  reward: 5000
+  description: adt-cargo-bounty-syndicate-civilian-cover
+  entries:
+  - name: adt-cargo-bounty-syndicate-item-bandana
+    amount: 2
+    whitelist:
+      tags: [Bandana]
+  - name: adt-cargo-bounty-syndicate-item-sunglasses
+    amount: 2
+    whitelist:
+      tags: [Sunglasses]
+      components: [FlashImmunity]
+      requireAll: true
+
+- type: cargoBounty
+  id: ADTBountySyndicateWorkerCover
+  reward: 5000
+  description: adt-cargo-bounty-syndicate-worker-cover
+  entries:
+  - name: adt-cargo-bounty-syndicate-item-visibility-vest
+    amount: 2
+    whitelist:
+      tags: [HiViz]
+  - name: adt-cargo-bounty-syndicate-item-toolbox
+    amount: 2
+    whitelist:
+      tags: [Toolbox]
+
+- type: cargoBounty
+  id: ADTBountySyndicateEntertainerCover
+  reward: 5000
+  description: adt-cargo-bounty-syndicate-entertainer-cover
+  entries:
+  - name: adt-cargo-bounty-syndicate-item-clown-mask
+    amount: 2
+    whitelist:
+      tags: [ClownMask]
+  - name: adt-cargo-bounty-syndicate-item-clown-shoes
+    amount: 2
+    whitelist:
+      tags: [ClownShoes]
+
+- type: cargoBounty
+  id: ADTBountySyndicateWiringKits
+  reward: 4500
+  description: adt-cargo-bounty-syndicate-wiring-kits
+  entries:
+  - name: adt-cargo-bounty-syndicate-item-wirecutter
+    amount: 2
+    whitelist:
+      tags: [Wirecutter]
+    blacklist:
+      tags: [Screwdriver]
+  - name: adt-cargo-bounty-syndicate-item-screwdriver
+    amount: 2
+    whitelist:
+      tags: [Screwdriver]
+
+- type: cargoBounty
+  id: ADTBountySyndicateEntryKits
+  reward: 8000
+  description: adt-cargo-bounty-syndicate-entry-kits
+  entries:
+  - name: adt-cargo-bounty-syndicate-item-crowbar
+    amount: 2
+    whitelist:
+      tags: [Crowbar]
+    blacklist:
+      tags: [Multitool]
+  - name: adt-cargo-bounty-syndicate-item-multitool
+    amount: 2
+    whitelist:
+      tags: [Multitool]
+
+- type: cargoBounty
+  id: ADTBountySyndicateSignalKits
+  reward: 5000
+  description: adt-cargo-bounty-syndicate-signal-kits
+  entries:
+  - name: adt-cargo-bounty-syndicate-item-signaller
+    amount: 2
+    whitelist:
+      tags: [RemoteSignaller]
+    blacklist:
+      tags: [DoorElectronics]
+  - name: adt-cargo-bounty-syndicate-item-door-electronics
+    amount: 2
+    whitelist:
+      tags: [DoorElectronics]
+
+- type: cargoBounty
+  id: ADTBountySyndicateImprovisedArms
+  reward: 9000
+  description: adt-cargo-bounty-syndicate-improvised-arms
+  entries:
+  - name: adt-cargo-bounty-syndicate-item-shiv
+    amount: 2
+    whitelist:
+      tags: [Shiv]
+    blacklist:
+      tags: [Spear]
+  - name: adt-cargo-bounty-syndicate-item-spear
+    amount: 2
+    whitelist:
+      tags: [Spear]
+
+- type: cargoBounty
+  id: ADTBountySyndicateConcealedBlades
+  reward: 9000
+  description: adt-cargo-bounty-syndicate-concealed-blades
+  entries:
+  - name: adt-cargo-bounty-syndicate-item-knife
+    amount: 2
+    whitelist:
+      tags: [Knife]
+    blacklist:
+      tags: [ToyKnife, Bandana]
+  - name: adt-cargo-bounty-syndicate-item-bandana
+    amount: 2
+    whitelist:
+      tags: [Bandana]
+
+- type: cargoBounty
+  id: ADTBountySyndicateFragmentSupplies
+  reward: 3500
+  description: adt-cargo-bounty-syndicate-fragment-supplies
+  entries:
+  - name: adt-cargo-bounty-syndicate-item-glass-shard
+    amount: 2
+    whitelist:
+      tags: [GlassShard]
+    blacklist:
+      tags: [RemoteSignaller]
+  - name: adt-cargo-bounty-syndicate-item-signaller
+    amount: 2
+    whitelist:
+      tags: [RemoteSignaller]
+
+- type: cargoBounty
+  id: ADTBountySyndicateFalseMaintenance
+  reward: 2500
+  description: adt-cargo-bounty-syndicate-false-maintenance
+  entries:
+  - name: adt-cargo-bounty-syndicate-item-welding-mask
+    amount: 2
+    whitelist:
+      tags: [WeldingMask]
+    blacklist:
+      components: [HandLabeler]
+  - name: adt-cargo-bounty-syndicate-item-labeler
+    amount: 2
+    whitelist:
+      components: [HandLabeler]

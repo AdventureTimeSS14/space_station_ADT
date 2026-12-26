@@ -1,0 +1,24 @@
+adt-cargo-bounty-nanotrasen-anomaly-survey-description = Группа исследователей аномалий оснащает несколько наблюдательных постов. Отправьте партию ручных сканеров аномалий, чтобы каждая команда могла проводить независимые измерения.
+adt-cargo-bounty-nanotrasen-radiation-survey-description = Исследовательскому комплексу плазмы нужны независимые замеры атмосферы и радиации перед вводом камер содержания в эксплуатацию. Отправьте газоанализаторы и счётчики Гейгера для исследовательских групп.
+adt-cargo-bounty-nanotrasen-artifact-replication-description = Лаборатория ксеноархеологии готовит разрушающие испытания и пополняет технологический архив. Отправьте фрагменты артефактов и технологические диски.
+adt-cargo-bounty-nanotrasen-plasma-assay-description = Материаловедческая лаборатория сравнивает образцы плазменной руды в контролируемой атмосфере. Отправьте необработанную плазменную руду и ручные газоанализаторы для испытательных стендов.
+adt-cargo-bounty-nanotrasen-research-automation-description = Экспериментальной производственной линии нужны сменные детали и приборы для многократной калибровки сигналов. Отправьте базовые модульные детали машин и мультитулы.
+adt-cargo-bounty-nanotrasen-laboratory-glassware-description = Лаборатория химии плазмы открывает дополнительные рабочие места. Отправьте стеклянные мензурки и пипетки.
+adt-cargo-bounty-nanotrasen-station-mapping-description = В исследовательском жилом комплексе устанавливают локальные карты возле лабораторий. Отправьте партию электроники карт станции для новых дисплеев.
+adt-cargo-bounty-nanotrasen-laboratory-alarms-description = Новым экспериментальным камерам нужны отдельные цепи воздушной и пожарной сигнализации. Отправьте электронику обоих видов для лабораторной системы безопасности.
+adt-cargo-bounty-nanotrasen-containment-controls-description = Крыло содержания разделяют на независимо изолируемые секции. Отправьте электронику шлюзов и пожарных шлюзов для систем доступа и аварийной изоляции.
+adt-cargo-bounty-nanotrasen-laboratory-communications-description = Лаборатория станционных технологий оборудует экспериментальные камеры локальной голосовой связью. Отправьте электронику интеркомов и мультитулы для подключения и настройки интерфейсов.
+
+adt-cargo-bounty-nanotrasen-item-anomaly-scanner = Ручные сканеры аномалий
+adt-cargo-bounty-nanotrasen-item-gas-analyzer = Газоанализаторы
+adt-cargo-bounty-nanotrasen-item-geiger-counter = Счётчики Гейгера
+adt-cargo-bounty-nanotrasen-item-machine-part = Базовые модульные детали машин
+adt-cargo-bounty-nanotrasen-item-multitool = Мультитулы
+adt-cargo-bounty-nanotrasen-item-glass-beaker = Стеклянные мензурки
+adt-cargo-bounty-nanotrasen-item-dropper = Пипетки
+adt-cargo-bounty-nanotrasen-item-station-map-electronics = Электроника карт станции
+adt-cargo-bounty-nanotrasen-item-air-alarm-electronics = Электроника воздушной сигнализации
+adt-cargo-bounty-nanotrasen-item-fire-alarm-electronics = Электроника пожарной сигнализации
+adt-cargo-bounty-nanotrasen-item-door-electronics = Электроника шлюзов
+adt-cargo-bounty-nanotrasen-item-firelock-electronics = Электроника пожарных шлюзов
+adt-cargo-bounty-nanotrasen-item-intercom-electronics = Электроника интеркомов

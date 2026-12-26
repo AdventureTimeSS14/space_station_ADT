@@ -1,0 +1,10 @@
+- type: marking
+  groupWhitelist: [Ipc]
+  id: ADTIPCTailWings
+  bodyPart: Tail
+  sponsorOnly: true
+  sprites:
+    - sprite: ADT/Mobs/Customization/Ipc/ipc_tails.rsi
+      state: ipc_tail_wings_prime
+    - sprite: ADT/Mobs/Customization/Ipc/ipc_tails.rsi
+      state: ipc_tail_wings_second

@@ -1,0 +1,47 @@
+<BoxContainer xmlns="https://spacestation14.io"
+              Margin="4 2 4 4"
+              HorizontalExpand="True"
+              Visible="True">
+    <PanelContainer Name="CardPanel" StyleClasses="BackgroundPanel" HorizontalExpand="True">
+        <BoxContainer Orientation="Vertical"
+                      HorizontalExpand="True"
+                      Margin="6 4"
+                      SeparationOverride="4">
+            <BoxContainer Orientation="Horizontal" SeparationOverride="6">
+                <ContainerButton Name="DetailsButton" ToggleMode="True" HorizontalExpand="True" MinWidth="0">
+                    <BoxContainer SeparationOverride="6" MouseFilter="Ignore">
+                        <TextureRect Name="CorporationIcon" MinSize="32 32" SetSize="32 32" Stretch="KeepAspectCentered" MouseFilter="Ignore" />
+                        <Label Name="Chevron" Text="›" MinWidth="12" VerticalAlignment="Center" MouseFilter="Ignore" />
+                        <Label Name="CorporationLabel" HorizontalExpand="True" ClipText="True" MouseFilter="Ignore" />
+                    </BoxContainer>
+                </ContainerButton>
+                <RichTextLabel Name="ReputationLabel" HorizontalAlignment="Right" />
+            </BoxContainer>
+            <Label Name="TimeLabel" Visible="False" />
+            <BoxContainer Orientation="Vertical" HorizontalExpand="True">
+                <RichTextLabel Name="RewardLabel"/>
+                <Label Name="RiskBonusLabel" StyleClasses="LabelSubText" Visible="False" />
+                <RichTextLabel Name="ManifestLabel"/>
+            </BoxContainer>
+            <BoxContainer Orientation="Horizontal" HorizontalExpand="True" SeparationOverride="4">
+                <Button Name="PrintButton"
+                        Text="{Loc 'bounty-console-label-button-text'}"
+                        HorizontalExpand="True"
+                        ClipText="True"
+                        MinHeight="26"
+                        StyleClasses="CargoCompactButton"/>
+                <Button Name="SkipButton"
+                        Text="{Loc 'bounty-console-skip-button-text'}"
+                        HorizontalExpand="True"
+                        ClipText="True"
+                        MinHeight="26"
+                        StyleClasses="CargoCompactButton"/>
+            </BoxContainer>
+            <RichTextLabel Name="IdLabel" HorizontalAlignment="Right" Margin="0 0 5 0"/>
+            <BoxContainer Name="Details" Orientation="Vertical" Visible="False" HorizontalExpand="True" SeparationOverride="3" Margin="40 2 8 8">
+                <PanelContainer StyleClasses="LowDivider" />
+                <RichTextLabel Name="DescriptionLabel" StyleClasses="LabelSubText" HorizontalExpand="True" />
+            </BoxContainer>
+        </BoxContainer>
+    </PanelContainer>
+</BoxContainer>

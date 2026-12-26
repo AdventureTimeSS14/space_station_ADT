@@ -5819,40 +5819,6 @@ entities:
     - type: Transform
       pos: 45.584366,27.718067
       parent: 2
-- proto: ActionToggleInternals
-  entities:
-  - uid: 35
-    components:
-    - type: Transform
-      parent: 34
-  - uid: 37
-    components:
-    - type: Transform
-      parent: 36
-  - uid: 43
-    components:
-    - type: Transform
-      parent: 42
-  - uid: 45
-    components:
-    - type: Transform
-      parent: 44
-  - uid: 51
-    components:
-    - type: Transform
-      parent: 50
-  - uid: 53
-    components:
-    - type: Transform
-      parent: 52
-  - uid: 59
-    components:
-    - type: Transform
-      parent: 58
-  - uid: 61
-    components:
-    - type: Transform
-      parent: 60
 - proto: ADTBookSpaceLaw
   entities:
   - uid: 507
@@ -40264,61 +40230,29 @@ entities:
     components:
     - type: Transform
       parent: 33
-    - type: GasTank
-      toggleActionEntity: 35
     - type: Physics
       canCollide: False
-    - type: ActionsContainer
-    - type: ContainerContainer
-      containers:
-        actions: !type:Container
-          ents:
-          - 35
     - type: InsideEntityStorage
   - uid: 44
     components:
     - type: Transform
       parent: 41
-    - type: GasTank
-      toggleActionEntity: 45
     - type: Physics
       canCollide: False
-    - type: ActionsContainer
-    - type: ContainerContainer
-      containers:
-        actions: !type:Container
-          ents:
-          - 45
     - type: InsideEntityStorage
   - uid: 50
     components:
     - type: Transform
       parent: 49
-    - type: GasTank
-      toggleActionEntity: 51
     - type: Physics
       canCollide: False
-    - type: ActionsContainer
-    - type: ContainerContainer
-      containers:
-        actions: !type:Container
-          ents:
-          - 51
     - type: InsideEntityStorage
   - uid: 60
     components:
     - type: Transform
       parent: 57
-    - type: GasTank
-      toggleActionEntity: 61
     - type: Physics
       canCollide: False
-    - type: ActionsContainer
-    - type: ContainerContainer
-      containers:
-        actions: !type:Container
-          ents:
-          - 61
     - type: InsideEntityStorage
   - uid: 2555
     components:
@@ -40413,61 +40347,29 @@ entities:
     components:
     - type: Transform
       parent: 33
-    - type: GasTank
-      toggleActionEntity: 37
     - type: Physics
       canCollide: False
-    - type: ActionsContainer
-    - type: ContainerContainer
-      containers:
-        actions: !type:Container
-          ents:
-          - 37
     - type: InsideEntityStorage
   - uid: 42
     components:
     - type: Transform
       parent: 41
-    - type: GasTank
-      toggleActionEntity: 43
     - type: Physics
       canCollide: False
-    - type: ActionsContainer
-    - type: ContainerContainer
-      containers:
-        actions: !type:Container
-          ents:
-          - 43
     - type: InsideEntityStorage
   - uid: 52
     components:
     - type: Transform
       parent: 49
-    - type: GasTank
-      toggleActionEntity: 53
     - type: Physics
       canCollide: False
-    - type: ActionsContainer
-    - type: ContainerContainer
-      containers:
-        actions: !type:Container
-          ents:
-          - 53
     - type: InsideEntityStorage
   - uid: 58
     components:
     - type: Transform
       parent: 57
-    - type: GasTank
-      toggleActionEntity: 59
     - type: Physics
       canCollide: False
-    - type: ActionsContainer
-    - type: ContainerContainer
-      containers:
-        actions: !type:Container
-          ents:
-          - 59
     - type: InsideEntityStorage
   - uid: 2556
     components:

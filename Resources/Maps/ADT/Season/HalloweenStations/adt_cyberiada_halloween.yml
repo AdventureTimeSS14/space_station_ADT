@@ -17889,9 +17889,6 @@ entities:
     - type: Transform
       parent: 2
       pos: 24.5,-2.5
-    # - type: DeviceNetwork
-    #   configurators:
-    #   - invalid
 - proto: AltarBananium
   entities:
   - uid: 2029

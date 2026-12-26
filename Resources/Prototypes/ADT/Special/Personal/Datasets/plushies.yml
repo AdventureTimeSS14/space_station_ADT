@@ -47,6 +47,18 @@
     count: 4
 
 - type: localizedDataset
+  id: ADTFigurinesPlushieEvilSovietBunny
+  values:
+    prefix: adt-figurines-plushie-evil-soviet-bunny-
+    count: 1
+
+- type: localizedDataset
+  id: ADTFigurinesPlushieKindSovietBunny
+  values:
+    prefix: adt-figurines-plushie-kind-soviet-bunny-
+    count: 1
+
+- type: localizedDataset
   id: ADTFigurinesPlushieFlaio
   values:
     prefix: adt-figurines-plushie-flaio-

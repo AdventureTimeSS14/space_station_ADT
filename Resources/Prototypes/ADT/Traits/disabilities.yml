@@ -501,3 +501,16 @@
     - Command
     - Security
     - CentcomSpecialists
+
+- type: trait
+  id: ADTCursed
+  name: trait-adt-cursed-name
+  description: trait-adt-cursed-desc
+  category: Disabilities
+  cost: -2
+  jobBlacklist:
+    - Chaplain
+  effects:
+    - !type:AddCompsEffect
+      components:
+        - type: ADTCursed

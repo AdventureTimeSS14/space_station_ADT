@@ -54,6 +54,7 @@ public sealed partial class StepTriggerSystem : EntitySystem
 
     private bool Update(EntityUid uid, StepTriggerComponent component, TransformComponent transform)
     {
+        PruneDeleted((uid, component)); // ADT-Tweak
         if (!component.Active ||
             component.Colliding.Count == 0)
         {
@@ -127,7 +128,8 @@ public sealed partial class StepTriggerSystem : EntitySystem
             RaiseLocalEvent(uid, ref evStep);
         }
 
-        component.CurrentlySteppedOn.Add(otherUid);
+        if (!TerminatingOrDeleted(otherUid)) // ADT-Tweak
+            component.CurrentlySteppedOn.Add(otherUid);
         Dirty(uid, component);
     }
 
@@ -154,7 +156,7 @@ public sealed partial class StepTriggerSystem : EntitySystem
     {
         var otherUid = args.OtherEntity;
 
-        if (!args.OtherFixture.Hard)
+        if (!args.OtherFixture.Hard || TerminatingOrDeleted(otherUid)) // ADT-Tweak
             return;
 
         if (!CanTrigger(uid, otherUid, component))

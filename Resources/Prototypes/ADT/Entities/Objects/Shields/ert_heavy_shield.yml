@@ -56,3 +56,70 @@
     - type: HeldSpeedModifier
       walkModifier: 1
       sprintModifier: 0.85
+
+- type: entity
+  name: death squad ballistic shield
+  parent: [ BaseRepairableShield, BaseSecurityContraband ]
+  id: ADTHeavyShieldDeathSquad
+  description: A shield built for protecting against ballistics, but not much else.
+  components:
+    - type: Sprite
+      sprite: ADT/Objects/Weapons/Melee/deathsquad_heavy_shield.rsi
+      state: icon
+    - type: Item
+      sprite: ADT/Objects/Weapons/Melee/deathsquad_heavy_shield.rsi
+      size: Ginormous
+      heldPrefix: null
+    - type: Clothing
+      sprite: ADT/Objects/Weapons/Melee/deathsquad_heavy_shield.rsi
+      slots:
+      - belt
+    - type: Blocking
+      passiveBlockModifier:
+        coefficients:
+          Blunt: 0.5
+          Slash: 0.5
+          Piercing: 0.5
+          Heat: 0.5
+      activeBlockModifier:
+        coefficients:
+          Blunt: 0.5
+          Slash: 0.5
+          Piercing: 0.5
+          Heat: 0.5
+        flatReductions:
+          Blunt: 5
+          Slash: 10
+          Piercing: 10
+    - type: Destructible
+      thresholds:
+        - trigger:
+            !type:DamageTrigger
+            damage: 2500
+          behaviors:
+            - !type:DoActsBehavior
+              acts: [ "Destruction" ]
+        - trigger:
+            !type:DamageTrigger
+            damage: 2300 #This is probably enough damage before it breaks
+          behaviors:
+            - !type:DoActsBehavior
+              acts: [ "Destruction" ]
+            - !type:PlaySoundBehavior
+              sound:
+                collection: MetalBreak
+            - !type:SpawnEntitiesBehavior
+              spawn:
+                SheetSteel:
+                  min: 2
+                  max: 2
+                SheetGlass:
+                  min: 2
+                  max: 2
+    - type: Reflect
+      reflectProb: 0.15
+      spread: 90
+    - type: HeldSpeedModifier
+      walkModifier: 1
+      sprintModifier: 0.8
+    - type: ADTGripModuleHolder

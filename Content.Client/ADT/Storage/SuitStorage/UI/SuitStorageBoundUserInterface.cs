@@ -19,9 +19,9 @@ public sealed class SuitStorageBoundUserInterface : BoundUserInterface
 
         _menu = this.CreateWindow<SuitStorageMenu>();
         _menu.SetEntity(Owner);
-        _menu.OnSelected += i =>
+        _menu.OnSelected += (i, storageModule) =>
         {
-            SendMessage(new SuitStorageMessage(i));
+            SendMessage(new SuitStorageMessage(i, storageModule));
             Close();
         };
     }

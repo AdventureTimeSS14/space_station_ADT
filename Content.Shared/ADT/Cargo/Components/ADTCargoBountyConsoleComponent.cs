@@ -1,0 +1,73 @@
+using Robust.Shared.Audio;
+using Robust.Shared.Prototypes;
+using Robust.Shared.Serialization;
+using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
+
+namespace Content.Shared.ADT.Cargo.Components;
+
+[RegisterComponent, AutoGenerateComponentPause]
+public sealed partial class ADTCargoBountyConsoleComponent : Component
+{
+    [DataField]
+    public EntProtoId BountyLabelId = "PaperCargoBountyManifest";
+
+    [DataField(customTypeSerializer: typeof(TimeOffsetSerializer)), AutoPausedField]
+    public TimeSpan NextPrintTime;
+
+    [DataField]
+    public TimeSpan PrintDelay = TimeSpan.FromSeconds(5);
+
+    [DataField]
+    public SoundSpecifier PrintSound = new SoundPathSpecifier("/Audio/Machines/printer.ogg");
+
+    [DataField]
+    public SoundSpecifier SkipSound = new SoundPathSpecifier("/Audio/Effects/Cargo/ping.ogg");
+
+    [DataField]
+    public SoundSpecifier DenySound = new SoundPathSpecifier("/Audio/Effects/Cargo/buzz_two.ogg");
+
+    [DataField(customTypeSerializer: typeof(TimeOffsetSerializer)), AutoPausedField]
+    public TimeSpan NextDenySoundTime;
+
+    [DataField]
+    public TimeSpan DenySoundDelay = TimeSpan.FromSeconds(2);
+}
+
+[Serializable, NetSerializable]
+public enum ADTCargoBountyConsoleUiKey : byte
+{
+    Key,
+}
+
+[NetSerializable, Serializable]
+public sealed class ADTCargoBountyConsoleState : BoundUserInterfaceState
+{
+    public List<ADTCargoBountyData> Bounties;
+    public List<ADTCargoBountyHistoryData> History;
+    public TimeSpan NextSkipTime;
+
+    public ADTCargoBountyConsoleState(List<ADTCargoBountyData> bounties, List<ADTCargoBountyHistoryData> history, TimeSpan nextSkipTime)
+    {
+        Bounties = bounties;
+        History = history;
+        NextSkipTime = nextSkipTime;
+    }
+}
+
+[Serializable, NetSerializable]
+public sealed class ADTBountyAcceptMessage(string bountyId) : BoundUserInterfaceMessage
+{
+    public string BountyId = bountyId;
+}
+
+[Serializable, NetSerializable]
+public sealed class ADTBountyPrintLabelMessage(string bountyId) : BoundUserInterfaceMessage
+{
+    public string BountyId = bountyId;
+}
+
+[Serializable, NetSerializable]
+public sealed class ADTBountySkipMessage(string bountyId) : BoundUserInterfaceMessage
+{
+    public string BountyId = bountyId;
+}

@@ -140,6 +140,12 @@
   suffix: Full
   parent: BasePowerCell
   components:
+  # ADT-Tweak start
+  - type: Tag
+    tags:
+    - PowerCell
+    - ADTBountyPowerCellMedium
+  # ADT-Tweak end
   - type: Sprite
     layers:
     - map: [ "enum.PowerCellVisualLayers.Base" ]
@@ -194,6 +200,12 @@
   suffix: Full
   parent: BasePowerCell
   components:
+  # ADT-Tweak start
+  - type: Tag
+    tags:
+    - PowerCell
+    - ADTBountyPowerCellHigh
+  # ADT-Tweak end
   - type: Sprite
     layers:
     - map: [ "enum.PowerCellVisualLayers.Base" ]
@@ -247,6 +259,12 @@
   suffix: Full
   parent: BasePowerCell
   components:
+  # ADT-Tweak start
+  - type: Tag
+    tags:
+    - PowerCell
+    - ADTBountyPowerCellHyper
+  # ADT-Tweak end
   - type: Sprite
     layers:
     - map: [ "enum.PowerCellVisualLayers.Base" ]

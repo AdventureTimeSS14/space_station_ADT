@@ -68,6 +68,9 @@ public sealed partial class ADTDisease
     public bool Discovered;
 
     [DataField]
+    public bool Incurable;
+
+    [DataField]
     public NetEntity? Master;
 
     [DataField]
@@ -124,6 +127,12 @@ public sealed partial class ADTDisease
             PossibleMutations = new List<ProtoId<ADTDiseasePrototype>>(PossibleMutations),
             Master = Master,
         };
+    }
+
+    public void Hide()
+    {
+        Visibility |= ADTDiseaseVisibility.HiddenHud | ADTDiseaseVisibility.HiddenScanner | ADTDiseaseVisibility.HiddenPandemic;
+        Severity = ADTDiseaseSeverity.Nonthreat;
     }
 
     public static ADTDisease FromPrototype(ADTDiseasePrototype proto)

@@ -119,6 +119,10 @@
   name: Urist McScales
   components:
   # ADT-Tweak start
+  - type: ADTBloodType
+    species: Reptilian
+  - type: Strength
+    femaleBaseLevel: ADTStrengthStrong
   - type: MobThresholds
     thresholds:
       0: Alive

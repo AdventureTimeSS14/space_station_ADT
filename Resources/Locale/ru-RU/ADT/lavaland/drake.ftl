@@ -35,12 +35,5 @@ adt-sacred-flame-resist = Ты стал огнестойким.
 adt-action-speech-spell-sacred-flame = FI'RAN DADISKO!
 
 adt-dragons-blood-skeleton = Ваша плоть начинает плавиться! Чудесным образом, в остальном вы в порядке.
-adt-dragons-blood-dragon-form = Сила переполняет вас! Теперь вы можете менять форму по желанию.
-adt-dragons-blood-dragon-form-known = Знакомая сила течёт по вашим жилам! Но вы уже умеете превращаться в дракона...
 adt-dragons-blood-lava = Кажется, теперь вы могли бы пройтись прямо сквозь лаву.
 adt-dragons-blood-refined = Вы чувствуете, как тепло разливается по телу, сопровождаемое странным желанием сжечь деревню. Теперь вы маленький человекоподобный пепельный дрейк!
-
-adt-dragon-form-begin-others = { CAPITALIZE($user) } кричит в агонии, когда из плоти прорываются кости и когти!
-adt-dragon-form-begin-self = Вы начинаете превращение.
-adt-dragon-form-fail = Вы теряете концентрацию!
-adt-dragon-form-wrong-form = Это заклинание не вернёт вас из этой формы!

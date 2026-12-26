@@ -1,0 +1,207 @@
+- type: entity
+  parent: CrateElectrical
+  id: ADTCrateBioTechPowerCellSmall
+  name: BioTech small power cells crate
+  description: Contains three small power cells.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:EntSelector
+        id: PowerCellSmall
+        amount: 3
+
+- type: entity
+  parent: CrateElectrical
+  id: ADTCrateBioTechPowerCellMedium
+  name: BioTech medium power cells crate
+  description: Contains three medium power cells.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:EntSelector
+        id: PowerCellMedium
+        amount: 3
+
+- type: entity
+  parent: CrateElectrical
+  id: ADTCrateBioTechPowerCellHigh
+  name: BioTech high-capacity power cells crate
+  description: Contains three high-capacity power cells.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:EntSelector
+        id: PowerCellHigh
+        amount: 3
+
+- type: entity
+  parent: CrateScience
+  id: ADTCrateBioTechModsuitBase
+  name: BioTech standard MODsuit crate
+  description: Contains one standard MOD control unit.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:EntSelector
+        id: ADTClothingModsuitBackBase
+
+- type: entity
+  parent: CrateScience
+  id: ADTCrateBioTechModsuitEngineering
+  name: BioTech engineering MODsuit crate
+  description: Contains one engineering MOD control unit.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:EntSelector
+        id: ADTClothingModsuitBackEngineering
+
+- type: entity
+  parent: CrateScience
+  id: ADTCrateBioTechModsuitScience
+  name: BioTech science MODsuit crate
+  description: Contains one science MOD control unit.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:EntSelector
+        id: ADTClothingModsuitBackScience
+
+- type: entity
+  parent: CrateScience
+  id: ADTCrateBioTechModsuitMining
+  name: BioTech mining MODsuit crate
+  description: Contains one mining MOD control unit.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:EntSelector
+        id: ADTClothingModsuitBackMining
+
+- type: entity
+  parent: CrateScience
+  id: ADTCrateBioTechModsuitAtmos
+  name: BioTech atmospheric MODsuit crate
+  description: Contains one atmospheric MOD control unit.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:EntSelector
+        id: ADTClothingModsuitBackAtmos
+
+- type: entity
+  parent: CrateScience
+  id: ADTCrateBioTechModsuitClown
+  name: BioTech clown MODsuit crate
+  description: Contains one clown MOD control unit.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:EntSelector
+        id: ADTClothingModsuitBackClown
+
+- type: entity
+  parent: CrateElectrical
+  id: ADTCrateBioTechPowerCellHyper
+  name: BioTech hyper-capacity power cells crate
+  description: Contains three hyper-capacity power cells.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:EntSelector
+        id: PowerCellHyper
+        amount: 3
+
+- type: entity
+  parent: CrateScience
+  id: ADTCrateBioTechBorgChassis
+  name: BioTech borg chassis crate
+  description: Contains one generic borg chassis.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:EntSelector
+        id: BorgChassisGeneric
+
+- type: entity
+  parent: CrateScience
+  id: ADTCrateBioTechModsuitSecurity
+  name: BioTech security MODsuit crate
+  description: Contains one security MOD control unit.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:EntSelector
+        id: ADTClothingModsuitBackSecurity
+
+- type: entity
+  parent: CrateScience
+  id: ADTCrateBioTechModsuitBrigmedic
+  name: BioTech brigmedic MODsuit crate
+  description: Contains one brigmedic MOD control unit.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:EntSelector
+        id: ADTClothingModsuitBackBrigmedic
+
+- type: entity
+  parent: CrateScience
+  id: ADTCrateBioTechModsuitWard
+  name: BioTech warden MODsuit crate
+  description: Contains one warden MOD control unit.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:EntSelector
+        id: ADTClothingModsuitBackWard
+
+- type: entity
+  parent: CrateScience
+  id: ADTCrateBioTechBorgSecurityModules
+  name: BioTech security borg modules crate
+  description: Contains one harm module and one detention module for borgs.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - !type:EntSelector
+          id: ADTBorgModuleHarm
+        - !type:EntSelector
+          id: ADTBorgModuleDetention
+
+- type: entity
+  parent: CrateWeaponSecure
+  id: ADTCrateBioTechEmpGrenades
+  name: BioTech EMP grenades crate
+  description: Contains three EMP grenades. Requires Armory access.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:EntSelector
+        id: EmpGrenade
+        amount: 3
+
+- type: entity
+  parent: CrateScience
+  id: ADTCrateBioTechModsuitAncient
+  name: BioTech ancient MODsuit crate
+  description: Contains one ancient MOD control unit.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:EntSelector
+        id: ADTClothingModsuitBackAncient
+
+- type: entity
+  parent: CrateElectrical
+  id: ADTCrateBioTechPowerCellMicroreactor
+  name: BioTech microreactor power cells crate
+  description: Contains three microreactor power cells.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:EntSelector
+        id: PowerCellMicroreactor
+        amount: 3

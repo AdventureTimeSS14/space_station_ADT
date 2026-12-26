@@ -90,6 +90,8 @@
   id: MobSlimePerson
   name: Urist McWobble
   components:
+  - type: ADTBones # ADT-Tweak
+    canBreak: false
   # ADT-Tweak start
   - type: SoftCrit
     speedModifier: 0.45
@@ -211,6 +213,10 @@
     allowedLayers:
     - Hair
     - FacialHair
+  - type: Strength
+    femaleBaseLevel: ADTStrengthNormal
+    maxLevel: ADTStrengthNormal
+    canTrain: false
   # ADT-Tweak end
 
 - type: entity

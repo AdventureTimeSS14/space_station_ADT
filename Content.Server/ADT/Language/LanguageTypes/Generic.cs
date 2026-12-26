@@ -157,7 +157,8 @@ public sealed partial class Generic : ILanguageType
         var isShout = message.TrimEnd().EndsWith("!");
         chat.SendInVoiceRange(ChatChannel.Local, message, wrappedMessage, wrappedLanguageMessage, uid, range, language: Language, ignoreWalls: isShout,
             unknownMessage: unknownMessage, wrappedUnknownMessage: wrappedUnknownMessage,
-            unknownLanguageMessage: unknownLanguageMessage, wrappedUnknownLanguageMessage: wrappedUnknownLanguageMessage);
+            unknownLanguageMessage: unknownLanguageMessage, wrappedUnknownLanguageMessage: wrappedUnknownLanguageMessage,
+            languageMessage: FormattedMessage.RemoveMarkupPermissive(coloredLanguageMessage));
         success = true;
     }
 
@@ -241,6 +242,8 @@ public sealed partial class Generic : ILanguageType
             ("message", obfuscatedLanguageMessage));
 
         chat.SendWhisper(uid, Language, range, message, obfuscatedMessage,
+                        FormattedMessage.RemoveMarkupPermissive(languageMessage),
+                        FormattedMessage.RemoveMarkupPermissive(obfuscatedLanguageMessage),
                         wrappedMessage, wrappedobfuscatedMessage, wrappedUnknownMessage,
                         wrappedLanguageMessage, wrappedobfuscatedLanguageMessage, wrappedUnknownLanguageMessage);
         success = true;

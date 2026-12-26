@@ -1,4 +1,5 @@
 using System.Linq;
+using Content.Shared.ADT.Utility;
 using Content.Shared.Examine;
 using Content.Shared.Hands.Components;
 using Content.Shared.IdentityManagement;
@@ -97,7 +98,7 @@ public abstract partial class SharedHandsSystem : EntitySystem
 
     private bool DropPressed(ICommonSession? session, EntityCoordinates coords, EntityUid netEntity)
     {
-        if (TryComp(session?.AttachedEntity, out HandsComponent? hands) && hands.ActiveHandId != null)
+        if (coords.IsSafe() && TryComp(session?.AttachedEntity, out HandsComponent? hands) && hands.ActiveHandId != null) // ADT-Tweak
             TryDrop((session.AttachedEntity.Value, hands), hands.ActiveHandId, coords);
 
         // always send to server.

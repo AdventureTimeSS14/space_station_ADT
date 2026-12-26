@@ -15,21 +15,6 @@
 
 - type: loadout
   sponsorOnly: true
-  id: ADTPirateSuitBarCow
-  storage:
-    back:
-    - ClothingOuterCoatPirate
-    - ClothingHeadHatPirate
-
-- type: loadout
-  sponsorOnly: true
-  id: ADTGentleCoatBarCow
-  storage:
-    back:
-    - ClothingOuterCoatGentle
-
-- type: loadout
-  sponsorOnly: true
   id: ADTOfficerMantleRaven559
   storage:
     back:
@@ -83,6 +68,12 @@
   storage:
     back:
     - ADTPremiumCaseKimerk
+
+- type: loadout
+  sponsorOnly: true
+  id: ADTUniformKimerK
+  storage:
+    back:
     - ADTClothingUniformKimerK
 
 - type: loadout
@@ -105,3 +96,24 @@
   storage:
     back:
     - ADTClothingOuterCoatErichStohl
+
+- type: loadout
+  sponsorOnly: true
+  id: ADTFurOvercoatCethet
+  storage:
+    back:
+    - ADTClothingNeckFurOvercoatCethet
+
+- type: loadout
+  sponsorOnly: true
+  id: ADTHeadHatCamelotCethet
+  storage:
+    back:
+    - ADTClothingHeadHatCamelotCethet
+
+- type: loadout
+  sponsorOnly: true
+  id: ADTNeckAtmosianMantleShoulder
+  storage:
+    back:
+    - ADTClothingNeckAtmosianMantleShoulder

@@ -1,6 +1,5 @@
 <PanelContainer
     xmlns="https://spacestation14.io"
-    xmlns:gfx="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client"
     xmlns:ui="clr-namespace:Content.Client.ADT.UserInterface.Controls"
     xmlns:ven="clr-namespace:Content.Client.ADT.VendingMachines.UI"
     Name="EntryPanel"
@@ -8,35 +7,37 @@
     <BoxContainer
         Orientation="Horizontal"
         HorizontalExpand="True"
-        Margin="6 3 6 3"
-        SeparationOverride="6">
+        Margin="4"
+        SeparationOverride="4">
         <Button
             Name="InfoButton"
             Text="?"
             ModulateSelfOverride="#00000000"
-            MinSize="26 26"
+            MinSize="20 20"
             VerticalAlignment="Center"/>
         <ven:VendingItemIcon
             Name="ItemIcon"
-            MinSize="42 42"
+            MinSize="32 32"
             HorizontalAlignment="Center"
             VerticalAlignment="Center"/>
         <ui:ADTMarqueeLabel
             Name="NameLabel"
+            MinWidth="80"
             HorizontalExpand="True"
             VerticalAlignment="Center"/>
         <RichTextLabel
             Name="CountLabel"
+            MinWidth="44"
             VerticalAlignment="Center"/>
         <Control
             Name="CostControl"
-            MinWidth="80"
+            MinWidth="100"
             VerticalAlignment="Center">
             <BoxContainer
                 Name="CostBox"
                 Orientation="Horizontal"
                 SeparationOverride="4"
-                HorizontalAlignment="Center"
+                HorizontalAlignment="Right"
                 VerticalAlignment="Center">
                 <Control
                     Name="OldCostControl"
@@ -46,50 +47,48 @@
                     <PanelContainer
                         Name="OldCostStrike"
                         MinSize="0 1"
-                        VerticalAlignment="Center">
-                        <PanelContainer.PanelOverride>
-                            <gfx:StyleBoxFlat BackgroundColor="#8b8b93"/>
-                        </PanelContainer.PanelOverride>
-                    </PanelContainer>
+                        StyleClasses="PanelLight"
+                        VerticalAlignment="Center"/>
                 </Control>
                 <RichTextLabel
                     Name="CostLabel"/>
             </BoxContainer>
         </Control>
-        <Button
-            Name="ColorButton"
-            MinSize="26 26"
+        <BoxContainer
+            Orientation="Horizontal"
+            SeparationOverride="0"
             VerticalAlignment="Center">
-            <TextureRect
-                Name="PaletteIcon"
-                TexturePath="/Textures/Interface/palette.svg.png"
-                HorizontalAlignment="Center"
-                VerticalAlignment="Center"
-                Stretch="Scale"
-                SetSize="20 20"/>
-        </Button>
-        <PanelContainer
-            MinSize="45 26"
-            VerticalAlignment="Center">
+            <Button
+                Name="ColorButton"
+                StyleClasses="OpenRight"
+                VerticalAlignment="Stretch"
+                ToolTip="{Loc 'vending-paint-window-title'}">
+                <Control MinSize="16 16">
+                    <TextureRect
+                        Name="PaletteIcon"
+                        TexturePath="/Textures/Interface/palette.svg.png"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Stretch="Scale"
+                        SetSize="16 16"/>
+                    <PanelContainer
+                        Name="PaintSwatch"
+                        SetSize="8 8"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Bottom"
+                        Visible="False"/>
+                </Control>
+            </Button>
             <OptionButton
                 Name="AmountSelector"
-                HideTriangle="True"
-                VerticalExpand="True"/>
-        </PanelContainer>
-        <PanelContainer
-            Name="BuyPanel"
-            MinSize="70 26"
-            MaxHeight="26"
-            VerticalAlignment="Center">
-            <PanelContainer.PanelOverride>
-                <gfx:StyleBoxFlat BackgroundColor="#2E2E36" BorderColor="#4A4A52" BorderThickness="1"/>
-            </PanelContainer.PanelOverride>
+                StyleClasses="OpenBoth"
+                MinWidth="44"
+                HideTriangle="True"/>
             <Button
                 Name="BuyButton"
                 Text="{Loc 'vending-machine-ui-buy-button-text'}"
-                ModulateSelfOverride="#00000000"
-                HorizontalExpand="True"
-                VerticalExpand="True"/>
-        </PanelContainer>
+                StyleClasses="OpenLeft"
+                MinWidth="80"/>
+        </BoxContainer>
     </BoxContainer>
 </PanelContainer>

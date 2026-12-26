@@ -1,0 +1,49 @@
+- type: entity
+  parent: IDCardStandard
+  id: ADTVirologistIDCard
+  name: virologist ID card
+  components:
+  - type: Sprite
+    layers:
+    - state: default
+    - state: stripe_top
+      color: "#68aed6"
+    - state: stripe_bottom
+      color: "#325f7a"
+    - sprite: Interface/Misc/job_icons.rsi
+      offset: -0.09375, 0.0625
+      state: Virologist
+  - type: PresetIdCard
+    job: ADTVirologist
+
+- type: entity
+  parent: MedicalPDA
+  id: ADTVirologistPDA
+  name: virologist PDA
+  description: Wiped down with alcohol. Three times.
+  components:
+  - type: Pda
+    id: ADTVirologistIDCard
+  - type: PdaBorderColor
+    borderColor: "#d7d7d0"
+    accentVColor: "#198019"
+  - type: Icon
+    state: pda-virology
+  - type: Appearance
+    appearanceDataInit:
+     enum.PdaVisuals.PdaType:
+      !type:String
+      pda-virology
+  - type: Sprite
+    sprite: ADT/Objects/Devices/pda.rsi
+    layers:
+    - map: [ "enum.PdaVisualLayers.Base" ]
+      state: "pda-virology"
+    - state: "light_overlay"
+      map: [ "enum.PdaVisualLayers.Flashlight" ]
+      shader: "unshaded"
+      visible: false
+    - state: "id_overlay"
+      map: [ "enum.PdaVisualLayers.IdLight" ]
+      shader: "unshaded"
+      visible: false

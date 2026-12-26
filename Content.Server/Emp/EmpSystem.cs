@@ -2,17 +2,13 @@ using Content.Server.Power.EntitySystems;
 using Content.Server.SurveillanceCamera;
 using Content.Shared.Emp;
 using Content.Shared.Projectiles;
-using Content.Shared.Power.EntitySystems;
 using Content.Shared.ADT.EMP;
-using Content.Shared.Power.Components;
 using Content.Shared.Radio;
 
 namespace Content.Server.Emp;
 
 public sealed partial class EmpSystem : SharedEmpSystem
 {
-    [Dependency] private readonly SharedBatterySystem _battery = default!; // ADT-Tweak
-
     public override void Initialize()
     {
         base.Initialize();
@@ -48,9 +44,6 @@ public sealed partial class EmpSystem : SharedEmpSystem
     private void OnProjectileHit(EntityUid uid, EmpOnCollideComponent component, ref ProjectileHitEvent args)
     {
         TryEmpEffects(args.Target, component.EnergyConsumption, TimeSpan.FromSeconds(component.DisableDuration));
-
-        if (TryComp<BatteryComponent>(args.Target, out var battery))
-            TryEmpEffects(args.Target, component.EnergyConsumption, TimeSpan.FromSeconds(component.DisableDuration));
     }
     // ADT-Tweak-End
 }

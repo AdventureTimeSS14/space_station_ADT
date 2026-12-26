@@ -95,6 +95,35 @@
     - ADTMedipen
 
 - type: entity
+  name: nanocalcium auto-injector
+  parent: ChemicalMedipen
+  id: ADTNanocalciumAutoInjector
+  description: Experimental bone-mending nanites. The first minute is going to be very unpleasant. Do not mix with stimulants.
+  components:
+  - type: Sprite
+    sprite: ADT/Objects/Specific/Medical/medipen.rsi
+    layers:
+    - state: bruizpen
+      map: ["enum.SolutionContainerLayers.Fill"]
+  - type: SolutionContainerVisuals
+    emptySpriteName: bruizpen_empty
+  - type: Injector
+    currentTransferAmount: 30
+    activeModeProtoId: HyposprayInjectMode
+  - type: Solution
+    solution:
+      maxVol: 30
+      reagents:
+      - ReagentId: ADTNanocalcium
+        Quantity: 30
+  - type: Tag
+    tags:
+    - ADTMedipen
+  - type: GuideHelp
+    guides:
+    - ADTSurgeryReagents
+
+- type: entity
   name: crisis auto-injector
   parent: ChemicalMedipen
   id: ADTCrisisAutoInjector
@@ -330,3 +359,29 @@
   - type: SolutionContainerVisuals
     maxFillLevels: 2
     emptySpriteName: dexpen_empty
+
+- type: entity
+  name: sanguinius auto-injector
+  parent: ChemicalMedipen
+  id: ADTSanguiniusAutoInjector
+  description: A small pen-shaped injector with a dose of sanguinius for emergency blood loss.
+  components:
+  - type: Sprite
+    sprite: ADT/Objects/Specific/Medical/sanguinius_injector.rsi
+    layers:
+    - state: icon
+      map: ["enum.SolutionContainerLayers.Fill"]
+  - type: SolutionContainerVisuals
+    emptySpriteName: icon_empty
+  - type: Injector
+    currentTransferAmount: 15
+    activeModeProtoId: HyposprayInjectMode
+  - type: Solution
+    solution:
+      maxVol: 15
+      reagents:
+      - ReagentId: ADTSanguinius
+        Quantity: 15
+  - type: Tag
+    tags:
+    - ADTMedipen

@@ -1,0 +1,205 @@
+- type: cargoProduct
+  id: ADTSyndicateSoap
+  corporation: ADTSyndicate
+  requiredReputationLevel: 0
+  icon:
+    sprite: Objects/Specific/Janitorial/soap.rsi
+    state: syndie-4
+  product: ADTCrateSyndicateSoap
+  cost: 1500
+  category: cargoproduct-category-name-service
+  group: market
+
+- type: cargoProduct
+  id: ADTSyndicateBusinessCards
+  corporation: ADTSyndicate
+  requiredReputationLevel: 0
+  icon:
+    sprite: Objects/Misc/bureaucracy.rsi
+    state: syndicate_card
+  product: ADTCrateSyndicateBusinessCards
+  cost: 5000
+  category: cargoproduct-category-name-service
+  group: market
+
+- type: cargoProduct
+  id: ADTSyndicateWebbing
+  corporation: ADTSyndicate
+  requiredReputationLevel: 0
+  icon:
+    sprite: Clothing/Belt/militarywebbing.rsi
+    state: icon
+  product: ADTCrateSyndicateWebbing
+  cost: 2500
+  category: cargoproduct-category-name-security
+  group: market
+
+- type: cargoProduct
+  id: ADTSyndicateEVA
+  corporation: ADTSyndicate
+  requiredReputationLevel: 0
+  icon:
+    sprite: Clothing/Back/Duffels/syndicate.rsi
+    state: icon
+  product: ADTCrateSyndicateEVA
+  cost: 2500
+  category: cargoproduct-category-name-security
+  group: market
+
+- type: cargoProduct
+  id: ADTSyndicateCodeSpeak
+  corporation: ADTSyndicate
+  requiredReputationLevel: 0
+  icon:
+    sprite: Objects/Specific/Medical/implanter.rsi
+    state: implanter1
+  product: ADTCrateSyndicateCodeSpeak
+  cost: 10500
+  category: cargoproduct-category-name-security
+  group: market
+
+- type: cargoProduct
+  id: ADTSyndicateWeaponAttachments
+  corporation: ADTSyndicate
+  requiredReputationLevel: 1
+  icon:
+    sprite: Clothing/Back/Duffels/syndicate.rsi
+    state: icon
+  product: ADTCrateSyndicateWeaponAttachments
+  cost: 15000
+  category: cargoproduct-category-name-armory
+  group: market
+
+- type: cargoProduct
+  id: ADTSyndicateFiringPins
+  corporation: ADTSyndicate
+  requiredReputationLevel: 1
+  icon:
+    sprite: ADT/Objects/Devices/pin.rsi
+    state: firing_pin_red
+  product: ADTCrateSyndicateFiringPins
+  cost: 4000
+  category: cargoproduct-category-name-armory
+  group: market
+
+- type: cargoProduct
+  id: ADTSyndicateGripModules
+  corporation: ADTSyndicate
+  requiredReputationLevel: 1
+  icon:
+    sprite: ADT/Objects/Devices/pin.rsi
+    state: firing_pin_pindi
+  product: ADTCrateSyndicateGripModules
+  cost: 18000
+  category: cargoproduct-category-name-armory
+  group: market
+
+- type: cargoProduct
+  id: ADTSyndicateCobra
+  corporation: ADTSyndicate
+  requiredReputationLevel: 1
+  icon:
+    sprite: Objects/Weapons/Guns/Pistols/cobra.rsi
+    state: icon
+  product: ADTCrateSyndicateCobra
+  cost: 12000
+  category: cargoproduct-category-name-armory
+  group: market
+
+- type: cargoProduct
+  id: ADTSyndicateViper
+  corporation: ADTSyndicate
+  requiredReputationLevel: 1
+  icon:
+    sprite: Objects/Weapons/Guns/Pistols/viper.rsi
+    state: icon
+  product: ADTCrateSyndicateViper
+  cost: 12000
+  category: cargoproduct-category-name-armory
+  group: market
+
+- type: cargoProduct
+  id: ADTSyndicateSegway
+  corporation: ADTSyndicate
+  requiredReputationLevel: 1
+  icon:
+    sprite: Objects/Vehicles/syndicatesegway.rsi
+    state: vehicle
+  product: ADTCrateFunSyndicateSegway
+  cost: 7500
+  category: cargoproduct-category-name-fun
+  group: market
+
+- type: cargoProduct
+  id: ADTSyndicatePyjamas
+  corporation: ADTSyndicate
+  requiredReputationLevel: 1
+  icon:
+    sprite: Clothing/Back/Duffels/syndicate.rsi
+    state: icon
+  product: ADTCrateSyndicatePyjamas
+  cost: 3000
+  category: cargoproduct-category-name-service
+  group: market
+
+- type: cargoProduct
+  id: ADTSyndicateDecoy
+  corporation: ADTSyndicate
+  requiredReputationLevel: 1
+  icon:
+    sprite: Clothing/Back/Duffels/syndicate.rsi
+    state: icon
+  product: ADTCrateSyndicateDecoy
+  cost: 4000
+  category: cargoproduct-category-name-security
+  group: market
+
+- type: cargoProduct
+  id: ADTSyndicateKnuckleDusters
+  corporation: ADTSyndicate
+  requiredReputationLevel: 2
+  icon:
+    sprite: Clothing/Hands/Gloves/KnuckleDusters/syndicateknuckleduster.rsi
+    state: syndicateknuckleduster
+  product: ADTCrateSyndicateKnuckleDusters
+  cost: 54000
+  category: cargoproduct-category-name-armory
+  group: market
+
+- type: cargoProduct
+  id: ADTSyndicateC4
+  corporation: ADTSyndicate
+  requiredReputationLevel: 2
+  icon:
+    sprite: Objects/Weapons/Bombs/c4.rsi
+    state: icon
+  product: ADTCrateSyndicateC4
+  cost: 30000
+  category: cargoproduct-category-name-armory
+  group: market
+
+- type: cargoProduct
+  id: ADTSyndicateC20r
+  corporation: ADTSyndicate
+  requiredReputationLevel: 3
+  icon:
+    sprite: Objects/Storage/Briefcases/weapon_case.rsi
+    state: icon
+  product: ADTCrateSyndicateC20r
+  cost: 105000
+  category: cargoproduct-category-name-armory
+  group: market
+
+- type: cargoProduct
+  id: ADTSyndicateBulldog
+  corporation: ADTSyndicate
+  requiredReputationLevel: 3
+  icon:
+    sprite: Objects/Storage/Briefcases/weapon_case.rsi
+    state: icon
+  product: ADTCrateSyndicateBulldog
+  cost: 40000
+  category: cargoproduct-category-name-armory
+  group: market
+
+

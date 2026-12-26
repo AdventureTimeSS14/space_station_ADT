@@ -1,0 +1,21 @@
+adt-cargo-bounty-biotech-modsuits-description = Производственной смене нужна небольшая партия МОДов любых моделей. Принимаются блоки управления, собранные на станции.
+adt-cargo-bounty-biotech-mmi-description = Робототехнической лаборатории нужны мозго-машинные интерфейсы для проверки стендов. Принимаются пустые и заполненные ММИ.
+adt-cargo-bounty-biotech-remote-brains-description = Для испытаний удалённого управления синтетиками нужны устройства Б.О.Р.И.С.
+adt-cargo-bounty-biotech-borg-equipment-description = Сервисный центр расширяет оснащение боргов. Ему нужны модули любых типов и отдельные датчики движения для испытательных стендов.
+adt-cargo-bounty-biotech-sensor-assemblies-description = Сборочной линии автономных помощников нужны датчики движения и модульные машинные части первого уровня.
+adt-cargo-bounty-biotech-honker-controllers-description = Для необычного демонстрационного меха нужны центральные платы управления Х.О.Н.К. Модули периферии не принимаются.
+adt-cargo-bounty-biotech-ripley-controllers-description = На складе сборочной линии закончились центральные платы управления Рипли. Нужны только центральные платы, без деталей корпуса.
+adt-cargo-bounty-biotech-ripley-peripherals-description = Мастерская восстанавливает периферию мехов Рипли. Отправьте платы управления периферией. Центральные платы не принимаются.
+adt-cargo-bounty-biotech-actuator-refits-description = Для переоснащения ремонтных боргов нужны модульные машинные части первого уровня и готовые модули любых типов.
+adt-cargo-bounty-biotech-pico-servos-description = Лаборатории точной робототехники нужны пикосервоприводы третьего уровня для серии испытательных манипуляторов.
+
+adt-cargo-bounty-biotech-item-modsuit = Блок управления МОДом любой модели
+adt-cargo-bounty-biotech-item-mmi = Мозго-машинный интерфейс (ММИ)
+adt-cargo-bounty-biotech-item-remote-brain = Модуль удалённого управления Б.О.Р.И.С.
+adt-cargo-bounty-biotech-item-borg-module = Модуль борга любого типа
+adt-cargo-bounty-biotech-item-proximity-sensor = Датчик движения
+adt-cargo-bounty-biotech-item-micro-manipulator = Манипуляторная часть первого уровня
+adt-cargo-bounty-biotech-item-honker-controller = Центральная плата управления Х.О.Н.К.
+adt-cargo-bounty-biotech-item-ripley-controller = Центральная плата управления Рипли
+adt-cargo-bounty-biotech-item-ripley-peripherals = Плата управления периферией Рипли
+adt-cargo-bounty-biotech-item-pico-servo = Пико-серво третьего уровня

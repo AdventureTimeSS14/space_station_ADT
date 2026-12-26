@@ -12,5 +12,11 @@ public sealed class EmergencyConsoleBoundUserInterfaceState : BoundUserInterface
     public List<string> Authorizations = new();
     public int AuthorizationsRequired;
 
+    // ADT-Tweak-Start
+    public int HijackStage;
+    public int HijackStagesRequired;
+    public TimeSpan? ArrivalTime;
+    // ADT-Tweak-End
+
     public TimeSpan? TimeToLaunch;
 }

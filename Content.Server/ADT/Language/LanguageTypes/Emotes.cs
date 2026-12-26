@@ -113,11 +113,8 @@ public sealed partial class Emotes : ILanguageType
 
         foreach (var (session, data) in chat.GetRecipients(uid, ChatSystem.VoiceRange))
         {
-            EntityUid listener;
-
-            if (session.AttachedEntity is not { Valid: true } playerEntity)
+            if (!ChatSystem.TryGetListener(session, data, out var listener))
                 continue;
-            listener = session.AttachedEntity.Value;
 
             // ADT-Tweak start
             if (!data.Observer && !chat.HasLineOfSight(listener, uid, ignoreWalls: message.TrimEnd().EndsWith("!")))
@@ -130,7 +127,7 @@ public sealed partial class Emotes : ILanguageType
             var entHideChat = entRange == ChatSystem.MessageRangeCheckResult.HideChat;
 
             if (!lang.CanUnderstand(listener, Language))
-                chatMan.ChatMessageToOne(ChatChannel.Emotes, message, wrappedLanguageMessage, uid, entHideChat, session.Channel, author: session.UserId);
+                chatMan.ChatMessageToOne(ChatChannel.Emotes, FormattedMessage.RemoveMarkupPermissive(coloredLanguageMessage), wrappedLanguageMessage, uid, entHideChat, session.Channel, author: session.UserId);
             else
                 chatMan.ChatMessageToOne(ChatChannel.Local, message, wrappedMessage, uid, entHideChat, session.Channel, author: session.UserId);
         }
@@ -201,11 +198,8 @@ public sealed partial class Emotes : ILanguageType
 
         foreach (var (session, data) in chat.GetRecipients(uid, ChatSystem.VoiceRange))
         {
-            EntityUid listener;
-
-            if (session.AttachedEntity is not { Valid: true } playerEntity)
+            if (!ChatSystem.TryGetListener(session, data, out var listener))
                 continue;
-            listener = session.AttachedEntity.Value;
 
             // ADT-Tweak start
             if (!data.Observer && !chat.HasLineOfSight(listener, uid))
@@ -218,7 +212,7 @@ public sealed partial class Emotes : ILanguageType
             var entHideChat = entRange == ChatSystem.MessageRangeCheckResult.HideChat;
 
             if (!lang.CanUnderstand(listener, Language))
-                chatMan.ChatMessageToOne(ChatChannel.Emotes, message, wrappedLanguageMessage, uid, entHideChat, session.Channel, author: session.UserId);
+                chatMan.ChatMessageToOne(ChatChannel.Emotes, FormattedMessage.RemoveMarkupPermissive(coloredLanguageMessage), wrappedLanguageMessage, uid, entHideChat, session.Channel, author: session.UserId);
             else
                 chatMan.ChatMessageToOne(ChatChannel.Local, message, wrappedMessage, uid, entHideChat, session.Channel, author: session.UserId);
         }

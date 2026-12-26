@@ -57,11 +57,26 @@ public sealed partial class EmergencyConsoleWindow : FancyWindow,
     public void UpdateState(EmergencyConsoleBoundUserInterfaceState scc)
     {
         // TODO: Loc and cvar for this.
-        _earlyLaunchTime = scc.EarlyLaunchTime;
+        _earlyLaunchTime = scc.ArrivalTime ?? scc.EarlyLaunchTime; // ADT-Tweak
 
         AuthorizationsContainer.RemoveAllChildren();
         var remainingAuths = scc.AuthorizationsRequired - scc.Authorizations.Count;
         AuthorizationCount.Text = Loc.GetString("emergency-shuttle-ui-remaining", ("remaining", remainingAuths));
+
+        // ADT-Tweak-Start
+        HijackStatus.Visible = scc.HijackStage > 0;
+        if (scc.HijackStagesRequired > 0 && scc.HijackStage >= scc.HijackStagesRequired)
+        {
+            HijackStatus.Text = Loc.GetString("adt-shuttle-hijack-ui-complete");
+        }
+        else if (scc.HijackStage > 0)
+        {
+            HijackStatus.Text = Loc.GetString(
+                "adt-shuttle-hijack-ui-progress",
+                ("stage", scc.HijackStage),
+                ("max", scc.HijackStagesRequired));
+        }
+        // ADT-Tweak-End
 
         foreach (var auth in scc.Authorizations)
         {

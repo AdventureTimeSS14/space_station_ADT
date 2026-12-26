@@ -1,3 +1,6 @@
+using Content.Shared.ADT.Heretic.Prototypes;
+using Robust.Shared.Prototypes;
+
 namespace Content.Client.ADT.Guidebook.Heretic;
 
 public static class HereticGuideColors
@@ -10,23 +13,12 @@ public static class HereticGuideColors
 
     public static Color ForPath(string? path)
     {
-        switch (path)
-        {
-            case "Ash":
-                return Color.FromHex("#d08770");
-            case "Blade":
-                return Color.FromHex("#c3cad6");
-            case "Flesh":
-                return Color.FromHex("#bf616a");
-            case "Void":
-                return Color.FromHex("#88c0d0");
-            case "Rust":
-                return Color.FromHex("#a3844e");
-            case "Cosmos":
-                return Color.FromHex("#b48ead");
-            default:
-                return Accent;
-        }
+        if (path == null)
+            return Accent;
+
+        return IoCManager.Resolve<IPrototypeManager>().TryIndex<HereticPathPrototype>(path, out var proto)
+            ? proto.Color
+            : Accent;
     }
 
     public static string ToMarkup(Color color)

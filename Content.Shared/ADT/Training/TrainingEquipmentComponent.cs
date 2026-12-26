@@ -6,27 +6,11 @@ namespace Content.Shared.ADT.Training;
 public sealed partial class TrainingEquipmentComponent : Component
 {
     [DataField]
-    public TimeSpan MaxCreditPerAction = TimeSpan.FromSeconds(10);
+    public float Points = 0.1f;
 
     [DataField]
-    public TimeSpan FirstActionCredit = TimeSpan.FromSeconds(3);
-
-    [DataField(required: true)]
-    public List<TrainingTier> Tiers = new();
-}
-
-[DataDefinition]
-public sealed partial class TrainingTier
-{
-    [DataField(required: true)]
-    public TimeSpan Time;
+    public float StaminaCost;
 
     [DataField]
-    public float StaminaBonus;
-
-    [DataField]
-    public float UnarmedDamageBonus;
-
-    [DataField]
-    public float PullDensityReduction;
+    public float HungerCost;
 }

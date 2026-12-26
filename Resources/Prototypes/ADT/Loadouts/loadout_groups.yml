@@ -144,6 +144,7 @@
   minLimit: 0
   loadouts:
   - LawyerNeck
+  - ADTIAAScarfStripedCentcom
 
 # LAWYER
 - type: loadoutGroup
@@ -430,6 +431,15 @@
   - ADTBlueshieldBackpack
   - ADTBlueshieldSatchel
   - ADTBlueshieldDuffel
+
+- type: loadoutGroup
+  id: ADTBlueshieldBelt
+  name: loadout-group-blueshield-belt
+  minLimit: 1
+  maxLimit: 1
+  loadouts:
+  - ADTBlueshieldBelt
+  - ADTBlueshieldBeltWebbing
 
 - type: loadoutGroup
   id: ADTBlueshieldOuterClothing
@@ -840,7 +850,7 @@
 - type: loadoutGroup
   id: ADTChaplainBelt
   name: loadout-chaplain-blessedbook-adt
-  minLimit: 0
+  minLimit: 1
   maxLimit: 1
   loadouts:
   - ADTChaplainBible
@@ -852,6 +862,11 @@
   - ADTChaplainUnathi
   - ADTChaplainMoth
   - ADTChaplainLeatherCodex
+  - ADTChaplainNanoTrasen
+  - ADTChaplainDruid
+  - ADTChaplainHonk
+  - ADTChaplainNarsie
+  - ADTChaplainRatvar
 
 - type: loadoutGroup
   id: ADTSalvageSpecialistJumpsuit
@@ -944,7 +959,7 @@
 #Обувь
 - type: loadoutGroup
   id: DetectiveShoes
-  name: loadout-group-security-shoes
+  name: loadout-group-detective-shoes-adt
   loadouts:
   - JackSecBoots
   - JackBoots
@@ -1038,6 +1053,14 @@
   loadouts:
   - WhiteShoes
   - BootsLaceup
+
+- type: loadoutGroup
+  id: ADTMimeNeck
+  name: loadout-group-mime-neck-adt
+  minLimit: 0
+  maxLimit: 1
+  loadouts:
+  - ADTMimeScarf
 
 - type: loadoutGroup
   id: ADTServiceWorkerShoes

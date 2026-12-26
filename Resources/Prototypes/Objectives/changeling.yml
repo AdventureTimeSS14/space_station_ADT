@@ -84,6 +84,12 @@
         components:
         - KillPersonCondition
         - ChangelingEscapeIdentityCondition
+    # ADT-Tweak-Start
+    - !type:BodyWhitelistCondition
+      blacklist:
+        components:
+        - Silicon
+    # ADT-Tweak-End
 
 - type: entity
   parent: [BaseChangelingObjective, BaseLivingObjective]
@@ -135,6 +141,12 @@
         components:
         - KillPersonCondition
         - ChangelingEscapeIdentityCondition
+    # ADT-Tweak-Start
+    - !type:BodyWhitelistCondition
+      blacklist:
+        components:
+        - Silicon
+    # ADT-Tweak-End
   - type: KillPersonCondition
     requireDead: true
     requireMaroon: true

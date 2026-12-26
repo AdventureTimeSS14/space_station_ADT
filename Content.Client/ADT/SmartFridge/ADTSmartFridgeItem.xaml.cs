@@ -10,11 +10,7 @@ namespace Content.Client.ADT.SmartFridge;
 [GenerateTypedNameReferences]
 public sealed partial class ADTSmartFridgeItem : PanelContainer
 {
-    private static readonly StyleBoxFlat StripeBox = new() { BackgroundColor = Color.FromHex("#1F1F23") };
-
-    private static readonly Color DeleteBackground = Color.FromHex("#2E2E36");
-    private static readonly Color DeleteHovered = Color.FromHex("#383840");
-    private static readonly Color DeleteBorder = Color.FromHex("#4A4A52");
+    private static readonly StyleBoxFlat StripedBackground = new() { BackgroundColor = Color.FromHex("#151517") };
 
     public event Action? OnDeleteRequested;
 
@@ -22,23 +18,13 @@ public sealed partial class ADTSmartFridgeItem : PanelContainer
     {
         RobustXamlLoader.Load(this);
 
-        EntryPanel.PanelOverride = striped ? StripeBox : null;
+        if (striped)
+            EntryPanel.PanelOverride = StripedBackground;
 
         if (uid.IsValid())
             ItemIcon.SetEntity(uid);
 
         NameLabel.SetMarkup(name);
-
-        var deleteBox = new StyleBoxFlat
-        {
-            BackgroundColor = DeleteBackground,
-            BorderColor = DeleteBorder,
-            BorderThickness = new Thickness(1),
-        };
-        DeleteButton.ModulateSelfOverride = Color.White;
-        DeleteButton.StyleBoxOverride = deleteBox;
-        DeleteButton.OnMouseEntered += _ => deleteBox.BackgroundColor = DeleteHovered;
-        DeleteButton.OnMouseExited += _ => deleteBox.BackgroundColor = DeleteBackground;
 
         DeleteButton.OnKeyBindDown += args =>
         {

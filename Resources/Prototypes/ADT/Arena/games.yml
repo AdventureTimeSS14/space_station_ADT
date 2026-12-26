@@ -1,0 +1,532 @@
+- type: entity
+  parent: MobHuman
+  id: ADTArenaPlayerHuman
+  name: player
+  categories: [ HideSpawnMenu ]
+
+- type: startingGear
+  id: ADTArenaGearBlue
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitColorBlue
+    shoes: ClothingShoesColorBlack
+
+- type: startingGear
+  id: ADTArenaGearRed
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitColorRed
+    shoes: ClothingShoesColorWhite
+
+- type: startingGear
+  id: ADTArenaGearGreen
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitColorGreen
+    shoes: ClothingShoesColorWhite
+
+- type: startingGear
+  id: ADTArenaGearYellow
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitColorYellow
+    shoes: ClothingShoesColorBlack
+
+- type: arenaGame
+  id: ADTArenaGameDuel
+  name: adt-arena-game-duel
+  description: adt-arena-game-duel-desc
+  icon:
+    sprite: Objects/Weapons/Guns/Pistols/mk58.rsi
+    state: icon
+  color: "#c8463c"
+  installTime: 8
+  map: /Maps/ADTMaps/Arena/duel.yml
+  winScore: 5
+  avatars:
+    Blue: ADTArenaPlayerHuman
+    Red: ADTArenaPlayerHuman
+    Green: ADTArenaPlayerHuman
+    Yellow: ADTArenaPlayerHuman
+  gear:
+    Blue: ADTArenaGearBlue
+    Red: ADTArenaGearRed
+    Green: ADTArenaGearGreen
+    Yellow: ADTArenaGearYellow
+  rules:
+  - type: ADTArenaDuelRule
+    weapons:
+    - WeaponPistolMk58
+    - WeaponPistolViper
+    - WeaponRevolverDeckard
+    - WeaponRevolverInspector
+    - WeaponShotgunKammerer
+    - WeaponShotgunEnforcer
+    - WeaponSubMachineGunDrozd
+    - WeaponSubMachineGunWt550
+    - WeaponRifleLecter
+    - WeaponLaserGun
+    - WeaponLaserCarbine
+
+- type: arenaGame
+  id: ADTArenaGameTanks
+  name: adt-arena-game-tanks
+  description: adt-arena-game-tanks-desc
+  icon:
+    sprite: ADT/Structures/Arena/tank.rsi
+    state: blue
+  color: "#6f8f45"
+  installTime: 6
+  modes:
+  - name: adt-arena-mode-tanks-coop
+    perSide: 2
+    rules:
+    - type: ADTArenaTanksRule
+      lives: 3
+      bots:
+      - speed: 1.8
+        health: 1
+        shellSpeed: 6.5
+        fireDelay: 1.4
+        points: 100
+        color: "#c8c8c8"
+      - speed: 3.4
+        health: 1
+        shellSpeed: 8
+        fireDelay: 1.2
+        points: 200
+        color: "#f2d27a"
+      - speed: 1.6
+        health: 4
+        shellSpeed: 8
+        fireDelay: 1
+        points: 400
+        color: "#8fd977"
+      stages:
+      - enemies: [ 14, 4, 2 ]
+        layout:
+        - "X.....X.....X"
+        - ".B.B.B.B.B.B."
+        - ".B.B.B.B.B.B."
+        - ".B.B.BSB.B.B."
+        - ".B.B.B.B.B.B."
+        - ".....B.B....."
+        - "B.BB.....BB.B"
+        - "S....B.B....S"
+        - ".B.B.BBB.B.B."
+        - ".B.B.B.B.B.B."
+        - ".B.B.....B.B."
+        - ".B.B.BBB.B.B."
+        - "..3.1BEB2.4.."
+      - enemies: [ 10, 6, 4 ]
+        layout:
+        - "X.....X.....X"
+        - "..GG.....GG.."
+        - ".BBB.SSS.BBB."
+        - ".B.........B."
+        - ".B.WW.B.WW.B."
+        - "...WW.B.WW..."
+        - "GG....B....GG"
+        - "GG.BB...BB.GG"
+        - "...B..S..B..."
+        - ".B.B.BBB.B.B."
+        - ".B...B.B...B."
+        - ".B...BBB...B."
+        - "..3.1BEB2.4.."
+      - enemies: [ 6, 8, 6 ]
+        layout:
+        - "X.....X.....X"
+        - ".S.B.....B.S."
+        - ".S.B.GGG.B.S."
+        - ".S.B.GGG.B.S."
+        - "...B.....B..."
+        - "BB...SSS...BB"
+        - "..B.......B.."
+        - "W.B.BB.BB.B.W"
+        - "W....B.B....W"
+        - ".BBB.....BBB."
+        - ".B.B.BBB.B.B."
+        - ".B...B.B...B."
+        - "..3.1BEB2.4.."
+  - name: adt-arena-mode-tanks-duel
+    perSide: 1
+    rules:
+    - type: ADTArenaTanksRule
+      versus: true
+      winRounds: 3
+      lives: 3
+      stages:
+      - layout:
+        - "....3BFB2...."
+        - ".B.B.BBB.B.B."
+        - ".B.B.....B.B."
+        - "...S..G..S..."
+        - "BB...WWW...BB"
+        - "..B.G...G.B.."
+        - "S.B.S.B.S.B.S"
+        - "..B.G...G.B.."
+        - "BB...WWW...BB"
+        - "...S..G..S..."
+        - ".B.B.....B.B."
+        - ".B.B.BBB.B.B."
+        - "....1BEB4...."
+      - layout:
+        - "..3..BFB..2.."
+        - "..B..BBB..B.."
+        - "GG.........GG"
+        - "GG.SS.B.SS.GG"
+        - "......B......"
+        - ".BBB.....BBB."
+        - "..W..SSS..W.."
+        - ".BBB.....BBB."
+        - "......B......"
+        - "GG.SS.B.SS.GG"
+        - "GG.........GG"
+        - "..B..BBB..B.."
+        - "..1..BEB..4.."
+      - layout:
+        - "W...3BFB2...W"
+        - "W.B.BBBBB.B.W"
+        - "..B.......B.."
+        - ".GGG.S.S.GGG."
+        - ".B.........B."
+        - "...BB.W.BB..."
+        - "SS..B.W.B..SS"
+        - "...BB.W.BB..."
+        - ".B.........B."
+        - ".GGG.S.S.GGG."
+        - "..B.......B.."
+        - "W.B.BBBBB.B.W"
+        - "W...1BEB4...W"
+  - name: adt-arena-mode-tanks-teams
+    perSide: 2
+    rules:
+    - type: ADTArenaTanksRule
+      versus: true
+      winRounds: 3
+      lives: 3
+      stages:
+      - layout:
+        - "....3BFB2...."
+        - ".B.B.BBB.B.B."
+        - ".B.B.....B.B."
+        - "...S..G..S..."
+        - "BB...WWW...BB"
+        - "..B.G...G.B.."
+        - "S.B.S.B.S.B.S"
+        - "..B.G...G.B.."
+        - "BB...WWW...BB"
+        - "...S..G..S..."
+        - ".B.B.....B.B."
+        - ".B.B.BBB.B.B."
+        - "....1BEB4...."
+      - layout:
+        - "..3..BFB..2.."
+        - "..B..BBB..B.."
+        - "GG.........GG"
+        - "GG.SS.B.SS.GG"
+        - "......B......"
+        - ".BBB.....BBB."
+        - "..W..SSS..W.."
+        - ".BBB.....BBB."
+        - "......B......"
+        - "GG.SS.B.SS.GG"
+        - "GG.........GG"
+        - "..B..BBB..B.."
+        - "..1..BEB..4.."
+      - layout:
+        - "W...3BFB2...W"
+        - "W.B.BBBBB.B.W"
+        - "..B.......B.."
+        - ".GGG.S.S.GGG."
+        - ".B.........B."
+        - "...BB.W.BB..."
+        - "SS..B.W.B..SS"
+        - "...BB.W.BB..."
+        - ".B.........B."
+        - ".GGG.S.S.GGG."
+        - "..B.......B.."
+        - "W.B.BBBBB.B.W"
+        - "W...1BEB4...W"
+
+- type: arenaGame
+  id: ADTArenaGameRace
+  name: adt-arena-game-race
+  description: adt-arena-game-race-desc
+  icon:
+    sprite: ADT/Structures/Arena/kart.rsi
+    state: blue
+  color: "#3f6fd0"
+  installTime: 10
+  map: /Maps/ADTMaps/Arena/race.yml
+  viewSize: 56,40
+  winScore: 3
+  roundDelay: 3
+  teamplay: false
+  avatars:
+    Blue: ADTArenaKartBlue
+    Red: ADTArenaKartRed
+    Green: ADTArenaKartGreen
+    Yellow: ADTArenaKartYellow
+  rules:
+  - type: ADTArenaRaceRule
+    laps: 3
+    bots: 2
+
+- type: arenaGame
+  id: ADTArenaGameFootball
+  name: adt-arena-game-football
+  description: adt-arena-game-football-desc
+  icon:
+    sprite: ADT/Structures/Arena/football.rsi
+    state: ball
+  color: "#3f8a3a"
+  installTime: 7
+  map: /Maps/ADTMaps/Arena/football.yml
+  winScore: 5
+  avatars:
+    Blue: ADTArenaPlayerHuman
+    Red: ADTArenaPlayerHuman
+    Green: ADTArenaPlayerHuman
+    Yellow: ADTArenaPlayerHuman
+  gear:
+    Blue: ADTArenaGearBlue
+    Red: ADTArenaGearRed
+    Green: ADTArenaGearGreen
+    Yellow: ADTArenaGearYellow
+  scoreSound: /Audio/ADT/Arena/goal.ogg
+
+- type: arenaGame
+  id: ADTArenaGameDelta
+  name: adt-arena-game-delta
+  description: adt-arena-game-delta-desc
+  icon:
+    sprite: Objects/Weapons/Guns/Shotguns/db_shotgun.rsi
+    state: icon
+  color: "#b8432f"
+  installTime: 12
+  teamplay: false
+  rules:
+  - type: ADTArenaDeltaRule
+    wad: /Arena/Delta/delta.wad
+    maps:
+    - MAP01
+    - MAP02
+
+- type: arenaGame
+  id: ADTArenaGameRta
+  name: adt-arena-game-rta
+  description: adt-arena-game-rta-desc
+  icon:
+    sprite: Objects/Economy/cash.rsi
+    state: cash_25000
+  color: "#e8b830"
+  installTime: 2400
+  teamplay: false
+  rules:
+  - type: ADTArenaRtaRule
+
+- type: arenaGame
+  id: ADTArenaGameHorde
+  name: adt-arena-game-horde
+  description: adt-arena-game-horde-desc
+  icon:
+    sprite: Mobs/Animals/regalrat.rsi
+    state: icon
+  color: "#a8563a"
+  installTime: 10
+  map: /Maps/ADTMaps/Arena/horde.yml
+  viewSize: 25,15
+  winScore: 0
+  teamplay: false
+  ambientLight: "#C8CCD6"
+  roundStartSound: /Audio/Effects/Arcade/newgame.ogg
+  avatars:
+    Blue: ADTArenaHordeSurvivor
+    Red: ADTArenaHordeSurvivor
+    Green: ADTArenaHordeSurvivor
+    Yellow: ADTArenaHordeSurvivor
+  gear:
+    Blue: ADTArenaGearBlue
+    Red: ADTArenaGearRed
+    Green: ADTArenaGearGreen
+    Yellow: ADTArenaGearYellow
+  rules:
+  - type: ADTArenaHordeRule
+    duration: 900
+    upgrades:
+    - ADTArenaHordeBolt
+    - ADTArenaHordeShards
+    - ADTArenaHordeOrbit
+    - ADTArenaHordeAura
+    - ADTArenaHordeBomb
+    - ADTArenaHordeLightning
+    - ADTArenaHordeFlame
+    - ADTArenaHordeTurret
+    - ADTArenaHordeBoomerang
+    - ADTArenaHordeMight
+    - ADTArenaHordeHaste
+    - ADTArenaHordeArea
+    - ADTArenaHordeSpeed
+    - ADTArenaHordeMagnetBelt
+    - ADTArenaHordeArmor
+    - ADTArenaHordeRegen
+    - ADTArenaHordeAmount
+    - ADTArenaHordeGrowth
+    - ADTArenaHordeDuration
+    - ADTArenaHordeVelocity
+    - ADTArenaHordeLuck
+    - ADTArenaHordeRevival
+    - ADTArenaHordeBoltEvo
+    - ADTArenaHordeShardsEvo
+    - ADTArenaHordeOrbitEvo
+    - ADTArenaHordeAuraEvo
+    - ADTArenaHordeBombEvo
+    - ADTArenaHordeLightningEvo
+    - ADTArenaHordeFlameEvo
+    - ADTArenaHordeTurretEvo
+    - ADTArenaHordeBoomerangEvo
+    waves:
+    - enemy: ADTArenaHordeRoach
+      start: 0
+      end: 150
+      interval: 1.25
+    - enemy: ADTArenaHordeRat
+      start: 30
+      end: 300
+      interval: 1.6
+    - enemy: ADTArenaHordeCarp
+      start: 75
+      end: 330
+      interval: 2
+      amount: 1
+    - enemy: ADTArenaHordeRoach
+      start: 120
+      end: 240
+      interval: 1.5
+      amount: 2
+    - enemy: ADTArenaHordeSpider
+      start: 150
+      end: 360
+      interval: 2.5
+      amount: 2
+    - enemy: ADTArenaHordeSlime
+      start: 260
+      end: 420
+      interval: 2.5
+      amount: 2
+    - enemy: ADTArenaHordeSlurva
+      start: 300
+      end: 480
+      interval: 1.2
+      amount: 2
+    - enemy: ADTArenaHordeSkitter
+      start: 330
+      end: 540
+      interval: 1.6
+      amount: 2
+    - enemy: ADTArenaHordeSwiper
+      start: 360
+      end: 600
+      interval: 1.5
+      amount: 2
+    - enemy: ADTArenaHordeHivebot
+      start: 360
+      end: 600
+      interval: 2.5
+      amount: 2
+    - enemy: ADTArenaHordeMolder
+      start: 420
+      end: 660
+      interval: 2
+      amount: 2
+    - enemy: ADTArenaHordePouncer
+      start: 450
+      end: 660
+      interval: 1.5
+      amount: 2
+    - enemy: ADTArenaHordeGlider
+      start: 480
+      end: 720
+      interval: 1.5
+      amount: 2
+    - enemy: ADTArenaHordeBarrier
+      start: 510
+      end: 720
+      interval: 4
+    - enemy: ADTArenaHordeFlesh
+      start: 600
+      end: 900
+      interval: 2.5
+      amount: 3
+    - enemy: ADTArenaHordeHarvester
+      start: 600
+      end: 840
+      interval: 2
+      amount: 3
+    - enemy: ADTArenaHordeRunner
+      start: 630
+      end: 900
+      interval: 1.5
+      amount: 4
+    - enemy: ADTArenaHordeCrawler
+      start: 660
+      end: 900
+      interval: 2
+      amount: 3
+    - enemy: ADTArenaHordeDrone
+      start: 720
+      end: 900
+      interval: 2
+      amount: 4
+    - enemy: ADTArenaHordeEnforcer
+      start: 750
+      end: 900
+      interval: 4
+    - enemy: ADTArenaHordeSpider
+      start: 780
+      end: 900
+      interval: 1
+      amount: 4
+    swarms:
+    - enemy: ADTArenaHordeRoach
+      time: 90
+      amount: 14
+      ring: true
+      banner: adt-arena-horde-banner-roaches
+    - enemy: ADTArenaHordeCarp
+      time: 180
+      amount: 16
+      ring: true
+      banner: adt-arena-horde-banner-carps
+    - enemy: ADTArenaHordeRatKing
+      time: 240
+      amount: 1
+    - enemy: ADTArenaHordeSlurva
+      time: 300
+      amount: 16
+      ring: true
+      banner: adt-arena-horde-banner-argocytes
+    - enemy: ADTArenaHordeSkitter
+      time: 420
+      amount: 20
+      ring: true
+      banner: adt-arena-horde-banner-skitters
+    - enemy: ADTArenaHordeFounder
+      time: 480
+      amount: 1
+    - enemy: ADTArenaHordePraetorian
+      time: 600
+      amount: 1
+    - enemy: ADTArenaHordeSpider
+      time: 690
+      amount: 20
+      ring: true
+      banner: adt-arena-horde-banner-spiders
+    - enemy: ADTArenaHordeLeviathing
+      time: 720
+      amount: 1
+    - enemy: ADTArenaHordeSkitter
+      time: 780
+      amount: 24
+      ring: true
+      banner: adt-arena-horde-banner-skitters
+    - enemy: ADTArenaHordeAbomination
+      time: 840
+      amount: 1

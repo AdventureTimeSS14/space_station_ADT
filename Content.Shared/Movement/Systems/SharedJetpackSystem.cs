@@ -149,7 +149,7 @@ public abstract partial class SharedJetpackSystem : EntitySystem
             return;
         }
 
-        SetEnabled(uid, component, !IsEnabled(uid));
+        SetEnabled(uid, component, !IsEnabled(uid), args.Performer); // ADT-Tweak
     }
 
     private bool CanEnableOnGrid(EntityUid? gridUid)

@@ -27,13 +27,43 @@
     lightMask: ADTLightMaskCircleRings
 
 - type: entity
-  parent: BaseAnomalyCore
-  id: ADTAnomalyCoreHW
-  suffix: HW
+  abstract: true
+  id: ADTBaseAnomalyCoreHW
   components:
   - type: HWAnomCoreLootbox
-    settings:
-      useDelay: 3
+    readTime: 3
+    outcomes:
+    - weight: 4
+      popup: hw-anom-book-chaplain
+      blacklist:
+        components:
+        - HolyAffected
+        - Vampire
+      components:
+      - type: Chaplain
+      - type: BibleUser
+    - weight: 2
+      popup: hw-anom-book-blindness
+      statusEffect: StatusEffectBlindness
+      duration: 10
+    - weight: 2
+      popup: hw-anom-book-hemophilia
+      statusEffect: TraitStatusEffectHemophilia
+    - weight: 2
+      popup: hw-anom-book-paracusia
+      components:
+      - type: Paracusia
+        minTimeBetweenIncidents: 0.1
+        maxTimeBetweenIncidents: 300
+        maxSoundDistance: 7
+        sounds:
+          collection: Paracusia
+    - weight: 1
+      popup: hw-anom-book-hands
+      othersPopup: hw-anom-book-hands-others
+      lostOrgans:
+      - HandLeft
+      - HandRight
   - type: Sprite
     sprite: ADT/Structures/Specific/Anomalies/Cores/hw_core.rsi
   - type: PointLight
@@ -44,18 +74,11 @@
     lightMask: ADTLightMaskCircleE
 
 - type: entity
-  parent: BaseAnomalyInertCore
+  parent: [ ADTBaseAnomalyCoreHW, BaseAnomalyCore ]
+  id: ADTAnomalyCoreHW
+  suffix: HW
+
+- type: entity
+  parent: [ ADTBaseAnomalyCoreHW, BaseAnomalyInertCore ]
   id: ADTAnomalyCoreHWInert
   suffix: HW, Inert
-  components:
-  - type: HWAnomCoreLootbox
-    settings:
-      useDelay: 3
-  - type: Sprite
-    sprite: ADT/Structures/Specific/Anomalies/Cores/hw_core.rsi
-  - type: PointLight
-    radius: 2
-    energy: 3.5
-    color: "#8a1111"
-    castShadows: false
-    lightMask: ADTLightMaskCircleE

@@ -33,6 +33,7 @@
       hand_left:
         location: Left
   - type: ComplexInteraction
+  - type: HandEmotes # ADT-Tweak
   - type: Puller
     needsHands: false
   - type: CombatMode

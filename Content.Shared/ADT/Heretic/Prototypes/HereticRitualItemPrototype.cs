@@ -1,4 +1,5 @@
 using Robust.Shared.Prototypes;
+using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototype.Array;
 using Robust.Shared.Utility;
 
 namespace Content.Shared.ADT.Heretic.Prototypes;
@@ -14,4 +15,7 @@ public sealed partial class HereticRitualItemPrototype : IPrototype
 
     [DataField]
     public string Name = string.Empty;
+
+    [DataField(customTypeSerializer: typeof(AbstractPrototypeIdArraySerializer<EntityPrototype>))]
+    public string[] Entities = Array.Empty<string>();
 }

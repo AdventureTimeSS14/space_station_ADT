@@ -19,7 +19,7 @@
           state: shard1
         doAfter: 1
   - node: ADTCompPlasmaSpear
-    entity: SpearReinforcedPlasma
+    entity: ADTSpearReinforcedPlasma
 
 - type: constructionGraph
   id: ADTUraniumSpear
@@ -42,4 +42,4 @@
           state: shard1
         doAfter: 1
   - node: ADTCompUraniumSpear
-    entity: SpearReinforcedUran
+    entity: ADTSpearReinforcedUranium

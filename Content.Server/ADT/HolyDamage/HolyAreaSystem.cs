@@ -7,6 +7,7 @@ using Content.Shared.ADT.HolyDamage;
 using Content.Shared.ADT.Vampire.Components;
 using Content.Shared.Atmos.Components;
 using Content.Shared.Chat.Prototypes;
+using Content.Shared.Mobs.Systems;
 using Content.Shared.Popups;
 using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
@@ -21,6 +22,7 @@ public sealed class HolyAreaSystem : EntitySystem
     [Dependency] private FlammableSystem _flammable = default!;
     [Dependency] private IComponentFactory _factory = default!;
     [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private MobStateSystem _mobState = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
 
     private static readonly ProtoId<EmotePrototype> Scream = "Scream";
@@ -44,10 +46,11 @@ public sealed class HolyAreaSystem : EntitySystem
             _nextBurn.Remove(uid);
         }
 
-        var query = EntityQueryEnumerator<VampireComponent, FlammableComponent, TransformComponent>();
+        var query = EntityQueryEnumerator<HolyAffectedComponent, FlammableComponent, TransformComponent>();
         while (query.MoveNext(out var uid, out _, out var flammable, out var xform))
         {
-            if (HasComp<SupremeVampireComponent>(uid) || !TryGetHolyArea(xform.Coordinates, out var holy))
+            var burns = HasComp<VampireComponent>(uid) || HasComp<ADTCursedComponent>(uid) && !_mobState.IsDead(uid);
+            if (!burns || HasComp<SupremeVampireComponent>(uid) || !TryGetHolyArea(xform.Coordinates, out var holy))
             {
                 _nextBurn.Remove(uid);
                 continue;

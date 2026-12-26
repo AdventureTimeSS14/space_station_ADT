@@ -4,6 +4,7 @@ using System.Threading.Tasks;
 using Content.Shared.ADT.Construction; // ADT-Tweak
 using Content.Server.Construction.Components;
 using Content.Shared.ActionBlocker;
+using Content.Shared.ADT.Utility;
 using Content.Shared.Construction;
 using Content.Shared.Construction.Prototypes;
 using Content.Shared.Construction.Steps;
@@ -446,6 +447,9 @@ namespace Content.Server.Construction
                 _popup.PopupEntity(Loc.GetString("construction-system-inside-container"), user, user);
                 return;
             }
+
+            if (!ev.Location.IsSafe() || !ev.Angle.IsSafe()) // ADT-Tweak
+                return;
 
             var startNode = constructionGraph.Nodes[constructionPrototype.StartNode];
             var targetNode = constructionGraph.Nodes[constructionPrototype.TargetNode];

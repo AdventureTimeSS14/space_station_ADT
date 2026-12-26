@@ -15,6 +15,12 @@ public sealed class ADTCureDiseasesEffectSystem : EntityEffectSystem<ADTDiseaseC
     {
         foreach (var disease in entity.Comp.Diseases.ToList())
         {
+            if (disease.Incurable)
+                continue;
+
+            if (args.Effect.Disease is { } id && disease.Prototype != id)
+                continue;
+
             if (args.Effect.VirusesOnly)
             {
                 if (!_proto.TryIndex(disease.Prototype, out var proto) || !proto.IsVirus)

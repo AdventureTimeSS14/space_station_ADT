@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Sprited by discord:buhojmed",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+        {
+            "name": "corner"
+        },
+        {
+            "name": "corner-1"
+        },
+        {
+            "name": "corner-2"
+        },
+        {
+            "name": "corner-3"
+        },
+        {
+            "name": "half"
+        },
+        {
+            "name": "half-1"
+        },
+        {
+            "name": "half-2"
+        },
+        {
+            "name": "half-3"
+        },
+        {
+            "name": "half-4"
+        },
+        {
+            "name": "half-5"
+        }
+    ]
+}

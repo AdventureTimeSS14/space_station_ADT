@@ -331,7 +331,7 @@
   parent: ADTModsuitModBase
   id: ADTModsuitModArmor
   name: MOD armor replace module
-  description: Replaces armor in your MOD with "perfect 40".
+  description: Replaces armor in your MOD.
   components:
   - type: Sprite
     state: plate_compression
@@ -344,8 +344,8 @@
         coefficients:
           Blunt: 0.6
           Slash: 0.6
-          Piercing: 0.6
-          Heat: 0.6
+          Piercing: 0.7
+          Heat: 0.7
           Radiation: 0.6
           Caustic: 0.6
 
@@ -780,3 +780,25 @@
         grid:
         - 0,0,19,9
         maxItemSize: Huge
+
+- type: entity
+  parent: ADTModsuitModBase
+  id: ADTModsuitModEnergyShield
+  name: MOD energy shield module
+  description: MOD energy shield module
+  components:
+  - type: Sprite
+    state: energy_shield
+  - type: EnergyShieldModule
+  - type: ModSuitMod
+    complexity: 5
+    energyUsing: 0.5
+    requiresFullEquip: true
+    incompatibleModules:
+    - ADTModsuitModEnergyShield
+    components:
+      MODcore:
+      - type: EnergyShield
+        maxHealth: 10
+        damagePerBlock: 1
+        rechargeTime: 15

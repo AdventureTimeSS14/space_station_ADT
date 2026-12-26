@@ -60,6 +60,7 @@
   - Cargo
   - Atmospherics
   - Medical
+  - Virology # ADT-Tweak
   - GenpopEnter
   - GenpopLeave
   special:
