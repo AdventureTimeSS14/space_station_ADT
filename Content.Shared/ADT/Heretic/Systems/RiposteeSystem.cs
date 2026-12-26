@@ -123,7 +123,7 @@ public sealed class RiposteeSystem : EntitySystem
         OnHarmAttempt(ent, ref harm);
 
         if (harm.Cancelled)
-            args.Damage = new DamageSpecifier();
+            args.Cancel();
     }
 
     private void OnHarmAttempt(Entity<RiposteeComponent> ent, ref BeforeHarmfulActionEvent args)

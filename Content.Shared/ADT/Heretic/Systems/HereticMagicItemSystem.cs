@@ -5,6 +5,7 @@ using Content.Shared.Examine;
 using Content.Shared.Hands;
 using Content.Shared.Inventory;
 using Content.Shared.Inventory.Events;
+using Content.Shared.Item;
 
 namespace Content.Shared.Heretic.Systems;
 
@@ -23,6 +24,13 @@ public sealed class HereticMagicItemSystem : EntitySystem
         SubscribeLocalEvent<HereticMagicItemComponent, ComponentShutdown>(OnShutdown);
         SubscribeLocalEvent<HereticMagicItemComponent, GotUnequippedEvent>(OnUnequip);
         SubscribeLocalEvent<HereticMagicItemComponent, GotUnequippedHandEvent>(OnUnequipHand);
+        SubscribeLocalEvent<HereticMagicItemComponent, GettingPickedUpAttemptEvent>(OnPickupAttempt);
+    }
+
+    private void OnPickupAttempt(Entity<HereticMagicItemComponent> ent, ref GettingPickedUpAttemptEvent args)
+    {
+        if (ent.Comp.BlockNonHereticPickup && !_heretic.IsHereticOrGhoul(args.User))
+            args.Cancel();
     }
 
     private void OnUnequipHand(Entity<HereticMagicItemComponent> ent, ref GotUnequippedHandEvent args)

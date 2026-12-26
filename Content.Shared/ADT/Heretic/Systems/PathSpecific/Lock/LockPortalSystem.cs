@@ -213,7 +213,7 @@ public sealed partial class LockPortalSystem : EntitySystem
         _possibleDestinations.Clear();
         while (query.MoveNext(out var uid, out var door, out var body, out var xform))
         {
-            if (IsDoorValid((uid, door, body)) || uid == ourAirlock ||
+            if (!IsDoorValid((uid, door, body)) || uid == ourAirlock ||
                 xform.MapID != ourXform.MapID ||
                 xform.GridUid != ourXform.GridUid)
                 continue;

@@ -74,7 +74,7 @@ public sealed class ProtectiveBladeSystem : EntitySystem
 
         SubscribeLocalEvent<ProtectiveBladesComponent, InteractHandEvent>(OnHereticInteract, after: [typeof(BuckleSystem)]);
         SubscribeLocalEvent<ShadowCloakEntityComponent, InteractHandEvent>(OnShadowInteract, after: [typeof(BuckleSystem)]);
-        SubscribeLocalEvent<ProtectiveBladesComponent, BeforeDamageChangedEvent>(OnTakeDamage);
+        SubscribeLocalEvent<ProtectiveBladesComponent, DamageModifyEvent>(OnTakeDamage);
         SubscribeLocalEvent<ProtectiveBladesComponent, BeforeHarmfulActionEvent>(OnBeforeHarmfulAction,
             after: [typeof(HereticAbilitySystem), typeof(RiposteeSystem)]);
         SubscribeLocalEvent<ProtectiveBladesComponent, ProjectileReflectAttemptEvent>(OnProjectileReflectAttempt);
@@ -244,24 +244,24 @@ public sealed class ProtectiveBladeSystem : EntitySystem
         ent.Comp.Timer = ent.Comp.Lifetime;
     }
 
-    private void OnTakeDamage(Entity<ProtectiveBladesComponent> ent, ref BeforeDamageChangedEvent args)
+    private void OnTakeDamage(Entity<ProtectiveBladesComponent> ent, ref DamageModifyEvent args)
     {
-        if (args.Cancelled || args.Damage.GetTotal() < 5f)
-            return;
-
-        if (args.Origin is { } origin && HasComp<ChaplainComponent>(origin))
-            return;
-
         var blades = GetBlades(ent);
         if (blades.Count == 0)
             return;
 
         var blade = blades[0];
+        if (args.Damage.GetTotal() < blade.Comp.MinDamage)
+            return;
+
+        if (args.Origin is { } origin && HasComp<ChaplainComponent>(origin))
+            return;
+
+        var passThrough = 1f - Math.Clamp(blade.Comp.DamageAbsorption, 0f, 1f);
+        args.Damage *= passThrough;
         RemoveProtectiveBlade(blade);
 
         _audio.PlayPvs(BladeBlockSound, ent);
-
-        args.Cancelled = true;
     }
 
     public List<Entity<ProtectiveBladeComponent>> GetBlades(EntityUid ent)

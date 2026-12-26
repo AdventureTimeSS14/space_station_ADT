@@ -83,16 +83,21 @@
       - !type:HealthChange
         damage:
           types:
-            Heat: -2
-            Radiation: -2
-            Caustic: -2
-            Poison: -2
-            Asphyxiation: -2
-            Bloodloss: -2
-            Blunt: -2
-            Slash: -2
-            Piercing: -2
-            Cellular: -2
+            Heat: -1
+            Radiation: -1
+            Caustic: -1
+            Poison: -1
+            Asphyxiation: -1
+            Bloodloss: -1
+            Blunt: -1
+            Slash: -1
+            Piercing: -1
+            Cellular: -1
+        conditions:
+        - !type:HereticOrGhoulCondition
+      - !type:AdjustOrganDamage
+        amount: -1
+        kind: null
         conditions:
         - !type:HereticOrGhoulCondition
       - !type:ModifyBloodLevel
@@ -105,6 +110,7 @@
         - !type:HereticOrGhoulCondition
       - !type:CleanBloodstream
         cleanseRate: 1
+        excluded: EssenceEldritch
         conditions:
         - !type:HereticOrGhoulCondition
       - !type:ADTCureDiseases
@@ -119,14 +125,6 @@
       - !type:CureLobotomy
         conditions:
         - !type:HereticOrGhoulCondition
-      - !type:CleanBloodstream
-        cleanseRate: 5
-        conditions:
-        - !type:HasComponentCondition
-          components:
-          - Ghoul
-          invert: true
-          guidebookComponentName: reagent-comp-condition-heretic
       - !type:Electrocute
         conditions:
         - !type:HereticOrGhoulCondition
@@ -154,6 +152,30 @@
         - !type:ReagentCondition
           reagent: NewbornEther
           min: 5
+      - !type:AdjustOrganDamage
+        amount: -100
+        kind: null
+        conditions:
+        - !type:HereticOrGhoulCondition
+      - !type:MendFractures
+        boneChance: 1
+        mendOpen: true
+        conditions:
+        - !type:HereticOrGhoulCondition
+      - !type:MovementSpeedModifier
+        walkSpeedModifier: 0.65
+        sprintSpeedModifier: 0.65
+        time: 5
+        conditions:
+        - !type:HereticOrGhoulCondition
+          inverted: true
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectForcedSleeping
+        time: 9
+        delay: 5
+        conditions:
+        - !type:HereticOrGhoulCondition
+          inverted: true
     Bloodstream:
       effects:
       - !type:MovementSpeedModifier
@@ -170,9 +192,6 @@
         conditions:
         - !type:HereticOrGhoulCondition
           inverted: true
-        - !type:ReagentCondition
-          reagent: NewbornEther
-          min: 8
 
 - type: reagent
   id: EldritchEssence
@@ -205,6 +224,13 @@
         - !type:ReagentCondition
           reagent: CrucibleSoul
           min: 5
+      - !type:HealthChange
+        damage:
+          types:
+            Cellular: 3
+        conditions:
+        - !type:HereticOrGhoulCondition
+          inverted: true
     Bloodstream:
       effects:
       - !type:HealthChange
@@ -214,16 +240,6 @@
         conditions:
         - !type:HereticOrGhoulCondition
           inverted: true
-      - !type:ModifyStatusEffect
-        effectProto: StatusEffectCrucibleSoul
-        time: 60
-        type: Set
-        conditions:
-        - !type:HereticOrGhoulCondition
-          inverted: true
-        - !type:ReagentCondition
-          reagent: CrucibleSoul
-          min: 5
 
 - type: reagent
   id: DuskAndDawn
@@ -246,6 +262,13 @@
         - !type:ReagentCondition
           reagent: DuskAndDawn
           min: 5
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectBlindness
+        time: 3
+        type: Add
+        conditions:
+        - !type:HereticOrGhoulCondition
+          inverted: true
     Bloodstream:
       effects:
       - !type:ModifyStatusEffect
@@ -277,6 +300,13 @@
         - !type:ReagentCondition
           reagent: WoundedSoldier
           min: 5
+      - !type:HealthChange
+        damage:
+          types:
+            Heat: 5
+        conditions:
+        - !type:HereticOrGhoulCondition
+          inverted: true
     Bloodstream:
       effects:
       - !type:HealthChange
@@ -286,13 +316,3 @@
         conditions:
         - !type:HereticOrGhoulCondition
           inverted: true
-      - !type:ModifyStatusEffect
-        effectProto: StatusEffectWoundedSoldier
-        time: 90
-        type: Set
-        conditions:
-        - !type:HereticOrGhoulCondition
-          inverted: true
-        - !type:ReagentCondition
-          reagent: WoundedSoldier
-          min: 5

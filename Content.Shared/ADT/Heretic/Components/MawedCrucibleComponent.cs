@@ -23,7 +23,7 @@ public sealed partial class MawedCrucibleComponent : Component
     public FixedPoint2 EldritchEssencePerMass = 30f;
 
     [DataField]
-    public ProtoId<ReagentPrototype> EldritchEssence = "EldritchEssence";
+    public ProtoId<ReagentPrototype> EldritchEssence = "EssenceEldritch";
 
     [DataField]
     public SoundSpecifier MassGainSound = new SoundPathSpecifier("/Audio/Effects/Chemistry/bubbles.ogg");
@@ -33,6 +33,15 @@ public sealed partial class MawedCrucibleComponent : Component
 
     [DataField]
     public TimeSpan MassGainTime = TimeSpan.FromSeconds(60);
+
+    [DataField]
+    public int BrewMassCost = 3;
+
+    [DataField]
+    public TimeSpan BrewCooldown = TimeSpan.FromSeconds(60);
+
+    [DataField(customTypeSerializer: typeof(TimeOffsetSerializer)), AutoPausedField]
+    public TimeSpan NextBrewTime;
 
     [DataField(customTypeSerializer: typeof(TimeOffsetSerializer)), AutoPausedField]
     public TimeSpan NextMassGain;

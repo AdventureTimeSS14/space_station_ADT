@@ -107,6 +107,8 @@ public sealed partial class HereticAbilitySystem
             return;
 
         _statusNew.TryAddStatusEffectDuration(args.Performer, args.Status, args.Time);
+        if (args.PacifiedFraction > 0)
+            _statusEffect.TryAddStatusEffect<PacifiedComponent>(args.Performer, "Pacified", args.Time * args.PacifiedFraction, true);
         args.Handled = true;
     }
 

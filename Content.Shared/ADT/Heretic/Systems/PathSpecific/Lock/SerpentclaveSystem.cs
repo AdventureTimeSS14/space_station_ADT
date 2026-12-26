@@ -1,3 +1,4 @@
+using System.Linq;
 using Content.Shared.ADT.Heretic.Common;
 using Content.Shared.Doors;
 using Content.Shared.Doors.Components;
@@ -17,7 +18,10 @@ using Content.Shared.Ghost;
 using Content.Shared.Ghost.Components;
 using Content.Shared.Jittering;
 using Content.Shared.Power.EntitySystems;
+using Content.Shared.Projectiles;
 using Content.Shared.Singularity.Components;
+using Content.Shared.Singularity.Events;
+using Content.Shared.Throwing;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Serialization;
 using Robust.Shared.Timing;
@@ -40,6 +44,10 @@ public sealed partial class SerpentclaveSystem : EntitySystem
     [Dependency] private readonly MobStateSystem _mobState = default!;
     [Dependency] private readonly SharedPowerReceiverSystem _power = default!;
     [Dependency] private readonly EntityLookupSystem _lookup = default!;
+    [Dependency] private readonly SharedStunSystem _stun = default!;
+    [Dependency] private readonly ThrowingSystem _throwing = default!;
+
+    private const string TentacleJointId = "lock_tentacle";
 
     public override void Update(float frameTime)
     {
@@ -96,8 +104,54 @@ public sealed partial class SerpentclaveSystem : EntitySystem
         SubscribeLocalEvent<LockTrappedDoorComponent, ComponentShutdown>(OnShutdown);
         SubscribeLocalEvent<LockTrappedDoorComponent, MapInitEvent>(OnMapInit);
         SubscribeLocalEvent<LockTrappedDoorComponent, BeforeDoorClosedEvent>(OnBeforeDoorClosed);
+        SubscribeLocalEvent<LockTrappedDoorComponent, DamageDealtEvent>(OnDamageDealt);
+        SubscribeLocalEvent<ContainmentFieldThrowEvent>(OnFieldThrow);
+        SubscribeLocalEvent<ProjectileComponent, ProjectileHitEvent>(OnTentacleHit);
         SubscribeLocalEvent<SerpentclaveComponent, AfterInteractEvent>(OnAfterInteract);
         SubscribeLocalEvent<SerpentclaveComponent, SerpentclaveDoAfterEvent>(OnDoAfter);
+    }
+
+    private void OnTentacleHit(Entity<ProjectileComponent> ent, ref ProjectileHitEvent args)
+    {
+        if (args.Shooter is not { } shooter || !TryComp<LockTrappedDoorComponent>(shooter, out var trap))
+            return;
+
+        if (_heretic.IsHereticOrGhoul(args.Target))
+            return;
+
+        _stun.TryUpdateParalyzeDuration(args.Target, trap.TentacleStunTime);
+        var dir = _transform.GetWorldPosition(shooter) - _transform.GetWorldPosition(args.Target);
+        if (dir.LengthSquared() > 0.01f)
+            _throwing.TryThrow(args.Target, dir, baseThrowSpeed: trap.TentaclePullSpeed);
+    }
+
+    private void OnFieldThrow(ref ContainmentFieldThrowEvent args)
+    {
+        if (HasComp<LockTrappedDoorComponent>(args.Field) && _heretic.IsHereticOrGhoul(args.Entity))
+            args.Cancelled = true;
+    }
+
+    private void OnDamageDealt(Entity<LockTrappedDoorComponent> ent, ref DamageDealtEvent args)
+    {
+        if (args.Origin is not { } origin)
+            return;
+
+        var total = args.Damage.GetTotal();
+        if (total <= 0)
+            return;
+
+        ent.Comp.SustainedDamage += total;
+        Dirty(ent);
+
+        if (ent.Comp.SustainedDamage > ent.Comp.DeathThreshold)
+        {
+            _audio.PlayPredicted(ent.Comp.DeathSound, ent, origin);
+            _jitter.DoJitter(ent, ent.Comp.JitterTime, false);
+            RemCompDeferred(ent, ent.Comp);
+            return;
+        }
+
+        _audio.PlayPredicted(ent.Comp.DamageSound, ent, origin);
     }
 
     private void OnShutdown(Entity<LockTrappedDoorComponent> ent, ref ComponentShutdown args)
@@ -116,13 +170,15 @@ public sealed partial class SerpentclaveSystem : EntitySystem
 
         _power.SetNeedsPower(ent, false);
 
-        EnsureComp<ContainmentFieldComponent>(ent);
+        var field = EnsureComp<ContainmentFieldComponent>(ent);
+        field.DestroyGarbage = false;
+        field.ThrowForce = ent.Comp.FieldThrowForce;
         _jitter.AddJitter(ent.Owner);
     }
 
     private void OnBeforeDoorClosed(Entity<LockTrappedDoorComponent> ent, ref BeforeDoorClosedEvent args)
     {
-        if (ent.Comp.GrappleTarget != null)
+        if (ent.Comp.GrappleTarget != null || _door.GetColliding(ent).Any(_heretic.IsHereticOrGhoul))
         {
             args.Cancel();
             return;
@@ -187,10 +243,19 @@ public sealed partial class SerpentclaveSystem : EntitySystem
         Dirty(ent);
 
         var proj = SpawnAtPosition(ent.Comp.ProjectileProto, Transform(ent).Coordinates);
+        var beam = EnsureComp<ComplexJointVisualsComponent>(proj);
+        beam.Data[GetNetEntity(ent)] = new ComplexJointVisualsData(TentacleJointId, ent.Comp.JointSprite);
+        Dirty(proj, beam);
+
         var projPos = _transform.GetWorldPosition(proj);
         var targetPos = _transform.GetWorldPosition(target);
 
-        var dir = (targetPos - projPos).Normalized();
+        var delta = targetPos - projPos;
+        var dir = delta.LengthSquared() > 0.001f ? delta.Normalized() : Vector2.UnitX;
+
+        var homing = EnsureComp<HomingProjectileComponent>(proj);
+        homing.Target = target;
+        Dirty(proj, homing);
 
         _gun.ShootProjectile(proj, dir, Vector2.Zero, ent, ent);
     }

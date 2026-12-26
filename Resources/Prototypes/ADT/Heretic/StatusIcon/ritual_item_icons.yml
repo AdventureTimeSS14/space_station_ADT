@@ -324,14 +324,14 @@
   id: Wirecutter
   icon:
     sprite: Objects/Tools/wirecutters.rsi
-    state: cutters
+    state: cutters-map
   name: heretic-guide-tag-Wirecutter
 
 - type: hereticRitualItem
   id: Screwdriver
   icon:
     sprite: Objects/Tools/screwdriver.rsi
-    state: screwdriver
+    state: screwdriver-map
   name: heretic-guide-tag-Screwdriver
 
 - type: hereticRitualItem
@@ -382,3 +382,10 @@
     sprite: Objects/Weapons/Grenades/shrapnelgrenade.rsi
     state: icon
   name: heretic-guide-tag-HandGrenade
+
+- type: hereticRitualItem
+  id: ClothMade
+  icon:
+    sprite: Objects/Materials/materials.rsi
+    state: cloth
+  name: heretic-guide-tag-ClothMade
