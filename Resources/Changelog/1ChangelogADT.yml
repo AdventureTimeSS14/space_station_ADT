@@ -19155,3 +19155,9 @@ Entries:
     id: 2241
     pr_number: 3838
     time: '2026-12-26T20:26:00Z'
+  - author: CrimeMoot
+    changes:
+      - {message: ИИ теперь можно загрузить на интелкарту., type: Fix}
+    id: 2242
+    pr_number: 3873
+    time: '2026-12-26T20:34:22Z'
