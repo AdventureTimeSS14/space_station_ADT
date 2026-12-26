@@ -38,6 +38,9 @@ public sealed partial class ADTDiseasePrototype : IPrototype, IInheritingPrototy
     public int MaxStages = 5;
 
     [DataField]
+    public EntProtoId? EndsOnTransformationTo;
+
+    [DataField]
     public float StageProb = 2f;
 
     [DataField]

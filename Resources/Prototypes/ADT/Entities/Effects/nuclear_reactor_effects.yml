@@ -36,3 +36,17 @@
   - type: Tag
     tags:
       - HideContextMenu
+
+- type: entity
+  id: ADTExperimentorRadiationPulse
+  parent: RadiationPulse
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: RadiationSource
+    intensity: 6
+    slope: 1
+    terminalDecayDistance: 6
+    terminalDecaySlope: 10
+  - type: EmitSoundOnSpawn
+    sound:
+      path: /Audio/ADT/Heretic/supermatter.ogg

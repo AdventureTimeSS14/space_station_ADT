@@ -128,3 +128,37 @@
           components: [ Zombie ]
           guidebookComponentName: adt-zombie-guidebook-component
           inverted: true
+
+- type: reagent
+  id: ADTExperimentorSlimeToxin
+  name: reagent-name-adt-experimentor-slime-toxin
+  desc: reagent-desc-adt-experimentor-slime-toxin
+  group: Toxins
+  physicalDesc: reagent-physical-desc-viscous
+  color: "#13BC5E"
+  flavor: bitter
+  metabolisms:
+    Bloodstream:
+      metabolismRate: 3
+      effects:
+      - !type:ADTContractDisease
+        disease: ADTDiseaseSlimeTransformation
+
+- type: reagent
+  id: ADTExperimentorNanomachines
+  name: reagent-name-adt-experimentor-nanomachines
+  desc: reagent-desc-adt-experimentor-nanomachines
+  group: Toxins
+  physicalDesc: reagent-physical-desc-opaque
+  color: "#535E66"
+  flavor: metallic
+  metabolisms:
+    Bloodstream:
+      metabolismRate: 3
+      effects:
+      - !type:ADTContractDisease
+        disease: ADTDiseaseRobotTransformation
+        conditions:
+        - !type:ReagentCondition
+          reagent: ADTExperimentorNanomachines
+          min: 1.51

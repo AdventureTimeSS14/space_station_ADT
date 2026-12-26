@@ -217,3 +217,33 @@
         seconds: 4
       - !type:DissociativeSpeedCooldown
         seconds: 1
+
+- type: reagent
+  id: ADTPsilocybin
+  name: reagent-name-adt-psilocybin
+  desc: reagent-desc-adt-psilocybin
+  group: Narcotics
+  physicalDesc: reagent-physical-desc-powdery
+  flavor: bitter
+  color: "#E700E7"
+  metabolisms:
+    Bloodstream:
+      effects:
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectSeeingRainbow
+        time: 60
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectStutter
+        time: 2
+      - !type:Drunk
+        boozePower: 1
+      - !type:Jitter
+        time: 20
+        conditions:
+        - !type:ReagentCondition
+          reagent: ADTPsilocybin
+          min: 2
+      - !type:Emote
+        emote: Laugh
+        showInChat: true
+        probability: 0.15

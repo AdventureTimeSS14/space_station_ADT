@@ -263,3 +263,13 @@ adt-disease-agent-zombie = ромероловый вирус
 adt-disease-zombie = Зомби-вирус
 adt-disease-zombie-desc = Вирус, который убивает носителя и поднимает его тело.
 adt-disease-zombie-cure = сыворотка из ПанД.Е.М.И.К
+
+adt-disease-agent-robot = наномашины R2D2
+adt-disease-robot-transformation = Роботизация
+adt-disease-robot-transformation-desc = Наномашины постепенно превращают носителя в КПБ.
+adt-disease-robot-joints = Ваши суставы с трудом сгибаются.
+adt-disease-robot-beep = Бип-буп.
+adt-disease-robot-buzz = Бип, бип, бз-з-з!
+adt-disease-robot-help = По-по-могите м-мне!
+adt-disease-robot-motion = Вы чувствуете, как под кожей что-то движется.
+adt-disease-robot-skin = Кожа вот-вот лопнет!
