@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from cmss13",
+  "size": {
+    "x": 16,
+    "y": 16
+  },
+  "states": [
+    {
+      "name": "cmb_mar"
+    },
+    {
+      "name": "cmb_riot"
+    },
+    {
+      "name": "cmb_warden"
+    },
+    {
+      "name": "cmb_riot_leader"
+    },
+    {
+      "name": "cmb_sergeant"
+    },
+    {
+      "name": "cmb_medic"
+    },
+    {
+      "name": "cmb_detective"
+    }
+  ]
+}
