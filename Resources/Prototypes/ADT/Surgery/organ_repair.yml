@@ -1,6 +1,23 @@
 - type: surgeryEdgePackage
   id: SurgeryPackageRepairChestOrgans
   edges:
+  - id: FilterBlood
+    target: ChestOpen
+    label: surgery-edge-filter-blood-label
+    steps:
+    - name: surgery-step-filter-blood
+      quality: BloodFiltering
+      successChance: 0.9
+      duration: 6
+      sound:
+        path: /Audio/ADT/Medical/Surgery/hemostat1.ogg
+      failureEffects:
+      - !type:DamageEffect
+        damage:
+          types:
+            Poison: 5
+    effects:
+    - !type:FilterBloodEffect
   - id: RepairHeart
     target: ChestOpen
     label: surgery-edge-repair-heart-label

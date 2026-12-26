@@ -3,6 +3,8 @@
 
 В этом разделе собраны все операции, в том числе доступ к полостям тела, работа с головой и конечностями и обслуживание кибернетических частей тела. Если вы хотите узнать, как подготовить пациента и какие нужны инструменты, откройте раздел [textlink="Хирургия" link="ADTSurgery"].
 
+Нажмите на название операции, чтобы увидеть её этапы.
+
 ## Грудная полость
 
 ### Манипуляции в грудной полости
@@ -11,7 +13,7 @@
 <GuideEntityEmbed Entity="Scalpel" Scale="1" Caption="1. Надрез"/>
 <GuideEntityEmbed Entity="Hemostat" Scale="1" Caption="2. Зажим"/>
 <GuideEntityEmbed Entity="Retractor" Scale="1" Caption="3. Кожа"/>
-<GuideEntityEmbed Entity="Saw" Scale="1" Caption="4. Распил"/>
+<GuideEntityEmbed Entity="SawElectric" Scale="1" Caption="4. Распил"/>
 <GuideEntityEmbed Entity="Retractor" Scale="1" Caption="5. Отведение"/>
 </Box>
 
@@ -19,10 +21,8 @@
 
 Когда грудная клетка вскрыта, хирург может сделать следующее:
 
-- извлечь или установить сердце и лёгкие;
-- восстановить повреждённое сердце или лёгкие;
-- извлечь импланты, кроме импланта защиты разума;
-- открыть грудную полость, чтобы спрятать в неё небольшой предмет или достать его оттуда.
+<GuideSurgeryNode Graph="SurgeryChestOrgans" Node="ChestOpen" Skip="UnretractRibcage,Cauterize"/>
+<GuideSurgeryNode Graph="SurgeryChestOrgans" Node="ChestCavityOpen"/>
 
 ### Завершение операции
 
@@ -49,11 +49,8 @@
 
 Когда брюшная полость вскрыта, хирург может сделать следующее:
 
-- обработать механические повреждения, для чего сначала используйте гемостат, а затем прижигатель;
-- обработать ожоги, для чего сначала используйте скальпель, а затем гемостат;
-- извлечь или установить желудок, печень, почки и аппендикс;
-- восстановить повреждённые желудок, печень или почки;
-- открыть брюшную полость, чтобы спрятать в неё небольшой предмет или достать его оттуда.
+<GuideSurgeryNode Graph="SurgeryAbdomenOrgans" Node="AbdomenOpen" Skip="UnretractMuscle,Cauterize"/>
+<GuideSurgeryNode Graph="SurgeryAbdomenOrgans" Node="AbdomenCavityOpen"/>
 
 ### Завершение операции
 
@@ -72,21 +69,22 @@
 <GuideEntityEmbed Entity="Scalpel" Scale="1" Caption="1. Надрез"/>
 <GuideEntityEmbed Entity="Hemostat" Scale="1" Caption="2. Зажим"/>
 <GuideEntityEmbed Entity="Retractor" Scale="1" Caption="3. Скальп"/>
-<GuideEntityEmbed Entity="Saw" Scale="1" Caption="4. Распил"/>
+<GuideEntityEmbed Entity="SawElectric" Scale="1" Caption="4. Распил"/>
 <GuideEntityEmbed Entity="Retractor" Scale="1" Caption="5. Кость"/>
 </Box>
+
+### Когда скальп отведён
+
+Череп ещё не вскрыт, но глаза уже можно вылечить. Если нужно только это, распиливать череп не нужно.
+
+<GuideSurgeryNode Graph="SurgeryHeadOrgans" Node="ScalpRetracted" Skip="SawSkull,Cauterize"/>
 
 ### В открытом черепе
 
 Когда череп вскрыт, хирург может сделать следующее:
 
-- извлечь или установить мозг и глаза;
-- вживить или извлечь око бога. Оно ставится рядом с глазами и не заменяет их;
-- восстановить повреждённый мозг;
-- извлечь имплант защиты разума;
-- удалить чёрную опухоль;
-- провести лоботомию, во время которой кость просверливают, а доли мозга рассекают;
-- открыть полость черепа, чтобы поместить в неё предмет или достать его оттуда.
+<GuideSurgeryNode Graph="SurgeryHeadOrgans" Node="SkullOpen" Skip="UnretractSkull,Cauterize"/>
+<GuideSurgeryNode Graph="SurgeryHeadOrgans" Node="SkullCavityOpen"/>
 
 ### Доступ к глотке
 
@@ -104,7 +102,7 @@
 <GuideEntityEmbed Entity="Retractor" Scale="1" Caption="1. Отведение"/>
 </Box>
 
-Когда доступ к ушам открыт, уши можно извлечь, установить или восстановить, если они повреждены.
+<GuideSurgeryNode Graph="SurgeryHeadOrgans" Node="EarsRetracted" Skip="ReleaseEars"/>
 
 ### Завершение операции на черепе
 
@@ -135,7 +133,7 @@
 <GuideEntityEmbed Entity="Scalpel" Scale="1" Caption="1. Надрез"/>
 <GuideEntityEmbed Entity="Hemostat" Scale="1" Caption="2. Зажим"/>
 <GuideEntityEmbed Entity="Retractor" Scale="1" Caption="3. Кожа"/>
-<GuideEntityEmbed Entity="Saw" Scale="1" Caption="4. Распил"/>
+<GuideEntityEmbed Entity="SawElectric" Scale="1" Caption="4. Распил"/>
 <GuideEntityEmbed Entity="Cautery" Scale="1" Caption="5. Культя"/>
 </Box>
 

@@ -9,7 +9,7 @@
       storagebase: !type:AllSelector
         children:
         - id: Hemostat
-        - id: Saw # ADT-Tweak
+        - id: SawElectric # ADT-Tweak
         - id: Drill
         - id: Cautery
         - id: Retractor
@@ -17,7 +17,6 @@
         # ADT-Tweak start
         - id: ADTBoneSetter
         - id: ADTBoneGel
-        - id: ADTSurgicalTape
         - id: ADTBloodFilter
         - id: ADTSurgicalDrapes
         # ADT-Tweak end
@@ -43,7 +42,6 @@
         # ADT-Tweak start
         - id: ADTBoneSetter
         - id: ADTBoneGel
-        - id: ADTSurgicalTape
         - id: ADTBloodFilter
         - id: ADTSurgicalDrapes
         # ADT-Tweak end

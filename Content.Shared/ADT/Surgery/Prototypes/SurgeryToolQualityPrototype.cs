@@ -18,6 +18,9 @@ public sealed partial class SurgeryToolQualityPrototype : IPrototype
 
     [DataField(required: true)]
     public List<SurgeryToolQualityEntry> Entries = new();
+
+    [DataField]
+    public EntProtoId? GuidebookIcon;
 }
 
 [DataDefinition]

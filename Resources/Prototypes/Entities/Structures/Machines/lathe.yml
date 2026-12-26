@@ -261,7 +261,7 @@
     - ADTPKAPack
     - ADTServiceHydroponics
     - ADTAdvancedMedicalMiscPack
-    - ADTAdvancedSurgeryPack
+    - ADTBasicSurgeryPack
     - ADTLaserSurgeryPack
     - ADTTranslatorPack
     - ADTXenoTranslatorPack
@@ -615,7 +615,7 @@
     - SurgeryStatic # ADT-Tweak
     #ADT-Tweak Start
     - ADTAdvancedMedicalMiscPack
-    - ADTAdvancedSurgeryPack
+    - ADTBasicSurgeryPack
     - ADTLaserSurgeryPack
     - ADTAdvancedMedicalCarePack
     - ADTCryoTech

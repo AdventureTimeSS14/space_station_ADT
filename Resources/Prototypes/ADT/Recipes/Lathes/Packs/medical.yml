@@ -97,15 +97,13 @@
   - ADTWeaponMedbeamCivil
 
 - type: latheRecipePack
-  id: ADTAdvancedSurgeryPack
+  id: ADTBasicSurgeryPack
   recipes:
   - ADTBoneSetter
   - ADTBoneGel
-  - ADTSurgicalTape
   - ADTBloodFilter
   - ADTSurgicalDrapes
   - SawElectric
-  - ScalpelLaser
 
 - type: latheRecipePack
   id: ADTLaserSurgeryPack
@@ -113,7 +111,6 @@
   - ADTLaserScalpel
   - ADTMechanicalPinches
   - ADTSearingTool
-  - SawAdvanced
 
 - type: latheRecipePack
   id: ADTVirologyBoards
