@@ -129,7 +129,8 @@
             <PanelContainer StyleClasses="AngleRect"
                             VerticalExpand="True"
                             HorizontalExpand="True">
-                <BoxContainer Orientation="Vertical"
+                <BoxContainer Name="ChatPanel"
+                              Orientation="Vertical"
                               VerticalExpand="True"
                               HorizontalExpand="True">
                     <!-- Messages area with centered "select chat" label -->
@@ -186,6 +187,8 @@
                         </BoxContainer>
                     </BoxContainer>
                 </BoxContainer>
+                <cartridges:NewChatPopup Name="NewChatView"
+                                         Visible="False" />
             </PanelContainer>
         </BoxContainer>
         <cartridges:NanoChatLookupView Name="LookupView"
