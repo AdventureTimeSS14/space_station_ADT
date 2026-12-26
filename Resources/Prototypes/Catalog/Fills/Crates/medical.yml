@@ -65,13 +65,12 @@
         - id: Retractor
         - id: Cautery
         - id: Drill
-        - id: Saw # ADT-Tweak
+        - id: SawElectric # ADT-Tweak
         - id: Hemostat
         - id: ClothingMaskSterile
         # ADT-Tweak start
         - id: ADTBoneSetter
         - id: ADTBoneGel
-        - id: ADTSurgicalTape
         - id: ADTBloodFilter
         - id: ADTSurgicalDrapes
         # ADT-Tweak end

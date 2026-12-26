@@ -1,48 +1,43 @@
 using Content.Shared.ADT.Body.OrganHealth;
 using Content.Shared.ADT.Surgery.Components;
 using Content.Shared.Body.Components;
+using Content.Shared.Movement.Components;
 
 namespace Content.Server.ADT.Surgery;
 
 public sealed partial class SurgerySystem
 {
-    private static readonly TimeSpan OpenWoundCheckInterval = TimeSpan.FromSeconds(1);
-    private const float OpenWoundBleedAmount = 1f;
+    private static readonly TimeSpan OpenWoundBleedInterval = TimeSpan.FromSeconds(1);
+    private const float OpenWoundMoveBleed = 1f;
 
-    private TimeSpan _nextOpenWoundCheck;
-
-    public override void Update(float frameTime)
+    private void InitializeOpenWound()
     {
-        base.Update(frameTime);
-
-        if (_gameTiming.CurTime < _nextOpenWoundCheck)
-            return;
-
-        _nextOpenWoundCheck = _gameTiming.CurTime + OpenWoundCheckInterval;
-
-        var query = EntityQueryEnumerator<OperatedComponent>();
-        while (query.MoveNext(out var uid, out var comp))
-        {
-            if (comp.GraphId == null && !IsBusy(comp))
-            {
-                RemCompDeferred<OperatedComponent>(uid);
-                continue;
-            }
-
-            if (!IsWoundOpen(uid, comp)
-                || !TryComp<BloodstreamComponent>(uid, out var bloodstream)
-                || bloodstream.BleedAmount >= OpenWoundBleedAmount)
-                continue;
-
-            _bloodstream.TryModifyBleedAmount((uid, bloodstream), OpenWoundBleedAmount - bloodstream.BleedAmount);
-        }
+        SubscribeLocalEvent<OperatedComponent, MoveEvent>(OnOperatedMove);
     }
 
-    private bool IsWoundOpen(EntityUid patient, OperatedComponent comp)
+    private void OnOperatedMove(Entity<OperatedComponent> ent, ref MoveEvent args)
     {
-        if (!TryGetGraph(comp, out var graph) || comp.CurrentNode == graph.StartNode || graph.PatientKind == OrganKind.Robotic)
-            return false;
+        if (ent.Comp.GraphId == null || args.ParentChanged || args.OnlyRotation)
+            return;
 
-        return GetNode(graph, comp.CurrentNode) is { } node && HasAvailableEdge(patient, node);
+        var now = _gameTiming.CurTime;
+        if (now < ent.Comp.NextMoveBleed)
+            return;
+
+        if (!TryComp<InputMoverComponent>(ent, out var mover)
+            || !mover.HasDirectionalMovement
+            || !IsWoundOpen(ent.Comp)
+            || !TryComp<BloodstreamComponent>(ent, out var bloodstream))
+            return;
+
+        ent.Comp.NextMoveBleed = now + OpenWoundBleedInterval;
+        _bloodstream.TryModifyBleedAmount((ent, bloodstream), OpenWoundMoveBleed);
+    }
+
+    private bool IsWoundOpen(OperatedComponent comp)
+    {
+        return TryGetGraph(comp, out var graph)
+            && comp.CurrentNode != graph.StartNode
+            && graph.PatientKind != OrganKind.Robotic;
     }
 }

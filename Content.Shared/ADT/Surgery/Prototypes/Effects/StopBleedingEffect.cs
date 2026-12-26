@@ -8,8 +8,11 @@ using Robust.Shared.Serialization;
 namespace Content.Shared.ADT.Surgery.Prototypes.Effects;
 
 [Serializable, NetSerializable]
-public sealed partial class CauterizeEffect : SurgeryStepEffect
+public sealed partial class StopBleedingEffect : SurgeryStepEffect
 {
+    [DataField]
+    public LocId Popup = "bloodstream-component-wounds-cauterized";
+
     public override void Apply(EntityUid patient, EntityUid? surgeon, EntityUid? usedItem, IEntityManager entityManager)
     {
         if (!entityManager.TryGetComponent<BloodstreamComponent>(patient, out var bloodstream))
@@ -19,7 +22,7 @@ public sealed partial class CauterizeEffect : SurgeryStepEffect
             return;
 
         entityManager.System<BloodstreamSystem>().TryModifyBleedAmount((patient, bloodstream), -bloodstream.BleedAmount);
-        entityManager.System<SharedPopupSystem>().PopupEntity(Loc.GetString("bloodstream-component-wounds-cauterized"), patient, patient, PopupType.Medium);
+        entityManager.System<SharedPopupSystem>().PopupEntity(Loc.GetString(Popup), patient, patient, PopupType.Medium);
         entityManager.System<SharedAudioSystem>().PlayPvs(bloodstream.BloodHealedSound, patient);
     }
 }
