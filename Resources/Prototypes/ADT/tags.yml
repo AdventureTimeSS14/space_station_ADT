@@ -1187,3 +1187,6 @@
 
 - type: Tag
   id: ADTPowerEventImmune
+
+- type: Tag
+  id: ADTPowerCellMicroreactor
