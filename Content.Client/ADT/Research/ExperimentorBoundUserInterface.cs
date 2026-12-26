@@ -16,7 +16,7 @@ public sealed class ExperimentorBoundUserInterface(EntityUid owner, Enum uiKey) 
 
         _window = this.CreateWindow<ExperimentorWindow>();
         _window.SetTitleFromEntity(EntMan, Owner);
-        _window.OnAction += (type, item) => SendMessage(new ExperimentorMessage(type, item));
+        _window.OnAction += SendMessage;
     }
 
     protected override void UpdateState(BoundUserInterfaceState state)

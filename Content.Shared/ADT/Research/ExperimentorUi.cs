@@ -36,9 +36,21 @@ public enum ExperimentorUiKey : byte
 }
 
 [Serializable, NetSerializable]
-public sealed class ExperimentorMessage(ExperimentType? type, NetEntity item) : BoundUserInterfaceMessage
+public sealed class ExperimentorMessage(ExperimentType type, NetEntity item) : BoundUserInterfaceMessage
 {
-    public readonly ExperimentType? Type = type;
+    public readonly ExperimentType Type = type;
+    public readonly NetEntity Item = item;
+}
+
+[Serializable, NetSerializable]
+public sealed class ExperimentorTakeCopyMessage(NetEntity item) : BoundUserInterfaceMessage
+{
+    public readonly NetEntity Item = item;
+}
+
+[Serializable, NetSerializable]
+public sealed class ExperimentorEjectMessage(NetEntity item) : BoundUserInterfaceMessage
+{
     public readonly NetEntity Item = item;
 }
 

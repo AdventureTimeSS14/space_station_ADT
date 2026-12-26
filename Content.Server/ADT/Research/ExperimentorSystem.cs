@@ -61,6 +61,8 @@ public sealed partial class ExperimentorSystem : EntitySystem
         {
             subs.Event<BoundUIOpenedEvent>(OnOpen);
             subs.Event<ExperimentorMessage>(OnAction);
+            subs.Event<ExperimentorTakeCopyMessage>(OnTakeCopy);
+            subs.Event<ExperimentorEjectMessage>(OnEject);
         });
         SubscribeLocalEvent<ExperimentorComponent, MapInitEvent>(OnMapInit, after: [typeof(ResearchSystem)]);
         SubscribeLocalEvent<ExperimentorComponent, AnchorStateChangedEvent>(OnAnchorChanged, after: [typeof(ResearchSystem)]);
@@ -213,19 +215,34 @@ public sealed partial class ExperimentorSystem : EntitySystem
             item is { } loaded && IsRelic(loaded)));
     }
 
-    private void OnAction(Entity<ExperimentorComponent> ent, ref ExperimentorMessage msg)
+    private EntityUid? GetRequestedSample(Entity<ExperimentorComponent> ent, NetEntity expected)
     {
         if (!CanOperate(ent) ||
-            _slots.GetItemOrNull(ent.Owner, Slot) is not { } item || GetNetEntity(item) != msg.Item ||
+            _slots.GetItemOrNull(ent.Owner, Slot) is not { } item || GetNetEntity(item) != expected ||
             TerminatingOrDeleted(item) || EntityManager.IsQueuedForDeletion(item))
+            return null;
+
+        return item;
+    }
+
+    private void OnTakeCopy(Entity<ExperimentorComponent> ent, ref ExperimentorTakeCopyMessage msg)
+    {
+        if (GetRequestedSample(ent, msg.Item) is { } item)
+            TakeCopy(ent, item);
+    }
+
+    private void OnEject(Entity<ExperimentorComponent> ent, ref ExperimentorEjectMessage msg)
+    {
+        if (ent.Comp.Copies == 0 && GetRequestedSample(ent, msg.Item) != null)
+            EjectOriginal(ent);
+    }
+
+    private void OnAction(Entity<ExperimentorComponent> ent, ref ExperimentorMessage msg)
+    {
+        if (GetRequestedSample(ent, msg.Item) is not { } item)
             return;
 
-        if (msg.Type is not { } type)
-        {
-            Eject(ent);
-            return;
-        }
-
+        var type = msg.Type;
         var machine = ent.Comp;
         var relic = IsRelic(item);
         if (!Enum.IsDefined(type) || type == ExperimentType.Discover && !relic ||
@@ -283,19 +300,28 @@ public sealed partial class ExperimentorSystem : EntitySystem
 
     private void Eject(Entity<ExperimentorComponent> ent)
     {
-        if (_slots.GetItemOrNull(ent.Owner, Slot) is not { } item)
+        if (ent.Comp.Copies == 0)
+            EjectOriginal(ent);
+        else if (_slots.GetItemOrNull(ent.Owner, Slot) is { } item)
+            TakeCopy(ent, item);
+    }
+
+    private void TakeCopy(Entity<ExperimentorComponent> ent, EntityUid item)
+    {
+        if (ent.Comp.Copies <= 0 || Prototype(item) is not { } proto)
             return;
-        if (ent.Comp.Copies > 0 && Prototype(item) is { } proto)
-        {
-            var copy = SpawnAtPosition(proto.ID, Output(ent));
-            if (TryComp<StackComponent>(copy, out var stack))
-                _stack.SetCount((copy, stack), 1);
-            ent.Comp.Copies--;
-            _popup.PopupEntity(Loc.GetString("adt-experimentor-copy"), ent.Owner);
-            Animate(ent, ExperimentorStatus.Unloading, TimeSpan.FromSeconds(0.8));
-            UpdateUi(ent);
-            return;
-        }
+
+        var copy = SpawnAtPosition(proto.ID, Output(ent));
+        if (TryComp<StackComponent>(copy, out var stack))
+            _stack.SetCount((copy, stack), 1);
+        ent.Comp.Copies--;
+        _popup.PopupEntity(Loc.GetString("adt-experimentor-copy"), ent.Owner);
+        Animate(ent, ExperimentorStatus.Unloading, TimeSpan.FromSeconds(0.8));
+        UpdateUi(ent);
+    }
+
+    private void EjectOriginal(Entity<ExperimentorComponent> ent)
+    {
         if (_slots.TryEject(ent.Owner, Slot, null, out var ejected))
             _xform.SetCoordinates(ejected.Value, Output(ent));
     }

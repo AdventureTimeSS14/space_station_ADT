@@ -18,7 +18,7 @@ public sealed partial class ExperimentorWindow : FancyWindow
     private int _secondsLeft;
     private bool _waitingForSample;
 
-    public event Action<ExperimentType?, NetEntity>? OnAction;
+    public event Action<BoundUserInterfaceMessage>? OnAction;
 
     public ExperimentorWindow()
     {
@@ -33,13 +33,19 @@ public sealed partial class ExperimentorWindow : FancyWindow
         Freeze.OnPressed += _ => Request(ExperimentType.Freeze);
         Obliterate.OnPressed += _ => Request(ExperimentType.Obliterate);
         Discover.OnPressed += _ => Request(ExperimentType.Discover);
-        Eject.OnPressed += _ => Request(null);
+        Eject.OnPressed += _ =>
+        {
+            if (_state is { Item: { } item } state)
+                OnAction?.Invoke(state.Copies > 0
+                    ? new ExperimentorTakeCopyMessage(item)
+                    : new ExperimentorEjectMessage(item));
+        };
     }
 
-    private void Request(ExperimentType? type)
+    private void Request(ExperimentType type)
     {
         if (_state?.Item is { } item)
-            OnAction?.Invoke(type, item);
+            OnAction?.Invoke(new ExperimentorMessage(type, item));
     }
 
     public void UpdateState(ExperimentorState state)
