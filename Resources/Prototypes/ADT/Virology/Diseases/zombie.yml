@@ -6,9 +6,9 @@
   agent: adt-disease-agent-zombie
   cureText: adt-disease-zombie-cure
   maxStages: 6
-  stageProb: 4.2
+  stageProb: 2.8
   visibility: HiddenHud, HiddenScanner, Undetectable
-  deadStageProb: 25
+  deadStageProb: 16.7
   spread: Bites, Blood
   permeability: 0.5
   severity: Biohazard
@@ -56,35 +56,35 @@
       type: Local
       visualType: MediumCaution
       messages: [ zombie-infection-warning, zombie-infection-underway ]
-      probability: 0.05
+      probability: 0.033
   - minStage: 3
     maxStage: 5
     effects:
     - !type:Emote
       emote: Cough
       showInChat: true
-      probability: 0.05
+      probability: 0.033
   - minStage: 3
     maxStage: 3
     effects:
     - !type:HealthChange
       damage:
         types:
-          Poison: 0.5
+          Poison: 0.33
   - minStage: 4
     maxStage: 4
     effects:
     - !type:HealthChange
       damage:
         types:
-          Poison: 1
+          Poison: 0.67
   - minStage: 5
     maxStage: 5
     effects:
     - !type:HealthChange
       damage:
         types:
-          Poison: 1.5
+          Poison: 1
   - minStage: 6
     effects:
     - !type:ADTZombify

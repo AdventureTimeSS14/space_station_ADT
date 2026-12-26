@@ -553,6 +553,11 @@ public sealed partial class InjectorSystem : EntitySystem
         else
             removedSolution = _solutionContainer.SplitSolution(injector.Comp.Solution.Value, realTransferAmount);
 
+        // ADT-Tweak-Start
+        if (!ReturnBloodOverflow(injector, user, target, removedSolution))
+            return false;
+        // ADT-Tweak-End
+
     //    _reactiveSystem.DoEntityReaction(target, removedSolution, ReactionMethod.Injection); ADT-Tweak
 
         if (!asRefill)

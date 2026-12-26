@@ -163,3 +163,4 @@ loadout-group-adt-virologist-jumpsuit = Вирусолог, комбинезон
 loadout-group-adt-virologist-outerclothing = Вирусолог, верхняя одежда
 loadout-group-adt-virologist-backpack = Вирусолог, сумка
 loadout-group-adt-virologist-belt = Вирусолог, пояс
+adt-loadout-painting-whitelist-restriction = Этот предмет доступен только игрокам из вайтлиста рисования.

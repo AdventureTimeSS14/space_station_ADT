@@ -131,6 +131,7 @@
     components:
     - type: FlashModifier
       modifier: 1.5
+  - type: EyeProtection
   - type: CyberOrgan
     empFailureChance: 0
     empOrganDamageChance: 1

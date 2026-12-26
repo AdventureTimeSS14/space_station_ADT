@@ -204,7 +204,7 @@
   # ADT-Tweak start
   - type: OrganTrauma
     hypoxiaBrainDamage: 0.1
-    poisonThreshold: 60
+    poisonThreshold: 80
     poisonOrganDamage: 0.1
     radiationOrganDamage: 0.1
     overdoseLiverDamage: 0.1
