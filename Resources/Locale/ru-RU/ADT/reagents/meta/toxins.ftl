@@ -11,3 +11,8 @@ reagent-desc-thermolyne = Реагент, который крайне сильн
 
 reagent-name-adt-zombie-stench = трупный смрад
 reagent-desc-adt-zombie-stench = Зловонные испарения разлагающейся плоти.
+
+reagent-name-adt-experimentor-slime-toxin = мутационный токсин слайма
+reagent-desc-adt-experimentor-slime-toxin = Токсин вызывает незаразную болезнь, которая превращает носителя в слайма.
+reagent-name-adt-experimentor-nanomachines = наномашины
+reagent-desc-adt-experimentor-nanomachines = Микроскопические роботы постепенно заменяют живые ткани механическими деталями.

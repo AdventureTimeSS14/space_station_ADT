@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Take TGstation Space Station 13, adapted for ADT.",
+  "size": { "x": 64, "y": 32 },
+  "states": [
+    { "name": "idle" },
+    { "name": "loading", "delays": [[0.1, 0.1, 0.1, 0.1, 0.3]] },
+    { "name": "unloading", "delays": [[0.2, 0.2, 0.2, 0.2]] },
+    { "name": "working", "delays": [[0.2, 0.1, 0.1, 0.2, 0.1, 0.1, 0.2, 0.1, 0.1]] },
+    { "name": "off" },
+    {
+      "name": "panel"
+    }
+  ]
+}

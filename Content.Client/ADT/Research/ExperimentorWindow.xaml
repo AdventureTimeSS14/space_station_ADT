@@ -1,0 +1,48 @@
+<controls:FancyWindow xmlns="https://spacestation14.io"
+                      xmlns:gfx="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client"
+                      xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+                      MinWidth="520" Resizable="False">
+    <BoxContainer Orientation="Vertical" Margin="10 4 10 10" SeparationOverride="8">
+        <BoxContainer SeparationOverride="12">
+            <Label Name="Connection" HorizontalExpand="True"/>
+            <Label Name="Reduction" StyleClasses="LabelSubText"/>
+        </BoxContainer>
+        <PanelContainer>
+            <PanelContainer.PanelOverride>
+                <gfx:StyleBoxFlat BackgroundColor="#1B1B1E"/>
+            </PanelContainer.PanelOverride>
+            <BoxContainer Margin="8" SeparationOverride="12">
+                <PanelContainer SetSize="84 84">
+                    <PanelContainer.PanelOverride>
+                        <gfx:StyleBoxFlat BackgroundColor="#151517"/>
+                    </PanelContainer.PanelOverride>
+                    <SpriteView Name="Preview" Margin="6" Stretch="Fill" OverrideDirection="South"/>
+                </PanelContainer>
+                <BoxContainer Orientation="Vertical" VerticalAlignment="Center" HorizontalExpand="True">
+                    <Label Name="SampleName" StyleClasses="LabelSubHeading" ClipText="True" MouseFilter="Pass"/>
+                    <Label Name="Technology" ClipText="True" MouseFilter="Pass"/>
+                    <Label Name="Reward" FontColorOverride="#78DCE8"/>
+                </BoxContainer>
+                <Button Name="Eject" VerticalAlignment="Center" MinHeight="36" Disabled="True"
+                        Text="{Loc 'verb-categories-eject'}"/>
+            </BoxContainer>
+        </PanelContainer>
+        <GridContainer Columns="3" HSeparationOverride="6" VSeparationOverride="6">
+            <Button Name="Poke" HorizontalExpand="True" MinHeight="36" Disabled="True" Text="{Loc 'adt-experimentor-ui-poke'}"/>
+            <Button Name="Irradiate" HorizontalExpand="True" MinHeight="36" Disabled="True" Text="{Loc 'adt-experimentor-ui-irradiate'}"/>
+            <Button Name="Gas" HorizontalExpand="True" MinHeight="36" Disabled="True" Text="{Loc 'adt-experimentor-ui-gas'}"/>
+            <Button Name="Heat" HorizontalExpand="True" MinHeight="36" Disabled="True" Text="{Loc 'adt-experimentor-ui-heat'}"/>
+            <Button Name="Freeze" HorizontalExpand="True" MinHeight="36" Disabled="True" Text="{Loc 'adt-experimentor-ui-freeze'}"/>
+            <Button Name="Obliterate" HorizontalExpand="True" MinHeight="36" Disabled="True" StyleClasses="ButtonColorRed"
+                    Text="{Loc 'adt-experimentor-ui-obliterate'}"/>
+        </GridContainer>
+        <Button Name="Discover" MinHeight="36" Disabled="True" Visible="False" Text="{Loc 'adt-experimentor-ui-discover'}"/>
+        <BoxContainer Name="Status" Orientation="Vertical" SeparationOverride="8" Visible="False">
+            <PanelContainer StyleClasses="LowDivider"/>
+            <BoxContainer SeparationOverride="12">
+                <Label Name="Hint" HorizontalExpand="True" ClipText="True"/>
+                <Label Name="Timer" FontColorOverride="#FFBC69"/>
+            </BoxContainer>
+        </BoxContainer>
+    </BoxContainer>
+</controls:FancyWindow>
