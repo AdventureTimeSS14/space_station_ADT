@@ -317,7 +317,7 @@
     sprite: Objects/Economy/cash.rsi
     state: cash_25000
   color: "#e8b830"
-  installTime: 2400
+  installTime: 60
   teamplay: false
   rules:
   - type: ADTArenaRtaRule
