@@ -100,3 +100,4 @@ reagent-effect-guidebook-adt-cure-zombie =
         [1] Возвращает
        *[other] возвращают
     } обратившегося зомби в человека
+reagent-effect-guidebook-adt-cure-diseases-except = { $effect } (не действует на { $diseases })

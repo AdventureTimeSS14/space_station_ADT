@@ -239,7 +239,7 @@
   parent: ADTVirusCultureBottleBase
   id: ADTVirusCultureBottleLoyalty
   name: культура синдрома лояльности
-  description: Бутылка с культурой микробов лояльности.
+  description: Бутылка с культурой синдрома лояльности.
   components:
   - type: ADTDiseaseCulture
     disease: ADTDiseaseLoyalty

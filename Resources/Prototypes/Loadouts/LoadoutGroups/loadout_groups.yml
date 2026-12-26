@@ -65,6 +65,12 @@
   - HarmonicaInstrument
   - SynthesizerInstrument
   # instrument-end
+  - ADTEaselFolded
+  - ADTCanvasSmall
+  - ADTCanvasLarge
+  - ADTCanvasHuge
+  - ADTCanvasPixelSmall
+  - ADTCanvasPixel
   # plushie-start
   - ADTPlushieArachind
   - ADTPlushieUrs
