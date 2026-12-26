@@ -49,6 +49,15 @@
     colorHex: "#2b5b84"
     notes: "Опыт в микро-ивентах БКМ и роли следователя."
 
+  - ckey: Blenik
+    roleName: "Старший надзиратель"
+    jobId: FSI654SeniorGuardJob
+    characterName: "Нина Коногар"
+    race: "Человек"
+    briefing: "Вы — старший надзиратель ФСИ № 654. Следите за порядком в блоках, координируйте конвой и держите режим."
+    colorHex: "#2b5b84"
+    notes: "Опыт в реальном СИЗО. Уточнить по лисьим ушам и хвосту."
+
   # --- Элизиумцы «Чистая Кровь» (тату-машинка только у босса: Pustotnik1) ---
   - ckey: Pustotnik1
     roleName: "Глава Элизиумцев «Чистая Кровь»"
@@ -66,6 +75,18 @@
     isLeader: true
     giveTattooGun: false
     notes: "Босс Элизиумцев «Чистая Кровь». Своя статья настроена в CMBVerdictTerminal."
+
+  - ckey: PrazzzCool999
+    roleName: "Член Элизиумцев «Чистая Кровь»"
+    jobId: FSI654ElysiumJob
+    characterName: "Геннадий Синяков"
+    race: "Человек"
+    gangId: Elysium
+    gangName: "Элизиумцы «Чистая Кровь»"
+    tattooDescription: "[color=#5da9ff]На предплечье выбит аккуратный знак Элизиумцев «Чистая Кровь».[/color]"
+    briefing: "Вы состоите в ячейке Элизиумцев «Чистая Кровь». Держитесь своих, выполняйте указания главы и не выдавайте братьев надзору БКМ."
+    colorHex: "#5da9ff"
+    notes: "Не первый год в проекте, помогает ивентёрам."
 
   # --- Картель «Логисты» (тату-машинка только у босса: DerTropsicheInsel) ---
   - ckey: DerTropsicheInsel
