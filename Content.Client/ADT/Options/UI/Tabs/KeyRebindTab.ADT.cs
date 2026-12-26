@@ -7,6 +7,9 @@ namespace Content.Client.Options.UI.Tabs;
 
 public sealed partial class KeyRebindTab
 {
+    private const float NameMaxWidth = 320f;
+    private const float BindButtonWidth = 150f;
+
     private static readonly Color ConflictColor = Color.FromHex("#FF5555");
 
     private readonly KeybindConflictChecker _conflictChecker = new();

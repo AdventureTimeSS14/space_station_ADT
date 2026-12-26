@@ -1,6 +1,6 @@
 <Control xmlns="https://spacestation14.io">
     <BoxContainer Orientation="Horizontal">
-        <Label Name="NameLabel" MinWidth="400" />
+        <Label Name="NameLabel" Access="Public" MinWidth="400" /> <!-- ADT-Tweak -->
         <Slider Name="Slider" Access="Public" HorizontalExpand="True" />
         <Label Name="ValueLabel" Access="Public" Margin="8 0 4 0" MinWidth="48" Align="Right" />
     </BoxContainer>

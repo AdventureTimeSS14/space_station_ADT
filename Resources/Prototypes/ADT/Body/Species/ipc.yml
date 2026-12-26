@@ -416,6 +416,9 @@
   - type: OrganHealth
     kind: Robotic
     healRate: 0
+    maxDamage: 90
+    lowThreshold: 0.112
+    highThreshold: 0.5
   - type: Sprite
     sprite: Objects/Misc/proximity_sensor.rsi
     state: icon

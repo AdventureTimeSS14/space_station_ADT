@@ -90,6 +90,7 @@
   id: MobSlimePerson
   name: Urist McWobble
   components:
+  - type: AddictionImmune # ADT-Tweak
   - type: ADTBones # ADT-Tweak
     canBreak: false
   # ADT-Tweak start
