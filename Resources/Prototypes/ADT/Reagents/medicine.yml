@@ -1029,3 +1029,16 @@
         damage:
           types:
             Asphyxiation: 4
+
+- type: reagent
+  id: ADTMetabolicCatalyst
+  name: reagent-name-metabolic-catalyst
+  group: Medicine
+  desc: reagent-desc-metabolic-catalyst
+  physicalDesc: reagent-physical-desc-shiny
+  flavor: medicine
+  color: "#c9a3d6"
+  metabolisms:
+    Bloodstream:
+      metabolismRate: 0.1
+      effects: []

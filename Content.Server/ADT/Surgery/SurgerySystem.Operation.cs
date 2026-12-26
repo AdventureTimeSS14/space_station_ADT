@@ -13,6 +13,9 @@ public sealed partial class SurgerySystem
 {
     private void OnSelectGraph(EntityUid uid, BodyComponent body, SurgerySelectGraphMessage args)
     {
+        if (IsSelfSurgery(args.Actor, uid))
+            return;
+
         if (!PrototypeManager.TryIndex<SurgeryGraphPrototype>(args.GraphId, out var graph)
             || !IsGraphForPatient(uid, graph)
             || GetNode(graph, graph.StartNode) is not { } startNode
@@ -130,6 +133,15 @@ public sealed partial class SurgerySystem
         return true;
     }
 
+    private bool IsSelfSurgery(EntityUid surgeon, EntityUid patient)
+    {
+        if (surgeon != patient)
+            return false;
+
+        _popup.PopupEntity(Loc.GetString("surgery-cant-self"), patient, surgeon, Shared.Popups.PopupType.MediumCaution);
+        return true;
+    }
+
     private static int GetStepIndex(OperatedComponent comp, SurgeryGraphEdge edge)
     {
         return comp.ActiveEdgeId == edge.Id && comp.CompletedSteps < edge.Steps.Count
@@ -139,6 +151,9 @@ public sealed partial class SurgerySystem
 
     private void StartStep(EntityUid surgeon, EntityUid patient, OperatedComponent comp, SurgeryGraphEdge edge, int stepIndex, EntityUid heldItem, SurgeryToolMatch match)
     {
+        if (IsSelfSurgery(surgeon, patient))
+            return;
+
         var step = edge.Steps[stepIndex];
         var duration = GetStepDuration(patient, step, match, heldItem);
 

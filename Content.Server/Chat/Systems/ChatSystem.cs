@@ -182,6 +182,16 @@ public sealed partial class ChatSystem : SharedChatSystem
             return;
         }
 
+        // ADT-Tweak-Start
+        if (player != null)
+        {
+            var redirect = new ADTRedirectChatSourceEvent();
+            RaiseLocalEvent(source, ref redirect);
+            if (redirect.Source is { } redirected && !TerminatingOrDeleted(redirected))
+                source = redirected;
+        }
+        // ADT-Tweak-End
+
         if (!CanSendInGame(message, shell, player))
             return;
 

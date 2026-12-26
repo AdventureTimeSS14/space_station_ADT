@@ -10,7 +10,7 @@ public sealed class ADTDoCommand : LocalizedEntityCommands
 {
     [Dependency] private ADTDoEmoteSystem _doEmote = default!;
 
-    public override string Command => "do";
+    public override string Command => "doemote";
 
     public override void Execute(IConsoleShell shell, string argStr, string[] args)
     {

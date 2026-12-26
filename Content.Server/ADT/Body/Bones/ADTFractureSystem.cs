@@ -47,8 +47,6 @@ public sealed partial class ADTFractureSystem : SharedADTBoneSystem
     private static readonly ProtoId<EmotePrototype> ScreamEmote = "Scream";
     private static readonly SoundSpecifier BreakSound = new SoundCollectionSpecifier("ADTBoneBreak", AudioParams.Default.WithVolume(4f));
 
-    private bool _relocking;
-
     public override void Initialize()
     {
         base.Initialize();
@@ -98,9 +96,6 @@ public sealed partial class ADTFractureSystem : SharedADTBoneSystem
             if (args.DamageIncreased && args.Origin != null)
                 HandleZoneHit(ent, zone, damage, bodyBrute);
         }
-
-        if (!args.DamageIncreased && args.DamageDelta != null)
-            Relock(ent.Owner);
     }
 
     private void OnBeforeExplode(Entity<ADTBonesComponent> ent, ref BeforeExplodeEvent args)
@@ -218,23 +213,6 @@ public sealed partial class ADTFractureSystem : SharedADTBoneSystem
         SetFracture(bone, into);
         Refresh(body);
         return true;
-    }
-
-    private void Relock(EntityUid body)
-    {
-        if (_relocking || !TryComp<ADTFracturedComponent>(body, out var fractured) || fractured.LockedDamage <= 0f)
-            return;
-
-        if (!TryComp<DamageableComponent>(body, out var damageable))
-            return;
-
-        var missing = fractured.LockedDamage - GetBodyBrute(body);
-        if (missing <= 0.01f)
-            return;
-
-        _relocking = true;
-        _damageable.TryChangeDamage((body, damageable), new DamageSpecifier(Proto.Index(Blunt), FixedPoint2.New(missing)), ignoreResistances: true, interruptsDoAfters: false);
-        _relocking = false;
     }
 
     public ADTFractureTypePrototype? PickType(float damage)
