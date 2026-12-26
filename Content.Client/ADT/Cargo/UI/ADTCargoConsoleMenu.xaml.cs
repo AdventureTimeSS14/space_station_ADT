@@ -41,16 +41,18 @@ namespace Content.Client.ADT.Cargo.UI
         public event Action<ADTCargoProductRow?>? OnItemSelected;
         public event Action<CargoOrderData?>? OnOrderApproved;
         public event Action<CargoOrderData?>? OnOrderCanceled;
-        public event Action<string>? OnBountyLabelPrinted;
-        public event Action<string>? OnBountySkipped;
+        public event Action<ADTCargoBountyData>? OnBountyLabelPrinted;
+        public event Action<ADTCargoBountyData>? OnBountyFrozen;
         public event Action<ProtoId<CargoAccountPrototype>?, int>? OnAccountAction;
         public event Action<ButtonEventArgs>? OnToggleUnboundedLimit;
 
         private readonly List<string> _categoryStrings = new();
+        private List<string>? _categorySignature;
+        private List<string>? _supplierSignature;
         private string? _category;
         private string? _supplier;
         private ProtoId<CargoProductPrototype>? _expandedProduct;
-        private ADTCargoProductRow? _expandedProductRow;
+        private bool _reputationDirty = true;
 
         public List<ProtoId<CargoProductPrototype>> ProductCatalogue = new();
         public Dictionary<ProtoId<CargoProductPrototype>, int> ProductCosts = new();
@@ -90,6 +92,7 @@ namespace Content.Client.ADT.Cargo.UI
             Title = entMan.GetComponent<MetaDataComponent>(owner).EntityName;
 
             SearchBar.OnTextChanged += OnSearchBarTextChanged;
+            Products.GenerateItem = GenerateProduct;
             Categories.OnItemSelected += OnCategoryItemSelected;
 
             _accessReader = entMan.System<AccessReaderSystem>();
@@ -121,6 +124,7 @@ namespace Content.Client.ADT.Cargo.UI
             TabContainer.SetTabTitle(2, Loc.GetString("cargo-console-menu-orders-label"));
             TabContainer.SetTabTitle(3, Loc.GetString("cargo-console-menu-tab-title-funds"));
             TabContainer.SetTabTitle(4, Loc.GetString("adt-cargo-console-tab-reputation"));
+            TabContainer.OnTabChanged += OnTabChanged;
 
             ActionOptions.OnItemSelected += idx => ActionOptions.SelectId(idx.Id);
             TransferSpinBox.IsValid = val =>
@@ -180,103 +184,186 @@ namespace Content.Client.ADT.Cargo.UI
 
         public void UpdateReputation()
         {
+            _reputationDirty = true;
+            if (TabContainer.CurrentTab != 4)
+                return;
+
             _reputationPanel.UpdateState(Reputation, VisibleProducts, ProductCosts, CompletedPromotions);
+            _reputationDirty = false;
+        }
+
+        private void OnTabChanged(int tabIndex)
+        {
+            if (tabIndex == 4 && _reputationDirty)
+                UpdateReputation();
         }
 
         public void PopulateProducts()
         {
-            Products.RemoveAllChildren();
-            _expandedProductRow = null;
             var products = ProductPrototypes.OrderBy(product => product.Name, StringComparer.CurrentCultureIgnoreCase).ToList();
             var search = SearchBar.Text.Trim();
-            var count = 0;
-            foreach (var prototype in products)
+            List<CargoProductPrototype> filtered;
+            if (search.Length == 0 && _category == null && _supplier == null)
             {
-                var supplier = CargoReputationUi.GetSupplierName(prototype, _protoManager);
-                var category = Loc.GetString(prototype.Category);
-                if (_category != null && prototype.Category != _category ||
-                    _supplier != null && (prototype.Corporation?.ToString() ?? string.Empty) != _supplier)
-                    continue;
-
-                if (search.Length > 0 &&
-                    !prototype.Name.Contains(search, StringComparison.CurrentCultureIgnoreCase) &&
-                    !prototype.Description.Contains(search, StringComparison.CurrentCultureIgnoreCase) &&
-                    !supplier.Contains(search, StringComparison.CurrentCultureIgnoreCase) &&
-                    !category.Contains(search, StringComparison.CurrentCultureIgnoreCase))
-                    continue;
-
-                var lockReason = CargoReputationUi.GetLockReason(prototype, Reputation, _protoManager, CompletedPromotions);
-                var control = CargoReputationUi.CreateProductControl(prototype, GetProductCost(prototype),
-                    _spriteSystem, lockReason, _protoManager, out var row);
-                row.ReputationText.Text = CargoReputationUi.GetReputationText(prototype, Reputation, _protoManager, CompletedPromotions);
-                row.ReputationText.ToolTip = row.ReputationText.Text;
-                if (_expandedProduct == prototype.ID)
+                filtered = products;
+            }
+            else
+            {
+                filtered = new List<CargoProductPrototype>(products.Count);
+                foreach (var prototype in products)
                 {
-                    row.SetExpanded(true);
-                    _expandedProductRow = row;
+                    if (_category != null && prototype.Category != _category ||
+                        _supplier != null && (prototype.Corporation?.ToString() ?? string.Empty) != _supplier)
+                        continue;
+
+                    if (search.Length > 0)
+                    {
+                        var supplier = CargoReputationUi.GetSupplierName(prototype, _protoManager);
+                        var category = Loc.GetString(prototype.Category);
+                        if (!prototype.Name.Contains(search, StringComparison.CurrentCultureIgnoreCase) &&
+                            !prototype.Description.Contains(search, StringComparison.CurrentCultureIgnoreCase) &&
+                            !supplier.Contains(search, StringComparison.CurrentCultureIgnoreCase) &&
+                            !category.Contains(search, StringComparison.CurrentCultureIgnoreCase))
+                            continue;
+                    }
+
+                    filtered.Add(prototype);
                 }
-                row.OnDetailsToggled += expanded =>
-                {
-                    if (expanded)
-                    {
-                        _expandedProductRow?.SetExpanded(false);
-                        _expandedProductRow = row;
-                        _expandedProduct = prototype.ID;
-                    }
-                    else if (_expandedProductRow == row)
-                    {
-                        _expandedProductRow = null;
-                        _expandedProduct = null;
-                    }
-                };
-                row.MainButton.OnPressed += _ =>
-                {
-                    if (CargoReputationUi.GetLockReason(prototype, Reputation, _protoManager, CompletedPromotions) == null)
-                        OnItemSelected?.Invoke(row);
-                };
-                Products.AddChild(control);
-                count++;
             }
 
-            ProductsEmpty.Visible = count == 0;
-            ProductsCountLabel.Text = Loc.GetString("adt-cargo-console-products-count", ("count", count), ("total", products.Count));
+            if (_expandedProduct is { } expanded && filtered.All(item => item.ID != expanded.Id))
+                _expandedProduct = null;
+
+            var structureChanged = Products.Data.Count != filtered.Count;
+            if (!structureChanged)
+            {
+                for (var i = 0; i < filtered.Count; i++)
+                {
+                    if (Products.Data[i].ID != filtered[i].ID)
+                    {
+                        structureChanged = true;
+                        break;
+                    }
+                }
+            }
+
+            if (structureChanged)
+                Products.PopulateList(filtered);
+            else
+                UpdateVisibleProducts();
+
+            ProductsEmpty.Visible = filtered.Count == 0;
+            ProductsCountLabel.Text = Loc.GetString("adt-cargo-console-products-count", ("count", filtered.Count), ("total", products.Count));
+        }
+
+        private ADTCargoProductRow GenerateProduct(CargoProductPrototype product)
+        {
+            var cost = GetProductCost(product);
+            var lockReason = CargoReputationUi.GetLockReason(product, Reputation, _protoManager, CompletedPromotions);
+            var row = CargoReputationUi.CreateProductControl(product, cost, _spriteSystem, lockReason, _protoManager,
+                Reputation, CompletedPromotions);
+            if (_expandedProduct == product.ID)
+                row.SetExpanded(true);
+
+            row.OnDetailsToggled += expanded => OnProductDetailsToggled(row, product, expanded);
+            row.MainButton.OnPressed += _ =>
+            {
+                if (CargoReputationUi.GetLockReason(product, Reputation, _protoManager, CompletedPromotions) == null)
+                    OnItemSelected?.Invoke(row);
+            };
+            return row;
+        }
+
+        private void OnProductDetailsToggled(ADTCargoProductRow row, CargoProductPrototype product, bool expanded)
+        {
+            if (expanded)
+            {
+                if (_expandedProduct is { } previous && previous != product.ID)
+                    Products.ResetHeight(previous);
+
+                _expandedProduct = product.ID;
+                Products.CollapseOtherRows(row);
+            }
+            else if (_expandedProduct == product.ID)
+            {
+                _expandedProduct = null;
+                Products.ResetHeight(product.ID);
+            }
+
+            Products.InvalidateRows();
+        }
+
+        private void UpdateVisibleProducts()
+        {
+            Products.UpdateRows((product, row) =>
+            {
+                var cost = GetProductCost(product);
+                var lockReason = CargoReputationUi.GetLockReason(product, Reputation, _protoManager, CompletedPromotions);
+                CargoReputationUi.UpdateProductControl(row, product, cost, lockReason, _protoManager, Reputation,
+                    CompletedPromotions);
+            });
         }
 
         public void PopulateCategories()
         {
-            _categoryStrings.Clear();
-            Categories.Clear();
-            _categoryStrings.Add(string.Empty);
-            _categoryStrings.AddRange(ProductPrototypes.Select(product => product.Category)
+            var categoryStrings = new List<string> { string.Empty };
+            categoryStrings.AddRange(ProductPrototypes.Select(product => product.Category)
                 .Distinct().OrderBy(category => Loc.GetString(category), StringComparer.CurrentCultureIgnoreCase));
-            var categoryId = 0;
-            for (var i = 0; i < _categoryStrings.Count; i++)
-            {
-                Categories.AddItem(i == 0
-                    ? Loc.GetString("cargo-console-menu-populate-categories-all-text")
-                    : Loc.GetString(_categoryStrings[i]), i);
-                if (i > 0 && _categoryStrings[i] == _category)
-                    categoryId = i;
-            }
-            SetCategoryText(categoryId);
 
-            Suppliers.Clear();
-            Suppliers.AddItem(Loc.GetString("cargo-console-menu-populate-categories-all-text"), 0);
-            var supplierId = 0;
-            var index = 1;
-            foreach (var group in ProductPrototypes.GroupBy(product => product.Corporation)
-                         .OrderBy(group => CargoReputationUi.GetSupplierName(group.First(), _protoManager), StringComparer.CurrentCultureIgnoreCase))
+            var suppliers = ProductPrototypes
+                .GroupBy(product => product.Corporation)
+                .OrderBy(group => CargoReputationUi.GetSupplierName(group.First(), _protoManager),
+                    StringComparer.CurrentCultureIgnoreCase)
+                .Select(group =>
+                {
+                    var product = group.First();
+                    return (Id: product.Corporation?.ToString() ?? string.Empty,
+                        Name: CargoReputationUi.GetSupplierName(product, _protoManager));
+                })
+                .ToList();
+
+            var categoriesChanged = _categorySignature == null ||
+                                    !_categorySignature.SequenceEqual(categoryStrings);
+            var supplierIds = suppliers.Select(supplier => supplier.Id).ToList();
+            var suppliersChanged = _supplierSignature == null ||
+                                   !_supplierSignature.SequenceEqual(supplierIds);
+
+            if (categoriesChanged)
             {
-                var product = group.First();
-                var id = product.Corporation?.ToString() ?? string.Empty;
-                Suppliers.AddItem(CargoReputationUi.GetSupplierName(product, _protoManager), index);
-                Suppliers.SetItemMetadata(index, id);
-                if (id == _supplier)
-                    supplierId = index;
-                index++;
+                _categorySignature = categoryStrings;
+                _categoryStrings.Clear();
+                _categoryStrings.AddRange(categoryStrings);
+                Categories.Clear();
+                var categoryId = 0;
+                for (var i = 0; i < _categoryStrings.Count; i++)
+                {
+                    Categories.AddItem(i == 0
+                        ? Loc.GetString("cargo-console-menu-populate-categories-all-text")
+                        : Loc.GetString(_categoryStrings[i]), i);
+                    if (i > 0 && _categoryStrings[i] == _category)
+                        categoryId = i;
+                }
+                SetCategoryText(categoryId);
             }
-            Suppliers.SelectId(supplierId);
-            _supplier = Suppliers.SelectedMetadata as string;
+
+            if (suppliersChanged)
+            {
+                _supplierSignature = supplierIds;
+                Suppliers.Clear();
+                Suppliers.AddItem(Loc.GetString("cargo-console-menu-populate-categories-all-text"), 0);
+                var supplierId = 0;
+                var index = 1;
+                foreach (var supplier in suppliers)
+                {
+                    Suppliers.AddItem(supplier.Name, index);
+                    Suppliers.SetItemMetadata(index, supplier.Id);
+                    if (supplier.Id == _supplier)
+                        supplierId = index;
+                    index++;
+                }
+                Suppliers.SelectId(supplierId);
+                _supplier = Suppliers.SelectedMetadata as string;
+            }
         }
 
         public void PopulateOrders(IEnumerable<CargoOrderData> orders, int count, int capacity)
@@ -374,7 +461,7 @@ namespace Content.Client.ADT.Cargo.UI
             UpdateConsoleStatus();
         }
 
-        public void PopulateAcceptedBounties(IEnumerable<ADTCargoBountyData> bounties, TimeSpan nextSkipTime)
+        public void PopulateAcceptedBounties(IEnumerable<ADTCargoBountyData> bounties, TimeSpan nextFreezeTime)
         {
             AcceptedBounties.RemoveAllChildren();
             _acceptedBountyRows.Clear();
@@ -386,7 +473,7 @@ namespace Content.Client.ADT.Cargo.UI
             var count = 0;
             foreach (var bounty in acceptedBounties)
             {
-                var entry = new ADTCargoBountyEntry(bounty, nextSkipTime);
+                var entry = new ADTCargoBountyEntry(bounty, nextFreezeTime);
                 entry.OnDetailsToggled += expanded =>
                 {
                     if (expanded)
@@ -406,8 +493,8 @@ namespace Content.Client.ADT.Cargo.UI
                     entry.SetExpanded(true);
                     _expandedBountyRow = entry;
                 }
-                entry.OnLabelButtonPressed += () => OnBountyLabelPrinted?.Invoke(bounty.Id);
-                entry.OnSkipButtonPressed += () => OnBountySkipped?.Invoke(bounty.Id);
+                entry.OnLabelButtonPressed += () => OnBountyLabelPrinted?.Invoke(bounty);
+                entry.OnFreezeButtonPressed += () => OnBountyFrozen?.Invoke(bounty);
                 AcceptedBounties.AddChild(entry);
                 _acceptedBountyRows.Add(entry);
                 count++;
