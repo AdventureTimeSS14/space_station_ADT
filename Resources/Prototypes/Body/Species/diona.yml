@@ -72,6 +72,9 @@
   id: MobDiona
   name: Urist McPlants
   components:
+  - type: AddictionImmune # ADT-Tweak
+  - type: ADTBones # ADT-Tweak
+    canBreak: false
   # ADT-Tweak start
   - type: ADTBloodType
     species: Diona

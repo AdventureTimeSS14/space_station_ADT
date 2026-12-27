@@ -8,6 +8,23 @@
       department: Juridical
       time: 144000 #40 hrs
 
+- type: loadoutEffectGroup
+  id: ADTIAA50hrs
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobIAA
+      time: 180000 # 50 hrs
+
+- type: loadout
+  id: ADTIAAScarfStripedCentcom
+  equipment:
+    neck: ClothingNeckScarfStripedCentcom
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ADTIAA50hrs
+
 - type: loadout
   id: LawyerGreenSuit
   equipment:

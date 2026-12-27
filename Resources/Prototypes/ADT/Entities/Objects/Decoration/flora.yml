@@ -24,6 +24,9 @@
   - type: Sprite
     sprite: ADT/Objects/Decoration/snowy_trees.rsi
     state: snowy_tree1
+  - type: Tag
+    tags:
+    - ADTTree
 
 - type: entity
   parent: ADTFloraTreeSnowy1

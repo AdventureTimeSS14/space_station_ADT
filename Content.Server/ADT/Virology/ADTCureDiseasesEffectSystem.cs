@@ -13,21 +13,22 @@ public sealed class ADTCureDiseasesEffectSystem : EntityEffectSystem<ADTDiseaseC
 
     protected override void Effect(Entity<ADTDiseaseCarrierComponent> entity, ref EntityEffectEvent<ADTCureDiseases> args)
     {
+        var effect = args.Effect;
         foreach (var disease in entity.Comp.Diseases.ToList())
         {
-            if (disease.Incurable)
+            if (disease.Incurable || effect.Exceptions.Contains(disease.Prototype))
                 continue;
 
-            if (args.Effect.Disease is { } id && disease.Prototype != id)
+            if (effect.Disease is { } id && disease.Prototype != id)
                 continue;
 
-            if (args.Effect.VirusesOnly)
+            if (effect.VirusesOnly)
             {
                 if (!_proto.TryIndex(disease.Prototype, out var proto) || !proto.IsVirus)
                     continue;
             }
 
-            _disease.Cure(entity.AsNullable(), disease, args.Effect.GiveImmunity);
+            _disease.Cure(entity.AsNullable(), disease, effect.GiveImmunity);
         }
     }
 }

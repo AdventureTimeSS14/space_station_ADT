@@ -25,6 +25,8 @@ namespace Content.Shared.Metabolism;
 /// <inheritdoc/>
 public sealed partial class MetabolizerSystem : EntitySystem
 {
+    private static readonly ProtoId<ReagentPrototype> UnlimitedMetabolismReagent = "ADTMetabolicCatalyst"; // ADT-Tweak
+
     [Dependency] private BodySystem _body = default!;
     [Dependency] private IGameTiming _gameTiming = default!;
     [Dependency] private SharedPredictionScopeSystem _predictionScope = default!; // ADT-Tweak
@@ -168,6 +170,7 @@ public sealed partial class MetabolizerSystem : EntitySystem
 
         int reagents = 0;
         var changed = false; // ADT-Tweak
+        var unlimited = solution.ContainsPrototype(UnlimitedMetabolismReagent); // ADT-Tweak
         foreach (var (reagent, quantity) in list)
         {
             if (!ProtoMan.TryIndex<ReagentPrototype>(reagent.Prototype, out var proto))
@@ -201,7 +204,7 @@ public sealed partial class MetabolizerSystem : EntitySystem
             var mostToRemove = FixedPoint2.Clamp(rate, 0, quantity);
 
             // we're done here entirely if this is true
-            if (reagents >= ent.Comp1.MaxReagentsProcessable)
+            if (reagents >= ent.Comp1.MaxReagentsProcessable && !unlimited) // ADT-Tweak
                 return;
 
             var scale = (float) mostToRemove;
