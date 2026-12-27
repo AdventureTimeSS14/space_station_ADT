@@ -17,6 +17,10 @@
   extendedAccess:
   - Kitchen
   - Hydroponics
+  special: # ADT-Tweak
+  - !type:AddComponentSpecial # ADT-Tweak
+    components:
+    - type: ADTSteadyThrow
 
 - type: startingGear
   id: BartenderGear

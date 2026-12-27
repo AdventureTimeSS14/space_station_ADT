@@ -945,6 +945,7 @@
   name: Pun Pun
   description: A prominent representative of monkeys with unlimited access to alcohol.
   components:
+  - type: ADTSteadyThrow # ADT-Tweak
   - type: GhostRole
     prob: 1
     makeSentient: true
