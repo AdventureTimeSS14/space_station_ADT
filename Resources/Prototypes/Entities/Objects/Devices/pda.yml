@@ -217,7 +217,7 @@
        pda-interntech
   - type: PdaBorderColor
     borderColor: "#717059"
-    accentVColor: "#949137"
+    accentVColor: "#CECA2B" # ADT-Tweak
   - type: Icon
     state: pda-interntech
 
@@ -361,6 +361,27 @@
        pda-clown
   - type: PdaBorderColor
     borderColor: "#C18199"
+    # ADT-Tweak-Start
+    accentOverlays:
+    - color: "#A92323"
+      bandInset: 170
+      end: 0.143
+    - color: "#A92323"
+      bandInset: 170
+      start: 0.214
+      end: 0.357
+    - color: "#A92323"
+      bandInset: 170
+      start: 0.429
+      end: 0.571
+    - color: "#A92323"
+      bandInset: 170
+      start: 0.643
+      end: 0.786
+    - color: "#A92323"
+      bandInset: 170
+      start: 0.857
+    # ADT-Tweak-End
   - type: Icon
     state: pda-clown
   - type: Slippery # secretly made of bananium
@@ -448,8 +469,22 @@
        !type:String
        pda-mime
   - type: PdaBorderColor
-    borderColor: "#d7d7d0"
-    accentHColor: "#333333"
+    # ADT-Tweak-Start
+    borderColor: "#1A1A1A"
+    accentOverlays:
+    - color: "#E2E2E2"
+      start: 0.111
+      end: 0.222
+    - color: "#E2E2E2"
+      start: 0.333
+      end: 0.444
+    - color: "#E2E2E2"
+      start: 0.555
+      end: 0.666
+    - color: "#E2E2E2"
+      start: 0.777
+      end: 0.888
+    # ADT-Tweak-End
   - type: Icon
     state: pda-mime
 
@@ -504,8 +539,10 @@
        !type:String
        pda-qm
   - type: PdaBorderColor
-    borderColor: "#e39751"
-    accentVColor: "#a23e3e"
+    # ADT-Tweak-Start
+    borderColor: "#E8883A"
+    accentVColor: "#A92323"
+    # ADT-Tweak-End
   - type: Icon
     state: pda-qm
   - type: CartridgeLoader
@@ -713,7 +750,20 @@
        !type:String
        pda-captain
   - type: PdaBorderColor
-    borderColor: "#7C5D00"
+    # ADT-Tweak-Start
+    borderColor: "#163246"
+    accentOverlays:
+    - color: "#D4A046"
+      axis: Vertical
+      start: 0.1
+      end: 0.47
+    - color: "#D4A046"
+      bandInset: 138
+      end: 0.26
+    - color: "#D4A046"
+      bandInset: 138
+      start: 0.74
+    # ADT-Tweak-End
   - type: Icon
     state: pda-captain
 
@@ -739,6 +789,12 @@
   - type: PdaBorderColor
     borderColor: "#789876"
     accentHColor: "#447987"
+    # ADT-Tweak-Start
+    accentOverlays:
+    - color: "#CCCC00"
+      bandInset: 170
+      start: 0.5
+    # ADT-Tweak-End
   - type: Icon
     state: pda-hop
 
@@ -764,7 +820,7 @@
        !type:String
        pda-ce
   - type: PdaBorderColor
-    borderColor: "#949137"
+    borderColor: "#CECA2B" # ADT-Tweak
     accentHColor: "#447987"
   - type: Icon
     state: pda-ce
@@ -783,7 +839,7 @@
        !type:String
        pda-engineer
   - type: PdaBorderColor
-    borderColor: "#949137"
+    borderColor: "#CECA2B" # ADT-Tweak
     accentVColor: "#A32D26"
   - type: Icon
     state: pda-engineer
@@ -813,6 +869,12 @@
     borderColor: "#d7d7d0"
     accentHColor: "#447987"
     accentVColor: "#447987"
+    # ADT-Tweak-Start
+    accentOverlays:
+    - color: "#CCCC00"
+      bandInset: 170
+      start: 0.5
+    # ADT-Tweak-End
   - type: Icon
     state: pda-cmo
 
@@ -831,7 +893,16 @@
        pda-medical
   - type: PdaBorderColor
     borderColor: "#d7d7d0"
-    accentVColor: "#447987"
+    # ADT-Tweak-Start
+    accentHColor: "#E2E2E2"
+    accentOverlays:
+    - color: "#E2E2E2"
+      bandInset: 170
+      end: 0.16
+    - color: "#E2E2E2"
+      bandInset: 170
+      start: 0.84
+    # ADT-Tweak-End
   - type: Icon
     state: pda-medical
   - type: GuideHelp
@@ -864,7 +935,18 @@
        pda-paramedic
   - type: PdaBorderColor
     borderColor: "#d7d7d0"
-    accentVColor: "#2a4b5b"
+    # ADT-Tweak-Start
+    accentVColor: "#2E687A"
+    accentOverlays:
+    - color: "#d7d7d0"
+      axis: Vertical
+      start: 0.14
+      end: 0.26
+    - color: "#d7d7d0"
+      axis: Vertical
+      start: 0.74
+      end: 0.86
+    # ADT-Tweak-End
   - type: Icon
     state: pda-paramedic
 
@@ -912,6 +994,12 @@
     borderColor: "#d7d7d0"
     accentHColor: "#447987"
     accentVColor: "#8900c9"
+    # ADT-Tweak-Start
+    accentOverlays:
+    - color: "#CCCC00"
+      bandInset: 170
+      start: 0.5
+    # ADT-Tweak-End
   - type: Icon
     state: pda-rd
 
@@ -958,6 +1046,12 @@
   - type: PdaBorderColor
     borderColor: "#A32D26"
     accentHColor: "#447987"
+    # ADT-Tweak-Start
+    accentOverlays:
+    - color: "#CCCC00"
+      bandInset: 170
+      start: 0.5
+    # ADT-Tweak-End
   - type: Icon
     state: pda-hos
   - type: EntityTableContainerFill
@@ -988,7 +1082,13 @@
        pda-warden
   - type: PdaBorderColor
     borderColor: "#A32D26"
-    accentVColor: "#949137"
+    # ADT-Tweak-Start
+    accentOverlays:
+    - color: "#949137"
+      axis: Vertical
+      bandInset: 130
+      end: 0.18
+    # ADT-Tweak-End
   - type: Icon
     state: pda-warden
 
@@ -1031,6 +1131,19 @@
        pda-centcom
   - type: PdaBorderColor
     borderColor: "#00842e"
+    # ADT-Tweak-Start
+    accentOverlays:
+    - color: "#FFCE5B"
+      axis: Vertical
+      start: 0.1
+      end: 0.47
+    - color: "#FFCE5B"
+      bandInset: 138
+      end: 0.26
+    - color: "#FFCE5B"
+      bandInset: 138
+      start: 0.74
+    # ADT-Tweak-End
   - type: Icon
     state: pda-centcom
   - type: CartridgeLoader
@@ -1158,7 +1271,7 @@
        !type:String
        pda-atmos
   - type: PdaBorderColor
-    borderColor: "#949137"
+    borderColor: "#CECA2B" # ADT-Tweak
     accentVColor: "#447987"
   - type: Icon
     state: pda-atmos
@@ -1177,7 +1290,7 @@
        !type:String
        pda-clear
   - type: PdaBorderColor
-    borderColor: "#288e4d"
+    borderColor: "#548DA5" # ADT-Tweak
   - type: Icon
     state: pda-clear
 
@@ -1233,6 +1346,11 @@
        pda-syndi-operative
   - type: Icon
     state: pda-syndi-operative
+  # ADT-Tweak-Start
+  - type: PdaBorderColor
+    borderColor: "#891417"
+    accentHColor: "#DBDBDB"
+  # ADT-Tweak-End
 
 - type: entity
   parent: [ SyndiOperativePDA, BaseSyndicateContraband ]
@@ -1249,6 +1367,21 @@
        pda-syndi-corpsman
   - type: Icon
     state: pda-syndi-corpsman
+  # ADT-Tweak-Start
+  - type: PdaBorderColor
+    borderColor: "#891417"
+    accentHColor: null
+    accentVColor: "#DBDBDB"
+    accentOverlays:
+    - color: "#891417"
+      axis: Vertical
+      start: 0.11
+      end: 0.22
+    - color: "#891417"
+      axis: Vertical
+      start: 0.78
+      end: 0.89
+  # ADT-Tweak-End
   - type: EntityTableContainerFill
     containers:
       preinstalled-program-container: !type:AllSelector
@@ -1272,6 +1405,21 @@
        pda-syndi-commander
   - type: Icon
     state: pda-syndi-commander
+  # ADT-Tweak-Start
+  - type: PdaBorderColor
+    borderColor: "#891417"
+    accentHColor: "#DBDBDB"
+    accentOverlays:
+    - color: "#DBDBDB"
+      axis: Vertical
+      bandInset: 130
+      end: 0.11
+    - color: "#DBDBDB"
+      axis: Vertical
+      bandInset: 130
+      start: 0.3
+      end: 0.41
+  # ADT-Tweak-End
 
 - type: entity
   parent: BaseSecurityPDA
@@ -1461,7 +1609,7 @@
        !type:String
        pda-zookeeper
   - type: PdaBorderColor
-    borderColor: "#ffe685"
+    borderColor: "#EBD478" # ADT-Tweak
   - type: Icon
     state: pda-zookeeper
 
@@ -1587,7 +1735,7 @@
        !type:String
        pda-seniorengineer
   - type: PdaBorderColor
-    borderColor: "#949137"
+    borderColor: "#CECA2B" # ADT-Tweak
     accentVColor: "#CD6900"
   - type: Icon
     state: pda-seniorengineer
@@ -1609,6 +1757,12 @@
     borderColor: "#d7d7d0"
     accentHColor: "#8900c9"
     accentVColor: "#8900c9"
+    # ADT-Tweak-Start
+    accentOverlays:
+    - color: "#CCCC00"
+      bandInset: 170
+      start: 0.6
+    # ADT-Tweak-End
   - type: Icon
     state: pda-seniorresearcher
 
@@ -1628,7 +1782,18 @@
   - type: PdaBorderColor
     borderColor: "#d7d7d0"
     accentHColor: "#447987"
-    accentVColor: "#B34200"
+    # ADT-Tweak-Start
+    accentOverlays:
+    - color: "#B34200"
+      axis: Vertical
+      bandInset: 130
+      end: 0.11
+    - color: "#B34200"
+      axis: Vertical
+      bandInset: 130
+      start: 0.3
+      end: 0.41
+    # ADT-Tweak-End
   - type: Icon
     state: pda-seniorphysician
 
@@ -1685,6 +1850,10 @@
         pda-ninja
   - type: Icon
     state: pda-ninja
+  # ADT-Tweak-Start
+  - type: PdaBorderColor
+    borderColor: "#0C0D0B"
+  # ADT-Tweak-End
 
 - type: entity
   parent: [ BaseMajorContraband, SyndiPDA ]
@@ -1699,6 +1868,10 @@
      enum.PdaVisuals.PdaType:
        !type:String
        pda-pirate
+  # ADT-Tweak-Start
+  - type: PdaBorderColor
+    borderColor: "#292929"
+  # ADT-Tweak-End
   - type: Icon
     state: pda-pirate
   - type: CartridgeLoader

@@ -1,6 +1,7 @@
 using Content.Server.Medical.Components;
 using Content.Server.ADT.Addiction; // ADT-Tweak
 using Content.Server.ADT.BloodTypes;
+using Content.Server.ADT.CartridgeLoader.Cartridges;
 using Content.Server.ADT.Virology;
 using Content.Shared.ADT.Virology.Components;
 using Content.Shared.Body.Components;
@@ -45,6 +46,7 @@ public sealed partial class HealthAnalyzerSystem : EntitySystem
     [Dependency] private ADTBloodTypeSystem _bloodType = default!; // ADT-Tweak
     [Dependency] private AddictionSystem _addiction = default!; // ADT-Tweak
     [Dependency] private ADTDiseaseSystem _disease = default!; // ADT-Tweak
+    [Dependency] private ADTMedTekCartridgeSystem _medTek = default!; // ADT-Tweak
 
     public override void Initialize()
     {
@@ -184,6 +186,11 @@ public sealed partial class HealthAnalyzerSystem : EntitySystem
 
     private void OpenUserInterface(EntityUid user, EntityUid analyzer)
     {
+        // ADT-Tweak-Start
+        if (_medTek.TryOpen(user, analyzer))
+            return;
+        // ADT-Tweak-End
+
         if (!_uiSystem.HasUi(analyzer, HealthAnalyzerUiKey.Key))
             return;
 
@@ -253,6 +260,9 @@ public sealed partial class HealthAnalyzerSystem : EntitySystem
         // ADT-Tweak-Start
         if (TryComp<ADTDiseaseViewerComponent>(healthAnalyzer, out var viewer) && viewer.IgnoreStealth)
             uiState.Diseases = _disease.GetScannerDiseases(target, true);
+
+        if (_medTek.TryUpdateScan(healthAnalyzer, uiState))
+            return;
         // ADT-Tweak-End
 
         _uiSystem.ServerSendUiMessage(
