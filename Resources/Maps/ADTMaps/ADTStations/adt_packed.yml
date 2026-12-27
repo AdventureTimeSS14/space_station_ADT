@@ -56390,11 +56390,6 @@ entities:
     - type: Transform
       parent: 2
       pos: 30.5,11.5
-    - type: Door
-      state: Closing
-      secondsUntilStateChange: -62065.605
-    - type: Firelock
-      emergencyCloseCooldown: 23230.1482004
   - uid: 7970
     components:
     - type: Transform
