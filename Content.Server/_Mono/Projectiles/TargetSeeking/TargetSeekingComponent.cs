@@ -22,7 +22,7 @@ public sealed partial class TargetSeekingComponent : Component
     /// How quickly the projectile can change direction in degrees per second.
     /// </summary>
     [DataField, ViewVariables(VVAccess.ReadWrite)]
-    public Angle? TurnRate = 60f;
+    public Angle? TurnRate = Angle.FromDegrees(60); // LuaM
 
     /// <summary>
     /// The current target entity being tracked.

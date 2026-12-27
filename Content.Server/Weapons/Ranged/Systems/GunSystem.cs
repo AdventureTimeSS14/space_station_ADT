@@ -259,7 +259,14 @@ public sealed partial class GunSystem : SharedGunSystem
             projectile.Damage *= gun.Comp.DamageModifier;
 
         if (HasComp<FireControllableComponent>(gun))
-            EnsureComp<ProjectileGridPhaseComponent>(uid);
+        {
+            // LuaM Start
+            // The muzzle may already be outside the hull or over an adjacent grid.
+            var phase = EnsureComp<ProjectileGridPhaseComponent>(uid);
+            phase.SourceGrid = Transform(gun.Owner).GridUid;
+            Dirty(uid, phase);
+            // LuaM End
+        }
         // ADT-Tweak-End
         ShootProjectile(uid, mapDirection, gunVelocity, gun, user, gun.Comp.ProjectileSpeedModified);
     }

@@ -18,18 +18,21 @@ public sealed partial class ProjectileGridPhaseSystem : EntitySystem
     private void OnInit(Entity<ProjectileGridPhaseComponent> ent, ref MapInitEvent args)
     {
         var xform = Transform(ent);
-        ent.Comp.SourceGrid = xform.GridUid;
+        ent.Comp.SourceGrid ??= xform.GridUid; // LuaM
     }
 
     private void OnPreventCollide(Entity<ProjectileGridPhaseComponent> ent, ref PreventCollideEvent args)
     {
-        if (ent.Comp.SourceGrid == null)
-            return;
-
-        // don't hit parent grid or projectiles with same parent grid
-        if (ent.Comp.SourceGrid == Transform(args.OtherEntity).GridUid
-            || _phaseQuery.TryComp(args.OtherEntity, out var otherPhase)
-                && otherPhase.SourceGrid == ent.Comp.SourceGrid)
+        if (ShouldPhase(ent.Comp.SourceGrid, args.OtherEntity))
             args.Cancelled = true;
     }
+
+    // LuaM Start
+    public bool ShouldPhase(EntityUid? source, EntityUid target)
+    {
+        return source != null &&
+               (Transform(target).GridUid == source ||
+                _phaseQuery.TryComp(target, out var other) && other.SourceGrid == source);
+    }
+    // LuaM End
 }

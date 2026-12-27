@@ -14,6 +14,9 @@ public sealed partial class FireControllableComponent : Component
     [ViewVariables]
     public EntityUid? ControllingServer = null;
 
+    [ViewVariables]
+    public EntityUid? FiringConsole; // LuaM: origin of the pending burst, used for missile guidance
+
     /// <summary>
     /// When the weapon can next be fired
     /// </summary>

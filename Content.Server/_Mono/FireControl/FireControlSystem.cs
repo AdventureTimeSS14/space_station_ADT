@@ -256,8 +256,12 @@ public sealed partial class FireControlSystem : EntitySystem
         if (component.ControllingServer == null || !TryComp<FireControlServerComponent>(component.ControllingServer, out var controlComp))
             return;
 
-        controlComp.Controlled.Remove(controllable);
-        controlComp.UsedProcessingPower -= GetProcessingPowerCost(controllable, component);
+        // LuaM Start
+        component.FiringConsole = null;
+        _gun.StopControlledFire(controllable);
+        if (controlComp.Controlled.Remove(controllable))
+            controlComp.UsedProcessingPower -= GetProcessingPowerCost(controllable, component);
+        // LuaM End
         component.ControllingServer = null;
     }
 
@@ -391,24 +395,28 @@ public sealed partial class FireControlSystem : EntitySystem
         return true;
     }
 
-    public void FireWeapons(EntityUid server, List<NetEntity> weapons, NetCoordinates coordinates, FireControlServerComponent? component = null)
+    public void FireWeapons(EntityUid server, List<NetEntity> weapons, NetCoordinates coordinates, FireControlServerComponent? component = null, EntityUid? console = null)
     {
         if (!Resolve(server, ref component))
             return;
 
         var grid = component.ConnectedGrid;
-        if (grid != null && !CanFireWeapons(grid.Value))
+        if (grid == null || !CanFireWeapons(grid.Value) || !_power.IsPowered(server)) // LuaM
             return;
 
         var targetCoords = GetCoordinates(coordinates);
+        if (!targetCoords.IsValid(EntityManager) || Transform(targetCoords.EntityId).MapID != Transform(server).MapID) // LuaM
+            return;
 
         foreach (var weapon in weapons)
         {
             var localWeapon = GetEntity(weapon);
-            if (!Exists(localWeapon) || !component.Controlled.Contains(localWeapon))
+            if (!component.Controlled.Contains(localWeapon) || !TryComp<FireControllableComponent>(localWeapon, out var control) ||
+                control.ControllingServer != server || Transform(localWeapon).GridUid != grid) // LuaM
                 continue;
 
-            AttemptFire(localWeapon, localWeapon, targetCoords);
+            if (AttemptFire(localWeapon, localWeapon, targetCoords, control))
+                control.FiringConsole = console; // LuaM
         }
     }
 
@@ -484,16 +492,13 @@ public sealed partial class FireControlSystem : EntitySystem
         // Calculate direction
         var direction = targetPos - weaponPos;
         var distance = direction.Length();
-        if (distance <= float.Epsilon)
+        if (!float.IsFinite(distance) || distance <= float.Epsilon || weaponCoords.MapId != targetCoords.MapId) // LuaM
             return false; // Can't fire at the same position
 
         direction = Vector2.Normalize(direction);
 
-        if (!TryComp<FireControllableComponent>(weapon, out var fireControlComponent))
-            return false;
-
         // Check for obstacles in the firing direction
-        if (!CanFireInDirection(weapon, weaponPos, direction, targetPos, weaponXform.MapID) && !fireControlComponent.IgnoreLos)
+        if (!comp.IgnoreLos && !HasLineOfSight(weapon, weaponPos, targetPos, weaponXform.MapID)) // LuaM
             return false;
 
         // Set the cooldown for next firing
@@ -521,7 +526,7 @@ public sealed partial class FireControlSystem : EntitySystem
     private bool CanFire(EntityUid weapon, FireControllableComponent comp, bool noServer = false)
     {
         // Check if weapon is powered
-        if (!_power.IsPowered(weapon))
+        if (!Transform(weapon).Anchored || !_power.IsPowered(weapon)) // LuaM
             return false;
 
         // Check if weapon is connected to a server
@@ -596,22 +601,6 @@ public sealed partial class FireControlSystem : EntitySystem
 
         // Has line of sight if there are no obstacles in the path
         return raycastResults.Count == 0;
-    }
-
-    /// <summary>
-    /// Checks if a weapon can fire in a specific direction without obstacles
-    /// </summary>
-    /// <param name="weapon">The weapon entity</param>
-    /// <param name="weaponPos">The weapon's position</param>
-    /// <param name="direction">Normalized direction vector</param>
-    /// <param name="targetPos">The target position</param>
-    /// <param name="mapId">The map ID</param>
-    /// <param name="maxDistance">Maximum raycast distance in meters</param>
-    /// <returns>True if the weapon can fire in that direction</returns>
-    private bool CanFireInDirection(EntityUid weapon, Vector2 weaponPos, Vector2 direction, Vector2 targetPos, MapId mapId, float maxDistance = 500f)
-    {
-        // Use the HasLineOfSight method for consistency
-        return HasLineOfSight(weapon, weaponPos, targetPos, mapId, maxDistance);
     }
 
     /// <summary>

@@ -131,14 +131,18 @@ public sealed partial class FireControlSystem : EntitySystem
 
         var xform = Transform(uid);
         var grid = xform.GridUid;
-        if (grid == null)
+        // LuaM Start
+        var target = GetCoordinates(args.Coordinates);
+        if (grid == null || grid != server.ConnectedGrid || !xform.Anchored || !_power.IsPowered(uid) ||
+            !target.IsValid(EntityManager) || Transform(target.EntityId).MapID != xform.MapID)
             return;
+        // LuaM End
 
         // Fire the actual weapons
-        FireWeapons((EntityUid)component.ConnectedServer, args.Selected, args.Coordinates, server);
+        FireWeapons((EntityUid)component.ConnectedServer, args.Selected, args.Coordinates, server, uid); // LuaM
         if ((component.NextLog == null || component.NextLog < _timing.CurTime) && args.Selected.Any())
         {
-            var firePos = _transform.ToMapCoordinates(GetCoordinates(args.Coordinates)).Position;
+            var firePos = _transform.ToMapCoordinates(target).Position; // LuaM
             var ourPos = _transform.GetWorldPosition(grid.Value);
             var grids = new List<Entity<MapGridComponent>>();
             var adjust = new Vector2(component.LogGridLookupRange, component.LogGridLookupRange);
@@ -356,6 +360,7 @@ public sealed partial class FireControlSystem : EntitySystem
         if (gridUid == null)
             return default;
 
+        ShipShieldState standby = default; // LuaM
         var query = AllEntityQuery<ShipShieldEmitterComponent, TransformComponent>();
         while (query.MoveNext(out _, out var emitter, out var emitterXform))
         {
@@ -375,10 +380,15 @@ public sealed partial class FireControlSystem : EntitySystem
                 endTime = _timing.CurTime + TimeSpan.FromSeconds(seconds);
             }
 
-            return new ShipShieldState(true, online, percent, endTime);
+            // LuaM Start
+            if (online)
+                return new ShipShieldState(true, true, percent, null);
+
+            standby = new ShipShieldState(true, false, percent, endTime);
+            // LuaM End
         }
 
-        return default;
+        return standby;
     }
     // ADT-Tweak-End
 
