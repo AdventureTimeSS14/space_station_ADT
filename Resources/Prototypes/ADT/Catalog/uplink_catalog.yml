@@ -790,7 +790,7 @@
   name: uplink-sandevistan-implant-name
   description: uplink-sandevistan-implant-desc
   icon: { sprite: ADT/Implants/sandevistan.rsi, state: icon}
-  productEntity: ADTSandevistanAutoSurgeon
+  productEntity: ADTAutoImplanterSandevistan
   discountDownTo:
     Telecrystal: 8
   cost:
@@ -802,7 +802,7 @@
   id: ADTUplinkMantisDaggersImplant
   name: uplink-mantis-daggers-name
   description: uplink-mantis-daggers-desc
-  productEntity: ADTMantisDaggersAutoSurgeon
+  productEntity: ADTBoxMantisDaggers
   icon: { sprite: ADT/Implants/mantis_daggers.rsi, state: icon}
   discountDownTo:
     Telecrystal: 4
@@ -1708,3 +1708,16 @@
     Telecrystal: 10
   categories:
   - UplinkWearables
+
+- type: listing
+  id: ADTUplinkSanguinius
+  name: uplink-adt-sanguinius-name
+  description: uplink-adt-sanguinius-desc
+  productEntity: ADTSanguiniusAutoInjector
+  discountCategory: usualDiscounts
+  discountDownTo:
+    Telecrystal: 1
+  cost:
+    Telecrystal: 2
+  categories:
+  - UplinkChemicals

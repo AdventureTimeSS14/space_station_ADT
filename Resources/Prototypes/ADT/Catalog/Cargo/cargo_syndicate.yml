@@ -95,14 +95,14 @@
   group: market
 
 - type: cargoProduct
-  id: ADTSyndicateCobra
+  id: ADTSyndicatePistolPizza
   corporation: ADTSyndicate
   requiredReputationLevel: 1
   icon:
-    sprite: Objects/Weapons/Guns/Pistols/cobra.rsi
-    state: icon
-  product: ADTCrateSyndicateCobra
-  cost: 12000
+    sprite: ADT/Objects/Consumable/Food/Baked/sindy_pizza.rsi
+    state: boxclosed
+  product: ADTCrateSyndicatePistolPizza
+  cost: 6000
   category: cargoproduct-category-name-armory
   group: market
 
@@ -200,6 +200,18 @@
   product: ADTCrateSyndicateBulldog
   cost: 40000
   category: cargoproduct-category-name-armory
+  group: market
+
+- type: cargoProduct
+  id: ADTCargoArenaConsole
+  corporation: ADTSyndicate
+  requiredReputationLevel: -3
+  icon:
+    sprite: ADT/Objects/Fun/ArenaConsole/box.rsi
+    state: box
+  product: ADTCrateArenaConsole
+  cost: 2500
+  category: cargoproduct-category-name-fun
   group: market
 
 

@@ -43,7 +43,7 @@
       MeleeRange: !type:Single "1.8"
       MeleeMissChance: !type:Single "0"
     rootTask:
-      task: ADTBubblegumCompound
+      task: ADTMegafaunaCompound
   - type: Megafauna
   - type: ADTBossMusic
     music: ADTBossMusicBubblegum

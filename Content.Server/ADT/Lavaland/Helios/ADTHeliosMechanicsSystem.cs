@@ -48,7 +48,7 @@ public sealed class ADTHeliosMechanicsSystem : EntitySystem
     {
         base.Initialize();
 
-        SubscribeLocalEvent<ADTHeliosSecretTextComponent, MapInitEvent>(OnSecretTextInit);
+        SubscribeLocalEvent<ADTHeliosSecretTextComponent, MapInitEvent>(OnSecretTextInit, after: new[] { typeof(PaperSystem) });
         SubscribeLocalEvent<ADTHeliosSecretTextComponent, ExaminedEvent>(OnSecretExamined);
         SubscribeLocalEvent<ADTHeliosCodeLockComponent, ComponentInit>(OnCodeLockInit);
         SubscribeLocalEvent<ADTHeliosCodeLockComponent, SignalReceivedEvent>(OnCodeLockSignal);
@@ -62,7 +62,7 @@ public sealed class ADTHeliosMechanicsSystem : EntitySystem
         SubscribeLocalEvent<ADTHeliosReactionComponent, SignalReceivedEvent>(OnReactionSignal);
         SubscribeLocalEvent<ADTHeliosReactionComponent, TriggerEvent>(OnReactionTrigger);
         SubscribeLocalEvent<ADTHeliosReactionComponent, StepTriggerAttemptEvent>(OnReactionStepAttempt);
-        SubscribeLocalEvent<ADTHeliosRandomSpotComponent, MapInitEvent>(OnRandomSpotInit);
+        SubscribeLocalEvent<ADTHeliosRandomSpotComponent, MapInitEvent>(OnRandomSpotInit, after: new[] { typeof(PaperSystem) });
     }
 
     private readonly Queue<EntityUid> _pendingSpots = new();

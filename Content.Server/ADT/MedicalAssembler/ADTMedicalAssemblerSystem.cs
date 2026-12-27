@@ -117,7 +117,7 @@ public sealed class ADTMedicalAssemblerSystem : EntitySystem
                 if (GetPrototypeId(item) != solidProtoId.Id)
                     continue;
 
-                QueueDel(item);
+                Del(item);
                 remaining--;
             }
         }
@@ -192,8 +192,7 @@ public sealed class ADTMedicalAssemblerSystem : EntitySystem
             if (!_container.TryGetContainer(ent.Owner, ADTMedicalAssemblerComponent.MaterialsContainerId, out var storage))
                 return;
 
-            blank = storage.ContainedEntities.FirstOrDefault(item =>
-                !EntityManager.IsQueuedForDeletion(item) && GetPrototypeId(item) == blankProto.Id);
+            blank = storage.ContainedEntities.FirstOrDefault(item => GetPrototypeId(item) == blankProto.Id);
             if (blank is not { Valid: true })
             {
                 _popup.PopupEntity(Loc.GetString("medical-assembler-custom-no-blank"), ent, msg.Actor);
@@ -202,7 +201,7 @@ public sealed class ADTMedicalAssemblerSystem : EntitySystem
         }
 
         if (blank is { } blankItem)
-            QueueDel(blankItem);
+            Del(blankItem);
 
         foreach (var (reagentId, quantity) in reagents)
             _solution.RemoveReagent(beakerSolEnt.Value, reagentId, quantity);

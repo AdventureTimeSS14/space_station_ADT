@@ -1,3 +1,4 @@
+using Content.Shared.ADT.Arena;
 using Content.Shared.ADT.InconnuOS;
 using Robust.Client.ResourceManagement;
 using Robust.Client.UserInterface;
@@ -13,10 +14,15 @@ public sealed class OsRoot : Control
     private readonly OsDesktop _desktop;
     private readonly OsConsoleDashboard? _console;
     private readonly OsArenaTanksView? _tanks;
+    private readonly OsArenaDeltaView? _delta;
+    private readonly OsArenaRtaView? _rta;
     private readonly OsArenaBootScreen? _arenaBoot;
     private readonly OsBootScreen _boot;
     private readonly OsCrashScreen _crash;
     private readonly OsPowerScreen _power;
+    private readonly OsToastLayer _alerts = new();
+
+    private static readonly Color AlertColor = Color.FromHex("#d9452b");
 
     private TimeSpan _bootedAt;
     private bool _crashShown;
@@ -48,6 +54,8 @@ public sealed class OsRoot : Control
         {
             _console = new OsConsoleDashboard(_context);
             _tanks = new OsArenaTanksView(_context);
+            _delta = new OsArenaDeltaView(_context);
+            _rta = new OsArenaRtaView(_context);
             _arenaBoot = new OsArenaBootScreen(_context);
         }
 
@@ -79,16 +87,19 @@ public sealed class OsRoot : Control
 
         AddChild(_desktop);
 
-        if (_console != null && _tanks != null && _arenaBoot != null)
+        if (_console != null && _tanks != null && _delta != null && _rta != null && _arenaBoot != null)
         {
             AddChild(_console);
             AddChild(_tanks);
+            AddChild(_delta);
+            AddChild(_rta);
             AddChild(_arenaBoot);
         }
 
         AddChild(_boot);
         AddChild(_power);
         AddChild(_crash);
+        AddChild(_alerts);
 
         _bootedAt = state.BootedAt;
         _boot.SetState(state);
@@ -129,6 +140,12 @@ public sealed class OsRoot : Control
 
     public void ReceiveMessage(BoundUserInterfaceMessage message)
     {
+        if (message is ADTArenaAlertMessage alert)
+        {
+            _alerts.Add(alert.Text, AlertColor, _context.State.Settings.Animations);
+            return;
+        }
+
         if (message is ADTOsErrorMessage error)
         {
             _context.Toast(OsErrors.GetMessage(error.Error, error.Detail));
@@ -188,20 +205,24 @@ public sealed class OsRoot : Control
         _power.Visible = power;
         _crash.Visible = crash;
 
-        if (_console == null || _tanks == null || _arenaBoot == null)
+        if (_console == null || _tanks == null || _delta == null || _rta == null || _arenaBoot == null)
         {
             _desktop.Visible = desktop;
             _boot.Visible = boot;
             return;
         }
 
-        var playing = desktop && _tanks.Playing;
+        var tanks = desktop && _tanks.Playing;
+        var delta = desktop && !tanks && _delta.Playing;
+        var rta = desktop && !tanks && !delta && _rta.Playing;
 
         _desktop.Visible = false;
         _boot.Visible = false;
         _arenaBoot.Visible = boot;
-        _console.Visible = desktop && !playing;
-        _tanks.Visible = playing;
+        _console.Visible = desktop && !tanks && !delta && !rta;
+        _tanks.Visible = tanks;
+        _delta.Visible = delta;
+        _rta.Visible = rta;
     }
 
     private void RequestPower(OsPowerAction action)
