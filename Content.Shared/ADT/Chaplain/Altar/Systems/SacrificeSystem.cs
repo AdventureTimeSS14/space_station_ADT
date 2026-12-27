@@ -162,7 +162,7 @@ public sealed class SacrificeSystem : EntitySystem
         return component.PossibleTransformations
             .Where(t => MeetsRequirements(item, t))
             .OrderByDescending(t => t.Priority)
-            .Select(t => new SacrificeOption(t, 1))
+            .Select(t => (SacrificeOption?) new SacrificeOption(t, 1))
             .FirstOrDefault();
     }
 

@@ -185,7 +185,7 @@ public sealed partial class ADTGridCloakOverlay : Overlay, IGridOverlay
             Vector2.Zero,
             Vector2.UnitX,
             EyeManager.PixelsPerMeter,
-            new ADTGridCloakCover(default, Vector2.Zero, ADTGridCloakSystem.FullCoverRadius, 0f, 0f, true),
+            new ADTGridCloakCover(default, Vector2.Zero, ADTGridCloakSystem.FullCoverRadius, true),
             0f);
 
         var handle = args.WorldHandle;
@@ -291,8 +291,6 @@ public sealed partial class ADTGridCloakOverlay : Overlay, IGridOverlay
         shader.SetParameter("center", cover.Center);
         shader.SetParameter("pixelsPerMeter", pixelsPerMeter);
         shader.SetParameter("radius", cover.Radius);
-        shader.SetParameter("edgeWidth", cover.Edge);
-        shader.SetParameter("strength", cover.Strength);
         shader.SetParameter("ripple", ripple);
     }
 

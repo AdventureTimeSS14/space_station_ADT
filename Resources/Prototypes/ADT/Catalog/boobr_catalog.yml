@@ -1710,7 +1710,7 @@
   id: ADTBoberMantisDaggers
   name: boobr-mantis-blade-name
   description: boobr-mantis-blade-desc
-  productEntity: ADTERTMantisDaggersAutoSurgeon
+  productEntity: ADTBoxMantisDaggersERT
   icon: { sprite: ADT/Implants/mantis_daggers.rsi, state: icon}
   cost:
     Productunit: 4
@@ -1721,7 +1721,7 @@
   id: ADTBoberMantisDaggersRiot
   name: boobr-mantis-blade-name
   description: boobr-mantis-blade-desc
-  productEntity: ADTERTMantisDaggersAutoSurgeon
+  productEntity: ADTBoxMantisDaggersERT
   icon: { sprite: ADT/Implants/mantis_daggers.rsi, state: icon}
   cost:
     Productunit: 4
@@ -1733,7 +1733,7 @@
   name: boobr-sandevistan-autosurgeon-name
   description: boobr-sandevistan-autosurgeon-desc
   icon: { sprite: ADT/Implants/sandevistan.rsi, state: icon}
-  productEntity: ADTERTSandevistanAutoSurgeon
+  productEntity: ADTERTAutoImplanterSandevistan
   conditions:
     - !type:ListingLimitedStockCondition
       stock: 1

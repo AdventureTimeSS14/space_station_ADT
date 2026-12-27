@@ -25,3 +25,21 @@
     lifetime: 16
   - type: StaticPrice
     price: 14
+
+- type: entity
+  parent: ADTDroppodDropping
+  id: ADTSpawnDroppod
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: TimedDespawn
+    lifetime: 5.5
+  - type: SpawnOnDespawn
+    prototype: ADTSpawnDroppodOpened
+
+- type: entity
+  parent: ADTDroppodOpened
+  id: ADTSpawnDroppodOpened
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: TimedDespawn
+    lifetime: 0.6

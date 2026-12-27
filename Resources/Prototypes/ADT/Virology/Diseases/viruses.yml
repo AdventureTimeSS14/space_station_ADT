@@ -960,25 +960,6 @@
   noVaccine: true
   bindsMaster: true
   permeability: 0.8
-  stages:
-  - minStage: 2
-    maxStage: 3
-    effects:
-    - !type:PopupMessage
-      type: Local
-      visualType: Small
-      messages: [ adt-disease-loyalty-1, adt-disease-loyalty-2 ]
-      probability: 0.15
-    - !type:ADTDiseaseSpeak
-      messages: [ adt-disease-loyalty-say-1, adt-disease-loyalty-say-2, adt-disease-loyalty-say-3 ]
-      probability: 0.03
-  - minStage: 4
-    effects:
-    - !type:PopupMessage
-      type: Local
-      visualType: MediumCaution
-      messages: [ adt-disease-loyalty-3 ]
-      probability: 0.05
 
 - type: adtDisease
   id: ADTDiseaseGbs

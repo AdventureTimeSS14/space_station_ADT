@@ -54,6 +54,7 @@ public sealed partial class ZombieSystem
         if (!HasComp<HumanoidProfileComponent>(ent))
             return;
 
+        ent.Comp.CanChooseClass = true;
         var ui = EnsureComp<UserInterfaceComponent>(ent);
         _ui.SetUi((ent.Owner, ui), ADTZombieClassUiKey.Key, new InterfaceData(ent.Comp.ClassInterface));
         AddClassAction(ent, ent.Comp.ClassAction);
@@ -90,7 +91,7 @@ public sealed partial class ZombieSystem
 
     private void OnClassMenu(Entity<ZombieComponent> ent, ref ADTZombieClassMenuEvent args)
     {
-        if (args.Handled || ent.Comp.Class != null)
+        if (args.Handled || !ent.Comp.CanChooseClass || ent.Comp.Class != null)
             return;
 
         args.Handled = _ui.TryToggleUi(ent.Owner, ADTZombieClassUiKey.Key, ent.Owner);
@@ -98,9 +99,14 @@ public sealed partial class ZombieSystem
 
     private void OnClassSelected(Entity<ZombieComponent> ent, ref ADTZombieClassSelectedMessage args)
     {
-        if (args.Actor != ent.Owner || ent.Comp.Class != null || !ProtoMan.TryIndex(args.Class, out var zombieClass))
+        if (args.Actor != ent.Owner || !ent.Comp.CanChooseClass || ent.Comp.Class != null || !ProtoMan.TryIndex(args.Class, out var zombieClass))
             return;
 
+        ApplyClass(ent, zombieClass);
+    }
+
+    private void ApplyClass(Entity<ZombieComponent> ent, ADTZombieClassPrototype zombieClass)
+    {
         ent.Comp.Class = zombieClass.ID;
         ClearClassActions(ent.Comp);
 

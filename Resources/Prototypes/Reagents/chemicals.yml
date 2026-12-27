@@ -44,6 +44,11 @@
       - !type:CleanBloodstream
         excluded: Charcoal
         cleanseRate: 3
+      # ADT-Tweak-Start
+      - !type:AdjustOrganDamage
+        category: Liver
+        amount: -0.1
+      # ADT-Tweak-End
 
 - type: reagent
   id: Ash
