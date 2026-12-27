@@ -96,9 +96,6 @@ public sealed partial class LockPortalSystem : EntitySystem
     {
         var subject = args.OtherEntity;
 
-        if (!ShouldCollide(subject))
-            return;
-
         if (TryComp<PortalTimeoutComponent>(subject, out var timeout) && timeout.EnteredPortal != ent)
             RemCompDeferred<PortalTimeoutComponent>(subject);
     }

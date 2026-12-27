@@ -54,7 +54,7 @@ public sealed class MawedCrucibleSystem : EntitySystem
         var query = EntityQueryEnumerator<MawedCrucibleComponent, TransformComponent>();
         while (query.MoveNext(out var uid, out var comp, out var xform))
         {
-            UpdateAlertState((uid, comp), now);
+            UpdateAlertState((uid, comp), xform.Anchored, now);
 
             if (!xform.Anchored || comp.CurrentMass >= comp.MaxMass)
             {
@@ -215,18 +215,18 @@ public sealed class MawedCrucibleSystem : EntitySystem
         Dirty(ent);
 
         _appearance.SetData(ent, CrucibleVisuals.Empty, ent.Comp.CurrentMass == 0);
-        UpdateAlertState(ent, _timing.CurTime);
+        UpdateAlertState(ent, Transform(ent).Anchored, _timing.CurTime);
     }
 
-    private bool IsReady(MawedCrucibleComponent comp, TimeSpan now)
-        => comp.CurrentMass >= comp.BrewMassCost && now >= comp.NextBrewTime;
+    private bool IsReady(MawedCrucibleComponent comp, bool anchored, TimeSpan now)
+        => anchored && comp.CurrentMass >= comp.BrewMassCost && now >= comp.NextBrewTime;
 
-    private void UpdateAlertState(Entity<MawedCrucibleComponent> ent, TimeSpan now)
+    private void UpdateAlertState(Entity<MawedCrucibleComponent> ent, bool anchored, TimeSpan now)
     {
         if (_net.IsClient)
             return;
 
-        var ready = IsReady(ent.Comp, now);
+        var ready = IsReady(ent.Comp, anchored, now);
         if (ready == ent.Comp.AlertReady)
             return;
 
