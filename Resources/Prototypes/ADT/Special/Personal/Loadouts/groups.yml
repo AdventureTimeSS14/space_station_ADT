@@ -59,6 +59,7 @@
   - ADTPlushieNiko
   - ADTPlushieSupernova
   - ADTPlushieHealer
+  - ADTPlushieSosiskaVTeste
 
 - type: loadoutGroup
   id: ADTPersonalLoadoutSecurity
@@ -110,6 +111,7 @@
   - ADTBeltHolsterBarCow
   - ADTBeltBarCow
   - ADTBriefcaseBrownSuperheroineGlide
+  - ADTNotebookNikoCyrex5386
   - ADTClothingOuterCoatSharpteeth
 
 - type: loadoutGroup
@@ -140,6 +142,7 @@
   - ADTBriefcaseBrownSuperheroineGlide
   - ADTNeckAtmosianMantleShoulder
   - ADTBriefcaseDesignerOliver28
+  - ADTNotebookNikoCyrex5386
   - ADTClothingOuterCoatSharpteeth
 
 - type: loadoutGroup
@@ -168,6 +171,7 @@
   - ADTBeltHolsterBarCow
   - ADTBeltBarCow
   - ADTBriefcaseBrownSuperheroineGlide
+  - ADTNotebookNikoCyrex5386
   - ADTClothingOuterCoatSharpteeth
 
 - type: loadoutGroup
@@ -196,6 +200,7 @@
   - ADTBeltHolsterBarCow
   - ADTBeltBarCow
   - ADTBriefcaseBrownSuperheroineGlide
+  - ADTNotebookNikoCyrex5386
   - ADTClothingOuterCoatSharpteeth
 
 - type: loadoutGroup
@@ -224,6 +229,7 @@
   - ADTBeltHolsterBarCow
   - ADTBeltBarCow
   - ADTBriefcaseBrownSuperheroineGlide
+  - ADTNotebookNikoCyrex5386
   - ADTClothingOuterCoatSharpteeth
 
 - type: loadoutGroup
