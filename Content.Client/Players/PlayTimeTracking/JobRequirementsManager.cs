@@ -209,6 +209,12 @@ public sealed partial class JobRequirementsManager : ISharedPlaytimeManager
             reason = null;
             return true;
         }
+
+        if (_sponsorsManager.TryGetInfo(out var sponsorInfo) && sponsorInfo.AllowJob)
+        {
+            reason = null;
+            return true;
+        }
         // ADT-Tweak-End
 
         // Check other role requirements
