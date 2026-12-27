@@ -34,3 +34,16 @@
     sprite: ADT/Special/Personal/Darkiich/erich_jacket.rsi
   - type: Clothing
     sprite: ADT/Special/Personal/Darkiich/erich_jacket.rsi
+
+# sharpteeth
+- type: entity
+  parent: ADTSponsorClothingOuterStorageBase
+  id: ADTClothingOuterCoatSharpteeth
+  name: lower fur coat
+  description: A very fluffy, pale fur coat made of extremely warm fur.
+  suffix: Personal, sharpteeth
+  components:
+  - type: Sprite
+    sprite: ADT/Special/Personal/sharpteeth_coat.rsi
+  - type: Clothing
+    sprite: ADT/Special/Personal/sharpteeth_coat.rsi
