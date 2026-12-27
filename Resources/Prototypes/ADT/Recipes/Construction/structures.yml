@@ -699,6 +699,7 @@
   graph: Girder
   startNode: startWallDiagonal
   targetNode: wallDiagonal
+  category: construction-category-structures
   placementMode: SnapgridCenter
   canRotate: true
   objectType: Structure
@@ -712,6 +713,7 @@
   graph: Girder
   startNode: startReinforcedWallDiagonal
   targetNode: reinforcedWallDiagonal
+  category: construction-category-structures
   placementMode: SnapgridCenter
   canRotate: true
   objectType: Structure

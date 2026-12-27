@@ -154,7 +154,7 @@
     - node: wallDiagonal
       entity: WallSolidDiagonal
       edges:
-        - to: start
+        - to: startWallDiagonal
           completed:
             - !type:GivePrototype
               prototype: SheetSteel1
@@ -359,7 +359,7 @@
     - node: reinforcedWallDiagonal
       entity: WallReinforcedDiagonal
       edges:
-        - to: start
+        - to: startReinforcedWallDiagonal
           completed:
             - !type:SpawnPrototype
               prototype: SheetPlasteel1
