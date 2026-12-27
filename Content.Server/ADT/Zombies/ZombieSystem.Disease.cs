@@ -9,10 +9,12 @@ using Content.Shared.Chemistry.Components;
 using Content.Shared.Hands.Components;
 using Content.Shared.Humanoid;
 using Content.Shared.Movement.Components;
+using Content.Shared.Polymorph;
 using Content.Shared.Whitelist;
 using Content.Shared.Zombies;
 using Robust.Shared.GameStates;
 using Robust.Shared.Player;
+using Robust.Shared.Random;
 
 namespace Content.Server.Zombies;
 
@@ -29,6 +31,8 @@ public sealed partial class ZombieSystem
         SubscribeLocalEvent<InitialInfectedComponent, ComponentStartup>(OnInitialStartup);
         SubscribeLocalEvent<InitialInfectedComponent, ComponentGetStateAttemptEvent>(OnInitialGetState);
         SubscribeLocalEvent<PlayerAttachedEvent>(OnPlayerAttached);
+        SubscribeLocalEvent<ZombieComponent, PolymorphedEvent>(OnZombiePolymorphed);
+        SubscribeLocalEvent<IncurableZombieComponent, PolymorphedEvent>(OnIncurablePolymorphed);
 
         InitializeClasses();
     }
@@ -48,9 +52,66 @@ public sealed partial class ZombieSystem
         }
 
         _disease.ReplaceAll(ent, disease);
-        GrantClassMenu(ent);
+
+        if (HasComp<IncurableZombieComponent>(ent) || HasComp<InitialInfectedComponent>(ent) || _random.Prob(ent.Comp.ClassChoiceChance))
+            GrantClassMenu(ent);
+
         GrantNightVision(ent);
         DirtyInitialInfected();
+    }
+
+    private void OnZombiePolymorphed(Entity<ZombieComponent> ent, ref PolymorphedEvent args)
+    {
+        if (HasComp<IncurableZombieComponent>(ent))
+            return;
+
+        TransferZombie(ent, args.NewEntity);
+    }
+
+    private void OnIncurablePolymorphed(Entity<IncurableZombieComponent> ent, ref PolymorphedEvent args)
+    {
+        var target = args.NewEntity;
+        if (target == ent.Owner)
+            return;
+
+        if (HasComp<InitialInfectedComponent>(ent))
+            EnsureComp<InitialInfectedComponent>(target);
+
+        if (!TryComp<IncurableZombieComponent>(target, out var incurable))
+        {
+            incurable = AddComp<IncurableZombieComponent>(target);
+            if (incurable.Action == null)
+                OnPendingMapInit(target, incurable, new MapInitEvent());
+        }
+
+        incurable.TurnUnlock = ent.Comp.TurnUnlock;
+        incurable.ForcedTurn = ent.Comp.ForcedTurn;
+
+        if (TryComp<ZombieComponent>(ent, out var zombie))
+            TransferZombie((ent.Owner, zombie), target);
+    }
+
+    private void TransferZombie(Entity<ZombieComponent> ent, EntityUid target)
+    {
+        if (target == ent.Owner)
+            return;
+
+        ZombifyEntity(target);
+        if (!TryComp<ZombieComponent>(target, out var zombie))
+            return;
+
+        if (ent.Comp.CanChooseClass && !zombie.CanChooseClass)
+        {
+            GrantClassMenu((target, zombie));
+        }
+        else if (!ent.Comp.CanChooseClass && zombie.CanChooseClass)
+        {
+            zombie.CanChooseClass = false;
+            ClearClassActions(zombie);
+        }
+
+        if (ent.Comp.Class is { } classId && zombie.Class == null && ProtoMan.TryIndex(classId, out var zombieClass))
+            ApplyClass((target, zombie), zombieClass);
     }
 
     private void OnInitialStartup(Entity<InitialInfectedComponent> ent, ref ComponentStartup args)

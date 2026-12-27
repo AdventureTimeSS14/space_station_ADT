@@ -356,7 +356,7 @@
     minPlayers: 20
     delay:
       min: 600
-      max: 900
+      max: 600 # ADT-Tweak
   - type: ZombieRule
     # ADT-Tweak-Start
     crisisStages:

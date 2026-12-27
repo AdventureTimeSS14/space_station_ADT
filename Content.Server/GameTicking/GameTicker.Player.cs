@@ -9,6 +9,7 @@ using JetBrains.Annotations;
 using Robust.Server.Player;
 using Robust.Shared.Audio;
 using Robust.Shared.Enums;
+using Robust.Shared.Network; // ADT-Tweak
 using Robust.Shared.Player;
 using Robust.Shared.Timing;
 using Robust.Shared.Utility;
@@ -23,6 +24,8 @@ namespace Content.Server.GameTicking
     public sealed partial class GameTicker
     {
         [Dependency] private IPlayerManager _playerManager = default!;
+
+        private readonly HashSet<NetUserId> _loadedUsers = new(); // ADT-Tweak
 
         private void InitializePlayer()
         {
@@ -140,7 +143,8 @@ namespace Content.Server.GameTicking
 
                 case SessionStatus.InGame:
                 {
-                    _userDb.ClientConnected(session);
+                    if (_loadedUsers.Add(session.UserId)) // ADT-Tweak
+                        _userDb.ClientConnected(session);
 
                     if (mind == null)
                     {
@@ -189,7 +193,7 @@ namespace Content.Server.GameTicking
                         _pvsOverride.RemoveSessionOverride(mindId.Value, session);
                     }
 
-                    if (_playerGameStatuses.ContainsKey(args.Session.UserId)) // Corvax-Queue: Delete data only if player was in game
+                    if (_loadedUsers.Remove(session.UserId)) // ADT-Tweak
                         _userDb.ClientDisconnected(session);
 
                     _adminLogger.Add(LogType.Connection, LogImpact.Low, $"User {args.Session:Player} attached to {(args.Session.AttachedEntity != null ? ToPrettyString(args.Session.AttachedEntity) : "nothing"):entity} disconnected from the game.");
