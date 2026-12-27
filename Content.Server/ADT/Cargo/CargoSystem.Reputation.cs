@@ -10,20 +10,27 @@ namespace Content.Server.Cargo.Systems;
 
 public sealed partial class CargoSystem
 {
-    private (int Reward, float RiskBonus) GetCargoBountyReward(EntityUid station,
-        CargoBountyPrototype bounty,
-        ProtoId<CargoCorporationPrototype> corporation)
-    {
-        var component = EnsureComp<StationCargoReputationComponent>(station);
-        if (!component.CorporationSettings.TryGetValue(corporation, out var settings) ||
-            !float.IsFinite(settings.MinRiskBonus) || !float.IsFinite(settings.MaxRiskBonus))
-            return (bounty.Reward, 0f);
+    internal const int BountyMinTimeMinutes = 8;
+    internal const int BountyMaxTimeMinutes = 18;
+    internal const int RiskBonusZeroMinutes = BountyMinTimeMinutes + 5;
 
-        var min = Math.Max(0f, settings.MinRiskBonus);
-        var max = Math.Max(min, settings.MaxRiskBonus);
-        var bonus = _random.NextFloat(min, max);
-        var reward = (int) Math.Clamp(Math.Round((double) bounty.Reward * (1d + bonus)), 0d, int.MaxValue);
-        return (reward, bonus);
+    internal static (int Reward, float RiskBonus) GetCargoBountyReward(CargoBountyPrototype bounty, int timeMinutes)
+    {
+        var riskBonus = Math.Clamp((RiskBonusZeroMinutes - timeMinutes) * 0.1f, 0f, 0.5f);
+        var reward = (int) Math.Clamp(Math.Round((double) bounty.Reward * (1d + riskBonus)), 0d, int.MaxValue);
+        return (reward, riskBonus);
+    }
+
+    internal static (int Min, int Max) GetCargoBountyReputationRange(int timeMinutes)
+    {
+        return timeMinutes switch
+        {
+            <= BountyMinTimeMinutes + 1 => (110, 120),
+            BountyMinTimeMinutes + 2 => (100, 110),
+            BountyMinTimeMinutes + 3 => (90, 100),
+            BountyMinTimeMinutes + 4 => (80, 90),
+            _ => (10, 60),
+        };
     }
 
     private void ApplyContractReputationPenalties(EntityUid station,
@@ -85,18 +92,7 @@ public sealed partial class CargoSystem
 
         var oldReputation = GetCorporationReputation(station, corporation);
         var component = EnsureComp<StationCargoReputationComponent>(station);
-        var maximum = prototype.MaxReputation;
-        if (amount > 0)
-        {
-            foreach (var promotion in prototype.Promotions)
-            {
-                if (!component.CompletedPromotions.Contains(promotion.Bounty.Id))
-                    maximum = Math.Min(maximum, prototype.GetPromotionThreshold(promotion));
-            }
-        }
-
-        var newReputation = (int) Math.Clamp((long) oldReputation + amount, prototype.MinReputation,
-            amount > 0 ? Math.Max(oldReputation, maximum) : prototype.MaxReputation);
+        var newReputation = (int) Math.Clamp((long) oldReputation + amount, int.MinValue, int.MaxValue);
         if (oldReputation == newReputation)
             return false;
 

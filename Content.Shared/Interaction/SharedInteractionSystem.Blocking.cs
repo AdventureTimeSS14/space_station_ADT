@@ -41,8 +41,7 @@ public partial class SharedInteractionSystem
 
     private void OnMoveAttempt(EntityUid uid, BlockMovementComponent component, UpdateCanMoveEvent args)
     {
-        // If we're relaying then don't cancel.
-        if (HasComp<RelayInputMoverComponent>(uid))
+        if (TryComp(uid, out RelayInputMoverComponent? relay) && relay.LifeStage < ComponentLifeStage.Stopping) // ADT-Tweak
             return;
 
         args.Cancel(); // no more scurrying around

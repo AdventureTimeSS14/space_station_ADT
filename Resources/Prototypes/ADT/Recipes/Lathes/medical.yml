@@ -182,6 +182,7 @@
     Copper: 500
 
 - type: latheRecipe
+  parent: BaseSurgicalRecipe
   id: ADTBoneSetter
   result: ADTBoneSetter
   completetime: 2
@@ -198,6 +199,7 @@
     Steel: 50
 
 - type: latheRecipe
+  parent: BaseSurgicalRecipe
   id: ADTBoneGel
   result: ADTBoneGel
   completetime: 2
@@ -206,13 +208,7 @@
     Glass: 50
 
 - type: latheRecipe
-  id: ADTSurgicalTape
-  result: ADTSurgicalTape
-  completetime: 2
-  materials:
-    Plastic: 100
-
-- type: latheRecipe
+  parent: BaseSurgicalRecipe
   id: ADTBloodFilter
   result: ADTBloodFilter
   completetime: 2
@@ -222,6 +218,7 @@
     Plastic: 100
 
 - type: latheRecipe
+  parent: BaseSurgicalRecipe
   id: ADTSurgicalDrapes
   result: ADTSurgicalDrapes
   completetime: 1
@@ -238,26 +235,6 @@
     Silver: 100
 
 - type: latheRecipe
-  id: ScalpelLaser
-  result: ScalpelLaser
-  completetime: 4
-  materials:
-    Steel: 400
-    Glass: 200
-    Plastic: 100
-    Gold: 100
-
-- type: latheRecipe
-  id: SawAdvanced
-  result: SawAdvanced
-  completetime: 4
-  materials:
-    Steel: 600
-    Plastic: 300
-    Silver: 200
-    Gold: 100
-
-- type: latheRecipe
   parent: [ BaseGoldCircuitboardRecipe, BaseMedicalMachineRecipeCategory ]
   id: ADTOperatingTableMachineCircuitboard
   result: ADTOperatingTableMachineCircuitboard
@@ -268,6 +245,7 @@
   result: ADTSurgeryConsoleComputerCircuitboard
 
 - type: latheRecipe
+  parent: BaseSurgicalRecipe
   id: SawElectric
   result: SawElectric
   completetime: 3

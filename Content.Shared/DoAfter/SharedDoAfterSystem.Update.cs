@@ -204,6 +204,9 @@ public abstract partial class SharedDoAfterSystem : EntitySystem
         if (args.EventTarget is { Valid: true } eventTarget && !Exists(eventTarget))
             return true;
 
+        if (args.Target is { Valid: true } deletedTarget && !Exists(deletedTarget)) // ADT-Tweak
+            return true;
+
         // TODO: Re-use existing xform query for these calculations.
         if (args.BreakOnMove && !(!args.BreakOnWeightlessMove && _gravity.IsWeightless(args.User)))
         {

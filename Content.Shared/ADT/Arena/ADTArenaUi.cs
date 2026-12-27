@@ -25,6 +25,17 @@ public sealed class ADTArenaStopMessage : BoundUserInterfaceMessage;
 public sealed class ADTArenaLeaveMessage : BoundUserInterfaceMessage;
 
 [Serializable, NetSerializable]
+public sealed class ADTArenaAlertMessage : BoundUserInterfaceMessage
+{
+    public readonly string Text;
+
+    public ADTArenaAlertMessage(string text)
+    {
+        Text = text;
+    }
+}
+
+[Serializable, NetSerializable]
 public sealed class ADTArenaTanksInputMessage : BoundUserInterfaceMessage
 {
     public readonly Vector2 Position;

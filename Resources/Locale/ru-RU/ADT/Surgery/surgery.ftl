@@ -6,6 +6,7 @@ surgery-no-graph = Нет доступных операций для этого 
 surgery-no-table = Пациент должен лежать на операционном столе.
 surgery-no-tool = Нужен инструмент в активной руке.
 surgery-wrong-tool = Этот инструмент сейчас не подходит.
+surgery-cant-self = Вы не можете оперировать самого себя.
 surgery-step-failed = Что-то пошло не так!
 surgery-cant-switch-in-progress = Нельзя сменить операцию, пока идёт текущая - закончи её или отмени простынёй, держа прижигатель в другой руке.
 surgery-cancel-busy = Сначала закончи текущее действие.
@@ -215,6 +216,8 @@ surgery-location-abdomen = Живот пациента
 surgery-location-chest = Грудь пациента
 surgery-location-head = Голова пациента
 
+surgery-effect-bleeders-clamped = Вы чувствуете, как ваши сосуды зажимают, и кровотечение останавливается.
+
 surgery-quality-incision = Разрез
 surgery-quality-clamping = Зажим сосудов
 surgery-quality-retraction = Расширение
@@ -423,3 +426,8 @@ adt-optable-internals-cant = Не получается подключить па
 adt-optable-internals-connected = Маска надета, газ из баллона под столом подаётся.
 adt-optable-internals-disconnected = Газ отключен.
 adt-organ-mute-emote = Без языка не получается издать ни звука.
+
+surgery-quality-blood-filtering = Фильтрация крови
+surgery-edge-filter-blood-label = Очистить кровь от реагентов
+surgery-step-filter-blood = Отфильтровать кровь
+surgery-effect-blood-filtered = Вы чувствуете, как кровь очищается, и голова проясняется.

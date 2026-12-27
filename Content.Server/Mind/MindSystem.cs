@@ -145,7 +145,7 @@ public sealed partial class MindSystem : SharedMindSystem
     {
         base.UnVisit(mindId, mind);
 
-        if (!Resolve(mindId, ref mind))
+        if (!Resolve(mindId, ref mind, false)) // ADT-Tweak
             return;
 
         if (mind.VisitingEntity == null)

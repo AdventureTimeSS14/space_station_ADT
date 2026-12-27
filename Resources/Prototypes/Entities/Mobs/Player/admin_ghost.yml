@@ -129,6 +129,7 @@
     baseWalkSpeed: 30
   # Corvax-End
   - type: SupermatterImmune # ADT-Tweak
+  - type: SurgerySkill # ADT-Tweak
   - type: GluedImmune
   - type: LubedImmune
 

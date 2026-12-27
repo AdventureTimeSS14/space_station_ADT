@@ -128,7 +128,7 @@ public sealed class SurgeryOrganRepairTest : GameTest
 
     [Test]
     [RunOnSide(Side.Server)]
-    public void BarotraumaLeavesLungsTenPercentButNotEars()
+    public void BarotraumaDamagesEarsButNotLungs()
     {
         var patient = SSpawn("MobHuman");
         var trauma = SEntMan.System<OrganTraumaSystem>();
@@ -143,8 +143,7 @@ public sealed class SurgeryOrganRepairTest : GameTest
             trauma.UpdateBarotrauma((patient, comp));
         }
 
-        Assert.That(lungs.Comp.Damage, Is.EqualTo(lungs.Comp.MaxDamage * 0.9f).Within(0.001f));
-        Assert.That(lungs.Comp.Stage, Is.EqualTo(OrganStage.Damaged));
+        Assert.That(lungs.Comp.Damage, Is.Zero);
         Assert.That(ears.Comp.Stage, Is.EqualTo(OrganStage.Failing));
     }
 

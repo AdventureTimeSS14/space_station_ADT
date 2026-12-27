@@ -1,0 +1,12 @@
+<ui:StorageSizeOptions xmlns="https://spacestation14.io"
+                       xmlns:ui="clr-namespace:Content.Client.ADT.Options.UI"
+                       xmlns:options="clr-namespace:Content.Client.Options.UI"
+                       Margin="24 4 8 8">
+    <BoxContainer Orientation="Vertical">
+        <CheckBox Name="FullWidthCheckBox" Text="{Loc 'ui-options-compact-storage-full-width'}" />
+        <options:OptionSlider Name="ColumnsSlider" Title="{Loc 'ui-options-compact-storage-columns'}" />
+        <options:OptionSlider Name="RowsSlider" Title="{Loc 'ui-options-compact-storage-rows'}" />
+        <Label Name="ScrollHint" Text="{Loc 'ui-options-compact-storage-scroll'}" StyleClasses="LabelSubText" />
+        <ui:StorageSizePreview Name="Preview" HorizontalAlignment="Left" Margin="0 8 0 0" />
+    </BoxContainer>
+</ui:StorageSizeOptions>

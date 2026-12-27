@@ -62,72 +62,6 @@ public sealed partial class CargoSystem
         }
     }
 
-    private void AdtAcceptPromotion(EntityUid station, ADTCargoBountyData bounty)
-    {
-        if (bounty.PromotionId is not { } id)
-            return;
-
-        var reputation = EnsureComp<StationCargoReputationComponent>(station);
-        reputation.PromotionContractBaselines.TryAdd(id, new(reputation.CompletedContracts));
-    }
-
-    private int AdtGetContractProgress(EntityUid station, ADTCargoBountyData bounty, CargoPromotionContracts requirement)
-    {
-        if (!bounty.Accepted || bounty.PromotionId is not { } id ||
-            !TryComp<StationCargoReputationComponent>(station, out var reputation) ||
-            !reputation.PromotionContractBaselines.TryGetValue(id, out var baseline))
-            return 0;
-
-        long progress = 0;
-        foreach (var (corporation, completed) in reputation.CompletedContracts)
-        {
-            if (!requirement.ExcludedCorporations.Contains(corporation))
-                progress += Math.Max(0, completed - baseline.GetValueOrDefault(corporation));
-        }
-
-        return (int) Math.Min(progress, int.MaxValue);
-    }
-
-    private void AdtRecordCompletedContract(EntityUid station, ADTCargoBountyData bounty)
-    {
-        if (!bounty.Accepted || bounty.IsPromotion)
-            return;
-
-        var reputation = EnsureComp<StationCargoReputationComponent>(station);
-        var previous = reputation.CompletedContracts.GetValueOrDefault(bounty.Corporation);
-        reputation.CompletedContracts[bounty.Corporation] = (int) Math.Min((long) previous + 1, int.MaxValue);
-        var database = Comp<ADTCargoBountyDatabaseComponent>(station);
-        for (var i = 0; i < database.Bounties.Count; i++)
-        {
-            var promotion = database.Bounties[i];
-            if (!promotion.IsPromotion || !promotion.Accepted || !ProtoMan.Resolve(promotion.Bounty, out var prototype))
-                continue;
-
-            var progress = AdtGetContractRequirements(prototype.PromotionRequirement)
-                .Select(requirement => AdtGetContractProgress(station, promotion, requirement)).DefaultIfEmpty().Max();
-            if (promotion.ContractProgress == progress)
-                continue;
-
-            database.Bounties[i] = promotion with { ContractProgress = progress };
-        }
-    }
-
-    private IEnumerable<CargoPromotionContracts> AdtGetContractRequirements(CargoPromotionRequirement? requirement)
-    {
-        if (requirement is CargoPromotionContracts contracts)
-            yield return contracts;
-
-        var children = requirement switch
-        {
-            CargoPromotionAll all => all.Requirements,
-            CargoPromotionAny any => any.Requirements,
-            _ => new List<CargoPromotionRequirement>(),
-        };
-        foreach (var child in children)
-        foreach (var entry in AdtGetContractRequirements(child))
-            yield return entry;
-    }
-
     public bool AdtCheckPromotionRequirements(EntityUid station, ADTCargoBountyData bounty,
         HashSet<EntityUid> entities, out HashSet<EntityUid> used)
     {
@@ -137,33 +71,20 @@ public sealed partial class CargoSystem
             return false;
 
         var remaining = new HashSet<EntityUid>(entities);
-        if (!AdtCheckPromotionRequirement(station, bounty, requirement, remaining))
+        if (!AdtCheckPromotionRequirement(requirement, remaining))
             return false;
 
         used.UnionWith(entities.Except(remaining));
         return true;
     }
 
-    private bool AdtCheckPromotionRequirement(EntityUid station, ADTCargoBountyData bounty,
-        CargoPromotionRequirement requirement, HashSet<EntityUid> remaining)
+    private bool AdtCheckPromotionRequirement(CargoPromotionRequirement requirement, HashSet<EntityUid> remaining)
     {
         switch (requirement)
         {
             case CargoPromotionAll all:
                 return all.Requirements.Count > 0 && all.Requirements.All(child =>
-                    AdtCheckPromotionRequirement(station, bounty, child, remaining));
-            case CargoPromotionAny any:
-                foreach (var child in any.Requirements)
-                {
-                    var branch = new HashSet<EntityUid>(remaining);
-                    if (!AdtCheckPromotionRequirement(station, bounty, child, branch))
-                        continue;
-
-                    remaining.IntersectWith(branch);
-                    return true;
-                }
-
-                return false;
+                    AdtCheckPromotionRequirement(child, remaining));
             case CargoPromotionItems items:
                 return AdtMatchPromotionItems(remaining, items.Amount, uid =>
                     (items.Prototypes.Count > 0 || items.Whitelist != null) &&
@@ -187,8 +108,6 @@ public sealed partial class CargoSystem
                     organ.Category is { } category && organs.Categories.Contains(category) &&
                     AdtHasPrototype(uid, organs.OrganicPrototype) &&
                     !organs.ExcludedPrototypes.Any(id => AdtHasPrototype(uid, id)));
-            case CargoPromotionContracts contracts:
-                return AdtGetContractProgress(station, bounty, contracts) >= contracts.Amount;
             default:
                 return false;
         }

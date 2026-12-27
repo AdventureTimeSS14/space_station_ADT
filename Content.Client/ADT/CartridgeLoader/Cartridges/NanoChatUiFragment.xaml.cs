@@ -14,7 +14,6 @@ public sealed partial class NanoChatUiFragment : BoxContainer
 {
     [Dependency] private IGameTiming _timing = default!;
 
-    private readonly NewChatPopup _newChatPopup;
     private uint? _currentChat;
     private uint? _pendingChat;
     private uint _ownNumber;
@@ -30,21 +29,24 @@ public sealed partial class NanoChatUiFragment : BoxContainer
         IoCManager.InjectDependencies(this);
         RobustXamlLoader.Load(this);
 
-        _newChatPopup = new NewChatPopup();
         SetupEventHandlers();
     }
 
     private void SetupEventHandlers()
     {
-        _newChatPopup.OnChatCreated += (number, name, job) =>
+        NewChatView.OnChatCreated += (number, name, job) =>
         {
             OnMessageSent?.Invoke(NanoChatUiMessageType.NewChat, number, name, job);
         };
+        NewChatView.OnClosed += () => SetNewChatVisible(false);
 
         NewChatButton.OnPressed += _ =>
         {
-            _newChatPopup.ClearInputs();
-            _newChatPopup.OpenCentered();
+            if (LookupView.Visible)
+                ToggleView();
+
+            NewChatView.ClearInputs();
+            SetNewChatVisible(true);
         };
 
         MuteButton.OnPressed += _ =>
@@ -93,6 +95,12 @@ public sealed partial class NanoChatUiFragment : BoxContainer
         MessageInput.OnTextEntered += _ => SendMessage(); // Send message when pressing enter
         SendButton.OnPressed += _ => SendMessage();
         DeleteChatButton.OnPressed += _ => DeleteCurrentChat();
+    }
+
+    private void SetNewChatVisible(bool visible)
+    {
+        NewChatView.Visible = visible;
+        ChatPanel.Visible = !visible;
     }
 
     private void ToggleView()
@@ -147,6 +155,8 @@ public sealed partial class NanoChatUiFragment : BoxContainer
 
     private void SelectChat(uint number)
     {
+        SetNewChatVisible(false);
+
         // Don't reselect the same chat
         if (_currentChat == number && _pendingChat == null)
             return;
