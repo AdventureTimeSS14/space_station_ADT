@@ -51,6 +51,8 @@
     components:
       - type: ADTVirusImmune
         absolute: true
+        exceptions:
+        - ADTDiseaseZombie
   # ADT-Tweak-End
 
 - type: startingGear

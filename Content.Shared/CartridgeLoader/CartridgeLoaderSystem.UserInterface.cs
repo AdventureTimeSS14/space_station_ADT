@@ -24,7 +24,7 @@ public sealed partial class CartridgeLoaderSystem
                 UninstallProgram(ent, cartridge);
                 break;
             case CartridgeUiMessageAction.UIReady:
-                if (ent.Comp.ActiveProgram is { } foreground)
+                if (ent.Comp.ActiveProgram is { } foreground && foreground == cartridge) // ADT-Tweak
                 {
                     var evt = new CartridgeUiReadyEvent(ent);
                     RaiseLocalEvent(foreground, ref evt);

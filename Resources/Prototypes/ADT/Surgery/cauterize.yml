@@ -16,7 +16,7 @@
             damage:
               types:
                 Heat: 1
-          - !type:CauterizeEffect
+          - !type:StopBleedingEffect
 
 - type: surgeryEdgePackage
   id: SurgeryPackageLimbStumpCauterize
@@ -36,7 +36,7 @@
             damage:
               types:
                 Heat: 1
-          - !type:CauterizeEffect
+          - !type:StopBleedingEffect
 
 - type: surgeryEdgePackage
   id: SurgeryPackageAbdomenCauterize
@@ -56,7 +56,7 @@
             damage:
               types:
                 Heat: 1
-          - !type:CauterizeEffect
+          - !type:StopBleedingEffect
 
 - type: surgeryEdgePackage
   id: SurgeryPackageChestCauterize
@@ -76,7 +76,7 @@
             damage:
               types:
                 Heat: 1
-          - !type:CauterizeEffect
+          - !type:StopBleedingEffect
 
 - type: surgeryEdgePackage
   id: SurgeryPackageScalpCauterize
@@ -96,4 +96,4 @@
             damage:
               types:
                 Heat: 5
-          - !type:CauterizeEffect
+          - !type:StopBleedingEffect

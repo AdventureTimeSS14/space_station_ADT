@@ -44,11 +44,11 @@ public sealed partial class CargoSystem
             return true;
 
         var acceptedBounties = new List<ADTCargoBountyData>();
-        var nextSkipTime = TimeSpan.Zero;
+        var nextFreezeTime = TimeSpan.Zero;
         if (TryComp<ADTCargoBountyDatabaseComponent>(station, out var database))
         {
             acceptedBounties = database.Bounties.Where(bounty => bounty.Accepted).ToList();
-            nextSkipTime = database.NextSkipTime;
+            nextFreezeTime = database.NextFreezeTime;
         }
 
         var products = GetAvailableProducts(console);
@@ -63,7 +63,7 @@ public sealed partial class CargoSystem
                 AdtProductCosts(station, products),
                 GetCargoReputation(station),
                 acceptedBounties,
-                nextSkipTime,
+                nextFreezeTime,
                 CompOrNull<StationCargoReputationComponent>(station)?.CompletedPromotions.ToHashSet()));
         return true;
     }

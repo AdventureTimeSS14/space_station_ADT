@@ -91,7 +91,7 @@ public sealed partial class SurgerySystem
         args.Handled = true;
 
         if (TryGetGraph(ent.Comp, out var graph) && graph.PatientKind != OrganKind.Robotic)
-            new CauterizeEffect().Apply(ent, args.User, args.Used, EntityManager);
+            new StopBleedingEffect().Apply(ent, args.User, args.Used, EntityManager);
 
         ResetOperation(ent, ent.Comp);
         _popup.PopupEntity(Loc.GetString("surgery-cancel-done"), ent, args.User);

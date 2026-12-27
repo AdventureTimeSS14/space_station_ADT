@@ -44,6 +44,9 @@
               duration: 3
               sound:
                 path: /Audio/ADT/Medical/Surgery/hemostat1.ogg
+              effects:
+                - !type:StopBleedingEffect
+                  popup: surgery-effect-bleeders-clamped
 
     - name: AbdomenBleedersClamped
       label: surgery-node-abdomen-bleeders-clamped-label
@@ -430,4 +433,4 @@
                   damage:
                     types:
                       Heat: 1
-                - !type:CauterizeEffect
+                - !type:StopBleedingEffect

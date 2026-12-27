@@ -17,6 +17,7 @@ namespace Content.Client.PDA.Ringer
             base.Open();
             _menu = this.CreateWindow<RingtoneMenu>();
             _menu.OpenToLeft();
+            _menu.EmbedInPda(Owner); // ADT-Tweak
 
             _menu.TestRingtoneButtonPressed += OnTestRingtoneButtonPressed;
             _menu.SetRingtoneButtonPressed += OnSetRingtoneButtonPressed;
