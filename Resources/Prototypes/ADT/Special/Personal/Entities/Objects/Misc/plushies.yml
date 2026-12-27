@@ -1628,6 +1628,8 @@
     castShadows: false
   - type: Tag
     tags:
+    - Payload
+    - ClothMade
     - ADTNikoCyrex5386
 
 - type: entity
