@@ -17,6 +17,7 @@ namespace Content.IntegrationTests.Tests.ADT.Localization;
 public sealed class LocalizationValidationTest : GameTest
 {
     [SidedDependency(Side.Client)] private ILocalizationManager _loc = default!;
+    [SidedDependency(Side.Server)] private ILocalizationManager _serverLoc = default!;
     [SidedDependency(Side.Client)] private IResourceManager _res = default!;
 
     [Test]
@@ -24,16 +25,21 @@ public sealed class LocalizationValidationTest : GameTest
     public void LocalizationFilesAreValid()
     {
         var errors = new List<string>();
+        var bundles = GetBundles(_loc);
+        var functions = bundles.Values
+            .Concat(GetBundles(_serverLoc).Values)
+            .SelectMany(b => b.GetFuncEnumerable())
+            .ToHashSet();
 
-        foreach (var (culture, bundle) in GetBundles())
+        foreach (var culture in bundles.Keys)
         {
-            ValidateCulture(culture, bundle, errors);
+            ValidateCulture(culture, functions, errors);
         }
 
         Assert.That(errors, Is.Empty, $"Found {errors.Count} localization errors:\n{string.Join('\n', errors)}");
     }
 
-    private void ValidateCulture(CultureInfo culture, FluentBundle bundle, List<string> errors)
+    private void ValidateCulture(CultureInfo culture, HashSet<string> functions, List<string> errors)
     {
         var files = new List<(ResPath Path, string Text, Resource Resource)>();
         foreach (var path in _res.ContentFindFiles(new ResPath($"/Locale/{culture.Name}")))
@@ -128,7 +134,7 @@ public sealed class LocalizationValidationTest : GameTest
                         CheckArguments(reference.Arguments, owner);
                         break;
                     case FunctionReference function:
-                        if (!bundle.TryGetFunction(function.Id.ToString(), out _))
+                        if (!functions.Contains(function.Id.ToString()))
                             errors.Add($"{path}: {culture.Name}/{owner} calls unknown function {function.Id}");
 
                         CheckArguments(function.Arguments, owner);
@@ -183,12 +189,12 @@ public sealed class LocalizationValidationTest : GameTest
         known[id] = (path, attributes.Select(a => a.Id.ToString()).ToHashSet());
     }
 
-    private Dictionary<CultureInfo, FluentBundle> GetBundles()
+    private static Dictionary<CultureInfo, FluentBundle> GetBundles(ILocalizationManager loc)
     {
-        for (var type = _loc.GetType(); type != null; type = type.BaseType)
+        for (var type = loc.GetType(); type != null; type = type.BaseType)
         {
             var field = type.GetField("_contexts", BindingFlags.Instance | BindingFlags.NonPublic);
-            if (field?.GetValue(_loc) is Dictionary<CultureInfo, FluentBundle> bundles)
+            if (field?.GetValue(loc) is Dictionary<CultureInfo, FluentBundle> bundles)
                 return bundles;
         }
 

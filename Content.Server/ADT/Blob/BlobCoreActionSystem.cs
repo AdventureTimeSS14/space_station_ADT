@@ -420,7 +420,10 @@ public sealed class BlobCoreActionSystem : SharedBlobCoreActionSystem
         switch (ent.Comp.CurrentChem)
         {
             case BlobChemType.ExplosiveLattice:
-                _explosionSystem.QueueExplosion(targetCoords, ent.Comp.BlobExplosive, 4, 1, 6, from.Owner, maxTileBreak: 0);
+                if (TerminatingOrDeleted(target))
+                    _explosionSystem.QueueExplosion(targetCoords, ent.Comp.BlobExplosive, 4, 1, 6, from.Owner, maxTileBreak: 0);
+                else
+                    _explosionSystem.QueueExplosion(target, ent.Comp.BlobExplosive, 4, 1, 6, maxTileBreak: 0);
                 break;
             case BlobChemType.ElectromagneticWeb:
             {
