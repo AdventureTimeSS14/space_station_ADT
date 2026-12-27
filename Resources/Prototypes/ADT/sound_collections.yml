@@ -27,5 +27,5 @@
 - type: soundCollection
   id: ADTBeachBallDrop
   files:
-  - "/Audio/ADT/Entities/beachball_drop1.ogg"
-  - "/Audio/ADT/Entities/beachball_drop2.ogg"
+  - "/Audio/ADT/Entities/sportsball_drop1.ogg"
+  - "/Audio/ADT/Entities/sportsball_drop2.ogg"
