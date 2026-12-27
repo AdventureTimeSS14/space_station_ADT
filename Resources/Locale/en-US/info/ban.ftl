@@ -1,6 +1,6 @@
 # ban
 cmd-ban-desc = Bans somebody
-cmd-ban-help = Usage: ban <name or user ID> <reason> [duration in minutes, leave out or 0 for permanent ban]
+cmd-ban-help = Usage: ban <name or user ID> <reason> [duration in minutes; leave blank or enter 0 for a permanent ban] [IP: 0/1] [HWID: 0/1] [severity]
 cmd-ban-player = Unable to find a player with that name.
 cmd-ban-invalid-minutes = {$minutes} is not a valid amount of minutes!
 cmd-ban-invalid-severity = {$severity} is not a valid severity!
@@ -21,11 +21,11 @@ cmd-ban-hint-duration-4 = 1 week
 cmd-ban-hint-duration-5 = 2 week
 cmd-ban-hint-duration-6 = 1 month
 
-cmd-ban-hint-banIp-0 = 0 : do not ban by IP
+cmd-ban-hint-banIp-0 = 0 : do not ban by IP (default)
 cmd-ban-hint-banIp-1 = 1 : ban by IP
 
 cmd-ban-hint-banHwid-0 = 0 : do not ban by HWID
-cmd-ban-hint-banHwid-1 = 1 : an by HWID
+cmd-ban-hint-banHwid-1 = 1 : ban by HWID (default)
 
 # ban panel
 cmd-banpanel-desc = Opens the ban panel

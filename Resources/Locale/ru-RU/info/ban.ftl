@@ -1,6 +1,6 @@
 # ban
 cmd-ban-desc = Банит кого-либо
-cmd-ban-help = Использование: ban <name or user ID> <reason> [продолжительность в минутах, без указания или 0 для пермабана]
+cmd-ban-help = Использование: ban <name or user ID> <reason> [продолжительность в минутах, без указания или 0 для пермабана] [IP: 0/1] [HWID: 0/1] [тяжесть]
 cmd-ban-player = Не удалось найти игрока с таким именем.
 cmd-ban-invalid-minutes = { $minutes } не является допустимым количеством минут!
 cmd-ban-invalid-severity = { $severity } не является допустимой тяжестью!
@@ -21,11 +21,11 @@ cmd-ban-hint-duration-4 = 1 неделя
 cmd-ban-hint-duration-5 = 2 недели
 cmd-ban-hint-duration-6 = 1 месяц
 
-cmd-ban-hint-banIp-0 = 0 : не банить по ip
+cmd-ban-hint-banIp-0 = 0 : не банить по ip (по умолчанию)
 cmd-ban-hint-banIp-1 = 1 : банить по ip
 
 cmd-ban-hint-banHwid-0 = 0 : не банить по HWID
-cmd-ban-hint-banHwid-1 = 1 : банить по HWID
+cmd-ban-hint-banHwid-1 = 1 : банить по HWID (по умолчанию)
 
 # ban panel
 cmd-banpanel-desc = Открыть панель банов
