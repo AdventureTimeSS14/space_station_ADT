@@ -497,3 +497,15 @@
       reagents:
       - ReagentId: ADTSilverSulfadiazinePatch
         Quantity: 30
+
+- type: entity
+  id: ADTHominizineChemistryBottle
+  name: hominizine bottle
+  parent: BaseChemistryEmptyBottle
+  components:
+  - type: Solution
+    solution:
+      maxVol: 30
+      reagents:
+      - ReagentId: ADTHominizine
+        Quantity: 30
