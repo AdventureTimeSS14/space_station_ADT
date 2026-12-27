@@ -28,7 +28,7 @@ using Content.Shared.Roles;
 
 namespace Content.Server.ADT.Medical.CrewMonitoring;
 
-public sealed class ADTCrewMonitoringConsoleSystem : EntitySystem
+public sealed partial class ADTCrewMonitoringConsoleSystem : EntitySystem
 {
     [Dependency] private readonly PowerCellSystem _cell = default!;
     [Dependency] private readonly UserInterfaceSystem _uiSystem = default!;
@@ -416,7 +416,7 @@ public sealed class ADTCrewMonitoringConsoleSystem : EntitySystem
 
         while (query.MoveNext(out var uid, out var comp))
         {
-            if (comp.CritAlertResyncPending)
+            if (comp.SuppressCritAlertSound || comp.CritAlertResyncPending)
                 continue;
 
             if (!IsSelectedServerOnline(comp, now))
@@ -448,7 +448,7 @@ public sealed class ADTCrewMonitoringConsoleSystem : EntitySystem
     private void ProcessCritAlertSound(EntityUid uid, ADTCrewMonitoringConsoleComponent comp)
     {
         // Reset Sensors: ignore edges until baseline beep in UpdatePostResetCritAlerts.
-        if (comp.CritAlertResyncPending)
+        if (comp.SuppressCritAlertSound || comp.CritAlertResyncPending)
             return;
 
         var now = _gameTiming.CurTime;
@@ -663,7 +663,7 @@ public sealed class ADTCrewMonitoringConsoleSystem : EntitySystem
 
     private void OnUIOpened(EntityUid uid, ADTCrewMonitoringConsoleComponent component, BoundUIOpenedEvent args)
     {
-        if (!_cell.TryUseActivatableCharge(uid))
+        if (!Equals(args.UiKey, ADTCrewMonitoringUIKey.Key) || !_cell.TryUseActivatableCharge(uid))
             return;
 
         // ADT-Tweak Start - New Monitor: re-subscribe + populate navmaps on UI open

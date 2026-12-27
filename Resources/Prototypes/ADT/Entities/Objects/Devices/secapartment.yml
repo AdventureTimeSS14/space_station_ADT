@@ -1,0 +1,74 @@
+# SPDX-FileCopyrightText: 2026 Wega contributors (original PR by Zekins3366)
+# SPDX-FileCopyrightText: 2026 Adventure Time SS14 contributors
+#
+# SPDX-License-Identifier: GPL-3.0-only
+#
+# Ported from Wega (https://github.com/wega-team/ss14-wega/pull/288).
+# Modified by Adventure Time SS14 in 2026
+
+- type: entity
+  parent: [BaseItem, BaseSecurityContraband]
+  id: ADTSecApartmentTabletUnpowered
+  categories: [HideSpawnMenu]
+  name: SecApartment handheld tablet
+  description: "A NanoTrasen-approved device for organizing and coordinating the actions of security personnel at corporate facilities."
+  components:
+  - type: Item
+    sprite: ADT/Objects/Devices/secapartment.rsi
+  - type: Sprite
+    sprite: ADT/Objects/Devices/secapartment.rsi
+    layers:
+    - state: base
+    - state: powered
+      shader: unshaded
+      visible: true
+      map: [ "enum.PowerDeviceVisualLayers.Powered" ]
+  - type: ActivatableUI
+    key: enum.SecApartmentUiKey.Key
+    blockSpectators: true
+  - type: UserInterface
+    interfaces:
+      enum.SecApartmentUiKey.Key:
+        type: SecuritySquadBoundUserInterface
+  - type: ItemToggle
+    onUse: false
+  - type: SecuritySquadTablet
+  - type: ADTCrewMonitoringConsole
+    departments: [Security]
+    suppressCritAlertSound: true
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.BatteryVisuals.State:
+        enum.PowerDeviceVisualLayers.Powered:
+          Full: { visible: true }
+          Neither: { visible: true }
+          Empty: { visible: false }
+
+- type: entity
+  id: ADTSecApartmentTablet
+  parent: [ ADTSecApartmentTabletUnpowered, PowerCellSlotHighItem ]
+  suffix: Powered
+  components:
+  - type: BatteryVisuals
+  - type: PowerCellDraw
+    drawRate: 1.2
+  - type: ToggleCellDraw
+  - type: ActivatableUIRequiresPowerCell
+
+- type: entity
+  id: ADTSecApartmentTabletEmpty
+  parent: ADTSecApartmentTablet
+  suffix: Empty
+  components:
+  - type: Sprite
+    layers:
+    - state: base
+    - state: powered
+      shader: unshaded
+      visible: false
+      map: [ "enum.PowerDeviceVisualLayers.Powered" ]
+  - type: ItemSlots
+    slots:
+      cell_slot:
+        name: power-cell-slot-component-slot-name-default

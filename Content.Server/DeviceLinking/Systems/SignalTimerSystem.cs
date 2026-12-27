@@ -189,7 +189,11 @@ public sealed partial class SignalTimerSystem : EntitySystem
     {
         TryComp<AppearanceComponent>(uid, out var appearance);
         var timer = EnsureComp<ActiveSignalTimerComponent>(uid);
-        timer.TriggerTime = _gameTiming.CurTime + TimeSpan.FromSeconds(component.Delay);
+        // ADT-Tweak-Start
+        var delay = TimeSpan.FromSeconds(component.Delay);
+        timer.TriggerTime = _gameTiming.CurTime + delay;
+        timer.RunDuration = delay;
+        // ADT-Tweak-End
 
         if (appearance != null)
         {

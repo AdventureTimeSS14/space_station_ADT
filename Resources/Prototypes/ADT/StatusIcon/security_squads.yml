@@ -1,0 +1,182 @@
+# SPDX-FileCopyrightText: 2026 Wega contributors (original PR by Zekins3366)
+# SPDX-FileCopyrightText: 2026 Adventure Time SS14 contributors
+#
+# SPDX-License-Identifier: GPL-3.0-only
+#
+# Ported from Wega (https://github.com/wega-team/ss14-wega/pull/288).
+# Modified by Adventure Time SS14 in 2026
+
+- type: securityIcon
+  id: ADTSecuritySquadIcon
+  abstract: true
+  priority: 4
+  locationPreference: Left
+  isShaded: true
+
+- type: securityIcon
+  parent: ADTSecuritySquadIcon
+  id: ADTSecuritySquadIconAlpha
+  icon:
+    sprite: /Textures/ADT/Interface/Misc/security_icons.rsi
+    state: alpha
+
+- type: securityIcon
+  parent: ADTSecuritySquadIcon
+  id: ADTSecuritySquadIconBeta
+  icon:
+    sprite: /Textures/ADT/Interface/Misc/security_icons.rsi
+    state: beta
+
+- type: securityIcon
+  parent: ADTSecuritySquadIcon
+  id: ADTSecuritySquadIconGamma
+  icon:
+    sprite: /Textures/ADT/Interface/Misc/security_icons.rsi
+    state: gamma
+
+- type: securityIcon
+  parent: ADTSecuritySquadIcon
+  id: ADTSecuritySquadIconDelta
+  icon:
+    sprite: /Textures/ADT/Interface/Misc/security_icons.rsi
+    state: delta
+
+- type: securityIcon
+  parent: ADTSecuritySquadIcon
+  id: ADTSecuritySquadIconEpsilon
+  icon:
+    sprite: /Textures/ADT/Interface/Misc/security_icons.rsi
+    state: epsilon
+
+- type: securityIcon
+  parent: ADTSecuritySquadIcon
+  id: ADTSecuritySquadIconZeta
+  icon:
+    sprite: /Textures/ADT/Interface/Misc/security_icons.rsi
+    state: zeta
+
+- type: securityIcon
+  parent: ADTSecuritySquadIcon
+  id: ADTSecuritySquadIconHeta
+  icon:
+    sprite: /Textures/ADT/Interface/Misc/security_icons.rsi
+    state: heta
+
+- type: securityIcon
+  parent: ADTSecuritySquadIcon
+  id: ADTSecuritySquadIconTheta
+  icon:
+    sprite: /Textures/ADT/Interface/Misc/security_icons.rsi
+    state: theta
+
+- type: securityIcon
+  parent: ADTSecuritySquadIcon
+  id: ADTSecuritySquadIconIota
+  icon:
+    sprite: /Textures/ADT/Interface/Misc/security_icons.rsi
+    state: iota
+
+- type: securityIcon
+  parent: ADTSecuritySquadIcon
+  id: ADTSecuritySquadIconKappa
+  icon:
+    sprite: /Textures/ADT/Interface/Misc/security_icons.rsi
+    state: kappa
+
+- type: securityIcon
+  parent: ADTSecuritySquadIcon
+  id: ADTSecuritySquadIconLambda
+  icon:
+    sprite: /Textures/ADT/Interface/Misc/security_icons.rsi
+    state: lambda
+
+- type: securityIcon
+  parent: ADTSecuritySquadIcon
+  id: ADTSecuritySquadIconMu
+  icon:
+    sprite: /Textures/ADT/Interface/Misc/security_icons.rsi
+    state: mu
+
+- type: securityIcon
+  parent: ADTSecuritySquadIcon
+  id: ADTSecuritySquadIconNu
+  icon:
+    sprite: /Textures/ADT/Interface/Misc/security_icons.rsi
+    state: nu
+
+- type: securityIcon
+  parent: ADTSecuritySquadIcon
+  id: ADTSecuritySquadIconXi
+  icon:
+    sprite: /Textures/ADT/Interface/Misc/security_icons.rsi
+    state: xi
+
+- type: securityIcon
+  parent: ADTSecuritySquadIcon
+  id: ADTSecuritySquadIconOmicron
+  icon:
+    sprite: /Textures/ADT/Interface/Misc/security_icons.rsi
+    state: omicron
+
+- type: securityIcon
+  parent: ADTSecuritySquadIcon
+  id: ADTSecuritySquadIconPi
+  icon:
+    sprite: /Textures/ADT/Interface/Misc/security_icons.rsi
+    state: pi
+
+- type: securityIcon
+  parent: ADTSecuritySquadIcon
+  id: ADTSecuritySquadIconRo
+  icon:
+    sprite: /Textures/ADT/Interface/Misc/security_icons.rsi
+    state: ro
+
+- type: securityIcon
+  parent: ADTSecuritySquadIcon
+  id: ADTSecuritySquadIconSigma
+  icon:
+    sprite: /Textures/ADT/Interface/Misc/security_icons.rsi
+    state: sigma
+
+- type: securityIcon
+  parent: ADTSecuritySquadIcon
+  id: ADTSecuritySquadIconTau
+  icon:
+    sprite: /Textures/ADT/Interface/Misc/security_icons.rsi
+    state: tau
+
+- type: securityIcon
+  parent: ADTSecuritySquadIcon
+  id: ADTSecuritySquadIconUpsilon
+  icon:
+    sprite: /Textures/ADT/Interface/Misc/security_icons.rsi
+    state: upsilon
+
+- type: securityIcon
+  parent: ADTSecuritySquadIcon
+  id: ADTSecuritySquadIconFi
+  icon:
+    sprite: /Textures/ADT/Interface/Misc/security_icons.rsi
+    state: fi
+
+- type: securityIcon
+  parent: ADTSecuritySquadIcon
+  id: ADTSecuritySquadIconHi
+  icon:
+    sprite: /Textures/ADT/Interface/Misc/security_icons.rsi
+    state: hi
+
+- type: securityIcon
+  parent: ADTSecuritySquadIcon
+  id: ADTSecuritySquadIconPsi
+  icon:
+    sprite: /Textures/ADT/Interface/Misc/security_icons.rsi
+    state: psi
+
+- type: securityIcon
+  parent: ADTSecuritySquadIcon
+  id: ADTSecuritySquadIconOmega
+  icon:
+    sprite: /Textures/ADT/Interface/Misc/security_icons.rsi
+    state: omega

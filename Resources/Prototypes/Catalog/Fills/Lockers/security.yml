@@ -36,6 +36,7 @@
   id: FillLockerWarden
   table: !type:AllSelector
     children:
+    - id: ADTSecApartmentTablet # ADT-Tweak
     - id: FlashlightSeclite
     - id: WeaponDisabler
     - id: ClothingBeltSecurityFilled
