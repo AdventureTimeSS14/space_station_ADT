@@ -19216,3 +19216,14 @@ Entries:
     id: 2246
     pr_number: 3752
     time: '2026-12-26T22:55:31Z'
+  - author: Filo
+    changes:
+      - {message: что добавили, type: Add}
+      - {message: что убрали, type: Remove}
+      - {message: что подправили, type: Tweak}
+      - {message: что исправили, type: Fix}
+      - {message: Некоторые вещи на вульпканинах должны выглядеть получше (вроде как),
+        type: Fix}
+    id: 2247
+    pr_number: 3867
+    time: '2026-12-27T09:13:00Z'
