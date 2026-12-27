@@ -13,6 +13,7 @@ using Content.Shared.Tag;
 using Content.Shared.UserInterface;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Network;
+using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
 
 namespace Content.Shared.ADT.Heretic.Systems;
@@ -41,6 +42,16 @@ public sealed class MawedCrucibleSystem : EntitySystem
         SubscribeLocalEvent<MawedCrucibleComponent, ExaminedEvent>(OnExamine);
         SubscribeLocalEvent<MawedCrucibleComponent, ActivatableUIOpenAttemptEvent>(OnUiAttempt);
         SubscribeLocalEvent<MawedCrucibleComponent, MawedCrucibleMessage>(OnBrewMessage);
+        SubscribeLocalEvent<MawedCrucibleComponent, ComponentShutdown>(OnShutdown);
+    }
+
+    private void OnShutdown(Entity<MawedCrucibleComponent> ent, ref ComponentShutdown args)
+    {
+        if (!ent.Comp.AlertReady)
+            return;
+
+        ent.Comp.AlertReady = false;
+        UpdateNearbyAlerts(ent, false);
     }
 
     public override void Update(float frameTime)
@@ -249,8 +260,24 @@ public sealed class MawedCrucibleSystem : EntitySystem
 
             if (ready)
                 _alerts.ShowAlert(mob.Owner, ent.Comp.ReadyAlert, autoRemove: false, showCooldown: false);
-            else
+            else if (!HasOtherReadyCrucible(mob.Owner, ent.Owner, ent.Comp.ReadyAlert))
                 _alerts.ClearAlert(mob.Owner, ent.Comp.ReadyAlert);
         }
+    }
+
+    private bool HasOtherReadyCrucible(EntityUid mob, EntityUid excluded, ProtoId<AlertPrototype> alert)
+    {
+        var mobCoords = Transform(mob).Coordinates;
+        var query = EntityQueryEnumerator<MawedCrucibleComponent, TransformComponent>();
+        while (query.MoveNext(out var uid, out var comp, out var xform))
+        {
+            if (uid == excluded || !comp.AlertReady || !xform.Anchored || comp.ReadyAlert != alert)
+                continue;
+
+            if (_transform.InRange(mobCoords, xform.Coordinates, comp.AlertRange))
+                return true;
+        }
+
+        return false;
     }
 }
