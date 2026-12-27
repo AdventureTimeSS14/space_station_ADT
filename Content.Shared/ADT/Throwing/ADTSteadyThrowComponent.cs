@@ -19,7 +19,10 @@ public sealed partial class ADTSteadyThrowComponent : Component
     [DataField]
     public EntProtoId Action = "ADTActionToggleSteadyThrow";
 
-    [DataField]
+    /// <summary>
+    ///     Не датафилд: при клонировании CopyTo скопировал бы действие оригинала.
+    /// </summary>
+    [ViewVariables(VVAccess.ReadOnly)]
     public EntityUid? ActionEntity;
 }
 
