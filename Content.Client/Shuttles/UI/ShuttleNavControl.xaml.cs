@@ -161,6 +161,10 @@ public partial class ShuttleNavControl : BaseShuttleControl // ADT-Tweak: unseal
         var shuttleToView = Matrix3x2.CreateScale(new Vector2(MinimapScale, -MinimapScale)) * Matrix3x2.CreateTranslation(MidPointVector);
         WorldToView = worldToShuttle * shuttleToView; // ADT-Tweak
 
+        // ADT-Tweak-Start
+        DrawNorthLine(handle, ourEntRot + _rotation.Value);
+        // ADT-Tweak-End
+
         // Draw our grid in detail
         var ourGridId = xform.GridUid;
         if (EntManager.TryGetComponent<MapGridComponent>(ourGridId, out var ourGrid) &&

@@ -27,6 +27,12 @@
   - CigPackBlack
   - CigarCase
   - CigarGold
+  # ADT-Tweak-Start
+  - ADTClothingNeckLocketSteel
+  - ADTClothingNeckHeartSteel
+  - ADTClothingNeckLocketSilver
+  - ADTClothingNeckHeartSilver
+  # ADT-Tweak-End
   #ADT-tweak-start
   # - ClothingNeckLGBTPin
   # - ClothingNeckAromanticPin
@@ -55,9 +61,16 @@
   - AcousticGuitarInstrument
   - RockGuitarInstrument
   - BassGuitarInstrument
+  - FretlessBassGuitarInstrument
   - HarmonicaInstrument
   - SynthesizerInstrument
   # instrument-end
+  - ADTEaselFolded
+  - ADTCanvasSmall
+  - ADTCanvasLarge
+  - ADTCanvasHuge
+  - ADTCanvasPixelSmall
+  - ADTCanvasPixel
   # plushie-start
   - ADTPlushieArachind
   - ADTPlushieUrs
@@ -87,7 +100,6 @@
   - ADTPlushieNar
   - ADTPlushieRatvar
   # plushie-end
-  - ADTModStorageVoucher
   - ADTClothingGeorgeRibbonPin
   - ADTClothingMaskPaperBlank
   - ADTClothingHandsRingEmerald
@@ -95,7 +107,6 @@
   - ADTClothingHandsRingPlazma
   - ADTClothingHandsRingTurk
   - ADTHandheldStationMapUnpowered
-  - ADTModStorageVoucher
   - ADTClothingGeorgeRibbonPin
   - ADTFlowerWreath1
   - ADTFlowerWreath2
@@ -173,7 +184,10 @@
   loadouts:
   - CaptainHead
   - CaptainCap
-  - ADTClothingAdmiralHat # ADT Loadout
+  # ADT-Loadout-Start
+  - ADTClothingAdmiralHat
+  - ADTClothingHeadHatBeretCommand
+  # ADT-Loadout-End
 
 - type: loadoutGroup
   id: CaptainJumpsuit
@@ -214,6 +228,7 @@
   - CaptainOuterClothing
   - CaptainWintercoat
   - ADTArmorVestHidden # ADT Loadout
+  - ADTClothingOuterCaptainCoat # ADT Loadout
 
 #- type: loadoutGroup
 #  id: CaptainJobTrinkets
@@ -229,6 +244,7 @@
   - HoPHead
   # ADT-Loadouts-Start
   - ADTHatBeretHOP
+  - ADTClothingHeadHatBeretCommand
   # ADT-Loadouts-End
 
 - type: loadoutGroup
@@ -352,6 +368,8 @@
   - PassengerWintercoat
   # ADT-Loadouts-Start
   - ADTClothingOuterCoatSpaceAsshole
+  - ADTClothingOuterCoatGentle
+  - ADTCoatJensen
   # ADT-Loadouts-End
 
 - type: loadoutGroup
@@ -472,6 +490,7 @@
   # ADT tweak start
   - ADTClothingUniformJumpsuitTurtleneckRed
   - ADTClothingUniformJumpskirtTurtleneckRed
+  - ADTClothingUniformDressRD
   # ADT tweak end
 
 #- type: loadoutGroup
@@ -512,6 +531,7 @@
   minLimit: 0
   loadouts:
   - LawyerNeck
+  - ADTIAAScarfStripedCentcom # ADT-Tweak
 
 #- type: loadoutGroup
 #  id: LawyerJobTrinkets
@@ -577,17 +597,19 @@
 #  minLimit: 0
 #  loadouts:
 
-- type: loadoutGroup
-  id: ChaplainBible
-  name: loadout-group-chaplain-bible
-  minLimit: 1
-  loadouts:
-  - Bible
-  - BibleNanoTrasen
-  - BibleDruid
-  - BibleHonk
-  - BibleRatvar
-  - BibleNarsie
+# ADT-Tweak-Start
+#- type: loadoutGroup
+#  id: ChaplainBible
+#  name: loadout-group-chaplain-bible
+#  minLimit: 1
+#  loadouts:
+#  - Bible
+#  - BibleNanoTrasen
+#  - BibleDruid
+#  - BibleHonk
+#  - BibleRatvar
+#  - BibleNarsie
+# ADT-Tweak-End
 
 - type: loadoutGroup
   id: JanitorHead
@@ -597,6 +619,7 @@
   - JanitorHead
   # ADT-tweak-start
   - ADTJanitorHeadbandTacticalMaid
+  - ADTClothingHeadMaidHeadband
   # ADT-tweak-end
 
 - type: loadoutGroup
@@ -766,6 +789,8 @@
   loadouts:
   - MimeJumpsuit
   - MimeJumpskirt
+  - ADTMimeJumpsuitShyWhite #ADT Tweak
+  - ADTMimeJumpsuitShyBlack #ADT Tweak
 
 - type: loadoutGroup
   id: MimeBackpack
@@ -804,10 +829,6 @@
   - ADTEmergencyNovakidMime
   # ADT-Loadout-Species-End
   - LoadoutSpeciesVoxNitrogen
-  - EmergencyNitrogenMime
-  - EmergencyOxygenMime
-  - EmergencySpeciesMothMime
-  - LoadoutSpeciesVoxNitrogen
 
 #- type: loadoutGroup
 #  id: MimeJobTrinkets
@@ -839,7 +860,7 @@
   id: Instruments
   name: loadout-group-instruments
   minLimit: 0
-  maxLimit: 2
+  maxLimit: 3 #ADT-Tweak 2 > 3
   loadouts:
   - ADTBoxJukeBoxPlayer #ADT-Tweak
   - Glockenspiel
@@ -853,6 +874,7 @@
   - BassGuitar
   - RockGuitar
   - AcousticGuitar
+  - FretlessBassGuitar #ADT-Tweak
   - Banjo
   - Violin
   - Viola
@@ -888,6 +910,7 @@
   - QuartermasterBeret
   # ADT-Loadouts-Start
   - ADTCargoTechnicianBeret
+  - ADTClothingHeadHatBeretCommand
   # ADT-Loadouts-End
 
 - type: loadoutGroup
@@ -1054,8 +1077,11 @@
   name: loadout-group-chief-engineer-head
   minLimit: 0
   loadouts:
+  # ADT-Loadout-Start
   - ChiefEngineerHead
-  - ADTChiefEngineerBeret # ADT tweak
+  - ADTChiefEngineerBeret
+  - ADTClothingHeadHatBeretCommand
+  # ADT-Loadout-End
 
 - type: loadoutGroup
   id: ChiefEngineerJumpsuit
@@ -1259,6 +1285,7 @@
   minLimit: 0
   loadouts:
   - ResearchDirectorBeret
+  - ADTClothingHeadHatBeretCommand #ADT-Tweak
 
 - type: loadoutGroup
   id: ResearchDirectorNeck
@@ -1339,6 +1366,7 @@
   - ADTClothingUniformJumpsuitTurtleneckBlack
   - ADTClothingUniformJumpskirtTurtleneckBlack
   - ADTClothingUniformJumpsuitTurtleneckPurple
+  - ADTClothingUniformJumpsuitScientistHL
   - ADTClothingUniformJumpskirtTurtleneckPurple
   - ADTClothingUniformJumpsuitTurtleneckWhite
   - ADTClothingUniformJumpskirtTurtleneckWhite
@@ -1427,6 +1455,7 @@
   loadouts:
   - HeadofSecurityHead
   - HeadofSecurityBeret
+  - ADTClothingHeadHatBeretCommand  #ADT-Tweak
 
 - type: loadoutGroup
   id: HeadofSecurityJumpsuit
@@ -1523,6 +1552,7 @@
   - SecurityJumpskirtGrey
   - TrooperUniform
   # ADT-Loadouts-Start
+  - ADTUniformJumpsuitDSS
   - ADTSecurityOfficerMogesBrown
   - ADTSecurityOfficerMogesBlue
   - ADTSecurityOfficerMogesGray

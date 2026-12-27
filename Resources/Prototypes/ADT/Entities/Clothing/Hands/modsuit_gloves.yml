@@ -61,7 +61,7 @@
 - type: entity
   parent: ADTClothingHandsModsuitBase
   id: ADTClothingHandsModsuitEngineering
-  name: atmos MOD gauntlets
+  name: engineering MOD gauntlets
   components:
   - type: Sprite
     sprite: ADT/Clothing/Hands/Modsuit/engineering.rsi
@@ -77,7 +77,7 @@
 - type: entity
   parent: ADTClothingHandsModsuitBase
   id: ADTClothingHandsModsuitMedical
-  name: atmos MOD gauntlets
+  name: medical MOD gauntlets
   components:
   - type: Sprite
     sprite: ADT/Clothing/Hands/Modsuit/medical.rsi
@@ -525,3 +525,23 @@
     unequipSound: /Audio/Mecha/mechmove03.ogg
     equipDelay: 3
     unequipDelay: 3
+
+- type: entity
+  parent: ADTClothingHandsModsuitSyndicate
+  id: ADTClothingHandsModsuitSyndicateMedic
+  name: syndicate medic MOD gauntlets
+  components:
+  - type: Sprite
+    sprite: ADT/Clothing/Hands/Modsuit/syndicate_medic.rsi
+  - type: Clothing
+    sprite: ADT/Clothing/Hands/Modsuit/syndicate_medic.rsi
+
+- type: entity
+  parent: ADTClothingHandsModsuitMedical
+  id: ADTClothingHandsModsuitParamedic
+  name: paramedic MOD gauntlets
+  components:
+  - type: Sprite
+    sprite: ADT/Clothing/Hands/Modsuit/paramedic.rsi
+  - type: Clothing
+    sprite: ADT/Clothing/Hands/Modsuit/paramedic.rsi

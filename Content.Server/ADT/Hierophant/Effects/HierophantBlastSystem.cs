@@ -6,6 +6,7 @@ using Content.Shared.ADT.Crawling;
 using Content.Shared.Damage.Systems;
 using Content.Shared.Effects;
 using Content.Shared.Mech.Components;
+using Content.Shared.Mind.Components;
 using Content.Shared.Mining.Components;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Mobs.Systems;
@@ -110,9 +111,7 @@ public sealed class HierophantBlastSystem : EntitySystem
         if (_mobState.IsDead(target))
             return;
 
-        if (ent.Comp.FriendlyFireCheck
-            && ent.Comp.Caster != null
-            && _npcFaction.IsEntityFriendly(ent.Comp.Caster.Value, target))
+        if (IsProtected(ent, target))
             return;
 
         var damage = ent.Comp.DamageTypes * ent.Comp.Damage;
@@ -132,6 +131,19 @@ public sealed class HierophantBlastSystem : EntitySystem
 
         _damageable.TryChangeDamage(target, damage, origin: ent.Comp.Caster);
         _audio.PlayPvs(ent.Comp.HitSound, target, AudioParams.Default.WithVolume(-4f));
+    }
+
+    private bool IsProtected(Entity<HierophantBlastComponent> ent, EntityUid target)
+    {
+        if (!ent.Comp.FriendlyFireCheck || ent.Comp.Caster is not { } caster)
+            return false;
+
+        if (_npcFaction.IsEntityFriendly(caster, target))
+            return true;
+
+        return TryComp<MindContainerComponent>(target, out var mind)
+            && mind.HasMind
+            && !IsMonster(target);
     }
 
     private bool IsMonster(EntityUid target)

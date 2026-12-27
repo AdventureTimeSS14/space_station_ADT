@@ -323,6 +323,7 @@ public sealed partial class SharedExecutionSystem : EntitySystem
 
         // Get some information from IShootable
         var ammoUid = ev.Ammo[0].Entity;
+        var harmless = IsHarmlessAmmo(ammoUid, ev.Ammo[0].Shootable);
 
         switch (ev.Ammo[0].Shootable)
         {
@@ -343,6 +344,14 @@ public sealed partial class SharedExecutionSystem : EntitySystem
                 if (ammoUid != null)
                     Del(ammoUid);
                 break;
+        }
+
+        if (harmless)
+        {
+            _audio.PlayPredicted(component.SoundGunshot, uid, attacker);
+            ShowExecutionPopup("execution-popup-gun-harmless-internal", "execution-popup-gun-harmless-external", attacker, victim, weapon);
+            args.Handled = true;
+            return;
         }
 
         var prev = _combat.IsInCombatMode(attacker);

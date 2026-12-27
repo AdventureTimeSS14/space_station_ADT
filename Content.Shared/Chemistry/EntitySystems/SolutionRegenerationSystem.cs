@@ -1,3 +1,4 @@
+using Content.Shared.ADT.Prediction; // ADT-Tweak
 using Content.Shared.Chemistry.Components;
 using Content.Shared.Chemistry.Components.SolutionManager;
 using Content.Shared.FixedPoint;
@@ -10,6 +11,7 @@ public sealed partial class SolutionRegenerationSystem : EntitySystem
 {
     [Dependency] private SharedSolutionContainerSystem _solutionContainer = default!;
     [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private SharedPredictionScopeSystem _predictionScope = default!; // ADT-Tweak
 
     public override void Initialize()
     {
@@ -30,9 +32,15 @@ public sealed partial class SolutionRegenerationSystem : EntitySystem
         base.Update(frameTime);
 
         // TODO: SolutionRegenerationComponent on Solution Entities!
-        var query = EntityQueryEnumerator<SolutionRegenerationComponent, SolutionComponent>();
+        var query = _predictionScope.Query<SolutionRegenerationComponent, SolutionComponent>(); // ADT-Tweak
         while (query.MoveNext(out var uid, out var regen, out var solution))
         {
+            if (_predictionScope.SkipStale(ref regen.NextRegenTime, regen.Duration)) // ADT-Tweak
+            { // ADT-Tweak
+                Dirty(uid, regen); // ADT-Tweak
+                continue; // ADT-Tweak
+            } // ADT-Tweak
+
             if (_timing.CurTime < regen.NextRegenTime)
                 continue;
 

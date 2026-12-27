@@ -483,6 +483,33 @@
     # Used to be slippery while lit, but worked very poorly and caused the fixtures to disappear
   - type: PointLight
     color: yellow
+  # ADT-Tweak-Start
+  - type: Slippery
+  - type: StepTrigger
+    intersectRatio: 0.2
+  - type: CollisionWake
+    enabled: false
+  - type: Physics
+    bodyType: Dynamic
+  - type: Fixtures
+    fixtures:
+      slips:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.25,-0.25,0.25,0.25"
+        hard: false
+        layer:
+        - SlipLayer
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.25,-0.25,0.25,0.25"
+        density: 20
+        mask:
+        - ItemMask
+        restitution: 0.3
+        friction: 0.2
+  # ADT-Tweak-End
 
 - type: entity
   parent: [SolutionLighter, BaseBrandedLighter]

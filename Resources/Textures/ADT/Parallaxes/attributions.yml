@@ -2,3 +2,8 @@
   license: "CC-BY-SA-3.0"
   copyright: "Taken from Trieste Port 14, no attribution was given in the original code base."
   source: "https://github.com/Pixeltheaertist/Trieste-Port-14/commit/05e97115b8f7e5d8553812303c43825c7aa257a7"
+
+- files: ["lavaland_border_ash.png"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Made by kultistzvezd(Discord), combined from ADT/Effects/weather.rsi for the Lavaland border"
+  source: "https://github.com/AdventureTimeSS14/space_station_ADT"

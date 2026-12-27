@@ -328,7 +328,7 @@
 - type: polymorph
   id: ADTPolymorphFrog
   configuration:
-    entity: MobFrog
+    entity: ADTMobFrog
     forced: true
     transferName: true
     allowRepeatedMorphs: False
@@ -537,6 +537,16 @@
     allowRepeatedMorphs: true
     revertOnDeath: false
     revertOnCrit: false
+
+- type: polymorph
+  id: ADTHominizedMonkey
+  configuration:
+    entity: MobArtificialHuman
+    forced: true
+    inventory: Drop
+    revertOnCrit: false
+    revertOnDeath: false
+    revertOnDelete: false
 
 - type: polymorph
   id: SlimeMorphGeras

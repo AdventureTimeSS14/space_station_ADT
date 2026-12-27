@@ -7,6 +7,7 @@ import hashlib
 import io
 import json
 import os
+import re # ADT-Tweak
 import subprocess
 from zipfile import ZipFile, ZIP_DEFLATED
 
@@ -78,6 +79,15 @@ def generate_manifest_hash(file: str) -> str:
     return manifestHash.hexdigest().upper()
 
 def get_engine_version() -> str:
+    # ADT-Tweak-Start
+    props = os.path.join("RobustToolbox", "MSBuild", "Robust.Engine.Version.props")
+    if os.path.isfile(props):
+        with open(props, encoding="UTF-8") as f:
+            match = re.search(r"<Version>\s*([^<\s]+)\s*</Version>", f.read())
+        if match:
+            return match.group(1)
+    # ADT-Tweak-End
+
     proc = subprocess.run(["git", "describe","--tags", "--abbrev=0"], stdout=subprocess.PIPE, cwd="RobustToolbox", check=True, encoding="UTF-8")
     tag = proc.stdout.strip()
     assert tag.startswith("v")

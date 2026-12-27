@@ -67,6 +67,8 @@ namespace Content.Server.Database
         #region Discord ADT
         Task<string?> GetDiscordIdAsync(Guid userId);
         Task<Guid?> GetUserIdByDiscordIdAsync(string discordId);
+        Task<DiscordChatIdentity[]> GetDiscordChatIdentitiesAsync(CancellationToken cancel = default);
+        Task<DiscordChatIdentity?> GetDiscordChatIdentityAsync(string discordId, CancellationToken cancel = default);
         #endregion
 
         #region Bans
@@ -77,11 +79,6 @@ namespace Content.Server.Database
         /// <param name="id">The ban id to look for.</param>
         /// <returns>The ban with the given id or null if none exist.</returns>
         Task<BanDef?> GetBanAsync(int id);
-
-        // ADT-Tweak-Start
-        Task<int?> GetLastServerRoleBanAsync();
-        Task<int?> GetLastServerBanAsync();
-        // ADT-Tweak-End
 
         /// <summary>
         ///     Looks up an user's most recent received un-pardoned ban.
@@ -301,16 +298,6 @@ namespace Content.Server.Database
         Task MarkMessageAsSeen(int id, bool dismissedToo);
 
         #endregion
-
-        // ADT-BookPrinter-Start
-        #region BookPrinter
-
-        Task<bool> DeleteBookPrinterEntryAsync(int bookId);
-        Task<List<BookPrinterEntry>> GetBookPrinterEntriesAsync();
-        Task UploadBookPrinterEntryAsync(BookPrinterEntry bookEntry);
-
-        #endregion
-        // ADT-BookPrinter-End
 
         // ADT-Thunderdome-Start
         #region Thunderdome
@@ -589,6 +576,18 @@ namespace Content.Server.Database
             DbReadOpsMetric.Inc();
             return RunDbCommand(() => _db.GetUserIdByDiscordIdAsync(discordId));
         }
+
+        public Task<DiscordChatIdentity[]> GetDiscordChatIdentitiesAsync(CancellationToken cancel = default)
+        {
+            DbReadOpsMetric.Inc();
+            return RunDbCommand(() => _db.GetDiscordChatIdentitiesAsync(cancel));
+        }
+
+        public Task<DiscordChatIdentity?> GetDiscordChatIdentityAsync(string discordId, CancellationToken cancel = default)
+        {
+            DbReadOpsMetric.Inc();
+            return RunDbCommand(() => _db.GetDiscordChatIdentityAsync(discordId, cancel));
+        }
         // ADT-Tweak-end
 
         public Task<NetUserId?> GetAssignedUserIdAsync(string name)
@@ -602,20 +601,6 @@ namespace Content.Server.Database
             DbReadOpsMetric.Inc();
             return RunDbCommand(() => _db.GetBanAsync(id));
         }
-
-        // ADT-Tweak-Start
-        public Task<int?> GetLastServerRoleBanAsync()
-        {
-            DbReadOpsMetric.Inc();
-            return RunDbCommand(() => _db.GetLastServerRoleBanAsync());
-        }
-
-        public Task<int?> GetLastServerBanAsync()
-        {
-            DbWriteOpsMetric.Inc();
-            return RunDbCommand(() => _db.GetLastServerBanAsync());
-        }
-        // ADT-Tweak-End
 
         public Task<BanDef?> GetBanAsync(
             IPAddress? address,
@@ -1082,26 +1067,6 @@ namespace Content.Server.Database
             DbWriteOpsMetric.Inc();
             return RunDbCommand(() => _db.RemoveJobWhitelist(player, job));
         }
-
-        // ADT-BookPrinter-Start
-        public Task<List<BookPrinterEntry>> GetBookPrinterEntriesAsync()
-        {
-            DbReadOpsMetric.Inc();
-            return RunDbCommand(() => _db.GetBookPrinterEntries());
-        }
-
-        public Task<bool> DeleteBookPrinterEntryAsync(int bookId)
-        {
-            DbReadOpsMetric.Inc();
-            return RunDbCommand(() => _db.DeleteBookPrinterEntryAsync(bookId));
-        }
-
-        public Task UploadBookPrinterEntryAsync(BookPrinterEntry bookEntry)
-        {
-            DbReadOpsMetric.Inc();
-            return RunDbCommand(() => _db.UploadBookPrinterEntry(bookEntry));
-        }
-        // ADT-BookPrinter-Start
 
         // ADT-Thunderdome-Start
         public Task<List<ThunderdomeLeaderboardRow>> GetThunderdomeLeaderboardAsync(int count)

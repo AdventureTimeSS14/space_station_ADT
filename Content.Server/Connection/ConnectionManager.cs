@@ -251,7 +251,7 @@ namespace Content.Server.Connection
 
             var adminData = await _db.GetAdminDataForAsync(e.UserId);
             // ADT-Tweak-Start: Check Auth for Discord ID
-            if (_cfg.GetCVar(DiscordAuthCCVars.DiscordAuthEnable) && adminData == null)
+            if (_cfg.GetCVar(ADTCCVars.DiscordAuthEnable) && adminData == null)
             {
                 var discordId = await _db.GetDiscordIdAsync(userId);
                 if (discordId != null)
@@ -412,7 +412,7 @@ namespace Content.Server.Connection
         public async Task<bool> HavePrivilegedJoin(NetUserId userId)
         {
             var isAdmin = await _db.GetAdminDataForAsync(userId) != null;
-            var havePriorityJoin = _sponsorsManager.TryGetInfo(userId, out var sponsor) && sponsor.HavePriorityJoin && sponsor.ExpireDate > DateTime.Now; // Corvax-Sponsors + ADT-Sponsors
+            var havePriorityJoin = _sponsorsManager.TryGetRawInfo(userId, out var sponsor) && sponsor.HavePriorityJoin && sponsor.ExpireDate > DateTime.Now; // Corvax-Sponsors + ADT-Sponsors + ADT-Tweak
             // ADT-Tweak-Start
             var adtSponsor = await _adtSponsors.EnsureLoadedAsync(userId);
             havePriorityJoin |= adtSponsor.PriorityJoin;

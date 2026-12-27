@@ -75,6 +75,10 @@
   id: MobSkeletonPerson
   name: Urist McBones
   components:
+  # ADT-Tweak start
+  - type: Strength
+    canTrain: false
+  # ADT-Tweak end
   - type: Damageable
     damageModifierSet: Skeleton
   - type: Injurable
@@ -186,11 +190,13 @@
         type: HumanoidMarkingModifierBoundUserInterface
       enum.StrippingUiKey.Key:
         type: StrippableBoundUserInterface
-  - type: InteractionPopup
-    successChance: 1
-    interactSuccessString: hugging-success-generic
-    interactSuccessSound: /Audio/Effects/thudswoosh.ogg
-    messagePerceivedByOthers: hugging-success-generic-others
+  # ADT-Tweak-Start
+  # - type: InteractionPopup
+  #   successChance: 1
+  #   interactSuccessString: hugging-success-generic
+  #   interactSuccessSound: /Audio/Effects/thudswoosh.ogg
+  #   messagePerceivedByOthers: hugging-success-generic-others
+  # ADT-Tweak-End
 
 - type: entity
   parent: OrganBaseOrganic

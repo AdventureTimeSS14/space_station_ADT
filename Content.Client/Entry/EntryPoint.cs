@@ -81,7 +81,8 @@ namespace Content.Client.Entry
         [Dependency] private readonly ContentLocalizationManager _contentLoc = default!;
         [Dependency] private readonly SponsorsManager _sponsorsManager = default!; // Corvax-Sponsors
         [Dependency] private readonly Content.Client.ADT.Sponsors.SponsorManager _adtSponsorManager = default!; // ADT-Tweak
-        [Dependency] private readonly Content.Client.ADT.StateDiagnostics.StateDiagnosticsManager _stateDiagnostics = default!; // ADT-Tweak
+        [Dependency] private readonly Content.Client.ADT.Drawing.Sync.CanvasNetManager _canvasNet = default!; // ADT-Tweak
+        [Dependency] private readonly Content.Client.ADT.Drawing.PaintingWhitelistManager _paintingWhitelist = default!; // ADT-Tweak
         [Dependency] private readonly JoinQueueManager _queueManager = default!; // Corvax-Queue
         [Dependency] private readonly QueueGamesManager _queueGamesManager = default!; // ADT-Tweak: queue games
         [Dependency] private readonly DiscordAuthManager _discordAuthManager = default!; // Corvax-DiscordAuth
@@ -132,6 +133,7 @@ namespace Content.Client.Entry
             _prototypeManager.RegisterIgnore("gameMap");
             _prototypeManager.RegisterIgnore("gameMapPool");
             _prototypeManager.RegisterIgnore("gamePreset");
+            _prototypeManager.RegisterIgnore("presetRotation"); // ADT-Tweak
             _prototypeManager.RegisterIgnore("noiseChannel");
             _prototypeManager.RegisterIgnore("playerConnectionWhitelist");
             _prototypeManager.RegisterIgnore("spaceBiome");
@@ -152,6 +154,7 @@ namespace Content.Client.Entry
             _prototypeManager.RegisterIgnore("sponsorLoadout"); // ADT-Sponsor-Loadout
             _prototypeManager.RegisterIgnore("sponsorPersonalLoadout"); // ADT-Sponsor-Loadout
             _prototypeManager.RegisterIgnore("sponsorLoadoutTierSetting"); // ADT-Sponsor-Loadout
+            _prototypeManager.RegisterIgnore("hallucinationsPack"); // ADT-Tweak
 
             _componentFactory.GenerateNetIds();
             _adminManager.Initialize();
@@ -195,7 +198,8 @@ namespace Content.Client.Entry
             _userInterfaceManager.SetActiveTheme(_configManager.GetCVar(CVars.InterfaceTheme));
             _sponsorsManager.Initialize(); // Corvax-Sponsors
             _adtSponsorManager.Initialize(); // ADT-Tweak
-            _stateDiagnostics.Initialize(); // ADT-Tweak
+            _canvasNet.Initialize(); // ADT-Tweak
+            _paintingWhitelist.Initialize(); // ADT-Tweak
             _queueManager.Initialize(); // Corvax-Queue
             _queueGamesManager.Initialize(); // ADT-Tweak: queue games
             _discordAuthManager.Initialize(); // Corvax-DiscordAuth

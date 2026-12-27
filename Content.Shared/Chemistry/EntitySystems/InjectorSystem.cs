@@ -36,6 +36,7 @@ public sealed partial class InjectorSystem : EntitySystem
 {
 [Dependency] private readonly ISharedAdminLogManager _adminLogger = default!;
     [Dependency] private readonly ADTMedicalSpraySystem _adtMedicalSpray = default!; // ADT-Tweak
+    [Dependency] private readonly ADTInjectionSlowdownSystem _injectionSlowdown = default!; // ADT-Tweak
     [Dependency] private readonly SharedAudioSystem _audio = default!;
     [Dependency] private readonly ForensicsSystem _forensics = default!;
     [Dependency] private readonly SharedDoAfterSystem _doAfter = default!;
@@ -323,6 +324,11 @@ public sealed partial class InjectorSystem : EntitySystem
         else if (_standingState.IsDown(target))
             doAfterTime *= activeMode.DownedModifier;
 
+        // ADT-Tweak-Start
+        if (_injectionSlowdown.IsSuited(target))
+            doAfterTime += user == target ? activeMode.SuitMobTime * activeMode.SuitSelfModifier : activeMode.SuitMobTime;
+        // ADT-Tweak-End
+
         return true;
     }
     #endregion Mob Interaction
@@ -546,6 +552,11 @@ public sealed partial class InjectorSystem : EntitySystem
             removedSolution = _solutionContainer.SplitStackSolution(injector.Comp.Solution.Value, realTransferAmount, stack.Count);
         else
             removedSolution = _solutionContainer.SplitSolution(injector.Comp.Solution.Value, realTransferAmount);
+
+        // ADT-Tweak-Start
+        if (!ReturnBloodOverflow(injector, user, target, removedSolution))
+            return false;
+        // ADT-Tweak-End
 
     //    _reactiveSystem.DoEntityReaction(target, removedSolution, ReactionMethod.Injection); ADT-Tweak
 

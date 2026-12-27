@@ -39,6 +39,7 @@ shadowling-icy-veins-immune = Порыв ледяного воздуха обв�
 # Enthrall
 shadowling-enthrall-invalid = Эта цель не подходит.
 shadowling-enthrall-mindshield = У этой цели щит разума, блокирующий ваши силы. Подчинить её нельзя.
+shadowling-enthrall-chaplain = Вера этого существа слишком сильна.
 shadowling-enthrall-begin-self = Цель верна. Вы начинаете процесс подчинения.
 shadowling-enthrall-begin-target = { $user } смотрит на вас. Вы чувствуете, как ваша голова начинает пульсировать.
 shadowling-enthrall-stage = { $stage ->
@@ -145,15 +146,7 @@ shadowling-broadcast-prompt = Что вы хотите сказать всей �
 shadowling-broadcast-sender = { $name }
 
 # Dethralling
-shadowling-dethrall-needs-lit = Свет должен гореть, иначе выжигать заразу нечем.
-shadowling-dethrall-needs-restrained = Цель должна быть связана или пристёгнута, иначе она просто вырвется.
-shadowling-dethrall-hive-nearby = Рядом кто-то из улья. Пока он здесь, к опухоли не подобраться.
-shadowling-dethrall-broke-free = { $target } вырывается, и свет уходит в сторону.
-shadowling-dethrall-hurt = { $target } дёргается от боли, и вы теряете опухоль из виду.
-shadowling-dethrall-begin-thrall = Свет жжёт вам глаза. Что-то внутри головы скребётся и визжит.
-shadowling-dethrall-begin = Вы направляете свет в глаза { $target } и ищете опухоль.
-shadowling-dethrall-success = Вы выжигаете заразу из головы { $target }.
-shadowling-dethrall-freed = Пронзительный белый свет заполняет ваш разум. Он снова ваш, но о времени в рабстве вы не помните ничего.
+shadowling-dethrall-freed = Чёрная опухоль покидает вашу голову, и разум проясняется. Он снова ваш, но о времени в рабстве вы не помните ничего.
 shadowling-dethrall-backlash-thrall = ВОТ ТАК ПРОСТО?! НУ УЖ НЕТ!
 shadowling-dethrall-backlash-surgeon = { $target } резко выгибается и сбивает вас с ног!
 

@@ -13,7 +13,10 @@ ent-ADTClothingOuterHardsuitTimePatrol = скафандр стража врем�
     .suffix = { "ОБВА" }
 
 ent-ADTClothingOuterHardsuitInquisitory = скафандр инквизитора
-    .desc = Покайся в своих грехах.
+    .desc = Покайся в своих грехах перед NanoTrasen.
+
+ent-ADTClothingOuterHardsuitLeadInquisitory = скафандр высшего инквизитора
+    .desc = Покайся в своих грехах перед NanoTrasen!
 
 ent-ADTClothingOuterHardsuitCybersunBodyGuard = скафандр телохранителя CyberSun
     .desc = Тяжелобронированный скафандр элитного подразделения телохранителей CyberSun.
@@ -42,3 +45,6 @@ ent-ADTHardsuitRaidercommon = мусорный скафандр налётчик
     .desc = Самодельный скафандр для великого ограбления
 ent-ADTIanHeroHardsuit = скафандр корги
     .desc = Скафандр самого милого супергероя
+
+ent-ADTClothingOuterHardsuitSyndieShield = кроваво-красный щитовой скафандр
+    .desc = Тяжелобронированный кроваво-красный скафандр Синдиката со встроенным дефлекторным полем.

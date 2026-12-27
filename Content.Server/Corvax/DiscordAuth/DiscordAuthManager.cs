@@ -27,6 +27,7 @@ public sealed class DiscordAuthManager
 
     private ISawmill _sawmill = default!;
     private readonly HttpClient _httpClient = new();
+    private readonly HashSet<NetUserId> _pendingChecks = new(); // ADT-Tweak
     private bool _isEnabled = false;
     private string _apiUrl = string.Empty;
     private string _apiKey = string.Empty;
@@ -52,13 +53,25 @@ public sealed class DiscordAuthManager
 
     private async void OnAuthCheck(MsgDiscordAuthCheck message)
     {
-        var isVerified = await IsVerified(message.MsgChannel.UserId);
-        if (isVerified)
-        {
-            var session = _playerMgr.GetSessionById(message.MsgChannel.UserId);
+        // ADT-Tweak-Start
+        var userId = message.MsgChannel.UserId;
+        if (!_isEnabled || !_pendingChecks.Add(userId))
+            return;
 
-            PlayerVerified?.Invoke(this, session);
+        try
+        {
+            if (await IsVerified(userId) && _playerMgr.TryGetSessionById(userId, out var session))
+                PlayerVerified?.Invoke(this, session);
         }
+        catch (Exception e)
+        {
+            _sawmill.Error($"Discord verification check for {userId} failed: {e}");
+        }
+        finally
+        {
+            _pendingChecks.Remove(userId);
+        }
+        // ADT-Tweak-End
     }
 
     private async void OnPlayerStatusChanged(object? sender, SessionStatusEventArgs e)

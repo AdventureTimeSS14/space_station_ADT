@@ -17,6 +17,15 @@ public sealed partial class ADTLegionComponent : Component
     public TimeSpan NextSummon;
 
     [DataField]
+    public float SummonRange = 9f;
+
+    [DataField]
+    public int MaxBrood = 4;
+
+    [ViewVariables]
+    public List<EntityUid> Brood = new();
+
+    [DataField]
     public string BodyContainerId = "adt_legion_body";
 
     [DataField]

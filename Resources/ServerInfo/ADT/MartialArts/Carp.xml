@@ -6,7 +6,13 @@
     <GuideEntityEmbed Entity="ADTScrollSleepingCarp" Caption="сказ о спящем карпе"/>
   </Box>
 
-  Школа трёх приёмов для победителей.. или нет.
+  Школа шести приёмов для победителей... или нет.
+  При успешном приёме владельцы данных выкрикивает случайную фразу, что сильно выделяет их среди других мастеров боевых искусств. Впрочем, это не мешает им быть крайне опасными противниками.
+  ## Ловля и отбивание
+
+  Зажмите [bold]CTRL[/bold] при свободной руке, и вы с шансом [color=#E0A03C]90%[/color] поймаете брошенную
+  в вас болу, пирог или нож прямо в руку. Без CTRL или с занятыми руками вы всё равно
+  отбиваете такие предметы с шансом [color=#E0A03C]30%[/color].
 
   ## Приёмы
 
@@ -20,9 +26,23 @@
   в [color=#87CEEB]сон[/color] на [color=#E0A03C]2 секунды[/color].
   </ADTGuideCombo>
 
+  <ADTGuideCombo Combo="SleepingCarpThroatRip">
+  Наносит [color=#E05B5B]20[/color] урона удушьем, блокирует речь и дыхание цели,
+  эффект длится [color=#E0A03C]8 секунд[/color].
+  </ADTGuideCombo>
+
   <ADTGuideCombo Combo="SleepingCarpDisarmCatch">
-  Наносит [color=#E05B5B]10[/color] Blunt-урона и забирает предмет из активной руки цели
-  в вашу свободную.
+  Наносит [color=#E05B5B]10[/color] Blunt-урона и выбивает предмет из активной руки цели.
+  </ADTGuideCombo>
+
+  <ADTGuideCombo Combo="SleepingCarpHarmGrab">
+  Наносит [color=#E05B5B]10[/color] Blunt-урона, роняет цель на [color=#E0A03C]6 секунд[/color]
+  и отбрасывает её. Приём восстанавливает вам [color=#5BB8E0]20[/color] стамины.
+  </ADTGuideCombo>
+
+  <ADTGuideCombo Combo="SleepingCarpGrabHarm">
+  Наносит [color=#E05B5B]20[/color] урона удушьем и [color=#5BB8E0]35[/color] урона по стамине.
+  Блокирует дыхание цели на [color=#E0A03C]15 секунд[/color].
   </ADTGuideCombo>
 
 </Document>

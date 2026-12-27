@@ -14,6 +14,7 @@ loadout-group-blueshield-head = ОСЩ, голова
 loadout-group-blueshield-neck = ОСЩ, шея
 loadout-blueshield-ears-adt = ОСЩ, ухо
 loadout-group-blueshield-back = ОСЩ, рюкзак
+loadout-group-blueshield-belt = ОСЩ, пояс
 loadout-group-blueshield-outer-clothing = ОСЩ, верхняя одежда
 
 # Civilian
@@ -53,6 +54,7 @@ loadout-barber-shoes-adt = Парикмахер, обувь
 loadout-group-reporter-shoes-adt = Репортёр, обувь
 loadout-group-service-worker-shoes-adt = Сервисный работник, обувь
 loadout-group-mime-shoes-adt = Мим, обувь
+loadout-group-mime-neck-adt = Мим, шея
 # Cargo
 loadout-group-quartermaster-id-adt = Квартирмейстер, ID
 loadout-quartermaster-ears-adt = Квартирмейстер, ухо
@@ -69,7 +71,7 @@ loadout-miner-outerclothing-adt = Шахтёр, верхняя одежда
 loadout-miner-shoes-adt = Шахтёр, обувь
 loadout-miner-id-adt = Шахтёр, ID
 # Chaplain
-loadout-chaplain-blessedbook-adt = Священник, священная книга
+loadout-chaplain-blessedbook-adt = Священная книга
 loadout-group-chaplain-id-adt = Священник, ID
 loadout-group-chaplain-shoes-adt = Священник, обувь
 # Engineering
@@ -93,6 +95,7 @@ loadout-group-roboticist-outerclothing = Робототехник, верхня�
 loadout-group-roboticist-gloves = Робототехник, перчатки
 loadout-group-mechanical-assembler-id-adt = Робототехник, ID
 # Security
+loadout-group-security-masks-adt = Служба безопасности, лицо
 loadout-group-sheriff-id-adt = Глава службы безопасности, ID
 loadout-group-senior-officer-jumpsuit = Офицер-инструктор, комбинезон
 loadout-group-senior-officer-backpack = Офицер-инструктор, рюкзак
@@ -102,6 +105,7 @@ loadout-corrections-officer-head-adt = Надзиратель СБ, голова
 loadout-corrections-officer-jumpsuit-adt = Надзиратель СБ, комбинезон
 loadout-corrections-officer-outerclothing-adt = Надзиратель СБ, верхняя одежда
 loadout-group-detective-id-adt = Детектив, ID
+loadout-group-detective-shoes-adt = Детектив, обувь
 loadout-security-officer-neck-adt = Офицер СБ, шея
 loadout-security-officer-glasses-adt = Офицер СБ, очки
 loadout-security-cadet-neck-adt = Кадет СБ, шея
@@ -151,3 +155,12 @@ loadout-group-ccc-outer-clothing = консультант Центком, вер
 loadout-group-ccc-shoes = консультант Центком, обувь
 loadout-group-ccc-hands = консультант Центком, перчатки
 loadout-group-ccc-socks = консультант Центком, носки
+loadout-group-service-worker-head-adt = Сервисный работник, голова
+loadout-group-musician-head-adt = Музыкант, голова
+loadout-group-medical-doctor-neck-adt = Врач, шея
+
+loadout-group-adt-virologist-jumpsuit = Вирусолог, комбинезон
+loadout-group-adt-virologist-outerclothing = Вирусолог, верхняя одежда
+loadout-group-adt-virologist-backpack = Вирусолог, сумка
+loadout-group-adt-virologist-belt = Вирусолог, пояс
+adt-loadout-painting-whitelist-restriction = Этот предмет доступен только игрокам из вайтлиста рисования.

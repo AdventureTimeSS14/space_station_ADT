@@ -1,7 +1,7 @@
 {
     "version": 1,
     "license": "CC-BY-SA-3.0",
-    "copyright": "Taken from tgstation at https://github.com/tgstation/tgstation/commit/198ae4d126241d3dea3d0cdb8a89ebe3659f1f86 , harmlight by armorkilled(Discord)",
+    "copyright": "Taken from tgstation at https://github.com/tgstation/tgstation/commit/198ae4d126241d3dea3d0cdb8a89ebe3659f1f86 , harmlight by armorkilled(Discord), catch by Inconnu(discord:inconnu1337)",
     "size": {
         "x": 16,
         "y": 16
@@ -24,6 +24,9 @@
         },
         {
             "name": "hug"
+        },
+        {
+            "name": "catch"
         }
     ]
 }

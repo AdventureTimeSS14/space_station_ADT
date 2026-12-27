@@ -1,0 +1,155 @@
+- type: cargoProduct
+  id: ADTFoodBeerTankCargo
+  corporation: ADTKosmologistika
+  requiredReputationLevel: -3
+  icon:
+    sprite: ADT/Structures/Storage/beertank.rsi
+    state: cargobeer
+  product: ADTBeerTankCargo
+  cost: 1500
+  category: cargoproduct-category-name-food
+  group: market
+
+- type: cargoProduct
+  id: ADTFoodBeerTankLeaflover
+  corporation: ADTKosmologistika
+  requiredReputationLevel: -3
+  icon:
+    sprite: ADT/Structures/Storage/beertank.rsi
+    state: leafloverbeer
+  product: ADTBeerTankLeaflover
+  cost: 1500
+  category: cargoproduct-category-name-food
+  group: market
+
+- type: cargoProduct
+  id: ADTFoodBeerTankScientific
+  corporation: ADTKosmologistika
+  requiredReputationLevel: -3
+  icon:
+    sprite: ADT/Structures/Storage/beertank.rsi
+    state: scientificale
+  product: ADTBeerTankScientificAle
+  cost: 1500
+  category: cargoproduct-category-name-food
+  group: market
+
+- type: cargoProduct
+  id: ADTFoodBeerTankGoldenAle
+  corporation: ADTKosmologistika
+  requiredReputationLevel: -3
+  icon:
+    sprite: ADT/Structures/Storage/beertank.rsi
+    state: goldenale
+  product: ADTBeerTankGoldenAle
+  cost: 1500
+  category: cargoproduct-category-name-food
+  group: market
+
+- type: cargoProduct
+  id: ADTFoodBeerTankSausage
+  corporation: ADTKosmologistika
+  requiredReputationLevel: -3
+  icon:
+    sprite: ADT/Structures/Storage/beertank.rsi
+    state: sausagebeer
+  product: ADTBeerTankSausage
+  cost: 1500
+  category: cargoproduct-category-name-food
+  group: market
+
+- type: cargoProduct
+  id: ADTFoodBeerTankTechno
+  corporation: ADTKosmologistika
+  requiredReputationLevel: -3
+  icon:
+    sprite: ADT/Structures/Storage/beertank.rsi
+    state: technobeer
+  product: ADTBeerTankTechno
+  cost: 1500
+  category: cargoproduct-category-name-food
+  group: market
+
+- type: cargoProduct
+  id: ADTFoodBeerTankClassicPaulaner
+  corporation: ADTKosmologistika
+  requiredReputationLevel: -3
+  icon:
+    sprite: ADT/Structures/Storage/beertank.rsi
+    state: paulanerbeer
+  product: ADTBeerTankClassicPaulaner
+  cost: 1500
+  category: cargoproduct-category-name-food
+  group: market
+
+- type: cargoProduct
+  id: ADTFoodBeerTankLivsey
+  corporation: ADTKosmologistika
+  requiredReputationLevel: -3
+  icon:
+    sprite: ADT/Structures/Storage/beertank.rsi
+    state: livseybeer
+  product: ADTBeerTankLivsey
+  cost: 1500
+  category: cargoproduct-category-name-food
+  group: market
+
+- type: cargoProduct
+  id: ADTFoodBeerTankLuckyJonny
+  corporation: ADTKosmologistika
+  requiredReputationLevel: -3
+  icon:
+    sprite: ADT/Structures/Storage/beertank.rsi
+    state: luckyjonnybeer
+  product: ADTBeerTankLuckyJonny
+  cost: 1500
+  category: cargoproduct-category-name-food
+  group: market
+
+- type: cargoProduct
+  id: ADTFoodBeerTankSecUnfiltered
+  corporation: ADTKosmologistika
+  requiredReputationLevel: -3
+  icon:
+    sprite: ADT/Structures/Storage/beertank.rsi
+    state: secunfilteredbeer
+  product: ADTBeerTankSecUnfiltered
+  cost: 1500
+  category: cargoproduct-category-name-food
+  group: market
+
+- type: cargoProduct
+  id: ADTFoodBeerTankGlyphidStout
+  corporation: ADTKosmologistika
+  requiredReputationLevel: -3
+  icon:
+    sprite: ADT/Structures/Storage/beertank.rsi
+    state: glyphidstout
+  product: ADTBeerTankGlyphidStout
+  cost: 1500
+  category: cargoproduct-category-name-food
+  group: market
+
+- type: cargoProduct
+  id: ADTFoodOktoberfestSnack
+  corporation: ADTKosmologistika
+  requiredReputationLevel: -3
+  icon:
+    sprite: ADT/Season/Objects/Consumable/Food/Baked/misc.rsi
+    state: brezel_salt
+  product: ADTCrateFoodOktoberfestSnack
+  cost: 1500
+  category: cargoproduct-category-name-food
+  group: market
+
+- type: cargoProduct
+  id: ADTCargoHalloweenSnack
+  corporation: ADTKosmologistika
+  requiredReputationLevel: -3
+  icon:
+    sprite: ADT/Season/Objects/Misc/halloween_smilecandy_bowl.rsi
+    state: icon-0
+  product: ADTCrateHalloweenFood
+  cost: 2700
+  category: cargoproduct-category-name-food
+  group: market

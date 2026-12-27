@@ -81,3 +81,23 @@ adt-figurines-plushie-reimor-3 = Да!
 adt-figurines-theokaya-1 = Зззтанззия! Датчики!
 adt-figurines-theokaya-2 = Жзжу-жзжу-жзжу
 adt-figurines-theokaya-3 = Азззизззтент умер беззз датчиков...
+
+adt-figurines-navi-1 = Мяу
+adt-figurines-navi-2 = Вам не кажется, что мы виделись с вами?
+adt-figurines-navi-3 = Витаминки один к одному с физраствором, вкусно!
+adt-figurines-navi-4 = Это не борода!
+adt-figurines-navi-5 = Я просто хочу отдохнуть...
+adt-figurines-navi-6 = Бу-бу-бу бе-бе-бе!
+
+adt-figurines-plushie-erich-stohl-1 = Не трогай руку.
+adt-figurines-plushie-erich-stohl-2 = Скрипит? Это протез, не я.
+adt-figurines-plushie-erich-stohl-3 = Где тут бар?
+adt-figurines-plushie-erich-stohl-4 = Мне и одной руки хватит.
+
+adt-figurines-plushie-kind-soviet-bunny-1 = Мы, большевики, в чудеса не верим.
+adt-figurines-plushie-evil-soviet-bunny-1 = РАССТРЕЛЯТЬ!
+adt-figurines-plushie-flaio-1 = И если ты долго смотришь в бездну, то бездна тоже смотрит в тебя
+adt-figurines-plushie-flaio-2 = Какой сегодня красивый космос, не так ли?
+
+adt-figurines-plushie-flaio-3 = Еще одна дверь, еще один вопрос..
+adt-figurines-plushie-flaio-4 = Руки прочь!

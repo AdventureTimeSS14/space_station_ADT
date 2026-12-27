@@ -1,0 +1,6 @@
+- type: guideEntry
+  id: ADTBlood
+  name: guide-entry-adt-blood
+  text: "/ServerInfo/ADT/Guidebook/Blood.xml"
+  priority: 60
+  filterEnabled: True

@@ -50,10 +50,13 @@ public sealed partial class MiscTab : Control
         Control.AddOptionCheckBox(CCVars.HudHeldItemShow, ShowHeldItemCheckBox);
         Control.AddOptionCheckBox(CCVars.CombatModeIndicatorsPointShow, ShowCombatModeIndicatorsCheckBox);
         Control.AddOptionCheckBox(CCVars.OpaqueStorageWindow, OpaqueStorageWindowCheckBox);
+        Control.AddOptionCheckBox(ADTCCVars.ChatRunechat, RunechatCheckBox); // ADT-Tweak
         Control.AddOptionCheckBox(CCVars.ChatEnableFancyBubbles, FancySpeechBubblesCheckBox);
         Control.AddOptionCheckBox(CCVars.ChatFancyNameBackground, FancyNameBackgroundsCheckBox);
         Control.AddOptionCheckBox(CCVars.StaticStorageUI, StaticStorageUI);
+        StorageSizeOptions.AddOptions(Control, CompactLargeStorageCheckBox, OpaqueStorageWindowCheckBox); // ADT-Tweak
         Control.AddOptionCheckBox(ADTCCVars.OfferModeIndicatorsPointShow, ShowOfferModeIndicatorsCheckBox); // ADT-Tweak
+        Control.AddOptionCheckBox(ADTCCVars.LegacyMidiMenu, LegacyMidiMenuCheckBox); // ADT-Tweak
         Control.AddOptionCheckBox(ADTCCVars.EnableChatJobIcons, ShowChatJobIconsCheckBox); // ADT-Tweak
         Control.AddOptionCheckBox(ADTCCVars.EnableChatPointingIcons, ShowChatPointingIconsCheckBox); // ADT-Tweak
         Control.AddOptionCheckBox(CCVars.InterfaceChatFollowButton, ChatFollowButton);

@@ -103,13 +103,13 @@
         type: SuitStorageBoundUserInterface
   - type: SuitStorage
     options:
-    - ADTClothingModsuitBackMedical
+    - ADTClothingModsuitBackParamedic
     - ClothingOuterHardsuitVoidParamed
   - type: EntityTableContainerFill
     containers:
       entity_storage: !type:AllSelector
         children:
         - id: OxygenTankFilled
-        - id: ClothingMaskBreath
+        - id: ClothingMaskBreathMedical
   - type: AccessReader
     access: [["Medical"]]

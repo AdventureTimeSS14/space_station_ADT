@@ -4,6 +4,9 @@
   roundstartCombos: HellRipMoves
   randomDamageModifier: true
   damageModifierType: Slash
+  projectileParry:
+    deflectChance: 0.5
+  strengthModifier: ADTStrengthMartialArtsTemporary
 
 - type: comboList
   id: HellRipMoves
@@ -33,8 +36,9 @@
   - Harm
   - Grab
   event: !type:HellRipHeadRipPerformedEvent {}
-  damageType: Slash
-  extraDamage: 100
+  damageType: Blunt
+  extraDamage: 500
+  ignoreResistances: true
   canDoWhileProne: false
 
 - type: combo

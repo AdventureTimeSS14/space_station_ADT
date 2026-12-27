@@ -63,6 +63,7 @@ namespace Content.Server.Administration.Systems
         private string _serverName = string.Empty;
 
         private readonly Dictionary<NetUserId, DiscordRelayInteraction> _relayMessages = new();
+        private int _relayGeneration; // ADT-Tweak
 
         private Dictionary<NetUserId, string> _oldMessageIds = new();
         private readonly Dictionary<NetUserId, Queue<DiscordRelayedData>> _messageQueues = new();
@@ -83,6 +84,7 @@ namespace Content.Server.Administration.Systems
 
         private int _maxAdditionalChars;
         private readonly Dictionary<NetUserId, DateTime> _activeConversations = new();
+        private readonly Dictionary<NetUserId, AHelpTag> _conversationTags = new(); // ADT-Tweak
 
         public override void Initialize()
         {
@@ -97,6 +99,7 @@ namespace Content.Server.Administration.Systems
             Subs.CVar(_config, CCVars.AdminAhelpOverrideClientName, OnOverrideChanged, true);
             Subs.CVar(_config, CCVars.AhelpQuickInfoStartWordSize, v => _startWordMinSize = v, true);
             _sawmill = LogManager.GetSawmill("AHELP");
+            InitializeDiscordReplies(); // ADT-Tweak
 
             var defaultParams = new AHelpMessageParams(
                 string.Empty,
@@ -111,7 +114,16 @@ namespace Content.Server.Administration.Systems
 
             SubscribeLocalEvent<GameRunLevelChangedEvent>(OnGameRunLevelChanged);
             SubscribeNetworkEvent<BwoinkClientTypingUpdated>(OnClientTypingUpdated);
-            SubscribeLocalEvent<RoundRestartCleanupEvent>(_ => _activeConversations.Clear());
+            SubscribeNetworkEvent<BwoinkTagChanged>(OnTagChanged); // ADT-Tweak
+            SubscribeNetworkEvent<BwoinkTagsRequest>(OnTagsRequest); // ADT-Tweak
+            // ADT-Tweak-Start
+            SubscribeLocalEvent<RoundRestartCleanupEvent>(_ =>
+            {
+                _activeConversations.Clear();
+                foreach (var channel in _conversationTags.Keys.ToArray())
+                    RemoveConversationTag(channel);
+            });
+            // ADT-Tweak-End
 
         	_rateLimit.Register(
                 RateLimitKey,
@@ -170,6 +182,7 @@ namespace Content.Server.Administration.Systems
                     if (timeSinceLastMessage > TimeSpan.FromMinutes(5))
                     {
                         _activeConversations.Remove(e.Session.UserId);
+                        RemoveConversationTag(e.Session.UserId); // ADT-Tweak
                         return; // Do not send disconnect message if timeout exceeded
                     }
                 }
@@ -181,6 +194,7 @@ namespace Content.Server.Administration.Systems
                     var banMessage = Loc.GetString("bwoink-system-player-banned", ("banReason", ban.Reason));
                     NotifyAdmins(e.Session, banMessage, PlayerStatusType.Banned);
                     _activeConversations.Remove(e.Session.UserId);
+                    RemoveConversationTag(e.Session.UserId); // ADT-Tweak
                     return;
                 }
             }
@@ -300,12 +314,14 @@ namespace Content.Server.Administration.Systems
             {
                 var id = interaction.Id;
                 if (id == null)
-                    return;
+                    continue; // ADT-Tweak
 
                 _oldMessageIds[user] = id;
             }
 
             _relayMessages.Clear();
+            _discordReplyTargets.Clear(); // ADT-Tweak
+            _relayGeneration++; // ADT-Tweak
         }
 
         private void OnClientTypingUpdated(BwoinkClientTypingUpdated msg, EntitySessionEventArgs args)
@@ -346,7 +362,11 @@ namespace Content.Server.Administration.Systems
             RaiseNetworkEvent(new BwoinkDiscordRelayUpdated(!string.IsNullOrWhiteSpace(url)));
 
             if (url == string.Empty)
+            {
+                _webhookData = null; // ADT-Tweak
+                _discordReplyTargets.Clear(); // ADT-Tweak
                 return;
+            }
 
             // Basic sanity check and capturing webhook ID and token
             var match = DiscordRegex().Match(url);
@@ -398,6 +418,25 @@ namespace Content.Server.Administration.Systems
 
         private async void ProcessQueue(NetUserId userId, Queue<DiscordRelayedData> messages)
         {
+            try
+            {
+                await ProcessQueueInternal(userId, messages);
+            }
+            catch (Exception e)
+            {
+                _sawmill.Error($"Failed to process Discord AHelp queue for {userId}: {e}");
+                RemoveRelayMessage(userId);
+            }
+            finally
+            {
+                _processingChannels.Remove(userId);
+            }
+        }
+
+        private async Task ProcessQueueInternal(NetUserId userId, Queue<DiscordRelayedData> messages)
+        {
+            var relayGeneration = _relayGeneration; // ADT-Tweak
+
             // Whether an embed already exists for this player
             var exists = _relayMessages.TryGetValue(userId, out var existingEmbed);
 
@@ -408,13 +447,18 @@ namespace Content.Server.Administration.Systems
             // If there is no existing embed, or it is getting too long, we create a new embed
             if (!exists || tooLong)
             {
+                if (tooLong)
+                    _relayMessages.Remove(userId); // ADT-Tweak
+
                 var lookup = await _playerLocator.LookupIdAsync(userId);
+                if (relayGeneration != _relayGeneration) // ADT-Tweak
+                    return; // ADT-Tweak
 
                 if (lookup == null)
                 {
                     _sawmill.Log(LogLevel.Error,
                         $"Unable to find player for NetUserId {userId} when sending discord webhook.");
-                    _relayMessages.Remove(userId);
+                    RemoveRelayMessage(userId);
                     return;
                 }
 
@@ -498,7 +542,7 @@ namespace Content.Server.Administration.Systems
                 {
                     _sawmill.Log(LogLevel.Error,
                         $"Discord returned bad status code when posting message (perhaps the message is too long?): {request.StatusCode}\nResponse: {content}");
-                    _relayMessages.Remove(userId);
+                    RemoveRelayMessage(userId);
                     return;
                 }
 
@@ -507,11 +551,15 @@ namespace Content.Server.Administration.Systems
                 {
                     _sawmill.Log(LogLevel.Error,
                         $"Could not find id in json-content returned from discord webhook: {content}");
-                    _relayMessages.Remove(userId);
+                    RemoveRelayMessage(userId);
                     return;
                 }
 
+                if (relayGeneration != _relayGeneration) // ADT-Tweak
+                    return; // ADT-Tweak
+
                 existingEmbed.Id = id.ToString();
+                SetDiscordReplyTarget(userId, existingEmbed.Id); // ADT-Tweak
             }
             else
             {
@@ -523,9 +571,14 @@ namespace Content.Server.Administration.Systems
                     var content = await request.Content.ReadAsStringAsync();
                     _sawmill.Log(LogLevel.Error,
                         $"Discord returned bad status code when patching message (perhaps the message is too long?): {request.StatusCode}\nResponse: {content}");
-                    _relayMessages.Remove(userId);
+                    RemoveRelayMessage(userId);
                     return;
                 }
+
+                if (relayGeneration != _relayGeneration) // ADT-Tweak
+                    return; // ADT-Tweak
+
+                SetDiscordReplyTarget(userId, existingEmbed.Id!); // ADT-Tweak
             }
 
             _relayMessages[userId] = existingEmbed;
@@ -566,8 +619,6 @@ namespace Content.Server.Administration.Systems
             {
                 existingEmbed.OnCall = false;
             }
-
-            _processingChannels.Remove(userId);
         }
 
         private WebhookPayload GeneratePayload(string messages, string username, string? characterName = null)
@@ -705,7 +756,6 @@ namespace Content.Server.Administration.Systems
         protected override async void OnBwoinkTextMessage(BwoinkTextMessage message, EntitySessionEventArgs eventArgs)
         {
             base.OnBwoinkTextMessage(message, eventArgs);
-            _activeConversations[message.UserId] = DateTime.Now;
             var senderSession = eventArgs.SenderSession;
 
             // TODO: Sanitize text?
@@ -723,7 +773,23 @@ namespace Content.Server.Administration.Systems
             if (_rateLimit.CountAction(eventArgs.SenderSession, RateLimitKey) != RateLimitStatus.Allowed)
                 return;
 
+            // ADT-Tweak start
+            if (personalChannel && !HasAhelpAccess(senderSession) && !_conversationTags.ContainsKey(message.UserId) &&
+                (message.Tag is not { } requestedTag || !Enum.IsDefined(typeof(AHelpTag), requestedTag)))
+            {
+                var requiredTagMessage = new BwoinkTextMessage(
+                    message.UserId,
+                    SystemUserId,
+                    Loc.GetString("ahelp-user-tag-required"));
+                RaiseNetworkEvent(requiredTagMessage, senderSession.Channel);
+                return;
+            }
+            // ADT-Tweak end
+
             _afkManager.PlayerDidAction(senderSession);
+            _activeConversations[message.UserId] = DateTime.Now; // ADT-Tweak
+
+            var conversationTag = GetConversationTag(message.UserId, personalChannel ? message.Tag : null, !message.AdminOnly); // ADT-Tweak
 
             // If it's not an admin / admin chooses to keep the sound and message is not an admin only message, then play it.
             var playSound = (!senderAHelpAdmin || message.PlaySound) && !message.AdminOnly;
@@ -770,7 +836,8 @@ namespace Content.Server.Administration.Systems
                     _gameTicker.RunLevel,
                     playedSound: playSound,
                     adminOnly: message.AdminOnly,
-                    noReceivers: nonAfkAdmins.Count == 0
+                    noReceivers: nonAfkAdmins.Count == 0,
+                    tag: personalChannel ? conversationTag : null // ADT-Tweak
                 );
                 _messageQueues[message.UserId].Enqueue(GenerateAHelpMessage(messageParams));
             }
@@ -783,6 +850,84 @@ namespace Content.Server.Administration.Systems
             var starMuteMsg = new BwoinkTextMessage(message.UserId, SystemUserId, systemText);
             RaiseNetworkEvent(starMuteMsg, senderSession.Channel);
         }
+
+        // ADT-Tweak start
+        private AHelpTag GetConversationTag(NetUserId userId, AHelpTag? requestedTag, bool createIfMissing)
+        {
+            if (requestedTag is { } requested && !Enum.IsDefined(typeof(AHelpTag), requested))
+                requestedTag = null;
+
+            if (!_conversationTags.TryGetValue(userId, out var tag))
+            {
+                tag = requestedTag ?? AHelpTag.Other;
+                if (createIfMissing)
+                    SetConversationTag(userId, tag);
+            }
+            else if (requestedTag is { } newTag && newTag != tag)
+            {
+                tag = newTag;
+                SetConversationTag(userId, tag);
+            }
+
+            return tag;
+        }
+
+        private void OnTagChanged(BwoinkTagChanged message, EntitySessionEventArgs args)
+        {
+            var admin = _adminManager.GetAdminData(args.SenderSession);
+            if (admin?.HasFlag(AdminFlags.Adminhelp) != true ||
+                !_activeConversations.ContainsKey(message.Channel) ||
+                message.Tag is not { } tag || !Enum.IsDefined(typeof(AHelpTag), tag))
+                return;
+
+            if (_conversationTags.TryGetValue(message.Channel, out var current) && current == tag)
+                return;
+
+            SetConversationTag(message.Channel, tag);
+        }
+
+        private void OnTagsRequest(BwoinkTagsRequest message, EntitySessionEventArgs args)
+        {
+            if (HasAhelpAccess(args.SenderSession))
+            {
+                foreach (var (channel, tag) in _conversationTags)
+                    RaiseNetworkEvent(new BwoinkTagChanged(channel, tag), args.SenderSession.Channel);
+                return;
+            }
+
+            var ownChannel = args.SenderSession.UserId;
+            if (_conversationTags.TryGetValue(ownChannel, out var ownTag))
+                RaiseNetworkEvent(new BwoinkTagChanged(ownChannel, ownTag), args.SenderSession.Channel);
+            else
+                RaiseNetworkEvent(new BwoinkTagChanged(ownChannel, null), args.SenderSession.Channel);
+        }
+
+        private void RemoveConversationTag(NetUserId channel)
+        {
+            if (!_conversationTags.Remove(channel))
+                return;
+
+            SendTagUpdate(channel, null);
+        }
+
+        private void SetConversationTag(NetUserId channel, AHelpTag tag)
+        {
+            _conversationTags[channel] = tag;
+            SendTagUpdate(channel, tag);
+        }
+
+        private void SendTagUpdate(NetUserId channel, AHelpTag? tag)
+        {
+            var update = new BwoinkTagChanged(channel, tag);
+            var admins = GetTargetAdmins();
+
+            foreach (var admin in admins)
+                RaiseNetworkEvent(update, admin);
+
+            if (_playerManager.TryGetSessionById(channel, out var session) && !admins.Contains(session.Channel))
+                RaiseNetworkEvent(update, session.Channel);
+        }
+        // ADT-Tweak end
 
         private IList<INetChannel> GetNonAfkAdmins()
         {
@@ -827,6 +972,8 @@ namespace Content.Server.Administration.Systems
                 stringbuilder.Append($" **{parameters.RoundTime}**");
             if (!parameters.PlayedSound)
                 stringbuilder.Append($" **{(parameters.AdminOnly ? Loc.GetString("bwoink-message-admin-only") : Loc.GetString("bwoink-message-silent"))}**");
+            if (parameters.Tag is { } tag)
+                stringbuilder.Append($" **[{Loc.GetString(tag.GetLocalizationKey())}]**"); // ADT-Tweak
             if (parameters.Icon == null)
                 stringbuilder.Append($" **{parameters.Username}:** ");
             else
@@ -892,6 +1039,7 @@ namespace Content.Server.Administration.Systems
         public readonly bool AdminOnly;
         public bool NoReceivers { get; set; }
         public string? Icon { get; set; }
+        public AHelpTag? Tag { get; } // ADT-Tweak
 
         public AHelpMessageParams(
             string username,
@@ -902,7 +1050,8 @@ namespace Content.Server.Administration.Systems
             bool playedSound,
             bool adminOnly = false,
             bool noReceivers = false,
-            string? icon = null)
+            string? icon = null,
+            AHelpTag? tag = null) // ADT-Tweak
         {
             Username = username;
             Message = message;
@@ -913,6 +1062,7 @@ namespace Content.Server.Administration.Systems
             AdminOnly = adminOnly;
             NoReceivers = noReceivers;
             Icon = icon;
+            Tag = tag; // ADT-Tweak
         }
     }
 

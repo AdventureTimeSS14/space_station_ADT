@@ -109,8 +109,6 @@ public sealed partial class CargoSystem
         GetFreeCargoPallets(EntityUid gridUid,
             List<(EntityUid Entity, CargoPalletComponent Component, TransformComponent Transform)> pallets)
     {
-        _setEnts.Clear();
-
         List<(EntityUid Entity, CargoPalletComponent Component, TransformComponent Transform)> outList = new();
 
         foreach (var pallet in pallets)
@@ -140,6 +138,8 @@ public sealed partial class CargoSystem
         var ev = new EntitySoldEvent(toSell, station);
         RaiseLocalEvent(ref ev);
 
+        AdtRegisterSale(gridUid, station, goods); // ADT-Tweak
+
         foreach (var ent in toSell)
         {
             Del(ent);
@@ -150,8 +150,14 @@ public sealed partial class CargoSystem
 
     private void GetPalletGoods(EntityUid gridUid, out HashSet<EntityUid> toSell,  out HashSet<(EntityUid, OverrideSellComponent?, double)> goods)
     {
+        AdtResetBountyPricing(); // ADT-Tweak
+        AdtPreparePromotionDeliveries(gridUid); // ADT-Tweak
         goods = new HashSet<(EntityUid, OverrideSellComponent?, double)>();
         toSell = new HashSet<EntityUid>();
+
+        // ADT-Economy: сбор партии в два прохода — сначала кандидаты с базовой ценой,
+        // затем рыночный хук оценивает партию целиком (размер партии влияет на цену)
+        List<(EntityUid Ent, OverrideSellComponent? Sell, double Price)> pending = new();
 
         foreach (var (palletUid, _, _) in GetCargoPallets(gridUid, BuySellType.Sell))
         {
@@ -180,16 +186,31 @@ public sealed partial class CargoSystem
                     continue;
 
                 var price = _pricing.GetPrice(ent);
-                if (price == 0)
+                if (price == 0 && !AdtIsPromotionDelivery(ent)) // ADT-Tweak
                     continue;
+
                 toSell.Add(ent);
-                goods.Add((ent, CompOrNull<OverrideSellComponent>(ent), price));
+                pending.Add((ent, CompOrNull<OverrideSellComponent>(ent), price));
             }
+        }
+
+        AdtAdjustMarketPrices(gridUid, pending); // ADT-Economy
+        AdtPricePromotionDeliveries(pending); // ADT-Tweak
+        AdtClearPromotionDeliveries(); // ADT-Tweak
+
+        foreach (var (ent, sell, price) in pending)
+        {
+            goods.Add((ent, sell, price));
         }
     }
 
     private bool CanSell(EntityUid uid)
     {
+        // ADT-Tweak start
+        if (AdtContainsMechPilot(uid) || !AdtCanSellMech(uid) || !AdtCanSellBounty(uid) ||
+            _adtPalletStation is { } station && AdtContainsInvalidMechManifest(uid, station))
+            return false;
+        // ADT-Tweak end
         if (_mobStateQuery.HasComponent(uid))
         {
             return false;
@@ -202,7 +223,7 @@ public sealed partial class CargoSystem
         var children = xform.ChildEnumerator;
         while (children.MoveNext(out var child))
         {
-            if (complete && bountyEntities.Contains(child))
+            if (complete && bountyEntities.Contains(child) && AdtCanSellMech(child)) // ADT-Tweak
                 continue;
 
             if (!CanSell(child))
@@ -231,20 +252,22 @@ public sealed partial class CargoSystem
         }
 
         //ADT-tweak-start
+        var owningStation = _station.GetOwningStation(uid);
         if (component.CurrencyProto != null)
         {
             var stackPrototype = ProtoMan.Index<StackPrototype>(component.CurrencyProto);
-            if (SellPallets(gridUid, gridUid, out var goodsmy))
+            if (SellPallets(gridUid, owningStation ?? gridUid, out var currencyGoods))
             {
-                var totalprice = 0;
-                foreach (var (_, sellComponent, value) in goodsmy)
-                {
-                    Dictionary<ProtoId<CargoAccountPrototype>, double> distribution;
-                    totalprice += (int)Math.Round(value);
-                }
-                _stack.SpawnAtPosition(totalprice, stackPrototype, xform.Coordinates);
+                var totalPrice = 0;
+                foreach (var (_, _, value) in currencyGoods)
+                    totalPrice += (int) Math.Round(value);
+
+                _stack.SpawnAtPosition(totalPrice, stackPrototype, xform.Coordinates);
                 _audio.PlayPvs(ApproveSound, uid);
             }
+
+            UpdatePalletConsoleInterface(uid);
+            return;
         }
         //ADT-tweak-end
         if (_station.GetOwningStation(uid) is not { } station || !SellPallets(gridUid, station, out var goods) || !TryComp<StationBankAccountComponent>(station, out var bankAccount)) //ADT tweak

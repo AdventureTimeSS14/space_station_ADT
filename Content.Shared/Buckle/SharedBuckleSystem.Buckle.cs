@@ -141,7 +141,17 @@ public abstract partial class SharedBuckleSystem
 
         // ADT Vehicles start
         if (HasComp<ADTVehicleRiderComponent>(buckle.Owner) && HasComp<ADTVehicleComponent>(strapUid))
+        {
+            if (xform.LocalPosition.LengthSquared() <= 1e-5)
+                return;
+
+            _transform.SetLocalPositionNoLerp(buckle.Owner, Vector2.Zero, xform);
+
+            if (TryComp<PhysicsComponent>(buckle, out var riderPhysics))
+                _physics.ResetDynamics(buckle, riderPhysics);
+
             return;
+        }
         // ADT Vehicles end
 
         var delta = (xform.LocalPosition - strapComp.BuckleOffset).LengthSquared();

@@ -2,8 +2,8 @@
   id: ADT_Aspid
   mapName: 'Aspid'
   mapPath: /Maps/ADTMaps/ADTStations/adt_aspid.yml
-  minPlayers: 20
-  maxPlayers: 40
+  minPlayers: 35
+  maxPlayers: 60
   stations:
     ADT_Aspid:
       stationProto: StandardNanotrasenStation
@@ -43,6 +43,7 @@
             ChiefMedicalOfficer: [ 1, 1 ]
             MedicalDoctor: [ 3, 4 ]
             Chemist: [ 2, 2 ]
+            ADTVirologist: [ 2, 2 ]
             MedicalIntern: [ 2, 2 ]
             Paramedic: [ 1, 2 ]
             ADTPathologist: [ 1, 1 ] #ADT-Roles

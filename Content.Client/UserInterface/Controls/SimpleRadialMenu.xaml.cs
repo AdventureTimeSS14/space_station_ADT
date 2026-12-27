@@ -17,7 +17,11 @@ namespace Content.Client.UserInterface.Controls;
 [GenerateTypedNameReferences]
 public sealed partial class SimpleRadialMenu : RadialMenu
 {
+    static readonly private RadialMenuOptionComparer Comparer = new();
+
     private EntityUid? _attachMenuToEntity;
+
+    public Func<bool>? KeepOpenCondition; // ADT-Tweak
 
     [Dependency] private IClyde _clyde = default!;
     [Dependency] private IEntityManager _entManager = default!;
@@ -87,13 +91,13 @@ public sealed partial class SimpleRadialMenu : RadialMenu
         switch (models)
         {
             case RadialMenuOptionBase[] asArray:
-                Array.Sort(asArray, CompareByTooltip);
+                Array.Sort(asArray, Comparer);
                 return asArray;
             case List<RadialMenuOptionBase> asList:
-                asList.Sort(CompareByTooltip);
+                asList.Sort(Comparer);
                 return asList;
             default:
-                return models.OrderBy(x => x.ToolTip);
+                return models.Order(Comparer);
         }
     }
 
@@ -259,25 +263,20 @@ public sealed partial class SimpleRadialMenu : RadialMenu
         }
     }
 
-    private static int CompareByTooltip(RadialMenuOptionBase x, RadialMenuOptionBase y)
-    {
-        if (ReferenceEquals(x, y))
-            return 0;
-
-        if (y?.ToolTip is null)
-            return 1;
-
-        if (x?.ToolTip is null)
-            return -1;
-
-        return string.Compare(x.ToolTip, y.ToolTip, StringComparison.Ordinal);
-    }
-
     #region target entity tracking
 
     protected override void FrameUpdate(FrameEventArgs args)
     {
         base.FrameUpdate(args);
+
+        // ADT-Tweak-Start
+        if (KeepOpenCondition != null && !KeepOpenCondition())
+        {
+            UserInterfaceManager.DeferAction(Close); // Close() right here would modify the UI tree mid-iteration
+            return;
+        }
+        // ADT-Tweak-End
+
         if (_attachMenuToEntity != null)
         {
             UpdatePosition();
@@ -358,8 +357,17 @@ public sealed record RadialMenuEntityPrototypeIconSpecifier(EntProtoId ProtoId) 
 /// <summary> Container for common options for radial menu button. </summary>
 public abstract class RadialMenuOptionBase
 {
-    /// <summary> Tooltip to be displayed when button is hovered. </summary>
+    /// <summary>
+    /// Tooltip to be displayed when button is hovered.
+    /// Used for ordering if no order is given.
+    /// </summary>
     public string? ToolTip { get; init; }
+
+    /// <summary>
+    /// The relative order of the option in the menu.
+    /// Lower values will be placed before higher values, and any null values will be ordered after.
+    /// </summary>
+    public int? Order { get; init; }
 
     /// <summary>
     /// Color for button background.

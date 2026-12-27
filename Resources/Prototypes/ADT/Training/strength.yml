@@ -1,0 +1,91 @@
+- type: strengthLevel
+  id: ADTStrengthWeak
+  level: 1
+  next: ADTStrengthNormal
+  pointsToNext: 20
+  examine: strength-examine-weak
+  meleeDamage:
+    coefficients:
+      Blunt: 0.85
+      Slash: 0.95
+      Piercing: 0.95
+  pullDensityMultiplier: 1.2
+  breakoutTimeMultiplier: 1.25
+  hungerMultiplier: 0.8
+  staminaThresholdMultiplier: 0.95
+  grabEscapeMultiplier: 1.2
+
+- type: strengthLevel
+  id: ADTStrengthNormal
+  level: 2
+  previous: ADTStrengthWeak
+  next: ADTStrengthStrong
+  pointsToNext: 30
+
+- type: strengthLevel
+  id: ADTStrengthStrong
+  level: 3
+  previous: ADTStrengthNormal
+  next: ADTStrengthIdeal
+  pointsToNext: 45
+  examine: strength-examine-strong
+  meleeDamage:
+    coefficients:
+      Blunt: 1.15
+      Slash: 1.05
+      Piercing: 1.05
+  pullDensityMultiplier: 0.75
+  breakoutTimeMultiplier: 0.75
+  hungerMultiplier: 1.15
+  staminaThresholdMultiplier: 1.1
+  grabEscapeMultiplier: 0.85
+
+- type: strengthLevel
+  id: ADTStrengthIdeal
+  level: 4
+  previous: ADTStrengthStrong
+  next: ADTStrengthSuperhuman
+  pointsToNext: 65
+  examine: strength-examine-ideal
+  meleeDamage:
+    coefficients:
+      Blunt: 1.25
+      Slash: 1.1
+      Piercing: 1.1
+  pullDensityMultiplier: 0.5
+  breakoutTimeMultiplier: 0.67
+  hungerMultiplier: 1.25
+  staminaThresholdMultiplier: 1.2
+  grabEscapeMultiplier: 0.7
+
+- type: strengthLevel
+  id: ADTStrengthSuperhuman
+  level: 5
+  previous: ADTStrengthIdeal
+  examine: strength-examine-superhuman
+  meleeDamage:
+    coefficients:
+      Blunt: 1.4
+      Slash: 1.15
+      Piercing: 1.15
+  pullDensityMultiplier: 0.2
+  breakoutTimeMultiplier: 0.5
+  hungerMultiplier: 1.4
+  staminaThresholdMultiplier: 1.3
+  grabEscapeMultiplier: 0.5
+
+- type: strengthModifier
+  id: ADTStrengthMartialArts
+  minLevel: ADTStrengthStrong
+  maxLevel: ADTStrengthSuperhuman
+
+- type: strengthModifier
+  id: ADTStrengthMartialArtsTemporary
+  minLevel: ADTStrengthStrong
+  maxLevel: ADTStrengthSuperhuman
+
+- type: strengthModifier
+  id: ADTStrengthVampireGargantua
+  minLevel: ADTStrengthSuperhuman
+  maxLevel: ADTStrengthSuperhuman
+  grantLevel: ADTStrengthSuperhuman

@@ -152,6 +152,8 @@
   - BaseSpeciesMobOrganic
   id: MobCelecern
   components:
+  - type: ADTBloodType
+    species: Celecern
   - type: Wagging
   - type: Speech
     speechSounds: Lizard
@@ -164,11 +166,6 @@
   - type: MovementSpeedModifier
     baseWalkSpeed : 2.6
     baseSprintSpeed : 4.7
-  - type: FootstepModifier
-    footstepSoundCollection:
-      collection: ADTCelecernFootstep
-      params:
-        variation: 0.125
   - type: Tag
     tags:
     - CanPilot
@@ -187,7 +184,7 @@
         Slash: 4
   - type: Temperature
     temperature: 310.15
-    specificHeat: 2760
+    specificHeat: 46
   - type: TemperatureDamage
     heatDamageThreshold: 363
     coldDamageThreshold: 250
@@ -202,11 +199,6 @@
       285: 0.8
       248: 0.6
       220: 0.4
-  - type: InteractionPopup
-    successChance: 1
-    interactSuccessString: hugging-success-generic
-    interactSuccessSound: /Audio/Effects/thudswoosh.ogg
-    messagePerceivedByOthers: hugging-success-generic-others
   - type: TypingIndicator
     proto: ADTcelecern
   - type: LanguageSpeaker
@@ -214,11 +206,6 @@
       GalacticCommon: Speak
       SolCommon: Speak
       Sondelun: Speak
-  - type: SizeAttributeWhitelist
-    tall: true
-    tallscale: 1.08
-    short: true
-    shortscale: 0.92
   - type: Puller
     needsHands: false
 
@@ -295,11 +282,23 @@
   id: ADTOrganCelecernLegRight
 
 - type: entity
-  parent: [ OrganBaseFootLeft, ADTOrganCelecernExternal ]
+  id: ADTOrganCelecernHoof
+  abstract: true
+  components:
+  - type: OrganGrantComponents
+    components:
+    - type: FootstepModifier
+      footstepSoundCollection:
+        collection: ADTCelecernFootstep
+        params:
+          variation: 0.125
+
+- type: entity
+  parent: [ OrganBaseFootLeft, ADTOrganCelecernExternal, ADTOrganCelecernHoof ]
   id: ADTOrganCelecernFootLeft
 
 - type: entity
-  parent: [ OrganBaseFootRight, ADTOrganCelecernExternal ]
+  parent: [ OrganBaseFootRight, ADTOrganCelecernExternal, ADTOrganCelecernHoof ]
   id: ADTOrganCelecernFootRight
 
 - type: entity

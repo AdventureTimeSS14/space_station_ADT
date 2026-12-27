@@ -31,7 +31,16 @@ job-name-ADTSpaceSecCommander = командир SPACE SEC
 job-name-ADTSpaceSecService = сотрудник SPACE SEC
 job-name-corrections-officer = надзиратель СБ
 ADTCorrectionsOfficer = надзиратель СБ
-job-name-cyborg = киборг
+
+# Centcom roles
+job-name-ADTCentcomOfficer = Офицер Центком
+job-name-ADTCentcomInspector = Ревизор Центком
+job-name-ADTCentcomOperator = Оператор Центком
+job-name-ADTInquisition = Инквизитор
+
+# DSO roles
+job-name-ADTSODOfficer = Офицер ДСО
+
 # Job titles
 cadet-space-sec = кадет SPACE SEC
 officer-space-sec = офицер SPACE SEC
@@ -62,6 +71,7 @@ job-name-practical-nurse = фельдшер
 job-name-resident = ординатор
 job-name-clinician = медик
 job-name-traumatologist = травматолог
+job-name-surgeon = хирург
 job-name-adt-doctor = доктор
 job-name-therapist = терапевт
 job-name-psychiatrist = психиатр

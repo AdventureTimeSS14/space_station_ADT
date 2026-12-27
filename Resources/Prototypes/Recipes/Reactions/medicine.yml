@@ -212,17 +212,19 @@
   products:
     Phalanximine: 3
 
-- type: reaction
-  id: Ambuzol
-  reactants:
-    Ultravasculine:
-      amount: 1
-    Mannitol:
-      amount: 2
-    Romerodone:
-      amount: 1
-  products:
-    Ambuzol: 4
+# ADT-Tweak-Start
+# - type: reaction
+#   id: Ambuzol
+#   reactants:
+#     Ultravasculine:
+#       amount: 1
+#     Mannitol:
+#       amount: 2
+#     Romerodone:
+#       amount: 1
+#   products:
+#     Ambuzol: 4
+# ADT-Tweak-End
 
 - type: reaction
   id: Synaptizine

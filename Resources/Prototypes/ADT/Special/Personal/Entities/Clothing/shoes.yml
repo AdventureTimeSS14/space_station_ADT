@@ -113,3 +113,113 @@
     sprite: ADT/Special/Personal/Illumy/brass_shoes.rsi
   - type: Clothing
     sprite: ADT/Special/Personal/Illumy/brass_shoes.rsi
+
+- type: entity
+  parent: ADTSponsorClothingShoesBase
+  id: ADTClothingShoesArbitratorBootsIllumy
+  name: arbitrator shoes
+  description: Black shoes with a small heel, made in a unified style with the rest of the outfit. Their firm sole makes a distinct sound with every step. It seems that this sound encourages you to think through your words in advance.
+  suffix: Sponsor, Unlumination
+  components:
+  - type: Sprite
+    sprite: ADT/Special/Personal/Illumy/arbitrator_boots.rsi
+  - type: Clothing
+    sprite: ADT/Special/Personal/Illumy/arbitrator_boots.rsi
+
+#Marksman
+- type: entity
+  parent: ADTSponsorClothingShoesBase
+  id: ADTClothingBootsMarksman
+  name: ботинки "Марксман"
+  description: Чёрные как смоль ботинки, способные перенести любые условия.
+  suffix: Personal, Marksman, DeadLament
+  components:
+  - type: Sprite
+    sprite: ADT/Special/Personal/Marksman/marksman_shoes.rsi
+    state: icon
+  - type: Clothing
+    sprite: ADT/Special/Personal/Marksman/marksman_shoes.rsi
+
+#IronLotus
+- type: entity
+  parent: ADTSponsorClothingShoesBase
+  id: ADTClothingShoesIronLotus
+  name: туфли "Железный лотус"
+  description: Стильные туфли, подчёркивающие официальный статус и деловой вид.
+  suffix: Personal, IronLotus, DeadLament
+  components:
+  - type: Sprite
+    sprite: ADT/Special/Personal/IronLotus/iron_lotus_shoes.rsi
+    state: icon
+  - type: Clothing
+    sprite: ADT/Special/Personal/IronLotus/iron_lotus_shoes.rsi
+
+#sad_boi1337
+- type: entity
+  parent: ADTSponsorClothingShoesBase
+  id: ADTClothingShoesSadBoiBangages
+  name: old bandages
+  description: old bandages
+  suffix: Personal, sad_boi1337
+  components:
+  - type: Sprite
+    sprite: ADT/Special/Personal/SadBoi1337/old_bandages.rsi
+  - type: Clothing
+    sprite: ADT/Special/Personal/SadBoi1337/old_bandages.rsi
+    slots: [FEET, gloves]
+
+- type: entity
+  parent: ADTSponsorClothingShoesBase
+  id: ADTClothingShoesSadBoiBoots
+  name: sadboi boots
+  description: sadboi boots
+  suffix: Personal, sad_boi1337
+  components:
+  - type: Sprite
+    sprite: ADT/Special/Personal/SadBoi1337/sadboi_boots.rsi
+  - type: Clothing
+    sprite: ADT/Special/Personal/SadBoi1337/sadboi_boots.rsi
+
+#Renkot
+- type: entity
+  parent: ADTSponsorClothingShoesBase
+  id: ADTClothingShoesRenkot
+  name: beak leg
+  description: beak leg
+  suffix: Personal, Renkot
+  components:
+  - type: Sprite
+    sprite: ADT/Special/Personal/Renkot/renkot_footarmor.rsi
+  - type: Clothing
+    sprite: ADT/Special/Personal/Renkot/renkot_footarmor.rsi
+
+#Glide
+- type: entity
+  parent: ADTSponsorClothingShoesBase
+  id: ADTClothingShoesGlide
+  name: superheroine’s red boots
+  description: Tall red boots with several fasteners. Judging by the scuffs on the soles, their wearer has to run much more often than fly.
+  suffix: Personal, Glide
+  components:
+  - type: Sprite
+    sprite: ADT/Special/Personal/Glide/Glide_shoes.rsi
+    state: icon
+  - type: Clothing
+    sprite: ADT/Special/Personal/Glide/Glide_shoes.rsi
+
+#Cyrex5386
+- type: entity
+  parent: ADTSponsorClothingShoesBase
+  id: ADTClothingShoesNikoCyrex5386
+  name: memorable boots
+  description: Durable and reliable boots that have been through a lot, endured hardships and misfortunes, but still serve faithfully.
+  suffix: Personal, Cyrex5386
+  components:
+  - type: Sprite
+    sprite: ADT/Special/Personal/Cyrex5386/boots.rsi
+    state: icon
+  - type: Clothing
+    sprite: ADT/Special/Personal/Cyrex5386/boots.rsi
+  - type: Tag
+    tags:
+    - ADTNikoCyrex5386

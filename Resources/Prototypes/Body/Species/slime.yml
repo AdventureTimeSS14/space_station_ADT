@@ -90,6 +90,9 @@
   id: MobSlimePerson
   name: Urist McWobble
   components:
+  - type: AddictionImmune # ADT-Tweak
+  - type: ADTBones # ADT-Tweak
+    canBreak: false
   # ADT-Tweak start
   - type: SoftCrit
     speedModifier: 0.45
@@ -105,6 +108,7 @@
     containers:
       storagebase: !type:Container
         ents: []
+  - type: ADTNoArmedExplosivesStorage # ADT-Tweak
   - type: UserInterface
     interfaces:
       enum.StorageUiKey.Key:
@@ -124,11 +128,6 @@
     languages:
       GalacticCommon: Speak
       Bubblish: Speak
-  - type: SizeAttributeWhitelist # Frontier
-    tall: true
-    tallscale: 1.05
-    short: true
-    shortscale: 0.95
   # ADT-Tweak end
   - type: Speech
     speechVerb: Slime
@@ -215,6 +214,10 @@
     allowedLayers:
     - Hair
     - FacialHair
+  - type: Strength
+    femaleBaseLevel: ADTStrengthNormal
+    maxLevel: ADTStrengthNormal
+    canTrain: false
   # ADT-Tweak end
 
 - type: entity

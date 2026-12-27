@@ -74,6 +74,11 @@ namespace Content.Server.Cargo.Systems
             if (!ent.Comp.AllowedGroups.Contains(product.Group))
                 return;
 
+            // ADT-Tweak start
+            if (!AdtCanOrderFromConsole(ent, stationUid.Value, product, args.User))
+                return;
+            // ADT-Tweak end
+
             var orderId = GenerateOrderId(orderDatabase);
             var data = new CargoOrderData(orderId, product, slip.OrderQuantity, slip.Requester, slip.Reason, slip.Account);
 
@@ -139,6 +144,11 @@ namespace Content.Server.Cargo.Systems
 
         private void OnApproveOrderMessage(EntityUid uid, CargoOrderConsoleComponent component, CargoConsoleApproveOrderMessage args)
         {
+            // ADT-Tweak start
+            if (!AdtIsOrderConsoleMessage(uid, args.UiKey))
+                return;
+            // ADT-Tweak end
+
             if (args.Actor is not { Valid: true } player)
                 return;
 
@@ -179,6 +189,11 @@ namespace Content.Server.Cargo.Systems
                 return;
             }
 
+            // ADT-Tweak start
+            if (!AdtCanOrderFromConsole((uid, component), station.Value, product, args.Actor)) // ADT-CargoContracts
+                return;
+            // ADT-Tweak end
+
             var amount = GetOutstandingOrderCount((station.Value, orderDatabase), order.Account);
             var capacity = orderDatabase.Capacity;
 
@@ -200,7 +215,7 @@ namespace Content.Server.Cargo.Systems
                 PlayDenySound(uid, component);
             }
 
-            var cost = product.Cost * order.OrderQuantity;
+            var cost = AdtOrderCost(station.Value, product, order.OrderQuantity); // ADT-Tweak
             var accountBalance = GetBalanceFromAccount((station.Value, bank), order.Account);
 
             // Not enough balance
@@ -259,6 +274,7 @@ namespace Content.Server.Cargo.Systems
 
             orderDatabase.Orders[component.Account].Remove(order);
             UpdateBankAccount((station.Value, bank), -cost, order.Account);
+            AdtRecordPurchase(station.Value, product, order.OrderQuantity); // ADT-Tweak
             UpdateOrders(station.Value);
         }
 
@@ -312,6 +328,11 @@ namespace Content.Server.Cargo.Systems
 
         private void OnRemoveOrderMessage(EntityUid uid, CargoOrderConsoleComponent component, CargoConsoleRemoveOrderMessage args)
         {
+            // ADT-Tweak start
+            if (!AdtIsOrderConsoleMessage(uid, args.UiKey))
+                return;
+            // ADT-Tweak end
+
             var station = _station.GetOwningStation(uid);
 
             if (component.Mode == CargoOrderConsoleMode.PrintSlip)
@@ -346,9 +367,9 @@ namespace Content.Server.Cargo.Systems
             msg.AddMarkupPermissive(Loc.GetString("cargo-acquisition-slip-body",
                 ("product", product.Name),
                 ("description", product.Description),
-                ("unit", product.Cost),
+                ("unit", AdtProductCost(product)), // ADT-Economy
                 ("amount", args.Amount),
-                ("cost", product.Cost * args.Amount),
+                ("cost", AdtProductCost(product) * args.Amount), // ADT-Economy
                 ("orderer", args.Requester),
                 ("reason", args.Reason)));
             _paperSystem.SetContent((label, paper), msg.ToMarkup());
@@ -363,6 +384,11 @@ namespace Content.Server.Cargo.Systems
 
         private void OnAddOrderMessage(EntityUid uid, CargoOrderConsoleComponent component, CargoConsoleAddOrderMessage args)
         {
+            // ADT-Tweak start
+            if (!AdtIsOrderConsoleMessage(uid, args.UiKey))
+                return;
+            // ADT-Tweak end
+
             if (args.Actor is not { Valid: true } player)
                 return;
 
@@ -385,6 +411,11 @@ namespace Content.Server.Cargo.Systems
 
             if (!GetAvailableProducts((uid, component)).Contains(args.CargoProductId))
                 return;
+
+            // ADT-Tweak start
+            if (!AdtCanOrderFromConsole((uid, component), stationUid.Value, product, args.Actor))
+                return;
+            // ADT-Tweak end
 
             if (component.Mode == CargoOrderConsoleMode.PrintSlip)
             {
@@ -425,8 +456,15 @@ namespace Content.Server.Cargo.Systems
             if (!TryComp<StationCargoOrderDatabaseComponent>(station, out var orderDatabase))
                 return;
 
+            // ADT-Tweak start
+            if (AdtTryUpdateOrderState((consoleUid, console), (station!.Value, orderDatabase)))
+                return;
+            // ADT-Tweak end
+
             if (_uiSystem.HasUi(consoleUid, CargoConsoleUiKey.Orders))
             {
+                var products = GetAvailableProducts((consoleUid, console)); // ADT-Tweak
+
                 _uiSystem.SetUiState(consoleUid,
                     CargoConsoleUiKey.Orders,
                     new CargoConsoleInterfaceState(
@@ -435,7 +473,10 @@ namespace Content.Server.Cargo.Systems
                     orderDatabase.Capacity,
                     GetNetEntity(station.Value),
                     RelevantOrders((station!.Value, orderDatabase), (consoleUid, console)),
-                    GetAvailableProducts((consoleUid, console))
+                    // ADT-Tweak start
+                    products,
+                    AdtProductCosts(station.Value, products)
+                    // ADT-Tweak end
                 ));
             }
         }

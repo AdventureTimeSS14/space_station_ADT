@@ -97,6 +97,7 @@ public sealed partial class EmergencyShuttleSystem
         SubscribeLocalEvent<EmergencyShuttleConsoleComponent, EmergencyShuttleRepealMessage>(OnEmergencyRepeal);
         SubscribeLocalEvent<EmergencyShuttleConsoleComponent, EmergencyShuttleRepealAllMessage>(OnEmergencyRepealAll);
         SubscribeLocalEvent<EmergencyShuttleConsoleComponent, GotEmaggedEvent>(OnEmagged); // Corvax-Hijack
+        InitializeHijack(); // ADT-Tweak
     }
 
     // Corvax-Hijack-Start
@@ -165,6 +166,11 @@ public sealed partial class EmergencyShuttleSystem
 
             while (dataQuery.MoveNext(out var stationUid, out var comp))
             {
+                // ADT-Tweak-Start
+                if (TryFtlHijackedShuttle(comp.EmergencyShuttle))
+                    continue;
+                // ADT-Tweak-End
+
                 if (!TryComp<ShuttleComponent>(comp.EmergencyShuttle, out var shuttle) ||
                     !TryComp<StationCentcommComponent>(stationUid, out var centcomm))
                 {
@@ -219,9 +225,9 @@ public sealed partial class EmergencyShuttleSystem
         if (!ShuttlesLeft && _consoleAccumulator <= 0f)
         {
             ShuttlesLeft = true;
-            _chatSystem.DispatchGlobalAnnouncement(Loc.GetString("emergency-shuttle-left", ("transitTime", $"{TransitTime:0}")));
+            _chatSystem.DispatchGlobalAnnouncement(Loc.GetString(IsEmergencyShuttleHijacked() ? "adt-shuttle-hijack-left" : "emergency-shuttle-left", ("transitTime", $"{TransitTime:0}"))); // ADT-Tweak
 
-            Timer.Spawn((int)(TransitTime * 1000) + _bufferTime.Milliseconds, () => _roundEnd.EndRound(), _roundEndCancelToken?.Token ?? default);
+            Timer.Spawn(GetRoundEndDelay(), () => _roundEnd.EndRound(), _roundEndCancelToken?.Token ?? default); // ADT-Tweak
         }
 
         // All the others.
@@ -339,6 +345,7 @@ public sealed partial class EmergencyShuttleSystem
 
     private void UpdateConsoleState(EntityUid uid, EmergencyShuttleConsoleComponent component)
     {
+        var hijack = GetConsoleHijack(uid); // ADT-Tweak
         var auths = new List<string>();
 
         foreach (var auth in component.AuthorizedEntities.Values)
@@ -355,6 +362,11 @@ public sealed partial class EmergencyShuttleSystem
                     EarlyLaunchTime = EarlyLaunchAuthorized ? _timing.CurTime + TimeSpan.FromSeconds(_consoleAccumulator) : null,
                     Authorizations = auths,
                     AuthorizationsRequired = component.AuthorizationsRequired,
+                    // ADT-Tweak-Start
+                    HijackStage = hijack?.Comp.Stage ?? 0,
+                    HijackStagesRequired = hijack?.Comp.StageAnnouncements.Count ?? 0,
+                    ArrivalTime = GetHijackArrivalTime(hijack),
+                    // ADT-Tweak-End
                 }
             );
     }

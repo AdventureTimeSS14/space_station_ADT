@@ -19,6 +19,9 @@
     - type: KravMaga
   - type: StealTarget
     stealGroup: ClothingHandsGlovesKravMaga
+  - type: ADTProjectileParry
+    parry:
+      catchChance: 0.6
 
 - type: entity
   parent: ClothingHandsChameleon

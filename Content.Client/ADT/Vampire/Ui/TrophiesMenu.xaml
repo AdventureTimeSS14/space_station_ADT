@@ -1,0 +1,26 @@
+<controls:FancyWindow x:Class="Content.Client.ADT.Vampire.Ui.TrophiesMenu"
+                      xmlns="https://spacestation14.io"
+                      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                      xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+                      Title="{Loc 'vampire-trophies-ui-title'}"
+                      MinSize="440 480"
+                      SetSize="480 640">
+    <ScrollContainer VerticalExpand="True" HScrollEnabled="False">
+        <BoxContainer Orientation="Vertical" HorizontalExpand="True" Margin="8">
+            <controls:StripeBack>
+                <Label Text="{Loc 'vampire-trophies-ui-trophies'}" StyleClasses="LabelHeading" HorizontalAlignment="Center" Margin="0 4"/>
+            </controls:StripeBack>
+            <GridContainer Name="OrganGrid" Columns="4" HorizontalExpand="True" Margin="0 6"/>
+
+            <controls:StripeBack>
+                <Label Text="{Loc 'vampire-trophies-ui-passives'}" StyleClasses="LabelHeading" HorizontalAlignment="Center" Margin="0 4"/>
+            </controls:StripeBack>
+            <BoxContainer Name="PassiveList" Orientation="Vertical" HorizontalExpand="True" Margin="4 6"/>
+
+            <controls:StripeBack>
+                <Label Text="{Loc 'vampire-trophies-ui-abilities'}" StyleClasses="LabelHeading" HorizontalAlignment="Center" Margin="0 4"/>
+            </controls:StripeBack>
+            <BoxContainer Name="AbilityList" Orientation="Vertical" HorizontalExpand="True" Margin="4 6"/>
+        </BoxContainer>
+    </ScrollContainer>
+</controls:FancyWindow>

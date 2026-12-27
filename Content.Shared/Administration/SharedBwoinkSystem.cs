@@ -4,6 +4,33 @@ using Robust.Shared.Serialization;
 
 namespace Content.Shared.Administration
 {
+    // ADT-Tweak start
+    public enum AHelpTag : byte
+    {
+        Other,
+        Complaint,
+        Question,
+        Event,
+        Raider,
+    }
+
+    public static class AHelpTagExtensions
+    {
+        public static string GetLocalizationKey(this AHelpTag tag)
+        {
+            return tag switch
+            {
+                AHelpTag.Other => "ahelp-user-type-tag-1",
+                AHelpTag.Complaint => "ahelp-user-type-tag-2",
+                AHelpTag.Question => "ahelp-user-type-tag-3",
+                AHelpTag.Event => "ahelp-user-type-tag-4",
+                AHelpTag.Raider => "ahelp-user-type-tag-5",
+                _ => "ahelp-user-type-tag-1",
+            };
+        }
+    }
+    // ADT-Tweak end
+
     public abstract class SharedBwoinkSystem : EntitySystem
     {
         // System users
@@ -38,7 +65,9 @@ namespace Content.Shared.Administration
 
             public readonly bool AdminOnly;
 
-            public BwoinkTextMessage(NetUserId userId, NetUserId trueSender, string text, DateTime? sentAt = default, bool playSound = true, bool adminOnly = false)
+            public AHelpTag? Tag { get; } // ADT-Tweak
+
+            public BwoinkTextMessage(NetUserId userId, NetUserId trueSender, string text, DateTime? sentAt = default, bool playSound = true, bool adminOnly = false, AHelpTag? tag = null) // ADT-Tweak
             {
                 SentAt = sentAt ?? DateTime.Now;
                 UserId = userId;
@@ -46,8 +75,29 @@ namespace Content.Shared.Administration
                 Text = text;
                 PlaySound = playSound;
                 AdminOnly = adminOnly;
+                Tag = tag; // ADT-Tweak
             }
         }
+
+        // ADT-Tweak start
+        [Serializable, NetSerializable]
+        public sealed class BwoinkTagChanged : EntityEventArgs
+        {
+            public NetUserId Channel { get; }
+            public AHelpTag? Tag { get; }
+
+            public BwoinkTagChanged(NetUserId channel, AHelpTag? tag)
+            {
+                Channel = channel;
+                Tag = tag;
+            }
+        }
+
+        [Serializable, NetSerializable]
+        public sealed class BwoinkTagsRequest : EntityEventArgs
+        {
+        }
+        // ADT-Tweak end
     }
 
     /// <summary>

@@ -3,6 +3,9 @@
   name: species-name-kobolt
   roundStart: true
   prototype: MobKobolt
+  minHeight: 0.8
+  maxHeight: 1.0587
+  baseHeight: 120
   defaultSkinTone: "#34a223"
   shortDesc: species-short-desc-kobalt
   dollPrototype: ADTAppearanceKobolt
@@ -19,6 +22,7 @@
   - Получают на 70% меньше урона кровотечением.
   special:
   - Имеют нестандартные возрастные рамки (Молодые 18-25, Зрелые 26-35, Старые 36-55).
+  - Изначально имеют слабое телосложение, слабо поддающееся тренировкам.
   cons:
   - Имеют пониженный запас здоровья (85 - крит, 180 - смерть).
   - Получают на 10% больше урона ушибами.

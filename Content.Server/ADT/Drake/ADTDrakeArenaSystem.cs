@@ -85,7 +85,9 @@ public sealed class ADTDrakeArenaSystem : EntitySystem
 
     public void StartArena(Entity<ADTDrakeComponent> ent, EntityUid? target)
     {
-        if (target is not { } victim || TerminatingOrDeleted(victim))
+        if (target is not { } victim
+            || TerminatingOrDeleted(victim)
+            || _transform.GetMapId(victim) != _transform.GetMapId(ent.Owner))
         {
             Finish(ent, false);
             return;

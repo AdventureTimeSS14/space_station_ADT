@@ -1,5 +1,6 @@
 - type: entity
   id: ADTMegaFaunaBubblegumShitSpawnOriginalPower
+  categories: [ HideSpawnMenu ]
   name: bubblegum
   suffix: Original Power
   description: bublbegum desc
@@ -42,13 +43,24 @@
       MeleeRange: !type:Single "1.8"
       MeleeMissChance: !type:Single "0"
     rootTask:
-      task: ADTBubblegumCompound
+      task: ADTMegafaunaCompound
   - type: Megafauna
   - type: ADTBossMusic
     music: ADTBossMusicBubblegum
   - type: ArmorPenetration
     penetration: 0.5
   - type: Bubblegum
+  - type: ADTMegafaunaAI
+    decisionInterval: 0
+    rangedWhenAdjacent: true
+    targetAggressor: false
+    handleMelee: false
+    actions:
+    - ActionADTBubblegumTripleCharge
+    - ActionADTBubblegumHallucinationCharge
+    - ActionADTBubblegumSurround
+    - ActionADTBubblegumBloodWarp
+    - ActionADTBubblegumSummonNarsi
   - type: BubblegumTripleCharge
   - type: BubblegumHallucinationCharge
   - type: BubblegumSurround

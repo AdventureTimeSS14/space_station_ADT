@@ -194,6 +194,10 @@
   id: MobShadekin
   name: Урист МакСумеречник
   components:
+  - type: ADTBloodType
+    species: Shadekin
+  - type: OrganTrauma
+    flashEyesDamage: 0.65
   - type: OnGhostAttemtpDamage # При суициде будет нормально наносится урон не удушением а кровотечением.
   - type: Butcherable
     spawned:
@@ -216,6 +220,9 @@
       SoftCritical: ADTHumanSoftCritNoBreath
       Critical: HumanCrit
       Dead: HumanDead
+  - type: Strength
+    baseLevel: ADTStrengthWeak
+    maxLevel: ADTStrengthStrong
   - type: SoftCrit
     speedModifier: 0.40
   - type: SlowOnDamage
@@ -231,6 +238,7 @@
       types:
         Blunt: 1 # В секунду.
   - type: Bloodstream
+    maxBleedAmount: 6
     bloodReferenceSolution:
       reagents:
       - ReagentId: ShadekinBlood
@@ -245,7 +253,7 @@
           -0.25
   - type: Temperature
     temperature: 310.15
-    specificHeat: 2760
+    specificHeat: 46
   - type: TemperatureDamage
     heatDamageThreshold: 330
     coldDamageThreshold: 230
@@ -286,11 +294,6 @@
   - type: Shadekin
   - type: Vocal
     emoteSounds: MaleShadekin
-  - type: InteractionPopup
-    successChance: 1
-    interactSuccessString: petting-success-soft-floofy
-    interactSuccessSound: /Audio/Effects/thudswoosh.ogg
-    messagePerceivedByOthers: petting-success-soft-floofy-others
   - type: MovementSpeedModifier
     baseWalkSpeed : 2.5
     baseSprintSpeed : 4.5
@@ -309,11 +312,6 @@
     languages:
       GalacticCommon: Speak
       Mar: Speak
-  - type: SizeAttributeWhitelist # Frontier
-    tall: true
-    tallscale: 1
-    short: true
-    shortscale: 0.85
   - type: Tag
     tags:
     - CanPilot

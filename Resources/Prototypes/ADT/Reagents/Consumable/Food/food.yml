@@ -16,3 +16,41 @@
       - !type:AdjustReagent
         reagent: Nutriment
         amount: 0.2
+
+- type: reagent
+  id: ADTHoney
+  name: reagent-name-adt-honey
+  group: Foods
+  desc: reagent-desc-adt-honey
+  physicalDesc: reagent-physical-desc-gloopy
+  flavor: honey
+  color: "#e8a628"
+  recognizable: true
+  metabolisms:
+    Digestion:
+      effects:
+      - !type:AdjustReagent
+        reagent: Sugar
+        amount: 0.4
+      - !type:AdjustReagent
+        reagent: Nutriment
+        amount: 0.2
+
+- type: reagent
+  id: ADTNutrientMixture
+  name: reagent-name-adt-nutrient-mixture
+  group: Foods
+  desc: reagent-desc-adt-nutrient-mixture
+  physicalDesc: reagent-physical-desc-translucent
+  flavor: nutriment
+  color: "#e6c46a"
+  metabolisms:
+    Digestion:
+      effects:
+      - !type:Satiate
+        satiationType: Hunger
+        factor: 7.5
+      - !type:ModifyStatusEffect
+        effectProto: ADTStatusEffectTrainingBoost
+        type: Add
+        time: 3

@@ -1,0 +1,59 @@
+- files: ["blood_squelch.ogg"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Taken from Paradise Station (sound/effects/squelch1.ogg), converted to mono and normalized"
+  source: "https://github.com/ss220-space/Paradise/blob/master220/sound/effects/squelch1.ogg"
+
+- files: ["bite_crunch.ogg"]
+  license: "CC0-1.0"
+  copyright: "DeathCrunch Gore SFX Blood and Bone by AKkingStudio, converted to mono and normalized"
+  source: "https://freesound.org/people/AKkingStudio/sounds/784768/"
+
+- files: ["bite_flesh.ogg"]
+  license: "CC0-1.0"
+  copyright: "Pound of Flesh 2 by magnuswaker, converted to mono and normalized"
+  source: "https://freesound.org/people/magnuswaker/sounds/528263/"
+
+- files: ["snare_trigger.ogg"]
+  license: "CC0-1.0"
+  copyright: "Trap Springing Shut by qubodup, converted to mono and normalized"
+  source: "https://freesound.org/people/qubodup/sounds/752070/"
+
+- files: ["snare_place.ogg"]
+  license: "CC0-1.0"
+  copyright: "SFX_Spell_WhisperedShort-04 by Wavewire, converted to mono and normalized"
+  source: "https://freesound.org/people/Wavewire/sounds/837459/"
+
+- files: ["cloak_on.ogg"]
+  license: "CC0-1.0"
+  copyright: "Susurro conjuro by Sol5, converted to mono and normalized"
+  source: "https://freesound.org/people/Sol5/sounds/447092/"
+
+- files: ["cloak_off.ogg"]
+  license: "CC0-1.0"
+  copyright: "Puff of Smoke by qubodup, converted to mono and normalized"
+  source: "https://freesound.org/people/qubodup/sounds/714257/"
+
+- files: ["shadow_step.ogg"]
+  license: "CC0-1.0"
+  copyright: "Teleport - darker by GameAudio, converted to mono and normalized"
+  source: "https://freesound.org/people/GameAudio/sounds/220205/"
+
+- files: ["rejuvenate.ogg"]
+  license: "CC0-1.0"
+  copyright: "Heal - Rpg by colorsCrimsonTears, converted to mono and normalized"
+  source: "https://freesound.org/people/colorsCrimsonTears/sounds/562292/"
+
+- files: ["clone_summon.ogg"]
+  license: "CC0-1.0"
+  copyright: "Magic Spell 05 Remastered by LilMati, converted to mono and normalized"
+  source: "https://freesound.org/people/LilMati/sounds/659762/"
+
+- files: ["claw_slash1.ogg"]
+  license: "CC0-1.0"
+  copyright: "slashkut.wav by Abyssmal, converted to mono and normalized"
+  source: "https://freesound.org/people/Abyssmal/sounds/35213/"
+
+- files: ["claw_slash2.ogg"]
+  license: "CC0-1.0"
+  copyright: "Deep Cut / Slash / Gash by SypherZent, converted to mono and normalized"
+  source: "https://freesound.org/people/SypherZent/sounds/420674/"

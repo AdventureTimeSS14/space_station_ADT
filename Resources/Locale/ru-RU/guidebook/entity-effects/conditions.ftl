@@ -1,46 +1,46 @@
 entity-condition-guidebook-total-damage =
     { $max ->
-        [2147483648] тело имеет по крайней мере { NATURALFIXED($min, 2) } общего урона
+        [2147483648] общий урон от { NATURALFIXED($min, 2) }
        *[other]
             { $min ->
-                [0] тело имеет не более { NATURALFIXED($max, 2) } общего урона
-               *[other] тело имеет между { NATURALFIXED($min, 2) } и { NATURALFIXED($max, 2) } общего урона
+                [0] общий урон до { NATURALFIXED($max, 2) }
+               *[other] общий урон от { NATURALFIXED($min, 2) } до { NATURALFIXED($max, 2) }
             }
     }
 entity-condition-guidebook-type-damage =
     { $max ->
-        [2147483648] тело имеет по крайней мере { NATURALFIXED($min, 2) } урона типа { $type }
+        [2147483648] урон типа { $type } от { NATURALFIXED($min, 2) }
        *[other]
             { $min ->
-                [0] тело имеет не более { NATURALFIXED($max, 2) } урона типа { $type }
-               *[other] тело имеет между { NATURALFIXED($min, 2) } и { NATURALFIXED($max, 2) } урона типа { $type }
+                [0] урон типа { $type } до { NATURALFIXED($max, 2) }
+               *[other] урон типа { $type } от { NATURALFIXED($min, 2) } до { NATURALFIXED($max, 2) }
             }
     }
 entity-condition-guidebook-group-damage =
     { $max ->
-        [2147483648] тело имеет по крайней мере { NATURALFIXED($min, 2) } урона группы { $type }
+        [2147483648] урон группы { $type } от { NATURALFIXED($min, 2) }
        *[other]
             { $min ->
-                [0] тело имеет не более { NATURALFIXED($max, 2) } урона группы { $type }
-               *[other] тело имеет между { NATURALFIXED($min, 2) } и { NATURALFIXED($max, 2) } урона группы { $type }
+                [0] урон группы { $type } до { NATURALFIXED($max, 2) }
+               *[other] урон группы { $type } от { NATURALFIXED($min, 2) } до { NATURALFIXED($max, 2) }
             }
     }
 entity-condition-guidebook-total-hunger =
     { $max ->
-        [2147483648] цель имеет по крайней мере { NATURALFIXED($min, 2) } общего голода
+        [2147483648] сытость от { NATURALFIXED($min, 2) }
        *[other]
             { $min ->
-                [0] цель имеет не более { NATURALFIXED($max, 2) } общего голода
-               *[other] цель имеет между  { NATURALFIXED($min, 2) } и { NATURALFIXED($max, 2) } общего голода
+                [0] сытость до { NATURALFIXED($max, 2) }
+               *[other] сытость от { NATURALFIXED($min, 2) } до { NATURALFIXED($max, 2) }
             }
     }
 entity-condition-guidebook-reagent-threshold =
     { $max ->
-        [2147483648] в кровеносной системе имеется по крайней мере { NATURALFIXED($min, 2) } ед. { $reagent }
+        [2147483648] { $reagent } в организме от { NATURALFIXED($min, 2) } ед.
        *[other]
             { $min ->
-                [0] имеется не более { NATURALFIXED($max, 2) } ед. { $reagent }
-               *[other] имеет между { NATURALFIXED($min, 2) } ед. и { NATURALFIXED($max, 2) } ед. { $reagent }
+                [0] { $reagent } в организме до { NATURALFIXED($max, 2) } ед.
+               *[other] { $reagent } в организме от { NATURALFIXED($min, 2) } до { NATURALFIXED($max, 2) } ед.
             }
     }
 entity-condition-guidebook-mob-state-condition = пациент { $state }
@@ -48,30 +48,30 @@ entity-condition-guidebook-mob-state-alive = жив
 entity-condition-guidebook-mob-state-softcritical = в софт-крите
 entity-condition-guidebook-mob-state-critical = в крите
 entity-condition-guidebook-mob-state-dead = мёртв
-entity-condition-guidebook-job-condition = должность цели — { $job }
+entity-condition-guidebook-job-condition = должность цели { $job }
 entity-condition-guidebook-solution-temperature =
-    температура раствора составляет { $max ->
-        [2147483648] не менее { NATURALFIXED($min, 2) }k
+    { $max ->
+        [2147483648] температура раствора от { NATURALFIXED($min, 2) } K
        *[other]
             { $min ->
-                [0] не более { NATURALFIXED($max, 2) }k
-               *[other] между { NATURALFIXED($min, 2) }k и { NATURALFIXED($max, 2) }k
+                [0] температура раствора до { NATURALFIXED($max, 2) } K
+               *[other] температура раствора от { NATURALFIXED($min, 2) } до { NATURALFIXED($max, 2) } K
             }
     }
 entity-condition-guidebook-body-temperature =
-    температура тела составляет { $max ->
-        [2147483648] не менее { NATURALFIXED($min, 2) }k
+    { $max ->
+        [2147483648] температура тела от { NATURALFIXED($min, 2) } K
        *[other]
             { $min ->
-                [0] не более { NATURALFIXED($max, 2) }k
-               *[other] между { NATURALFIXED($min, 2) }k и { NATURALFIXED($max, 2) }k
+                [0] температура тела до { NATURALFIXED($max, 2) } K
+               *[other] температура тела от { NATURALFIXED($min, 2) } до { NATURALFIXED($max, 2) } K
             }
     }
 entity-condition-guidebook-organ-type =
-    метаболизирующий орган { $shouldhave ->
-        [true] это
-       *[false] это не
-    } { $name }
+    тип метаболизма { $shouldhave ->
+        [true] { $name }
+       *[false] не { $name }
+    }
 entity-condition-guidebook-has-tag =
     цель { $invert ->
         [true] не имеет
@@ -90,11 +90,11 @@ entity-effect-condition-guidebook-internals =
     }
 entity-condition-guidebook-total-satiation =
     { $max ->
-        [2147483648] цель имеет по крайней мере { NATURALFIXED($min, 2) } общего показателя «{ $type }»
+        [2147483648] показатель «{ $type }» от { NATURALFIXED($min, 2) }
        *[other]
             { $min ->
-                [0] цель имеет не более { NATURALFIXED($max, 2) } общего показателя «{ $type }»
-               *[other] цель имеет от { NATURALFIXED($min, 2) } до { NATURALFIXED($max, 2) } общего показателя «{ $type }»
+                [0] показатель «{ $type }» до { NATURALFIXED($max, 2) }
+               *[other] показатель «{ $type }» от { NATURALFIXED($min, 2) } до { NATURALFIXED($max, 2) }
             }
     }
 entity-condition-guidebook-internals =
@@ -102,3 +102,6 @@ entity-condition-guidebook-internals =
         [true] использует дыхательную систему
        *[false] дышит воздухом из атмосферы
     }
+
+entity-condition-guidebook-mouth-uncovered-condition =
+    у существа не закрыт рот

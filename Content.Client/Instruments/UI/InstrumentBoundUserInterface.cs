@@ -44,6 +44,11 @@ public sealed partial class InstrumentBoundUserInterface : BoundUserInterface
     {
         base.Open();
 
+        // ADT-Tweak-Start
+        if (TryOpenLegacyMenu())
+            return;
+        // ADT-Tweak-End
+
         _percussionLabel = _loc.GetString("instruments-component-channels-percussion-channel-name");
 
         var instrument = EntMan.GetComponent<InstrumentComponent>(Owner);
@@ -107,6 +112,7 @@ public sealed partial class InstrumentBoundUserInterface : BoundUserInterface
             entities.Add((EntMan.GetEntity(netEnt.Item1), netEnt.Item2));
         }
 
+        _legacyBandMenu?.Populate(entities); // ADT-Tweak
         _bandSource.Populate(entities);
     }
 
@@ -115,6 +121,8 @@ public sealed partial class InstrumentBoundUserInterface : BoundUserInterface
         base.Dispose(disposing);
         if (!disposing)
             return;
+
+        DisposeLegacyMenu(); // ADT-Tweak
 
         _fileSource.StartPlayingRequest -= OnStartPlayingRequest;
         _fileSource.StopPlayingRequest -= OnStopPlayingRequest;

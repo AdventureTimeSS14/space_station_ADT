@@ -50,3 +50,5 @@ lathe-category-shuttle-tile = Шаттл
 lathe-category-plastic-tile = Пластик
 lathe-category-precious-tile = Драгоценные
 lathe-category-industrial-tile = Промышленные
+# Books
+lathe-category-books = Книги

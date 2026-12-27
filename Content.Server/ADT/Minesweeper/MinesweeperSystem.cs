@@ -3,6 +3,7 @@ using Content.Shared.ADT.Minesweeper;
 using Content.Shared.Emag.Systems;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Random;
+using Robust.Shared.Timing;
 
 namespace Content.Server.ADT.Minesweeper;
 
@@ -13,6 +14,11 @@ public sealed partial class MinesweeperSystem : EntitySystem
     [Dependency] private ExplosionSystem _explosionSystem = default!;
     [Dependency] private EmagSystem _emagSystem = default!;
     [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private IGameTiming _timing = default!;
+
+    private const int MaxRecords = 100;
+    private const int MaxDifficultyLength = 32;
+    private const float MaxRecordTime = 3599f;
 
     public override void Initialize()
     {
@@ -63,6 +69,16 @@ public sealed partial class MinesweeperSystem : EntitySystem
 
     private void OnWinMessageReceived(EntityUid uid, MinesweeperComponent component, MinesweeperWinMessage msg)
     {
+        if (!TryStartResult(component))
+            return;
+
+        var difficulty = msg.Difficulty ?? string.Empty;
+        if (difficulty.Length > MaxDifficultyLength)
+            difficulty = difficulty[..MaxDifficultyLength];
+
+        var time = Math.Clamp(msg.TimeSeconds, 0f, MaxRecordTime);
+        var winner = Name(msg.Actor);
+
         // Проходим по всем сущностям с компонентом MinesweeperComponent
         // И при выйгрыше на одном из автоматов, передаём рекорд во все компоненты таких сущностей
         var query = _entityManager.EntityQueryEnumerator<MinesweeperComponent>();
@@ -70,10 +86,13 @@ public sealed partial class MinesweeperSystem : EntitySystem
         {
             comp.Records.Add(new MinesweeperRecord
             {
-                Difficulty = msg.Difficulty,
-                TimeSeconds = msg.TimeSeconds,
-                EntityName = msg.NameWin
+                Difficulty = difficulty,
+                TimeSeconds = time,
+                EntityName = winner,
             });
+
+            if (comp.Records.Count > MaxRecords)
+                comp.Records.RemoveAt(0);
 
             Dirty(ent, comp);
         }
@@ -82,6 +101,15 @@ public sealed partial class MinesweeperSystem : EntitySystem
 
         if (component.SoundWin != null)
             _sharedAudioSystem.PlayPvs(component.SoundWin, uid);
+    }
+
+    private bool TryStartResult(MinesweeperComponent component)
+    {
+        if (_timing.CurTime < component.NextResult)
+            return false;
+
+        component.NextResult = _timing.CurTime + component.ResultCooldown;
+        return true;
     }
 
     private void ProcessWin(EntityUid uid, MinesweeperComponent? arcade = null, TransformComponent? xform = null)
@@ -97,6 +125,9 @@ public sealed partial class MinesweeperSystem : EntitySystem
 
     private void OnLostMessageReceived(EntityUid uid, MinesweeperComponent component, MinesweeperLostMessage msg)
     {
+        if (!TryStartResult(component))
+            return;
+
         if (component.SoundLost != null)
             _sharedAudioSystem.PlayPvs(component.SoundLost, uid);
 

@@ -1,5 +1,5 @@
 - type: entity
-  parent: BoxCardboard
+  parent: ADTBoxCardboardEmergencyBase # ADT-Tweak
   id: BoxSurvival
   name: survival box
   description: It's a box with basic internals inside.
@@ -45,7 +45,7 @@
     localizedLabel: reagent-name-nitrogen
 
 - type: entity
-  parent: BoxCardboard
+  parent: ADTBoxCardboardEmergencyBase # ADT-Tweak
   id: BoxSurvivalEngineering
   name: extended-capacity survival box
   description: It's a box with basic internals inside. This one is labelled to contain an extended-capacity tank.
@@ -92,7 +92,7 @@
 
 - type: entity
 
-  parent: BoxCardboard
+  parent: ADTBoxCardboardEmergencyBase # ADT-Tweak
   id: BoxSurvivalSecurity
   name: survival box
   description: It's a box with basic internals inside.
@@ -139,7 +139,7 @@
 
 - type: entity
 
-  parent: BoxCardboard
+  parent: ADTBoxCardboardEmergencyBase # ADT-Tweak
   id: BoxSurvivalMedical
   name: survival box
   description: It's a box with basic internals inside.
@@ -259,7 +259,7 @@
         - id: DrinkWaterBottleFull
         - id: SpaceMedipen # ADT-Tweak
 - type: entity
-  parent: BoxCardboard
+  parent: ADTBoxCardboardEmergencyBase # ADT-Tweak
   id: BoxSurvivalSyndicate
   name: extended-capacity survival box
   description: It's a box with basic internals inside. This one is labelled to contain an extended-capacity tank.
@@ -304,7 +304,7 @@
 
 
 - type: entity
-  parent: BoxCardboardSmall # Cannot fit 3x3 boxes into already-filled ERT backpacks.
+  parent: ADTBoxCardboardEmergencyBase # ADT-TweakSmall # Cannot fit 3x3 boxes into already-filled ERT backpacks.
   id: BoxSurvivalMilitaryDouble
   suffix: Military O2
   description: It's a box with basic internals inside. This one is labelled to contain an double extended-capacity tank.
@@ -341,7 +341,7 @@
     localizedLabel: reagent-name-nitrogen
 
 - type: entity
-  parent: BoxCardboardSmall
+  parent: ADTBoxCardboardEmergencyBase # ADT-TweakSmall
   id: BaseBoxSurvival
   abstract: true
   components:
@@ -352,7 +352,7 @@
     grid:
       - "0,0,1,2"
 - type: entity
-  parent: BoxCardboard
+  parent: ADTBoxCardboardEmergencyBase # ADT-Tweak
   id: BoxSurvivalDeluxeExtended
   name: deluxe extended-capacity O2 survival box
   description: A deluxe survival box containing a breath mask, an extended-capacity emergency oxygen tank, an emergency medipen, an emergency flare, and a bit of food and water.

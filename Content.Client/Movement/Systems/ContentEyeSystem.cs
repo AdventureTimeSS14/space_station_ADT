@@ -1,3 +1,4 @@
+using Content.Shared.ADT.Prediction; // ADT-Tweak
 using System.Numerics;
 using Content.Shared.Movement.Components;
 using Content.Shared.Movement.Systems;
@@ -8,6 +9,7 @@ namespace Content.Client.Movement.Systems;
 public sealed partial class ContentEyeSystem : SharedContentEyeSystem
 {
     [Dependency] private IPlayerManager _player = default!;
+    [Dependency] private SharedPredictionScopeSystem _predictionScope = default!; // ADT-Tweak
 
     public void RequestZoom(EntityUid uid, Vector2 zoom, bool ignoreLimit, bool scalePvs, ContentEyeComponent? content = null)
     {
@@ -56,7 +58,7 @@ public sealed partial class ContentEyeSystem : SharedContentEyeSystem
     public override void FrameUpdate(float frameTime)
     {
         base.FrameUpdate(frameTime);
-        var eyeEntities = AllEntityQuery<ContentEyeComponent, EyeComponent>();
+        var eyeEntities = _predictionScope.Query<ContentEyeComponent, EyeComponent>(); // ADT-Tweak
         while (eyeEntities.MoveNext(out var entity, out ContentEyeComponent? contentComponent, out EyeComponent? eyeComponent))
         {
             UpdateEyeOffset((entity, eyeComponent));
@@ -67,7 +69,7 @@ public sealed partial class ContentEyeSystem : SharedContentEyeSystem
     {
         base.Update(frameTime);
         // TODO: Ideally we wouldn't want this to run in both FrameUpdate and Update, but we kind of have to since the visual update happens in FrameUpdate, but interaction update happens in Update. It's a workaround and a better solution should be found.
-        var eyeEntities = AllEntityQuery<ContentEyeComponent, EyeComponent>();
+        var eyeEntities = _predictionScope.Query<ContentEyeComponent, EyeComponent>(); // ADT-Tweak
         while (eyeEntities.MoveNext(out var entity, out ContentEyeComponent? contentComponent, out EyeComponent? eyeComponent))
         {
             UpdateEyeOffset((entity, eyeComponent));

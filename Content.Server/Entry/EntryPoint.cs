@@ -39,8 +39,12 @@ using Robust.Shared.Serialization;
 using Robust.Shared.Timing;
 using Robust.Shared.Utility;
 using Content.Server.ADT.Antag;
+using Content.Server.ADT.Discord.Chat;
 using Content.Server.ADT.Export;
 using Content.Server.ADT.JoinQueue;
+using Content.Server.ADT.MapRotation;
+using Content.Server.ADT.PerfMetrics; // ADT-Tweak
+using Content.Server.ADT.PresetRotation;
 using Content.Shared.Emp;
 
 namespace Content.Server.Entry
@@ -54,6 +58,7 @@ namespace Content.Server.Entry
         [Dependency] private ContentLocalizationManager _loc = default!;
         [Dependency] private ContentNetworkResourceManager _netResMan = default!;
         [Dependency] private DiscordChatLink _discordChatLink = default!;
+        [Dependency] private DiscordChatIdentityManager _discordChatIdentity = default!; // ADT-Tweak
         [Dependency] private DiscordLink _discordLink = default!;
         [Dependency] private EuiManager _euiManager = default!;
         [Dependency] private GhostKickManager _ghostKick = default!;
@@ -128,6 +133,7 @@ namespace Content.Server.Entry
             _log.GetSawmill("db.ef").Level = LogLevel.Info;
 
             _adminLog.Initialize();
+            IoCManager.Resolve<SponsorsManager>().Initialize(); // Corvax-Sponsors
             _connection.Initialize();
             _dbManager.Init();
             _preferences.Init();
@@ -144,11 +150,13 @@ namespace Content.Server.Entry
             _rateLimit.Initialize();
             IoCManager.Resolve<ExportManager>().Initialize(); // ADT-tweak: export
             IoCManager.Resolve<TTSManager>().Initialize(); // ADT-Tweak
-            IoCManager.Resolve<SponsorsManager>().Initialize(); // Corvax-Sponsors
             IoCManager.Resolve<Content.Server.ADT.Sponsors.SponsorManager>().Initialize(); // ADT-Tweak
+            IoCManager.Resolve<Content.Server.ADT.Drawing.PaintingWhitelistManager>().Initialize(); // ADT-Tweak
             IoCManager.Resolve<JoinQueueManager>().Initialize(); // Corvax-Queue
             IoCManager.Resolve<QueueGamesManager>().Initialize(); // ADT-Tweak: queue games
             IoCManager.Resolve<AntagRollBonusManager>().Initialize(); // ADT Antag roll bonus
+            IoCManager.Resolve<MapRotationManager>().Initialize(); // ADT-Tweak
+            IoCManager.Resolve<PresetRotationManager>().Initialize(); // ADT-Tweak
         }
 
         public override void PostInit()
@@ -178,6 +186,14 @@ namespace Content.Server.Entry
                 HealthChangeReagentsJsonGenerator.PublishJson(file);
                 file.Flush();
                 // Corvax-Wiki-End
+                // ADT-Tweak-Start
+                file = _res.UserData.OpenWriteText(resPath.WithName("gas_" + dest));
+                Content.Server.ADT.GuideGenerator.GasJsonGenerator.PublishJson(file);
+                file.Flush();
+                file = _res.UserData.OpenWriteText(resPath.WithName("gasreact_" + dest));
+                Content.Server.ADT.GuideGenerator.GasReactionJsonGenerator.PublishJson(file);
+                file.Flush();
+                // ADT-Tweak-End
                 Dependencies.Resolve<IBaseServer>().Shutdown("Data generation done");
                 return;
             }
@@ -185,6 +201,7 @@ namespace Content.Server.Entry
             _admin.Initialize();
             _afk.Initialize();
             _rules.Initialize();
+            _discordChatIdentity.Initialize(); // ADT-Tweak
             _discordLink.Initialize();
             _discordChatLink.Initialize();
             _euiManager.Initialize();
@@ -203,8 +220,20 @@ namespace Content.Server.Entry
 
             switch (level)
             {
+                // ADT-Tweak-Start
+                case ModUpdateLevel.PreEngine:
+                {
+                    if (_entSys.TryGetEntitySystem<PerfMetricsSystem>(out var perfMetrics))
+                        perfMetrics.BeginTick();
+                    break;
+                }
+                // ADT-Tweak-End
                 case ModUpdateLevel.PostEngine:
                 {
+                    // ADT-Tweak-Start
+                    if (_entSys.TryGetEntitySystem<PerfMetricsSystem>(out var perfMetrics))
+                        perfMetrics.EndTick();
+                    // ADT-Tweak-End
                     _euiManager.SendUpdates();
                     _voteManager.Update();
                     break;
@@ -215,6 +244,7 @@ namespace Content.Server.Entry
                     _playTimeTracking.Update();
                     _watchlistWebhookManager.Update();
                     _connection.Update();
+                    _discordChatIdentity.Update(); // ADT-Tweak
                     break;
             }
         }
@@ -234,6 +264,7 @@ namespace Content.Server.Entry
             // We don't care when or how this finishes, just spin the task off into the void.
             _ = _discordLink.Shutdown();
             _discordChatLink.Shutdown();
+            _discordChatIdentity.Shutdown(); // ADT-Tweak
         }
 
         private static void LoadConfigPresets(IConfigurationManager cfg, IResourceManager res, ISawmill sawmill)

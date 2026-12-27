@@ -44,13 +44,13 @@
   - !type:AddComponentSpecial
     components:
       - type: ADTTenCodeKnowledge
+      - type: SurgerySkill
 
 - type: startingGear
   id: ADTBlueShieldOfficerGear
   equipment:
     eyes: ADTClothingEyesGlassesBlueshield
     shoes: ClothingShoesBootsCombatFilled
-    belt: ADTClothingBeltMedicalSecurityFilled
     gloves: ClothingHandsGlovesCombat
     id: ADTBlueshieldOfficerPDA
     pocket1: ADTBlueshieldVoucher

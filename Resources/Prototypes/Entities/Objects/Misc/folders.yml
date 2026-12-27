@@ -523,6 +523,17 @@
   - type: Item
     sprite: Objects/Misc/qm_clipboard.rsi
     size: Normal
+  # ADT-Tweak start
+  - type: DeviceNetwork
+    deviceNetId: Wireless
+    receiveFrequencyId: BasicDevice
+  - type: WirelessNetworkConnection
+    range: 2000
+  - type: DeviceLinkSource
+    range: 2000
+    ports:
+      - OrderSender
+  # ADT-Tweak end
   - type: Clothing
     sprite: Objects/Misc/qm_clipboard.rsi
   - type: Storage
@@ -541,17 +552,20 @@
           - Write
   - type: CargoOrderConsole
     removeLimitAccess: [ "Quartermaster" ]
-  - type: RadioJobIconOverride # ADT-Tweak
+  # ADT-Tweak start
+  - type: ADTCargoOrderConsole
+  - type: RadioJobIconOverride
     iconId: JobIconCargoniator
   - type: ActivatableUI
     verbText: qm-clipboard-computer-verb-text
-    key: enum.CargoConsoleUiKey.Orders
+    key: enum.ADTCargoOrderConsoleUiKey.Key
   - type: UserInterface
     interfaces:
-      enum.CargoConsoleUiKey.Orders:
-        type: CargoOrderConsoleBoundUserInterface
+      enum.ADTCargoOrderConsoleUiKey.Key:
+        type: ADTCargoOrderConsoleBoundUserInterface
       enum.StorageUiKey.Key:
         type: StorageBoundUserInterface
+  # ADT-Tweak end
   - type: MeleeWeapon
     damage:
       types:

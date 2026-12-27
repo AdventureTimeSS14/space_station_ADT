@@ -8,6 +8,7 @@ using Content.Shared.Administration.Components;
 using Content.Shared.Administration.Logs;
 using Content.Shared.ADT.Implants;
 using Content.Shared.ADT.MartialArts;
+using Content.Shared.ADT.Utility;
 using Content.Shared.ADT.Weapons.Melee;
 using Content.Shared.CombatMode;
 using Content.Shared.Damage;
@@ -25,6 +26,7 @@ using Content.Shared.Interaction;
 using Content.Shared.Inventory;
 using Content.Shared.Inventory.VirtualItem;
 using Content.Shared.Item.ItemToggle.Components;
+using Content.Shared.Mech.Components;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Physics;
@@ -126,7 +128,7 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
 
     private void OnMeleeShotAttempted(EntityUid uid, MeleeWeaponComponent comp, ref ShotAttemptedEvent args)
     {
-        if (comp.NextAttack > Timing.CurTime)
+        if (comp.NextAttack > Timing.CurTime && comp.NextAttack > comp.SwapDelayEnd) // ADT-Tweak
             args.Cancel();
     }
 
@@ -160,10 +162,10 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
         if (attackRate.Equals(0f))
             return;
 
-        if (!component.ResetOnHandSelected)
+        if (!component.ResetOnHandSelected && !HasComp<GunComponent>(uid)) // ADT-Tweak
             return;
 
-        if (Paused(uid))
+        if (Paused(uid) || Timing.ApplyingState) // ADT-Tweak
             return;
 
         // If someone swaps to this weapon then reset its cd.
@@ -176,6 +178,14 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
         component.NextAttack = minimum;
         ResetUndamagedSwingsCount((uid, component));
         DirtyField(uid, component, nameof(MeleeWeaponComponent.NextAttack));
+
+        // ADT-Tweak-Start
+        if (component.ResetOnHandSelected)
+            return;
+
+        component.SwapDelayEnd = minimum;
+        DirtyField(uid, component, nameof(MeleeWeaponComponent.SwapDelayEnd));
+        // ADT-Tweak-End
     }
 
     private void OnGetBonusMeleeDamage(EntityUid uid, BonusMeleeDamageComponent component, ref GetMeleeDamageEvent args)
@@ -265,6 +275,11 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
 
         var ev = new GetMeleeDamageEvent(uid, new(component.Damage * Damageable.UniversalMeleeDamageModifier), new(), user, component.ResistanceBypass);
         RaiseLocalEvent(uid, ref ev);
+
+        // ADT-Tweak-Start
+        var userEv = new GetUserMeleeDamageEvent(uid, ev.Modifiers);
+        RaiseLocalEvent(user, ref userEv);
+        // ADT-Tweak-End
 
         return DamageSpecifier.ApplyModifierSets(ev.Damage, ev.Modifiers);
     }
@@ -433,7 +448,7 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
             return false;
 
         // ADT-Tweak-Start
-        if (attack is HeavyAttackEvent && HasComp<ADTNoWideAttackComponent>(weaponUid))
+        if (!attack.Coordinates.IsSafe() || attack is HeavyAttackEvent && HasComp<ADTNoWideAttackComponent>(weaponUid))
             return false;
         // ADT-Tweak-End
 
@@ -1080,8 +1095,14 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
     private void DoLungeAnimation(EntityUid user, EntityUid weapon, Angle angle, MapCoordinates coordinates, float length, string? animation)
     {
         // TODO: Assert that offset eyes are still okay.
-        if (!TryComp(user, out TransformComponent? userXform))
+        // ADT-Tweak-Start
+        var lungeOrigin = user;
+        if (TryComp<MechPilotComponent>(user, out var mechPilot))
+            lungeOrigin = mechPilot.Mech;
+
+        if (!TryComp(lungeOrigin, out TransformComponent? userXform))
             return;
+        // ADT-Tweak-End
 
         var invMatrix = TransformSystem.GetInvWorldMatrix(userXform);
         var localPos = Vector2.Transform(coordinates.Position, invMatrix);

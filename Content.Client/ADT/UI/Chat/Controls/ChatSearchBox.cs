@@ -1,7 +1,10 @@
+using System.Threading;
 using Robust.Client.UserInterface.Controls;
 using Robust.Client.UserInterface;
 using Robust.Shared.Input;
 using Robust.Client.Input;
+using Robust.Shared.Timing;
+using Timer = Robust.Shared.Timing.Timer;
 
 namespace Content.Client.ADT.UI.Chat.Controls;
 
@@ -10,12 +13,16 @@ public class ChatSearchBox : PanelContainer
 {
     public const string StyleClassChatSearchBox = "ChatSearchBox";
     public const string StyleClassChatSearchLineEdit = "ChatSearchLineEdit";
+    private const int SearchDebounce = 250;
 
     public event Action<string>? OnSearchChanged;
     public event Action? OnSearchClosed;
 
     public readonly LineEdit SearchInput;
     private readonly Button _closeButton;
+
+    private string _pendingQuery = string.Empty;
+    private CancellationTokenSource? _searchCancel;
 
     public string SearchText => SearchInput.Text;
 
@@ -63,7 +70,19 @@ public class ChatSearchBox : PanelContainer
 
     private void OnTextChanged(LineEdit.LineEditEventArgs args)
     {
-        OnSearchChanged?.Invoke(SearchInput.Text);
+        _pendingQuery = SearchInput.Text;
+
+        _searchCancel?.Cancel();
+        _searchCancel = new CancellationTokenSource();
+        var token = _searchCancel.Token;
+
+        Timer.Spawn(SearchDebounce, () =>
+        {
+            if (Disposed)
+                return;
+
+            OnSearchChanged?.Invoke(_pendingQuery);
+        }, token);
     }
 
     private void OnKeyBindDown(GUIBoundKeyEventArgs args)
@@ -83,8 +102,14 @@ public class ChatSearchBox : PanelContainer
         SearchInput.SelectionStart = SearchInput.Text.Length;
     }
 
+    public void CancelPendingSearch()
+    {
+        _searchCancel?.Cancel();
+    }
+
     public void Close()
     {
+        CancelPendingSearch();
         SearchInput.ReleaseKeyboardFocus();
         OnSearchClosed?.Invoke();
     }
@@ -96,6 +121,7 @@ public class ChatSearchBox : PanelContainer
             return;
         SearchInput.OnTextChanged -= OnTextChanged;
         SearchInput.OnKeyBindDown -= OnKeyBindDown;
+        _searchCancel?.Cancel();
     }
 }
 

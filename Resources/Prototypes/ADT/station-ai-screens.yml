@@ -511,8 +511,8 @@
       sprite: /Textures/ADT/Mobs/Silicon/ai-screen.rsi
       state: ai-hal9000
     Dead:
-      sprite: Mobs/Silicon/station_ai.rsi
-      state: ai_dead
+      sprite: /Textures/ADT/Mobs/Silicon/ai-screen.rsi
+      state: ai-hal9000-crash
 
 - type: stationAiCustomization
   id: Painter
@@ -523,8 +523,8 @@
       sprite: /Textures/ADT/Mobs/Silicon/ai-screen.rsi
       state: ai-painter
     Dead:
-      sprite: Mobs/Silicon/station_ai.rsi
-      state: ai_dead
+      sprite: /Textures/ADT/Mobs/Silicon/ai-screen.rsi
+      state: ai-painter-crash
 
 - type: stationAiCustomization
   id: Painter2
@@ -535,5 +535,149 @@
       sprite: /Textures/ADT/Mobs/Silicon/ai-screen.rsi
       state: ai-painter2
     Dead:
-      sprite: Mobs/Silicon/station_ai.rsi
-      state: ai_dead
+      sprite: /Textures/ADT/Mobs/Silicon/ai-screen.rsi
+      state: ai-painter-crash
+
+- type: stationAiCustomization
+  id: Badware
+  parent: StationAiIconBase
+  name: station-ai-icon-badware
+  layerData:
+    Occupied:
+      sprite: /Textures/ADT/Mobs/Silicon/ai-screen.rsi
+      state: ai-badware
+    Dead:
+      sprite: /Textures/ADT/Mobs/Silicon/ai-screen.rsi
+      state: ai-badware-crash
+
+- type: stationAiCustomization
+  id: Brain
+  parent: StationAiIconBase
+  name: station-ai-icon-brain
+  layerData:
+    Occupied:
+      sprite: /Textures/ADT/Mobs/Silicon/ai-screen.rsi
+      state: ai-brain
+    Dead:
+      sprite: /Textures/ADT/Mobs/Silicon/ai-screen.rsi
+      state: ai-brain-crash
+
+- type: stationAiCustomization
+  id: Cookietap
+  parent: StationAiIconBase
+  name: station-ai-icon-cookietap
+  layerData:
+    Occupied:
+      sprite: /Textures/ADT/Mobs/Silicon/ai-screen.rsi
+      state: ai-cookietap
+    Dead:
+      sprite: /Textures/ADT/Mobs/Silicon/ai-screen.rsi
+      state: ai-cookietap-crash
+
+- type: stationAiCustomization
+  id: Hamlet
+  parent: StationAiIconBase
+  name: station-ai-icon-hamlet
+  layerData:
+    Occupied:
+      sprite: /Textures/ADT/Mobs/Silicon/ai-screen.rsi
+      state: ai-hamlet
+    Dead:
+      sprite: /Textures/ADT/Mobs/Silicon/ai-screen.rsi
+      state: ai-hamlet-crash
+
+- type: stationAiCustomization
+  id: Jobbot
+  parent: StationAiIconBase
+  name: station-ai-icon-jobbot
+  layerData:
+    Occupied:
+      sprite: /Textures/ADT/Mobs/Silicon/ai-screen.rsi
+      state: ai-jobbot
+    Dead:
+      sprite: /Textures/ADT/Mobs/Silicon/ai-screen.rsi
+      state: ai-jobbot-crash
+
+- type: stationAiCustomization
+  id: Jx1dx1
+  parent: StationAiIconBase
+  name: station-ai-icon-jx1dx1
+  layerData:
+    Occupied:
+      sprite: /Textures/ADT/Mobs/Silicon/ai-screen.rsi
+      state: ai-jx1dx1
+    Dead:
+      sprite: /Textures/ADT/Mobs/Silicon/ai-screen.rsi
+      state: ai-jx1dx1-crash
+
+- type: stationAiCustomization
+  id: Navi
+  parent: StationAiIconBase
+  name: station-ai-icon-navi
+  layerData:
+    Occupied:
+      sprite: /Textures/ADT/Mobs/Silicon/ai-screen.rsi
+      state: ai-navi
+    Dead:
+      sprite: /Textures/ADT/Mobs/Silicon/ai-screen.rsi
+      state: ai-navi-crash
+
+- type: stationAiCustomization
+  id: OldAi
+  parent: StationAiIconBase
+  name: station-ai-icon-old-ai
+  layerData:
+    Occupied:
+      sprite: /Textures/ADT/Mobs/Silicon/ai-screen.rsi
+      state: ai-old_ai
+    Dead:
+      sprite: /Textures/ADT/Mobs/Silicon/ai-screen.rsi
+      state: ai-old_ai-crash
+
+- type: stationAiCustomization
+  id: P03
+  parent: StationAiIconBase
+  name: station-ai-icon-p03
+  layerData:
+    Occupied:
+      sprite: /Textures/ADT/Mobs/Silicon/ai-screen.rsi
+      state: ai-p03
+    Dead:
+      sprite: /Textures/ADT/Mobs/Silicon/ai-screen.rsi
+      state: ai-p03-crash
+
+- type: stationAiCustomization
+  id: Potato
+  parent: StationAiIconBase
+  name: station-ai-icon-potato
+  layerData:
+    Occupied:
+      sprite: /Textures/ADT/Mobs/Silicon/ai-screen.rsi
+      state: ai-potato
+    Dead:
+      sprite: /Textures/ADT/Mobs/Silicon/ai-screen.rsi
+      state: ai-potato-crash
+
+- type: stationAiCustomization
+  id: SailHuman
+  parent: StationAiIconBase
+  name: station-ai-icon-sail-human
+  layerData:
+    Occupied:
+      sprite: /Textures/ADT/Mobs/Silicon/ai-screen.rsi
+      state: ai-sail_human
+    Dead:
+      sprite: /Textures/ADT/Mobs/Silicon/ai-screen.rsi
+      state: ai-sail_human-crash
+
+- type: stationAiCustomization
+  id: YouIdiot
+  parent: StationAiIconBase
+  name: station-ai-icon-you-idiot
+  layerData:
+    Occupied:
+      sprite: /Textures/ADT/Mobs/Silicon/ai-screen.rsi
+      state: ai-you_idiot
+    Dead:
+      sprite: /Textures/ADT/Mobs/Silicon/ai-screen.rsi
+      state: ai-you_idiot-crash

@@ -250,8 +250,10 @@
             type: [ Drask ]
             inverted: false
           amount: 1
-        - !type:AdjustTemperature
-          amount: 80000 # Heats you up as it metabolizes necessitating constant cooling.
+        # ADT-Tweak-Start
+        # - !type:AdjustTemperature
+        #   amount: 80000 # Heats you up as it metabolizes necessitating constant cooling.
+        # ADT-Tweak-End
 - type: reagent
   id: Doxarubixadone
   name: reagent-name-doxarubixadone
@@ -267,7 +269,7 @@
         - !type:HealthChange
           conditions:
           - !type:TemperatureCondition
-            max: 273.15
+            max: 213.0 # ADT-Tweak
           damage:
             types:
              Cellular: -3 # ADT tweak
@@ -453,6 +455,11 @@
           min: 45
         reagent: Histamine
         amount: -5
+      # ADT-Tweak-Start
+      - !type:AdjustOrganDamage
+        category: Brain
+        amount: -0.05
+      # ADT-Tweak-End
       - !type:HealthChange
         conditions:
           # they gotta be in crit first
@@ -699,12 +706,12 @@
         conditions:
         - !type:TemperatureCondition
           max: 293.15
-        amount: 1000000 # thermal energy, not temperature!
+        amount: 100000 # thermal energy, not temperature! ADT-Tweak
       - !type:AdjustTemperature
         conditions:
         - !type:TemperatureCondition
           min: 293.15
-        amount: -1000000
+        amount: -10000 # ADT-Tweak
       - !type:PopupMessage
         type: Local
         visualType: Medium
@@ -867,18 +874,34 @@
   metabolisms:
     Bloodstream:
       effects:
-        - !type:CureZombieInfection
+        - !type:ADTCureDiseases # ADT-Tweak
+          disease: ADTDiseaseZombie # ADT-Tweak
           conditions:
             - !type:ReagentCondition
               reagent: Ambuzol
-              min: 15
+              min: 10 # ADT-Tweak
+        # ADT-Tweak-Start
+        - !type:ADTCureZombie
+          conditions:
+          - !type:ReagentCondition
+            reagent: Ambuzol
+            min: 10
+        # ADT-Tweak-End
     Digestion:
       effects:
-        - !type:CureZombieInfection
+        - !type:ADTCureDiseases # ADT-Tweak
+          disease: ADTDiseaseZombie # ADT-Tweak
           conditions:
             - !type:ReagentCondition
               reagent: Ambuzol
-              min: 15
+              min: 10 # ADT-Tweak
+        # ADT-Tweak-Start
+        - !type:ADTCureZombie
+          conditions:
+          - !type:ReagentCondition
+            reagent: Ambuzol
+            min: 10
+        # ADT-Tweak-End
 
 - type: reagent
   id: AmbuzolPlus
@@ -890,21 +913,50 @@
   color: "#1274b5"
   metabolisms:
     Bloodstream:
+      metabolismRate: 0.01 # ADT-Tweak
       effects:
-        - !type:CureZombieInfection
-          innoculate: true
+        - !type:ADTCureDiseases # ADT-Tweak
+          disease: ADTDiseaseZombie # ADT-Tweak
           conditions:
             - !type:ReagentCondition
               reagent: AmbuzolPlus
               min: 5
+        # ADT-Tweak-Start
+        - !type:ADTCureZombie
+          conditions:
+          - !type:ReagentCondition
+            reagent: AmbuzolPlus
+            min: 5
+        - !type:ModifyStatusEffect
+          effectProto: ADTStatusEffectZombieProtection
+          time: 1800
+          conditions:
+          - !type:ReagentCondition
+            reagent: AmbuzolPlus
+            min: 5
+        # ADT-Tweak-End
     Digestion:
       effects:
-      - !type:CureZombieInfection
-        innoculate: true
+      - !type:ADTCureDiseases # ADT-Tweak
+        disease: ADTDiseaseZombie # ADT-Tweak
         conditions:
         - !type:ReagentCondition
           reagent: AmbuzolPlus
           min: 5
+      # ADT-Tweak-Start
+      - !type:ADTCureZombie
+        conditions:
+        - !type:ReagentCondition
+          reagent: AmbuzolPlus
+          min: 5
+      - !type:ModifyStatusEffect
+        effectProto: ADTStatusEffectZombieProtection
+        time: 1800
+        conditions:
+        - !type:ReagentCondition
+          reagent: AmbuzolPlus
+          min: 5
+      # ADT-Tweak-End
 
 - type: reagent
   id: PulpedBananaPeel
@@ -930,16 +982,23 @@
   color: "#0064C8"
   metabolisms:
     Bloodstream:
+      metabolismRate: 0.15 # ADT-Tweak
       effects:
         - !type:Satiate
           satiationType: Thirst
-          factor: 6
+          factor: 2 # ADT-Tweak
         - !type:ModifyBloodLevel
           conditions:
           - !type:MetabolizerTypeCondition
             type: [ Drask ]
             inverted: true
-          amount: 6
+          amount: 0.17 # ADT-Tweak
+        # ADT-Tweak-Start
+        - !type:EvenHealthChange
+          damage:
+            Brute: -0.17
+            Burn: -0.17
+        # ADT-Tweak-End
 
 
 - type: reagent
@@ -1010,6 +1069,11 @@
         effectProto: StatusEffectSeeingRainbow
         time: 15.0
         type: Remove
+      # ADT-Tweak-Start
+      - !type:AdjustOrganDamage
+        category: Brain
+        amount: -0.25
+      # ADT-Tweak-End
 
 - type: reagent
   id: TranexamicAcid
@@ -1185,6 +1249,14 @@
     Bloodstream:
       effects:
       - !type:EyeDamage
+      # ADT-Tweak-Start
+      - !type:AdjustOrganDamage
+        category: Eyes
+        amount: -1
+      - !type:AdjustOrganDamage
+        category: Ears
+        amount: -0.4
+      # ADT-Tweak-End
 
 - type: reagent
   id: Cognizine
@@ -1439,6 +1511,11 @@
         factor: 3
       - !type:HealthChange
         conditions:
+        # ADT-Tweak start
+        - !type:MetabolizerTypeCondition
+          type: [ Vampire ]
+          inverted: true
+        # ADT-Tweak end
         damage:
           types:
             Blunt: -0.2
@@ -1447,6 +1524,44 @@
             Shock: -0.2
             Cold: -0.2
             Holy: -2 # ADT Tweak
+      # ADT-Tweak-Start
+      - !type:HealthChange
+        conditions:
+        - !type:ChaplainCondition
+        damage:
+          types:
+            Heat: -1
+            Radiation: -1
+            Caustic: -1
+            Poison: -1
+            Asphyxiation: -1
+            Bloodloss: -1
+            Blunt: -1
+            Slash: -1
+            Piercing: -1
+            Cellular: -1
+            Cold: -1
+            Shock: -1
+      - !type:ModifyBleed
+        amount: -1.5
+        conditions:
+        - !type:ChaplainCondition
+      - !type:CleanBloodstream
+        cleanseRate: 1
+        conditions:
+        - !type:ChaplainCondition
+      - !type:ADTCureDiseases
+        exceptions:
+        - ADTDiseaseZombie
+        conditions:
+        - !type:ChaplainCondition
+      - !type:ADTHolyDamage
+        amount: 2
+    Bloodstream:
+      effects:
+      - !type:ADTHolyDamage
+        amount: 2
+      # ADT-Tweak-End
   reactiveEffects:
     Extinguish:
       methods: [ Touch ]
@@ -1587,12 +1702,14 @@
   metabolisms:
     Bloodstream:
       effects:
-      - !type:AdjustTemperature
-        amount: 80000 # Heats you up as it metabolizes necessitating constant cooling.
+      # ADT-Tweak-Start
+      # - !type:AdjustTemperature
+      #   amount: 80000 # Heats you up as it metabolizes necessitating constant cooling.
+      # ADT-Tweak-End
       - !type:EvenHealthChange
         conditions:
         - !type:TemperatureCondition
-          max: 273.15
+          max: 213.0 # ADT-Tweak
         damage:
           Brute: -1.5 # ADT tweak 3 > 1.5
           Burn: -2 # ADT tweak 3 > 2
@@ -1637,6 +1754,11 @@
         visualType: Medium
         messages: [ "mannitol-effect-enlightened" ]
         probability: 0.2
+      # ADT-Tweak-Start
+      - !type:AdjustOrganDamage
+        category: Brain
+        amount: -1.5
+      # ADT-Tweak-End
 
 - type: reagent
   id: Psicodine
@@ -1732,6 +1854,9 @@
         effectProto: StatusEffectSeeingRainbow
         time: 10.0
         type: Remove
+      - !type:Antipsychotic # ADT-Tweak
+      - !type:ReduceHallucinations # ADT-Tweak
+        time: 20 # ADT-Tweak
       - !type:AdjustReagent
         reagent: Desoxyephedrine
         amount: -3.0

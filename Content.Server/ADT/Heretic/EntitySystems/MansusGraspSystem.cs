@@ -1,6 +1,7 @@
 //
 
 using System.Linq;
+using Content.Shared.ADT.Chaplain.Components;
 using Content.Shared.ADT.Heretic.Common;
 using Content.Server.Chat.Systems;
 using Content.Server.Heretic.Abilities;
@@ -118,7 +119,7 @@ public sealed class MansusGraspSystem : SharedMansusGraspSystem
             return;
         }
 
-        if (!_ability.TryMakeRustWall(target, (mind, heretic)))
+        if (!_ability.TryMakeRustWall(target, (mind, heretic), null, args.User))
             return;
 
         args.Handled = true;
@@ -145,7 +146,7 @@ public sealed class MansusGraspSystem : SharedMansusGraspSystem
             ResetDelay();
             InvokeGrasp(args.User, (uid, grasp));
 
-            _ability.MakeRustTile(gridUid, mapGrid, tileRef, comp.TileRune);
+            _ability.MakeRustTile(gridUid, mapGrid, tileRef, comp.TileRune, args.User);
         }
 
         void ResetDelay(float multiplier = 1f)
@@ -176,8 +177,10 @@ public sealed class MansusGraspSystem : SharedMansusGraspSystem
         {
             // only its own blades, for the Mansus infusion
             "Blade" => _tag.HasTag(target, "HereticBladeBlade"),
-            // knocks doors open
-            "Lock" => HasComp<DoorComponent>(target),
+            // knocks doors open, unlocks lockers, ejects mechs, clears access readers
+            "Lock" => HasComp<DoorComponent>(target)
+                       || HasComp<Content.Shared.Lock.LockComponent>(target)
+                       || HasComp<Content.Shared.Access.Components.AccessReaderComponent>(target),
             // rusts structures and kills station AI
             "Rust" => HasComp<StationAiHolderComponent>(target)
                       || HasComp<WallComponent>(target) || _tag.HasTag(target, "Catwalk")
@@ -188,6 +191,9 @@ public sealed class MansusGraspSystem : SharedMansusGraspSystem
 
     private bool GraspTarget(Entity<MansusGraspComponent> grasp, EntityUid user, EntityUid target)
     {
+        if (TryComp<ShadowCloakEntityComponent>(target, out var shadow) && shadow.User is { } shadowUser)
+            target = shadowUser;
+
         if (!_heretic.TryGetHereticComponent(user, out var hereticComp, out _))
         {
             QueueDel(grasp);
@@ -232,6 +238,9 @@ public sealed class MansusGraspSystem : SharedMansusGraspSystem
         // upgraded grasp
         if (!TryApplyGraspEffectAndMark(user, hereticComp, target, grasp, out var triggerGrasp))
             return false;
+
+        if (HasComp<ChaplainComponent>(target))
+            triggerGrasp = false;
 
         if (triggerGrasp && TryComp(target, out StatusEffectsComponent? status))
         {

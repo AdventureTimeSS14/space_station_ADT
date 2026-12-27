@@ -21,6 +21,8 @@
       200: Dead
   - type: ADTLavalandHumanResists
     reference: MobHuman
+  - type: Strength
+    femaleBaseLevel: ADTStrengthWeak
   # ADT-Tweak end
   - type: DamageVisuals
     thresholds: [ 10, 20, 30, 50, 70, 100 ]
@@ -77,12 +79,6 @@
       Extinguish: [ Touch ]
       Acidic: [Touch, Ingestion]
     reactions:
-    #ADT-Tweak=Start
-    - reagents: [Water, SpaceCleaner]
-      methods: [Touch]
-      effects:
-      - !type:WashStamp
-    #ADT-Tweak-End
     - reagents: [Water, SpaceCleaner]
       methods: [Touch]
       effects:
@@ -96,7 +92,6 @@
     - Adrenaline
     # ADT-Tweak start
     - Weakness
-    - ADTHallucinations
     - ADTStarvation
     # ADT-Tweak end
   - type: Identity
@@ -129,11 +124,14 @@
   - type: MindContainer
   - type: MindExaminable
   - type: CanEnterCryostorage
-  - type: InteractionPopup
-    successChance: 1
-    interactSuccessString: hugging-success-generic
-    interactSuccessSound: /Audio/Effects/thudswoosh.ogg
-    messagePerceivedByOthers: hugging-success-generic-others
+  # ADT-Tweak-Start
+  # - type: InteractionPopup
+  #   successChance: 1
+  #   interactSuccessString: hugging-success-generic
+  #   interactSuccessSound: /Audio/Effects/thudswoosh.ogg
+  #   messagePerceivedByOthers: hugging-success-generic-others
+  - type: HandEmotes
+  # ADT-Tweak-End
   - type: CanHostGuardian
   - type: NpcFactionMember
     factions:
@@ -204,6 +202,13 @@
   save: false
   components:
   # ADT-Tweak start
+  - type: OrganTrauma
+    hypoxiaBrainDamage: 0.1
+    poisonThreshold: 80
+    poisonOrganDamage: 0.1
+    radiationOrganDamage: 0.1
+    overdoseLiverDamage: 0.1
+    flashEyesDamage: 0.4
   - type: TryCatchBreath
     doAfterTime: 6
     trySound: /Audio/ADT/Alerts/CatchBreath/catch-breath-try.ogg
@@ -232,11 +237,11 @@
     - weight: 22
       popup: catch-breath-nothing
       sound: /Audio/ADT/Alerts/CatchBreath/catch-breath-nothing.ogg
-  - type: Absorbable
   - type: MobState
   - type: OfferItem
   - type: RadiationPopup
   - type: PickupHumans
+    handsRequired: 1
   - type: BloodCough
     postingSayDamage: blood-cough
   - type: TimeDespawnDamage
@@ -265,9 +270,11 @@
   - type: Fingerprint
   - type: Blindable
   - type: Temperature
+    specificHeat: 42 # ADT-Tweak
+    thermalConductivity: 100 # ADT-Tweak
   - type: TemperatureDamage
-    heatDamageThreshold: 316.15
-    coldDamageThreshold: 273.15
+    heatDamageThreshold: 325 # ADT-Tweak
+    coldDamageThreshold: 260 # ADT-Tweak
     coldDamage:
       types:
         Cold: 0.1 #per second, scales with temperature & other constants
@@ -299,6 +306,13 @@
     damageRecovery:
       types:
         Asphyxiation: -1.0
+  # ADT-Tweak-Start
+  - type: Bloodstream
+    bloodlossStages:
+      0.42: 20
+      0.62: 8
+      0.8: 2
+  # ADT-Tweak-End
   - type: FireVisuals
     alternateState: Standing
   - type: StunVisuals

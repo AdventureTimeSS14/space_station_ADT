@@ -1,0 +1,143 @@
+light_mode unshaded;
+
+uniform sampler2D SCREEN_TEXTURE;
+uniform highp vec2 origin;
+uniform highp vec2[8] history;
+uniform highp vec2 velocity;
+uniform highp float conceal;
+uniform highp float engage;
+uniform highp float ally;
+uniform highp float seed;
+uniform highp float texel;
+
+const highp float CELL = 4.5;
+const highp float MAX_LAG = 0.7;
+const highp float MAX_HOLD = 14.0;
+
+highp vec4 hash4(highp vec2 p) {
+    highp vec4 v = vec4(dot(p, vec2(127.1, 311.7)), dot(p, vec2(269.5, 183.3)), dot(p, vec2(419.2, 371.9)), dot(p, vec2(97.3, 251.1)));
+    return fract(sin(v + seed * 17.13) * 43758.5453);
+}
+
+highp vec4 hexCell(highp vec2 p) {
+    highp vec2 s = vec2(1.0, 1.7320508);
+    highp vec4 hc = floor(vec4(p, p - vec2(0.5, 1.0)) / s.xyxy) + 0.5;
+    highp vec4 h = vec4(p - hc.xy * s, p - (hc.zw + 0.5) * s);
+    if (dot(h.xy, h.xy) < dot(h.zw, h.zw))
+        return vec4(h.xy, hc.xy);
+    return vec4(h.zw, hc.zw + 0.5);
+}
+
+highp float hexEdge(highp vec2 local) {
+    highp vec2 a = abs(local);
+    return 0.5 - max(dot(a, vec2(0.5, 0.8660254)), a.x);
+}
+
+highp vec2 lagOffset(highp float lag) {
+    highp float f = clamp(lag, 0.0, MAX_LAG) * 10.0;
+    highp vec2 result = history[0];
+    for (int i = 0; i < 7; i++) {
+        result = mix(result, history[i + 1], clamp(f - float(i), 0.0, 1.0));
+    }
+    return result;
+}
+
+highp vec3 screenAt(highp vec2 px) {
+    return zTextureSpec(SCREEN_TEXTURE, px * SCREEN_PIXEL_SIZE).rgb;
+}
+
+highp vec3 unpremultiply(highp vec4 c) {
+    return c.rgb / max(c.a, 0.001);
+}
+
+void fragment() {
+    highp vec4 sprite = zTexture(UV);
+    if (sprite.a < 0.01) {
+        discard;
+    }
+
+    highp vec3 tint = vec3(0.46, 0.18, 0.66);
+    highp vec2 tps = TEXTURE_PIXEL_SIZE;
+    highp vec2 screenPx = SCREEN_UV / SCREEN_PIXEL_SIZE;
+    highp float ts = max(texel, 0.25);
+    highp vec2 local = (screenPx - origin) / ts;
+    highp vec3 body = unpremultiply(sprite);
+
+    highp vec2 inward = vec2(0.0);
+    highp float fill = 0.0;
+    for (int i = 0; i < 12; i++) {
+        highp float ang = float(i) * 0.5235988 + 0.2617994;
+        highp float rad = mod(float(i), 2.0) < 0.5 ? 2.0 : 3.5;
+        highp vec2 dir = vec2(cos(ang), sin(ang));
+        highp float a = texture2D(TEXTURE, UV + dir * rad * ts * tps).a;
+        inward += dir * a;
+        fill += a;
+    }
+    inward /= 12.0;
+    highp vec2 outward = -inward;
+    highp float rim = clamp((1.0 - fill / 12.0) * 1.6, 0.0, 1.0);
+
+    highp vec4 sx = zTexture(UV + vec2(tps.x * ts, 0.0));
+    highp vec4 sy = zTexture(UV + vec2(0.0, tps.y * ts));
+    highp float lum = zGrayscale(body);
+    highp vec2 relief = vec2(zGrayscale(unpremultiply(sx)) - lum, zGrayscale(unpremultiply(sy)) - lum) * step(0.5, sx.a) * step(0.5, sy.a);
+
+    highp vec4 cell = hexCell(local / CELL);
+    highp vec2 cellId = cell.zw;
+    highp float seamLine = 1.0 - step(0.1, hexEdge(cell.xy));
+    highp vec4 h = hash4(cellId);
+    highp vec4 tick = hash4(cellId + floor(TIME * 14.0 + h.y * 7.0));
+
+    highp float rawSpeed = length(velocity);
+    highp float moving = clamp(rawSpeed / ts / 110.0, 0.0, 1.0);
+    highp vec2 heading = rawSpeed > 0.01 ? velocity / rawSpeed : vec2(0.0);
+    highp float exposed = 1.0 - conceal;
+
+    highp float height = clamp((local.y + 16.0) / 32.0, 0.0, 1.0);
+    highp float order = (1.0 - height) * 0.7 + h.x * 0.3;
+    highp float progress = engage * 1.4 - 0.1;
+    highp float transit = step(0.001, engage) * step(engage, 0.999);
+    highp float covered = step(order, progress);
+    highp float unsettled = covered * (1.0 - clamp((progress - order) / 0.3, 0.0, 1.0)) * transit;
+    highp float ahead = clamp(1.0 - (order - progress) / 0.12, 0.0, 1.0) * (1.0 - covered) * transit;
+
+    highp float period = mix(0.22, 0.5, h.z);
+    highp float sweep = dot(local, heading) / 40.0;
+    highp float age = mod(TIME + h.w * 0.12 - sweep * period, period);
+    highp vec2 held = lagOffset(age + 0.03) * 0.35 / ts;
+    highp float heldLen = length(held);
+    held *= heldLen > MAX_HOLD ? MAX_HOLD / heldLen : 1.0;
+    highp float stale = length(lagOffset(period)) * 0.35 / ts;
+    highp float flash = exp(-age * 14.0) * clamp(stale / 4.0, 0.0, 1.0);
+
+    highp float field = zNoise(cellId * 0.37 + vec2(seed * 13.7 + TIME * 0.23, seed * 7.1 - TIME * 0.17));
+    highp float threshold = 0.64 - moving * 0.06 - exposed * 0.03;
+    highp float fault = smoothstep(threshold, threshold + 0.02, field);
+
+    highp float activity = clamp(flash + fault + unsettled + ahead * 0.6 + exposed * 0.07 + ally * 0.3, 0.0, 1.0);
+
+    highp vec2 shift = held - heading * moving * (1.0 + 3.0 * h.x);
+    shift += (tick.xy - 0.5) * (6.0 * fault + 4.0 * unsettled);
+
+    highp vec2 warp = outward * rim * (0.8 + exposed * 0.8 + moving * 1.6 + unsettled * 3.0) * -2.0;
+    warp += relief * (exposed * 1.5 + moving * 4.0 + unsettled * 6.0);
+
+    highp vec2 offset = (floor(shift + 0.5) + floor(warp + 0.5)) * ts;
+
+    highp vec2 splitDir = normalize(heading * 2.0 + (h.zw - 0.5) + outward + vec2(0.0001, 0.0));
+    highp vec2 split = floor(splitDir * (activity * 2.5 + moving * rim * 1.5) + 0.5) * ts;
+
+    highp vec2 samplePx = screenPx + offset;
+    highp vec3 camo = vec3(screenAt(samplePx + split).r, screenAt(samplePx).g, screenAt(samplePx - split).b);
+    camo *= 1.0 + activity * 0.06 + flash * 0.12;
+    camo = mix(camo, camo * 1.25 + tint * 0.35, seamLine * activity);
+
+    highp vec3 ghost = mix(camo, lum * tint * 2.0, 0.18 + rim * 0.3);
+    camo = mix(camo, ghost, ally);
+
+    highp float scan = mod(floor(local.y), 2.0);
+    highp vec3 charged = mix(body, body * 0.75 + tint * 0.4, ahead * (seamLine + 0.25 * scan));
+    highp vec3 result = mix(charged, camo, covered);
+
+    COLOR = vec4(result * sprite.a, sprite.a);
+}

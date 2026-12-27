@@ -1,5 +1,6 @@
 using System.Linq;
 using Content.Shared.Administration.Logs;
+using Content.Shared.ADT.Throwing;
 using Content.Shared.Database;
 using Content.Shared.Gravity;
 using Content.Shared.Physics;
@@ -66,6 +67,13 @@ namespace Content.Shared.Throwing
 
             if (args.OtherEntity == component.Thrower)
                 return;
+
+            // ADT-Tweak-Start
+            var attemptEv = new ADTThrowHitAttemptEvent(args.OurEntity, component);
+            RaiseLocalEvent(args.OtherEntity, ref attemptEv);
+            if (attemptEv.Cancelled)
+                return;
+            // ADT-Tweak-End
 
             ThrowCollideInteraction(component, args.OurEntity, args.OtherEntity);
         }

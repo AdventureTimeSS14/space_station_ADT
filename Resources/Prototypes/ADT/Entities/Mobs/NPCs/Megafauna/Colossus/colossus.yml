@@ -76,7 +76,7 @@
       MeleeRange: !type:Single "1.5"
       MeleeMissChance: !type:Single "0"
     rootTask:
-      task: ADTColossusCompound
+      task: ADTMegafaunaCompound
   - type: Megafauna
     speechFont: Default
     speechFontSize: 16
@@ -93,8 +93,7 @@
     - ActionADTColossusShotgun
     - ActionADTColossusAlternating
   - type: ADTColossus
-    # ADT buff: в SS13 заряд летит 2.86 тайла/с (speed 3.5 дс на тайл)
-    boltSpeed: 3.5
+    boltSpeed: 9
     # ADT buff: в SS13 6 зарядов (12.5, 7.5, 2.5, -2.5, -7.5, -12.5)
     shotgunAngles: [ 17.5, 12.5, 7.5, 2.5, -2.5, -7.5, -12.5, -17.5 ]
     # ADT buff: в SS13 5%
@@ -103,9 +102,7 @@
     crateProto: ADTCrateColossusLoot
     loot:
     - proto: ADTGemNullCrystal
-    - proto: ADTOrganVoiceOfGod
     - proto: ADTKineticTrophyBlasterTubes
-    - proto: ADTClothingEyesGodEye
     - proto: GoldOre
       max: 10
     - proto: SilverOre
@@ -118,14 +115,10 @@
       max: 10
     - proto: SpaceQuartz
       max: 15
-    randomLoot:
-    - ADTAnomalousCrystalHonk
-    - ADTAnomalousCrystalThemeWarp
-    - ADTAnomalousCrystalEmitter
-    - ADTAnomalousCrystalDarkReprise
-    - ADTAnomalousCrystalHelpers
-    - ADTAnomalousCrystalRefresher
-    - ADTAnomalousCrystalPossessor
+    randomLootPools:
+    - pickOne:
+      - ADTOrganVoiceOfGod
+      - ADTOrganGodEye
   - type: GpsSignal
     tag: adt-gps-signal-colossus
     description: adt-gps-signal-colossus-desc
@@ -145,14 +138,26 @@
     layers:
     - state: chronobolt
       shader: unshaded
-  # ADT buff: в SS13 урон 25
   - type: Projectile
     damage:
       types:
-        Blunt: 32
+        Blunt: 25
   - type: ArmorPenetration
     penetration: 1
+  - type: Fixtures
+    fixtures:
+      projectile:
+        shape: !type:PhysShapeAabb
+          bounds: "-0.15,-0.15,0.15,0.30"
+        hard: false
+        mask:
+        - Impassable
+        - BulletImpassable
   - type: ADTColossusBolt
+    objectDamage:
+      types:
+        Structural: 300
+    objectDamageMaxMultiplier: 3
   - type: TimedDespawn
     lifetime: 15
 

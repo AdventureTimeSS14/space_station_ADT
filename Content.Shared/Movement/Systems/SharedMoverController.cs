@@ -1,4 +1,3 @@
-using Content.Shared.ADT.Vehicle.Components; // ADT-Tweak
 using System.Diagnostics.CodeAnalysis;
 using System.Numerics;
 using Content.Shared.ActionBlocker;
@@ -223,18 +222,7 @@ public abstract partial class SharedMoverController : VirtualController
         var weightless = _gravity.IsWeightless(uid);
         var inAirHelpless = false;
 
-        // ADT-Tweak start: Block vehicles from moving in space
-        var hasGravity = _gravity.EntityGridOrMapHaveGravity(uid);
-        var isVehicle = HasComp<ADTVehicleComponent>(uid);
-
-        if (!hasGravity && isVehicle)
-        {
-            UsedMobMovement[uid] = false;
-            return;
-        }
-
         if (physicsComponent.BodyStatus != BodyStatus.OnGround && !CanMoveInAirQuery.HasComponent(uid))
-        // ADT-Tweak end
         {
             if (!weightless)
             {
@@ -283,6 +271,15 @@ public abstract partial class SharedMoverController : VirtualController
                 tileMovement.FailureSlideActive = false;
             }
         }
+
+        if ((mover.HeldMoveButtons & MoveButtons.AnyDirection) == MoveButtons.None
+            && Timing.CurTick > mover.LastInputTick
+            && mover.WishDir == Vector2.Zero
+            && velocity == Vector2.Zero
+            && physicsComponent.AngularVelocity == 0f)
+        {
+            return;
+        }
         // ADT-Tweak-End
 
         var touching = false;
@@ -293,7 +290,7 @@ public abstract partial class SharedMoverController : VirtualController
             var walkSpeed = moveSpeedComponent?.WeightlessWalkSpeed ?? MovementSpeedModifierComponent.DefaultBaseWalkSpeed;
             var sprintSpeed = moveSpeedComponent?.WeightlessSprintSpeed ?? MovementSpeedModifierComponent.DefaultBaseSprintSpeed;
 
-            wishDir = AssertValidWish(mover, walkSpeed, sprintSpeed);
+            wishDir = ApplyMoveInversion(uid, AssertValidWish(mover, walkSpeed, sprintSpeed)); // ADT-Tweak
 
             var ev = new CanWeightlessMoveEvent(uid);
             RaiseLocalEvent(uid, ref ev, true);
@@ -332,7 +329,7 @@ public abstract partial class SharedMoverController : VirtualController
             var walkSpeed = moveSpeedComponent?.CurrentWalkSpeed ?? MovementSpeedModifierComponent.DefaultBaseWalkSpeed;
             var sprintSpeed = moveSpeedComponent?.CurrentSprintSpeed ?? MovementSpeedModifierComponent.DefaultBaseSprintSpeed;
 
-            wishDir = AssertValidWish(mover, walkSpeed, sprintSpeed);
+            wishDir = ApplyMoveInversion(uid, AssertValidWish(mover, walkSpeed, sprintSpeed)); // ADT-Tweak
 
             if (wishDir != Vector2.Zero)
             {

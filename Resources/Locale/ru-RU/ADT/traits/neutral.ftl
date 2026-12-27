@@ -16,12 +16,6 @@ trait-sick-teeth-accent-desc = Проблемы с зубами меняют в�
 trait-burriness-accent-name = Картавость
 trait-burriness-accent-desc = Вы не умеете выговаххивать букву "Р" ;w;
 
-trait-tall-name = Высокий
-trait-tall-desc = Вы немного выше других представителей своего вида.
-
-trait-short-name = Низкий
-trait-short-desc = Вы немного ниже других представителей своего вида.
-
 trait-disproportionate-name = Непропорциональный
 trait-disproportionate-desc = Ваше тело непропорционально, не позволяя носить комбинезоны. Взамен вы снабжены встроенными разъёмами под КПК, карманы, а также датчики.
 
@@ -81,3 +75,7 @@ trait-invert-run-desc = Вы Pangaari? Нет? Не включайте.
 
 trait-polyglot-name = Полиглот
 trait-polyglot-desc = Вы знаете один дополнительный язык: в редакторе персонажа доступен ещё один слот языка.
+
+trait-adt-locker-climber-name = Ловкий
+trait-adt-locker-climber-desc = Вы мгновенно забираетесь в незапертый шкаф, если перетащить себя на него.
+adt-locker-climber-verb = Забраться внутрь

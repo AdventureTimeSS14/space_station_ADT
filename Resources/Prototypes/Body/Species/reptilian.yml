@@ -119,6 +119,10 @@
   name: Urist McScales
   components:
   # ADT-Tweak start
+  - type: ADTBloodType
+    species: Reptilian
+  - type: Strength
+    femaleBaseLevel: ADTStrengthStrong
   - type: MobThresholds
     thresholds:
       0: Alive
@@ -145,11 +149,6 @@
     proto: lizard
   # ADT-Tweak start
   - type: InjectorsBlocker
-  - type: SizeAttributeWhitelist
-    tall: true
-    tallscale: 1.12
-    short: true
-    shortscale: 0.98
   - type: LanguageSpeaker
     languages:
       GalacticCommon: Speak
@@ -212,7 +211,7 @@
   # ADT-Tweak-Start
   - type: Temperature
     temperature: 310.15
-    specificHeat: 2520
+    specificHeat: 42
   # ADT-Tweak-End
   - type: TemperatureDamage
     heatDamageThreshold: 400 # ADT-Tweak

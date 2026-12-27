@@ -61,6 +61,42 @@
         },
         {
             "name": "Taumaturg"
+        },
+        {
+            "name": "ADTCentcomInspector"
+        },
+        {
+            "name": "ADTCentcomOperator"
+        },
+        {
+            "name": "ADTCentcomOfficer"
+        },
+        {
+            "name": "ADTCentcomОfficer"
+        },
+        {
+            "name": "ADTInquisition"
+        },
+        {
+            "name": "ADTSODOfficer"
+        },
+        {
+            "name": "Cargo"
+        },
+        {
+            "name": "Engineering"
+        },
+        {
+            "name": "Medical"
+        },
+        {
+            "name": "Science"
+        },
+        {
+            "name": "Security"
+        },
+        {
+            "name": "Service"
         }
     ]
 }

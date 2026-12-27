@@ -37,6 +37,11 @@ public sealed partial class BreakerFlipRule : StationEventSystem<BreakerFlipRule
         var query = EntityQueryEnumerator<ApcComponent, TransformComponent>();
         while (query.MoveNext(out var apcUid, out var apc, out var xform))
         {
+            // ADT-Tweak-Start
+            if (_whitelist.IsWhitelistPass(component.ApcBlacklist, apcUid))
+                continue;
+            // ADT-Tweak-End
+
             if (apc.MainBreakerEnabled && CompOrNull<StationMemberComponent>(xform.GridUid)?.Station == chosenStation)
             {
                 stationApcs.Add((apcUid, apc));

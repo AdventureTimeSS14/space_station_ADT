@@ -6,7 +6,7 @@
     <GuideEntityEmbed Entity="ADTScrollNinjutsu" Caption="свиток ниндзюцу"/>
   </Box>
 
-  Всего два приёма, зато вся сила школы в первом ударе из тени. Раскрыв себя, ниндзя
+  Все четыре приёма, зато вся сила школы в первом ударе из тени. Раскрыв себя, ниндзя
   становится обычным человеком на несколько секунд.
 
   # Скрытность
@@ -26,6 +26,12 @@
   [color=#E0A03C]7.5[/color] и [color=#E0A03C]15 секунд[/color].
   </Box>
 
+  ## Отбивание
+
+  С шансом [color=#E0A03C]35%[/color] вы сами отбиваете брошенные в вас болы, пироги и ножи.
+  Отбитый предмет никого не задевает и отлетает в сторону. Не работает, если вы оглушены,
+  лежите, связаны или в критическом состоянии.
+
   ## Приёмы
 
   <ADTGuideCombo Combo="BiteTheDust">
@@ -33,9 +39,19 @@
   на [color=#E0A03C]4 секунды[/color].
   </ADTGuideCombo>
 
-  <ADTGuideCombo Combo="DirtyKill">
-  Только по лежачей цели. Наносит [color=#E05B5B]20[/color] урона и роняет её
-  на [color=#E0A03C]7 секунд[/color].
+  <ADTGuideCombo Combo="ThrowOverShoulder">
+  Оглушает на [color=#E0A03C]2 секунды[/color], не даёт цели подняться [color=#E0A03C]7 секунд[/color], выбивает вещи из рук
+  и бросает цель через вас. Наносит [color=#E05B5B]20[/color] урона.
+  </ADTGuideCombo>
+
+  <ADTGuideCombo Combo="NinjutsuSleeperHold">
+  По лежащей цели применение приёма усыпляет её на [color=#E0A03C]7 секунд[/color]. Если цель стоит, наносит
+  [color=#E05B5B]15[/color] Blunt-урона и ослепляет её на [color=#E0A03C]3 секунды[/color].
+  </ADTGuideCombo>
+
+  <ADTGuideCombo Combo="NinjutsuYinYang">
+  Если цель стоит, заставляет её задыхаться и лишает возможности говорить на [color=#E0A03C]15 секунд[/color].
+  Если цель лежит, наносит [color=#E05B5B]50[/color] урона по стамине.
   </ADTGuideCombo>
 
 </Document>

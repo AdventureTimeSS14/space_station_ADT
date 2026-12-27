@@ -19,6 +19,11 @@
   equipment:
     id: ADTTraumatologistPDA
 
+- type: loadout
+  id: ADTSurgeonPDA
+  equipment:
+    id: ADTSurgeonPDA
+
 # Jumpsuit
 - type: loadout
   id: ADTClothingUniformJumpsuitTurtleneckAzure
@@ -30,3 +35,8 @@
   equipment:
     jumpsuit: ADTClothingUniformJumpskirtTurtleneckAzure
     
+# Neck
+- type: loadout
+  id: ADTClothingNeckArmbandMed
+  equipment:
+    neck: ADTClothingNeckArmbandMed

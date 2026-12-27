@@ -31,6 +31,7 @@ namespace Content.Client.PDA
         private void CreateMenu()
         {
             _menu = this.CreateWindowCenteredLeft<PdaMenu>();
+            _menu.SetupPda(Owner); // ADT-Tweak
 
             _menu.FlashLightToggleButton.OnToggled += _ =>
             {

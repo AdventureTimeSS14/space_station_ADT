@@ -227,6 +227,8 @@ public sealed partial class HumanoidProfileEditor
         UpdateVoiceControls();
         UpdateSpeciesGuidebookIcon();
         UpdateBodyTypeControls(); // ADT-Tweak
+        UpdateHeightControls(); // ADT-Tweak
+        UpdateBloodTypeControls(); // ADT-Tweak
         ReloadPreview();
     }
 

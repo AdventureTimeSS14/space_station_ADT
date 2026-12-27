@@ -1,17 +1,19 @@
 using System.Linq;
 using Content.Server.Body;
+using Content.Shared.ADT.Chaplain.Components;
 using Content.Shared.ADT.Language;
 using Content.Shared.ADT.NightVision;
 using Content.Shared.ADT.Shadowling;
 using Content.Shared.Actions;
 using Content.Shared.Body;
+using Content.Shared.Cloning.Events;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Systems;
 using Content.Shared.Examine;
 using Content.Shared.Eye.Blinding.Systems;
 using Content.Shared.IdentityManagement;
 using Content.Shared.Inventory;
-using Content.Shared.Mindshield.Components;
+using Content.Shared.Mindshield;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.NPC.Prototypes;
 using Content.Shared.NPC.Systems;
@@ -23,6 +25,7 @@ namespace Content.Server.ADT.Shadowling;
 public sealed class ADTShadowlingSystem : EntitySystem
 {
     [Dependency] private SharedActionsSystem _actions = default!;
+    [Dependency] private MindShieldSystem _mindShield = default!;
     [Dependency] private SharedLanguageSystem _language = default!;
     [Dependency] private NpcFactionSystem _faction = default!;
     [Dependency] private InventorySystem _inventory = default!;
@@ -31,10 +34,12 @@ public sealed class ADTShadowlingSystem : EntitySystem
     [Dependency] private SharedVisualBodySystem _visualBody = default!;
     [Dependency] private SharedNightVisionSystem _nightVision = default!;
     [Dependency] private StatusEffectsSystem _statusEffects = default!;
+    [Dependency] private BodySystem _body = default!;
 
     public static readonly ProtoId<LanguagePrototype> HivemindLanguage = "ADTShadowlingCollectiveMind";
     public static readonly ProtoId<NpcFactionPrototype> ShadowlingFaction = "ADTShadowling";
     public static readonly ProtoId<NpcFactionPrototype> NanotrasenFaction = "NanoTrasen";
+    public static readonly EntProtoId TumorProto = "ADTShadowTumor";
 
     public override void Initialize()
     {
@@ -46,6 +51,7 @@ public sealed class ADTShadowlingSystem : EntitySystem
         SubscribeLocalEvent<ADTShadowlingThrallComponent, MapInitEvent>(OnThrallInit, after: [typeof(VisualBodySystem)]);
         SubscribeLocalEvent<ADTShadowlingThrallComponent, ComponentShutdown>(OnThrallShutdown);
         SubscribeLocalEvent<ADTShadowlingThrallComponent, ExaminedEvent>(OnThrallExamined);
+        SubscribeLocalEvent<ADTShadowlingThrallComponent, CloningEvent>(OnThrallCloning);
 
         SubscribeLocalEvent<ADTLesserShadowlingComponent, MapInitEvent>(OnLesserInit, after: [typeof(VisualBodySystem)]);
         SubscribeLocalEvent<ADTLesserShadowlingComponent, ComponentShutdown>(OnLesserShutdown);
@@ -115,6 +121,12 @@ public sealed class ADTShadowlingSystem : EntitySystem
             GrantActions(ent, new List<EntProtoId> { ent.Comp.AscendAction }, ent.Comp.GrantedActions);
     }
 
+    public bool IsMindShielded(EntityUid target)
+    {
+        _mindShield.GetMindshieldStatus(target, out var isMindshielded, out _);
+        return isMindshielded;
+    }
+
     public bool TryMakeThrall(EntityUid target, EntityUid? master = null)
     {
         if (HasComp<ADTShadowlingComponent>(target)
@@ -122,7 +134,10 @@ public sealed class ADTShadowlingSystem : EntitySystem
             || HasComp<ADTAscendantShadowlingComponent>(target))
             return false;
 
-        if (HasComp<MindShieldComponent>(target))
+        if (IsMindShielded(target) || HasComp<ChaplainComponent>(target))
+            return false;
+
+        if (!TryImplantTumor(target, TumorProto))
             return false;
 
         var thrall = EnsureComp<ADTShadowlingThrallComponent>(target);
@@ -136,16 +151,20 @@ public sealed class ADTShadowlingSystem : EntitySystem
         return true;
     }
 
-    public bool TryFreeThrall(EntityUid target)
+    private bool TryImplantTumor(EntityUid target, EntProtoId tumorProto)
     {
-        if (!HasComp<ADTShadowlingThrallComponent>(target))
+        if (!HasComp<BodyComponent>(target))
             return false;
 
-        if (HasComp<ADTLesserShadowlingComponent>(target))
-            return false;
+        foreach (var _ in _body.EnumerateOrgans<ADTShadowTumorComponent>(target))
+            return true;
 
-        RemComp<ADTShadowlingThrallComponent>(target);
-        return true;
+        var tumor = Spawn(tumorProto, Transform(target).Coordinates);
+        if (_body.TryInsertOrgan(target, tumor))
+            return true;
+
+        QueueDel(tumor);
+        return false;
     }
 
     private void OnThrallInit(Entity<ADTShadowlingThrallComponent> ent, ref MapInitEvent args)
@@ -163,6 +182,19 @@ public sealed class ADTShadowlingSystem : EntitySystem
 
         if (TryComp<NightVisionComponent>(ent, out var nightVision) && !nightVision.Innate)
             RemCompDeferred<NightVisionComponent>(ent);
+    }
+
+    private void OnThrallCloning(Entity<ADTShadowlingThrallComponent> ent, ref CloningEvent args)
+    {
+        if (!args.Settings.EventComponents.Contains(Factory.GetRegistration(ent.Comp.GetType()).Name))
+            return;
+
+        var thrall = EnsureComp<ADTShadowlingThrallComponent>(args.CloneUid);
+        thrall.Master = ent.Comp.Master;
+        Dirty(args.CloneUid, thrall);
+
+        if (HasComp<ADTLesserShadowlingComponent>(ent))
+            EnsureComp<ADTLesserShadowlingComponent>(args.CloneUid);
     }
 
     private void OnThrallExamined(Entity<ADTShadowlingThrallComponent> ent, ref ExaminedEvent args)

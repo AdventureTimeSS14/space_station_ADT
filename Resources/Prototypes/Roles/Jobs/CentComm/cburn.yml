@@ -24,6 +24,9 @@
   - !type:AddComponentSpecial
     components:
       - type: ADTTenCodeKnowledge
+      - type: ADTVirusImmune
+        absolute: true
+      - type: ZombieImmune
   # ADT-Tweak-End
 
 - type: startingGear

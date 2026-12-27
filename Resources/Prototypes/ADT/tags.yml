@@ -1,4 +1,22 @@
 - type: Tag
+  id: ADTBountyPowerCellMedium
+
+- type: Tag
+  id: ADTBountyPowerCellHigh
+
+- type: Tag
+  id: ADTBountyPowerCellHyper
+
+- type: Tag
+  id: BorgModuleBasic
+
+- type: Tag
+  id: FunnyNoiseWhenWalkedOn
+
+- type: Tag
+  id: RollerBed
+
+- type: Tag
   id: ADTMothFriendlyFood
 
 - type: Tag
@@ -63,6 +81,9 @@
 
 - type: Tag
   id: ADTOldRadio  # ADT Радио Апдейт
+
+- type: Tag
+  id: ADTMicrophoneInstrument
 
 - type: Tag
   id: ADTBorgUse
@@ -554,6 +575,9 @@
 
 - type: Tag
   id: ADTGoldPlatedDrinkShakerTag
+
+- type: Tag
+  id: ADTKeyOulosBike
 #sponsor_items - End
 
 - type: Tag
@@ -611,12 +635,6 @@
   id: ADTMinerArmor
 
 - type: Tag
-  id: ADTMinerArmorOne
-
-- type: Tag
-  id: ADTMinerArmorTwo
-
-- type: Tag
   id: ADTBsoWeapon
 
 - type: Tag
@@ -672,9 +690,6 @@
 
 - type: Tag
   id: ADTBSCrystal
-
-- type: Tag
-  id: ADTDoNotMakeOrigami
 
 - type: Tag
   id: YV2Pistol
@@ -842,6 +857,42 @@
   id: ADTArchimedesPeripheralsControlModule
 
 - type: Tag
+  id: Scalpel
+
+- type: Tag
+  id: Retractor
+
+- type: Tag
+  id: Hemostat
+
+- type: Tag
+  id: Saw
+
+- type: Tag
+  id: Cautery
+
+- type: Tag
+  id: Drill
+
+- type: Tag
+  id: BoneSetter
+
+- type: Tag
+  id: BoneGel
+
+- type: Tag
+  id: SurgicalTape
+
+- type: Tag
+  id: BoneSplint
+
+- type: Tag
+  id: BloodFilter
+
+- type: Tag
+  id: SurgicalDrapes
+
+- type: Tag
   id: FiringPin
 
 # XENOBIO - START
@@ -922,11 +973,13 @@
 
 # XENOBIO - END
 
+# Adventure Space MIT
 - type: Tag
   id: BoardBSA
 
 - type: Tag
   id: BlueprintBSA
+# Adventure Space MIT
 
 - type: Tag
   id: ConstantTemperatureThresholds # make entity ignore parent temperature thresholds from TemperatureContainerComponent
@@ -1028,6 +1081,15 @@
   id: RMCTankFlamerFmW60
 
 - type: Tag
+  id: ReactorPart
+
+- type: Tag
+  id: GasTurbineBlade
+
+- type: Tag
+  id: GasTurbineStator
+
+- type: Tag
   id: RMCTankFlamerM560
 
 - type: Tag
@@ -1098,3 +1160,33 @@
 
 - type: Tag
   id: ADTCoaltreeLog
+
+- type: Tag
+  id: ADTHominizable
+
+- type: Tag
+  id: AnomalyCore
+
+- type: Tag
+  id: ADTVirusCulture
+
+- type: Tag
+  id: ADTMinigunAmmoBackpack # Used by ADTWeaponMinigun
+
+- type: Tag
+  id: ADTMagazine40mmGrenadeDrum
+
+- type: Tag
+  id: ADTCartridgeLightRifleCaseless
+
+- type: Tag
+  id: ADTFlareGun
+
+- type: Tag
+  id: ADTTree
+
+- type: Tag
+  id: ADTPowerEventImmune
+
+- type: Tag
+  id: ADTPowerCellMicroreactor

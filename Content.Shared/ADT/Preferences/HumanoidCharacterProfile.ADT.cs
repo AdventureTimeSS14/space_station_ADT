@@ -1,5 +1,6 @@
 using System.Linq;
-using Content.Shared.ADT.CharecterFlavor;
+using Content.Shared.ADT.BloodTypes;
+using Content.Shared.ADT.CharacterFlavor;
 using Content.Shared.ADT.Language;
 using Content.Shared.ADT.Sponsors;
 using Content.Shared.ADT.SpeechBarks;
@@ -7,6 +8,7 @@ using Content.Shared.ADT.TTS;
 using Content.Shared.Humanoid;
 using Content.Shared.Humanoid.Prototypes;
 using Content.Shared.Traits;
+using Robust.Shared.Configuration;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
@@ -30,6 +32,8 @@ public sealed partial class HumanoidCharacterProfile
     public const int MaxDescLength = 512;
 
     private static readonly ProtoId<TraitPrototype> PolyglotTraitId = "Polyglot";
+    private const string LegacyShortTraitId = "Short";
+    private const string LegacyTallTraitId = "Tall";
 
     [DataField]
     public string OOCNotes { get; set; } = string.Empty;
@@ -45,6 +49,12 @@ public sealed partial class HumanoidCharacterProfile
 
     [DataField]
     public BarkData Bark = new();
+
+    [DataField]
+    public float Height { get; private set; } = 1f;
+
+    [DataField]
+    public ProtoId<ADTBloodTypePrototype>? BloodType { get; private set; }
 
     [DataField]
     private HashSet<ProtoId<LanguagePrototype>> _languages = new();
@@ -66,7 +76,9 @@ public sealed partial class HumanoidCharacterProfile
         HashSet<ProtoId<LanguagePrototype>> languages,
         string oocNotes,
         string headshotUrl,
-        string exploitableInfo)
+        string exploitableInfo,
+        float height = 1f,
+        string? bloodType = null)
     {
         TTSVoice = ttsVoice;
         Bark = bark;
@@ -74,6 +86,8 @@ public sealed partial class HumanoidCharacterProfile
         OOCNotes = oocNotes;
         HeadshotUrl = headshotUrl;
         ExploitableInfo = exploitableInfo;
+        Height = height;
+        BloodType = bloodType;
         return this;
     }
 
@@ -85,6 +99,8 @@ public sealed partial class HumanoidCharacterProfile
         OOCNotes = other.OOCNotes;
         HeadshotUrl = other.HeadshotUrl;
         ExploitableInfo = other.ExploitableInfo;
+        Height = other.Height;
+        BloodType = other.BloodType;
     }
 
     private static HashSet<ProtoId<LanguagePrototype>> DefaultLanguagesFor(ProtoId<SpeciesPrototype> species)
@@ -92,12 +108,37 @@ public sealed partial class HumanoidCharacterProfile
         return IoCManager.Resolve<IPrototypeManager>().Index(species).DefaultLanguages.ToHashSet();
     }
 
-    private void RandomizeADT(SpeciesPrototype species)
+    private void RandomizeADT(SpeciesPrototype species, RandomizeCfg randomizeCfg, HumanoidCharacterProfile baseProfile)
     {
         var prototypeManager = IoCManager.Resolve<IPrototypeManager>();
         var random = IoCManager.Resolve<IRobustRandom>();
 
         _languages = species.DefaultLanguages.ToHashSet();
+        BloodType = baseProfile.BloodType ?? ADTBloodTypePicker.Pick(prototypeManager, random.NextFloat());
+
+        if ((randomizeCfg & RandomizeCfg.Height) != 0)
+        {
+            var roll = (random.NextFloat() + random.NextFloat()) / 2f;
+            Height = species.ClampHeight(species.MinHeight + (species.MaxHeight - species.MinHeight) * roll);
+        }
+        else
+        {
+            Height = species.ClampHeight(baseProfile.Height);
+        }
+
+        if ((randomizeCfg & RandomizeCfg.Voice) == 0)
+        {
+            Bark = baseProfile.Bark;
+
+            if (Species == baseProfile.Species && Sex == baseProfile.Sex)
+                Voice = baseProfile.Voice;
+
+            if (prototypeManager.TryIndex<TTSVoicePrototype>(baseProfile.TTSVoice, out var voice) && CanHaveVoice(voice, Sex, Species))
+            {
+                TTSVoice = baseProfile.TTSVoice;
+                return;
+            }
+        }
 
         var voices = prototypeManager
             .EnumeratePrototypes<TTSVoicePrototype>()
@@ -125,6 +166,12 @@ public sealed partial class HumanoidCharacterProfile
         if (ExploitableInfo != other.ExploitableInfo)
             return false;
 
+        if (!Height.Equals(other.Height))
+            return false;
+
+        if (BloodType != other.BloodType)
+            return false;
+
         return Bark.MemberwiseEquals(other.Bark);
     }
 
@@ -134,6 +181,8 @@ public sealed partial class HumanoidCharacterProfile
         hashCode.Add(HeadshotUrl);
         hashCode.Add(ExploitableInfo);
         hashCode.Add(TTSVoice);
+        hashCode.Add(Height);
+        hashCode.Add(BloodType);
     }
 
     private void EnsureValidADT(
@@ -152,6 +201,13 @@ public sealed partial class HumanoidCharacterProfile
         if (ExploitableInfo.Length > maxFlavorTextLength)
             ExploitableInfo = ExploitableInfo[..maxFlavorTextLength];
 
+        if (HeadshotUrl.Length > HeadshotHashHelper.MaxHeadshotUrlLength)
+            HeadshotUrl = string.Empty;
+
+        Bark = Bark.Validated(collection.Resolve<IConfigurationManager>(), prototypeManager);
+        Height = speciesPrototype.ClampHeight(Height);
+        BloodType = ResolveBloodType(prototypeManager, BloodType, Name);
+
         prototypeManager.TryIndex<TTSVoicePrototype>(TTSVoice, out var voice);
         if (voice is null
             || !CanHaveVoice(voice, Sex, Species)
@@ -166,7 +222,8 @@ public sealed partial class HumanoidCharacterProfile
         List<ProtoId<LanguagePrototype>> langsInvalid = new();
         foreach (var language in _languages)
         {
-            if (!prototypeManager.Index(language).Roundstart && !speciesPrototype.UniqueLanguages.Contains(language))
+            if (!prototypeManager.TryIndex(language, out var languageProto) ||
+                !languageProto.Roundstart && !speciesPrototype.UniqueLanguages.Contains(language))
                 langsInvalid.Add(language);
         }
 
@@ -174,6 +231,9 @@ public sealed partial class HumanoidCharacterProfile
         {
             _languages.Remove(lang);
         }
+
+        if (_languages.Count <= 0)
+            _languages = new(speciesPrototype.DefaultLanguages);
 
         var maxLanguages = speciesPrototype.MaxLanguages + LanguageSlotsBonus;
         if (_languages.Count > maxLanguages)
@@ -221,6 +281,46 @@ public sealed partial class HumanoidCharacterProfile
         return new(this) { ExploitableInfo = exploitableInfo };
     }
 
+    public HumanoidCharacterProfile WithHeight(float height)
+    {
+        return new(this) { Height = height };
+    }
+
+    public HumanoidCharacterProfile WithBloodType(ProtoId<ADTBloodTypePrototype> bloodType)
+    {
+        return new(this) { BloodType = bloodType };
+    }
+
+    public ProtoId<ADTBloodTypePrototype>? GetBloodType(IPrototypeManager prototypeManager)
+    {
+        return ResolveBloodType(prototypeManager, BloodType, Name);
+    }
+
+    private static ProtoId<ADTBloodTypePrototype>? ResolveBloodType(
+        IPrototypeManager prototypeManager,
+        ProtoId<ADTBloodTypePrototype>? bloodType,
+        string name)
+    {
+        if (bloodType is { } chosen && prototypeManager.HasIndex<ADTBloodTypePrototype>(chosen))
+            return chosen;
+
+        return ADTBloodTypePicker.PickForName(prototypeManager, name);
+    }
+
+    public static float ResolveLegacyHeight(SpeciesPrototype species, float height, IEnumerable<string> traits)
+    {
+        foreach (var trait in traits)
+        {
+            if (trait == LegacyShortTraitId)
+                return species.MinHeight;
+
+            if (trait == LegacyTallTraitId)
+                return species.MaxHeight;
+        }
+
+        return species.ClampHeight(height);
+    }
+
     public HumanoidCharacterProfile WithTTSVoice(string voice)
     {
         return new(this) { TTSVoice = voice };
@@ -244,6 +344,14 @@ public sealed partial class HumanoidCharacterProfile
     public HumanoidCharacterProfile WithBarkMaxVariation(float variation)
     {
         return new(this) { Bark = Bark.WithMaxVar(variation) };
+    }
+
+    public HumanoidCharacterProfile WithDefaultLanguages()
+    {
+        return new(this)
+        {
+            _languages = DefaultLanguagesFor(Species),
+        };
     }
 
     public HumanoidCharacterProfile WithLanguage(ProtoId<LanguagePrototype> language)

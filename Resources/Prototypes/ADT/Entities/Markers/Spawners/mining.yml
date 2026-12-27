@@ -1,0 +1,13 @@
+- type: entity
+  parent: MarkerBase
+  id: ADTWoodenSupportSpawner
+  name: wooden support spawner
+  components:
+  - type: Sprite
+    layers:
+    - state: red
+    - sprite: Objects/Decoration/mines.rsi
+      state: support
+  - type: ConditionalSpawner
+    prototypes:
+      - WoodenSupport

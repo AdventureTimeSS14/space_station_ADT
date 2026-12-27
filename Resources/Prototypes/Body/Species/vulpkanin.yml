@@ -146,6 +146,10 @@
   id: MobVulpkanin
   name: Urist McArfArf
   components:
+  # ADT-Tweak-Start
+  - type: ADTBloodType
+    species: Vulpkanin
+  # ADT-Tweak-End
   - type: DamageVisuals
     damageOverlayGroups:
       Brute:
@@ -170,6 +174,11 @@
       types:
         Piercing: 2
         Slash: 3
+  # ADT-Tweak-Start
+  - type: Temperature
+    specificHeat: 44
+    thermalConductivity: 100
+  # ADT-Tweak-End
   - type: TemperatureDamage
     heatDamageThreshold: 320
     coldDamageThreshold: 230
@@ -205,11 +214,6 @@
     proto: ADTvulpkanin
   - type: Sprite
     scale: 0.95, 0.95
-  - type: SizeAttributeWhitelist
-    tall: true
-    tallscale: 1
-    short: true
-    shortscale: 0.9
   - type: Tag
     tags:
     - CanPilot

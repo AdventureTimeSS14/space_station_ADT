@@ -1,5 +1,6 @@
 using System.Collections.Frozen;
 using System.Linq;
+using Content.Shared.ADT.Chemistry;
 using Content.Shared.FixedPoint;
 using System.Text.Json.Serialization;
 using Content.Shared.Chemistry.Reaction;
@@ -255,7 +256,11 @@ namespace Content.Shared.Chemistry.Reagent
 
         public List<string>? PlantMetabolisms = null;
 
-        public List<string>? ReactiveEffects = null; // ADT-Tweak
+        // ADT-Tweak-Start
+        public ReagentEffectGuideLine[]? PlantLines = null;
+
+        public List<ReactiveEffectGuide>? ReactiveEffects = null;
+        // ADT-Tweak-End
 
         public ReagentGuideEntry(ReagentPrototype proto, IPrototypeManager prototype, IEntitySystemManager entSys)
         {
@@ -268,23 +273,13 @@ namespace Content.Shared.Chemistry.Reagent
                 PlantMetabolisms =
                     new List<string>(proto.GuidebookReagentEffectsDescription(prototype, entSys, proto.PlantMetabolisms, FixedPoint2.New(1f)));
             }
-            // ADT-Tweak start
+            // ADT-Tweak-Start
+            if (proto.PlantMetabolisms.Count > 0)
+                PlantLines = ReagentEffectGuide.MakeLines(proto, prototype, entSys, proto.PlantMetabolisms, FixedPoint2.New(1f));
+
             if (proto.ReactiveEffects is { Count: > 0 })
-            {
-                ReactiveEffects = new List<string>();
-                foreach (var (_, entry) in proto.ReactiveEffects)
-                {
-                    foreach (var method in entry.Methods)
-                    {
-                        var methodText = Loc.GetString($"reaction-method-{method.ToString().ToLowerInvariant()}");
-                        foreach (var description in proto.GuidebookReagentEffectsDescription(prototype, entSys, entry.Effects, FixedPoint2.New(1f)))
-                        {
-                            ReactiveEffects.Add(Loc.GetString("guidebook-reagent-reactive-effect", ("method", methodText), ("effect", description)));
-                        }
-                    }
-                }
-            }
-            // ADT-Tweak end
+                ReactiveEffects = ReagentEffectGuide.MakeReactive(proto, prototype, entSys);
+            // ADT-Tweak-End
         }
     }
 
@@ -322,7 +317,12 @@ namespace Content.Shared.Chemistry.Reagent
 
         public ReagentEffectsGuideEntry MakeGuideEntry(IPrototypeManager prototype, IEntitySystemManager entSys, ReagentPrototype proto)
         {
-            return new ReagentEffectsGuideEntry(MetabolismRate, proto.GuidebookReagentEffectsDescription(prototype, entSys, Effects, MetabolismRate).ToArray(), Metabolites);
+            // ADT-Tweak-Start
+            return new ReagentEffectsGuideEntry(MetabolismRate, proto.GuidebookReagentEffectsDescription(prototype, entSys, Effects, MetabolismRate).ToArray(), Metabolites)
+            {
+                Lines = ReagentEffectGuide.MakeLines(proto, prototype, entSys, Effects, MetabolismRate),
+            };
+            // ADT-Tweak-End
         }
     }
 
@@ -334,6 +334,8 @@ namespace Content.Shared.Chemistry.Reagent
         public string[] EffectDescriptions;
 
         public Dictionary<ProtoId<ReagentPrototype>, FixedPoint2>? Metabolites;
+
+        public ReagentEffectGuideLine[]? Lines; // ADT-Tweak
 
         public ReagentEffectsGuideEntry(FixedPoint2 metabolismRate, string[] effectDescriptions, Dictionary<ProtoId<ReagentPrototype>, FixedPoint2>? metabolites)
         {

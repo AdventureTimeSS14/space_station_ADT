@@ -76,6 +76,8 @@
       whitelist:
         tags:
         - Write
+  - type: PdaBorderColor
+    borderColor: "#6F6192"
   - type: Icon
     sprite: ADT/Objects/Devices/pda.rsi
     state: pda-lawyer
@@ -140,7 +142,7 @@
     id: ADTPathologistIDCard
   - type: PdaBorderColor
     borderColor: "#d7d7d0"
-    accentVColor: "#15616b"
+    accentVColor: "#000000"
   - type: Icon
     state: pda-pathologist
   - type: Appearance
@@ -171,9 +173,22 @@
     - type: Pda
       id: ADTBlueShieldOfficerIDCard
     - type: PdaBorderColor
-      borderColor: "#424248"
-      accentHColor: "#2851a4"
-      accentVColor: "#e1e1e1"
+      borderColor: "#1F1F35"
+      accentHColor: "#EEEEEE"
+      accentVColor: "#EEEEEE"
+      accentOverlays:
+      - color: "#113378"
+        bandInset: 170
+        end: 0.2
+      - color: "#113378"
+        bandInset: 170
+        start: 0.8
+      - color: "#113378"
+        axis: Vertical
+        end: 0.2
+      - color: "#113378"
+        axis: Vertical
+        start: 0.8
     - type: Icon
       state: pda-blueshield
     - type: Appearance
@@ -194,6 +209,60 @@
         map: [ "enum.PdaVisualLayers.IdLight" ]
         shader: "unshaded"
         visible: false
+
+- type: entity
+  parent: CentcomPDA
+  id: ADTCentcomInspectorPDA
+  name: Centcom inspector PDA
+  components:
+    - type: Pda
+      id: ADTCentcomInspectorIDCard
+
+- type: entity
+  parent: CentcomPDA
+  id: ADTCentcomInquisitorPDA
+  name: Centcom inquisitor PDA
+  components:
+    - type: Pda
+      id: ADTCentcomInquisitorIDCard
+
+- type: entity
+  parent: CentcomPDA
+  id: ADTCentcomOperatorPDA
+  name: Centcom operator PDA
+  components:
+    - type: Pda
+      id: ADTCentcomOperatorIDCard
+
+- type: entity
+  parent: CentcomPDA
+  id: ADTCentcomOfficerPDA
+  name: Centcom officer PDA
+  components:
+    - type: Pda
+      id: ADTCentcomOfficerIDCard
+
+- type: entity
+  parent: CentcomPDA
+  id: ADTSODOfficerPDA
+  name: SOD officer PDA
+  components:
+    - type: Pda
+      id: ADTSODOfficerIDCard
+    - type: Appearance
+      appearanceDataInit:
+       enum.PdaVisuals.PdaType:
+         !type:String
+         pda-boxer
+    - type: PdaBorderColor
+      borderColor: "#333333"
+      accentOverlays:
+      - color: "#390504"
+        axis: Vertical
+        start: 0.04
+        end: 0.48
+    - type: Icon
+      state: pda-boxer
 
 - type: entity
   parent: CentcomPDA
@@ -252,6 +321,22 @@
     id: ADTInvestigatorIDCard
   - type: PdaBorderColor
     borderColor: "#774705"
+    accentVColor: "#FFFFFF"
+    accentOverlays:
+    - color: "#91040E"
+      axis: Vertical
+      end: 0.35
+    - color: "#91040E"
+      axis: Vertical
+      start: 0.65
+    - color: "#6B050E"
+      axis: Vertical
+      start: 0.35
+      end: 0.42
+    - color: "#6B050E"
+      axis: Vertical
+      start: 0.58
+      end: 0.65
   - type: Icon
     sprite: ADT/Objects/Devices/pda.rsi
     state: pda-investigator
@@ -313,7 +398,26 @@
   - type: Pda
     id: ADTCorrectionsOfficerIDCard
   - type: PdaBorderColor
-    borderColor: "#774705"
+    borderColor: "#2D2D33"
+    accentVColor: "#88242D"
+    accentOverlays:
+    - color: "#E1E4EB"
+      start: 0.275
+      end: 0.355
+    - color: "#E1E4EB"
+      start: 0.41
+      end: 0.59
+    - color: "#E1E4EB"
+      start: 0.645
+      end: 0.725
+    - color: "#1F2026"
+      axis: Vertical
+      start: 0.2
+      end: 0.4
+    - color: "#1F2026"
+      axis: Vertical
+      start: 0.6
+      end: 0.8
   - type: Icon
     state: pda-correctionsofficer
   - type: Appearance
@@ -555,6 +659,14 @@
   - type: Pda
     id: ADTTraumatologistIDCard
 
+- type: entity
+  parent: MedicalPDA
+  id: ADTSurgeonPDA
+  name: surgeon PDA
+  components:
+  - type: Pda
+    id: ADTSurgeonIDCard
+
 # Atmospherics Technician
 
 - type: entity
@@ -631,6 +743,8 @@
   components:
   - type: Pda
     id: ADTInventoryAssociateIDCard
+  - type: PdaBorderColor
+    borderColor: "#E8883A"
 
 # Salvage Technician
 
@@ -997,13 +1111,3 @@
   components:
   - type: Pda
     id: ADTCMOIDCard
-
-# cyborg
-
-#- type: entity
-#  parent: ADTBasePDA
-#  id: ADTCyborgPDA
-#  name: cyborg PDA
-#  components:
-#  - type: Pda
-#    id: ADTCyborgIDCard

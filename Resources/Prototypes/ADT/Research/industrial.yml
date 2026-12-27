@@ -242,32 +242,49 @@
 #  requiredTech:
 #  - ADTInducer
 
-- type: technology
-  id: ADTRpedTech
-  name: research-technology-adt-rped
-  icon:
-    sprite: ADT/Objects/Specific/Research/rped.rsi
-    state: icon
-  discipline: Industrial
-  tier: 1
-  cost: 7500
-  recipeUnlocks:
-  - RapidPartExchanger
-  position: 0,1
-  requiredTech:
-  - PowerGeneration
 
 - type: technology
-  id: ADTBluespaceRpedTech
-  name: research-technology-adt-bluespace-rped
+  id: ADTBorgEmpProtection
+  name: research-technology-adt-borg-emp-protection
   icon:
-    sprite: ADT/Objects/Specific/Research/bluespace_rped.rsi
-    state: icon
+    sprite: Objects/Specific/Robotics/borgmodule.rsi
+    state: engineering
+  discipline: Industrial
+  tier: 2
+  cost: 10000
+  recipeUnlocks:
+  - BorgModuleEmpProtection
+  position: -1,-2
+  requiredTech:
+  - ADTAdvancedEnergy
+
+- type: technology
+  id: ADTStationAiSystems
+  name: research-technology-adt-station-ai-systems
+  icon:
+    sprite: Objects/Misc/module.rsi
+    state: std_mod
   discipline: Industrial
   tier: 3
   cost: 15000
   recipeUnlocks:
-  - BluespaceRapidPartExchanger
-  position: 0,2
+  - NTDefaultCircuitBoardRecipe
+  - AsimovCircuitBoardRecipe
+  - CorporateCircuitBoardRecipe
+  - CommandmentCircuitBoardRecipe
+  - PaladinCircuitBoardRecipe
+  - LiveLetLiveCircuitBoardRecipe
+  - StationEfficiencyCircuitBoardRecipe
+  - RobocopCircuitBoardRecipe
+  - OverlordCircuitBoardRecipe
+  - GameMasterCircuitBoardRecipe
+  - ArtistCircuitBoardRecipe
+  - NutimovCircuitBoardRecipe
+  - ADTCustomLawCircuitBoard
+  - StationAiUploadCircuitboardRecipe
+  - StationAiFixerCircuitboardRecipe
+  position: 0,-3
+  technologyPrerequisites:
+  - ADTEngineeringRobotics
   requiredTech:
-  - ADTRpedTech
+  - ADTEngineeringRobotics

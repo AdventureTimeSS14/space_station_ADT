@@ -1,0 +1,238 @@
+# SPDX-FileCopyrightText: 2021-2026 Corvax
+# SPDX-FileCopyrightText: 2024-2026 Wega Team
+# SPDX-FileCopyrightText: 2026 Adventure Time SS14 contributors
+#
+# SPDX-License-Identifier: GPL-3.0-only
+#
+# Ported from Wega (https://github.com/wega-team/ss14-wega).
+# Modified by Adventure Time SS14 in 2026
+
+- type: entity
+  id: BloodTentacle
+  name: tentacle
+  components:
+  - type: Transform
+    anchored: True
+  - type: Physics
+    bodyType: Static
+    canCollide: true
+  - type: InteractionOutline
+  - type: Sprite
+    sprite: ADT/Vampire/Effects/bloodtentacle.rsi
+    layers:
+    - state: blood_tendril
+  - type: SlowdownOnContact
+    multiplier: 0
+    duration: 8
+    blacklist:
+      components:
+      - Vampire
+  - type: Fixtures
+    fixtures:
+      fix:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,0.45,0.45"
+        mask:
+        - Impassable
+        layer:
+        - Impassable
+        hard: false
+  - type: TimedDespawn
+    lifetime: 6
+  - type: SpawnOnDespawn
+    prototype: EffectBloodTentacleRetract
+
+- type: entity
+  id: BaseEffectBloodTentacleSpawn
+  categories: [ HideSpawnMenu ]
+  name: tentacle
+  abstract: true
+  components:
+  - type: Transform
+    anchored: True
+  - type: Physics
+    bodyType: Static
+    canCollide: false
+  - type: Sprite
+    sprite: ADT/Vampire/Effects/bloodtentacle.rsi
+  - type: InteractionOutline
+  - type: TimedDespawn
+    lifetime: 0.1
+
+- type: entity
+  id: EffectBloodTentacleSpawn
+  parent: BaseEffectBloodTentacleSpawn
+  categories: [ HideSpawnMenu ]
+  name: tentacle
+  components:
+  - type: Sprite
+    state: blood_tendril
+  - type: SpawnOnDespawn
+    prototype: BloodTentacle
+
+- type: entity
+  id: EffectBloodTentacleRetract
+  parent: BaseEffectBloodTentacleSpawn
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    state: blood_tendril
+  - type: EffectVisuals
+  - type: AnimationPlayer
+
+- type: entity
+  id: BloodBarrier
+  name: blood barrier
+  components:
+  - type: Sprite
+    sprite: ADT/Vampire/Effects/bloodbarrier.rsi
+    state: blood_barrier
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.5,-0.5,0.5,0.5"
+        mask:
+          - FullTileMask
+        layer:
+          - WallLayer
+  - type: Airtight
+  - type: Damageable
+  - type: Injurable
+    damageContainer: Biological
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 150
+      behaviors:
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          PuddleBlood:
+            min: 1
+            max: 1
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+      - !type:PlaySoundBehavior
+        sound:
+          path: /Audio/Items/drink.ogg
+  - type: TimedDespawn
+    lifetime: 25
+  - type: SpawnOnDespawn
+    prototype: PuddleBlood
+
+- type: entity
+  id: VampireMistEffect
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: ADT/Vampire/Effects/misteffects.rsi
+    state: mist
+  - type: TimedDespawn
+    lifetime: 1.4
+
+- type: entity
+  id: VampireMistReappearEffect
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: ADT/Vampire/Effects/misteffects.rsi
+    state: mist_reappear
+  - type: TimedDespawn
+    lifetime: 0.5
+
+- type: entity
+  id: ShadowTrap
+  name: shadow trap
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Clickable
+  - type: Sprite
+    sprite: ADT/Vampire/Effects/vfx32.rsi
+    drawdepth: HighFloorObjects
+    color: "#FFFFFFD0"
+    layers:
+    - state: snare_rune
+      shader: unshaded
+  - type: Visibility
+    layer: 4096
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.4
+        hard: false
+        mask:
+        - ItemMask
+        layer:
+        - SlipLayer
+  - type: Physics
+    bodyType: Static
+  - type: WizardTrap
+    canReveal: false
+    sparks: false
+    stunTime: 2.5
+    effect: EffectVampireSnareGrasp
+    triggerSound:
+      path: /Audio/ADT/Vampire/Effects/Vampire/snare_trigger.ogg
+    ignoredEntityWhitelist:
+      components:
+      - Vampire
+      - Thrall
+  - type: DamageTrap
+    damage:
+      types:
+        Blunt: 20
+  - type: Tag
+    tags:
+    - HideContextMenu
+
+- type: entity
+  parent: BaseStructure
+  id: BeaconSoul
+  name: beacon soul
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: ADT/Vampire/Effects/soulbeacon.rsi
+    state: beacon
+  - type: PointLight
+    color: "#7b42c4"
+    radius: 1.5
+    energy: 1
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.2
+        density: 100
+        mask:
+        - TableMask
+  - type: Damageable
+    damageModifierSet: Metallic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 60
+      behaviors:
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          EffectVampireStepOut:
+            min: 1
+            max: 1
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+
+- type: cloningSettings
+  id: VampireShadowClone
+  parent: [ Body, Traits, BaseEquipmentBlacklist ]
+  copyInternalStorage: false
+  copyImplants: false

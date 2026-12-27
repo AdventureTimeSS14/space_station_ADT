@@ -134,15 +134,16 @@
     - type: RMCMagneticItem
 
 - type: entity
-  name: Cutter
+  name: plasma cutter
   parent: BaseWeaponBatterySmall
   id: ADTWeaponCutter
-  description: A self-defense weapon that exhausts organic targets, weakening them until they collapse.
+  description: A mining tool capable of expelling concentrated plasma bursts. You could use it to cut limbs off xenos! Or, you know, mine stuff.
   components:
     - type: ADTMagmiteUpgradable
       result: ADTWeaponCutterMagmite
     - type: Item
       size: Normal
+      sprite: ADT/Objects/Weapons/Guns/Battery/cutter.rsi
       shape:
       - 0,1,0,2
       - 1,1,1,1
@@ -152,40 +153,44 @@
       materialWhiteList: [RawPlasma, Plasma]
       canEjectStoredMaterials: false
     - type: BatteryRecharge
-      multiplier: 1.25
+      materialMultipliers:
+        Plasma: 10
+        RawPlasma: 1.6667
     - type: Sprite
       sprite: ADT/Objects/Weapons/Guns/Battery/cutter.rsi
       state: icon
     - type: Gun
-      fireRate: 0.6
+      fireRate: 0.667
       soundGunshot:
-        path: /Audio/Weapons/plasma_cutter.ogg
+        path: /Audio/ADT/Mining/plasma_cutter_pulse.ogg
     - type: BatteryAmmoProvider
       proto: ADTBulletCutter
-      fireCost: 100
+      fireCost: 50
     - type: Battery
-      maxCharge: 2500
-      startingCharge: 2500
+      maxCharge: 1000
+      startingCharge: 1000
     - type: Appearance
 
 - type: entity
-  name: Advanced Cutter
+  name: advanced plasma cutter
   parent: ADTWeaponCutter
   id: ADTWeaponCutterAdv
-  description: A self-defense weapon that exhausts organic targets, weakening them until they collapse.
+  description: It's an advanced plasma cutter, oh my god.
   components:
     - type: ADTMagmiteUpgradable
       result: ADTWeaponCutterMagmite
     - type: Sprite
       sprite: ADT/Objects/Weapons/Guns/Battery/cutteradv.rsi
       state: icon
+    - type: Item
+      sprite: ADT/Objects/Weapons/Guns/Battery/cutteradv.rsi
     - type: Gun
       fireRate: 1
       soundGunshot:
-        path: /Audio/Weapons/plasma_cutter.ogg
+        path: /Audio/ADT/Mining/plasma_cutter_pulse.ogg
     - type: BatteryAmmoProvider
       proto: ADTBulletCutterAdv
-      fireCost: 75
+      fireCost: 25
     - type: Appearance
 
 - type: entity
@@ -632,3 +637,110 @@
     spreadAddition: 20
     staminaDamage: 4
 # ADT TWEAK END
+
+- type: entity
+  name: Foam Force Astro Ace
+  suffix: Recharging
+  parent: BaseWeaponBattery
+  id: WeaponBorgRifleFoam
+  description: A premium foam rifle of the highest quality. Its plastic feels rugged, and its mechanisms sturdy.
+  components:
+  - type: Sprite
+    sprite: Objects/Fun/Foam/foam_rifle.rsi
+    state: icon
+  - type: Clothing
+    sprite: Objects/Fun/Foam/foam_rifle.rsi
+  - type: Item
+    sprite: Objects/Fun/Foam/foam_rifle_inhand_64x.rsi
+    size: Normal
+  - type: PacifismAllowedGun
+  - type: Gun
+    fireRate: 2
+    selectedMode: SemiAuto
+    availableModes:
+    - SemiAuto
+    soundGunshot:
+      path: /Audio/Effects/thunk.ogg
+    soundEmpty:
+      path: /Audio/Weapons/Guns/Empty/empty.ogg
+    clumsyProof: true
+  - type: BatteryAmmoProvider
+    proto: BulletFoam
+    fireCost: 10
+  - type: Battery
+    maxCharge: 100
+    startingCharge: 100
+  - type: BatterySelfRecharger
+    autoRechargeRate: 1
+  - type: AmmoCounter
+
+
+- type: entity
+  name: tactical energy rifle
+  parent: BaseWeaponBattery
+  id: ADTBorgWeaponEnergyTac
+  description: A compact energy rifle with two firing modes - stun and lethal. Designed for cyborgs, recharges on its own.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: ADT/Objects/Weapons/Guns/Battery/energytac.rsi
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-unshaded-2
+      map: ["enum.GunVisualLayers.MagUnshaded"]
+      shader: unshaded
+      visible: false
+  - type: Appearance
+  - type: MagazineVisuals
+    magState: mag
+    steps: 3
+    zeroVisible: true
+  - type: Gun
+    fireRate: 3
+    selectedMode: FullAuto
+    availableModes:
+    - FullAuto
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/laser_cannon.ogg
+    clumsyProof: true
+  - type: BatteryAmmoProvider
+    proto: BulletLaser
+    fireCost: 100
+  - type: BatteryWeaponFireModes
+    fireModes:
+    - proto: ADTBulletDisabler
+      fireCost: 60
+    - proto: BulletLaser
+      fireCost: 60
+  - type: Battery
+    maxCharge: 1200
+    startingCharge: 1200
+  - type: BatterySelfRecharger
+    autoRecharge: true
+    autoRechargeRate: 30
+  - type: Item
+    size: Normal
+
+- type: entity
+  name: pulse pistol
+  parent: WeaponPulsePistol
+  id: ADTWeaponPulsePistolDeathsquad
+  description: A state of the art energy pistol favoured as a sidearm by the NT operatives.
+  components:
+  - type: Multishot
+    spreadAddition: 10
+    spreadMultiplier: 1.5
+    staminaDamage: 5
+  - type: Gun
+    fireRate: 2.5
+  - type: BatteryAmmoProvider
+    proto: Pulse
+    fireCost: 100
+  - type: Battery
+    maxCharge: 2000
+    startingCharge: 2000
+  - type: BatterySelfRecharger
+    autoRecharge: true
+    autoRechargeRate: 100
+

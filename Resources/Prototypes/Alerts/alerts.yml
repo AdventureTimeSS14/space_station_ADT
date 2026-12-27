@@ -22,9 +22,11 @@
     - category: Breathing # Vox gang not calling this oxygen
     - category: Pressure
     - alertType: Bleed
+    - alertType: ADTEmbeddedShrapnel # ADT-Tweak
     - category: Temperature
     - category: Hunger
     - category: Thirst
+    - alertType: NicotineCraving # ADT-Tweak: индикатор никотиновой тяги
     - alertType: Magboots
     - alertType: Rooted
     - alertType: Pacified

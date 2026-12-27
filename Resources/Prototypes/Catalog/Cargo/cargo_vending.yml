@@ -8,84 +8,130 @@
 
 - type: cargoProduct
   id: CrateVendingMachineRestockBooze
+  # ADT-Tweak start
+  corporation: ADTKosmologistika
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Objects/Specific/Service/vending_machine_restock.rsi
     state: base
-  product: VendingMachineRestockBooze
-  container:
-    entity: WrappedParcel
-    containerId: contents
+  # ADT-Tweak start
+  # product: VendingMachineRestockBooze
+  # container:
+  #   entity: WrappedParcel
+  #   containerId: contents
+  product: ADTCrateVendingMachineRestockBoozeFilled
+  # ADT-Tweak end
   cost: 3500
   category: cargoproduct-category-name-service
   group: market
 
 - type: cargoProduct
   id: CrateVendingMachineRestockChefvend
+  # ADT-Tweak start
+  corporation: ADTKosmologistika
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Objects/Specific/Service/vending_machine_restock.rsi
     state: base
-  product: VendingMachineRestockChefvend
-  container:
-    entity: WrappedParcel
-    containerId: contents
+  # ADT-Tweak start
+  # product: VendingMachineRestockChefvend
+  # container:
+  #   entity: WrappedParcel
+  #   containerId: contents
+  product: ADTCrateVendingMachineRestockChefvendFilled
+  # ADT-Tweak end
   cost: 1000 #ADT_Tweak
   category: cargoproduct-category-name-service
   group: market
 
 - type: cargoProduct
   id: CrateVendingMachineRestockClothes
+  # ADT-Tweak start
+  corporation: ADTKosmologistika
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Objects/Specific/Service/vending_machine_restock.rsi
     state: base
-  product: VendingMachineRestockClothes
-  container:
-    entity: WrappedParcel
-    containerId: contents
+  # ADT-Tweak start
+  # product: VendingMachineRestockClothes
+  # container:
+  #   entity: WrappedParcel
+  #   containerId: contents
+  product: ADTCrateVendingMachineRestockClothesFilled
+  # ADT-Tweak end
   cost: 5335 #ADT_Tweak
   category: cargoproduct-category-name-service
   group: market
 
 - type: cargoProduct
   id: CrateVendingMachineRestockAutoDrobe
+  # ADT-Tweak start
+  corporation: ADTKosmologistika
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Objects/Specific/Service/vending_machine_restock.rsi
     state: base
-  product: VendingMachineRestockCostumes
-  container:
-    entity: WrappedParcel
-    containerId: contents
+  # ADT-Tweak start
+  # product: VendingMachineRestockCostumes
+  # container:
+  #   entity: WrappedParcel
+  #   containerId: contents
+  product: ADTCrateVendingMachineRestockCostumesFilled
+  # ADT-Tweak end
   cost: 2500
   category: cargoproduct-category-name-service
   group: market
 
 - type: cargoProduct
   id: CrateVendingMachineRestockDinnerware
+  # ADT-Tweak start
+  corporation: ADTKosmologistika
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Objects/Specific/Service/vending_machine_restock.rsi
     state: base
-  product: VendingMachineRestockDinnerware
-  container:
-    entity: WrappedParcel
-    containerId: contents
+  # ADT-Tweak start
+  # product: VendingMachineRestockDinnerware
+  # container:
+  #   entity: WrappedParcel
+  #   containerId: contents
+  product: ADTCrateVendingMachineRestockDinnerwareFilled
+  # ADT-Tweak end
   cost: 2000
   category: cargoproduct-category-name-service
   group: market
 
 - type: cargoProduct
   id: CrateVendingMachineRestockCondimentStation
+  # ADT-Tweak start
+  corporation: ADTKosmologistika
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Objects/Specific/Service/vending_machine_restock.rsi
     state: base
-  product: VendingMachineRestockCondimentStation
-  container:
-    entity: WrappedParcel
-    containerId: contents
+  # ADT-Tweak start
+  # product: VendingMachineRestockCondimentStation
+  # container:
+  #   entity: WrappedParcel
+  #   containerId: contents
+  product: ADTCrateVendingMachineRestockCondimentStationFilled
+  # ADT-Tweak end
   cost: 300
   category: cargoproduct-category-name-service
   group: market
 
 - type: cargoProduct
   id: CrateVendingMachineRestockEngineering
+  # ADT-Tweak start
+  corporation: ADTKosmologistika
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Objects/Specific/Service/vending_machine_restock.rsi
     state: base
@@ -96,32 +142,50 @@
 
 - type: cargoProduct
   id: CrateVendingMachineRestockGames
+  # ADT-Tweak start
+  corporation: ADTKosmologistika
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Objects/Specific/Service/vending_machine_restock.rsi
     state: base
-  product: VendingMachineRestockGames
-  container:
-    entity: WrappedParcel
-    containerId: contents
+  # ADT-Tweak start
+  # product: VendingMachineRestockGames
+  # container:
+  #   entity: WrappedParcel
+  #   containerId: contents
+  product: ADTCrateVendingMachineRestockGamesFilled
+  # ADT-Tweak end
   cost: 1370 # ADT-Tweak 750 > 1370
   category: cargoproduct-category-name-service
   group: market
 
 - type: cargoProduct
   id: CrateVendingMachineRestockHotDrinks
+  # ADT-Tweak start
+  corporation: ADTKosmologistika
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Objects/Specific/Service/vending_machine_restock.rsi
     state: base
-  product: VendingMachineRestockHotDrinks
-  container:
-    entity: WrappedParcel
-    containerId: contents
+  # ADT-Tweak start
+  # product: VendingMachineRestockHotDrinks
+  # container:
+  #   entity: WrappedParcel
+  #   containerId: contents
+  product: ADTCrateVendingMachineRestockHotDrinksFilled
+  # ADT-Tweak end
   cost: 600
   category: cargoproduct-category-name-service
   group: market
 
 - type: cargoProduct
   id: CrateVendingMachineRestockMedical
+  # ADT-Tweak start
+  corporation: ADTKosmologistika
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Objects/Specific/Service/vending_machine_restock.rsi
     state: base
@@ -132,6 +196,10 @@
 
 - type: cargoProduct
   id: CrateVendingMachineRestockChemVend
+  # ADT-Tweak start
+  corporation: ADTKosmologistika
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Objects/Specific/Service/vending_machine_restock.rsi
     state: base
@@ -142,6 +210,10 @@
 
 - type: cargoProduct
   id: CrateVendingMachineRestockNutriMax
+  # ADT-Tweak start
+  corporation: ADTKosmologistika
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Objects/Specific/Service/vending_machine_restock.rsi
     state: base
@@ -152,45 +224,70 @@
 
 - type: cargoProduct
   id: CrateVendingMachineRestockPTech
+  # ADT-Tweak start
+  corporation: ADTKosmologistika
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Objects/Specific/Service/vending_machine_restock.rsi
     state: base
-  product: VendingMachineRestockPTech
-  container:
-    entity: WrappedParcel
-    containerId: contents
+  # ADT-Tweak start
+  # product: VendingMachineRestockPTech
+  # container:
+  #   entity: WrappedParcel
+  #   containerId: contents
+  product: ADTCrateVendingMachineRestockPTechFilled
+  # ADT-Tweak end
   cost: 1200
   category: cargoproduct-category-name-service
   group: market
 
 - type: cargoProduct
   id: CrateVendingMachineRestockRobustSoftdrinks
+  # ADT-Tweak start
+  corporation: ADTKosmologistika
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Objects/Specific/Service/vending_machine_restock.rsi
     state: base
-  product: VendingMachineRestockRobustSoftdrinks
-  container:
-    entity: WrappedParcel
-    containerId: contents
+  # ADT-Tweak start
+  # product: VendingMachineRestockRobustSoftdrinks
+  # container:
+  #   entity: WrappedParcel
+  #   containerId: contents
+  product: ADTCrateVendingMachineRestockRobustSoftdrinksFilled
+  # ADT-Tweak end
   cost: 600
   category: cargoproduct-category-name-service
   group: market
 
 - type: cargoProduct
   id: CrateVendingMachineRestockSalvageEquipment
+  # ADT-Tweak start
+  corporation: ADTKosmologistika
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Objects/Specific/Service/vending_machine_restock.rsi
     state: base
-  product: VendingMachineRestockSalvageEquipment
-  container:
-    entity: WrappedParcel
-    containerId: contents
+  # ADT-Tweak start
+  # product: VendingMachineRestockSalvageEquipment
+  # container:
+  #   entity: WrappedParcel
+  #   containerId: contents
+  product: ADTCrateVendingMachineRestockSalvageEquipmentFilled
+  # ADT-Tweak end
   cost: 1500
   category: cargoproduct-category-name-cargo
   group: market
 
 - type: cargoProduct
   id: CrateVendingMachineRestockSecTech
+  # ADT-Tweak start
+  corporation: ADTKosmologistika
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Objects/Specific/Service/vending_machine_restock.rsi
     state: base
@@ -201,6 +298,10 @@
 
 - type: cargoProduct
   id: CrateVendingMachineRestockSeeds
+  # ADT-Tweak start
+  corporation: ADTKosmologistika
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Objects/Specific/Service/vending_machine_restock.rsi
     state: base
@@ -211,32 +312,50 @@
 
 - type: cargoProduct
   id: CrateVendingMachineRestockSmokes
+  # ADT-Tweak start
+  corporation: ADTKosmologistika
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Objects/Specific/Service/vending_machine_restock.rsi
     state: base
-  product: VendingMachineRestockSmokes
-  container:
-    entity: WrappedParcel
-    containerId: contents
+  # ADT-Tweak start
+  # product: VendingMachineRestockSmokes
+  # container:
+  #   entity: WrappedParcel
+  #   containerId: contents
+  product: ADTCrateVendingMachineRestockSmokesFilled
+  # ADT-Tweak end
   cost: 11000 # ADT TWEAK
   category: cargoproduct-category-name-service
   group: market
 
 - type: cargoProduct
   id: CrateVendingMachineRestockVendomat
+  # ADT-Tweak start
+  corporation: ADTKosmologistika
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Objects/Specific/Service/vending_machine_restock.rsi
     state: base
-  product: VendingMachineRestockVendomat
-  container:
-    entity: WrappedParcel
-    containerId: contents
+  # ADT-Tweak start
+  # product: VendingMachineRestockVendomat
+  # container:
+  #   entity: WrappedParcel
+  #   containerId: contents
+  product: ADTCrateVendingMachineRestockVendomatFilled
+  # ADT-Tweak end
   cost: 1200
   category: cargoproduct-category-name-service
   group: market
 
 - type: cargoProduct
   id: CrateVendingMachineRestockRobotics
+  # ADT-Tweak start
+  corporation: ADTKosmologistika
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Objects/Specific/Service/vending_machine_restock.rsi
     state: base
@@ -247,78 +366,120 @@
 
 - type: cargoProduct
   id: CrateVendingMachineRestockTankDispenser
+  # ADT-Tweak start
+  corporation: ADTKosmologistika
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Objects/Specific/Service/vending_machine_restock.rsi
     state: base
-  product: VendingMachineRestockTankDispenser
-  container:
-    entity: WrappedParcel
-    containerId: contents
+  # ADT-Tweak start
+  # product: VendingMachineRestockTankDispenser
+  # container:
+  #   entity: WrappedParcel
+  #   containerId: contents
+  product: ADTCrateVendingMachineRestockTankDispenserFilled
+  # ADT-Tweak end
   cost: 1000
   category: cargoproduct-category-name-atmospherics
   group: market
 
 - type: cargoProduct
   id: CrateVendingMachineRestockHappyHonk
+  # ADT-Tweak start
+  corporation: ADTKosmologistika
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Objects/Specific/Service/vending_machine_restock.rsi
     state: base
-  product: VendingMachineRestockHappyHonk
-  container:
-    entity: WrappedParcel
-    containerId: contents
+  # ADT-Tweak start
+  # product: VendingMachineRestockHappyHonk
+  # container:
+  #   entity: WrappedParcel
+  #   containerId: contents
+  product: ADTCrateVendingMachineRestockHappyHonkFilled
+  # ADT-Tweak end
   cost: 1050
   category: cargoproduct-category-name-service
   group: market
 
 - type: cargoProduct
   id: CrateVendingMachineRestockGetmoreChocolateCorp
+  # ADT-Tweak start
+  corporation: ADTKosmologistika
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Objects/Specific/Service/vending_machine_restock.rsi
     state: base
-  product: VendingMachineRestockGetmoreChocolateCorp
-  container:
-    entity: WrappedParcel
-    containerId: contents
+  # ADT-Tweak start
+  # product: VendingMachineRestockGetmoreChocolateCorp
+  # container:
+  #   entity: WrappedParcel
+  #   containerId: contents
+  product: ADTCrateVendingMachineRestockGetmoreChocolateCorpFilled
+  # ADT-Tweak end
   cost: 600
   category: cargoproduct-category-name-service
   group: market
 
 - type: cargoProduct
   id: CrateVendingMachineRestockChang
+  # ADT-Tweak start
+  corporation: ADTKosmologistika
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Objects/Specific/Service/vending_machine_restock.rsi
     state: base
-  product: VendingMachineRestockChang
-  container:
-    entity: WrappedParcel
-    containerId: contents
+  # ADT-Tweak start
+  # product: VendingMachineRestockChang
+  # container:
+  #   entity: WrappedParcel
+  #   containerId: contents
+  product: ADTCrateVendingMachineRestockChangFilled
+  # ADT-Tweak end
   cost: 600
   category: cargoproduct-category-name-service
   group: market
 
 - type: cargoProduct
   id: CrateVendingMachineRestockDiscountDans
+  # ADT-Tweak start
+  corporation: ADTKosmologistika
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Objects/Specific/Service/vending_machine_restock.rsi
     state: base
-  product: VendingMachineRestockDiscountDans
-  container:
-    entity: WrappedParcel
-    containerId: contents
+  # ADT-Tweak start
+  # product: VendingMachineRestockDiscountDans
+  # container:
+  #   entity: WrappedParcel
+  #   containerId: contents
+  product: ADTCrateVendingMachineRestockDiscountDansFilled
+  # ADT-Tweak end
   cost: 600
   category: cargoproduct-category-name-service
   group: market
 
 - type: cargoProduct
   id: CrateVendingMachineRestockDonut
+  # ADT-Tweak start
+  corporation: ADTKosmologistika
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Objects/Specific/Service/vending_machine_restock.rsi
     state: base
-  product: VendingMachineRestockDonut
-  container:
-    entity: WrappedParcel
-    containerId: contents
+  # ADT-Tweak start
+  # product: VendingMachineRestockDonut
+  # container:
+  #   entity: WrappedParcel
+  #   containerId: contents
+  product: ADTCrateVendingMachineRestockDonutFilled
+  # ADT-Tweak end
   cost: 600
   category: cargoproduct-category-name-service
   group: market

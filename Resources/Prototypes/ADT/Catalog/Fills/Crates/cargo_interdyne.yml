@@ -1,0 +1,81 @@
+- type: entity
+  parent: CrateMedicalSecure
+  id: ADTCrateInterdyneMedicalGlasses
+  name: Interdyne medical glasses crate
+  description: Contains three pairs of medical glasses. Requires Medical access.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:EntSelector
+        id: ADTClothingEyesGlassesMed
+        amount: 3
+
+- type: entity
+  parent: CrateMedical
+  id: ADTCrateInterdyneEMTBag
+  name: Interdyne EMT bag crate
+  description: Contains one filled EMT medical bag.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:EntSelector
+        id: ADTClothingBeltMedicalBagEMTFilled
+
+- type: entity
+  parent: CrateMedical
+  id: ADTCrateInterdyneCloningKit
+  name: Interdyne cloning construction kit crate
+  description: Contains circuit boards for a cloning pod, medical scanner and cloning console, two micro-servos, one scanning module, 20 steel sheets, 10 glass sheets, 30 LV cables, 100 biomass, a wrench, a screwdriver and a multitool.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - !type:EntSelector
+          id: CloningPodMachineCircuitboard
+        - !type:EntSelector
+          id: MedicalScannerMachineCircuitboard
+        - !type:EntSelector
+          id: CloningConsoleComputerCircuitboard
+        - !type:EntSelector
+          id: MicroServoStockPart
+          amount: 2
+        - !type:EntSelector
+          id: ScanningModuleStockPart
+        - !type:EntSelector
+          id: SheetSteel10
+          amount: 2
+        - !type:EntSelector
+          id: SheetGlass10
+        - !type:EntSelector
+          id: CableApcStack
+        - !type:EntSelector
+          id: MaterialBiomass
+        - !type:EntSelector
+          id: Wrench
+        - !type:EntSelector
+          id: Screwdriver
+        - !type:EntSelector
+          id: Multitool
+
+- type: entity
+  parent: CrateMedical
+  id: ADTCrateInterdyneAntiviralMedipen
+  name: Interdyne antiviral medipen crate
+  description: Contains one syndicate antiviral medipen.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:EntSelector
+        id: ADTSyndicateAntiviralMedipen
+
+- type: entity
+  parent: CrateMedical
+  id: ADTCrateInterdyneMedbeam
+  name: Interdyne medical beam gun crate
+  description: Contains one ERT medical beam gun.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:EntSelector
+        id: ADTWeaponMedbeamERT

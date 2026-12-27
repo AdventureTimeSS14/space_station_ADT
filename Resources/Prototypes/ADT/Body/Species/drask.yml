@@ -118,6 +118,12 @@
   id: MobDrask
   name: Urist McDrask
   components:
+  - type: ADTBones
+    fragility: 0.8
+  - type: Strength
+    baseLevel: ADTStrengthIdeal
+    femaleBaseLevel: ADTStrengthIdeal
+    maxLevel: ADTStrengthSuperhuman
   - type: Sprite
     scale: 1.07, 1.07
   - type: MobThresholds
@@ -140,6 +146,7 @@
     radius: 1.2
   - type: Prying
     speedModifier: 1
+    pryingAlertProtoId: null
   - type: PassiveDamage # Slight passive regen. Assuming one damage type, comes out to about 4 damage a minute.
     allowedStates:
     - Alive
@@ -156,9 +163,9 @@
     animation: WeaponArcPunch
     damage:
       types:
-        Blunt: 10
+        Blunt: 8
   - type: StaminaDamageOnHit
-    damage: 12
+    damage: 10
   - type: Bloodstream
     damageBleedModifiers: BloodlossDrask
     bloodRefreshAmount: 1
@@ -177,7 +184,7 @@
     baseSprintSpeed : 4.2
   - type: Temperature
     temperature: 265.15 # -8C - нормальная температура тела
-    specificHeat: 2520
+    specificHeat: 42
   - type: TemperatureDamage
     heatDamageThreshold: 308.15 # 35C
     coldDamageThreshold: 265.15 # -8C - порог когда активируется coldDamage с лечением.
@@ -229,11 +236,6 @@
         color: "#0091ff"
   - type: Speech
     speechSounds: Drask
-  - type: InteractionPopup
-    successChance: 1
-    interactSuccessString: hugging-success-generic
-    interactSuccessSound: /Audio/Effects/thudswoosh.ogg
-    messagePerceivedByOthers: hugging-success-generic-others
   - type: Vocal
     emoteSounds: MaleDrask
   - type: Damageable
@@ -246,11 +248,6 @@
       Drask: Speak
   - type: TypingIndicator
     proto: ADTdrask
-  - type: SizeAttributeWhitelist # Frontier
-    tall: true
-    tallscale: 1.15
-    short: true
-    shortscale: 1
   - type: Uncloneable
   - type: Tag
     tags:

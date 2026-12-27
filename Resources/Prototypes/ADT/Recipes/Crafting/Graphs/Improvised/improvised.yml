@@ -31,7 +31,7 @@
   objectType: Item
 
 - type: construction
-  id: SpearReinforcedPlasma
+  id: ADTSpearReinforcedPlasma
   graph: ADTPSpear
   startNode: start
   targetNode: ADTCompPlasmaSpear
@@ -251,14 +251,6 @@
   graph: ADTBoltImprovisedUranium
   startNode: start
   targetNode: ADTBoltImprovisedUranium
-  category: construction-category-weapons
-  objectType: Item
-
-- type: construction
-  id: ADTMolotovGrenade
-  graph: ADTMolotovGrenade
-  startNode: start
-  targetNode: molotov_ready
   category: construction-category-weapons
   objectType: Item
 

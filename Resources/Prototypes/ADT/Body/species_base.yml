@@ -9,11 +9,18 @@
   id: ADTBaseSpeciesMobNonBreathing
   save: false
   components:
-  - type: Absorbable
+  - type: OrganTrauma
+    hypoxiaBrainDamage: 0.1
+    poisonThreshold: 80
+    poisonOrganDamage: 0.1
+    radiationOrganDamage: 0.1
+    overdoseLiverDamage: 0.1
+    flashEyesDamage: 0.4
   - type: MobState
   - type: OfferItem
   - type: RadiationPopup
   - type: PickupHumans
+    handsRequired: 1
   - type: Satiation
     satiations:
       Hunger:
@@ -38,7 +45,8 @@
   - type: Blindable
   - type: Temperature
     temperature: 310.15
-    specificHeat: 2520
+    specificHeat: 42
+    thermalConductivity: 100
   - type: TemperatureDamage
     heatDamageThreshold: 325
     coldDamageThreshold: 260

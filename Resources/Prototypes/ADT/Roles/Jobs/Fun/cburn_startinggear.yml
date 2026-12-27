@@ -20,7 +20,6 @@
     socks: ADTClothingUnderwearSocksComfyGrey
   storage:
     back:
-    - PillAmbuzolPlus
     - ADTWeaponChainsword
     - FoodSnackNutribrick
     - FoodSnackNutribrick
@@ -30,6 +29,7 @@
     - SpaceCash1000
     - CombatKnife
     - ADTMedkitERTFilled
+    - ADTMedkitVirologyFilled
     - CrowbarGreen
 
 - type: startingGear
@@ -55,7 +55,6 @@
   storage:
     back:
     - JawsOfLife
-    - PillAmbuzolPlus
     - ADTWeaponChainsword
     - FoodSnackNutribrick
     - FoodSnackNutribrick
@@ -65,5 +64,6 @@
     - SpaceCash1000
     - CombatKnife
     - ADTMedkitERTFilled
+    - ADTMedkitVirologyFilled
     - BoxFolderCentCom
     - RubberStampCentcom

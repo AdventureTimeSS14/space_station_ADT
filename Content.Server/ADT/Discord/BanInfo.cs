@@ -1,27 +1,27 @@
-using System.Text.Json.Serialization;
+using Content.Server.Administration.Managers;
+using Content.Shared.Database;
 using Robust.Shared.Player;
 
 namespace Content.Server.ADT.Discord;
 
 public sealed class BanInfo
 {
-    public string BanId { get; set; } = default!;
-    public string Target { get; set; } = default!;
-
-    [JsonIgnore]
+    public required CreateBanInfo Source { get; init; }
+    public string? Target { get; set; }
     public ICommonSession? Player { get; set; }
-
-    public string AdminName { get; set; } = default!;
-    public string PlayerName
-    {
-        get
-        {
-            return Player is not null ? Player.Name : string.Empty;
-        }
-    }
-
-    public uint Minutes { get; set; } = default!;
-    public string Reason { get; set; } = default!;
+    public string? AdminName { get; set; }
+    public uint Minutes { get; set; }
+    public string Reason { get; set; } = string.Empty;
+    public NoteSeverity Severity { get; set; }
+    public DateTimeOffset BanTime { get; set; } = DateTimeOffset.Now;
     public DateTimeOffset? Expires { get; set; }
-    public Dictionary<string, string> AdditionalInfo { get; set; } = new Dictionary<string, string>();
+    public List<string> Roles { get; set; } = new();
+
+    public string BanId { get; set; } = string.Empty;
+    public string ServerName { get; set; } = string.Empty;
+    public string Round { get; set; } = string.Empty;
+    public List<string> Departments { get; set; } = new();
+    public List<string> Jobs { get; set; } = new();
+    public List<string> Antags { get; set; } = new();
+    public bool AllAntags { get; set; }
 }

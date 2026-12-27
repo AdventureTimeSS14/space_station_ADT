@@ -33,6 +33,7 @@
       hand_left:
         location: Left
   - type: ComplexInteraction
+  - type: HandEmotes # ADT-Tweak
   - type: Puller
     needsHands: false
   - type: CombatMode
@@ -128,6 +129,7 @@
     baseWalkSpeed: 30
   # Corvax-End
   - type: SupermatterImmune # ADT-Tweak
+  - type: SurgerySkill # ADT-Tweak
   - type: GluedImmune
   - type: LubedImmune
 

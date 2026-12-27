@@ -78,7 +78,9 @@ namespace Content.Client.IoC
             // ADT-Tweak
             collection.Register<Content.Client.ADT.Sponsors.SponsorManager>();
             collection.Register<ISharedSponsorManager, Content.Client.ADT.Sponsors.SponsorManager>();
-            collection.Register<Content.Client.ADT.StateDiagnostics.StateDiagnosticsManager>();
+            collection.Register<Content.Client.ADT.Drawing.Sync.CanvasNetManager>();
+            collection.Register<Content.Client.ADT.Drawing.PaintingWhitelistManager>();
+            collection.Register<Content.Shared.ADT.Drawing.IPaintingWhitelistManager, Content.Client.ADT.Drawing.PaintingWhitelistManager>();
             // ADT-Tweak
             collection.Register<JoinQueueManager>(); // Corvax-Queue
             collection.Register<QueueGamesManager>(); // ADT-Tweak: queue games

@@ -49,7 +49,10 @@
   name: alert-level-violet
   announcement: alert-level-violet-announcement
   instructions: alert-level-violet-instructions
-  sound: /Audio/Misc/notice1.ogg
+  sound:
+    path: /Audio/ADT/Announcements/Alert/violet.ogg # ADT-Tweak
+    params:
+      volume: -3 # ADT-Tweak
   color: Violet
   emergencyLightColor: Violet
   forceEnableEmergencyLights: true
@@ -106,3 +109,13 @@
   color: PaleVioletRed
   emergencyLightColor: PaleVioletRed
   forceEnableEmergencyLights: true
+
+# Placeholder for the comms console in case of failure.
+- type: alertLevel
+  parent: Green
+  id: Unknown
+  name: generic-unknown-title
+  announcement: alert-level-unknown-announcement
+  instructions: alert-level-unknown-instructions
+  selectable: false
+  color: Gray

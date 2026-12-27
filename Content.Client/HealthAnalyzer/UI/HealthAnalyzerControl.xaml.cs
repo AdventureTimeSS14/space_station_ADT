@@ -1,7 +1,9 @@
 using System.Linq;
 using System.Numerics;
 using Content.Client.UserInterface.Controls;
+using Content.Client.ADT.Body.Bones;
 using Content.Shared.ADT.Addiction;
+using Content.Shared.ADT.Virology;
 using Content.Shared.ADT.Body.Allergies;
 using Content.Shared.Atmos;
 using Content.Shared.Chemistry.Reagent;
@@ -104,6 +106,9 @@ public sealed partial class HealthAnalyzerControl : BoxContainer
             : Loc.GetString("health-analyzer-window-entity-unknown-value-text");
 
         // ADT-Tweak start
+        BloodTitle.Visible = !float.IsNaN(state.BloodLevel);
+        BloodLabel.Visible = BloodTitle.Visible;
+
         if (!float.IsNaN(state.BloodLevel))
         {
             var bloodPercent = state.BloodLevel;
@@ -130,6 +135,7 @@ public sealed partial class HealthAnalyzerControl : BoxContainer
         }
 
         // ADT-Tweak-Start
+        UpdateBloodType(state.BloodType);
         bool allergic = _entityManager.HasComponent<AllergicComponent>(target.Value);
         AllergyText.Visible = allergic;
         // ADT-Tweak-End
@@ -145,7 +151,8 @@ public sealed partial class HealthAnalyzerControl : BoxContainer
 
         // Alerts
 
-        var showAlerts = state.Unrevivable == true || state.Bleeding == true;
+        var injuries = ADTInjuryReport.GetLines(_entityManager, _prototypes, target.Value); // ADT-Tweak
+        var showAlerts = state.Unrevivable == true || state.Bleeding == true || injuries.Count > 0; // ADT-Tweak
 
         AlertsDivider.Visible = showAlerts;
         AlertsContainer.Visible = showAlerts;
@@ -169,6 +176,18 @@ public sealed partial class HealthAnalyzerControl : BoxContainer
                 MaxWidth = 300
             });
 
+        // ADT-Tweak start
+        foreach (var injury in injuries)
+        {
+            AlertsContainer.AddChild(new RichTextLabel
+            {
+                Text = injury,
+                Margin = new Thickness(0, 4),
+                MaxWidth = 300
+            });
+        }
+        // ADT-Tweak end
+
         // Damage Groups
 
         var damagePerType = _damageable.GetAllDamage(target.Value).DamageDict;
@@ -184,6 +203,7 @@ public sealed partial class HealthAnalyzerControl : BoxContainer
         DrawMetabolizingChemicals(state.MetabolizingReagents);
 
         DrawAddictions(state.Addictions);
+        DrawDiseases(state.Diseases); // ADT-Tweak
         // ADT-Tweak end
     }
 
@@ -215,6 +235,10 @@ public sealed partial class HealthAnalyzerControl : BoxContainer
         ChemicalsContainer.Visible = false;
         AddictionsDivider.Visible = false;
         AddictionsContainer.Visible = false;
+        // ADT-Tweak-Start
+        DiseasesDivider.Visible = false;
+        DiseasesContainer.Visible = false;
+        // ADT-Tweak-End
     }
 
     private void DrawDiagnosticGroups(
@@ -466,7 +490,77 @@ public sealed partial class HealthAnalyzerControl : BoxContainer
     }
     // ADT-Tweak end
 
-    // ADT-Tweak-Start: секция зависимостей (по паттерну DrawMetabolizingChemicals)
+    // ADT-Tweak-Start
+    private void DrawDiseases(List<ADTDiseaseInfo>? diseases)
+    {
+        DiseasesContainer.RemoveAllChildren();
+
+        var hasDiseases = diseases != null && diseases.Count > 0;
+
+        DiseasesDivider.Visible = hasDiseases;
+        DiseasesContainer.Visible = hasDiseases;
+
+        if (!hasDiseases || diseases == null)
+            return;
+
+        DiseasesContainer.AddChild(CreateSectionTitle(
+            Loc.GetString("health-analyzer-window-diseases-title"),
+            Color.FromHex("#d98e36")));
+
+        foreach (var disease in diseases)
+        {
+            var color = GetSeverityColor(disease.Severity);
+            var card = CreateInfoCard(color, out var content);
+
+            var header = new BoxContainer
+            {
+                Orientation = BoxContainer.LayoutOrientation.Horizontal,
+                HorizontalExpand = true,
+            };
+
+            header.AddChild(new Label
+            {
+                Text = disease.Name,
+                HorizontalExpand = true,
+                HorizontalAlignment = HAlignment.Left,
+                FontColorOverride = color,
+            });
+
+            header.AddChild(new Label
+            {
+                Text = Loc.GetString("health-analyzer-window-disease-stage",
+                    ("stage", disease.Stage),
+                    ("maxStage", disease.MaxStages)),
+                HorizontalAlignment = HAlignment.Right,
+                StyleClasses = { "LabelSubText" },
+            });
+
+            content.AddChild(header);
+
+            content.AddChild(new Label
+            {
+                Text = Loc.GetString("health-analyzer-window-disease-form",
+                    ("form", disease.Form),
+                    ("severity", Loc.GetString($"adt-disease-severity-{disease.Severity.ToString().ToLower()}"))),
+                StyleClasses = { "LabelSubText" },
+            });
+
+            content.AddChild(new Label
+            {
+                Text = Loc.GetString("health-analyzer-window-disease-route", ("route", disease.Route)),
+                StyleClasses = { "LabelSubText" },
+            });
+
+            content.AddChild(new Label
+            {
+                Text = Loc.GetString("health-analyzer-window-disease-cure", ("cure", disease.Cure)),
+                StyleClasses = { "LabelSubText" },
+            });
+
+            DiseasesContainer.AddChild(card);
+        }
+    }
+
     private void DrawAddictions(List<AddictionInfo>? addictions)
     {
         AddictionsContainer.RemoveAllChildren();
@@ -479,31 +573,61 @@ public sealed partial class HealthAnalyzerControl : BoxContainer
         if (!hasAddictions || addictions == null)
             return;
 
-        var titleLabel = new Label
-        {
-            Text = Loc.GetString("health-analyzer-window-addictions-title"),
-            Margin = new Thickness(0, 0, 0, 4),
-            FontColorOverride = Color.Orange,
-        };
-        AddictionsContainer.AddChild(titleLabel);
+        AddictionsContainer.AddChild(CreateSectionTitle(
+            Loc.GetString("health-analyzer-window-addictions-title"),
+            Color.FromHex("#b06cc4")));
 
         var anyTreatable = false;
         foreach (var addiction in addictions)
         {
-            var kindName = Loc.GetString($"health-analyzer-addiction-{KindLoc(addiction.Kind)}");
-            var stageName = Loc.GetString($"health-analyzer-addiction-stage-{addiction.Stage}");
-            var line = addiction.Permanent
-                ? Loc.GetString("health-analyzer-window-addiction-permanent", ("kind", kindName), ("stage", addiction.Stage), ("stageName", stageName))
-                : Loc.GetString("health-analyzer-window-addiction-line", ("kind", kindName), ("stage", addiction.Stage), ("stageName", stageName));
+            if (!_prototypes.TryIndex<AddictionPrototype>(addiction.Kind, out var kindProto))
+                continue;
 
-            AddictionsContainer.AddChild(new Label
+            var color = addiction.Permanent ? Color.FromHex("#9a3b3b") : Color.FromHex("#b06cc4");
+            var card = CreateInfoCard(color, out var content);
+
+            var header = new BoxContainer
             {
-                Text = line,
-                Margin = new Thickness(0, 2),
+                Orientation = BoxContainer.LayoutOrientation.Horizontal,
+                HorizontalExpand = true,
+            };
+
+            header.AddChild(new Label
+            {
+                Text = Loc.GetString(kindProto.Name),
+                HorizontalExpand = true,
+                HorizontalAlignment = HAlignment.Left,
+                FontColorOverride = color,
+            });
+
+            header.AddChild(new Label
+            {
+                Text = Loc.GetString("health-analyzer-window-addiction-stage-short", ("stage", addiction.Stage)),
+                HorizontalAlignment = HAlignment.Right,
+                StyleClasses = { "LabelSubText" },
+            });
+
+            content.AddChild(header);
+
+            content.AddChild(new Label
+            {
+                Text = Loc.GetString($"health-analyzer-addiction-stage-{addiction.Stage}"),
+                StyleClasses = { "LabelSubText" },
+            });
+
+            content.AddChild(new Label
+            {
+                Text = addiction.Permanent
+                    ? Loc.GetString("health-analyzer-window-addiction-permanent-note")
+                    : Loc.GetString("health-analyzer-window-addiction-treatable-note"),
+                StyleClasses = { "LabelSubText" },
+                FontColorOverride = addiction.Permanent ? Color.FromHex("#cf6a6a") : Color.FromHex("#7cc47c"),
             });
 
             if (!addiction.Permanent)
                 anyTreatable = true;
+
+            AddictionsContainer.AddChild(card);
         }
 
         AddictionsContainer.AddChild(new Label
@@ -511,20 +635,64 @@ public sealed partial class HealthAnalyzerControl : BoxContainer
             Text = anyTreatable
                 ? Loc.GetString("health-analyzer-window-addictions-treatment")
                 : Loc.GetString("health-analyzer-window-addictions-untreatable"),
-            Margin = new Thickness(0, 4, 0, 0),
-            FontColorOverride = anyTreatable ? Color.Green : Color.Red,
+            Margin = new Thickness(2, 4, 2, 0),
+            StyleClasses = { "LabelSubText" },
+            FontColorOverride = anyTreatable ? Color.FromHex("#7cc47c") : Color.FromHex("#cf6a6a"),
         });
     }
 
-    private static string KindLoc(AddictionKind kind) => kind switch
+    private static Label CreateSectionTitle(string text, Color color)
     {
-        AddictionKind.Alcohol => "alcohol",
-        AddictionKind.Nicotine => "nicotine",
-        AddictionKind.Drug => "drug",
-        AddictionKind.Medicine => "medicine",
-        AddictionKind.Omnizine => "omnizine",
-        _ => "alcohol",
-    };
+        return new Label
+        {
+            Text = text,
+            Margin = new Thickness(0, 0, 0, 4),
+            FontColorOverride = color,
+        };
+    }
+
+    private static PanelContainer CreateInfoCard(Color accent, out BoxContainer content)
+    {
+        var card = new PanelContainer
+        {
+            Margin = new Thickness(2, 2),
+            HorizontalExpand = true,
+            PanelOverride = new StyleBoxFlat
+            {
+                BorderColor = accent.WithAlpha(0.6f),
+                BorderThickness = new Thickness(1),
+                BackgroundColor = accent.WithAlpha(0.08f),
+                ContentMarginLeftOverride = 6,
+                ContentMarginRightOverride = 6,
+                ContentMarginTopOverride = 4,
+                ContentMarginBottomOverride = 4,
+            },
+        };
+
+        content = new BoxContainer
+        {
+            Orientation = BoxContainer.LayoutOrientation.Vertical,
+            HorizontalExpand = true,
+        };
+
+        card.AddChild(content);
+        return card;
+    }
+
+    private static Color GetSeverityColor(ADTDiseaseSeverity severity)
+    {
+        return severity switch
+        {
+            ADTDiseaseSeverity.Positive => Color.FromHex("#4fb286"),
+            ADTDiseaseSeverity.Nonthreat => Color.FromHex("#9aa0a6"),
+            ADTDiseaseSeverity.Minor => Color.FromHex("#c9b037"),
+            ADTDiseaseSeverity.Medium => Color.FromHex("#d98e36"),
+            ADTDiseaseSeverity.Harmful => Color.FromHex("#cf6a3a"),
+            ADTDiseaseSeverity.Dangerous => Color.FromHex("#cf4040"),
+            ADTDiseaseSeverity.Biohazard => Color.FromHex("#9a3b8f"),
+            ADTDiseaseSeverity.Uncurable => Color.FromHex("#6f6f6f"),
+            _ => Color.FromHex("#9aa0a6"),
+        };
+    }
     // ADT-Tweak-End
 }
-

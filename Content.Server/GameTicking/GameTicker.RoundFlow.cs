@@ -451,9 +451,12 @@ namespace Content.Server.GameTicking
 
             // MapInitialize *before* spawning players, our codebase is too shit to do it afterwards...
             _map.InitializeMap(DefaultMap);
-            // ADT-Tweak-start: ReWork Vote Map
+            // ADT-Tweak-Start
             if (_gameMapManager.GetSelectedMap() is { } selectedMap)
-                _gameMapManager.RegisterPlayedMap(selectedMap.ID);
+                _mapRotation.RoundStarted(selectedMap.ID);
+
+            if (CurrentPreset != null)
+                _presetRotation.RoundStarted(CurrentPreset.ID);
             // ADT-Tweak-End
             // ADT-Tweak-start: Register Played Preset
             foreach (var key in PlayedPresets.Keys.ToList())
@@ -873,14 +876,7 @@ namespace Content.Server.GameTicking
                 UpdateInfoText();
 
                 ReqWindowAttentionAll();
-                // Запуск голосования за Мапу и Режим в лобби
-                // ADT-Tweak-start
-                if (_cfg.GetCVar(ADTCCVars.LobbyAutoVote))
-                {
-                    _voteManager.CreateStandardVote(initiator: null, voteType: StandardVoteType.Map);
-                    _voteManager.CreateStandardVote(initiator: null, voteType: StandardVoteType.Preset);
-                }
-                // ADT-Tweak-end
+                BeginLobby(_playerManager.PlayerCount == 0); // ADT-Tweak
             }
         }
 
@@ -1011,7 +1007,8 @@ namespace Content.Server.GameTicking
                     return;
 
                 var mapName = _gameMapManager.GetSelectedMap()?.MapName ?? Loc.GetString("discord-round-notifications-unknown-map");
-                var content = Loc.GetString("discord-round-notifications-started", ("id", RoundId), ("map", mapName));
+                var mode = CurrentPreset != null ? Loc.GetString(CurrentPreset.ModeTitle) : Loc.GetString("discord-round-notifications-unknown-mode"); // ADT-Tweak
+                var content = Loc.GetString("discord-round-notifications-started", ("id", RoundId), ("map", mapName), ("mode", mode)); // ADT-Tweak
 
                 var payload = new WebhookPayload { Content = content };
 

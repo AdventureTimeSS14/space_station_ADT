@@ -270,6 +270,24 @@
     refineResult:
     - id: FoodMeatChicken
       amount: 2 # ADT-Tweak
+  # ADT-Tweak start
+  - type: ADTHolidayComponents
+    holidays:
+      ADTNewYearSeason:
+      - type: ToolRefinable
+        qualityNeeded: Slicing
+        verbText: refined-slice-verb-name
+        verbDefaultTooltip: refined-slice-verb-message-default
+        toolMissingQualityTooltip: refined-slice-verb-message-tool
+        popupForUser: refined-butchered-success
+        popupForOther: refined-butchered-success-others
+        verbIcon: Interface/VerbIcons/cutlery.svg.192dpi.png
+        sound: !type:SoundPathSpecifier
+          path: /Audio/Items/Culinary/chop.ogg
+        refineResult:
+        - id: ADTChickenBody
+          amount: 1
+  # ADT-Tweak end
   - type: InteractionPopup
     successChance: 0.8
     interactSuccessString: petting-success-bird
@@ -555,7 +573,7 @@
   - type: Speech
     speechVerb: Moth
     speechSounds: Squeak
-    allowedEmotes: ['Chitter', 'Squeak', 'Flap']
+    allowedEmotes: ['Chitter', 'Squeak', 'FlapWings'] # ADT-Tweak
   # ADT-Tweak Moth Roll start
   - type: DashAction
     actionProto: ADTActionDashMoth
@@ -638,7 +656,7 @@
   - type: ZombieAccentOverride
     accent: zombieMoth
   - type: Vocal
-    emoteSounds: UnisexMoth
+    emoteSounds: MaleMoth # ADT-Tweak
     wilhelmProbability: 0.001
   - type: BodyEmotes
     soundsId: MothBodyEmotes
@@ -1671,6 +1689,9 @@
   description: The genetic bipedal ancestor of... Uh... Something. Yeah, there's definitely something on the station that descended from whatever this is.
   abstract: true
   components:
+  # ADT-Tweak start
+  - type: ADTVirusSusceptible
+  # ADT-Tweak end
   - type: CombatMode
     canDisarm: true
   - type: Inventory
@@ -1681,7 +1702,7 @@
       jumpsuit:
         sizeMaps:
           32:
-            sprite: _Moffstation/Mobs/Animals/displacements.rsi
+            sprite: ADT/Mobs/Animals/displacements.rsi
             state: jumpsuit-monkey
   # ADT tweak end
   - type: Deathgasp
@@ -1801,6 +1822,11 @@
   parent: MobBaseAncestor
   description: New church of neo-darwinists actually believe that EVERY animal evolved from a monkey. Tastes like pork, and killing them is both fun and relaxing.
   components:
+  # ADT-Tweak-Start
+  - type: ADTBloodType
+    species: Human
+    bloodType: APlus
+  # ADT-Tweak-End
   - type: NameIdentifier
     group: Monkey
   - type: Speech
@@ -1820,6 +1846,12 @@
   # ADT-Tweak start
   - type: VentCrawler
     allowInventory: false
+  - type: Tag
+    tags:
+    - VimPilot
+    - DoorBumpOpener
+    - AnomalyHost
+    - ADTHominizable
   # ADT-Tweak end
   - type: PermanentStatusEffects
     statusEffects:
@@ -1988,8 +2020,8 @@
       jumpsuit:
         sizeMaps:
           32:
-            sprite: _Moffstation/Mobs/Animals/displacements.rsi
-            state: jumpsuit-monkey
+            sprite: ADT/Mobs/Animals/displacements.rsi
+            state: jumpsuit-kobold
   # ADT tweak end
 
 
@@ -2000,6 +2032,9 @@
   description: Cousins to the sentient race of lizard people, kobolds blend in with their natural habitat and are as nasty as monkeys; ready to pull out your hair and stab you to death.
   components:
   # ADT-Tweak start
+  - type: ADTBloodType
+    species: Reptilian
+    bloodType: APlus
   - type: VentCrawler
     allowInventory: false
   # ADT-Tweak end
@@ -2701,6 +2736,10 @@
   - type: NpcFactionMember
     factions:
     - Passive
+  # ADT-Tweak-Start
+  - type: Temperature
+    specificHeat: 46
+  # ADT-Tweak-End
   - type: TemperatureDamage
     heatDamageThreshold: 335
     coldDamageThreshold: 230
@@ -3432,7 +3471,7 @@
     damageContainer: BiologicalMetaphysical
   - type: Temperature
     temperature: 310.15
-    specificHeat: 2520 # ADT-Tweak
+    specificHeat: 42 # ADT-Tweak
   - type: TemperatureDamage
     heatDamageThreshold: 4000 #They come from hell, so..
     coldDamageThreshold: 260

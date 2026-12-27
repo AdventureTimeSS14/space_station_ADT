@@ -63,7 +63,7 @@ public sealed partial class GrabIntentSystem : EntitySystem
 
     private void InitializeCoreEvents()
     {
-        SubscribeLocalEvent<GrabbableComponent, MoveInputEvent>(OnPullableMoveInput);
+        SubscribeLocalEvent<PullableComponent, MoveInputEvent>(OnPullableMoveInput);
         SubscribeLocalEvent<GrabbableComponent, CheckGrabbedEvent>(OnCheckGrabbed);
         SubscribeLocalEvent<GrabbableComponent, GrabAttemptEvent>(OnGrabAttempt);
         SubscribeLocalEvent<GrabbableComponent, PullStoppedMessage>(OnPullStoppedGrabbable);
@@ -124,18 +124,22 @@ public sealed partial class GrabIntentSystem : EntitySystem
             args.EscapeAttemptModifier);
     }
 
-    private void OnPullableMoveInput(EntityUid uid, GrabbableComponent component, ref MoveInputEvent args)
+    private void OnPullableMoveInput(Entity<PullableComponent> ent, ref MoveInputEvent args)
     {
-        if (!TryComp<PullableComponent>(uid, out var pullable) || !pullable.BeingPulled)
+        if (!ent.Comp.BeingPulled)
             return;
 
-        if (component.GrabStage == GrabStage.Soft && _blocker.CanInteract(uid, null))
-            _pulling.TryStopPull(uid, pullable, uid);
+        if (TryComp<GrabbableComponent>(ent, out var grabbable)
+            && grabbable.GrabStage == GrabStage.Soft
+            && _blocker.CanInteract(ent, null))
+        {
+            _pulling.TryStopPull(ent, ent.Comp, ent);
+        }
 
-        if (!_blocker.CanMove(args.Entity))
+        if (!ent.Comp.BeingPulled || !_blocker.CanMove(args.Entity))
             return;
 
-        _pulling.TryStopPull(uid, pullable, user: uid);
+        _pulling.TryStopPull(ent, ent.Comp, user: ent);
     }
 
     #endregion
@@ -149,6 +153,9 @@ public sealed partial class GrabIntentSystem : EntitySystem
 
     public void ThrowGrabbedEntity(Entity<PullerComponent?, GrabIntentComponent?, PhysicsComponent?> ent, Vector2 dir)
     {
+        if (!dir.IsValid() || dir.IsLengthZero())
+            return;
+
         if (!Resolve(ent.Owner, ref ent.Comp1, ref ent.Comp2, ref ent.Comp3, false)
             || ent.Comp1.Pulling is not { } pulling
             || !TryComp(pulling, out PullableComponent? pullingPullableComp))

@@ -2,12 +2,17 @@
   id: Ninjutsu
   martialArtsForm: Ninjutsu
   roundstartCombos: NinjutsuMoves
+  projectileParry:
+    deflectChance: 0.35
+  strengthModifier: ADTStrengthMartialArts
 
 - type: comboList
   id: NinjutsuMoves
   combos:
   - BiteTheDust
-  - DirtyKill
+  - ThrowOverShoulder
+  - NinjutsuSleeperHold
+  - NinjutsuYinYang
 
 - type: combo
   id: BiteTheDust
@@ -23,14 +28,44 @@
   paralyzeTime: 4
 
 - type: combo
-  id: DirtyKill
-  name: ninjutsu-combo-dirty-kill
+  id: ThrowOverShoulder
+  name: ninjutsu-combo-throw-over-shoulder
   martialArtsForm: Ninjutsu
   attacks:
   - Disarm
   - Disarm
-  event: !type:DirtyKillPerformedEvent
+  - Grab
+  event: !type:ThrowOverShoulderPerformedEvent
     sound:
       path: /Audio/Weapons/genhit2.ogg
   extraDamage: 20
+  stunTime: 2
   paralyzeTime: 7
+  dropItems: true
+  thrownSpeed: 25
+
+- type: combo
+  id: NinjutsuSleeperHold
+  name: ninjutsu-combo-sleeper-hold
+  martialArtsForm: Ninjutsu
+  attacks:
+  - Grab
+  - Disarm
+  event: !type:NinjutsuSleeperHoldPerformedEvent
+    sound:
+      path: /Audio/Weapons/genhit3.ogg
+  damageType: Blunt
+  extraDamage: 15
+
+- type: combo
+  id: NinjutsuYinYang
+  name: ninjutsu-combo-yin-yang
+  martialArtsForm: Ninjutsu
+  attacks:
+  - Disarm
+  - Grab
+  event: !type:NinjutsuYinYangPerformedEvent
+    sound:
+      path: /Audio/Weapons/genhit3.ogg
+    effectTime: 15
+  staminaDamage: 50

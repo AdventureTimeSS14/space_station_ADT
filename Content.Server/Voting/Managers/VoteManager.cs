@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Immutable;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
+using Content.Server.ADT.MapRotation;
 using Content.Server.Administration;
 using Content.Server.Administration.Logs;
 using Content.Server.Administration.Managers;
@@ -135,7 +136,7 @@ namespace Content.Server.Voting.Managers
 
         private bool IsValidOption(VoteReg voteReg, int? option)
         {
-            return option == null || option >= 0 && option < voteReg.Entries.Length;
+            return option == null || option >= 0 && option < voteReg.Entries.Length && !voteReg.Entries[option.Value].Disabled; // ADT-Tweak
         }
 
         public void Update()
@@ -207,6 +208,20 @@ namespace Content.Server.Voting.Managers
             var id = _nextVoteId++;
 
             var entries = options.Options.Select(o => new VoteEntry(o.data, o.text)).ToArray();
+
+            // ADT-Tweak-Start
+            foreach (var (index, bonus) in options.BonusVotes)
+            {
+                if (index >= 0 && index < entries.Length)
+                    entries[index].Votes += Math.Clamp(bonus, 0, MapRotationManager.MaxBonusVotes);
+            }
+
+            foreach (var index in options.DisabledOptions)
+            {
+                if (index >= 0 && index < entries.Length)
+                    entries[index].Disabled = true;
+            }
+            // ADT-Tweak-End
 
             var start = _timing.RealTime;
             var end = start + options.Duration;
@@ -289,10 +304,12 @@ namespace Content.Server.Voting.Managers
             }
 
             msg.Options = new (ushort votes, string name)[v.Entries.Length];
+            msg.DisabledOptions = new bool[v.Entries.Length]; // ADT-Tweak
             for (var i = 0; i < msg.Options.Length; i++)
             {
                 ref var entry = ref v.Entries[i];
                 msg.Options[i] = (msg.DisplayVotes ? (ushort) entry.Votes : (ushort) 0, entry.Text);
+                msg.DisabledOptions[i] = entry.Disabled; // ADT-Tweak
             }
 
             player.Channel.SendMessage(msg);
@@ -397,12 +414,18 @@ namespace Content.Server.Voting.Managers
             }
 
             // Find winner or stalemate.
-            var winners = v.Entries
+            // ADT-Tweak-Start
+            var candidates = v.Entries.Where(e => !e.Disabled).ToArray();
+            if (candidates.Length == 0)
+                candidates = v.Entries;
+
+            var winners = candidates
                 .GroupBy(e => e.Votes)
                 .OrderByDescending(g => g.Key)
                 .First()
                 .Select(e => e.Data)
                 .ToImmutableArray();
+            // ADT-Tweak-End
             // Store all votes in order for webhooks
             var voteTally = new List<int>();
             foreach(var entry in v.Entries)
@@ -540,6 +563,7 @@ namespace Content.Server.Voting.Managers
             public object Data;
             public string Text;
             public int Votes;
+            public bool Disabled; // ADT-Tweak
 
             public VoteEntry(object data, string text)
             {

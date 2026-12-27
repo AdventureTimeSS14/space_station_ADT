@@ -239,11 +239,29 @@ ent-ADTCMOIDCard = ID карта старшего медицинского оф�
 ent-ADTTraumatologistIDCard = ID карта травматолога
     .desc = ID карта травматолога.
 
+ent-ADTSurgeonIDCard = ID карта хирурга
+    .desc = ID карта хирурга.
+
 ent-ADTIntendantIDCard = ID карта интенданта
     .desc = ID карта интенданта.
 
 ent-ADTPassagerRDIDCard = ID карта научного руководителя
         .desc = ID карта научного руководителя.
 
-ent-ADTCyborgIDCard = ID карта киборга
-        .desc = ID карта киборга.
+ent-ADTCentcomInspectorIDCard = ID карта ревизора центком
+    .desc = ID карта центком ревизора.
+
+ent-ADTCentcomInquisitorIDCard = ID карта инквизитора
+    .desc = ID карта инквизитора.
+
+ent-ADTCentcomOperatorIDCard = ID карта оператора центком
+    .desc = ID карта центком оператора.
+
+ent-ADTCentcomOfficerIDCard = ID карта офицера Центком
+    .desc = ID карта центком офицера.
+
+ent-ADTSODOfficerIDCard = ID карта ДСО офицера
+    .desc = ID карта ДСО офицера.
+
+ent-ADTVirologistIDCard = ID карта вирусолога
+    .desc = { ent-IDCardStandard.desc }

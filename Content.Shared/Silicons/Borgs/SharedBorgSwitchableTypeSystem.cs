@@ -16,8 +16,6 @@ namespace Content.Shared.Silicons.Borgs;
 /// <seealso cref="BorgSwitchableTypeComponent"/>
 public abstract partial class SharedBorgSwitchableTypeSystem : EntitySystem
 {
-    // TODO: Allow borgs to be reset to default configuration.
-
     [Dependency] private SharedActionsSystem _actionsSystem = default!;
     [Dependency] private SharedUserInterfaceSystem _userInterface = default!;
     [Dependency] private InteractionPopupSystem _interactionPopup = default!;
@@ -84,6 +82,16 @@ public abstract partial class SharedBorgSwitchableTypeSystem : EntitySystem
     // Implementation
     //
 
+    // ADT-Tweak start
+    public ProtoId<BorgTypePrototype>? GetSelectedBorgType(Entity<BorgSwitchableTypeComponent?> entity)
+    {
+        if (!Resolve(entity, ref entity.Comp))
+            return null;
+
+        return entity.Comp.SelectedBorgType;
+    }
+    // ADT-Tweak end
+
     protected virtual void SelectBorgModule(
         Entity<BorgSwitchableTypeComponent> ent,
         ProtoId<BorgTypePrototype> borgType)
@@ -128,9 +136,9 @@ public abstract partial class SharedBorgSwitchableTypeSystem : EntitySystem
         }
 
         // ADT-Tweak-Start
-        if (TryComp(entity, out TTSComponent? tts))
+        if (prototype.VoicePrototypeId is { } voice && TryComp(entity, out TTSComponent? tts))
         {
-            tts.VoicePrototypeId = prototype.VoicePrototypeId;
+            tts.VoicePrototypeId = voice;
         }
         // ADT-Tweak-End
 

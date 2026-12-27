@@ -135,6 +135,7 @@
         ClothingHeadPropellerHat: 2
         ADTClothingVoucherHatsoft: 8 #ADT-Tweak-ClothingVoucher
     ADTVendingCategoryAccessories:
+        ADTClothingVoucherArmbands: 8
         ClothingBeltStorageWaistbag: 3
         ClothingEyesGlasses: 6
         ClothingEyesGlassesCheapSunglasses: 3 #ADT-Tweak-Move
@@ -181,4 +182,5 @@
     ToyFigurineGreytider: 1
     ClothingBackpackSatchelSmugglerUnanchored: 1
     ClothingHeadHatSolidHeadband: 2
+    ADTClothingMaskCoifSkull: 2 # ADT tweak
   # DO NOT ADD MORE, USE UNIFORM DYING

@@ -7,13 +7,14 @@ using Content.Shared.Emag.Systems;
 using Content.Shared.FixedPoint;
 using Content.Shared.Mobs;
 using Content.Shared.Movement.Components;
+using Content.Shared.NPC.Prototypes;
+using Content.Shared.NPC.Systems;
 using Content.Shared.Popups;
 using Content.Shared.Robotics;
+using Content.Shared.Robotics.Components;
 using Content.Shared.Silicons.Borgs.Components;
-using Content.Shared.DeviceNetwork.Components;
-using Content.Shared.DeviceNetwork.Events;
-using Content.Shared.Emag.Systems;
 using Content.Shared.ADT.Silicons.Borgs.Components;
+using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
 
 namespace Content.Server.Silicons.Borgs;
@@ -21,8 +22,19 @@ namespace Content.Server.Silicons.Borgs;
 /// <inheritdoc/>
 public sealed partial class BorgSystem
 {
+    // ADT-Tweak start
+    private static readonly ProtoId<NpcFactionPrototype> NanoTrasenFactionId = "NanoTrasen";
+    private static readonly ProtoId<DeviceFrequencyPrototype> RoboticsConsoleFrequencyId = "RoboticsConsole";
+
+    [Dependency] private NpcFactionSystem _npcFaction = default!;
+    [Dependency] private IPrototypeManager _prototypes = default!;
+
+    private uint _roboticsConsoleFrequency;
+    // ADT-Tweak end
+
     private void InitializeTransponder()
     {
+        _roboticsConsoleFrequency = _prototypes.Index(RoboticsConsoleFrequencyId).Frequency; // ADT-Tweak
         SubscribeLocalEvent<BorgTransponderComponent, DeviceNetworkPacketEvent>(OnPacketReceived);
     }
 
@@ -53,17 +65,47 @@ public sealed partial class BorgSystem
                 meta.EntityName,
                 chargeFraction,
                 hpPercent,
-                chassis.ModuleCount,
+                CountOccupiedModuleSlots(uid), // ADT-Tweak
                 hasBrain,
                 canDisable,
-                HasComp<AiRemoteControllerComponent>(uid)); // ADT-Tweak-AiRemoteControl
+                // ADT-Tweak start
+                HasComp<AiRemoteControllerComponent>(uid),
+                device.DeviceNetId,
+                device.ReceiveFrequency ?? 0);
+                // ADT-Tweak end
 
             var payload = new NetworkPayload()
             {
                 [DeviceNetworkConstants.Command] = DeviceNetworkConstants.CmdUpdatedState,
                 [RoboticsConsoleConstants.NET_CYBORG_DATA] = data
             };
-            _deviceNetwork.QueuePacket(uid, null, payload, device: device);
+            // ADT-Tweak start
+            if (_npcFaction.IsMember(uid, NanoTrasenFactionId))
+            {
+                var consoles = EntityQueryEnumerator<RoboticsConsoleComponent, DeviceNetworkComponent>();
+                while (consoles.MoveNext(out _, out _, out var consoleDevice))
+                {
+                    if (consoleDevice.DeviceNetId != (int) DeviceNetworkComponent.DeviceNetIdDefaults.Wireless
+                        || consoleDevice.ReceiveFrequency != _roboticsConsoleFrequency
+                        || string.IsNullOrEmpty(consoleDevice.Address))
+                    {
+                        continue;
+                    }
+
+                    _deviceNetwork.QueuePacket(
+                        uid,
+                        consoleDevice.Address,
+                        payload,
+                        _roboticsConsoleFrequency,
+                        (int) DeviceNetworkComponent.DeviceNetIdDefaults.Wireless,
+                        device);
+                }
+            }
+            else
+            {
+                _deviceNetwork.QueuePacket(uid, null, payload, device: device);
+            }
+            // ADT-Tweak end
 
             comp.NextBroadcast = now + comp.BroadcastDelay;
         }

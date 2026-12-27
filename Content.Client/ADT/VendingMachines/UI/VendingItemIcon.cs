@@ -19,6 +19,7 @@ public sealed class VendingItemIcon : Control
     [Dependency] private IComponentFactory _componentFactory = default!;
     [Dependency] private IPrototypeManager _prototypeManager = default!;
     [Dependency] private IEntitySystemManager _entitySystems = default!;
+    [Dependency] private IEntityManager _entityManager = default!;
 
     private readonly List<IconLayer> _layers = [];
     private Vector2 _contentSize;
@@ -34,6 +35,56 @@ public sealed class VendingItemIcon : Control
     public VendingItemIcon()
     {
         IoCManager.InjectDependencies(this);
+    }
+
+    public void SetEntity(EntityUid entity)
+    {
+        _layers.Clear();
+        _contentSize = Vector2.Zero;
+
+        if (!_entityManager.TryGetComponent(entity, out SpriteComponent? sprite))
+        {
+            InvalidateMeasure();
+            return;
+        }
+
+        var baseRsi = sprite.BaseRSI;
+
+        foreach (var layer in sprite.AllLayers)
+        {
+            if (layer is not SpriteComponent.Layer spriteLayer || spriteLayer.Blank ||
+                spriteLayer.CopyToShaderParameters != null || !spriteLayer.Visible)
+            {
+                continue;
+            }
+
+            Texture? texture = null;
+            var rsi = spriteLayer.RSI ?? baseRsi;
+            if (rsi != null && spriteLayer.State.IsValid && rsi.TryGetState(spriteLayer.State, out var stateData))
+            {
+                texture = stateData.GetFrame(RsiDirection.South, 0);
+            }
+            else if (spriteLayer.Texture != null)
+            {
+                texture = spriteLayer.Texture;
+            }
+
+            if (texture == null)
+                continue;
+
+            var size = texture.Size * spriteLayer.Scale;
+            var offset = spriteLayer.Offset * EyeManager.PixelsPerMeter;
+            _contentSize = Vector2.Max(_contentSize, size + Vector2.Abs(offset) * 2);
+            _layers.Add(new IconLayer
+            {
+                Texture = texture,
+                Offset = offset,
+                Scale = spriteLayer.Scale,
+                Color = spriteLayer.Color,
+            });
+        }
+
+        InvalidateMeasure();
     }
 
     public void SetPrototype(EntityPrototype proto, ReturnedItemDisplay? returned = null)

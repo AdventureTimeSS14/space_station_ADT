@@ -18,7 +18,17 @@
         Security: [ ]
         Service: [ ]
     - type: StationCargoBountyDatabase
-    - type: StationXenobiologyBountyDatabase # VG-Tweak
+    # ADT-Tweak start
+    - type: StationCargoReputation
+      corporationSettings:
+        ADTSyndicate:
+          reputationPenaltyMultiplier: 0
+          penalizeOtherCorporations: true
+        ADTNanotrasen:
+          reputationPenaltyMultiplier: 0
+    - type: ADTCargoBountyDatabase
+    - type: StationXenobiologyBountyDatabase
+    # ADT-Tweak end
 
 - type: entity
   id: BaseStationJobsSpawning
@@ -117,14 +127,12 @@
         #     color: "#d67e27"
         #   protos:
         #   - VGRoid
+        # ADT Salvage Shuttle Start
         salvage: !type:GridSpawnGroup
           nameGrid: false
           paths:
-          - /Maps/Shuttles/mining.yml
-        # mining_guest: !type:GridSpawnGroup
-        #   nameGrid: false
-        #   paths:
-        #   - /Maps/ADTMaps/Shuttles/mining_guest.yml
+          - /Maps/ADTMaps/Shuttles/salvager2.yml
+        # ADT Salvage Shuttle End
         mining: !type:GridSpawnGroup
           nameGrid: false
           paths:

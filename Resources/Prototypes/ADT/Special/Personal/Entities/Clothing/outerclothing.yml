@@ -261,3 +261,71 @@
     sprite: ADT/Special/Personal/honelin111_jacket.rsi
   - type: Clothing
     sprite: ADT/Special/Personal/honelin111_jacket.rsi
+
+- type: entity
+  parent: ADTSponsorClothingOuterStorageFoldableBase
+  id: ADTClothingOuterArbitratorCapeIllumy
+  name: arbitrator cape
+  description: A long black cape, whose unusually dense fabric absorbs most of the light and barely moves without the wearer’s movement. Apparently, its main function is to make the wearer’s presence impossible to ignore.
+  suffix: Sponsor, Unlumination
+  components:
+  - type: Sprite
+    sprite: ADT/Special/Personal/Illumy/arbitrator_robe.rsi
+  - type: Clothing
+    sprite: ADT/Special/Personal/Illumy/arbitrator_robe.rsi
+
+- type: entity
+  parent: [ClothingOuterStorageFoldableBaseOpened, ADTClothingOuterArbitratorCapeIllumy]
+  id: ADTClothingOuterArbitratorCapeIllumyOpened
+  name: arbitrator cape
+
+#Marksman
+- type: entity
+  parent: ADTSponsorClothingOuterStorageBase
+  id: ADTClothingOuterStorageCloakMarksman
+  name: халат "Марксман"
+  description: Синий халат, защищающий в любых лабораторных условиях и в то же время сохраняющий стиль носителя
+  suffix: Personal, Marksman, DeadLament
+  components:
+  - type: Sprite
+    sprite: ADT/Special/Personal/Marksman/marksman_cloak.rsi
+  - type: Clothing
+    sprite: ADT/Special/Personal/Marksman/marksman_cloak.rsi
+
+#sad_boi1337
+- type: entity
+  parent: ADTSponsorClothingOuterBase
+  id: ADTClothingOuterSadBoiVest
+  name: old tactical vest
+  description: old tactical vest
+  suffix: Personal, sad_boi1337
+  components:
+  - type: Sprite
+    sprite: ADT/Special/Personal/SadBoi1337/vest.rsi
+  - type: Clothing
+    sprite: ADT/Special/Personal/SadBoi1337/vest.rsi
+
+- type: entity
+  parent: ADTSponsorClothingOuterBase
+  id: ADTClothingOuterSadBoiUpper
+  name: sadboi upper
+  description: sadboi upper
+  suffix: Personal, sad_boi1337
+  components:
+  - type: Sprite
+    sprite: ADT/Special/Personal/SadBoi1337/sadboi_upper.rsi
+  - type: Clothing
+    sprite: ADT/Special/Personal/SadBoi1337/sadboi_upper.rsi
+
+#Misirable
+- type: entity
+  parent: ADTSponsorClothingOuterStorageBase
+  id: ADTClothingOuterStorageTrenchMisirable
+  name: Misirable trench
+  description: Misirable trench
+  suffix: Personal, Misirable
+  components:
+  - type: Sprite
+    sprite: ADT/Special/Personal/Misirable/misirable_trech.rsi
+  - type: Clothing
+    sprite: ADT/Special/Personal/Misirable/misirable_trech.rsi

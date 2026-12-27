@@ -157,7 +157,13 @@ public abstract partial class SharedRottingSystem : EntitySystem
             DirtyField(uid, perishable, nameof(PerishableComponent.RotAccumulator));
         }
         else
+        {
             rotting.TotalRotTime = total - perishable.RotAfter;
+            // ADT-Tweak-Start
+            perishable.RotAccumulator = perishable.RotAfter;
+            DirtyField(uid, perishable, nameof(PerishableComponent.RotAccumulator));
+            // ADT-Tweak-End
+        }
     }
 
     /// <summary>

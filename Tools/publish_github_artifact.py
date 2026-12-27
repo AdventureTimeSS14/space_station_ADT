@@ -2,6 +2,7 @@
 
 import requests
 import os
+import re # ADT-Tweak
 import subprocess
 
 GITHUB_TOKEN = os.environ["GITHUB_TOKEN"]
@@ -46,6 +47,15 @@ def get_artifact_url() -> str:
     return resp.headers["Location"]
 
 def get_engine_version() -> str:
+    # ADT-Tweak-Start
+    props = os.path.join("RobustToolbox", "MSBuild", "Robust.Engine.Version.props")
+    if os.path.isfile(props):
+        with open(props, encoding="UTF-8") as f:
+            match = re.search(r"<Version>\s*([^<\s]+)\s*</Version>", f.read())
+        if match:
+            return match.group(1)
+    # ADT-Tweak-End
+
     proc = subprocess.run(["git", "describe","--tags", "--abbrev=0"], stdout=subprocess.PIPE, cwd="RobustToolbox", check=True, encoding="UTF-8")
     tag = proc.stdout.strip()
     assert tag.startswith("v")

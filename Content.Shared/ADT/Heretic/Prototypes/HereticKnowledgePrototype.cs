@@ -34,9 +34,8 @@ public sealed partial class HereticKnowledgePrototype : IPrototype
     /// </summary>
     [DataField] public List<EntProtoId>? ActionPrototypes;
 
-    /// <summary>
-    ///     Used for codex
-    /// </summary>
+    [DataField] public List<ProtoId<HereticKnowledgePrototype>>? IncompatibleKnowledge;
+
     [DataField] public string LocName = string.Empty;
 
     /// <summary>

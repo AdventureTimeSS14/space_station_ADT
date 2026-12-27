@@ -81,6 +81,7 @@ namespace Content.Client.ADT.Chemistry
         private int _selectedBottleIndex = -1;
         private bool _labelLineEditFocused = false; // ADT-Tweak: Track if label field is being edited
         private Dictionary<ReagentId, float>? _lastSelectedReagentAmounts = null; // ADT-Tweak: Track selected reagents for label updates
+        private string _lastAutoLabel = string.Empty;
         // ADT-Tweak End
 
         /// <summary>
@@ -770,8 +771,8 @@ namespace Content.Client.ADT.Chemistry
             UpdateDosageAndNumberFromSelection();
 
             // Update label if field is not being edited and either UpdateLabel flag is set or reagents changed
-            if (!_labelLineEditFocused && (castState.UpdateLabel || selectedReagentsChanged))
-                LabelLine = GenerateLabel(castState);
+            if (!_labelLineEditFocused && (castState.UpdateLabel || selectedReagentsChanged) && LabelIsAuto)
+                SetAutoLabel(GenerateLabel(castState));
 
             SetAmountText(castState.TransferringAmount.ToString(), false);  // ADT-Tweak
 
@@ -1265,7 +1266,7 @@ namespace Content.Client.ADT.Chemistry
         /// </summary>
         public string GeneratePillLabel()
         {
-            if (_lastState == null)
+            if (_lastState == null || !LabelIsAuto)
                 return LabelLine;
             return GenerateLabelWithDosage(_lastState, (uint)PillDosage.Value);
         }
@@ -1278,6 +1279,14 @@ namespace Content.Client.ADT.Chemistry
             if (_lastState == null)
                 return LabelLine;
             return GenerateLabelWithDosage(_lastState, (uint)BottleDosage.Value);
+        }
+
+        public string GetLabelForBottling()
+        {
+            if (_lastState == null)
+                return string.Empty;
+
+            return LabelIsAuto ? string.Empty : LabelLine;
         }
 
         /// <summary>
@@ -1313,8 +1322,6 @@ namespace Content.Client.ADT.Chemistry
             if (totalSelectedAmount <= 0)
                 return "";
 
-            var scale = FixedPoint2.New(dosage) / totalSelectedAmount;
-
             // Calculate amount per unit for each reagent
             var reagentAmounts = new Dictionary<ReagentId, FixedPoint2>();
             var totalForWithdrawal = FixedPoint2.Zero;
@@ -1324,7 +1331,8 @@ namespace Content.Client.ADT.Chemistry
             for (int i = 0; i < reagentList.Count - 1; i++)
             {
                 var (reagentId, selectedAmount) = reagentList[i];
-                var scaledAmount = FixedPoint2.New(selectedAmount) * scale;
+                var normalized = FixedPoint2.New(selectedAmount).Double();
+                var scaledAmount = FixedPoint2.New(normalized * dosage / totalSelectedAmount.Double());
                 reagentAmounts[reagentId] = scaledAmount;
                 totalForWithdrawal += scaledAmount;
             }
@@ -1356,17 +1364,28 @@ namespace Content.Client.ADT.Chemistry
                 }
             }
 
-            return string.Join("/", parts);
+            var label = string.Join("/", parts);
+            return label.Length > ADTADTChemMaster.LabelMaxLength
+                ? label[..(int)ADTADTChemMaster.LabelMaxLength]
+                : label;
+        }
+
+        private bool LabelIsAuto => LabelLine.Length == 0 || LabelLine == _lastAutoLabel;
+
+        private void SetAutoLabel(string label)
+        {
+            LabelLine = label;
+            _lastAutoLabel = LabelLine;
         }
 
         private void UpdateLabelFromState()
         {
-            if (_lastState != null && !_labelLineEditFocused)
+            if (_lastState != null && !_labelLineEditFocused && LabelIsAuto)
             {
                 var newLabel = GenerateLabel(_lastState);
                 if (!string.IsNullOrEmpty(newLabel))
                 {
-                    LabelLine = newLabel;
+                    SetAutoLabel(newLabel);
                 }
             }
         }

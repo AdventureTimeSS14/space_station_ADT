@@ -115,6 +115,7 @@
   id: ClothingHeadEVAHelmetBase
   name: base space helmet
   components:
+  - type: ADTInjectionSlowdown # ADT-Tweak
 # SlotBlocker blocked until UI change
 #  - type: SlotBlock
 #    slots: [ears, eyes, mask]
@@ -144,10 +145,6 @@
     - HeadTop
     - HeadSide
     - FacialHair
-  #ADT-Tweak-Start
-  - type: CoveredSlot
-    slots: [eyes, mask, ears]
-  #ADT-Tweak-End
 
 
 - type: entity
@@ -157,6 +154,7 @@
   name: base hardsuit helmet
   categories: [ HideSpawnMenu ]
   components:
+  - type: ADTInjectionSlowdown # ADT-Tweak
 # SlotBlocker blocked until UI change
 #  - type: SlotBlock
 #    slots: [ears, eyes, mask]
@@ -204,8 +202,6 @@
     - FacialHair
   #ADT-Tweak-Start
   - type: InjectorsBlocker
-  - type: CoveredSlot
-    slots: [eyes, mask, ears]
   #ADT-Tweak-End
 
 - type: entity

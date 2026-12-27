@@ -1,5 +1,7 @@
 using System.Linq;
+using Content.Client.ADT.Crushers; // ADT-Tweak
 using Content.Client.Gameplay;
+using Content.Shared.ADT.Heretic.Components.Moon;
 using Content.Shared.ADT.Weapons.Melee;
 using Content.Shared.CCVar;
 using Content.Shared.Effects;
@@ -32,6 +34,7 @@ public sealed partial class MeleeWeaponSystem : SharedMeleeWeaponSystem
     [Dependency] private MapSystem _map = default!;
     [Dependency] private SpriteSystem _sprite = default!;
     [Dependency] private IConfigurationManager _cfg = default!;
+    [Dependency] private CrusherSpearSystem _crusherSpear = default!; // ADT-Tweak
 
     private const string MeleeLungeKey = "melee-lunge";
 
@@ -75,6 +78,7 @@ public sealed partial class MeleeWeaponSystem : SharedMeleeWeaponSystem
 
         var useDown = _inputSystem.CmdStates.GetState(EngineKeyFunctions.Use);
         var altDown = _inputSystem.CmdStates.GetState(EngineKeyFunctions.UseSecondary);
+        (useDown, altDown) = HasComp<MoonConfusedComponent>(entity) ? (altDown, useDown) : (useDown, altDown); // ADT-Tweak
 
         if (weapon.AutoAttack || useDown != BoundKeyState.Down && altDown != BoundKeyState.Down || _cfg.GetCVar(CCVars.ControlHoldToAttackMelee))
         {
@@ -136,6 +140,9 @@ public sealed partial class MeleeWeaponSystem : SharedMeleeWeaponSystem
         // ADT-Tweak-Start
         if (HasComp<ADTNoWideAttackComponent>(weaponUid))
         {
+            if (altDown == BoundKeyState.Down && _crusherSpear.TryRequestThrow(weaponUid, coordinates))
+                return;
+
             if (useDown == BoundKeyState.Down)
                 ClientLightAttack(entity, mousePos, coordinates, weaponUid, weapon);
 

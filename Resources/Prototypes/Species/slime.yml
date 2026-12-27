@@ -7,6 +7,9 @@
   dollPrototype: AppearanceSlimePerson
   skinColoration: Hues
   # ADT start
+  minHeight: 0.95
+  maxHeight: 1.05
+  baseHeight: 170
   shortDesc: species-short-desc-slime
   description: "/ServerInfo/ADT/SpeciesDescriptions/Slime.xml"
   pros:
@@ -18,6 +21,7 @@
   special:
   - Могут дышать чистым азотом, но не чистым кислородом.
   - Могут менять стиль своей причёски в любой момент.
+  - Изначально оба пола имеют стандартное телосложение, не поддающееся тренировкам.
   cons:
   - Получают урон от попадания воды на тело.
   - Получают на 20% больше колющего урона.

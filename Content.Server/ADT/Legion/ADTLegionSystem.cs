@@ -5,8 +5,10 @@ using Content.Server.NPC.HTN;
 using Content.Server.NPC.Systems;
 using Content.Shared.ADT.Legion;
 using Content.Shared.Chat;
+using Content.Shared.Examine;
 using Content.Shared.Mobs;
 using Content.Shared.Mobs.Systems;
+using Content.Shared.NPC;
 using Content.Shared.NPC.Components;
 using Content.Shared.NPC.Systems;
 using Content.Shared.Popups;
@@ -21,6 +23,7 @@ namespace Content.Server.ADT.Legion;
 public sealed class ADTLegionSystem : EntitySystem
 {
     [Dependency] private ChatSystem _chat = default!;
+    [Dependency] private ExamineSystemShared _examine = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private MobStateSystem _mobState = default!;
@@ -59,7 +62,7 @@ public sealed class ADTLegionSystem : EntitySystem
 
         while (query.MoveNext(out var uid, out var comp, out var htn))
         {
-            if (_mobState.IsDead(uid) || HasComp<ActorComponent>(uid))
+            if (_mobState.IsDead(uid) || HasComp<ActorComponent>(uid) || !HasComp<ActiveNPCComponent>(uid))
                 continue;
 
             TrySpeak((uid, comp), now);
@@ -67,7 +70,12 @@ public sealed class ADTLegionSystem : EntitySystem
             if (now < comp.NextSummon)
                 continue;
 
-            if (!TryGetTarget((uid, htn), out var target))
+            if (!TryGetTarget((uid, htn, comp), out var target))
+                continue;
+
+            comp.Brood.RemoveAll(brood => TerminatingOrDeleted(brood) || _mobState.IsDead(brood));
+
+            if (comp.Brood.Count >= comp.MaxBrood)
                 continue;
 
             comp.NextSummon = now + comp.SummonCooldown;
@@ -78,6 +86,7 @@ public sealed class ADTLegionSystem : EntitySystem
     private void SummonBrood(Entity<ADTLegionComponent> ent, EntityUid target)
     {
         var brood = Spawn(ent.Comp.BroodProto, _transform.GetMoverCoordinates(ent.Owner));
+        ent.Comp.Brood.Add(brood);
 
         if (TryComp<NpcFactionMemberComponent>(ent.Owner, out var ourFaction))
         {
@@ -155,14 +164,17 @@ public sealed class ADTLegionSystem : EntitySystem
         QueueDel(ent.Owner);
     }
 
-    private bool TryGetTarget(Entity<HTNComponent> ent, [NotNullWhen(true)] out EntityUid? target)
+    private bool TryGetTarget(Entity<HTNComponent, ADTLegionComponent> ent, [NotNullWhen(true)] out EntityUid? target)
     {
         target = null;
 
-        if (!ent.Comp.Blackboard.TryGetValue<EntityUid>(TargetKey, out var found, EntityManager))
+        if (!ent.Comp1.Blackboard.TryGetValue<EntityUid>(TargetKey, out var found, EntityManager))
             return false;
 
         if (!found.IsValid() || TerminatingOrDeleted(found) || _mobState.IsDead(found))
+            return false;
+
+        if (!_examine.InRangeUnOccluded(ent.Owner, found, ent.Comp2.SummonRange))
             return false;
 
         target = found;

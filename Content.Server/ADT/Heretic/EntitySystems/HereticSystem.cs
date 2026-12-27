@@ -1,6 +1,7 @@
 //
 
 using Content.Server.Store.Systems;
+using Content.Shared.ADT.Chaplain.Systems;
 using Content.Shared.FixedPoint;
 using Content.Shared.Eye;
 using Content.Shared.Heretic;
@@ -41,11 +42,13 @@ using Robust.Shared.Network;
 using Content.Shared.Actions;
 using Content.Shared.Actions.Components;
 using Content.Shared.Mind.Components;
+using Content.Shared.Mobs;
 using Content.Shared.Mobs.Components;
 using Content.Shared.NPC.Prototypes;
 using Content.Shared.NPC.Systems;
 using Content.Server.Hands.Systems;
 using Content.Shared.ADT.Bed.Cryostorage;
+using Content.Shared.ADT.ManifestListings;
 using Robust.Shared.Enums;
 using Content.Shared.Bed.Cryostorage;
 using Content.Shared.Store;
@@ -55,6 +58,7 @@ namespace Content.Server.Heretic.EntitySystems;
 public sealed partial class HereticSystem : SharedHereticSystem
 {
     [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private SharedChaplainSystem _chaplain = default!;
     [Dependency] private SharedMindSystem _mind = default!;
     [Dependency] private StoreSystem _store = default!;
     [Dependency] private ChatSystem _chat = default!;
@@ -96,12 +100,16 @@ public sealed partial class HereticSystem : SharedHereticSystem
         SubscribeLocalEvent<HereticComponent, EventHereticUpdateTargets>(OnUpdateTargets);
         SubscribeLocalEvent<HereticComponent, EventHereticRerollTargets>(OnRerollTargets);
         SubscribeLocalEvent<HereticComponent, EventHereticAscension>(OnAscension);
+        SubscribeLocalEvent<HereticComponent, ListingPurchasedEvent>(OnListingPurchased);
 
         SubscribeLocalEvent<HereticSacrificeTargetComponent, EntityTerminatingEvent>(OnTargetTerminating);
         SubscribeLocalEvent<HereticSacrificeTargetComponent, EntityEnteredCryostorageEvent>(OnTargetEnteredCryostorage);
+        SubscribeLocalEvent<SacrificedComponent, ComponentStartup>(OnSacrificedStartup);
 
         SubscribeLocalEvent<HereticComponent, MindGotRemovedEvent>(OnMindRemoved);
         SubscribeLocalEvent<HereticComponent, MindGotAddedEvent>(OnMindAdded);
+
+        SubscribeLocalEvent<MobStateChangedEvent>(OnMobStateChanged);
 
         SubscribeLocalEvent<GetVisMaskEvent>(OnGetVisMask);
 
@@ -337,6 +345,18 @@ public sealed partial class HereticSystem : SharedHereticSystem
         return true;
     }
 
+    public bool AnyOtherAscended(EntityUid mind)
+    {
+        var query = EntityQueryEnumerator<HereticComponent>();
+        while (query.MoveNext(out var uid, out var heretic))
+        {
+            if (uid != mind && heretic.Ascended)
+                return true;
+        }
+
+        return false;
+    }
+
     public void UpdateMindKnowledge(Entity<HereticComponent, StoreComponent, MindComponent> ent,
         EntityUid? user,
         float amount,
@@ -473,6 +493,12 @@ public sealed partial class HereticSystem : SharedHereticSystem
         TargetLeftTheRound(ent);
     }
 
+    private void OnSacrificedStartup(Entity<SacrificedComponent> ent, ref ComponentStartup args)
+    {
+        if (TryComp<HereticSacrificeTargetComponent>(ent, out var marker))
+            TargetLeftTheRound((ent.Owner, marker));
+    }
+
     private void TargetLeftTheRound(Entity<HereticSacrificeTargetComponent> ent)
     {
         // RerollTargets edits the marker's set, so walk a copy of it.
@@ -502,7 +528,39 @@ public sealed partial class HereticSystem : SharedHereticSystem
         var pickedTargets = new List<EntityUid>();
 
         if (keepValid)
-            pickedTargets = oldTargets.Where(candidates.Contains).ToList();
+        {
+            foreach (var target in oldTargets)
+            {
+                if (target == ignore || TerminatingOrDeleted(target))
+                    continue;
+
+                if (HasComp<SacrificedComponent>(target))
+                    continue;
+
+                if (HasComp<CryostorageContainedComponent>(target))
+                    continue;
+
+                if (HasComp<GhoulComponent>(target))
+                    continue;
+
+                if (!HasComp<HumanoidProfileComponent>(target))
+                    continue;
+
+                if (!_mind.TryGetMind(target, out var mind, out var mindComp) ||
+                    mind == ent.Owner ||
+                    HasComp<HereticComponent>(mind) ||
+                    !_job.MindTryGetJobId(mind, out var jobId) ||
+                    jobId == null)
+                    continue;
+
+                if (mindComp.UserId is not { } userId ||
+                    !_playerMan.TryGetSessionById(userId, out var session) ||
+                    session.Status is SessionStatus.Disconnected or SessionStatus.Zombie)
+                    continue;
+
+                pickedTargets.Add(target);
+            }
+        }
 
         var predicates = new List<Func<EntityUid, bool>>();
 
@@ -554,16 +612,22 @@ public sealed partial class HereticSystem : SharedHereticSystem
 
         bool IsSessionValid(ICommonSession session)
         {
-            if (!HasComp<HumanoidProfileComponent>(session.AttachedEntity))
+            if (session.AttachedEntity is not { } entity)
                 return false;
 
-            if (HasComp<GhoulComponent>(session.AttachedEntity.Value))
+            if (!HasComp<HumanoidProfileComponent>(entity))
                 return false;
 
-            if (HasComp<CryostorageContainedComponent>(session.AttachedEntity.Value))
+            if (HasComp<GhoulComponent>(entity))
                 return false;
 
-            if (!_mind.TryGetMind(session.AttachedEntity.Value, out var mind, out _) ||
+            if (HasComp<CryostorageContainedComponent>(entity))
+                return false;
+
+            if (HasComp<SacrificedComponent>(entity))
+                return false;
+
+            if (!_mind.TryGetMind(entity, out var mind, out _) ||
                 mind == ent.Owner || !_job.MindTryGetJobId(mind, out _))
                 return false;
 
@@ -629,6 +693,27 @@ public sealed partial class HereticSystem : SharedHereticSystem
             true,
             ascendSound,
             Color.Pink);
+    }
+
+    private void OnMobStateChanged(MobStateChangedEvent args)
+    {
+        if (args.NewMobState != MobState.Dead)
+            return;
+
+        if (!_mind.TryGetMind(args.Target, out var mindId, out _))
+            return;
+
+        if (!TryComp<HereticComponent>(mindId, out var heretic) || !heretic.Ascended)
+            return;
+
+        heretic.Ascended = false;
+        Dirty(mindId, heretic);
+    }
+
+    private void OnListingPurchased(Entity<HereticComponent> ent, ref ListingPurchasedEvent args)
+    {
+        ent.Comp.PurchasedListings[args.Data.ID] = ent.Comp.PurchasedListings.GetValueOrDefault(args.Data.ID) + 1;
+        Dirty(ent);
     }
 
     #endregion

@@ -2,12 +2,17 @@ using System.Numerics;
 using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controls;
 using Robust.Shared.Timing;
+using Robust.Shared.Utility;
 
 namespace Content.Client.ADT.UserInterface.Controls;
+
 public sealed class ADTMarqueeLabel : Control
 {
     private readonly Label _first;
     private readonly Label _second;
+
+    private RichTextLabel? _firstRich;
+    private RichTextLabel? _secondRich;
 
     private float _textWidth;
 
@@ -41,11 +46,53 @@ public sealed class ADTMarqueeLabel : Control
 
             _first.Text = value;
             _second.Text = value;
-
-            _offset = 0f;
-            _delay = StartDelay;
-            InvalidateMeasure();
+            SetRichMode(false);
+            ResetScroll();
         }
+    }
+
+    public void SetMarkup(string markup)
+    {
+        if (_firstRich == null || _secondRich == null)
+        {
+            _firstRich = new RichTextLabel();
+            _secondRich = new RichTextLabel
+            {
+                Visible = false,
+            };
+
+            AddChild(_firstRich);
+            AddChild(_secondRich);
+        }
+
+        var message = FormattedMessage.FromMarkupPermissive(markup);
+        _firstRich.SetMessage(message);
+        _secondRich.SetMessage(message);
+        SetRichMode(true);
+        ResetScroll();
+    }
+
+    private Control FirstControl => _firstRich is { Visible: true } ? _firstRich : _first;
+
+    private Control SecondControl => _firstRich is { Visible: true } && _secondRich != null ? _secondRich : _second;
+
+    private void SetRichMode(bool rich)
+    {
+        _first.Visible = !rich;
+        _second.Visible = false;
+
+        if (_firstRich != null)
+            _firstRich.Visible = rich;
+
+        if (_secondRich != null)
+            _secondRich.Visible = false;
+    }
+
+    private void ResetScroll()
+    {
+        _offset = 0f;
+        _delay = StartDelay;
+        InvalidateMeasure();
     }
 
     public void AddStyleClasses(params string[] styleClasses)
@@ -61,26 +108,29 @@ public sealed class ADTMarqueeLabel : Control
     {
         var unconstrained = new Vector2(float.PositiveInfinity, availableSize.Y);
 
-        _first.Measure(unconstrained);
-        _second.Measure(unconstrained);
+        var first = FirstControl;
+        first.Measure(unconstrained);
+        SecondControl.Measure(unconstrained);
 
-        _textWidth = _first.DesiredSize.X;
+        _textWidth = first.DesiredSize.X;
 
-        return new Vector2(0f, _first.DesiredSize.Y);
+        return new Vector2(0f, first.DesiredSize.Y);
     }
 
     protected override Vector2 ArrangeOverride(Vector2 finalSize)
     {
         var scrolling = _textWidth > finalSize.X;
-        _second.Visible = scrolling;
+        var first = FirstControl;
+        var second = SecondControl;
+        second.Visible = scrolling;
 
         var x = scrolling ? -_offset : 0f;
         var size = new Vector2(_textWidth, finalSize.Y);
 
-        _first.Arrange(UIBox2.FromDimensions(new Vector2(x, 0f), size));
+        first.Arrange(UIBox2.FromDimensions(new Vector2(x, 0f), size));
 
         if (scrolling)
-            _second.Arrange(UIBox2.FromDimensions(new Vector2(x + _textWidth + Gap, 0f), size));
+            second.Arrange(UIBox2.FromDimensions(new Vector2(x + _textWidth + Gap, 0f), size));
 
         return finalSize;
     }

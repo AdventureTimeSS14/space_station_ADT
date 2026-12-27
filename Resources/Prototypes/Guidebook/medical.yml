@@ -7,6 +7,9 @@
   - Chemist
   - Cloning
   - Cryogenics
+  - ADTSurgery # ADT-Tweak
+  - ADTVirology # ADT-Tweak
+  - ADTBlood # ADT-Tweak
 
 - type: guideEntry
   id: MedicalDoctor
@@ -50,3 +53,10 @@
   id: AdvancedBrute
   name: guide-entry-brute
   text: "/ServerInfo/Guidebook/Medical/AdvancedBrute.xml"
+
+# ADT-Tweak-Start
+- type: guideEntry
+  id: ADTVirology
+  name: guide-entry-adt-virology
+  text: "/ServerInfo/Guidebook/Medical/ADTVirology.xml"
+# ADT-Tweak-End

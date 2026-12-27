@@ -6,7 +6,7 @@ namespace Content.Server.ADT.PunchingBag;
 
 public sealed class PunchingBagAnimationsSystem : SharedPunchingBagAnimationsSystem
 {
-    [Dependency] private TrainingProgressSystem _training = default!;
+    [Dependency] private StrengthSystem _strength = default!;
 
     protected override void PlayAnimation(EntityUid uid, EntityUid attacker, string animationState)
     {
@@ -17,6 +17,6 @@ public sealed class PunchingBagAnimationsSystem : SharedPunchingBagAnimationsSys
 
         RaiseNetworkEvent(new PunchingBagAnimationEvent(GetNetEntity(uid), animationState), filter);
 
-        _training.AddTrainingProgress(attacker);
+        _strength.TryExercise(attacker, uid);
     }
 }

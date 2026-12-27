@@ -16,24 +16,36 @@ public abstract class SharedAiRemoteControlSystem : EntitySystem
     {
         if (!TryComp<AiRemoteControllerComponent>(entity, out var remoteComp)
             || remoteComp.AiHolder == null
-            || !_stationAiSystem.TryGetCore(remoteComp.AiHolder.Value, out var stationAiCore)
-            || stationAiCore.Comp?.RemoteEntity == null
             || remoteComp.LinkedMind == null
             || !TryComp<StationAiHeldComponent>(remoteComp.AiHolder.Value, out var stationAiHeldComp))
             return;
 
+        var stationAiCoreFound = _stationAiSystem.TryGetCore(remoteComp.AiHolder.Value, out var stationAiCore);
         stationAiHeldComp.CurrentConnectedEntity = null;
 
         _mind.TransferTo(remoteComp.LinkedMind.Value, remoteComp.AiHolder);
 
-        _stationAiSystem.SwitchRemoteEntityMode(stationAiCore!, true);
+        if (stationAiCoreFound)
+        {
+            _stationAiSystem.SwitchRemoteEntityMode(stationAiCore!, true);
+
+            if (stationAiCore.Comp?.RemoteEntity is { } remoteEntity)
+                _xformSystem.SetCoordinates(remoteEntity, Transform(entity).Coordinates);
+        }
+
         remoteComp.AiHolder = null;
         remoteComp.LinkedMind = null;
 
-        _xformSystem.SetCoordinates(stationAiCore.Comp.RemoteEntity.Value, Transform(entity).Coordinates);
+        OnRemoteControlEnded(entity);
     }
+
+    protected virtual void OnRemoteControlEnded(EntityUid device) { }
 }
-public sealed partial class ReturnMindIntoAiEvent : InstantActionEvent { public RemoteDevicesUiKey Key; }
+public sealed partial class ReturnMindIntoAiEvent : InstantActionEvent
+{
+    public RemoteDevicesUiKey Key;
+    public bool RewriteLaws = true;
+}
 
 [Serializable, NetSerializable]
 public enum RemoteDevicesUiKey : byte

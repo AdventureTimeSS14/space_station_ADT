@@ -1,5 +1,8 @@
-using Robust.Shared.Network;
-using Robust.Shared.Serialization;
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Adventure Space
+// Copyright (c) 2026 AdventureTimeSS14
+
+using Robust.Shared.Map;
 
 namespace Content.Server.ADT.Artillery;
 
@@ -13,5 +16,14 @@ public sealed partial class ArtilleryConsoleComponent : Component
     public float UiUpdateAccumulator;
 
     [ViewVariables]
-    public NetEntity SelectedBeacon = NetEntity.Invalid;
+    public MapId SelectedMap = MapId.Nullspace;
+
+    [ViewVariables]
+    public MapCoordinates? Target;
+
+    [ViewVariables]
+    public EntityUid? LinkedCannon;
+
+    [ViewVariables]
+    public MapId CannonMap = MapId.Nullspace;
 }

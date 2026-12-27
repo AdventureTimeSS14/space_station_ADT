@@ -22,14 +22,14 @@ public sealed class DroppodSystem : EntitySystem
         {
             foreach (var spawned in comp.Prototypes)
             {
-                Spawn(spawned.Id, xform.Coordinates);
+                SpawnAttachedTo(spawned.Id, xform.Coordinates);
             }
         }
     }
 
-    public void CreateDroppod(EntityCoordinates coords, List<EntProtoId> spawns)
+    public void CreateDroppod(EntityCoordinates coords, IEnumerable<EntProtoId> spawns, string prototype = "ADTDroppodDropping")
     {
-        var droppod = Spawn("ADTDroppodDropping", coords);
+        var droppod = SpawnAttachedTo(prototype, coords);
         if (!TryComp<DroppodComponent>(droppod, out var pod))
             return;
         foreach (var proto in spawns)

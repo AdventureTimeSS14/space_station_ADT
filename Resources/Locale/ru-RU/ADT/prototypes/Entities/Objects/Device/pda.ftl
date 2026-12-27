@@ -12,6 +12,21 @@ ent-ADTBlueshieldOfficerPDA = КПК офицера синего щита
 
 ent-ADTCentcomConsultantPDA = КПК консультанта Центком
 
+ent-ADTCentcomInspectorPDA = КПК Ревизора Центком
+    .desc = { ent-CentcomPDA.desc }
+
+ent-ADTCentcomInquisitorPDA = КПК Инквизитора
+    .desc = { ent-CentcomPDA.desc }
+
+ent-ADTCentcomOperatorPDA = КПК Оператора Центком
+    .desc = { ent-CentcomPDA.desc }
+
+ent-ADTCentcomOfficerPDA = КПК Офицера Центком
+    .desc = { ent-CentcomPDA.desc }
+
+ent-ADTSODOfficerPDA = КПК Офицера ДСО
+    .desc = { ent-CentcomPDA.desc }
+
 ent-ADTGhostPDA = КПК призрака
     .desc = Скажи станции Бу!
 
@@ -224,11 +239,14 @@ ent-ADTCMOPDA = КПК старшего медицинского офицера
 ent-ADTTraumatologistPDA = КПК травматолога
     .desc = А что делать, если у пациента больше двух ног?
 
+ent-ADTSurgeonPDA = КПК хирурга
+    .desc = Скальпель, гемостат, ретрактр... и немного веры в лучшее.
+
 ent-ADTIntendantPDA = КПК интенданта
     .desc = КПК интенданта.
 
 ent-XenobioPDA = КПК ксенобиолога
     .desc = { ent-SciencePDA.desc }
 
-ent-ADTCyborgPDA = КПК киборга
-    .desc = Пахнет машинным маслом.
+ent-ADTVirologistPDA = КПК вирусолога
+    .desc = Протерт спиртом. Трижды.

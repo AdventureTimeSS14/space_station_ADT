@@ -12,8 +12,10 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared.ADT.Addiction;
 using Content.Shared.ADT.Grab;
 using Content.Shared.ADT.MartialArts;
+using Content.Shared.ADT.Training;
 using Content.Shared.FixedPoint;
 using Content.Shared.Damage.Prototypes;
 using Robust.Shared.Prototypes;
@@ -55,4 +57,22 @@ public sealed partial class MartialArtPrototype : IPrototype
 
     [DataField]
     public GrabStage StartingStage = GrabStage.Soft;
+
+    [DataField]
+    public ADTProjectileParryData? ProjectileParry;
+
+    [DataField]
+    public ProtoId<StrengthModifierPrototype>? StrengthModifier;
+
+    [DataField]
+    public List<ProtoId<AddictionPrototype>> BlockingAddictions = [];
+
+    [DataField]
+    public LocId? AddictionBlockedPopup;
+
+    [DataField]
+    public float ReflectProb;
+
+    [DataField]
+    public Angle ReflectSpread = Angle.FromDegrees(45);
 }

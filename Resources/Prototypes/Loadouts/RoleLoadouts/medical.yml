@@ -26,8 +26,11 @@
   - AssistiveItems
   - SurvivalMedical
   - Trinkets
+  - ADTRacialItems # ADT-Tweak
  # - ChiefMedicalOfficerJobTrinkets
   - GroupSpeciesBreathToolMedical
+  - ADTPersonalLoadoutMedical # ADT-Tweak personal
+  - ADTPersonalLoadoutPlushie # ADT-Tweak personal
 
 - type: roleLoadout
   id: JobMedicalDoctor
@@ -41,6 +44,7 @@
   - MedicalBackpack
   - ADTMedicalBelt # ADT tweak
   - MedicalDoctorOuterClothing
+  - ADTMedicalDoctorNeck # ADT tweak
   - MedicalShoes
   - MedicalDoctorPDA
   - MedicalEyewear
@@ -54,8 +58,11 @@
   - SurvivalMedical
   - Trinkets
   - ADTSprayPaints # ADT-Tweak
+  - ADTRacialItems # ADT-Tweak
  # - MedicalDoctorJobTrinkets
   - GroupSpeciesBreathToolMedical
+  - ADTPersonalLoadoutMedical # ADT-Tweak personal
+  - ADTPersonalLoadoutPlushie # ADT-Tweak personal
 
 - type: roleLoadout
   id: JobMedicalIntern
@@ -77,8 +84,11 @@
   - SurvivalMedical
   - Trinkets
   - ADTSprayPaints # ADT-Tweak
+  - ADTRacialItems # ADT-Tweak
   # - MedicalInternJobTrinkets
   - GroupSpeciesBreathToolMedical
+  - ADTPersonalLoadoutMedical # ADT-Tweak personal
+  - ADTPersonalLoadoutPlushie # ADT-Tweak personal
 
 - type: roleLoadout
   id: JobChemist
@@ -101,8 +111,11 @@
   - SurvivalMedical
   - Trinkets
   - ADTSprayPaints # ADT-Tweak
+  - ADTRacialItems # ADT-Tweak
  # - ChemistJobTrinkets
   - GroupSpeciesBreathToolMedical
+  - ADTPersonalLoadoutMedical # ADT-Tweak personal
+  - ADTPersonalLoadoutPlushie # ADT-Tweak personal
 
 - type: roleLoadout
   id: JobParamedic
@@ -131,5 +144,8 @@
   - SurvivalMedical
   - Trinkets
   - ADTSprayPaints # ADT-Tweak
+  - ADTRacialItems # ADT-Tweak
  # - ParamedicJobTrinkets
   - GroupSpeciesBreathToolMedical
+  - ADTPersonalLoadoutMedical # ADT-Tweak personal
+  - ADTPersonalLoadoutPlushie # ADT-Tweak personal

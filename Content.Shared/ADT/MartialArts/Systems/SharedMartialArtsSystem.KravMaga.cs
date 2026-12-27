@@ -15,7 +15,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.ADT.MartialArts;
-using Content.Goobstation.Shared.Changeling.Components; // ADT-Tweak
+using Content.Shared.Changeling.Components;
 using Content.Shared.Damage.Components;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Weapons.Melee.Events;
@@ -74,8 +74,8 @@ public abstract partial class SharedMartialArtsSystem
                 break;
             case KravMagaMoves.LungPunch:
                 _stamina.TakeStaminaDamage(hitEntity, moveComp.StaminaDamage);
-                var blockedBreathingComponent = EnsureComp<KravMagaBlockedBreathingComponent>(hitEntity);
-                blockedBreathingComponent.BlockedTime = _timing.CurTime + TimeSpan.FromSeconds(moveComp.EffectTime);
+                if (moveComp.Effect is { } effect)
+                    _newStatus.TryUpdateStatusEffectDuration(hitEntity, effect, TimeSpan.FromSeconds(moveComp.EffectTime));
                 break;
             case null:
                 var damage = ent.Comp.BaseDamage;
@@ -107,7 +107,7 @@ public abstract partial class SharedMartialArtsSystem
 
     private void OnMapInit(Entity<KravMagaComponent> ent, ref MapInitEvent args)
     {
-        if (HasComp<MartialArtsKnowledgeComponent>(ent) || HasComp<ChangelingComponent>(ent))
+        if (HasComp<MartialArtsKnowledgeComponent>(ent) || HasComp<ChangelingIdentityComponent>(ent))
             return;
 
         foreach (var actionId in ent.Comp.BaseKravMagaMoves)

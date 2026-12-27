@@ -805,3 +805,240 @@
           guidebookComponentName: reagent-comp-condition-adt-ashwalker
         reagent: Epinephrine
         amount: 0.2
+
+- type: reagent
+  id: ADTMurderSolution
+  name: reagent-name-murder-solution
+  group: Medicine
+  desc: reagent-desc-murder-solution
+  physicalDesc: reagent-physical-desc-glowing
+  flavor: metallic
+  color: "#6fd13a"
+  metabolisms:
+    Bloodstream:
+      metabolismRate: 5
+      effects:
+      - !type:ADTMurderSolutionBurst
+        minScale: 1
+        damage:
+          types:
+            Radiation: 40
+      - !type:ADTCureCloneCellularDecay
+        minScale: 1
+
+#Ионы серебра
+- type: reagent
+  id: ADTSilverIons
+  name: reagent-name-silver-ions
+  group: Elements
+  desc: reagent-desc-silver-ions
+  physicalDesc: reagent-physical-desc-reasonably-metallic
+  flavor: metallic
+  color: "#dcdcf0"
+
+#Ионы железа
+- type: reagent
+  id: ADTIronIons
+  name: reagent-name-iron-ions
+  group: Elements
+  desc: reagent-desc-iron-ions
+  physicalDesc: reagent-physical-desc-reasonably-metallic
+  flavor: metallic
+  color: "#b0a090"
+
+- type: reagent
+  id: ADTSpaceacillin
+  name: reagent-name-adt-spaceacillin
+  group: Medicine
+  desc: reagent-desc-adt-spaceacillin
+  physicalDesc: reagent-physical-desc-translucent
+  flavor: medicine
+  color: "#0ab478"
+  metabolisms:
+    Bloodstream:
+      metabolismRate: 0.25
+      effects:
+      - !type:HealthChange
+        damage:
+          types:
+            Poison: -0.5
+
+- type: reagent
+  id: ADTTeporone
+  name: reagent-name-adt-teporone
+  group: Medicine
+  desc: reagent-desc-adt-teporone
+  physicalDesc: reagent-physical-desc-translucent
+  flavor: bitter
+  color: "#d782e6"
+  metabolisms:
+    Bloodstream:
+      effects:
+      - !type:AdjustTemperature
+        amount: 2000.0
+        conditions:
+        - !type:TemperatureCondition
+          max: 293.0
+      - !type:AdjustTemperature
+        amount: -2000.0
+        conditions:
+        - !type:TemperatureCondition
+          min: 316.0
+
+- type: reagent
+  id: ADTSalbutamol
+  name: reagent-name-adt-salbutamol
+  group: Medicine
+  desc: reagent-desc-adt-salbutamol
+  physicalDesc: reagent-physical-desc-translucent
+  flavor: medicine
+  color: "#00ffff"
+  metabolisms:
+    Bloodstream:
+      effects:
+      - !type:HealthChange
+        damage:
+          types:
+            Asphyxiation: -3.0
+
+- type: reagent
+  id: ADTCalomel
+  name: reagent-name-adt-calomel
+  group: Medicine
+  desc: reagent-desc-adt-calomel
+  physicalDesc: reagent-physical-desc-translucent
+  flavor: bitter
+  color: "#22ab35"
+  metabolisms:
+    Bloodstream:
+      metabolismRate: 1.0
+      effects:
+      - !type:CleanBloodstream
+        cleanseRate: 5.0
+        excluded: ADTCalomel
+      - !type:HealthChange
+        damage:
+          types:
+            Poison: 2.5
+      - !type:Vomit
+        probability: 0.06
+
+- type: reagent
+  id: ADTGlycerol
+  name: reagent-name-adt-glycerol
+  group: Toxins
+  desc: reagent-desc-adt-glycerol
+  physicalDesc: reagent-physical-desc-sweet
+  flavor: sweet
+  color: "#808080"
+- type: reagent
+  id: ADTSyndicateAntiviral
+  name: reagent-name-adt-syndicate-antiviral
+  group: Medicine
+  desc: reagent-desc-adt-syndicate-antiviral
+  physicalDesc: reagent-physical-desc-translucent
+  flavor: medicine
+  color: "#8c1c2c"
+  metabolisms:
+    Bloodstream:
+      effects:
+      - !type:ADTCureDiseases
+        virusesOnly: true
+
+- type: reagent
+  id: ADTStabilizide
+  name: reagent-name-adt-stabilizide
+  group: Medicine
+  desc: reagent-desc-adt-stabilizide
+  physicalDesc: reagent-physical-desc-viscous
+  flavor: medicine
+  color: "#fffc34"
+  metabolisms:
+    Bloodstream:
+      metabolismRate: 1
+      effects:
+      - !type:HealthChange
+        damage:
+          types:
+            Cellular: -1.5
+      - !type:CleanBloodstream
+        excluded: ADTStabilizide
+        cleanseRate: 1
+      - !type:ADTCureDiseases
+
+- type: reagent
+  id: ADTSynthflesh
+  name: reagent-name-adt-synthflesh
+  group: Medicine
+  desc: reagent-desc-adt-synthflesh
+  flavor: metallic
+  color: "#FFEBEB"
+  physicalDesc: reagent-physical-desc-viscous
+
+- type: reagent
+  id: ADTSanguinius
+  name: reagent-name-adt-sanguinius
+  desc: reagent-desc-adt-sanguinius
+  group: Medicine
+  physicalDesc: reagent-physical-desc-viscous
+  flavor: metallic
+  color: "#770101"
+  metabolisms:
+    Bloodstream:
+      metabolismRate: 0.1
+      effects:
+      - !type:ModifyBloodLevel
+        amount: 1
+      - !type:PopupMessage
+        conditions:
+        - !type:ReagentCondition
+          reagent: ADTSanguinius
+          min: 15.01
+          max: 20
+        visualType: Medium
+        messages: [ "adt-sanguinius-effect-red-vision", "adt-sanguinius-effect-heartbeat" ]
+        type: Local
+        probability: 0.05
+      - !type:Vomit
+        conditions:
+        - !type:ReagentCondition
+          reagent: ADTSanguinius
+          min: 15.01
+        probability: 0.05
+      - !type:ModifyBloodLevel
+        conditions:
+        - !type:ReagentCondition
+          reagent: ADTSanguinius
+          min: 15.01
+          max: 20
+        amount: -8
+        probability: 0.05
+      - !type:ModifyBloodLevel
+        conditions:
+        - !type:ReagentCondition
+          reagent: ADTSanguinius
+          min: 20
+        amount: -16
+        probability: 0.05
+      - !type:HealthChange
+        conditions:
+        - !type:ReagentCondition
+          reagent: ADTSanguinius
+          min: 20
+        probability: 0.05
+        damage:
+          types:
+            Asphyxiation: 4
+
+- type: reagent
+  id: ADTMetabolicCatalyst
+  name: reagent-name-metabolic-catalyst
+  group: Medicine
+  desc: reagent-desc-metabolic-catalyst
+  physicalDesc: reagent-physical-desc-shiny
+  flavor: medicine
+  color: "#c9a3d6"
+  metabolisms:
+    Bloodstream:
+      metabolismRate: 0.1
+      effects: []

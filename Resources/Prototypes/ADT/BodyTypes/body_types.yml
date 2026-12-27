@@ -187,3 +187,22 @@
   species: [ Arachnid ]
   sprite: ADT/Mobs/Species/BodyTypes/arachnid.rsi
   state: fat
+
+# Celecern
+- type: bodyType
+  parent: ADTBodyTypeSkinny
+  id: ADTBodyTypeCelecernSkinny
+  species: &ADTBodyTypeCelecernSpecies [ CelecernSpecies ]
+  sprite: ADT/Mobs/Species/BodyTypes/celecern.rsi
+
+- type: bodyType
+  parent: ADTBodyTypeMuscular
+  id: ADTBodyTypeCelecernMuscular
+  species: *ADTBodyTypeCelecernSpecies
+  sprite: ADT/Mobs/Species/BodyTypes/celecern.rsi
+
+- type: bodyType
+  parent: ADTBodyTypeFat
+  id: ADTBodyTypeCelecernFat
+  species: *ADTBodyTypeCelecernSpecies
+  sprite: ADT/Mobs/Species/BodyTypes/celecern.rsi

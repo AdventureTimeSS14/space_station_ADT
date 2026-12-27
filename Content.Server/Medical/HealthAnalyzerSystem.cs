@@ -1,5 +1,9 @@
 using Content.Server.Medical.Components;
-using Content.Shared.ADT.Addiction;
+using Content.Server.ADT.Addiction; // ADT-Tweak
+using Content.Server.ADT.BloodTypes;
+using Content.Server.ADT.CartridgeLoader.Cartridges;
+using Content.Server.ADT.Virology;
+using Content.Shared.ADT.Virology.Components;
 using Content.Shared.Body.Components;
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Damage.Components;
@@ -39,6 +43,10 @@ public sealed partial class HealthAnalyzerSystem : EntitySystem
     [Dependency] private TransformSystem _transformSystem = default!;
     [Dependency] private SharedPopupSystem _popupSystem = default!;
     [Dependency] private BloodstreamSystem _bloodstreamSystem = default!;
+    [Dependency] private ADTBloodTypeSystem _bloodType = default!; // ADT-Tweak
+    [Dependency] private AddictionSystem _addiction = default!; // ADT-Tweak
+    [Dependency] private ADTDiseaseSystem _disease = default!; // ADT-Tweak
+    [Dependency] private ADTMedTekCartridgeSystem _medTek = default!; // ADT-Tweak
 
     public override void Initialize()
     {
@@ -178,6 +186,11 @@ public sealed partial class HealthAnalyzerSystem : EntitySystem
 
     private void OpenUserInterface(EntityUid user, EntityUid analyzer)
     {
+        // ADT-Tweak-Start
+        if (_medTek.TryOpen(user, analyzer))
+            return;
+        // ADT-Tweak-End
+
         if (!_uiSystem.HasUi(analyzer, HealthAnalyzerUiKey.Key))
             return;
 
@@ -244,6 +257,14 @@ public sealed partial class HealthAnalyzerSystem : EntitySystem
         var uiState = GetHealthAnalyzerUiState(target);
         uiState.ScanMode = scanMode;
 
+        // ADT-Tweak-Start
+        if (TryComp<ADTDiseaseViewerComponent>(healthAnalyzer, out var viewer) && viewer.IgnoreStealth)
+            uiState.Diseases = _disease.GetScannerDiseases(target, true);
+
+        if (_medTek.TryUpdateScan(healthAnalyzer, uiState))
+            return;
+        // ADT-Tweak-End
+
         _uiSystem.ServerSendUiMessage(
             healthAnalyzer,
             HealthAnalyzerUiKey.Key,
@@ -275,7 +296,10 @@ public sealed partial class HealthAnalyzerSystem : EntitySystem
             _solutionContainerSystem.ResolveSolution(entity, bloodstream.BloodSolutionName,
                 ref bloodstream.BloodSolution, out var bloodSolution))
         {
-            bloodAmount = _bloodstreamSystem.GetBloodLevel(entity);
+            // ADT-Tweak-Start
+            if (bloodstream.BloodReferenceSolution.Volume > 0)
+                bloodAmount = _bloodstreamSystem.GetBloodLevel(entity);
+            // ADT-Tweak-End
             bleeding = bloodstream.BleedAmount > 0;
         }
 
@@ -295,19 +319,9 @@ public sealed partial class HealthAnalyzerSystem : EntitySystem
         }
         // ADT-Tweak end
 
-        // ADT-Tweak-Start: список зависимостей пациента (только сформировавшиеся, WasAddicted)
-        List<AddictionInfo>? addictions = null;
-        if (TryComp<AddictionComponent>(entity, out var addictionComp))
-        {
-            foreach (var channel in addictionComp.Channels)
-            {
-                if (!channel.WasAddicted)
-                    continue;
-
-                addictions ??= new List<AddictionInfo>();
-                addictions.Add(new AddictionInfo(channel.Kind, AddictionStage.FromLevel(channel.Level), channel.Permanent));
-            }
-        }
+        // ADT-Tweak-Start: список зависимостей пациента (только сформировавшиеся)
+        var addictions = _addiction.GetAddictionInfo(entity);
+        var diseases = _disease.GetScannerDiseases(entity);
         // ADT-Tweak-End
 
         return new HealthAnalyzerUiState(
@@ -318,7 +332,9 @@ public sealed partial class HealthAnalyzerSystem : EntitySystem
             bleeding,
             unrevivable,
             metabolizingReagents, // ADT-Tweak
-            addictions // ADT-Tweak
+            addictions, // ADT-Tweak
+            diseases, // ADT-Tweak
+            _bloodType.GetBloodType(entity) // ADT-Tweak
         );
     }
 }

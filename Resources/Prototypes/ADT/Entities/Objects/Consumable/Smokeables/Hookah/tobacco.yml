@@ -1,0 +1,292 @@
+- type: entity
+  abstract: true
+  parent: BaseItem
+  id: ADTHookahTobaccoPortionBase
+  name: hookah tobacco portion
+  description: A portion of Inconnu Mirage hookah tobacco, enough for one bowl.
+  components:
+  - type: Sprite
+    sprite: ADT/Objects/Consumable/Smokeables/Hookah/hookah_tobacco.rsi
+    state: portion
+  - type: Item
+    size: Tiny
+  - type: ADTHookahTobacco
+  - type: Tag
+    tags:
+    - Smokable
+  - type: StaticPrice
+    price: 2
+
+- type: entity
+  abstract: true
+  parent: [ BaseStorageItem, BaseBagOpenClose ]
+  id: ADTHookahTobaccoPackBase
+  name: hookah tobacco pack
+  components:
+  - type: Sprite
+    sprite: ADT/Objects/Consumable/Smokeables/Hookah/hookah_tobacco.rsi
+    layers:
+    - state: pack
+      map: ["closeLayer"]
+    - state: pack-open
+      map: ["openLayer"]
+      visible: false
+    - state: pack-label
+      map: ["label"]
+  - type: Item
+    size: Small
+  - type: Storage
+    grid:
+    - 0,0,4,0
+    whitelist:
+      components:
+      - ADTHookahTobacco
+  - type: Tag
+    tags:
+    - Trash
+  - type: SpaceGarbage
+  - type: Dumpable
+  - type: StaticPrice
+    price: 60
+
+- type: entity
+  parent: ADTHookahTobaccoPortionBase
+  id: ADTHookahTobaccoPortionApple
+  components:
+  - type: Sprite
+    color: "#9c6b3a"
+  - type: ADTHookahTobacco
+    flavor: adt-hookah-flavor-apple
+  - type: Solution
+    id: food
+    solution:
+      maxVol: 10
+      reagents:
+      - ReagentId: Nicotine
+        Quantity: 3
+      - ReagentId: JuiceApple
+        Quantity: 4
+      - ReagentId: Syrup
+        Quantity: 3
+
+- type: entity
+  parent: ADTHookahTobaccoPackBase
+  id: ADTHookahTobaccoPackApple
+  description: Inconnu Mirage apple tobacco. The apples come from Schrodinger Entertainment orchards, whose location is a trade secret.
+  components:
+  - type: Sprite
+    layers:
+    - state: pack
+      map: ["closeLayer"]
+    - state: pack-open
+      map: ["openLayer"]
+      visible: false
+    - state: pack-label
+      map: ["label"]
+      color: "#7fc24a"
+  - type: EntityTableContainerFill
+    containers:
+      storagebase:
+        id: ADTHookahTobaccoPortionApple
+        amount: 5
+
+- type: entity
+  parent: ADTHookahTobaccoPortionBase
+  id: ADTHookahTobaccoPortionDoubleApple
+  components:
+  - type: Sprite
+    color: "#7d4a2a"
+  - type: ADTHookahTobacco
+    flavor: adt-hookah-flavor-double-apple
+  - type: Solution
+    id: food
+    solution:
+      maxVol: 10
+      reagents:
+      - ReagentId: Nicotine
+        Quantity: 4
+      - ReagentId: JuiceApple
+        Quantity: 3
+      - ReagentId: Syrup
+        Quantity: 3
+
+- type: entity
+  parent: ADTHookahTobaccoPackBase
+  id: ADTHookahTobaccoPackDoubleApple
+  description: Inconnu Mirage double apple tobacco. Twice the apples at the same price, a generosity the company still cannot explain to its shareholders.
+  components:
+  - type: Sprite
+    layers:
+    - state: pack
+      map: ["closeLayer"]
+    - state: pack-open
+      map: ["openLayer"]
+      visible: false
+    - state: pack-label
+      map: ["label"]
+      color: "#c23a2a"
+  - type: EntityTableContainerFill
+    containers:
+      storagebase:
+        id: ADTHookahTobaccoPortionDoubleApple
+        amount: 5
+
+- type: entity
+  parent: ADTHookahTobaccoPortionBase
+  id: ADTHookahTobaccoPortionMint
+  components:
+  - type: Sprite
+    color: "#6f8f5a"
+  - type: ADTHookahTobacco
+    flavor: adt-hookah-flavor-mint
+  - type: Solution
+    id: food
+    solution:
+      maxVol: 10
+      reagents:
+      - ReagentId: Nicotine
+        Quantity: 3
+      - ReagentId: Syrup
+        Quantity: 7
+
+- type: entity
+  parent: ADTHookahTobaccoPackBase
+  id: ADTHookahTobaccoPackMint
+  description: Inconnu Mirage mint tobacco. Its freshness is certified by Schrodinger Entertainment, which also certifies the certificate.
+  components:
+  - type: Sprite
+    layers:
+    - state: pack
+      map: ["closeLayer"]
+    - state: pack-open
+      map: ["openLayer"]
+      visible: false
+    - state: pack-label
+      map: ["label"]
+      color: "#4ac2a8"
+  - type: EntityTableContainerFill
+    containers:
+      storagebase:
+        id: ADTHookahTobaccoPortionMint
+        amount: 5
+
+- type: entity
+  parent: ADTHookahTobaccoPortionBase
+  id: ADTHookahTobaccoPortionBerry
+  components:
+  - type: Sprite
+    color: "#7a3d55"
+  - type: ADTHookahTobacco
+    flavor: adt-hookah-flavor-berry
+  - type: Solution
+    id: food
+    solution:
+      maxVol: 10
+      reagents:
+      - ReagentId: Nicotine
+        Quantity: 3
+      - ReagentId: JuiceBerry
+        Quantity: 4
+      - ReagentId: Syrup
+        Quantity: 3
+
+- type: entity
+  parent: ADTHookahTobaccoPackBase
+  id: ADTHookahTobaccoPackBerry
+  description: Inconnu Mirage berry tobacco. The exact berry is not specified, since no berry meets the standard set by this tobacco.
+  components:
+  - type: Sprite
+    layers:
+    - state: pack
+      map: ["closeLayer"]
+    - state: pack-open
+      map: ["openLayer"]
+      visible: false
+    - state: pack-label
+      map: ["label"]
+      color: "#9a4ac2"
+  - type: EntityTableContainerFill
+    containers:
+      storagebase:
+        id: ADTHookahTobaccoPortionBerry
+        amount: 5
+
+- type: entity
+  parent: ADTHookahTobaccoPortionBase
+  id: ADTHookahTobaccoPortionWatermelon
+  components:
+  - type: Sprite
+    color: "#9a4a46"
+  - type: ADTHookahTobacco
+    flavor: adt-hookah-flavor-watermelon
+  - type: Solution
+    id: food
+    solution:
+      maxVol: 10
+      reagents:
+      - ReagentId: Nicotine
+        Quantity: 3
+      - ReagentId: JuiceWatermelon
+        Quantity: 4
+      - ReagentId: Syrup
+        Quantity: 3
+
+- type: entity
+  parent: ADTHookahTobaccoPackBase
+  id: ADTHookahTobaccoPackWatermelon
+  description: Inconnu Mirage watermelon tobacco. Summer in every pack, guaranteed regardless of the orbit of the station.
+  components:
+  - type: Sprite
+    layers:
+    - state: pack
+      map: ["closeLayer"]
+    - state: pack-open
+      map: ["openLayer"]
+      visible: false
+    - state: pack-label
+      map: ["label"]
+      color: "#e05a5a"
+  - type: EntityTableContainerFill
+    containers:
+      storagebase:
+        id: ADTHookahTobaccoPortionWatermelon
+        amount: 5
+
+- type: entity
+  parent: ADTHookahTobaccoPortionBase
+  id: ADTHookahTobaccoPortionStrong
+  components:
+  - type: Sprite
+    color: "#4f3520"
+  - type: ADTHookahTobacco
+    flavor: adt-hookah-flavor-strong
+  - type: Solution
+    id: food
+    solution:
+      maxVol: 10
+      reagents:
+      - ReagentId: Nicotine
+        Quantity: 8
+      - ReagentId: Syrup
+        Quantity: 2
+
+- type: entity
+  parent: ADTHookahTobaccoPackBase
+  id: ADTHookahTobaccoPackStrong
+  description: Inconnu Mirage Noir strong tobacco. Flavourings were deemed unnecessary, as the product already contains confidence.
+  components:
+  - type: Sprite
+    layers:
+    - state: pack
+      map: ["closeLayer"]
+    - state: pack-open
+      map: ["openLayer"]
+      visible: false
+    - state: pack-label
+      map: ["label"]
+      color: "#d4a017"
+  - type: EntityTableContainerFill
+    containers:
+      storagebase:
+        id: ADTHookahTobaccoPortionStrong
+        amount: 5

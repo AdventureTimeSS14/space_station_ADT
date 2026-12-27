@@ -120,16 +120,8 @@
 
 - type: entity
   parent: DoorElectronics
-  id: DoorElectronicsCyborg
-  suffix: Cyborg, Locked
+  id: DoorElectronicsVirology
+  suffix: Virology, Locked
   components:
   - type: AccessReader
-    access: [["Borg"]]
-
-- type: entity
-  parent: DoorElectronics
-  id: DoorElectronicsAI
-  suffix: AI, Locked
-  components:
-  - type: AccessReader
-    access: [["StationAi"]]
+    access: [["Virology"]]

@@ -1,0 +1,6 @@
+- type: guideEntry
+  id: ADTHookah
+  name: guide-entry-hookah
+  text: "/ServerInfo/ADT/Guidebook/Service/Hookah.xml"
+  priority: 80
+  filterEnabled: True

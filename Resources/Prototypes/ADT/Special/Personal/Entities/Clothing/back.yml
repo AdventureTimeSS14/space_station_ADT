@@ -26,3 +26,51 @@
     sprite: ADT/Special/Personal/mathemat1ka_satchel.rsi
   - type: Clothing
     sprite: ADT/Special/Personal/mathemat1ka_satchel.rsi
+
+#NetzCaro
+- type: entity
+  parent: ADTClothingBackpackDuffelDurathead
+  id: ADTClothingBackpackDuffelDuratheadNetzCaro
+  name: Durathead Duffel bag
+  description: A large duffel bag for holding extra tools and supplies.
+  suffix: Personal, NetzCaro
+  components:
+  - type: Sprite
+    sprite: ADT/Special/Personal/netzcaro_duffelbag.rsi
+  - type: Clothing
+    sprite: ADT/Special/Personal/netzcaro_duffelbag.rsi
+
+# Darkiich
+- type: entity
+  parent: ADTSponsorClothingBackpackSatchel
+  id: ADTClothingBackpackSatchelErichStohl
+  name: Erich Stohl's satchel
+  description: An old leather messenger bag. The initials "E.S." are stitched on a burgundy tag.
+  suffix: Personal, Darkiich
+  components:
+  - type: Sprite
+    sprite: ADT/Special/Personal/Darkiich/erich_satchel.rsi
+  - type: Clothing
+    sprite: ADT/Special/Personal/Darkiich/erich_satchel.rsi
+
+#Renkot
+- type: entity
+  parent: ADTSponsorClothingBackpackSatchel
+  id: ADTClothingBackpackRenkotSatchel
+  suffix: Personal, Renkot
+  name: book of retribution
+  description: book of retribution
+  components:
+  - type: Sprite
+    sprite: ADT/Special/Personal/Renkot/renkot_book_backpack.rsi
+
+#sad_boi1337
+- type: entity
+  parent: ClothingBackpack
+  id: ADTClothingBackpackSadBoi
+  suffix: Personal, sad_boi1337
+  name: sadboi backpack
+  description: sadboi backpack
+  components:
+  - type: Sprite
+    sprite: ADT/Special/Personal/SadBoi1337/sadboi_backpack.rsi

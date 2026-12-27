@@ -1,7 +1,7 @@
 {
   "version": 1,
   "license": "CC-BY-SA-3.0",
-  "copyright": "Sprited by orange6775 (discord)",
+  "copyright": "Sprited by discord:prazat911: ipc_tail_wings_prime, ipc_tail_wings_second. Sprited by discord:orange6775: other.",
   "size": {
     "x": 32,
     "y": 32
@@ -21,6 +21,8 @@
       {"name": "ipc_tail_fox_third", "directions": 4},
       {"name": "ipc_tail_fork_prime", "directions": 4},
       {"name": "ipc_tail_fork_second", "directions": 4},
-      {"name": "ipc_tail_fork_third", "directions": 4}
+      {"name": "ipc_tail_fork_third", "directions": 4},
+      {"name": "ipc_tail_wings_prime", "directions": 4},
+      {"name": "ipc_tail_wings_second", "directions": 4}
   ]
 }

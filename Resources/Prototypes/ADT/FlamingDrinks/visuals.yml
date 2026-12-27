@@ -1,0 +1,106 @@
+- type: adtFlamingDrinkVisuals
+  id: ADTFlamingDrink
+  sprite: ADT/Objects/Consumable/Drinks/flaming_drink.rsi
+  defaultState: narrow
+  fits:
+  - state: narrow
+    offset: 0, 5
+    glasses:
+    - Objects/Consumable/Drinks/champagneglass.rsi
+    - Objects/Consumable/Drinks/sakeglass.rsi
+  - state: narrow
+    offset: 0, 4
+    glasses:
+    - Objects/Consumable/Drinks/empress75.rsi
+  - state: narrow
+    offset: 0, 3
+    glasses:
+    - ADT/Season/NewYears/Objects/Consumable/Drinks/champagne_mandarin.rsi
+  - state: narrow
+    offset: 0, 1
+    glasses:
+    - Objects/Consumable/Drinks/bravebullglass.rsi
+  - state: narrow
+    offset: 0, -1
+    glasses:
+    - Objects/Consumable/Drinks/bacchusblessing.rsi
+    - Objects/Consumable/Drinks/red_meadglass.rsi
+  - state: narrow
+    offset: 0, -2
+    glasses:
+    - Objects/Consumable/Drinks/irishcoffeeglass.rsi
+    - Objects/Consumable/Drinks/rubberneck.rsi
+    - Objects/Consumable/Drinks/shotglass.rsi
+    - Objects/Consumable/Drinks/tequillaglass.rsi
+  - state: medium
+    offset: -1, 2
+    glasses:
+    - Objects/Consumable/Drinks/atomicbombglass.rsi
+  - state: medium
+    offset: -1, -2
+    glasses:
+    - Objects/Consumable/Drinks/tequillasunriseglass.rsi
+  - state: medium
+    offset: -1, -3
+    glasses:
+    - Objects/Consumable/Drinks/pinacolada.rsi
+  - state: medium
+    offset: 0, 1
+    glasses:
+    - Objects/Consumable/Drinks/gargleblasterglass.rsi
+  - state: medium
+    glasses:
+    - Objects/Consumable/Drinks/antifreeze.rsi
+    - Objects/Consumable/Drinks/irishslammer.rsi
+    - Objects/Consumable/Drinks/longislandicedteaglass.rsi
+    - Objects/Consumable/Drinks/zombiecocktail.rsi
+  - state: medium
+    offset: 0, -1
+    glasses:
+    - Objects/Consumable/Drinks/absintheglass.rsi
+    - Objects/Consumable/Drinks/cognacglass.rsi
+    - Objects/Consumable/Drinks/painkiller.rsi
+  - state: medium
+    offset: 0, -2
+    glasses:
+    - Objects/Consumable/Drinks/cosmopolitan.rsi
+    - Objects/Consumable/Drinks/driestmartiniglass.rsi
+    - Objects/Consumable/Drinks/gildlagerglass.rsi
+    - Objects/Consumable/Drinks/martiniglass.rsi
+    - Objects/Consumable/Drinks/patronglass.rsi
+  - state: medium
+    offset: 2, -3
+    glasses:
+    - Objects/Consumable/Drinks/beepskysmashglass.rsi
+  - state: wide
+    offset: 0, 1
+    glasses:
+    - Objects/Consumable/Drinks/jar.rsi
+  - state: wide
+    glasses:
+    - Objects/Consumable/Drinks/budgetinsulsdrink.rsi
+    - Objects/Consumable/Drinks/deathintheafternoon.rsi
+    - Objects/Consumable/Drinks/ginvodkaglass.rsi
+    - Objects/Consumable/Drinks/irishcreamglass.rsi
+    - Objects/Consumable/Drinks/rumglass.rsi
+    - Objects/Consumable/Drinks/thesunalsorises.rsi
+    - Objects/Consumable/Drinks/whiskeyglass.rsi
+  - state: wide
+    offset: 0, -1
+    glasses:
+    - Objects/Consumable/Drinks/moonshineglass.rsi
+  - state: wide
+    offset: 0, -2
+    glasses:
+    - Objects/Consumable/Drinks/whiskeysour.rsi
+  - state: wide
+    offset: 0, -3
+    glasses:
+    - Objects/Consumable/Drinks/blackrussianglass.rsi
+    - Objects/Consumable/Drinks/bluehawaiian.rsi
+    - Objects/Consumable/Drinks/coconutrum.rsi
+    - Objects/Consumable/Drinks/whiterussianglass.rsi
+  - state: wide
+    offset: 1, -7
+    glasses:
+    - Objects/Consumable/Drinks/cogchamp.rsi

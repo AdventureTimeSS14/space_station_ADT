@@ -140,6 +140,10 @@
   id: ClothingOuterEVASuitBase
   name: base EVA Suit
   components:
+  # ADT-Tweak-Start
+  - type: ADTInjectionSlowdown
+    requiresHelmet: true
+  # ADT-Tweak-End
 # SlotBlocker blocked until UI change
 #  - type: SlotBlock
 #    slots: [innerclothing, feet]
@@ -174,8 +178,10 @@
   - type: Item
 #    size: Ginormous
     size: Huge # ADT-Tweak
+    # ADT-Tweak-Start
     shape:
-    - 0,0,4,5
+    - 0,0,2,3
+    # ADT-Tweak-End
   - type: Armor
     modifiers:
       coefficients:
@@ -204,8 +210,6 @@
       flatReductions:
         Heat: 10 # the average lightbulb only does around four damage!
     slots: OUTERCLOTHING
-  - type: CoveredSlot
-    slots: [innerclothing, gloves, feet, underwearb, underweart, socks]
   - type: HideLayerClothing
     slots:
     - Tail
@@ -247,5 +251,7 @@
   components:
   - type: Item
     size: Large
+    # ADT-Tweak-Start
     shape:
-    - 0,0,2,3
+    - 0,0,2,2
+    # ADT-Tweak-End
