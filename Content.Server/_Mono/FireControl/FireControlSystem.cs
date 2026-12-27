@@ -46,6 +46,7 @@ public sealed partial class FireControlSystem : EntitySystem
         SubscribeLocalEvent<FireControlServerComponent, ExaminedEvent>(OnExamined);
         SubscribeLocalEvent<FireControlServerComponent, EntityTerminatingEvent>(OnServerTerminating);
 
+        SubscribeLocalEvent<FireControllableComponent, AnchorStateChangedEvent>(OnControllableAnchorChanged); // LuaM
         SubscribeLocalEvent<FireControllableComponent, PowerChangedEvent>(OnControllablePowerChanged);
         SubscribeLocalEvent<FireControllableComponent, ComponentShutdown>(OnControllableShutdown);
         SubscribeLocalEvent<FireControllableComponent, EntParentChangedMessage>(OnControllableParentChanged);
@@ -93,6 +94,15 @@ public sealed partial class FireControlSystem : EntitySystem
             args.PushMarkup(Loc.GetString("gunnery-server-examine-pacifist-grid"));
     }
 
+    // LuaM Start
+    private void OnControllableAnchorChanged(Entity<FireControllableComponent> ent, ref AnchorStateChangedEvent args)
+    {
+        if (args.Anchored)
+            TryRegister(ent, ent.Comp);
+        else
+            Unregister(ent, ent.Comp);
+    }
+
     private void OnControllablePowerChanged(EntityUid uid, FireControllableComponent component, PowerChangedEvent args)
     {
         if (args.Powered)
@@ -103,46 +113,22 @@ public sealed partial class FireControlSystem : EntitySystem
 
     private void OnControllableShutdown(EntityUid uid, FireControllableComponent component, ComponentShutdown args)
     {
-        if (component.ControllingServer != null && TryComp<FireControlServerComponent>(component.ControllingServer, out var server))
-        {
-            Unregister(uid, component);
-
-            foreach (var console in server.Consoles)
-            {
-                if (TryComp<FireControlConsoleComponent>(console, out var consoleComp))
-                {
-                    UpdateUi(console, consoleComp);
-                }
-            }
-        }
+        Unregister(uid, component);
     }
 
     private void OnControllableParentChanged(EntityUid uid, FireControllableComponent component, ref EntParentChangedMessage args)
     {
-        if (component.ControllingServer == null)
+        if (args.OldParent == null)
             return;
 
-        // Check if the weapon is still on the same grid as its controlling server
-        if (!TryComp<FireControlServerComponent>(component.ControllingServer, out var server) ||
-            server.ConnectedGrid == null)
-            return;
-
-        var currentGrid = _xform.GetGrid(uid);
-        if (currentGrid != server.ConnectedGrid)
-        {
-            // Weapon is no longer on the same grid - unregister it
+        if (component.ControllingServer is { } server &&
+            (!TryComp<FireControlServerComponent>(server, out var control) || control.ConnectedGrid != args.Transform.GridUid))
             Unregister(uid, component);
 
-            // Update UI for any connected consoles
-            foreach (var console in server.Consoles)
-            {
-                if (TryComp<FireControlConsoleComponent>(console, out var consoleComp))
-                {
-                    UpdateUi(console, consoleComp);
-                }
-            }
-        }
+        if (args.Transform.Anchored)
+            TryRegister(uid, component);
     }
+    // LuaM End
 
     private void Disconnect(EntityUid server, FireControlServerComponent? component = null)
     {
@@ -158,6 +144,8 @@ public sealed partial class FireControlSystem : EntitySystem
                 RemComp<FireControlGridComponent>((EntityUid)component.ConnectedGrid);
             }
         }
+
+        component.Waiting.Clear(); // LuaM: do not assign freed capacity while disconnecting.
 
         // Unregister all controlled entities
         var controlledCopy = component.Controlled.ToList(); // Create copy to avoid modification during iteration
@@ -198,8 +186,8 @@ public sealed partial class FireControlSystem : EntitySystem
             return;
         }
 
-        server.Controlled.Clear();
-        server.UsedProcessingPower = 0;
+        // LuaM: a refresh must not displace weapons already using the server's capacity.
+        server.Waiting.Clear();
 
         var query = EntityQueryEnumerator<FireControllableComponent>();
 
@@ -248,47 +236,65 @@ public sealed partial class FireControlSystem : EntitySystem
         return true;
     }
 
-    private void Unregister(EntityUid controllable, FireControllableComponent? component = null)
+    // LuaM Start
+    private void Unregister(EntityUid uid, FireControllableComponent? component = null)
     {
-        if (!Resolve(controllable, ref component))
+        if (!Resolve(uid, ref component))
             return;
 
-        if (component.ControllingServer == null || !TryComp<FireControlServerComponent>(component.ControllingServer, out var controlComp))
-            return;
-
-        // LuaM Start
-        component.FiringConsole = null;
-        _gun.StopControlledFire(controllable);
-        if (controlComp.Controlled.Remove(controllable))
-            controlComp.UsedProcessingPower -= GetProcessingPowerCost(controllable, component);
-        // LuaM End
-        component.ControllingServer = null;
-    }
-
-    private bool TryRegister(EntityUid controllable, FireControllableComponent? component = null)
-    {
-        if (!Resolve(controllable, ref component))
-            return false;
-
-        var gridServer = TryGetGridServer(controllable);
-
-        if (gridServer.ServerUid == null || gridServer.ServerComponent == null)
-            return false;
-
-        var processingPowerCost = GetProcessingPowerCost(controllable, component);
-
-        if (processingPowerCost > GetRemainingProcessingPower(gridServer.ServerUid.Value, gridServer.ServerComponent))
-            return false;
-
-        if (gridServer.ServerComponent.Controlled.Add(controllable))
+        if (component.ControllingServer is not { } serverUid)
         {
-            gridServer.ServerComponent.UsedProcessingPower += processingPowerCost;
-            component.ControllingServer = gridServer.ServerUid;
-            return true;
+            TryGetGridServer(uid).ServerComponent?.Waiting.Remove(uid);
+            return;
         }
-        else
-            return false;
+
+        component.ControllingServer = null;
+        component.FiringConsole = null;
+        _gun.StopControlledFire(uid);
+        if (!TryComp<FireControlServerComponent>(serverUid, out var server) || !server.Controlled.Remove(uid))
+            return;
+
+        server.UsedProcessingPower -= GetProcessingPowerCost(uid, component);
+        _pendingUiConsoles.UnionWith(server.Consoles);
+
+        // Only retry weapons that did not fit. Keep the rest of the ship's assignments intact.
+        if (server.Waiting.Count == 0)
+            return;
+
+        foreach (var waiting in server.Waiting.ToArray())
+        {
+            server.Waiting.Remove(waiting);
+            if (TryComp<FireControllableComponent>(waiting, out var weapon))
+                TryRegister(waiting, weapon);
+        }
     }
+
+    private void TryRegister(EntityUid uid, FireControllableComponent component)
+    {
+        var transform = Transform(uid);
+        if (component.ControllingServer != null || !transform.Anchored || !_power.IsPowered(uid))
+            return;
+
+        var (serverUid, server) = TryGetGridServer(uid);
+        if (serverUid == null || server == null || server.ConnectedGrid != transform.GridUid)
+            return;
+
+        var cost = GetProcessingPowerCost(uid, component);
+        if (cost > server.ProcessingPower - server.UsedProcessingPower)
+        {
+            server.Waiting.Add(uid);
+            return;
+        }
+
+        if (!server.Controlled.Add(uid))
+            return;
+
+        server.Waiting.Remove(uid);
+        server.UsedProcessingPower += cost;
+        component.ControllingServer = serverUid;
+        _pendingUiConsoles.UnionWith(server.Consoles);
+    }
+    // LuaM End
 
     public int GetRemainingProcessingPower(EntityUid server, FireControlServerComponent? component = null)
     {

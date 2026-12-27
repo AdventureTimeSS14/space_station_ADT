@@ -162,6 +162,45 @@ public sealed class FireControlTest : GameTest
         Assert.That(ShotsFiredBy(turret), Is.Zero, "A pending burst fired after the server disconnected");
     }
 
+    // LuaM Start
+    [Test]
+    public async Task UnmountReleasesCapacityAndCancelsPendingShot()
+    {
+        await CreateShip();
+        EntityUid server = default, first = default, second = default;
+        await Server.WaitPost(() => server = SpawnPowered(ServerProto, new Vector2(0.5f, -3.5f)));
+        await RunTicksSync(10);
+
+        var control = SComp<FireControlServerComponent>(server);
+        var fire = SEntMan.System<FireControlSystem>();
+        await Server.WaitPost(() =>
+        {
+            first = SSpawnAtPosition(TurretProto, new EntityCoordinates(_grid, new Vector2(-1.5f, 3.5f)));
+            control.ProcessingPower = fire.GetProcessingPowerCost(first);
+            second = SSpawnAtPosition(TurretProto, new EntityCoordinates(_grid, new Vector2(1.5f, 3.5f)));
+        });
+        await RunTicksSync(5);
+        await Server.WaitAssertion(() =>
+        {
+            Assert.That(control.Controlled, Is.EquivalentTo(new[] { first }));
+            Assert.That(SComp<FireControllableComponent>(second).ControllingServer, Is.Null);
+            var target = SEntMan.GetNetCoordinates(new EntityCoordinates(_grid, new Vector2(-1.5f, 80f)));
+            fire.FireWeapons(server, [SEntMan.GetNetEntity(first)], target);
+            SEntMan.System<SharedTransformSystem>().Unanchor(first);
+        });
+        await RunTicksSync(10);
+
+        Assert.That(ShotsFiredBy(first), Is.Zero);
+        Assert.That(SComp<FireControllableComponent>(first).ControllingServer, Is.Null);
+        Assert.That(SComp<FireControllableComponent>(second).ControllingServer, Is.EqualTo(server));
+        Assert.That(control.Controlled, Is.EquivalentTo(new[] { second }));
+        Assert.That(control.UsedProcessingPower, Is.EqualTo(control.ProcessingPower));
+        await Server.WaitPost(() => SDeleteNow(second));
+        Assert.That(control.Controlled, Is.Empty);
+        Assert.That(control.UsedProcessingPower, Is.Zero);
+    }
+    // LuaM End
+
     [Test]
     public async Task ShieldGeneratorShieldsGrid()
     {
@@ -262,7 +301,7 @@ public sealed class FireControlTest : GameTest
             var transform = SEntMan.System<SharedTransformSystem>();
             var centre = transform.GetMapCoordinates(_grid.Owner);
             var map = SComp<TransformComponent>(_grid).MapUid!.Value;
-            var outside = new EntityCoordinates(map, centre.Position + Vector2.UnitX * 55);
+            var outside = new EntityCoordinates(map, centre.Position + new Vector2(55f, 0.5f));
             var beam = SSpawnAtPosition("PhalanxLaser", outside);
             var trace = new HitscanTraceEvent
             {
@@ -273,9 +312,18 @@ public sealed class FireControlTest : GameTest
             SEntMan.EventBus.RaiseLocalEvent(beam, ref trace);
             Assert.That(emitter.Damage, Is.Zero);
 
+            // LuaM Start
+            // A wall on the outermost tile can stop the ray just outside the grid bounds.
+            SSpawnAtPosition("WallSolid", new EntityCoordinates(_grid, new Vector2(4.5f, 0.5f)));
+            var obstacle = SSpawnAtPosition("WallSolid", outside.Offset(new Vector2(-5.5f, 0f)));
             trace.Gun = beam;
             trace.FromCoordinates = outside;
             trace.ShotDirection = -Vector2.UnitX;
+            SEntMan.EventBus.RaiseLocalEvent(beam, ref trace);
+            Assert.That(emitter.Damage, Is.Zero, "A laser hit the shield through an intervening wall");
+            SDeleteNow(obstacle);
+            // LuaM End
+
             SEntMan.EventBus.RaiseLocalEvent(beam, ref trace);
             Assert.That(emitter.Damage, Is.GreaterThan(0), "An incoming ship laser bypassed the shield");
             emitter.Damage = 0;

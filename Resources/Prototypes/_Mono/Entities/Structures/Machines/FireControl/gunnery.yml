@@ -233,7 +233,7 @@
     interfaces:
         enum.FireControlConsoleUiKey.Key:
           type: FireControlConsoleBoundUserInterface
-          requireInputValidation: false
+          requireInputValidation: true # LuaM: ADT restricts unvalidated UIs to their owner.
         enum.WiresUiKey.Key:
           type: WiresBoundUserInterface
   - type: RadarConsole

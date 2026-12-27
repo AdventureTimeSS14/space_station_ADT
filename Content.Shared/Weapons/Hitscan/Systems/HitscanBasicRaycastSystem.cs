@@ -95,20 +95,21 @@ public sealed partial class HitscanBasicRaycastSystem : EntitySystem
 
         var distanceTried = result?.Distance ?? ent.Comp.MaxDistance;
         // LuaM Start
-        // Ordinary raycasts ignore sensors. Limit the shield query to the first solid hit.
+        // A hull fixture can extend past its grid bounds. Stopping the query at that fixture
+        // can exclude the grid and its shield from the broadphase search.
         if (shipBeam && distanceTried > 0f)
         {
             var shield = _rayCast.CastRayClosest(mapCords.MapId, mapCords.Position,
-                args.ShotDirection * distanceTried, new QueryFilter
+                args.ShotDirection * ent.Comp.MaxDistance, new QueryFilter
                 {
                     MaskBits = (int) CollisionGroup.ShipShield,
                     Flags = QueryFlags.Static | QueryFlags.Dynamic | QueryFlags.Sensors,
                     IsIgnored = IgnoreSource,
                 });
-            if (shield.Hit)
+            if (shield.Hit && shield.Results[0].Fraction * ent.Comp.MaxDistance < distanceTried)
             {
                 var hit = shield.Results[0];
-                distanceTried *= hit.Fraction;
+                distanceTried = ent.Comp.MaxDistance * hit.Fraction;
                 result = new RayCastResults(distanceTried, hit.Point, hit.Entity);
             }
         }
