@@ -32,6 +32,20 @@
   - type: Tag
     tags:
     - DrinkCan
+  #ADT-Tweak-Start
+  - type: EmitSoundOnPickup
+    sound:
+      path: /Audio/ADT/Entities/metalcan_pickup.ogg
+  - type: EmitSoundOnDrop
+    sound:
+      path: /Audio/ADT/Entities/metalcan_drop.ogg
+  - type: EmitSoundOnLand
+    sound:
+      path: /Audio/ADT/Entities/metalcan_land.ogg
+  - type: EmitSoundOnCollide
+    sound:
+      path: /Audio/ADT/Entities/metalcan_collide.ogg
+  #ADT-Tweak-End
 
 # When adding new drinks also add to random spawner located in Resources\Prototypes\Entities\Markers\Spawners\Random\Food_Drinks\drinks_soda.yml
 - type: entity
