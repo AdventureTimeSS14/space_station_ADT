@@ -68,6 +68,9 @@ public sealed partial class ADTDisease
     public bool Discovered;
 
     [DataField]
+    public bool Incurable;
+
+    [DataField]
     public NetEntity? Master;
 
     [DataField]
@@ -78,6 +81,9 @@ public sealed partial class ADTDisease
 
     [NonSerialized]
     public List<ADTSymptomState>? SymptomStates;
+
+    [NonSerialized]
+    public ADTLoyaltyState? Loyalty;
 
     [NonSerialized]
     public TimeSpan NextStageTime;
@@ -102,6 +108,11 @@ public sealed partial class ADTDisease
         return GetId() == other.GetId();
     }
 
+    public bool ConflictsWith(ADTDisease other)
+    {
+        return IsAdvance && other.IsAdvance;
+    }
+
     public ADTDisease Copy()
     {
         return new ADTDisease
@@ -124,6 +135,12 @@ public sealed partial class ADTDisease
             PossibleMutations = new List<ProtoId<ADTDiseasePrototype>>(PossibleMutations),
             Master = Master,
         };
+    }
+
+    public void Hide()
+    {
+        Visibility |= ADTDiseaseVisibility.HiddenHud | ADTDiseaseVisibility.HiddenScanner | ADTDiseaseVisibility.HiddenPandemic;
+        Severity = ADTDiseaseSeverity.Nonthreat;
     }
 
     public static ADTDisease FromPrototype(ADTDiseasePrototype proto)

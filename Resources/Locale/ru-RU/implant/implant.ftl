@@ -15,6 +15,7 @@ implanter-set-draw-info = Выберите тип импланта, которы
 implanter-set-draw-type = Тип импланта:
 implanter-draw-text = Извлечение
 implanter-inject-text = Установка
+injector-invalid-injector-toggle-mode = Неверный
 implanter-empty-text = Пусто
 implanter-label-inject = [color=green]{ $implantName }[/color]
     Режим: [color=white]{ $modeString }[/color]

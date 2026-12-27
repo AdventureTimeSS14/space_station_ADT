@@ -109,6 +109,8 @@ internal static class ServerContentIoC
         // ADT-Tweak-Start
         IoCManager.Register<SponsorManager>();
         IoCManager.Register<ISharedSponsorManager, SponsorManager>();
+        IoCManager.Register<Content.Server.ADT.Drawing.PaintingWhitelistManager>();
+        IoCManager.Register<Content.Shared.ADT.Drawing.IPaintingWhitelistManager, Content.Server.ADT.Drawing.PaintingWhitelistManager>();
         // ADT-Tweak-End
         IoCManager.Register<JoinQueueManager>(); // Corvax-Queue
         IoCManager.Register<QueueGamesManager>(); // ADT-Tweak: queue games

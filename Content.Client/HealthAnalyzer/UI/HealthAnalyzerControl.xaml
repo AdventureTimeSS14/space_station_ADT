@@ -29,7 +29,7 @@
             <Label Name="StatusLabel" />
             <Label Text="{Loc 'health-analyzer-window-entity-temperature-text'}" />
             <Label Name="TemperatureLabel" />
-            <Label Text="{Loc 'health-analyzer-window-entity-blood-level-text'}" />
+            <Label Name="BloodTitle" Text="{Loc 'health-analyzer-window-entity-blood-level-text'}" /> <!-- ADT-Tweak -->
             <Label Name="BloodLabel" />
             <!-- ADT-Tweak-Start -->
             <Label Name="BloodTypeTitle" Text="{Loc 'health-analyzer-window-entity-blood-type-text'}" />
