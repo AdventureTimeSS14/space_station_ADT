@@ -78,20 +78,24 @@ public sealed partial class ADTShadowlingAbilitySystem
         if (args.Handled || !CanUsePower(ent))
             return;
 
-        if (!TryComp<ADTShadowlingVeilActionComponent>(args.Action, out var veil))
-            return;
+        args.Handled = TryVeil(ent, args.Action);
+    }
 
-        _popup.PopupEntity(Loc.GetString("shadowling-veil-cast"), ent, ent);
-        _audio.PlayPvs(veil.Sound, ent);
+    public bool TryVeil(EntityUid user, EntityUid action)
+    {
+        if (!TryComp<ADTShadowlingVeilActionComponent>(action, out var veil))
+            return false;
 
-        foreach (var nearby in _lookup.GetEntitiesInRange(ent.Owner, veil.Range))
+        _popup.PopupEntity(Loc.GetString("shadowling-veil-cast"), user, user);
+        _audio.PlayPvs(veil.Sound, user);
+
+        foreach (var nearby in _lookup.GetEntitiesInRange(user, veil.Range))
         {
             ExtinguishLight(nearby);
         }
 
-        ExtinguishBlindingLights(ent.Owner, veil);
-
-        args.Handled = true;
+        ExtinguishBlindingLights(user, veil);
+        return true;
     }
 
     private void ExtinguishBlindingLights(EntityUid uid, ADTShadowlingVeilActionComponent veil)

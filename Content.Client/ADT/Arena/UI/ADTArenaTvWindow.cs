@@ -74,6 +74,18 @@ public sealed class ADTArenaTvWindow : DefaultWindow
         if (_viewport.Visible || !_entities.TryGetComponent<ADTArenaTvComponent>(_tv, out var tv) || tv.Console is not { } console)
             return;
 
+        if (_entities.TryGetComponent<ADTArenaDeltaComponent>(console, out var delta))
+        {
+            DrawFitted(handle, _entities.System<ADTArenaDeltaSystem>().GetView((console, delta)).Texture, 0.75f);
+            return;
+        }
+
+        if (_entities.TryGetComponent<ADTArenaRtaComponent>(console, out var rta))
+        {
+            DrawFitted(handle, _entities.System<ADTArenaRtaSystem>().GetTexture((console, rta)), 9f / 16f);
+            return;
+        }
+
         if (!_entities.TryGetComponent<ADTArenaTanksComponent>(console, out var tanks) || tanks.Width == 0)
             return;
 
@@ -92,5 +104,21 @@ public sealed class ADTArenaTvWindow : DefaultWindow
         _canvas.Origin = origin + (size - field) / 2f;
 
         system.Renderer.Draw(_canvas, tanks, system.GetView(console), _timing.CurTime, _timing.RealTime);
+    }
+
+    private void DrawFitted(DrawingHandleScreen handle, Texture? texture, float aspect)
+    {
+        var area = Contents.GlobalPixelRect;
+        var origin = new Vector2(area.Left - GlobalPixelPosition.X, area.Top - GlobalPixelPosition.Y);
+        var size = new Vector2(area.Width, area.Height);
+
+        handle.DrawRect(UIBox2.FromDimensions(origin, size), Color.Black);
+
+        if (texture == null)
+            return;
+
+        var height = MathF.Min(size.Y, size.X * aspect);
+        var width = height / aspect;
+        handle.DrawTextureRect(texture, UIBox2.FromDimensions(origin + (size - new Vector2(width, height)) / 2f, new Vector2(width, height)));
     }
 }

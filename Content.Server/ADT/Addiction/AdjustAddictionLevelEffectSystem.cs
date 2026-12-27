@@ -23,7 +23,7 @@ public sealed partial class AdjustAddictionLevelEffectSystem : EntityEffectSyste
 
         if (amount > 0)
         {
-            if (args.Effect.Kind is not { } kind)
+            if (args.Effect.Kind is not { } kind || HasComp<AddictionImmuneComponent>(entity))
                 return;
 
             if (!_proto.TryIndex(kind, out var proto))

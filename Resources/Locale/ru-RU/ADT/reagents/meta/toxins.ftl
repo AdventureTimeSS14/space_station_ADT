@@ -8,3 +8,6 @@ ghost-role-information-friendly-cognizine-description = Вы стали разу
 
 reagent-name-thermolyne = Термолин
 reagent-desc-thermolyne = Реагент, который крайне сильно реагирует с биологической материей
+
+reagent-name-adt-zombie-stench = трупный смрад
+reagent-desc-adt-zombie-stench = Зловонные испарения разлагающейся плоти.

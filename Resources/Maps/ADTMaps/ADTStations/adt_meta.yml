@@ -178776,13 +178776,6 @@ entities:
     - type: Transform
       parent: 2
       pos: 35.50856,-3.3126817
-- proto: Implanter
-  entities:
-  - uid: 23343
-    components:
-    - type: Transform
-      parent: 2
-      pos: 9.46645,29.698551
 - proto: InflatableDoor
   entities:
   - uid: 23344

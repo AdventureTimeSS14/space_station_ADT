@@ -132,6 +132,7 @@ public sealed class IvDripSystem : SharedIvDripSystem
     private void Inject(Entity<SolutionComponent> pack, Entity<BloodstreamComponent> patient, FixedPoint2 amount)
     {
         var portion = _solution.SplitSolution(pack, FixedPoint2.Min(amount, pack.Comp.Solution.Volume));
+        _solution.TryAddSolution(pack, _bloodstream.SplitBloodOverflow(patient.AsNullable(), portion));
         if (portion.Volume <= FixedPoint2.Zero)
             return;
 

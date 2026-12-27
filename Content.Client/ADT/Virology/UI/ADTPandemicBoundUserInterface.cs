@@ -27,6 +27,9 @@ public sealed class ADTPandemicBoundUserInterface : BoundUserInterface
         _window.ClearButton.OnPressed += _ => SendMessage(new ADTPandemicEjectBeakerMessage(true));
         _window.OnCreateCulture += index => SendMessage(new ADTPandemicCreateCultureMessage(index));
         _window.OnCreateVaccine += index => SendMessage(new ADTPandemicCreateVaccineMessage(index));
+        _window.OnScanSerum += index => SendMessage(new ADTPandemicScanSerumMessage(index));
+        _window.OnSynthesizeSerum += (disease, serum) => SendMessage(new ADTPandemicSynthesizeSerumMessage(disease, serum));
+        _window.DisperseButton.OnPressed += _ => SendMessage(new ADTPandemicDisperseSerumMessage());
         _window.OnPrintForm += index => SendMessage(new ADTPandemicPrintFormMessage(index));
         _window.OnRequestSymptoms += index => SendMessage(new ADTPandemicRequestSymptomsMessage(index));
         _window.OnAddSymptom += (index, symptom) => SendMessage(new ADTPandemicAddSymptomMessage(index, symptom));

@@ -68,7 +68,6 @@
                 density: 50
                 mask:
                 - Impassable
-                - LowImpassable
                 - BlobImpassable
                 layer:
                 - None

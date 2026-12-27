@@ -191,6 +191,8 @@
   components:
   - type: ADTBloodType
     species: Resomi
+  - type: OrganTrauma
+    flashEyesDamage: 0.65
   - type: Tag
     tags:
     - ADTResomiEmotes
@@ -348,6 +350,8 @@
   components:
   - type: Sprite
     sprite: ADT/Mobs/Species/Resomi/parts.rsi
+  - type: OrganOrigin
+    species: Resomi
 
 - type: entity
   parent: [ OrganBaseTorsoSexed, OrganBaseTorso, ADTOrganResomiExternal ]

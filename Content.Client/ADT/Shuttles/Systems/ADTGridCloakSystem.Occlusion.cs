@@ -122,6 +122,6 @@ public sealed partial class ADTGridCloakSystem
         if (cover.Radius <= FullCoverRadius)
             return true;
 
-        return Vector2.Distance(position, cover.Center) > cover.Radius - cover.Edge * 0.5f;
+        return Vector2.Distance(position, cover.Center) > cover.Radius;
     }
 }

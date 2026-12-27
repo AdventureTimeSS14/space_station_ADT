@@ -1,5 +1,6 @@
 using Content.Shared.Chemistry.Reagent;
 using Content.Shared.EntityEffects;
+using Content.Shared.FixedPoint;
 using Content.Shared.Whitelist;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototype.Array;
@@ -38,6 +39,9 @@ public sealed partial class ADTDiseasePrototype : IPrototype, IInheritingPrototy
 
     [DataField]
     public float StageProb = 2f;
+
+    [DataField]
+    public float? DeadStageProb;
 
     [DataField]
     public ADTDiseaseVisibility Visibility = ADTDiseaseVisibility.Visible;
@@ -97,6 +101,12 @@ public sealed partial class ADTDiseasePrototype : IPrototype, IInheritingPrototy
     public EntityWhitelist? Infectable;
 
     [DataField]
+    public EntityWhitelist? NotInfectable;
+
+    [DataField]
+    public List<EntProtoId> PreventedBy = new();
+
+    [DataField]
     public EntityWhitelist? CarrierOnly;
 
     [DataField]
@@ -124,10 +134,44 @@ public sealed partial class ADTDiseasePrototype : IPrototype, IInheritingPrototy
     public bool NoVaccine;
 
     [DataField]
+    public bool Announce = true;
+
+    [DataField]
+    public List<ProtoId<ReagentPrototype>> SerumPool = new();
+
+    [DataField]
+    public List<ADTDiseaseSerum> Serums = new();
+
+    [DataField]
     public List<ADTDiseaseStageEffects> Stages = new();
 
     [DataField]
     public List<ProtoId<ADTSymptomPrototype>> Symptoms = new();
+}
+
+[DataDefinition]
+public sealed partial class ADTDiseaseSerum
+{
+    [DataField(required: true)]
+    public ProtoId<ReagentPrototype> Reagent;
+
+    [DataField(required: true)]
+    public int Components;
+
+    [DataField]
+    public FixedPoint2 ComponentAmount = 5;
+
+    [DataField]
+    public FixedPoint2 BloodAmount = 10;
+
+    [DataField]
+    public FixedPoint2 Amount = 75;
+
+    [DataField]
+    public FixedPoint2 Dose = 30;
+
+    [DataField]
+    public FixedPoint2 DispersalAmount;
 }
 
 [DataDefinition]

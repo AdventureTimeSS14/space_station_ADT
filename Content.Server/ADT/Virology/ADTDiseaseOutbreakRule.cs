@@ -61,6 +61,9 @@ public sealed class ADTDiseaseOutbreakRule : StationEventSystem<ADTDiseaseOutbre
 
         foreach (var candidate in candidates)
         {
+            if (disease.IsAdvance)
+                _disease.CureAdvance(candidate);
+
             if (_disease.Contract(candidate, disease, isCarrier: true) != null)
                 return;
         }
@@ -143,7 +146,7 @@ public sealed class ADTDiseaseOutbreakRule : StationEventSystem<ADTDiseaseOutbre
     {
         foreach (var disease in carrier.Diseases)
         {
-            if (!_proto.TryIndex(disease.Prototype, out var proto) || !proto.IsVirus)
+            if (!_proto.TryIndex(disease.Prototype, out var proto) || !proto.IsVirus || !proto.Announce)
                 continue;
 
             if (disease.Severity < minSeverity)

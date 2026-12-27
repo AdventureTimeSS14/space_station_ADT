@@ -1512,10 +1512,6 @@ ent-ADTClothingHeadHelmetHardsuitBlueshieldKirill1004 = шлем скафанд�
     .desc = { ent-ADTClothingHeadHelmetHardsuitBlueshield.desc }
     .suffix = { "Именное, Kirill1004" }
 
-ent-ADTClothingHeadHelmetHardsuitBlueshieldKirill1004 = шлем скафандра офицера синего щита
-    .desc = { ent-ADTClothingHeadHelmetHardsuitBlueshield.desc }
-    .suffix = { "Именное, Kirill1004" }
-
 ent-ADTClothingOuterArmorBlueShieldKirill1004 = бронежилет офицера синего щита
     .desc = { ent-ADTClothingBlueshieldArmor.desc }
     .suffix = { "Именное, Kirill1004" }
@@ -1585,3 +1581,7 @@ ent-ADTClothingHeadHatNikoCyrex5386 = памятная шляпа
 ent-ADTNotebookNikoCyrex5386 = тетрадь с Клевером
     .desc = Необычная, но на удивление тёплая тетрадь, а может это и чей-то дневник...
     .suffix = { "Именное, Cyrex5386" }
+
+ent-ADTClothingOuterCoatSharpteeth = шуба из белого меха
+    .desc = Очень пушистая бледная шуба, сделанная из крайне теплого меха.
+    .suffix = { "Именное, sharpteeth" }

@@ -1,0 +1,16 @@
+ent-ADTBaseAutoImplanter = автоимплантер
+    .desc = Одноразовое устройство, которое устанавливает киберимплант пользователю без хирургической операции.
+ent-ADTBaseSyndicateAutoImplanter = { ent-ADTBaseAutoImplanter }
+    .desc = { ent-ADTBaseAutoImplanter.desc }
+ent-ADTAutoImplanterSandevistan = автоимплантер (сандевистан)
+    .desc = { ent-ADTBaseAutoImplanter.desc }
+ent-ADTAutoImplanterMantisDaggerLeft = автоимплантер (клинок богомола, левая рука)
+    .desc = { ent-ADTBaseAutoImplanter.desc }
+ent-ADTAutoImplanterMantisDaggerRight = автоимплантер (клинок богомола, правая рука)
+    .desc = { ent-ADTBaseAutoImplanter.desc }
+ent-ADTERTAutoImplanterSandevistan = автоимплантер ОБР (сандевистан)
+    .desc = { ent-ADTBaseAutoImplanter.desc }
+ent-ADTERTAutoImplanterMantisDaggerLeft = автоимплантер ОБР (клинок богомола, левая рука)
+    .desc = { ent-ADTBaseAutoImplanter.desc }
+ent-ADTERTAutoImplanterMantisDaggerRight = автоимплантер ОБР (клинок богомола, правая рука)
+    .desc = { ent-ADTBaseAutoImplanter.desc }
