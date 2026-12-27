@@ -414,17 +414,18 @@ public sealed class BlobCoreActionSystem : SharedBlobCoreActionSystem
             }
         }
 
+        var targetCoords = _transform.GetMapCoordinates(target);
         _damageableSystem.TryChangeDamage(target, damage);
 
         switch (ent.Comp.CurrentChem)
         {
             case BlobChemType.ExplosiveLattice:
-                _explosionSystem.QueueExplosion(target, ent.Comp.BlobExplosive, 4, 1, 6, maxTileBreak: 0);
+                _explosionSystem.QueueExplosion(targetCoords, ent.Comp.BlobExplosive, 4, 1, 6, from.Owner, maxTileBreak: 0);
                 break;
             case BlobChemType.ElectromagneticWeb:
             {
                 if (_random.Prob(0.2f))
-                    _empSystem.EmpPulse(_transform.GetMapCoordinates(target), 3f, 50f, TimeSpan.FromSeconds(3f));
+                    _empSystem.EmpPulse(targetCoords, 3f, 50f, TimeSpan.FromSeconds(3f));
                 break;
             }
             case BlobChemType.BlazingOil:
