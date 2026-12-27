@@ -244,6 +244,7 @@ namespace Content.Server.Entry
                     _playTimeTracking.Update();
                     _watchlistWebhookManager.Update();
                     _connection.Update();
+                    _discordChatIdentity.Update(); // ADT-Tweak
                     break;
             }
         }
