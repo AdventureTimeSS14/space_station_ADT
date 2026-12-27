@@ -47,20 +47,27 @@
 
 - files: ["metalcan_pickup.ogg"]
   license: "CC0-1.0"
-  copyright: "Original sound made by ValentinPetiteau on freesound.org, mixed to mono by orange6775 (discord)"
+  copyright: "Original sound made by ValentinPetiteau on freesound.org, final edits by orange6775 (discord)"
   source: "https://freesound.org/people/ValentinPetiteau/sounds/624490/"
 
 - files: ["metalcan_drop.ogg"]
   license: "CC0-1.0"
-  copyright: "Original sound made by Ayavaron on freesound.org, mixed to mono by orange6775 (discord)"
+  copyright: "Original sound made by Ayavaron on freesound.org, final edits by orange6775 (discord)"
   source: "https://freesound.org/people/Ayavaron/sounds/126486/"
 
 - files: ["metalcan_collide.ogg"]
   license: "CC0-1.0"
-  copyright: "Original sound made by CoolSounds4000 on freesound.org, mixed to mono by orange6775 (discord)"
+  copyright: "Original sound made by CoolSounds4000 on freesound.org, final edits by orange6775 (discord)"
   source: "https://freesound.org/people/CoolSounds4000/sounds/747454/"
 
 - files: ["metalcan_land.ogg"]
   license: "CC0-1.0"
-  copyright: "Original sound made by Kraftaggregat on freesound.org, mixed to mono by orange6775 (discord)"
+  copyright: "Original sound made by Kraftaggregat on freesound.org, final edits by orange6775 (discord)"
   source: "https://freesound.org/people/Kraftaggregat/sounds/735891/"
+
+- files:
+  - beachball_drop1.ogg
+  - beachball_drop2.ogg
+  license: "CC0-1.0"
+  copyright: "Original sound made by cb9382 on freesound.org, final edits by orange6775 (discord)"
+  source: "https://freesound.org/people/cb9382/sounds/873899/"
