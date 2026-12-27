@@ -249,24 +249,28 @@
       params:
         pitch: 1.2
         variation: 0.025
+        volume: -4
   - type: EmitSoundOnDrop
     sound:
       path: /Audio/ADT/Entities/metalcan_drop.ogg
       params:
         pitch: 1.2
         variation: 0.025
+        volume: -2
   - type: EmitSoundOnLand
     sound:
       path: /Audio/ADT/Entities/metalcan_land.ogg
       params:
         pitch: 1.2
         variation: 0.025
+        volume: -2
   - type: EmitSoundOnCollide
     sound:
       path: /Audio/ADT/Entities/metalcan_collide.ogg
       params:
         pitch: 1.2
         variation: 0.025
+        volume: -4
   #ADT-Tweak-End
 
 - type: entity
