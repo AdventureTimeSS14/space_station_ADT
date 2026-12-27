@@ -1,0 +1,17 @@
+- type: entity
+  parent: BaseAction
+  id: ADTActionToggleSteadyThrow
+  name: Beer throw
+  description: Toggle the beer throw. Liquid containers you throw will not spin, spill or shatter on landing.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: Objects/Consumable/Drinks/beerglass.rsi
+    layers:
+    - state: icon_empty
+      map: ["enum.ActionVisuals.Icon"]
+    - state: icon
+      map: ["enum.ActionVisuals.IconToggled"]
+      visible: false
+  - type: InstantAction
+    event: !type:ADTToggleSteadyThrowEvent

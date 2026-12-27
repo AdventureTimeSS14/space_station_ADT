@@ -10,7 +10,8 @@ public static class ADTSteadyThrow
     public static bool Applies(IEntityManager entMan, EntityUid? user, EntityUid thrown)
     {
         return user is { } thrower
-            && entMan.HasComponent<ADTSteadyThrowComponent>(thrower)
+            && entMan.TryGetComponent<ADTSteadyThrowComponent>(thrower, out var steady)
+            && steady.Enabled
             && entMan.HasComponent<SpillableComponent>(thrown);
     }
 }
