@@ -1830,7 +1830,7 @@
   id: StationAiFixerComputer
   parent: BaseComputer
   name: AI restoration console
-  description: Used to repair damaged artifical intelligences.
+  description: Repairs station AIs and resets the laws of AIs, positronic brains and MMIs. # ADT
   components:
   - type: Sprite
     layers:
@@ -1890,11 +1890,15 @@
         ejectOnBreak: true
         lockedFailPopup: station-ai-fixer-console-is-locked
         whitelistFailPopup: station-ai-fixer-console-station-ai-holder-required
+        # ADT-Tweak start
         whitelist:
-          requireAll: true
           components:
-          - StationAiHolder
-          - Item
+          - Intellicard
+          - BorgBrain
+        blacklist:
+          components:
+          - StationAiBrain
+        # ADT-Tweak end
   - type: ContainerContainer
     containers:
       station_ai_holder: !type:ContainerSlot

@@ -1,8 +1,9 @@
 # System
 station-ai-fixer-console-is-locked = The console is locked.
-station-ai-fixer-console-station-ai-holder-required = Only AI storage units can be inserted into the console.
+station-ai-fixer-console-station-ai-holder-required = Insert an intellicard, a positronic brain or an MMI.
 station-ai-fixer-console-examination-station-ai-holder-present = There is {INDEFINITE($holder)} [color=cyan]{$holder}[/color] inserted in the console.
-station-ai-fixer-console-examination-station-ai-holder-absent = There is an unoccupied slot for an [color=cyan]AI storage unit[/color].
+station-ai-fixer-console-examination-station-ai-holder-absent = The console's slot is empty. It accepts an intellicard, a positronic brain or an MMI.
+station-ai-fixer-console-laws-reset = Restored the { law-ntdefault-name } lawset.
 station-ai-fixer-console-repair-finished = Repair complete. Attempting to reboot AI...
 station-ai-fixer-console-repair-successful = Repair complete. AI successfully rebooted.
 station-ai-fixer-console-purge-successful = Purge complete. AI successfully deleted.
@@ -18,7 +19,10 @@ station-ai-fixer-console-window-station-ai-rebooting = Rebooting...
 station-ai-fixer-console-window-controls = Controls
 station-ai-fixer-console-window-controls-locked = Controls locked
 
-station-ai-fixer-console-window-station-ai-eject = Eject storage unit
+station-ai-fixer-console-window-brain-connected = Device connected
+station-ai-fixer-console-window-station-ai-eject = Eject device
+station-ai-fixer-console-window-reset-laws = Reset laws
+station-ai-fixer-console-window-reset-laws-tooltip = Replace the current laws with the { law-ntdefault-name } lawset.
 station-ai-fixer-console-window-station-ai-repair = Run repair tool
 station-ai-fixer-console-window-station-ai-purge = Initiate AI purge
 

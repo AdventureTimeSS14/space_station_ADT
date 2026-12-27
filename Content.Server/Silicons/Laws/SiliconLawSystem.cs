@@ -334,12 +334,8 @@ var state = new SiliconLawBuiState(GetLaws(uid).Laws, radioChannels, component.V
     {
         if (!TryComp<SiliconLawProviderComponent>(target, out var component))
             return;
-        var newLaws = _prototype.Index(proto).Laws.Select(law => _prototype.Index<SiliconLawPrototype>(law).ShallowClone()).ToList(); // ADT-Tweak
 
-        if (component.Lawset == null)
-            component.Lawset = new SiliconLawset();
-
-        component.Lawset.Laws = newLaws;
+        component.Lawset = GetLawset(proto); // ADT-Tweak
         NotifyLawsChanged((target, component), cue);
         SynchronizeLinkedLaws(target, component.Lawset.Laws); // ADT-Tweak
     }

@@ -118,6 +118,7 @@ public enum StationAiFixerConsoleAction
     Repair,
     Purge,
     Cancel,
+    ResetLaws, // ADT-Tweak
 }
 
 /// <summary>

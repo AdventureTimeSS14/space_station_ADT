@@ -63,7 +63,6 @@ public sealed partial class SiliconLawSystem
         if (component.Subverted)
         {
             component.Subverted = false;
-            Dirty(uid, component);
 
             if (TryGetSiliconMind(uid, out var mindId))
                 RemoveSubvertedSiliconRole(mindId);
