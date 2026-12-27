@@ -11,7 +11,25 @@ namespace Content.Server.Chat.Systems;
 
 public sealed partial class ChatSystem
 {
-    public Dictionary<ICommonSession, ICChatRecipientData> GetWhisperRecipients(EntityUid source, float clearRange, float muffledRange)
+    public static bool TryGetListener(ICommonSession session, ICChatRecipientData data, out EntityUid listener)
+    {
+        if (data.Listener is { Valid: true } custom)
+        {
+            listener = custom;
+            return true;
+        }
+
+        if (session.AttachedEntity is { Valid: true } attached)
+        {
+            listener = attached;
+            return true;
+        }
+
+        listener = default;
+        return false;
+    }
+
+        public Dictionary<ICommonSession, ICChatRecipientData> GetWhisperRecipients(EntityUid source, float clearRange, float muffledRange)
     {
         var recipients = new Dictionary<ICommonSession, ICChatRecipientData>();
         var ghostHearing = GetEntityQuery<GhostHearingComponent>();
@@ -81,11 +99,8 @@ public sealed partial class ChatSystem
 
         foreach (var (session, data) in GetWhisperRecipients(source, WhisperClearRange, WhisperMuffledRange))
         {
-            EntityUid listener;
-
-            if (session.AttachedEntity is not { Valid: true } playerEntity)
+            if (!TryGetListener(session, data, out var listener))
                 continue;
-            listener = session.AttachedEntity.Value;
 
             if (!data.Observer && !HasLineOfSight(listener, source, WhisperMuffledRange))
                 continue;

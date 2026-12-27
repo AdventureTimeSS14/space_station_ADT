@@ -1,5 +1,6 @@
 using System.Numerics;
 using Content.Shared.ADT.Shuttles.Components;
+using Content.Shared.Movement.Pulling.Components;
 using Robust.Server.GameStates;
 using Robust.Shared;
 using Robust.Shared.Configuration;
@@ -35,6 +36,7 @@ public sealed partial class ADTGridCloakSystem
     private void OnViewerExpandPvs(Entity<ADTGridCloakViewerComponent> ent, ref ExpandPvsEvent args)
     {
         AddThermalTargets(ent, ref args);
+        AddCarriedEntities(ent, ref args);
 
         if (ent.Comp.Stream is not { } stream)
             return;
@@ -47,6 +49,40 @@ public sealed partial class ADTGridCloakSystem
             if (!TerminatingOrDeleted(stream[i]))
                 args.Entities.Add(stream[i]);
         }
+    }
+
+    private void AddCarriedEntities(Entity<ADTGridCloakViewerComponent> viewer, ref ExpandPvsEvent args)
+    {
+        if (viewer.Comp.CanSee ||
+            Transform(viewer).GridUid is not { } grid ||
+            !_hiddenGrids.Contains(grid))
+        {
+            return;
+        }
+
+        args.VisMask |= CloakMask;
+        args.RecursiveEntities ??= new List<EntityUid>();
+        args.RecursiveEntities.Add(GetGridChild(viewer, grid));
+
+        if (TryComp<PullerComponent>(viewer, out var puller) &&
+            puller.Pulling is { } pulled &&
+            !TerminatingOrDeleted(pulled) &&
+            Transform(pulled).GridUid == grid)
+        {
+            args.RecursiveEntities.Add(GetGridChild(pulled, grid));
+        }
+    }
+
+    private EntityUid GetGridChild(EntityUid uid, EntityUid grid)
+    {
+        var parent = Transform(uid).ParentUid;
+        while (parent.IsValid() && parent != grid)
+        {
+            uid = parent;
+            parent = Transform(uid).ParentUid;
+        }
+
+        return uid;
     }
 
     private void StreamToBoarder(Entity<ADTGridCloakViewerComponent> viewer, Entity<ADTGridCloakComponent> cloak)

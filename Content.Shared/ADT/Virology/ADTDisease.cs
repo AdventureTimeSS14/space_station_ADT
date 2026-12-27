@@ -83,6 +83,9 @@ public sealed partial class ADTDisease
     public List<ADTSymptomState>? SymptomStates;
 
     [NonSerialized]
+    public ADTLoyaltyState? Loyalty;
+
+    [NonSerialized]
     public TimeSpan NextStageTime;
 
     public bool IsAdvance => Symptoms.Count > 0;
@@ -103,6 +106,11 @@ public sealed partial class ADTDisease
             return false;
 
         return GetId() == other.GetId();
+    }
+
+    public bool ConflictsWith(ADTDisease other)
+    {
+        return IsAdvance && other.IsAdvance;
     }
 
     public ADTDisease Copy()

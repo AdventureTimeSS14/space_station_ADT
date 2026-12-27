@@ -113,6 +113,11 @@ public sealed partial class ResearchConsoleMenu : FancyWindow
     public Action<string>? OnTechnologyCardPressed;
     public Action? OnServerButtonPressed;
 
+    private static readonly Vector2 DefaultSize = new(1260, 850);
+    private static readonly Vector2 ScreenMargin = new(20, 20);
+    private const float CompactInfoWidth = 450;
+    private bool _compact;
+
     [Dependency] private IEntityManager _entity = default!;
     [Dependency] private IPrototypeManager _prototype = default!;
     [Dependency] private IPlayerManager _player = default!;
@@ -169,6 +174,18 @@ public sealed partial class ResearchConsoleMenu : FancyWindow
         DragContainer.OnKeyBindDown += args => OnKeybindDown(args);
         DragContainer.OnKeyBindUp += args => OnKeybindUp(args);
         RecenterButton.OnPressed += _ => Recenter();
+        FitToScreen();
+    }
+
+    private void FitToScreen()
+    {
+        var screen = UserInterfaceManager.WindowRoot.Size;
+        if (screen.X <= 0 || screen.Y <= 0)
+            return;
+
+        var size = Vector2.Min(DefaultSize, screen - ScreenMargin);
+        _compact = size.X < DefaultSize.X || size.Y < DefaultSize.Y;
+        SetSize = size;
     }
 
     public void SetEntity(EntityUid entity)
@@ -319,6 +336,9 @@ public sealed partial class ResearchConsoleMenu : FancyWindow
 
         CurrentTech = proto.ID;
         var control = new TechnologyInfoPanel(proto, _sprite, _accessReader.IsAllowed(_player.LocalEntity.Value, Entity), avaibility);
+        if (_compact)
+            control.MinWidth = CompactInfoWidth;
+
         control.BuyAction += args => OnTechnologyCardPressed?.Invoke(args.ID);
         InfoContainer.AddChild(control);
     }

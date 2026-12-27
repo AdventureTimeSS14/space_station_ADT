@@ -52,3 +52,7 @@ ui-options-key-conflict =
     { $functions }
 
 ui-options-function-escape-menu = Открыть меню игры
+ui-options-compact-large-storage = Компактно показывать большие хранилища
+ui-options-compact-storage-columns = Ширина
+ui-options-compact-storage-rows = Высота
+ui-options-legacy-midi-menu = Отображать старый интерфейс MIDI инструментов

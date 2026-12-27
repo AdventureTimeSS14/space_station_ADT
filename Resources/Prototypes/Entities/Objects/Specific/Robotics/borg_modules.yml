@@ -942,18 +942,21 @@
         whitelist:
           components:
           - Healing
+          - ADTSplint # ADT-Tweak
     - hand:
         emptyLabel: borg-slot-topicals-empty
         emptyRepresentative: Brutepack
         whitelist:
           components:
           - Healing
+          - ADTSplint # ADT-Tweak
     - hand:
         emptyLabel: borg-slot-topicals-empty
         emptyRepresentative: Ointment
         whitelist:
           components:
           - Healing
+          - ADTSplint # ADT-Tweak
   - type: BorgModuleIcon
     icon: { sprite: Interface/Actions/actions_borg.rsi, state: treatment-module }
 

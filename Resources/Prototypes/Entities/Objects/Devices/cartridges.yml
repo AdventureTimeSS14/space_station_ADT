@@ -129,7 +129,7 @@
     sprite: Objects/Devices/cartridge.rsi
     state: cart-sec
   - type: UIFragment
-    ui: !type:WantedListUi
+    ui: !type:ADTWantedListUi # ADT-Tweak
   - type: Cartridge
     programName: wanted-list-program-name
     icon:
@@ -156,6 +156,10 @@
         sprite: Objects/Specific/Medical/healthanalyzer.rsi
         state: icon
     - type: MedTekCartridge
+    # ADT-Tweak-Start
+    - type: UIFragment
+      ui: !type:ADTMedTekUi
+    # ADT-Tweak-End
 
 - type: entity
   parent: BasePDACartridge

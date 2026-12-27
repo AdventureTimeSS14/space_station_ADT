@@ -181,3 +181,57 @@
   inhand:
   - ADTImprovisedGuitarInstrument
   groupBy: "instruments"
+
+- type: loadout
+  id: ADTEaselFolded
+  effects:
+  - !type:PaintingWhitelistLoadoutEffect
+  storage:
+    back:
+    - ADTEaselFolded
+  groupBy: "painting"
+
+- type: loadout
+  id: ADTCanvasSmall
+  effects:
+  - !type:PaintingWhitelistLoadoutEffect
+  storage:
+    back:
+    - ADTCanvasSmall
+  groupBy: "painting"
+
+- type: loadout
+  id: ADTCanvasLarge
+  effects:
+  - !type:PaintingWhitelistLoadoutEffect
+  storage:
+    back:
+    - ADTCanvasLarge
+  groupBy: "painting"
+
+- type: loadout
+  id: ADTCanvasHuge
+  effects:
+  - !type:PaintingWhitelistLoadoutEffect
+  storage:
+    back:
+    - ADTCanvasHuge
+  groupBy: "painting"
+
+- type: loadout
+  id: ADTCanvasPixelSmall
+  effects:
+  - !type:PaintingWhitelistLoadoutEffect
+  storage:
+    back:
+    - ADTCanvasPixelSmall
+  groupBy: "painting"
+
+- type: loadout
+  id: ADTCanvasPixel
+  effects:
+  - !type:PaintingWhitelistLoadoutEffect
+  storage:
+    back:
+    - ADTCanvasPixel
+  groupBy: "painting"

@@ -1110,6 +1110,11 @@
   paths:
   - "Markers/"
 
+- type: entityCategory
+  id: ADTSpawnEffect
+  name: adt-spawn-category-effects
+  components: [Smoke, StatusEffect]
+
 - type: adtSpawnCategory
   id: ADTSpawnEffects
   name: adt-spawn-category-effects
