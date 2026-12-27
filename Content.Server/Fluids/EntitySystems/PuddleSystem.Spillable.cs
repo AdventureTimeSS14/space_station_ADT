@@ -1,3 +1,4 @@
+using Content.Shared.ADT.Throwing;
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Database;
 using Content.Shared.Fluids.Components;
@@ -30,6 +31,9 @@ public sealed partial class PuddleSystem
     private void SpillOnLand(Entity<SpillableComponent> entity, ref LandEvent args)
     {
         if (!entity.Comp.SpillWhenThrown || Openable.IsClosed(entity.Owner))
+            return;
+
+        if (ADTSteadyThrow.Applies(EntityManager, args.User, entity.Owner)) // ADT-Tweak
             return;
 
         if (TrySplashSpillAt(entity.Owner, Transform(entity).Coordinates, out _, out var solution) && args.User != null)

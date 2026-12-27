@@ -187,7 +187,7 @@ public sealed partial class ThrowingSystem : EntitySystem
         ThrowingAngleComponent? throwingAngle = null;
 
         // Give it a l'il spin.
-        if (doSpin)
+        if (doSpin && !ADTSteadyThrow.Applies(EntityManager, user, uid)) // ADT-Tweak
         {
             if (physics.InvI > 0f && (!TryComp(uid, out throwingAngle) || throwingAngle.AngularVelocity))
             {
