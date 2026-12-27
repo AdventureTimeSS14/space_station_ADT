@@ -1585,3 +1585,7 @@ ent-ADTNotebookNikoCyrex5386 = тетрадь с Клевером
 ent-ADTClothingOuterCoatSharpteeth = шуба из белого меха
     .desc = Очень пушистая бледная шуба, сделанная из крайне теплого меха.
     .suffix = { "Именное, sharpteeth" }
+
+ent-ADTPlushieSosiskaVTeste = плюшевая Елена
+    .desc = Плюшевая игрушка неловко отводит взгляд, когда ты на нее смотришь.
+    .suffix = { "Именное, sharpteeth" }
