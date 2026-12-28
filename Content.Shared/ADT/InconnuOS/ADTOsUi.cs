@@ -17,6 +17,16 @@ public enum ADTOsVisuals : byte
 }
 
 [Serializable, NetSerializable]
+public enum OsShell : byte
+{
+    Desktop = 0,
+    Console,
+}
+
+[ByRefEvent]
+public readonly record struct ADTOsPowerChangedEvent(bool Running);
+
+[Serializable, NetSerializable]
 public enum OsPowerAction : byte
 {
     Reboot = 0,
@@ -62,6 +72,7 @@ public sealed class ADTOsBuiState : BoundUserInterfaceState
     public readonly TimeSpan BootedAt;
     public readonly bool Activated;
     public readonly bool Crashed;
+    public readonly OsShell Shell;
 
     public ADTOsBuiState(
         string machineName,
@@ -72,7 +83,8 @@ public sealed class ADTOsBuiState : BoundUserInterfaceState
         OsLimits limits,
         TimeSpan bootedAt,
         bool activated,
-        bool crashed)
+        bool crashed,
+        OsShell shell = OsShell.Desktop)
     {
         MachineName = machineName;
         UserName = userName;
@@ -83,6 +95,7 @@ public sealed class ADTOsBuiState : BoundUserInterfaceState
         BootedAt = bootedAt;
         Activated = activated;
         Crashed = crashed;
+        Shell = shell;
     }
 }
 

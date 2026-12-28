@@ -2,6 +2,7 @@
 
 using System.Linq;
 using Content.Shared.ADT.Heretic.Common;
+using Content.Shared.ADT.Heretic.Components;
 using Content.Shared.Heretic;
 using Content.Shared.Interaction;
 
@@ -21,7 +22,10 @@ public abstract partial class SharedHereticAbilitySystem
         if (!TryUseAbility(args))
             return;
 
-        PredictedSpawnAtPosition(args.VoidConduit, Transform(args.Performer).Coordinates);
+        var conduit = PredictedSpawnAtPosition(args.VoidConduit, Transform(args.Performer).Coordinates);
+        var comp = EnsureComp<VoidConduitComponent>(conduit);
+        comp.Owner = args.Performer;
+        Dirty(conduit, comp);
     }
 
     private void OnVoidBlink(HereticVoidBlinkEvent args)

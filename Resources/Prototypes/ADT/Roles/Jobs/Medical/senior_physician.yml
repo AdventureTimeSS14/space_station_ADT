@@ -20,6 +20,11 @@
   - Medical
   - Maintenance
   - Chemistry
+  - Virology
+  special:
+  - !type:AddComponentSpecial
+    components:
+    - type: SurgerySkill
 
 - type: startingGear
   id: SeniorPhysicianGear

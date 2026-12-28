@@ -354,7 +354,7 @@ public sealed class ADTTunableRadioSystem : EntitySystem
         var wrappedForeign = WrapChat(transmitter, name, frequency, obfuscated, generic);
         _chatManager.ChatMessageToMany(
             ChatChannel.Radio,
-            message,
+            FormattedMessage.RemoveMarkupPermissive(obfuscated),
             wrappedForeign,
             EntityUid.Invalid,
             false,

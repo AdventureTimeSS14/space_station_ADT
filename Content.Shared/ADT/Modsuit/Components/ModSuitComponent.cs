@@ -154,6 +154,13 @@ public sealed partial class ModSuitComponent : Component
     [DataField]
     public List<EntProtoId> StartingModules = [];
 
+    public static readonly EntProtoId[] StorageModules =
+    [
+        "ADTModsuitModStorage",
+        "ADTModsuitModSatchelStorage",
+        "ADTModsuitModDuffelbagStorage",
+    ];
+
     [AutoNetworkedField]
     public int CurrentComplexity = 0;
 

@@ -21,6 +21,12 @@ public sealed partial class ThrallComponent : Component
     [ViewVariables(VVAccess.ReadOnly), AutoNetworkedField]
     public EntityUid? VampireOwner = default!;
 
+    [ViewVariables(VVAccess.ReadOnly)]
+    public EntityUid? Mind;
+
+    [DataField]
+    public bool Cursed;
+
     [DataField]
     public ProtoId<LanguagePrototype>? CollectiveMind;
 

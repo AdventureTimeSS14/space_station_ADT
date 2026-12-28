@@ -15,6 +15,9 @@ public sealed class HandEmotesSystem : SharedHandEmotesSystem
 {
     [Dependency] private IConfigurationManager _cfg = default!;
     [Dependency] private IPlayerManager _player = default!;
+    [Dependency] private SharedInteractionSystem _interaction = default!;
+
+    private const int WheelRadius = 70;
 
     private SimpleRadialMenu? _menu;
 
@@ -53,7 +56,11 @@ public sealed class HandEmotesSystem : SharedHandEmotesSystem
         }
 
         _menu = new SimpleRadialMenu();
-        _menu.SetButtons(models);
+        _menu.SetButtons(models, new SimpleRadialMenuSettings
+        {
+            DefaultContainerRadius = WheelRadius,
+        });
+        _menu.KeepOpenCondition = () => CanKeepWheel(user, target);
         _menu.OnClose += CloseMenu;
 
         if (_cfg.GetCVar(ADTCCVars.CenterRadialMenu))
@@ -65,6 +72,14 @@ public sealed class HandEmotesSystem : SharedHandEmotesSystem
             _menu.Track(target);
             _menu.OpenOverMouseScreenPosition();
         }
+    }
+
+    private bool CanKeepWheel(EntityUid user, EntityUid target)
+    {
+        if (_player.LocalEntity != user || Deleted(target))
+            return false;
+
+        return _interaction.InRangeUnobstructed(user, target, InteractRange);
     }
 
     private void Select(EntityUid target, HandEmotePrototype emote)

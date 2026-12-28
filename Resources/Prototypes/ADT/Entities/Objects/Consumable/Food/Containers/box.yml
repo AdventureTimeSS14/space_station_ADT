@@ -41,3 +41,27 @@
         children:
         - id: KnifePlastic
         - id: ADTFoodPizzaSindi
+
+- type: entity
+  parent: ADTFoodBoxSyndiPizza
+  id: ADTFoodBoxSyndiPizzaPistol
+  name: Pistol Pizza box
+  description: A branded pizza box with a Cobra sidearm tucked under the toppings.
+  components:
+  - type: Storage
+    grid:
+    - 0,0,3,3
+    maxItemSize: Normal
+    whitelist:
+      components:
+      - Utensil
+      - Gun
+      tags:
+      - Pizza
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: KnifePlastic
+        - id: ADTFoodPizzaSindi
+        - id: WeaponPistolCobra

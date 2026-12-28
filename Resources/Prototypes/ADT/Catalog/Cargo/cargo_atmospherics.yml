@@ -1,5 +1,7 @@
 - type: cargoProduct
   id: ADTAtmosphericsHydrogen
+  corporation: ADTSirius
+  requiredReputationLevel: -3
   icon:
     sprite: ADT/Structures/Storage/canister.rsi
     state: h2
@@ -10,6 +12,8 @@
 
 - type: cargoProduct
   id: ADTTegCenter
+  corporation: ADTSirius
+  requiredReputationLevel: -3
   icon:
     sprite: Structures/Power/Generation/teg.rsi
     state: teg
@@ -20,6 +24,8 @@
 
 - type: cargoProduct
   id: ADTTegCirculator
+  corporation: ADTSirius
+  requiredReputationLevel: -3
   icon:
     sprite: Structures/Power/Generation/teg.rsi
     state: circ-0

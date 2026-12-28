@@ -239,8 +239,14 @@ ent-ADTCMOPDA = КПК старшего медицинского офицера
 ent-ADTTraumatologistPDA = КПК травматолога
     .desc = А что делать, если у пациента больше двух ног?
 
+ent-ADTSurgeonPDA = КПК хирурга
+    .desc = Скальпель, гемостат, ретрактр... и немного веры в лучшее.
+
 ent-ADTIntendantPDA = КПК интенданта
     .desc = КПК интенданта.
 
 ent-XenobioPDA = КПК ксенобиолога
     .desc = { ent-SciencePDA.desc }
+
+ent-ADTVirologistPDA = КПК вирусолога
+    .desc = Протерт спиртом. Трижды.

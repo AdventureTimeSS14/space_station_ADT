@@ -57,7 +57,8 @@
     - tatorlight
   name: traitorlight-title
   description: traitorlight-description
-  showInVote: false
+  showInVote: true
+  minPlayers: 20
   rules:
     - TraitorLightGameRule
     - ExtendedStationEventScheduler

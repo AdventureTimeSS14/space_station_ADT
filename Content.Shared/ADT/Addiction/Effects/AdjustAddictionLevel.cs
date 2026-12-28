@@ -22,5 +22,5 @@ public sealed partial class AdjustAddictionLevel : EntityEffectBase<AdjustAddict
     public ProtoId<AddictionPrototype>? Kind;
 
     public override string? EntityEffectGuidebookText(IPrototypeManager prototype, IEntitySystemManager entSys)
-        => Loc.GetString("entity-effect-guidebook-adjust-addiction-level", ("amount", MathF.Abs(Amount)));
+        => Loc.GetString("entity-effect-guidebook-adjust-addiction-level", ("amount", MathF.Abs(Amount)), ("raises", Amount > 0));
 }

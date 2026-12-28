@@ -16,3 +16,6 @@ ent-ADTBlueShieldEnergyShield = энергетический щит офицер
 
 ent-ADTHeavyShieldERT = щит ОБР
     .desc = Тяжелый баллистический щит для бойцов ОБР.
+
+ent-ADTHeavyShieldDeathSquad = утяжеленный щит Эскадрона
+    .desc = Очень тяжелый щит для бойцов Смерти.

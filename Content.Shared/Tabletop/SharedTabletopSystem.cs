@@ -1,6 +1,7 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Numerics;
 using Content.Shared.ActionBlocker;
+using Content.Shared.ADT.Utility;
 using Content.Shared.CCVar;
 using Content.Shared.Hands.Components;
 using Content.Shared.Hands.EntitySystems;
@@ -136,7 +137,7 @@ public abstract partial class SharedTabletopSystem : EntitySystem
         var table = GetEntity(msg.TableUid);
         var moved = GetEntity(msg.MovedEntityUid);
 
-        if (!CanSeeTable(playerEntity, table) || !CanDrag(playerEntity, moved, out _))
+        if (!msg.Coordinates.IsSafe() || !CanSeeTable(playerEntity, table) || !CanDrag(playerEntity, moved, out _)) // ADT-Tweak
             return;
 
         // Move the entity and dirty it (we use the map ID from the entity so noone can try to be funny and move the item to another map)

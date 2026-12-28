@@ -23,6 +23,12 @@ public sealed partial class ThrallOwnerComponent : Component
     [DataField]
     public ProtoId<LanguagePrototype> CollectiveMind = "ADTVampireCollectiveMind";
 
+    [DataField]
+    public EntProtoId ThrallMindRole = "MindRoleVampireThrall";
+
+    [DataField]
+    public EntProtoId ThrallObjective = "VampireThrallServeObjective";
+
     [ViewVariables(VVAccess.ReadOnly), AutoNetworkedField]
     public List<EntityUid> ThrallOwned = new();
 

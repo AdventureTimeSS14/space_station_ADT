@@ -17,13 +17,14 @@ public sealed partial class CartridgeLoaderSystem
                 DeactivateProgram(ent, cartridge);
                 break;
             case CartridgeUiMessageAction.Install:
-                InstallCartridge(ent, cartridge);
+                if (ent.Comp.CartridgeSlot.Item == cartridge) // ADT-Tweak
+                    InstallCartridge(ent, cartridge);
                 break;
             case CartridgeUiMessageAction.Uninstall:
                 UninstallProgram(ent, cartridge);
                 break;
             case CartridgeUiMessageAction.UIReady:
-                if (ent.Comp.ActiveProgram is { } foreground)
+                if (ent.Comp.ActiveProgram is { } foreground && foreground == cartridge) // ADT-Tweak
                 {
                     var evt = new CartridgeUiReadyEvent(ent);
                     RaiseLocalEvent(foreground, ref evt);

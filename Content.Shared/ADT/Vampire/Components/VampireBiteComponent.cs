@@ -1,7 +1,9 @@
+using Content.Shared.Chemistry.Reagent;
 using Content.Shared.Damage;
 using Content.Shared.FixedPoint;
 using Robust.Shared.Audio;
 using Robust.Shared.GameStates;
+using Robust.Shared.Prototypes;
 
 namespace Content.Shared.ADT.Vampire.Components;
 
@@ -47,6 +49,12 @@ public sealed partial class VampireBiteComponent : Component
             { "Heat", -1 },
         },
     };
+
+    [DataField]
+    public Dictionary<ProtoId<ReagentPrototype>, DamageSpecifier> ToxicBlood = new();
+
+    [DataField]
+    public LocId ToxicBloodPopup = "vampire-blooddrink-toxic";
 
     [DataField]
     public TimeSpan MarkDuration = TimeSpan.FromMinutes(10);

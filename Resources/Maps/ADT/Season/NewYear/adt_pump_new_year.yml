@@ -4397,8 +4397,6 @@ entities:
     - type: Transform
       parent: 2
       pos: -47.666138,89.128845
-- proto: ADTPresentRandomInsaneSyndicate
-  entities:
   - uid: 4575
     components:
     - type: Transform

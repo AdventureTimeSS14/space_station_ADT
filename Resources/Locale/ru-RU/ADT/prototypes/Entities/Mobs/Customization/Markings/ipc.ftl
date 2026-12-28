@@ -109,6 +109,7 @@ marking-ADTIPCAntennaCat = Кошачьи ушки
 marking-ADTIPCAntennaCat-ipc_antenna_cat_prime = Первичный
 marking-ADTIPCAntennaCat-ipc_antenna_cat_second = Вторичный
 marking-ADTIPCAntennaTvAlt = ТВ антенна
+marking-ADTIPCAntennaRounded = Округлённый
 
 marking-ADTIPCHeadTopWires = Кабели
 marking-ADTIPCHeadTopWires-ipc_wires = Кабели

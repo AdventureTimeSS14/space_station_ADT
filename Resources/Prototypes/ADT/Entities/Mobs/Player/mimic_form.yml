@@ -1,0 +1,166 @@
+- type: entity
+  parent:
+  - BaseMob
+  - MobCombat
+  - MobDamageable
+  - MobBloodstream
+  - MobFlammable
+  - BaseMobDestructible
+  id: ADTMobMimicForm
+  name: мимик
+  description: Это точно не человек.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Icon
+    sprite: ADT/Mobs/Aliens/bacteria.rsi
+    state: icon
+  - type: ADTMimicForm
+  - type: Sprite
+    drawdepth: Mobs
+    noRot: true
+    sprite: ADT/Mobs/Aliens/mimic_form.rsi
+    layers:
+    - map: ["enum.ADTMimicFormLayers.Source"]
+      visible: false
+      copyToShaderParameters:
+        layerKey: enum.ADTMimicFormLayers.BodyPose
+        parameterTexture: mimicSource
+    - map: ["enum.DamageStateVisualLayers.Base", "enum.ADTMimicFormLayers.BodyUnder"]
+      state: idle_under
+    - map: ["enum.ADTMimicFormLayers.BodyPose"]
+      sprite: ADT/Mobs/Aliens/mimic_form_pose.rsi
+      state: idle
+      visible: false
+    - map: ["enum.ADTMimicFormLayers.BodyOver"]
+      state: idle_over
+    - map: ["enum.ADTMimicFormLayers.TransformUnder"]
+      state: transform_under
+      loop: false
+      visible: false
+    - map: ["enum.ADTMimicFormLayers.TransformPose"]
+      sprite: ADT/Mobs/Aliens/mimic_form_pose.rsi
+      state: transform
+      loop: false
+      visible: false
+    - map: ["enum.ADTMimicFormLayers.TransformOver"]
+      state: transform_over
+      loop: false
+      visible: false
+    - map: ["enum.ADTMimicFormLayers.RevertUnder"]
+      state: transform_back_under
+      loop: false
+      visible: false
+    - map: ["enum.ADTMimicFormLayers.RevertPose"]
+      sprite: ADT/Mobs/Aliens/mimic_form_pose.rsi
+      state: transform_back
+      loop: false
+      visible: false
+    - map: ["enum.ADTMimicFormLayers.RevertOver"]
+      state: transform_back_over
+      loop: false
+      visible: false
+    - map: ["enum.ADTMimicFormLayers.WalkUnder"]
+      state: walk_under
+      visible: false
+    - map: ["enum.ADTMimicFormLayers.WalkPose"]
+      sprite: ADT/Mobs/Aliens/mimic_form_pose.rsi
+      state: walk
+      visible: false
+    - map: ["enum.ADTMimicFormLayers.WalkOver"]
+      state: walk_over
+      visible: false
+  - type: SpriteMovement
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.35
+        density: 185
+        restitution: 0.0
+        mask:
+        - MobMask
+        layer:
+        - MobLayer
+  - type: RotationVisuals
+    defaultRotation: -90
+    horizontalRotation: -90
+  - type: StandingState
+  - type: Crawler
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      200: Critical
+      250: Dead
+  - type: StatusEffects
+    allowed:
+    - Weakness
+    - Electrocution
+    - Pacified
+    - Flashed
+    - Adrenaline
+    - Stutter
+  - type: Body
+  - type: Hands
+    showInHands: false
+    startingHands:
+      hand_right:
+        location: Right
+  - type: ComplexInteraction
+  - type: Climbing
+  - type: Puller
+  - type: Emoting
+  - type: BodyEmotes
+    soundsId: GeneralBodyEmotes
+  - type: Speech
+    speechSounds: Alto
+    speechVerb: Default
+  - type: DamageForceSay
+  - type: LanguageSpeaker
+    languages:
+      GalacticCommon: Speak
+  - type: Grammar
+    attributes:
+      proper: true
+  - type: Tag
+    tags:
+    - DoorBumpOpener
+    - FootstepSound
+    - CannotSuicide
+  - type: FootstepModifier
+    footstepSoundCollection:
+      collection: ADTFootstepMimic
+      params:
+        volume: -2
+  - type: ActionGrant
+    actions:
+    - ADTActionMimicRevert
+    - ADTActionBacteriaJump
+    - ADTActionBacteriaStun
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 3.2
+    baseSprintSpeed: 5.2
+  - type: Prying
+    pryPowered: true
+    force: true
+    speedModifier: 1.5
+    useSound:
+      path: /Audio/Items/crowbar.ogg
+  - type: MeleeWeapon
+    hidden: true
+    altDisarm: false
+    angle: 30
+    attackRate: 1.2
+    animation: WeaponArcClaw
+    soundHit:
+      path: /Audio/Weapons/Xeno/alien_claw_flesh3.ogg
+    damage:
+      types:
+        Blunt: 15
+  - type: StaminaDamageOnHit
+    damage: 25
+  - type: Vocal
+    emoteSounds: ADTBacteria
+  - type: NpcFactionMember
+    factions:
+    - SimpleHostile

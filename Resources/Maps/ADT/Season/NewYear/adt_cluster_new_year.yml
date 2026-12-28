@@ -1998,13 +1998,6 @@ entities:
     - type: Transform
       parent: 2
       pos: 14.287236,12.967879
-- proto: ADTPresentRandomInsaneSyndicate
-  entities:
-  - uid: 6191
-    components:
-    - type: Transform
-      parent: 2
-      pos: 50.53066,-7.379266
 - proto: ADTPresentRandomPurple
   entities:
   - uid: 6189
@@ -2012,6 +2005,11 @@ entities:
     - type: Transform
       parent: 2
       pos: 0.9380951,-0.64809966
+  - uid: 6191
+    components:
+    - type: Transform
+      parent: 2
+      pos: 50.53066,-7.379266
   - uid: 6190
     components:
     - type: Transform

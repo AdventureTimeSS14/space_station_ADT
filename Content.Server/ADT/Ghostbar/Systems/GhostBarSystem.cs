@@ -101,6 +101,10 @@ public sealed class GhostBarSystem : EntitySystem
         }
         if (GhostBarMap == null)
             return;
+
+        if (_mindSystem.GetMind(args.SenderSession.UserId) is not { } targetMind)
+            return;
+
         var spawnPoints = new List<EntityCoordinates>();
         var query = EntityQueryEnumerator<GhostBarSpawnPointComponent, TransformComponent>();
         while (query.MoveNext(out var ent, out _, out var xform))
@@ -132,10 +136,8 @@ public sealed class GhostBarSystem : EntitySystem
             EnsureComp<StealthComponent>(mobUid);
             _stealth.SetVisibility(mobUid, GhostBarMap.Ghosted);
         }
-        var targetMind = _mindSystem.GetMind(args.SenderSession.UserId);
 
-        if (targetMind.HasValue)
-            _mindSystem.TransferTo(targetMind.Value, mobUid, true);
+        _mindSystem.TransferTo(targetMind, mobUid, true);
     }
 }
 

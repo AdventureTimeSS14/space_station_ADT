@@ -9,7 +9,7 @@ using Content.Shared.Humanoid;
 using Content.Shared.Humanoid.Markings;
 using Content.Shared.Mind;
 using Content.Shared.Mind.Components;
-using Content.Shared.Mindshield.Components;
+using Content.Shared.Mindshield;
 using Content.Shared.Mobs;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Popups;
@@ -19,6 +19,7 @@ namespace Content.Server.ADT.Dissociative;
 
 public sealed partial class DissociativeIdentitySystem
 {
+    [Dependency] private MindShieldSystem _mindShield = default!;
     [Dependency] private MobStateSystem _mobState = default!;
 
     private bool _swapping;
@@ -111,7 +112,8 @@ public sealed partial class DissociativeIdentitySystem
             return false;
         }
 
-        if (HasComp<MindShieldComponent>(host))
+        _mindShield.GetMindshieldStatus(host, out var isMindshielded, out _);
+        if (isMindshielded)
         {
             reason = Loc.GetString("dissociative-front-mindshield");
             return false;

@@ -9,3 +9,4 @@ id-card-access-level-spacesec-security = Служба Безопасности S
 id-card-access-level-spacesec-armory = Оружейный SEC
 id-card-access-level-spacesec-command = Командование SEC
 id-card-access-level-adt-ashwalker = Племенной
+id-card-access-level-virology = Вирусология

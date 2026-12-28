@@ -61,3 +61,100 @@
           path: /Audio/Effects/Vehicle/vehiclestartup.ogg
           params:
             volume: -3
+
+#Oulos
+- type: entity
+  parent: ADTVehicleKeyJanicart
+  id: ADTVehicleKeyOulosBike
+  name: Oulos bike keys
+  description: Oulos bike keys
+  suffix: Personal, Oulos
+  components:
+  - type: Tag
+    tags:
+    - VehicleKey
+    - ADTKeyOulosBike
+  - type: Sprite
+    sprite: ADT/Special/Personal/Oulos/oulos_bike.rsi
+    state: keys
+
+- type: entity
+  parent: [ ADTVehicleATV, FlyingMobBase ]
+  id: ADTVehicleHoverbikeOulos
+  name: hoverbike Oulos
+  description: A turbine with bike handles. Very safe.
+  suffix: Personal, Oulos
+  components:
+  - type: MovementIgnoreGravity
+  - type: MovementAlwaysTouching
+  - type: CanMoveInAir
+  - type: Physics
+    bodyType: KinematicController
+    bodyStatus: InAir
+  - type: AmbientSound
+    sound: /Audio/Effects/shuttle_thruster.ogg
+    range: 8
+    volume: 5
+    enabled: false
+  - type: Strap
+    buckleOffset: "0.1, -0.05"
+    #maxBuckleDistance: 1
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 4.5
+    baseSprintSpeed: 7
+  - type: Sprite
+    sprite: ADT/Special/Personal/Oulos/oulos_bike.rsi
+    layers:
+    - state: hull
+      map: [ "enum.DamageStateVisualLayers.Base" ]
+    - state: engine
+      map: ["enum.VehicleVisualLayers.AutoAnimate"]
+    - state: lights
+      shader: unshaded
+    noRot: true
+  - type: ItemSlots
+    slots:
+      key_slot:
+        name: vehicle-slot-component-slot-name-keys
+        whitelist:
+          requireAll: true
+          tags:
+          - VehicleKey
+          - ADTKeyOulosBike
+        startingItem: ADTVehicleKeyOulosBike
+        priority: 1
+        insertSound:
+          path: /Audio/Effects/Vehicle/vehiclestartup.ogg
+          params:
+            volume: -5
+      bag:
+        name: stored bag
+        whitelist:
+          components:
+            - Storage
+        priority: 2
+        insertSound:
+          path: /Audio/Items/belt_equip.ogg
+          params:
+            volume: -3
+  - type: ItemMapper
+    mapLayers:
+      bag:
+        whitelist:
+          components:
+            - Storage
+    sprite: ADT/Special/Personal/Oulos/oulos_bike.rsi
+  - type: Appearance
+  - type: PointLight
+    enabled: true
+    radius: 7
+    energy: 3
+  - type: Icon
+    sprite: ADT/Special/Personal/Oulos/oulos_bike.rsi
+    state: vehicle
+  - type: ADTVehicle
+    southOver: true
+    northOver: true
+    northOverride: -0.1
+    southOverride: 0.1
+  - type: UnpoweredFlashlight

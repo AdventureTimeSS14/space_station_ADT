@@ -239,6 +239,9 @@ ent-ADTCMOIDCard = ID карта старшего медицинского оф�
 ent-ADTTraumatologistIDCard = ID карта травматолога
     .desc = ID карта травматолога.
 
+ent-ADTSurgeonIDCard = ID карта хирурга
+    .desc = ID карта хирурга.
+
 ent-ADTIntendantIDCard = ID карта интенданта
     .desc = ID карта интенданта.
 
@@ -259,3 +262,6 @@ ent-ADTCentcomOfficerIDCard = ID карта офицера Центком
 
 ent-ADTSODOfficerIDCard = ID карта ДСО офицера
     .desc = ID карта ДСО офицера.
+
+ent-ADTVirologistIDCard = ID карта вирусолога
+    .desc = { ent-IDCardStandard.desc }

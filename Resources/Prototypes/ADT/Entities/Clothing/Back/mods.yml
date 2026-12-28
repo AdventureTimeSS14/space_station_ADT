@@ -1114,3 +1114,20 @@
     startingModules: []
   - type: ContainerFill
     containers: {}
+
+#парамедик
+- type: entity
+  parent: ADTClothingModsuitBackMedical
+  id: ADTClothingModsuitBackParamedic
+  name: paramedic MOD control unit
+  description: A rapid-response suit by DeForest Medical Corporation, built for reaching patients wherever they fall.
+  components:
+  - type: Sprite
+    sprite: ADT/Clothing/Back/Modsuit/paramedic.rsi
+    state: icon
+  - type: ModSuit
+    clothingPrototypes:
+      head: ADTClothingHeadHelmetModsuitParamedic
+      gloves: ADTClothingHandsModsuitParamedic
+      outerClothing: ADTClothingOuterModsuitBodyParamedic
+      shoes: ADTClothingModsuitShoesParamedic

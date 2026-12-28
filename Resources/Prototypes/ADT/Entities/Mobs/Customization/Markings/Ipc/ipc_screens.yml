@@ -662,20 +662,13 @@
   shader: unshaded
 
 - type: marking
-  id: ADTIPCScreenBroken
-  groupWhitelist: [Ipc]
-  bodyPart: FacialHair
-  sprites:
-    - sprite: ADT/Mobs/Customization/Ipc/ipc_screens.rsi
-      state: ipc_screen_broken
-
-- type: marking
   id: ADTIPCScreenAngry
   groupWhitelist: [Ipc]
   bodyPart: FacialHair
   sprites:
     - sprite: ADT/Mobs/Customization/Ipc/ipc_screens.rsi
       state: ipc_screen_angry
+  shader: unshaded
 
 - type: marking
   id: ADTIPCScreenBleh
@@ -684,6 +677,7 @@
   sprites:
     - sprite: ADT/Mobs/Customization/Ipc/ipc_screens.rsi
       state: ipc_screen_bleh
+  shader: unshaded
 
 - type: marking
   id: ADTIPCScreenCry
@@ -692,6 +686,7 @@
   sprites:
     - sprite: ADT/Mobs/Customization/Ipc/ipc_screens.rsi
       state: ipc_screen_cry
+  shader: unshaded
 
 - type: marking
   id: ADTIPCScreenFlushed
@@ -700,6 +695,7 @@
   sprites:
     - sprite: ADT/Mobs/Customization/Ipc/ipc_screens.rsi
       state: ipc_screen_flushed
+  shader: unshaded
 
 - type: marking
   id: ADTIPCScreenHoldtears
@@ -708,6 +704,7 @@
   sprites:
     - sprite: ADT/Mobs/Customization/Ipc/ipc_screens.rsi
       state: ipc_screen_holdtears
+  shader: unshaded
 
 - type: marking
   id: ADTIPCScreenPlead
@@ -716,6 +713,7 @@
   sprites:
     - sprite: ADT/Mobs/Customization/Ipc/ipc_screens.rsi
       state: ipc_screen_plead
+  shader: unshaded
 
 - type: marking
   id: ADTIPCScreenXd
@@ -724,6 +722,7 @@
   sprites:
     - sprite: ADT/Mobs/Customization/Ipc/ipc_screens.rsi
       state: ipc_screen_xd
+  shader: unshaded
 
 - type: marking
   id: ADTIPCScreenAce
@@ -732,6 +731,7 @@
   sprites:
     - sprite: ADT/Mobs/Customization/Ipc/ipc_screens.rsi
       state: ipc_screen_ace
+  shader: unshaded
 
 - type: marking
   id: ADTIPCScreenBadware
@@ -740,6 +740,7 @@
   sprites:
     - sprite: ADT/Mobs/Customization/Ipc/ipc_screens.rsi
       state: ipc_screen_badware
+  shader: unshaded
 
 - type: marking
   id: ADTIPCScreenBadwareAlt
@@ -748,6 +749,7 @@
   sprites:
     - sprite: ADT/Mobs/Customization/Ipc/ipc_screens.rsi
       state: ipc_screen_badware_alt
+  shader: unshaded
 
 - type: marking
   id: ADTIPCScreenBigmouth
@@ -756,6 +758,7 @@
   sprites:
     - sprite: ADT/Mobs/Customization/Ipc/ipc_screens.rsi
       state: ipc_screen_bigmouth
+  shader: unshaded
 
 - type: marking
   id: ADTIPCScreenHuman
@@ -764,6 +767,7 @@
   sprites:
     - sprite: ADT/Mobs/Customization/Ipc/ipc_screens.rsi
       state: ipc_screen_human
+  shader: unshaded
 
 - type: marking
   id: ADTIPCScreenJaroma
@@ -772,6 +776,7 @@
   sprites:
     - sprite: ADT/Mobs/Customization/Ipc/ipc_screens.rsi
       state: ipc_screen_jaroma
+  shader: unshaded
 
 - type: marking
   id: ADTIPCScreenNanotrasen
@@ -780,6 +785,7 @@
   sprites:
     - sprite: ADT/Mobs/Customization/Ipc/ipc_screens.rsi
       state: ipc_screen_nanotrasen
+  shader: unshaded
 
 - type: marking
   id: ADTIPCScreenSmiley
@@ -788,6 +794,7 @@
   sprites:
     - sprite: ADT/Mobs/Customization/Ipc/ipc_screens.rsi
       state: ipc_screen_smiley
+  shader: unshaded
 
 - type: marking
   id: ADTIPCScreenSunglasses
@@ -796,6 +803,7 @@
   sprites:
     - sprite: ADT/Mobs/Customization/Ipc/ipc_screens.rsi
       state: ipc_screen_sunglasses
+  shader: unshaded
 
 - type: marking
   id: ADTIPCScreenSunglassesAlt
@@ -804,6 +812,7 @@
   sprites:
     - sprite: ADT/Mobs/Customization/Ipc/ipc_screens.rsi
       state: ipc_screen_sunglasses_alt
+  shader: unshaded
 
 - type: marking
   id: ADTIPCScreenTroll
@@ -812,6 +821,7 @@
   sprites:
     - sprite: ADT/Mobs/Customization/Ipc/ipc_screens.rsi
       state: ipc_screen_troll
+  shader: unshaded
 
 - type: marking
   id: ADTIPCScreenTvsmile
@@ -820,3 +830,12 @@
   sprites:
     - sprite: ADT/Mobs/Customization/Ipc/ipc_screens.rsi
       state: ipc_screen_tvsmile
+  shader: unshaded
+
+- type: marking # Единственный экран без unshaded, так и должно быть
+  id: ADTIPCScreenBroken
+  groupWhitelist: [Ipc]
+  bodyPart: FacialHair
+  sprites:
+    - sprite: ADT/Mobs/Customization/Ipc/ipc_screens.rsi
+      state: ipc_screen_broken

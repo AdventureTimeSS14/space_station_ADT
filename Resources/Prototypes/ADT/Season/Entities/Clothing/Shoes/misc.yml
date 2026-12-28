@@ -6,9 +6,9 @@
   suffix: Halloween
   components:
   - type: Sprite
-    sprite: ADT/Season/Clothing/Shoes/Misc/clownnightmareshoes.rsi
+    sprite: ADT/Season/Clothing/Shoes/Boots/clownnightmareshoes.rsi
   - type: Clothing
-    sprite: ADT/Season/Clothing/Shoes/Misc/clownnightmareshoes.rsi
+    sprite: ADT/Season/Clothing/Shoes/Boots/clownnightmareshoes.rsi
 
 - type: entity
   parent: ClothingShoesBaseButcherable
@@ -18,9 +18,9 @@
   suffix: Halloween
   components:
   - type: Sprite
-    sprite: ADT/Season/Clothing/Shoes/Misc/greyclownshoes.rsi
+    sprite: ADT/Season/Clothing/Shoes/Boots/greyclownshoes.rsi
   - type: Clothing
-    sprite: ADT/Season/Clothing/Shoes/Misc/greyclownshoes.rsi
+    sprite: ADT/Season/Clothing/Shoes/Boots/greyclownshoes.rsi
 
 - type: entity
   parent: ClothingShoesBaseButcherable
@@ -30,9 +30,9 @@
   suffix: Halloween
   components:
   - type: Sprite
-    sprite: ADT/Clothing/Shoes/Misc/empress_of_light_shoes.rsi
+    sprite: ADT/Season/Clothing/Shoes/Boots/empress_of_light_shoes.rsi
   - type: Clothing
-    sprite: ADT/Clothing/Shoes/Misc/empress_of_light_shoes.rsi
+    sprite: ADT/Season/Clothing/Shoes/Boots/empress_of_light_shoes.rsi
 
 - type: entity
   parent: ClothingShoesBaseButcherable
@@ -42,8 +42,18 @@
   suffix: Halloween
   components:
   - type: Sprite
-    sprite: ADT/Clothing/Shoes/Misc/demongentleman.rsi
+    sprite: ADT/Season/Clothing/Shoes/Boots/demongentleman.rsi
   - type: Clothing
-    sprite: ADT/Clothing/Shoes/Misc/demongentleman.rsi
+    sprite: ADT/Season/Clothing/Shoes/Boots/demongentleman.rsi
 
-# Heels
+- type: entity
+  parent: ClothingShoesBaseButcherable
+  id: ADTClothingShoesProstakBoots
+  name: simpleton boots
+  description: simpleton boots
+  suffix: Halloween
+  components:
+  - type: Sprite
+    sprite: ADT/Season/Clothing/Shoes/Boots/prostak_boots.rsi
+  - type: Clothing
+    sprite: ADT/Season/Clothing/Shoes/Boots/prostak_boots.rsi

@@ -1,4 +1,5 @@
 using Content.Server.ADT.MapRotation;
+using Content.Server.ADT.PresetRotation;
 using Content.Shared.ADT.CCVar;
 using Content.Shared.Voting;
 
@@ -7,6 +8,7 @@ namespace Content.Server.GameTicking;
 public sealed partial class GameTicker
 {
     [Dependency] private MapRotationManager _mapRotation = default!;
+    [Dependency] private PresetRotationManager _presetRotation = default!;
 
     [ViewVariables]
     private bool _lobbyWarmup;

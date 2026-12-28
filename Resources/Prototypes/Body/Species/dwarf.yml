@@ -82,6 +82,8 @@
   # ADT-Tweak: Start
   - type: TypingIndicator
     proto: ADTdwarf
+  - type: Strength
+    femaleBaseLevel: ADTStrengthNormal
   # ADT-Tweak: End
 
 - type: entity

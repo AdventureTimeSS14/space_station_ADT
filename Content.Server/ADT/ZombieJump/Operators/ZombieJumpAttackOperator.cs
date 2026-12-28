@@ -57,7 +57,7 @@ public sealed partial class ZombieJumpAttackOperator : HTNOperator
             return;
         }
 
-        _jumpSystem.ExecuteJump(owner, jumpComp);
+        _jumpSystem.TryJump((owner, jumpComp), targetXform.Coordinates);
         blackboard.SetValue("LastJumpTime", _gameTiming.CurTime.TotalSeconds);
     }
 
@@ -73,7 +73,7 @@ public sealed partial class ZombieJumpAttackOperator : HTNOperator
 
         var owner = blackboard.GetValue<EntityUid>(NPCBlackboard.Owner);
 
-        if (!_entManager.HasComponent<ZombieJumpComponent>(owner))
+        if (!_entManager.HasComponent<ZombieJumpComponent>(owner) || !_jumpSystem.CanJump(owner))
             return (false, null);
 
         if (blackboard.TryGetValue<double>("LastJumpTime", out var lastJumpTime, _entManager))

@@ -21,6 +21,8 @@ public sealed partial class SimpleRadialMenu : RadialMenu
 
     private EntityUid? _attachMenuToEntity;
 
+    public Func<bool>? KeepOpenCondition; // ADT-Tweak
+
     [Dependency] private IClyde _clyde = default!;
     [Dependency] private IEntityManager _entManager = default!;
     [Dependency] private IInputManager _inputManager = default!;
@@ -266,6 +268,15 @@ public sealed partial class SimpleRadialMenu : RadialMenu
     protected override void FrameUpdate(FrameEventArgs args)
     {
         base.FrameUpdate(args);
+
+        // ADT-Tweak-Start
+        if (KeepOpenCondition != null && !KeepOpenCondition())
+        {
+            UserInterfaceManager.DeferAction(Close); // Close() right here would modify the UI tree mid-iteration
+            return;
+        }
+        // ADT-Tweak-End
+
         if (_attachMenuToEntity != null)
         {
             UpdatePosition();

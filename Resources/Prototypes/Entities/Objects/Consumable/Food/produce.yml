@@ -903,6 +903,7 @@
       - tomato
   - type: Solution
     solution:
+      maxVol: 15 # ADT-Tweak
       reagents:
       - ReagentId: Nutriment
         Quantity: 7
@@ -910,6 +911,7 @@
         Quantity: 3
       - ReagentId: Water
         Quantity: 5
+  - type: ADTFixedProduceVolume # ADT-Tweak
   - type: Sprite
     sprite: Objects/Specific/Hydroponics/tomato.rsi
   - type: Item
@@ -961,6 +963,7 @@
   components:
   - type: Solution
     solution:
+      maxVol: 25 # ADT-Tweak
       reagents:
       - ReagentId: Nutriment
         Quantity: 5

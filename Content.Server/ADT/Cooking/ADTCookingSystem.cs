@@ -252,6 +252,7 @@ public sealed partial class ADTCookingSystem : SharedADTCookingSystem
         comp.TargetKind = ADTCookingTargetKind.None;
         comp.CookTime = 0;
         comp.TargetTime = 0;
+        comp.Batches = 1;
         comp.Addons = 0;
         comp.SmokeTime = 0;
         comp.SoupResult = null;

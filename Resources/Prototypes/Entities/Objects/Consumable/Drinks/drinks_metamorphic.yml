@@ -15,6 +15,7 @@
   - type: Sprite
     sprite: Objects/Consumable/Drinks/glass_clear.rsi
   - type: TransformableContainer
+  - type: ADTFlamingDrink # ADT-Tweak
   - type: SolutionContainerVisuals
     maxFillLevels: 9
     metamorphic: true

@@ -1,5 +1,6 @@
 using Content.Server.Shuttles.Components;
 using Content.Server.Shuttles.Events;
+using Content.Shared.ADT.Utility;
 using Content.Shared.Shuttles.Events;
 using Content.Shared.Shuttles.UI.MapObjects;
 using Robust.Shared.Map;
@@ -47,7 +48,7 @@ public sealed partial class ShuttleConsoleSystem
         }
 
         // Check target exists
-        if (!_shuttle.CanFTLBeacon(nCoordinates))
+        if (!_shuttle.CanFTLBeacon(nCoordinates) || !args.Angle.IsSafe()) // ADT-Tweak
         {
             return;
         }
@@ -63,7 +64,7 @@ public sealed partial class ShuttleConsoleSystem
         var mapUid = _mapSystem.GetMap(args.Coordinates.MapId);
 
         // If it's beacons only block all position messages.
-        if (!Exists(mapUid) || _shuttle.IsBeaconMap(mapUid))
+        if (!Exists(mapUid) || _shuttle.IsBeaconMap(mapUid) || !args.Coordinates.IsSafe() || !args.Angle.IsSafe()) // ADT-Tweak
         {
             return;
         }

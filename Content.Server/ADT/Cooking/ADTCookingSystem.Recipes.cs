@@ -19,7 +19,8 @@ public sealed partial class ADTCookingSystem
         ADTCookingRecipePrototype? Recipe,
         float Time,
         float Overcook,
-        float Burn);
+        float Burn,
+        int Batches = 1);
 
     private void UpdateTarget(Entity<ADTCookwareComponent> ent, ADTCookingMediumPrototype? medium, ADTCookingSettingsPrototype settings)
     {
@@ -49,7 +50,9 @@ public sealed partial class ADTCookingSystem
             return;
         }
 
-        var sameTarget = comp.TargetKind == target.Kind && comp.Recipe?.Id == target.Recipe?.ID;
+        var sameTarget = comp.TargetKind == target.Kind
+            && comp.Recipe?.Id == target.Recipe?.ID
+            && target.Batches <= comp.Batches;
         if (!sameTarget)
         {
             comp.CookTime = 0;
@@ -57,6 +60,7 @@ public sealed partial class ADTCookingSystem
         }
 
         comp.TargetKind = target.Kind;
+        comp.Batches = target.Batches;
         if (target.Recipe == null)
             comp.Recipe = null;
         else
@@ -80,6 +84,12 @@ public sealed partial class ADTCookingSystem
 
         if (target.Kind == ADTCookingTargetKind.Recipe && target.Recipe?.Result != null && comp.Type != ADTCookwareType.Pot)
         {
+            if (target.Batches > 1)
+            {
+                FillBatchResults(ent, target.Recipe, target.Batches);
+                return;
+            }
+
             var center = ResolveResult(ent, target.Recipe, out var toppings);
             comp.CookCenterResult = center;
             comp.CookCenterLarge = IsLargeResult(target.Recipe);
@@ -103,6 +113,28 @@ public sealed partial class ADTCookingSystem
             if (single?.Result != null)
                 comp.CookResults[GetNetEntity(item)] = single.Result.Value;
         }
+    }
+
+    private void FillBatchResults(Entity<ADTCookwareComponent> ent, ADTCookingRecipePrototype recipe, int batches)
+    {
+        var comp = ent.Comp;
+        var lead = recipe.Ingredients[0];
+        foreach (var item in comp.Contents.ContainedEntities)
+        {
+            if (comp.CookResults.Count >= batches)
+                return;
+
+            if (IsIngredient(item, lead))
+                comp.CookResults[GetNetEntity(item)] = recipe.Result!.Value;
+        }
+    }
+
+    private bool IsIngredient(EntityUid item, ADTCookingIngredient ingredient)
+    {
+        if (ingredient.Id is { } id)
+            return MetaData(item).EntityPrototype?.ID == id.Id;
+
+        return ingredient.Tag is { } tag && _tag.HasTag(item, tag);
     }
 
     private List<EntityUid> GetMainItems(Entity<ADTCookwareComponent> ent)
@@ -279,24 +311,34 @@ public sealed partial class ADTCookingSystem
         var hasAdditives = main.Count != items.Count;
 
         ADTCookingRecipePrototype? best = null;
+        var bestBatches = 1;
         foreach (var recipe in _proto.EnumeratePrototypes<ADTCookingRecipePrototype>())
         {
             if (!RecipeFits(recipe, comp.Type, medium, solution, secret))
                 continue;
 
+            var batches = 1;
             if (!MatchIngredients(items, recipe.Ingredients)
                 && !(hasAdditives && MatchIngredients(main, recipe.Ingredients))
                 && GetToppings(main, recipe) == null)
             {
-                continue;
+                batches = GetBatches(items, recipe, comp.Type, solution);
+                if (batches == 0 && hasAdditives)
+                    batches = GetBatches(main, recipe, comp.Type, solution);
+
+                if (batches == 0)
+                    continue;
             }
 
-            if (best == null || Complexity(recipe) > Complexity(best))
-                best = recipe;
+            if (best != null && !IsBetterMatch(recipe, batches, best, bestBatches))
+                continue;
+
+            best = recipe;
+            bestBatches = batches;
         }
 
         if (best != null)
-            return new CookingTarget(ADTCookingTargetKind.Recipe, best, best.Time, best.OvercookTime ?? settings.DefaultOvercookTime, best.BurnTime ?? settings.DefaultBurnTime);
+            return new CookingTarget(ADTCookingTargetKind.Recipe, best, best.Time, best.OvercookTime ?? settings.DefaultOvercookTime, best.BurnTime ?? settings.DefaultBurnTime, bestBatches);
 
         if (items.Count == 0)
             return default;
@@ -401,6 +443,36 @@ public sealed partial class ADTCookingSystem
         return false;
     }
 
+    private int GetBatches(IReadOnlyList<EntityUid> items, ADTCookingRecipePrototype recipe, ADTCookwareType type, Solution? solution)
+    {
+        if (type == ADTCookwareType.Pot || recipe.Result == null || IsLargeResult(recipe))
+            return 0;
+
+        var needed = recipe.IngredientCount();
+        if (needed == 0 || items.Count <= needed || items.Count % needed != 0)
+            return 0;
+
+        if (needed == 1 && recipe.Reagents.Count == 0)
+            return 0;
+
+        var batches = items.Count / needed;
+        foreach (var (reagent, amount) in recipe.Reagents)
+        {
+            if (solution == null || solution.GetTotalPrototypeQuantity(reagent) < amount * batches)
+                return 0;
+        }
+
+        return MatchIngredients(items, recipe.Ingredients, batches) ? batches : 0;
+    }
+
+    private static bool IsBetterMatch(ADTCookingRecipePrototype recipe, int batches, ADTCookingRecipePrototype best, int bestBatches)
+    {
+        if (batches == 1 != (bestBatches == 1))
+            return batches == 1;
+
+        return Complexity(recipe) > Complexity(best);
+    }
+
     private static float Complexity(ADTCookingRecipePrototype recipe)
     {
         var reagents = 0f;
@@ -433,7 +505,7 @@ public sealed partial class ADTCookingSystem
         return false;
     }
 
-    private bool MatchIngredients(IReadOnlyList<EntityUid> items, List<ADTCookingIngredient> ingredients)
+    private bool MatchIngredients(IReadOnlyList<EntityUid> items, List<ADTCookingIngredient> ingredients, int batches = 1)
     {
         var free = new List<EntityUid>(items);
 
@@ -442,7 +514,7 @@ public sealed partial class ADTCookingSystem
             if (ingredient.Id == null)
                 continue;
 
-            for (var i = 0; i < ingredient.Count; i++)
+            for (var i = 0; i < ingredient.Count * batches; i++)
             {
                 var index = free.FindIndex(e => MetaData(e).EntityPrototype?.ID == ingredient.Id.Value.Id);
                 if (index < 0)
@@ -457,7 +529,7 @@ public sealed partial class ADTCookingSystem
             if (ingredient.Id != null || ingredient.Tag == null)
                 continue;
 
-            for (var i = 0; i < ingredient.Count; i++)
+            for (var i = 0; i < ingredient.Count * batches; i++)
             {
                 var tag = ingredient.Tag.Value;
                 var index = free.FindIndex(e => _tag.HasTag(e, tag));
@@ -538,10 +610,11 @@ public sealed partial class ADTCookingSystem
                         addedSolution.AddSolution(GetAddedReagents(item, settings), _proto);
                 }
 
-                if (recipe.ResultCount > 1)
+                var resultCount = recipe.ResultCount * comp.Batches;
+                if (resultCount > 1)
                 {
-                    toppingSolution.ScaleSolution(1f / recipe.ResultCount);
-                    addedSolution.ScaleSolution(1f / recipe.ResultCount);
+                    toppingSolution.ScaleSolution(1f / resultCount);
+                    addedSolution.ScaleSolution(1f / resultCount);
                 }
 
                 foreach (var item in items)
@@ -550,7 +623,7 @@ public sealed partial class ADTCookingSystem
                 }
 
                 var large = IsLargeResult(recipe);
-                for (var i = 0; i < recipe.ResultCount; i++)
+                for (var i = 0; i < resultCount; i++)
                 {
                     var result = EntityManager.SpawnInContainerOrDrop(resultProto, ent, ADTCookwareComponent.ContainerId);
                     ApplyDish(result, method, level, settings);
@@ -613,7 +686,7 @@ public sealed partial class ADTCookingSystem
                 {
                     foreach (var (reagent, amount) in recipe.Reagents)
                     {
-                        _solution.RemoveReagent(solutionEnt.Value, reagent.Id, amount);
+                        _solution.RemoveReagent(solutionEnt.Value, reagent.Id, amount * comp.Batches);
                     }
 
                     foreach (var (reagent, amount) in recipe.BonusReagents)

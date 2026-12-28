@@ -89,6 +89,11 @@ public sealed partial class MindShieldSystem : EntitySystem
             c.IsMindshielded = mindshielded;
             c.IsVisible = visible;
             Dirty(ent, c);
+
+            // ADT-Tweak-Start
+            var refreshed = new ADT.Mindshield.ADTMindShieldRefreshedEvent(mindshielded);
+            RaiseLocalEvent(ent, ref refreshed);
+            // ADT-Tweak-End
         }
     }
 

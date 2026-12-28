@@ -22,22 +22,23 @@
 
   <ADTGuideCombo Combo="JudoLegSweep">
   Только на стоячих. Роняет цель на [color=#E0A03C]3 секунды[/color], наносит
-  [color=#E05B5B]5[/color] Blunt-урона и НЕ выбивает вещи из рук.
+  [color=#5BB8E0]20[/color] урона по стамине и [color=#E05B5B]5[/color] Blunt-урона.
+  Не выбивает вещи из рук.
   </ADTGuideCombo>
 
   <ADTGuideCombo Combo="JudoCombatGrab">
-  Только по лежачей цели. Наносит [color=#5BB8E0]55[/color] урона по выносливости
-  и [color=#E05B5B]5[/color] Blunt-урона.
+  Только по лежачей цели. Наносит [color=#5BB8E0]45[/color] урона по выносливости
+  и [color=#E05B5B]5[/color] Blunt-урона, обновляя время нокдауна на [color=#E0A03C]4 секунды[/color].
   </ADTGuideCombo>
 
   <ADTGuideCombo Combo="JudoEyeGouge">
-  Наносит [color=#E05B5B]8[/color] Piercing-урона и повреждает глаза, ослепляя
-  на [color=#E0A03C]10 секунд[/color]. Лечится только окулином.
+  Наносит [color=#E05B5B]8[/color] Piercing-урона, затуманивает зрение на [color=#E0A03C]6 секунд[/color]. Повторные применения складывают
+  длительность до [color=#E0A03C]24 секунд[/color]. Также ослепляет на [color=#E0A03C]3 секунды[/color], не повреждая глаза.
   </ADTGuideCombo>
 
   <ADTGuideCombo Combo="JudoNageWaza">
-  Работает только на тех, кто вас удерживает. Бросает человека в сторону, нанося
-  [color=#E05B5B]10[/color] Blunt-урона.
+  Бросает цель через вас и роняет её на [color=#E0A03C]3 секунды[/color] и наносит
+  [color=#E05B5B]10[/color] Blunt-урона и [color=#5BB8E0]20[/color] урона по стамине.
   </ADTGuideCombo>
 
 </Document>

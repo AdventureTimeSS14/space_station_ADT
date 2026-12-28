@@ -74,6 +74,9 @@ public sealed partial class ADTOsSystem : SharedADTOsSystem
         _appearance.SetData(ent.Owner, ADTOsVisuals.Running, false);
 
         _ui.CloseUi(ent.Owner, ADTComputerUiKey.Key);
+
+        var ev = new ADTOsPowerChangedEvent(false);
+        RaiseLocalEvent(ent.Owner, ref ev);
     }
 
     private void OnEmpPulse(Entity<ADTOperatingSystemComponent> ent, ref EmpPulseEvent args)
@@ -109,6 +112,9 @@ public sealed partial class ADTOsSystem : SharedADTOsSystem
     {
         _appearance.SetData(ent.Owner, ADTOsVisuals.Running, true);
         _audio.PlayPvs(ent.Comp.BootSound, ent.Owner);
+
+        var ev = new ADTOsPowerChangedEvent(true);
+        RaiseLocalEvent(ent.Owner, ref ev);
     }
 
     private static string GenerateMachineName(EntityUid uid)

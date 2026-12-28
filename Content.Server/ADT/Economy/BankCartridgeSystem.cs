@@ -31,7 +31,8 @@ public sealed class BankCartridgeSystem : EntitySystem
 
     private void OnAccountLink(EntityUid uid, BankCartridgeComponent component, BankAccountLinkMessage args)
     {
-        if (!_bankCardSystem.TryGetAccount(args.AccountId, out var account) || args.Pin != account.AccountPin)
+        if (!_bankCardSystem.TryGetAccount(args.AccountId, out var account) ||
+            !_bankCardSystem.CheckPin(account, args.Pin, ref component.NextPinAttempt))
         {
             component.AccountLinkResult = Loc.GetString("bank-program-ui-link-error");
             return;
@@ -70,7 +71,7 @@ public sealed class BankCartridgeSystem : EntitySystem
             return;
         }
 
-        if (senderAccount.AccountPin != args.Pin)
+        if (!_bankCardSystem.CheckPin(senderAccount, args.Pin, ref component.NextPinAttempt))
         {
             component.TransferResult = Loc.GetString("bank-program-ui-transfer-error-pin");
             return;

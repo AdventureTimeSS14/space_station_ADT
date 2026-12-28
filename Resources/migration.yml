@@ -1043,6 +1043,9 @@ OrganTajaranHead: null
 OrganTajaranLegLeft: null
 OrganTajaranTorso: null
 
+# ADT 2026-07-26: Консоль сканера тела заменена на хирургическую консоль
+computerBodyScanner: ADTComputerSurgeryConsole
+
 # ADT 2026-07-27: Удаление вещей "Иллизиума" по заказу Иллюми
 ADTClothingUniformIlisium: null
 ADTClothingOuterHardsuitIlisium: null
@@ -1225,6 +1228,22 @@ BookConarex: BookRandomStory
 BookGefest: BookRandomStory
 BookSaibasan: BookRandomStory
 
+# ADT-Tweak 2026-12-08
+ComputerCargoOrders: ADTComputerCargoOrders
+ComputerCargoOrdersEngineering: ADTComputerCargoOrdersEngineering
+ComputerCargoOrdersMedical: ADTComputerCargoOrdersMedical
+ComputerCargoOrdersScience: ADTComputerCargoOrdersScience
+ComputerCargoOrdersSecurity: ADTComputerCargoOrdersSecurity
+ComputerCargoOrdersService: ADTComputerCargoOrdersService
+ComputerCargoBounty: ADTComputerCargoBounty
+CargoRequestComputerCircuitboard: ADTCargoRequestComputerCircuitboard
+CargoRequestEngineeringComputerCircuitboard: ADTCargoRequestEngineeringComputerCircuitboard
+CargoRequestMedicalComputerCircuitboard: ADTCargoRequestMedicalComputerCircuitboard
+CargoRequestScienceComputerCircuitboard: ADTCargoRequestScienceComputerCircuitboard
+CargoRequestSecurityComputerCircuitboard: ADTCargoRequestSecurityComputerCircuitboard
+CargoRequestServiceComputerCircuitboard: ADTCargoRequestServiceComputerCircuitboard
+CargoBountyComputerCircuitboard: ADTCargoBountyComputerCircuitboard
+
 # ADT-Tweak 2026-12-09
 BaseBulletUranium: BulletPistol
 BulletLightRifleUranium: BulletLightRifle
@@ -1263,3 +1282,11 @@ ADTMagazineBoxMagnumLesserUranium: ADTMagazineBoxMagnumLesser
 ADTMagazineBoxReactive30Uranium: ADTMagazineBoxReactive30
 ADTMagazineBoxReactive30CanUranium: ADTMagazineBoxReactive30Can
 
+SpearReinforcedPlasma: ADTSpearReinforcedPlasma
+SpearReinforcedUran: ADTSpearReinforcedUranium
+
+Bloodpack1: ADTBloodPackTransfusionFull
+ADTBloodpack1: ADTBloodPackTransfusionFull
+
+# ADT 2026-12-25: Глаз бога стал органом
+ADTClothingEyesGodEye: ADTOrganGodEye

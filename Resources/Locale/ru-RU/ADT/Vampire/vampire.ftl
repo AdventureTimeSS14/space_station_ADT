@@ -33,6 +33,7 @@ vampire-blooddrink-ssd = Вы не можете пить кровь того, к
 vampire-blooddrink-empty = В жертве не осталось крови.
 vampire-blooddrink-mouth-covered = Вы не можете укусить, пока ваш рот закрыт.
 vampire-blooddrink-no-blood = В этом существе нет крови.
+vampire-blooddrink-toxic = Фу! Эта кровь отдаёт плазмой и обжигает вам горло.
 vampire-ingest-holyblood = ВЫ НЕ МОЖЕТЕ ПИТЬ СВЯТУЮ КРОВЬ!
 vampire-bite-mark-examine = [color=darkred]На шее видны свежие следы клыков.[/color]
 vampire-bite-mark-examine-many = [color=darkred]Шея покрыта множеством свежих следов клыков.[/color]

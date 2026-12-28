@@ -2,10 +2,18 @@
               xmlns:controls="using:Content.Client.UserInterface.Controls"
               Orientation="Vertical">
     <Control MinSize="0 5" />
-    <LineEdit Name="FilterLineEdit"
-              MinSize="100 0"
-              HorizontalExpand="True"
-              PlaceHolder="{Loc player-list-filter}"/>
+    <BoxContainer Name="FilterRow" Orientation="Horizontal"> <!-- ADT-Tweak -->
+        <LineEdit Name="FilterLineEdit"
+                  MinSize="80 0"
+                  HorizontalExpand="True"
+                  PlaceHolder="{Loc player-list-filter}"/>
+        <!-- ADT-Tweak start -->
+        <Control Name="TagFilterSpacing" Visible="False" MinSize="6 0" />
+        <OptionButton Name="TagFilter"
+                      Visible="False"
+                      MinSize="120 0" />
+    </BoxContainer>
+    <!-- ADT-Tweak end -->
     <PanelContainer Name="BackgroundPanel"
                     VerticalExpand="True"
                     HorizontalExpand="True">

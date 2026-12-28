@@ -34,6 +34,12 @@ public sealed partial class MeleeWeaponComponent : Component
     [AutoPausedField]
     public TimeSpan NextAttack;
 
+    // ADT-Tweak-Start
+    [DataField(customTypeSerializer: typeof(TimeOffsetSerializer)), AutoNetworkedField]
+    [AutoPausedField]
+    public TimeSpan SwapDelayEnd;
+    // ADT-Tweak-End
+
     /// <summary>
     /// Starts attack cooldown when equipped if true.
     /// </summary>

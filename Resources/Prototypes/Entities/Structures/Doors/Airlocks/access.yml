@@ -265,7 +265,7 @@
   components:
   - type: ContainerFill
     containers:
-      board: [ DoorElectronicsMedical ]
+      board: [ DoorElectronicsVirology ] # ADT-Tweak
 
 - type: entity
   parent: AirlockChemistry
@@ -697,7 +697,7 @@
   components:
   - type: ContainerFill
     containers:
-      board: [ DoorElectronicsMedical ]
+      board: [ DoorElectronicsVirology ] # ADT-Tweak
 
 - type: entity
   parent: AirlockScienceGlass

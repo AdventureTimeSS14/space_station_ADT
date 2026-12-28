@@ -7,14 +7,15 @@
 // Ported from Wega (https://github.com/wega-team/ss14-wega).
 // Modified by Adventure Time SS14 in 2026
 
+using Content.Shared.ADT.Chaplain.Components;
 using Content.Shared.ADT.HolyDamage;
+using Content.Shared.ADT.Mindshield;
 using Content.Shared.ADT.Vampire.Components;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Components;
 using Content.Shared.Damage.Systems;
 using Content.Shared.Eye;
 using Content.Shared.IdentityManagement;
-using Content.Shared.Mindshield.Components;
 
 namespace Content.Shared.ADT.Vampire;
 
@@ -26,7 +27,7 @@ public abstract partial class SharedVampireSystem
     {
         SubscribeLocalEvent<ThrallOwnerComponent, DamageModifyEvent>(OnOwnerDamaged);
         SubscribeLocalEvent<ThrallComponent, DamageModifyEvent>(OnThrallDamaged);
-        SubscribeLocalEvent<MindShieldComponent, ComponentStartup>(OnMindShieldImplanted);
+        SubscribeLocalEvent<ThrallComponent, ADTMindShieldRefreshedEvent>(OnMindShieldRefreshed);
         SubscribeLocalEvent<ThrallComponent, ComponentShutdown>(OnThrallShutdown);
         SubscribeLocalEvent<ThrallOwnerComponent, MapInitEvent>(OnThrallOwnerMapInit);
         SubscribeLocalEvent<ThrallOwnerComponent, ComponentShutdown>(OnThrallOwnerShutdown);
@@ -73,8 +74,15 @@ public abstract partial class SharedVampireSystem
         if (ent.Comp.VampireOwner is { } vampire && TryComp<ThrallOwnerComponent>(vampire, out var owner) && TryRemoveThrall(owner, ent))
             Dirty(vampire, owner);
 
-        if (!TerminatingOrDeleted(ent))
-            Eye.RefreshVisibilityMask(ent.Owner);
+        if (TerminatingOrDeleted(ent))
+            return;
+
+        Eye.RefreshVisibilityMask(ent.Owner);
+        OnThrallFreed(ent);
+    }
+
+    protected virtual void OnThrallFreed(Entity<ThrallComponent> thrall)
+    {
     }
 
     private void OnOwnerDamaged(Entity<ThrallOwnerComponent> ent, ref DamageModifyEvent args)
@@ -125,9 +133,9 @@ public abstract partial class SharedVampireSystem
         return shared;
     }
 
-    private void OnMindShieldImplanted(Entity<MindShieldComponent> ent, ref ComponentStartup args)
+    private void OnMindShieldRefreshed(Entity<ThrallComponent> ent, ref ADTMindShieldRefreshedEvent args)
     {
-        if (Net.IsClient || !TryComp<ThrallComponent>(ent, out var thrall) || thrall.VampireOwner is not { } vampire)
+        if (Net.IsClient || !args.IsMindshielded || ent.Comp.VampireOwner is not { } vampire)
             return;
 
         if (TryComp<ThrallOwnerComponent>(vampire, out var owner) && TryRemoveThrall(owner, ent))
@@ -136,6 +144,11 @@ public abstract partial class SharedVampireSystem
         RemComp<ThrallComponent>(ent);
         RemComp<HolyAffectedComponent>(ent);
         RemComp<HolySuppressionComponent>(ent);
+        RemComp<UnholyFervorComponent>(ent);
+
+        if (ent.Comp.Cursed)
+            EnsureComp<ADTCursedComponent>(ent);
+
         Stun.TryUpdateParalyzeDuration(ent, TimeSpan.FromSeconds(4));
         Popup.PopupEntity(Loc.GetString("thrall-break-control", ("name", Identity.Entity(ent, EntityManager))), ent);
     }

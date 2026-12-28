@@ -117,16 +117,14 @@ public sealed partial class BanCommand : LocalizedCommands
         _bans.CreateServerBan(banInfo);
 
         //Start-ADT-Tweak: логи банов для диса
-        var lastServerBan = await _dbManager.GetLastServerBanAsync();
-        var newServerBanId = lastServerBan is not null ? lastServerBan + 1 : 1;
-
         var discordBanInfo = new BanInfo
         {
-            BanId = newServerBanId.ToString()!,
-            Target = target,
+            Source = banInfo,
+            Target = located.Username,
             Player = player,
             Minutes = minutes,
             Reason = reason,
+            Severity = severity,
             Expires = minutes > 0 ? DateTimeOffset.Now + TimeSpan.FromMinutes(minutes) : null
         };
 

@@ -68,6 +68,17 @@
   equipment:
     back: ADTClothingBackpackDuffelBlueshield
 
+# Belt
+- type: loadout
+  id: ADTBlueshieldBelt
+  equipment:
+    belt: ADTClothingBeltMedicalSecurityFilled
+
+- type: loadout
+  id: ADTBlueshieldBeltWebbing
+  equipment:
+    belt: ADTClothingBeltMedicalSecurityWebbingFilled
+
 # Ears
 - type: loadout
   id: ADTClothingHeadsetBlueshield

@@ -1,0 +1,55 @@
+- type: hereticPath
+  id: Ash
+  name: store-heretic-path-ash
+  category: HereticPathAsh
+  color: "#d08770"
+  order: 0
+
+- type: hereticPath
+  id: Blade
+  name: store-heretic-path-blade
+  category: HereticPathBlade
+  color: "#c3cad6"
+  order: 1
+
+- type: hereticPath
+  id: Flesh
+  name: store-heretic-path-flesh
+  category: HereticPathFlesh
+  color: "#bf616a"
+  order: 2
+
+- type: hereticPath
+  id: Void
+  name: store-heretic-path-void
+  category: HereticPathVoid
+  color: "#88c0d0"
+  order: 3
+
+- type: hereticPath
+  id: Rust
+  name: store-heretic-path-rust
+  category: HereticPathRust
+  color: "#a3844e"
+  order: 4
+
+- type: hereticPath
+  id: Cosmos
+  name: store-heretic-path-cosmos
+  category: HereticPathCosmos
+  color: "#b48ead"
+  order: 5
+
+- type: hereticPath
+  id: Lock
+  name: store-heretic-path-lock
+  category: HereticPathLock
+  color: "#c9a949"
+  order: 6
+
+- type: hereticPath
+  id: Moon
+  name: store-heretic-path-moon
+  category: HereticPathMoon
+  color: "#9fb0e0"
+  order: 7

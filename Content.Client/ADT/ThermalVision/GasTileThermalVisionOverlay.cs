@@ -5,8 +5,10 @@ using Content.Client.Graphics;
 using Content.Shared.Atmos;
 using Content.Shared.Atmos.Components;
 using Content.Shared.Atmos.EntitySystems;
+using Content.Shared.Eye.Blinding.Components;
 using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
+using Robust.Client.Player;
 using Robust.Shared.Enums;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
@@ -28,6 +30,7 @@ public sealed class GasTileThermalVisionOverlay : Overlay
     [Dependency] private IEntityManager _entManager = default!;
     [Dependency] private SharedMapSystem _mapManager = default!;
     [Dependency] private IClyde _clyde = default!;
+    [Dependency] private IPlayerManager _player = default!;
     [Dependency] private IPrototypeManager _prototype = default!;
 
     private GasTileOverlaySystem? _gasTileOverlay;
@@ -85,6 +88,9 @@ public sealed class GasTileThermalVisionOverlay : Overlay
 
         var eye = args.Viewport.Eye;
         if (eye == null || eye.Position.MapId != args.MapId)
+            return false;
+
+        if (_entManager.TryGetComponent(_player.LocalEntity, out BlindableComponent? blindable) && blindable.IsBlind)
             return false;
 
         _gasTileOverlay ??= _entManager.System<GasTileOverlaySystem>();

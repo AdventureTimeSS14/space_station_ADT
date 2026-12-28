@@ -5,6 +5,7 @@
   baseDamageModifier: 6
   projectileParry:
     deflectChance: 0.3
+  strengthModifier: ADTStrengthMartialArts
 
 - type: comboList
   id: KungFuDragonMoves

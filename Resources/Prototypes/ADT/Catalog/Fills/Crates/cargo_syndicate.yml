@@ -1,0 +1,284 @@
+- type: entity
+  parent: CrateSyndicate
+  id: ADTCrateSyndicateSoap
+  name: three-point hand cleanser
+  description: Contains one bar of soap with a red three-point emblem. Cleans up more than fingerprints.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: SoapSyndie
+
+- type: entity
+  parent: CrateSyndicate
+  id: ADTCrateSyndicateCigarettes
+  name: syndicate cigarettes crate
+  description: Contains one packet of Interdyne herbals.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: CigPackSyndicate
+
+- type: entity
+  parent: CrateSyndicate
+  id: ADTCrateSyndicateBusinessCards
+  name: triple-point security calling cards
+  description: Contains ten cards for a private security firm. Call after the incident.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: SyndicateBusinessCard
+        amount: 10
+
+- type: entity
+  parent: CrateSyndicate
+  id: ADTCrateSyndicateWebbing
+  name: contractor loadout harnesses
+  description: Contains two adjustable rigs with enough pockets for every contractor's tools.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: ClothingBeltMilitaryWebbing
+        amount: 2
+
+- type: entity
+  parent: CrateSyndicate
+  id: ADTCrateSyndicateEVA
+  name: vacuum contractor uniform kit
+  description: Contains one EVA suit bundle for urgent external maintenance with a red contractor insignia.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: ClothingBackpackDuffelSyndicateEVABundle
+
+- type: entity
+  parent: CrateSyndicate
+  id: ADTCrateSyndicateCodeSpeak
+  name: off-the-record phrasebook implant
+  description: Contains one communications implanter loaded with a private team dialect.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: CodeSpeakImplanter
+
+- type: entity
+  parent: CrateSyndicate
+  id: ADTCrateSyndicateWeaponAttachments
+  name: contractor equipment options
+  description: Contains one bundle of mounts and attachments for portable field equipment.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: ADTClothingBackpackDuffelSyndicateFilledWeaponAttachments
+
+- type: entity
+  parent: CrateSyndicate
+  id: ADTCrateSyndicateFiringPins
+  name: redline ignition pins
+  description: Contains three red-coded firing pins for approved contractor equipment.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: ADTFiringPinSyndicate
+        amount: 3
+
+- type: entity
+  parent: CrateSyndicate
+  id: ADTCrateSyndicateGripModules
+  name: compact equipment grip upgrades
+  description: Contains three ergonomic grips for compact field equipment.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: ADTGripModule
+        amount: 3
+
+- type: entity
+  parent: CrateSyndicate
+  id: ADTCrateSyndicatePistolPizza
+  name: Pistol Pizza delivery crate
+  description: Contains one pizza box with a Cobra pistol under the toppings.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: ADTFoodBoxSyndiPizzaPistol
+
+- type: entity
+  parent: CrateSyndicate
+  id: ADTCrateSyndicateViper
+  name: Viper vermin control kit
+  description: Contains two compact Viper sidearms for contracted pest removal.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: WeaponPistolViper
+        amount: 2
+
+- type: entity
+  parent: CrateSyndicate
+  id: ADTCrateSyndicatePyjamas
+  name: executive after-hours uniform
+  description: Contains one sleepwear bundle with a distinctive red embroidered mark.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: ClothingBackpackDuffelSyndicatePyjamaBundle
+
+- type: entity
+  parent: CrateSyndicate
+  id: ADTCrateSyndicateDecoy
+  name: witness protection wardrobe kit
+  description: Contains one disguise kit for staff identity exercises.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: ClothingBackpackDuffelSyndicateDecoyKitFilled
+
+- type: entity
+  parent: CrateSyndicate
+  id: ADTCrateSyndicateEnergyDaggers
+  name: energy daggers crate
+  description: Contains one box of energy daggers.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: EnergyDaggerBox
+
+- type: entity
+  parent: CrateSyndicate
+  id: ADTCrateSyndicateKnuckleDusters
+  name: high-impact maintenance gloves
+  description: Contains one pair of work gloves with unusually heavy impact-resistant inserts.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: ClothingHandsKnuckleDustersSyndicate
+
+- type: entity
+  parent: CrateSyndicate
+  id: ADTCrateSyndicateHushpup
+  name: Hushpup bundle crate
+  description: Contains one Hushpup bundle.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: ClothingBackpackDuffelSyndicateFilledHushpup
+
+- type: entity
+  parent: CrateSyndicate
+  id: ADTCrateSyndicateEnergySword
+  name: energy sword crate
+  description: Contains one energy sword.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: EnergySword
+
+- type: entity
+  parent: CrateSyndicate
+  id: ADTCrateSyndicateC4
+  name: controlled demolition study kit
+  description: Contains a demolition history book and four charges listed as practical exhibits.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: ADTBookSchrodingerDemolitionHistory
+        - id: C4
+          amount: 4
+
+- type: entity
+  parent: CrateSyndicate
+  id: ADTCrateSyndicateC20r
+  name: R-20 long-range survey case
+  description: Contains a secured case with a long-range precision instrument.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: BriefcaseWeaponC20Filled
+
+- type: entity
+  parent: CrateSyndicate
+  id: ADTCrateSyndicateBulldog
+  name: compact pressure systems field kit
+  description: Contains a technical history and a hard case for pneumatic field equipment.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: ADTBookSchrodingerPressureSystems
+        - id: BriefcaseWeaponBulldogFilled
+
+- type: entity
+  parent: CrateSyndicate
+  id: ADTCrateSyndicateLMG
+  name: L6 SAW bundle crate
+  description: Contains one L6 SAW bundle.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: ClothingBackpackDuffelSyndicateFilledLMG
+
+- type: entity
+  parent: CrateSyndicate
+  id: ADTCrateSyndicateEliteModsuit
+  name: elite syndicate MODsuit crate
+  description: Contains one elite syndicate MODsuit.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: ADTClothingModsuitBackSyndicateElite
+
+- type: entity
+  parent: CrateSyndicate
+  id: ADTCrateSyndicateEliteHardsuit
+  name: elite syndicate hardsuit bundle crate
+  description: Contains one elite syndicate hardsuit bundle.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: ClothingBackpackDuffelSyndicateEliteHardsuitBundle
+
+- type: entity
+  parent: CrateSyndicate
+  id: ADTCrateSyndicateGuerrillaGloves
+  name: Guerrilla gloves crate
+  description: Contains one pair of Guerrilla gloves.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: ADTClothingHandsGlovesGuerrilla
+
+- type: entity
+  parent: CrateSyndicate
+  id: ADTCrateSyndicateMantisDaggers
+  name: mantis daggers crate
+  description: Contains a pair of mantis dagger autoimplanters.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: ADTBoxMantisDaggers

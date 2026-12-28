@@ -1,5 +1,9 @@
 - type: cargoProduct
   id: LivestockBee
+  # ADT-Tweak start
+  corporation: ADTKosmologistika
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Mobs/Animals/bee.rsi
     state: 0
@@ -10,6 +14,10 @@
 
 - type: cargoProduct
   id: LivestockButterfly
+  # ADT-Tweak start
+  corporation: ADTKosmologistika
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Mobs/Animals/butterfly.rsi
     state: butterfly
@@ -20,6 +28,10 @@
 
 - type: cargoProduct
   id: LivestockCat
+  # ADT-Tweak start
+  corporation: ADTKosmologistika
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Mobs/Pets/cat.rsi
     state: cat
@@ -30,6 +42,10 @@
 
 - type: cargoProduct
   id: LivestockChicken
+  # ADT-Tweak start
+  corporation: ADTKosmologistika
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Mobs/Animals/chicken.rsi
     state: icon-1
@@ -40,6 +56,10 @@
 
 - type: cargoProduct
   id: LivestockCrab
+  # ADT-Tweak start
+  corporation: ADTKosmologistika
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Mobs/Animals/crab.rsi
     state: crab
@@ -50,6 +70,10 @@
 
 - type: cargoProduct
   id: LivestockDuck
+  # ADT-Tweak start
+  corporation: ADTKosmologistika
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Mobs/Animals/duck.rsi
     state: icon-0
@@ -60,6 +84,10 @@
 
 - type: cargoProduct
   id: LivestockCorgi
+  # ADT-Tweak start
+  corporation: ADTKosmologistika
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Mobs/Pets/corgi.rsi
     state: corgi
@@ -70,6 +98,10 @@
 
 - type: cargoProduct
   id: LivestockPupCorgi
+  # ADT-Tweak start
+  corporation: ADTKosmologistika
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Mobs/Pets/corgi.rsi
     state: puppy
@@ -80,6 +112,10 @@
 
 - type: cargoProduct
   id: LivestockCow
+  # ADT-Tweak start
+  corporation: ADTKosmologistika
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Mobs/Animals/cow.rsi
     state: cow
@@ -90,6 +126,10 @@
 
 - type: cargoProduct
   id: LivestockGoat
+  # ADT-Tweak start
+  corporation: ADTKosmologistika
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Mobs/Animals/goat.rsi
     state: goat
@@ -100,6 +140,10 @@
 
 - type: cargoProduct
   id: LivestockGoose
+  # ADT-Tweak start
+  corporation: ADTKosmologistika
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Mobs/Animals/goose.rsi
     state: goose
@@ -110,6 +154,10 @@
 
 - type: cargoProduct
   id: LivestockGorilla
+  # ADT-Tweak start
+  corporation: ADTKosmologistika
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Mobs/Animals/gorilla.rsi
     state: icon
@@ -120,6 +168,10 @@
 
 - type: cargoProduct
   id: LivestockMonkeyCube
+  # ADT-Tweak start
+  corporation: ADTInterdyne
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Objects/Misc/monkeycube.rsi
     state: box
@@ -133,6 +185,10 @@
 
 - type: cargoProduct
   id: LivestockKoboldCube
+  # ADT-Tweak start
+  corporation: ADTInterdyne
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Objects/Misc/monkeycube.rsi
     state: box_kobold
@@ -146,6 +202,10 @@
 
 - type: cargoProduct
   id: LivestockMouse
+  # ADT-Tweak start
+  corporation: ADTKosmologistika
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Mobs/Animals/mouse.rsi
     state: icon-0
@@ -156,6 +216,10 @@
 
 - type: cargoProduct
   id: LivestockParrot
+  # ADT-Tweak start
+  corporation: ADTKosmologistika
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Mobs/Animals/parrot/parrot.rsi
     state: parrot
@@ -166,6 +230,10 @@
 
 - type: cargoProduct
   id: LivestockPenguin
+  # ADT-Tweak start
+  corporation: ADTKosmologistika
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Mobs/Animals/penguin.rsi
     state: penguin
@@ -176,6 +244,10 @@
 
 - type: cargoProduct
   id: LivestockPig
+  # ADT-Tweak start
+  corporation: ADTKosmologistika
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Mobs/Animals/pig.rsi
     state: pig
@@ -186,6 +258,10 @@
 
 - type: cargoProduct
   id: LivestockSheep
+  # ADT-Tweak start
+  corporation: ADTKosmologistika
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Mobs/Animals/sheep.rsi
     state: icon
@@ -196,6 +272,10 @@
 
 - type: cargoProduct
   id: LivestockSnake
+  # ADT-Tweak start
+  corporation: ADTKosmologistika
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Mobs/Animals/snake.rsi
     state: snake
@@ -206,6 +286,10 @@
 
 - type: cargoProduct
   id: LivestockHamster
+  # ADT-Tweak start
+  corporation: ADTKosmologistika
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Mobs/Animals/hamster.rsi
     state: icon-0
@@ -216,6 +300,10 @@
 
 - type: cargoProduct
   id: LivestockLizard
+  # ADT-Tweak start
+  corporation: ADTKosmologistika
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Mobs/Animals/lizard.rsi
     state: lizard
@@ -226,6 +314,10 @@
 
 - type: cargoProduct
   id: LivestockKangaroo
+  # ADT-Tweak start
+  corporation: ADTKosmologistika
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Mobs/Animals/kangaroo.rsi
     state: kangaroo
@@ -236,6 +328,10 @@
 
 - type: cargoProduct
   id: LivestockMothroach
+  # ADT-Tweak start
+  corporation: ADTKosmologistika
+  requiredReputationLevel: -3
+  # ADT-Tweak end
   icon:
     sprite: Mobs/Animals/mothroach/mothroach.rsi
     state: mothroach

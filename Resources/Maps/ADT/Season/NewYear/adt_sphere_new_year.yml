@@ -1960,8 +1960,6 @@ entities:
     - type: Transform
       parent: 2
       pos: -1.7323213,-20.3062
-- proto: ADTPresentRandomInsaneSyndicate
-  entities:
   - uid: 118
     components:
     - type: Transform

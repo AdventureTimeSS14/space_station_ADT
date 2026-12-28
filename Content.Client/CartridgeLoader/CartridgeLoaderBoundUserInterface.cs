@@ -39,6 +39,11 @@ public abstract class CartridgeLoaderBoundUserInterface : BoundUserInterface
 
         var activeUI = _entManager.GetEntity(loaderUiState.ActiveUI);
 
+        // ADT-Tweak-Start
+        if (activeUI != null && activeUI == _activeProgram && _activeUiFragment is { Disposed: false })
+            return;
+        // ADT-Tweak-End
+
         _activeProgram = activeUI;
 
         var ui = RetrieveCartridgeUI(activeUI);

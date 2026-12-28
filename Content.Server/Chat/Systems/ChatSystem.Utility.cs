@@ -75,14 +75,14 @@ public sealed partial class ChatSystem
     /// <summary>
     ///     Sends a chat message to the given players in range of the source entity.
     /// </summary>
-    public void SendInVoiceRange(ChatChannel channel, string message, string wrappedMessage, string wrappedLanguageMessage, EntityUid source, ChatTransmitRange range, NetUserId? author = null, ProtoId<LanguagePrototype>? language = null, bool ignoreLanguage = false, bool checkVisibility = true, bool ignoreWalls = false, string? unknownMessage = null, string? wrappedUnknownMessage = null, string? unknownLanguageMessage = null, string? wrappedUnknownLanguageMessage = null) // ADT-Tweak
+    public void SendInVoiceRange(ChatChannel channel, string message, string wrappedMessage, string wrappedLanguageMessage, EntityUid source, ChatTransmitRange range, NetUserId? author = null, ProtoId<LanguagePrototype>? language = null, bool ignoreLanguage = false, bool checkVisibility = true, bool ignoreWalls = false, string? unknownMessage = null, string? wrappedUnknownMessage = null, string? unknownLanguageMessage = null, string? wrappedUnknownLanguageMessage = null, string? languageMessage = null) // ADT-Tweak
     {
         var lang = language != null ? ProtoMan.Index(language.Value) : _language.GetCurrentLanguage(source);  // ADT-Tweak
 
         foreach (var (session, data) in GetRecipients(source, VoiceRange))
         {
             // ADT-Tweak-Start
-            if (session.AttachedEntity is not { Valid: true } listener)
+            if (!TryGetListener(session, data, out var listener))
                 continue;
             
 
@@ -133,7 +133,7 @@ public sealed partial class ChatSystem
 
             if (!ignoreLanguage && !_language.CanUnderstand(listener, lang))
             {
-                _chatManager.ChatMessageToOne(channel, message, wrappedLanguageMessage, source, entHideChat, session.Channel, author: author);
+                _chatManager.ChatMessageToOne(channel, languageMessage ?? message, wrappedLanguageMessage, source, entHideChat, session.Channel, author: author);
                 continue;
             }
             // ADT-Tweak-End
@@ -350,7 +350,7 @@ public sealed partial class ChatSystem
         return recipients;
     }
 
-    public readonly record struct ICChatRecipientData(float Range, bool Observer, bool? HideChatOverride = null, bool Muffled = false) // ADT-Tweak
+    public readonly record struct ICChatRecipientData(float Range, bool Observer, bool? HideChatOverride = null, bool Muffled = false, EntityUid? Listener = null) // ADT-Tweak
     {
     }
 
