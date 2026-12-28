@@ -292,6 +292,9 @@ public sealed partial class PlayTimeTrackingSystem : EntitySystem
         // ADT-Tweak-Start
         if (_adtSponsors.IsAntagTimeBypassed(player))
             return true;
+
+        if (_sponsorsManager.TryGetInfo(player.UserId, out var sponsorInfo) && sponsorInfo.AllowJob)
+            return true;
         // ADT-Tweak-End
 
         if (!_tracking.TryGetTrackerTimes(player, out var playTimes))
