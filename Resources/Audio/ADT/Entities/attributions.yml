@@ -88,3 +88,10 @@
   license: "CC-BY-4.0"
   copyright: "Original sound made by nicklas3799 on freesound.org, final edits by orange6775 (discord)"
   source: "https://freesound.org/people/nicklas3799/sounds/467365/"
+
+- files:
+  - fridge_open.ogg
+  - fridge_close.ogg
+  license: "CC0-1.0"
+  copyright: "Original sound made by mincedbeats on freesound.org, final edits by orange6775 (discord)"
+  source: "https://freesound.org/people/mincedbeats/sounds/593987/"
