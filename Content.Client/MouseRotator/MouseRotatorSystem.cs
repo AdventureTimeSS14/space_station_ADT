@@ -29,6 +29,9 @@ public sealed partial class MouseRotatorSystem : SharedMouseRotatorSystem
         // ADT-Tweak-Start
         if (TryComp<MechPilotComponent>(player, out var mechPilot) && HasComp<MouseRotatorComponent>(mechPilot.Mech))
             player = mechPilot.Mech;
+
+        if (TryGetMountedGun(player, out var gun))
+            player = gun;
         // ADT-Tweak-End
 
         if (player == null || !TryComp<MouseRotatorComponent>(player, out var rotator))
@@ -40,7 +43,7 @@ public sealed partial class MouseRotatorSystem : SharedMouseRotatorSystem
         var coords = _input.MouseScreenPosition;
         var mapPos = _eye.PixelToMap(coords);
 
-        if (mapPos.MapId == MapId.Nullspace)
+        if (mapPos.MapId == MapId.Nullspace || IsInDeadZone(player.Value, mapPos)) // ADT-Tweak
             return;
 
         var angle = (mapPos.Position - _transform.GetMapCoordinates(player.Value, xform: xform).Position).ToWorldAngle();

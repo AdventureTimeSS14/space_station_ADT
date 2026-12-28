@@ -58,7 +58,7 @@ public sealed partial class DockingSystem
         var gridDockXform = Transform(gridDockUid);
 
         if (shuttleDock.Docked ||
-            gridDock.Docked ||
+            gridDock.Docked || _vouchers.IsReserved(gridDockUid, shuttleDockUid) || // ADT-Tweak
             !shuttleDockXform.Anchored ||
             !gridDockXform.Anchored)
         {

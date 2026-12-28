@@ -53,7 +53,7 @@ public abstract partial class SharedMouseRotatorSystem : EntitySystem
         // ADT-Tweak-Start
         if (GetEntity(msg.User) is not { } ent ||
             args.SenderSession.AttachedEntity is not { } attached ||
-            attached != ent && (!TryComp<MechPilotComponent>(attached, out var mechPilot) || mechPilot.Mech != ent))
+            attached != ent && (!TryGetMountedGun(attached, out var gun) || gun != ent) && (!TryComp<MechPilotComponent>(attached, out var mechPilot) || mechPilot.Mech != ent))
         {
             return;
         }
