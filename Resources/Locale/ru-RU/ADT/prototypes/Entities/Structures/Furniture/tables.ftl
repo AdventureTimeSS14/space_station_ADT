@@ -46,3 +46,6 @@ ent-ADTTableReinforcedUraniumGlass = стол из уранового броне
 ent-ADTTableRoulette = игровой стол с рулеткой
     .desc = Смотри не проиграй свою зарплату.
 
+
+ent-ADTTableCounterReinforced = укреплённая стойка
+    .desc = Лист пласталия на металлической стойке. Очень прочная.

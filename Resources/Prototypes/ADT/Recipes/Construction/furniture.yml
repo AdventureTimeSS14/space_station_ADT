@@ -2161,3 +2161,8 @@
   canBuildInImpassable: true
   conditions:
     - !type:WallmountCondition
+
+- type: construction
+  parent: BaseTable
+  id: ADTTableCounterReinforcedRecipe
+  targetNode: ADTCounterReinforced

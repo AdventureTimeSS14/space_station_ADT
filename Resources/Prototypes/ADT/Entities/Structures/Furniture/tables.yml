@@ -747,3 +747,51 @@
   - type: FootstepModifier
     footstepSoundCollection:
       collection: FootstepTile
+
+- type: entity
+  id: ADTTableCounterReinforced
+  parent: CounterBase
+  name: reinforced counter
+  description: A reinforced slab of plasteel on a metal counter. Extra robust.
+  components:
+  - type: Sprite
+    sprite: ADT/Structures/Furniture/Tables/counterreinforced.rsi
+  - type: Icon
+    sprite: ADT/Structures/Furniture/Tables/counterreinforced.rsi
+    state: full
+  - type: Damageable
+    damageModifierSet: Metallic
+  - type: Injurable
+    damageContainer: StructuralInorganic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 75
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+          params:
+            volume: -6
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          SheetSteel1:
+            min: 0
+            max: 1
+          SheetPlasteel1:
+            min: 0
+            max: 1
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: IconSmooth
+    key: adtcounterreinforced
+    base: state_
+  - type: Construction
+    graph: Table
+    node: ADTCounterReinforced
+  - type: Bonkable
+    bonkDamage:
+      types:
+        Blunt: 8
+    bonkTime: 3
