@@ -78,3 +78,13 @@
   license: "CC0-1.0"
   copyright: "Original sound made by pbimal on freesound.org, final edits by orange6775 (discord)"
   source: "https://freesound.org/people/pbimal/sounds/866186/"
+
+- files: ["bottleglass_drop.ogg"]
+  license: "CC-BY-4.0"
+  copyright: "Original sound made by __bernicetredoux on freesound.org, final edits by orange6775 (discord)"
+  source: "https://freesound.org/people/__bernicetredoux/sounds/655297/"
+
+- files: ["bottleglass_pickup.ogg"]
+  license: "CC-BY-4.0"
+  copyright: "Original sound made by nicklas3799 on freesound.org, final edits by orange6775 (discord)"
+  source: "https://freesound.org/people/nicklas3799/sounds/467365/"

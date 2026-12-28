@@ -34,6 +34,22 @@
             min: 1
             max: 1
         transferForensics: true
+  #ADT-Tweak-Start
+  - type: EmitSoundOnPickup
+    sound:
+      path: /Audio/ADT/Entities/bottleglass_pickup.ogg
+      params:
+        pitch: 1.2
+        volume: -3
+        variation: 0.025
+  - type: EmitSoundOnDrop
+    sound:
+      path: /Audio/ADT/Entities/bottleglass_drop.ogg
+      params:
+        pitch: 1.2
+        volume: -5
+        variation: 0.025
+  #ADT-Tweak-End
 
 - type: entity
   parent: DrinkGlass
