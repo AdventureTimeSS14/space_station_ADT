@@ -1,0 +1,161 @@
+- type: Tag
+  id: ADTSpaceHarpoon
+
+- type: entity
+  id: ADTShuttleGunHarpoon
+  parent: ShuttleGunBase
+  name: harpoon cannon
+  description: Built for prey larger than a shuttle.
+  components:
+  - type: Sprite
+    sprite: ADT/Objects/Weapons/Guns/Shuttles/space_harpoon.rsi
+    noRot: false
+    offset: "0,-0.71875"
+    drawdepth: LargeObjects
+    layers:
+    - state: gun
+    - state: mag-1
+      map: [ "loaded" ]
+      visible: false
+  - type: GenericVisualizer
+    visuals:
+      enum.AmmoVisuals.AmmoCount:
+        loaded:
+          0: { visible: false }
+          1: { visible: true }
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape: !type:PhysShapeCircle
+          radius: 0.4
+        density: 200
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+  - type: Strap
+    position: Stand
+  - type: ADTMountedGun
+    deadZone: 1.2
+    reloadTime: 6
+  - type: GuideHelp
+    guides:
+    - ADTSpaceWhaleFight
+  - type: MouseRotator
+    angleTolerance: 1
+    rotationSpeed: 240
+  - type: ContainerContainer
+    containers:
+      ballistic-ammo: !type:Container
+  - type: BallisticAmmoProvider
+    whitelist:
+      tags:
+      - ADTSpaceHarpoon
+    capacity: 1
+    cycleable: false
+    soundInsert:
+      path: /Audio/Weapons/Guns/MagIn/kinetic_reload.ogg
+      params:
+        pitch: 0.7
+  - type: Gun
+    projectileSpeed: 45
+    fireRate: 1
+    minAngle: 0
+    maxAngle: 2
+    selectedMode: SemiAuto
+    availableModes:
+    - SemiAuto
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/harpoon.ogg
+      params:
+        volume: 6
+        pitch: 0.8
+    soundEmpty:
+      path: /Audio/Weapons/Guns/Empty/empty.ogg
+  - type: StaticPrice
+    price: 5000
+
+- type: entity
+  id: ADTShuttleGunHarpoonFlatpack
+  parent: BaseFlatpack
+  name: harpoon cannon flatpack
+  description: A flatpack used for constructing a harpoon cannon.
+  components:
+  - type: Flatpack
+    entity: ADTShuttleGunHarpoon
+  - type: StaticPrice
+    price: 5000
+
+- type: entity
+  id: ADTSpaceHarpoon
+  parent: BaseItem
+  name: space harpoon
+  description: Goes in where bullets bounce off.
+  components:
+  - type: Sprite
+    sprite: ADT/Objects/Weapons/Guns/Ammunition/space_harpoon.rsi
+    state: icon
+  - type: Item
+    size: Huge
+    sprite: Objects/Weapons/Melee/spear.rsi
+  - type: CartridgeAmmo
+    proto: ADTProjectileSpaceHarpoon
+    deleteOnSpawn: true
+  - type: GuideHelp
+    guides:
+    - ADTSpaceWhaleFight
+  - type: Tag
+    tags:
+    - ADTSpaceHarpoon
+  - type: StaticPrice
+    price: 100
+
+- type: entity
+  id: ADTProjectileSpaceHarpoon
+  parent: BaseBullet
+  name: space harpoon
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: ADT/Objects/Weapons/Guns/Shuttles/space_harpoon.rsi
+    noRot: false
+    drawdepth: Effects
+    layers:
+    - state: projectile
+  - type: Reflective
+    reflective: None
+  - type: Projectile
+    deleteOnCollide: false
+    impactEffect: null
+    damage:
+      types:
+        Piercing: 60
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+  - type: EmbeddableProjectile
+    deleteOnRemove: true
+    removalTime: null
+  - type: Tag
+    tags:
+    - ADTSpaceHarpoon
+  - type: ADTUnderfloor
+  - type: ADTSpaceHarpoon
+    whaleDamage:
+      types:
+        Piercing: 500
+
+- type: entity
+  id: ADTCrateSpaceHarpoon
+  parent: CrateGenericSteel
+  name: whale hunting crate
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: ADTShuttleGunHarpoonFlatpack
+        - id: Multitool
+        - id: ADTSpaceHarpoon
+          amount: 4
+        - id: SheetPlasteel10
+        - id: SheetRGlass

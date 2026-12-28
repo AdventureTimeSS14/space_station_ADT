@@ -1,0 +1,30 @@
+<Document>
+  # Добыча
+
+  Голову кита можно разделать ножом. Туша исчезает через 10 минут.
+
+  <Box>
+    <GuideEntityEmbed Entity="ADTWhaleScale1" Caption="Чешуя"/>
+    <GuideEntityEmbed Entity="ADTWhaleHide1" Caption="Шкура"/>
+    <GuideEntityEmbed Entity="ADTFoodMeatWhale" Caption="Мясо"/>
+  </Box>
+
+  Внутри всегда есть один из пяти артефактов.
+
+  <Box>
+    <GuideEntityEmbed Entity="ADTOrganVoidEye" Caption="Глаз пустоты"/>
+    <GuideEntityEmbed Entity="ADTVoidSpark" Caption="Искра пустоты"/>
+  </Box>
+
+  [color=#A895D0]Глаз пустоты[/color] заменяет сразу все визоры и защищает от вспышек.
+
+  [color=#A895D0]Искра пустоты[/color] один раз воскрешает владельца через 10 секунд после смерти.
+
+  Остальные артефакты куются на [textlink="Мировой Кузне" link="ADTWorldAnvil"].
+
+  <GuideWorldAnvilRecipeEmbed Input="ADTWhaleFang" Result="ADTGodEaterKatana" Cost="10" Delay="10" Name="world-anvil-guide-recipe-katana" Note="world-anvil-guide-recipe-katana-note"/>
+
+  <GuideWorldAnvilRecipeEmbed Input="ADTWhalePlate" Result="ADTGodEaterShield" Cost="10" Delay="10" Name="world-anvil-guide-recipe-god-eater-shield" Note="world-anvil-guide-recipe-god-eater-shield-note"/>
+
+  <GuideWorldAnvilRecipeEmbed Input="ADTWhaleHeartScale" Result="ADTClothingModsuitBackLeviathan" Cost="10" Delay="10" Name="world-anvil-guide-recipe-leviathan" Note="world-anvil-guide-recipe-leviathan-note"/>
+</Document>
