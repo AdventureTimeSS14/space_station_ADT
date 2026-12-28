@@ -1,0 +1,31 @@
+light_mode unshaded;
+
+uniform sampler2D SCREEN_TEXTURE;
+uniform highp vec2 reference;
+uniform highp vec2 axis;
+uniform highp vec2 center;
+uniform highp float pixelsPerMeter;
+uniform highp float radius;
+uniform highp float ripple;
+
+const highp float spritePixels = 32.0;
+const highp float fullCover = -50.0;
+
+void fragment() {
+    highp vec2 screen = (FRAGCOORD.xy - reference) / pixelsPerMeter;
+    highp vec2 local = vec2(dot(screen, axis), dot(screen, vec2(-axis.y, axis.x)));
+
+    highp vec2 wave = vec2(
+        sin(local.y * 6.0 + TIME * 2.0 + sin(local.x * 3.0 + TIME)),
+        cos(local.x * 5.0 - TIME * 1.7 + sin(local.y * 4.0 - TIME)));
+    highp vec2 uv = (FRAGCOORD.xy + wave * ripple * 0.09 * pixelsPerMeter) * SCREEN_PIXEL_SIZE;
+    highp vec3 color = zTextureSpec(SCREEN_TEXTURE, clamp(uv, vec2(0.0), vec2(1.0))).rgb;
+    highp float cover = 1.0;
+
+    if (radius > fullCover) {
+        highp vec2 position = (floor(local * spritePixels) + 0.5) / spritePixels;
+        cover = step(radius, length(position - center));
+    }
+
+    COLOR = vec4(color, cover);
+}

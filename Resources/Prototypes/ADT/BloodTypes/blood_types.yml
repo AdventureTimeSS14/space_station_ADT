@@ -1,0 +1,90 @@
+- type: adtBloodType
+  id: OMinus
+  name: O-
+  label: o-
+  weight: 4
+  order: 0
+  accepts:
+  - OMinus
+
+- type: adtBloodType
+  id: OPlus
+  name: O+
+  label: o+
+  weight: 36
+  order: 1
+  accepts:
+  - OMinus
+  - OPlus
+
+- type: adtBloodType
+  id: AMinus
+  name: A-
+  label: a-
+  weight: 3
+  order: 2
+  accepts:
+  - AMinus
+  - OMinus
+
+- type: adtBloodType
+  id: APlus
+  name: A+
+  label: a+
+  weight: 28
+  order: 3
+  accepts:
+  - AMinus
+  - APlus
+  - OMinus
+  - OPlus
+
+- type: adtBloodType
+  id: BMinus
+  name: B-
+  label: b-
+  weight: 1
+  order: 4
+  accepts:
+  - BMinus
+  - OMinus
+
+- type: adtBloodType
+  id: BPlus
+  name: B+
+  label: b+
+  weight: 20
+  order: 5
+  accepts:
+  - BMinus
+  - BPlus
+  - OMinus
+  - OPlus
+
+- type: adtBloodType
+  id: ABMinus
+  name: AB-
+  label: ab-
+  weight: 1
+  order: 6
+  accepts:
+  - AMinus
+  - BMinus
+  - OMinus
+  - ABMinus
+
+- type: adtBloodType
+  id: ABPlus
+  name: AB+
+  label: ab+
+  weight: 5
+  order: 7
+  accepts:
+  - AMinus
+  - APlus
+  - BMinus
+  - BPlus
+  - OMinus
+  - OPlus
+  - ABMinus
+  - ABPlus

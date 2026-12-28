@@ -33,4 +33,40 @@
           key: Target
       tasks:
         - !type:HTNCompoundTask
-          task: BeforeMeleeAttackTargetCompound
+          task: ADTZombieMeleeCompound
+
+- type: htnCompound
+  id: ADTZombieMeleeCompound
+  branches:
+    - preconditions:
+        - !type:BuckledPrecondition
+          isBuckled: true
+      tasks:
+        - !type:HTNPrimitiveTask
+          operator: !type:UnbuckleOperator
+            shutdownState: TaskFinished
+
+    - preconditions:
+        - !type:ADTGrabbedPrecondition
+      tasks:
+        - !type:HTNPrimitiveTask
+          operator: !type:ADTGrabEscapeOperator
+
+    - preconditions:
+        - !type:PulledPrecondition
+          isPulled: true
+      tasks:
+        - !type:HTNPrimitiveTask
+          operator: !type:UnPullOperator
+            shutdownState: TaskFinished
+
+    - preconditions:
+        - !type:InContainerPrecondition
+          isInContainer: true
+      tasks:
+        - !type:HTNCompoundTask
+          task: EscapeCompound
+
+    - tasks:
+        - !type:HTNCompoundTask
+          task: MeleeAttackTargetCompound

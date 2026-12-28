@@ -1,4 +1,5 @@
 using System.Linq;
+using Content.Shared.ADT.BloodTypes;
 using Content.Shared.Body.Components;
 using Content.Shared.Chemistry.Components;
 using Content.Shared.Chemistry.Reagent;
@@ -8,7 +9,7 @@ namespace Content.Shared.Body.Systems;
 
 public sealed partial class BloodstreamSystem
 {
-    public void SetBloodDataVirology(Entity<BloodstreamComponent> ent, List<ReagentData> data)
+    public void SetBloodDataVirology(Entity<BloodstreamComponent> ent, List<ReagentData> data, bool replaceForeign = false)
     {
         ent.Comp.BloodData = data;
         DirtyField(ent, ent.Comp, nameof(BloodstreamComponent.BloodData));
@@ -23,8 +24,10 @@ public sealed partial class BloodstreamSystem
             .Select(r => r.Reagent.Prototype)
             .ToHashSet();
 
+        var ownType = data.OfType<ADTBloodTypeData>().FirstOrDefault();
         var toReplace = solution.Contents
             .Where(r => bloodPrototypes.Contains(r.Reagent.Prototype))
+            .Where(r => replaceForeign || SharedADTBloodTypeSystem.GetData(r.Reagent) is not { } type || type.Equals(ownType))
             .ToList();
 
         if (toReplace.Count == 0)

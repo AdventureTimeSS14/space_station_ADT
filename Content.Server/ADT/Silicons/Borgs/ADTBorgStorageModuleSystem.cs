@@ -14,12 +14,12 @@ namespace Content.Server.ADT.Silicons.Borgs;
 
 public sealed partial class ADTBorgStorageModuleSystem : EntitySystem
 {
-    [Dependency] private readonly SharedContainerSystem _container = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly SharedStorageSystem _storage = default!;
-    [Dependency] private readonly SharedHandsSystem _hands = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly SharedBorgSystem _borg = default!;
+    [Dependency] private SharedContainerSystem _container = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private SharedStorageSystem _storage = default!;
+    [Dependency] private SharedHandsSystem _hands = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private SharedBorgSystem _borg = default!;
 
     public override void Initialize()
     {
@@ -56,12 +56,12 @@ public sealed partial class ADTBorgStorageModuleSystem : EntitySystem
             args.Container.ID != chassis.ModuleContainerId)
             return;
 
-        if (!_container.TryGetContainer(ent.Owner, StorageComponent.ContainerId, out var storage))
-            return;
-
-        for (var i = storage.ContainedEntities.Count - 1; i >= 0; i--)
+        if (_container.TryGetContainer(ent.Owner, StorageComponent.ContainerId, out var storage))
         {
-            _transform.DropNextTo(storage.ContainedEntities[i], ent.Owner);
+            for (var i = storage.ContainedEntities.Count - 1; i >= 0; i--)
+            {
+                _transform.DropNextTo(storage.ContainedEntities[i], ent.Owner);
+            }
         }
     }
 

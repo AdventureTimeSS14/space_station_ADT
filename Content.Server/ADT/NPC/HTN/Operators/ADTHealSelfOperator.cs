@@ -31,6 +31,9 @@ public sealed partial class ADTHealSelfOperator : HTNOperator
     [DataField]
     public float HurtAbort = 0.5f;
 
+    [DataField]
+    public bool MedipenOnly;
+
     public override void Initialize(IEntitySystemManager sysManager)
     {
         base.Initialize(sysManager);
@@ -77,7 +80,14 @@ public sealed partial class ADTHealSelfOperator : HTNOperator
 
         if (!started)
         {
-            if (_gear.FindHealItem(owner, ignored, out _) is not { } item)
+            EntityUid? found;
+
+            if (MedipenOnly)
+                found = _gear.FindSelfMedipen(owner, ignored);
+            else
+                found = _gear.FindHealItem(owner, ignored, out _);
+
+            if (found is not { } item)
                 return HTNOperatorStatus.Failed;
 
             if (!_gear.TakeInHand(owner, item, out var hand))
@@ -114,7 +124,15 @@ public sealed partial class ADTHealSelfOperator : HTNOperator
             recheck = 0f;
 
             var currentScore = _gear.HealScore(owner, current);
-            _gear.FindHealItem(owner, ignored, out var bestScore);
+            var bestScore = 0;
+
+            if (MedipenOnly)
+            {
+                if (_gear.FindSelfMedipen(owner, ignored) is { } best)
+                    bestScore = _gear.HealScore(owner, best);
+            }
+            else
+                _gear.FindHealItem(owner, ignored, out bestScore);
 
             if (currentScore <= 0 || currentScore < bestScore)
             {

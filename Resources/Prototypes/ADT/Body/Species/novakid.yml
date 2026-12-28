@@ -123,6 +123,8 @@
   - BaseSpeciesMobOrganic
   id: MobNovakid
   components:
+  - type: ADTBones
+    canBreak: false
   - type: ADTVirusImmune
     absolute: true
   - type: Satiation

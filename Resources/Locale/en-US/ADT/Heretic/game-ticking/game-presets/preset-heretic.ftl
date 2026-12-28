@@ -8,9 +8,10 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 heretic-roundend-name = a heretic
+roundend-heretic-no-path = no path
 
-roundend-prepend-heretic-ascension-success = {$name}, [color=green] has Ascended![/color]
-roundend-prepend-heretic-ascension-fail = {$name}, [color=red] has failed![/color]
+roundend-prepend-heretic-ascension-success = {$name} ([color=yellow]{$path}[/color]) — [color=green]has Ascended![/color]
+roundend-prepend-heretic-ascension-fail = {$name} ([color=yellow]{$path}[/color], stage {$stage}) — [color=red]has failed![/color]
 roundend-prepend-heretic-ascension-fail-owls = {$name}, [color=red] has forsaken their Ascension and thus failed![/color]
 roundend-prepend-heretic-knowledge-named = [color=white]{$name}[/color] has researched a total of [color=purple]{$number}[/color] knowledge.
 
@@ -64,3 +65,9 @@ ghostrole-fire-shark-desc = Aid your summoner in achieving ascension. Burn your 
 ghostrole-rustwalker-desc = Aid your summoner in achieving ascension. Spread rust everywhere.
 ghostrole-stargazer-desc = Aid your summoner in wreaking havoc everywhere.
 ghostrole-ghoul-rules = You are a [color=red][bold]Team Antagonist[/bold][/color] with the one who summoned you and other eldritch beings.
+ghostrole-maid-name = Maid in the Mirror
+ghostrole-maid-desc = Aid your summoner in achieving ascension. Ambush heathens from reflections.
+ghostrole-ash-spirit-name = Ash Spirit
+ghostrole-ash-spirit-desc = Aid your summoner in achieving ascension. Melt your victims.
+ghostrole-shattered-name = Shattered Risen
+ghostrole-shattered-desc = Aid your summoner in achieving ascension. Crush heathens with fists of bone.

@@ -2,6 +2,7 @@ using System.Numerics;
 using Content.Server.Movement.Components;
 using Content.Server.Physics.Controllers;
 using Content.Shared.ActionBlocker;
+using Content.Shared.ADT.Utility;
 using Content.Shared.Conveyor;
 using Content.Shared.Gravity;
 using Content.Shared.Input;
@@ -210,6 +211,7 @@ public sealed partial class PullController : VirtualController
     private bool OnRequestMovePulledObject(ICommonSession? session, EntityCoordinates coords, EntityUid uid)
     {
         if (session?.AttachedEntity is not { } player ||
+            !coords.IsSafe() || // ADT-Tweak
             !player.IsValid())
         {
             return false;

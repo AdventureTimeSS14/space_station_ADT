@@ -1,26 +1,18 @@
 - type: cargoBounty
   id: ADTBountyKosmologistikaNavigationBatch
-  reward: 2500
+  reward: 5500
   description: adt-cargo-bounty-kosmologistika-navigation-batch
   entries:
   - name: adt-cargo-bounty-kosmologistika-item-gps
     amount: 2
     whitelist:
       tags: [GPS]
-  - name: adt-cargo-bounty-kosmologistika-item-geiger
-    amount: 2
-    whitelist:
-      tags: [GeigerCounter]
 
 - type: cargoBounty
   id: ADTBountyKosmologistikaRouteLighting
-  reward: 2500
+  reward: 1500
   description: adt-cargo-bounty-kosmologistika-route-lighting
   entries:
-  - name: adt-cargo-bounty-kosmologistika-item-gps
-    amount: 2
-    whitelist:
-      tags: [GPS]
   - name: adt-cargo-bounty-kosmologistika-item-flashlight
     amount: 2
     whitelist:
@@ -87,16 +79,14 @@
   reward: 2500
   description: adt-cargo-bounty-kosmologistika-field-repairs
   entries:
-  - name: adt-cargo-bounty-kosmologistika-item-wrench
+  - name: adt-cargo-bounty-kosmologistika-item-tool-belt
     amount: 2
     whitelist:
-      tags: [Wrench]
-    blacklist:
-      tags: [Screwdriver]
-  - name: adt-cargo-bounty-kosmologistika-item-screwdriver
+      tags: [UtilityBelt]
+  - name: adt-cargo-bounty-kosmologistika-item-rpd
     amount: 2
     whitelist:
-      tags: [Screwdriver]
+      tags: [RPD]
 
 - type: cargoBounty
   id: ADTBountyKosmologistikaPreservedMeat
@@ -111,10 +101,10 @@
       requireAll: true
     blacklist:
       tags: [Trash]
-  - name: adt-cargo-bounty-kosmologistika-item-gps
+  - name: adt-cargo-bounty-kosmologistika-item-condiment-packets
     amount: 2
     whitelist:
-      tags: [GPS]
+      tags: [Packet]
 
 - type: cargoBounty
   id: ADTBountyKosmologistikaPreservedFruit
@@ -129,21 +119,21 @@
       requireAll: true
     blacklist:
       tags: [Trash]
-  - name: adt-cargo-bounty-kosmologistika-item-geiger
+  - name: adt-cargo-bounty-kosmologistika-item-yupi-pack
     amount: 2
     whitelist:
-      tags: [GeigerCounter]
+      tags: [ADTYupiPack]
 
 - type: cargoBounty
   id: ADTBountyKosmologistikaEmergencyWardrobe
   reward: 6000
   description: adt-cargo-bounty-kosmologistika-emergency-wardrobe
   entries:
-  - name: adt-cargo-bounty-kosmologistika-item-visibility-vest
+  - name: adt-cargo-bounty-kosmologistika-item-fire-helmet
     amount: 2
     whitelist:
-      tags: [HiViz]
-  - name: adt-cargo-bounty-kosmologistika-item-eva-helmet
+      tags: [FireHelmet]
+  - name: adt-cargo-bounty-kosmologistika-item-fire-extinguisher
     amount: 2
     whitelist:
-      tags: [HelmetEVA]
+      tags: [FireExtinguisher]

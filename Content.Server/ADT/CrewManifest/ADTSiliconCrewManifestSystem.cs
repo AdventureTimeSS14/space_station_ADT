@@ -1,5 +1,8 @@
 using Content.Server.CrewManifest;
 using Content.Server.Station.Systems;
+using Content.Shared.ADT.Radio;
+using Content.Shared.ADT.Radio.Components;
+using Content.Shared.ADT.Silicons.Borgs.Components;
 using Content.Shared.CrewManifest;
 using Content.Shared.Mind;
 using Content.Shared.Mind.Components;
@@ -37,13 +40,18 @@ public sealed class ADTSiliconCrewManifestSystem : EntitySystem
 
         SubscribeLocalEvent<CrewManifestEntriesCollectEvent>(OnCollectManifestEntries);
         SubscribeLocalEvent<BorgChassisComponent, EntParentChangedMessage>(OnParentChanged);
+        SubscribeLocalEvent<StationAiHolderComponent, EntParentChangedMessage>(OnAiHolderParentChanged);
+        SubscribeLocalEvent<StationAiHeldComponent, EntParentChangedMessage>(OnAiParentChanged);
         SubscribeLocalEvent<MindContainerComponent, MindAddedMessage>(OnMindAdded);
         SubscribeLocalEvent<MindContainerComponent, MindRemovedMessage>(OnMindRemoved);
         SubscribeLocalEvent<StationAiHeldComponent, ComponentStartup>(OnAiHeld);
         SubscribeLocalEvent<StationAiHeldComponent, ComponentShutdown>(OnAiReleased);
-        SubscribeLocalEvent<RoleAddedEvent>(OnRoleAdded);
-        SubscribeLocalEvent<RoleRemovedEvent>(OnRoleRemoved);
+        SubscribeLocalEvent<RoleAddedEvent>(OnRoleChanged);
+        SubscribeLocalEvent<RoleRemovedEvent>(OnRoleChanged);
         SubscribeLocalEvent<EntityRenamedEvent>(OnRenamed);
+        SubscribeLocalEvent<RadioJobIconComponent, RadioJobIconUpdatedEvent>(OnRadioJobIconUpdated);
+        SubscribeLocalEvent<StationGridAddedEvent>(OnStationGridAdded);
+        SubscribeLocalEvent<StationGridRemovedEvent>(OnStationGridRemoved);
     }
 
     private void OnCollectManifestEntries(CrewManifestEntriesCollectEvent args)
@@ -56,7 +64,8 @@ public sealed class ADTSiliconCrewManifestSystem : EntitySystem
         {
             if (chassis.BrainEntity == null
                 || !_npcFaction.IsMember(uid, NanoTrasenFactionId)
-                || !IsCrewSiliconMind(uid, borgJob)
+                || TryComp<AiRemoteControllerComponent>(uid, out var controller) && controller.AiHolder != null
+                || !IsCrewSiliconMind(uid, borgJob, out _)
                 || _station.GetOwningStation(uid) != args.Station)
             {
                 continue;
@@ -69,7 +78,7 @@ public sealed class ADTSiliconCrewManifestSystem : EntitySystem
         while (cores.MoveNext(out var uid, out var core))
         {
             if (!_stationAi.TryGetHeld((uid, core), out var held)
-                || !IsCrewSiliconMind(held.Value, stationAiJob)
+                || !IsCrewSiliconMind(held.Value, stationAiJob, out _)
                 || _station.GetOwningStation(uid) != args.Station)
             {
                 continue;
@@ -79,9 +88,9 @@ public sealed class ADTSiliconCrewManifestSystem : EntitySystem
         }
     }
 
-    private bool IsCrewSiliconMind(EntityUid uid, ProtoId<JobPrototype> expectedJob)
+    private bool IsCrewSiliconMind(EntityUid uid, ProtoId<JobPrototype> expectedJob, out EntityUid mindId)
     {
-        if (!_mind.TryGetMind(uid, out var mindId, out _))
+        if (!TryGetSiliconMind(uid, expectedJob, out mindId))
             return false;
 
         if (!_roles.MindHasRole<SiliconBrainRoleComponent>(mindId))
@@ -93,18 +102,51 @@ public sealed class ADTSiliconCrewManifestSystem : EntitySystem
         return expectedJob == BorgJobId || _jobs.MindHasJobWithId(mindId, expectedJob);
     }
 
+    private bool TryGetSiliconMind(EntityUid uid, ProtoId<JobPrototype> expectedJob, out EntityUid mindId)
+    {
+        if (_mind.TryGetMind(uid, out mindId, out _))
+            return true;
+
+        if (expectedJob == StationAiJobId
+            && TryComp<StationAiHeldComponent>(uid, out var held)
+            && held.CurrentConnectedEntity is { } device
+            && TryComp<AiRemoteControllerComponent>(device, out var controller)
+            && controller.LinkedMind is { } linkedMind)
+        {
+            mindId = linkedMind;
+            return true;
+        }
+
+        mindId = default;
+        return false;
+    }
+
     private CrewManifestEntry BuildSiliconEntry(EntityUid uid, JobPrototype job)
     {
+        var icon = job.Icon.ToString();
+        if (TryComp<RadioJobIconOverrideComponent>(uid, out var iconOverride))
+            icon = iconOverride.IconId.Id;
+
         return new CrewManifestEntry(
             MetaData(uid).EntityName,
             job.LocalizedName,
-            job.Icon.ToString(),
+            icon,
             job.ID);
     }
 
     #region Refreshing the manifest
 
     private void OnParentChanged(Entity<BorgChassisComponent> ent, ref EntParentChangedMessage args)
+    {
+        _crewManifest.RefreshCrewManifests();
+    }
+
+    private void OnAiHolderParentChanged(Entity<StationAiHolderComponent> ent, ref EntParentChangedMessage args)
+    {
+        _crewManifest.RefreshCrewManifests();
+    }
+
+    private void OnAiParentChanged(Entity<StationAiHeldComponent> ent, ref EntParentChangedMessage args)
     {
         _crewManifest.RefreshCrewManifests();
     }
@@ -121,7 +163,7 @@ public sealed class ADTSiliconCrewManifestSystem : EntitySystem
 
     private void OnMindChanged(EntityUid uid)
     {
-        if (HasComp<BorgChassisComponent>(uid))
+        if (HasComp<BorgChassisComponent>(uid) || HasComp<StationAiHeldComponent>(uid))
             _crewManifest.RefreshCrewManifests();
     }
 
@@ -133,16 +175,6 @@ public sealed class ADTSiliconCrewManifestSystem : EntitySystem
     private void OnAiReleased(Entity<StationAiHeldComponent> ent, ref ComponentShutdown args)
     {
         _crewManifest.RefreshCrewManifests();
-    }
-
-    private void OnRoleAdded(RoleAddedEvent ev)
-    {
-        OnRoleChanged(ev);
-    }
-
-    private void OnRoleRemoved(RoleRemovedEvent ev)
-    {
-        OnRoleChanged(ev);
     }
 
     private void OnRoleChanged(RoleEvent ev)
@@ -158,6 +190,22 @@ public sealed class ADTSiliconCrewManifestSystem : EntitySystem
     {
         if (HasComp<BorgChassisComponent>(args.Uid) || HasComp<StationAiHeldComponent>(args.Uid))
             _crewManifest.RefreshCrewManifests();
+    }
+
+    private void OnRadioJobIconUpdated(EntityUid uid, RadioJobIconComponent component, ref RadioJobIconUpdatedEvent args)
+    {
+        if (HasComp<BorgChassisComponent>(uid))
+            _crewManifest.RefreshCrewManifests();
+    }
+
+    private void OnStationGridAdded(StationGridAddedEvent ev)
+    {
+        _crewManifest.RefreshCrewManifests();
+    }
+
+    private void OnStationGridRemoved(StationGridRemovedEvent ev)
+    {
+        _crewManifest.RefreshCrewManifests();
     }
 
     #endregion

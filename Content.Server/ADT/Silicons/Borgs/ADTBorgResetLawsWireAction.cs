@@ -1,6 +1,7 @@
 using Content.Server.Silicons.Borgs;
 using Content.Server.Silicons.Laws;
 using Content.Server.Wires;
+using Content.Shared.ADT.Silicons.Borgs.Components;
 using Content.Shared.Emag.Components;
 using Content.Shared.Popups;
 using Content.Shared.Silicons.Borgs.Components;
@@ -43,6 +44,12 @@ public sealed partial class ADTBorgResetLawsWireAction : BaseWireAction
     {
         if (!EntityManager.TryGetComponent(wire.Owner, out BorgChassisComponent? chassis) || chassis.BrainEntity is not { } brain)
             return;
+
+        if (EntityManager.HasComponent<AiRemoteBrainComponent>(brain))
+        {
+            _popup.PopupEntity(Loc.GetString("adt-borg-wires-popup-laws-reset-ai"), wire.Owner, user);
+            return;
+        }
 
         _laws.TryResetLaws(brain);
 

@@ -1,7 +1,7 @@
 {
     "version": 1,
     "license": "CC-BY-SA-3.0",
-    "copyright": "Taken from Paradise SS220 at https://github.com/ss220-space/Paradise/blob/master220/icons/obj/art/artstuff.dmi",
+    "copyright": "Taken from Paradise SS220 at https://github.com/ss220-space/Paradise/blob/master220/icons/obj/art/artstuff.dmi, folded state sprited by Inconnu(discord:inconnu1337)",
     "size": {
         "x": 32,
         "y": 32
@@ -9,6 +9,9 @@
     "states": [
         {
             "name": "icon"
+        },
+        {
+            "name": "folded"
         }
     ]
 }

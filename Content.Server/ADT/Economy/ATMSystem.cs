@@ -120,7 +120,7 @@ public sealed class ATMSystem : SharedATMSystem
             return;
 
         if (!_bankCardSystem.TryGetAccount(bankCard.AccountId.Value, out var account) ||
-            account.AccountPin != args.Pin && !HasComp<EmaggedComponent>(uid))
+            !HasComp<EmaggedComponent>(uid) && !_bankCardSystem.CheckPin(account, args.Pin, ref component.NextPinAttempt))
         {
             _popupSystem.PopupEntity(Loc.GetString("atm-wrong-pin"), uid);
             _audioSystem.PlayPvs(component.SoundDeny, uid);

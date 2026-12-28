@@ -59,6 +59,7 @@
   - ADTPlushieNiko
   - ADTPlushieSupernova
   - ADTPlushieHealer
+  - ADTPlushieSosiskaVTeste
 
 - type: loadoutGroup
   id: ADTPersonalLoadoutSecurity
@@ -110,6 +111,8 @@
   - ADTBeltHolsterBarCow
   - ADTBeltBarCow
   - ADTBriefcaseBrownSuperheroineGlide
+  - ADTNotebookNikoCyrex5386
+  - ADTClothingOuterCoatSharpteeth
 
 - type: loadoutGroup
   id: ADTPersonalLoadoutEngineering
@@ -139,6 +142,8 @@
   - ADTBriefcaseBrownSuperheroineGlide
   - ADTNeckAtmosianMantleShoulder
   - ADTBriefcaseDesignerOliver28
+  - ADTNotebookNikoCyrex5386
+  - ADTClothingOuterCoatSharpteeth
 
 - type: loadoutGroup
   id: ADTPersonalLoadoutMedical
@@ -166,6 +171,8 @@
   - ADTBeltHolsterBarCow
   - ADTBeltBarCow
   - ADTBriefcaseBrownSuperheroineGlide
+  - ADTNotebookNikoCyrex5386
+  - ADTClothingOuterCoatSharpteeth
 
 - type: loadoutGroup
   id: ADTPersonalLoadoutScience
@@ -193,6 +200,8 @@
   - ADTBeltHolsterBarCow
   - ADTBeltBarCow
   - ADTBriefcaseBrownSuperheroineGlide
+  - ADTNotebookNikoCyrex5386
+  - ADTClothingOuterCoatSharpteeth
 
 - type: loadoutGroup
   id: ADTPersonalLoadoutMiners
@@ -220,6 +229,8 @@
   - ADTBeltHolsterBarCow
   - ADTBeltBarCow
   - ADTBriefcaseBrownSuperheroineGlide
+  - ADTNotebookNikoCyrex5386
+  - ADTClothingOuterCoatSharpteeth
 
 - type: loadoutGroup
   id: ADTPersonalLoadoutHeadOfSecurity
@@ -305,6 +316,7 @@
   maxLimit: 5
   loadouts:
   - ADTBriefcaseRaven559
+  - ADTBriefcaseBrownBlueShieldKirill1004
 
 - type: loadoutGroup
   id: ADTPersonalLoadoutInternalAffairsAgent

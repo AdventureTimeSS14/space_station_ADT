@@ -5,6 +5,7 @@ using Content.Shared.Chat;
 using Content.Shared.ADT.Medical.CrewMonitoring;
 using Content.Shared.ADT.Medical.SuitSensors;
 using Content.Shared.ADT.Medical.SuitSensors;
+using Content.Shared.Mobs.Components;
 using Content.Shared.Popups;
 using Content.Shared.Silicons.StationAi;
 using Content.Shared.Speech;
@@ -103,7 +104,7 @@ public sealed class AiEyeTeleportSystem : EntitySystem
 
         if (requireCamera)
         {
-            if (!IsValidTarget(target, out failReason))
+            if (!IsValidTarget(core.Owner, target, out failReason))
                 return false;
         }
         else if (!HasCoordinatesSensors(target))
@@ -146,21 +147,32 @@ public sealed class AiEyeTeleportSystem : EntitySystem
 
         var link = $"[aieyelink=\"{FormattedMessage.EscapeStringParameter(voiceName)}\" entity=\"{GetNetEntity(messageSource)}\" title=\"{FormattedMessage.EscapeStringParameter(Loc.GetString("ai-eye-teleport-hover"))}\"/]";
         var escapedName = FormattedMessage.EscapeText(voiceName);
+        var wrappedMessage = chatMsg.Message.WrappedMessage;
 
-        var headerName = $"{escapedName}[/bold]";
+        foreach (var suffix in new[] { "[/Name][/bold]", "[/bold]", "[/Name]" })
+        {
+            var nameWithSuffix = $"{escapedName}{suffix}";
+            if (!wrappedMessage.Contains(nameWithSuffix))
+                continue;
+
+            wrappedMessage = wrappedMessage.Replace(nameWithSuffix, $"{link}{suffix}");
+            break;
+        }
+
         var message = new ChatMessage(chatMsg.Message.Channel, chatMsg.Message.Message, chatMsg.Message.WrappedMessage, chatMsg.Message.SenderEntity, chatMsg.Message.SenderKey, chatMsg.Message.HideChat, chatMsg.Message.MessageColorOverride, chatMsg.Message.AudioPath, chatMsg.Message.AudioVolume)
         {
-            WrappedMessage = chatMsg.Message.WrappedMessage.Replace(headerName, $"{link}[/bold]"),
+            WrappedMessage = wrappedMessage,
         };
 
         return new MsgChatMessage { Message = message };
     }
 
-    private bool IsValidTarget(EntityUid target, out string? failReason)
+    private bool IsValidTarget(EntityUid core, EntityUid target, out string? failReason)
     {
         failReason = null;
 
-        if (HasComp<StationAiVisionComponent>(target))
+        if (HasComp<StationAiVisionComponent>(target) &&
+            (HasComp<MobStateComponent>(target) || Transform(target).MapID == Transform(core).MapID))
             return true;
 
         if (!HasCoordinatesSensors(target))

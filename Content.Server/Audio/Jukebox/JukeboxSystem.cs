@@ -167,14 +167,15 @@ public sealed partial class JukeboxSystem : SharedJukeboxSystem
             Dirty(uid, component);
         }
 
-        var volumeLevel = GetVolumeLevel(args.Volume, component.MinSlider, component.MaxSlider);
+        var volume = Math.Clamp(args.Volume, component.MinSlider, component.MaxSlider);
+        var volumeLevel = GetVolumeLevel(volume, component.MinSlider, component.MaxSlider);
         if (component.CurrentVolumeLevel != volumeLevel)
         {
             component.CurrentVolumeLevel = volumeLevel;
             _appearanceSystem.SetData(uid, JukeboxVisuals.VolumeLevel, volumeLevel);
         }
 
-        SetJukeboxVolume(uid, component, args.Volume);
+        SetJukeboxVolume(uid, component, volume);
 
         if (!component.AudioStream.HasValue || TerminatingOrDeleted(component.AudioStream.Value))
             return;
@@ -182,7 +183,7 @@ public sealed partial class JukeboxSystem : SharedJukeboxSystem
         if (!TryComp<AudioComponent>(component.AudioStream, out var audioComponent))
             return;
 
-        Audio.SetVolume(component.AudioStream, MapToRange(args.Volume, component.MinSlider, component.MaxSlider, component.MinVolume, component.MaxVolume));
+        Audio.SetVolume(component.AudioStream, MapToRange(volume, component.MinSlider, component.MaxSlider, component.MinVolume, component.MaxVolume));
     }
 
     private void OnJukeboxToggleLoop(EntityUid uid, JukeboxComponent component, JukeboxToggleLoopMessage args)

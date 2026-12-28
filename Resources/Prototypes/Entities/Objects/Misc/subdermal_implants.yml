@@ -1,14 +1,19 @@
 ﻿- type: entity
   id: BaseSubdermalImplant
+  parent: BaseItem # ADT-Tweak
   name: implant
   description: A microscopic chip that's injected under the skin.
   abstract: true
   components:
   - type: SubdermalImplant
+  - type: Item # ADT-Tweak
+    size: Tiny
+  - type: Sprite # ADT-Tweak
+    sprite: ADT/Objects/Specific/Medical/implant_biochip.rsi
+    state: icon
   - type: Tag
     tags:
     - SubdermalImplant
-    - HideContextMenu
 
 #Fun implants
 
@@ -116,12 +121,17 @@
   categories: [ HideSpawnMenu ]
   components:
     - type: StorageImplant
+    # ADT-Tweak start
+    - type: Item
+      size: Normal
+    # ADT-Tweak end
     - type: SubdermalImplant
       implantAction: ActionOpenStorageImplant
       whitelist:
         components:
         - Hands # no use giving a mouse a storage implant, but a monkey is another story...
     - type: Storage
+      maxItemSize: Normal # ADT-Tweak
       grid:
       - 0,0,2,2 #ADT_Tweak - вернул нормальный объем имлпантера, чтобы можно было пихать украденное
     - type: ContainerContainer

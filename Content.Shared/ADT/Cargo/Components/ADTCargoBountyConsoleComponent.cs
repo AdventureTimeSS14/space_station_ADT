@@ -21,7 +21,7 @@ public sealed partial class ADTCargoBountyConsoleComponent : Component
     public SoundSpecifier PrintSound = new SoundPathSpecifier("/Audio/Machines/printer.ogg");
 
     [DataField]
-    public SoundSpecifier SkipSound = new SoundPathSpecifier("/Audio/Effects/Cargo/ping.ogg");
+    public SoundSpecifier FreezeSound = new SoundPathSpecifier("/Audio/Effects/Cargo/ping.ogg");
 
     [DataField]
     public SoundSpecifier DenySound = new SoundPathSpecifier("/Audio/Effects/Cargo/buzz_two.ogg");
@@ -42,32 +42,41 @@ public enum ADTCargoBountyConsoleUiKey : byte
 [NetSerializable, Serializable]
 public sealed class ADTCargoBountyConsoleState : BoundUserInterfaceState
 {
+    public NetEntity Station;
     public List<ADTCargoBountyData> Bounties;
     public List<ADTCargoBountyHistoryData> History;
-    public TimeSpan NextSkipTime;
+    public TimeSpan NextFreezeTime;
 
-    public ADTCargoBountyConsoleState(List<ADTCargoBountyData> bounties, List<ADTCargoBountyHistoryData> history, TimeSpan nextSkipTime)
+    public ADTCargoBountyConsoleState(NetEntity station, List<ADTCargoBountyData> bounties,
+        List<ADTCargoBountyHistoryData> history, TimeSpan nextFreezeTime)
     {
+        Station = station;
         Bounties = bounties;
         History = history;
-        NextSkipTime = nextSkipTime;
+        NextFreezeTime = nextFreezeTime;
     }
 }
 
 [Serializable, NetSerializable]
-public sealed class ADTBountyAcceptMessage(string bountyId) : BoundUserInterfaceMessage
+public sealed class ADTBountyAcceptMessage(string bountyId, string instanceId) : BoundUserInterfaceMessage
 {
     public string BountyId = bountyId;
+    public string InstanceId = instanceId;
 }
 
 [Serializable, NetSerializable]
-public sealed class ADTBountyPrintLabelMessage(string bountyId) : BoundUserInterfaceMessage
+public sealed class ADTBountyPrintLabelMessage(string bountyId, string instanceId, string? promotionId, NetEntity station) : BoundUserInterfaceMessage
 {
     public string BountyId = bountyId;
+    public string InstanceId = instanceId;
+    public string? PromotionId = promotionId;
+    public NetEntity Station = station;
 }
 
 [Serializable, NetSerializable]
-public sealed class ADTBountySkipMessage(string bountyId) : BoundUserInterfaceMessage
+public sealed class ADTBountyFreezeMessage(string bountyId, string instanceId, NetEntity station) : BoundUserInterfaceMessage
 {
     public string BountyId = bountyId;
+    public string InstanceId = instanceId;
+    public NetEntity Station = station;
 }

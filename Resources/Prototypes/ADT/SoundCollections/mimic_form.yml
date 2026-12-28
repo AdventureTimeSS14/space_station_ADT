@@ -1,0 +1,9 @@
+- type: soundCollection
+  id: ADTFootstepMimic
+  files:
+  - /Audio/ADT/Mobs/Mimic/step1.ogg
+  - /Audio/ADT/Mobs/Mimic/step2.ogg
+  - /Audio/ADT/Mobs/Mimic/step3.ogg
+  - /Audio/ADT/Mobs/Mimic/step4.ogg
+  - /Audio/ADT/Mobs/Mimic/step5.ogg
+  - /Audio/ADT/Mobs/Mimic/step6.ogg

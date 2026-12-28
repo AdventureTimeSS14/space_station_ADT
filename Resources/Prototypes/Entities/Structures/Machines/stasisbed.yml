@@ -23,7 +23,7 @@
     - state: unlit
       shader: unshaded
       map: ["unlit"]
-    drawdepth: FloorObjects
+    drawdepth: HighFloorObjects # ADT-Tweak
   - type: GenericVisualizer
     visuals:
       enum.PowerDeviceVisuals.Powered:

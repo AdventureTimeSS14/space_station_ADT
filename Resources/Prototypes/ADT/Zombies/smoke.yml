@@ -1,0 +1,27 @@
+- type: edgeSpreader
+  id: ADTSerumSmoke
+  updatesPerSecond: 60
+
+- type: entity
+  parent: TearGasSmokeWhite
+  id: ADTAmbuzolSmoke
+  name: serum cloud
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    layers:
+    - state: chemsmoke_white
+      color: "#FFFFFF14"
+  - type: EdgeSpreader
+    id: ADTSerumSmoke
+
+- type: entity
+  parent: TearGasSmokeWhite
+  id: ADTZombieStenchSmoke
+  name: stench
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    layers:
+    - state: chemsmoke_white
+      color: "#FFFFFF1A"

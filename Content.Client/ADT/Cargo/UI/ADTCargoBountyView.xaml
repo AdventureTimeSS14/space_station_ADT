@@ -1,0 +1,34 @@
+<ui1:ADTCargoBountyView xmlns="https://spacestation14.io"
+                       xmlns:ui1="clr-namespace:Content.Client.ADT.Cargo.UI"
+                       Orientation="Vertical"
+                       VerticalExpand="True"
+                       HorizontalExpand="True"
+                       SeparationOverride="4">
+    <PanelContainer StyleClasses="BackgroundPanel">
+        <Label Text="{Loc 'adt-cargo-bounty-console-heading'}" StyleClasses="LabelHeading" Margin="6 4" />
+    </PanelContainer>
+    <PanelContainer VerticalExpand="True" HorizontalExpand="True" StyleClasses="BackgroundPanel">
+        <TabContainer Name="MasterTabContainer" VerticalExpand="True" HorizontalExpand="True" Margin="0 4 0 0">
+            <ScrollContainer HScrollEnabled="False"
+                             HorizontalExpand="True"
+                             VerticalExpand="True">
+                <BoxContainer Name="BountyEntriesContainer"
+                              Orientation="Vertical"
+                              VerticalExpand="True"
+                              HorizontalExpand="True" />
+            </ScrollContainer>
+            <ScrollContainer HScrollEnabled="False"
+                             HorizontalExpand="True"
+                             VerticalExpand="True">
+                <Label Name="NoHistoryLabel"
+                       Text="{Loc 'bounty-console-history-empty-label'}"
+                       Visible="False"
+                       Align="Center" />
+                <BoxContainer Name="BountyHistoryContainer"
+                              Orientation="Vertical"
+                              VerticalExpand="True"
+                              HorizontalExpand="True" />
+            </ScrollContainer>
+        </TabContainer>
+    </PanelContainer>
+</ui1:ADTCargoBountyView>

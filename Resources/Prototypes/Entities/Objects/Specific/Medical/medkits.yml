@@ -91,13 +91,17 @@
     # ADT-Tweak-Start
   - type: Storage
     grid:
-    - 0,0,6,1
+    - 0,0,7,1
     # ADT-Tweak-End
   - type: Sprite
     state: advkit
   - type: Item
     size: Large # ADT-Tweak
     heldPrefix: advkit
+    # ADT-Tweak-Start
+    shape:
+    - 0,0,4,1
+    # ADT-Tweak-End
 
 - type: entity
   name: radiation treatment kit
@@ -118,6 +122,15 @@
   components:
   - type: Sprite
     state: blackkit
+  # ADT-Tweak-Start
+  - type: Storage
+    maxItemSize: Small
+    grid:
+    - 0,0,5,1
+    storageInsertSound:
+      path: /Audio/ADT/Entities/medkit_rustle.ogg
+    storageOpenSound: /Audio/ADT/Entities/medkit_open.ogg
+  # ADT-Tweak-End
   - type: Item
     heldPrefix: blackkit
     size: Normal

@@ -153,6 +153,9 @@ public sealed partial class GrabIntentSystem : EntitySystem
 
     public void ThrowGrabbedEntity(Entity<PullerComponent?, GrabIntentComponent?, PhysicsComponent?> ent, Vector2 dir)
     {
+        if (!dir.IsValid() || dir.IsLengthZero())
+            return;
+
         if (!Resolve(ent.Owner, ref ent.Comp1, ref ent.Comp2, ref ent.Comp3, false)
             || ent.Comp1.Pulling is not { } pulling
             || !TryComp(pulling, out PullableComponent? pullingPullableComp))

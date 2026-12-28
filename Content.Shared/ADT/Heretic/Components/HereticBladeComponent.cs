@@ -1,5 +1,4 @@
-//
-
+using Content.Shared.Damage;
 using Robust.Shared.Audio;
 using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
@@ -11,6 +10,12 @@ public sealed partial class HereticBladeComponent : Component
 {
     [DataField]
     public string? Path;
+
+    [DataField]
+    public DamageSpecifier? UpgradedBonusDamage;
+
+    [DataField]
+    public DamageModifierSet? AmuletModifiers;
 
     [DataField]
     public SoundSpecifier? ShatterSound = new SoundCollectionSpecifier("GlassBreak");

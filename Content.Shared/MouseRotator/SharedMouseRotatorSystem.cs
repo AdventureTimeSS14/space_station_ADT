@@ -1,4 +1,5 @@
-﻿using Content.Shared.Interaction;
+﻿using Content.Shared.ADT.Utility;
+using Content.Shared.Interaction;
 using Content.Shared.Mech.Components;
 
 namespace Content.Shared.MouseRotator;
@@ -53,7 +54,10 @@ public abstract partial class SharedMouseRotatorSystem : EntitySystem
         // ADT-Tweak-Start
         if (GetEntity(msg.User) is not { } ent ||
             args.SenderSession.AttachedEntity is not { } attached ||
-            attached != ent && (!TryGetMountedGun(attached, out var gun) || gun != ent) && (!TryComp<MechPilotComponent>(attached, out var mechPilot) || mechPilot.Mech != ent))
+            !msg.Rotation.IsSafe() ||
+            attached != ent &&
+            (!TryGetMountedGun(attached, out var gun) || gun != ent) &&
+            (!TryComp<MechPilotComponent>(attached, out var mechPilot) || mechPilot.Mech != ent))
         {
             return;
         }

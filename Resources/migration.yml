@@ -1043,6 +1043,9 @@ OrganTajaranHead: null
 OrganTajaranLegLeft: null
 OrganTajaranTorso: null
 
+# ADT 2026-07-26: Консоль сканера тела заменена на хирургическую консоль
+computerBodyScanner: ADTComputerSurgeryConsole
+
 # ADT 2026-07-27: Удаление вещей "Иллизиума" по заказу Иллюми
 ADTClothingUniformIlisium: null
 ADTClothingOuterHardsuitIlisium: null
@@ -1281,3 +1284,9 @@ ADTMagazineBoxReactive30CanUranium: ADTMagazineBoxReactive30Can
 
 SpearReinforcedPlasma: ADTSpearReinforcedPlasma
 SpearReinforcedUran: ADTSpearReinforcedUranium
+
+Bloodpack1: ADTBloodPackTransfusionFull
+ADTBloodpack1: ADTBloodPackTransfusionFull
+
+# ADT 2026-12-25: Глаз бога стал органом
+ADTClothingEyesGodEye: ADTOrganGodEye

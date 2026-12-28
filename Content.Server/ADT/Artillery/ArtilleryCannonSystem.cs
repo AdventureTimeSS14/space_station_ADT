@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Adventure Space
 
+using Content.Server.ADT.Shuttles.Systems;
 using Content.Server.Audio;
 using Content.Server.Explosion.EntitySystems;
 using Content.Server.Chat.Systems;
@@ -38,6 +39,7 @@ public sealed class ArtilleryCannonSystem : EntitySystem
     [Dependency] private SharedAppearanceSystem _appearance = default!;
     [Dependency] private AmbientSoundSystem _ambientSound = default!;
     [Dependency] private MetaDataSystem _meta = default!;
+    [Dependency] private ADTGridCloakSystem _cloak = default!;
 
     public override void Initialize()
     {
@@ -138,6 +140,7 @@ public sealed class ArtilleryCannonSystem : EntitySystem
     {
         var beaconMapCoords = args.TargetMapCoords;
         cannon.IsCharging = true;
+        _cloak.BreakCloak(cannonUid);
 
         if (TryComp<AppearanceComponent>(cannonUid, out _))
         {

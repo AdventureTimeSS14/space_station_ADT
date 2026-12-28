@@ -20,7 +20,7 @@ using Robust.Shared.Timing;
 
 namespace Content.Server.ADT.Virology;
 
-public sealed class ADTPandemicSystem : EntitySystem
+public sealed partial class ADTPandemicSystem : EntitySystem
 {
     [Dependency] private AudioSystem _audio = default!;
     [Dependency] private IGameTiming _timing = default!;
@@ -52,6 +52,8 @@ public sealed class ADTPandemicSystem : EntitySystem
         SubscribeLocalEvent<ADTPandemicComponent, ADTPandemicAddSymptomMessage>(OnAddSymptom);
         SubscribeLocalEvent<ADTPandemicComponent, ADTPandemicRemoveSymptomMessage>(OnRemoveSymptom);
         SubscribeLocalEvent<ADTPandemicComponent, PowerChangedEvent>(OnPowerChanged);
+
+        InitializeSerum();
     }
 
     private void OnContainerModified(Entity<ADTPandemicComponent> ent, ref EntInsertedIntoContainerMessage args)
@@ -74,12 +76,6 @@ public sealed class ADTPandemicSystem : EntitySystem
     {
         ent.Comp.Candidates.Clear();
         ent.Comp.CandidatesForDisease = -1;
-
-        if (TryGetSample(ent, out _, out var data) && data != null)
-        {
-            data.Resistances.RemoveWhere(id =>
-                _proto.TryIndex<ADTDiseasePrototype>(id, out var proto) && proto.NoVaccine);
-        }
 
         UpdateLightVisuals(ent);
         UpdateUi(ent);
@@ -147,6 +143,8 @@ public sealed class ADTPandemicSystem : EntitySystem
     {
         base.Update(frameTime);
 
+        UpdateReleases();
+
         var query = EntityQueryEnumerator<ADTPandemicComponent>();
         while (query.MoveNext(out var uid, out var comp))
         {
@@ -206,6 +204,8 @@ public sealed class ADTPandemicSystem : EntitySystem
 
             ent.Comp.PendingVaccineName = null;
         }
+
+        FinishSerum(ent);
     }
 
     public void UpdateUi(Entity<ADTPandemicComponent> ent)
@@ -234,7 +234,10 @@ public sealed class ADTPandemicSystem : EntitySystem
         var data = ADTDiseaseSystem.FindVirusData(solution, out var carrier);
         if (data == null)
         {
-            state.ErrorMessage = "adt-pandemic-error-no-blood";
+            FillDispersal(state, solution);
+            if (state.DispersalAmount <= 0f)
+                state.ErrorMessage = "adt-pandemic-error-no-blood";
+
             _ui.SetUiState(ent.Owner, ADTPandemicUiKey.Key, state);
             return;
         }
@@ -244,6 +247,7 @@ public sealed class ADTPandemicSystem : EntitySystem
             .FirstOrDefault()?.DNA ?? Loc.GetString("adt-pandemic-unknown");
 
         FillDiseases(state, data.Diseases, data.Resistances, false);
+        FillSerums(ent, state, data, solution);
 
         if (ent.Comp.CandidatesForDisease >= 0)
         {
@@ -266,6 +270,9 @@ public sealed class ADTPandemicSystem : EntitySystem
             index++;
 
             if (!ignoreStealth && (disease.Visibility & ADTDiseaseVisibility.HiddenPandemic) != 0)
+                continue;
+
+            if (state.ReadOnly && (disease.Visibility & ADTDiseaseVisibility.Undetectable) != 0)
                 continue;
 
             if (!_proto.TryIndex(disease.Prototype, out var proto))
@@ -301,6 +308,9 @@ public sealed class ADTPandemicSystem : EntitySystem
 
             if (_proto.TryIndex<ADTDiseasePrototype>(id, out var proto))
             {
+                if (proto.NoVaccine && !state.ReadOnly)
+                    continue;
+
                 name = Loc.GetString(proto.Name);
                 canVaccine = !proto.NoVaccine;
             }
@@ -367,6 +377,9 @@ public sealed class ADTPandemicSystem : EntitySystem
 
         var disease = GetDiseaseByIndex(ent, args.Index);
         if (disease == null)
+            return;
+
+        if (_proto.TryIndex(disease.Prototype, out var proto) && proto.Serums.Count > 0)
             return;
 
         var copy = disease.Copy();
