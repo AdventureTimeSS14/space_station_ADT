@@ -120,7 +120,14 @@
 
 - type: loadout
   sponsorOnly: true
-  id: ADTClothingOuterCoatSharpteeth
+  id: ADTClothingOuterWhiteCoatSharpteeth
   storage:
     back:
-    - ADTClothingOuterCoatSharpteeth
+    - ADTClothingOuterWhiteCoatSharpteeth
+
+- type: loadout
+  sponsorOnly: true
+  id: ADTClothingOuterRedCoatSharpteeth
+  storage:
+    back:
+    - ADTClothingOuterRedCoatSharpteeth

@@ -1582,10 +1582,14 @@ ent-ADTNotebookNikoCyrex5386 = тетрадь с Клевером
     .desc = Необычная, но на удивление тёплая тетрадь, а может это и чей-то дневник...
     .suffix = { "Именное, Cyrex5386" }
 
-ent-ADTClothingOuterCoatSharpteeth = шуба из белого меха
+ent-ADTClothingOuterWhiteCoatSharpteeth = шуба из белого меха
     .desc = Очень пушистая бледная шуба, сделанная из крайне теплого меха.
+    .suffix = { "Именное, sharpteeth" }
+
+ent-ADTClothingOuterRedCoatSharpteeth = шуба из красного меха
+    .desc = Очень пушистая красная шуба, сделанная из крайне теплого меха.
     .suffix = { "Именное, sharpteeth" }
 
 ent-ADTPlushieSosiskaVTeste = плюшевая Елена
     .desc = Плюшевая игрушка неловко отводит взгляд, когда ты на нее смотришь.
-    .suffix = { "Именное, sharpteeth" }
+    .suffix = { "Именное, SosiskaVTeste" }
