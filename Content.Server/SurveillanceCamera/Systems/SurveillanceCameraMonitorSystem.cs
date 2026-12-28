@@ -1,5 +1,6 @@
 using System.Linq;
 using Content.Server.DeviceNetwork.Systems;
+using Content.Shared.ADT.Bodycam;
 using Content.Shared.DeviceNetwork;
 using Content.Shared.DeviceNetwork.Events;
 using Content.Shared.Power;
@@ -41,6 +42,7 @@ public sealed partial class SurveillanceCameraMonitorSystem : EntitySystem
 
     public override void Update(float frameTime)
     {
+        UpdateBodycamMonitors(frameTime); // ADT-Tweak
         var query = EntityQueryEnumerator<ActiveSurveillanceCameraMonitorComponent, SurveillanceCameraMonitorComponent>();
         while (query.MoveNext(out var uid, out _, out var monitor))
         {
@@ -48,7 +50,7 @@ public sealed partial class SurveillanceCameraMonitorSystem : EntitySystem
             SendHeartbeat(uid, monitor);
             monitor.LastHeartbeat += frameTime;
 
-            if (monitor.LastHeartbeat > MaxHeartbeatTime)
+            if (monitor.LastHeartbeat > (IsBodycamSubnet(uid, monitor) ? (float) BodycamTimeout.TotalSeconds : MaxHeartbeatTime)) // ADT-Tweak
             {
                 DisconnectCamera(uid, true, monitor);
                 RemComp<ActiveSurveillanceCameraMonitorComponent>(uid);
@@ -90,6 +92,8 @@ public sealed partial class SurveillanceCameraMonitorSystem : EntitySystem
         if (args.Actor is { Valid: true } actor && !Deleted(actor))
         {
             SetActiveSubnet(uid, args.Subnet, component);
+            if (args.Subnet == BodycamNetwork.Subnet && IsBodycamSubnet(uid, component)) // ADT-Tweak
+                RefreshBodycams(uid, component);
         }
     }
 
@@ -106,6 +110,17 @@ public sealed partial class SurveillanceCameraMonitorSystem : EntitySystem
             switch (command)
             {
                 case SurveillanceCameraSystem.CameraConnectMessage:
+                    // ADT-Tweak-Start
+                    if (IsBodycamSubnet(uid, component))
+                    {
+                        if (component.NextCameraAddress != args.SenderAddress || _timing.CurTime >= component.BodycamConnectExpires
+                            || !ValidateBodycamConnection(component, args))
+                            return;
+
+                        component.LastHeartbeat = 0;
+                        component.LastHeartbeatSent = 0;
+                    }
+                    // ADT-Tweak-End
                     if (component.NextCameraAddress == args.SenderAddress)
                     {
                         component.ActiveCameraAddress = args.SenderAddress;
@@ -115,6 +130,7 @@ public sealed partial class SurveillanceCameraMonitorSystem : EntitySystem
                     component.NextCameraAddress = null;
                     break;
                 case SurveillanceCameraSystem.CameraHeartbeatMessage:
+                    ReceiveBodycamHeartbeat(uid, component, args); // ADT-Tweak
                     if (args.SenderAddress == component.ActiveCameraAddress)
                     {
                         component.LastHeartbeat = 0;
@@ -129,6 +145,18 @@ public sealed partial class SurveillanceCameraMonitorSystem : EntitySystem
                     {
                         return;
                     }
+
+                    // ADT-Tweak-Start
+                    if (subnetData == BodycamNetwork.Subnet)
+                    {
+                        if (SupportsBodycams(uid))
+                            ReceiveBodycamContact(component, args, address);
+                        break;
+                    }
+
+                    if (IsBodycamSubnet(uid, component))
+                        break;
+                    // ADT-Tweak-End
 
                     if (component.ActiveSubnet != subnetData && subnetData is { } subnet)
                     {
@@ -149,7 +177,13 @@ public sealed partial class SurveillanceCameraMonitorSystem : EntitySystem
                         && subnetValue is { } subnet
                         && !component.KnownSubnets.ContainsKey(subnet))
                     {
+                        // ADT-Tweak-Start
+                        if (subnet == BodycamNetwork.Subnet && !SupportsBodycams(uid))
+                            break;
+                        // ADT-Tweak-End
                         component.KnownSubnets.Add(subnet, args.SenderAddress);
+                        if (subnet == BodycamNetwork.Subnet && SupportsBodycams(uid)) // ADT-Tweak
+                            component.BodycamDiscoveryPending = true;
                     }
 
                     UpdateUserInterface(uid, component);
@@ -168,6 +202,13 @@ public sealed partial class SurveillanceCameraMonitorSystem : EntitySystem
     private void OnRefreshCamerasMessage(EntityUid uid, SurveillanceCameraMonitorComponent component,
         SurveillanceCameraRefreshCamerasMessage message)
     {
+        // ADT-Tweak-Start
+        if (IsBodycamSubnet(uid, component))
+        {
+            RefreshBodycams(uid, component);
+            return;
+        }
+        // ADT-Tweak-End
         component.KnownCameras.Clear();
         RequestActiveSubnetInfo(uid, component);
     }
@@ -190,6 +231,19 @@ public sealed partial class SurveillanceCameraMonitorSystem : EntitySystem
     {
         if (!args.Powered)
         {
+            // ADT-Tweak-Start
+            if (SupportsBodycams(uid))
+            {
+                ResetBodycamContacts(component);
+                if (IsBodycamSubnet(uid, component))
+                {
+                    DisconnectCamera(uid, true, component);
+                    component.ActiveSubnet = null;
+                    UpdateUserInterface(uid, component);
+                    return;
+                }
+            }
+            // ADT-Tweak-End
             RemoveActiveCamera(uid, component);
             component.NextCameraAddress = null;
             component.ActiveSubnet = string.Empty;
@@ -198,6 +252,9 @@ public sealed partial class SurveillanceCameraMonitorSystem : EntitySystem
 
     private void OnShutdown(EntityUid uid, SurveillanceCameraMonitorComponent component, ComponentShutdown args)
     {
+        if (SupportsBodycams(uid) && component.BodycamDiscoveryUntil != TimeSpan.Zero) // ADT-Tweak
+            DisconnectFromSubnet(uid, BodycamNetwork.Subnet, component);
+
         RemoveActiveCamera(uid, component);
     }
 
@@ -217,6 +274,16 @@ public sealed partial class SurveillanceCameraMonitorSystem : EntitySystem
     private void OnBoundUiClose(EntityUid uid, SurveillanceCameraMonitorComponent component, BoundUIClosedEvent args)
     {
         RemoveViewer(uid, args.Actor, component);
+        // ADT-Tweak-Start
+        if (SupportsBodycams(uid) && component.Viewers.Count == 0)
+        {
+            DisconnectFromSubnet(uid, BodycamNetwork.Subnet, component);
+            if (IsBodycamSubnet(uid, component))
+                DisconnectCamera(uid, true, component);
+
+            ClearBodycamTracking(component);
+        }
+        // ADT-Tweak-End
     }
 
     #endregion
@@ -224,7 +291,7 @@ public sealed partial class SurveillanceCameraMonitorSystem : EntitySystem
     private void SendHeartbeat(EntityUid uid, SurveillanceCameraMonitorComponent? monitor = null)
     {
         if (!Resolve(uid, ref monitor)
-            || monitor.LastHeartbeatSent < HeartbeatDelay
+            || monitor.LastHeartbeatSent < (IsBodycamSubnet(uid, monitor) ? (float) BodycamPollInterval.TotalSeconds : HeartbeatDelay) // ADT-Tweak
             || monitor.ActiveSubnet is not { } activeSubnet
             || !monitor.KnownSubnets.TryGetValue(activeSubnet, out var subnetAddress))
         {
@@ -253,6 +320,8 @@ public sealed partial class SurveillanceCameraMonitorSystem : EntitySystem
             RemoveActiveCamera(uid, monitor);
         }
 
+        if (IsBodycamSubnet(uid, monitor)) // ADT-Tweak
+            monitor.NextCameraAddress = null;
         monitor.ActiveCamera = null;
         monitor.ActiveCameraAddress = string.Empty;
         RemComp<ActiveSurveillanceCameraMonitorComponent>(uid);
@@ -266,8 +335,17 @@ public sealed partial class SurveillanceCameraMonitorSystem : EntitySystem
             return;
         }
 
+        // ADT-Tweak-Start
+        if (SupportsBodycams(uid))
+        {
+            DisconnectFromSubnet(uid, BodycamNetwork.Subnet, monitor);
+            ResetBodycamContacts(monitor);
+        }
+        // ADT-Tweak-End
         monitor.KnownSubnets.Clear();
         PingCameraNetwork(uid, monitor);
+        if (SupportsBodycams(uid) && monitor.Viewers.Count > 0) // ADT-Tweak
+            UpdateUserInterface(uid, monitor);
     }
 
     private void PingCameraNetwork(EntityUid uid, SurveillanceCameraMonitorComponent? monitor = null)
@@ -293,14 +371,21 @@ public sealed partial class SurveillanceCameraMonitorSystem : EntitySystem
             return;
         }
 
-        if (monitor.ActiveSubnet is { } previousSubnet)
+        // ADT-Tweak-Start
+        // Bodycam discovery is independent of the selected subnet.
+        if (monitor.ActiveSubnet is { } previousSubnet && !IsBodycamSubnet(uid, monitor))
             DisconnectFromSubnet(uid, previousSubnet);
+
+        if (SupportsBodycams(uid))
+            monitor.NextCameraAddress = null;
+        // ADT-Tweak-End
         DisconnectCamera(uid, true, monitor);
         monitor.ActiveSubnet = subnet;
         monitor.KnownCameras.Clear();
         UpdateUserInterface(uid, monitor);
 
-        ConnectToSubnet(uid, subnet);
+        if (!IsBodycamSubnet(uid, monitor)) // ADT-Tweak
+            ConnectToSubnet(uid, subnet);
     }
 
     private void RequestActiveSubnetInfo(EntityUid uid, SurveillanceCameraMonitorComponent? monitor = null)
@@ -429,8 +514,20 @@ public sealed partial class SurveillanceCameraMonitorSystem : EntitySystem
         if (!Resolve(uid, ref monitor))
             return;
 
+        if (SupportsBodycams(uid) && cameraSubnet != null && cameraSubnet == BodycamNetwork.Subnet && !CanConnectBodycam(monitor, address)) // ADT-Tweak
+            return;
+
         if (cameraSubnet != null && cameraSubnet != monitor.ActiveSubnet)
+        {
             SetActiveSubnet(uid, cameraSubnet, monitor);
+            if (SupportsBodycams(uid) && cameraSubnet != monitor.ActiveSubnet) // ADT-Tweak
+                return;
+        }
+
+        // ADT-Tweak-Start
+        if (IsBodycamSubnet(uid, monitor) && !CanConnectBodycam(monitor, address))
+            return;
+        // ADT-Tweak-End
 
         if (monitor.ActiveSubnet is not { } activeSubnet
             || !monitor.KnownSubnets.TryGetValue(activeSubnet, out var subnetAddress))
@@ -443,6 +540,8 @@ public sealed partial class SurveillanceCameraMonitorSystem : EntitySystem
         };
 
         monitor.NextCameraAddress = address;
+        if (IsBodycamSubnet(uid, monitor)) // ADT-Tweak
+            monitor.BodycamConnectExpires = _timing.CurTime + BodycamTimeout;
         _deviceNetworkSystem.QueuePacket(uid, subnetAddress, payload);
     }
 
@@ -498,7 +597,11 @@ public sealed partial class SurveillanceCameraMonitorSystem : EntitySystem
             return;
         }
 
-        var state = new SurveillanceCameraMonitorUiState(GetNetEntity(monitor.ActiveCamera), monitor.KnownSubnets.Keys.ToHashSet(), monitor.ActiveCameraAddress, monitor.ActiveSubnet, monitor.KnownCameras);
+        // ADT-Tweak-Start
+        var cameras = IsBodycamSubnet(uid, monitor) ? monitor.KnownBodycams : monitor.KnownCameras;
+        var state = new SurveillanceCameraMonitorUiState(GetNetEntity(monitor.ActiveCamera), monitor.KnownSubnets.Keys.ToHashSet(), monitor.ActiveCameraAddress, monitor.ActiveSubnet, cameras,
+            SupportsBodycams(uid), SupportsBodycams(uid) ? monitor.BodycamContacts : null);
+        // ADT-Tweak-End
         _userInterface.SetUiState(uid, SurveillanceCameraMonitorUiKey.Key, state);
     }
 }

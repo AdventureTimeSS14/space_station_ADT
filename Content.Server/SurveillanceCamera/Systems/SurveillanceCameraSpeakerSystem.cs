@@ -37,7 +37,7 @@ public sealed partial class SurveillanceCameraSpeakerSystem : EntitySystem
 
         // this part's mostly copied from speech
         //     what is wrong with you?
-        if (time - component.LastSoundPlayed < cd
+        if (time - component.LastSoundPlayed >= cd // ADT-Tweak
             && TryComp<SpeechComponent>(args.Speaker, out var speech))
         {
             var sound = _speechSound.GetSpeechSound((args.Speaker, speech), args.Message);

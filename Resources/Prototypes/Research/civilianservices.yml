@@ -63,6 +63,7 @@
   - SurveillanceWirelessCameraAnchoredCircuitboard
   - SurveillanceCameraMonitorCircuitboard
   - SurveillanceWirelessCameraMonitorCircuitboard
+  - ADTClothingNeckBodyCamera # ADT-Tweak
   - TelecomServerCircuitboard
   - HolopadMachineCircuitboard
   # ADT Research Console Rework start

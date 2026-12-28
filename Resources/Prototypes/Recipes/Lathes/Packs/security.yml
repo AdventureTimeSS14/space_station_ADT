@@ -71,6 +71,7 @@
   id: SecurityEquipment
   recipes:
   - ClothingBackpackElectropack
+  - ADTClothingNeckBodyCamera # ADT-Tweak
   - ADTGrenadeStinger # ADT tweak
   - HoloprojectorSecurity
   - PortableRecharger

@@ -1,6 +1,8 @@
 using System.Numerics;
+using Content.Server.ADT.Bodycam.Components;
 using Content.Server.DeviceNetwork.Systems;
 using Content.Server.Power.Components;
+using Content.Shared.ADT.Bodycam;
 using Content.Shared.DeviceNetwork.Components;
 using Content.Shared.SurveillanceCamera.Components;
 
@@ -69,7 +71,13 @@ public sealed partial class SurveillanceCameraMapSystem : EntitySystem
         if (TerminatingOrDeleted(uid))
             return;
 
+        if (HasComp<BodycamComponent>(uid)) // ADT-Tweak
+            return;
+
         if (!TryComp(uid, out TransformComponent? xform) || !TryComp(uid, out DeviceNetworkComponent? deviceNet))
+            return;
+
+        if (deviceNet.ReceiveFrequencyId == BodycamNetwork.Subnet) // ADT-Tweak
             return;
 
         var gridUid = xform.GridUid;
@@ -111,6 +119,18 @@ public sealed partial class SurveillanceCameraMapSystem : EntitySystem
         };
         Dirty(gridUid.Value, mapComp);
     }
+
+    // ADT-Tweak-Start
+    public void RemoveBodycamMarker(EntityUid camera)
+    {
+        if (!TryComp<TransformComponent>(camera, out var xform) || xform.GridUid is not { } grid
+            || !TryComp<SurveillanceCameraMapComponent>(grid, out var map))
+            return;
+
+        if (map.Cameras.Remove(GetNetEntity(camera)))
+            Dirty(grid, map);
+    }
+    // ADT-Tweak-End
 
     /// <summary>
     /// Sets the visibility state of a camera on the camera map.
