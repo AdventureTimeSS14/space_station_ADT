@@ -1,5 +1,8 @@
 using Content.Server.ADT.Hallucinations.Components;
 using Content.Server.ADT.Hallucinations.Systems;
+using Content.Server.Antag;
+using Content.Server.Roles;
+using Content.Shared.ADT.Heretic.Components;
 using Content.Shared.ADT.Heretic.Components.Moon;
 using Content.Shared.ADT.Heretic.Moon;
 using Content.Shared.ADT.Heretic.Systems.Moon;
@@ -11,10 +14,17 @@ using Content.Shared.EntityEffects.Effects.StatusEffects;
 using Content.Shared.Examine;
 using Content.Shared.Eye.Blinding.Systems;
 using Content.Shared.Heretic;
+using Content.Shared.IdentityManagement;
+using Content.Shared.Mind;
 using Content.Shared.Mindshield.Components;
+using Content.Shared.Mobs;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Mobs.Systems;
+using Content.Shared.NPC.Components;
+using Content.Shared.NPC.Prototypes;
+using Content.Shared.NPC.Systems;
 using Content.Shared.Popups;
+using Content.Shared.Roles;
 using Content.Shared.StatusEffectNew;
 using Content.Shared.Station;
 using Content.Shared.Stunnable;
@@ -39,8 +49,13 @@ public sealed partial class HereticMoonSystem : SharedHereticMoonSystem
     [Dependency] private readonly IPrototypeManager _proto = default!;
     [Dependency] private readonly SharedAudioSystem _audio = default!;
     [Dependency] private readonly SharedStunSystem _stun = default!;
+    [Dependency] private readonly AntagSelectionSystem _antag = default!;
+    [Dependency] private readonly SharedMindSystem _mind = default!;
+    [Dependency] private readonly SharedRoleSystem _role = default!;
+    [Dependency] private readonly NpcFactionSystem _faction = default!;
 
     private readonly HashSet<Entity<MobStateComponent>> _mobs = new();
+    private readonly List<Entity<MoonLunaticComponent>> _releasedLunatics = new();
 
     public override void Initialize()
     {
@@ -49,6 +64,8 @@ public sealed partial class HereticMoonSystem : SharedHereticMoonSystem
         SubscribeLocalEvent<MoonConvertedComponent, ComponentStartup>(OnConvertedStartup);
         SubscribeLocalEvent<MoonConvertedComponent, ComponentShutdown>(OnConvertedShutdown);
         SubscribeLocalEvent<MoonConvertedComponent, DamageChangedEvent>(OnReleaseDamage<MoonConvertedComponent>);
+        SubscribeLocalEvent<MoonLunaticComponent, ComponentShutdown>(OnLunaticShutdown);
+        SubscribeLocalEvent<MoonLunaticRoleComponent, GetBriefingEvent>(OnLunaticGetBriefing);
         SubscribeLocalEvent<MoonMarkStatusComponent, ComponentStartup>(OnMarkStartup);
         SubscribeLocalEvent<MoonMarkStatusComponent, DamageChangedEvent>(OnReleaseDamage<MoonMarkStatusComponent>);
 
@@ -58,6 +75,8 @@ public sealed partial class HereticMoonSystem : SharedHereticMoonSystem
 
         SubscribeLocalEvent<MoonPassiveComponent, BeforeStatusEffectAddedEvent>(OnPassiveBeforeStatus);
         SubscribeLocalEvent<MoonPassiveComponent, Content.Shared.StatusEffect.BeforeOldStatusEffectAddedEvent>(OnPassiveBeforeOldStatus);
+        SubscribeLocalEvent<MoonPassiveComponent, MobStateChangedEvent>(OnMasterMobStateChanged);
+        SubscribeLocalEvent<MoonPassiveComponent, EntityTerminatingEvent>(OnMasterTerminating);
 
         SubscribeLocalEvent<MoonIllusionComponent, DamageChangedEvent>(OnIllusionDamage);
 
@@ -106,7 +125,105 @@ public sealed partial class HereticMoonSystem : SharedHereticMoonSystem
             return;
 
         Status.TryRemoveStatusEffect(ent, ent.Comp.MuteStatus);
-        RemCompDeferred<MoonLunaticComponent>(ent);
+
+        if (HasComp<MoonLunaticComponent>(ent))
+            RemCompDeferred<MoonLunaticComponent>(ent);
+    }
+
+    private void OnLunaticShutdown(Entity<MoonLunaticComponent> ent, ref ComponentShutdown args)
+    {
+        if (TerminatingOrDeleted(ent))
+            return;
+
+        if (TryComp<MoonConvertedComponent>(ent, out var converted) &&
+            converted.LifeStage < ComponentLifeStage.Stopping)
+            Status.TryRemoveStatusEffect(ent, ent.Comp.ConvertStatus);
+
+        foreach (var action in ent.Comp.AddedActions)
+        {
+            if (Exists(action))
+                _actions.RemoveAction(ent.Owner, action);
+        }
+
+        ent.Comp.AddedActions.Clear();
+
+        if (ent.Comp.HadFaction)
+        {
+            EnsureComp<NpcFactionMemberComponent>(ent.Owner);
+            _faction.ClearFactions(ent.Owner);
+            _faction.AddFactions(ent.Owner, ent.Comp.OriginalFactions);
+        }
+        else
+        {
+            RemComp<NpcFactionMemberComponent>(ent.Owner);
+        }
+
+        if (ent.Comp.AddedMinion)
+        {
+            var master = ent.Comp.Master;
+            if (TryComp<HereticMinionComponent>(ent, out var minion) && Exists(minion.BoundHeretic))
+                master = minion.BoundHeretic;
+
+            if (master is { } masterUid &&
+                Heretic.TryGetHereticComponent(masterUid, out var heretic, out var masterMind))
+            {
+                heretic.Minions.Remove(ent.Owner);
+                Dirty(masterMind, heretic);
+            }
+
+            if (!HasComp<GhoulComponent>(ent))
+                RemComp<HereticMinionComponent>(ent);
+        }
+
+        if (ent.Comp.AddedRole && _mind.TryGetMind(ent.Owner, out var mindId, out _))
+            _role.MindRemoveRole<MoonLunaticRoleComponent>(mindId);
+    }
+
+    private void OnLunaticGetBriefing(Entity<MoonLunaticRoleComponent> ent, ref GetBriefingEvent args)
+    {
+        var uid = args.Mind.Comp.OwnedEntity;
+        if (!TryComp<MoonLunaticComponent>(uid, out var lunatic))
+            return;
+
+        var start = Exists(lunatic.Master)
+            ? Loc.GetString("heretic-moon-lunatic-briefing", ("ent", Identity.Entity(lunatic.Master.Value, EntityManager)))
+            : Loc.GetString("heretic-moon-lunatic-briefing-noname");
+
+        args.Append(start);
+        args.Append(Loc.GetString("heretic-moon-lunatic-briefing-end"));
+    }
+
+    private void OnMasterMobStateChanged(Entity<MoonPassiveComponent> ent, ref MobStateChangedEvent args)
+    {
+        if (args.NewMobState == MobState.Dead)
+            ReleaseLunatics(ent.Owner);
+    }
+
+    private void OnMasterTerminating(Entity<MoonPassiveComponent> ent, ref EntityTerminatingEvent args)
+    {
+        ReleaseLunatics(ent.Owner);
+    }
+
+    private void ReleaseLunatics(EntityUid master)
+    {
+        _releasedLunatics.Clear();
+
+        var query = EntityQueryEnumerator<MoonLunaticComponent>();
+        while (query.MoveNext(out var uid, out var comp))
+        {
+            if (comp.Master == master ||
+                TryComp<HereticMinionComponent>(uid, out var minion) && minion.BoundHeretic == master)
+                _releasedLunatics.Add((uid, comp));
+        }
+
+        foreach (var lunatic in _releasedLunatics)
+        {
+            if (TerminatingOrDeleted(lunatic.Owner))
+                continue;
+
+            _popup.PopupEntity(Loc.GetString("heretic-moon-master-died"), lunatic.Owner, lunatic.Owner, PopupType.LargeCaution);
+            RemCompDeferred<MoonLunaticComponent>(lunatic.Owner);
+        }
     }
 
     private void OnMarkStartup(Entity<MoonMarkStatusComponent> ent, ref ComponentStartup args)
@@ -331,16 +448,65 @@ public sealed partial class HereticMoonSystem : SharedHereticMoonSystem
 
     public void ConvertToLunatic(EntityUid target, EntityUid master)
     {
-        var lunatic = EnsureComp<MoonLunaticComponent>(target);
+        if (Heretic.IsHereticOrGhoul(target))
+            return;
+
+        if (TryComp<MoonLunaticComponent>(target, out var existing))
+        {
+            Status.TryAddStatusEffectDuration(target, existing.ConvertStatus, existing.ConvertTime);
+            return;
+        }
+
+        if (TryComp<MoonLunaticComponent>(master, out var masterLunatic) && Exists(masterLunatic.Master))
+            master = masterLunatic.Master.Value;
+
+        var lunatic = AddComp<MoonLunaticComponent>(target);
         lunatic.Master = master;
-        Dirty(target, lunatic);
+
+        if (TryComp<NpcFactionMemberComponent>(target, out var factionComp))
+        {
+            lunatic.HadFaction = true;
+            lunatic.OriginalFactions = new HashSet<ProtoId<NpcFactionPrototype>>(factionComp.Factions);
+        }
+
+        EnsureComp<NpcFactionMemberComponent>(target);
+        _faction.ClearFactions(target);
+        _faction.AddFaction(target, lunatic.Faction);
+
+        if (!HasComp<HereticMinionComponent>(target))
+        {
+            var minion = AddComp<HereticMinionComponent>(target);
+            minion.BoundHeretic = master;
+            Dirty(target, minion);
+            lunatic.AddedMinion = true;
+        }
+
+        if (Heretic.TryGetHereticComponent(master, out var heretic, out var masterMind))
+        {
+            heretic.Minions.Add(target);
+            Dirty(masterMind, heretic);
+        }
+
+        if (_mind.TryGetMind(target, out var targetMindId, out var targetMind) &&
+            !_role.MindHasRole<MoonLunaticRoleComponent>(targetMindId))
+        {
+            var brief = Exists(master)
+                ? Loc.GetString("heretic-moon-lunatic-greeting", ("ent", Identity.Entity(master, EntityManager)))
+                : Loc.GetString("heretic-moon-lunatic-greeting-noname");
+            _antag.SendBriefing(target, brief, Color.MediumPurple, lunatic.BriefingSound);
+            _role.MindAddRole(targetMindId, lunatic.Role, targetMind);
+            lunatic.AddedRole = true;
+        }
 
         Status.TryAddStatusEffectDuration(target, lunatic.ConvertStatus, lunatic.ConvertTime);
 
         foreach (var action in lunatic.Actions)
         {
-            _actions.AddAction(target, action);
+            if (_actions.AddAction(target, action) is { } actionEnt)
+                lunatic.AddedActions.Add(actionEnt);
         }
+
+        Dirty(target, lunatic);
 
         if (lunatic.Gift is { } gift)
             Spawn(gift, Transform(target).Coordinates);

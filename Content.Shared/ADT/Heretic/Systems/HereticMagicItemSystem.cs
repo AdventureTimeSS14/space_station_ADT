@@ -1,5 +1,6 @@
 //
 
+using Content.Shared.ADT.Heretic.Components.Moon;
 using Content.Shared.ADT.Heretic.Systems;
 using Content.Shared.Examine;
 using Content.Shared.Hands;
@@ -29,7 +30,9 @@ public sealed class HereticMagicItemSystem : EntitySystem
 
     private void OnPickupAttempt(Entity<HereticMagicItemComponent> ent, ref GettingPickedUpAttemptEvent args)
     {
-        if (ent.Comp.BlockNonHereticPickup && !_heretic.IsHereticOrGhoul(args.User))
+        if (ent.Comp.BlockNonHereticPickup &&
+            !_heretic.IsHereticOrGhoul(args.User) &&
+            !HasComp<MoonLunaticComponent>(args.User))
             args.Cancel();
     }
 

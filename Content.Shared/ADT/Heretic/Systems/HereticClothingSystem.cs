@@ -1,6 +1,7 @@
 //
 
 using Content.Shared.ADT.Heretic.Components;
+using Content.Shared.ADT.Heretic.Components.Moon;
 using Content.Shared.ADT.Heretic.Systems;
 using Content.Shared.Inventory.Events;
 
@@ -28,6 +29,6 @@ public sealed class HereticClothingSystem : EntitySystem
 
     private bool IsTargetValid(EntityUid target)
     {
-        return _heretic.IsHereticOrGhoul(target); // ADT: no wizard in this build
+        return _heretic.IsHereticOrGhoul(target) || HasComp<MoonLunaticComponent>(target); // ADT: no wizard in this build
     }
 }

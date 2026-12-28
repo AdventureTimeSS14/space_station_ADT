@@ -6,6 +6,7 @@
       - ShowAntagIcons
       - Ghoul
       - Heretic
+      - MoonLunatic
   icon:
     sprite: /Textures/ADT/Interface/Misc/job_icons.rsi
     state: Ghoul
@@ -17,6 +18,7 @@
     components:
       - ShowAntagIcons
       - Ghoul
+      - MoonLunatic
   icon:
     sprite: /Textures/ADT/Interface/Misc/job_icons.rsi
     state: HereticMaster
