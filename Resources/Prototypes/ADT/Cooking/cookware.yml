@@ -69,6 +69,8 @@
   - type: Tag
     tags:
     - ADTPan
+  - type: MeleeWeapon
+    wideAnimationRotation: 90
 
 - type: entity
   parent: ADTBaseCookware
@@ -149,6 +151,13 @@
     id: cookware
     solution:
       maxVol: 80
+  - type: MeleeWeapon
+    wideAnimationRotation: 90
+    soundHit:
+      path: /Audio/ADT/Entities/metalcan_collide.ogg
+      params:
+        variation: 0.025
+        pitch: 0.5
 
 - type: entity
   parent: FoodBadRecipe
