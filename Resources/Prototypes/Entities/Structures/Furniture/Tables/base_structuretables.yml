@@ -60,6 +60,7 @@
         - TableMask
         layer:
         - TableLayer
+        - LowImpassable # ADT-Tweak
   # ADT-Tweak Start
   - type: Tag
     tags:
