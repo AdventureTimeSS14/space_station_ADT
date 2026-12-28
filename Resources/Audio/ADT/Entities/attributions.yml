@@ -71,3 +71,10 @@
   license: "CC0-1.0"
   copyright: "Original sound made by cb9382 on freesound.org, final edits by orange6775 (discord)"
   source: "https://freesound.org/people/cb9382/sounds/873899/"
+
+- files:
+  - kitchenutensil_pickup.ogg
+  - kitchenutensil_drop.ogg
+  license: "CC0-1.0"
+  copyright: "Original sound made by pbimal on freesound.org, final edits by orange6775 (discord)"
+  source: "https://freesound.org/people/pbimal/sounds/866186/"

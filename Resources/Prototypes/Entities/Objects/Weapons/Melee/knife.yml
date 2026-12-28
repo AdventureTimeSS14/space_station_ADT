@@ -26,6 +26,18 @@
     - Slicing
     useSound:
       path: /Audio/Items/Culinary/chop.ogg
+  #ADT-Tweak-Start
+  - type: EmitSoundOnPickup
+    sound:
+      path: /Audio/ADT/Entities/kitchenutensil_pickup.ogg
+      params:
+        variation: 0.025
+  - type: EmitSoundOnDrop
+    sound:
+      path: /Audio/ADT/Entities/kitchenutensil_drop.ogg
+      params:
+        variation: 0.025
+  #ADT-Tweak-End
 
 - type: entity
   parent: BaseKnife
