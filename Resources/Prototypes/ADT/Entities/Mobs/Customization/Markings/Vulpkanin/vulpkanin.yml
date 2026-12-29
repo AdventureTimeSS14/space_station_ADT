@@ -150,6 +150,10 @@
   id: ADTVulpkaninEyeGlow
   bodyPart: Eyes
   groupWhitelist: [Vulpkanin]
+  coloring:
+    default:
+      type:
+        !type:EyeColoring
   sprites:
     - sprite: ADT/Mobs/Customization/Vulpkanin/vulpkanin_head.rsi
       state: eyesglow

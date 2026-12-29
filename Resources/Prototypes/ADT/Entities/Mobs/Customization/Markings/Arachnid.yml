@@ -15,6 +15,10 @@
   groupWhitelist: [Arachnid]
   forcedColoring: false
   followSkinColor: false
+  coloring:
+    default:
+      type:
+        !type:EyeColoring
   sprites:
   - sprite: ADT/Mobs/Customization/Frontier/markingsbundle1.rsi 
     state: spidergloweyes
