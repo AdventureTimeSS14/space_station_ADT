@@ -34,8 +34,14 @@ public sealed partial class ChatUIController
     private void InitializeCustomEmotes()
     {
         (_customEmotesRaw, _customReplacementsRaw) = CustomEmoteStorage.Load(_resources, _serialization, _sawmill);
-        _customEmotes = CustomEmoteParser.Parse(_customEmotesRaw);
-        _customReplacements = CustomEmoteParser.ParseReplacements(_customReplacementsRaw);
+        ReparseCustomEmotes();
+    }
+
+    private void ReparseCustomEmotes()
+    {
+        var conflicts = CustomEmoteParser.FindConflicts(_customEmotesRaw, _customReplacementsRaw);
+        _customEmotes = CustomEmoteParser.Parse(_customEmotesRaw, conflicts);
+        _customReplacements = CustomEmoteParser.ParseReplacements(_customReplacementsRaw, conflicts);
     }
 
     public bool UpdateCustomEmotes(string newEmotes, string newReplacements)
@@ -50,8 +56,7 @@ public sealed partial class ChatUIController
             newEmotes,
             newReplacements);
 
-        _customEmotes = CustomEmoteParser.Parse(newEmotes);
-        _customReplacements = CustomEmoteParser.ParseReplacements(newReplacements);
+        ReparseCustomEmotes();
         return saved;
     }
 

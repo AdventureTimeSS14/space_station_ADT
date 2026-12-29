@@ -32,17 +32,40 @@ public static class CustomEmoteParser
         return parsed;
     }
 
-    public static List<(Regex Regex, string Value)> Parse(string raw)
+    public static List<(Regex Regex, string Value)> Parse(string raw, IReadOnlySet<string>? skip = null)
     {
-        return Build(raw, BuildTriggerRegex);
+        return Build(raw, BuildTriggerRegex, skip);
     }
 
-    public static List<(Regex Regex, string Value)> ParseReplacements(string raw)
+    public static List<(Regex Regex, string Value)> ParseReplacements(string raw, IReadOnlySet<string>? skip = null)
     {
-        return Build(raw, BuildReplacementRegex);
+        return Build(raw, BuildReplacementRegex, skip);
     }
 
-    private static List<(Regex Regex, string Value)> Build(string raw, Func<string, Regex> build)
+    /// <summary>
+    /// Триггеры, заданные и в эмоутах, и в автозаменах: автозамена сработала бы первой и съела бы эмоут,
+    /// поэтому такой триггер считается ошибочным в обоих списках и не применяется нигде.
+    /// </summary>
+    public static HashSet<string> FindConflicts(string emotes, string replacements)
+    {
+        var triggers = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        var conflicts = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
+        foreach (var (trigger, _) in ParseEntries(emotes))
+        {
+            triggers.Add(trigger);
+        }
+
+        foreach (var (trigger, _) in ParseEntries(replacements))
+        {
+            if (triggers.Contains(trigger))
+                conflicts.Add(trigger);
+        }
+
+        return conflicts;
+    }
+
+    private static List<(Regex Regex, string Value)> Build(string raw, Func<string, Regex> build, IReadOnlySet<string>? skip)
     {
         var result = new List<(Regex, string)>();
         var parsed = ParseEntries(raw);
@@ -51,6 +74,9 @@ public static class CustomEmoteParser
 
         foreach (var (trigger, value) in parsed)
         {
+            if (skip != null && skip.Contains(trigger))
+                continue;
+
             result.Add((build(trigger), value));
         }
 

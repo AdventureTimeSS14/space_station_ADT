@@ -43,9 +43,12 @@ public sealed partial class CustomEmotesWindow : FancyWindow
         var emotes = Rope.Collapse(EntriesEdit.TextRope);
         var replacements = Rope.Collapse(ReplacementsEdit.TextRope);
 
-        var valid = CustomEmoteParser.Parse(emotes).Count;
-        var validReplacements = CustomEmoteParser.ParseReplacements(replacements).Count;
-        var bad = CustomEmoteParser.CountInvalidLines(emotes) + CustomEmoteParser.CountInvalidLines(replacements);
+        var conflicts = CustomEmoteParser.FindConflicts(emotes, replacements);
+        var valid = CustomEmoteParser.Parse(emotes, conflicts).Count;
+        var validReplacements = CustomEmoteParser.ParseReplacements(replacements, conflicts).Count;
+        var bad = CustomEmoteParser.CountInvalidLines(emotes)
+            + CustomEmoteParser.CountInvalidLines(replacements)
+            + conflicts.Count * 2;
 
         StatusLabel.Text = bad == 0
             ? Loc.GetString("adt-custom-emotes-status",
