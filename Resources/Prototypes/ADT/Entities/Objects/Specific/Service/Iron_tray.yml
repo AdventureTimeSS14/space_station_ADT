@@ -25,6 +25,30 @@
         Blunt: 8
     soundHit:
       path: "/Audio/Weapons/smash.ogg"
+  - type: EmitSoundOnPickup
+    sound:
+      path: /Audio/ADT/Entities/utensilmetal_pickup.ogg
+      params:
+        variation: 0.025
+        pitch: 0.7
+  - type: EmitSoundOnDrop
+    sound:
+      path: /Audio/ADT/Entities/utensilmetal_drop.ogg
+      params:
+        variation: 0.025
+        pitch: 0.7
+  - type: EmitSoundOnLand
+    sound:
+      path: /Audio/ADT/Entities/utensilmetal_land.ogg
+      params:
+        variation: 0.025
+        pitch: 0.6
+  - type: EmitSoundOnCollide
+    sound:
+      path: /Audio/ADT/Entities/utensilmetal_drop.ogg
+      params:
+        variation: 0.025
+        pitch: 0.7
 
 - type: entity
   id: ADTAntagIronTray

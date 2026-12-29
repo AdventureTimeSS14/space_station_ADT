@@ -288,6 +288,20 @@
     inHandsMaxFillLevels: 2
   - type: FitsInDispenser
     solution: drink
+  #ADT-Tweak-Start
+  - type: EmitSoundOnPickup
+    sound:
+      path: /Audio/ADT/Entities/bottleglass_pickup.ogg
+      params:
+        volume: -1
+        variation: 0.025
+  - type: EmitSoundOnDrop
+    sound:
+      path: /Audio/ADT/Entities/bottleglass_drop.ogg
+      params:
+        volume: -5
+        variation: 0.025
+  #ADT-Tweak-End
 
 # Weird empty shakes
 

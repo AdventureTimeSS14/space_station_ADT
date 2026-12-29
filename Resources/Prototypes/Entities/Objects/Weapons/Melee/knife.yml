@@ -154,6 +154,12 @@
       params:
         pitch: 0.9
         variation: 0.025
+  - type: EmitSoundOnCollide
+    sound:
+      path: /Audio/ADT/Entities/utensilmetal_drop.ogg
+      params:
+        pitch: 0.9
+        variation: 0.025
   #ADT-Tweak-End
 
 - type: entity

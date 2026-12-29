@@ -67,3 +67,25 @@
     nameGeneration: food-sequence-skewer-gen
     contentSeparator: ", "
     allowHorizontalFlip: false
+  #ADT-Tweak-Start
+  - type: EmitSoundOnPickup
+    sound:
+      path: /Audio/ADT/Entities/utensilmetal_pickup.ogg
+      params:
+        variation: 0.025
+  - type: EmitSoundOnDrop
+    sound:
+      path: /Audio/ADT/Entities/utensilmetal_drop.ogg
+      params:
+        variation: 0.025
+  - type: EmitSoundOnLand
+    sound:
+      path: /Audio/ADT/Entities/utensilmetal_land.ogg
+      params:
+        variation: 0.025
+  - type: EmitSoundOnCollide
+    sound:
+      path: /Audio/ADT/Entities/utensilmetal_drop.ogg
+      params:
+        variation: 0.025
+  #ADT-Tweak-End

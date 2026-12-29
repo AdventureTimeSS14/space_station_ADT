@@ -82,6 +82,22 @@
   - type: PhysicalComposition
     materialComposition:
       Glass: 50
+  #ADT-Tweak-Start
+  - type: EmitSoundOnPickup
+    sound:
+      path: /Audio/ADT/Entities/utensilceramic_pickup.ogg
+      params:
+        variation: 0.025
+        volume: 1
+        pitch: 0.9
+  - type: EmitSoundOnDrop
+    sound:
+      path: /Audio/ADT/Entities/utensilceramic_drop.ogg
+      params:
+        variation: 0.025
+        volume: 1
+        pitch: 0.9
+  #ADT-Tweak-End
 
 - type: entity
   parent: BaseItem
@@ -142,6 +158,20 @@
   - type: PhysicalComposition
     materialComposition:
       Glass: 25
+  #ADT-Tweak-Start
+  - type: EmitSoundOnPickup
+    sound:
+      path: /Audio/ADT/Entities/utensilceramic_pickup.ogg
+      params:
+        variation: 0.025
+        volume: 1
+  - type: EmitSoundOnDrop
+    sound:
+      path: /Audio/ADT/Entities/utensilceramic_drop.ogg
+      params:
+        variation: 0.025
+        volume: 1
+  #ADT-Tweak-End
 
 - type: entity
   parent: FoodPlateTrash
@@ -236,6 +266,32 @@
     materialComposition:
       Steel: 50
   - type: SpaceGarbage
+  #ADT-Tweak-Start
+  - type: EmitSoundOnPickup
+    sound:
+      path: /Audio/ADT/Entities/utensilmetal_pickup.ogg
+      params:
+        pitch: 0.9
+        variation: 0.025
+  - type: EmitSoundOnDrop
+    sound:
+      path: /Audio/ADT/Entities/utensilmetal_drop.ogg
+      params:
+        pitch: 0.9
+        variation: 0.025
+  - type: EmitSoundOnLand
+    sound:
+      path: /Audio/ADT/Entities/utensilmetal_land.ogg
+      params:
+        pitch: 0.9
+        variation: 0.025
+  - type: EmitSoundOnCollide
+    sound:
+      path: /Audio/ADT/Entities/utensilmetal_drop.ogg
+      params:
+        pitch: 0.9
+        variation: 0.025
+  #ADT-Tweak-End
 
 # Muffin Tin
 
@@ -260,3 +316,25 @@
     materialComposition:
       Steel: 25
   - type: SpaceGarbage
+  #ADT-Tweak-Start
+  - type: EmitSoundOnPickup
+    sound:
+      path: /Audio/ADT/Entities/utensilmetal_pickup.ogg
+      params:
+        variation: 0.025
+  - type: EmitSoundOnDrop
+    sound:
+      path: /Audio/ADT/Entities/utensilmetal_drop.ogg
+      params:
+        variation: 0.025
+  - type: EmitSoundOnLand
+    sound:
+      path: /Audio/ADT/Entities/utensilmetal_land.ogg
+      params:
+        variation: 0.025
+  - type: EmitSoundOnCollide
+    sound:
+      path: /Audio/ADT/Entities/utensilmetal_drop.ogg
+      params:
+        variation: 0.025
+  #ADT-Tweak-End
