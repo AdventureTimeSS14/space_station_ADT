@@ -120,3 +120,15 @@
   license: "CC0-1.0"
   copyright: "Original sound made by OwlStorm on freesound.org, final edits by orange6775 (discord)"
   source: "https://freesound.org/people/OwlStorm/sounds/320141/"
+
+- files: ["bottleplastic_land.ogg"]
+  license: "CC-BY-NC-4.0"
+  copyright: "Original sound made by Rancidbulldog on freesound.org, final edits by orange6775 (discord)"
+  source: "https://freesound.org/people/Rancidbulldog/sounds/765387/"
+
+- files:
+  - bottleplastic_drop.ogg
+  - bottleplastic_pickup.ogg
+  license: "CC-BY-NC-4.0"
+  copyright: "Original sound made by Didi0508 on freesound.org, final edits by orange6775 (discord)"
+  source: "https://freesound.org/people/Didi0508/sounds/542087/"

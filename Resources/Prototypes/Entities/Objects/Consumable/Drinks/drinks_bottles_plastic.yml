@@ -8,10 +8,18 @@
     size: Normal
   - type: Openable
     sound:
-      collection: bottleOpenSounds
+      #ADT-Tweak-Start
+      path: /Audio/ADT/Items/bottleplastic_open.ogg
+      params:
+        variation: 0.025
+      #ADT-Tweak-End
     closeable: true
     closeSound:
-      collection: bottleCloseSounds
+      #ADT-Tweak-Start
+      path: /Audio/ADT/Items/bottleplastic_close.ogg
+      params:
+        variation: 0.025
+      #ADT-Tweak-End
   - type: Sprite
     sprite: Objects/Consumable/Drinks/generic_jug.rsi # fallback to generic plastic jug
   - type: TrashOnSolutionEmpty
@@ -19,6 +27,32 @@
   - type: Tag
     tags:
     - DrinkBottle # Needed to fit in the soda dispenser, needs a better name
+  #ADT-Tweak-Start
+  - type: EmitSoundOnPickup
+    sound:
+      path: /Audio/ADT/Entities/bottleplastic_pickup.ogg
+      params:
+        volume: 1
+        variation: 0.025
+  - type: EmitSoundOnDrop
+    sound:
+      path: /Audio/ADT/Entities/bottleplastic_drop.ogg
+      params:
+        volume: 1
+        variation: 0.025
+  - type: EmitSoundOnLand
+    sound:
+      path: /Audio/ADT/Entities/bottleplastic_land.ogg
+      params:
+        volume: 1
+        variation: 0.025
+  - type: EmitSoundOnCollide
+    sound:
+      path: /Audio/ADT/Entities/bottleplastic_drop.ogg
+      params:
+        volume: 1
+        variation: 0.025
+  #ADT-Tweak-End
 
 # Empty
 
@@ -54,6 +88,36 @@
     sprite: Objects/Consumable/Drinks/waterbottle.rsi # fallback
   - type: FitsInDispenser
     solution: drink
+  #ADT-Tweak-Start
+  - type: EmitSoundOnPickup
+    sound:
+      path: /Audio/ADT/Entities/bottleplastic_pickup.ogg
+      params:
+        pitch: 1.2
+        volume: 1
+        variation: 0.025
+  - type: EmitSoundOnDrop
+    sound:
+      path: /Audio/ADT/Entities/bottleplastic_drop.ogg
+      params:
+        pitch: 1.2
+        volume: 1
+        variation: 0.025
+  - type: EmitSoundOnLand
+    sound:
+      path: /Audio/ADT/Entities/bottleplastic_land.ogg
+      params:
+        pitch: 1.2
+        volume: 1
+        variation: 0.025
+  - type: EmitSoundOnCollide
+    sound:
+      path: /Audio/ADT/Entities/bottleplastic_drop.ogg
+      params:
+        pitch: 1.2
+        volume: 1
+        variation: 0.025
+  #ADT-Tweak-End
 
 # Empty
 

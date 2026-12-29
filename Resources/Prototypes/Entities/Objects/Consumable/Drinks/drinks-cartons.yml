@@ -5,10 +5,36 @@
   components:
   - type: Openable
     sound:
-      collection: bottleOpenSounds #Could use a new sound someday ¯\_(ツ)_/¯
+      #ADT-Tweak-Start
+      path: /Audio/ADT/Items/bottleplastic_close.ogg # Молоко не шипит при открытии :sob:
+      params:
+        variation: 0.025
+      #ADT-Tweak-End
     closeable: true
     closeSound:
-      collection: bottleCloseSounds
+  #ADT-Tweak-Start
+      path: /Audio/ADT/Items/bottleplastic_close.ogg
+      params:
+        variation: 0.025
+  - type: EmitSoundOnPickup
+    sound:
+      path: /Audio/ADT/Entities/bottleplastic_pickup.ogg
+      params:
+        volume: 1
+        variation: 0.025
+  - type: EmitSoundOnDrop
+    sound:
+      path: /Audio/ADT/Entities/bottleplastic_drop.ogg
+      params:
+        volume: 1
+        variation: 0.025
+  - type: EmitSoundOnCollide
+    sound:
+      path: /Audio/ADT/Entities/bottleplastic_drop.ogg
+      params:
+        volume: 1
+        variation: 0.025
+  #ADT-Tweak-End
 
 - type: entity
   abstract: true
