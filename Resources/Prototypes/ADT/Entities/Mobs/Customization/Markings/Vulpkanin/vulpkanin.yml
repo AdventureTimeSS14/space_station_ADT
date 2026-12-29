@@ -155,8 +155,8 @@
       type:
         !type:EyeColoring
   sprites:
-    - sprite: ADT/Mobs/Customization/Vulpkanin/vulpkanin_head.rsi
-      state: eyesglow
+    - sprite: Mobs/Species/Vulpkanin/parts.rsi
+      state: eyes
   shader: unshaded
 
 #- type: marking

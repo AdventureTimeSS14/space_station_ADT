@@ -1,7 +1,7 @@
 - type: marking
   id: ADTEyeGlow
   bodyPart: Eyes
-  groupWhitelist: [Human, Reptilian, Moth, Vox, Slime, Arachnid]
+  groupWhitelist: [Human, Reptilian, Slime]
   coloring:
     default:
       type:
@@ -22,6 +22,45 @@
   sprites:
   - sprite: Mobs/Customization/eyes.rsi
     state: diona
+  shader: unshaded
+
+- type: marking
+  id: ADTEyeGlowArachnid
+  bodyPart: Eyes
+  groupWhitelist: [Arachnid]
+  coloring:
+    default:
+      type:
+        !type:EyeColoring
+  sprites:
+  - sprite: Mobs/Species/Arachnid/parts.rsi
+    state: eyes
+  shader: unshaded
+
+- type: marking
+  id: ADTEyeGlowMoth
+  bodyPart: Eyes
+  groupWhitelist: [Moth]
+  coloring:
+    default:
+      type:
+        !type:EyeColoring
+  sprites:
+  - sprite: Mobs/Species/Moth/parts.rsi
+    state: eyes
+  shader: unshaded
+
+- type: marking
+  id: ADTEyeGlowVox
+  bodyPart: Eyes
+  groupWhitelist: [Vox]
+  coloring:
+    default:
+      type:
+        !type:EyeColoring
+  sprites:
+  - sprite: Mobs/Species/Vox/parts.rsi
+    state: eyes
   shader: unshaded
 
 - type: marking
