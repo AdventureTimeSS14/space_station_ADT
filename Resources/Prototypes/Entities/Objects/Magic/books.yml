@@ -18,6 +18,32 @@
     - type: Tag
       tags:
       - Spellbook
+    #ADT-Tweak-Start
+    - type: EmitSoundOnPickup
+      sound:
+        path: /Audio/ADT/Entities/book_pickup.ogg
+        params:
+          volume: -2
+          variation: 0.025
+    - type: EmitSoundOnDrop
+      sound:
+        path: /Audio/ADT/Entities/book_drop.ogg
+        params:
+          volume: -2
+          variation: 0.025
+    - type: EmitSoundOnLand
+      sound:
+        path: /Audio/ADT/Entities/book_pickup.ogg
+        params:
+          volume: -2
+          variation: 0.025
+    - type: EmitSoundOnCollide
+      sound:
+        path: /Audio/ADT/Entities/book_drop.ogg
+        params:
+          volume: -2
+          variation: 0.025
+    #ADT-Tweak-End
 
 # For the Wizard antagonist
 # Do not add discounts or price inflation

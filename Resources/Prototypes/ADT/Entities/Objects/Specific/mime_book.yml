@@ -18,3 +18,27 @@
       - id: Ash
       sound: 
         path: /Audio/Items/Lighters/lighter3.ogg
+    - type: EmitSoundOnPickup
+      sound:
+        path: /Audio/ADT/Entities/book_pickup.ogg
+        params:
+          volume: -2
+          variation: 0.025
+    - type: EmitSoundOnDrop
+      sound:
+        path: /Audio/ADT/Entities/book_drop.ogg
+        params:
+          volume: -2
+          variation: 0.025
+    - type: EmitSoundOnLand
+      sound:
+        path: /Audio/ADT/Entities/book_pickup.ogg
+        params:
+          volume: -2
+          variation: 0.025
+    - type: EmitSoundOnCollide
+      sound:
+        path: /Audio/ADT/Entities/book_drop.ogg
+        params:
+          volume: -2
+          variation: 0.025

@@ -132,3 +132,10 @@
   license: "CC-BY-NC-4.0"
   copyright: "Original sound made by Didi0508 on freesound.org, final edits by orange6775 (discord)"
   source: "https://freesound.org/people/Didi0508/sounds/542087/"
+
+- files:
+  - book_drop.ogg
+  - book_pickup.ogg
+  license: "CC0-1.0"
+  copyright: "Original sound made by eZZin on freesound.org, final edits by orange6775 (discord)"
+  source: "https://freesound.org/people/eZZin/sounds/641757/"
