@@ -4,28 +4,9 @@
   roundstart: true
   priority: 2
   parent: BaseVocalLanguage
-  speech: !type:Generic
-    obfuscateSyllables: true
-    replacement:
-    - бла
-    - бла
-    - бла
-    - динг-донг
-    - динг
-    - донг
-    - жиббер-жаббер
-    - жуббр
-    - бле
-    - зиппти
-    - зуп
-    - виббл
-    - воббл
-    - виггл
-    - яда
-    - мех
-    - нех
-    - нах
-    - вах
+  speech: !type:GrammarTemplateObfuscation
+    lexiconPath: /ADT/Languages/galactic_lexicon.json
+    useRoundSeed: true
 
 # Spoken by moths.
 - type: language
@@ -102,59 +83,11 @@
   roundstart: true
   uiColor: "#ff78e8"
   parent: BaseVocalLanguage
-  speech: !type:Generic
-    obfuscateSyllables: true
+  speech: !type:GrammarTemplateObfuscation
+    lexiconPath: /ADT/Languages/neko_lexicon.json
+    useRoundSeed: true
     color: "#ff78e8"
     whisperColor: "#c280b7"
-    replacement:
-    - неко
-    - нян
-    - мими
-    - ми
-    - мофу
-    - фува
-    - кьяя
-    - кавай
-    - пока
-    - муня
-    - пуни
-    - мунью
-    - уфуфу
-    - ича
-    - доки
-    - кьюн
-    - кусу
-    - ня
-    - няя
-    - десу
-    - кис
-    - ама
-    - чуу
-    - бака
-    - хево
-    - буп
-    - гато
-    - кит
-    - сюн
-    - йори
-    - соу
-    - бака
-    - чан
-    - сан
-    - кун
-    - махо
-    - йатта
-    - сукки
-    - усаги
-    - домо
-    - ори
-    - ува
-    - заазаа
-    - шику
-    - пуру
-    - ира
-    - хето
-    - етто
     font: CarloMelowSans
     fontSize: 14
 
@@ -444,28 +377,11 @@
   roundstart: true
   uiColor: "#00fc65"
   parent: BaseVocalLanguage
-  speech: !type:Generic
-    obfuscateSyllables: true
+  speech: !type:GrammarTemplateObfuscation
+    lexiconPath: /ADT/Languages/sol_lexicon.json
+    useRoundSeed: true
     color: "#00fc65"
     whisperColor: "#6db389"
-    replacement:
-    - тао
-    - ши
-    - тзу
-    - йи
-    - ком
-    - би
-    - ис
-    - я
-    - оп
-    - ви
-    - эд
-    - лек
-    - мо
-    - кле
-    - те
-    - дис
-    - ее
 
 # Borgs
 - type: language
@@ -870,11 +786,11 @@
   roundstart: true
   uiColor: "#ff1212"
   parent: BaseVocalLanguage
-  speech: !type:Generic
-    obfuscateSyllables: true
+  speech: !type:GrammarTemplateObfuscation
+    lexiconPath: /ADT/Languages/neorussian_lexicon.json
+    useRoundSeed: true
     color: "#ff1212"
     whisperColor: "#d65858"
-    replacement: [ "день","бар","бота","век","тво","слов","слав","сен","доп","вах","лах","глоз","ет","нет","да","глав","глаз","нец","думат","зат","моч","боз","коми","врад","враде","тай","бли","ау","нов","ливн","толп","глаз","глиз","уй","евт","дат","ботат","нев","новый","взи","нов","шо","обш","даски","ки","овский","ская","биб","киев","студен","вар","бул","вян","цион","вая","мяу","гино","воло","олам","мити","нино","менов","перов","одаски","тров","ники","ивано","дотсов","сокол","упа","первом","шел","тизан","чка","таган","добрый","окт","бода","вета","иди","сук","блят","хуй","на","иди","лички","каса","линка","толи","анатов","вич","веч","вуч","той","ка","вод" ]
 
 # Clown language
 - type: language
@@ -917,33 +833,8 @@
   roundstart: true
   uiColor: "#FFF575"
   parent: BaseVocalLanguage
-  speech: !type:Generic
-    obfuscateSyllables: true
+  speech: !type:GrammarTemplateObfuscation
+    lexiconPath: /ADT/Languages/elysian_lexicon.json
+    useRoundSeed: true
     color: "#FFF575"
     whisperColor: "#d1f069"
-    replacement:
-    - ja
-    - ne
-    - in
-    - er
-    - sie
-    - ber
-    - flu
-    - en
-    - hi
-    - ge
-    - im
-    - i
-    - und
-    - mir
-    - ka
-    - die
-    - zah
-    - den
-    - ble
-    - ie
-    - vi
-    - aus
-    - das
-    - son
-    - mal
