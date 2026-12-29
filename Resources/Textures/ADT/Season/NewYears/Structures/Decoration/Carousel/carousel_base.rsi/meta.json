@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Sprited by Inconnu(discord: inconnu1337)",
+  "size": {
+    "x": 300,
+    "y": 320
+  },
+  "states": [
+    {
+      "name": "base"
+    },
+    {
+      "name": "lights"
+    },
+    {
+      "name": "lights_ride",
+      "delays": [
+        [
+          0.35,
+          0.35
+        ]
+      ]
+    }
+  ]
+}
