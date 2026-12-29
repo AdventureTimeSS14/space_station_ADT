@@ -42,10 +42,6 @@ public static class CustomEmoteParser
         return Build(raw, BuildReplacementRegex, skip);
     }
 
-    /// <summary>
-    /// Триггеры, заданные и в эмоутах, и в автозаменах: автозамена сработала бы первой и съела бы эмоут,
-    /// поэтому такой триггер считается ошибочным в обоих списках и не применяется нигде.
-    /// </summary>
     public static HashSet<string> FindConflicts(string emotes, string replacements)
     {
         var triggers = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
@@ -108,10 +104,6 @@ public static class CustomEmoteParser
             RegexOptions.RightToLeft | RegexOptions.IgnoreCase);
     }
 
-    /// <summary>
-    /// В отличие от <see cref="BuildTriggerRegex"/> не съедает соседние пробелы и знаки препинания:
-    /// триггер подменяется на месте.
-    /// </summary>
     public static Regex BuildReplacementRegex(string trigger)
     {
         return new Regex(
@@ -119,10 +111,6 @@ public static class CustomEmoteParser
             RegexOptions.IgnoreCase);
     }
 
-    /// <summary>
-    /// Префикс канала остаётся в тексте для Рядом и Радио, поэтому автозамены к нему не применяются:
-    /// иначе короткий триггер съест ключ канала.
-    /// </summary>
     public static int BodyStart(ChatSelectChannel channel, string text)
     {
         if (text.Length == 0)
