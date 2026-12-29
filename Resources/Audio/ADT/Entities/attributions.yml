@@ -110,3 +110,13 @@
   license: "CC0-1.0"
   copyright: "Original sound made by OwlStorm on freesound.org, final edits by orange6775 (discord)"
   source: "https://freesound.org/people/OwlStorm/sounds/209008/"
+
+- files: ["clothing_drop.ogg"]
+  license: "CC0-1.0"
+  copyright: "Original sound made by OwlStorm on freesound.org, final edits by orange6775 (discord)"
+  source: "https://freesound.org/people/OwlStorm/sounds/320144/"
+
+- files: ["clothing_pickup.ogg"]
+  license: "CC0-1.0"
+  copyright: "Original sound made by OwlStorm on freesound.org, final edits by orange6775 (discord)"
+  source: "https://freesound.org/people/OwlStorm/sounds/320141/"
