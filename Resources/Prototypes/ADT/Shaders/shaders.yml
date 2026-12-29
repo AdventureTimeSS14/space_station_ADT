@@ -121,6 +121,8 @@
     HeatBoost: 1.15
     DetailPower: 0.75
     NoiseStrength: 0.12
+    displacementSize: 127
+    useDisplacement: 0
 
 - type: shader
   id: ADTLightHighlightShader
@@ -129,6 +131,8 @@
   params:
     MinBrightness: 0.45
     Saturation: 1.0
+    displacementSize: 127
+    useDisplacement: 0
 
 - type: shader
   id: ADTThermalGasVisibilityShader
