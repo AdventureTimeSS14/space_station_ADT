@@ -289,7 +289,7 @@ public sealed partial class ADTAutopsyScannerSystem : EntitySystem
             if (kind.ShowHits)
                 AppendField(text, "adt-autopsy-field-hits", wound.Hits.ToString());
 
-            AppendField(text, "adt-autopsy-field-last-hit", wound.LastHit.ToString(@"hh\:mm"));
+            AppendField(text, "adt-autopsy-field-last-hit", wound.LastHit.ToString(@"hh\:mm\:ss"));
             AppendField(text, "adt-autopsy-field-damage", string.Join(", ", wound.DamageTypes.Select(x => ProtoMan.Index(x).LocalizedName)));
 
             if (wound.Variants.Count > 0)

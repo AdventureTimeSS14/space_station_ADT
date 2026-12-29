@@ -73,7 +73,7 @@ public sealed partial class ADTAutopsyScannerWindow : FancyWindow
         if (kind.ShowHits)
             AddField(card, "adt-autopsy-field-hits", wound.Hits.ToString());
 
-        AddField(card, "adt-autopsy-field-last-hit", wound.LastHit.ToString(@"hh\:mm"));
+        AddField(card, "adt-autopsy-field-last-hit", wound.LastHit.ToString(@"hh\:mm\:ss"));
         AddField(card, "adt-autopsy-field-damage", string.Join(", ", wound.DamageTypes.Select(x => _prototype.Index(x).LocalizedName).ToArray()));
 
         if (wound.Variants.Count > 0)
