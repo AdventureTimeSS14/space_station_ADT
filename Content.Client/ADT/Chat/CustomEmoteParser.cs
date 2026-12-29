@@ -166,9 +166,9 @@ public static class CustomEmoteParser
 
         foreach (var (regex, value) in entries)
         {
-            var length = prefix.Length + body.Length;
+            long length = prefix.Length + body.Length;
 
-            foreach (var match in regex.EnumerateMatches(body))
+            foreach (Match match in regex.Matches(body))
             {
                 length += value.Length - match.Length;
             }
