@@ -46,10 +46,10 @@ public sealed partial class ADTCarouselComponent : Component
     [DataField]
     public SoundSpecifier? LeverSound;
 
-    [ViewVariables]
+    [DataField]
     public EntityUid? DeckEntity;
 
-    [ViewVariables]
+    [DataField]
     public EntityUid? CenterEntity;
 
     [ViewVariables]

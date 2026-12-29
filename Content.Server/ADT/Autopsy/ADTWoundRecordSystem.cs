@@ -89,9 +89,11 @@ public sealed partial class ADTWoundRecordSystem : EntitySystem
 
         if (ent.Comp.PendingHit is { } pending)
         {
-            ent.Comp.PendingHit = null;
+            var expired = pending.Tick != _timing.CurTick;
+            if (expired || pending.Origin == origin)
+                ent.Comp.PendingHit = null;
 
-            if (pending.Tick == _timing.CurTick && pending.Origin == origin)
+            if (!expired && pending.Origin == origin)
             {
                 source = pending.Source;
                 weapon = pending.Weapon;
