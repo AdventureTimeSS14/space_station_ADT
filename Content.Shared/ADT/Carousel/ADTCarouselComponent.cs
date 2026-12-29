@@ -29,7 +29,7 @@ public sealed partial class ADTCarouselComponent : Component
     public Angle Acceleration = Angle.FromDegrees(5);
 
     [DataField]
-    public TimeSpan RideTime = TimeSpan.FromSeconds(60);
+    public TimeSpan? RideTime;
 
     [DataField]
     public TimeSpan ToggleDelay = TimeSpan.FromSeconds(3);
@@ -62,7 +62,7 @@ public sealed partial class ADTCarouselComponent : Component
     public Angle Speed;
 
     [ViewVariables]
-    public TimeSpan RideEnd;
+    public TimeSpan? RideEnd;
 
     [ViewVariables]
     public TimeSpan NextToggle;

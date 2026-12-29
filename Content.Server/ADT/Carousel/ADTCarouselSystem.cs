@@ -176,7 +176,7 @@ public sealed partial class ADTCarouselSystem : EntitySystem
         {
             ent.Comp.Speed = new Angle(Math.Min(ent.Comp.Speed.Theta + change, ent.Comp.MaxSpeed.Theta));
 
-            if (_timing.CurTime >= ent.Comp.RideEnd)
+            if (ent.Comp.RideEnd is { } rideEnd && _timing.CurTime >= rideEnd)
                 StopRide(ent);
         }
         else

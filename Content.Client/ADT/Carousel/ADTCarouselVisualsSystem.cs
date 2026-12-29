@@ -13,8 +13,7 @@ public sealed partial class ADTCarouselVisualsSystem : EntitySystem
     [Dependency] private SpriteSystem _sprite = default!;
     [Dependency] private TransformSystem _transform = default!;
 
-    private Dictionary<EntityUid, RiderVisualState> _riders = new();
-    private Dictionary<EntityUid, RiderVisualState> _nextRiders = new();
+    private readonly Dictionary<EntityUid, RiderVisualState> _riders = new();
 
     public override void Initialize()
     {
@@ -46,15 +45,12 @@ public sealed partial class ADTCarouselVisualsSystem : EntitySystem
             var riders = strap.BuckledEntities;
             foreach (var rider in riders)
             {
-                UpdateRider(rider, seat.RiderOffset + bob, sprite.DirectionOverride, screenRotation);
+                ShiftRider(rider, seat.RiderOffset + bob, sprite.DirectionOverride, screenRotation);
             }
         }
-
-        RestoreRiders();
-        (_riders, _nextRiders) = (_nextRiders, _riders);
     }
 
-    private void UpdateRider(EntityUid rider, Vector2 offset, Direction facing, Angle screenRotation)
+    private void ShiftRider(EntityUid rider, Vector2 offset, Direction facing, Angle screenRotation)
     {
         if (!TryComp<SpriteComponent>(rider, out var sprite))
             return;
@@ -62,26 +58,24 @@ public sealed partial class ADTCarouselVisualsSystem : EntitySystem
         if (!sprite.NoRotation)
             offset = (-screenRotation).RotateVec(offset);
 
-        var hadState = _riders.Remove(rider, out var state);
-        var original = hadState && sprite.Offset == state.Applied
-            ? state.Original
-            : sprite.Offset;
+        if (_riders.ContainsKey(rider))
+            return;
 
+        var original = sprite.Offset;
         var applied = original + offset;
-        if (sprite.Offset != applied)
-            _sprite.SetOffset((rider, sprite), applied);
+        _sprite.SetOffset((rider, sprite), applied);
 
-        var hadOverride = hadState ? state.HadOverride : sprite.EnableDirectionOverride;
+        var hadOverride = sprite.EnableDirectionOverride;
         if (!hadOverride)
         {
             sprite.DirectionOverride = facing;
             sprite.EnableDirectionOverride = true;
         }
 
-        _nextRiders[rider] = new RiderVisualState(original, applied, hadOverride);
+        _riders[rider] = new RiderVisualState(original, applied, hadOverride);
     }
 
-    private void RestoreRiders()
+    public void RestoreRiders()
     {
         foreach (var (rider, state) in _riders)
         {
