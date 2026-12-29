@@ -1,0 +1,39 @@
+<controls:FancyWindow
+    xmlns="https://spacestation14.io"
+    xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+    Title="{Loc 'adt-autopsy-scanner-window-title'}"
+    MinSize="420 320"
+    SetSize="520 560">
+    <BoxContainer Orientation="Vertical" Margin="8" SeparationOverride="6">
+        <BoxContainer Orientation="Horizontal" SeparationOverride="4">
+            <Button Name="PrintReportButton"
+                    Access="Public"
+                    HorizontalExpand="True"
+                    Disabled="True"
+                    Text="{Loc 'adt-autopsy-scanner-print-report'}"/>
+            <Button Name="PrintFormButton"
+                    Access="Public"
+                    HorizontalExpand="True"
+                    Text="{Loc 'adt-autopsy-scanner-print-form'}"/>
+            <Button Name="ClearButton"
+                    Access="Public"
+                    HorizontalExpand="True"
+                    Disabled="True"
+                    Text="{Loc 'adt-autopsy-scanner-clear'}"/>
+        </BoxContainer>
+        <Label Name="NoDataLabel"
+               Align="Center"
+               VerticalExpand="True"
+               Text="{Loc 'adt-autopsy-scanner-no-data'}"/>
+        <ScrollContainer Name="ReportScroll"
+                         HScrollEnabled="False"
+                         HorizontalExpand="True"
+                         VerticalExpand="True"
+                         Visible="False">
+            <BoxContainer Name="ReportContainer"
+                          Orientation="Vertical"
+                          HorizontalExpand="True"
+                          SeparationOverride="6"/>
+        </ScrollContainer>
+    </BoxContainer>
+</controls:FancyWindow>

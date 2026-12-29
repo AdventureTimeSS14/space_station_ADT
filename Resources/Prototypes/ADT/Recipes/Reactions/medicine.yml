@@ -93,15 +93,11 @@
 
 - type: reaction
   id: ADTFormalin
-  minTemp: 370
   reactants:
+    ADTFormaldehyde:
+      amount: 1
     Water:
       amount: 2
-    Vinegar: #тут не совсем должен быть уксус, а формальдегит. Но в таком случае придётся делать ещё один препарат от гниения.
-      amount: 1
-    Iron:
-      amount: 1
-      catalyst: true
   products:
     ADTFormalin: 3
 
