@@ -148,7 +148,7 @@
 
 - type: marking
   id: ADTVulpkaninEyeGlow
-  bodyPart: LLeg
+  bodyPart: Eyes
   groupWhitelist: [Vulpkanin]
   sprites:
     - sprite: ADT/Mobs/Customization/Vulpkanin/vulpkanin_head.rsi
