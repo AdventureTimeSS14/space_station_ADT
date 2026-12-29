@@ -1,5 +1,5 @@
-adt-custom-emotes-open = Свои эмоуты…
-adt-custom-emotes-title = Свои эмоуты
+adt-custom-emotes-open = Свои замены…
+adt-custom-emotes-title = Свои замены
 adt-custom-emotes-apply = Применить
 adt-custom-emotes-hint =
     Одна замена на строку, в формате "триггер=значение".
