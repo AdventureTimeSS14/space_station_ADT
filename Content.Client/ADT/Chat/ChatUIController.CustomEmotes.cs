@@ -83,10 +83,20 @@ public sealed partial class ChatUIController
         if (_customReplacements.Count == 0 || (channel & ReplacementChannels) == 0)
             return text;
 
-        return CustomEmoteParser.ApplyReplacements(
+        var result = CustomEmoteParser.ApplyReplacements(
             _customReplacements,
             text,
-            CustomEmoteParser.BodyStart(channel, text));
+            CustomEmoteParser.BodyStart(channel, text),
+            MaxMessageLength);
+
+        if (channel != ChatSelectChannel.Radio
+            && !result.StartsWith(SharedChatSystem.LocalPrefix)
+            && TryGetRadioChannel(result, out _))
+        {
+            return text;
+        }
+
+        return result;
     }
 
     private bool TrySendCustomEmote(ChatBox box, ChatSelectChannel channel, string text)

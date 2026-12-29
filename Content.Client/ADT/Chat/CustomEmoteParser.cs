@@ -94,6 +94,19 @@ public static class CustomEmoteParser
         return bad;
     }
 
+    public static int CountConflictLines(string raw, IReadOnlySet<string> conflicts)
+    {
+        var count = 0;
+
+        foreach (var (trigger, _) in ParseEntries(raw))
+        {
+            if (conflicts.Contains(trigger))
+                count++;
+        }
+
+        return count;
+    }
+
     public static Regex BuildTriggerRegex(string trigger)
     {
         var escaped = Regex.Escape(trigger);
@@ -132,7 +145,8 @@ public static class CustomEmoteParser
     public static string ApplyReplacements(
         IReadOnlyList<(Regex Regex, string Value)> entries,
         string text,
-        int start = 0)
+        int start = 0,
+        int maxLength = int.MaxValue)
     {
         if (entries.Count == 0 || start >= text.Length)
             return text;
@@ -143,6 +157,9 @@ public static class CustomEmoteParser
         foreach (var (regex, value) in entries)
         {
             body = regex.Replace(body, value.Replace("$", "$$"));
+
+            if (prefix.Length + body.Length > maxLength)
+                break;
         }
 
         return prefix + body;

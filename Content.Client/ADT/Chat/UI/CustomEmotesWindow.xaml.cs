@@ -48,7 +48,8 @@ public sealed partial class CustomEmotesWindow : FancyWindow
         var validReplacements = CustomEmoteParser.ParseReplacements(replacements, conflicts).Count;
         var bad = CustomEmoteParser.CountInvalidLines(emotes)
             + CustomEmoteParser.CountInvalidLines(replacements)
-            + conflicts.Count * 2;
+            + CustomEmoteParser.CountConflictLines(emotes, conflicts)
+            + CustomEmoteParser.CountConflictLines(replacements, conflicts);
 
         StatusLabel.Text = bad == 0
             ? Loc.GetString("adt-custom-emotes-status",
