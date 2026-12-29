@@ -78,25 +78,17 @@ public sealed partial class ChatUIController
         _customEmotesWindow.OpenCentered();
     }
 
-    private string ApplyCustomReplacements(ChatSelectChannel channel, string text)
+    private bool ApplyCustomReplacements(ChatSelectChannel channel, ref string text)
     {
         if (_customReplacements.Count == 0 || (channel & ReplacementChannels) == 0)
-            return text;
+            return true;
 
-        var result = CustomEmoteParser.ApplyReplacements(
+        return CustomEmoteParser.TryApplyReplacements(
             _customReplacements,
             text,
             CustomEmoteParser.BodyStart(channel, text),
-            MaxMessageLength);
-
-        if (channel != ChatSelectChannel.Radio
-            && !result.StartsWith(SharedChatSystem.LocalPrefix)
-            && TryGetRadioChannel(result, out _))
-        {
-            return text;
-        }
-
-        return result;
+            MaxMessageLength,
+            out text);
     }
 
     private bool TrySendCustomEmote(ChatBox box, ChatSelectChannel channel, string text)

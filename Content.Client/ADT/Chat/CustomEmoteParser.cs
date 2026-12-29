@@ -10,6 +10,22 @@ public static class CustomEmoteParser
 {
     private const char Separator = '=';
 
+    private static readonly char[] ChatPrefixes =
+    {
+        SharedChatSystem.RadioCommonPrefix,
+        SharedChatSystem.RadioChannelPrefix,
+        SharedChatSystem.RadioChannelAltPrefix,
+        SharedChatSystem.LocalPrefix,
+        SharedChatSystem.ConsolePrefix,
+        SharedChatSystem.DeadPrefix,
+        SharedChatSystem.LOOCPrefix,
+        SharedChatSystem.OOCPrefix,
+        SharedChatSystem.EmotesPrefix,
+        SharedChatSystem.EmotesAltPrefix,
+        SharedChatSystem.AdminPrefix,
+        SharedChatSystem.WhisperPrefix,
+    };
+
     public static List<(string Trigger, string Emote)> ParseEntries(string raw)
     {
         var parsed = new List<(string Trigger, string Emote)>();
@@ -23,7 +39,7 @@ public static class CustomEmoteParser
             var trigger = line[..sep].Trim();
             var emote = line[(sep + 1)..].Trim();
 
-            if (trigger.Length == 0 || emote.Length == 0)
+            if (trigger.Length == 0 || emote.Length == 0 || Array.IndexOf(ChatPrefixes, emote[0]) >= 0)
                 continue;
 
             parsed.Add((trigger, emote));
@@ -81,17 +97,8 @@ public static class CustomEmoteParser
 
     public static int CountInvalidLines(string raw)
     {
-        var bad = 0;
-
-        foreach (var line in raw.Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
-        {
-            var sep = line.IndexOf(Separator);
-
-            if (sep <= 0 || sep == line.Length - 1 || line[(sep + 1)..].Trim().Length == 0)
-                bad++;
-        }
-
-        return bad;
+        return raw.Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries).Length
+            - ParseEntries(raw).Count;
     }
 
     public static int CountConflictLines(string raw, IReadOnlySet<string> conflicts)
@@ -142,27 +149,38 @@ public static class CustomEmoteParser
         return 0;
     }
 
-    public static string ApplyReplacements(
+    public static bool TryApplyReplacements(
         IReadOnlyList<(Regex Regex, string Value)> entries,
         string text,
-        int start = 0,
-        int maxLength = int.MaxValue)
+        int start,
+        int maxLength,
+        out string result)
     {
+        result = text;
+
         if (entries.Count == 0 || start >= text.Length)
-            return text;
+            return true;
 
         var prefix = text[..start];
         var body = text[start..];
 
         foreach (var (regex, value) in entries)
         {
-            body = regex.Replace(body, value.Replace("$", "$$"));
+            var length = prefix.Length + body.Length;
 
-            if (prefix.Length + body.Length > maxLength)
-                break;
+            foreach (var match in regex.EnumerateMatches(body))
+            {
+                length += value.Length - match.Length;
+            }
+
+            if (length > maxLength)
+                return false;
+
+            body = regex.Replace(body, value.Replace("$", "$$"));
         }
 
-        return prefix + body;
+        result = prefix + body;
+        return true;
     }
 
     public static bool TryApply(

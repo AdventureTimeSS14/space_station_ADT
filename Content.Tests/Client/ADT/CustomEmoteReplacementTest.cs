@@ -11,7 +11,14 @@ public sealed class CustomEmoteReplacementTest
     private static string Apply(string entries, string text, ChatSelectChannel channel = ChatSelectChannel.Local)
     {
         var parsed = CustomEmoteParser.ParseReplacements(entries);
-        return CustomEmoteParser.ApplyReplacements(parsed, text, CustomEmoteParser.BodyStart(channel, text));
+        CustomEmoteParser.TryApplyReplacements(
+            parsed,
+            text,
+            CustomEmoteParser.BodyStart(channel, text),
+            int.MaxValue,
+            out var result);
+
+        return result;
     }
 
     [Test]
