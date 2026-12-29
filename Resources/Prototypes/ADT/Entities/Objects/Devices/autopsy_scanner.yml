@@ -33,9 +33,6 @@
     - Oxygen
     - Nitrogen
     - CarbonDioxide
-  - type: GuideHelp
-    guides:
-    - ADTPathologist
 
 - type: entity
   parent: Paper
