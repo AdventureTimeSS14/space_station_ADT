@@ -342,8 +342,6 @@ construction-desc-barrel-wooden-open = Открытая деревянная б�
 construction-desc-barrel-metal-open = Открытая металлическая бочка, которую можно наполнить химикатами.
 construction-desc-barrel-rad-open = Открытая радиоактивная бочка, которую можно наполнить опасными материалами.
 
-construction-wall-diagonal = диагональная стена
-construction-wall-reinforced-diagonal = диагональная укреплённая стена
 construction-name-snowman = снеговик
 construction-desc-snowman = Обычный снеговик.
 construction-name-snowman-small = маленький снеговик

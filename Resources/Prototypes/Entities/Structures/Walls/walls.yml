@@ -682,11 +682,6 @@
         acts: ["Destruction"]
   - type: RadiationBlocker
     resistance: 5
-#ADT-TWEAK
-  - type: Construction
-    graph: Girder
-    node: reinforcedWallDiagonal
-#ADT-TWEAK
 
 # Riveting
 - type: entity
@@ -973,11 +968,6 @@
           collection: MetalSlam
       - !type:DoActsBehavior
         acts: ["Destruction"]
-#ADT-TWEAK
-  - type: Construction
-    graph: Girder
-    node: wallDiagonal
-#ADT-TWEAK
 
 - type: entity
   parent: WallSolid
