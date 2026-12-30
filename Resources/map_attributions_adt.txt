@@ -5,7 +5,7 @@
   authors: 
 
 - files: ["ADTMaps/ADTStations/adt_bagel.yml"]
-  authors: 
+  authors: Blenik
 
 - files: ["ADTMaps/ADTStations/adt_barratry.yml"]
   authors: 
@@ -29,7 +29,7 @@
   authors: 
 
 - files: ["ADTMaps/ADTStations/adt_gemini.yml"]
-  authors: 
+  authors: error_fghc
 
 - files: ["ADTMaps/ADTStations/adt_kerberos.yml"]
   authors: 
@@ -56,16 +56,16 @@
   authors: 
 
 - files: ["ADTMaps/ADTStations/adt_saltern.yml"]
-  authors: 
+  authors: patrioter
 
 - files: ["ADTMaps/ADTStations/adt_silly.yml"]
   authors: 
 
 - files: ["ADTMaps/ADTStations/adt_sphere.yml"]
-  authors: 
+  authors: patrioter
 
 - files: ["ADTMaps/ADTStations/adt_train.yml"]
   authors: 
 
 - files: ["ADTMaps/ADTStations/adt_triumph.yml"]
-  authors: 
+  authors: error_fghc
