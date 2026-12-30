@@ -9,6 +9,10 @@
         children:
           # - id: BoxSurvivalMedical
         - id: BodyBagFolded
+        - id: ADTAutopsyScanner
+        - id: ADTFormalinBottle
+        - id: ADTSmallSyringe
+        - id: ADTReagentAnalyzer
           # До добавления слота носков- id: ADTFootTag
 - type: entity
   categories: [ HideSpawnMenu ]

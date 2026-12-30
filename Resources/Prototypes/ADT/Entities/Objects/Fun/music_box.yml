@@ -1,0 +1,55 @@
+- type: entity
+  parent: BaseItem
+  id: ADTMusicBox
+  name: music box
+  description: music box
+  components:
+  - type: Sprite
+    sprite: ADT/Objects/Fun/music_box.rsi
+    scale: 0.45, 0.45
+    layers:
+    - state: icon
+      map: ["enum.ToggleableVisuals.Layer"]
+  - type: Item
+    sprite: ADT/Objects/Fun/music_box.rsi
+    size: Small
+    inhandVisuals:
+      left:
+      - state: inhand-left
+      right:
+      - state: inhand-right
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.ToggleableVisuals.Enabled:
+        enum.ToggleableVisuals.Layer:
+          True: { state: active }
+          False: { state: icon }
+  - type: ItemToggle
+    onUse: false
+    onActivate: false
+    soundActivate:
+      path: /Audio/ADT/Items/MusicBox/music_box.ogg
+      params:
+        volume: -7
+        maxDistance: 8
+  - type: ItemTogglePointLight
+  - type: PointLight
+    enabled: false
+    radius: 1.5
+    energy: 0.8
+    color: "#FFD27F"
+  - type: UseDelay
+    delay: 105
+  - type: UseDelayOnTrigger
+  - type: UseDelayTriggerCondition
+  - type: TriggerOnUse
+  - type: TriggerOnActivate
+  - type: TimerTrigger
+    delay: 105
+    examinable: false
+    popup: null
+  - type: ItemToggleOnTrigger
+    keysIn: ["trigger", "timer"]
+    consciousAction: false
+    showPopup: false
