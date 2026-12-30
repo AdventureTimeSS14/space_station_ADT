@@ -61,6 +61,17 @@ public sealed partial class LanguageSystem : SharedLanguageSystem
         UpdateUi(uid);
     }
 
+    public bool IsSpokenLanguage(ILanguageType languageType) =>
+        languageType is Generic or GrammarTemplateObfuscation;
+
+    public string ObfuscateLanguageMessage(EntityUid uid, string message, ILanguageType languageType) =>
+        languageType switch
+        {
+            Generic gen => ObfuscateMessage(uid, message, gen.Replacement, gen.ObfuscateSyllables, gen.ReplaceEntireMessage),
+            GrammarTemplateObfuscation gram => _chat.SanitizeInGameICMessageLanguages(uid, gram.ObfuscateText(message, gram.UseRoundSeed ? Seed : 0), out _),
+            _ => message,
+        };
+
     public string ObfuscateMessage(EntityUid uid, string originalMessage, List<string> replacements, bool obfiscateSyllables, bool replaceEntireMessage = false)
     {
         if (replaceEntireMessage && replacements.Count > 0)

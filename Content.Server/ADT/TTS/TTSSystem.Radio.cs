@@ -35,7 +35,8 @@ public sealed partial class TTSSystem
         if (!_prototypeManager.TryIndex<TTSVoicePrototype>(voiceEv.VoiceId, out var protoVoice))
             return;
 
-        if (args.Language.LanguageType is not Generic gen)
+        var gen = args.Language.LanguageType;
+        if (!_language.IsSpokenLanguage(gen))
             return;
 
         var needed = new bool[VariantCount];

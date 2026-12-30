@@ -17,13 +17,16 @@ from pathlib import Path
 from typing import Dict, List, Set
 
 
-def vdict(inf, p1s, p2s, p3s, p1p, p2p, p3p, past, imp):
-    return {
+def vdict(inf, p1s, p2s, p3s, p1p, p2p, p3p, past, imp, objects=None):
+    d = {
         "inf": inf,
         "pres": {"1sg": p1s, "2sg": p2s, "3sg": p3s, "1pl": p1p, "2pl": p2p, "3pl": p3p},
         "past": {"m": past, "f": past, "pl": past},
         "imp": {"sg": imp, "pl": imp},
     }
+    if objects is not None:
+        d["objects"] = objects
+    return d
 
 
 def build_lexicon() -> Dict:
@@ -168,8 +171,8 @@ def build_lexicon() -> Dict:
                 "verbs": [
                     vdict("grab", "grab", "grab", "grabs", "grab", "grab", "grab", "grabed", "grab"),
                     vdict("bring", "bring", "bring", "brings", "bring", "bring", "bring", "brought", "bring"),
-                    vdict("eat", "eat", "eat", "eats", "eat", "eat", "eat", "ate", "eat"),
-                    vdict("drink", "drink", "drink", "drinks", "drink", "drink", "drink", "drank", "drink"),
+                    vdict("eat", "eat", "eat", "eats", "eat", "eat", "eat", "ate", "eat", ["sum fud", "da grub", "da bread", "da soup"]),
+                    vdict("drink", "drink", "drink", "drinks", "drink", "drink", "drink", "drank", "drink", ["da koffee", "da drink", "da water"]),
                     vdict("order", "order", "order", "orders", "order", "order", "order", "ordered", "order"),
                 ],
                 "objects": ["sum fud", "da koffee", "da grub", "da drink", "da water", "da bread", "da soup"],

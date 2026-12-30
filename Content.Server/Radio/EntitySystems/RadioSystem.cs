@@ -113,7 +113,8 @@ public sealed partial class RadioSystem : SharedRadioSystem
             return;
 
         var language = _language.GetCurrentLanguage(messageSource);
-        if (language.LanguageType is not Generic gen)
+        var gen = language.LanguageType;
+        if (!_language.IsSpokenLanguage(gen))
             return;
 
         // var name = TryComp(messageSource, out VoiceMaskComponent? mask) && mask.Enabled
@@ -160,7 +161,7 @@ public sealed partial class RadioSystem : SharedRadioSystem
         content = ADTSpeechStress.Strip(content); // ADT-Tweak
 
         // ADT Languages start
-        var languageEncodedContent = _language.ObfuscateMessage(messageSource, content, gen.Replacement, gen.ObfuscateSyllables, gen.ReplaceEntireMessage);
+        var languageEncodedContent = _language.ObfuscateLanguageMessage(messageSource, content, gen);
 
         if (gen.Color != null)
         {

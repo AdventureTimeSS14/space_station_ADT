@@ -17,13 +17,16 @@ from pathlib import Path
 from typing import Dict, Set
 
 
-def vdict(inf, p1s, p2s, p3s, p1p, p2p, p3p, past, imp):
-    return {
+def vdict(inf, p1s, p2s, p3s, p1p, p2p, p3p, past, imp, objects=None):
+    d = {
         "inf": inf,
         "pres": {"1sg": p1s, "2sg": p2s, "3sg": p3s, "1pl": p1p, "2pl": p2p, "3pl": p3p},
         "past": {"m": past, "f": past, "pl": past},
         "imp": {"sg": imp, "pl": imp},
     }
+    if objects is not None:
+        d["objects"] = objects
+    return d
 
 
 def build_lexicon() -> Dict:
@@ -164,8 +167,8 @@ def build_lexicon() -> Dict:
                 "verbs": [
                     vdict("prenar", "prenas", "prenas", "prenas", "prenas", "prenas", "prenas", "prenis", "prenu"),
                     vdict("portar", "portas", "portas", "portas", "portas", "portas", "portas", "portis", "portu"),
-                    vdict("manjar", "manjas", "manjas", "manjas", "manjas", "manjas", "manjas", "manjis", "manju"),
-                    vdict("trinkar", "trinkas", "trinkas", "trinkas", "trinkas", "trinkas", "trinkas", "trinkis", "trinku"),
+                    vdict("manjar", "manjas", "manjas", "manjas", "manjas", "manjas", "manjas", "manjis", "manju", ["la manghon", "la panon", "la supon"]),
+                    vdict("trinkar", "trinkas", "trinkas", "trinkas", "trinkas", "trinkas", "trinkas", "trinkis", "trinku", ["la kafon", "la akvon"]),
                     vdict("servir", "servas", "servas", "servas", "servas", "servas", "servas", "servis", "servu"),
                 ],
                 "objects": ["la manghon", "la kafon", "la akvon", "la panon", "la supon", "la tason"],

@@ -15,13 +15,16 @@ from pathlib import Path
 from typing import Dict, Set
 
 
-def vdict(inf, pres, past, imp):
-    return {
+def vdict(inf, pres, past, imp, objects=None):
+    d = {
         "inf": inf,
         "pres": {"1sg": pres, "2sg": pres, "3sg": pres, "1pl": pres, "2pl": pres, "3pl": pres},
         "past": {"m": past, "f": past, "pl": past},
         "imp": {"sg": imp, "pl": imp},
     }
+    if objects is not None:
+        d["objects"] = objects
+    return d
 
 
 def build_lexicon() -> Dict:
@@ -162,8 +165,8 @@ def build_lexicon() -> Dict:
                 "verbs": [
                     vdict("preni", "prenas", "prenis", "prenu"),
                     vdict("alporti", "alportas", "alportis", "alportu"),
-                    vdict("manji", "manjas", "manjis", "manju"),
-                    vdict("trinki", "trinkas", "trinkis", "trinku"),
+                    vdict("manji", "manjas", "manjis", "manju", ["la manghon", "la panon", "la supon"]),
+                    vdict("trinki", "trinkas", "trinkis", "trinku", ["la kafon", "la akvon", "la teon"]),
                     vdict("servi", "servas", "servis", "servu"),
                 ],
                 "objects": ["la manghon", "la kafon", "la akvon", "la panon", "la supon", "la teon"],

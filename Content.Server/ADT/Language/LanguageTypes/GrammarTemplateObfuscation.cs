@@ -133,7 +133,7 @@ public sealed partial class GrammarTemplateObfuscation : ILanguageType
     [
         "{Prefix} {Address}, {VerbImp} {Obj} {Place} i {VerbImp2} {Obj2} {Adv}",
         "{Prefix} {Pron} {Modal} {VerbInf} {Obj} {Place}, potom {VerbImp2} {Obj2} {PrepGen} {GenNoun}",
-        "{Address}, {VerbImp} {Obj} {Place} — {Subject} der {German} {VerbPastSubj} {Adv}",
+        "{Address}, {VerbImp} {Obj} {Place} - {Subject} der {German} {VerbPastSubj} {Adv}",
     ];
 
     // --- Length-matched Question (?) templates ---
@@ -453,6 +453,19 @@ public sealed partial class GrammarTemplateObfuscation : ILanguageType
                 i++;
             var trailingWrap = input[trailStart..i];
 
+            // Strip trailing close quotes from body when there is no terminating .!? (e.g. "Привет")
+            if (trailingWrap.Length == 0 && body.Length > 0)
+            {
+                var bodyEnd = body.Length;
+                while (bodyEnd > 0 && IsCloseQuote(body[bodyEnd - 1]))
+                    bodyEnd--;
+                if (bodyEnd < body.Length)
+                {
+                    trailingWrap = body[bodyEnd..];
+                    body = body[..bodyEnd].TrimEnd();
+                }
+            }
+
             if (body.Length == 0 && trailingPunct.Length == 0)
                 continue;
 
@@ -477,6 +490,9 @@ public sealed partial class GrammarTemplateObfuscation : ILanguageType
         var isExclamation = seg.TrailingPunct.Contains('!');
         var isLong = seg.WordCount >= 6;
         var isWho = WhoTriggers.Any(t => lowerBody.StartsWith(t, StringComparison.Ordinal)) || lowerBody == "кто";
+
+        if (seg.WordCount == 0)
+            return $"{seg.LeadingWrap}{seg.TrailingPunct}{seg.TrailingWrap}";
 
         string generated;
         if (seg.WordCount <= 2)
@@ -593,6 +609,12 @@ public sealed partial class GrammarTemplateObfuscation : ILanguageType
 
         IReadOnlyList<string> exPool = lex.ExPrefixes is { Count: > 0 } ? lex.ExPrefixes : ExclamationPrefixes;
 
+        var chosenSubject = PickUnique(dom.Subjects, rng, used);
+        var subjIsFem = IsFeminineSubject(chosenSubject);
+
+        var obj1Pool = v1.Objects is { Count: > 0 } ? v1.Objects : dom.Objects;
+        var obj2Pool = v2.Objects is { Count: > 0 } ? v2.Objects : dom.Objects;
+
         var s = template;
         s = ReplaceToken(s, "{Prefix}", () => PickUnique(exPool, rng, used));
         s = ReplaceToken(s, "{Address}", () => PickUnique(lex.Address, rng, used));
@@ -609,9 +631,9 @@ public sealed partial class GrammarTemplateObfuscation : ILanguageType
         s = ReplaceToken(s, "{Modal2}", () => PickUnique(GetGroupList(lex.Modal, group), rng, used));
         s = ReplaceToken(s, "{Modal3sgM}", () => PickUnique(GetGroupList(lex.Modal, "3sgM"), rng, used));
 
-        s = ReplaceToken(s, "{Obj}", () => PickUnique(dom.Objects, rng, used));
-        s = ReplaceToken(s, "{Obj2}", () => PickUnique(dom.Objects, rng, used));
-        s = ReplaceToken(s, "{Subject}", () => PickUnique(dom.Subjects, rng, used));
+        s = ReplaceToken(s, "{Obj}", () => PickUnique(obj1Pool, rng, used));
+        s = ReplaceToken(s, "{Obj2}", () => PickUnique(obj2Pool, rng, used));
+        s = ReplaceToken(s, "{Subject}", () => chosenSubject);
         s = ReplaceToken(s, "{Place}", () => PickUnique(dom.Places, rng, used));
         s = ReplaceToken(s, "{GenNoun}", () => PickUnique(dom.GenNouns, rng, used));
         s = ReplaceToken(s, "{LocNoun}", () => PickUnique(dom.LocNouns, rng, used));
@@ -626,8 +648,8 @@ public sealed partial class GrammarTemplateObfuscation : ILanguageType
         s = ReplaceToken(s, "{VerbPresSubj2}", () => v2.Pres.GetValueOrDefault("3sg", v2.Inf));
         s = ReplaceToken(s, "{VerbPast}", () => v1.Past.GetValueOrDefault(pastKey, v1.Inf));
         s = ReplaceToken(s, "{VerbPastM}", () => v1.Past.GetValueOrDefault("m", v1.Inf));
-        s = ReplaceToken(s, "{VerbPast3}", () => v1.Past.GetValueOrDefault("m", v1.Inf));
-        s = ReplaceToken(s, "{VerbPastSubj}", () => v1.Past.GetValueOrDefault("m", v1.Inf));
+        s = ReplaceToken(s, "{VerbPast3}", () => v1.Past.GetValueOrDefault(subjIsFem ? "f" : "m", v1.Inf));
+        s = ReplaceToken(s, "{VerbPastSubj}", () => v1.Past.GetValueOrDefault(subjIsFem ? "f" : "m", v1.Inf));
         s = ReplaceToken(s, "{VerbImp}", () => v1.Imp.GetValueOrDefault(impKey, v1.Inf));
         s = ReplaceToken(s, "{VerbImp2}", () => v2.Imp.GetValueOrDefault(impKey, v2.Inf));
 
@@ -644,6 +666,21 @@ public sealed partial class GrammarTemplateObfuscation : ILanguageType
         return dict.Values.FirstOrDefault() is { } fallback ? fallback : Array.Empty<string>();
     }
 
+    private static readonly HashSet<string> FeminineSubjects = new(StringComparer.OrdinalIgnoreCase)
+    {
+        "brigada", "komanda", "smena", "gruppa", "ohrana", "zastawa", "sistema", "stancija", "brigad",
+    };
+
+    private static bool IsFeminineSubject(string subject)
+    {
+        foreach (var part in subject.Split(' ', StringSplitOptions.RemoveEmptyEntries))
+        {
+            if (FeminineSubjects.Contains(part))
+                return true;
+        }
+        return false;
+    }
+
     private static string PickUnique(IReadOnlyList<string> list, DeterministicRng rng, HashSet<string> used)
     {
         if (list.Count == 0)
@@ -652,14 +689,35 @@ public sealed partial class GrammarTemplateObfuscation : ILanguageType
         for (var attempt = 0; attempt < 16; attempt++)
         {
             var candidate = rng.Pick(list);
-            var stem = candidate.Length >= 5 ? candidate[..5] : candidate;
-            if (!used.Contains(candidate) && !used.Contains(stem))
+            var words = candidate.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+            var conflict = false;
+            foreach (var w in words)
             {
-                used.Add(candidate);
-                if (candidate.Length >= 5)
-                    used.Add(stem);
-                return candidate;
+                if (w.Length < 4)
+                    continue;
+                var lw = w.ToLowerInvariant();
+                var stem = lw.Length >= 5 ? lw[..5] : lw;
+                if (used.Contains(lw) || used.Contains(stem))
+                {
+                    conflict = true;
+                    break;
+                }
             }
+
+            if (conflict || used.Contains(candidate))
+                continue;
+
+            used.Add(candidate);
+            foreach (var w in words)
+            {
+                if (w.Length < 4)
+                    continue;
+                var lw = w.ToLowerInvariant();
+                used.Add(lw);
+                if (lw.Length >= 5)
+                    used.Add(lw[..5]);
+            }
+            return candidate;
         }
 
         return rng.Pick(list);
@@ -775,6 +833,7 @@ public sealed partial class GrammarTemplateObfuscation : ILanguageType
         [JsonPropertyName("pres")] public Dictionary<string, string> Pres { get; set; } = new();
         [JsonPropertyName("past")] public Dictionary<string, string> Past { get; set; } = new();
         [JsonPropertyName("imp")] public Dictionary<string, string> Imp { get; set; } = new();
+        [JsonPropertyName("objects")] public List<string>? Objects { get; set; }
     }
 
     private sealed class DomainLexicon
