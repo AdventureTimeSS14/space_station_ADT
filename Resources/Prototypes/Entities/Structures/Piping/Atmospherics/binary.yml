@@ -441,7 +441,7 @@
   name: connector port
   description: For connecting portable devices related to atmospherics control.
   placement:
-    mode: SnapgridCenter
+    mode: AlignAtmosPipeLayers # ADT tweak
   components:
     - type: SubFloorHide
       visibleLayers:
@@ -454,7 +454,11 @@
           map: [ "enum.PipeVisualLayers.Pipe" ]
         - state: gasCanisterPort
           map: [ "enum.SubfloorLayers.FirstLayer" ]
-    - type: AtmosPipeLayers
+    - type: AtmosPipeLayers # ADT tweak start
+      alternativePrototypes:
+        Primary: GasPort
+        Secondary: GasPortAlt1
+        Tertiary: GasPortAlt2 # ADT tweak end
       spriteRsiPaths: {}
     - type: Appearance
     - type: PipeColorVisuals

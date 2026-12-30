@@ -34,6 +34,7 @@
   parent: BaseGasDevice
   id: BaseGasUnary
   graph: GasUnary
+  placementMode: AlignAtmosPipeLayers # ADT tweak
 
 - type: construction
   abstract: true
@@ -227,21 +228,37 @@
   parent: BaseGasUnary
   id: GasVentPump
   targetNode: ventpump
+  alternativePrototypes:
+  - GasVentPump # ADT tweak start
+  - GasVentPumpAlt1
+  - GasPVentPumpAlt2 # ADT tweak end
 
 - type: construction
   parent: BaseGasUnary
   id: GasPassiveVent
   targetNode: passivevent
+  alternativePrototypes:
+  - GasPassiveVent # ADT tweak start
+  - GasPassiveVentAlt1
+  - GasPassiveVentAlt2 # ADT tweak end
 
 - type: construction
   parent: BaseGasUnary
   id: GasVentScrubber
   targetNode: ventscrubber
+  alternativePrototypes: # ADT tweak start
+  - GasVentScrubber
+  - GasVentScrubberAlt1
+  - GasVentScrubberAlt2 # ADT tweak end
 
 - type: construction
   parent: BaseGasUnary
   id: GasOutletInjector
   targetNode: outletinjector
+  alternativePrototypes: # ADT tweak start
+  - GasOutletInjector
+  - GasOutletInjectorAlt1
+  - GasOutletInjectorAlt2 # ADT tweak end
 # endregion Unary
 
 # region Binary
@@ -375,7 +392,11 @@
   parent: BaseGasBinary
   id: GasPort
   targetNode: port
-  placementMode: SnapgridCenter
+  placementMode: AlignAtmosPipeLayers  # ADT tweak start
+  alternativePrototypes:
+  - GasPort
+  - GasPortAlt1
+  - GasPortAlt2  # ADT tweak end
 
 - type: construction
   parent: BaseGasBinary
@@ -403,6 +424,11 @@
   id: GasFilter
   targetNode: filter
   mirror: GasFilterFlipped
+  placementMode: AlignAtmosPipeLayers # ADT tweak start
+  alternativePrototypes:
+  - GasFilter
+  - GasFilterAlt1
+  - GasFilterAlt2 # ADT tweak end
 
 - type: construction
   parent: GasFilter
@@ -410,12 +436,22 @@
   hide: true
   targetNode: filterflipped
   mirror: GasFilter
+  placementMode: AlignAtmosPipeLayers # ADT tweak start
+  alternativePrototypes:
+  - GasFilterFlipped
+  - GasFilterFlippedAlt1
+  - GasFilterFlippedAlt2 # ADT tweak end
 
 - type: construction
   parent: BaseGasTrinary
   id: GasMixer
   targetNode: mixer
   mirror: GasMixerFlipped
+  placementMode: AlignAtmosPipeLayers # ADT tweak start
+  alternativePrototypes:
+  - GasMixer
+  - GasMixerAlt1
+  - GasMixerAlt2 # ADT tweak end
 
 - type: construction
   parent: GasMixer
@@ -423,9 +459,19 @@
   hide: true
   targetNode: mixerflipped
   mirror: GasMixer
+  placementMode: AlignAtmosPipeLayers # ADT tweak start
+  alternativePrototypes:
+  - GasMixerFlipped
+  - GasMixerFlippedAlt1
+  - GasMixerFlippedAlt2 # ADT tweak end
 
 - type: construction
   parent: BaseGasTrinary
   id: PressureControlledValve
   targetNode: pneumaticvalve
+  placementMode: AlignAtmosPipeLayers # ADT tweak start
+  alternativePrototypes:
+  - PressureControlledValve
+  - PressureControlledValveAlt1
+  - PressureControlledValveAlt2 # ADT tweak end
 # endregion Trinary
