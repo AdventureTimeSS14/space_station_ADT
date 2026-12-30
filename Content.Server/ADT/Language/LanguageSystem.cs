@@ -61,9 +61,17 @@ public sealed partial class LanguageSystem : SharedLanguageSystem
         UpdateUi(uid);
     }
 
+    /// <summary>
+    /// Returns true if the language type supports spoken chat, radio, TTS, and tape recording.
+    /// Currently only <see cref="Generic"/> is supported.
+    /// </summary>
     public bool IsSpokenLanguage(ILanguageType languageType) =>
         languageType is Generic;
 
+    /// <summary>
+    /// Obfuscates a spoken message using the language type's rules.
+    /// Currently only <see cref="Generic"/> is obfuscated; other types return <paramref name="message"/> unchanged.
+    /// </summary>
     public string ObfuscateLanguageMessage(EntityUid uid, string message, ILanguageType languageType) =>
         languageType switch
         {
@@ -149,10 +157,14 @@ public sealed partial class LanguageSystem : SharedLanguageSystem
         for (var i = 0; i < message.Length; i++)
         {
             var ch = char.ToLower(message[i]);
+            var isSeparator = char.IsWhiteSpace(ch) || ch is '.' or '!' or '?' or '~' or '-' or ',';
+            if (!isSeparator)
+                hashCode = hashCode * 31 + ch;
+
             // A word ends when one of the following is found: a space, a sentence end, or EOM
-            if (char.IsWhiteSpace(ch) || (ch is '.' or '!' or '?' or '~' or '-' or ',') || i == message.Length - 1)
+            if (isSeparator || i == message.Length - 1)
             {
-                var wordLength = i - wordBeginIndex;
+                var wordLength = isSeparator ? i - wordBeginIndex : i - wordBeginIndex + 1;
                 if (wordLength > 0)
                 {
                     var newWordLength = PseudoRandomNumber(hashCode, 1, 4);
@@ -173,7 +185,7 @@ public sealed partial class LanguageSystem : SharedLanguageSystem
                     }
                 }
 
-                if (char.IsWhiteSpace(ch) || (ch is '.' or '!' or '?' or '~' or '-' or ','))
+                if (isSeparator)
                     builder.Append(ch);
                 if (ch is ('.' or '!' or '?' or '~' or ',') && message.Length >= i + 2 && char.ToLower(message[i + 1]) is not ('.' or '!' or '?' or '~' or ','))
                     builder.Append(' ');
@@ -182,10 +194,6 @@ public sealed partial class LanguageSystem : SharedLanguageSystem
 
                 hashCode = 0;
                 wordBeginIndex = i + 1;
-            }
-            else
-            {
-                hashCode = hashCode * 31 + ch;
             }
         }
     }

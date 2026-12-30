@@ -11,7 +11,7 @@
   priority: 200
   rules:
   - !type:TTSSanitizeCharMap
-    pattern: '[a-zA-Z]'
+    pattern: 'zh|ch|sh|[a-zA-Z]'
     map:
       "a": "а"
       "b": "б"

@@ -113,9 +113,11 @@ public sealed partial class RadioSystem : SharedRadioSystem
             return;
 
         var language = _language.GetCurrentLanguage(messageSource);
+        // ADT-Tweak-Start
         var gen = language.LanguageType;
         if (!_language.IsSpokenLanguage(gen))
             return;
+        // ADT-Tweak-End
 
         // var name = TryComp(messageSource, out VoiceMaskComponent? mask) && mask.Enabled
         //     ? mask.VoiceName
@@ -278,7 +280,7 @@ public sealed partial class RadioSystem : SharedRadioSystem
         }
 
         // ADT-Tweak-Start
-        var ttsEv = new RadioSpokeEvent(messageSource, plainContent, channel, ttsReceivers, language, plainObfuscatedContent);
+        var ttsEv = new RadioSpokeEvent(messageSource, message, channel, ttsReceivers, language, plainObfuscatedContent);
         RaiseLocalEvent(ref ttsEv);
         // ADT-Tweak-End
 
