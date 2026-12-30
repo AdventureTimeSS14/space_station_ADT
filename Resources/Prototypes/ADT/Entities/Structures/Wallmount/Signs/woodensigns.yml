@@ -1,0 +1,109 @@
+- type: entity
+  parent: BaseSignDirectional
+  id: ADTSignWoodenBase
+  abstract: true
+  components:
+  - type: Sprite
+    sprite: ADT/Structures/Wallmounts/woodensigns.rsi
+    drawdepth: Objects
+  - type: Damageable
+    damageModifierSet: Wood
+
+- type: entity
+  parent: ADTSignWoodenBase
+  id: ADTSignWoodenBanya
+  name: wooden banya sign
+  description: A wooden signpost pointing out which way the banya is.
+  components:
+  - type: Sprite
+    state: banya
+
+- type: entity
+  parent: ADTSignWoodenBase
+  id: ADTSignWoodenBar
+  name: wooden bar sign
+  description: A wooden signpost pointing out which way the bar is.
+  components:
+  - type: Sprite
+    state: bar
+
+- type: entity
+  parent: ADTSignWoodenBase
+  id: ADTSignWoodenChapel
+  name: wooden chapel sign
+  description: A wooden signpost pointing out which way the chapel is.
+  components:
+  - type: Sprite
+    state: chapel
+
+- type: entity
+  parent: ADTSignWoodenBase
+  id: ADTSignWoodenComputers
+  name: wooden computer sign
+  description: A wooden signpost pointing out which way the computer is.
+  components:
+  - type: Sprite
+    state: computers
+
+- type: entity
+  parent: ADTSignWoodenBase
+  id: ADTSignWoodenCryo
+  name: wooden cryogenics sign
+  description: A wooden signpost pointing out which way the cryogenics is.
+  components:
+  - type: Sprite
+    state: cryo
+
+- type: entity
+  parent: ADTSignWoodenBase
+  id: ADTSignWoodenDorms
+  name: wooden dorms sign
+  description: A wooden signpost pointing out which way the dorms is.
+  components:
+  - type: Sprite
+    state: dorms
+
+- type: entity
+  parent: ADTSignWoodenBase
+  id: ADTSignWoodenFood
+  name: wooden canteen sign
+  description: A wooden signpost pointing out which way the canteen is.
+  components:
+  - type: Sprite
+    state: food
+
+- type: entity
+  parent: ADTSignWoodenBase
+  id: ADTSignWoodenJanitor
+  name: wooden janitor sign
+  description: A wooden signpost pointing out which way the janitor is.
+  components:
+  - type: Sprite
+    state: janitor
+
+- type: entity
+  parent: ADTSignWoodenBase
+  id: ADTSignWoodenLibrary
+  name: wooden library sign
+  description: A wooden signpost pointing out which way the library is.
+  components:
+  - type: Sprite
+    state: library
+
+- type: entity
+  parent: ADTSignWoodenBase
+  id: ADTSignWoodenMed
+  name: wooden medbay sign
+  description: A wooden signpost pointing out which way the medbay is.
+  components:
+  - type: Sprite
+    state: med
+
+- type: entity
+  parent: ADTSignWoodenBase
+  id: ADTSignWoodenRelax
+  name: wooden relax area sign
+  description: A wooden signpost pointing out which way the relax area is.
+  components:
+  - type: Sprite
+    state: relax
