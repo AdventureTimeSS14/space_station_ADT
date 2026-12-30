@@ -2,6 +2,7 @@ using Content.Shared.ADT.Prediction; // ADT-Tweak
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using Content.Shared.ADT.Body.Allergies;
+using Content.Shared.ADT.Body.OrganHealth; // ADT-Tweak
 using Content.Shared.Body.Events;
 using Content.Shared.Body;
 using Content.Shared.Chemistry.Components;
@@ -308,6 +309,11 @@ public sealed partial class MetabolizerSystem : EntitySystem
 
     private void TryMetabolize(Entity<MetabolizerComponent, OrganComponent?, SolutionManagerComponent?> ent)
     {
+        // ADT-Tweak-Start
+        if (HasComp<ADTIdleMetabolizerComponent>(ent))
+            return;
+        // ADT-Tweak-End
+
         _organQuery.Resolve(ent, ref ent.Comp2, logMissing: false);
         _solutionQuery.Resolve(ent, ref ent.Comp3, logMissing: false);
 

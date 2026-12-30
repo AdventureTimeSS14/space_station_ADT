@@ -183,7 +183,7 @@
     scale: 0.95, 0.95
   - type: PriceExaminer
   - type: Uncloneable
-  - type: VoxAccent
+#  - type: VoxAccent # ADT-Tweak
   - type: Tag
     tags:
       - ADTVoxEmotes
@@ -365,6 +365,12 @@
 - type: entity
   parent: [ OrganBaseTongue, OrganVoxInternal ]
   id: OrganVoxTongue
+  components:
+  # ADT-Tweak-Start
+  - type: OrganGrantComponents
+    components:
+    - type: VoxAccent
+  # ADT-Tweak-End
 
 - type: entity
   parent: [ OrganBaseAppendix, OrganVoxInternal ] # ADT-Tweak: remove OrganSpriteHumanInternal

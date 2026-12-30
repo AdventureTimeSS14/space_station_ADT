@@ -221,9 +221,6 @@
     - DoorBumpOpener
     - AnomalyHost
     - ADTDogEmotes
-  - type: NightVision
-    innate: true
-    effectPrototype: ADTEffectNightVisionMedium
   # ADT-Tweak: End
 
 
@@ -332,6 +329,15 @@
 - type: entity
   parent: [ OrganVulpkaninVisual, OrganBaseEyes, OrganVulpkaninInternal ]
   id: OrganVulpkaninEyes
+  components:
+  # ADT-Tweak-Start
+  - type: OrganGrantComponents
+    components:
+    - type: NightVision
+      innate: true
+      shader: ADTModernNightVisionShaderMedium
+      effectPrototype: ADTEffectNightVisionMedium
+  # ADT-Tweak-End
 
 - type: entity
   parent: [ OrganBaseTongue, OrganVulpkaninInternal ]

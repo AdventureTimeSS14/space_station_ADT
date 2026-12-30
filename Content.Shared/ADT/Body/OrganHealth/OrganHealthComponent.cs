@@ -36,6 +36,9 @@ public sealed partial class OrganHealthComponent : Component
 
     [DataField, AutoNetworkedField]
     public bool Operated;
+
+    [DataField]
+    public bool Rotten;
 }
 
 [Serializable, NetSerializable]

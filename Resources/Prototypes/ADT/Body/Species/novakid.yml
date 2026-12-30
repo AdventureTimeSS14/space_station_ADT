@@ -96,15 +96,9 @@
       LegRight: ADTOrganNovakidLegRight
       FootLeft: ADTOrganNovakidFootLeft
       FootRight: ADTOrganNovakidFootRight
-      Brain: OrganHumanBrain
-      Tongue: OrganHumanTongue
-      Appendix: OrganHumanAppendix
-      Ears: OrganHumanEars
-      Lungs: ADTOrganNovakidLungs
-      Heart: ADTOrganNovakidHeart
-      Stomach: ADTOrganNovakidStomach
-      Liver: ADTOrganNovakidLiver
-      Kidneys: ADTOrganNovakidKidneys
+      ADTNovakidShell: ADTOrganNovakidShell
+      ADTNovakidFlow: ADTOrganNovakidFlow
+      ADTNovakidFilter: ADTOrganNovakidFilter
   - type: HumanoidProfile
     species: NovakidSpecies
   - type: Inventory
@@ -125,6 +119,24 @@
   components:
   - type: ADTBones
     canBreak: false
+  - type: ADTSurgicalAnatomy
+    closed: true
+    allowedCategories: [ ADTShadowTumor ]
+  - type: OrganFunctions
+    naturalDetox: true
+  - type: Respirator
+    damage:
+      types:
+        Asphyxiation: 0.5
+    damageRecovery:
+      types:
+        Asphyxiation: -0.5
+  - type: ADTUnstableShell
+    burstDamage:
+      types:
+        Heat: 500
+    leakSound:
+      path: /Audio/Items/hiss.ogg
   - type: ADTVirusImmune
     absolute: true
   - type: Satiation
@@ -178,13 +190,6 @@
               max: 6
       - !type:BurnBodyBehavior { }
       - !type:ExplodeBehavior
-  - type: Respirator
-    damage:
-      types:
-        Asphyxiation: 0.5
-    damageRecovery:
-      types:
-        Asphyxiation: -0.5
   - type: Bloodstream
     bloodReferenceSolution:
       reagents:
@@ -321,26 +326,53 @@
     metabolizerTypes: [ Novakid ]
 
 - type: entity
-  id: ADTOrganNovakidHeart
-  parent: [ OrganBaseHeart, OrganSpriteHumanInternal, ADTOrganNovakidMetabolizer ]
-
-- type: entity
-  id: ADTOrganNovakidStomach
-  parent: [ OrganBaseStomach, OrganSpriteHumanInternal, ADTOrganNovakidMetabolizer ]
+  parent: [ OrganBase, ADTOrganNovakidMetabolizer ]
+  id: ADTOrganNovakidShell
+  categories: [ HideSpawnMenu ]
+  name: novakid shell
+  suffix: novakid
   components:
+  - type: Organ
+    category: ADTNovakidShell
+  - type: Lung
   - type: Stomach
     specialDigestible:
       tags:
       - ADTCoalOre
     isSpecialDigestibleExclusive: false
+  - type: SolutionManager
+    solutions:
+    - SolutionLungGas
+    - SolutionStomach
+  - type: Metabolizer
+    maxReagents: 3
+    stages: [ Respiration, Digestion ]
 
 - type: entity
-  id: ADTOrganNovakidLiver
-  parent: [ OrganBaseLiver, OrganSpriteHumanInternal, ADTOrganNovakidMetabolizer ]
+  parent: [ OrganBase, ADTOrganNovakidMetabolizer ]
+  id: ADTOrganNovakidFlow
+  categories: [ HideSpawnMenu ]
+  name: novakid gas flow
+  suffix: novakid
+  components:
+  - type: Organ
+    category: ADTNovakidFlow
+  - type: Metabolizer
+    maxReagents: 2
+    stages: [ Bloodstream ]
 
 - type: entity
-  id: ADTOrganNovakidKidneys
-  parent: [ OrganBaseKidneys, OrganSpriteHumanInternal, ADTOrganNovakidMetabolizer ]
+  parent: [ OrganBase, ADTOrganNovakidMetabolizer ]
+  id: ADTOrganNovakidFilter
+  categories: [ HideSpawnMenu ]
+  name: novakid gas filter
+  suffix: novakid
+  components:
+  - type: Organ
+    category: ADTNovakidFilter
+  - type: Metabolizer
+    maxReagents: 1
+    stages: [ Metabolites ]
 
 - type: entity
   id: ADTOrganNovakidVisual
@@ -408,7 +440,3 @@
 - type: entity
   parent: [ OrganBaseFootRight, ADTOrganNovakidExternal ]
   id: ADTOrganNovakidFootRight
-
-- type: entity
-  id: ADTOrganNovakidLungs
-  parent: [ OrganBaseLungs, OrganSpriteHumanInternal, ADTOrganNovakidMetabolizer ]
