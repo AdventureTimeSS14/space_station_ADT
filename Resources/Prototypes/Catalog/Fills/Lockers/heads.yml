@@ -37,7 +37,6 @@
   id: LockerFillCaptainNoLaser
   table: !type:AllSelector
     children:
-    - id: ADTSecApartmentTablet # ADT-Tweak
     - id: CaptainIDCard
     - id: CigarGoldCase
       prob: 0.25
@@ -414,7 +413,6 @@
   id: LockerFillHeadOfSecurityNoHardsuit
   table: !type:AllSelector
     children:
-    - id: ADTSecApartmentTablet # ADT-Tweak
     # - id: WeaponEnergyMagnum ADT-tweak: не-а
     # - id: BookSpaceLaw # ADT-tweak
     - id: BoxEncryptionKeySecurity

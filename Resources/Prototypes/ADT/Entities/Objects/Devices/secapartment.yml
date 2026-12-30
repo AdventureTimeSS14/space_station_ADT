@@ -1,9 +1,10 @@
-# SPDX-FileCopyrightText: 2026 Wega contributors (original PR by Zekins3366)
+# SPDX-FileCopyrightText: 2021-2026 Corvax
+# SPDX-FileCopyrightText: 2024-2026 Wega Team
 # SPDX-FileCopyrightText: 2026 Adventure Time SS14 contributors
 #
 # SPDX-License-Identifier: GPL-3.0-only
 #
-# Ported from Wega (https://github.com/wega-team/ss14-wega/pull/288).
+# Ported from Wega (https://github.com/wega-team/ss14-wega).
 # Modified by Adventure Time SS14 in 2026
 
 - type: entity
@@ -33,9 +34,9 @@
   - type: ItemToggle
     onUse: false
   - type: SecuritySquadTablet
-  - type: ADTCrewMonitoringConsole
-    departments: [Security]
-    suppressCritAlertSound: true
+  - type: AccessReader
+    access: [["HeadOfSecurity"], ["Armory"]]
+  - type: ActivatableUIRequiresAccess
   - type: Appearance
   - type: GenericVisualizer
     visuals:

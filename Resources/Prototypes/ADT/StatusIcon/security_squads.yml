@@ -1,182 +1,80 @@
-# SPDX-FileCopyrightText: 2026 Wega contributors (original PR by Zekins3366)
-# SPDX-FileCopyrightText: 2026 Adventure Time SS14 contributors
-#
-# SPDX-License-Identifier: GPL-3.0-only
-#
-# Ported from Wega (https://github.com/wega-team/ss14-wega/pull/288).
-# Modified by Adventure Time SS14 in 2026
-
 - type: securityIcon
-  id: ADTSecuritySquadIcon
+  id: ADTSecuritySquadNumber
   abstract: true
-  priority: 4
+  priority: 3
   locationPreference: Left
+  layer: Mod
+  offsetHorizontal: -4
   isShaded: true
 
 - type: securityIcon
-  parent: ADTSecuritySquadIcon
-  id: ADTSecuritySquadIconAlpha
+  parent: ADTSecuritySquadNumber
+  id: ADTSecuritySquadNumber1
+  color: "#FFD83A"
   icon:
-    sprite: /Textures/ADT/Interface/Misc/security_icons.rsi
-    state: alpha
+    sprite: /Textures/ADT/Interface/Misc/squad_numbers.rsi
+    state: "1"
 
 - type: securityIcon
-  parent: ADTSecuritySquadIcon
-  id: ADTSecuritySquadIconBeta
+  parent: ADTSecuritySquadNumber
+  id: ADTSecuritySquadNumber2
+  color: "#4FC3FF"
   icon:
-    sprite: /Textures/ADT/Interface/Misc/security_icons.rsi
-    state: beta
+    sprite: /Textures/ADT/Interface/Misc/squad_numbers.rsi
+    state: "2"
 
 - type: securityIcon
-  parent: ADTSecuritySquadIcon
-  id: ADTSecuritySquadIconGamma
+  parent: ADTSecuritySquadNumber
+  id: ADTSecuritySquadNumber3
+  color: "#6EE05A"
   icon:
-    sprite: /Textures/ADT/Interface/Misc/security_icons.rsi
-    state: gamma
+    sprite: /Textures/ADT/Interface/Misc/squad_numbers.rsi
+    state: "3"
 
 - type: securityIcon
-  parent: ADTSecuritySquadIcon
-  id: ADTSecuritySquadIconDelta
+  parent: ADTSecuritySquadNumber
+  id: ADTSecuritySquadNumber4
+  color: "#FF8C2E"
   icon:
-    sprite: /Textures/ADT/Interface/Misc/security_icons.rsi
-    state: delta
+    sprite: /Textures/ADT/Interface/Misc/squad_numbers.rsi
+    state: "4"
 
 - type: securityIcon
-  parent: ADTSecuritySquadIcon
-  id: ADTSecuritySquadIconEpsilon
+  parent: ADTSecuritySquadNumber
+  id: ADTSecuritySquadNumber5
+  color: "#C77DFF"
   icon:
-    sprite: /Textures/ADT/Interface/Misc/security_icons.rsi
-    state: epsilon
+    sprite: /Textures/ADT/Interface/Misc/squad_numbers.rsi
+    state: "5"
 
 - type: securityIcon
-  parent: ADTSecuritySquadIcon
-  id: ADTSecuritySquadIconZeta
+  parent: ADTSecuritySquadNumber
+  id: ADTSecuritySquadNumber6
+  color: "#FF7FC0"
   icon:
-    sprite: /Textures/ADT/Interface/Misc/security_icons.rsi
-    state: zeta
+    sprite: /Textures/ADT/Interface/Misc/squad_numbers.rsi
+    state: "6"
 
 - type: securityIcon
-  parent: ADTSecuritySquadIcon
-  id: ADTSecuritySquadIconHeta
+  parent: ADTSecuritySquadNumber
+  id: ADTSecuritySquadNumber7
+  color: "#3FE0C5"
   icon:
-    sprite: /Textures/ADT/Interface/Misc/security_icons.rsi
-    state: heta
+    sprite: /Textures/ADT/Interface/Misc/squad_numbers.rsi
+    state: "7"
 
 - type: securityIcon
-  parent: ADTSecuritySquadIcon
-  id: ADTSecuritySquadIconTheta
+  parent: ADTSecuritySquadNumber
+  id: ADTSecuritySquadNumber8
+  color: "#FFFFFF"
   icon:
-    sprite: /Textures/ADT/Interface/Misc/security_icons.rsi
-    state: theta
+    sprite: /Textures/ADT/Interface/Misc/squad_numbers.rsi
+    state: "8"
 
 - type: securityIcon
-  parent: ADTSecuritySquadIcon
-  id: ADTSecuritySquadIconIota
+  parent: ADTSecuritySquadNumber
+  id: ADTSecuritySquadNumber9
+  color: "#FF5A4D"
   icon:
-    sprite: /Textures/ADT/Interface/Misc/security_icons.rsi
-    state: iota
-
-- type: securityIcon
-  parent: ADTSecuritySquadIcon
-  id: ADTSecuritySquadIconKappa
-  icon:
-    sprite: /Textures/ADT/Interface/Misc/security_icons.rsi
-    state: kappa
-
-- type: securityIcon
-  parent: ADTSecuritySquadIcon
-  id: ADTSecuritySquadIconLambda
-  icon:
-    sprite: /Textures/ADT/Interface/Misc/security_icons.rsi
-    state: lambda
-
-- type: securityIcon
-  parent: ADTSecuritySquadIcon
-  id: ADTSecuritySquadIconMu
-  icon:
-    sprite: /Textures/ADT/Interface/Misc/security_icons.rsi
-    state: mu
-
-- type: securityIcon
-  parent: ADTSecuritySquadIcon
-  id: ADTSecuritySquadIconNu
-  icon:
-    sprite: /Textures/ADT/Interface/Misc/security_icons.rsi
-    state: nu
-
-- type: securityIcon
-  parent: ADTSecuritySquadIcon
-  id: ADTSecuritySquadIconXi
-  icon:
-    sprite: /Textures/ADT/Interface/Misc/security_icons.rsi
-    state: xi
-
-- type: securityIcon
-  parent: ADTSecuritySquadIcon
-  id: ADTSecuritySquadIconOmicron
-  icon:
-    sprite: /Textures/ADT/Interface/Misc/security_icons.rsi
-    state: omicron
-
-- type: securityIcon
-  parent: ADTSecuritySquadIcon
-  id: ADTSecuritySquadIconPi
-  icon:
-    sprite: /Textures/ADT/Interface/Misc/security_icons.rsi
-    state: pi
-
-- type: securityIcon
-  parent: ADTSecuritySquadIcon
-  id: ADTSecuritySquadIconRo
-  icon:
-    sprite: /Textures/ADT/Interface/Misc/security_icons.rsi
-    state: ro
-
-- type: securityIcon
-  parent: ADTSecuritySquadIcon
-  id: ADTSecuritySquadIconSigma
-  icon:
-    sprite: /Textures/ADT/Interface/Misc/security_icons.rsi
-    state: sigma
-
-- type: securityIcon
-  parent: ADTSecuritySquadIcon
-  id: ADTSecuritySquadIconTau
-  icon:
-    sprite: /Textures/ADT/Interface/Misc/security_icons.rsi
-    state: tau
-
-- type: securityIcon
-  parent: ADTSecuritySquadIcon
-  id: ADTSecuritySquadIconUpsilon
-  icon:
-    sprite: /Textures/ADT/Interface/Misc/security_icons.rsi
-    state: upsilon
-
-- type: securityIcon
-  parent: ADTSecuritySquadIcon
-  id: ADTSecuritySquadIconFi
-  icon:
-    sprite: /Textures/ADT/Interface/Misc/security_icons.rsi
-    state: fi
-
-- type: securityIcon
-  parent: ADTSecuritySquadIcon
-  id: ADTSecuritySquadIconHi
-  icon:
-    sprite: /Textures/ADT/Interface/Misc/security_icons.rsi
-    state: hi
-
-- type: securityIcon
-  parent: ADTSecuritySquadIcon
-  id: ADTSecuritySquadIconPsi
-  icon:
-    sprite: /Textures/ADT/Interface/Misc/security_icons.rsi
-    state: psi
-
-- type: securityIcon
-  parent: ADTSecuritySquadIcon
-  id: ADTSecuritySquadIconOmega
-  icon:
-    sprite: /Textures/ADT/Interface/Misc/security_icons.rsi
-    state: omega
+    sprite: /Textures/ADT/Interface/Misc/squad_numbers.rsi
+    state: "9"
