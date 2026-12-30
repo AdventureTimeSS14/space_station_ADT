@@ -53960,30 +53960,36 @@ entities:
     - type: Transform
       parent: 2
       pos: 11.5,-4.5
+    - type: FaxMachine
+      name: глава персонала
   - uid: 7672
     components:
     - type: Transform
       parent: 2
       pos: 10.5,31.5
+    - type: FaxMachine
+      name: квартирмейстер
   - uid: 7673
     components:
     - type: Transform
       parent: 2
       pos: 45.5,24.5
+    - type: FaxMachine
+      name: глава сб
   - uid: 7674
     components:
     - type: Transform
       parent: 2
       pos: 12.5,-33.5
     - type: FaxMachine
-      name: CE Office
+      name: старший инженер
   - uid: 7675
     components:
     - type: Transform
       parent: 2
       pos: 58.5,-9.5
     - type: FaxMachine
-      name: CMO Office
+      name: главный врач
   - uid: 7676
     components:
     - type: Transform
@@ -53996,27 +54002,37 @@ entities:
     - type: Transform
       parent: 2
       pos: 63.5,9.5
+    - type: FaxMachine
+      name: научный руководитель
   - uid: 7678
     components:
     - type: Transform
       parent: 2
       pos: 40.5,22.5
+    - type: FaxMachine
+      name: смотритель
   - uid: 7679
     components:
     - type: Transform
       parent: 2
       pos: 8.5,3.5
+    - type: FaxMachine
+      name: библиотекарь
   - uid: 7680
     components:
     - type: Transform
       parent: 2
       pos: -1.5,-7.5
+    - type: FaxMachine
+      name: агент внутренних дел
   - uid: 7681
     components:
     - type: Transform
       parent: 2
       pos: 25.5,47.5
-- proto: FaxMachineCentcom
+    - type: FaxMachine
+      name: мостик
+- proto: FaxMachineCaptain
   entities:
   - uid: 7682
     components:
