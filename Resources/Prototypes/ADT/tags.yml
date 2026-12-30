@@ -575,9 +575,6 @@
 
 - type: Tag
   id: ADTGoldPlatedDrinkShakerTag
-
-- type: Tag
-  id: ADTKeyOulosBike
 #sponsor_items - End
 
 - type: Tag
@@ -1187,6 +1184,12 @@
 
 - type: Tag
   id: ADTPowerEventImmune
+
+- type: Tag
+  id: ADTKeyOulosBike
+
+- type: Tag
+  id: ADTSnowball
 
 - type: Tag
   id: ADTPowerCellMicroreactor
