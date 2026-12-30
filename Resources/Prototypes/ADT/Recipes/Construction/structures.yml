@@ -693,3 +693,32 @@
   conditions:
     - !type:WallmountCondition
 
+- type: construction
+  id: ADTSnowmanRecipe
+  name: construction-name-snowman
+  description: construction-desc-snowman
+  graph: ADTSnowman
+  startNode: start
+  targetNode: snowman
+  category: construction-category-structures
+  placementMode: SnapgridCenter
+  canRotate: true
+  objectType: Structure
+  canBuildInImpassable: false
+  conditions:
+    - !type:TileNotBlocked
+
+- type: construction
+  id: ADTSnowmanSmallRecipe
+  name: construction-name-snowman-small
+  description: construction-desc-snowman-small
+  graph: ADTSnowmanSmall
+  startNode: start
+  targetNode: snowmansmall
+  category: construction-category-structures
+  placementMode: SnapgridCenter
+  canRotate: true
+  objectType: Structure
+  canBuildInImpassable: false
+  conditions:
+    - !type:TileNotBlocked
