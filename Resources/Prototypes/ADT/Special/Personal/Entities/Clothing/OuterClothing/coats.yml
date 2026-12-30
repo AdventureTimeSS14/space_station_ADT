@@ -34,3 +34,32 @@
     sprite: ADT/Special/Personal/Darkiich/erich_jacket.rsi
   - type: Clothing
     sprite: ADT/Special/Personal/Darkiich/erich_jacket.rsi
+
+# sharpteeth
+- type: entity
+  parent: ADTSponsorClothingOuterStorageBase
+  id: ADTClothingOuterWhiteCoatSharpteeth
+  name: white fur coat
+  description: A very fluffy, pale fur coat made of extremely warm fur.
+  suffix: Personal, sharpteeth
+  components:
+  - type: Sprite
+    sprite: ADT/Special/Personal/sharpteeth/white_fur_coat.rsi
+  - type: Clothing
+    sprite: ADT/Special/Personal/sharpteeth/white_fur_coat.rsi
+  - type: TemperatureProtection
+    coefficient: 0.6
+
+- type: entity
+  parent: ADTSponsorClothingOuterStorageBase
+  id: ADTClothingOuterRedCoatSharpteeth
+  name: red fur coat
+  description: A very fluffy, red fur coat made of extremely warm fur.
+  suffix: Personal, sharpteeth
+  components:
+  - type: Sprite
+    sprite: ADT/Special/Personal/sharpteeth/red_fur_coat.rsi
+  - type: Clothing
+    sprite: ADT/Special/Personal/sharpteeth/red_fur_coat.rsi
+  - type: TemperatureProtection
+    coefficient: 0.6

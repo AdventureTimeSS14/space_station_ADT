@@ -13,6 +13,9 @@
         - id: BoxBodyBag
         - id: ClothingMaskSterile
         - id: ADTRubberStampPathologist
+        - id: ADTAutopsyScanner
+        - id: ADTFormaldehydeBottle
+        - id: ADTSmallSyringe
         - id: BriefcaseBrown
 - type: entity
   id: ADTLockerParamedicFilledNoMod

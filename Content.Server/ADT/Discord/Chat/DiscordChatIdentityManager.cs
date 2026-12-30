@@ -6,6 +6,7 @@ using Content.Server.Administration;
 using Content.Server.Administration.Managers;
 using Content.Server.Database;
 using Robust.Shared.Network;
+using Robust.Shared.Timing;
 using Robust.Shared.Utility;
 
 namespace Content.Server.ADT.Discord.Chat;
@@ -17,6 +18,7 @@ public sealed class DiscordChatIdentityManager
     [Dependency] private IServerDbManager _db = default!;
     [Dependency] private IAdminManager _adminManager = default!;
     [Dependency] private ILogManager _logManager = default!;
+    [Dependency] private IGameTiming _timing = default!;
 
     private readonly CancellationTokenSource _shutdown = new();
     private volatile ImmutableDictionary<ulong, DiscordChatIdentity> _identities =
@@ -26,13 +28,23 @@ public sealed class DiscordChatIdentityManager
     private Task _initialLoad = Task.CompletedTask;
     private ISawmill _sawmill = default!;
     private int _refreshRunning;
+    private TimeSpan _nextRefresh;
 
     public void Initialize()
     {
         _sawmill = _logManager.GetSawmill("discord.chat.identity");
+        _nextRefresh = _timing.RealTime + RefreshInterval;
         _initialLoad = RefreshAsync(_shutdown.Token);
         _adminManager.OnPermsChanged += OnAdminPermsChanged;
-        _ = RefreshLoopAsync(_shutdown.Token);
+    }
+
+    public void Update()
+    {
+        if (_timing.RealTime < _nextRefresh)
+            return;
+
+        _nextRefresh = _timing.RealTime + RefreshInterval;
+        _ = RefreshAsync(_shutdown.Token);
     }
 
     public void Shutdown()
@@ -67,20 +79,6 @@ public sealed class DiscordChatIdentityManager
     private void OnAdminPermsChanged(AdminPermsChangedEventArgs args)
     {
         _ = RefreshAsync(_shutdown.Token);
-    }
-
-    private async Task RefreshLoopAsync(CancellationToken cancel)
-    {
-        using var timer = new PeriodicTimer(RefreshInterval);
-
-        try
-        {
-            while (await timer.WaitForNextTickAsync(cancel))
-                await RefreshAsync(cancel);
-        }
-        catch (OperationCanceledException) when (cancel.IsCancellationRequested)
-        {
-        }
     }
 
     private async Task RefreshAsync(CancellationToken cancel)

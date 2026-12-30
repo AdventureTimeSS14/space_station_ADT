@@ -9,3 +9,17 @@
 #      amount: 1
 #  products:
 #    ADTUltraChloralHydrate: 1
+
+- type: reaction
+  id: ADTFormaldehyde
+  priority: 1
+  minTemp: 423
+  reactants:
+    Ethanol:
+      amount: 1
+    Oxygen:
+      amount: 1
+    Silver:
+      amount: 1
+  products:
+    ADTFormaldehyde: 3
