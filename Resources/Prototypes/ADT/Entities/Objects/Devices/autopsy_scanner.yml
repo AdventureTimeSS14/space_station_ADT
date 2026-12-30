@@ -1,0 +1,41 @@
+- type: entity
+  parent: BaseItem
+  id: ADTAutopsyScanner
+  name: autopsy scanner
+  description: Reads the traces of wounds left on a body.
+  components:
+  - type: Sprite
+    sprite: ADT/Objects/Devices/autopsy_scanner.rsi
+    state: icon
+  - type: Item
+    sprite: Objects/Devices/forensic_scanner.rsi
+    size: Small
+  - type: Clothing
+    sprite: Objects/Devices/forensic_scanner.rsi
+    quickEquip: false
+    slots:
+    - Belt
+  - type: ActivatableUI
+    key: enum.ADTAutopsyScannerUiKey.Key
+    inHandsOnly: true
+    requireActiveHand: false
+  - type: UserInterface
+    interfaces:
+      enum.ADTAutopsyScannerUiKey.Key:
+        type: ADTAutopsyScannerBoundUserInterface
+  - type: ADTAutopsyScanner
+    surfaceWhitelist:
+      tags:
+      - Table
+      components:
+      - Bonkable
+    ignoredReagents:
+    - Oxygen
+    - Nitrogen
+    - CarbonDioxide
+
+- type: entity
+  parent: Paper
+  id: ADTAutopsyReportPaper
+  name: autopsy report
+  description: Printed by an autopsy scanner.
