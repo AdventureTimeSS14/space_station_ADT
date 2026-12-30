@@ -20,6 +20,26 @@
     tags:
     - Bedsheet
   - type: DoubleBedSheet
+  - type: EmitSoundOnPickup
+    sound:
+      path: /Audio/ADT/Entities/clothing_pickup.ogg
+      params:
+        variation: 0.025
+  - type: EmitSoundOnDrop
+    sound:
+      path: /Audio/ADT/Entities/clothing_drop.ogg
+      params:
+        variation: 0.025
+  - type: EmitSoundOnLand
+    sound:
+      path: /Audio/ADT/Entities/clothing_drop.ogg
+      params:
+        variation: 0.025
+  - type: EmitSoundOnCollide
+    sound:
+      path: /Audio/ADT/Entities/clothing_pickup.ogg
+      params:
+        variation: 0.025
 
 - type: entity
   id: ADTDoubleBedsheetBlack
