@@ -63,13 +63,13 @@ public sealed partial class SecuritySquadWindow : FancyWindow
             NewName.Clear();
             UpdateButtons();
         };
-        RenameButton.OnPressed += _ => OnMessage?.Invoke(new RenameSecuritySquadMessage(_selection, RenameName.Text));
-        DeleteButton.OnPressed += _ => OnMessage?.Invoke(new DeleteSecuritySquadMessage(_selection));
+        RenameButton.OnPressed += _ => OnMessage?.Invoke(new RenameSecuritySquadMessage(Revision(), _selection, RenameName.Text));
+        DeleteButton.OnPressed += _ => OnMessage?.Invoke(new DeleteSecuritySquadMessage(Revision(), _selection));
         AutoButton.OnPressed += _ => OnMessage?.Invoke(new AutoSecuritySquadsMessage());
         CommanderSelect.OnItemSelected += OnCommanderSelected;
         ColorButton.OnToggled += args => ColorSettings.Visible = args.Pressed;
         ColorSelector.OnColorChanged += color => ColorPreview.ModulateSelfOverride = color;
-        ColorApplyButton.OnPressed += _ => OnMessage?.Invoke(new SetSecuritySquadColorMessage(_selection, ColorSelector.Color));
+        ColorApplyButton.OnPressed += _ => OnMessage?.Invoke(new SetSecuritySquadColorMessage(Revision(), _selection, ColorSelector.Color));
 
         AllButton.Pressed = true;
     }
@@ -95,9 +95,13 @@ public sealed partial class SecuritySquadWindow : FancyWindow
         var previous = _state;
         _state = state;
 
-        var oldName = previous?.Squads.FirstOrDefault(s => s.Number == _selection)?.Name;
+        var oldSquad = previous?.Squads.FirstOrDefault(s => s.Number == _selection);
+        var oldName = oldSquad?.Name;
         if (_selection > Unassigned && SelectedSquad() == null)
             _selection = All;
+
+        if (oldSquad != SelectedSquad())
+            DeleteButton.IsConfirming = false;
 
         var squadsChanged = previous == null || !previous.Squads.SequenceEqual(state.Squads);
         if (squadsChanged)
@@ -113,6 +117,11 @@ public sealed partial class SecuritySquadWindow : FancyWindow
             PopulateTimers();
 
         UpdateButtons();
+    }
+
+    private int Revision()
+    {
+        return _state?.Revision ?? 0;
     }
 
     private SecuritySquadView? SelectedSquad()
@@ -227,7 +236,7 @@ public sealed partial class SecuritySquadWindow : FancyWindow
     private void OnCommanderSelected(OptionButton.ItemSelectedEventArgs args)
     {
         uint? commander = args.Id == 0 ? null : _commanderChoices[args.Id - 1];
-        OnMessage?.Invoke(new SetSecuritySquadCommanderMessage(_selection, commander));
+        OnMessage?.Invoke(new SetSecuritySquadCommanderMessage(Revision(), _selection, commander));
     }
 
     private void PopulateCrew()
@@ -250,7 +259,7 @@ public sealed partial class SecuritySquadWindow : FancyWindow
                 ? _sprite.Frame0(job.Icon)
                 : null;
             var row = new SecuritySquadCrewRow(crew, _state.Squads, icon);
-            row.OnSquadSelected += squad => OnMessage?.Invoke(new AssignSecuritySquadMessage(crew.Id, squad));
+            row.OnSquadSelected += squad => OnMessage?.Invoke(new AssignSecuritySquadMessage(Revision(), crew.Id, squad));
             CrewList.AddChild(row);
         }
 

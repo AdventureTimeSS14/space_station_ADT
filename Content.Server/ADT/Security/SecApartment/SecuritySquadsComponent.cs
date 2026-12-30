@@ -61,6 +61,9 @@ public sealed partial class SecuritySquadsComponent : Component
     };
 
     [ViewVariables]
+    public int Revision;
+
+    [ViewVariables]
     public readonly SortedDictionary<int, SecuritySquadView> Squads = new();
 
     [ViewVariables]

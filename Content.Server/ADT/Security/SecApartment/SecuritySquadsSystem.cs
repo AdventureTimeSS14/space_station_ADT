@@ -35,6 +35,7 @@ public sealed partial class SecuritySquadsSystem : EntitySystem
         base.Initialize();
 
         SubscribeLocalEvent<SecuritySquadTabletComponent, ActivatableUIOpenAttemptEvent>(OnOpenAttempt);
+        SubscribeLocalEvent<SecuritySquadTabletComponent, EntParentChangedMessage>(OnParentChanged);
         SubscribeLocalEvent<GeneralRecordCreatedEvent>(OnRecordCreated);
         SubscribeLocalEvent<RecordModifiedEvent>(OnRecordModified);
         SubscribeLocalEvent<RecordRemovedEvent>(OnRecordRemoved);
@@ -96,6 +97,24 @@ public sealed partial class SecuritySquadsSystem : EntitySystem
             _popup.PopupEntity(Loc.GetString("security-squads-no-station"), ent.Owner, args.User);
     }
 
+    private void OnParentChanged(Entity<SecuritySquadTabletComponent> ent, ref EntParentChangedMessage args)
+    {
+        if (!_ui.IsUiOpen(ent.Owner, SecApartmentUiKey.Key))
+            return;
+
+        if (GetStation(ent.Owner) is not { } station)
+        {
+            _ui.CloseUi(ent.Owner, SecApartmentUiKey.Key);
+            return;
+        }
+
+        if (ent.Comp.Station == station)
+            return;
+
+        var squads = EnsureComp<SecuritySquadsComponent>(station);
+        UpdateTablet(ent, station, BuildState((station, squads)));
+    }
+
     private void OnOpened(Entity<SecuritySquadTabletComponent> ent, ref BoundUIOpenedEvent args)
     {
         if (GetStation(ent.Owner) is not { } station)
@@ -126,7 +145,11 @@ public sealed partial class SecuritySquadsSystem : EntitySystem
         MarkDirty(args.Station);
     }
 
-    private bool TryGetSquads(Entity<SecuritySquadTabletComponent> tablet, out Entity<SecuritySquadsComponent> station)
+    private bool TryGetSquads(
+        Entity<SecuritySquadTabletComponent> tablet,
+        EntityUid actor,
+        int? revision,
+        out Entity<SecuritySquadsComponent> station)
     {
         station = default;
         if (GetStation(tablet.Owner) is not { } owner)
@@ -136,16 +159,17 @@ public sealed partial class SecuritySquadsSystem : EntitySystem
         }
 
         station = (owner, EnsureComp<SecuritySquadsComponent>(owner));
-        if (tablet.Comp.Station == owner)
+        if (tablet.Comp.Station == owner && (revision == null || revision == station.Comp.Revision))
             return true;
 
         UpdateTablet(tablet, owner, BuildState(station));
+        _popup.PopupEntity(Loc.GetString("security-squads-outdated"), tablet.Owner, actor);
         return false;
     }
 
     private void OnCreate(Entity<SecuritySquadTabletComponent> ent, ref CreateSecuritySquadMessage args)
     {
-        if (!TryGetSquads(ent, out var station))
+        if (!TryGetSquads(ent, args.Actor, null, out var station))
             return;
 
         var squads = station.Comp.Squads;
@@ -163,12 +187,13 @@ public sealed partial class SecuritySquadsSystem : EntitySystem
         }
 
         AddSquad(station, number, args.Name.Trim(), null);
+        station.Comp.Revision++;
         MarkDirty(station);
     }
 
     private void OnRename(Entity<SecuritySquadTabletComponent> ent, ref RenameSecuritySquadMessage args)
     {
-        if (!TryGetSquads(ent, out var station) || !station.Comp.Squads.TryGetValue(args.Squad, out var squad))
+        if (!TryGetSquads(ent, args.Actor, args.Revision, out var station) || !station.Comp.Squads.TryGetValue(args.Squad, out var squad))
             return;
 
         if (!SecuritySquadRules.IsNameAvailable(args.Name, station.Comp.Squads.Values, args.Squad))
@@ -186,7 +211,7 @@ public sealed partial class SecuritySquadsSystem : EntitySystem
 
     private void OnDelete(Entity<SecuritySquadTabletComponent> ent, ref DeleteSecuritySquadMessage args)
     {
-        if (!TryGetSquads(ent, out var station) || !station.Comp.Squads.Remove(args.Squad))
+        if (!TryGetSquads(ent, args.Actor, args.Revision, out var station) || !station.Comp.Squads.Remove(args.Squad))
             return;
 
         foreach (var (id, number) in station.Comp.Assignments.ToArray())
@@ -195,12 +220,13 @@ public sealed partial class SecuritySquadsSystem : EntitySystem
                 station.Comp.Assignments.Remove(id);
         }
 
+        station.Comp.Revision++;
         MarkDirty(station, true);
     }
 
     private void OnAssign(Entity<SecuritySquadTabletComponent> ent, ref AssignSecuritySquadMessage args)
     {
-        if (!TryGetSquads(ent, out var station) || !IsInDepartment(station, args.CrewId))
+        if (!TryGetSquads(ent, args.Actor, args.Revision, out var station) || !IsInDepartment(station, args.CrewId))
             return;
 
         if (args.Squad != 0 && !station.Comp.Squads.ContainsKey(args.Squad))
@@ -218,7 +244,7 @@ public sealed partial class SecuritySquadsSystem : EntitySystem
 
     private void OnCommander(Entity<SecuritySquadTabletComponent> ent, ref SetSecuritySquadCommanderMessage args)
     {
-        if (!TryGetSquads(ent, out var station) || !station.Comp.Squads.TryGetValue(args.Squad, out var squad))
+        if (!TryGetSquads(ent, args.Actor, args.Revision, out var station) || !station.Comp.Squads.TryGetValue(args.Squad, out var squad))
             return;
 
         if (args.Commander is { } commander && station.Comp.Assignments.GetValueOrDefault(commander) != args.Squad)
@@ -233,7 +259,7 @@ public sealed partial class SecuritySquadsSystem : EntitySystem
 
     private void OnColor(Entity<SecuritySquadTabletComponent> ent, ref SetSecuritySquadColorMessage args)
     {
-        if (!TryGetSquads(ent, out var station) || !station.Comp.Squads.TryGetValue(args.Squad, out var squad))
+        if (!TryGetSquads(ent, args.Actor, args.Revision, out var station) || !station.Comp.Squads.TryGetValue(args.Squad, out var squad))
             return;
 
         var color = new Color(args.Color.RByte, args.Color.GByte, args.Color.BByte);
@@ -249,7 +275,7 @@ public sealed partial class SecuritySquadsSystem : EntitySystem
 
     private void OnAuto(Entity<SecuritySquadTabletComponent> ent, ref AutoSecuritySquadsMessage args)
     {
-        if (!TryGetSquads(ent, out var station))
+        if (!TryGetSquads(ent, args.Actor, null, out var station))
             return;
 
         var plans = PlanSquads(station.Comp, GetCrew(station));
@@ -277,6 +303,7 @@ public sealed partial class SecuritySquadsSystem : EntitySystem
             }
         }
 
+        station.Comp.Revision++;
         MarkDirty(station, true);
     }
 
@@ -342,6 +369,7 @@ public sealed partial class SecuritySquadsSystem : EntitySystem
         }
 
         return new SecuritySquadState(
+            station.Comp.Revision,
             station.Comp.NumberIcons.Count,
             station.Comp.Squads.Values.ToList(),
             crew,

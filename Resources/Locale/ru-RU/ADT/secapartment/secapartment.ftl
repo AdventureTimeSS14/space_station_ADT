@@ -30,6 +30,7 @@ security-squads-no-station = Планшет не находит реестр с�
 security-squads-no-crew = В реестре нет сотрудников СБ.
 security-squads-invalid-name = Название пустое, слишком длинное или уже занято.
 security-squads-invalid-name-or-limit = Название не подходит или отрядов уже слишком много.
+security-squads-outdated = Данные на планшете устарели, поэтому действие отменено.
 
 security-squads-timers-active = Активные
 security-squads-timers-recent = Недавно остановленные

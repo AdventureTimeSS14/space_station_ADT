@@ -30,6 +30,8 @@ public sealed partial class SquadLeaderTrackerSystem : EntitySystem
 
         SubscribeLocalEvent<SquadMemberAddedEvent>(OnSquadMemberAdded);
         SubscribeLocalEvent<SquadMemberRemovedEvent>(OnSquadMemberRemoved);
+        SubscribeLocalEvent<SquadMemberComponent, MindAddedMessage>(OnMindChanged);
+        SubscribeLocalEvent<SquadMemberComponent, MindRemovedMessage>(OnMindChanged);
         SubscribeLocalEvent<SquadLeaderTrackerComponent, SquadLeaderTrackerClickedEvent>(OnTrackerClicked);
 
         Subs.BuiEvents<SquadLeaderTrackerComponent>(SquadLeaderTrackerUI.Key, subs =>
@@ -71,6 +73,12 @@ public sealed partial class SquadLeaderTrackerSystem : EntitySystem
         }
 
         UpdateSquadUi(args.Squad);
+    }
+
+    private void OnMindChanged<T>(Entity<SquadMemberComponent> ent, ref T args) where T : MindEvent
+    {
+        if (TryComp<SquadTeamComponent>(ent.Comp.Squad, out var team))
+            UpdateSquadUi((ent.Comp.Squad, team));
     }
 
     private void OnTrackerClicked(Entity<SquadLeaderTrackerComponent> ent, ref SquadLeaderTrackerClickedEvent args)

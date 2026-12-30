@@ -47,15 +47,23 @@ public sealed record SecuritySquadTimer(string Label, bool Active, TimeSpan Time
 
 [Serializable, NetSerializable]
 public sealed class SecuritySquadState(
+    int revision,
     int maxSquads,
     List<SecuritySquadView> squads,
     List<SecuritySquadCrew> crew,
     List<SecuritySquadTimer> timers) : BoundUserInterfaceState
 {
+    public readonly int Revision = revision;
     public readonly int MaxSquads = maxSquads;
     public readonly List<SecuritySquadView> Squads = squads;
     public readonly List<SecuritySquadCrew> Crew = crew;
     public readonly List<SecuritySquadTimer> Timers = timers;
+}
+
+[Serializable, NetSerializable]
+public abstract class SecuritySquadRevisionMessage(int revision) : BoundUserInterfaceMessage
+{
+    public readonly int Revision = revision;
 }
 
 [Serializable, NetSerializable]
@@ -65,34 +73,34 @@ public sealed class CreateSecuritySquadMessage(string name) : BoundUserInterface
 }
 
 [Serializable, NetSerializable]
-public sealed class RenameSecuritySquadMessage(int squad, string name) : BoundUserInterfaceMessage
+public sealed class RenameSecuritySquadMessage(int revision, int squad, string name) : SecuritySquadRevisionMessage(revision)
 {
     public readonly int Squad = squad;
     public readonly string Name = name;
 }
 
 [Serializable, NetSerializable]
-public sealed class DeleteSecuritySquadMessage(int squad) : BoundUserInterfaceMessage
+public sealed class DeleteSecuritySquadMessage(int revision, int squad) : SecuritySquadRevisionMessage(revision)
 {
     public readonly int Squad = squad;
 }
 
 [Serializable, NetSerializable]
-public sealed class AssignSecuritySquadMessage(uint crewId, int squad) : BoundUserInterfaceMessage
+public sealed class AssignSecuritySquadMessage(int revision, uint crewId, int squad) : SecuritySquadRevisionMessage(revision)
 {
     public readonly uint CrewId = crewId;
     public readonly int Squad = squad;
 }
 
 [Serializable, NetSerializable]
-public sealed class SetSecuritySquadCommanderMessage(int squad, uint? commander) : BoundUserInterfaceMessage
+public sealed class SetSecuritySquadCommanderMessage(int revision, int squad, uint? commander) : SecuritySquadRevisionMessage(revision)
 {
     public readonly int Squad = squad;
     public readonly uint? Commander = commander;
 }
 
 [Serializable, NetSerializable]
-public sealed class SetSecuritySquadColorMessage(int squad, Color color) : BoundUserInterfaceMessage
+public sealed class SetSecuritySquadColorMessage(int revision, int squad, Color color) : SecuritySquadRevisionMessage(revision)
 {
     public readonly int Squad = squad;
     public readonly Color Color = color;

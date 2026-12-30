@@ -20,6 +20,7 @@ public sealed partial class SquadInfoWindow : FancyWindow
     [Dependency] private IPrototypeManager _prototype = default!;
 
     private readonly SpriteSystem _sprite;
+    private readonly HashSet<SquadObjectiveType> _drafts = new();
 
     public event Action<NetEntity?>? OnTargetSelected;
     public event Action<SquadObjectiveType, string>? OnObjectiveEntered;
@@ -30,8 +31,18 @@ public sealed partial class SquadInfoWindow : FancyWindow
         IoCManager.InjectDependencies(this);
         _sprite = _entity.System<SpriteSystem>();
 
-        PrimaryEdit.OnTextEntered += args => OnObjectiveEntered?.Invoke(SquadObjectiveType.Primary, args.Text);
-        SecondaryEdit.OnTextEntered += args => OnObjectiveEntered?.Invoke(SquadObjectiveType.Secondary, args.Text);
+        SetupObjective(SquadObjectiveType.Primary, PrimaryEdit);
+        SetupObjective(SquadObjectiveType.Secondary, SecondaryEdit);
+    }
+
+    private void SetupObjective(SquadObjectiveType type, LineEdit edit)
+    {
+        edit.OnTextChanged += _ => _drafts.Add(type);
+        edit.OnTextEntered += args =>
+        {
+            _drafts.Remove(type);
+            OnObjectiveEntered?.Invoke(type, args.Text);
+        };
     }
 
     public void UpdateState(SquadLeaderTrackerBoundUserInterfaceState state)
@@ -48,7 +59,7 @@ public sealed partial class SquadInfoWindow : FancyWindow
         PopulateMembers(state);
     }
 
-    private static void UpdateObjective(
+    private void UpdateObjective(
         SquadLeaderTrackerBoundUserInterfaceState state,
         SquadObjectiveType type,
         Label label,
@@ -61,7 +72,10 @@ public sealed partial class SquadInfoWindow : FancyWindow
 
         edit.Visible = state.CanSetObjectives;
         edit.IsValid = text => text.Length <= state.MaxObjectiveLength;
-        if (!edit.HasKeyboardFocus())
+        if (edit.Text == objective)
+            _drafts.Remove(type);
+
+        if (!edit.HasKeyboardFocus() && !_drafts.Contains(type))
             edit.Text = objective;
     }
 
