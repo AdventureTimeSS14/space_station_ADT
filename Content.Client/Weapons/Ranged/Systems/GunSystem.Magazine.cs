@@ -1,4 +1,5 @@
 using Content.Client.Items;
+using Content.Client.Weapons.Ranged.Components;
 using Content.Client.Weapons.Ranged.UI;
 using Content.Shared.Weapons.Ranged;
 using Content.Shared.Weapons.Ranged.Components;
@@ -13,7 +14,10 @@ public sealed partial class GunSystem
         SubscribeLocalEvent<MagazineAmmoProviderComponent, UpdateAmmoCounterEvent>(OnMagazineAmmoUpdate);
         SubscribeLocalEvent<MagazineAmmoProviderComponent, AmmoCounterControlEvent>(OnMagazineControl);
 
-        Subs.ItemStatus<BallisticAmmoProviderComponent>(entity => new MagazineStatusControl(entity));
+        // ADT-Tweak-Start
+        Subs.ItemStatus<BallisticAmmoProviderComponent>(entity =>
+            HasComp<AmmoCounterComponent>(entity) ? null : new MagazineStatusControl(entity));
+        // ADT-Tweak-End
     }
 
     private void OnMagazineAmmoUpdate(Entity<MagazineAmmoProviderComponent> ent, ref UpdateAmmoCounterEvent args)

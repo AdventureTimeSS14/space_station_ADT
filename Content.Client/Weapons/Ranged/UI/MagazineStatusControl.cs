@@ -28,7 +28,7 @@ public sealed partial class MagazineStatusControl : PollingItemStatusControl<Mag
         _localizationKey = localizationKey;
         _label = new RichTextLabel { StyleClasses = { StyleClass.ItemStatus } };
         AddChild(_label);
-        Update(_pollData());
+        Update(default);
     }
 
     protected override Data PollData() => _pollData();

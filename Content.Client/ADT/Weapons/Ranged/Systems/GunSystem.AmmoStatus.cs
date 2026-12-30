@@ -17,9 +17,14 @@ public sealed partial class GunSystem
 
     private void AppendMagazineAmmoStatus(EntityUid uid, ref ItemStatusCollectMessage args)
     {
+        if (TryComp<BallisticAmmoProviderComponent>(uid, out var ballistic))
+        {
+            args.Controls.Add(new MagazineStatusControl((uid, ballistic)));
+            return;
+        }
+
         if (HasComp<MagazineAmmoProviderComponent>(uid) &&
-            !HasComp<ChamberMagazineAmmoProviderComponent>(uid) &&
-            !HasComp<BallisticAmmoProviderComponent>(uid))
+            !HasComp<ChamberMagazineAmmoProviderComponent>(uid))
         {
             args.Controls.Add(CreateAmmoStatus(uid, "magazine-status-rounds"));
         }
