@@ -63,3 +63,28 @@
     sprite: ADT/Special/Personal/sharpteeth/red_fur_coat.rsi
   - type: TemperatureProtection
     coefficient: 0.6
+
+#Cyrex5386
+- type: entity
+  parent: ADTSponsorClothingOuterStorageBase
+  id: ADTClothingOuterCoatNikoCyrex5386
+  name: memorable sweater
+  description: An old, worn-out jumpsuit, clearly having been through a long adventure... Small yellow specks are visible on it, and they make it practically glow.
+  suffix: Personal, Cyrex5386
+  components:
+  - type: Sprite
+    sprite: ADT/Special/Personal/Cyrex5386/uniform.rsi
+    state: icon
+  - type: Clothing
+    sprite: ADT/Special/Personal/Cyrex5386/uniform.rsi
+  - type: TemperatureProtection
+    coefficient: 0.8
+  - type: PointLight
+    enabled: true
+    radius: 2.2
+    energy: 4
+    color: "#F1E5AC"
+    castShadows: false
+  - type: Tag
+    tags:
+    - ADTNikoCyrex5386
