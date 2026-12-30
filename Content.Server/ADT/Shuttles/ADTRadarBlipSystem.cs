@@ -86,6 +86,6 @@ public sealed class ADTRadarBlipSystem : EntitySystem
         if (TryComp<ADTUnderfloorComponent>(ent, out var underfloor) && underfloor.Submerged)
             color = color.WithAlpha(ent.Comp.SubmergedAlpha);
 
-        return new ADTRadarBlipData(GetNetEntity(ent.Owner), xform.MapID, points, color, ent.Comp.Size);
+        return new ADTRadarBlipData(GetNetEntity(ent.Owner), xform.MapID, points, color, ent.Comp.Size, ent.Comp.Sprite);
     }
 }

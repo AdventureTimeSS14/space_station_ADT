@@ -154,6 +154,7 @@
     size: 1.2
     range: 400
     segmentStep: 4
+    sprite: /Textures/ADT/Interface/Radar/space_whale.rsi
   - type: Megafauna
     speechColor: "#A895D0"
     speechFontSize: 18
