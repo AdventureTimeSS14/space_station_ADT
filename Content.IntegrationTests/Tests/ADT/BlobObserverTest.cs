@@ -1,11 +1,13 @@
+using Content.IntegrationTests.Fixtures;
 using Robust.Shared.GameObjects;
-using Robust.Shared.Maths;
 
 namespace Content.IntegrationTests.Tests.ADT;
 
 [TestFixture]
-public sealed class BlobObserverTest
+public sealed class BlobObserverTest : GameTest
 {
+    public override PoolSettings PoolSettings => PsDisconnected;
+
     /// <summary>
     /// Blob observer must survive its own startup: it deletes itself if picking up
     /// the virtual controller item fails, which silently breaks blob transformation.
@@ -13,23 +15,18 @@ public sealed class BlobObserverTest
     [Test]
     public async Task BlobObserverSpawnAndSurviveTest()
     {
-        await using var pair = await PoolManager.GetServerClient();
-        var server = pair.Server;
-        var map = await pair.CreateTestMap();
+        var map = await Pair.CreateTestMap();
 
         EntityUid observer = default;
-        await server.WaitPost(() =>
+        await Server.WaitPost(() =>
         {
-            observer = server.EntMan.SpawnEntity("ADTMobObserverBlob", map.GridCoords);
+            observer = SSpawnAtPosition("ADTMobObserverBlob", map.GridCoords);
         });
 
-        await pair.RunTicksSync(5);
+        await RunTicksSync(5);
 
-        Assert.That(server.EntMan.Deleted(observer), Is.False,
+        Assert.That(SEntMan.Deleted(observer), Is.False,
             "ADTMobObserverBlob deleted itself right after spawning (virtual item pickup failed in BlobObserverSystem.OnStartup)");
-
-        await server.WaitPost(() => server.EntMan.DeleteEntity(observer));
-        await pair.CleanReturnAsync();
     }
 
     /// <summary>
@@ -38,21 +35,16 @@ public sealed class BlobObserverTest
     [Test]
     public async Task BlobCoreSpawnTest()
     {
-        await using var pair = await PoolManager.GetServerClient();
-        var server = pair.Server;
-        var map = await pair.CreateTestMap();
+        var map = await Pair.CreateTestMap();
 
         EntityUid core = default;
-        await server.WaitPost(() =>
+        await Server.WaitPost(() =>
         {
-            core = server.EntMan.SpawnEntity("ADTCoreBlobTile", map.GridCoords);
+            core = SSpawnAtPosition("ADTCoreBlobTile", map.GridCoords);
         });
 
-        await pair.RunTicksSync(5);
+        await RunTicksSync(5);
 
-        Assert.That(server.EntMan.Deleted(core), Is.False, "ADTCoreBlobTile got deleted right after spawning");
-
-        await server.WaitPost(() => server.EntMan.DeleteEntity(core));
-        await pair.CleanReturnAsync();
+        Assert.That(SEntMan.Deleted(core), Is.False, "ADTCoreBlobTile got deleted right after spawning");
     }
 }
