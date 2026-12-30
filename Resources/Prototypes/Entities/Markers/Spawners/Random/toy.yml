@@ -47,6 +47,7 @@
     - id: ADTPlushieSani
     - id: ADTPlushieEmiliaEvenwood
     - id: ADTPlushieEtvy
+    - id: ADTPlushieAsgaric
     # ADT toys end
     - !type:GroupSelector
       children:
