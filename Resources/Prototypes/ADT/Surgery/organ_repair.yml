@@ -22,6 +22,9 @@
     target: ChestOpen
     label: surgery-edge-repair-heart-label
     conditions:
+    - !type:OrganCavityCondition
+      organId: Heart
+      cavity: Chest
     - !type:OrganDamagedCondition
       organId: Heart
       minDamagePercent: 0.2
@@ -58,6 +61,9 @@
     target: ChestOpen
     label: surgery-edge-repair-heart-mechanic-label
     conditions:
+    - !type:OrganCavityCondition
+      organId: Heart
+      cavity: Chest
     - !type:OrganDamagedCondition
       organId: Heart
       minStage: Bruised
@@ -374,6 +380,9 @@
     target: SkullOpen
     label: surgery-edge-repair-brain-label
     conditions:
+    - !type:OrganCavityCondition
+      organId: Brain
+      cavity: Head
     - !type:OrganDamagedCondition
       organId: Brain
       minDamagePercent: 0.2

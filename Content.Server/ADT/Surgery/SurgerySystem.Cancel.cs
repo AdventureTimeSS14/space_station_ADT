@@ -104,5 +104,8 @@ public sealed partial class SurgerySystem
         comp.ActiveEdgeId = null;
         comp.CompletedSteps = 0;
         Dirty(patient, comp);
+
+        var closed = new SurgeryClosedEvent();
+        RaiseLocalEvent(patient, ref closed);
     }
 }
