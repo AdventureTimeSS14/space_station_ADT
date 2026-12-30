@@ -1593,3 +1593,23 @@ ent-ADTClothingOuterRedCoatSharpteeth = шуба из красного меха
 ent-ADTPlushieSosiskaVTeste = плюшевая Елена
     .desc = Плюшевая игрушка неловко отводит взгляд, когда ты на нее смотришь.
     .suffix = { "Именное, SosiskaVTeste" }
+
+ent-ADTPlushieAsgaric = плюшевый Азгарик
+    .desc = Мягкая игрушка в виде Азгарика. На 101% состоит из красноты.
+    .suffix = { "Именное, ASGARIC12345" }
+
+ent-ADTPlushieVladimir = плюшевый Владимир
+    .desc = Мягкая игрушка агента внутренних дел. А он довольно приятный тип.
+    .suffix = { "Именное, JamesClark" }
+
+ent-ADTPlushieAdelaida = плюшевая Аделаида
+    .desc = Очаровательная мягкая игрушка в виде Аделаиды. Она будет усердно беекать на нас.
+    .suffix = { "Именное, CyanWai" }
+
+ent-ADTPlushieAndrewWak = плюшевый Эндрю
+    .desc = Мягкая игрушка самого крутого повара на станции.
+    .suffix = { "Именное, Bubblbek840" }
+
+ent-ADTPlushieMarsSept = плюшевый Марс
+    .desc = Крутая мягкая игрушка в виде Марса. Он всегда будет рядом с вами.
+    .suffix = { "Именное, Bioray" }
