@@ -9,4 +9,5 @@ public readonly record struct RadioSpokeEvent(
     string Message,
     RadioChannelPrototype Channel,
     List<EntityUid> Receivers,
-    LanguagePrototype Language);
+    LanguagePrototype Language,
+    string? ObfuscatedMessage = null);

@@ -4,9 +4,55 @@
   roundstart: true
   priority: 2
   parent: BaseVocalLanguage
-  speech: !type:GrammarTemplateObfuscation
-    lexiconPath: /ADT/Languages/galactic_lexicon.json
-    useRoundSeed: true
+  speech: !type:Generic
+    obfuscateSyllables: true
+    replacement:
+    - vel
+    - kom
+    - tre
+    - fek
+    - rak
+    - fri
+    - sta
+    - shen
+    - vor
+    - kaf
+    - lom
+    - bru
+    - dra
+    - ven
+    - sol
+    - tar
+    - mek
+    - gaf
+    - plon
+    - stik
+    - fer
+    - kon
+    - vral
+    - kren
+    - drek
+    - shaf
+    - truk
+    - meb
+    - glon
+    - vok
+    - nar
+    - srel
+    - thav
+    - frim
+    - brik
+    - zav
+    - pof
+    - krel
+    - tov
+    - gron
+    - siv
+    - dak
+    - luf
+    - vash
+    - kef
+    - morn
 
 # Spoken by moths.
 - type: language
@@ -83,11 +129,61 @@
   roundstart: true
   uiColor: "#ff78e8"
   parent: BaseVocalLanguage
-  speech: !type:GrammarTemplateObfuscation
-    lexiconPath: /ADT/Languages/neko_lexicon.json
-    useRoundSeed: true
+  speech: !type:Generic
+    obfuscateSyllables: true
     color: "#ff78e8"
     whisperColor: "#c280b7"
+    replacement:
+    - ka
+    - ko
+    - ki
+    - ku
+    - ke
+    - na
+    - ni
+    - no
+    - nu
+    - ne
+    - sa
+    - shi
+    - so
+    - su
+    - se
+    - ta
+    - chi
+    - to
+    - tsu
+    - te
+    - ma
+    - mi
+    - mo
+    - mu
+    - me
+    - ra
+    - ri
+    - ro
+    - ru
+    - re
+    - ya
+    - yo
+    - yu
+    - ha
+    - hi
+    - ho
+    - fu
+    - sha
+    - sho
+    - kya
+    - pyo
+    - nyo
+    - myu
+    - zha
+    - xie
+    - cho
+    - ppu
+    - ngo
+    - kha
+    - tra
     font: CarloMelowSans
     fontSize: 14
 
@@ -377,11 +473,55 @@
   roundstart: true
   uiColor: "#00fc65"
   parent: BaseVocalLanguage
-  speech: !type:GrammarTemplateObfuscation
-    lexiconPath: /ADT/Languages/sol_lexicon.json
-    useRoundSeed: true
+  speech: !type:Generic
+    obfuscateSyllables: true
     color: "#00fc65"
     whisperColor: "#6db389"
+    replacement:
+    - lan
+    - sta
+    - kom
+    - rep
+    - fed
+    - kar
+    - jor
+    - val
+    - ter
+    - mon
+    - lum
+    - ver
+    - nor
+    - dal
+    - sol
+    - ven
+    - kri
+    - pla
+    - tor
+    - mel
+    - far
+    - lon
+    - mar
+    - sen
+    - bri
+    - tal
+    - kor
+    - vin
+    - sar
+    - pel
+    - dro
+    - kal
+    - ren
+    - mor
+    - fin
+    - gav
+    - tur
+    - bel
+    - nal
+    - rik
+    - sav
+    - tem
+    - vor
+    - zel
 
 # Borgs
 - type: language
@@ -786,11 +926,59 @@
   roundstart: true
   uiColor: "#ff1212"
   parent: BaseVocalLanguage
-  speech: !type:GrammarTemplateObfuscation
-    lexiconPath: /ADT/Languages/neorussian_lexicon.json
-    useRoundSeed: true
+  speech: !type:Generic
+    obfuscateSyllables: true
     color: "#ff1212"
     whisperColor: "#d65858"
+    replacement:
+    - wni
+    - zda
+    - gra
+    - wse
+    - sht
+    - cze
+    - bez
+    - pro
+    - ord
+    - ber
+    - kon
+    - tov
+    - wru
+    - zlo
+    - shl
+    - dru
+    - kre
+    - mni
+    - pol
+    - raz
+    - wer
+    - zuk
+    - pri
+    - skl
+    - wla
+    - tre
+    - gorb
+    - kral
+    - shtur
+    - zav
+    - wol
+    - czar
+    - bram
+    - dorn
+    - feln
+    - glov
+    - knez
+    - mrok
+    - narz
+    - pruk
+    - slez
+    - tvor
+    - wrez
+    - zren
+    - shag
+    - scav
+    - bren
+    - korz
 
 # Clown language
 - type: language
@@ -833,8 +1021,52 @@
   roundstart: true
   uiColor: "#FFF575"
   parent: BaseVocalLanguage
-  speech: !type:GrammarTemplateObfuscation
-    lexiconPath: /ADT/Languages/elysian_lexicon.json
-    useRoundSeed: true
+  speech: !type:Generic
+    obfuscateSyllables: true
     color: "#FFF575"
     whisperColor: "#d1f069"
+    replacement:
+    - cha
+    - sho
+    - ghi
+    - jhe
+    - brej
+    - klo
+    - tro
+    - vlu
+    - pre
+    - sta
+    - mir
+    - kor
+    - zen
+    - fal
+    - dra
+    - plo
+    - vel
+    - tar
+    - sri
+    - gro
+    - chov
+    - shur
+    - ghal
+    - jhen
+    - kren
+    - melo
+    - vorn
+    - trel
+    - fano
+    - drik
+    - salo
+    - puro
+    - bren
+    - lovi
+    - naro
+    - kimo
+    - zora
+    - tesh
+    - vach
+    - righ
+    - gulo
+    - fech
+    - shav
+    - dora

@@ -62,13 +62,12 @@ public sealed partial class LanguageSystem : SharedLanguageSystem
     }
 
     public bool IsSpokenLanguage(ILanguageType languageType) =>
-        languageType is Generic or GrammarTemplateObfuscation;
+        languageType is Generic;
 
     public string ObfuscateLanguageMessage(EntityUid uid, string message, ILanguageType languageType) =>
         languageType switch
         {
             Generic gen => ObfuscateMessage(uid, message, gen.Replacement, gen.ObfuscateSyllables, gen.ReplaceEntireMessage),
-            GrammarTemplateObfuscation gram => _chat.SanitizeInGameICMessageLanguages(uid, gram.ObfuscateText(message, gram.UseRoundSeed ? Seed : 0), out _),
             _ => message,
         };
 
@@ -121,9 +120,9 @@ public sealed partial class LanguageSystem : SharedLanguageSystem
                 var pickedBuilder = new StringBuilder(picked);
                 pickedBuilder[0] = char.ToUpperInvariant(picked[0]);
                 pickedBuilder.Append(trailing);
-                return _chat.SanitizeInGameICMessageLanguages(uid, pickedBuilder.ToString(), out _);
+                return _chat.SanitizeInGameICMessageLanguages(uid, pickedBuilder.ToString(), out _, capitalizeTheWordI: false);
             }
-            return _chat.SanitizeInGameICMessageLanguages(uid, $"{picked}{trailing}", out _);
+            return _chat.SanitizeInGameICMessageLanguages(uid, $"{picked}{trailing}", out _, capitalizeTheWordI: false);
         }
 
         var builder = new StringBuilder();
@@ -133,7 +132,7 @@ public sealed partial class LanguageSystem : SharedLanguageSystem
             ObfuscatePhrases(builder, originalMessage, replacements);
 
         var result = builder.ToString();
-        result = _chat.SanitizeInGameICMessageLanguages(uid, result, out _);
+        result = _chat.SanitizeInGameICMessageLanguages(uid, result, out _, capitalizeTheWordI: false);
 
         return result;
     }

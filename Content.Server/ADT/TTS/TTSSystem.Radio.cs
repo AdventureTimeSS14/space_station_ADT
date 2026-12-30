@@ -71,7 +71,7 @@ public sealed partial class TTSSystem
             texts[(int)TTSVariant.Clear] = args.Message;
 
         if (needed[(int)TTSVariant.Foreign])
-            texts[(int)TTSVariant.Foreign] = Obfuscate(args.Source, args.Message, gen);
+            texts[(int)TTSVariant.Foreign] = args.ObfuscatedMessage ?? Obfuscate(args.Source, args.Message, gen);
 
         Speak(
             args.Source,
