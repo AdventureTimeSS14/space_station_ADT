@@ -23,6 +23,7 @@
     reference: MobHuman
   - type: Strength
     femaleBaseLevel: ADTStrengthWeak
+  - type: ADTWoundRecord
   # ADT-Tweak end
   - type: DamageVisuals
     thresholds: [ 10, 20, 30, 50, 70, 100 ]
@@ -204,7 +205,7 @@
   # ADT-Tweak start
   - type: OrganTrauma
     hypoxiaBrainDamage: 0.1
-    poisonThreshold: 60
+    poisonThreshold: 80
     poisonOrganDamage: 0.1
     radiationOrganDamage: 0.1
     overdoseLiverDamage: 0.1

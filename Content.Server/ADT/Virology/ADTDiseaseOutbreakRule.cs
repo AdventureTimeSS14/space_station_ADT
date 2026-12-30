@@ -61,6 +61,9 @@ public sealed class ADTDiseaseOutbreakRule : StationEventSystem<ADTDiseaseOutbre
 
         foreach (var candidate in candidates)
         {
+            if (disease.IsAdvance)
+                _disease.CureAdvance(candidate);
+
             if (_disease.Contract(candidate, disease, isCarrier: true) != null)
                 return;
         }

@@ -1,5 +1,8 @@
 ent-ADTEasel = мольберт
     .desc = Деревянная подставка для холста. Поставьте на неё холст и рисуйте.
+ent-ADTEaselFolded = { ent-ADTEasel }
+    .suffix = Сложенный
+    .desc = { ent-ADTEasel.desc }
 ent-ADTCanvasBase = холст
     .desc = Холст, натянутый на деревянную раму. Поставьте его на мольберт, чтобы рисовать.
 ent-ADTCanvasSmall = маленький холст

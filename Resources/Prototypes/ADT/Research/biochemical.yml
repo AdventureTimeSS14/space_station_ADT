@@ -253,42 +253,21 @@
   position: 5,-1
 
 - type: technology
-  id: ADTAdvancedSurgery
-  name: research-technology-advanced-surgery
-  icon:
-    sprite: ADT/Objects/Specific/Medical/Surgery/bone_gel.rsi
-    state: bone-gel
-  discipline: Biochemical
-  tier: 2
-  cost: 7500
-  recipeUnlocks:
-  - ScalpelLaser
-  - ADTBoneGel
-  - ADTBloodFilter
-  - SawElectric
-  - ADTOperatingTableMachineCircuitboard
-  - ADTSurgeryConsoleComputerCircuitboard
-  requiredTech:
-  - ADTBasicSurgery
-  position: 1,0
-
-- type: technology
   id: ADTLaserSurgery
   name: research-technology-laser-surgery
   icon:
     sprite: ADT/Objects/Specific/Medical/Surgery/laser_scalpel.rsi
     state: icon
   discipline: Biochemical
-  tier: 3
+  tier: 2
   cost: 12500
   recipeUnlocks:
   - ADTLaserScalpel
   - ADTMechanicalPinches
   - ADTSearingTool
-  - SawAdvanced
   requiredTech:
-  - ADTAdvancedSurgery
-  position: 0,-1
+  - ADTBasicSurgery
+  position: 1,0
 
 - type: technology
   id: ADTBasicSurgery
@@ -304,11 +283,14 @@
   - Retractor
   - Cautery
   - Drill
-  - Saw
   - Hemostat
   - ADTSurgicalDrapes
-  - ADTSurgicalTape
   - ADTBoneSetter
+  - ADTBoneGel
+  - ADTBloodFilter
+  - SawElectric
+  - ADTOperatingTableMachineCircuitboard
+  - ADTSurgeryConsoleComputerCircuitboard
   requiredTech:
   - ADTChemDisp
   position: 2,0

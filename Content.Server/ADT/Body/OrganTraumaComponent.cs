@@ -50,12 +50,6 @@ public sealed partial class OrganTraumaComponent : Component
     public float RadiationOrganDamage = 0.4f;
 
     [DataField]
-    public float BarotraumaLungsDamage = 0.5f;
-
-    [DataField]
-    public float BarotraumaLungsMaxDamage = 0.9f;
-
-    [DataField]
     public float BarotraumaEarsDamage = 0.25f;
 
     [DataField]

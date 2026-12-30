@@ -1,3 +1,4 @@
+using Content.Shared.ADT.Atmos.Miasma;
 using Content.Shared.ADT.Virology;
 using Content.Shared.ADT.Virology.Components;
 using Content.Shared.ADT.Virology.Prototypes;
@@ -33,6 +34,9 @@ public sealed partial class ADTDiseaseSystem
         while (query.MoveNext(out var uid, out var rotting, out var perishable))
         {
             if (!HasComp<HumanoidProfileComponent>(uid) && !HasComp<ADTVirusSusceptibleComponent>(uid))
+                continue;
+
+            if (HasComp<EmbalmedComponent>(uid))
                 continue;
 
             var level = _rotting.RotStage(uid, rotting, perishable);

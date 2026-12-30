@@ -29,6 +29,9 @@ public sealed partial class ADTDeliveryPortalComponent : Component
     public float StopDistance = 0.8f;
 
     [DataField]
+    public float ScatterDistance = 0.75f;
+
+    [DataField]
     public SoundSpecifier? EjectSound;
 
     [ViewVariables]

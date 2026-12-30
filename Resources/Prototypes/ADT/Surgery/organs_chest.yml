@@ -44,6 +44,9 @@
               duration: 3
               sound:
                 path: /Audio/ADT/Medical/Surgery/hemostat1.ogg
+              effects:
+                - !type:StopBleedingEffect
+                  popup: surgery-effect-bleeders-clamped
 
     - name: ChestBleedersClamped
       label: surgery-node-chest-bleeders-clamped-label
@@ -336,7 +339,7 @@
                   damage:
                     types:
                       Heat: 1
-                - !type:CauterizeEffect
+                - !type:StopBleedingEffect
 
     - name: ChestBoneGelled
       label: surgery-node-chest-bone-gelled-label

@@ -59,7 +59,7 @@ public sealed class RunechatSpeechBubble : SpeechBubble
                 color = GetNameColor(GetSpeakerName(message));
                 break;
             case LoocStyle:
-                text = FormattedMessage.RemoveMarkupPermissive(message.Message);
+                text = $"{Loc.GetString("hud-chatbox-channel-LOOC")}: {FormattedMessage.RemoveMarkupPermissive(message.Message).Trim()}";
                 color = LoocColor;
                 break;
             default:

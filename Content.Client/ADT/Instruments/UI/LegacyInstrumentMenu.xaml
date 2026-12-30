@@ -1,0 +1,30 @@
+<DefaultWindow xmlns="https://spacestation14.io"
+            xmlns:gfx="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client"
+            MinSize="400 150"
+            Resizable="False">
+    <BoxContainer Orientation="Vertical" SeparationOverride="5">
+        <GridContainer Columns="3" HSeparationOverride="8" VSeparationOverride="5" VerticalExpand="True">
+            <Button Name="InputButton" ToggleMode="True" Text="{Loc 'instruments-component-menu-input-button'}" TextAlign="Center"
+                    MinWidth="120" HorizontalExpand="True" VerticalExpand="True" />
+            <Button Name="BandButton" Text="{Loc 'instruments-component-menu-band-button'}" TextAlign="Center"
+                    MinWidth="120" HorizontalExpand="True" VerticalExpand="True" />
+            <Button Name="FileButton" Text="{Loc 'instruments-component-menu-play-button'}" TextAlign="Center"
+                    MinWidth="120" HorizontalExpand="True" VerticalExpand="True" />
+            <Button Name="LoopButton" ToggleMode="True" Text="{Loc 'instruments-component-menu-loop-button'}" TextAlign="Center"
+                    HorizontalExpand="True" VerticalExpand="True" />
+            <Button Name="ChannelsButton" Text="{Loc 'instruments-component-menu-channels-button'}" TextAlign="Center"
+                    HorizontalExpand="True" VerticalExpand="True" />
+            <Button Name="StopButton" Text="{Loc 'instruments-component-menu-stop-button'}" TextAlign="Center"
+                    HorizontalExpand="True" VerticalExpand="True" />
+        </GridContainer>
+        <Slider Name="PlaybackSlider" HorizontalExpand="True" Margin="16 0" />
+    </BoxContainer>
+    <PanelContainer Name="UnavailableOverlay" Visible="False" MouseFilter="Stop">
+        <PanelContainer.PanelOverride>
+            <gfx:StyleBoxFlat BackgroundColor="#000000E5" />
+        </PanelContainer.PanelOverride>
+        <Label VerticalAlignment="Center" HorizontalAlignment="Center" Align="Center"
+               StyleClasses="LabelBig"
+               Text="{Loc instruments-component-menu-no-midi-support}" />
+    </PanelContainer>
+</DefaultWindow>

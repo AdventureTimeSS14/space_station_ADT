@@ -1,6 +1,7 @@
 - type: surgeryToolQuality
   id: Incision
   name: surgery-quality-incision
+  guidebookIcon: Scalpel
   entries:
   - whitelist:
       tags: [ Scalpel ]
@@ -40,6 +41,7 @@
 - type: surgeryToolQuality
   id: Sawing
   name: surgery-quality-sawing
+  guidebookIcon: SawElectric
   entries:
   - whitelist:
       tags: [ Saw ]
@@ -68,6 +70,7 @@
 - type: surgeryToolQuality
   id: Clamping
   name: surgery-quality-clamping
+  guidebookIcon: Hemostat
   entries:
   - whitelist:
       tags: [ Hemostat ]
@@ -91,6 +94,7 @@
 - type: surgeryToolQuality
   id: OrganManipulation
   name: surgery-quality-organ-manipulation
+  guidebookIcon: Hemostat
   entries:
   - whitelist:
       tags: [ Hemostat ]
@@ -114,6 +118,7 @@
 - type: surgeryToolQuality
   id: Cautery
   name: surgery-quality-cautery
+  guidebookIcon: Cautery
   entries:
   - whitelist:
       tags: [ Cautery ]
@@ -147,6 +152,7 @@
 - type: surgeryToolQuality
   id: Retraction
   name: surgery-quality-retraction
+  guidebookIcon: Retractor
   entries:
   - whitelist:
       tags: [ Retractor ]
@@ -162,6 +168,7 @@
 - type: surgeryToolQuality
   id: Drilling
   name: surgery-quality-drilling
+  guidebookIcon: Drill
   entries:
   - whitelist:
       tags: [ Drill ]
@@ -201,6 +208,7 @@
 - type: surgeryToolQuality
   id: BoneMending
   name: surgery-quality-bone-mending
+  guidebookIcon: ADTBoneGel
   entries:
   - whitelist:
       tags: [ BoneGel ]
@@ -225,6 +233,7 @@
 - type: surgeryToolQuality
   id: BoneSetting
   name: surgery-quality-bone-setting
+  guidebookIcon: ADTBoneSetter
   entries:
   - whitelist:
       tags: [ BoneSetter ]
@@ -240,6 +249,7 @@
 - type: surgeryToolQuality
   id: Draping
   name: surgery-quality-draping
+  guidebookIcon: ADTSurgicalDrapes
   entries:
   - whitelist:
       tags: [ SurgicalDrapes ]
@@ -249,6 +259,7 @@
 - type: surgeryToolQuality
   id: Screwdriving
   name: surgery-quality-screwdriving
+  guidebookIcon: Screwdriver
   entries:
   - toolQuality: Screwing
   - whitelist:
@@ -263,6 +274,7 @@
 - type: surgeryToolQuality
   id: Pulsing
   name: surgery-quality-pulsing
+  guidebookIcon: Multitool
   entries:
   - toolQuality: Pulsing
   - whitelist:
@@ -273,15 +285,25 @@
 - type: surgeryToolQuality
   id: Prying
   name: surgery-quality-prying
+  guidebookIcon: Crowbar
   entries:
   - toolQuality: Prying
 
 - type: surgeryToolQuality
   id: Wrenching
   name: surgery-quality-wrenching
+  guidebookIcon: Wrench
   entries:
   - toolQuality: Anchoring
   - whitelist:
       tags: [ Retractor ]
     speed: 1.33
     success: 0.9
+
+- type: surgeryToolQuality
+  id: BloodFiltering
+  name: surgery-quality-blood-filtering
+  guidebookIcon: ADTBloodFilter
+  entries:
+  - whitelist:
+      tags: [ BloodFilter ]
