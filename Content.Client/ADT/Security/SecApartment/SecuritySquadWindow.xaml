@@ -1,79 +1,66 @@
 <controls:FancyWindow xmlns="https://spacestation14.io"
                       xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
-                      xmlns:local="clr-namespace:Content.Client.ADT.Security.SecApartment"
+                      xmlns:adt="clr-namespace:Content.Client.ADT.UserInterface.Controls"
                       Title="{Loc 'security-squads-title'}"
                       MinSize="790 480"
                       SetSize="860 560"
                       Resizable="True">
-    <BoxContainer Orientation="Vertical" Margin="8" SeparationOverride="6">
-        <BoxContainer Orientation="Horizontal" SeparationOverride="6">
-            <Label Text="{Loc 'security-squads-station'}" StyleClasses="LabelWeak" />
-            <Label Name="StationLabel" HorizontalExpand="True" ClipText="True" MouseFilter="Pass" />
-            <Label Name="RoundTimeLabel" StyleClasses="ConsoleText" />
-        </BoxContainer>
-        <TabContainer Name="Tabs" VerticalExpand="True">
-            <BoxContainer Orientation="Horizontal" Margin="6" SeparationOverride="8">
-                <PanelContainer StyleClasses="BackgroundDark" SetWidth="210">
-                    <BoxContainer Orientation="Vertical" Margin="6" SeparationOverride="4">
-                        <Label Text="{Loc 'security-squads-groups'}" StyleClasses="LabelHeading" />
-                        <Button Name="AllButton" Text="{Loc 'security-squads-all'}" ToggleMode="True" TextAlign="Left" />
-                        <Button Name="UnassignedButton" Text="{Loc 'security-squads-unassigned'}" ToggleMode="True" TextAlign="Left" />
-                        <PanelContainer StyleClasses="LowDivider" />
-                        <ScrollContainer VScrollEnabled="True" HScrollEnabled="False" VerticalExpand="True">
-                            <BoxContainer Name="SquadList" Orientation="Vertical" HorizontalExpand="True" SeparationOverride="2" />
-                        </ScrollContainer>
-                        <PanelContainer StyleClasses="LowDivider" />
-                        <LineEdit Name="NewName" PlaceHolder="{Loc 'security-squads-name'}" />
-                        <Button Name="CreateButton" Text="{Loc 'security-squads-create'}" Disabled="True" />
-                        <Button Name="AutoCreateButton" Text="{Loc 'security-squads-auto'}" Disabled="True"
-                                ToolTip="{Loc 'security-squads-auto-tooltip'}" />
-                        <controls:ConfirmButton Name="AutoButton" Visible="False" Text="{Loc 'security-squads-auto'}"
-                                                ConfirmationText="{Loc 'security-squads-auto-confirm'}"
-                                                ToolTip="{Loc 'security-squads-auto-tooltip'}" />
-                    </BoxContainer>
-                </PanelContainer>
-                <BoxContainer Orientation="Vertical" HorizontalExpand="True" SeparationOverride="6">
-                    <BoxContainer Orientation="Horizontal" SeparationOverride="6">
-                        <Label Name="SelectionTitle" StyleClasses="LabelHeading" HorizontalExpand="True" ClipText="True" />
-                        <controls:ConfirmButton Name="DeleteButton" Text="{Loc 'security-squads-delete'}"
-                                                StyleClasses="negative" Visible="False" SetWidth="158" SetHeight="28" />
-                    </BoxContainer>
-                    <BoxContainer Name="SquadSettings" Orientation="Vertical" Visible="False" SeparationOverride="4">
-                        <BoxContainer Orientation="Horizontal" SeparationOverride="6">
-                            <LineEdit Name="RenameName" HorizontalExpand="True" PlaceHolder="{Loc 'security-squads-name'}" />
-                            <Button Name="RenameButton" SetWidth="158" SetHeight="28" Text="{Loc 'security-squads-rename'}" Disabled="True" />
-                        </BoxContainer>
-                        <BoxContainer Orientation="Horizontal" SeparationOverride="6">
-                            <Label Text="{Loc 'security-squads-icon'}" StyleClasses="LabelWeak" VerticalAlignment="Center" />
-                            <OptionButton Name="IconSelect" SetWidth="120" />
-                            <Label Text="{Loc 'security-squads-commander'}" StyleClasses="LabelWeak" VerticalAlignment="Center" />
-                            <local:SecuritySquadDropdown Name="CommanderSelect" HorizontalExpand="True" />
-                        </BoxContainer>
-                        <PanelContainer StyleClasses="LowDivider" />
-                    </BoxContainer>
-                    <LineEdit Name="Search" PlaceHolder="{Loc 'security-squads-search'}" />
-                    <PanelContainer StyleClasses="BackgroundDark" VerticalExpand="True">
-                        <ScrollContainer HScrollEnabled="False" Margin="4">
-                            <BoxContainer Name="CrewList" Orientation="Vertical" HorizontalExpand="True" SeparationOverride="2" />
-                        </ScrollContainer>
-                        <Label Name="EmptyCrew" StyleClasses="LabelWeak" Text="{Loc 'security-squads-empty'}"
-                               HorizontalAlignment="Center" VerticalAlignment="Center" MouseFilter="Ignore" ClipText="True" />
-                    </PanelContainer>
+    <TabContainer Name="Tabs" Margin="8">
+        <BoxContainer Orientation="Horizontal" Margin="6" SeparationOverride="8">
+            <PanelContainer StyleClasses="BackgroundDark" SetWidth="210">
+                <BoxContainer Orientation="Vertical" Margin="6" SeparationOverride="4">
+                    <Button Name="AllButton" Text="{Loc 'security-squads-all'}" ToggleMode="True" TextAlign="Left" />
+                    <Button Name="UnassignedButton" Text="{Loc 'security-squads-unassigned'}" ToggleMode="True" TextAlign="Left" />
+                    <PanelContainer StyleClasses="LowDivider" />
+                    <ScrollContainer HScrollEnabled="False" VerticalExpand="True">
+                        <BoxContainer Name="SquadList" Orientation="Vertical" HorizontalExpand="True" SeparationOverride="2" />
+                    </ScrollContainer>
+                    <PanelContainer StyleClasses="LowDivider" />
+                    <LineEdit Name="NewName" PlaceHolder="{Loc 'security-squads-name'}" />
+                    <Button Name="CreateButton" Text="{Loc 'security-squads-create'}" Disabled="True" />
+                    <controls:ConfirmButton Name="AutoButton" Text="{Loc 'security-squads-auto'}"
+                                            ConfirmationText="{Loc 'security-squads-auto-confirm'}"
+                                            ToolTip="{Loc 'security-squads-auto-tooltip'}" Disabled="True" />
                 </BoxContainer>
-            </BoxContainer>
-            <PanelContainer StyleClasses="BackgroundDark" Margin="6">
-                <ScrollContainer HScrollEnabled="False" Margin="8">
-                    <BoxContainer Orientation="Vertical" SeparationOverride="8" HorizontalExpand="True">
-                        <Label Text="{Loc 'security-squads-timers-active'}" StyleClasses="LabelHeading" />
-                        <BoxContainer Name="ActiveTimers" Orientation="Vertical" SeparationOverride="4" HorizontalExpand="True" />
-                        <Label Name="NoActiveTimers" Text="{Loc 'security-squads-no-timers'}" StyleClasses="LabelWeak" />
-                        <PanelContainer StyleClasses="LowDivider" Margin="0 4" />
-                        <Label Text="{Loc 'security-squads-timers-recent'}" StyleClasses="LabelHeading" />
-                        <BoxContainer Name="RecentTimers" Orientation="Vertical" SeparationOverride="4" HorizontalExpand="True" />
-                        <Label Name="NoRecentTimers" Text="{Loc 'security-squads-no-timers'}" StyleClasses="LabelWeak" />
-                    </BoxContainer>
-                </ScrollContainer>
             </PanelContainer>
-        </TabContainer>
-    </BoxContainer>
+            <BoxContainer Orientation="Vertical" HorizontalExpand="True" SeparationOverride="6">
+                <BoxContainer Name="SquadSettings" Orientation="Vertical" Visible="False" SeparationOverride="4">
+                    <BoxContainer Orientation="Horizontal" SeparationOverride="6">
+                        <LineEdit Name="RenameName" HorizontalExpand="True" PlaceHolder="{Loc 'security-squads-name'}" />
+                        <Button Name="RenameButton" Text="{Loc 'security-squads-rename'}" Disabled="True" />
+                        <controls:ConfirmButton Name="DeleteButton" Text="{Loc 'security-squads-delete'}" StyleClasses="negative" />
+                    </BoxContainer>
+                    <BoxContainer Orientation="Horizontal" SeparationOverride="6">
+                        <Label Text="{Loc 'security-squads-commander'}" StyleClasses="LabelWeak" VerticalAlignment="Center" />
+                        <OptionButton Name="CommanderSelect" HorizontalExpand="True" />
+                        <TextureRect Name="ColorPreview" TextureScale="2 2" VerticalAlignment="Center" />
+                        <Button Name="ColorButton" Text="{Loc 'security-squads-color'}" ToggleMode="True" />
+                    </BoxContainer>
+                    <BoxContainer Name="ColorSettings" Orientation="Vertical" Visible="False" SeparationOverride="4">
+                        <adt:LegacyColorSelectorSliders Name="ColorSelector" HorizontalExpand="True" />
+                        <Button Name="ColorApplyButton" Text="{Loc 'security-squads-color-apply'}" HorizontalAlignment="Right" />
+                    </BoxContainer>
+                    <PanelContainer StyleClasses="LowDivider" />
+                </BoxContainer>
+                <LineEdit Name="Search" PlaceHolder="{Loc 'security-squads-search'}" />
+                <PanelContainer StyleClasses="BackgroundDark" VerticalExpand="True">
+                    <ScrollContainer HScrollEnabled="False" Margin="4">
+                        <BoxContainer Name="CrewList" Orientation="Vertical" HorizontalExpand="True" SeparationOverride="2" />
+                    </ScrollContainer>
+                    <Label Name="EmptyCrew" StyleClasses="LabelWeak" Text="{Loc 'security-squads-empty'}"
+                           HorizontalAlignment="Center" VerticalAlignment="Center" />
+                </PanelContainer>
+            </BoxContainer>
+        </BoxContainer>
+        <PanelContainer StyleClasses="BackgroundDark" Margin="6">
+            <ScrollContainer HScrollEnabled="False" Margin="8">
+                <BoxContainer Orientation="Vertical" SeparationOverride="8" HorizontalExpand="True">
+                    <Label Text="{Loc 'security-squads-timers-active'}" StyleClasses="LabelHeading" />
+                    <BoxContainer Name="ActiveTimers" Orientation="Vertical" SeparationOverride="4" HorizontalExpand="True" />
+                    <Label Text="{Loc 'security-squads-timers-recent'}" StyleClasses="LabelHeading" />
+                    <BoxContainer Name="RecentTimers" Orientation="Vertical" SeparationOverride="4" HorizontalExpand="True" />
+                </BoxContainer>
+            </ScrollContainer>
+        </PanelContainer>
+    </TabContainer>
 </controls:FancyWindow>

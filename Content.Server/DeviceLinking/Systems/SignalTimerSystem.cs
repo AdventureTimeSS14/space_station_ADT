@@ -1,3 +1,4 @@
+using Content.Server.ADT.DeviceLinking;
 using Content.Server.DeviceLinking.Components;
 using Content.Shared.UserInterface;
 using Content.Shared.Access.Systems;
@@ -189,11 +190,7 @@ public sealed partial class SignalTimerSystem : EntitySystem
     {
         TryComp<AppearanceComponent>(uid, out var appearance);
         var timer = EnsureComp<ActiveSignalTimerComponent>(uid);
-        // ADT-Tweak-Start
-        var delay = TimeSpan.FromSeconds(component.Delay);
-        timer.TriggerTime = _gameTiming.CurTime + delay;
-        timer.RunDuration = delay;
-        // ADT-Tweak-End
+        timer.TriggerTime = _gameTiming.CurTime + TimeSpan.FromSeconds(component.Delay);
 
         if (appearance != null)
         {
@@ -201,6 +198,7 @@ public sealed partial class SignalTimerSystem : EntitySystem
             _appearanceSystem.SetData(uid, TextScreenVisuals.ScreenText, string.Empty, appearance);
         }
 
+        RaiseLocalEvent(uid, new SignalTimerStartedEvent()); // ADT-Tweak
         _signalSystem.InvokePort(uid, component.StartPort);
     }
 }

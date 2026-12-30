@@ -1,3 +1,12 @@
+// SPDX-FileCopyrightText: 2024-2026 Wega Team
+// SPDX-FileCopyrightText: 2026 Adventure Time SS14 contributors
+//
+// SPDX-License-Identifier: GPL-3.0-only
+//
+// Ported from Wega (https://github.com/wega-team/ss14-wega).
+// Modified by Adventure Time SS14 in 2026
+
+using System.Linq;
 using Content.Shared.StatusIcon;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization;
@@ -10,102 +19,84 @@ public enum SecApartmentUiKey : byte
     Key
 }
 
-public static class SecuritySquadLimits
+public static class SecuritySquadRules
 {
     public const int MaxNameLength = 16;
-    public static readonly SecuritySquadIcon[] Icons = Enum.GetValues<SecuritySquadIcon>();
+    public static readonly TimeSpan TimerHistory = TimeSpan.FromMinutes(5);
 
-    public static ProtoId<SecurityIconPrototype> GetIconPrototype(SecuritySquadIcon icon)
-        => new($"ADTSecuritySquadIcon{icon}");
+    public static bool IsNameAvailable(string? name, IEnumerable<SecuritySquadView> squads, int except = 0)
+    {
+        if (string.IsNullOrWhiteSpace(name))
+            return false;
+
+        var trimmed = name.Trim();
+        return trimmed.Length <= MaxNameLength
+            && !trimmed.Any(char.IsControl)
+            && !squads.Any(s => s.Number != except && string.Equals(s.Name, trimmed, StringComparison.OrdinalIgnoreCase));
+    }
 }
 
 [Serializable, NetSerializable]
-public enum SquadHealth : byte
-{
-    Unknown,
-    Alive,
-    Dead,
-    Critical,
-    Health0,
-    Health1,
-    Health2,
-    Health3,
-    Health4,
-    Pending,
-}
+public sealed record SecuritySquadView(int Number, ProtoId<SecurityIconPrototype> Icon, Color Color, string Name, uint? Commander);
 
 [Serializable, NetSerializable]
-public sealed record SecuritySquadView(int Id, string Name, SecuritySquadIcon Icon, uint? Commander);
+public sealed record SecuritySquadCrew(uint Id, string Name, string JobTitle, string JobIcon, int Squad);
 
 [Serializable, NetSerializable]
-public sealed record SecuritySquadCrew(uint Id, string Name, string JobTitle, string JobIcon, int SquadId, SquadHealth Health);
-
-[Serializable, NetSerializable]
-public sealed record SecuritySquadTimer(NetEntity Id, string Label, bool Active, int Seconds, int? DurationSeconds);
+public sealed record SecuritySquadTimer(string Label, bool Active, TimeSpan Time, TimeSpan Duration);
 
 [Serializable, NetSerializable]
 public sealed class SecuritySquadState(
-    NetEntity station,
-    string stationName,
-    int revision,
+    int maxSquads,
     List<SecuritySquadView> squads,
     List<SecuritySquadCrew> crew,
     List<SecuritySquadTimer> timers) : BoundUserInterfaceState
 {
-    public NetEntity Station { get; } = station;
-    public string StationName { get; } = stationName;
-    public int Revision { get; } = revision;
-    public List<SecuritySquadView> Squads { get; } = squads;
-    public List<SecuritySquadCrew> Crew { get; } = crew;
-    public List<SecuritySquadTimer> Timers { get; } = timers;
+    public readonly int MaxSquads = maxSquads;
+    public readonly List<SecuritySquadView> Squads = squads;
+    public readonly List<SecuritySquadCrew> Crew = crew;
+    public readonly List<SecuritySquadTimer> Timers = timers;
 }
 
 [Serializable, NetSerializable]
-public abstract class SecuritySquadMessage(NetEntity station, int revision) : BoundUserInterfaceMessage
+public sealed class CreateSecuritySquadMessage(string name) : BoundUserInterfaceMessage
 {
-    public NetEntity Station { get; } = station;
-    public int Revision { get; } = revision;
+    public readonly string Name = name;
 }
 
 [Serializable, NetSerializable]
-public sealed class CreateSecuritySquadMessage(NetEntity station, int revision, string name) : SecuritySquadMessage(station, revision)
+public sealed class RenameSecuritySquadMessage(int squad, string name) : BoundUserInterfaceMessage
 {
-    public string Name { get; } = name;
+    public readonly int Squad = squad;
+    public readonly string Name = name;
 }
 
 [Serializable, NetSerializable]
-public sealed class RenameSecuritySquadMessage(NetEntity station, int revision, int id, string name) : SecuritySquadMessage(station, revision)
+public sealed class DeleteSecuritySquadMessage(int squad) : BoundUserInterfaceMessage
 {
-    public int Id { get; } = id;
-    public string Name { get; } = name;
+    public readonly int Squad = squad;
 }
 
 [Serializable, NetSerializable]
-public sealed class DeleteSecuritySquadMessage(NetEntity station, int revision, int id) : SecuritySquadMessage(station, revision)
+public sealed class AssignSecuritySquadMessage(uint crewId, int squad) : BoundUserInterfaceMessage
 {
-    public int Id { get; } = id;
+    public readonly uint CrewId = crewId;
+    public readonly int Squad = squad;
 }
 
 [Serializable, NetSerializable]
-public sealed class SetSecuritySquadIconMessage(NetEntity station, int revision, int id, SecuritySquadIcon icon) : SecuritySquadMessage(station, revision)
+public sealed class SetSecuritySquadCommanderMessage(int squad, uint? commander) : BoundUserInterfaceMessage
 {
-    public int Id { get; } = id;
-    public SecuritySquadIcon Icon { get; } = icon;
+    public readonly int Squad = squad;
+    public readonly uint? Commander = commander;
 }
 
 [Serializable, NetSerializable]
-public sealed class AssignSecuritySquadMessage(NetEntity station, int revision, uint crewId, int squadId) : SecuritySquadMessage(station, revision)
+public sealed class SetSecuritySquadColorMessage(int squad, Color color) : BoundUserInterfaceMessage
 {
-    public uint CrewId { get; } = crewId;
-    public int SquadId { get; } = squadId;
+    public readonly int Squad = squad;
+    public readonly Color Color = color;
 }
 
 [Serializable, NetSerializable]
-public sealed class SetSecuritySquadCommanderMessage(NetEntity station, int revision, int id, uint? commander) : SecuritySquadMessage(station, revision)
-{
-    public int Id { get; } = id;
-    public uint? Commander { get; } = commander;
-}
-
-[Serializable, NetSerializable]
-public sealed class AutoSecuritySquadsMessage(NetEntity station, int revision) : SecuritySquadMessage(station, revision);
+public sealed class AutoSecuritySquadsMessage : BoundUserInterfaceMessage;

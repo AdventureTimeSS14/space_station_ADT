@@ -1,19 +1,13 @@
-<PanelContainer xmlns="https://spacestation14.io" xmlns:local="clr-namespace:Content.Client.ADT.Security.SecApartment" StyleClasses="PanelLight" HorizontalExpand="True">
+<PanelContainer xmlns="https://spacestation14.io" StyleClasses="PanelLight" HorizontalExpand="True">
     <BoxContainer Orientation="Horizontal" Margin="6" SeparationOverride="6">
-        <Control SetSize="48 20" VerticalAlignment="Center">
-            <TextureRect Name="UnknownIcon" TextureScale="2 2" Stretch="KeepCentered"
-                         SetSize="16 16" HorizontalAlignment="Center" VerticalAlignment="Center"
-                         MouseFilter="Pass" ToolTip="{Loc 'security-squads-no-sensor'}" />
-            <Label Name="PendingLabel" Text="…" Visible="False" HorizontalAlignment="Center" VerticalAlignment="Center"
-                   StyleClasses="LabelWeak" MouseFilter="Pass" ToolTip="{Loc 'security-squads-sensor-pending'}" />
-            <AnimatedTextureRect Name="HealthIcon" Visible="False" />
-        </Control>
         <TextureRect Name="JobIcon" TextureScale="2 2" Stretch="KeepCentered"
                      SetSize="20 20" VerticalAlignment="Center" />
         <BoxContainer Orientation="Vertical" HorizontalExpand="True" SeparationOverride="2">
-            <local:SecuritySquadName Name="CrewName" />
+            <Label Name="CrewName" ClipText="True" MouseFilter="Pass" />
             <Label Name="JobTitle" StyleClasses="LabelSubText" ClipText="True" MouseFilter="Pass" />
         </BoxContainer>
-        <local:SecuritySquadDropdown Name="Assignment" SetWidth="155" MaxWidth="155" VerticalAlignment="Center" />
+        <Label Name="CommanderMark" Text="{Loc 'security-squads-commander-mark'}" StyleClasses="LabelKeyText"
+               VerticalAlignment="Center" Visible="False" />
+        <OptionButton Name="Assignment" SetWidth="180" VerticalAlignment="Center" />
     </BoxContainer>
 </PanelContainer>

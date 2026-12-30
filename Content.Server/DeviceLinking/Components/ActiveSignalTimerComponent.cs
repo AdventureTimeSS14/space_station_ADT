@@ -11,7 +11,5 @@ namespace Content.Server.DeviceLinking.Components
         /// </summary>
         [DataField("triggerTime", customTypeSerializer: typeof(TimeOffsetSerializer))]
         public TimeSpan TriggerTime;
-
-        public TimeSpan? RunDuration; // ADT-Tweak
     }
 }
