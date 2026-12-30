@@ -1,5 +1,5 @@
 - type: entity
-  parent: [ClothingUniformSkirtBase, BaseCommandContraband, ClothingUniformFoldableBase] #ADT-Tweak: ClothingUniformFoldableBase
+  parent: [ClothingUniformSkirtBase, BaseCommandContraband, ClothingUniformFoldableBase, ADTClothingUniformCoordinatesBase] #ADT-Tweak: ClothingUniformFoldableBase
   id: ClothingUniformJumpskirtResearchDirector
   name: research director's turtleneck
   description: It's a turtleneck worn by those with the know-how to achieve the position of Research Director. Its fabric provides minor protection from biological contaminants.

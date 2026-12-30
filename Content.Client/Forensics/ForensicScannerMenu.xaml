@@ -17,11 +17,13 @@
                 Disabled="True"
                 Text="{Loc 'forensic-scanner-interface-clear'}" />
         </BoxContainer>
-        <Label
-            Name="NameLabel"
-            Align="Center" />
-        <Label
-            Name="Diagnostics"
-            Text="{Loc forensic-scanner-interface-no-data}"/>
+        <!-- ADT-Tweak-Start -->
+        <ContainerButton Name="NameButton" Visible="False">
+            <Label Name="NameLabel" Align="Center" />
+        </ContainerButton>
+        <BoxContainer Name="Diagnostics" Orientation="Vertical">
+            <Label Text="{Loc forensic-scanner-interface-no-data}" />
+        </BoxContainer>
+        <!-- ADT-Tweak-End -->
     </BoxContainer>
 </DefaultWindow>

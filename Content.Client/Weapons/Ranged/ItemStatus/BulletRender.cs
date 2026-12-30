@@ -40,6 +40,8 @@ public abstract class BaseBulletRenderer : Control
     protected override Vector2 MeasureOverride(Vector2 availableSize)
     {
         var countPerRow = Math.Min(Capacity, CountPerRow(availableSize.X));
+        if (countPerRow <= 0) // ADT-Tweak
+            return Vector2.Zero;
 
         var rows = Math.Min((int)MathF.Ceiling(Capacity / (float)countPerRow), Rows);
 

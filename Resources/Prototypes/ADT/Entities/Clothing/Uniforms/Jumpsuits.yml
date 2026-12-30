@@ -669,7 +669,7 @@
 
 #Brigmed
 - type: entity
-  parent: ClothingUniformBase
+  parent: [ClothingUniformBase, ADTClothingUniformCoordinatesBase]
   id: ADTClothingUniformJumpsuitBrigmedicTurtleneck
   name: brigmedic turtleneck
   description: Comfortable and warm turtleneck. Especially for the guardian angel.
@@ -681,7 +681,7 @@
 
 #Комбинезон следователя
 - type: entity
-  parent: ClothingUniformBase
+  parent: [ClothingUniformBase, ADTClothingUniformCoordinatesBase]
   id: ADTClothingUniformInvestigatorSuit
   name: investigator suit
   description: The costume of the one who will get to the bottom of all the secrets.
@@ -771,7 +771,7 @@
 
 #Альтернативная одежда для ГП
 - type: entity
-  parent: ClothingUniformBase
+  parent: [ClothingUniformBase, ADTClothingUniformCoordinatesBase]
   id: ADTClothingUniformJumpsuitHopWarm
   name: hop jumpsuit warm
   description: Rather bland and inoffensive. Perfect for vanishing off the face of the universe.
@@ -782,7 +782,7 @@
     sprite: ADT/Clothing/Uniforms/Jumpsuit/jumpsuit_hop.rsi
 
 - type: entity
-  parent: [ ClothingUniformBase, BaseFoldable ]
+  parent: [ ClothingUniformBase, BaseFoldable, ADTClothingUniformCoordinatesBase ]
   id: ADTClothingJumpsuitHopAlt
   name: head of personell's business suit
   description: Fancy.
@@ -808,7 +808,7 @@
 
 #Одежда для ветерана СБ
 - type: entity
-  parent: ClothingUniformBase
+  parent: [ClothingUniformBase, ADTClothingUniformCoordinatesBase]
   id: ADTClothingJumpsuitSecOffMogesBrown
   name: sec off suit from Moges
   description: Freeze, Moges Vice!
@@ -819,7 +819,7 @@
     sprite: ADT/Clothing/Uniforms/Jumpsuit/jumpsuit_sec_moges_brown.rsi
 
 - type: entity
-  parent: ClothingUniformBase
+  parent: [ClothingUniformBase, ADTClothingUniformCoordinatesBase]
   id: ADTClothingJumpsuitSecOffMogesBlue
   name: sec off suit from Moges
   description: Freeze, Moges Vice!
@@ -830,7 +830,7 @@
     sprite: ADT/Clothing/Uniforms/Jumpsuit/jumpsuit_sec_moges_blue.rsi
 
 - type: entity
-  parent: ClothingUniformBase
+  parent: [ClothingUniformBase, ADTClothingUniformCoordinatesBase]
   id: ADTClothingJumpsuitSecOffMogesGray
   name: sec off suit from Moges
   description: Freeze, Moges Vice!
@@ -876,7 +876,7 @@
 
 # Униформа надзирателя
 - type: entity
-  parent: [ClothingUniformBase, ClothingUniformFoldableBase]
+  parent: [ClothingUniformBase, ClothingUniformFoldableBase, ADTClothingUniformCoordinatesBase]
   id: ADTClothingUniformCorrectionsOfficer
   name: uniform corrections officer
   description: uniform corrections officer
@@ -887,7 +887,7 @@
     sprite: ADT/Clothing/Uniforms/Jumpsuit/corrections_officer.rsi
 
 - type: entity
-  parent: ClothingUniformBase
+  parent: [ClothingUniformBase, ADTClothingUniformCoordinatesBase]
   id: ADTClothingUniformCorrectionsOfficerLight
   name: uniform corrections officer light
   description: uniform corrections officer light
@@ -898,7 +898,7 @@
     sprite: ADT/Clothing/Uniforms/Jumpsuit/corrections_officer_light.rsi
 
 - type: entity
-  parent: [ClothingUniformBase, ClothingUniformFoldableBase]
+  parent: [ClothingUniformBase, ClothingUniformFoldableBase, ADTClothingUniformCoordinatesBase]
   id: ADTClothingUniformCorrectionsOfficerGrey
   name: grey uniform corrections officer
   description: grey uniform corrections officer
@@ -910,7 +910,7 @@
 
 #Кадет
 - type: entity
-  parent: ClothingUniformBase
+  parent: [ClothingUniformBase, ADTClothingUniformCoordinatesBase]
   id: ADTClothingUniformSecurityCadetLight
   name: uniform security cadet light
   description: uniform security cadet light
@@ -946,7 +946,7 @@
 # Med
 
 - type: entity
-  parent: ClothingUniformBase
+  parent: [ClothingUniformBase, ADTClothingUniformCoordinatesBase]
   id: ADTClothingUniformJumpsuitCMOHike
   name: chief medical officer's hiking uniform
   description: Shirt and baggy pants. Perfect for working in and out of medical departament.
@@ -994,7 +994,7 @@
 # конец swimsuit
 
 - type: entity
-  parent: ClothingUniformBase
+  parent: [ClothingUniformBase, ADTClothingUniformCoordinatesBase]
   id: ADTClothingUniformJumpsuitCamisoleQM
   name: Quartermaster's camisole
   description: short camisole
@@ -1215,7 +1215,7 @@
     price: 45
 
 - type: entity
-  parent: [ClothingUniformBase, ClothingUniformFoldableBase]
+  parent: [ClothingUniformBase, ClothingUniformFoldableBase, ADTClothingUniformCoordinatesBase]
   id: ADTClothingUniformJumpsuitDetectiveOld
   name: detective old jumpsuit
   description: Decy jumpsuit, ok da?
@@ -1264,7 +1264,7 @@
 
 # Зеленый костюм АВД
 - type: entity
-  parent: ClothingUniformBase
+  parent: [ClothingUniformBase, ADTClothingUniformCoordinatesBase]
   id: ADTClothingUniformJumpsuitGreenSuitLawyer
   name: lawyer green suit
   description: lawyer green suit
@@ -1463,7 +1463,7 @@
     price: 50
 
 - type: entity
-  parent: ClothingUniformBase
+  parent: [ClothingUniformBase, ADTClothingUniformCoordinatesBase]
   id: ADTClothingUniformJumpsuitDSS
   name: DSS tactical jumpsuit
   description: Stylish and extremely comfortable tactical jumpsuit, made in the colors of the Department of Security.
@@ -1591,7 +1591,7 @@
 
 #РХБЗЗ
 - type: entity
-  parent: ClothingUniformBase
+  parent: [ClothingUniformBase, ADTClothingUniformBinarySensorsBase]
   id: ADTClothingUniformCBURN
   name: cburn uniform
   description: cburn uniform

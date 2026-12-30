@@ -170,6 +170,7 @@
       types:
         Heat: 5
   - type: BatteryAmmoProvider
+    examinable: false # ADT-Tweak
     proto: RedLaser
     fireCost: 140
   - type: Battery

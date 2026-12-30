@@ -22,6 +22,7 @@
     rootTask:
       task: SimpleRangedHostileCompound
   - type: BatteryAmmoProvider
+    examinable: false # ADT-Tweak
     proto: RedLaser
     fireCost: 62.5
   - type: Battery
@@ -30,6 +31,7 @@
   - type: BatterySelfRecharger
     autoRechargeRate: 40
   - type: Gun
+    showExamineText: false # ADT-Tweak
     fireRate: 0.75
     useKey: false
     selectedMode: SemiAuto

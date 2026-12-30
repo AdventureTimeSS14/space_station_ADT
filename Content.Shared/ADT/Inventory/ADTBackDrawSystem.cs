@@ -1,10 +1,13 @@
 using Content.Shared.ActionBlocker;
+using Content.Shared.Containers.ItemSlots;
 using Content.Shared.Hands.Components;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Input;
 using Content.Shared.Inventory;
 using Content.Shared.Popups;
+using Content.Shared.Power.Components;
 using Content.Shared.Storage;
+using Robust.Shared.Audio.Systems;
 using Robust.Shared.Input.Binding;
 using Robust.Shared.Player;
 
@@ -18,6 +21,8 @@ public sealed class ADTBackDrawSystem : EntitySystem
     [Dependency] private InventorySystem _inventory = default!;
     [Dependency] private SharedHandsSystem _hands = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private ItemSlotsSystem _itemSlots = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
 
     public override void Initialize()
     {
@@ -61,6 +66,21 @@ public sealed class ADTBackDrawSystem : EntitySystem
             if (!_inventory.TryGetSlotEntity(uid, slot, out var item))
                 continue;
 
+            if (TryComp<ChargerComponent>(item, out var charger) && charger.Portable &&
+                _itemSlots.TryGetSlot(item.Value, charger.SlotId, out var chargingSlot) &&
+                chargingSlot.Item is { } weapon)
+            {
+                if (!_itemSlots.CanEject(item.Value, chargingSlot, uid, popup: uid))
+                    return;
+
+                // TryEjectToHands may drop the weapon on a failed pickup.
+                if (_hands.TryPickup(uid, weapon, handsComp: hands) &&
+                    _hands.GetActiveItem((uid, hands)) == weapon)
+                    _audio.PlayPredicted(chargingSlot.EjectSound, item.Value, uid);
+
+                return;
+            }
+
             if (HasComp<StorageComponent>(item))
                 continue;
 
@@ -84,6 +104,26 @@ public sealed class ADTBackDrawSystem : EntitySystem
 
     private void Stow(EntityUid uid, HandsComponent hands, EntityUid held)
     {
+        foreach (var slot in BackSlots)
+        {
+            if (!_inventory.TryGetSlotEntity(uid, slot, out var item) ||
+                !TryComp<ChargerComponent>(item, out var charger) || !charger.Portable ||
+                !_itemSlots.TryGetSlot(item.Value, charger.SlotId, out var chargingSlot) || chargingSlot.HasItem)
+                continue;
+
+            if (!_blocker.CanInteract(uid, held) || !_hands.CanDropHeld(uid, hands.ActiveHandId!))
+                return;
+
+            if (_itemSlots.TryInsertFromHand(item.Value, chargingSlot, (uid, hands), excludeUserAudio: true))
+                return;
+
+            if (_hands.GetActiveItem((uid, hands)) != held)
+            {
+                _hands.TryPickup(uid, held, handsComp: hands);
+                return;
+            }
+        }
+
         foreach (var slot in BackSlots)
         {
             if (_inventory.TryGetSlotEntity(uid, slot, out _))

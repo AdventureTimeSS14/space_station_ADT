@@ -265,7 +265,7 @@
     price: 15
 
 - type: entity
-  parent: ClothingUniformSkirtBase
+  parent: [ClothingUniformSkirtBase, ADTClothingUniformCoordinatesBase]
   id: ADTClothingUniformJumpskirtBrigmedicTurtleneck
   name: brigmedic turtleneck
   description: Comfortable and warm turtleneck. Especially for the guardian angel.
@@ -389,7 +389,7 @@
 
 #Альтернативная одежда для ГП
 - type: entity
-  parent: ClothingUniformSkirtBase
+  parent: [ClothingUniformSkirtBase, ADTClothingUniformCoordinatesBase]
   id: ADTClothingUniformJumpskirtHopWarm
   name: hop jumpskirt warm
   description: Rather bland and inoffensive. Perfect for vanishing off the face of the universe.
@@ -400,7 +400,7 @@
     sprite: ADT/Clothing/Uniforms/Jumpskirt/jumpskirt_hop.rsi
 
 - type: entity
-  parent: [ ClothingUniformSkirtBase, BaseFoldable ]
+  parent: [ ClothingUniformSkirtBase, BaseFoldable, ADTClothingUniformCoordinatesBase ]
   id: ADTClothingJumpskirtHopAlt
   name: head of personell's business suit
   description: Fancy.
@@ -427,7 +427,7 @@
 # Med
 
 - type: entity
-  parent: ClothingUniformSkirtBase
+  parent: [ClothingUniformSkirtBase, ADTClothingUniformCoordinatesBase]
   id: ADTClothingUniformJumpskirtCMOHike
   name: chief medical officer's hiking jumpskirt
   description: Shirt and baggy skirt. Perfect for working in and out of medical departament.
@@ -471,7 +471,7 @@
     sprite: ADT/Clothing/Uniforms/Jumpskirt/redhat.rsi
 
 - type: entity
-  parent: ClothingUniformSkirtBase
+  parent: [ClothingUniformSkirtBase, ADTClothingUniformCoordinatesBase]
   id: ADTClothingUniformJumpskirtCamisoleQM
   name: Quartermaster's camisole with skirt
   description: short camisole
@@ -484,7 +484,7 @@
 # Юбка деку, ага
 
 - type: entity
-  parent: [ClothingUniformSkirtBase, ClothingUniformFoldableBase]
+  parent: [ClothingUniformSkirtBase, ClothingUniformFoldableBase, ADTClothingUniformCoordinatesBase]
   id: ADTClothingUniformJumpskirtDetectiveOld
   name: detective old jumpskirt
   description: Decy jimpskirt, ok da?
@@ -531,7 +531,7 @@
 
 # Corrections Officer
 - type: entity
-  parent: [ClothingUniformSkirtBase, ClothingUniformFoldableBase]
+  parent: [ClothingUniformSkirtBase, ClothingUniformFoldableBase, ADTClothingUniformCoordinatesBase]
   id: ADTClothingUniformJumpskirtCorrectionsOfficer
   name: skirt-uniform corrections officer
   description: skirt-uniform corrections officer
@@ -543,7 +543,7 @@
 
 # Cadet
 - type: entity
-  parent: ClothingUniformSkirtBase
+  parent: [ClothingUniformSkirtBase, ADTClothingUniformCoordinatesBase]
   id: ADTClothingUniformJumpskirtSecurityCadetLight
   name: skirt-uniform security cadet light
   description: skirt-uniform security cadet light

@@ -20,6 +20,8 @@ public sealed partial class GunSystem
 
         if (ent.Comp.Control != null)
             args.Controls.Add(ent.Comp.Control);
+
+        AppendMagazineAmmoStatus(ent, ref args); // ADT-Tweak
     }
 
     /// <summary>
@@ -116,7 +118,8 @@ public sealed partial class GunSystem
         }
     }
 
-    public sealed class BoxesStatusControl : Control
+    // ADT-Tweak-Start
+    public sealed class BoxesStatusControl : BoxContainer
     {
         private readonly BatteryBulletRenderer _bullets;
         private readonly Label _ammoCount;
@@ -125,26 +128,30 @@ public sealed partial class GunSystem
         {
             MinHeight = 15;
             HorizontalExpand = true;
-            VerticalAlignment = Control.VAlignment.Center;
+            VerticalAlignment = VAlignment.Center;
+            Orientation = LayoutOrientation.Horizontal;
+            SeparationOverride = 0;
 
-            AddChild(new BoxContainer
+            AddChild(_bullets = new BatteryBulletRenderer
             {
-                Orientation = BoxContainer.LayoutOrientation.Horizontal,
-                Children =
-                {
-                    (_bullets = new BatteryBulletRenderer
-                    {
-                        Margin = new Thickness(0, 0, 5, 0),
-                        HorizontalExpand = true
-                    }),
-                    (_ammoCount = new Label
-                    {
-                        StyleClasses = { StyleClass.ItemStatus },
-                        HorizontalAlignment = HAlignment.Right,
-                        VerticalAlignment = VAlignment.Bottom
-                    }),
-                }
+                Margin = new Thickness(0, 0, 5, 0),
+                HorizontalExpand = true
             });
+            AddChild(_ammoCount = new Label
+            {
+                StyleClasses = { StyleClass.ItemStatus },
+                HorizontalAlignment = HAlignment.Right,
+                VerticalAlignment = VAlignment.Bottom
+            });
+        }
+
+        protected override Vector2 MeasureOverride(Vector2 availableSize)
+        {
+            _ammoCount.Measure(availableSize);
+            _bullets.Measure(new Vector2(Math.Max(0, availableSize.X - _ammoCount.DesiredSize.X), availableSize.Y));
+
+            return new Vector2(_ammoCount.DesiredSize.X + _bullets.DesiredSize.X,
+                Math.Max(_ammoCount.DesiredSize.Y, _bullets.DesiredSize.Y));
         }
 
         public void Update(int count, int max)
@@ -157,6 +164,7 @@ public sealed partial class GunSystem
             _bullets.Count = count;
         }
     }
+    // ADT-Tweak-End
 
     public sealed class CustomIconStatusControl : Control
     {
@@ -182,65 +190,72 @@ public sealed partial class GunSystem
         }
     }
 
-    private sealed class ChamberMagazineStatusControl : Control
+    // ADT-Tweak-Start
+    private sealed class ChamberMagazineStatusControl : BoxContainer
     {
         private readonly BulletRender _bulletRender;
         private readonly TextureRect _chamberedBullet;
         private readonly Label _noMagazineLabel;
         private readonly Label _ammoCount;
+        private readonly Control _magazineIcons;
+        private readonly BoxContainer _magazineInfo;
 
         public ChamberMagazineStatusControl()
         {
             MinHeight = 15;
             HorizontalExpand = true;
-            VerticalAlignment = Control.VAlignment.Center;
+            VerticalAlignment = VAlignment.Center;
+            Orientation = LayoutOrientation.Horizontal;
+            SeparationOverride = 0;
 
-            AddChild(new BoxContainer
+            AddChild(_magazineIcons = new Control
             {
-                Orientation = BoxContainer.LayoutOrientation.Horizontal,
                 HorizontalExpand = true,
+                Margin = new Thickness(0, 0, 5, 0),
                 Children =
                 {
-                    new Control
+                    (_bulletRender = new BulletRender
                     {
-                        HorizontalExpand = true,
-                        Margin = new Thickness(0, 0, 5, 0),
-                        Children =
-                        {
-                            (_bulletRender = new BulletRender
-                            {
-                                HorizontalAlignment = HAlignment.Right,
-                                VerticalAlignment = VAlignment.Bottom
-                            }),
-                            (_noMagazineLabel = new Label
-                            {
-                                Text = "No Magazine!",
-                                StyleClasses = {StyleClass.ItemStatus}
-                            })
-                        }
-                    },
-                    new BoxContainer
+                        HorizontalAlignment = HAlignment.Right,
+                        VerticalAlignment = VAlignment.Bottom
+                    }),
+                    (_noMagazineLabel = new Label
                     {
-                        Orientation = BoxContainer.LayoutOrientation.Vertical,
-                        VerticalAlignment = VAlignment.Bottom,
-                        Margin = new Thickness(0, 0, 0, 2),
-                        Children =
-                        {
-                            (_ammoCount = new Label
-                            {
-                                StyleClasses = {StyleClass.ItemStatus},
-                                HorizontalAlignment = HAlignment.Right,
-                            }),
-                            (_chamberedBullet = new TextureRect
-                            {
-                                Texture = StaticIoC.ResC.GetTexture("/Textures/Interface/ItemStatus/Bullets/chambered.png"),
-                                HorizontalAlignment = HAlignment.Left,
-                            }),
-                        }
-                    }
+                        Text = "No Magazine!",
+                        StyleClasses = { StyleClass.ItemStatus }
+                    })
+                }
+            });
+            AddChild(_magazineInfo = new BoxContainer
+            {
+                Orientation = LayoutOrientation.Vertical,
+                VerticalAlignment = VAlignment.Bottom,
+                Margin = new Thickness(0, 0, 0, 2),
+                Children =
+                {
+                    (_ammoCount = new Label
+                    {
+                        StyleClasses = { StyleClass.ItemStatus },
+                        HorizontalAlignment = HAlignment.Right,
+                    }),
+                    (_chamberedBullet = new TextureRect
+                    {
+                        Texture = StaticIoC.ResC.GetTexture("/Textures/Interface/ItemStatus/Bullets/chambered.png"),
+                        HorizontalAlignment = HAlignment.Left,
+                    }),
                 }
             });
         }
+
+        protected override Vector2 MeasureOverride(Vector2 availableSize)
+        {
+            _magazineInfo.Measure(availableSize);
+            _magazineIcons.Measure(new Vector2(Math.Max(0, availableSize.X - _magazineInfo.DesiredSize.X), availableSize.Y));
+
+            return new Vector2(_magazineInfo.DesiredSize.X + _magazineIcons.DesiredSize.X,
+                Math.Max(_magazineInfo.DesiredSize.Y, _magazineIcons.DesiredSize.Y));
+        }
+        // ADT-Tweak-End
 
         public void Update(bool chambered, bool magazine, int count, int capacity)
         {

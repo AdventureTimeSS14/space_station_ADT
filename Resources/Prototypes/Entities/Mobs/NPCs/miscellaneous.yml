@@ -48,6 +48,7 @@
       tags:
         - FootstepSound
     - type: BatteryAmmoProvider
+      examinable: false # ADT-Tweak
       proto: RedLightLaser
       fireCost: 50
     - type: BatterySelfRecharger
@@ -56,6 +57,7 @@
       maxCharge: 1000
       startingCharge: 1000
     - type: Gun
+      showExamineText: false # ADT-Tweak
       fireRate: 1
       useKey: false
       selectedMode: SemiAuto

@@ -28,7 +28,7 @@ public abstract partial class SharedGunSystem
 
     private void OnBatteryExamine(Entity<BatteryAmmoProviderComponent> ent, ref ExaminedEvent args)
     {
-        if (ent.Comp.Examinable)
+        if (ent.Comp.Examinable && args.IsInDetailsRange) // ADT-Tweak
             args.PushMarkup(Loc.GetString("gun-battery-examine", ("color", AmmoExamineColor), ("count", ent.Comp.Shots)));
     }
 

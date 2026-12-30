@@ -69,6 +69,6 @@ public sealed partial class BatteryAmmoProviderComponent : AmmoProviderComponent
     public int Capacity;
     //ADT-tweak-start
     [DataField]
-    public bool Examinable;
+    public bool Examinable = true;
     //ADT-tweak-end
 }

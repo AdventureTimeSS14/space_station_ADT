@@ -1464,6 +1464,7 @@
     startingCharge: 1
     showItemStatus: false
   - type: BatteryAmmoProvider
+    examinable: false # ADT-Tweak
     proto: RangeLaser
     fireCost: 0 # you are shooting a laser pointer, it's unlimited
   - type: EyeCursorOffset

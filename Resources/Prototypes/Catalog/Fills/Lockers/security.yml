@@ -171,6 +171,7 @@
     - id: ClothingOuterVestDetective
     - id: ClothingOuterCoatDetectiveLoadout
     - id: FlippoEngravedLighter
+    - id: WeaponDisabler # ADT-Tweak
     - id: FlashlightSeclite
     - id: ForensicScanner
     - id: LogProbeCartridge

@@ -1,0 +1,15 @@
+- type: entity
+  abstract: true
+  id: ADTClothingUniformCoordinatesBase
+  components:
+  - type: ADTSuitSensor
+    randomMode: false
+    mode: SensorCords
+
+- type: entity
+  abstract: true
+  id: ADTClothingUniformBinarySensorsBase
+  components:
+  - type: ADTSuitSensor
+    randomMode: false
+    mode: SensorBinary

@@ -58,6 +58,7 @@
     baseWalkSpeed: 3 # ADT tweak 5->3
     baseSprintSpeed: 4 #ADT tweak 7-> 4
   - type: BatteryAmmoProvider
+    examinable: false # ADT-Tweak
     proto: ADTWatcherBolt # ADT-Tweak
     fireCost: 50
   - type: BatterySelfRecharger
@@ -66,6 +67,7 @@
     maxCharge: 1000
     startingCharge: 1000
   - type: Gun
+    showExamineText: false # ADT-Tweak
     fireRate: 0.3 # ADT-Tweak 0.5 -> 0.3
     useKey: false
     selectedMode: SemiAuto
