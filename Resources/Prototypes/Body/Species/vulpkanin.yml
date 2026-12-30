@@ -190,16 +190,16 @@
         Heat: 2.5 # Per second, scales with temperature & other constants
   - type: Wagging
     action: ActionToggleWaggingVulpkanin
-  - type: JumpAbility
-    action: ActionVulpkaninGravityJump
-    canCollide: true
-    jumpDistance: 3
-    jumpSound:
+  # ADT-Tweak-Start
+  - type: ADTTargetedLeap
+    maxDistance: 3
+    sound:
       path: /Audio/Weapons/punchmiss.ogg
       params:
         pitch: 1.33
         volume: -5
         variation: 0.05
+  # ADT-Tweak-End
   - type: Bloodstream
     bloodReferenceSolution:
       reagents:

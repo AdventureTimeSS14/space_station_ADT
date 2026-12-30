@@ -5,6 +5,7 @@ using Content.Shared.Metabolism;
 using Content.Shared.Movement.Systems;
 using Content.Shared.Popups;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Random;
 
 namespace Content.Server.ADT.Body;
 
