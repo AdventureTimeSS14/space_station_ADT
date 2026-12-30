@@ -228,17 +228,17 @@
   parent: BaseGasUnary
   id: GasVentPump
   targetNode: ventpump
-  alternativePrototypes:
-  - GasVentPump # ADT tweak start
+  alternativePrototypes: # ADT tweak start
+  - GasVentPump
   - GasVentPumpAlt1
-  - GasPVentPumpAlt2 # ADT tweak end
+  - GasVentPumpAlt2 # ADT tweak end
 
 - type: construction
   parent: BaseGasUnary
   id: GasPassiveVent
   targetNode: passivevent
-  alternativePrototypes:
-  - GasPassiveVent # ADT tweak start
+  alternativePrototypes: # ADT tweak start
+  - GasPassiveVent
   - GasPassiveVentAlt1
   - GasPassiveVentAlt2 # ADT tweak end
 
@@ -402,7 +402,11 @@
   parent: BaseGasBinary
   id: GasDualPortVentPump
   targetNode: dualportventpump
-  placementMode: SnapgridCenter
+  placementMode: AlignAtmosPipeLayers # ADT tweak start
+  alternativePrototypes:
+  - GasDualPortVentPump
+  - GasDualPortVentPumpAlt1
+  - GasDualPortVentPumpAlt2  # ADT tweak end
 
 - type: construction
   parent: BaseGasBinaryStackable

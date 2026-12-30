@@ -193,8 +193,9 @@
       - sprite: Structures/Piping/Atmospherics/pipe_alt1.rsi
         state: pipeBinaryConnectors
         map: [ "enum.PipeVisualLayers.Pipe" ]
+      - state: vent_direction
       - state: vent_off
-        map: [ "enum.SubfloorLayers.FirstLayer", "enabled" ]
+        map: [ "enabled", "enum.SubfloorLayers.FirstLayer" ]
   - type: Construction
     graph: ADTGasBinary
     node: dualportventpumpAlt1
@@ -210,8 +211,9 @@
       - sprite: Structures/Piping/Atmospherics/pipe_alt2.rsi
         state: pipeBinaryConnectors
         map: [ "enum.PipeVisualLayers.Pipe" ]
+      - state: vent_direction
       - state: vent_off
-        map: [ "enum.SubfloorLayers.FirstLayer", "enabled" ]
+        map: [ "enabled", "enum.SubfloorLayers.FirstLayer" ]
   - type: Construction
     graph: ADTGasBinary
     node: dualportventpumpAlt2

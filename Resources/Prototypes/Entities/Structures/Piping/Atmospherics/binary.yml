@@ -492,7 +492,7 @@
   name: dual-port air vent
   description: Has a valve and a pump attached to it. There are two ports, one is an input for releasing air, the other is an output when siphoning.
   placement:
-    mode: SnapgridCenter
+    mode: AlignAtmosPipeLayers # ADT tweak
   components:
     - type: SubFloorHide
       visibleLayers:
@@ -507,7 +507,11 @@
         - state: vent_direction
         - state: vent_off
           map: [ "enabled", "enum.SubfloorLayers.FirstLayer" ]
-    - type: AtmosPipeLayers
+    - type: AtmosPipeLayers # ADT tweak start
+      alternativePrototypes:
+        Primary: GasDualPortVentPump
+        Secondary: GasDualPortVentPumpAlt1
+        Tertiary: GasDualPortVentPumpAlt2 # ADT tweak end
       spriteRsiPaths: {}
     - type: GenericVisualizer
       visuals:

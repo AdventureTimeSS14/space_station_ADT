@@ -42,3 +42,7 @@ ent-PressureControlledValveAlt1 = { ent-PressureControlledValve }
     .desc = { ent-PressureControlledValve.desc }
 ent-PressureControlledValveAlt2 = { ent-PressureControlledValve }
     .desc = { ent-PressureControlledValve.desc }
+ent-GasDualPortVentPumpAlt1 = { ent-GasDualPortVentPump }
+    .desc = { ent-GasDualPortVentPump.desc }
+ent-GasDualPortVentPumpAlt2 = { ent-GasDualPortVentPump }
+    .desc = { ent-GasDualPortVentPump.desc }
