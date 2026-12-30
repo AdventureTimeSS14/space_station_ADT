@@ -152,3 +152,6 @@ marking-ADTLegTwistingRightMoth = Скрученный шрам, справа
 marking-ADTLegTwistingRightMoth-leg_r_twisting_moth = Скрученный шрам, справа
 marking-ADTTorsoIncisionMoth = Разрез на туловище
 marking-ADTTorsoIncisionMoth-torso_incision_moth = Разрез на туловище
+
+marking-ADTEyeGlowMoth = { marking-ADTEyeGlow }
+marking-ADTEyeGlowMoth-eyes = { marking-ADTEyeGlow }

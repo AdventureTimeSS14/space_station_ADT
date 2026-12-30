@@ -39,3 +39,16 @@
     state: spidereyesmulti3
   - sprite: ADT/Mobs/Customization/Frontier/markingsbundle1.rsi 
     state: spidereyesmulti4
+
+- type: marking
+  id: ADTEyeGlowArachnid
+  bodyPart: Eyes
+  groupWhitelist: [Arachnid]
+  coloring:
+    default:
+      type:
+        !type:EyeColoring
+  sprites:
+  - sprite: Mobs/Species/Arachnid/parts.rsi
+    state: eyes
+  shader: unshaded
