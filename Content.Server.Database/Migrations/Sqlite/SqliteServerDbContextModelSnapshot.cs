@@ -1910,6 +1910,10 @@ namespace Content.Server.Database.Migrations.Sqlite
                         .HasColumnType("TEXT")
                         .HasColumnName("bark_proto");
 
+                    b.Property<string>("BloodType")
+                        .HasColumnType("TEXT")
+                        .HasColumnName("blood_type");
+
                     b.Property<string>("BodyType")
                         .HasColumnType("TEXT")
                         .HasColumnName("body_type");

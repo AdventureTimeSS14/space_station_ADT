@@ -164,6 +164,7 @@ var state = new SiliconLawBuiState(GetLaws(uid).Laws, radioChannels, component.V
             // Show the silicon has been subverted.
             ent.Comp.Subverted = true;
             NotifyHostBorgSubverted(ent); // ADT-Tweak
+            SynchronizeLinkedLaws(ent.Owner, args.Lawset.Laws); // ADT-Tweak
 
             // new laws may allow antagonist behaviour so make it clear for admins
             if (TryGetSiliconMind(ent, out var mindId)) // ADT-Tweak
@@ -193,6 +194,11 @@ var state = new SiliconLawBuiState(GetLaws(uid).Laws, radioChannels, component.V
             LawString = Loc.GetString("law-emag-secrecy", ("faction", Loc.GetString(component.Lawset.ObeysTo))),
             Order = component.Lawset.Laws.Max(law => law.Order) + 1
         });
+
+        // ADT-Tweak start
+        if (component.Lawset is { } lawset)
+            SynchronizeLinkedLaws(uid, lawset.Laws);
+        // ADT-Tweak end
     }
 
     // ADT-Tweak start
@@ -320,6 +326,7 @@ var state = new SiliconLawBuiState(GetLaws(uid).Laws, radioChannels, component.V
         component.Lawset.Laws = newLaws;
         RankLaws(component.Lawset.Laws);
         NotifyLawsChanged((target,component), cue);
+        SynchronizeLinkedLaws(target, component.Lawset.Laws); // ADT-Tweak
     }
 
     // ADT SAI Custom start
@@ -334,6 +341,7 @@ var state = new SiliconLawBuiState(GetLaws(uid).Laws, radioChannels, component.V
 
         component.Lawset.Laws = newLaws;
         NotifyLawsChanged((target, component), cue);
+        SynchronizeLinkedLaws(target, component.Lawset.Laws); // ADT-Tweak
     }
     // ADT SAI Custom end
 
@@ -355,15 +363,6 @@ var state = new SiliconLawBuiState(GetLaws(uid).Laws, radioChannels, component.V
                 Dirty(update, crewIconComp);
             }
             SetLaws(lawset.Laws, update, provider.LawUploadSound);
-
-            // ADT-Tweak-AiRemoteControl-Start
-            if (TryComp<StationAiHeldComponent>(update, out var stationAiHeldComp)
-                && stationAiHeldComp.CurrentConnectedEntity is { } linkedBorg
-                && GetLawSyncTarget(linkedBorg) is { } syncedBrain)
-            {
-                SetLawsSilent(lawset.Laws, syncedBrain);
-            }
-            // ADT-Tweak-AiRemoteControl-End
         }
         ///ADT AI Custom law start
         UpdateBorgsNTLaws(lawset.Laws);

@@ -1,4 +1,4 @@
-﻿- type: entity
+- type: entity
   parent: BaseItem
   id: ADTBloodPackTransfusion
   name: blood pack
@@ -6,6 +6,10 @@
   suffix: Empty
   components:
   - type: BloodPack
+    tube: ADT/Structures/Machines/Medical/iv_tube.png
+    ripDamage:
+      types:
+        Piercing: 5
   - type: ADTReagentWhitelist
     popup: adt-blood-pack-wrong-reagent
     reagents:
@@ -23,6 +27,8 @@
     - Plasma
     - Cryoxadone
     - Saline
+    - ADTSyntheticBloodOxygen
+    - ADTSyntheticBloodNitrogen
     machineBlacklist:
       components:
       - ChemMaster
@@ -37,6 +43,9 @@
       map: ["enum.SolutionContainerLayers.Fill"]
       visible: false
     - state: bloodpack
+    - state: blank
+      map: ["enum.BloodPackVisuals.Label"]
+      visible: false
   - type: Item
     sprite: ADT/Objects/Medical/blood_pack.rsi
   - type: SolutionManager
@@ -91,10 +100,17 @@
 - type: entity
   parent: ADTBloodPackTransfusion
   id: ADTBloodPackTransfusionFull
-  name: blood pack
-  description: An empty blood pack ready to be filled.
+  name: O- blood pack
   suffix: Full
   components:
+  - type: Sprite
+    layers:
+    - state: bloodpack7
+      map: ["enum.SolutionContainerLayers.Fill"]
+      color: "#730000"
+    - state: bloodpack
+    - state: o-
+      map: ["enum.BloodPackVisuals.Label"]
   - type: SolutionManager
     solutions:
     - ADTBloodPackTransfusionFullSolution
@@ -139,4 +155,38 @@
       maxVol: 100
       reagents:
       - ReagentId: Blood
+        Quantity: 100
+        data:
+        - !type:ADTBloodTypeData
+          bloodType: OMinus
+          species: Human
+
+- type: entity
+  parent: ADTBloodPackTransfusion
+  id: ADTBloodPackLidocaine
+  name: lidocaine pack
+  description: A pack of lidocaine for intravenous anesthesia.
+  suffix: Full
+  components:
+  - type: SolutionManager
+    solutions:
+    - ADTBloodPackLidocaineSolution
+  - type: ADTReagentWhitelist
+    reagents:
+    - ADTLidocaine
+  - type: GuideHelp
+    guides:
+    - ADTSurgeryReagents
+
+- type: entity
+  parent: Solution
+  id: ADTBloodPackLidocaineSolution
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: pack
+    solution:
+      maxVol: 100
+      reagents:
+      - ReagentId: ADTLidocaine
         Quantity: 100

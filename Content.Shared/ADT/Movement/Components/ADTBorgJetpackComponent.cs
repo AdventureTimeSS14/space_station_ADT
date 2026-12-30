@@ -10,6 +10,9 @@ public sealed partial class ADTBorgJetpackComponent : Component
     [DataField]
     public ProtoId<AlertPrototype>? Alert;
 
+    [DataField]
+    public float EnergyCost = 1f;
+
     [ViewVariables]
     public bool PendingToggleActionCleanup;
 }

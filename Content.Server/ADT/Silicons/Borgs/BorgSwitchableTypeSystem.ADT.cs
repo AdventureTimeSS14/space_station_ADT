@@ -1,3 +1,4 @@
+using Content.Server.ADT.Radio.EntitySystems;
 using Content.Shared.ADT.Silicons.Borgs;
 using Content.Shared.ADT.Silicons.Borgs.Components;
 using Content.Shared.ADT.TTS;
@@ -11,6 +12,7 @@ using Content.Shared.Radio.Components;
 using Content.Shared.Silicons.Borgs;
 using Content.Shared.Silicons.Borgs.Components;
 using Robust.Shared.Containers;
+using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
 
 namespace Content.Server.Silicons.Borgs;
@@ -21,6 +23,7 @@ public sealed partial class BorgSwitchableTypeSystem
     [Dependency] private SharedActionsSystem _actionsSystem = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private InteractionPopupSystem _interactionPopup = default!;
+    [Dependency] private ServerRadioJobIconSystem _radioJobIcon = default!;
 
     private void SetRadioChannels(Entity<BorgSwitchableTypeComponent> ent, string[] channels)
     {
@@ -60,17 +63,27 @@ public sealed partial class BorgSwitchableTypeSystem
         if (TryComp(ent, out BorgChassisComponent? chassis))
         {
             var chassisEnt = (ent.Owner, chassis);
-            _container.EmptyContainer(chassis.ModuleContainer);
+            var removedModules = _container.EmptyContainer(chassis.ModuleContainer);
+            foreach (var module in removedModules)
+            {
+                if (HasComp<ADTBorgStorageModuleComponent>(module))
+                    QueueDel(module);
+            }
+
             _borgSystem.SetMaxModules(chassisEnt, 0);
             _borgSystem.SetModuleWhitelist(chassisEnt, null);
         }
 
         if (previousPrototype.AddComponents is { } removeComponents)
+        {
             EntityManager.RemoveComponents(ent, removeComponents);
+            RestoreBaseComponents(ent, removeComponents);
+        }
 
         ResetEntityAppearance(ent);
 
         SetRadioChannels(ent, [.. ent.Comp.InherentRadioChannels]);
+        _radioJobIcon.UpdateRadioJobIcon(ent.Owner);
 
         if (TryComp(ent, out BorgTransponderComponent? transponder))
         {
@@ -97,6 +110,22 @@ public sealed partial class BorgSwitchableTypeSystem
         _popup.PopupEntity(Loc.GetString("adt-borg-wires-popup-reset-module"), ent.Owner, user ?? ent.Owner);
 
         return true;
+    }
+
+    private void RestoreBaseComponents(Entity<BorgSwitchableTypeComponent> ent, ComponentRegistry removed)
+    {
+        if (MetaData(ent.Owner).EntityPrototype is not { } entityPrototype)
+            return;
+
+        var restore = new ComponentRegistry();
+        foreach (var (name, _) in removed)
+        {
+            if (entityPrototype.Components.TryGetValue(name, out var baseComponent))
+                restore[name] = baseComponent;
+        }
+
+        if (restore.Count > 0)
+            EntityManager.AddComponents(ent.Owner, restore);
     }
 
     private void ResetEntityAppearance(Entity<BorgSwitchableTypeComponent> ent)

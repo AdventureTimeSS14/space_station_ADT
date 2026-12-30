@@ -1,3 +1,4 @@
+using System.Numerics;
 using Content.Shared.ADT.Movement;
 using Content.Shared.Movement.Components;
 
@@ -6,10 +7,12 @@ namespace Content.Shared.Movement.Systems;
 public abstract partial class SharedMoverController
 {
     private EntityQuery<ADTInvertRunComponent> _invertRunQuery;
+    private EntityQuery<ADTInvertMovementComponent> _invertMovementQuery;
 
     public void InitializeInvertRun()
     {
         _invertRunQuery = GetEntityQuery<ADTInvertRunComponent>();
+        _invertMovementQuery = GetEntityQuery<ADTInvertMovementComponent>();
 
         SubscribeLocalEvent<ADTInvertRunComponent, ComponentStartup>(OnInvertRunStartup);
         SubscribeLocalEvent<ADTInvertRunComponent, ComponentShutdown>(OnInvertRunShutdown);
@@ -22,6 +25,14 @@ public abstract partial class SharedMoverController
             return !walking;
 
         return walking;
+    }
+
+    public Vector2 ApplyMoveInversion(EntityUid uid, Vector2 wishDir)
+    {
+        if (_invertMovementQuery.HasComponent(uid))
+            return -wishDir;
+
+        return wishDir;
     }
 
     private void OnInvertRunStartup(Entity<ADTInvertRunComponent> ent, ref ComponentStartup args)

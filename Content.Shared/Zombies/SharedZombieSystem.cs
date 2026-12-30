@@ -5,12 +5,13 @@ using Content.Shared.NameModifier.EntitySystems;
 
 namespace Content.Shared.Zombies;
 
-public abstract class SharedZombieSystem : EntitySystem
+public abstract partial class SharedZombieSystem : EntitySystem // ADT-Tweak
 {
     /// <inheritdoc/>
     public override void Initialize()
     {
         base.Initialize();
+        InitializeInteraction(); // ADT-Tweak
 
         SubscribeLocalEvent<ZombieComponent, RefreshMovementSpeedModifiersEvent>(OnRefreshSpeed);
         SubscribeLocalEvent<ZombieComponent, RefreshNameModifiersEvent>(OnRefreshNameModifiers);

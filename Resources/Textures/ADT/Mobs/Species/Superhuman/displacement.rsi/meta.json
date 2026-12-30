@@ -19,7 +19,7 @@
             "directions": 4
         },
         {
-            "name": "ears_mask",
+            "name": "ears",
             "directions": 4
         },
         {
@@ -44,6 +44,10 @@
         },
         {
             "name": "shoes",
+            "directions": 4
+        },
+        {
+            "name": "mask",
             "directions": 4
         }
     ]

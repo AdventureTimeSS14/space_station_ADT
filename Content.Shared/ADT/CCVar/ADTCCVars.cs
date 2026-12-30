@@ -47,6 +47,21 @@ public sealed partial class ADTCCVars
     public static readonly CVarDef<bool> OfferModeIndicatorsPointShow =
         CVarDef.Create("hud.offer_mode_indicators_point_show", true, CVar.ARCHIVE | CVar.CLIENTONLY);
 
+    public static readonly CVarDef<bool> LegacyMidiMenu =
+        CVarDef.Create("hud.legacy_midi_menu", false, CVar.ARCHIVE | CVar.CLIENTONLY);
+
+    public static readonly CVarDef<bool> CompactLargeStorage =
+        CVarDef.Create("hud.compact_large_storage", false, CVar.ARCHIVE | CVar.CLIENTONLY);
+
+    public static readonly CVarDef<bool> CompactStorageFullWidth =
+        CVarDef.Create("hud.compact_storage_full_width", false, CVar.ARCHIVE | CVar.CLIENTONLY);
+
+    public static readonly CVarDef<int> CompactStorageColumns =
+        CVarDef.Create("hud.compact_storage_columns", 10, CVar.ARCHIVE | CVar.CLIENTONLY);
+
+    public static readonly CVarDef<int> CompactStorageRows =
+        CVarDef.Create("hud.compact_storage_rows", 5, CVar.ARCHIVE | CVar.CLIENTONLY);
+
     public static readonly CVarDef<bool> EnableLanguageFonts =
         CVarDef.Create("lang.enable_fonts", true, CVar.CLIENTONLY | CVar.ARCHIVE);
 

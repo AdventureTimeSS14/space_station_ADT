@@ -20,5 +20,6 @@ namespace Content.Shared.Eye
         HereticCarving = 1 << 10, // ADT-Heretic (Goobstation)
         Hallucination = 1 << 11, // ADT-Tweak
         VampireShadow = 1 << 12, // ADT-Tweak
+        ShuttleCloak = 1 << 13, // ADT-Tweak
     }
 }

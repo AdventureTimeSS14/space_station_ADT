@@ -113,3 +113,17 @@
         Piercing: 0.6
         Heat: 0.5
         Caustic: 0.9
+
+#Kirill1004
+- type: entity
+  parent: ADTClothingBlueshieldArmor
+  id: ADTClothingOuterArmorBlueShieldKirill1004
+  name: blueshield bulletproof vest
+  description: A Type III heavy bulletproof vest that excels in protecting the wearer against traditional projectile weaponry and explosives to a minor extent.
+  suffix: Personal, Kirill1004
+  components:
+  - type: Sprite
+    sprite: ADT/Special/Personal/Kirill1004/blueshield_armor.rsi
+  - type: Clothing
+    sprite: ADT/Special/Personal/Kirill1004/blueshield_armor.rsi
+

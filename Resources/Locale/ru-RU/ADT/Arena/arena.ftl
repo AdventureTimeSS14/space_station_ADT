@@ -44,6 +44,7 @@ adt-arena-team-taken = С этого геймпада уже играют.
 adt-arena-side-full = В вашей команде нет свободных мест.
 adt-arena-other-game = Сейчас запущена другая игра.
 adt-arena-exit-damaged = Боль вырывает вас из игры.
+adt-arena-alert-stripped = Кто-то возится с вашей одеждой!
 
 adt-arena-banner-point-side = { $team ->
     [blue] Очко синим

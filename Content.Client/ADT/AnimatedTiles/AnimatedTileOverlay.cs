@@ -1,4 +1,5 @@
 using System.Numerics;
+using Content.Client.ADT.Shuttles.Systems;
 using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
 using Robust.Shared.Enums;
@@ -18,6 +19,7 @@ public sealed class AnimatedTileOverlay : Overlay
     private readonly SpriteSystem _sprite;
     private readonly SharedMapSystem _map;
     private readonly SharedTransformSystem _transform;
+    private readonly ADTGridCloakSystem _cloak;
 
     public override OverlaySpace Space => OverlaySpace.WorldSpaceBelowEntities;
 
@@ -25,12 +27,18 @@ public sealed class AnimatedTileOverlay : Overlay
 
     private List<Entity<MapGridComponent>> _grids = new();
 
-    public AnimatedTileOverlay(AnimatedTileSystem system, SpriteSystem sprite, SharedMapSystem map, SharedTransformSystem transform)
+    public AnimatedTileOverlay(
+        AnimatedTileSystem system,
+        SpriteSystem sprite,
+        SharedMapSystem map,
+        SharedTransformSystem transform,
+        ADTGridCloakSystem cloak)
     {
         _system = system;
         _sprite = sprite;
         _map = map;
         _transform = transform;
+        _cloak = cloak;
         IoCManager.InjectDependencies(this);
     }
 
@@ -46,6 +54,7 @@ public sealed class AnimatedTileOverlay : Overlay
 
         _grids.Clear();
         _map.FindGridsIntersecting(args.MapId, worldAABB, ref _grids);
+        _cloak.RemoveHiddenGrids(_grids, args.Viewport.Eye);
 
         if (_grids.Count == 0)
             return;

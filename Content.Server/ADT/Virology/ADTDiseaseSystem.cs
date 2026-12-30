@@ -19,6 +19,7 @@ using Content.Shared.StatusEffectNew;
 using Content.Shared.FixedPoint;
 using Content.Shared.Humanoid;
 using Content.Shared.Mobs.Systems;
+using Content.Shared.Polymorph;
 using Content.Shared.Popups;
 using Content.Shared.Rejuvenate;
 using Content.Shared.Standing;
@@ -62,6 +63,7 @@ public sealed partial class ADTDiseaseSystem : EntitySystem
         InitializeAdvance();
 
         SubscribeLocalEvent<ADTDiseaseCarrierComponent, RejuvenateEvent>(OnRejuvenate);
+        SubscribeLocalEvent<ADTDiseaseCarrierComponent, PolymorphedEvent>(OnPolymorphed);
     }
 
     private void OnRejuvenate(Entity<ADTDiseaseCarrierComponent> ent, ref RejuvenateEvent args)
@@ -174,7 +176,9 @@ public sealed partial class ADTDiseaseSystem : EntitySystem
             return;
 
         var prob = disease.StageProb;
-        if (proto.IsVirus && HasReagent(ent, Spaceacillin))
+        if (proto.DeadStageProb is { } deadProb && _mobState.IsDead(ent))
+            prob = deadProb;
+        else if (proto.IsVirus && HasReagent(ent, Spaceacillin))
             prob /= 2f;
 
         if (!ev.Forced && !_random.Prob(Math.Clamp(prob, 0f, 100f) / 100f))
@@ -338,7 +342,7 @@ public sealed partial class ADTDiseaseSystem : EntitySystem
 
     public bool CanContractDisease(EntityUid uid, ADTDisease disease, ADTDiseasePrototype proto)
     {
-        if (TryComp<ADTVirusImmuneComponent>(uid, out var immune))
+        if (TryComp<ADTVirusImmuneComponent>(uid, out var immune) && !immune.Exceptions.Contains(proto.ID))
         {
             if (immune.Absolute || !proto.IgnoreImmunity)
                 return false;
@@ -363,12 +367,15 @@ public sealed partial class ADTDiseaseSystem : EntitySystem
         if (_mobState.IsDead(uid) && !proto.CanContractDead)
             return false;
 
+        if (proto.PreventedBy.Any(e => _statusEffects.HasStatusEffect(uid, e)))
+            return false;
+
         if (TryComp<ADTDiseaseCarrierComponent>(uid, out var carrier))
         {
             if (carrier.Resistances.Contains(disease.GetId()))
                 return false;
 
-            if (carrier.Diseases.Any(d => d.IsSame(disease)))
+            if (carrier.Diseases.Any(d => d.IsSame(disease) || d.ConflictsWith(disease)))
                 return false;
         }
 
@@ -383,6 +390,9 @@ public sealed partial class ADTDiseaseSystem : EntitySystem
 
     public bool IsInfectable(EntityUid uid, ADTDiseasePrototype proto)
     {
+        if (proto.NotInfectable != null && _whitelist.IsWhitelistPass(proto.NotInfectable, uid))
+            return false;
+
         if (proto.Infectable == null)
         {
             if (HasComp<HumanoidProfileComponent>(uid) || HasComp<ADTVirusSusceptibleComponent>(uid))
@@ -465,8 +475,86 @@ public sealed partial class ADTDiseaseSystem : EntitySystem
 
         foreach (var disease in carrier.Diseases.ToList())
         {
-            Cure((uid, carrier), disease, needImmunity);
+            if (!disease.Incurable)
+                Cure((uid, carrier), disease, needImmunity);
         }
+    }
+
+    public void CureAdvance(EntityUid uid)
+    {
+        if (!TryComp<ADTDiseaseCarrierComponent>(uid, out var carrier))
+            return;
+
+        foreach (var disease in carrier.Diseases.Where(d => d.IsAdvance && !d.Incurable).ToList())
+        {
+            Cure((uid, carrier), disease, needImmunity: false);
+        }
+    }
+
+    public void ReplaceAll(EntityUid uid, ADTDisease? disease)
+    {
+        var carrier = EnsureComp<ADTDiseaseCarrierComponent>(uid);
+        foreach (var old in carrier.Diseases.ToList())
+        {
+            carrier.Diseases.Remove(old);
+            EndSymptoms(uid, old);
+        }
+
+        if (disease != null)
+            carrier.Diseases.Add(disease);
+
+        UpdateBloodData(uid);
+        RaiseDiseasesChanged(uid);
+    }
+
+    private void OnPolymorphed(Entity<ADTDiseaseCarrierComponent> ent, ref PolymorphedEvent args)
+    {
+        TransferDiseases(ent, args.NewEntity);
+    }
+
+    public void TransferDiseases(Entity<ADTDiseaseCarrierComponent> from, EntityUid to)
+    {
+        if (from.Owner == to)
+            return;
+
+        var target = EnsureComp<ADTDiseaseCarrierComponent>(to);
+        target.Resistances.UnionWith(from.Comp.Resistances);
+
+        var oldNet = GetNetEntity(from.Owner);
+        var newNet = GetNetEntity(to);
+
+        foreach (var disease in from.Comp.Diseases.ToList())
+        {
+            from.Comp.Diseases.Remove(disease);
+            EndSymptoms(from.Owner, disease);
+
+            foreach (var existing in target.Diseases.Where(d => IsReplacedBy(d, disease)).ToList())
+            {
+                target.Diseases.Remove(existing);
+                EndSymptoms(to, existing);
+            }
+
+            if (disease.Master == oldNet)
+                disease.Master = newNet;
+
+            target.Diseases.Add(disease);
+        }
+
+        if (target.NextUpdate == TimeSpan.Zero)
+            target.NextUpdate = _timing.CurTime + target.UpdateInterval;
+
+        UpdateBloodData(from.Owner);
+        RaiseDiseasesChanged(from.Owner);
+        UpdateBloodData(to);
+        RaiseDiseasesChanged(to);
+    }
+
+    private static bool IsReplacedBy(ADTDisease existing, ADTDisease disease)
+    {
+        if (existing.IsAdvance || disease.IsAdvance)
+            return existing.IsSame(disease) || existing.ConflictsWith(disease);
+
+        return existing.Prototype == disease.Prototype;
     }
 
     public void AddResistances(EntityUid uid, IEnumerable<string> ids)
@@ -488,13 +576,16 @@ public sealed partial class ADTDiseaseSystem : EntitySystem
         if (!_proto.TryIndex(target, out var targetProto))
             return false;
 
-        ent.Comp.Diseases.Remove(disease);
-        EndSymptoms(ent.Owner, disease);
-        RaiseDiseasesChanged(ent);
-
         var mutated = targetProto.Symptoms.Count > 0
             ? CreatePresetAdvance(targetProto)
             : ADTDisease.FromPrototype(targetProto);
+
+        if (ent.Comp.Diseases.Any(d => d != disease && d.ConflictsWith(mutated)))
+            return false;
+
+        ent.Comp.Diseases.Remove(disease);
+        EndSymptoms(ent.Owner, disease);
+        RaiseDiseasesChanged(ent);
 
         Contract(ent, mutated);
         return true;
@@ -613,6 +704,9 @@ public sealed partial class ADTDiseaseSystem : EntitySystem
         foreach (var disease in carrier.Diseases)
         {
             if (!ignoreStealth && (disease.Visibility & ADTDiseaseVisibility.HiddenScanner) != 0)
+                continue;
+
+            if ((disease.Visibility & ADTDiseaseVisibility.Undetectable) != 0)
                 continue;
 
             if (!_proto.TryIndex(disease.Prototype, out var proto))

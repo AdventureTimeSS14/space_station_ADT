@@ -1,6 +1,7 @@
 using System.Diagnostics.CodeAnalysis;
 using Content.Server.ADT.Silicons.Borgs.Components;
 using Content.Server.Administration.Logs;
+using Content.Server.CrewManifest;
 using Content.Server.Silicons.Laws;
 using Content.Shared.ADT.Silicons.Borgs;
 using Content.Shared.ADT.Silicons.Borgs.Components;
@@ -50,6 +51,7 @@ public sealed class AiRemoteControlSystem : SharedAiRemoteControlSystem
 
     [Dependency] private SharedActionsSystem _actions = default!;
     [Dependency] private SiliconLawSystem _lawSystem = default!;
+    [Dependency] private CrewManifestSystem _crewManifest = default!;
     [Dependency] private SharedBorgSystem _borg = default!;
     [Dependency] private SharedStationAiSystem _stationAiSystem = default!;
     [Dependency] private SharedMindSystem _mind = default!;
@@ -115,13 +117,7 @@ public sealed class AiRemoteControlSystem : SharedAiRemoteControlSystem
     private void OnShutdown(Entity<AiRemoteControllerComponent> entity, ref ComponentShutdown args)
     {
         _actions.RemoveAction(entity.Owner, entity.Comp.BackToAiActionEntity);
-
-        if (TryComp(entity, out IntrinsicRadioTransmitterComponent? transmitter) && entity.Comp.PreviouslyTransmitterChannels != null)
-            transmitter.Channels = [.. entity.Comp.PreviouslyTransmitterChannels, ];
-
-        if (TryComp(entity, out ActiveRadioComponent? activeRadio) && entity.Comp.PreviouslyActiveRadioChannels != null)
-            activeRadio.Channels = [.. entity.Comp.PreviouslyActiveRadioChannels, ];
-
+        RestoreRadioChannels(entity.Owner, entity.Comp);
         ReturnToAi(entity.Owner);
     }
 
@@ -156,9 +152,10 @@ public sealed class AiRemoteControlSystem : SharedAiRemoteControlSystem
 
     private void OnReturnMindIntoAi(Entity<AiRemoteControllerComponent> entity, ref ReturnMindIntoAiEvent args)
     {
-        if (entity.Comp.AiHolder.HasValue && !entity.Comp.Transient)
-            RewriteLaws(entity.Owner, entity.Comp.AiHolder.Value);
+        if (args.RewriteLaws && entity.Comp.AiHolder.HasValue && !entity.Comp.Transient)
+            RewriteLaws(entity.Comp.AiHolder.Value, entity.Owner);
 
+        RestoreRadioChannels(entity.Owner, entity.Comp);
         ReturnMindIntoAi(entity.Owner);
     }
 
@@ -310,6 +307,8 @@ public sealed class AiRemoteControlSystem : SharedAiRemoteControlSystem
 
         if (!controller.Transient)
             RewriteLaws(brain.Value, device);
+
+        _crewManifest.RefreshCrewManifests();
     }
 
     protected override void OnRemoteControlEnded(EntityUid device)
@@ -342,6 +341,24 @@ public sealed class AiRemoteControlSystem : SharedAiRemoteControlSystem
 
         if (TryComp(brain, out ActiveRadioComponent? brainRadio) && activeRadio != null)
             activeRadio.Channels = [.. brainRadio.Channels];
+    }
+
+    private void RestoreRadioChannels(EntityUid device, AiRemoteControllerComponent controller)
+    {
+        if (TryComp(device, out IntrinsicRadioTransmitterComponent? transmitter)
+            && controller.PreviouslyTransmitterChannels != null)
+        {
+            transmitter.Channels = [.. controller.PreviouslyTransmitterChannels];
+        }
+
+        if (TryComp(device, out ActiveRadioComponent? activeRadio)
+            && controller.PreviouslyActiveRadioChannels != null)
+        {
+            activeRadio.Channels = [.. controller.PreviouslyActiveRadioChannels];
+        }
+
+        controller.PreviouslyTransmitterChannels = null;
+        controller.PreviouslyActiveRadioChannels = null;
     }
 
     private void OnBorgDestroyed(Entity<AiRemoteControllerComponent> entity, ref DestructionEventArgs args)
@@ -510,6 +527,12 @@ public sealed class AiRemoteControlSystem : SharedAiRemoteControlSystem
     {
         var fromSource = _borg.TryGetBorgBrain(from, out var fromBrain) ? fromBrain : from;
         var toSource = _borg.TryGetBorgBrain(to, out var toBrain) ? toBrain : to;
+
+        if (fromSource != from && !_lawSystem.CanSyncLaws(from)
+            || toSource != to && !_lawSystem.CanSyncLaws(to))
+        {
+            return;
+        }
 
         if (!TryComp<SiliconLawProviderComponent>(fromSource, out var fromLawsComp))
             return;

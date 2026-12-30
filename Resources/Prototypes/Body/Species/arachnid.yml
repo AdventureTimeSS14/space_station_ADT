@@ -75,6 +75,8 @@
   name: Urist McWebs
   components:
   # ADT-Tweak start
+  - type: ADTBloodType
+    species: Arachnid
   - type: SoftCrit
     speedModifier: 0.45
   # ADT-Tweak end

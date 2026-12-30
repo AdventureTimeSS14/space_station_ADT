@@ -27,12 +27,6 @@ entity-effect-guidebook-emp =
     { $chance ->
         [1] Вызывает
         *[other] вызывает
-    } электро-магнитный импульс
-
-entity-effect-guidebook-emp-reaction-effect =
-    { $chance ->
-        [1] Вызывает
-        *[other] вызывает
     } электромагнитный импульс
 
 entity-effect-guidebook-flash =
@@ -219,7 +213,7 @@ entity-effect-guidebook-knockdown =
         [update]{ $chance ->
                     [1] Вызывает
                     *[other] вызывает
-                    } {$key} хотя бы на {NATURALFIXED($time, 3)} { $time ->
+                    } оглушение хотя бы на {NATURALFIXED($time, 3)} { $time ->
         [one] секунду
         [few] секунды
         [many] секунд
@@ -551,12 +545,6 @@ entity-effect-guidebook-area-reaction = Вызывает дым или пену 
     }
 
 entity-effect-guidebook-convert-reagent = Превращает { $removeAmount }x { $remove } в { $addAmount }x { $add }
-
-entity-effect-guidebook-flash-reaction-effect =
-    { $chance ->
-        [1] Вызывает
-        *[other] вызывает
-    } ослепляющую вспышку
 # ADT Tweak end
 
 entity-effect-guidebook-add-to-solution-reaction =

@@ -1,6 +1,7 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using Content.Shared.ADT.Interaction.Components;
+using Content.Shared.Emp; // ADT-Tweak
 using Content.Shared.Examine;
 using Content.Shared.Hands.Components;
 using Content.Shared.Interaction.Components;
@@ -87,8 +88,13 @@ public abstract partial class SharedBorgSystem
             args.Container != chassisComp.ModuleContainer)
             return;
 
-        if (!chassisComp.Active && module.Comp.DeactivatesWithBorg) // ADT-Tweak
+        // ADT-Tweak start
+        if (module.Comp.DeactivatesWithBorg
+            && (!chassisComp.Active || HasComp<EmpDisabledComponent>(chassis)))
+        {
             return;
+        }
+        // ADT-Tweak end
 
         InstallModule((chassis, chassisComp), module.AsNullable());
     }

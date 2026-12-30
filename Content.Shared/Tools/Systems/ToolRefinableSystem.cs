@@ -181,7 +181,7 @@ public sealed partial class ToolRefinableSystem : EntitySystem
             var refineResultUid = PredictedSpawnNextToOrDrop(protoId, source);
             spawned.Add(refineResultUid);
 
-            if (container == null || !_container.Insert(refineResultUid, container))
+            if ((container == null || !_container.Insert(refineResultUid, container)) && HasComp<Robust.Shared.Physics.Components.PhysicsComponent>(refineResultUid)) // ADT-Tweak
             {
                 var randVect = rng.NextVector2(2.0f, 2.5f);
                 _physics.SetLinearVelocity(refineResultUid, randVect);

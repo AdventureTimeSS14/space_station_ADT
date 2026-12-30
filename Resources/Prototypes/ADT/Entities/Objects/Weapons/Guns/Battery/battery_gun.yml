@@ -679,7 +679,7 @@
   name: tactical energy rifle
   parent: BaseWeaponBattery
   id: ADTBorgWeaponEnergyTac
-  description: A compact energy rifle with three firing modes - stun, disable and lethal. Designed for cyborgs, recharges on its own.
+  description: A compact energy rifle with two firing modes - stun and lethal. Designed for cyborgs, recharges on its own.
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
@@ -721,3 +721,26 @@
     autoRechargeRate: 30
   - type: Item
     size: Normal
+
+- type: entity
+  name: pulse pistol
+  parent: WeaponPulsePistol
+  id: ADTWeaponPulsePistolDeathsquad
+  description: A state of the art energy pistol favoured as a sidearm by the NT operatives.
+  components:
+  - type: Multishot
+    spreadAddition: 10
+    spreadMultiplier: 1.5
+    staminaDamage: 5
+  - type: Gun
+    fireRate: 2.5
+  - type: BatteryAmmoProvider
+    proto: Pulse
+    fireCost: 100
+  - type: Battery
+    maxCharge: 2000
+    startingCharge: 2000
+  - type: BatterySelfRecharger
+    autoRecharge: true
+    autoRechargeRate: 100
+

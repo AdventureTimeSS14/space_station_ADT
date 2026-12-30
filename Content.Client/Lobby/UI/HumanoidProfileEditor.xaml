@@ -113,6 +113,11 @@
                                     <Control HorizontalExpand="True"/>
                                     <Button Name="BodyTypeButton" HorizontalAlignment="Right" ToggleMode="True" />
                                 </BoxContainer>
+                                <BoxContainer Name="BloodTypeContainer" HorizontalExpand="True" Visible="False">
+                                    <Label Text="{Loc 'humanoid-profile-editor-blood-type-label'}" />
+                                    <Control HorizontalExpand="True"/>
+                                    <OptionButton Name="BloodTypeButton" HorizontalAlignment="Right" />
+                                </BoxContainer>
                                 <!-- ADT-Tweak-End -->
                                 <!-- Show clothing -->
                                 <BoxContainer HorizontalExpand="True">

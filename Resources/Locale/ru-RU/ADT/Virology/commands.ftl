@@ -8,7 +8,7 @@ adt-cmd-virology-done = Готово.
 
 adt-cmd-infect-desc = Заражает сущность готовой болезнью или конструируемым вирусом из симптомов.
 adt-cmd-infect-help = adtinfect <uid> <adtDisease> | adtinfect <uid> advance [adtSymptom...]
-adt-cmd-infect-failed = Заразить не удалось: сущность невосприимчива, уже больна или имеет иммунитет.
+adt-cmd-infect-failed = Заразить не удалось: сущность невосприимчива, уже больна, имеет иммунитет или уже носит другой конструируемый вирус.
 adt-cmd-infect-done = Заражено: { $name } ({ $id }).
 
 adt-cmd-cure-desc = Вылечивает все болезни сущности.

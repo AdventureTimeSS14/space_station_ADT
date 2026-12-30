@@ -19,6 +19,9 @@ public sealed partial class HereticPathCondition : ListingCondition
     [DataField]
     public bool RequiresCanAscend;
 
+    [DataField]
+    public HashSet<string>? ForbiddenKnowledge;
+
     public override bool Condition(ListingConditionArgs args)
     {
         var ent = args.EntityManager;
@@ -33,6 +36,13 @@ public sealed partial class HereticPathCondition : ListingCondition
 
         if (Stage > hereticComp.PathStage)
             return false;
+
+        if (ForbiddenKnowledge != null)
+        {
+            foreach (var forbidden in ForbiddenKnowledge)
+                if (hereticComp.LearnedKnowledge.Contains(forbidden))
+                    return false;
+        }
 
         if (Whitelist != null)
         {

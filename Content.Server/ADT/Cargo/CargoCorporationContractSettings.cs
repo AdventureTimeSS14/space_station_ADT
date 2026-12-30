@@ -7,12 +7,6 @@ namespace Content.Server.ADT.Cargo;
 public sealed partial class CargoCorporationContractSettings
 {
     [DataField]
-    public float MinRiskBonus;
-
-    [DataField]
-    public float MaxRiskBonus;
-
-    [DataField]
     public float ReputationPenaltyMultiplier = 1f;
 
     [DataField]

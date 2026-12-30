@@ -161,15 +161,6 @@
   name: alerts-pickup-name
   description: alerts-pickup-desc
 
-# ADT Heretic: алерт Покрова тени
-- type: alert
-  id: ShadowCloak
-  icons:
-  - sprite: /Textures/ADT/Heretic/Interface/Alerts/shdaow_cloak.rsi
-    state: curse
-  name: alerts-shadow-cloak-name
-  description: alerts-shadow-cloak-desc
-
 - type: alert
   id: ADTColdDrask
   category: Temperature
@@ -264,6 +255,15 @@
   description: alerts-adt-kinetic-interference-desc
 
 - type: alert
+  id: ADTEmbeddedShrapnel
+  clickEvent: !type:ADTEmbeddedShrapnelAlertEvent
+  icons:
+  - sprite: /Textures/ADT/Objects/Weapons/shrapnel.rsi
+    state: shrapnel1
+  name: alerts-adt-embedded-shrapnel-name
+  description: alerts-adt-embedded-shrapnel-desc
+
+- type: alert
   id: ADTWellFed
   icons:
   - sprite: /Textures/Interface/Alerts/hunger.rsi
@@ -309,3 +309,11 @@
   parent: BorgBatteryNone
   id: ADTSiliconBatteryNone
   clientHandled: false
+
+- type: alert
+  id: ADTApnea
+  icons:
+  - sprite: /Textures/ADT/Interface/Alerts/apnea.rsi
+    state: icon
+  name: alerts-adt-apnea-name
+  description: alerts-adt-apnea-desc

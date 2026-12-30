@@ -32,7 +32,7 @@
 
 - type: entity
   name: Argument
-  parent: [BaseWeaponRevolver, BaseSecurityCommandContraband]
+  parent: [ADTBaseWeaponRevolverLesser, BaseSecurityCommandContraband]
   id: ADTWeaponRevolverArgumentCouatl
   description: A beautifully machined, custom-built revolver. Used when there is no time for the Voight-Kampff test. Loads 5 rounds of .45 magnum.
   suffix: Revolver, Personal, Couatl
@@ -43,7 +43,7 @@
     - state: icon
       map: ["enum.GunVisualLayers.Base"]
   - type: Gun
-    fireRate: 2
+    fireRate: 1.5
   - type: RevolverAmmoProvider
     capacity: 5
     chambers: [ True, True, True, True, True ]

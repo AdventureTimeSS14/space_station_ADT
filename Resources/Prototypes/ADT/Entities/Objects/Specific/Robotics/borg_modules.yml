@@ -3,6 +3,9 @@
   parent: BaseBorgModule
   abstract: true
   components:
+  - type: BorgModule
+    borgFitTypes:
+    - borg-type-security
   - type: Tag
     tags:
     - ADTBorgModuleSecurity
@@ -392,6 +395,14 @@
   name: aggressive cleaning cyborg module
   description: A janitorial module to deploy cleaning ordnance to the station. This one's been tampered with.
   components:
+  - type: BorgModule
+    borgFitTypes:
+    - borg-type-janitor
+    - borg-type-service
+  - type: Tag
+    tags:
+    - BorgModuleJanitor
+    - BorgModuleService
   - type: Sprite
     layers:
     - state: janitor
@@ -494,6 +505,12 @@
   name: comedic violence cyborg module
   description: A service module for committing VIOLENCE..... with foam.
   components:
+  - type: BorgModule
+    borgFitTypes:
+    - borg-type-service
+  - type: Tag
+    tags:
+    - BorgModuleService
   - type: Sprite
     layers:
     - state: service
@@ -597,6 +614,12 @@
   name: chef cyborg module
   description: A service module to allow a borg to cook delicious meals for the crew.
   components:
+  - type: BorgModule
+    borgFitTypes:
+    - borg-type-service
+  - type: Tag
+    tags:
+    - BorgModuleService
   - type: Sprite
     layers:
     - state: service
@@ -811,7 +834,7 @@
   id: BorgModuleJetpack
   parent: BaseBorgModule
   name: jetpack cyborg module
-  description: A passive cyborg module with an experimental jetpack that does not require fuel to operate. Toggle it using the jetpack alert.
+  description: A passive cyborg module with an experimental jetpack. It drains the power cell while active. Toggle it using the jetpack alert.
   components:
   - type: Sprite
     layers:
@@ -824,6 +847,7 @@
     components:
     - type: ADTBorgJetpack
       alert: ADTBorgJetpack
+      energyCost: 1
     - type: Jetpack
       moleUsage: 0
       acceleration: 1
@@ -929,7 +953,7 @@
   id: BorgModuleVTEC
   parent: BaseBorgModule
   name: vtec cyborg module
-  description: A passive cyborg module that boosts the unit's movement speed by 30%. VTEC just kicked in, yo!
+  description: A passive cyborg module that boosts the unit's movement speed by 15% and drains the power cell.
   components:
   - type: Sprite
     layers:
@@ -937,9 +961,9 @@
     - state: icon-xenoborg-space-movement
   - type: ComponentBorgModule
     components:
-    - type: SpeedBoosted
-      speedMultiplier: 1.3
-      infinite: true
+    - type: ADTBorgVtec
+      energyCost: 1
+      speedMultiplier: 1.15
 
 - type: entity
   id: BorgModuleSelfRepair
@@ -966,7 +990,7 @@
   id: BorgModuleEnergyTac
   parent: [ ADTBaseBorgModuleSecurity, BaseProviderBorgModule ]
   name: tactical energy module
-  description: A module with a compact energy rifle featuring three firing modes - stun, disable and lethal.
+  description: A module with a compact energy rifle featuring two firing modes - stun and lethal.
   components:
   - type: Sprite
     layers:
@@ -982,13 +1006,20 @@
   id: BorgModuleEmpProtection
   parent: BaseBorgModule
   name: EMP protection cyborg module
-  description: A passive module hardening the chassis against electromagnetic pulses. EMPs no longer disable the chassis or drain its charge.
+  description: A passive module that reduces EMP effects by 50% and disables other modules during the pulse.
   components:
   - type: Sprite
     layers:
     - state: engineering
     - state: icon-xenoborg-shield
+  - type: BorgModule
+    deactivatesWithBorg: false
   - type: ComponentBorgModule
     components:
+    - type: ADTBorgEmpProtection
     - type: EmpResistance
-      strengthMultiplier: 0
+      strengthMultiplier: 0.5
+      durationMultiplier: 0.5
+    - type: EmpContainerProtection
+      strengthMultiplier: 0.5
+      durationMultiplier: 0.5

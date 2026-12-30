@@ -17,9 +17,7 @@ public sealed partial class CauseZombieInfectionEntityEffectsSystem : EntityEffe
             return;
 
         EnsureComp<ZombifyOnDeathComponent>(entity);
-        var pendingComp = EnsureComp<PendingZombieComponent>(entity); // ADT-Tweak
-
-        pendingComp.RomerolInfection = true; // ADT-Tweak: Mark as Romerol infection (no warnings)
+        EnsureComp<PendingZombieComponent>(entity);
     }
 }
 
@@ -34,12 +32,6 @@ public sealed partial class CureZombieInfectionEntityEffectsSystem : EntityEffec
     {
         if (HasComp<IncurableZombieComponent>(entity))
             return;
-
-        // ADT-Tweak start: Cannot cure if zombification is inevitable
-        if (TryComp<PendingZombieComponent>(entity, out var pendingComp) &&
-            pendingComp.TimeUntilInevitable <= TimeSpan.Zero)
-            return;
-        // ADT-Tweak end
 
         RemComp<ZombifyOnDeathComponent>(entity);
         RemComp<PendingZombieComponent>(entity);

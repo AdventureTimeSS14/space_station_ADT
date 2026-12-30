@@ -1,5 +1,6 @@
 using System.Linq;
 using Content.Shared.ADT.Silicons.Borgs.Components; // ADT tweak
+using Content.Shared.Emp; // ADT-Tweak
 using Content.Shared.Silicons.Borgs.Components;
 using Content.Shared.Whitelist;
 using Robust.Shared.Player;
@@ -18,7 +19,7 @@ public abstract partial class SharedBorgSystem
     public bool CanActivate(Entity<BorgChassisComponent> chassis)
     {
         // ADT-Tweak-Start
-        if (HasComp<ADTBorgShutdownComponent>(chassis))
+        if (HasComp<ADTBorgShutdownComponent>(chassis) || HasComp<EmpDisabledComponent>(chassis.Owner))
             return false;
         // ADT-Tweak-End
 
@@ -63,6 +64,11 @@ public abstract partial class SharedBorgSystem
     {
         if (chassis.Comp.Active == active)
             return;
+
+        // ADT-Tweak start
+        if (active && HasComp<EmpDisabledComponent>(chassis.Owner))
+            return;
+        // ADT-Tweak end
 
         chassis.Comp.Active = active;
         Dirty(chassis);
@@ -139,6 +145,11 @@ public abstract partial class SharedBorgSystem
 
         if (module.Comp.Installed)
             return;
+
+        // ADT-Tweak start
+        if (module.Comp.DeactivatesWithBorg && HasComp<EmpDisabledComponent>(borg.Owner))
+            return;
+        // ADT-Tweak end
 
         module.Comp.InstalledEntity = borg.Owner;
         Dirty(module);

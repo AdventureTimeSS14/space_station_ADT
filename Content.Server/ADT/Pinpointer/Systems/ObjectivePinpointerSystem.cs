@@ -1,3 +1,4 @@
+using System.Linq;
 using Content.Server.Objectives.Components;
 using Content.Server.Popups;
 using Content.Shared.Interaction;
@@ -156,6 +157,9 @@ public sealed class ObjectivePinpointerSystem : EntitySystem
     private void OnSelectTarget(EntityUid uid, ObjectivePinpointerComponent comp, ObjectivePinpointerSelectMessage args)
     {
         if (!TryComp<PinpointerComponent>(uid, out var pinpointer))
+            return;
+
+        if (!TryComp<MindComponent>(comp.OwnerMind, out var mind) || !GetAvailableTargets(mind).Any(target => target.Entity == args.Target))
             return;
 
         var targetEntity = GetEntity(args.Target);

@@ -133,6 +133,7 @@ namespace Content.Server.Entry
             _log.GetSawmill("db.ef").Level = LogLevel.Info;
 
             _adminLog.Initialize();
+            IoCManager.Resolve<SponsorsManager>().Initialize(); // Corvax-Sponsors
             _connection.Initialize();
             _dbManager.Init();
             _preferences.Init();
@@ -149,8 +150,8 @@ namespace Content.Server.Entry
             _rateLimit.Initialize();
             IoCManager.Resolve<ExportManager>().Initialize(); // ADT-tweak: export
             IoCManager.Resolve<TTSManager>().Initialize(); // ADT-Tweak
-            IoCManager.Resolve<SponsorsManager>().Initialize(); // Corvax-Sponsors
             IoCManager.Resolve<Content.Server.ADT.Sponsors.SponsorManager>().Initialize(); // ADT-Tweak
+            IoCManager.Resolve<Content.Server.ADT.Drawing.PaintingWhitelistManager>().Initialize(); // ADT-Tweak
             IoCManager.Resolve<JoinQueueManager>().Initialize(); // Corvax-Queue
             IoCManager.Resolve<QueueGamesManager>().Initialize(); // ADT-Tweak: queue games
             IoCManager.Resolve<AntagRollBonusManager>().Initialize(); // ADT Antag roll bonus
@@ -243,6 +244,7 @@ namespace Content.Server.Entry
                     _playTimeTracking.Update();
                     _watchlistWebhookManager.Update();
                     _connection.Update();
+                    _discordChatIdentity.Update(); // ADT-Tweak
                     break;
             }
         }

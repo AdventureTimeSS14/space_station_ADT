@@ -13,6 +13,7 @@
 - type: latheRecipe
   id: ADTBorgModuleHarm
   result: ADTBorgModuleHarm
+  categories: [Modules]
   completetime: 3
   materials:
     Steel: 500
@@ -25,6 +26,7 @@
 - type: latheRecipe
   id: BorgModuleFlashImmunity
   result: BorgModuleFlashImmunity
+  categories: [Modules]
   completetime: 3
   materials:
     Steel: 500
@@ -37,6 +39,7 @@
 - type: latheRecipe
   id: BorgModuleVTEC
   result: BorgModuleVTEC
+  categories: [Modules]
   completetime: 3
   materials:
     Steel: 500
@@ -49,6 +52,7 @@
 - type: latheRecipe
   id: BorgModuleSelfRepair
   result: BorgModuleSelfRepair
+  categories: [Modules]
   completetime: 3
   materials:
     Steel: 500
@@ -61,6 +65,7 @@
 - type: latheRecipe
   id: ADTBorgModuleDetention
   result: ADTBorgModuleDetention
+  categories: [Modules]
   completetime: 3
   materials:
     Steel: 500
@@ -73,6 +78,7 @@
 - type: latheRecipe
   id: ADTBorgModuleAdvancedSalvage
   result: ADTBorgModuleAdvancedSalvage
+  categories: [Modules]
   completetime: 3
   materials:
     Steel: 500
@@ -85,6 +91,7 @@
 - type: latheRecipe
   id: ADTBorgModuleRPD
   result: ADTBorgModuleRPD
+  categories: [Modules]
   completetime: 3
   materials:
     Steel: 500
@@ -96,6 +103,7 @@
 - type: latheRecipe
   id: BorgModuleRPED
   result: BorgModuleRPED
+  categories: [Modules]
   completetime: 3
   materials:
     Steel: 500
@@ -103,6 +111,7 @@
     Plastic: 250
 
 - type: latheRecipe
+  parent: [BaseGoldCircuitboardRecipe, BaseResearchComputerRecipeCategory]
   id: ADTCustomLawCircuitBoard
   result: ADTCustomLawCircuitBoard
   completetime: 3
@@ -112,6 +121,76 @@
     Plastic: 250
     Gold: 50
     Copper: 500
+
+- type: latheRecipe
+  parent: [BaseGoldCircuitboardRecipe, BaseResearchComputerRecipeCategory]
+  id: NTDefaultCircuitBoardRecipe
+  result: NTDefaultCircuitBoard
+
+- type: latheRecipe
+  parent: [BaseGoldCircuitboardRecipe, BaseResearchComputerRecipeCategory]
+  id: AsimovCircuitBoardRecipe
+  result: AsimovCircuitBoard
+
+- type: latheRecipe
+  parent: [BaseGoldCircuitboardRecipe, BaseResearchComputerRecipeCategory]
+  id: CorporateCircuitBoardRecipe
+  result: CorporateCircuitBoard
+
+- type: latheRecipe
+  parent: [BaseGoldCircuitboardRecipe, BaseResearchComputerRecipeCategory]
+  id: CommandmentCircuitBoardRecipe
+  result: CommandmentCircuitBoard
+
+- type: latheRecipe
+  parent: [BaseGoldCircuitboardRecipe, BaseResearchComputerRecipeCategory]
+  id: PaladinCircuitBoardRecipe
+  result: PaladinCircuitBoard
+
+- type: latheRecipe
+  parent: [BaseGoldCircuitboardRecipe, BaseResearchComputerRecipeCategory]
+  id: LiveLetLiveCircuitBoardRecipe
+  result: LiveLetLiveCircuitBoard
+
+- type: latheRecipe
+  parent: [BaseGoldCircuitboardRecipe, BaseResearchComputerRecipeCategory]
+  id: StationEfficiencyCircuitBoardRecipe
+  result: StationEfficiencyCircuitBoard
+
+- type: latheRecipe
+  parent: [BaseGoldCircuitboardRecipe, BaseResearchComputerRecipeCategory]
+  id: RobocopCircuitBoardRecipe
+  result: RobocopCircuitBoard
+
+- type: latheRecipe
+  parent: [BaseGoldCircuitboardRecipe, BaseResearchComputerRecipeCategory]
+  id: OverlordCircuitBoardRecipe
+  result: OverlordCircuitBoard
+
+- type: latheRecipe
+  parent: [BaseGoldCircuitboardRecipe, BaseResearchComputerRecipeCategory]
+  id: GameMasterCircuitBoardRecipe
+  result: GameMasterCircuitBoard
+
+- type: latheRecipe
+  parent: [BaseGoldCircuitboardRecipe, BaseResearchComputerRecipeCategory]
+  id: ArtistCircuitBoardRecipe
+  result: ArtistCircuitBoard
+
+- type: latheRecipe
+  parent: [BaseGoldCircuitboardRecipe, BaseResearchComputerRecipeCategory]
+  id: NutimovCircuitBoardRecipe
+  result: NutimovCircuitBoard
+
+- type: latheRecipe
+  parent: [BaseGoldCircuitboardRecipe, BaseResearchComputerRecipeCategory]
+  id: StationAiUploadCircuitboardRecipe
+  result: StationAiUploadCircuitboard
+
+- type: latheRecipe
+  parent: [BaseGoldCircuitboardRecipe, BaseResearchComputerRecipeCategory]
+  id: StationAiFixerCircuitboardRecipe
+  result: StationAiFixerCircuitboard
 
 - type: latheRecipe
   id: ADTModsuitHelmet
@@ -645,6 +724,7 @@
 - type: latheRecipe
   id: BorgModuleEnergyTac
   result: BorgModuleEnergyTac
+  categories: [Modules]
   completetime: 3
   materials:
     Steel: 500
@@ -655,6 +735,7 @@
 - type: latheRecipe
   id: BorgModuleEmpProtection
   result: BorgModuleEmpProtection
+  categories: [Modules]
   completetime: 3
   materials:
     Steel: 500

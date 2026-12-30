@@ -130,3 +130,15 @@
   id: ADTBriefcaseBrownSuperheroineGlide
   inhand:
   - ADTBriefcaseBrownSuperheroineGlide
+
+- type: loadout
+  sponsorOnly: true
+  id: ADTBriefcaseBrownBlueShieldKirill1004
+  inhand:
+  - ADTBriefcaseBrownBlueShieldKirill1004
+
+- type: loadout
+  sponsorOnly: true
+  id: ADTNotebookNikoCyrex5386
+  inhand:
+  - ADTNotebookNikoCyrex5386

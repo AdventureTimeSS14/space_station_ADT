@@ -4,6 +4,8 @@
   parent: BaseSpeciesMobOrganic
   id: ADTMobAshWalkerBase
   components:
+  - type: ADTBloodType
+    species: Reptilian
   - type: MobThresholds
     thresholds:
       0: Alive

@@ -170,7 +170,7 @@
     state: icon
   - type: Item
     size: Small
-  - type: ADTDragonsBlood
+  - type: ADTBossBlood
     drinkSound:
       path: /Audio/Items/drink.ogg
     outcomes:
@@ -178,8 +178,8 @@
       effects:
       - !type:SpeciesChange
         newSpecies: Skeleton
-    - message: adt-dragons-blood-dragon-form
-      knownMessage: adt-dragons-blood-dragon-form-known
+    - message: adt-boss-blood-form
+      knownMessage: adt-boss-blood-form-known
       mindAction: ADTActionDragonForm
     - message: adt-dragons-blood-lava
       addComponents:
@@ -191,7 +191,7 @@
   name: bottle of refined dragons blood
   description: You're definitely gonna drink this, right?
   components:
-  - type: ADTDragonsBlood
+  - type: ADTBossBlood
     drinkSound:
       path: /Audio/Items/drink.ogg
     outcomes:
