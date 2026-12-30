@@ -334,6 +334,9 @@
   components:
   - type: Organ
     category: ADTNovakidShell
+  - type: Sprite
+    sprite: Mobs/Species/Human/organs.rsi
+    state: lung-l
   - type: Lung
   - type: Stomach
     specialDigestible:
@@ -357,6 +360,9 @@
   components:
   - type: Organ
     category: ADTNovakidFlow
+  - type: Sprite
+    sprite: Mobs/Species/Human/organs.rsi
+    state: heart-on
   - type: Metabolizer
     maxReagents: 2
     stages: [ Bloodstream ]
@@ -370,6 +376,9 @@
   components:
   - type: Organ
     category: ADTNovakidFilter
+  - type: Sprite
+    sprite: Mobs/Species/Human/organs.rsi
+    state: kidney-l
   - type: Metabolizer
     maxReagents: 1
     stages: [ Metabolites ]
