@@ -11,6 +11,7 @@ ent-BallisticArtilleryCartridge = { ent-BallisticArtilleryBaseCartridge }
 ent-BallisticArtilleryUnanchorableCartridge = { ent-BallisticArtilleryBaseCartridge }
     .desc = { ent-BallisticArtilleryBaseCartridge.desc }
 ent-BallisticArtilleryBaseMagazine = барабан
+    .desc = { "" }
 ent-BallisticArtilleryMagazine = { ent-BallisticArtilleryBaseMagazine }
     .desc = { ent-BallisticArtilleryBaseMagazine.desc }
 ent-BallisticArtilleryUnanchorableMagazine = { ent-BallisticArtilleryBaseMagazine }

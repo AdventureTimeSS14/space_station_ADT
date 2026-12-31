@@ -1,3 +1,4 @@
+using Content.Server._Mono.FireControl;
 using Content.Shared.Damage.Components;
 using Content.Shared.Weapons.Ranged.Components;
 using Robust.Shared.Map;
@@ -6,6 +7,20 @@ namespace Content.Server.Weapons.Ranged.Systems;
 
 public sealed partial class GunSystem
 {
+    // LuaM Start
+    public void StopControlledFire(EntityUid uid)
+    {
+        if (!TryComp<AutoShootGunComponent>(uid, out var auto) || !TryComp<GunComponent>(uid, out var gun))
+            return;
+
+        auto.RemainingTime = TimeSpan.Zero;
+        gun.ShootCoordinates = null;
+        gun.BurstActivated = false;
+        gun.BurstShotsCount = 0;
+        Dirty(uid, gun);
+    }
+    // LuaM End
+
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
@@ -34,13 +49,17 @@ public sealed partial class GunSystem
 
             if (autoShoot != null) // ADT-Tweak: TryComp moved up
             {
-                // ADT-Tweak-Start
-                if (fireControlled && gun.ShootCoordinates is { } coords)
+                // LuaM Start
+                // Complete a burst even if its last shots fall outside the console's input window.
+                if (fireControlled || gun.BurstActivated && HasComp<FireControllableComponent>(uid))
                 {
-                    AttemptShoot(uid, (uid, gun), coords);
+                    if (gun.ShootCoordinates is not { } coords || !coords.IsValid(EntityManager) ||
+                        !Transform(uid).Anchored || Transform(coords.EntityId).MapID != Transform(uid).MapID ||
+                        !AttemptShoot(uid, (uid, gun), coords))
+                        StopControlledFire(uid);
                     continue;
                 }
-                // ADT-Tweak-End
+                // LuaM End
 
                 if (!autoShoot.Enabled)
                     continue;

@@ -51,6 +51,7 @@ public record struct HitscanRaycastFiredData
     /// The entity that got hit, if null the raycast didn't hit anyone.
     /// </summary>
     public EntityUid? HitEntity;
+    public Vector2? HitPosition; // LuaM: world-space endpoint for ship radar
 
     /// <summary>
     /// Gun that fired the raycast.

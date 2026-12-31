@@ -1,6 +1,7 @@
 using System.Numerics;
 using Content.Shared.Interaction;
-using Content.Shared.Projectiles;
+using Content.Shared._Mono.Weapons.Ranged.Components;
+using Robust.Shared.Physics.Components;
 using Content.Shared._Mono.FireControl;
 using Robust.Server.GameObjects;
 using EntityCoordinates = Robust.Shared.Map.EntityCoordinates;
@@ -16,26 +17,12 @@ public sealed partial class TargetGuidedSystem : EntitySystem
     [Dependency] private RotateToFaceSystem _rotateToFace = null!;
     [Dependency] private PhysicsSystem _physics = null!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-        SubscribeLocalEvent<TargetGuidedComponent, ProjectileHitEvent>(OnProjectileHit);
-    }
-
-    /// <summary>
-    /// Called when a guided projectile hits something.
-    /// </summary>
-    private void OnProjectileHit(EntityUid uid, TargetGuidedComponent component, ref ProjectileHitEvent args)
-    {
-        // No special handling needed after removing target seeking
-    }
-
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
 
-        var query = EntityQueryEnumerator<TargetGuidedComponent, TransformComponent>();
-        while (query.MoveNext(out var uid, out var guidedComp, out var xform))
+        var query = EntityQueryEnumerator<TargetGuidedComponent, TransformComponent, PhysicsComponent>();
+        while (query.MoveNext(out var uid, out var guidedComp, out var xform, out var body))
         {
             // Update lifetime
             guidedComp.CurrentLifetime += frameTime;
@@ -51,55 +38,26 @@ public sealed partial class TargetGuidedSystem : EntitySystem
             // Update time since cursor has actually moved
             guidedComp.TimeSinceLastCursorMovement += frameTime;
 
-            // Initialize speed if needed
-            if (guidedComp.CurrentSpeed < guidedComp.LaunchSpeed)
-            {
-                guidedComp.CurrentSpeed = guidedComp.LaunchSpeed;
-            }
+            // LuaM Start
+            guidedComp.CurrentSpeed = Math.Min(guidedComp.MaxSpeed,
+                Math.Max(guidedComp.CurrentSpeed, guidedComp.LaunchSpeed) + guidedComp.Acceleration * frameTime);
 
-            // Accelerate up to max speed
-            if (guidedComp.CurrentSpeed < guidedComp.MaxSpeed)
+            if (!guidedComp.ControlPermanentlyLost && HasLostConnection(uid, guidedComp))
             {
-                guidedComp.CurrentSpeed += guidedComp.Acceleration * frameTime;
-            }
-            else
-            {
-                guidedComp.CurrentSpeed = guidedComp.MaxSpeed;
-            }
-
-            // Check if we should stop guiding and just maintain current direction
-            bool lostConnection = HasLostConnection(uid, guidedComp);
-
-            // If we newly lost connection, store current direction and mark control as permanently lost
-            if (lostConnection && !guidedComp.ConnectionLost)
-            {
-                // Record current direction when connection is first lost
                 guidedComp.FixedDirection = _transform.GetWorldRotation(xform);
                 guidedComp.ConnectionLost = true;
                 guidedComp.ControlPermanentlyLost = true;
             }
 
-            // Guidance is only available if control hasn't been permanently lost
-            if (!guidedComp.ControlPermanentlyLost && guidedComp.TargetPosition.HasValue)
-            {
-                // Normal cursor guidance
+            if (!guidedComp.ControlPermanentlyLost)
                 GuideToTarget(uid, guidedComp, xform, frameTime);
-            }
+            else if (guidedComp.FixedDirection is { } fixedDirection)
+                _transform.SetWorldRotation(xform, fixedDirection);
 
-            // Apply velocity in the appropriate direction
-            if (guidedComp.ControlPermanentlyLost && guidedComp.FixedDirection.HasValue)
-            {
-                // Use the fixed direction when control is permanently lost
-                _physics.SetLinearVelocity(uid, guidedComp.FixedDirection.Value.ToWorldVec() * guidedComp.CurrentSpeed);
-
-                // Also set the transform rotation to match the fixed direction to prevent visual stuttering
-                _transform.SetWorldRotation(xform, guidedComp.FixedDirection.Value);
-            }
-            else
-            {
-                // Normal operation - use current rotation
-                _physics.SetLinearVelocity(uid, _transform.GetWorldRotation(xform).ToWorldVec() * guidedComp.CurrentSpeed);
-            }
+            // LinearVelocity is relative to the parent. Keep the same world speed across grid transitions.
+            var velocity = _transform.GetWorldRotation(xform).ToWorldVec() * guidedComp.CurrentSpeed;
+            _physics.SetLinearVelocity(uid, body.LinearVelocity + velocity - _physics.GetMapLinearVelocity(uid, body, xform), body: body);
+            // LuaM End
         }
     }
 
@@ -112,18 +70,19 @@ public sealed partial class TargetGuidedSystem : EntitySystem
             return;
 
         // If control has been permanently lost, ignore new targeting commands
-        if (component.ControlPermanentlyLost)
+        if (component.ControlPermanentlyLost || !coordinates.IsValid(EntityManager) ||
+            Transform(coordinates.EntityId).MapID != Transform(uid).MapID) // LuaM
             return;
 
         // Store the previous position to check if it's changed
         component.PreviousCursorPosition = component.TargetPosition;
 
         // If the position has changed, reset fallback timers
-        if (component.TargetPosition.HasValue)
+        if (component.TargetPosition is { } previous && previous.IsValid(EntityManager)) // LuaM
         {
             // Convert both coordinates to map positions to compare them
             var currentMapPos = _transform.ToMapCoordinates(coordinates);
-            var previousMapPos = _transform.ToMapCoordinates(component.TargetPosition.Value);
+            var previousMapPos = _transform.ToMapCoordinates(previous);
 
             // Check if they're on the same map and calculate distance
             if (currentMapPos.MapId == previousMapPos.MapId)
@@ -152,11 +111,11 @@ public sealed partial class TargetGuidedSystem : EntitySystem
     /// </summary>
     private void GuideToTarget(EntityUid uid, TargetGuidedComponent guidedComp, TransformComponent xform, float frameTime)
     {
-        if (!guidedComp.TargetPosition.HasValue)
+        if (guidedComp.TargetPosition is not { } target || !target.IsValid(EntityManager)) // LuaM
             return;
 
         // Get the positions in map coordinates
-        var targetPos = _transform.ToMapCoordinates(guidedComp.TargetPosition.Value);
+        var targetPos = _transform.ToMapCoordinates(target);
         var missilePos = _transform.ToMapCoordinates(xform.Coordinates);
 
         // Skip if on different maps
@@ -194,7 +153,9 @@ public sealed partial class TargetGuidedSystem : EntitySystem
         // Check if controlling console still exists
         if (component.ControllingConsole.HasValue)
         {
-            if (!Exists(component.ControllingConsole.Value))
+            if (!TryComp<TransformComponent>(component.ControllingConsole, out var consoleTransform) ||
+                !consoleTransform.Anchored || consoleTransform.MapID != Transform(uid).MapID ||
+                !TryComp<ProjectileGridPhaseComponent>(uid, out var phase) || consoleTransform.GridUid != phase.SourceGrid) // LuaM
                 return true;
 
             // Check if console is still powered/functioning

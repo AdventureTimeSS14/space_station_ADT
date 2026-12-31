@@ -1,9 +1,9 @@
+using Content.Shared._Mono.Weapons.Ranged.Components;
 using System.Numerics;
 using Content.Shared.Interaction;
 using Content.Shared.Projectiles;
 using Robust.Server.GameObjects;
 using Robust.Shared.Physics.Components;
-using Robust.Shared.Timing;
 using Robust.Shared.Utility;
 
 namespace Content.Server._Mono.Projectiles.TargetSeeking;
@@ -16,7 +16,6 @@ public sealed partial class TargetSeekingSystem : EntitySystem
     [Dependency] private SharedTransformSystem _transform = null!;
     [Dependency] private RotateToFaceSystem _rotateToFace = null!;
     [Dependency] private PhysicsSystem _physics = null!;
-    [Dependency] private IGameTiming _gameTiming = default!; // Mono
 
     private EntityQuery<ProjectileComponent> _projectileQuery;
     private EntityQuery<PhysicsComponent> _physicsQuery;
@@ -98,12 +97,6 @@ public sealed partial class TargetSeekingSystem : EntitySystem
     /// </summary>
     private void OnProjectileHit(EntityUid uid, TargetSeekingComponent component, ref ProjectileHitEvent args)
     {
-        // If we hit our actual target, we could perform additional effects here
-        if (component.CurrentTarget.HasValue && component.CurrentTarget.Value == args.Target)
-        {
-            // Target hit successfully
-        }
-
         // Reset the target since we've hit something
         SetSeekerTarget((uid, component), null);
     }
@@ -117,43 +110,49 @@ public sealed partial class TargetSeekingSystem : EntitySystem
         if (args.Transform.GridUid == null)
             return;
 
-        // Get the shooter's grid to compare
-        if (!_projectileQuery.TryGetComponent(seekerEntity.Owner, out var projectile) ||
-            !TryComp(projectile.Shooter, out TransformComponent? shooterTransform))
-            return;
-
-        var shooterGridUid = shooterTransform.GridUid;
-        var currentGridUid = args.Transform.GridUid;
-
-        // If we've entered a different grid than the shooter's grid, disable seeking
-        if (currentGridUid != shooterGridUid)
+        // LuaM Start
+        if (GetLaunchGrid(seekerEntity.Owner) is { } grid && args.Transform.GridUid != grid)
+        {
             seekerEntity.Comp.SeekingDisabled = true;
+            SetSeekerTarget(seekerEntity, null);
+        }
     }
+
+    private EntityUid? GetLaunchGrid(EntityUid uid)
+    {
+        if (TryComp<ProjectileGridPhaseComponent>(uid, out var phase))
+            return phase.SourceGrid;
+
+        return _projectileQuery.TryComp(uid, out var projectile) &&
+               TryComp<TransformComponent>(projectile.Shooter, out var shooter) ? shooter.GridUid : null;
+    }
+    // LuaM End
 
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
 
-        var ticktime = _gameTiming.TickPeriod;
-
         var query = EntityQueryEnumerator<TargetSeekingComponent, PhysicsComponent, TransformComponent>();
         while (query.MoveNext(out var uid, out var seekingComp, out var body, out var xform))
         {
-            var acceleration = seekingComp.Acceleration * frameTime;
-            // Initialize launch speed.
-            if (seekingComp.Launched == false)
+            // LuaM Start
+            // The gun already gives the projectile an initial velocity. Do not add a second launch impulse.
+            var worldVelocity = _physics.GetMapLinearVelocity(uid, body, xform);
+            var heading = _transform.GetWorldRotation(xform).ToWorldVec();
+            var velocity = worldVelocity;
+            if (!seekingComp.Launched)
             {
-                acceleration += seekingComp.LaunchSpeed;
+                velocity += heading * Math.Max(0, seekingComp.LaunchSpeed - Vector2.Dot(velocity, heading));
                 seekingComp.Launched = true;
             }
 
-            // Apply acceleration in the direction the projectile is facing
-            _physics.SetLinearVelocity(uid, body.LinearVelocity + _transform.GetWorldRotation(xform).ToWorldVec() * acceleration, body: body);
+            velocity += heading * (seekingComp.Acceleration * frameTime);
+            var speed = velocity.Length();
+            if (speed > seekingComp.MaxSpeed && speed > 0f)
+                velocity *= seekingComp.MaxSpeed / speed;
 
-            var velLen = body.LinearVelocity.Length();
-            // cut off velocity above max
-            if (velLen > seekingComp.MaxSpeed)
-                _physics.SetLinearVelocity(uid, body.LinearVelocity * (seekingComp.MaxSpeed / velLen), body: body);
+            _physics.SetLinearVelocity(uid, body.LinearVelocity + velocity - worldVelocity, body: body);
+            // LuaM End
 
             // Skip seeking behavior if disabled (e.g., after entering an enemy grid)
             if (seekingComp.SeekingDisabled)
@@ -169,8 +168,14 @@ public sealed partial class TargetSeekingSystem : EntitySystem
             if (seekingComp.CurrentTarget.HasValue && !TerminatingOrDeleted(seekingComp.CurrentTarget))
             {
                 var target = seekingComp.CurrentTarget.Value;
-                if (!_physicsQuery.TryGetComponent(target, out var targetBody))
+                // LuaM Start
+                if (!_physicsQuery.TryComp(target, out var targetBody) || Transform(target).MapID != xform.MapID ||
+                    target == GetLaunchGrid(uid))
+                {
+                    SetSeekerTarget((uid, seekingComp), null);
                     continue;
+                }
+                // LuaM End
 
                 var targetXform = Transform(target);
 
@@ -210,12 +215,18 @@ public sealed partial class TargetSeekingSystem : EntitySystem
         var closestDistance = float.MaxValue;
         EntityUid? bestTarget = null;
 
-        // Look for shuttles to target
+        // LuaM Start
+        var launchGrid = GetLaunchGrid(uid);
+        var sourcePos = _transform.GetWorldPosition(transform);
+        var currentRotation = _transform.GetWorldRotation(transform);
+        // LuaM End
         var shuttleQuery = EntityQueryEnumerator<TargetSeekingTargetComponent>();
 
         while (shuttleQuery.MoveNext(out var targetUid, out _))
         {
             var targetXform = Transform(targetUid);
+            if (targetXform.MapID != transform.MapID || launchGrid != null && targetXform.GridUid == launchGrid) // LuaM
+                continue;
 
             // If this entity has a grid UID, use that as our actual target
             // This targets the ship grid rather than just the console
@@ -223,11 +234,7 @@ public sealed partial class TargetSeekingSystem : EntitySystem
 
             // Get angle to the target
             var targetPos = _transform.ToMapCoordinates(targetXform.Coordinates).Position;
-            var sourcePos = _transform.ToMapCoordinates(transform.Coordinates).Position;
             var angleToTarget = (targetPos - sourcePos).ToWorldAngle();
-
-            // Get current direction of the projectile
-            var currentRotation = _transform.GetWorldRotation(transform);
 
             // Check if target is within field of view
             var angleDifference = Angle.ShortestDistance(currentRotation, angleToTarget).Degrees;
@@ -242,19 +249,6 @@ public sealed partial class TargetSeekingSystem : EntitySystem
             // Skip if target is out of range
             if (distance > component.DetectionRange)
                 continue;
-
-            // Skip if the target is our own launcher (don't target our own ship)
-            if (_projectileQuery.TryGetComponent(uid, out var projectile) &&
-                TryComp(projectile.Shooter, out TransformComponent? shooterTransform))
-            {
-                var shooterGridUid = shooterTransform.GridUid;
-
-                // If the shooter is on the same grid as this potential target, skip it
-                if (targetXform.GridUid.HasValue && shooterGridUid == targetXform.GridUid)
-                {
-                    continue;
-                }
-            }
 
             // If this is closer than our previous best target, update
             if (closestDistance > distance)
@@ -286,12 +280,16 @@ public sealed partial class TargetSeekingSystem : EntitySystem
         var ourVelocity = _physics.GetMapLinearVelocity(ent, ent.Comp2, ent.Comp3);
         var relVel = ourVelocity - targetVelocity;
 
-        // Calculate time to intercept (using closing rate)
-        var closingRate = Vector2.Dot(relVel, toTargetVec) / toTargetVec.Length();
-        var timeToIntercept = currentDistance / closingRate;
+        // LuaM Start
+        if (currentDistance < 0.001f)
+            return _transform.GetWorldRotation(ent.Comp3);
 
-        // Prevent negative or very small intercept times that could cause erratic behavior
-        timeToIntercept = MathF.Max(timeToIntercept, 0.1f);
+        var closingRate = Vector2.Dot(relVel, toTargetVec) / currentDistance;
+        if (closingRate <= 0.001f)
+            return toTargetVec.ToWorldAngle();
+
+        var timeToIntercept = currentDistance / closingRate;
+        // LuaM End
 
         // Predict where the target will be when we reach it
         var predictedPosition = currentTargetPosition + (targetVelocity * timeToIntercept);
@@ -323,6 +321,9 @@ public sealed partial class TargetSeekingSystem : EntitySystem
 
     public float CalculateAdvancedTrackingTime(Vector2 relPos, Vector2 relVel, float accel)
     {
+        if (accel <= 0f || relPos.LengthSquared() < 1e-6f) // LuaM
+            return 0f;
+
         const int guidanceIterations = 3;
 
         var vel = relVel.Length();
@@ -333,13 +334,16 @@ public sealed partial class TargetSeekingSystem : EntitySystem
         for (var i = 0; i < guidanceIterations; i++)
             itime = GuessInterceptTime(itime, -projX, -vel, projY, accel);
 
-        return itime;
+        return float.IsFinite(itime) && itime >= 0f ? itime : 0f; // LuaM
 
         // the explanation for how this works would take more space than the enclosing method so it's not included here
         float GuessInterceptTime(float prev, float x0, float vel, float y0, float accel)
         {
             var x = x0 + vel * prev;
             var d = MathF.Sqrt(x * x + y0 * y0);
+            if (d < 0.001f) // LuaM
+                return prev;
+
             var dd = vel * x / d;
             return (dd + MathF.Sqrt(dd * dd + 2f * accel * (d - dd * prev))) / (accel);
         }

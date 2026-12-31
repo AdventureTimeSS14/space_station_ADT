@@ -28,6 +28,8 @@ public enum CollisionGroup
     BlobImpassable     = 1 << 9, // 512 Blob Tiles
     // ADT-Tweak-End
 
+    ShipShield         = 1 << 10, // LuaM: ship laser raycasts only
+
     MapGrid = MapGridHelpers.CollisionGroup, // Map grids, like shuttles. This is the actual grid itself, not the walls or other entities connected to the grid.
 
     // 32 possible groups

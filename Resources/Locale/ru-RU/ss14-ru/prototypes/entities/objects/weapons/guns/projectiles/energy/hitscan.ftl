@@ -2,6 +2,7 @@ ent-XenoborgLaser = синий усиленный лазерный луч
 ent-XenoborgFireLaser = зажигательный лазерный луч ксеноборга
 ent-XenoborgHeavyLaser = синий высокоэнергетический лазерный луч
 ent-BasicHitscan = базовый хитскан
+    .desc = { "" }
 ent-DebugLaser = отладочный лазерный луч
     .suffix = ОТЛАДКА
     .desc = { "" }

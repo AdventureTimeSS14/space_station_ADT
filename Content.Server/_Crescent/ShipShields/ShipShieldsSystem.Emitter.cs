@@ -1,15 +1,11 @@
 using Content.Server._Crescent.ShipShields.Components;
 using Content.Shared._Crescent.ShipShields;
 using Content.Server.Power.Components;
-using Content.Shared.Projectiles;
-using Robust.Shared.Physics.Components;
-using Content.Server.Emp;
 using Content.Shared.Trigger.Components.Effects;
 using Content.Shared.Trigger.Systems;
 using Content.Server.Station.Systems;
 using Robust.Shared.Audio.Systems;
 using Content.Shared.Examine;
-using Content.Server.Explosion.Components;
 using Content.Shared.Explosion.Components;
 using Robust.Shared.Prototypes;
 
@@ -26,16 +22,6 @@ public partial class ShipShieldsSystem
     {
         SubscribeLocalEvent<ShipShieldEmitterComponent, ShieldDeflectedEvent>(OnShieldDeflected);
         SubscribeLocalEvent<ShipShieldEmitterComponent, ExaminedEvent>(OnExamined);
-        SubscribeLocalEvent<ShipShieldEmitterComponent, ComponentRemove>(OnRemoved);
-    }
-
-
-    private void OnRemoved(Entity<ShipShieldEmitterComponent> owner, ref ComponentRemove remove)
-    {
-        var parent = Transform(owner.Owner).GridUid;
-        if (parent is null)
-            return;
-        UnshieldEntity(parent.Value, null);
     }
 
     private void OnShieldDeflected(EntityUid uid, ShipShieldEmitterComponent component, ShieldDeflectedEvent args)
@@ -52,9 +38,6 @@ public partial class ShipShieldsSystem
         }
 
         component.Damage += (float)args.Projectile.Damage.GetTotal();
-        args.Projectile.ProjectileSpent = true;
-
-        QueueDel(args.Deflected);
     }
 
     private void OnExamined(EntityUid uid, ShipShieldEmitterComponent component, ExaminedEvent args)

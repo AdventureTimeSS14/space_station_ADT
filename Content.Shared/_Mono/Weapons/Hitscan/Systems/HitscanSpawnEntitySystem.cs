@@ -1,3 +1,4 @@
+using Content.Shared._Crescent.ShipShields;
 using Content.Shared._Mono.Weapons.Hitscan.Components;
 using Content.Shared.Weapons.Hitscan.Events;
 using Content.Shared.Weapons.Hitscan.Systems;
@@ -19,7 +20,7 @@ public sealed partial class HitscanSpawnEntitySystem : EntitySystem
     private void OnHitscanHit(Entity<HitscanSpawnEntityComponent> ent, ref HitscanRaycastFiredEvent args)
     {
         // ADT-Tweak: one hit entity per event here, reflections never raise it
-        if (_net.IsClient || args.Data.HitEntity is not { } hitEntity)
+        if (_net.IsClient || args.Data.HitEntity is not { } hitEntity || HasComp<ShipShieldComponent>(hitEntity)) // LuaM
             return;
 
         Spawn(ent.Comp.SpawnedEntity, Transform(hitEntity).Coordinates);

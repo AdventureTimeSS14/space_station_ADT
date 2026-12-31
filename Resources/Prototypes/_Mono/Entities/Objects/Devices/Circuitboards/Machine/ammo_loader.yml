@@ -1,0 +1,29 @@
+- type: entity
+  id: MachineAmmoLoaderCircuitboard
+  parent: BaseMachineCircuitboard
+  name: ammo loader board
+  description: A machine board for an ammo loader.
+  components:
+  - type: Sprite
+    state: security
+  - type: MachineBoard
+    prototype: AmmoLoader
+    partRequirements:
+      Servo: 2
+    stackRequirements:
+      Steel: 5
+
+- type: entity
+  id: MachineAmmoLoaderSmallCircuitboard
+  parent: BaseMachineCircuitboard
+  name: small ammo loader board
+  description: A machine board for a small ammo loader.
+  components:
+  - type: Sprite
+    state: security
+  - type: MachineBoard
+    prototype: AmmoLoaderSmall
+    partRequirements:
+      Servo: 1
+    stackRequirements:
+      Steel: 5
