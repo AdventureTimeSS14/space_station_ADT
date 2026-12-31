@@ -32,6 +32,9 @@ public sealed partial class MouseRotatorSystem : SharedMouseRotatorSystem
 
         if (TryGetMountedGun(player, out var gun))
             player = gun;
+
+        if (TryGetPaiHologram(player, out var hologram))
+            player = hologram;
         // ADT-Tweak-End
 
         if (player == null || !TryComp<MouseRotatorComponent>(player, out var rotator))
