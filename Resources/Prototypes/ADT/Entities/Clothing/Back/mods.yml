@@ -918,6 +918,10 @@
       - ADTModsuitModLight
       - ADTModsuitModIsulation
       - ADTModsuitModWelding
+  - type: Tag
+    tags:
+    - WhitelistChameleon
+    - ADTModsuitGladiator
 
 # базовый ERT
 - type: entity

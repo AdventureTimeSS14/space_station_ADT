@@ -7,3 +7,16 @@
   sprites:
     - sprite: ADT/Mobs/Customization/Shadekin/shadekin_eyes.rsi
       state: eyes_sceptic
+
+- type: marking
+  id: ADTEyeGlowShadekin
+  bodyPart: Eyes
+  groupWhitelist: [Shadekin]
+  coloring:
+    default:
+      type:
+        !type:EyeColoring
+  sprites:
+  - sprite: ADT/Mobs/Species/Shadekin/parts.rsi
+    state: eyes
+  shader: unshaded

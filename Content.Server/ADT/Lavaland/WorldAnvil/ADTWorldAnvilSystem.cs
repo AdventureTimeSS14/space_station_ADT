@@ -7,20 +7,28 @@ using Content.Shared.Interaction;
 using Content.Shared.Popups;
 using Content.Shared.Whitelist;
 using Robust.Shared.Audio.Systems;
+using Robust.Shared.Containers;
 using Robust.Shared.GameObjects;
 
 namespace Content.Server.ADT.Lavaland.WorldAnvil;
 
 public sealed class ADTWorldAnvilSystem : EntitySystem
 {
+    [Dependency] private EntityLookupSystem _lookup = default!;
     [Dependency] private EntityWhitelistSystem _whitelist = default!;
     [Dependency] private SharedAppearanceSystem _appearance = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private SharedContainerSystem _container = default!;
     [Dependency] private SharedDoAfterSystem _doAfter = default!;
     [Dependency] private SharedHandsSystem _hands = default!;
     [Dependency] private SharedPointLightSystem _light = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
+
+    private const float PartRange = 1.5f;
+
+    private readonly HashSet<EntityUid> _nearby = new();
+    private readonly List<(EntityUid Uid, ADTWorldAnvilPart Part)> _parts = new();
 
     public override void Initialize()
     {
@@ -108,7 +116,13 @@ public sealed class ADTWorldAnvilSystem : EntitySystem
 
             if (anvil.Comp.Charges <= 0 || anvil.Comp.Charges < recipe.Cost)
             {
-                _popup.PopupEntity(Loc.GetString("adt-world-anvil-too-cold"), anvil, user);
+                _popup.PopupEntity(GetColdMessage(anvil, recipe), anvil, user);
+                return true;
+            }
+
+            if (!TryFindParts(anvil, recipe, used, out var missing))
+            {
+                _popup.PopupEntity(Loc.GetString(missing), anvil, user);
                 return true;
             }
 
@@ -160,12 +174,19 @@ public sealed class ADTWorldAnvilSystem : EntitySystem
 
         if (anvil.Comp.Charges < recipe.Cost)
         {
-            _popup.PopupEntity(Loc.GetString("adt-world-anvil-too-cold"), anvil, args.User);
+            _popup.PopupEntity(GetColdMessage(anvil, recipe), anvil, args.User);
+            return;
+        }
+
+        if (!TryFindParts(anvil, recipe, used, out var missing))
+        {
+            _popup.PopupEntity(Loc.GetString(missing), anvil, args.User);
             return;
         }
 
         anvil.Comp.Charges -= recipe.Cost;
         QueueDel(used);
+        ConsumeParts();
         Spawn(recipe.Result, Transform(anvil).Coordinates);
 
         _audio.PlayPvs(anvil.Comp.ForgeEndSound, anvil);
@@ -177,6 +198,67 @@ public sealed class ADTWorldAnvilSystem : EntitySystem
             _popup.PopupEntity(Loc.GetString("adt-world-anvil-cooled"), anvil);
 
         args.Handled = true;
+    }
+
+    private string GetColdMessage(Entity<ADTWorldAnvilComponent> anvil, ADTWorldAnvilRecipe recipe)
+    {
+        return recipe.Cost > 1
+            ? Loc.GetString("adt-world-anvil-too-cold-cost", ("cost", recipe.Cost), ("charges", anvil.Comp.Charges))
+            : Loc.GetString("adt-world-anvil-too-cold");
+    }
+
+    private bool TryFindParts(Entity<ADTWorldAnvilComponent> anvil, ADTWorldAnvilRecipe recipe, EntityUid used, out LocId missing)
+    {
+        missing = default;
+        _parts.Clear();
+
+        if (recipe.Parts.Count == 0)
+            return true;
+
+        _nearby.Clear();
+        _lookup.GetEntitiesInRange(Transform(anvil).Coordinates, PartRange, _nearby, LookupFlags.Uncontained);
+        _nearby.Remove(used);
+
+        foreach (var part in recipe.Parts)
+        {
+            EntityUid? found = null;
+
+            foreach (var candidate in _nearby)
+            {
+                if (!_whitelist.IsValid(part.Whitelist, candidate))
+                    continue;
+
+                found = candidate;
+                break;
+            }
+
+            if (found is not { } uid)
+            {
+                missing = part.MissingMessage;
+                return false;
+            }
+
+            _nearby.Remove(uid);
+            _parts.Add((uid, part));
+        }
+
+        return true;
+    }
+
+    private void ConsumeParts()
+    {
+        foreach (var (uid, part) in _parts)
+        {
+            foreach (var id in part.EmptyContainers)
+            {
+                if (_container.TryGetContainer(uid, id, out var container))
+                    _container.EmptyContainer(container, true);
+            }
+
+            QueueDel(uid);
+        }
+
+        _parts.Clear();
     }
 
     private bool IsBusy(Entity<ADTWorldAnvilComponent> anvil, EntityUid user)

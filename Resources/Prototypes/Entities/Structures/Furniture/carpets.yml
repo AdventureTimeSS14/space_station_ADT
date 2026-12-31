@@ -106,9 +106,9 @@
   components:
   - type: Clickable
   - type: Sprite
-    sprite: Structures/Furniture/Carpets/blue_carpet.rsi
+    sprite: ADT/Structures/Furniture/Carpets/blue_carpet.rsi # ADT-Tweak: Resprite
   - type: Icon
-    sprite: Structures/Furniture/Carpets/blue_carpet.rsi
+    sprite: ADT/Structures/Furniture/Carpets/blue_carpet.rsi # ADT-Tweak: Resprite
   - type: Destructible
     thresholds:
     - trigger: *DamageTrigger10

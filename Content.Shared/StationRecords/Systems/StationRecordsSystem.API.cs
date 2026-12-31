@@ -25,6 +25,7 @@ public sealed partial class StationRecordsSystem
         }
 
         _keyStorage.AssignKey(keyStorageEntity, key);
+        _jobStatus.UpdateIdHolderStatus(keyStorageEntity); // ADT-Tweak
     }
 
     /// <summary>

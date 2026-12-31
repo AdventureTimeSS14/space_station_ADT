@@ -192,3 +192,12 @@
     Glass: 800
     Plastic: 500
     Copper: 3000
+
+- type: latheRecipe
+  id: ADTSecApartmentTablet
+  result: ADTSecApartmentTabletEmpty
+  completetime: 4
+  materials:
+    Steel: 500
+    Glass: 300
+    Plastic: 200

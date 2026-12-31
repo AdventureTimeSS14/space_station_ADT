@@ -1,15 +1,16 @@
 - type: adtDungeonRoom
   id: LavaDungeonDoor
-  size: 2, 2
+  size: 3, 3
   tags:
   - LavaDungeon
   legend:
     "a":
       tile: FloorBasalt
   tiles:
-  - "aa"
-  - "aa"
+  - "aaa"
+  - "aaa"
+  - "aaa"
   entities:
   - proto: WoodDoor
     positions:
-    - 1.5,0.5
+    - 1.5,1.5

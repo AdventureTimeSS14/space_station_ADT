@@ -11,3 +11,6 @@ reagent-desc-thermolyne = Реагент, который крайне сильн
 
 reagent-name-adt-zombie-stench = трупный смрад
 reagent-desc-adt-zombie-stench = Зловонные испарения разлагающейся плоти.
+
+reagent-name-adt-formaldehyde = формальдегид
+reagent-desc-adt-formaldehyde = Ядовитый консервант, которым бальзамируют трупы.

@@ -1,0 +1,91 @@
+- type: entity
+  abstract: true
+  id: ADTPaiProjectorBase
+  components:
+  - type: ADTPaiProjector
+  - type: UserInterface
+    interfaces:
+      enum.ADTPaiUiKey.Chassis:
+        type: ADTPaiChassisBoundUserInterface
+        requireInputValidation: false
+
+- type: entity
+  abstract: true
+  id: ADTPaiProjectorSyndicate
+  components:
+  - type: ADTPaiProjector
+    hologramPrototype: ADTPaiHologramSyndicate
+    color: "#ff696c"
+
+- type: entity
+  parent: BaseMob
+  id: ADTPaiHologram
+  name: personal ai hologram
+  description: A hard-light projection of someone's electronic pal.
+  categories: [ HideSpawnMenu, DoNotMap ]
+  save: false
+  components:
+  - type: ADTPaiHologram
+  - type: ADTHoloBeam
+  - type: Sprite
+    drawdepth: SmallMobs
+    sprite: ADT/Mobs/Silicon/pai_hologram.rsi
+    layers:
+    - map: [ "base" ]
+      state: repairbot
+      shader: unshaded
+  - type: SpriteMovement
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.2
+        density: 5
+        mask:
+        - SmallMobMask
+        layer:
+        - SmallMobLayer
+  - type: MovementIgnoreGravity
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 2.5
+    baseSprintSpeed: 4
+  - type: NoSlip
+  - type: ProtectedFromStepTriggers
+  - type: Item
+    size: Ginormous
+    sprite: ADT/Mobs/Silicon/pai_hologram.rsi
+    heldPrefix: repairbot
+  - type: Clothing
+    quickEquip: false
+    sprite: ADT/Mobs/Silicon/pai_hologram.rsi
+    equippedPrefix: repairbot
+    slots:
+    - HEAD
+  - type: CanEscapeInventory
+    baseResistTime: 2
+  - type: Damageable
+  - type: Injurable
+    damageContainer: Inorganic
+  - type: Stamina
+  - type: MobState
+    allowedStates:
+    - Alive
+  - type: TypingIndicator
+    proto: robot
+  - type: Speech
+    speechVerb: Robotic
+    speechSounds: Pai
+  - type: Emoting
+  - type: Vocal
+    emoteSounds: UnisexSilicon
+  - type: Tag
+    tags:
+    - SiliconEmotes
+
+- type: entity
+  parent: ADTPaiHologram
+  id: ADTPaiHologramSyndicate
+  components:
+  - type: Vocal
+    emoteSounds: UnisexSiliconSyndicate

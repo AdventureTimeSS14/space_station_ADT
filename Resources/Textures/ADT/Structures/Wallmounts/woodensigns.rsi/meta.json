@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Made by alivepillow for ADT",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "banya",
+      "directions": 4
+    },
+    {
+      "name": "bar",
+      "directions": 4
+    },
+    {
+      "name": "chapel",
+      "directions": 4
+    },
+    {
+      "name": "computers",
+      "directions": 4
+    },
+    {
+      "name": "cryo",
+      "directions": 4
+    },
+    {
+      "name": "dorms",
+      "directions": 4
+    },
+    {
+      "name": "food",
+      "directions": 4
+    },
+    {
+      "name": "janitor",
+      "directions": 4
+    },
+    {
+      "name": "library",
+      "directions": 4
+    },
+    {
+      "name": "med",
+      "directions": 4
+    },
+    {
+      "name": "relax",
+      "directions": 4
+    }
+  ]
+}

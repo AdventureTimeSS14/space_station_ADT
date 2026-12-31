@@ -26,3 +26,6 @@ marking-DraskHeadSquid-squid = Драск, голова (Длинная голо
 marking-DraskHeadSquid = Драск, голова (Длинная голова)
 marking-DraskHeadSquidTent-squid_tent = Драск, голова (Длинная голова с щупальцами)
 marking-DraskHeadSquidTent = Драск, голова (Длинная голова с щупальцами)
+
+marking-ADTEyeGlowDrask = { marking-ADTEyeGlow }
+marking-ADTEyeGlowDrask-eyes = { marking-ADTEyeGlow }
