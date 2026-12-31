@@ -19332,3 +19332,10 @@ Entries:
     id: 2257
     pr_number: 3913
     time: '2026-12-31T00:18:53Z'
+  - author: pashtets
+    changes:
+      - {message: Имплантер подчинения теперь сохраняет следы ДНК после введения,
+        type: Fix}
+    id: 2258
+    pr_number: 3916
+    time: '2026-12-31T11:08:01Z'
