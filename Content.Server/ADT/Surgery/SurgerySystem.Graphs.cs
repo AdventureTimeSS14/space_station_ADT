@@ -1,4 +1,5 @@
 using Content.Shared.ADT.Surgery.Components;
+using Content.Shared.ADT.Surgery.Events;
 using Content.Shared.ADT.Surgery.Prototypes;
 
 namespace Content.Server.ADT.Surgery;
@@ -30,6 +31,9 @@ public sealed partial class SurgerySystem
         {
             comp.GraphId = null;
             Dirty(patient, comp);
+
+            var closed = new SurgeryClosedEvent();
+            RaiseLocalEvent(patient, ref closed);
         }
     }
 

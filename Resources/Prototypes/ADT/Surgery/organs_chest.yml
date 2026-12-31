@@ -103,9 +103,30 @@
             - !type:ExtractImplantEffect
               exclude: [ MindShieldImplant, FakeMindShieldImplant ]
 
+        - id: PartSlime
+          label: surgery-edge-part-slime-label
+          target: ChestOpen
+          conditions:
+            - !type:BonelessCondition
+          steps:
+            - name: surgery-edge-part-slime-label
+              quality: Retraction
+              successChance: 0.8
+              duration: 3
+              sound:
+                path: /Audio/ADT/Medical/Surgery/retractor1.ogg
+              effects:
+                - !type:DamageEffect
+                  damage:
+                    types:
+                      Bloodloss: 1
+
         - id: SawRibcage
           label: surgery-edge-chest-saw-ribcage-label
           target: ChestBoneSawed
+          conditions:
+            - !type:BonelessCondition
+              inverted: true
           steps:
             - name: surgery-edge-chest-saw-ribcage-label
               quality: Sawing
@@ -152,6 +173,8 @@
       label: surgery-node-chest-open-label
       packages:
         - SurgeryPackageRepairChestOrgans
+        - SurgeryPackageChestCore
+        - SurgeryPackageChestCauterizeBoneless
       edges:
         - id: OpenChestCavity
           label: surgery-edge-cavity-open-label
@@ -179,6 +202,9 @@
         - id: UnretractRibcage
           target: ChestBoneSawed
           label: surgery-edge-chest-unretract-ribcage-label
+          conditions:
+            - !type:BonelessCondition
+              inverted: true
           steps:
             - name: surgery-edge-chest-unretract-ribcage-label
               quality: Retraction
@@ -196,6 +222,9 @@
           target: ChestOpen
           label: surgery-edge-chest-remove-heart-label
           conditions:
+            - !type:OrganCavityCondition
+              organId: Heart
+              cavity: Chest
             - !type:OrganPresentCondition
               organId: Heart
           steps:
@@ -222,6 +251,9 @@
           target: ChestOpen
           label: surgery-edge-chest-insert-heart-label
           conditions:
+            - !type:OrganCavityCondition
+              organId: Heart
+              cavity: Chest
             - !type:OrganPresentCondition
               organId: Heart
               inverted: true

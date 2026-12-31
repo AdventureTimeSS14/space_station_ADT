@@ -34,13 +34,13 @@ public sealed class OrganDecaySystem : EntitySystem
             if (organ.Body is { } body && (!HasComp<RottingComponent>(body) || HasComp<EmbalmedComponent>(body)))
                 continue;
 
-            if (health.Kind != OrganKind.Organic || health.DecayRate <= 0f || health.Stage == OrganStage.Failing)
+            if (health.Kind != OrganKind.Organic || health.DecayRate <= 0f || health.Rotten)
                 continue;
 
             if (!CanDecay(uid))
                 continue;
 
-            _organHealth.ChangeDamage((uid, health), health.MaxDamage * health.DecayRate * seconds);
+            _organHealth.Rot((uid, health), health.MaxDamage * health.DecayRate * seconds);
         }
     }
 

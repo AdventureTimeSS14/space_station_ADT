@@ -1,5 +1,6 @@
 using System.Linq;
 using Content.Client.ADT.Prediction;
+using Content.IntegrationTests.Fixtures;
 using Content.IntegrationTests.Pair;
 using Content.Shared.ADT.CCVar;
 using Content.Shared.Mind;
@@ -15,8 +16,10 @@ using Robust.Shared.Map;
 namespace Content.IntegrationTests.Tests.ADT.Prediction;
 
 [TestFixture]
-public sealed class AdaptiveNetBufferTest
+public sealed class AdaptiveNetBufferTest : GameTest
 {
+    public override PoolSettings PoolSettings => new() { Connected = true, Fresh = true };
+
     private static async Task SpawnAndWalk(TestPair pair, int steps)
     {
         var server = pair.Server;
@@ -61,7 +64,7 @@ public sealed class AdaptiveNetBufferTest
     [Test]
     public async Task CalmConnectionShrinksDefaultsAndRestoresOnDisable()
     {
-        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Connected = true, Fresh = true });
+        var pair = Pair;
         var client = pair.Client;
 
         var buffer = 0;
@@ -93,14 +96,12 @@ public sealed class AdaptiveNetBufferTest
         });
         await pair.Server.WaitPost(() => pair.Server.CfgMan.SetCVar(ADTCCVars.AdaptiveNetBuffer, true));
         await pair.RunTicksSync(5);
-
-        await pair.CleanReturnAsync();
     }
 
     [Test]
     public async Task ExplicitUserValueIsNeverTouched()
     {
-        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Connected = true, Fresh = true });
+        var pair = Pair;
         var client = pair.Client;
 
         await pair.Server.WaitPost(() => pair.Server.CfgMan.SetCVar(ADTCCVars.AdaptiveNetBuffer, false));
@@ -117,7 +118,5 @@ public sealed class AdaptiveNetBufferTest
             Assert.That(client.EntMan.System<AdaptiveNetBufferSystem>().BiasPinned, Is.True);
             client.CfgMan.SetCVar(CVars.NetPredictTickBias, CVars.NetPredictTickBias.DefaultValue);
         });
-
-        await pair.CleanReturnAsync();
     }
 }
