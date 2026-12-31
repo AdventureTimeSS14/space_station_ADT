@@ -1,0 +1,9 @@
+<PanelContainer xmlns="https://spacestation14.io" StyleClasses="PanelLight" HorizontalExpand="True">
+    <BoxContainer Orientation="Vertical" Margin="8" SeparationOverride="4">
+        <BoxContainer Orientation="Horizontal" SeparationOverride="8">
+            <Label Name="TimerLabel" HorizontalExpand="True" ClipText="True" />
+            <Label Name="TimeLabel" />
+        </BoxContainer>
+        <ProgressBar Name="Progress" SetHeight="8" MinValue="0" MaxValue="1" Visible="False" />
+    </BoxContainer>
+</PanelContainer>
