@@ -19339,3 +19339,10 @@ Entries:
     id: 2258
     pr_number: 3916
     time: '2026-12-31T11:08:01Z'
+  - author: pashtets
+    changes:
+      - {message: Для патологоанатомов доступно альтернативное название должности
+          "Коронер", type: Add}
+    id: 2259
+    pr_number: 3907
+    time: '2026-12-31T12:17:15Z'
