@@ -3511,7 +3511,7 @@
 
 - type: entity
   name: cat
-  parent: [SimpleMobBase, StripableInventoryBase, BaseSlicingRefinable, BaseMobDestructible]
+  parent: [ADTHoldableCat, SimpleMobBase, StripableInventoryBase, BaseSlicingRefinable, BaseMobDestructible] # ADT-Tweak
   id: MobCat
   description: Feline pet, very funny.
   components:
@@ -3588,7 +3588,7 @@
 - type: entity
   name: calico cat
   id: MobCatCalico
-  parent: MobCat
+  parent: [ADTHoldableCatCalico, MobCat] # ADT-Tweak
   description: Feline pet, very funny.
   components:
   - type: Sprite
@@ -3607,7 +3607,7 @@
 - type: entity
   name: syndicat
   id: MobCatSyndy
-  parent: MobCatSpace
+  parent: [ADTUnholdableCat, MobCatSpace] # ADT-Tweak
   description: Explosive kitten.
   components:
   - type: Sprite
@@ -3667,7 +3667,7 @@
 - type: entity
   name: space cat
   id: MobCatSpace
-  parent: [MobCat, BaseSlicingRefinable]
+  parent: [ADTHoldableCatSpace, MobCat, BaseSlicingRefinable] # ADT-Tweak
   description: Feline pet, prepared for the worst.
   components:
   - type: Sprite
@@ -3708,7 +3708,7 @@
 - type: entity
   name: caracal cat
   id: MobCatCaracal
-  parent: MobCat
+  parent: [ADTUnholdableCat, MobCat] # ADT-Tweak
   description: Hilarious.
   components:
   - type: Sprite
@@ -3727,7 +3727,7 @@
 
 - type: entity
   name: kitten
-  parent: MobCat
+  parent: [ADTHoldableCatKitten, MobCat] # ADT-Tweak
   id: MobCatKitten
   description: Small and fluffy.
   components:
