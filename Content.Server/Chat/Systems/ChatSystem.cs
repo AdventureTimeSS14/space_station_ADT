@@ -251,13 +251,13 @@ public sealed partial class ChatSystem : SharedChatSystem
         string sanitizedMessage = SanitizeInGameICMessageLanguages(source, message, out var emoteStr, shouldCapitalize, shouldPunctuate, shouldCapitalizeTheWordI);
 
         var altEv = new AlternativeSpeechEvent(sanitizedMessage, false, desiredType);
-        if (TryProcessRadioMessage(source, sanitizedMessage, out var altSpeechRadioResult, out _, true))
+        if (TryProcessRadioMessage(source, sanitizedMessage, out var altSpeechRadioResult, out var altChannel, true))
         {
             altEv.Radio = true;
             altEv.Message = altSpeechRadioResult;
         }
         RaiseLocalEvent(source, altEv);
-        if (altEv.Cancelled)
+        if (altEv.Cancelled || checkRadioPrefix && TryTransmitIntercom(source, altChannel, altEv))
             return;
         // ADT-Tweak-End
 

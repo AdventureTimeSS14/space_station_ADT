@@ -71,6 +71,13 @@
   longRange: true
 
 - type: radioChannel
+  id: ADTAiPrivate
+  name: adt-ai-intercom-channel
+  keycode: 'в'
+  frequency: 144.7
+  color: "#88c4de"
+
+- type: radioChannel
   id: ADTClosedChannel
   name: ADT-Close-Channel-name
   keycode: 'а'

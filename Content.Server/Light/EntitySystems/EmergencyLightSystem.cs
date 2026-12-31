@@ -164,6 +164,11 @@ public sealed partial class EmergencyLightSystem : SharedEmergencyLightSystem
     /// </summary>
     public void UpdateState(Entity<EmergencyLightComponent> entity)
     {
+        // ADT-Tweak start
+        if (TryUpdateStationAiLight(entity))
+            return;
+        // ADT-Tweak end
+
         if (!TryComp<ApcPowerReceiverComponent>(entity.Owner, out var receiver))
             return;
 

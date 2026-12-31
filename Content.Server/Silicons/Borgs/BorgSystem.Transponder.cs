@@ -6,7 +6,7 @@ using Content.Shared.Damage.Components;
 using Content.Shared.Emag.Systems;
 using Content.Shared.FixedPoint;
 using Content.Shared.Mobs;
-using Content.Shared.Movement.Components;
+using Content.Shared.Interaction.Components; // ADT-Tweak
 using Content.Shared.NPC.Prototypes;
 using Content.Shared.NPC.Systems;
 using Content.Shared.Popups;
@@ -36,6 +36,8 @@ public sealed partial class BorgSystem
     {
         _roboticsConsoleFrequency = _prototypes.Index(RoboticsConsoleFrequencyId).Frequency; // ADT-Tweak
         SubscribeLocalEvent<BorgTransponderComponent, DeviceNetworkPacketEvent>(OnPacketReceived);
+        SubscribeLocalEvent<BorgTransponderComponent, ComponentRemove>(OnTransponderRemoved); // ADT-Tweak
+        SubscribeLocalEvent<ADTBorgFrozenComponent, ComponentShutdown>(OnBorgUnfrozen); // ADT-Tweak
     }
 
     public void UpdateTransponder(float frameTime)
@@ -56,9 +58,11 @@ public sealed partial class BorgSystem
 
             var hpPercent = CalcHP(uid);
 
-            // checks if it has a brain and if the brain is not a empty MMI (gives false anyway if the fake disable is true)
-            var hasBrain = CheckBrain(chassis.BrainEntity) && !comp.FakeDisabled;
-            var canDisable = comp.NextDisable == null && !comp.FakeDisabling;
+            // ADT-Tweak start
+            var hasBrain = CheckBrain(chassis.BrainEntity);
+            var frozen = comp.FakeDisabled || HasComp<ADTBorgFrozenComponent>(uid);
+            var canDisable = comp.NextDisable == null && (hasBrain || frozen);
+            // ADT-Tweak end
             var data = new CyborgControlData(
                 comp.Sprite,
                 comp.Name,
@@ -69,7 +73,7 @@ public sealed partial class BorgSystem
                 hasBrain,
                 canDisable,
                 // ADT-Tweak start
-                HasComp<AiRemoteControllerComponent>(uid),
+                frozen,
                 device.DeviceNetId,
                 device.ReceiveFrequency ?? 0);
                 // ADT-Tweak end
@@ -114,6 +118,7 @@ public sealed partial class BorgSystem
     private void DoDisable(Entity<BorgTransponderComponent, BorgChassisComponent, MetaDataComponent> ent)
     {
         ent.Comp1.NextDisable = null;
+        ent.Comp1.NextBroadcast = _timing.CurTime; // ADT-Tweak
         if (ent.Comp1.FakeDisabling)
         {
             ent.Comp1.FakeDisabled = true;
@@ -121,12 +126,12 @@ public sealed partial class BorgSystem
             return;
         }
 
-        if (ent.Comp2.BrainEntity is not { } brain)
+        if (!CheckBrain(ent.Comp2.BrainEntity)) // ADT-Tweak
             return;
 
         var message = Loc.GetString(ent.Comp1.DisabledPopup, ("name", Name(ent, ent.Comp3)));
         _popup.PopupEntity(message, ent);
-        _container.Remove(brain, ent.Comp2.BrainContainer);
+        EnsureComp<ADTBorgFrozenComponent>(ent); // ADT-Tweak
     }
 
     private void OnPacketReceived(Entity<BorgTransponderComponent> ent, ref DeviceNetworkPacketEvent args)
@@ -137,23 +142,25 @@ public sealed partial class BorgSystem
 
         if (command == RoboticsConsoleConstants.NET_DISABLE_COMMAND)
             Disable(ent);
+        else if (command == RoboticsConsoleConstants.NET_ENABLE_COMMAND) // ADT-Tweak
+            Unfreeze(ent);
         else if (command == RoboticsConsoleConstants.NET_DESTROY_COMMAND)
             Destroy(ent.Owner);
     }
 
     private void Disable(Entity<BorgTransponderComponent, BorgChassisComponent?> ent)
     {
-        if (!Resolve(ent, ref ent.Comp2) || ent.Comp2.BrainEntity == null || ent.Comp1.NextDisable != null)
+        if (!Resolve(ent, ref ent.Comp2) || !CheckBrain(ent.Comp2.BrainEntity) || ent.Comp1.NextDisable != null ||
+            ent.Comp1.FakeDisabled || HasComp<ADTBorgFrozenComponent>(ent)) // ADT-Tweak
             return;
 
         // update ui immediately
         ent.Comp1.NextBroadcast = _timing.CurTime;
 
-        // pretend the borg is being disabled forever now
         if (CheckEmagged(ent, "disabled"))
             ent.Comp1.FakeDisabling = true;
         else
-            _popup.PopupEntity(Loc.GetString(ent.Comp1.DisablingPopup), ent);
+            _popup.PopupEntity(Loc.GetString(ent.Comp1.DisablingPopup), ent, ent); // ADT-Tweak
 
         ent.Comp1.NextDisable = _timing.CurTime + ent.Comp1.DisableDelay;
     }
@@ -175,12 +182,14 @@ public sealed partial class BorgSystem
             return;
         }
 
+        // ADT-Tweak start
+        if (!_trigger.ActivateTimerTrigger(ent.Owner))
+            return;
+
+        EnsureComp<BlockMovementComponent>(ent);
+        // ADT-Tweak end
         var message = Loc.GetString(ent.Comp.DestroyingPopup, ("name", Name(ent)));
         _popup.PopupEntity(message, ent);
-        _trigger.ActivateTimerTrigger(ent.Owner);
-
-        // prevent a shitter borg running into people
-        RemComp<InputMoverComponent>(ent);
     }
 
     private bool CheckEmagged(EntityUid uid, string name)

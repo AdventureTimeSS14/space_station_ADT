@@ -3,8 +3,14 @@ using Content.Shared.ADT.Medical.CrewMonitoring;
 
 namespace Content.Server.ADT.Medical.CrewMonitoring;
 
+[Flags]
+public enum CrewMonitoringSubscription : byte
+{
+    Console = 1,
+    MedicalWatch = 2,
+}
+
 [RegisterComponent]
-// [Access(typeof(ADTCrewMonitoringServerSystem))] ADT-Tweak - New Monitor: ConsoleSystem also accesses server component
 [Access(typeof(ADTCrewMonitoringServerSystem), typeof(ADTCrewMonitoringConsoleSystem))]
 public sealed partial class ADTCrewMonitoringServerComponent : Component
 {
@@ -54,7 +60,8 @@ public sealed partial class ADTCrewMonitoringServerComponent : Component
     /// ingest sensor reports, cull, or publish snapshots.
     /// </summary>
     [ViewVariables(VVAccess.ReadOnly)]
-    public HashSet<EntityUid> SubscriberConsoles = new();
+    public readonly Dictionary<EntityUid, CrewMonitoringSubscription> Subscribers = new();
+    public Dictionary<EntityUid, CrewMonitoringSubscription>.KeyCollection SubscriberConsoles => Subscribers.Keys;
 
     /// <summary>
     /// Whether sensor data changed since the last full snapshot.

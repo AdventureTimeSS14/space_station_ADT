@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Created by AdventureTimeSS14",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "battery0"
+    },
+    {
+      "name": "battery1"
+    },
+    {
+      "name": "battery2"
+    },
+    {
+      "name": "battery3"
+    },
+    {
+      "name": "battery4"
+    },
+    {
+      "name": "battery5"
+    },
+    {
+      "name": "battery6"
+    },
+    {
+      "name": "battery7"
+    },
+    {
+      "name": "battery8"
+    },
+    {
+      "name": "battery9"
+    },
+    {
+      "name": "battery10"
+    },
+    {
+      "name": "health0"
+    },
+    {
+      "name": "health1"
+    },
+    {
+      "name": "health2"
+    },
+    {
+      "name": "health3"
+    },
+    {
+      "name": "health4"
+    },
+    {
+      "name": "atmos_vision"
+    }
+  ]
+}

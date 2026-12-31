@@ -11,7 +11,7 @@ using Robust.Shared.Timing;
 
 namespace Content.Server.ADT.Silicons.Borgs;
 
-public sealed class ADTBorgSelfRepairSystem : EntitySystem
+public sealed partial class ADTBorgSelfRepairSystem : EntitySystem
 {
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private AlertsSystem _alerts = default!;
@@ -45,6 +45,9 @@ public sealed class ADTBorgSelfRepairSystem : EntitySystem
 
     private void OnAlertToggle(Entity<ADTBorgSelfRepairComponent> ent, ref ADTBorgSelfRepairToggleAlertEvent args)
     {
+        if (HasComp<ADTBorgFrozenComponent>(ent))
+            return;
+
         args.Handled = true;
 
         var curTime = _timing.CurTime;

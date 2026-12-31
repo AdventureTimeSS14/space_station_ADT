@@ -8,5 +8,6 @@ namespace Content.Server.ADT.Medical.CrewMonitoring;
 /// </summary>
 [ByRefEvent]
 public record struct ADTCrewMonitoringServerUpdateEvent(
+    Entity<ADTCrewMonitoringServerComponent> Server,
     Dictionary<string, ADTSuitSensorStatus>? Snapshot,
     bool Delivered = false);

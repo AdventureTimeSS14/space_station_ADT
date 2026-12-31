@@ -7,6 +7,7 @@ using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controls;
 using Robust.Client.UserInterface.XAML;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Utility;
 
 namespace Content.Client.ADT.Research.UI;
 
@@ -15,30 +16,32 @@ public sealed partial class TechnologyInfoPanel : Control
 {
     [Dependency] private IEntityManager _ent = default!;
     [Dependency] private IPrototypeManager _proto = default!;
-    private readonly LatheSystem _lathe;
+    public readonly TechnologyPrototype Prototype;
+    public event Action<TechnologyPrototype>? BuyAction;
 
-    public TechnologyPrototype Prototype;
-    public Action<TechnologyPrototype>? BuyAction;
-    public TechnologyInfoPanel(TechnologyPrototype proto, SpriteSystem sprite, bool hasAccess, ResearchAvailablity availablity)
+    public TechnologyInfoPanel(TechnologyPrototype proto, SpriteSystem sprite, bool hasAccess,
+        ResearchAvailablity availablity, IReadOnlyDictionary<string, ResearchAvailablity> technologies)
     {
         RobustXamlLoader.Load(this);
         IoCManager.InjectDependencies(this);
-        _lathe = _ent.System<LatheSystem>();
+        var lathe = _ent.System<LatheSystem>();
         Prototype = proto;
-        TechnologyNameLabel.Text = Loc.GetString(proto.Name);
+        TechnologyNameLabel.SetMessage(Loc.GetString(proto.Name));
         DisciplineTexture.Texture = sprite.Frame0(_proto.Index<TechDisciplinePrototype>(proto.Discipline).Icon);
         TechnologyTexture.Texture = sprite.Frame0(proto.Icon);
 
-        UnlocksContainer.DisposeAllChildren();
         foreach (var item in proto.RecipeUnlocks)
         {
             var recipe = _proto.Index(item);
-            var control = new MiniRecipeCardControl(proto, recipe, _proto, sprite, _lathe);
+            var control = new MiniRecipeCardControl(proto, recipe, _proto, sprite, lathe);
             UnlocksContainer.AddChild(control);
         }
-        if (!hasAccess)
-            ResearchButton.ToolTip = Loc.GetString("research-console-no-access-popup");
-
+        foreach (var unlock in proto.GenericUnlocks)
+        {
+            var description = new RichTextLabel { Margin = new(6) };
+            description.SetMessage(Loc.GetString(unlock.UnlockDescription));
+            UnlocksContainer.AddChild(description);
+        }
         Color? color = null;
         switch (availablity)
         {
@@ -50,7 +53,8 @@ public sealed partial class TechnologyInfoPanel : Control
                 }
             case ResearchAvailablity.Unavailable:
                 {
-                    color = Color.Crimson;
+                    color = Color.Salmon;
+                    ShowMissingRequirements(technologies);
                     break;
                 }
             case ResearchAvailablity.Available:
@@ -58,17 +62,39 @@ public sealed partial class TechnologyInfoPanel : Control
         }
         TechnologyCostLabel.SetMessage(Loc.GetString("research-console-tech-cost-label", ("cost", proto.Cost)), defaultColor: color);
 
-        ResearchButton.Disabled = !hasAccess || availablity != ResearchAvailablity.Available;
-        ResearchButton.OnPressed += Bought;
+        UpdateAccess(hasAccess, availablity);
+        ResearchButton.OnPressed += _ => BuyAction?.Invoke(Prototype);
     }
 
-    protected override void Dispose(bool disposing)
+    public void UpdateAccess(bool hasAccess, ResearchAvailablity availability)
     {
-        ResearchButton.OnPressed -= Bought;
-        base.Dispose(disposing);
+        ResearchButton.Disabled = !hasAccess || availability != ResearchAvailablity.Available;
+        ResearchButton.ToolTip = hasAccess ? null : Loc.GetString("research-console-no-access-popup");
     }
-    private void Bought(BaseButton.ButtonEventArgs args)
+
+    private void ShowMissingRequirements(IReadOnlyDictionary<string, ResearchAvailablity> technologies)
     {
-        BuyAction?.Invoke(Prototype);
+        var message = new FormattedMessage();
+        foreach (var id in Prototype.RequiredTech)
+        {
+            if (technologies.TryGetValue(id, out var state) && state == ResearchAvailablity.Researched)
+                continue;
+
+            if (message.IsEmpty)
+                message.AddText(Loc.GetString("research-console-prereqs-list-start"));
+
+            var required = _proto.Index(id);
+            var name = Loc.GetString(required.Name);
+            if (required.Discipline != Prototype.Discipline)
+                name += $" ({Loc.GetString(_proto.Index(required.Discipline).Name)})";
+            message.PushNewline();
+            message.AddMarkupOrThrow(Loc.GetString("research-console-prereqs-list-entry", ("text", name)));
+        }
+
+        if (message.IsEmpty)
+            return;
+
+        MissingRequirements.SetMessage(message);
+        MissingRequirements.Visible = true;
     }
 }

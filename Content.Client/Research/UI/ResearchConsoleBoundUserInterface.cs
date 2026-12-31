@@ -47,7 +47,7 @@ public sealed class ResearchConsoleBoundUserInterface : BoundUserInterface
         if (State is not ResearchConsoleBoundInterfaceState rState)
             return;
 
-        _consoleMenu?.UpdatePanels(rState);
+        _consoleMenu?.RebuildPanels(); // ADT-Tweak
         _consoleMenu?.UpdateInformationPanel(rState);
     }
 

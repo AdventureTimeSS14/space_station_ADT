@@ -240,6 +240,7 @@
     - PartsStatic
     - ADTScienceExplosives
     - ADTAdvancedMaterialsStatic
+    - ADTStationAiPartsStatic # ADT-Tweak
     # ADT-tweak-End
     dynamicPacks:
     - AdvancedTools
@@ -329,6 +330,7 @@
     runningState: building
     staticPacks:
     - ScienceBoardsStatic
+    - ADTStationAiBoardsStatic # ADT-Tweak
     - ServiceBoardsStatic
     - CargoBoardsStatic
     - MedicalBoardsStatic

@@ -101,16 +101,21 @@ public sealed partial class RoboticsConsoleSystem : SharedRoboticsConsoleSystem
         if (_lock.IsLocked(ent.Owner))
             return;
 
-        if (!ent.Comp.Cyborgs.TryGetValue(args.Address, out var data))
+        // ADT-Tweak start
+        if (!ent.Comp.Cyborgs.TryGetValue(args.Address, out var data) || !data.CanDisable || args.Freeze == data.Frozen)
             return;
 
         var payload = new NetworkPayload()
         {
-            [DeviceNetworkConstants.Command] = RoboticsConsoleConstants.NET_DISABLE_COMMAND
+            [DeviceNetworkConstants.Command] = args.Freeze
+                ? RoboticsConsoleConstants.NET_DISABLE_COMMAND
+                : RoboticsConsoleConstants.NET_ENABLE_COMMAND
         };
 
-        _deviceNetwork.QueuePacket(ent, args.Address, payload, data.ControlFrequency, data.ControlNetworkId); // ADT-Tweak
-        _adminLogger.Add(LogType.Action, LogImpact.High, $"{ToPrettyString(args.Actor):user} disabled borg {data.Name} with address {args.Address}");
+        _deviceNetwork.QueuePacket(ent, args.Address, payload, data.ControlFrequency, data.ControlNetworkId);
+        _adminLogger.Add(LogType.Action, LogImpact.High,
+            $"{ToPrettyString(args.Actor):user} requested {(args.Freeze ? "freeze" : "unfreeze")} for borg {data.Name} with address {args.Address}");
+        // ADT-Tweak end
     }
 
     private void OnDestroy(Entity<RoboticsConsoleComponent> ent, ref RoboticsConsoleDestroyMessage args)

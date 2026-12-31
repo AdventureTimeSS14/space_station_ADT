@@ -1,0 +1,87 @@
+ent-ADTPlayerStationAiDebug = debug AI core
+    .desc = A test core with 999 CPU, 999 RAM and all AI projects researched after takeover.
+    .suffix = DEBUG
+
+ent-ActionStationAiProjects = AI projects
+    .desc = All station AIs share research, running programs and CPU allocation. The station keeps them when an AI is destroyed.
+
+adt-ai-research-search = Name or number
+adt-ai-research-clear = Clear search
+adt-ai-research-program = Program
+adt-ai-research-ability = Ability
+adt-ai-research-passive = Passive effect
+adt-ai-research-branch-core = AI core
+adt-ai-research-branch-general = Station systems
+adt-ai-research-branch-borg = Cyborgs
+adt-ai-research-cpu = CPU { $cpu } THz  ·  { $used }% in use
+adt-ai-research-memory = Memory { $used } / { $ram } TB
+adt-ai-research-cpu-science = R&D
+adt-ai-research-cpu-cargo = Cargo
+adt-ai-research-cpu-ai = AI { $percent }%
+adt-ai-research-cpu-limit = R&D + Cargo up to { $percent }%
+adt-ai-research-allocation = CPU share
+adt-ai-research-apply = Apply
+adt-ai-research-all = All free CPU
+adt-ai-research-pause = Pause
+adt-ai-research-priority = Priority
+adt-ai-research-priority-help = When memory runs low, priority 1 programs stop first and priority 3 programs stop last. Restart them manually.
+adt-ai-research-current = { $percent }% CPU
+adt-ai-research-locked = Locked
+adt-ai-research-cost = { $cost } THz·s
+adt-ai-research-running = Running
+adt-ai-research-stopped = Off
+adt-ai-research-charges = Charges { $count } / { $max }
+adt-ai-research-researched = Researched
+adt-ai-research-ram-cost = { $ram } TB
+adt-ai-research-shared-charge = Recharge both abilities under “{ adt-ai-project-charge-borg }”.
+adt-ai-research-progress = { $progress } / { $cost } THz·s
+adt-ai-research-start = Start
+adt-ai-research-stop = Stop
+adt-ai-research-insufficient = Not enough free memory. Stop another program or add memory to a server cabinet.
+adt-ai-research-insufficient-cpu = Not enough free CPU. Reduce the share for R&D, Cargo or a project.
+adt-ai-research-filter-all = All
+adt-ai-research-filter-available = Available
+adt-ai-research-filter-active = Active
+adt-ai-research-filter-complete = Researched
+adt-ai-research-empty = Try another search or filter
+adt-ai-research-link-parent = Requires
+adt-ai-research-link-child = Unlocks
+adt-ai-research-cabinets = Cabinets { $value }
+adt-ai-research-faults = Faulty { $value }
+adt-ai-research-temperature = Peak { $value } °C
+adt-ai-research-load = Load { $value } W
+adt-ai-research-paused = Paused
+
+ent-ADTActionAiBroadcast = Emergency holopad broadcast
+    .desc = Send a message via idle holopads on your grid.
+ent-ADTActionAiShock = Defensive discharge
+    .desc = Shock all living creatures near your core.
+ent-ADTActionAiInduction = Induction charging
+    .desc = Recharge a visible cyborg or APC battery. Each target type requires its own research.
+ent-ADTActionAiUnlockBorg = Unlock cyborg
+    .desc = { adt-ai-project-unlock-description }
+ent-ADTActionAiResetBorg = Reset cyborg model
+    .desc = Eject the modules and allow a linked cyborg to choose a new model.
+
+adt-ai-broadcast-hint = Emergency message
+adt-ai-broadcast-send = Send
+adt-ai-broadcast-failed = No working holopads are available.
+adt-ai-broadcast-no-language = You don’t speak a language the holopads can transmit.
+adt-ai-broadcast-sent = Message transmitted.
+adt-ai-induction-failed = Check your charges and research for this target. Select a cyborg or APC with a partially discharged battery in camera view.
+adt-ai-service-failed = Check your charges, the cyborg’s status and its AI link.
+adt-ai-borg-unlocked = The AI unlocked your chassis.
+adt-ai-borg-reset = The AI reset your model. Select a new one.
+adt-ai-shock-failed = The discharge hit no targets.
+adt-ai-shock-complete = The discharge hit { $count } { $count ->
+    [one] target
+   *[other] targets
+}.
+adt-ai-induction-complete = Transferred power to { $target }.
+adt-ai-unlock-complete = Unlocked { $target }.
+adt-ai-reset-complete = Reset the model of { $target }.
+adt-ai-hud-damage = Total damage { $value }
+adt-ai-hud-temperature = Temperature { $value } °C
+adt-ai-hud-charge = Battery charge { $value }%
+adt-ai-hud-blood = Blood { $value }% · Bleeding { $bleeding }
+adt-ai-hud-injury = { $type } { $value }

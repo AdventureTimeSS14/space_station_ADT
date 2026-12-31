@@ -82,6 +82,7 @@ namespace Content.Client.UserInterface.Systems.Alerts.Controls
         {
             var msg = FormattedMessage.FromMarkupOrThrow(Loc.GetString(Alert.Name));
             var desc = FormattedMessage.FromMarkupOrThrow(Loc.GetString(Alert.Description));
+            UpdateStationAiTooltip(desc); // ADT-Tweak
             return new ActionAlertTooltip(msg, desc) { Cooldown = Cooldown };
         }
 

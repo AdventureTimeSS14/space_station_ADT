@@ -64,7 +64,7 @@ public sealed partial class HolopadSystem : SharedHolopadSystem
         SubscribeLocalEvent<HolopadComponent, TelephoneMessageSentEvent>(OnTelephoneMessageSent);
 
         // Networked events
-        SubscribeNetworkEvent<HolopadUserTypingChangedEvent>(OnTypingChanged);
+        InitializeAdtTyping(); // ADT-Tweak
 
         // Component start/shutdown events
         SubscribeLocalEvent<HolopadComponent, ComponentInit>(OnHolopadInit);
@@ -294,6 +294,7 @@ public sealed partial class HolopadSystem : SharedHolopadSystem
 
     #endregion
 
+    /* ADT-Tweak start
     #region: Networked events
 
     private void OnTypingChanged(HolopadUserTypingChangedEvent ev, EntitySessionEventArgs args)
@@ -321,6 +322,7 @@ public sealed partial class HolopadSystem : SharedHolopadSystem
     }
 
     #endregion
+    ADT-Tweak end */
 
     #region: Component start/shutdown events
 
@@ -640,8 +642,7 @@ public sealed partial class HolopadSystem : SharedHolopadSystem
             if (!TryComp<HolopadHologramComponent>(linkedHolopad.Comp.Hologram, out var holopadHologram))
                 continue;
 
-            if (user == null)
-                _appearanceSystem.SetData(linkedHolopad.Comp.Hologram.Value, TypingIndicatorVisuals.State, false);
+            SyncAdtTyping(linkedHolopad.Comp.Hologram.Value, user); // ADT-Tweak
 
             holopadHologram.LinkedEntity = user;
             Dirty(linkedHolopad.Comp.Hologram.Value, holopadHologram);

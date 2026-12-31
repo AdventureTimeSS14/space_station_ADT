@@ -1,0 +1,296 @@
+- type: aiProject
+  id: CameraSpeed
+  number: 1
+  branch: Core
+  name: adt-ai-project-camera
+  icon:
+    sprite: ADT/Interface/AI/projects.rsi
+    state: camera_speed
+  cost: 250
+  modifiers:
+    CameraCooldownReduction: 0.5
+  ram: 1
+  toggle: true
+
+- type: aiProject
+  id: MedicalHud
+  number: 2
+  branch: Core
+  name: adt-ai-project-medical
+  icon:
+    sprite: ADT/Interface/AI/projects.rsi
+    state: medical_hud
+  cost: 1000
+  ram: 1
+  toggle: true
+
+- type: aiProject
+  id: Examine
+  number: 4
+  branch: Core
+  name: adt-ai-project-examine
+  icon:
+    sprite: ADT/Interface/AI/projects.rsi
+    state: examine
+  cost: 4000
+  ram: 4
+  requires: MedicalHud
+  toggle: true
+
+- type: aiProject
+  id: Compression
+  number: 6
+  branch: Core
+  name: adt-ai-project-compression
+  icon:
+    sprite: ADT/Interface/AI/projects.rsi
+    state: compression
+  cost: 2250
+  toggle: true
+
+- type: aiProject
+  id: Firewall
+  number: 8
+  branch: Core
+  name: adt-ai-project-firewall
+  icon:
+    sprite: ADT/Interface/AI/projects.rsi
+    state: firewall
+  cost: 1500
+  ram: 2
+  toggle: true
+
+- type: aiProject
+  id: HoloBroadcast
+  number: 18
+  branch: Core
+  name: adt-ai-project-broadcast
+  icon:
+    sprite: ADT/Interface/AI/projects.rsi
+    state: holo_broadcast
+  cost: 500
+  recharge: 250
+  action: ADTActionAiBroadcast
+
+- type: aiProject
+  id: Intercom
+  number: 59
+  branch: Core
+  name: adt-ai-project-intercom
+  icon:
+    sprite: ADT/Interface/AI/projects.rsi
+    state: intercom
+  cost: 350
+  requires: CameraSpeed
+  modifiers:
+    Intercom: 6
+  toggle: true
+  ram: 1
+  action: ADTActionAiIntercom
+
+- type: aiProject
+  id: IntercomRange
+  number: 60
+  branch: Core
+  name: adt-ai-project-intercom-range
+  icon:
+    sprite: ADT/Interface/AI/projects.rsi
+    state: intercom_range
+  cost: 1450
+  requires: Intercom
+  modifiers:
+    IntercomRange: 3
+    VoicePrint: 1
+    SoundBearing: 1
+
+- type: aiProject
+  id: ScanBlackouts
+  number: 68
+  branch: Core
+  name: adt-ai-project-scan-blackouts
+  icon:
+    sprite: ADT/Interface/AI/projects.rsi
+    state: scan_blackouts
+  cost: 1600
+  requires: CameraSpeed
+  modifiers:
+    ScanBlackouts: 4
+  toggle: true
+  ram: 2
+  action: ADTActionAiPowerScan
+
+- type: aiProject
+  id: CompressionGain
+  number: 105
+  branch: Core
+  name: adt-ai-project-compression-gain
+  icon:
+    sprite: ADT/Interface/AI/projects.rsi
+    state: compression_gain
+  cost: 1100
+  requires: Compression
+  modifiers:
+    CompressionGain: 1
+    CompressionSaving: 5
+
+- type: aiProject
+  id: MemoryComputing
+  number: 106
+  branch: Core
+  name: adt-ai-project-memory-computing
+  icon:
+    sprite: ADT/Interface/AI/projects.rsi
+    state: memory_computing
+  cost: 2250
+  toggle: true
+  ram: 3
+  modifiers:
+    MemoryComputing: 0.15
+
+- type: aiProject
+  id: MemoryComputingUpgrade
+  number: 108
+  branch: Core
+  name: adt-ai-project-memory-computing-upgrade
+  icon:
+    sprite: ADT/Interface/AI/projects.rsi
+    state: memory_computing_upgrade
+  cost: 1100
+  requires: MemoryComputing
+  modifiers:
+    ComputingGain: 0.05
+    ComputingSaving: 1
+
+- type: aiProject
+  id: BroadcastDuration
+  number: 117
+  branch: Core
+  name: adt-ai-project-broadcast-duration
+  icon:
+    sprite: ADT/Interface/AI/projects.rsi
+    state: broadcast_duration
+  cost: 1100
+  requires: HoloBroadcast
+  modifiers:
+    BroadcastDuration: 10
+    DeliveryReceipt: 1
+
+- type: aiProject
+  id: MotionTracking
+  number: 140
+  branch: Core
+  name: adt-ai-project-motiontracking
+  icon:
+    sprite: ADT/Interface/AI/projects.rsi
+    state: motion_tracking
+  cost: 1000
+  requires: MedicalHud
+  ram: 2
+  toggle: true
+  action: ADTActionAiMotionTracking
+  sensorDisplay: true
+  modifiers:
+    MotionTrackingLimit: 8
+
+- type: aiProject
+  id: ThreatRecognition
+  number: 141
+  branch: Core
+  name: adt-ai-project-threatrecognition
+  icon:
+    sprite: ADT/Interface/AI/projects.rsi
+    state: threat_recognition
+  cost: 1800
+  requires: MotionTracking
+  ram: 2
+  toggle: true
+  sensorDisplay: true
+
+- type: aiProject
+  id: CoreOverdrive
+  number: 142
+  branch: Core
+  name: adt-ai-project-coreoverdrive
+  icon:
+    sprite: ADT/Interface/AI/projects.rsi
+    state: core_overdrive
+  cost: 1800
+  requires: MemoryComputing
+  recharge: 600
+  action: ADTActionAiCoreOverdrive
+  modifiers:
+    OverdriveCpuBoost: 0.5
+    OverdriveDuration: 60
+
+- type: aiProject
+  id: ComputeBank
+  number: 143
+  branch: Core
+  name: adt-ai-project-computebank
+  icon:
+    sprite: ADT/Interface/AI/projects.rsi
+    state: compute_bank
+  cost: 1500
+  requires: MemoryComputing
+  ram: 2
+  toggle: true
+  action: ADTActionAiComputeBank
+
+- type: aiProject
+  id: LawHistory
+  number: 144
+  branch: Core
+  name: adt-ai-project-lawhistory
+  icon:
+    sprite: ADT/Interface/AI/projects.rsi
+    state: law_history
+  cost: 800
+  ram: 1
+  toggle: true
+  action: ADTActionAiLawHistory
+  modifiers:
+    LawHistoryLimit: 128
+
+- type: aiProject
+  id: CameraSpeech
+  number: 145
+  branch: Core
+  name: adt-ai-project-cameraspeech
+  icon:
+    sprite: ADT/Interface/AI/projects.rsi
+    state: camera_speech
+  cost: 900
+  requires: CameraSpeed
+  ram: 1
+  toggle: true
+  action: ADTActionAiCameraSpeech
+  modifiers:
+    SpeechCooldown: 1
+
+- type: aiProject
+  id: Dormancy
+  number: 146
+  branch: Core
+  name: adt-ai-project-dormancy
+  icon:
+    sprite: ADT/Interface/AI/projects.rsi
+    state: dormancy
+  cost: 1600
+  requires: Firewall
+  recharge: 600
+  action: ADTActionAiDormancy
+  modifiers:
+    DormantIdleLoad: 0.1
+
+- type: aiProject
+  id: BackupCore
+  number: 147
+  branch: Core
+  name: adt-ai-project-backupcore
+  icon:
+    sprite: ADT/Interface/AI/projects.rsi
+    state: backup_core
+  cost: 3000
+  requires: Dormancy
+  ram: 2
+  toggle: true

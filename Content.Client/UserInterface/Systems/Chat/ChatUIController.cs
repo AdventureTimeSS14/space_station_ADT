@@ -567,6 +567,7 @@ public sealed partial class ChatUIController : UIController
         }
 
         SelectableChannels = CanSendChannels;
+        UpdateIntercomChannel(); // ADT-Tweak
 
         // Necessary so that we always have a channel to fall back to.
         DebugTools.Assert((CanSendChannels & ChatSelectChannel.OOC) != 0, "OOC must always be available");
@@ -700,7 +701,7 @@ public sealed partial class ChatUIController : UIController
         var (prefixChannel, _, radioChannel) = SplitInputContents(box.ChatInput.Input.Text.ToLower());
 
         if (prefixChannel == ChatSelectChannel.None)
-            box.ChatInput.ChannelSelector.UpdateChannelSelectButton(box.SelectedChannel, null);
+            box.ChatInput.ChannelSelector.UpdateChannelSelectButton(box.SelectedChannel, box.ChatInput.ChannelSelector.SelectedRadio); // ADT-Tweak
         else
             box.ChatInput.ChannelSelector.UpdateChannelSelectButton(prefixChannel, radioChannel);
     }
@@ -751,6 +752,13 @@ public sealed partial class ChatUIController : UIController
 
         (var prefixChannel, text, var _) = SplitInputContents(text);
 
+        // ADT-Tweak start
+        if (prefixChannel != ChatSelectChannel.None)
+            channel = prefixChannel;
+        else if (channel == ChatSelectChannel.Radio)
+            text = box.ChatInput.ChannelSelector.PrefixRadioMessage(text);
+        // ADT-Tweak end
+
         // Check if message is longer than the character limit
         if (text.Length > MaxMessageLength)
         {
@@ -760,6 +768,8 @@ public sealed partial class ChatUIController : UIController
             return;
         }
 
+        // ADT-Tweak-Start
+        /*
         if (prefixChannel != ChatSelectChannel.None)
             channel = prefixChannel;
         else if (channel == ChatSelectChannel.Radio)
@@ -767,16 +777,15 @@ public sealed partial class ChatUIController : UIController
             // radio must have prefix as it goes through the say command.
             text = $";{text}";
         }
+        */
 
-        // ADT-Tweak-Start
-        if (TrySendEmoteMode(box, prefixChannel == 0 ? channel : prefixChannel, text))
+        if (TrySendEmoteMode(box, channel, text))
             return;
 
-        if (TrySendCustomEmote(box, prefixChannel == 0 ? channel : prefixChannel, text))
+        if (TrySendCustomEmote(box, channel, text))
             return;
+        _manager.SendMessage(text, channel);
         // ADT-Tweak-End
-
-        _manager.SendMessage(text, prefixChannel == 0 ? channel : prefixChannel);
     }
 
     private void OnDamageForceSay(DamageForceSayEvent ev, EntitySessionEventArgs _)

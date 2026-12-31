@@ -36,9 +36,12 @@ public sealed partial class ADTBorgEmpProtectionSystem : EntitySystem
 
     private void OnEmpEnabled(Entity<BorgChassisComponent> ent, ref EmpDisabledRemovedEvent args)
     {
-        if (!ent.Comp.Active)
+        if (TerminatingOrDeleted(ent))
             return;
 
-        _borg.InstallAllModules(ent.AsNullable());
+        if (ent.Comp.Active)
+            _borg.InstallAllModules(ent.AsNullable());
+        else
+            _borg.TryActivate(ent);
     }
 }

@@ -19,7 +19,7 @@ public abstract partial class SharedBorgSystem
     public bool CanActivate(Entity<BorgChassisComponent> chassis)
     {
         // ADT-Tweak-Start
-        if (HasComp<ADTBorgShutdownComponent>(chassis) || HasComp<EmpDisabledComponent>(chassis.Owner))
+        if (IsActivationBlocked(chassis))
             return false;
         // ADT-Tweak-End
 
@@ -66,7 +66,7 @@ public abstract partial class SharedBorgSystem
             return;
 
         // ADT-Tweak start
-        if (active && HasComp<EmpDisabledComponent>(chassis.Owner))
+        if (active && IsActivationBlocked(chassis))
             return;
         // ADT-Tweak end
 

@@ -78,8 +78,8 @@ public sealed partial class StationAiSystem : SharedStationAiSystem
     private readonly ProtoId<JobPrototype> _stationAiJob = "StationAi";
     private readonly EntProtoId _stationAiBrain = "StationAiBrain";
 
-    private readonly ProtoId<AlertPrototype> _batteryAlert = "AiBattery";
-    private readonly ProtoId<AlertPrototype> _damageAlert = "BorgHealth";
+    private readonly ProtoId<AlertPrototype> _batteryAlert = "ADTStationAiBattery"; // ADT-Tweak
+    private readonly ProtoId<AlertPrototype> _damageAlert = "ADTStationAiHealth"; // ADT-Tweak
 
     public override void Initialize()
     {

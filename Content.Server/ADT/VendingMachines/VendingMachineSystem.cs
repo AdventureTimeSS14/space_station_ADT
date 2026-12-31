@@ -34,6 +34,7 @@ using Content.Shared.Labels.EntitySystems;
 using Content.Shared.PDA;
 using Content.Shared.Popups;
 using Content.Shared.Power;
+using Content.Shared.Silicons.StationAi;
 using Content.Shared.Stacks;
 using Content.Shared.Tag;
 using Content.Shared.Throwing;
@@ -70,6 +71,8 @@ namespace Content.Server.ADT.VendingMachines
         [Dependency] private SharedSolutionContainerSystem _solutionContainer = default!;
 
         private const float WallVendEjectDistanceFromWall = 1f;
+        private static readonly ProtoId<TagPrototype> IgnoreBalanceChecks = "IgnoreBalanceChecks";
+        private static readonly ProtoId<TagPrototype> CargoAccount = "ADTVendingCargoAccount";
 
         public override void Initialize()
         {
@@ -363,12 +366,12 @@ namespace Content.Server.ADT.VendingMachines
 
         private bool IsBalanceExempt(EntityUid user)
         {
-            return _tag.HasTag(user, "IgnoreBalanceChecks");
+            return _tag.HasTag(user, IgnoreBalanceChecks);
         }
 
         private bool IsCargoAccountUser(EntityUid user)
         {
-            return _tag.HasTag(user, "ADTVendingCargoAccount");
+            return HasComp<StationAiHeldComponent>(user) || _tag.HasTag(user, CargoAccount);
         }
 
         private void OnInventoryEjectCountMessage(EntityUid uid, ADTVendingMachineComponent component, VendingMachineEjectCountMessage args)

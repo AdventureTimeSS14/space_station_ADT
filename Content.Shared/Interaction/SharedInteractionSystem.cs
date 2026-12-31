@@ -172,14 +172,13 @@ namespace Content.Shared.Interaction
 
             var range = _ui.GetUiRange(ev.Target, ev.UiKey);
 
-            // As long as range>0, the UI frame updates should have auto-closed the UI if it is out of range.
-            DebugTools.Assert(range <= 0 || UiRangeCheck(ev.Actor, ev.Target, range));
-
-            if (range <= 0 && !IsAccessible(ev.Actor, ev.Target))
+            // ADT-Tweak start
+            if (!CheckUiMessageAccess(in ev, range))
             {
                 ev.Cancel();
                 return;
             }
+            // ADT-Tweak end
 
             if (aUiComp == null)
                 return;
@@ -465,6 +464,10 @@ namespace Content.Shared.Interaction
             {
                 if (inRangeUnobstructed && target != null)
                     InteractHand(user, target.Value);
+                // ADT-Tweak start
+                else if (target != null)
+                    TryBorgActivate(user, target.Value, checkCanInteract, fromHand: true);
+                // ADT-Tweak end
 
                 return;
             }
@@ -1186,15 +1189,21 @@ namespace Content.Shared.Interaction
                 return false;
 
             if (checkAccess && !InRangeUnobstructed(user, used))
-                return false;
+                return TryBorgActivate(user, used, checkCanInteract, delayComponent); // ADT-Tweak
 
             // Check if interacted entity is in the same container, the direct child, or direct parent of the user.
             // This is bypassed IF the interaction happened through an item slot (e.g., backpack UI)
             if (checkAccess && !IsAccessible(user, used))
                 return false;
 
-            complexInteractions ??= _actionBlockerSystem.CanComplexInteract(user);
-            var activateMsg = new ActivateInWorldEvent(user, used, complexInteractions.Value);
+            // ADT-Tweak start
+            return ActivateInWorld(user, used, complexInteractions ?? _actionBlockerSystem.CanComplexInteract(user), delayComponent);
+        }
+
+        private bool ActivateInWorld(EntityUid user, EntityUid used, bool complexInteractions, UseDelayComponent? delayComponent)
+        {
+            var activateMsg = new ActivateInWorldEvent(user, used, complexInteractions);
+            // ADT-Tweak end
             RaiseLocalEvent(used, activateMsg, true);
             if (activateMsg.Handled)
             {
@@ -1209,7 +1218,7 @@ namespace Content.Shared.Interaction
 
             //DebugTools.Assert(!IsDeleted(user) && !IsDeleted(used));  // ADT Commented
 
-            var userEv = new UserActivateInWorldEvent(user, used, complexInteractions.Value);
+            var userEv = new UserActivateInWorldEvent(user, used, complexInteractions); // ADT-Tweak
             RaiseLocalEvent(user, userEv, true);
             if (!userEv.Handled)
                 return false;
@@ -1470,7 +1479,8 @@ namespace Content.Shared.Interaction
             if (ev.Result == BoundUserInterfaceRangeResult.Fail)
                 return;
 
-            ev.Result = UiRangeCheck(ev.Actor!, ev.Target, ev.Data.InteractionRange)
+            ev.Result = UiRangeCheck(ev.Actor!, ev.Target, ev.Data.InteractionRange) ||
+                        IsBorgUi(ev.Target, ev.UiKey) && CanBorgInteract(ev.Actor, ev.Target) // ADT-Tweak
                     ? BoundUserInterfaceRangeResult.Pass
                     : BoundUserInterfaceRangeResult.Fail;
         }

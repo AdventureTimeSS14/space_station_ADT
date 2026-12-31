@@ -1,5 +1,4 @@
 using Content.Client.Graphics;
-using Content.Shared.Chat.TypingIndicator;
 using Content.Shared.Holopad;
 using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
@@ -21,7 +20,7 @@ public sealed partial class HolopadSystem : SharedHolopadSystem
 
         SubscribeLocalEvent<HolopadHologramComponent, ComponentStartup>(OnComponentStartup);
         SubscribeLocalEvent<HolopadHologramComponent, BeforePostShaderRenderEvent>(OnShaderRender);
-        SubscribeAllEvent<TypingChangedEvent>(OnTypingChanged);
+        // SubscribeAllEvent<TypingChangedEvent>(OnTypingChanged); ADT-Tweak
     }
 
     private void OnComponentStartup(Entity<HolopadHologramComponent> entity, ref ComponentStartup ev)
@@ -37,6 +36,7 @@ public sealed partial class HolopadSystem : SharedHolopadSystem
         UpdateHologramSprite(entity, entity.Comp.LinkedEntity, ev.Shader);
     }
 
+    /* ADT-Tweak start
     private void OnTypingChanged(TypingChangedEvent ev, EntitySessionEventArgs args)
     {
         var uid = args.SenderSession.AttachedEntity;
@@ -50,6 +50,7 @@ public sealed partial class HolopadSystem : SharedHolopadSystem
         var netEv = new HolopadUserTypingChangedEvent(GetNetEntity(uid.Value), ev.State);
         RaiseNetworkEvent(netEv);
     }
+    ADT-Tweak end*/
 
     private void UpdateHologramSprite(EntityUid hologram, EntityUid? target, ShaderInstance? shader = null)
     {

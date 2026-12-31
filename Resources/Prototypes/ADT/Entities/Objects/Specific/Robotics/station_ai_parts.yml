@@ -1,0 +1,192 @@
+- type: entity
+  parent: BaseItem
+  id: ADTStationAiCpu
+  name: AI processor
+  components:
+  - type: Sprite
+    sprite: Objects/Misc/module.rsi
+    state: cpuboard
+  - type: Item
+    size: Small
+  - type: StationAiCpu
+  - type: StationAiCpuTuning
+    historyLimit: 5
+  - type: GuideHelp
+    guides: [ ADTStationAiServers, ADTStationAi ]
+
+- type: entity
+  parent: ADTStationAiCpu
+  id: ADTStationAiCpuAdvanced
+  name: advanced AI processor
+  components:
+  - type: Sprite
+    state: cpuboard_adv
+  - type: StationAiCpu
+    baseSpeed: 2
+    baseMultiplier: 1.75
+
+- type: entity
+  parent: ADTStationAiCpu
+  id: ADTStationAiCpuExperimental
+  name: experimental AI processor
+  components:
+  - type: Sprite
+    state: cpuboard_adv
+    color: "#ffb29a"
+  - type: StationAiCpu
+    baseSpeed: 2
+    basePower: 150
+  - type: StationAiCpuTuning
+    growthRange: { min: 0.5, max: 4.5 }
+    multiplierLimitRange: { min: 1.1, max: 2.5 }
+
+- type: entity
+  parent: ADTStationAiCpu
+  id: ADTStationAiCpuBluespace
+  name: bluespace AI processor
+  components:
+  - type: Sprite
+    state: cpuboard_super
+  - type: StationAiCpu
+    baseSpeed: 3
+    basePower: 187.5
+
+- type: entity
+  parent: BaseItem
+  id: ADTStationAiRam
+  name: 1 TB AI memory module
+  components:
+  - type: Sprite
+    sprite: Objects/Misc/module.rsi
+    state: ram
+  - type: Item
+    size: Small
+  - type: StationAiRam
+    wattsPerTerabyte: 25
+  - type: GuideHelp
+    guides: [ ADTStationAiServers, ADTStationAi ]
+
+- type: entity
+  parent: ADTStationAiRam
+  id: ADTStationAiRamAdvanced
+  name: 2 TB AI memory module
+  components:
+  - type: Sprite
+    color: "#ffdc73"
+  - type: StationAiRam
+    capacity: 2
+
+- type: entity
+  parent: ADTStationAiRam
+  id: ADTStationAiRamSuper
+  name: 3 TB AI memory module
+  components:
+  - type: Sprite
+    color: "#f6aaff"
+  - type: StationAiRam
+    capacity: 3
+
+- type: entity
+  parent: ADTStationAiRam
+  id: ADTStationAiRamBluespace
+  name: 4 TB AI memory module
+  components:
+  - type: Sprite
+    color: "#7ad4ff"
+  - type: StationAiRam
+    capacity: 4
+
+- type: entity
+  parent: BaseItem
+  id: ADTStationAiRack
+  name: AI server rack
+  components:
+  - type: Sprite
+    sprite: Objects/Misc/module.rsi
+    state: mainboard
+  - type: Item
+    size: Normal
+  - type: GuideHelp
+    guides: [ ADTStationAiServers, ADTStationAi ]
+  - type: StationAiRack
+    cabinetSlots: [ AiRack1, AiRack2 ]
+    slotTechnologies:
+      CpuSlot2: ADTStationAiCpuSlot2
+      CpuSlot3: ADTStationAiCpuSlot3
+      CpuSlot4: ADTStationAiCpuSlot4
+      RamSlot2: ADTStationAiRamSlot2
+      RamSlot3: ADTStationAiRamSlot3
+      RamSlot4: ADTStationAiRamSlot4
+  - type: ItemSlotsRequirePanel
+    default: true
+  - type: WiresPanel
+  - type: ContainerContainer
+    containers:
+      CpuSlot1: !type:ContainerSlot
+      CpuSlot2: !type:ContainerSlot
+      CpuSlot3: !type:ContainerSlot
+      CpuSlot4: !type:ContainerSlot
+      RamSlot1: !type:ContainerSlot
+      RamSlot2: !type:ContainerSlot
+      RamSlot3: !type:ContainerSlot
+      RamSlot4: !type:ContainerSlot
+  - type: ItemSlots
+    slots:
+      CpuSlot1:
+        name: adt-ai-slot-cpu-1
+        swap: false
+        whitelist:
+          components:
+          - StationAiCpu
+      CpuSlot2:
+        name: adt-ai-slot-cpu-2
+        swap: false
+        whitelist:
+          components:
+          - StationAiCpu
+      CpuSlot3:
+        name: adt-ai-slot-cpu-3
+        swap: false
+        whitelist:
+          components:
+          - StationAiCpu
+      CpuSlot4:
+        name: adt-ai-slot-cpu-4
+        swap: false
+        whitelist:
+          components:
+          - StationAiCpu
+      RamSlot1:
+        name: adt-ai-slot-ram-1
+        swap: false
+        whitelist:
+          components:
+          - StationAiRam
+      RamSlot2:
+        name: adt-ai-slot-ram-2
+        swap: false
+        whitelist:
+          components:
+          - StationAiRam
+      RamSlot3:
+        name: adt-ai-slot-ram-3
+        swap: false
+        whitelist:
+          components:
+          - StationAiRam
+      RamSlot4:
+        name: adt-ai-slot-ram-4
+        swap: false
+        whitelist:
+          components:
+          - StationAiRam
+
+- type: entity
+  parent: ADTStationAiRack
+  id: ADTStationAiRackFilled
+  suffix: Filled
+  components:
+  - type: ContainerFill
+    containers:
+      CpuSlot1: [ ADTStationAiCpu ]
+      RamSlot1: [ ADTStationAiRam ]

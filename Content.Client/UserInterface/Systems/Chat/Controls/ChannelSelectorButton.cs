@@ -3,7 +3,7 @@ using Content.Shared.Chat;
 
 namespace Content.Client.UserInterface.Systems.Chat.Controls;
 
-public sealed class ChannelSelectorButton : ChatPopupButton<ChannelSelectorPopup>
+public sealed partial class ChannelSelectorButton : ChatPopupButton<ChannelSelectorPopup> // ADT-Tweak
 {
     public event Action<ChatSelectChannel>? OnChannelSelect;
 
@@ -32,6 +32,8 @@ public sealed class ChannelSelectorButton : ChatPopupButton<ChannelSelectorPopup
             new Vector2(SizeBox.Width, SelectorDropdownOffset));
     }
 
+    // ADT-Tweak start
+    /*
     private void OnChannelSelected(ChatSelectChannel channel)
     {
         Select(channel);
@@ -49,6 +51,9 @@ public sealed class ChannelSelectorButton : ChatPopupButton<ChannelSelectorPopup
         SelectedChannel = channel;
         OnChannelSelect?.Invoke(channel);
     }
+    */
+    public void Select(ChatSelectChannel channel) => OnChannelSelected(channel, null);
+    // ADT-Tweak end
 
     public static string ChannelSelectorName(ChatSelectChannel channel)
     {

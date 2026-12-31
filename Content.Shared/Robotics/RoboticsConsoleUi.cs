@@ -32,17 +32,22 @@ public sealed class RoboticsConsoleState : BoundUserInterfaceState
 }
 
 /// <summary>
-/// Message to disable the selected cyborg.
+/// Request to freeze or unfreeze the selected cyborg.
 /// </summary>
 [Serializable, NetSerializable]
 public sealed class RoboticsConsoleDisableMessage : BoundUserInterfaceMessage
 {
     public readonly string Address;
 
-    public RoboticsConsoleDisableMessage(string address)
+    // ADT-Tweak start
+    public readonly bool Freeze;
+
+    public RoboticsConsoleDisableMessage(string address, bool freeze)
     {
         Address = address;
+        Freeze = freeze;
     }
+    // ADT-Tweak end
 }
 
 /// <summary>
@@ -110,8 +115,7 @@ public partial record struct CyborgControlData
     public bool HasBrain;
 
     /// <summary>
-    /// Whether the borg can currently be disabled if the brain is installed,
-    /// if on cooldown then can't queue up multiple disables.
+    /// Whether the transponder can accept a freeze or unfreeze command. ADT-Tweak
     /// </summary>
     [DataField]
     public bool CanDisable;
@@ -125,7 +129,7 @@ public partial record struct CyborgControlData
 
     // ADT-Tweak start
     [DataField]
-    public bool IsAiControllable;
+    public bool Frozen;
 
     [DataField]
     public int ControlNetworkId;
@@ -134,7 +138,7 @@ public partial record struct CyborgControlData
     public uint ControlFrequency;
     // ADT-Tweak end
 
-    public CyborgControlData(SpriteSpecifier? chassisSprite, string chassisName, string name, float charge, float hpPercent, int moduleCount, bool hasBrain, bool canDisable, bool isAiControllable, int controlNetworkId, uint controlFrequency) // ADT-Tweak
+    public CyborgControlData(SpriteSpecifier? chassisSprite, string chassisName, string name, float charge, float hpPercent, int moduleCount, bool hasBrain, bool canDisable, bool frozen, int controlNetworkId, uint controlFrequency) // ADT-Tweak
     {
         ChassisSprite = chassisSprite;
         ChassisName = chassisName;
@@ -145,7 +149,7 @@ public partial record struct CyborgControlData
         HasBrain = hasBrain;
         CanDisable = canDisable;
         // ADT-Tweak start
-        IsAiControllable = isAiControllable;
+        Frozen = frozen;
         ControlNetworkId = controlNetworkId;
         ControlFrequency = controlFrequency;
         // ADT-Tweak end
@@ -159,5 +163,6 @@ public static class RoboticsConsoleConstants
 
     // sent by robotics console to cyborgs on Cyborg Control frequency
     public const string NET_DISABLE_COMMAND = "cyborg-disable";
+    public const string NET_ENABLE_COMMAND = "cyborg-enable"; // ADT-Tweak
     public const string NET_DESTROY_COMMAND = "cyborg-destroy";
 }

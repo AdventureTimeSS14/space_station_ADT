@@ -1,4 +1,40 @@
 - type: entity
+  id: ADTPlayerStationAiDebug
+  parent: PlayerStationAiEmpty
+  name: debug AI core
+  description: A test core with 999 CPU, 999 RAM and all AI projects researched after takeover.
+  suffix: DEBUG
+  categories: [ DoNotMap ]
+  components:
+  - type: StationAiDebugCore
+    resources: 999
+  - type: ApcPowerReceiver
+    needsPower: false
+
+- type: entity
+  id: ADTStationAiLabCore
+  parent: PlayerStationAiEmpty
+  categories: [ HideSpawnMenu, DoNotMap ]
+  components:
+  - type: StationAiLab
+    researchTarget: MedicalHud
+    reserveFraction: 0.5
+    runningPrograms:
+    - MotionTracking
+    - ThreatRecognition
+    - ComputeBank
+    - LawHistory
+    - CameraSpeech
+    - BackupCore
+    - AtmosVision
+    - PowerVision
+    - MedicalWatch
+    - BorgVision
+    - BorgTelemetry
+    - BorgMagboots
+    - BorgCompute
+
+- type: entity
   id: ADTPlayerBorgKerfusNT
   parent: ADTBorgChassisKerfusNT
   suffix: Battery, Tools

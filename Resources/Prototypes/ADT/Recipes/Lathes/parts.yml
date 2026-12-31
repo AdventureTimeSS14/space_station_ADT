@@ -187,3 +187,93 @@
   parent: QuantumScanningModuleStockPart
   id: QuantumMatterBinStockPart
   result: QuantumMatterBinStockPart
+
+- type: latheRecipe
+  id: ADTStationAiCpu
+  result: ADTStationAiCpu
+  categories: [Parts]
+  completetime: 4
+  materials:
+    Steel: 200
+    Glass: 200
+
+- type: latheRecipe
+  id: ADTStationAiCpuAdvanced
+  result: ADTStationAiCpuAdvanced
+  categories: [Parts]
+  completetime: 4
+  materials:
+    Steel: 400
+    Glass: 400
+    Gold: 200
+
+- type: latheRecipe
+  id: ADTStationAiCpuExperimental
+  result: ADTStationAiCpuExperimental
+  categories: [Parts]
+  completetime: 4
+  materials:
+    Steel: 400
+    Glass: 600
+    Gold: 600
+
+- type: latheRecipe
+  id: ADTStationAiCpuBluespace
+  result: ADTStationAiCpuBluespace
+  categories: [Parts]
+  completetime: 4
+  materials:
+    Steel: 400
+    Glass: 800
+    Gold: 400
+    ADTBScrystal: 200
+
+- type: latheRecipe
+  id: ADTStationAiRam
+  result: ADTStationAiRam
+  categories: [Parts]
+  completetime: 2
+  materials:
+    Steel: 100
+    Glass: 100
+
+- type: latheRecipe
+  id: ADTStationAiRamAdvanced
+  result: ADTStationAiRamAdvanced
+  categories: [Parts]
+  completetime: 2
+  materials:
+    Steel: 200
+    Glass: 200
+    Silver: 100
+
+- type: latheRecipe
+  id: ADTStationAiRamSuper
+  result: ADTStationAiRamSuper
+  categories: [Parts]
+  completetime: 2
+  materials:
+    Steel: 400
+    Glass: 400
+    Silver: 200
+    Gold: 100
+
+- type: latheRecipe
+  id: ADTStationAiRamBluespace
+  result: ADTStationAiRamBluespace
+  categories: [Parts]
+  completetime: 2
+  materials:
+    Steel: 800
+    Glass: 800
+    Silver: 400
+    Gold: 200
+    ADTBScrystal: 100
+
+- type: latheRecipe
+  id: ADTStationAiRack
+  result: ADTStationAiRack
+  categories: [Parts]
+  completetime: 2
+  materials:
+    Steel: 50

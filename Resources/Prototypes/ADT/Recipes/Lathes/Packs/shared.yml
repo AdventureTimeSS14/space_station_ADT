@@ -10,8 +10,17 @@
   - MaterialDurathread
 
 - type: latheRecipePack
+  id: ADTStationAiPartsStatic
+  recipes:
+  - ADTStationAiRam
+  - ADTStationAiRack
+
+- type: latheRecipePack
   id: PartsDynamic
   recipes:
+  - ADTStationAiRamAdvanced
+  - ADTStationAiRamSuper
+  - ADTStationAiRamBluespace
   # Tier 2
   - AdvancedCapacitorStockPart
   - AdvancedScanningModuleStockPart

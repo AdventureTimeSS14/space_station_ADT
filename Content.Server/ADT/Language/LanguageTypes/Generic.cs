@@ -66,6 +66,19 @@ public sealed partial class Generic : ILanguageType
 
 
 
+    internal List<string> GetSpeechVerbs(string message, SpeechVerbPrototype verb)
+    {
+        List<string>? matched = null;
+        foreach (var suffix in ILanguageType.SpeechSuffixes)
+        {
+            if (SuffixSpeechVerbs.TryGetValue(suffix, out var verbs) && verbs.Count > 0 && message.EndsWith(Loc.GetString(suffix)))
+                matched = verbs;
+        }
+
+        return matched ?? (SuffixSpeechVerbs.TryGetValue("Default", out var defaults) && defaults.Count > 0
+            ? defaults : verb.SpeechVerbStrings);
+    }
+
     public void Speak(EntityUid uid, string message, string name, SpeechVerbPrototype verb, ChatTransmitRange range, IEntityManager entMan, out bool success, out string resultMessage)
     {
         var lang = entMan.System<LanguageSystem>();
@@ -100,20 +113,7 @@ public sealed partial class Generic : ILanguageType
             unknownLanguageMessage = $"[color={Color.Value.ToHex()}]{unknownLanguageMessage}[/color]";
         }
 
-        // Getting verbs
-        List<string> verbStrings = verb.SpeechVerbStrings;
-        bool verbsReplaced = false;
-        foreach (var str in ILanguageType.SpeechSuffixes)
-        {
-            if (message.EndsWith(Loc.GetString(str)) && SuffixSpeechVerbs.TryGetValue(str, out var strings) && strings.Count > 0)
-            {
-                verbStrings = strings;
-                verbsReplaced = true;
-            }
-        }
-
-        if (!verbsReplaced && SuffixSpeechVerbs.TryGetValue("Default", out var defaultStrings) && defaultStrings.Count > 0)
-            verbStrings = defaultStrings;
+        var verbStrings = GetSpeechVerbs(message, verb);
 
         int fontSize = FontSize.HasValue ? FontSize.Value : verb.FontSize;
         string font = Font != null && Font != "" ? Font : verb.FontId;

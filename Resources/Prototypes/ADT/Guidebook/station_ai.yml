@@ -1,0 +1,11 @@
+- type: guideEntry
+  id: ADTStationAi
+  name: guide-entry-adt-station-ai
+  text: "/ServerInfo/ADT/Guidebook/Science/StationAi.xml"
+  children:
+  - ADTStationAiServers
+
+- type: guideEntry
+  id: ADTStationAiServers
+  name: guide-entry-adt-station-ai-servers
+  text: "/ServerInfo/ADT/Guidebook/Science/StationAiServers.xml"

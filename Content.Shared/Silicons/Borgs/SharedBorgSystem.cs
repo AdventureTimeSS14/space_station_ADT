@@ -78,6 +78,7 @@ public abstract partial class SharedBorgSystem : EntitySystem
         InitializeModule();
         InitializeRelay();
         InitializeUI();
+        InitializeFreeze(); // ADT-Tweak
 
         SubscribeLocalEvent<BorgChassisComponent, TryGetIdentityShortInfoEvent>(OnTryGetIdentityShortInfo);
 

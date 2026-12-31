@@ -115,8 +115,8 @@ public sealed partial class ResearchConsoleMenu : FancyWindow
 
     private static readonly Vector2 DefaultSize = new(1260, 850);
     private static readonly Vector2 ScreenMargin = new(20, 20);
-    private const float CompactInfoWidth = 450;
-    private bool _compact;
+    private static readonly Vector2 InitialOffset = new(45, 250);
+    private const int TechnologySpacing = 150;
 
     [Dependency] private IEntityManager _entity = default!;
     [Dependency] private IPrototypeManager _prototype = default!;
@@ -146,20 +146,10 @@ public sealed partial class ResearchConsoleMenu : FancyWindow
     /// </summary>
     public Dictionary<string, ResearchAvailablity> List = new();
 
-    /// <summary>
-    /// Немножко костыль, но хранит в себе последний применённый стейт
-    /// </summary>
-    private ResearchConsoleBoundInterfaceState _localState = new(0, new());
-
-    /// <summary>
-    /// Перетаскивается ли в данный момент меню с исследованиями
-    /// </summary>
-    private bool _draggin;
-
-    /// <summary>
-    /// Позиция всех исследований в ui
-    /// </summary>
-    private Vector2 _position = new Vector2(45, 250);
+    private bool _dragging;
+    private Vector2 _position = InitialOffset;
+    private readonly List<ProtoId<TechDisciplinePrototype>> _displayedDisciplines = new();
+    private readonly List<ProtoId<TechnologyPrototype>> _displayedTechnologies = new();
 
     public ResearchConsoleMenu()
     {
@@ -168,11 +158,13 @@ public sealed partial class ResearchConsoleMenu : FancyWindow
         _research = _entity.System<ResearchSystem>();
         _sprite = _entity.System<SpriteSystem>();
         _accessReader = _entity.System<AccessReaderSystem>();
-        StaticSprite.SetFromSpriteSpecifier(new SpriteSpecifier.Rsi(new("ADT/Interface/rnd-static.rsi"), "static"), new(2));
+        StaticSprite.DisplayRect.CanShrink = true;
+        StaticSprite.DisplayRect.Stretch = TextureRect.StretchMode.KeepAspectCovered;
+        StaticSprite.SetFromSpriteSpecifier(new SpriteSpecifier.Rsi(new("ADT/Interface/rnd-static.rsi"), "static"), Vector2.One);
 
         ServerButton.OnPressed += _ => OnServerButtonPressed?.Invoke();
-        DragContainer.OnKeyBindDown += args => OnKeybindDown(args);
-        DragContainer.OnKeyBindUp += args => OnKeybindUp(args);
+        DragContainer.OnKeyBindDown += OnKeybindDown;
+        DragContainer.OnKeyBindUp += OnKeybindUp;
         RecenterButton.OnPressed += _ => Recenter();
         FitToScreen();
     }
@@ -183,9 +175,7 @@ public sealed partial class ResearchConsoleMenu : FancyWindow
         if (screen.X <= 0 || screen.Y <= 0)
             return;
 
-        var size = Vector2.Min(DefaultSize, screen - ScreenMargin);
-        _compact = size.X < DefaultSize.X || size.Y < DefaultSize.Y;
-        SetSize = size;
+        SetSize = Vector2.Min(DefaultSize, screen - ScreenMargin);
     }
 
     public void SetEntity(EntityUid entity)
@@ -195,50 +185,60 @@ public sealed partial class ResearchConsoleMenu : FancyWindow
 
     public void UpdatePanels(ResearchConsoleBoundInterfaceState state)
     {
-        DragContainer.DisposeAllChildren();
-        DisciplinesContainer.DisposeAllChildren();
+        var changed = !List.DictionaryEquals(state.Researches);
         List = state.Researches;
-        _localState = state;
+        if (DisciplinesContainer.ChildCount == 0)
+            RebuildPanels();
+        else if (changed)
+            RebuildCards();
+    }
 
-        // Добавляем к верхней панели все дисциплины
-        var disciplines = _prototype.EnumeratePrototypes<TechDisciplinePrototype>()
-                .ToList()
-                .OrderBy(x => x.UiName);
+    public void RebuildPanels()
+    {
+        _displayedDisciplines.Clear();
+        DisciplinesContainer.RemoveAllChildren();
+
+        var group = new ButtonGroup(isNoneSetAllowed: false);
+        var disciplines = _prototype.EnumeratePrototypes<TechDisciplinePrototype>().OrderBy(x => x.UiName);
 
         foreach (var proto in disciplines)
         {
             var discipline = new DisciplineButton(proto)
             {
-                ToggleMode = true,
+                Group = group,
                 HorizontalExpand = true,
                 VerticalExpand = true,
-                MuteSounds = true,  // звуки глушатся по причине не очень понятного мне бага, из-за которого при закрытии меню ими срёт
-                Text = proto.UiName,
-                Margin = new(5)
+                Text = proto.UiName
             };
 
-            discipline.SetClickPressed(proto.ID == CurrentDiscipline);
+            if (proto.ID == CurrentDiscipline)
+                discipline.Pressed = true;
             DisciplinesContainer.AddChild(discipline);
 
             discipline.OnPressed += SelectDiscipline;
         }
+        RebuildCards();
+    }
 
-        foreach (var tech in _prototype.EnumeratePrototypes<TechnologyPrototype>().Where(x => x.Discipline == CurrentDiscipline))
+    private void RebuildCards()
+    {
+        DragContainer.RemoveAllChildren();
+        InfoContainer.RemoveAllChildren();
+        foreach (var tech in _prototype.EnumeratePrototypes<TechnologyPrototype>())
         {
-            if (!List.ContainsKey(tech.ID))
+            if (tech.Discipline != CurrentDiscipline || !List.TryGetValue(tech.ID, out var availability))
                 continue;
 
-            var control = new ResearchConsoleItem(tech, _sprite, List[tech.ID]);
+            var control = new ResearchConsoleItem(tech, _sprite, availability);
             DragContainer.AddChild(control);
 
-            // Двигаем технологии по своим местам
-            LayoutContainer.SetPosition(control, _position + tech.Position * 150);
+            LayoutContainer.SetPosition(control, _position + tech.Position * TechnologySpacing);
             control.SelectAction += SelectTech;
 
-            // Выбираем для "обновления" превью
             if (tech.ID == CurrentTech)
-                SelectTech(tech, List[tech.ID]);
+                SelectTech(tech, availability);
         }
+        DragContainer.RebuildLinks();
     }
 
     public void UpdateInformationPanel(ResearchConsoleBoundInterfaceState state)
@@ -247,11 +247,29 @@ public sealed partial class ResearchConsoleMenu : FancyWindow
         amountMsg.AddMarkupOrThrow(Loc.GetString("research-console-menu-research-points-text",
             ("points", state.Points)));
         ResearchAmountLabel.SetMessage(amountMsg);
+        if (_player.LocalEntity is { } player)
+        {
+            foreach (var panel in InfoContainer.Children.OfType<TechnologyInfoPanel>())
+                panel.UpdateAccess(_accessReader.IsAllowed(player, Entity),
+                    List.GetValueOrDefault(panel.Prototype.ID, ResearchAvailablity.Unavailable));
+        }
 
         if (!_entity.TryGetComponent(Entity, out TechnologyDatabaseComponent? database))
+        {
+            _displayedDisciplines.Clear();
+            TierDisplayContainer.RemoveAllChildren();
+            return;
+        }
+        if (_displayedDisciplines.SequenceEqual(database.SupportedDisciplines) &&
+            _displayedTechnologies.SequenceEqual(database.UnlockedTechnologies) &&
+            TierDisplayContainer.ChildCount == database.SupportedDisciplines.Count)
             return;
 
-        TierDisplayContainer.DisposeAllChildren();
+        _displayedDisciplines.Clear();
+        _displayedDisciplines.AddRange(database.SupportedDisciplines);
+        _displayedTechnologies.Clear();
+        _displayedTechnologies.AddRange(database.UnlockedTechnologies);
+        TierDisplayContainer.RemoveAllChildren();
         foreach (var disciplineId in database.SupportedDisciplines)
         {
             var discipline = _prototype.Index<TechDisciplinePrototype>(disciplineId);
@@ -287,7 +305,7 @@ public sealed partial class ResearchConsoleMenu : FancyWindow
     {
         base.MouseMove(args);
 
-        if (_draggin)
+        if (_dragging)
         {
             _position += args.Relative;
 
@@ -305,7 +323,7 @@ public sealed partial class ResearchConsoleMenu : FancyWindow
     private void OnKeybindDown(GUIBoundKeyEventArgs args)
     {
         if (args.Function == EngineKeyFunctions.Use)
-            _draggin = true;
+            _dragging = true;
     }
 
     /// <summary>
@@ -314,12 +332,12 @@ public sealed partial class ResearchConsoleMenu : FancyWindow
     private void OnKeybindUp(GUIBoundKeyEventArgs args)
     {
         if (args.Function == EngineKeyFunctions.Use)
-            _draggin = false;
+            _dragging = false;
     }
 
     protected override DragMode GetDragModeFor(Vector2 relativeMousePos)
     {
-        return _draggin ? DragMode.None : base.GetDragModeFor(relativeMousePos);
+        return _dragging ? DragMode.None : base.GetDragModeFor(relativeMousePos);
     }
     #endregion
 
@@ -330,15 +348,12 @@ public sealed partial class ResearchConsoleMenu : FancyWindow
     /// <param name="avaibility">Доступность технологии</param>
     public void SelectTech(TechnologyPrototype proto, ResearchAvailablity avaibility)
     {
-        InfoContainer.DisposeAllChildren();
+        InfoContainer.RemoveAllChildren();
         if (!_player.LocalEntity.HasValue)
             return;
 
         CurrentTech = proto.ID;
-        var control = new TechnologyInfoPanel(proto, _sprite, _accessReader.IsAllowed(_player.LocalEntity.Value, Entity), avaibility);
-        if (_compact)
-            control.MinWidth = CompactInfoWidth;
-
+        var control = new TechnologyInfoPanel(proto, _sprite, _accessReader.IsAllowed(_player.LocalEntity.Value, Entity), avaibility, List);
         control.BuyAction += args => OnTechnologyCardPressed?.Invoke(args.ID);
         InfoContainer.AddChild(control);
     }
@@ -348,15 +363,13 @@ public sealed partial class ResearchConsoleMenu : FancyWindow
     /// </summary>
     public void SelectDiscipline(BaseButton.ButtonEventArgs args)
     {
-        if (args.Button is not DisciplineButton discipline)
+        if (args.Button is not DisciplineButton discipline || CurrentDiscipline == discipline.Proto.ID)
             return;
-        var proto = discipline.Proto;
 
-        CurrentDiscipline = proto.ID;
-        discipline.SetClickPressed(false);
-        UserInterfaceManager.ClickSound();
-        UpdatePanels(_localState);
-        Recenter();
+        CurrentDiscipline = discipline.Proto.ID;
+        CurrentTech = null;
+        _position = InitialOffset;
+        RebuildCards();
     }
 
     /// <summary>
@@ -364,30 +377,13 @@ public sealed partial class ResearchConsoleMenu : FancyWindow
     /// </summary>
     public void Recenter()
     {
-        _position = new(45, 250);
+        _position = InitialOffset;
         foreach (var item in DragContainer.Children)
         {
             if (item is not ResearchConsoleItem research)
                 continue;
-            LayoutContainer.SetPosition(item, _position + research.Prototype.Position * 150);
+            LayoutContainer.SetPosition(item, _position + research.Prototype.Position * TechnologySpacing);
         }
-    }
-
-    public override void Close()
-    {
-        base.Close();
-    }
-
-    protected override void Dispose(bool disposing)
-    {
-        InfoContainer.DisposeAllChildren();
-        foreach (var item in DisciplinesContainer.Children)
-        {
-            if (item is not DisciplineButton button)
-                continue;
-            button.OnPressed -= SelectDiscipline;
-        }
-        base.Dispose(disposing);
     }
 
     private sealed partial class DisciplineButton(TechDisciplinePrototype proto) : Button
@@ -395,4 +391,3 @@ public sealed partial class ResearchConsoleMenu : FancyWindow
         public TechDisciplinePrototype Proto = proto;
     }
 }
-

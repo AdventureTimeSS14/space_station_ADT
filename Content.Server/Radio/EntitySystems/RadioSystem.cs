@@ -84,7 +84,7 @@ public sealed partial class RadioSystem : SharedRadioSystem
         if (_deafness.TryInterceptRadio(uid, actor.PlayerSession, args.Message, args.MessageSource))
             return;
 
-        chatMsg = _aiEyeTeleport.TryAddRadioEyeLink(uid, chatMsg, args.MessageSource) ?? chatMsg;
+        chatMsg = _aiEyeTeleport.TryAddRadioEyeLink(uid, chatMsg, in args) ?? chatMsg;
         // ADT-Tweak end
 
         var msg = chatMsg;
@@ -118,12 +118,11 @@ public sealed partial class RadioSystem : SharedRadioSystem
 
         // var name = TryComp(messageSource, out VoiceMaskComponent? mask) && mask.Enabled
         //     ? mask.VoiceName
-        //     : MetaData(messageSource).EntityName;                                        // ADT Закоментировал чтобы не было ошибок
+        //     : MetaData(messageSource).EntityName; 
         var evt = new TransformSpeakerNameEvent(messageSource, MetaData(messageSource).EntityName);
         RaiseLocalEvent(messageSource, evt);
 
-        var name = evt.VoiceName;
-        name = FormattedMessage.EscapeText(name);
+        var name = FormattedMessage.EscapeText(evt.VoiceName);
 
         SpeechVerbPrototype speech;
         if (evt.SpeechVerb != null && ProtoMan.Resolve(evt.SpeechVerb, out var evntProto))
@@ -168,19 +167,6 @@ public sealed partial class RadioSystem : SharedRadioSystem
             languageEncodedContent = $"[color={gen.Color.Value.ToHex()}]{FormattedMessage.EscapeText(languageEncodedContent)}[/color]";
         }
 
-        List<string> verbStrings = speech.SpeechVerbStrings;
-        bool verbsReplaced = false;
-        foreach (var str in ILanguageType.SpeechSuffixes)
-        {
-            if (message.EndsWith(Loc.GetString(str)) && gen.SuffixSpeechVerbs.TryGetValue(str, out var strings) && strings.Count > 0)
-            {
-                verbStrings = strings;
-                verbsReplaced = true;
-            }
-        }
-
-        if (!verbsReplaced && gen.SuffixSpeechVerbs.TryGetValue("Default", out var defaultStrings) && defaultStrings.Count > 0)
-            verbStrings = defaultStrings;
         // ADT Languages end
 
         content = _tenCode.Highlight(messageSource, content); // ADT-Tweak
@@ -188,29 +174,11 @@ public sealed partial class RadioSystem : SharedRadioSystem
 
         var nameWithIcon = GetWrappedNameWithJobIcon(messageSource, name); // ADT-Tweak
 
-        var wrappedMessage = Loc.GetString("chat-radio-message-wrap",   // ADT Languages tweak - remove bold
-            ("color", channel.Color),
-            ("fontType", gen.Font ?? speech.FontId),    // ADT Languages tweak speech.FontId -> gen.Font ?? speech.FontId
-            ("fontSize", loudSpeakFont ?? speech.FontSize), // ADT-Tweak: loudspeaker font size override
-            ("verb", Loc.GetString(_random.Pick(verbStrings))), // ADT Languages speech.SpeechVerbStrings -> verbStrings
-            ("defaultFont", speech.FontId), // ADT Languages
-            ("defaultSize", speech.FontSize),   // ADT Languages
-            ("channel", $"\\[{channel.LocalizedName}\\]"),
-            ("name", nameWithIcon), // ADT-Tweak
-            ("message", content));
-
-        // ADT Languages start
-        var wrappedEncodedMessage = Loc.GetString("chat-radio-message-wrap",
-            ("color", channel.Color),
-            ("fontType", gen.Font ?? speech.FontId),
-            ("fontSize", gen.FontSize ?? speech.FontSize),
-            ("verb", Loc.GetString(_random.Pick(verbStrings))),
-            ("defaultFont", speech.FontId),
-            ("defaultSize", speech.FontSize),
-            ("channel", $"\\[{channel.LocalizedName}\\]"),
-            ("name", nameWithIcon), // ADT-Tweak
-            ("message", languageEncodedContent));
-        // ADT Languages end
+        // ADT-Tweak start
+        var verbs = gen.GetSpeechVerbs(message, speech);
+        var wrappedMessage = WrapRadioMessage(channel, gen, speech, nameWithIcon, verbs, content, loudSpeakFont);
+        var wrappedEncodedMessage = WrapRadioMessage(channel, gen, speech, nameWithIcon, verbs, languageEncodedContent, gen.FontSize);
+        // ADT-Tweak end
 
         // most radios are relayed to chat, so lets parse the chat message beforehand
         var chat = new ChatMessage(
@@ -232,7 +200,10 @@ public sealed partial class RadioSystem : SharedRadioSystem
         var chatMsg = new MsgChatMessage { Message = chat };
         var encodedChatMsg = new MsgChatMessage { Message = encodedChat };  // ADT Languages
 
-        var ev = new RadioReceiveEvent(message, messageSource, channel, radioSource, chatMsg, encodedChatMsg, language);    // ADT Languages
+        var ev = new RadioReceiveEvent(message, messageSource, channel, radioSource, chatMsg, encodedChatMsg, language) // ADT Languages
+        {
+            Speaker = (evt.VoiceName, nameWithIcon), // ADT-Tweak
+        };
 
         var sendAttemptEv = new RadioSendAttemptEvent(channel, radioSource);
         RaiseLocalEvent(ref sendAttemptEv);

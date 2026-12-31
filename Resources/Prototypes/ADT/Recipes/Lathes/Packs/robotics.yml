@@ -225,8 +225,18 @@
   - BorgModuleMedgun
 
 - type: latheRecipePack
+  id: ADTStationAiBoardsStatic
+  recipes:
+  - ADTStationAiCpu
+  - ADTStationAiServerMachineCircuitboard
+
+- type: latheRecipePack
   id: ADTStationAiBoards
   recipes:
+  - ADTStationAiCpuAdvanced
+  - ADTStationAiCpuExperimental
+  - ADTStationAiCpuBluespace
+  - ADTStationAiOverclockerMachineCircuitboard
   - NTDefaultCircuitBoardRecipe
   - AsimovCircuitBoardRecipe
   - CorporateCircuitBoardRecipe

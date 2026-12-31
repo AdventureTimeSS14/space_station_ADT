@@ -1,0 +1,134 @@
+- type: entity
+  parent: [BaseMachinePowered, ConstructibleMachine, BaseConstructibleMachineDestructible]
+  id: ADTStationAiServer
+  name: AI server cabinet
+  components:
+  - type: Sprite
+    sprite: Structures/Machines/server.rsi
+    snapCardinals: true
+    layers:
+    - state: server-off
+    - state: server-on
+      visible: false
+      map: ["enum.PowerDeviceVisualLayers.Powered"]
+    - state: variant-research
+      color: "#72cdfc"
+    - state: server_o
+      map: ["enum.WiresVisualLayers.MaintenancePanel"]
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.PowerDeviceVisuals.Powered:
+        enum.PowerDeviceVisualLayers.Powered:
+          True: {visible: true}
+          False: {visible: false}
+  - type: WiresPanel
+  - type: WiresVisuals
+  - type: StationAiServer
+    performancePerTier: 0.1
+    maxPerformanceFactor: 1.5
+    powerSavingDivisor: 20
+    heatSavingDivisor: 15
+    overdriveHeatFactor: 2
+    minCoolingMoles: 0.1
+  - type: GuideHelp
+    guides: [ ADTStationAiServers, ADTStationAi ]
+  - type: Repairable
+    fuelCost: 5
+    doAfterDelay: 3
+  - type: ApcPowerReceiver
+    powerLoad: 0
+  - type: Temperature
+    specificHeat: 200
+    thermalConductivity: 100
+  - type: AtmosExposed
+  - type: Machine
+    board: ADTStationAiServerMachineCircuitboard
+  - type: ContainerContainer
+    containers:
+      machine_board: !type:Container
+      machine_parts: !type:Container
+      AiRack1: !type:ContainerSlot
+      AiRack2: !type:ContainerSlot
+  - type: ItemSlots
+    slots:
+      AiRack1:
+        disableEject: true
+        swap: false
+        ejectOnBreak: true
+        whitelist:
+          components:
+          - StationAiRack
+      AiRack2:
+        disableEject: true
+        swap: false
+        ejectOnBreak: true
+        whitelist:
+          components:
+          - StationAiRack
+
+- type: entity
+  parent: ADTStationAiServer
+  id: ADTStationAiServerFilled
+  suffix: Filled
+  components:
+  - type: ContainerFill
+    containers:
+      AiRack1: [ ADTStationAiRackFilled ]
+
+- type: entity
+  parent: [BaseMachinePowered, ConstructibleMachine, BaseConstructibleMachineDestructible]
+  id: ADTStationAiOverclocker
+  name: AI processor test bench
+  components:
+  - type: Sprite
+    sprite: Structures/Machines/server.rsi
+    layers:
+    - state: server-off
+    - state: server-on
+      visible: false
+      map: ["enum.PowerDeviceVisualLayers.Powered"]
+    - state: variant-crew
+      color: "#ffb29a"
+    - state: server_o
+      map: ["enum.WiresVisualLayers.MaintenancePanel"]
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.PowerDeviceVisuals.Powered:
+        enum.PowerDeviceVisualLayers.Powered:
+          True: {visible: true}
+          False: {visible: false}
+  - type: WiresPanel
+  - type: WiresVisuals
+  - type: ApcPowerReceiver
+    powerLoad: 250
+  - type: Machine
+    board: ADTStationAiOverclockerMachineCircuitboard
+  - type: StationAiOverclocker
+    processorSlot: Processor
+    performancePerTier: 0.1
+    maxPerformanceFactor: 1.5
+    baseTestSeconds: 5
+  - type: GuideHelp
+    guides: [ ADTStationAiServers, ADTStationAi ]
+  - type: ActivatableUI
+    key: enum.StationAiOverclockUiKey.Key
+  - type: ActivatableUIRequiresPower
+  - type: UserInterface
+    interfaces:
+      enum.StationAiOverclockUiKey.Key:
+        type: StationAiOverclockBoundUserInterface
+  - type: ContainerContainer
+    containers:
+      machine_board: !type:Container
+      machine_parts: !type:Container
+      Processor: !type:ContainerSlot
+  - type: ItemSlots
+    slots:
+      Processor:
+        swap: false
+        ejectOnBreak: true
+        whitelist:
+          components:
+          - StationAiCpu

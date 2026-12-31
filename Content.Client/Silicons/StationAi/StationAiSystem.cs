@@ -20,6 +20,7 @@ public sealed partial class StationAiSystem : SharedStationAiSystem
         base.Initialize();
         InitializeAirlock();
         InitializePowerToggle();
+        InitializeAdtBorgVision(); // ADT-Tweak
 
         SubscribeLocalEvent<StationAiOverlayComponent, LocalPlayerAttachedEvent>(OnAiAttached);
         SubscribeLocalEvent<StationAiOverlayComponent, LocalPlayerDetachedEvent>(OnAiDetached);
@@ -45,16 +46,22 @@ public sealed partial class StationAiSystem : SharedStationAiSystem
         if (attachedEnt != ent.Owner)
             return;
 
-        RemoveOverlay();
+        RestoreBorgVision(ent.Owner); // ADT-Tweak
     }
 
     private void AddOverlay()
     {
+        // ADT-Tweak start
+        /*
         if (_overlay != null)
             return;
 
         _overlay = new StationAiOverlay();
         _overlayMgr.AddOverlay(_overlay);
+        */
+
+        SetAdtOverlay(false);
+        // ADT-Tweak end
     }
 
     private void RemoveOverlay()
@@ -63,6 +70,7 @@ public sealed partial class StationAiSystem : SharedStationAiSystem
             return;
 
         _overlayMgr.RemoveOverlay(_overlay);
+        _overlay.Dispose(); // ADT-Tweak
         _overlay = null;
     }
 
@@ -90,6 +98,6 @@ public sealed partial class StationAiSystem : SharedStationAiSystem
     public override void Shutdown()
     {
         base.Shutdown();
-        _overlayMgr.RemoveOverlay<StationAiOverlay>();
+        RemoveOverlay(); // ADT-Tweak
     }
 }

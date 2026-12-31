@@ -1683,7 +1683,7 @@
     - type: AtmosDevice
 
 - type: entity
-  parent: BaseComputerAiAccess
+  parent: BaseComputer # ADT-Tweak
   id: ComputerRoboticsControl
   name: robotics control console
   description: Used to remotely monitor the station's cyborgs.
@@ -1701,12 +1701,16 @@
     - map: [ "enum.WiresVisualLayers.MaintenancePanel" ]
       state: generic_panel_open
   - type: RoboticsConsole
-    allowBorgControl: false
+    allowBorgControl: true # ADT-Tweak
   - type: ActiveRadio
     channels:
     - Science
   - type: ActivatableUI
     key: enum.RoboticsConsoleUiKey.Key
+  - type: ActivatableUiUserWhitelist # ADT-Tweak
+    whitelist:
+      components:
+      - HumanoidProfile
   - type: UserInterface
     interfaces:
       enum.RoboticsConsoleUiKey.Key:
@@ -1723,11 +1727,11 @@
     deviceNetId: Wireless
     receiveFrequencyId: RoboticsConsole
     transmitFrequencyId: CyborgControl
-  - type: StationAiWhitelist #ADT-Tweak
   - type: Computer
     board: RoboticsConsoleCircuitboard
   - type: AccessReader # only used for dangerous things
     access: [["ResearchDirector"]]
+    denyTags: [Borg, StationAi] # ADT-Tweak
   - type: Lock
     unlockOnClick: false
 
@@ -1830,7 +1834,7 @@
   id: StationAiFixerComputer
   parent: BaseComputer
   name: AI restoration console
-  description: Used to repair damaged artifical intelligences.
+  description: Repairs station AIs and resets the laws of AIs, positronic brains and MMIs. # ADT
   components:
   - type: Sprite
     layers:
@@ -1890,11 +1894,15 @@
         ejectOnBreak: true
         lockedFailPopup: station-ai-fixer-console-is-locked
         whitelistFailPopup: station-ai-fixer-console-station-ai-holder-required
+        # ADT-Tweak start
         whitelist:
-          requireAll: true
           components:
-          - StationAiHolder
-          - Item
+          - Intellicard
+          - BorgBrain
+        blacklist:
+          components:
+          - StationAiBrain
+        # ADT-Tweak end
   - type: ContainerContainer
     containers:
       station_ai_holder: !type:ContainerSlot

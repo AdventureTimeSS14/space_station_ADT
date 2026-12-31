@@ -1,0 +1,41 @@
+- type: alert
+  parent: AiBattery
+  id: ADTStationAiBattery
+  icons:
+  - sprite: /Textures/ADT/Interface/Alerts/station_ai.rsi
+    state: battery0
+  - sprite: /Textures/ADT/Interface/Alerts/station_ai.rsi
+    state: battery1
+  - sprite: /Textures/ADT/Interface/Alerts/station_ai.rsi
+    state: battery2
+  - sprite: /Textures/ADT/Interface/Alerts/station_ai.rsi
+    state: battery3
+  - sprite: /Textures/ADT/Interface/Alerts/station_ai.rsi
+    state: battery4
+  - sprite: /Textures/ADT/Interface/Alerts/station_ai.rsi
+    state: battery5
+  - sprite: /Textures/ADT/Interface/Alerts/station_ai.rsi
+    state: battery6
+  - sprite: /Textures/ADT/Interface/Alerts/station_ai.rsi
+    state: battery7
+  - sprite: /Textures/ADT/Interface/Alerts/station_ai.rsi
+    state: battery8
+  - sprite: /Textures/ADT/Interface/Alerts/station_ai.rsi
+    state: battery9
+  - sprite: /Textures/ADT/Interface/Alerts/station_ai.rsi
+    state: battery10
+
+- type: alert
+  parent: BorgHealth
+  id: ADTStationAiHealth
+  icons:
+  - sprite: /Textures/ADT/Interface/Alerts/station_ai.rsi
+    state: health0
+  - sprite: /Textures/ADT/Interface/Alerts/station_ai.rsi
+    state: health1
+  - sprite: /Textures/ADT/Interface/Alerts/station_ai.rsi
+    state: health2
+  - sprite: /Textures/ADT/Interface/Alerts/station_ai.rsi
+    state: health3
+  - sprite: /Textures/ADT/Interface/Alerts/station_ai.rsi
+    state: health4

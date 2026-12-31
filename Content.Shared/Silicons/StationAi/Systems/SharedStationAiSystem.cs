@@ -170,6 +170,7 @@ public abstract partial class SharedStationAiSystem : EntitySystem
         args.Visibility &= ~MenuVisibility.NoFov;
     }
 
+    /* // ADT-Tweak start
     private void OnAiBuiCheck(Entity<StationAiWhitelistComponent> ent, ref BoundUserInterfaceCheckRangeEvent args)
     {
         if (!HasComp<StationAiHeldComponent>(args.Actor))
@@ -224,7 +225,7 @@ public abstract partial class SharedStationAiSystem : EntitySystem
 
         args.InRange = _vision.IsAccessible((targetXform.GridUid.Value, broadphase, grid), targetTile);
     }
-
+    // ADT-Tweak end */
 
     private void OnIntellicardDoAfter(Entity<StationAiHolderComponent> ent, ref IntellicardDoAfterEvent args)
     {
@@ -338,7 +339,8 @@ public abstract partial class SharedStationAiSystem : EntitySystem
             RaiseLocalEvent(held.Value, ref ev);
         }
 
-        var doAfterArgs = new DoAfterArgs(EntityManager, args.User, cardHasAi ? intelliComp.UploadTime : intelliComp.DownloadTime, new IntellicardDoAfterEvent(), args.Target, ent.Owner)
+        var duration = cardHasAi ? intelliComp.UploadTime : GetDownloadTime(held, intelliComp); // ADT-Tweak
+        var doAfterArgs = new DoAfterArgs(EntityManager, args.User, duration, new IntellicardDoAfterEvent(), args.Target, ent.Owner)
         {
             BreakOnDamage = true,
             BreakOnMove = true,
@@ -428,6 +430,13 @@ public abstract partial class SharedStationAiSystem : EntitySystem
 
     public virtual void KillHeldAi(Entity<StationAiCoreComponent> ent)
     {
+        // ADT-Tweak start
+        var failure = new StationAiCoreFailureEvent();
+        RaiseLocalEvent(ent, ref failure);
+        if (failure.Handled)
+            return;
+        // ADT-Tweak end
+
         if (TryGetHeld((ent.Owner, ent.Comp), out var held))
         {
             _mobState.ChangeMobState(held.Value, MobState.Dead);
@@ -436,6 +445,10 @@ public abstract partial class SharedStationAiSystem : EntitySystem
 
     public void SwitchRemoteEntityMode(Entity<StationAiCoreComponent?> entity, bool isRemote)
     {
+        // ADT-Tweak start
+        if (TerminatingOrDeleted(entity))
+            return;
+        // ADT-Tweak end
         if (entity.Comp?.Remote == null || entity.Comp.Remote == isRemote)
             return;
 
@@ -522,6 +535,10 @@ public abstract partial class SharedStationAiSystem : EntitySystem
 
         // Attach them to the portable eye that can move around.
         var user = container.ContainedEntities[0];
+        // ADT-Tweak start
+        if (TerminatingOrDeleted(user))
+            return;
+        // ADT-Tweak end
 
         if (TryComp(user, out EyeComponent? eyeComp))
         {
@@ -529,7 +546,12 @@ public abstract partial class SharedStationAiSystem : EntitySystem
             _eye.SetTarget(user, ent.Comp.RemoteEntity.Value, eyeComp);
         }
 
-        _mover.SetRelay(user, ent.Comp.RemoteEntity.Value);
+        // ADT-Tweak start
+        if (HasComp<InputMoverComponent>(ent.Comp.RemoteEntity.Value))
+            _mover.SetRelay(user, ent.Comp.RemoteEntity.Value);
+        else
+            RemComp<RelayInputMoverComponent>(user);
+        // ADT-Tweak end
 
         var eyeName = Loc.GetString("station-ai-eye-name", ("name", Name(user)));
         _metadata.SetEntityName(ent.Comp.RemoteEntity.Value, eyeName);

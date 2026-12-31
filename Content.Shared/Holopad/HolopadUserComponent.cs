@@ -1,6 +1,4 @@
-using Content.Shared.Chat.TypingIndicator;
 using Robust.Shared.GameStates;
-using Robust.Shared.Serialization;
 
 namespace Content.Shared.Holopad;
 
@@ -21,6 +19,7 @@ public sealed partial class HolopadUserComponent : Component
     public HashSet<Entity<HolopadComponent>> LinkedHolopads = new();
 }
 
+/* ADT-Tweak start
 /// <summary>
 /// A networked event raised when the visual state of a hologram is being updated
 /// </summary>
@@ -43,3 +42,4 @@ public sealed class HolopadUserTypingChangedEvent : EntityEventArgs
         State = state;
     }
 }
+ADT-Tweak end */

@@ -570,6 +570,8 @@
       tags:
       - Syringe
       - Dropper
+      - MonkeyCube
+      - ADTXenobiologyItem
       components:
       - SolutionTransfer
       - SlimeExtract

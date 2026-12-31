@@ -222,12 +222,13 @@ public sealed class VendingItemIcon : Control
 
     protected override void Draw(IRenderHandle renderHandle)
     {
-        if (_layers.Count == 0)
+        if (_contentSize.X <= 0 || _contentSize.Y <= 0)
             return;
 
         var handle = renderHandle.DrawingHandleScreen;
-        var center = Size / 2;
-        var stretch = Size / _contentSize;
+        Vector2 pixelSize = PixelSize;
+        var center = pixelSize / 2;
+        var stretch = pixelSize / _contentSize;
 
         foreach (var layer in _layers)
         {

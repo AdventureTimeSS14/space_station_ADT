@@ -751,6 +751,7 @@
           components:
           - Circuitboard
           - BorgModule
+          - StationAiRack # ADT-Tweak
         blacklist:
           components:
           - SiliconLawProvider
@@ -769,6 +770,8 @@
           - ConstructionMaterial
           components: # ADT-Tweak
           - MachinePart
+          - StationAiCpu # ADT
+          - StationAiRam # ADT
     - hand:
         emptyRepresentative: SpaceHeaterFlatpack
         emptyLabel: borg-slot-flatpacks-empty

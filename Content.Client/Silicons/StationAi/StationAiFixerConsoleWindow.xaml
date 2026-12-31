@@ -22,6 +22,10 @@
 
                         <!-- AI portrait -->
                         <AnimatedTextureRect Name="StationAiPortraitTexture" VerticalAlignment="Center" SetSize="128 128" />
+                        <!-- ADT-Tweak start -->
+                        <SpriteView Name="BrainView" Visible="False" SetSize="128 128" Scale="4 4"
+                                    HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        <!-- ADT-Tweak end -->
                     </BoxContainer>
                 </PanelContainer>
 
@@ -138,6 +142,18 @@
                                      TexturePath="/Textures/Interface/hammer_scaled.svg.192dpi.png">
                         </TextureRect>
                     </Button>
+
+                    <!-- ADT-Tweak start -->
+                    <Button Name="ResetLawsButton" HorizontalExpand="True" Margin="0 10 0 0" SetHeight="40"
+                            Text="{Loc 'station-ai-fixer-console-window-reset-laws'}"
+                            ToolTip="{Loc 'station-ai-fixer-console-window-reset-laws-tooltip'}">
+                        <TextureRect HorizontalAlignment="Left"
+                                     VerticalAlignment="Center"
+                                     SetSize="32 32"
+                                     Stretch="KeepAspectCentered"
+                                     TexturePath="/Textures/Interface/VerbIcons/refresh.svg.192dpi.png" />
+                    </Button>
+                    <!-- ADT-Tweak end -->
 
                     <!-- Purge button -->
                     <Button Name="PurgeButton" HorizontalExpand="True" Margin="0 10 0 0" SetHeight="40"

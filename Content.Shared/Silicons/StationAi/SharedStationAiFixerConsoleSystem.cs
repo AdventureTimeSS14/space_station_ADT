@@ -25,7 +25,7 @@ public abstract partial class SharedStationAiFixerConsoleSystem : EntitySystem
     [Dependency] private MobStateSystem _mobState = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private SharedAppearanceSystem _appearance = default!;
-    [Dependency] private ISharedAdminLogManager _adminLogger = default!;
+    [Dependency] protected ISharedAdminLogManager _adminLogger = default!; // ADT-Tweak
 
     public override void Initialize()
     {
@@ -53,6 +53,7 @@ public abstract partial class SharedStationAiFixerConsoleSystem : EntitySystem
         }
 
         UpdateAppearance(ent);
+        UpdateUi(ent); // ADT-Tweak
     }
 
     private void OnRemoved(Entity<StationAiFixerConsoleComponent> ent, ref EntRemovedFromContainerMessage args)
@@ -63,9 +64,15 @@ public abstract partial class SharedStationAiFixerConsoleSystem : EntitySystem
         ent.Comp.ActionTarget = null;
 
         StopAction(ent);
+        UpdateUi(ent); // ADT-Tweak
     }
 
     private void OnLockToggle(Entity<StationAiFixerConsoleComponent> ent, ref LockToggledEvent args)
+    {
+        UpdateUi(ent); // ADT-Tweak
+    }
+
+    private void UpdateUi(Entity<StationAiFixerConsoleComponent> ent) // ADT-Tweak
     {
         if (_userInterface.TryGetOpenUi(ent.Owner, StationAiFixerConsoleUiKey.Key, out var bui))
             bui.Update<StationAiFixerConsoleBoundUserInterfaceState>();
@@ -90,6 +97,11 @@ public abstract partial class SharedStationAiFixerConsoleSystem : EntitySystem
             case StationAiFixerConsoleAction.Cancel:
                 CancelAction(ent, args.Actor);
                 break;
+            // ADT-Start
+            case StationAiFixerConsoleAction.ResetLaws:
+                ResetLaws(ent, args.Actor);
+                break;
+            // ADT-End
         }
     }
 
@@ -286,6 +298,12 @@ public abstract partial class SharedStationAiFixerConsoleSystem : EntitySystem
         {
             state = customization.State;
         }
+        // ADT-Tweak start
+        else if (GetInsertedBorgBrain(ent) != null)
+        {
+            state = StationAiState.Occupied;
+        }
+        // ADT-Tweak end
 
         _appearance.SetData(ent, StationAiFixerConsoleVisuals.Key, state.ToString(), appearance);
     }

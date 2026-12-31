@@ -7,7 +7,7 @@ namespace Content.Client.Silicons.StationAi;
 
 public sealed partial class StationAiSystem
 {
-    private readonly ResPath _aiActionsRsi = new ResPath("/Textures/Interface/Actions/actions_ai.rsi");
+    private readonly ResPath _aiActionsRsi = new ResPath("/Textures/ADT/Interface/Actions/station_ai.rsi"); // ADT-Tweak
 
     private void InitializeAirlock()
     {

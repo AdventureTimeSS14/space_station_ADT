@@ -81,6 +81,11 @@ public sealed partial class GrabIntentSystem
         if (!TryComp<PullerComponent>(uid, out var puller))
             return;
 
+        var attempt = new GrabSlowdownAttemptEvent();
+        RaiseLocalEvent(uid, ref attempt);
+        if (attempt.Cancelled)
+            return;
+
         if (TryComp<HeldSpeedModifierComponent>(puller.Pulling, out var itemHeldSpeed))
         {
             var (walkMod, sprintMod) =
