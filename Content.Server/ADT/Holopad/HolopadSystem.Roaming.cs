@@ -87,10 +87,17 @@ public sealed partial class HolopadSystem
 
     private void OnRoamingHologramShutdown(Entity<ADTRoamingHologramComponent> ent, ref ComponentShutdown args)
     {
-        if (TerminatingOrDeleted(ent.Comp.Holopad) || !TryComp<StationAiVisionComponent>(ent.Comp.Holopad, out var vision))
+        var holopad = ent.Comp.Holopad;
+        if (TerminatingOrDeleted(holopad) || !TryComp<ADTHolopadRoamingComponent>(holopad, out var roaming) || roaming.PreviousVisionRange is not { } range)
             return;
 
-        _stationAiSystem.SetVisionRange((ent.Comp.Holopad, vision), ent.Comp.PreviousVisionRange);
+        if (TryComp<HolopadComponent>(holopad, out var holopadComp) && holopadComp.Hologram is { } current && current.Owner != ent.Owner && HasComp<ADTRoamingHologramComponent>(current))
+            return;
+
+        roaming.PreviousVisionRange = null;
+
+        if (TryComp<StationAiVisionComponent>(holopad, out var vision))
+            _stationAiSystem.SetVisionRange((holopad, vision), range);
     }
 
     private void StartRoaming(Entity<HolopadComponent> holopad, Entity<StationAiCoreComponent?> core, EntityUid user)
@@ -115,9 +122,8 @@ public sealed partial class HolopadSystem
 
         if (!HasComp<ADTRoamingHologramComponent>(hologram) && TryComp<StationAiVisionComponent>(holopad, out var vision))
         {
-            var roamingHologram = AddComp<ADTRoamingHologramComponent>(hologram);
-            roamingHologram.Holopad = holopad.Owner;
-            roamingHologram.PreviousVisionRange = vision.Range;
+            AddComp<ADTRoamingHologramComponent>(hologram).Holopad = holopad.Owner;
+            roaming.PreviousVisionRange ??= vision.Range;
             _stationAiSystem.SetVisionRange((holopad.Owner, vision), roaming.Range);
         }
 

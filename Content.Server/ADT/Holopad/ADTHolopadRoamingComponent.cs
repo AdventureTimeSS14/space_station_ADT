@@ -10,4 +10,7 @@ public sealed partial class ADTHolopadRoamingComponent : Component
 
     [DataField]
     public ComponentRegistry HologramComponents = new();
+
+    [ViewVariables]
+    public float? PreviousVisionRange;
 }

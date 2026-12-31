@@ -5,7 +5,4 @@ public sealed partial class ADTRoamingHologramComponent : Component
 {
     [ViewVariables]
     public EntityUid Holopad;
-
-    [ViewVariables]
-    public float PreviousVisionRange;
 }
