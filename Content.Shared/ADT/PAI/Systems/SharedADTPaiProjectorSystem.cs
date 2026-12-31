@@ -1,8 +1,6 @@
 using Content.Shared.Actions;
 using Content.Shared.ADT.PAI.Components;
 using Content.Shared.CombatMode;
-using Content.Shared.Examine;
-using Content.Shared.Interaction;
 using Content.Shared.Item;
 using Content.Shared.MouseRotator;
 using Content.Shared.Movement.Components;
@@ -16,7 +14,6 @@ namespace Content.Shared.ADT.PAI.Systems;
 
 public abstract partial class SharedADTPaiProjectorSystem : EntitySystem
 {
-    [Dependency] private ExamineSystemShared _examine = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] private SharedActionsSystem _actions = default!;
@@ -31,7 +28,6 @@ public abstract partial class SharedADTPaiProjectorSystem : EntitySystem
         SubscribeLocalEvent<ADTPaiHologramComponent, MoveInputEvent>(OnMoveInput);
 
         SubscribeLocalEvent<ADTPaiProjectorComponent, GetVerbsEvent<Verb>>(OnGetVerbs);
-        SubscribeLocalEvent<ADTPaiProjectorComponent, InRangeOverrideEvent>(OnInRange);
         SubscribeLocalEvent<ADTPaiProjectorComponent, ADTPaiToggleRestEvent>(OnToggleRest);
         SubscribeLocalEvent<ADTPaiProjectorComponent, ToggleCombatActionEvent>(OnToggleCombat, after: [typeof(SharedCombatModeSystem)]);
     }
@@ -86,18 +82,6 @@ public abstract partial class SharedADTPaiProjectorSystem : EntitySystem
                 Act = () => SetRange(ent, range),
             });
         }
-    }
-
-    private void OnInRange(Entity<ADTPaiProjectorComponent> ent, ref InRangeOverrideEvent args)
-    {
-        if (args.Handled || ent.Comp.Hologram is not { } hologram || !Exists(hologram) || !Exists(args.Target))
-            return;
-
-        if (!_examine.InRangeUnOccluded(hologram, args.Target, ExamineSystemShared.ExamineRange))
-            return;
-
-        args.Handled = true;
-        args.InRange = true;
     }
 
     private void OnToggleRest(Entity<ADTPaiProjectorComponent> ent, ref ADTPaiToggleRestEvent args)
