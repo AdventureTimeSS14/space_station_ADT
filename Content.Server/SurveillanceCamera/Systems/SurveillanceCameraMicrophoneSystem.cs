@@ -1,4 +1,5 @@
 using Content.Server.Chat.Systems;
+using Content.Shared.ADT.Language;
 using Content.Shared.Speech;
 using Content.Shared.Speech.Components;
 using Content.Shared.SurveillanceCamera.Components;
@@ -70,7 +71,7 @@ public sealed partial class SurveillanceCameraMicrophoneSystem : EntitySystem
         if (!TryComp(uid, out SurveillanceCameraComponent? camera))
             return;
 
-        var ev = new SurveillanceCameraSpeechSendEvent(args.Source, args.Message);
+        var ev = new SurveillanceCameraSpeechSendEvent(args.Source, args.Message, args.Language); // ADT-Tweak
 
         foreach (var monitor in camera.ActiveMonitors)
         {
@@ -100,10 +101,13 @@ public sealed class SurveillanceCameraSpeechSendEvent : EntityEventArgs
     public EntityUid Speaker { get; }
     public string Message { get; }
 
-    public SurveillanceCameraSpeechSendEvent(EntityUid speaker, string message)
+    public LanguagePrototype? Language { get; } // ADT-Tweak
+
+    public SurveillanceCameraSpeechSendEvent(EntityUid speaker, string message, LanguagePrototype? language = null) // ADT-Tweak
     {
         Speaker = speaker;
         Message = message;
+        Language = language; // ADT-Tweak
     }
 }
 

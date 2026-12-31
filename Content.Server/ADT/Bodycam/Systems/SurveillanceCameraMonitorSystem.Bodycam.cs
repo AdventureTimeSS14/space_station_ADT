@@ -5,6 +5,7 @@ using Content.Shared.ADT.Bodycam;
 using Content.Shared.DeviceNetwork;
 using Content.Shared.DeviceNetwork.Components;
 using Content.Shared.DeviceNetwork.Events;
+using Content.Shared.SurveillanceCamera;
 using Content.Shared.SurveillanceCamera.Components;
 using Robust.Shared.Timing;
 
@@ -35,8 +36,11 @@ public sealed partial class SurveillanceCameraMonitorSystem
 
     private void ClearBodycamTracking(SurveillanceCameraMonitorComponent monitor)
     {
+        if (monitor.ActiveSubnet == BodycamNetwork.Subnet)
+            monitor.NextCameraAddress = null;
         monitor.BodycamLastSeen.Clear();
         monitor.BodycamContacts = new();
+        monitor.BodycamRevision++;
         monitor.BodycamDiscoveryUntil = TimeSpan.Zero;
         monitor.NextBodycamPoll = TimeSpan.Zero;
     }
@@ -124,22 +128,27 @@ public sealed partial class SurveillanceCameraMonitorSystem
         var query = EntityQueryEnumerator<BodycamMonitorComponent, SurveillanceCameraMonitorComponent>();
         while (query.MoveNext(out var uid, out _, out var monitor))
         {
-            if (!SupportsBodycams(uid) || monitor.Viewers.Count == 0)
+            if (monitor.Viewers.Count == 0 || !SupportsBodycams(uid))
                 continue;
 
             if (monitor.BodycamDiscoveryPending)
                 RefreshBodycams(uid, monitor);
 
-            var viewingBodycamSubnet = IsBodycamSubnet(uid, monitor);
+            var viewingBodycamSubnet = monitor.ActiveSubnet == BodycamNetwork.Subnet;
+            if (!viewingBodycamSubnet && monitor.KnownBodycams.Count == 0 && monitor.BodycamDiscoveryUntil == TimeSpan.Zero)
+                continue;
+
             var discovering = monitor.BodycamDiscoveryUntil != TimeSpan.Zero;
-            var poll = !discovering && now >= monitor.NextBodycamPoll;
-            if (poll)
+            if (!discovering && now >= monitor.NextBodycamPoll)
             {
                 monitor.NextBodycamPoll = now + BodycamPollInterval;
                 PollKnownBodycams(uid, monitor);
 
-                foreach (var address in monitor.BodycamLastSeen.Where(p => now - p.Value > BodycamTimeout).Select(p => p.Key).ToArray())
-                    monitor.BodycamLastSeen.Remove(address);
+                foreach (var (address, lastSeen) in monitor.BodycamLastSeen)
+                {
+                    if (now - lastSeen > BodycamTimeout)
+                        monitor.BodycamLastSeen.Remove(address);
+                }
             }
 
             if (viewingBodycamSubnet && monitor.NextCameraAddress != null && now >= monitor.BodycamConnectExpires)
@@ -150,24 +159,29 @@ public sealed partial class SurveillanceCameraMonitorSystem
                 ? _bodycams.GetContacts(uid, monitor.BodycamLastSeen, monitor.KnownBodycams, discovering, now, BodycamTimeout)
                 : new List<BodycamContact>();
 
-            if (!monitor.BodycamContacts.SequenceEqual(contacts) || knownCount != monitor.KnownBodycams.Count)
+            var changed = !monitor.BodycamContacts.SequenceEqual(contacts);
+            if (changed)
             {
                 monitor.BodycamContacts = contacts;
-                UpdateUserInterface(uid, monitor);
+                monitor.BodycamRevision++;
             }
-            else if (viewingBodycamSubnet && poll && monitor.ActiveCamera != null)
-            {
-                // The camera eye may arrive in the client's PVS after the initial BUI state.
+
+            if (knownCount != monitor.KnownBodycams.Count)
                 UpdateUserInterface(uid, monitor);
-            }
+            else if (changed)
+                _userInterface.ServerSendUiMessage(uid, SurveillanceCameraMonitorUiKey.Key,
+                    new BodycamContactsMessage(monitor.BodycamRevision, contacts));
 
             if (discovering && now >= monitor.BodycamDiscoveryUntil)
             {
                 DisconnectFromSubnet(uid, BodycamNetwork.Subnet, monitor);
                 monitor.BodycamDiscoveryUntil = TimeSpan.Zero;
 
-                foreach (var address in monitor.BodycamLastSeen.Keys.Where(a => !monitor.KnownBodycams.ContainsKey(a)).ToArray())
-                    monitor.BodycamLastSeen.Remove(address);
+                foreach (var address in monitor.BodycamLastSeen.Keys)
+                {
+                    if (!monitor.KnownBodycams.ContainsKey(address))
+                        monitor.BodycamLastSeen.Remove(address);
+                }
             }
 
             if (viewingBodycamSubnet && monitor.ActiveCamera != null

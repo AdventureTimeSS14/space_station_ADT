@@ -12,3 +12,10 @@ public static class BodycamNetwork
 
 [Serializable, NetSerializable]
 public readonly record struct BodycamContact(NetEntity Camera, string Address, Vector2? Position);
+
+[Serializable, NetSerializable]
+public sealed class BodycamContactsMessage(int revision, List<BodycamContact> contacts) : BoundUserInterfaceMessage
+{
+    public int Revision { get; } = revision;
+    public List<BodycamContact> Contacts { get; } = contacts;
+}

@@ -13,8 +13,11 @@ public sealed class SurveillanceCameraMonitorUiState(NetEntity? activeCamera,
     string activeAddress,
     ProtoId<DeviceFrequencyPrototype>? activeSubnet,
     Dictionary<string, string> cameras,
+    // ADT-Tweak-Start
     bool supportsBodycams = false,
-    List<BodycamContact>? bodycams = null
+    List<BodycamContact>? bodycams = null,
+    int bodycamRevision = 0
+    // ADT-Tweak-End
 ) : BoundUserInterfaceState
 {
     // The active camera on the monitor. If this is null, the part of the UI
@@ -34,6 +37,7 @@ public sealed class SurveillanceCameraMonitorUiState(NetEntity? activeCamera,
     public Dictionary<string, string> Cameras { get; } = cameras;
 
     // ADT-Tweak-Start
+    public int BodycamRevision { get; } = bodycamRevision;
     public bool SupportsBodycams { get; } = supportsBodycams;
     public List<BodycamContact> Bodycams { get; } = bodycams ?? new();
     // ADT-Tweak-End

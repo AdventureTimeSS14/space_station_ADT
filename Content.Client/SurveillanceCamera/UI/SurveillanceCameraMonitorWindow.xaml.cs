@@ -82,12 +82,10 @@ public sealed partial class SurveillanceCameraMonitorWindow : DefaultWindow
         string activeAddress,
         ProtoId<DeviceFrequencyPrototype>? activeSubnet,
         Dictionary<string, string> cameras,
-        bool supportsBodycams = false,
-        IReadOnlyList<BodycamContact>? bodycams = null)
+        bool supportsBodycams = false) // ADT-Tweak
     {
         CameraMap.SetActiveCameraAddress(activeAddress);
         CameraMap.SetAvailableSubnets(subnets);
-        CameraMap.SetBodycamContacts(bodycams ?? Array.Empty<BodycamContact>()); // ADT-Tweak
 
         _currentAddress = activeAddress;
         SetCameraView(eye);
@@ -123,7 +121,7 @@ public sealed partial class SurveillanceCameraMonitorWindow : DefaultWindow
 
         // if the subnet count is unequal, that means
         // we have to rebuild the subnet selector
-        if (supportsBodycams ? !_subnetMap.Keys.ToHashSet().SetEquals(subnets) : SubnetSelector.ItemCount != subnets.Count) // ADT-Tweak
+        if (supportsBodycams ? !subnets.SetEquals(_subnetMap.Keys) : SubnetSelector.ItemCount != subnets.Count) // ADT-Tweak
         {
             SubnetSelector.Clear();
             _subnetMap.Clear();
@@ -210,7 +208,16 @@ public sealed partial class SurveillanceCameraMonitorWindow : DefaultWindow
 
     private void OnSubnetListSelect(ItemList.ItemListSelectedEventArgs args)
     {
-        CameraSelected!((string)SubnetList[args.ItemIndex].Metadata!, null);
+        // ADT-Tweak-Start
+        if (_syncingBodycamSelection)
+            return;
+
+        var address = (string)SubnetList[args.ItemIndex].Metadata!;
+        if (_bodycamListSnapshot != null)
+            SyncBodycamSelection(_currentAddress);
+
+        CameraSelected!(address, null);
+        // ADT-Tweak-End
     }
 
     public void SetMap(EntityUid mapUid)

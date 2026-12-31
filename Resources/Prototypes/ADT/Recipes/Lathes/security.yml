@@ -162,6 +162,18 @@
     Plastic: 600
 
 - type: latheRecipe
+  id: ADTClothingNeckBodyCamera
+  result: ADTClothingNeckBodyCamera
+  categories:
+  - Clothing
+  completetime: 3
+  materials:
+    Steel: 200
+    Glass: 100
+    Plastic: 200
+    Copper: 300
+
+- type: latheRecipe
   parent: BaseAmmoRecipe
   id: ADTHardsuitRaider
   result: ADTHardsuitRaider
@@ -180,15 +192,3 @@
     Glass: 800
     Plastic: 500
     Copper: 3000
-
-- type: latheRecipe
-  id: ADTClothingNeckBodyCamera
-  result: ADTClothingNeckBodyCamera
-  categories:
-  - Clothing
-  completetime: 3
-  materials:
-    Steel: 200
-    Glass: 100
-    Plastic: 200
-    Copper: 300

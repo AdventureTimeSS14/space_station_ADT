@@ -115,7 +115,17 @@ public sealed partial class BodycamSystem : EntitySystem
             ("name", string.IsNullOrWhiteSpace(name) ? Loc.GetString("adt-bodycam-unknown-name") : name));
     }
 
-    public List<BodycamContact> GetContacts(EntityUid monitor, IReadOnlyDictionary<string, TimeSpan> seen, Dictionary<string, string> known, bool discovering, TimeSpan now, TimeSpan timeout)
+    /// <summary>
+    /// Returns reachable cameras. Only discovery can add names to the monitor's list.
+    /// Cameras on another grid can stream but have no marker on this map.
+    /// </summary>
+    public List<BodycamContact> GetContacts(
+        EntityUid monitor,
+        IReadOnlyDictionary<string, TimeSpan> seen,
+        Dictionary<string, string> known,
+        bool discovering,
+        TimeSpan now,
+        TimeSpan timeout)
     {
         var contacts = new List<BodycamContact>();
         if (seen.Count == 0)
@@ -123,6 +133,7 @@ public sealed partial class BodycamSystem : EntitySystem
 
         var monitorTransform = Transform(monitor);
         var grid = monitorTransform.GridUid;
+        var worldToGrid = grid is { } gridUid ? _transform.GetInvWorldMatrix(Transform(gridUid)) : default;
         var monitorPosition = _transform.GetWorldPosition(monitorTransform);
         var query = EntityQueryEnumerator<BodycamComponent, SurveillanceCameraComponent, DeviceNetworkComponent, TransformComponent>();
         while (query.MoveNext(out var uid, out _, out var camera, out var device, out var xform))
@@ -138,6 +149,11 @@ public sealed partial class BodycamSystem : EntitySystem
                 || !TryComp<WirelessNetworkComponent>(uid, out var wireless))
                 continue;
 
+            // Native connect/heartbeat replies go directly to the monitor.
+            var worldPosition = _transform.GetWorldPosition(xform);
+            if (Vector2.DistanceSquared(monitorPosition, worldPosition) > wireless.Range * wireless.Range)
+                continue;
+
             if (!known.ContainsKey(device.Address))
             {
                 if (!discovering)
@@ -146,14 +162,10 @@ public sealed partial class BodycamSystem : EntitySystem
                 known.Add(device.Address, GetContactName(wearer));
             }
 
-            // Native connect/heartbeat replies go directly to the monitor.
-            if (Vector2.DistanceSquared(monitorPosition, _transform.GetWorldPosition(xform)) > wireless.Range * wireless.Range)
-                continue;
-
             Vector2? position = null;
             if (grid != null && xform.GridUid == grid)
             {
-                var local = Vector2.Transform(_transform.GetWorldPosition(xform), _transform.GetInvWorldMatrix(Transform(grid.Value)));
+                var local = Vector2.Transform(worldPosition, worldToGrid);
                 position = new Vector2(MathF.Round(local.X * 2f) / 2f, MathF.Round(local.Y * 2f) / 2f);
             }
 
