@@ -1,0 +1,342 @@
+- type: entity
+  id: ADTSpaceLeviathan
+  parent: [ ADTBaseMobMegafauna, BaseSlicingRefinable ]
+  name: space whale
+  description: When the space becomes too quiet, there is no hope, there is no escape, but there is this.
+  suffix: keeps tiles, no despawn
+  components:
+  - type: Transform
+    gridTraversal: false
+  - type: ADTSpaceWhale
+    cruiseSpeed: 11
+    chaseSpeed: 26
+    acceleration: 12
+    turnRate: 80
+    wanderTurn: 15
+    overshootDistance: 45
+    breachDistance: 4
+    hullMargin: 2.2
+    hullCover: 0.6
+    minTurnRadius: 4
+    wiggle: 7
+    maxTotalSpeed: 50
+    strikeRadius: 1.8
+    biteDamage:
+      types:
+        Blunt: 35
+        Slash: 25
+    wallDamageFraction: 0.3
+    structureDamageFraction: 0.5
+    biteSound:
+      path: /Audio/Effects/bite.ogg
+    breachSound:
+      collection: MetalSlam
+      params:
+        volume: 6
+        maxDistance: 40
+    dustPrototype: ADTSpaceWhaleDust
+    roarSound:
+      path: /Audio/Animals/space_dragon_roar.ogg
+      params:
+        pitch: 0.6
+        volume: 8
+        maxDistance: 60
+    maxSpeed: 45
+    orbitSpeed: 18
+    orbitPadding: 12
+    attackCooldown: 6
+    enragedCooldown: 4
+    enrageFraction: 0.5
+    attackWeights:
+      Emerge: 3
+      Spit: 2
+      Ram: 2
+    emergeTelegraph: 1.8
+    emergeTimeout: 4.5
+    emergeLength: 12
+    emergeWidth: 1.5
+    emergeSpeed: 20
+    emergeDamageFactor: 0.4
+    crackPrototypes:
+    - ADTSpaceWhaleCrack1
+    - ADTSpaceWhaleCrack2
+    - ADTSpaceWhaleCrack3
+    rumbleSound:
+      path: /Audio/ADT/Helios/quake.ogg
+      params:
+        maxDistance: 30
+    spitWindup: 0.9
+    spitInterval: 0.6
+    spitCount: 1
+    enragedSpitCount: 3
+    spitSpeed: 14
+    spitPrototype: ADTSpaceWhaleSpit
+    spitSound:
+      path: /Audio/Weapons/Xeno/alien_spitacid.ogg
+      params:
+        volume: 6
+        pitch: 0.6
+        maxDistance: 40
+    ramWindup: 1.6
+    ramSpeed: 45
+    ramRadius: 2.8
+    ramPush: 6
+    pushDuration: 1.2
+    ramStun: 2
+    ramSound:
+      path: /Audio/Effects/metal_crunch.ogg
+      params:
+        volume: 8
+        maxDistance: 50
+    armorFactor: 0.1
+    exposedFactor: 1.5
+    exposeTime: 8
+    slowTime: 4
+    slowFactor: 0.6
+    minSegments: 8
+    severInterval: 0.12
+    severEffect: ADTSpaceWhaleGore
+    severSound:
+      collection: gib
+      params:
+        volume: 4
+        pitch: 0.7
+        maxDistance: 40
+    watchRange: 90
+    hurtSound:
+      path: /Audio/ADT/Bubblegum/demon_attack1.ogg
+      params:
+        pitch: 0.6
+        volume: 6
+        maxDistance: 50
+    forgetTime: 20
+    retreatTime: 5
+    warnTime: 120
+    warnOrbitPadding: 10
+    warnLines:
+    - adt-space-whale-warn-line-1
+    - adt-space-whale-warn-line-2
+    - adt-space-whale-warn-line-3
+    - adt-space-whale-warn-line-4
+    - adt-space-whale-warn-line-5
+    - adt-space-whale-warn-line-6
+    corpseLifetime: 600
+    riftDistance: 500
+    riftRange: 40
+    riftDelay: 2.5
+    riftLinger: 4
+    riftCooldown: 10
+    riftPrototype: ADTSpaceWhaleRift
+    riftSound:
+      path: /Audio/ADT/Heretic/voidblink.ogg
+      params:
+        pitch: 0.6
+        volume: 10
+        maxDistance: 80
+    biteChaseRange: 200
+    biteRiftDelay: 1.2
+    biteRiftOffset: 12
+    biteWindup: 5
+    biteReserve: 3
+    biteDistance: 20
+    biteSpeed: 25
+    biteRadius: 4
+    biteWallFraction: 0.5
+    biteStructureFraction: 0.7
+    bitePush: 4
+  - type: ADTBossBar
+    sprite: /Textures/ADT/Interface/BossBar/space_whale.rsi
+    segments: 9
+    scale: 2
+    range: 250
+  - type: ADTRadarBlip
+    color: "#A895D0"
+    size: 1.2
+    range: 400
+    segmentStep: 4
+    sprite: /Textures/ADT/Interface/Radar/space_whale.rsi
+  - type: Megafauna
+    speechColor: "#A895D0"
+    speechFontSize: 18
+    speechBold: true
+  - type: ToolRefinable
+    refineTime: 10
+    refineResult:
+    - id: ADTWhaleScale1
+      amount: 8
+      maxAmount: 12
+    - id: ADTWhaleHide1
+      amount: 3
+      maxAmount: 5
+    - id: ADTFoodMeatWhale
+      amount: 6
+      maxAmount: 8
+    - id: ADTWhaleFang
+      orGroup: Artifact
+    - id: ADTWhalePlate
+      orGroup: Artifact
+    - id: ADTWhaleHeartScale
+      orGroup: Artifact
+    - id: ADTOrganVoidEye
+      orGroup: Artifact
+    - id: ADTVoidSpark
+      orGroup: Artifact
+  - type: ADTMegafaunaAI
+    decisionInterval: 1
+    rangedWhenAdjacent: true
+    targetOtherGrids: true
+    handleMelee: false
+    smashObstacles: false
+  - type: ADTUnderfloor
+  - type: ADTSegmented
+    teleportDistance: 3
+    segments:
+    - proto: ADTSpaceWhaleSegment
+      mode: Chain
+      spacing: 1.25
+      count: 34
+  - type: MovementSpeedModifier
+    baseSprintSpeed: 26
+    baseWalkSpeed: 11
+    baseWeightlessFriction: 4
+    weightlessFriction: 4
+    weightlessFrictionNoInput: 4
+  - type: MovementIgnoreGravity
+    weightless: true
+  - type: WarpPoint
+    follow: true
+    location: location-adt-space-leviathan
+  - type: HTN
+    blackboard:
+      VisionRadius: !type:Single "60"
+      AggroVisionRadius: !type:Single "80"
+      MinimumIdleTime: !type:Single "1"
+      MaximumIdleTime: !type:Single "2"
+    rootTask:
+      task: ADTSpaceWhaleCompound
+  - type: NpcFactionMember
+    factions:
+    - Dragon
+  - type: Physics
+    bodyType: Kinematic
+    bodyStatus: InAir
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 1.2
+        density: 1
+        hard: true
+        layer:
+        - BulletImpassable
+  - type: MeleeWeapon
+    altDisarm: false
+    attackRate: 0.3
+    angle: 0
+    animation: WeaponArcBite
+    soundHit:
+      path: /Audio/Effects/bite.ogg
+    damage:
+      types:
+        Blunt: 50
+        Slash: 45
+  - type: Speech
+    speechVerb: LargeMob
+  - type: Sprite
+    sprite: ADT/Mobs/Aliens/leviathan.rsi
+    noRot: false
+    drawdepth: Overdoors
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base" ]
+      state: head
+    - state: overlay
+      shader: unshaded
+    - map: [ "maw" ]
+      state: maw
+      shader: unshaded
+      visible: false
+    - map: [ "wound" ]
+      state: wound-head
+      shader: unshaded
+      visible: false
+  - type: GenericVisualizer
+    visuals:
+      enum.ADTSpaceWhaleVisuals.Charging:
+        maw:
+          True: { visible: true }
+          False: { visible: false }
+      enum.ADTSpaceWhaleVisuals.Wounded:
+        wound:
+          True: { visible: true }
+          False: { visible: false }
+  - type: AmbientSound
+    enabled: true
+    volume: 1
+    range: 50
+    sound:
+      path: /Audio/ADT/Ambience/SpaceWhale/leviathan-ambient.ogg
+  - type: Vocal
+    wilhelm: "/Audio/ADT/Ambience/SpaceWhale/imafuckingworm.ogg"
+    wilhelmProbability: 1
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      5000: Dead
+  - type: ContentEye
+    maxZoom: 1.5,1.5
+    targetZoom: 1.5,1.5
+
+- type: entity
+  id: ADTSpaceLeviathanBoss
+  parent: ADTSpaceLeviathan
+  suffix: boss fight
+  components:
+  - type: ADTSpaceWhale
+    fighting: true
+
+- type: entity
+  id: ADTSpaceWhaleSegment
+  parent: ADTBaseSegment
+  name: space whale
+  components:
+  - type: Transform
+    gridTraversal: false
+  - type: Sprite
+    sprite: ADT/Mobs/Aliens/leviathan.rsi
+    noRot: false
+    drawdepth: BlastDoors
+    layers:
+    - state: segment
+    - map: [ "wound" ]
+      state: wound
+      shader: unshaded
+      visible: false
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.ADTSpaceWhaleVisuals.Wounded:
+        wound:
+          True: { visible: true }
+          False: { visible: false }
+  - type: Tag
+    tags:
+    - HideContextMenu
+  - type: Fixtures
+    fixtures:
+      hitbox:
+        shape: !type:PhysShapeCircle
+          radius: 1
+        density: 1
+        hard: true
+        layer:
+        - BulletImpassable
+  - type: ADTUnderfloor
+
+- type: entity
+  id: ADTSpaceLeviathanDespawn
+  parent: ADTSpaceLeviathan
+  suffix: despawns
+  components:
+  - type: TimedDespawn
+    lifetime: 190 # to further prevent shitters from abusing it if something came up

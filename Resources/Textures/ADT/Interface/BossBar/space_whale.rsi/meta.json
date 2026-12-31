@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Sprited by Inconnu(discord: inconnu1337)",
+  "size": {
+    "x": 24,
+    "y": 19
+  },
+  "states": [
+    {
+      "name": "head-empty"
+    },
+    {
+      "name": "head-full"
+    },
+    {
+      "name": "head-hurt"
+    },
+    {
+      "name": "head-mark"
+    },
+    {
+      "name": "segment-empty"
+    },
+    {
+      "name": "segment-full"
+    },
+    {
+      "name": "segment-hurt"
+    },
+    {
+      "name": "segment-mark"
+    }
+  ]
+}
