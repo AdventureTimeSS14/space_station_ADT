@@ -40,6 +40,7 @@
     powerLoad: 0
   - type: Temperature
     specificHeat: 200
+    heatCapacity: 30779.998
     thermalConductivity: 100
   - type: AtmosExposed
   - type: Machine
