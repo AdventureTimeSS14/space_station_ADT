@@ -91,7 +91,7 @@ public sealed partial class HolopadSystem
         if (TerminatingOrDeleted(holopad) || !TryComp<ADTHolopadRoamingComponent>(holopad, out var roaming) || roaming.PreviousVisionRange is not { } range)
             return;
 
-        if (TryComp<HolopadComponent>(holopad, out var holopadComp) && holopadComp.Hologram is { } current && current.Owner != ent.Owner && HasComp<ADTRoamingHologramComponent>(current))
+        if (TryComp<HolopadComponent>(holopad, out var holopadComp) && holopadComp.Hologram is { } current && current != ent.Owner && HasComp<ADTRoamingHologramComponent>(current))
             return;
 
         roaming.PreviousVisionRange = null;
