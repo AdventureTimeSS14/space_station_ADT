@@ -12,7 +12,6 @@ adt-ai-bot-count = Available bots: { $count }
 adt-ai-laws-help = The log records when laws changed and which lines changed.
 adt-ai-systems-empty = Programs are unavailable.
 adt-ai-bank-no-jobs = No research or abilities need reserve work.
-adt-ai-lab-description = Create a separate map for testing AI programs and connect the selected player.
 adt-ai-bank-spend = Spend reserve
 adt-ai-bank-reserve = Reserve: { $amount } / { $capacity } THz·s
 adt-ai-bot-send = Dispatch bot

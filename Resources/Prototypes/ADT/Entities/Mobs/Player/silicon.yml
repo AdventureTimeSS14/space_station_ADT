@@ -12,29 +12,6 @@
     needsPower: false
 
 - type: entity
-  id: ADTStationAiLabCore
-  parent: PlayerStationAiEmpty
-  categories: [ HideSpawnMenu, DoNotMap ]
-  components:
-  - type: StationAiLab
-    researchTarget: MedicalHud
-    reserveFraction: 0.5
-    runningPrograms:
-    - MotionTracking
-    - ThreatRecognition
-    - ComputeBank
-    - LawHistory
-    - CameraSpeech
-    - BackupCore
-    - AtmosVision
-    - PowerVision
-    - MedicalWatch
-    - BorgVision
-    - BorgTelemetry
-    - BorgMagboots
-    - BorgCompute
-
-- type: entity
   id: ADTPlayerBorgKerfusNT
   parent: ADTBorgChassisKerfusNT
   suffix: Battery, Tools

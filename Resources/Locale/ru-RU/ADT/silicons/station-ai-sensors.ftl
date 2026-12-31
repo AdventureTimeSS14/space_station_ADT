@@ -12,7 +12,6 @@ adt-ai-bot-count = Доступно ботов: { $count }
 adt-ai-laws-help = Журнал хранит время изменения законов и изменённые строки.
 adt-ai-systems-empty = Программы недоступны.
 adt-ai-bank-no-jobs = Нет доступных исследований или способностей для подзарядки.
-adt-ai-lab-description = Создаёт отдельную карту для проверки программ ИИ и подключает выбранного игрока.
 adt-ai-bank-spend = Потратить резерв
 adt-ai-bank-reserve = Резерв: { $amount } / { $capacity } ТГц
 adt-ai-bot-send = Отправить бота
