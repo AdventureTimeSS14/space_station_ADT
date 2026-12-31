@@ -70,3 +70,16 @@
   sprites:
   - sprite: ADT/Mobs/Customization/Resomi/resomi_parts.rsi
     state: fluff_head_up
+
+- type: marking
+  id: ADTEyeGlowResomi
+  bodyPart: Eyes
+  groupWhitelist: [Resomi]
+  coloring:
+    default:
+      type:
+        !type:EyeColoring
+  sprites:
+  - sprite: ADT/Mobs/Customization/Resomi/eyes.rsi
+    state: resomi
+  shader: unshaded

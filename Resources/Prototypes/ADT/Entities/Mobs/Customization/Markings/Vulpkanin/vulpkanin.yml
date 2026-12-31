@@ -148,11 +148,15 @@
 
 - type: marking
   id: ADTVulpkaninEyeGlow
-  bodyPart: LLeg
+  bodyPart: Eyes
   groupWhitelist: [Vulpkanin]
+  coloring:
+    default:
+      type:
+        !type:EyeColoring
   sprites:
-    - sprite: ADT/Mobs/Customization/Vulpkanin/vulpkanin_head.rsi
-      state: eyesglow
+    - sprite: Mobs/Species/Vulpkanin/parts.rsi
+      state: eyes
   shader: unshaded
 
 #- type: marking

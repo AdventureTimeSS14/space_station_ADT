@@ -71,3 +71,16 @@
   sprites:
   - sprite: ADT/Mobs/Customization/Frontier/animatedmarkings.rsi
     state: dionapollendust
+
+- type: marking
+  id: ADTEyeGlowDiona
+  bodyPart: Eyes
+  groupWhitelist: [Diona]
+  coloring:
+    default:
+      type:
+        !type:EyeColoring
+  sprites:
+  - sprite: Mobs/Customization/eyes.rsi
+    state: diona
+  shader: unshaded
