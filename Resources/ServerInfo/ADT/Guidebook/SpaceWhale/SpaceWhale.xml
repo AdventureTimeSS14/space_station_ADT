@@ -1,0 +1,14 @@
+<Document>
+  # Космический кит
+
+  Хищник дальнего космоса. Приплывает к тем, кто вылетел за пунктирную границу на радаре.
+
+  <Box>
+    <GuideEntityEmbed Entity="ADTSpaceLeviathan" Caption="" Scale="1.5"/>
+  </Box>
+
+  Пули почти не берут его панцирь. Нужен гарпун.
+
+  - [textlink="Охота" link="ADTSpaceWhaleFight"]
+  - [textlink="Добыча" link="ADTSpaceWhaleLoot"]
+</Document>

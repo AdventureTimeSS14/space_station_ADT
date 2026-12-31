@@ -1,0 +1,41 @@
+- type: constructionGraph
+  id: ADTWindowImpactShield
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: shield
+      steps:
+      - material: Plasteel
+        amount: 2
+      - material: ReinforcedGlass
+        amount: 2
+        doAfter: 4
+  - node: shield
+    entity: ADTWindowImpactShield
+    edges:
+    - to: start
+      completed:
+      - !type:GivePrototype
+        prototype: SheetRGlass1
+        amount: 2
+      - !type:GivePrototype
+        prototype: SheetPlasteel1
+        amount: 2
+      - !type:DeleteEntity {}
+      steps:
+      - tool: Welding
+        doAfter: 5
+      - tool: Screwing
+        doAfter: 2
+      - tool: Prying
+        doAfter: 3
+      - tool: Anchoring
+        doAfter: 1
+
+- type: construction
+  parent: BaseWindow
+  id: ADTWindowImpactShield
+  graph: ADTWindowImpactShield
+  startNode: start
+  targetNode: shield

@@ -410,7 +410,7 @@ public sealed partial class DockingSystem : SharedDockingSystem
     public bool CanDock(Entity<DockingComponent> dockA, Entity<DockingComponent> dockB)
     {
         if (dockA.Comp.DockedWith != null ||
-            dockB.Comp.DockedWith != null)
+            dockB.Comp.DockedWith != null || _vouchers.IsReserved(dockA, dockB) || _vouchers.IsReserved(dockB, dockA)) // ADT-Tweak
         {
             return false;
         }
