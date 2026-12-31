@@ -618,6 +618,11 @@
     interactSuccessSound:
       path: /Audio/Ambience/Objects/periodic_beep.ogg
   - type: Xenoborg
+  # ADT-Tweak-Start
+  - type: SquadJoinOnSpawn
+    squad: ADTSquadXenoborgs
+    scope: Global
+  # ADT-Tweak-End
   - type: BypassLock
     bypassDelay: 15 # We don't want people to easily be able to remove xenoborg brains.
   - type: EmpResistance

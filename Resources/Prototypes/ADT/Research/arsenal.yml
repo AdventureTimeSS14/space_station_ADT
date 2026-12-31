@@ -181,3 +181,16 @@
   position: 4,-1
   requiredTech:
   - ConcentratedLaserWeaponry
+
+- type: technology
+  id: ADTSecuritySquadTablet
+  name: research-technology-security-squad-tablet
+  icon:
+    sprite: ADT/Objects/Devices/secapartment.rsi
+    state: base
+  discipline: Arsenal
+  tier: 1
+  cost: 2500
+  recipeUnlocks:
+  - ADTSecApartmentTablet
+  position: -1,0

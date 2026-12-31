@@ -35,7 +35,7 @@
       - !type:PlaySoundBehavior
         sound:
           collection: MetalBreak
-      - !type:DumpRestockInventory
+      - !type:ADTDumpRestock # ADT-Tweak
 
 - type: entity
   parent: BaseVendingMachineRestock

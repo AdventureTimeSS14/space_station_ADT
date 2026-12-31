@@ -100,6 +100,15 @@
       Stomach: ADTOrganDraskStomach
       Liver: ADTOrganDraskLiver
       Kidneys: ADTOrganDraskKidneys
+      ADTHeartSecond: ADTOrganDraskHeart
+      ADTHeartThird: ADTOrganDraskHeart
+    relationships:
+      Torso: [Head, ArmLeft, ArmRight, LegLeft, LegRight, Appendix, Lungs, Stomach, Liver, Kidneys]
+      Head: [Brain, Heart, ADTHeartSecond, ADTHeartThird, Eyes, Tongue, Ears]
+      ArmLeft: [HandLeft]
+      ArmRight: [HandRight]
+      LegLeft: [FootLeft]
+      LegRight: [FootRight]
   - type: HumanoidProfile
     species: DraskSpecies
   - type: Inventory
@@ -120,6 +129,31 @@
   components:
   - type: ADTBones
     fragility: 0.8
+  - type: ADTSurgicalAnatomy
+    cavities:
+      Heart: Head
+    organCounts:
+      Heart: 3
+  - type: ADTHeartCluster
+    category: Heart
+    loads:
+      2:
+        speedModifier: 0.75
+        wear: 0.4
+        wearLimit: 0.45
+        damage:
+          types:
+            Asphyxiation: 2
+        symptomChance: 0.05
+        popup: adt-heart-cluster-two
+      1:
+        speedModifier: 0.55
+        wear: 0.5
+        damage:
+          types:
+            Asphyxiation: 3.5
+        symptomChance: 0.2
+        popup: adt-heart-cluster-one
   - type: Strength
     baseLevel: ADTStrengthIdeal
     femaleBaseLevel: ADTStrengthIdeal
@@ -168,7 +202,6 @@
     damage: 10
   - type: Bloodstream
     damageBleedModifiers: BloodlossDrask
-    bloodRefreshAmount: 1
     bleedReductionAmount: 0.1
     bloodlossThreshold: 0.80
     maxBleedAmount: 16
@@ -256,9 +289,6 @@
     - FootstepSound
     - DoorBumpOpener
     - AnomalyHost
-  - type: NightVision
-    innate: true
-    effectPrototype: ADTEffectNightVisionLow
 
 - type: entity
   parent: OrganBaseOrganic
@@ -371,6 +401,13 @@
 - type: entity
   parent: [ OrganBaseHeart, ADTOrganDraskInternal, ADTOrganDraskMetabolizer ]
   id: ADTOrganDraskHeart
+  name: drask heart
+  description: One of the three hearts of a drask.
+  components:
+  - type: OrganHealth
+    maxDamage: 40
+  - type: OrganTraits
+    bloodRefresh: 1
 
 - type: entity
   parent: [ OrganBaseStomach, ADTOrganDraskInternal, ADTOrganDraskMetabolizer ]
@@ -390,6 +427,11 @@
   id: ADTOrganDraskEyes
   suffix: drask
   components:
+  - type: OrganGrantComponents
+    components:
+    - type: NightVision
+      innate: true
+      effectPrototype: ADTEffectNightVisionLow
   - type: VisualOrgan
     data:
       sprite: ADT/Mobs/Species/Drask/parts.rsi

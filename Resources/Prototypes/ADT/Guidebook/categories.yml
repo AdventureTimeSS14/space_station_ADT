@@ -122,6 +122,7 @@
   entries:
   - CargoBounties
   - Salvage
+  - ADTSpaceWhale
   - Cargo
 
 - type: adtGuidebookCategory

@@ -1,0 +1,55 @@
+- type: entity
+  id: ADTWindowImpactShield
+  parent: PlastitaniumWindowSquareBase
+  name: impact window
+  description: Takes the hit, but lets harpoons through.
+  components:
+  - type: Sprite
+    sprite: ADT/Structures/Windows/impact_window.rsi
+  - type: Icon
+    sprite: ADT/Structures/Windows/impact_window.rsi
+    state: full
+  - type: IconSmooth
+    base: swindow
+  - type: ADTImpactShield
+    radius: 1
+    depth: 3
+    damageFactor: 0.5
+    passProjectiles:
+      tags:
+      - ADTSpaceHarpoon
+  - type: Construction
+    graph: ADTWindowImpactShield
+    node: shield
+  - type: Repairable
+    fuelCost: 15
+    doAfterDelay: 3
+  - type: Damageable
+    damageModifierSet: RGlass
+  - type: Injurable
+    damageContainer: StructuralInorganic
+  - type: DamageVisuals
+    thresholds: [5, 10, 20]
+    damageDivisor: 20
+    trackAllDamage: true
+    damageOverlay:
+      sprite: Structures/Windows/cracks.rsi
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 500
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: WindowShatter
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          ShardGlassReinforced:
+            min: 1
+            max: 2
+          PartRodMetal:
+            min: 1
+            max: 2
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]

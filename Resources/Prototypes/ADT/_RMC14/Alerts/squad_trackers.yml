@@ -1,0 +1,141 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 RMC-14, https://github.com/RMC-14/RMC-14
+
+- type: alertCategory
+  id: SquadTracker
+
+- type: alert
+  abstract: true
+  id: BaseSquadTracker
+  category: SquadTracker
+  clickEvent: !type:SquadLeaderTrackerClickedEvent
+  name: alerts-squad-tracker-name
+  description: alerts-squad-tracker-desc
+  minSeverity: 0
+  maxSeverity: 9
+  icons: []
+
+- type: alert
+  parent: BaseSquadTracker
+  id: SquadTrackerERT
+  icons:
+  - sprite: /Textures/ADT/_RMC14/Interface/Alerts/squad_tracker.rsi
+    state: ert-off
+  - sprite: /Textures/ADT/_RMC14/Interface/Alerts/squad_tracker.rsi
+    state: ert-center
+  - sprite: /Textures/ADT/_RMC14/Interface/Alerts/squad_tracker.rsi
+    state: ert-south
+  - sprite: /Textures/ADT/_RMC14/Interface/Alerts/squad_tracker.rsi
+    state: ert-southeast
+  - sprite: /Textures/ADT/_RMC14/Interface/Alerts/squad_tracker.rsi
+    state: ert-east
+  - sprite: /Textures/ADT/_RMC14/Interface/Alerts/squad_tracker.rsi
+    state: ert-northeast
+  - sprite: /Textures/ADT/_RMC14/Interface/Alerts/squad_tracker.rsi
+    state: ert-north
+  - sprite: /Textures/ADT/_RMC14/Interface/Alerts/squad_tracker.rsi
+    state: ert-northwest
+  - sprite: /Textures/ADT/_RMC14/Interface/Alerts/squad_tracker.rsi
+    state: ert-west
+  - sprite: /Textures/ADT/_RMC14/Interface/Alerts/squad_tracker.rsi
+    state: ert-southwest
+
+- type: alert
+  parent: BaseSquadTracker
+  id: SquadTrackerDeathSquad
+  icons:
+  - sprite: /Textures/ADT/_RMC14/Interface/Alerts/squad_tracker.rsi
+    state: deathsquad-off
+  - sprite: /Textures/ADT/_RMC14/Interface/Alerts/squad_tracker.rsi
+    state: deathsquad-center
+  - sprite: /Textures/ADT/_RMC14/Interface/Alerts/squad_tracker.rsi
+    state: deathsquad-south
+  - sprite: /Textures/ADT/_RMC14/Interface/Alerts/squad_tracker.rsi
+    state: deathsquad-southeast
+  - sprite: /Textures/ADT/_RMC14/Interface/Alerts/squad_tracker.rsi
+    state: deathsquad-east
+  - sprite: /Textures/ADT/_RMC14/Interface/Alerts/squad_tracker.rsi
+    state: deathsquad-northeast
+  - sprite: /Textures/ADT/_RMC14/Interface/Alerts/squad_tracker.rsi
+    state: deathsquad-north
+  - sprite: /Textures/ADT/_RMC14/Interface/Alerts/squad_tracker.rsi
+    state: deathsquad-northwest
+  - sprite: /Textures/ADT/_RMC14/Interface/Alerts/squad_tracker.rsi
+    state: deathsquad-west
+  - sprite: /Textures/ADT/_RMC14/Interface/Alerts/squad_tracker.rsi
+    state: deathsquad-southwest
+
+- type: alert
+  parent: BaseSquadTracker
+  id: SquadTrackerNukeops
+  icons:
+  - sprite: /Textures/ADT/_RMC14/Interface/Alerts/squad_tracker.rsi
+    state: nukeops-off
+  - sprite: /Textures/ADT/_RMC14/Interface/Alerts/squad_tracker.rsi
+    state: nukeops-center
+  - sprite: /Textures/ADT/_RMC14/Interface/Alerts/squad_tracker.rsi
+    state: nukeops-south
+  - sprite: /Textures/ADT/_RMC14/Interface/Alerts/squad_tracker.rsi
+    state: nukeops-southeast
+  - sprite: /Textures/ADT/_RMC14/Interface/Alerts/squad_tracker.rsi
+    state: nukeops-east
+  - sprite: /Textures/ADT/_RMC14/Interface/Alerts/squad_tracker.rsi
+    state: nukeops-northeast
+  - sprite: /Textures/ADT/_RMC14/Interface/Alerts/squad_tracker.rsi
+    state: nukeops-north
+  - sprite: /Textures/ADT/_RMC14/Interface/Alerts/squad_tracker.rsi
+    state: nukeops-northwest
+  - sprite: /Textures/ADT/_RMC14/Interface/Alerts/squad_tracker.rsi
+    state: nukeops-west
+  - sprite: /Textures/ADT/_RMC14/Interface/Alerts/squad_tracker.rsi
+    state: nukeops-southwest
+
+- type: alert
+  parent: BaseSquadTracker
+  id: SquadTrackerXenoborgs
+  icons:
+  - sprite: /Textures/ADT/_RMC14/Interface/Alerts/squad_tracker.rsi
+    state: xenoborgs-off
+  - sprite: /Textures/ADT/_RMC14/Interface/Alerts/squad_tracker.rsi
+    state: xenoborgs-center
+  - sprite: /Textures/ADT/_RMC14/Interface/Alerts/squad_tracker.rsi
+    state: xenoborgs-south
+  - sprite: /Textures/ADT/_RMC14/Interface/Alerts/squad_tracker.rsi
+    state: xenoborgs-southeast
+  - sprite: /Textures/ADT/_RMC14/Interface/Alerts/squad_tracker.rsi
+    state: xenoborgs-east
+  - sprite: /Textures/ADT/_RMC14/Interface/Alerts/squad_tracker.rsi
+    state: xenoborgs-northeast
+  - sprite: /Textures/ADT/_RMC14/Interface/Alerts/squad_tracker.rsi
+    state: xenoborgs-north
+  - sprite: /Textures/ADT/_RMC14/Interface/Alerts/squad_tracker.rsi
+    state: xenoborgs-northwest
+  - sprite: /Textures/ADT/_RMC14/Interface/Alerts/squad_tracker.rsi
+    state: xenoborgs-west
+  - sprite: /Textures/ADT/_RMC14/Interface/Alerts/squad_tracker.rsi
+    state: xenoborgs-southwest
+
+- type: alert
+  parent: BaseSquadTracker
+  id: SquadTrackerDragon
+  icons:
+  - sprite: /Textures/ADT/_RMC14/Interface/Alerts/squad_tracker.rsi
+    state: dragon-off
+  - sprite: /Textures/ADT/_RMC14/Interface/Alerts/squad_tracker.rsi
+    state: dragon-center
+  - sprite: /Textures/ADT/_RMC14/Interface/Alerts/squad_tracker.rsi
+    state: dragon-south
+  - sprite: /Textures/ADT/_RMC14/Interface/Alerts/squad_tracker.rsi
+    state: dragon-southeast
+  - sprite: /Textures/ADT/_RMC14/Interface/Alerts/squad_tracker.rsi
+    state: dragon-east
+  - sprite: /Textures/ADT/_RMC14/Interface/Alerts/squad_tracker.rsi
+    state: dragon-northeast
+  - sprite: /Textures/ADT/_RMC14/Interface/Alerts/squad_tracker.rsi
+    state: dragon-north
+  - sprite: /Textures/ADT/_RMC14/Interface/Alerts/squad_tracker.rsi
+    state: dragon-northwest
+  - sprite: /Textures/ADT/_RMC14/Interface/Alerts/squad_tracker.rsi
+    state: dragon-west
+  - sprite: /Textures/ADT/_RMC14/Interface/Alerts/squad_tracker.rsi
+    state: dragon-southwest

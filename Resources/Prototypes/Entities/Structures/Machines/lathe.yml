@@ -262,7 +262,7 @@
     - ADTPKAPack
     - ADTServiceHydroponics
     - ADTAdvancedMedicalMiscPack
-    - ADTAdvancedSurgeryPack
+    - ADTBasicSurgeryPack
     - ADTLaserSurgeryPack
     - ADTTranslatorPack
     - ADTXenoTranslatorPack
@@ -526,6 +526,7 @@
     - SecurityWeapons
     - SecurityDisablers
     # ADT-tweak-start
+    - ADTSecurityDevicesPack
     - ADTMagazineUraniumPack
     - ADTAttachmentPack
     - ADT40mmGrenadePack
@@ -617,7 +618,7 @@
     - SurgeryStatic # ADT-Tweak
     #ADT-Tweak Start
     - ADTAdvancedMedicalMiscPack
-    - ADTAdvancedSurgeryPack
+    - ADTBasicSurgeryPack
     - ADTLaserSurgeryPack
     - ADTAdvancedMedicalCarePack
     - ADTCryoTech

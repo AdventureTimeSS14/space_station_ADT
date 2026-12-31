@@ -160,6 +160,12 @@
     mindRole: MindRoleMothershipCore
     briefingText: mothership-welcome
   - type: MothershipCore
+  # ADT-Tweak-Start
+  - type: SquadJoinOnSpawn
+    squad: ADTSquadXenoborgs
+    leader: true
+    scope: Global
+  # ADT-Tweak-End
   - type: Tag
     tags:
     - SiliconEmotes

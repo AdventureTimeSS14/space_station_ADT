@@ -51,6 +51,9 @@
     - IPC
     - DraskSpecies # ADT-Tweak-end
   components:
+    - type: SquadJoinOnSpawn
+      squad: ADTSquadERT
+      leader: true
     - type: GhostRole
       name: ghost-role-information-ert-leader-name
       description: ghost-role-information-ert-leader-description
@@ -150,6 +153,9 @@
     - IPC
     - DraskSpecies # ADT-Tweak-end
   components:
+    - type: SquadJoinOnSpawn
+      squad: ADTSquadERT
+      leader: false
     - type: GhostRole
       name: ghost-role-information-ert-janitor-name
       description: ghost-role-information-ert-janitor-description
@@ -260,6 +266,9 @@
     - IPC
     - DraskSpecies # ADT-Tweak-end
   components:
+    - type: SquadJoinOnSpawn
+      squad: ADTSquadERT
+      leader: false
     - type: GhostRole
       name: ghost-role-information-ert-engineer-name
       description: ghost-role-information-ert-engineer-description
@@ -370,6 +379,9 @@
     - DraskSpecies # ADT-Tweak-end
   parent: ADTERTLeader
   components:
+    - type: SquadJoinOnSpawn
+      squad: ADTSquadERT
+      leader: false
     - type: GhostRole
       name: ghost-role-information-ert-security-name
       description: ghost-role-information-ert-security-description
@@ -476,6 +488,9 @@
     - IPC
     - DraskSpecies # ADT-Tweak-end
   components:
+    - type: SquadJoinOnSpawn
+      squad: ADTSquadERT
+      leader: false
     - type: GhostRole
       name: ghost-role-information-ert-medical-name
       description: ghost-role-information-ert-medical-description
@@ -581,6 +596,9 @@
     - DraskSpecies # ADT-Tweak-end
   id: ADTCmndCBURNAgent
   components:
+    - type: SquadJoinOnSpawn
+      squad: ADTSquadERT
+      leader: true
     - type: MindShield
     - type: ADTVirusImmune
       absolute: true

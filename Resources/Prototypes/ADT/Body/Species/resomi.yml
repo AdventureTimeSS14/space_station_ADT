@@ -298,19 +298,12 @@
       Say: 12
       WhisperClear: 4
       WhisperMuffled: 7
-  - type: ResomiAccent
-  - type: FlashModifier
-    modifier: 2
   - type: Vocal
     emoteSounds: MaleResomi
   - type: LanguageSpeaker
     languages:
       GalacticCommon: Speak
       Scratches: Speak
-  - type: NightVision
-    innate: true
-    shader: ADTModernNightVisionShader
-    effectPrototype: ADTEffectNightVisionLow
 
 - type: entity
   parent: OrganBaseOrganic
@@ -408,6 +401,10 @@
 - type: entity
   parent: [ OrganBaseTongue, ADTOrganResomiInternal ]
   id: ADTOrganResomiTongue
+  components:
+  - type: OrganGrantComponents
+    components:
+    - type: ResomiAccent
 
 - type: entity
   parent: [ OrganBaseAppendix, ADTOrganResomiInternal ]
@@ -441,6 +438,14 @@
   parent: [ ADTOrganResomiVisual, OrganBaseEyes, ADTOrganResomiInternal ]
   id: ADTOrganResomiEyes
   components:
+  - type: OrganGrantComponents
+    components:
+    - type: NightVision
+      innate: true
+      shader: ADTModernNightVisionShader
+      effectPrototype: ADTEffectNightVisionLow
+    - type: FlashModifier
+      modifier: 2
   - type: VisualOrgan
     data:
       sprite: ADT/Mobs/Customization/Resomi/eyes.rsi

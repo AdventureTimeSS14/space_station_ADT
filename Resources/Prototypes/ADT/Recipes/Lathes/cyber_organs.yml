@@ -73,6 +73,8 @@
 - type: latheRecipe
   id: ADTLaserScalpel
   result: ADTLaserScalpel
+  categories:
+  - Tools
   completetime: 4
   materials:
     Steel: 500
@@ -83,6 +85,8 @@
 - type: latheRecipe
   id: ADTMechanicalPinches
   result: ADTMechanicalPinches
+  categories:
+  - Tools
   completetime: 4
   materials:
     Steel: 500
@@ -93,6 +97,8 @@
 - type: latheRecipe
   id: ADTSearingTool
   result: ADTSearingTool
+  categories:
+  - Tools
   completetime: 4
   materials:
     Steel: 500

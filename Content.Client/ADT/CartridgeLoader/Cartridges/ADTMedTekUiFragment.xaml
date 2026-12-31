@@ -1,0 +1,15 @@
+<cartridges:ADTMedTekUiFragment xmlns="https://spacestation14.io"
+                                xmlns:cartridges="clr-namespace:Content.Client.ADT.CartridgeLoader.Cartridges"
+                                xmlns:ui="clr-namespace:Content.Client.HealthAnalyzer.UI"
+                                Orientation="Vertical"
+                                HorizontalExpand="True"
+                                VerticalExpand="True">
+    <ScrollContainer Margin="8 5"
+                     HScrollEnabled="False"
+                     HorizontalExpand="True"
+                     VerticalExpand="True">
+        <ui:HealthAnalyzerControl Name="HealthAnalyzer"
+                                  HorizontalExpand="True"
+                                  Margin="0 0 5 0"/>
+    </ScrollContainer>
+</cartridges:ADTMedTekUiFragment>

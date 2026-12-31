@@ -45,7 +45,7 @@ public sealed class SurgeryConsoleState : BoundUserInterfaceState
 }
 
 [Serializable, NetSerializable]
-public sealed record SurgeryConsoleOrgan(string Category, float Damage, OrganStage Stage, bool Robotic, bool Missing);
+public sealed record SurgeryConsoleOrgan(string Category, float Damage, OrganStage Stage, bool Robotic, bool Missing, float Rejection = 0f, string? Name = null);
 
 [Serializable, NetSerializable]
 public sealed class SurgeryConsoleToggleAlertsMessage : BoundUserInterfaceMessage

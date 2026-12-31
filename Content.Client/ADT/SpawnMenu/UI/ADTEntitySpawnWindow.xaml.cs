@@ -83,6 +83,21 @@ public sealed partial class ADTEntitySpawnWindow : DefaultWindow
         DetailsScroll.Visible = visible;
     }
 
+    public void SetDeliveryVisible(bool visible)
+    {
+        if (Delivery.Visible == visible)
+            return;
+
+        DeliveryButton.Pressed = visible;
+        Delivery.Visible = visible;
+        PlacementBar.Visible = !visible;
+        RotationLabel.Visible = !visible;
+        SetWidth += visible ? Delivery.SetWidth : -Delivery.SetWidth;
+
+        if (!visible)
+            Delivery.ClearCargo();
+    }
+
     public void SetItems(IReadOnlyList<ADTSpawnListItem> items, int prototypeCount)
     {
         _items = items;
@@ -250,7 +265,7 @@ public sealed partial class ADTEntitySpawnWindow : DefaultWindow
         button.ActualButton.Pressed = item.Contains(SelectedPrototype);
         button.ActualButton.OnToggled += args =>
         {
-            OnPrototypeSelected?.Invoke(args.Pressed ? button.Item.Representative.Prototype : null);
+            OnPrototypeSelected?.Invoke(args.Pressed || Delivery.Visible ? button.Item.Representative.Prototype : null);
         };
         button.OnTagPressed += (raw, normalized) => OnTagToggled?.Invoke(raw, normalized, true);
 

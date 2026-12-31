@@ -190,16 +190,16 @@
         Heat: 2.5 # Per second, scales with temperature & other constants
   - type: Wagging
     action: ActionToggleWaggingVulpkanin
-  - type: JumpAbility
-    action: ActionVulpkaninGravityJump
-    canCollide: true
-    jumpDistance: 3
-    jumpSound:
+  # ADT-Tweak-Start
+  - type: ADTTargetedLeap
+    maxDistance: 3
+    sound:
       path: /Audio/Weapons/punchmiss.ogg
       params:
         pitch: 1.33
         volume: -5
         variation: 0.05
+  # ADT-Tweak-End
   - type: Bloodstream
     bloodReferenceSolution:
       reagents:
@@ -221,9 +221,6 @@
     - DoorBumpOpener
     - AnomalyHost
     - ADTDogEmotes
-  - type: NightVision
-    innate: true
-    effectPrototype: ADTEffectNightVisionMedium
   # ADT-Tweak: End
 
 
@@ -332,6 +329,15 @@
 - type: entity
   parent: [ OrganVulpkaninVisual, OrganBaseEyes, OrganVulpkaninInternal ]
   id: OrganVulpkaninEyes
+  components:
+  # ADT-Tweak-Start
+  - type: OrganGrantComponents
+    components:
+    - type: NightVision
+      innate: true
+      shader: ADTModernNightVisionShaderMedium
+      effectPrototype: ADTEffectNightVisionMedium
+  # ADT-Tweak-End
 
 - type: entity
   parent: [ OrganBaseTongue, OrganVulpkaninInternal ]

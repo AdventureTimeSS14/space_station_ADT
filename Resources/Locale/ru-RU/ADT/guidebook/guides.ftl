@@ -20,6 +20,7 @@ guide-entry-other-recipes = Другое
 guide-entry-secret-recipes = Секретное
 guide-entry-medication = Медицина
 guide-entry-adt-surgery = Хирургия
+guide-entry-adt-pathologist = Патологоанатом
 guide-entry-adt-surgery-operations = Операции
 guide-entry-adt-surgery-trauma = Травмы
 guide-entry-adt-surgery-organs = Органы и кибернетика

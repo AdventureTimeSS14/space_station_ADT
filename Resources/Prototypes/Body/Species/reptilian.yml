@@ -140,7 +140,7 @@
     spawned:
     - id: FoodMeatLizard
       amount: 5
-  - type: LizardAccent
+#  - type: LizardAccent # ADT-Tweak
   - type: Speech
     speechSounds: Lizard
     speechVerb: Reptilian
@@ -330,6 +330,12 @@
 - type: entity
   parent: [ OrganBaseTongue, OrganReptilianInternal ]
   id: OrganReptilianTongue
+  components:
+  # ADT-Tweak-Start
+  - type: OrganGrantComponents
+    components:
+    - type: LizardAccent
+  # ADT-Tweak-End
 
 - type: entity
   parent: [ OrganBaseAppendix, OrganReptilianInternal ] # ADT-Tweak: remove OrganSpriteHumanInternal

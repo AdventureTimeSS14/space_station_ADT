@@ -1,0 +1,252 @@
+- type: surgeryEdgePackage
+  id: SurgeryPackageChestCore
+  edges:
+  - id: RemoveCore
+    target: ChestOpen
+    label: surgery-edge-chest-remove-core-label
+    conditions:
+      - !type:OrganCavityCondition
+        organId: Brain
+        cavity: Chest
+        standard: false
+      - !type:OrganPresentCondition
+        organId: Brain
+    steps:
+      - name: surgery-edge-chest-remove-core-label
+        quality: OrganManipulation
+        successChance: 0.65
+        duration: 4
+        sound:
+          path: /Audio/ADT/Medical/Surgery/organ1.ogg
+        effects:
+          - !type:DamageEffect
+            damage:
+              types:
+                Bloodloss: 1
+    effects:
+      - !type:RemoveOrganEffect
+        organId: Brain
+  - id: InsertCore
+    target: ChestOpen
+    label: surgery-edge-chest-insert-core-label
+    conditions:
+      - !type:OrganCavityCondition
+        organId: Brain
+        cavity: Chest
+        standard: false
+      - !type:OrganPresentCondition
+        organId: Brain
+        inverted: true
+    steps:
+      - name: surgery-edge-chest-insert-core-label
+        organ: Brain
+        successChance: 0.75
+        duration: 4
+        sound:
+          path: /Audio/ADT/Medical/Surgery/organ1.ogg
+    effects:
+      - !type:InsertOrganEffect
+        organId: Brain
+  - id: ExtractMindShield
+    label: surgery-edge-head-extract-mindshield-label
+    target: ChestOpen
+    conditions:
+      - !type:OrganCavityCondition
+        organId: Brain
+        cavity: Chest
+        standard: false
+      - !type:HasImplantCondition
+        include: [ MindShieldImplant, FakeMindShieldImplant ]
+    steps:
+      - name: surgery-edge-head-extract-mindshield-label
+        quality: OrganManipulation
+        successChance: 0.65
+        duration: 6.4
+        sound:
+          path: /Audio/ADT/Medical/Surgery/hemostat1.ogg
+        failureEffects:
+          - !type:DamageEffect
+            damage:
+              types:
+                Piercing: 3
+                Bloodloss: 2
+        effects:
+          - !type:DamageEffect
+            damage:
+              types:
+                Bloodloss: 1
+    effects:
+      - !type:ExtractImplantEffect
+        include: [ MindShieldImplant, FakeMindShieldImplant ]
+  - id: RepairCore
+    target: ChestOpen
+    label: surgery-edge-repair-core-label
+    conditions:
+    - !type:OrganCavityCondition
+      organId: Brain
+      cavity: Chest
+      standard: false
+    - !type:OrganDamagedCondition
+      organId: Brain
+      minDamagePercent: 0.2
+      repeatable: false
+    - !type:OrganKindCondition
+      organId: Brain
+      kind: Organic
+    steps:
+    - name: surgery-step-repair-core-1
+      quality: Incision
+      successChance: 0.7
+      duration: 5
+      sound:
+        path: /Audio/ADT/Medical/Surgery/scalpel1.ogg
+      failureEffects:
+      - !type:DamageOrganEffect
+        organId: Brain
+        amount: 7.5
+    - name: surgery-step-repair-core-2
+      quality: Clamping
+      successChance: 0.7
+      duration: 5
+      sound:
+        path: /Audio/ADT/Medical/Surgery/hemostat1.ogg
+      failureEffects:
+      - !type:DamageOrganEffect
+        organId: Brain
+        amount: 7.5
+    effects:
+    - !type:RepairOrganEffect
+      organId: Brain
+      healTo: 0.2
+
+- type: surgeryEdgePackage
+  id: SurgeryPackageHeadHeart
+  edges:
+  - id: RemoveHeart
+    target: SkullOpen
+    label: surgery-edge-chest-remove-heart-label
+    conditions:
+      - !type:OrganCavityCondition
+        organId: Heart
+        cavity: Head
+        standard: false
+      - !type:OrganPresentCondition
+        organId: Heart
+    steps:
+      - name: surgery-edge-chest-remove-heart-label
+        quality: OrganManipulation
+        successChance: 0.65
+        failureEffects:
+          - !type:DamageOrganEffect
+            organId: Heart
+            amount: 10
+        duration: 4
+        sound:
+          path: /Audio/ADT/Medical/Surgery/organ1.ogg
+        effects:
+          - !type:DamageEffect
+            damage:
+              types:
+                Bloodloss: 1
+    effects:
+      - !type:RemoveOrganEffect
+        organId: Heart
+  - id: InsertHeart
+    target: SkullOpen
+    label: surgery-edge-chest-insert-heart-label
+    conditions:
+      - !type:OrganCavityCondition
+        organId: Heart
+        cavity: Head
+        standard: false
+      - !type:OrganPresentCondition
+        organId: Heart
+        full: true
+        inverted: true
+    steps:
+      - name: surgery-edge-chest-insert-heart-label
+        organ: Heart
+        successChance: 0.75
+        duration: 4
+        sound:
+          path: /Audio/ADT/Medical/Surgery/organ1.ogg
+    effects:
+      - !type:InsertOrganEffect
+        organId: Heart
+  - id: RepairHeart
+    target: SkullOpen
+    label: surgery-edge-repair-heart-label
+    conditions:
+    - !type:OrganCavityCondition
+      organId: Heart
+      cavity: Head
+      standard: false
+    - !type:OrganDamagedCondition
+      organId: Heart
+      minDamagePercent: 0.2
+      repeatable: false
+    - !type:OrganKindCondition
+      organId: Heart
+      kind: Organic
+    steps:
+    - name: surgery-step-repair-heart-1
+      quality: Clamping
+      successChance: 0.8
+      duration: 4.5
+      sound:
+        path: /Audio/ADT/Medical/Surgery/hemostat1.ogg
+      failureEffects:
+      - !type:DamageOrganEffect
+        organId: Heart
+        amount: 10
+    - name: surgery-step-repair-heart-2
+      quality: Cautery
+      successChance: 0.85
+      duration: 4.5
+      sound:
+        path: /Audio/ADT/Medical/Surgery/cautery2.ogg
+      failureEffects:
+      - !type:DamageOrganEffect
+        organId: Heart
+        amount: 10
+    effects:
+    - !type:RepairOrganEffect
+      organId: Heart
+      healTo: 0.2
+  - id: RepairHeartMechanic
+    target: SkullOpen
+    label: surgery-edge-repair-heart-mechanic-label
+    conditions:
+    - !type:OrganCavityCondition
+      organId: Heart
+      cavity: Head
+      standard: false
+    - !type:OrganDamagedCondition
+      organId: Heart
+      minStage: Bruised
+    - !type:OrganKindCondition
+      organId: Heart
+      kind: Robotic
+    steps:
+    - name: surgery-step-repair-heart-mechanic-1
+      quality: Screwdriving
+      successChance: 0.85
+      duration: 3
+      sound:
+        path: /Audio/Items/screwdriver.ogg
+      failureEffects:
+      - !type:DamageOrganEffect
+        organId: Heart
+        amount: 10
+    - name: surgery-step-repair-heart-mechanic-2
+      quality: Pulsing
+      successChance: 0.85
+      duration: 3
+      failureEffects:
+      - !type:DamageOrganEffect
+        organId: Heart
+        amount: 10
+    effects:
+    - !type:RepairOrganEffect
+      organId: Heart
+      healTo: 0.1

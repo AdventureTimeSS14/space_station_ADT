@@ -21,8 +21,6 @@ public sealed class ADTBlastSystem : EntitySystem
     private const float LightTileIntensity = 2f;
     private const float HeavyTileIntensity = 6f;
 
-    private readonly HashSet<Entity<ADTMineralComponent>> _minerals = new();
-
     public void Explode(MapCoordinates coords, ADTBlastRadii explosion, EntityUid? cause)
     {
         var maxRange = explosion.MaxRange;
@@ -37,10 +35,10 @@ public sealed class ADTBlastSystem : EntitySystem
 
     private void ActMinerals(MapCoordinates coords, ADTBlastRadii explosion)
     {
-        _minerals.Clear();
-        _lookup.GetEntitiesInRange(coords, explosion.MaxRange + 0.5f, _minerals, LookupFlags.Static);
+        var minerals = new HashSet<Entity<ADTMineralComponent>>();
+        _lookup.GetEntitiesInRange(coords, explosion.MaxRange + 0.5f, minerals, LookupFlags.Static);
 
-        foreach (var mineral in _minerals)
+        foreach (var mineral in minerals)
         {
             if (TerminatingOrDeleted(mineral))
                 continue;

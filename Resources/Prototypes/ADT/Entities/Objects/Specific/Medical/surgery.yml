@@ -118,7 +118,7 @@
     - state: icon
       map: [ "enum.ToggleableVisuals.Layer" ]
   - type: Item
-    size: Normal
+    size: Small
     heldPrefix: off
   - type: Appearance
   - type: GenericVisualizer

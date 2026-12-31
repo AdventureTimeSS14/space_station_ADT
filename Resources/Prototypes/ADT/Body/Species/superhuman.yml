@@ -292,7 +292,6 @@
     bloodlossHealDamage:
       types:
         Bloodloss: -1
-    bloodRefreshAmount: 1
     bleedReductionAmount: 1
     damageBleedModifiers: ADTBloodlossSuperHuman
   - type: Destructible
@@ -595,6 +594,9 @@
 - type: entity
   parent: [ OrganBaseHeart, ADTOrganSuperHumanInternal, ADTOrganSuperHumanMetabolizer ]
   id: ADTOrganSuperHumanHeart
+  components:
+  - type: OrganTraits
+    bloodRefresh: 1
 
 - type: entity
   parent: [ OrganBaseStomach, ADTOrganSuperHumanInternal, ADTOrganSuperHumanMetabolizer ]

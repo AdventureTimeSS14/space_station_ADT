@@ -1,4 +1,5 @@
 using Content.Shared.Access.Components;
+using Content.Shared.ADT.StatusIcon;
 using Content.Shared.Hands;
 using Content.Shared.Inventory.Events;
 using Content.Shared.PDA;
@@ -60,6 +61,7 @@ public abstract partial class SharedJobStatusSystem : EntitySystem
         ent.Comp.JobStatusIcon = iconId;
         ent.Comp.IsCrew = ProtoMan.Index(iconId).IsCrewJob;
         Dirty(ent);
+        RaiseLocalEvent(ent.Owner, new JobStatusUpdatedEvent()); // ADT-Tweak
     }
 
     /// <summary>

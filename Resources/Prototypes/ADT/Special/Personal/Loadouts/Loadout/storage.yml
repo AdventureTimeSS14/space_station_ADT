@@ -117,3 +117,17 @@
   storage:
     back:
     - ADTClothingNeckAtmosianMantleShoulder
+
+- type: loadout
+  sponsorOnly: true
+  id: ADTClothingOuterWhiteCoatSharpteeth
+  storage:
+    back:
+    - ADTClothingOuterWhiteCoatSharpteeth
+
+- type: loadout
+  sponsorOnly: true
+  id: ADTClothingOuterRedCoatSharpteeth
+  storage:
+    back:
+    - ADTClothingOuterRedCoatSharpteeth

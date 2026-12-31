@@ -21,8 +21,9 @@
 
 - [icon src="JobIconCaptain" tooltip="Капитан" size=20] Капитан
 - [icon src="JobIconADTBlueShieldOfficer" tooltip="Офицер «Синий щит»" size=20] Офицер «Синий щит»
-- [icon src="JobIconShaftMiner" tooltip="Утилизатор" size=20] Утилизатор
-- [icon src="JobIconShaftMiner" tooltip="Шахтёр" size=20] Шахтёр
+- [icon src="JobIconResearchDirector" tooltip="Научный руководитель" size=20] Научный руководитель
+- [icon src="JobIconSeniorResearcher" tooltip="Доцент" size=20] Доцент
+- [icon src="JobIconRoboticist" tooltip="Робототехник" size=20] Робототехник
 
 ### Антагонисты
 

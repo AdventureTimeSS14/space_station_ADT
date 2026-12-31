@@ -76,15 +76,3 @@
   category: cargoproduct-category-name-fun
   cost: 3000
   group: market
-
-- type: cargoProduct
-  id: ADTCargoArenaConsole
-  corporation: ADTKosmologistika # временно
-  requiredReputationLevel: -3
-  icon:
-    sprite: ADT/Objects/Fun/ArenaConsole/box.rsi
-    state: box
-  product: ADTCrateArenaConsole
-  cost: 10000
-  category: cargoproduct-category-name-fun
-  group: market

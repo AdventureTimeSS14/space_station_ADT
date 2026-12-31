@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.Json;
+using Content.IntegrationTests.Fixtures;
 using Content.IntegrationTests.Pair;
 using Content.Server.ADT.PerfMetrics;
 using Content.Server.Administration.Managers;
@@ -11,7 +12,7 @@ using Content.Shared.ADT.PerfMetrics;
 namespace Content.IntegrationTests.Tests.ADT.PerfMetrics;
 
 [TestFixture]
-public sealed class PerfMetricsTest
+public sealed class PerfMetricsTest : GameTest
 {
     private const int CsvColumns = 32;
 
@@ -77,7 +78,7 @@ public sealed class PerfMetricsTest
     [Test]
     public async Task ReportsAreCollectedAndExported()
     {
-        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Connected = true });
+        var pair = Pair;
         var metrics = pair.Server.System<PerfMetricsSystem>();
 
         await pair.Server.WaitPost(() =>
@@ -119,14 +120,12 @@ public sealed class PerfMetricsTest
             pair.Server.CfgMan.SetCVar(ADTCCVars.PerfMetricsInterval, ADTCCVars.PerfMetricsInterval.DefaultValue);
             metrics.Clear();
         });
-
-        await pair.CleanReturnAsync();
     }
 
     [Test]
     public async Task InvalidReportsAreRejected()
     {
-        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Connected = true });
+        var pair = Pair;
         var metrics = pair.Server.System<PerfMetricsSystem>();
 
         await pair.Server.WaitPost(() =>
@@ -178,9 +177,53 @@ public sealed class PerfMetricsTest
             Assert.That(metrics.ClientRows.Any(r => !PerfMetricsSystem.IsSane(r.Report)), Is.False);
             pair.Server.CfgMan.SetCVar(ADTCCVars.PerfMetricsInterval, ADTCCVars.PerfMetricsInterval.DefaultValue);
         });
-        await pair.CleanReturnAsync();
     }
 
+    [Test]
+    public async Task OnlyHostCanUsePanel()
+    {
+        var pair = Pair;
+        var admin = pair.Server.ResolveDependency<IAdminManager>();
+        var euiManager = pair.Server.ResolveDependency<EuiManager>();
+
+        PerfMetricsEui? eui = null;
+        await pair.Server.WaitPost(() =>
+        {
+            var session = pair.Server.PlayerMan.Sessions.First();
+            Assert.That(PerfMetricsEui.CanUse(admin, session), Is.True, "Тестовый клиент должен быть хостом");
+            eui = new PerfMetricsEui();
+            euiManager.OpenEui(eui, session);
+        });
+        await pair.RunTicksSync(5);
+        Assert.That(eui!.IsShutDown, Is.False);
+
+        await pair.Server.WaitPost(() =>
+        {
+            var session = pair.Server.PlayerMan.Sessions.First();
+            admin.DeAdmin(session);
+            Assert.That(PerfMetricsEui.CanUse(admin, session), Is.False);
+        });
+        await pair.RunTicksSync(5);
+        Assert.That(eui.IsShutDown, Is.True, "Окно должно закрыться после потери прав");
+
+        PerfMetricsEui? second = null;
+        await pair.Server.WaitPost(() =>
+        {
+            var session = pair.Server.PlayerMan.Sessions.First();
+            second = new PerfMetricsEui();
+            euiManager.OpenEui(second, session);
+        });
+        await pair.RunTicksSync(5);
+        Assert.That(second!.IsShutDown, Is.True, "Окно не должно открываться без прав хоста");
+
+        await pair.Server.WaitPost(() => admin.ReAdmin(pair.Server.PlayerMan.Sessions.First()));
+        await pair.RunTicksSync(5);
+    }
+}
+
+[TestFixture]
+public sealed class PerfMetricsSanityTest
+{
     [Test]
     public void SanityCheckRejectsBrokenReports()
     {
@@ -220,47 +263,5 @@ public sealed class PerfMetricsTest
         {
             Assert.That(PerfMetricsSystem.IsSane(report), Is.False);
         }
-    }
-
-    [Test]
-    public async Task OnlyHostCanUsePanel()
-    {
-        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Connected = true });
-        var admin = pair.Server.ResolveDependency<IAdminManager>();
-        var euiManager = pair.Server.ResolveDependency<EuiManager>();
-
-        PerfMetricsEui? eui = null;
-        await pair.Server.WaitPost(() =>
-        {
-            var session = pair.Server.PlayerMan.Sessions.First();
-            Assert.That(PerfMetricsEui.CanUse(admin, session), Is.True, "Тестовый клиент должен быть хостом");
-            eui = new PerfMetricsEui();
-            euiManager.OpenEui(eui, session);
-        });
-        await pair.RunTicksSync(5);
-        Assert.That(eui!.IsShutDown, Is.False);
-
-        await pair.Server.WaitPost(() =>
-        {
-            var session = pair.Server.PlayerMan.Sessions.First();
-            admin.DeAdmin(session);
-            Assert.That(PerfMetricsEui.CanUse(admin, session), Is.False);
-        });
-        await pair.RunTicksSync(5);
-        Assert.That(eui.IsShutDown, Is.True, "Окно должно закрыться после потери прав");
-
-        PerfMetricsEui? second = null;
-        await pair.Server.WaitPost(() =>
-        {
-            var session = pair.Server.PlayerMan.Sessions.First();
-            second = new PerfMetricsEui();
-            euiManager.OpenEui(second, session);
-        });
-        await pair.RunTicksSync(5);
-        Assert.That(second!.IsShutDown, Is.True, "Окно не должно открываться без прав хоста");
-
-        await pair.Server.WaitPost(() => admin.ReAdmin(pair.Server.PlayerMan.Sessions.First()));
-        await pair.RunTicksSync(5);
-        await pair.CleanReturnAsync();
     }
 }

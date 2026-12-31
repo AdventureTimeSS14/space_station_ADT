@@ -27,7 +27,7 @@ public abstract class SharedMiningShopSystem : EntitySystem
         if (_net.IsClient)
             return;
 
-        if (!TryGetShopEntry(args.Entry, out var entry))
+        if (!TryGetShopEntry(args.Entry, out var entry) || vendor.Comp.SoldOut.Contains(entry.Id))
             return;
 
         if (entry.Price is { } price && price > 0)
@@ -41,6 +41,12 @@ public abstract class SharedMiningShopSystem : EntitySystem
 
         vendor.Comp.OrderList.Add(entry);
         Dirty(vendor);
+
+        OnBought(entry);
+    }
+
+    protected virtual void OnBought(MiningShopEntry entry)
+    {
     }
 
     private bool TryGetShopEntry(MiningShopEntry requested, [NotNullWhen(true)] out MiningShopEntry? entry)

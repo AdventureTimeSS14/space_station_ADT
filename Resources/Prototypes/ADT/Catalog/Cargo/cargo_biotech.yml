@@ -215,18 +215,6 @@
   group: market
 
 - type: cargoProduct
-  id: ADTBioTechMechPhazon
-  corporation: ADTBioTech
-  requiredReputationLevel: 3
-  icon:
-    sprite: Objects/Specific/Mech/mecha.rsi
-    state: phazon
-  product: ADTMechPhazonBattery
-  cost: 60000
-  category: cargoproduct-category-name-security
-  group: market
-
-- type: cargoProduct
   id: ADTBioTechMechDurand
   corporation: ADTBioTech
   requiredReputationLevel: 3
