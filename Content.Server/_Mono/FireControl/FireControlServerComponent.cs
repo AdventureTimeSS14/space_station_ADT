@@ -13,6 +13,9 @@ public sealed partial class FireControlServerComponent : Component
     public HashSet<EntityUid> Controlled = [];
 
     [ViewVariables]
+    public HashSet<EntityUid> Waiting = []; // LuaM: mounted weapons awaiting processing power
+
+    [ViewVariables]
     public HashSet<EntityUid> Consoles = [];
 
     [ViewVariables]

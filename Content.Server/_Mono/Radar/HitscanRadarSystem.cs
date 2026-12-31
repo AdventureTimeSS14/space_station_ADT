@@ -1,3 +1,4 @@
+using Content.Shared.Weapons.Hitscan.Systems;
 using System.Numerics;
 using Content.Shared._Mono.Weapons.Hitscan.Components;
 using Content.Shared.Weapons.Hitscan.Components;
@@ -15,7 +16,7 @@ public sealed partial class HitscanRadarSystem : EntitySystem
     {
         base.Initialize();
         // ADT-Tweak: the trace event has the origin, the fired event only knows what got hit
-        SubscribeLocalEvent<HitscanRadarSignatureComponent, HitscanTraceEvent>(OnHitscanTrace);
+        SubscribeLocalEvent<HitscanRadarSignatureComponent, HitscanTraceEvent>(OnHitscanTrace, before: [typeof(HitscanBasicRaycastSystem)]); // LuaM
         SubscribeLocalEvent<HitscanRadarSignatureComponent, HitscanRaycastFiredEvent>(OnHitscanRaycastFired);
     }
 
@@ -43,13 +44,9 @@ public sealed partial class HitscanRadarSystem : EntitySystem
 
     private void OnHitscanRaycastFired(Entity<HitscanRadarSignatureComponent> ent, ref HitscanRaycastFiredEvent ev)
     {
-        if (ev.Data.HitEntity is not { } hit || !TryComp<HitscanRadarComponent>(ent.Comp.RadarLine, out var line))
-            return;
-
-        // Cut the line at the hit, projected onto the beam
-        var dir = ev.Data.ShotDirection.Normalized();
-        var along = Vector2.Dot(_transform.GetWorldPosition(hit) - line.StartPosition, dir);
-        if (along > 0f)
-            line.EndPosition = line.StartPosition + dir * along;
+        // LuaM Start
+        if (ev.Data.HitPosition is { } endpoint && TryComp<HitscanRadarComponent>(ent.Comp.RadarLine, out var line))
+            line.EndPosition = endpoint;
+        // LuaM End
     }
 }

@@ -1,3 +1,5 @@
+using Content.Shared._Mono.Weapons.Hitscan.Components;
+using Content.Shared.Physics;
 using System.Numerics;
 using Content.Shared.Administration.Logs;
 using Content.Shared.Damage.Components;
@@ -16,6 +18,7 @@ namespace Content.Shared.Weapons.Hitscan.Systems;
 
 public sealed partial class HitscanBasicRaycastSystem : EntitySystem
 {
+    [Dependency] private RayCastSystem _rayCast = default!; // LuaM
     [Dependency] private SharedPhysicsSystem _physics = default!;
     [Dependency] private SharedContainerSystem _container = default!;
     [Dependency] private ISharedAdminLogManager _log = default!;
@@ -35,7 +38,14 @@ public sealed partial class HitscanBasicRaycastSystem : EntitySystem
         var shooter = args.Shooter ?? args.Gun;
         var mapCords = _transform.ToMapCoordinates(args.FromCoordinates);
         var ray = new CollisionRay(mapCords.Position, args.ShotDirection, (int) ent.Comp.CollisionMask);
-        var rayCastResults = _physics.IntersectRay(mapCords.MapId, ray, ent.Comp.MaxDistance, shooter, false);
+        // LuaM Start
+        var shipBeam = HasComp<HitscanRadarSignatureComponent>(ent);
+        var origin = shipBeam ? Transform(args.Gun).GridUid : null;
+        bool IgnoreSource(EntityUid uid) => uid == shooter || origin != null && Transform(uid).GridUid == origin;
+        var rayCastResults = shipBeam
+            ? _physics.IntersectRayWithPredicate(mapCords.MapId, ray, ent.Comp.MaxDistance, IgnoreSource, false)
+            : _physics.IntersectRay(mapCords.MapId, ray, ent.Comp.MaxDistance, shooter, false);
+        // LuaM End
 
         // ADT-Tweak BSA start, Adventure Space MIT
         if (HasComp<HitscanPierceComponent>(ent.Owner))
@@ -84,6 +94,26 @@ public sealed partial class HitscanBasicRaycastSystem : EntitySystem
                                                 || CompOrNull<RequireProjectileTargetComponent>(hit.HitEntity)?.Active != true);
 
         var distanceTried = result?.Distance ?? ent.Comp.MaxDistance;
+        // LuaM Start
+        // A hull fixture can extend past its grid bounds. Stopping the query at that fixture
+        // can exclude the grid and its shield from the broadphase search.
+        if (shipBeam && distanceTried > 0f)
+        {
+            var shield = _rayCast.CastRayClosest(mapCords.MapId, mapCords.Position,
+                args.ShotDirection * ent.Comp.MaxDistance, new QueryFilter
+                {
+                    MaskBits = (int) CollisionGroup.ShipShield,
+                    Flags = QueryFlags.Static | QueryFlags.Dynamic | QueryFlags.Sensors,
+                    IsIgnored = IgnoreSource,
+                });
+            if (shield.Hit && shield.Results[0].Fraction * ent.Comp.MaxDistance < distanceTried)
+            {
+                var hit = shield.Results[0];
+                distanceTried = ent.Comp.MaxDistance * hit.Fraction;
+                result = new RayCastResults(distanceTried, hit.Point, hit.Entity);
+            }
+        }
+        // LuaM End
 
         // Do visuals without an event. They should always happen and putting it on the attempt event is weird!
         // If more stuff gets added here, it should probably be turned into an event.
@@ -104,6 +134,7 @@ public sealed partial class HitscanBasicRaycastSystem : EntitySystem
             Hitscan = ent.Owner,
             Shooter = args.Shooter,
             HitEntity = result?.HitEntity,
+            HitPosition = result?.HitPos, // LuaM
         };
 
         var attemptEvent = new AttemptHitscanRaycastFiredEvent { Data = data };

@@ -12,7 +12,7 @@ public sealed partial class TargetGuidedComponent : Component
     /// How quickly the projectile can change direction in degrees per second.
     /// </summary>
     [DataField, ViewVariables(VVAccess.ReadWrite)]
-    public Angle? TurnRate = 120f;
+    public Angle? TurnRate = Angle.FromDegrees(120); // LuaM
 
     /// <summary>
     /// How fast the projectile accelerates in m/s².

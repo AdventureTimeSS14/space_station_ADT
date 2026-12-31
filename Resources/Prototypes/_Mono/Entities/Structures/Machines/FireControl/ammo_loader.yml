@@ -1,0 +1,120 @@
+- type: entity
+  id: BaseAmmoLoader
+  abstract: true
+  parent: BaseMachinePowered
+  name: ammo loader
+  description: A pneumatic ammunition loading system manufactured by Erebus HI. Connects to every gun on the ship by itself.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: _Mono/Objects/AmmoLoader/powdergate_sealed.rsi
+    snapCardinals: true
+    layers:
+    - state: icon
+      map: [ "base" ]
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,0.45,0.45"
+        density: 55
+        mask:
+        - TableMask
+        layer:
+        - TableLayer
+  - type: ContainerContainer
+    containers:
+      ammo_loader: !type:Container
+      machine_board: !type:Container
+      machine_parts: !type:Container
+  - type: Machine
+    board: MachineAmmoLoaderCircuitboard
+  - type: Construction
+    graph: MachineGunneryServer
+    node: machine
+    containers:
+    - machine_board
+    - machine_parts
+  - type: ThrowInsertContainer
+    containerId: ammo_loader
+  - type: AmmoLoader
+    maxCapacity: 2000
+  - type: ActivatableUI
+    key: enum.AmmoLoaderUiKey.Key
+  - type: ActivatableUIRequiresPower
+  - type: UserInterface
+    interfaces:
+      enum.AmmoLoaderUiKey.Key:
+        type: AmmoLoaderBoundUserInterface
+  - type: ApcPowerReceiver
+    powerLoad: 200
+
+- type: entity
+  id: AmmoLoader
+  parent: BaseAmmoLoader
+  components:
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 5000
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+    - trigger:
+        !type:DamageTrigger
+        damage: 2000
+      behaviors:
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          SheetSteel1:
+            min: 1
+            max: 1
+
+- type: entity
+  id: AmmoLoaderSmall
+  parent: BaseAmmoLoader
+  name: small ammo loader
+  description: A pneumatic ammunition loading system manufactured by Erebus HI. Connects to every gun on the ship by itself. This model holds less ammunition, but is more durable.
+  components:
+  - type: Machine
+    board: MachineAmmoLoaderSmallCircuitboard
+  - type: Sprite
+    sprite: _Mono/Objects/AmmoLoader/payloadgate_sealed.rsi
+    snapCardinals: true
+    layers:
+    - state: icon
+      map: [ "base" ]
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 5000
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+    - trigger:
+        !type:DamageTrigger
+        damage: 4000
+      behaviors:
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          SheetSteel1:
+            min: 1
+            max: 1
+  - type: AmmoLoader
+    maxCapacity: 1000

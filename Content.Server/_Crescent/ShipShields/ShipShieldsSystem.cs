@@ -1,4 +1,10 @@
 using Content.Server.Power.Components;
+using Content.Shared._Mono.Weapons.Ranged.Components;
+using Content.Shared._Mono.Weapons.Hitscan.Components;
+using Content.Shared.Damage.Systems;
+using Content.Shared.Explosion.Components;
+using Content.Shared.Weapons.Hitscan.Components;
+using Content.Shared.Weapons.Hitscan.Events;
 using Content.Server._Mono.FireControl; // Forge
 using Content.Shared._Crescent.ShipShields;
 using Content.Shared._Mono.SpaceArtillery;
@@ -17,14 +23,12 @@ using Robust.Shared.Timing; // LuaM
 using System.Numerics;
 using Content.Server._Crescent.ShipShields.Components;
 
-
 namespace Content.Server._Crescent.ShipShields;
 
 public sealed partial class ShipShieldsSystem : EntitySystem
 {
     private const string ShipShieldPrototype = "ShipShield";
 
-    //private const float DeflectionSpread = 25f;
     private const float EmitterUpdateRate = 1.5f;
     private const int ShieldChainVertices = 64; // LuaM
 
@@ -34,103 +38,144 @@ public sealed partial class ShipShieldsSystem : EntitySystem
     [Dependency] private PvsOverrideSystem _pvsSys = default!;
     [Dependency] private FireControlSystem _fireControl = default!; // Forge
     [Dependency] private IGameTiming _timing = default!; // LuaM
+    [Dependency] private DamageableSystem _damageable = default!;
 
     private EntityQuery<ProjectileComponent> _projectileQuery;
     private EntityQuery<ShipWeaponProjectileComponent> _shipWeaponProjectileQuery;
+
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
 
-        UpdateShieldVisuals(frameTime); // LuaM
+        UpdateShieldVisuals(); // LuaM
 
         var query = EntityQueryEnumerator<ShipShieldEmitterComponent, ApcPowerReceiverComponent>();
         while (query.MoveNext(out var uid, out var emitter, out var power))
         {
-            emitter.Accumulator += frameTime;
+            // LuaM Start
+            var transform = Transform(uid);
+            var parent = transform.GridUid;
+            var disabled = !power.Powered || !transform.Anchored || parent == null ||
+                           HasComp<ShipShieldDisabledGridComponent>(parent);
 
+            if (emitter.Damage >= emitter.DamageLimit && !emitter.Recharging)
+                emitter.OverloadAccumulator = emitter.DamageOverloadTimePunishment;
+
+            if (disabled || emitter.Damage >= emitter.DamageLimit || CalculateLoadDamage(emitter) >= emitter.MaxDraw)
+                emitter.Recharging = true;
+
+            if (emitter.Shielded is { } previous &&
+                (parent != previous || emitter.Recharging || emitter.OverloadAccumulator > 0))
+            {
+                DropEmitterShield(uid, emitter);
+                RefreshShieldConsoles(previous);
+                _audio.PlayGlobal(emitter.PowerDownSound, _station.GetInOwningStation(uid), true, emitter.PowerDownSound.Params);
+            }
+
+            emitter.OverloadAccumulator = Math.Max(0, emitter.OverloadAccumulator - frameTime);
+            emitter.Accumulator += frameTime;
             if (emitter.Accumulator < EmitterUpdateRate)
                 continue;
 
-            if (CalculateLoadDamage(emitter) >= emitter.MaxDraw)
-                emitter.Recharging = true;
-            if (!power.Powered)
-                emitter.Recharging = true;
-
             emitter.Accumulator -= EmitterUpdateRate;
-            if (emitter.OverloadAccumulator > 0)
-            {
-                emitter.OverloadAccumulator -= EmitterUpdateRate;
-            }
-
-            float healed = emitter.HealPerSecond * EmitterUpdateRate;
-
-            if (emitter.Recharging)
-                healed *= emitter.UnpoweredBonus;
-
-            emitter.Damage -= healed;
-
-            if (emitter.Damage < 0)
-            {
-                emitter.Damage = 0;
-                if (power.Powered)
-                    emitter.Recharging = false;
-            }
+            var rate = emitter.HealPerSecond * (emitter.Recharging ? emitter.UnpoweredBonus : 1f);
+            emitter.Damage = Math.Max(0, emitter.Damage - rate * EmitterUpdateRate);
+            if (!disabled && emitter.Damage == 0)
+                emitter.Recharging = false;
 
             AdjustEmitterLoad(uid, emitter, power);
-
-            var parent = Transform(uid).GridUid;
-
             if (parent == null)
                 continue;
 
-            var filter = _station.GetInOwningStation(uid);
-
-            if (emitter.Damage > emitter.DamageLimit)
-                emitter.OverloadAccumulator = emitter.DamageOverloadTimePunishment;
-
-            if (!emitter.Recharging && emitter.Shield is null && emitter.OverloadAccumulator < 1)
+            if (!disabled && !emitter.Recharging && emitter.OverloadAccumulator <= 0 && emitter.Shield == null)
             {
                 var shield = ShieldEntity(parent.Value, uid);
                 if (shield != EntityUid.Invalid)
                 {
                     emitter.Shield = shield;
                     emitter.Shielded = parent.Value;
+                    _audio.PlayGlobal(emitter.PowerUpSound, _station.GetInOwningStation(uid), true, emitter.PowerUpSound.Params);
                 }
-                _audio.PlayGlobal(emitter.PowerUpSound, filter, true, emitter.PowerUpSound.Params);
-            }
-            else if ((emitter.Recharging || emitter.OverloadAccumulator > 0) && emitter.Shield is not null || HasComp<ShipShieldDisabledGridComponent>(Transform(uid).GridUid))
-            {
-                UnshieldEntity(parent.Value);
-                emitter.Shield = null;
-                emitter.Shielded = null;
-                if (!HasComp<ShipShieldDisabledGridComponent>(Transform(uid).GridUid))
-                    _audio.PlayGlobal(emitter.PowerDownSound, filter, true, emitter.PowerDownSound.Params); // LuaM: PowerUpSound.Params > PowerDownSound.Params
             }
 
-            // Forge-Change-Start
-            // Push fresh shield state to any consoles on this grid so HP %/recharge timer stays current.
-            var consoleState = GetConsoleState(parent.Value, emitter); // LuaM
-            if (emitter.LastConsoleState != consoleState) // LuaM
+            var consoleState = GetConsoleState(parent.Value, emitter);
+            if (emitter.LastConsoleState != consoleState)
             {
-                emitter.LastConsoleState = consoleState; // LuaM
-                _fireControl.RefreshConsolesOnGrid(parent.Value); // ADT-Tweak: shuttle consoles don't show the shield here
+                emitter.LastConsoleState = consoleState;
+                RefreshShieldConsoles(parent.Value);
             }
-            // Forge-Change-End
+            // LuaM End
         }
     }
 
-    // LuaM-start: animate shuttle shield formation and destruction.
-    private void UpdateShieldVisuals(float frameTime)
+    // LuaM Start
+    private void UpdateShieldVisuals()
     {
         var now = _timing.CurTime;
-        var query = EntityQueryEnumerator<ShipShieldVisualsComponent>();
-        while (query.MoveNext(out var uid, out var visuals))
+        var query = EntityQueryEnumerator<ShipShieldVisualsComponent, ShipShieldComponent, TransformComponent>();
+        while (query.MoveNext(out var uid, out var visuals, out var shield, out var xform))
         {
-            if (ShipShieldVisualsProgress.IsShatterFinished(visuals, now))
+            if (visuals.ShatterStart != null)
+            {
+                if (ShipShieldVisualsProgress.IsShatterFinished(visuals, now))
+                    TryQueueDel(uid);
+                continue;
+            }
+
+            // Tile removal detaches every child on that tile, even with GridTraversal off.
+            // Reattach outside the transform event to avoid modifying the tile lookup during iteration.
+            if (xform.ParentUid == shield.Shielded || TerminatingOrDeleted(uid))
+                continue;
+
+            if (TerminatingOrDeleted(shield.Shielded) ||
+                !TryComp<MapGridComponent>(shield.Shielded, out var grid) ||
+                !TryComp<ShipShieldedComponent>(shield.Shielded, out var owner) || owner.Shield != uid)
+            {
                 TryQueueDel(uid);
+                continue;
+            }
+
+            _transformSystem.SetCoordinates(uid, xform,
+                new EntityCoordinates(shield.Shielded, grid.LocalAABB.Center), rotation: Angle.Zero);
         }
     }
-    // LuaM-end
+
+    private void RefreshShieldConsoles(EntityUid grid)
+    {
+        if (!TerminatingOrDeleted(grid))
+            _fireControl.RefreshConsolesOnGrid(grid);
+    }
+
+    private void DropEmitterShield(EntityUid uid, ShipShieldEmitterComponent emitter)
+    {
+        if (emitter.Shielded is { } grid && TryComp<ShipShieldedComponent>(grid, out var active)
+            && active.Source == uid && active.Shield == emitter.Shield)
+            UnshieldEntity(grid, active);
+
+        emitter.Shielded = null;
+        emitter.Shield = null;
+    }
+
+    private void OnFieldShutdown(Entity<ShipShieldComponent> ent, ref ComponentShutdown args)
+    {
+        // Old shatter animations may finish after another generator has taken over.
+        var grid = ent.Comp.Shielded;
+        if (!TryComp<ShipShieldedComponent>(grid, out var owner) || owner.Shield != ent.Owner)
+            return;
+
+        if (TryComp<ShipShieldEmitterComponent>(owner.Source, out var emitter) && emitter.Shield == ent.Owner)
+        {
+            emitter.Shielded = null;
+            emitter.Shield = null;
+        }
+
+        if (!TerminatingOrDeleted(grid))
+        {
+            RemComp<ShipShieldedComponent>(grid);
+            RefreshShieldConsoles(grid);
+        }
+    }
+    // LuaM End
 
     public override void Initialize()
     {
@@ -139,47 +184,66 @@ public sealed partial class ShipShieldsSystem : EntitySystem
         _shipWeaponProjectileQuery = GetEntityQuery<ShipWeaponProjectileComponent>();
 
         SubscribeLocalEvent<ShipShieldComponent, PreventCollideEvent>(OnPreventCollide);
+        // LuaM Start
+        SubscribeLocalEvent<ShipShieldComponent, StartCollideEvent>(OnCollide);
+        SubscribeLocalEvent<ShipShieldComponent, ComponentShutdown>(OnFieldShutdown);
+        SubscribeLocalEvent<ShipShieldComponent, HitscanRaycastStrikeEvent>(OnLaserStrike);
+        // LuaM End
         SubscribeLocalEvent<ShipShieldEmitterComponent, ComponentShutdown>(OnEmitterShutdown); // Mono
 
         InitializeCommands();
         InitializeEmitters();
     }
 
-    private void OnPreventCollide(EntityUid uid, ShipShieldComponent component, ref PreventCollideEvent args)
+    // LuaM Start
+    private bool CanIntercept(ShipShieldComponent shield, EntityUid other)
     {
-        // only handle ship weapons for now. engine update introduced physics regressions. Let's polish everything else and circle back yeah?
-        // Ensuring projectiles coming froms same grid don't hit shield is handled by ProjectileGridPhaseComponent
-        if (!_shipWeaponProjectileQuery.HasComponent(args.OtherEntity) ||
-        !_projectileQuery.TryGetComponent(args.OtherEntity, out var projectile) ||
-        projectile.ProjectileSpent)
-        {
+        return _shipWeaponProjectileQuery.HasComp(other) &&
+               _projectileQuery.TryComp(other, out var projectile) && !projectile.ProjectileSpent &&
+               (!TryComp<ProjectileGridPhaseComponent>(other, out var phase) || phase.SourceGrid != shield.Shielded);
+    }
+
+    private void OnPreventCollide(EntityUid uid, ShipShieldComponent shield, ref PreventCollideEvent args)
+    {
+        // Robust can query a potential contact before the projectile actually reaches the field.
+        if (!CanIntercept(shield, args.OtherEntity))
             args.Cancelled = true;
+    }
+
+    private void OnCollide(Entity<ShipShieldComponent> ent, ref StartCollideEvent args)
+    {
+        if (args.OtherFixtureId != SharedProjectileSystem.ProjectileFixture || !CanIntercept(ent.Comp, args.OtherEntity) ||
+            !TryComp<ShipShieldedComponent>(ent.Comp.Shielded, out var active) || active.Shield != ent.Owner)
             return;
-        }
 
-        //if (TryComp<TimedDespawnComponent>(args.OtherEntity, out var despawn))
-        //    despawn.Lifetime += despawn.Lifetime;
-
-        // I originally tried reflection but the math is too hard with the fucked coordinate system in this game (WorldRotation can be negative. Vector to Angle conversion loses information. Etc etc.)
-        // Might try again at some point using just vector math with this (https://math.stackexchange.com/questions/13261/how-to-get-a-reflection-vector)
-        //var deflectionVector = Transform(args.OtherEntity).WorldPosition - Transform(uid).WorldPosition;
-        //var angle = _random.NextFloat(DeflectionSpread);
-
-        //if (_random.Prob(0.5f))
-        //    angle = -angle;
-
-        //deflectionVector = new Vector2((float) (Math.Cos(angle) * deflectionVector.X - Math.Sin(angle) * deflectionVector.Y), (float) (Math.Sin(angle) * deflectionVector.X - Math.Cos(angle) * deflectionVector.Y));
-
-        // instead of reflecting the projectile, just delete it. this works better for gameplay and intuiting what is going on in a fight.
-        // why shoot the projectile again when you can just 180 its physics, tho?
-        //_gun.ShootProjectile(args.OtherEntity, deflectionVector, _physicsSystem.GetMapLinearVelocity(uid), uid, null, velocity.Length());
-
-        if (component.Source is { } source)
+        var projectile = Comp<ProjectileComponent>(args.OtherEntity);
+        projectile.ProjectileSpent = true;
+        if (ent.Comp.Source is { } source)
         {
             var ev = new ShieldDeflectedEvent(args.OtherEntity, projectile);
             RaiseLocalEvent(source, ref ev);
         }
+        QueueDel(args.OtherEntity);
     }
+
+    private void OnLaserStrike(Entity<ShipShieldComponent> ent, ref HitscanRaycastStrikeEvent args)
+    {
+        if (!TryComp<ShipShieldEmitterComponent>(ent.Comp.Source, out var emitter) || emitter.Shield != ent.Owner)
+            return;
+
+        var beam = args.Data.Hitscan;
+        if (TryComp<HitscanBasicDamageComponent>(beam, out var damage))
+            emitter.Damage += (float) (damage.Damage * _damageable.UniversalHitscanDamageModifier).GetTotal();
+
+        if (TryComp<HitscanSpawnEntityComponent>(beam, out var spawn) &&
+            _prototypeManager.TryIndex(spawn.SpawnedEntity, out var proto) &&
+            proto.TryComp<ExplosiveComponent>(out var explosive, Factory) &&
+            _prototypeManager.TryIndex(explosive.ExplosionType, out var type))
+        {
+            emitter.Damage += explosive.TotalIntensity * (float) type.DamagePerIntensity.GetTotal();
+        }
+    }
+    // LuaM End
 
     private static (EntityUid Grid, bool Online, int Percent, bool Overloaded) GetConsoleState(EntityUid grid, ShipShieldEmitterComponent emitter) // LuaM
     {
@@ -192,18 +256,11 @@ public sealed partial class ShipShieldsSystem : EntitySystem
     {
         var parent = Transform(uid).GridUid; // Forge-Change
 
-        if (emitter.Shielded != null)
-        {
-            UnshieldEntity(emitter.Shielded.Value);
-            emitter.Shield = null;
-            emitter.Shielded = null;
-        }
-
-        // Forge-Change-Start
-        // Refresh consoles so the shield HP bar disappears when the emitter is removed from the grid.
-        if (parent != null)
-            _fireControl.RefreshConsolesOnGrid(parent.Value); // ADT-Tweak: shuttle consoles don't show the shield here
-        // Forge-Change-End
+        // LuaM Start
+        DropEmitterShield(uid, emitter);
+        if (parent is { } grid)
+            RefreshShieldConsoles(grid);
+        // LuaM End
     }
 
     /// <summary>
@@ -216,14 +273,12 @@ public sealed partial class ShipShieldsSystem : EntitySystem
     private EntityUid ShieldEntity(EntityUid entity, EntityUid? source = null, MapGridComponent? mapGrid = null)
     {
         if (TryComp<ShipShieldedComponent>(entity, out var existingShielded))
-            return existingShielded.Shield;
+            return source == null || existingShielded.Source == source ? existingShielded.Shield : EntityUid.Invalid; // LuaM
 
-        if (!Resolve(entity, ref mapGrid, false) || HasComp<ShipShieldDisabledGridComponent>(Transform(entity).GridUid))
+        if (!Resolve(entity, ref mapGrid, false) || HasComp<ShipShieldDisabledGridComponent>(entity))
             return EntityUid.Invalid;
 
-        var prototype = ShipShieldPrototype;
-
-        var shield = Spawn(prototype, Transform(entity).Coordinates);
+        var shield = SpawnAttachedTo(ShipShieldPrototype, new EntityCoordinates(entity, mapGrid.LocalAABB.Center)); // LuaM
         var shieldPhysics = EnsureComp<PhysicsComponent>(shield);
         var shieldComp = EnsureComp<ShipShieldComponent>(shield);
         shieldComp.Shielded = entity;
@@ -231,7 +286,7 @@ public sealed partial class ShipShieldsSystem : EntitySystem
 
         // Copy shield color from the generator to the shield visuals
         var shieldVisuals = EnsureComp<ShipShieldVisualsComponent>(shield);
-        // LuaM-start: initialize shader animation state.
+        // LuaM Start: initialize shader animation state.
         shieldVisuals.FormStart = _timing.CurTime; // LuaM
         shieldVisuals.ShatterStart = null; // LuaM
         if (source != null && TryComp<ShipShieldEmitterComponent>(source.Value, out var emitter))
@@ -242,11 +297,7 @@ public sealed partial class ShipShieldsSystem : EntitySystem
             shieldVisuals.ShieldColor = color;
         }
         Dirty(shield, shieldVisuals);
-        // LuaM-end
-
-        var gridCenter = new EntityCoordinates(entity, mapGrid.LocalAABB.Center);
-        _transformSystem.SetCoordinates(shield, gridCenter);
-        _transformSystem.SetWorldRotation(shield, _transformSystem.GetWorldRotation(entity));
+        // LuaM End
 
         var chain = GenerateOvalFixture(shield, "shield", shieldPhysics, mapGrid, shieldVisuals.Padding);
 
@@ -266,8 +317,8 @@ public sealed partial class ShipShieldsSystem : EntitySystem
         internalPoly.Set(roughPoly);
 
         _fixtureSystem.TryCreateFixture(shield, internalPoly, "internalShield",
-            hard: true,
-            collisionLayer: (int)CollisionGroup.BulletImpassable, // Mono - Only try to block bullets
+            hard: false, // LuaM: incoming explosives must not also trigger against the field.
+            collisionLayer: (int) (CollisionGroup.BulletImpassable | CollisionGroup.ShipShield),
             body: shieldPhysics);
 
         _physicsSystem.WakeBody(shield, body: shieldPhysics);
@@ -287,40 +338,27 @@ public sealed partial class ShipShieldsSystem : EntitySystem
         if (!Resolve(uid, ref component, false))
             return false;
 
-        // LuaM-start: keep the visual entity briefly for the shatter animation.
+        // LuaM Start: keep the visual entity briefly for the shatter animation.
         var shield = component.Shield;
+        if (TryComp<ShipShieldEmitterComponent>(component.Source, out var source) && source.Shield == shield)
+        {
+            source.Shielded = null;
+            source.Shield = null;
+        }
         RemComp<ShipShieldedComponent>(uid);
 
         if (TryComp<ShipShieldVisualsComponent>(shield, out var visuals) && visuals.ShatterStart == null) // LuaM
         {
             visuals.ShatterStart = _timing.CurTime; // LuaM
             Dirty(shield, visuals);
-            SoftenShieldCollision(shield);
+            _physicsSystem.SetCanCollide(shield, false); // Keep the visual fixtures without allowing further hits.
             return true;
         }
 
         TryQueueDel(shield);
-        // LuaM-end
+        // LuaM End
         return true;
     }
-
-    // LuaM-start: a shattering shield must no longer block projectiles.
-    private void SoftenShieldCollision(EntityUid shield)
-    {
-        if (!TryComp<FixturesComponent>(shield, out var fixtures) || !TryComp<PhysicsComponent>(shield, out var physics))
-            return;
-
-        foreach (var fixture in fixtures.Fixtures.Values)
-        {
-            if (!fixture.Hard)
-                continue;
-
-            _physicsSystem.SetHard(shield, fixture, false, fixtures);
-        }
-
-        _physicsSystem.WakeBody(shield, body: physics);
-    }
-    // LuaM-end
 
     private ChainShape GenerateOvalFixture(EntityUid uid, string name, PhysicsComponent physics, MapGridComponent mapGrid, float padding)
     {
