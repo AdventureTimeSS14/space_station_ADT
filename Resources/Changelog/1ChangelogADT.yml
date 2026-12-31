@@ -19355,3 +19355,10 @@ Entries:
     id: 2260
     pr_number: 3901
     time: '2026-12-31T12:17:38Z'
+  - author: Inconnu
+    changes:
+      - {message: Добавлены голограммы для пИИ (портировано с губов)., type: Add}
+      - {message: Станционный ИИ теперь может отходить от голопадов., type: Add}
+    id: 2261
+    pr_number: 3917
+    time: '2026-12-31T17:03:00Z'
