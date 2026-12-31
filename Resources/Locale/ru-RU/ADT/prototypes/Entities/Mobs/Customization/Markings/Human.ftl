@@ -118,3 +118,6 @@ marking-ADTHorseEars-ears_horse_outer = Наружное ухо
 marking-ADTHorseEars-ears_horse_inner = Внутреннее ухо
 marking-ADTHorseTail = Лошадиный хвост
 marking-ADTHorseTail-tail_horse = Хвост
+
+marking-ADTEyeGlow = светящиеся глаза
+marking-ADTEyeGlow-eyes = { marking-ADTEyeGlow }
