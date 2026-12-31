@@ -33,6 +33,14 @@
     job: ADTPathologist
 
 - type: entity
+  parent: ADTPathologistIDCard
+  id: ADTCoronerIDCard
+  name: coroner ID card
+  components:
+  - type: IdCard
+    jobTitle: job-name-coroner
+
+- type: entity
   parent: IDCardStandard
   id: ADTRoboticistIDCard
   name: roboticist ID card

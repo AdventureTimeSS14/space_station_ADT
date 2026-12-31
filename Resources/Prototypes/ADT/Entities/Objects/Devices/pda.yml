@@ -165,6 +165,14 @@
       visible: false
 
 - type: entity
+  parent: ADTPathologistPDA
+  id: ADTCoronerPDA
+  name: coroner PDA
+  components:
+  - type: Pda
+    id: ADTCoronerIDCard
+
+- type: entity
   parent: ADTBaseMedicalPDA
   id: ADTBlueshieldOfficerPDA
   name: BlueShield PDA
