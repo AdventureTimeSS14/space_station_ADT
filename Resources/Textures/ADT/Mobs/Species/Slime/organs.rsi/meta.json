@@ -1,0 +1,14 @@
+{
+    "version": 1,
+    "license": "CC-BY-SA-3.0",
+    "copyright": "Taken from ss220-space/Paradise at commit https://github.com/ss220-space/Paradise/commit/926dd18373a54267adf103e10043393488453de2 (icons/obj/species_organs/slime.dmi)",
+    "size": {
+        "x": 32,
+        "y": 32
+    },
+    "states": [
+        {
+            "name": "heart"
+        }
+    ]
+}

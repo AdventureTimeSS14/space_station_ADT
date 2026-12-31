@@ -16,7 +16,7 @@ public sealed partial class OrganKindCondition : SurgeryStepCondition
 
     public override bool Check(EntityUid patient, IEntityManager entityManager)
     {
-        return entityManager.System<OrganHealthSystem>().TryGetOrgan(patient, OrganId, out var organ)
+        return entityManager.System<OrganHealthSystem>().TryGetWorstOrgan(patient, OrganId, out var organ)
                && organ.Comp.Kind == Kind;
     }
 }

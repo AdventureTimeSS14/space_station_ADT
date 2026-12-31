@@ -2,7 +2,6 @@ using System.Linq;
 using Content.Server.Administration;
 using Content.Server.ADT.Surgery;
 using Content.Shared.ADT.Body.OrganHealth;
-using Content.Shared.ADT.Body.OrganOrigin;
 using Content.Shared.ADT.Surgery.Components;
 using Content.Shared.ADT.Surgery.Prototypes;
 using Content.Shared.Administration;
@@ -97,11 +96,7 @@ public abstract class SurgeryCommandBase : LocalizedEntityCommands
         var category = EntityManager.GetComponentOrNull<OrganComponent>(organ)?.Category?.ToString() ?? string.Empty;
         parentCategory ??= LimbParents.GetValueOrDefault(category, "Torso");
 
-        if (!TryFindOrgan(body, parentCategory, out var parent) || !bodySystem.TryInsertOrgan(body, organ, parent))
-            return false;
-
-        EntityManager.System<OrganOriginSystem>().OnTransplanted(organ, body);
-        return true;
+        return TryFindOrgan(body, parentCategory, out var parent) && bodySystem.TryInsertOrgan(body, organ, parent);
     }
 }
 
@@ -363,7 +358,7 @@ public sealed class ReplaceOrganCommand : SurgeryCommandBase
             return;
         }
 
-        if (TryFindOrgan(uid, category, out var old))
+        if (!EntityManager.System<OrganHealthSystem>().HasRoom(uid, category) && TryFindOrgan(uid, category, out var old))
         {
             var detachable = EntityManager.HasComponent<DetachableOrganComponent>(old);
             if (!_body.TryRemoveOrgan(old))

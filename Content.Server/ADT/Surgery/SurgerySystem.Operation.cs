@@ -200,6 +200,7 @@ public sealed partial class SurgerySystem
 
         var surgeon = args.User;
         var step = edge.Steps[args.StepIndex];
+        var finished = new SurgeryStepFinishedEvent(surgeon, edge.Target == graph.StartNode);
 
         var match = ExactMatch;
         if (args.Used is { } used && !TryMatchTool(uid, step, used, out match))
@@ -231,6 +232,7 @@ public sealed partial class SurgerySystem
             foreach (var effect in match.FailureEffects)
                 effect.Apply(uid, surgeon, args.Used, EntityManager);
 
+            RaiseLocalEvent(uid, ref finished);
             args.Handled = true;
             return;
         }
@@ -239,6 +241,8 @@ public sealed partial class SurgerySystem
 
         foreach (var effect in step.Effects)
             effect.Apply(uid, surgeon, args.Used, EntityManager);
+
+        RaiseLocalEvent(uid, ref finished);
 
         if (comp.CompletedSteps >= edge.Steps.Count)
         {

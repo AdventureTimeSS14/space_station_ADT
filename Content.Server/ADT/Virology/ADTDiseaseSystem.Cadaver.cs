@@ -1,8 +1,11 @@
+using Content.Server.ADT.Body.Rejection;
 using Content.Shared.ADT.Atmos.Miasma;
+using Content.Shared.ADT.Body.OrganHealth;
 using Content.Shared.ADT.Virology;
 using Content.Shared.ADT.Virology.Components;
 using Content.Shared.ADT.Virology.Prototypes;
 using Content.Shared.Atmos.Rotting;
+using Content.Shared.Body;
 using Content.Shared.Humanoid;
 using Content.Shared.Mobs.Components;
 using Robust.Shared.Prototypes;
@@ -30,6 +33,8 @@ public sealed partial class ADTDiseaseSystem
         if (!_proto.TryIndex(CadaverDisease, out var proto))
             return;
 
+        UpdateRottenOrgans(proto);
+
         var query = EntityQueryEnumerator<RottingComponent, PerishableComponent>();
         while (query.MoveNext(out var uid, out var rotting, out var perishable))
         {
@@ -55,11 +60,28 @@ public sealed partial class ADTDiseaseSystem
                     continue;
 
                 var disease = ADTDisease.FromPrototype(proto);
-                if (CheckVirusProtection(target, disease, ADTDiseaseSpread.Contact, null))
+                if (ResistsInfection(target, disease, ADTDiseaseSpread.Contact, null))
                     continue;
 
                 Contract(target, disease);
             }
+        }
+    }
+
+    private void UpdateRottenOrgans(ADTDiseasePrototype proto)
+    {
+        var query = EntityQueryEnumerator<OrganHealthComponent, OrganComponent>();
+        while (query.MoveNext(out _, out var health, out var organ))
+        {
+            if (!health.Rotten || organ.Body is not { } body || _mobState.IsDead(body))
+                continue;
+
+            if (!TryComp<ADTOrganImmunityComponent>(body, out var immunity))
+                continue;
+
+            var chance = immunity.RottenInfectionChance * (GetImmunosuppression(body)?.RottenOrganMultiplier ?? 1f);
+            if (_random.Prob(Math.Clamp(chance, 0f, 1f)))
+                Contract(body, ADTDisease.FromPrototype(proto));
         }
     }
 }

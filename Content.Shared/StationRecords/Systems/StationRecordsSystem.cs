@@ -39,6 +39,7 @@ public sealed partial class StationRecordsSystem : EntitySystem
     [Dependency] private InventorySystem _inventory = default!;
     [Dependency] private StationRecordKeyStorageSystem _keyStorage = default!;
     [Dependency] private SharedIdCardSystem _idCard = default!;
+    [Dependency] private SharedJobStatusSystem _jobStatus = default!; // ADT-Tweak
 
     [Dependency] private EntityQuery<IdCardComponent> _idCardQuery = default!;
     [Dependency] private EntityQuery<PdaComponent> _pdaQuery = default!;

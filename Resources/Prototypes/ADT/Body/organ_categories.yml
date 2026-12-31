@@ -6,3 +6,18 @@
 
 - type: organCategory
   id: ADTGodEye
+
+- type: organCategory
+  id: ADTHeartSecond
+
+- type: organCategory
+  id: ADTHeartThird
+
+- type: organCategory
+  id: ADTNovakidShell
+
+- type: organCategory
+  id: ADTNovakidFlow
+
+- type: organCategory
+  id: ADTNovakidFilter

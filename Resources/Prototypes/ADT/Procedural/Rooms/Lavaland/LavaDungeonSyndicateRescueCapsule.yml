@@ -1,6 +1,6 @@
 - type: adtDungeonRoom
   id: LavaDungeonSyndicateRescueCapsule
-  size: 4, 6
+  size: 5, 7
   tags:
   - LavaDungeon
   legend:
@@ -8,13 +8,16 @@
       tile: Plating
     "b":
       tile: FloorDark
+    "c":
+      tile: FloorBasalt
   tiles:
-  - "abaa"
-  - "abaa"
-  - "abab"
-  - "aaab"
-  - "aaba"
-  - "aaaa"
+  - "caaac"
+  - "abaaa"
+  - "abaaa"
+  - "ababa"
+  - "aaaba"
+  - "aabaa"
+  - "aaaaa"
   entities:
   - proto: CombatKnife
     positions:
@@ -123,6 +126,32 @@
     - 2.5,4.5
     - 3.5,4.5
     - 2.5,5.5
+  - proto: ADTBasalt
+    positions:
+    - 2.5,6.5
+  - proto: Grille
+    positions:
+    - 1.5,6.5
+  - proto: PlastitaniumWindow
+    rot: -1.5707963267948966 rad
+    positions:
+    - 1.5,6.5
+  - proto: ScrapSteel
+    positions:
+    - 3.406,6.5492
+  - proto: Thruster
+    rot: 3.141592653589793 rad
+    positions:
+    - 4.5,0.5
+  - proto: WallPlastitanium
+    positions:
+    - 4.5,1.5
+    - 4.5,3.5
+    - 4.5,4.5
+    - 4.5,2.5
+  - proto: WallPlastitaniumDiagonal
+    positions:
+    - 0.5,6.5
   decals:
   - id: MiniTileSteelCornerNw
     color: '#808080FF'
@@ -323,3 +352,12 @@
     - 1.8615,0.8008
     - 2.0491,1.2227
     - 2.2055,1.6758
+  - id: burnt1
+    color: '#FFFFFFFF'
+    positions:
+    - 4,5
+    - 3,6
+  - id: burnt4
+    color: '#FFFFFFFF'
+    positions:
+    - 3,6

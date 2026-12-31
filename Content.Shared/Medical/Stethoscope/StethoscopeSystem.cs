@@ -1,4 +1,7 @@
+using System.Linq; // ADT-Tweak
 using Content.Shared.Actions;
+using Content.Shared.Body; // ADT-Tweak
+using Content.Shared.Body.Components; // ADT-Tweak
 using Content.Shared.Damage.Components;
 using Content.Shared.Damage.Systems;
 using Content.Shared.DoAfter;
@@ -20,6 +23,7 @@ public sealed partial class StethoscopeSystem : EntitySystem
     [Dependency] private MobStateSystem _mobState = default!;
     [Dependency] private SharedContainerSystem _container = default!;
     [Dependency] private DamageableSystem _damageable = default!;
+    [Dependency] private BodySystem _body = default!; // ADT-Tweak
 
     // The damage type to "listen" for with the stethoscope.
     private const string DamageToListenFor = "Asphyxiation";
@@ -100,6 +104,7 @@ public sealed partial class StethoscopeSystem : EntitySystem
         // If the mob is dead or cannot asphyxiation damage, the popup shows nothing.
         if (!TryComp<MobStateComponent>(target, out var mobState)
             || _mobState.IsDead(target, mobState)
+            || !_body.EnumerateOrgans<LungComponent>(target).Any() // ADT-Tweak
             || !_damageable.GetAllDamage(target).DamageDict.TryGetValue(DamageToListenFor, out var asphyxDmg))
         {
             _popup.PopupEntity(Loc.GetString("stethoscope-nothing"), target, user);

@@ -91,6 +91,7 @@
   components:
   - type: AccessReader
     access: [["Security"]]
+  - type: SecuritySquadTimer # ADT-Tweak
   - type: Construction
     graph: Timer
     node: brig
