@@ -448,7 +448,7 @@ public sealed partial class SurgeryConsoleWindow : FancyWindow
         ProsthesesBox.RemoveAllChildren();
 
         var organs = state.Organs
-            .Where(o => !LimbCategories.Contains(o.Category))
+            .Where(o => !LimbCategories.Contains(o.Category) || !o.Robotic)
             .OrderBy(o => OrderIndex(OrganCategories, o.Category))
             .ThenBy(o => o.Category)
             .ToList();
@@ -461,7 +461,7 @@ public sealed partial class SurgeryConsoleWindow : FancyWindow
         }
 
         var prostheses = state.Organs
-            .Where(o => LimbCategories.Contains(o.Category))
+            .Where(o => LimbCategories.Contains(o.Category) && o.Robotic)
             .OrderBy(o => OrderIndex(LimbCategories, o.Category))
             .ToList();
 
@@ -490,7 +490,7 @@ public sealed partial class SurgeryConsoleWindow : FancyWindow
         var color = organ.Missing ? SurgeryConsoleStyle.Failing : SurgeryConsoleStyle.ForStage(organ.Stage);
         var health = organ.Missing ? 0f : Math.Clamp(1f - organ.Damage, 0f, 1f);
 
-        var name = OrganName(organ.Category);
+        var name = organ.Name == null ? OrganName(organ.Category) : Loc.GetString(organ.Name);
         if (organ.Robotic)
             name += " " + Loc.GetString("surgery-console-organ-cyber");
 
@@ -519,6 +519,15 @@ public sealed partial class SurgeryConsoleWindow : FancyWindow
             BackgroundStyleBoxOverride = new StyleBoxFlat(SurgeryConsoleStyle.Track),
             ForegroundStyleBoxOverride = new StyleBoxFlat(color),
         });
+
+        if (organ.Rejection > 0f)
+        {
+            content.AddChild(new Label
+            {
+                Text = Loc.GetString("surgery-console-organ-rejection", ("value", (int) Math.Ceiling(organ.Rejection * 100f))),
+                FontColorOverride = SurgeryConsoleStyle.ForStage(organ.Rejection >= 0.4f ? OrganStage.Damaged : OrganStage.Bruised),
+            });
+        }
 
         return new PanelContainer
         {

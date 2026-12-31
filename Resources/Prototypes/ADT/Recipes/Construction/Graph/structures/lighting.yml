@@ -11,3 +11,16 @@
               doAfter: 2.0
     - node: shuttle
       entity: ADTPoweredShuttleLightEmpty
+      edges:
+        - to: start
+          conditions:
+            - !type:ContainerEmpty
+              container: "light_bulb"
+          steps:
+            - tool: Screwing
+              doAfter: 2.0
+          completed:
+            - !type:GivePrototype
+              prototype: SheetSteel1
+              amount: 5
+            - !type:DeleteEntity {}

@@ -93,3 +93,6 @@ ent-ADTVialBluespaceRadiation = блюспейс-пробирка (от ради
 
 ent-ADTVialBluespacePoison = блюспейс-пробирка (от ядов)
     .desc = Блюспейс-пробирка со смесью диловена и сидерлака.
+
+ent-ADTHominizineChemistryBottle = бутылочка гоминизина
+    .desc = Бутылочка с мутагенной сывороткой для превращения макаки в искусственного человека.

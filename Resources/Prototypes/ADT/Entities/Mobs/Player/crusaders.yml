@@ -23,6 +23,9 @@
   - IPC
   - DraskSpecies
   components:
+  - type: SquadJoinOnSpawn
+    squad: ADTSquadERT
+    leader: false
   - type: RelicBound
   - type: ADTVirusImmune
     absolute: true
@@ -38,6 +41,9 @@
   id: ADTERTCrusaderMaster
   parent: ADTERTCrusaderBase
   components:
+  - type: SquadJoinOnSpawn
+    squad: ADTSquadERT
+    leader: true
   - type: GhostRole
     name: ghost-role-information-ADTERTCrusaderMaster-name
     description: ghost-role-information-ADTERTCrusaderMaster-description

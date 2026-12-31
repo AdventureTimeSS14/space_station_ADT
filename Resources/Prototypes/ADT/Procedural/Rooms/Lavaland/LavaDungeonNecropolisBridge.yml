@@ -1,6 +1,6 @@
 - type: adtDungeonRoom
   id: LavaDungeonNecropolisBridge
-  size: 12, 23
+  size: 13, 24
   tags:
   - LavaDungeon
   legend:
@@ -13,29 +13,30 @@
     "d":
       tile: ADTFloorCultHell
   tiles:
-  - "aaaaabaacaaa"
-  - "aaaaaaaaaaaa"
-  - "aaaabaadaaca"
-  - "aaaaaadaaaaa"
-  - "aaaaacaaaaaa"
-  - "aaaaacccaaaa"
-  - "aaaaaddcaaaa"
-  - "aaaaacccaaaa"
-  - "aaaaacbcaaaa"
-  - "aaaaacbbaaaa"
-  - "aaaaadcbaaaa"
-  - "aaaaacccaaaa"
-  - "aaaaacbcaaaa"
-  - "aaaaaaccaaaa"
-  - "aaaaaccaaaaa"
-  - "aaaaacdcaaaa"
-  - "aadbdcccdbda"
-  - "aadbdcccdbda"
-  - "aabbbcccbbba"
-  - "aadbdbadabaa"
-  - "aadbdaaadaaa"
-  - "aaaaacaaaaaa"
-  - "aaaaaaaaaaaa"
+  - "aaaaaaaaaaaaa"
+  - "aaaaabaacaaaa"
+  - "aaaaaaaaaaaaa"
+  - "aaaabaadaacaa"
+  - "aaaaaadaaaaaa"
+  - "aaaaacaaaaaaa"
+  - "aaaaacccaaaaa"
+  - "aaaaaddcaaaaa"
+  - "aaaaacccaaaaa"
+  - "aaaaacbcaaaaa"
+  - "aaaaacbbaaaaa"
+  - "aaaaadcbaaaaa"
+  - "aaaaacccaaaaa"
+  - "aaaaacbcaaaaa"
+  - "aaaaaaccaaaaa"
+  - "aaaaaccaaaaaa"
+  - "aaaaacdcaaaaa"
+  - "aadbdcccdbdaa"
+  - "aadbdcccdbdaa"
+  - "aabbbcccbbbaa"
+  - "aadbdbadabaaa"
+  - "aadbdaaadaaaa"
+  - "aaaaacaaaaaaa"
+  - "aaaaaaaaaaaaa"
   entities:
   - proto: ADTAncientAnimalLeftBone
     rot: 1.5707963267948966 rad
@@ -277,6 +278,45 @@
     - 3.5,2.5
     - 3.5,2.5
     - 2.5,2.5
+  - proto: FloorLavaEntity
+    rot: 1.5707963267948966 rad
+    positions:
+    - 12.5,16.5
+    - 12.5,17.5
+    - 12.5,15.5
+    - 12.5,14.5
+    - 12.5,13.5
+    - 12.5,11.5
+    - 12.5,12.5
+    - 12.5,9.5
+    - 12.5,7.5
+    - 12.5,8.5
+    - 12.5,5.5
+    - 12.5,6.5
+    - 12.5,3.5
+    - 12.5,4.5
+    - 12.5,2.5
+    - 12.5,10.5
+  - proto: FloorLavaEntity
+    positions:
+    - 0.5,23.5
+    - 2.5,23.5
+    - 3.5,23.5
+    - 1.5,23.5
+    - 4.5,23.5
+    - 5.5,23.5
+    - 6.5,23.5
+    - 7.5,23.5
+    - 8.5,23.5
+    - 9.5,23.5
+    - 11.5,23.5
+    - 12.5,23.5
+    - 10.5,23.5
+    - 12.5,21.5
+    - 12.5,22.5
+    - 12.5,20.5
+    - 12.5,19.5
+    - 12.5,18.5
   decals:
   - id: DirtHeavy
     color: '#FFFFFFFF'

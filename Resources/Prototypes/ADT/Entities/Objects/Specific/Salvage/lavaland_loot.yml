@@ -8,6 +8,8 @@
     sprite: ADT/Objects/Specific/Lavaland/loot.rsi
     layers:
     - state: cursed_heart
+  - type: ADTOrganAccepted
+    universal: true
   - type: Item
     size: Small
   - type: OrganHealth

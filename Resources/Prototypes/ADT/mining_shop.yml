@@ -170,6 +170,30 @@
     price: 300
 
 - type: miningShopSection
+  id: ADTWhaleHunt
+  name: Охота
+  entries:
+  - id: ADTCrateSpaceHarpoon
+    price: 20000
+    roundLimit: 1
+  - id: ADTSpaceHarpoon
+    price: 600
+
+- type: miningShopSection
+  id: ADTShuttles
+  name: Шаттлы
+  entries:
+  - id: ADTShuttleVoucherSwift
+    price: 13500
+    roundLimit: 2
+  - id: ADTShuttleVoucherHarpooner
+    price: 33000
+    roundLimit: 2
+  - id: ADTShuttleVoucherCachalot
+    price: 60000
+    roundLimit: 1
+
+- type: miningShopSection
   id: Fun
   name: Безделушки
   entries:

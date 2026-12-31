@@ -1,6 +1,6 @@
 - type: adtDungeonRoom
   id: LavaDungeonLaboratory
-  size: 32, 31
+  size: 33, 32
   tags:
   - LavaDungeon
   legend:
@@ -39,37 +39,38 @@
     "q":
       tile: FloorCaveDrought
   tiles:
-  - "aaaaaaaaaabbbcbcdcbcbbbaaaaaaaaa"
-  - "aaaaaaaabbbcccbcdcbcccbbbaaaaaaa"
-  - "aaaaaabbbefbbbfdddfbbbfgbbbaaaaa"
-  - "aaaaabbgbgbbbcbcdcbcbbbebgbbaaaa"
-  - "aaaabbehbfbibbbbbbbbbebfbiebbaaa"
-  - "aaabbbcbjbbbbfegeggfigeggiiebbaa"
-  - "aaabbbcbjibjibbbhebbiiicccciebaa"
-  - "aabbbbcbjibjbbgiihhbbeccbbccibba"
-  - "aabbbbcbjjbibhkkiiehbicbbbbcggba"
-  - "abbbbbcbjjjjbihkigihbecbbbbceibb"
-  - "abeebbcbbbcbbiiihhigbiccbbbciigb"
-  - "bbghcccccccbbihhlheibgicccccegeb"
-  - "bhggbbbbbbbbbeiihihgbeiigiieeiie"
-  - "bbbbbbbbbbbbbgiigigibbbbbbbbbbbb"
-  - "begiiieghkmkbikkieikbmikeegiiiei"
-  - "bhiihghiiieefhikiikkfegheiheieii"
-  - "bggiiiegekimbgehhiiebkmkhghiiigg"
-  - "bbbbbbbbfbbbbbfbbbfbbbbbfbbbbbbb"
-  - "bibebebiiibgibieiiibibbiibbbiibi"
-  - "bieiiebibbfiibibibibiifbibbiegfg"
-  - "bebiiifbbibbbbeggeibbbbibbfegebi"
-  - "bbbigebiiibbbfeegeefbbbbbibeibbb"
-  - "aabeiibbibbbcbgggeebcbbibibigiba"
-  - "aabbbbbbfbbbcbfbbbfbcbbbfbbbbbba"
-  - "aaabknkiiibbfbopppobfibqiieigbaa"
-  - "aaabbknniibbcbopppobiibqgigibbaa"
-  - "aaaabbkknnbbcbpopppbiibgiggbbaaa"
-  - "aaaaabbnkkbbbbpppppbbibieibbaaaa"
-  - "aaaaaabbbnfbbpppppppbbfibbbaaaaa"
-  - "aaaaaaaabbbjbpppppppbjbbbaaaaaaa"
-  - "aaaaaaaaaabbbpppppppbbbaaaaaaaaa"
+  - "aaaaaaaaaaaabbbbbbbbbaaaaaaaaaaaa"
+  - "aaaaaaaaaabbbcbcdcbcbbbaaaaaaaaaa"
+  - "aaaaaaaabbbcccbcdcbcccbbbaaaaaaaa"
+  - "aaaaaabbbefbbbfdddfbbbfgbbbaaaaaa"
+  - "aaaaabbgbgbbbcbcdcbcbbbebgbbaaaaa"
+  - "aaaabbehbfbibbbbbbbbbebfbiebbaaaa"
+  - "aaabbbcbjbbbbfegeggfigeggiiebbaaa"
+  - "aaabbbcbjibjibbbhebbiiicccciebaaa"
+  - "aabbbbcbjibjbbgiihhbbeccbbccibbaa"
+  - "aabbbbcbjjbibhkkiiehbicbbbbcggbaa"
+  - "abbbbbcbjjjjbihkigihbecbbbbceibba"
+  - "abeebbcbbbcbbiiihhigbiccbbbciigba"
+  - "bbghcccccccbbihhlheibgicccccegebb"
+  - "bhggbbbbbbbbbeiihihgbeiigiieeiieb"
+  - "bbbbbbbbbbbbbgiigigibbbbbbbbbbbbb"
+  - "begiiieghkmkbikkieikbmikeegiiieib"
+  - "bhiihghiiieefhikiikkfegheiheieiib"
+  - "bggiiiegekimbgehhiiebkmkhghiiiggb"
+  - "bbbbbbbbfbbbbbfbbbfbbbbbfbbbbbbbb"
+  - "bibebebiiibgibieiiibibbiibbbiibib"
+  - "bieiiebibbfiibibibibiifbibbiegfgb"
+  - "bebiiifbbibbbbeggeibbbbibbfegebib"
+  - "bbbigebiiibbbfeegeefbbbbbibeibbbb"
+  - "aabeiibbibbbcbgggeebcbbibibigibaa"
+  - "aabbbbbbfbbbcbfbbbfbcbbbfbbbbbbaa"
+  - "aaabknkiiibbfbopppobfibqiieigbaaa"
+  - "aaabbknniibbcbopppobiibqgigibbaaa"
+  - "aaaabbkknnbbcbpopppbiibgiggbbaaaa"
+  - "aaaaabbnkkbbbbpppppbbibieibbaaaaa"
+  - "aaaaaabbbnfbbpppppppbbfibbbaaaaaa"
+  - "aaaaaaaabbbjbpppppppbjbbbaaaaaaaa"
+  - "aaaaaaaaaabbbpppppppbbbaaaaaaaaaa"
   entities:
   - proto: ADTCursedHeart
     positions:
@@ -1812,6 +1813,33 @@
     rot: 1.5707963267948966 rad
     positions:
     - 5.5,5.5
+  - proto: WallMeat
+    rot: 3.141592653589793 rad
+    positions:
+    - 32.5,11.5
+  - proto: WallMeat
+    positions:
+    - 15.5,31.5
+  - proto: WallReinforced
+    positions:
+    - 32.5,13.5
+    - 32.5,14.5
+    - 32.5,15.5
+    - 32.5,12.5
+    - 32.5,19.5
+    - 20.5,31.5
+    - 19.5,31.5
+    - 14.5,31.5
+    - 18.5,31.5
+    - 17.5,31.5
+    - 13.5,31.5
+    - 16.5,31.5
+    - 12.5,31.5
+    - 32.5,16.5
+    - 32.5,17.5
+    - 32.5,18.5
+    - 32.5,9.5
+    - 32.5,10.5
   decals:
   - id: Grassa4
     color: '#FFFFFFFF'

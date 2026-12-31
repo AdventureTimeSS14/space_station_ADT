@@ -1,6 +1,6 @@
 - type: adtDungeonRoom
   id: LavaDungeonHierophant
-  size: 22, 21
+  size: 23, 23
   tags:
   - LavaDungeon
   legend:
@@ -11,107 +11,154 @@
     "c":
       tile: ADTFloorCultHell
   tiles:
-  - "aaaabbaaaaaaaaaaaabaaa"
-  - "aaaacaaaaaaaaaaccbbbca"
-  - "aaaaaaaaaaaaaaaaaaaaca"
-  - "abbaaaaaabbaaaabaaaaca"
-  - "aaaaaaaaaaaaaccaaaaacb"
-  - "aaaccaaaaaaaaacaaaaaaa"
-  - "aaaaacaaaaaaaaaaaaaaaa"
-  - "accaacaaaaacaaaaaaaaaa"
-  - "aaaaaaaaaaaaaaaaaabaaa"
-  - "aaaabbaaaaabaaabaaaaaa"
-  - "aaaaaaaaaabcbaaaccacca"
-  - "aaaaaaaaaaabaaaaaaaaaa"
-  - "aaaacaaaaaaaaaaaaabbaa"
-  - "aaaacaaaaaaaaaaaacabaa"
-  - "abbaaaacaaaaaabaaaaaaa"
-  - "aaaaaaaaaaaaaabaaaaacc"
-  - "aaaaaaaaabbaaacaaaaaaa"
-  - "aaaaaaaaaaaaaccacaaaca"
-  - "aacaaaabaaaaaabaaaabaa"
-  - "aaabbaabbaaaaaaaaabbbb"
-  - "aaaaaacaaaacaaaabaaaaa"
+  - "aaaaaaaaaaaaaaaaaaaaaaa"
+  - "aaaabbaaaaaaaaaaaabaaaa"
+  - "aaaacaaaaaaaaaaccbbbcaa"
+  - "aaaaaaaaaaaaaaaaaaaacaa"
+  - "abbaaaaaabbaaaabaaaacaa"
+  - "aaaaaaaaaaaaaccaaaaacba"
+  - "aaaccaaaaaaaaacaaaaaaaa"
+  - "aaaaacaaaaaaaaaaaaaaaaa"
+  - "accaacaaaaacaaaaaaaaaaa"
+  - "aaaaaaaaaaaaaaaaaabaaaa"
+  - "aaaabbaaaaabaaabaaaaaaa"
+  - "aaaaaaaaaabcbaaaccaccaa"
+  - "aaaaaaaaaaabaaaaaaaaaaa"
+  - "aaaacaaaaaaaaaaaaabbaaa"
+  - "aaaacaaaaaaaaaaaacabaaa"
+  - "abbaaaacaaaaaabaaaaaaaa"
+  - "aaaaaaaaaaaaaabaaaaacca"
+  - "aaaaaaaaabbaaacaaaaaaab"
+  - "aaaaaaaaaaaaaccacaaacaa"
+  - "aacaaaabaaaaaabaaaabaaa"
+  - "aaabbaabbaaaaaaaaabbbba"
+  - "aaaaaacaaaacaaaabaaaaaa"
+  - "aaaaaacaaaaaaaaaaaaaaaa"
   entities:
   - proto: ADTAbductorWall
     positions:
-    - 18.5,3.5
-    - 4.5,3.5
-    - 5.5,4.5
-    - 5.5,3.5
+    - 18.5,4.5
     - 4.5,4.5
-    - 0.5,6.5
+    - 5.5,5.5
+    - 5.5,4.5
+    - 4.5,5.5
     - 0.5,7.5
     - 0.5,8.5
+    - 0.5,9.5
+    - 0.5,2.5
     - 0.5,1.5
-    - 0.5,0.5
-    - 17.5,3.5
     - 17.5,4.5
-    - 18.5,4.5
-    - 9.5,1.5
-    - 13.5,1.5
-    - 0.5,10.5
+    - 17.5,5.5
+    - 18.5,5.5
+    - 9.5,2.5
+    - 13.5,2.5
     - 0.5,11.5
     - 0.5,12.5
     - 0.5,13.5
     - 0.5,14.5
-    - 0.5,9.5
-    - 0.5,19.5
+    - 0.5,15.5
+    - 0.5,10.5
     - 0.5,20.5
+    - 0.5,21.5
+    - 4.5,18.5
     - 4.5,17.5
-    - 4.5,16.5
+    - 5.5,18.5
     - 5.5,17.5
-    - 5.5,16.5
-    - 18.5,17.5
+    - 18.5,18.5
+    - 17.5,18.5
     - 17.5,17.5
-    - 17.5,16.5
-    - 18.5,16.5
-    - 20.5,8.5
-    - 20.5,12.5
-    - 9.5,19.5
-    - 13.5,19.5
-    - 2.5,12.5
-    - 2.5,8.5
-    - 9.5,6.5
-    - 13.5,6.5
-    - 15.5,8.5
-    - 15.5,12.5
-    - 13.5,14.5
-    - 9.5,14.5
-    - 7.5,12.5
-    - 7.5,8.5
+    - 18.5,17.5
+    - 20.5,9.5
+    - 20.5,13.5
+    - 9.5,20.5
+    - 13.5,20.5
+    - 2.5,13.5
+    - 2.5,9.5
+    - 9.5,7.5
+    - 13.5,7.5
+    - 15.5,9.5
+    - 15.5,13.5
+    - 13.5,15.5
+    - 9.5,15.5
+    - 7.5,13.5
+    - 7.5,9.5
   - proto: ADTCursedHeart
     positions:
-    - 11.5345,10.4862
+    - 11.5345,11.4862
   - proto: ADTNarsieRuneRed
     rot: 3.141592653589793 rad
     positions:
-    - 11.5,10.5
+    - 11.5,11.5
   - proto: CandleRedInfinite
     positions:
-    - 11.6751,11.8612
-    - 10.5033,9.5643
-    - 12.8158,10.7518
-    - 10.3314,11.1737
-    - 12.1126,9.4237
+    - 11.6751,12.8612
+    - 10.5033,10.5643
+    - 12.8158,11.7518
+    - 10.3314,12.1737
+    - 12.1126,10.4237
   - proto: CandleRedSmallInfinite
     positions:
-    - 8.7101,2.1523
-    - 8.4695,14.2962
-    - 17.3864,15.637
-    - 15.9908,7.6333
-    - 12.7745,5.156
-    - 15.4755,0.843
+    - 8.7101,3.1523
+    - 8.4695,15.2962
+    - 17.3864,16.637
+    - 15.9908,8.6333
+    - 12.7745,6.156
+    - 15.4755,1.843
   - proto: SalvageHumanCorpseSpawner
     positions:
-    - 6.5,10.5
-    - 11.5,17.5
-    - 15.5,4.5
-    - 20.5,11.5
-    - 8.5,3.5
-    - 18.5,19.5
-    - 2.5,18.5
-    - 1.5,0.5
+    - 6.5,11.5
+    - 11.5,18.5
+    - 15.5,5.5
+    - 20.5,12.5
+    - 8.5,4.5
+    - 18.5,20.5
+    - 2.5,19.5
+    - 1.5,1.5
   - proto: SpawnMobHellspawn
     positions:
-    - 11.5,10.5
+    - 11.5,11.5
+  - proto: ADTAbductorWall
+    positions:
+    - 8.5,0.5
+    - 22.5,2.5
+    - 13.5,0.5
+    - 21.5,0.5
+    - 22.5,0.5
+    - 20.5,0.5
+    - 7.5,0.5
+    - 11.5,0.5
+    - 14.5,0.5
+    - 15.5,0.5
+    - 22.5,1.5
+    - 12.5,0.5
+    - 10.5,0.5
+    - 9.5,0.5
+    - 0.5,0.5
+    - 1.5,0.5
+    - 2.5,0.5
+    - 0.5,22.5
+    - 2.5,22.5
+    - 1.5,22.5
+    - 7.5,22.5
+    - 8.5,22.5
+    - 9.5,22.5
+    - 10.5,22.5
+    - 11.5,22.5
+    - 14.5,22.5
+    - 13.5,22.5
+    - 12.5,22.5
+    - 22.5,22.5
+    - 21.5,22.5
+    - 20.5,22.5
+    - 22.5,20.5
+    - 22.5,21.5
+    - 15.5,22.5
+    - 22.5,15.5
+    - 22.5,14.5
+    - 22.5,13.5
+    - 22.5,12.5
+    - 22.5,11.5
+    - 22.5,9.5
+    - 22.5,8.5
+    - 22.5,7.5
+    - 22.5,10.5

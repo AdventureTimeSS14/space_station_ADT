@@ -72,3 +72,8 @@
   - ADTBoxAmmoHades
   # - ADTBoxAmmoSniper       Вырезано ради баланса
   - ADTBoxAmmoGranade
+
+- type: latheRecipePack
+  id: ADTSecurityDevicesPack
+  recipes:
+  - ADTSecApartmentTablet

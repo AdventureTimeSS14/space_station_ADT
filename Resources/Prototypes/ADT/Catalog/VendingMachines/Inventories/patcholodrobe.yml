@@ -19,3 +19,7 @@
     ADTVendingCategoryAccessories: # ADT-Tweak
         ClothingHandsGlovesLatex: 2
         ClothingMaskSterile: 2
+    ADTVendingCategoryMedical:
+        ADTFormalinBottle: 2
+    ADTVendingCategoryMedEquipment:
+        ADTSmallSyringe: 2

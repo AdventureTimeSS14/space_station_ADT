@@ -151,3 +151,20 @@
   description: Stylish black shoes.
   components:
   - type: NoSlip
+
+- type: entity
+  parent: ClothingShoesSkates
+  id: ADTClothingShoesIceSkates
+  name: ice skates
+  description: Get your skates on! The blades make short work of a frozen floor.
+  components:
+  - type: Sprite
+    sprite: ADT/Clothing/Shoes/Specific/iceskates.rsi
+  - type: Clothing
+    sprite: ADT/Clothing/Shoes/Specific/iceskates.rsi
+    clothingVisuals:
+      shoes:
+      - state: equipped-FEET
+        offset: "0, -0.04"
+  - type: Item
+    sprite: ADT/Clothing/Shoes/Specific/iceskates.rsi

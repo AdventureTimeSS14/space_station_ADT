@@ -1,6 +1,6 @@
 - type: adtDungeonRoom
   id: LavaDungeonDeadGodCorpse
-  size: 13, 11
+  size: 14, 12
   tags:
   - LavaDungeon
   legend:
@@ -13,17 +13,18 @@
     "d":
       tile: FloorBrassFilled
   tiles:
-  - "aaabbbcccbbba"
-  - "abbbbbccdbcbb"
-  - "bcaddbbddbcbb"
-  - "bcbbbdbbbbbdc"
-  - "bbdbbdbbbcbdb"
-  - "bbbbdbbbbdcbb"
-  - "ccbbddbbbbcbb"
-  - "bcbbccbbbbdbb"
-  - "ababbbcdbccba"
-  - "aaaabccbbbdaa"
-  - "aaaabcbbabbbb"
+  - "aaaaaaaccbaaaa"
+  - "aaabbbcccbbbaa"
+  - "abbbbbccdbcbba"
+  - "bcaddbbddbcbbb"
+  - "bcbbbdbbbbbdcc"
+  - "bbdbbdbbbcbdbc"
+  - "bbbbdbbbbdcbbb"
+  - "ccbbddbbbbcbbb"
+  - "bcbbccbbbbdbbb"
+  - "ababbbcdbccbaa"
+  - "aaaabccbbbdaaa"
+  - "aaaabcbbabbbba"
   entities:
   - proto: ADTDeadRatvar
     positions:

@@ -85,3 +85,35 @@
 - type: lobbyBackground
   id: six
   background: /Textures/ADT/LobbyScreens/six.webp
+
+- type: lobbyBackground
+  id: karmafom_art
+  background: /Textures/ADT/LobbyScreens/karmafom_art.webp
+
+- type: lobbyBackground
+  id: korobka_art
+  background: /Textures/ADT/LobbyScreens/korobka_art.webp
+
+- type: lobbyBackground
+  id: mancher
+  background: /Textures/ADT/LobbyScreens/mancher.webp
+
+- type: lobbyBackground
+  id: mute_maid_art
+  background: /Textures/ADT/LobbyScreens/mute_maid_art.webp
+
+- type: lobbyBackground
+  id: pablo_art
+  background: /Textures/ADT/LobbyScreens/pablo_art.webp
+
+- type: lobbyBackground
+  id: quazz_dv_art
+  background: /Textures/ADT/LobbyScreens/quazz_dv_art.webp
+
+- type: lobbyBackground
+  id: qul_art
+  background: /Textures/ADT/LobbyScreens/qul_art.webp
+
+- type: lobbyBackground
+  id: victor_art
+  background: /Textures/ADT/LobbyScreens/victor_art.webp

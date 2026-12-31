@@ -49,6 +49,9 @@ public sealed partial class OrganFunctionsComponent : Component
     public float CirrhosisLiverDamage = 0.1f;
 
     [DataField]
+    public bool NaturalDetox;
+
+    [DataField]
     public float LiverDetox = 0.2f;
 
     [DataField]
@@ -71,6 +74,7 @@ public sealed partial class OrganFunctionsComponent : Component
     {
         "Charcoal",
         "ADTMitocholide",
+        "ADTCyclosporine",
         "Omnizine",
         "ADTSalbutamol",
         "ADTPerfluorodecalin",

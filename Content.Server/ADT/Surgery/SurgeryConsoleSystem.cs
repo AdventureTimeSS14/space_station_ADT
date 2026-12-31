@@ -1,5 +1,6 @@
 using System.Linq;
 using Content.Server.ADT.Body;
+using Content.Server.ADT.Body.Rejection;
 using Content.Server.Medical;
 using Content.Server.Chat.Systems;
 using Content.Shared.ADT.Body.Limbs;
@@ -17,6 +18,7 @@ using Content.Shared.Mobs.Systems;
 using Content.Shared.Standing;
 using Content.Shared.UserInterface;
 using Robust.Server.GameObjects;
+using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
 
 namespace Content.Server.ADT.Surgery;
@@ -31,6 +33,7 @@ public sealed partial class SurgeryConsoleSystem : SharedSurgerySystem
     [Dependency] private StandingStateSystem _standing = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private BodySystem _body = default!;
+    [Dependency] private OrganHealthSystem _organHealth = default!;
     [Dependency] private RoboticPartSystem _roboticPart = default!;
     [Dependency] private HeartPulseSystem _pulse = default!;
 
@@ -233,11 +236,24 @@ public sealed partial class SurgeryConsoleSystem : SharedSurgerySystem
             new SurgeryConsoleState(true, true, alerts, health, graphLabel, location, nodeLabel, steps, organs, heartStopped, pulse));
     }
 
+    private static string? GetOrganName(ADTSurgicalAnatomyComponent? anatomy, ProtoId<OrganCategoryPrototype> category)
+    {
+        if (anatomy != null && anatomy.OrganNames.TryGetValue(category, out var name))
+            return name.Id;
+
+        return null;
+    }
+
+    private float GetRejection(EntityUid organ)
+    {
+        return CompOrNull<ADTOrganRejectionComponent>(organ)?.Progress ?? 0f;
+    }
+
     private List<SurgeryConsoleOrgan> GetOrgans(EntityUid patient, out bool heartStopped)
     {
         var result = new List<SurgeryConsoleOrgan>();
-        var present = new HashSet<string>();
         TryComp<OrganFunctionsComponent>(patient, out var functions);
+        TryComp<ADTSurgicalAnatomyComponent>(patient, out var anatomy);
         heartStopped = functions?.HeartAttackStart != null;
 
         foreach (var organ in _body.EnumerateOrgans<OrganHealthComponent>(patient))
@@ -245,23 +261,30 @@ public sealed partial class SurgeryConsoleSystem : SharedSurgerySystem
             if (organ.Comp1.Category is not { } category)
                 continue;
 
-            present.Add(category.Id);
             var health = organ.Comp2;
-            result.Add(new SurgeryConsoleOrgan(category.Id, health.Damage / health.MaxDamage, health.Stage, health.Kind == OrganKind.Robotic, false));
+            result.Add(new SurgeryConsoleOrgan(category.Id, health.Damage / health.MaxDamage, health.Stage, health.Kind == OrganKind.Robotic, false, GetRejection(organ.Owner), GetOrganName(anatomy, category)));
         }
 
         foreach (var limb in _body.EnumerateOrgans<LimbOrganComponent>(patient))
         {
-            if (limb.Comp1.Category is { } category && _roboticPart.IsRobotic(limb.Owner))
-                result.Add(new SurgeryConsoleOrgan(category.Id, 0f, OrganStage.Healthy, true, false));
+            if (limb.Comp1.Category is not { } category)
+                continue;
+
+            var rejection = GetRejection(limb.Owner);
+            var robotic = _roboticPart.IsRobotic(limb.Owner);
+            if (robotic || rejection > 0f)
+                result.Add(new SurgeryConsoleOrgan(category.Id, 0f, OrganStage.Healthy, robotic, false, rejection));
         }
 
         if (functions != null)
         {
             foreach (var category in functions.ExpectedCategories)
             {
-                if (!present.Contains(category.Id))
-                    result.Add(new SurgeryConsoleOrgan(category.Id, 1f, OrganStage.Failing, false, true));
+                var missing = _organHealth.CountMissing(patient, category);
+                for (var i = 0; i < missing; i++)
+                {
+                    result.Add(new SurgeryConsoleOrgan(category.Id, 1f, OrganStage.Failing, false, true, Name: GetOrganName(anatomy, category)));
+                }
             }
         }
 

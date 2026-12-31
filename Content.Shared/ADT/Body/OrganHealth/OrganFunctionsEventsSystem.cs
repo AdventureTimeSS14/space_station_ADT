@@ -1,6 +1,7 @@
 using Content.Shared.Chat;
 using Content.Shared.Chat.Prototypes;
 using Content.Shared.Eye.Blinding.Systems;
+using Content.Shared.Movement.Systems;
 using Content.Shared.Popups;
 using Content.Shared.Speech;
 using Content.Shared.Speech.EntitySystems;
@@ -20,6 +21,12 @@ public sealed class OrganFunctionsEventsSystem : EntitySystem
         SubscribeLocalEvent<OrganFunctionsComponent, SpeakAttemptEvent>(OnSpeakAttempt);
         SubscribeLocalEvent<OrganFunctionsComponent, EmoteEvent>(OnEmote, before: new[] { typeof(VocalSystem) });
         SubscribeLocalEvent<OrganFunctionsComponent, EmoteActionEvent>(OnEmoteAction, before: new[] { typeof(VocalSystem) });
+        SubscribeLocalEvent<ADTHeartClusterComponent, RefreshMovementSpeedModifiersEvent>(OnRefreshSpeed);
+    }
+
+    private void OnRefreshSpeed(Entity<ADTHeartClusterComponent> ent, ref RefreshMovementSpeedModifiersEvent args)
+    {
+        args.ModifySpeed(ent.Comp.SpeedModifier);
     }
 
     private void OnCanSeeAttempt(Entity<OrganFunctionsComponent> ent, ref CanSeeAttemptEvent args)
