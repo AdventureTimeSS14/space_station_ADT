@@ -7,6 +7,7 @@ using Content.Shared.Chat;
 using Content.Shared.Examine;
 using Content.Shared.Holopad;
 using Content.Shared.Silicons.StationAi;
+using Content.Shared.StationAi;
 using Content.Shared.Telephone;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Player;
@@ -24,6 +25,7 @@ public sealed partial class HolopadSystem
     {
         SubscribeLocalEvent<ADTHologramEyeComponent, MoveEvent>(OnHologramEyeMove);
         SubscribeLocalEvent<ExpandICChatRecipientsEvent>(OnExpandHologramRecipients);
+        SubscribeLocalEvent<ADTRoamingHologramComponent, ComponentShutdown>(OnRoamingHologramShutdown);
     }
 
     private void OnHologramEyeMove(Entity<ADTHologramEyeComponent> ent, ref MoveEvent args)
@@ -39,15 +41,16 @@ public sealed partial class HolopadSystem
 
         var xform = args.Component;
         var tile = (xform.GridUid, _xformSystem.GetGridOrMapTilePosition(ent, xform));
+        var outOfRange = !IsInProjectionRange(ent.Comp.Holopad, (ent.Owner, xform));
 
-        if (ent.Comp.LastTile != tile)
+        if (ent.Comp.LastTile != tile || outOfRange)
         {
             ent.Comp.LastTile = tile;
-            ent.Comp.Blocked = !CanProject(ent.Comp.Holopad, (ent.Owner, xform));
+            ent.Comp.Blocked = outOfRange || !CanProject(ent.Comp.Holopad, (ent.Owner, xform));
 
             if (ent.Comp.Blocked && !TryTransferHologram(ent, xform))
             {
-                if (!IsInProjectionRange(ent.Comp.Holopad, (ent.Owner, xform)))
+                if (outOfRange)
                     EndRoaming(ent);
 
                 return;
@@ -82,6 +85,14 @@ public sealed partial class HolopadSystem
         }
     }
 
+    private void OnRoamingHologramShutdown(Entity<ADTRoamingHologramComponent> ent, ref ComponentShutdown args)
+    {
+        if (TerminatingOrDeleted(ent.Comp.Holopad) || !TryComp<StationAiVisionComponent>(ent.Comp.Holopad, out var vision))
+            return;
+
+        _stationAiSystem.SetVisionRange((ent.Comp.Holopad, vision), ent.Comp.PreviousVisionRange);
+    }
+
     private void StartRoaming(Entity<HolopadComponent> holopad, Entity<StationAiCoreComponent?> core, EntityUid user)
     {
         if (core.Comp?.RemoteEntity is not { } eye || !TryProjectRoaming(holopad, core, eye, user))
@@ -100,6 +111,14 @@ public sealed partial class HolopadSystem
         {
             beam.Source = holopad;
             Dirty(hologram, beam);
+        }
+
+        if (!HasComp<ADTRoamingHologramComponent>(hologram) && TryComp<StationAiVisionComponent>(holopad, out var vision))
+        {
+            var roamingHologram = AddComp<ADTRoamingHologramComponent>(hologram);
+            roamingHologram.Holopad = holopad.Owner;
+            roamingHologram.PreviousVisionRange = vision.Range;
+            _stationAiSystem.SetVisionRange((holopad.Owner, vision), roaming.Range);
         }
 
         var comp = EnsureComp<ADTHologramEyeComponent>(eye);
