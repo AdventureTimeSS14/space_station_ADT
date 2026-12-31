@@ -579,3 +579,16 @@
     state: snoth1
   - sprite: ADT/Mobs/Customization/Frontier/markingsbundle1.rsi
     state: snoth2
+
+- type: marking
+  id: ADTEyeGlowMoth
+  bodyPart: Eyes
+  groupWhitelist: [Moth]
+  coloring:
+    default:
+      type:
+        !type:EyeColoring
+  sprites:
+  - sprite: Mobs/Species/Moth/parts.rsi
+    state: eyes
+  shader: unshaded

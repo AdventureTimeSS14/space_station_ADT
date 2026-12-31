@@ -1,4 +1,3 @@
-using Content.Shared.ADT.Body.OrganOrigin;
 using Content.Shared.Body;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization;
@@ -41,9 +40,7 @@ public sealed partial class InsertOrganEffect : SurgeryStepEffect
             if (parent.Comp1.Category != ParentId)
                 continue;
 
-            if (detachable.Attach(organEntity, patient, parent.Owner))
-                entityManager.System<OrganOriginSystem>().OnTransplanted(organEntity, patient);
-
+            detachable.Attach(organEntity, patient, parent.Owner);
             return;
         }
     }

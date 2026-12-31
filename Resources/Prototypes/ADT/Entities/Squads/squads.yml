@@ -1,0 +1,41 @@
+- type: entity
+  id: ADTSquadERT
+  categories: [ HideSpawnMenu ]
+  name: ERT squad
+  components:
+  - type: SquadTeam
+    alert: SquadTrackerERT
+
+- type: entity
+  id: ADTSquadDeathSquad
+  categories: [ HideSpawnMenu ]
+  name: death squad
+  components:
+  - type: SquadTeam
+    alert: SquadTrackerDeathSquad
+
+- type: entity
+  id: ADTSquadNukeops
+  categories: [ HideSpawnMenu ]
+  name: nuclear operatives squad
+  components:
+  - type: SquadTeam
+    alert: SquadTrackerNukeops
+
+- type: entity
+  id: ADTSquadXenoborgs
+  categories: [ HideSpawnMenu ]
+  name: xenoborg collective
+  components:
+  - type: SquadTeam
+    alert: SquadTrackerXenoborgs
+    hideMindless: true
+
+- type: entity
+  id: ADTSquadDragon
+  categories: [ HideSpawnMenu ]
+  name: dragon flock
+  components:
+  - type: SquadTeam
+    alert: SquadTrackerDragon
+    hideMindless: true

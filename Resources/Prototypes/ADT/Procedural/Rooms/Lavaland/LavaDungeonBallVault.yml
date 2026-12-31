@@ -1,6 +1,6 @@
 - type: adtDungeonRoom
   id: LavaDungeonBallVault
-  size: 20, 20
+  size: 21, 21
   tags:
   - LavaDungeon
   legend:
@@ -13,26 +13,27 @@
     "d":
       tile: FloorBlue
   tiles:
-  - "aaaaaaaaabcbaaaaaaaa"
-  - "aaaaaaacccbcccaaaaaa"
-  - "aaaaacccddcddcccaaaa"
-  - "aaaaccddddcddddccaaa"
-  - "aaaccdddcccccdddccaa"
-  - "aaacbdcccccccccdbcaa"
-  - "aaccddcccccccccddcca"
-  - "aacddcccccccccccddca"
-  - "abcddccccbcbccccddcb"
-  - "acbcccccccdcccccccbc"
-  - "abcddccccbcbccccddcb"
-  - "aacddcccccccccccddca"
-  - "aaccddcccccccccddcca"
-  - "aaacbdcccccccccdbcaa"
-  - "aaaccdddcccccdddccaa"
-  - "aaaaccddddcddddccaaa"
-  - "aaaaacccddcddcccaaaa"
-  - "aaaaaaacccbcccaaaaaa"
-  - "aaaaaaaaabcbaaaaaaaa"
-  - "aaaaaaaaaaaaaaaaaaaa"
+  - "aaaaaaaaaaaaaaaaaaaaa"
+  - "aaaaaaaaabcbaaaaaaaaa"
+  - "aaaaaaacccbcccaaaaaaa"
+  - "aaaaacccddcddcccaaaaa"
+  - "aaaaccddddcddddccaaaa"
+  - "aaaccdddcccccdddccaaa"
+  - "aaacbdcccccccccdbcaaa"
+  - "aaccddcccccccccddccaa"
+  - "aacddcccccccccccddcaa"
+  - "abcddccccbcbccccddcba"
+  - "acbcccccccdcccccccbca"
+  - "abcddccccbcbccccddcba"
+  - "aacddcccccccccccddcaa"
+  - "aaccddcccccccccddccaa"
+  - "aaacbdcccccccccdbcaaa"
+  - "aaaccdddcccccdddccaaa"
+  - "aaaaccddddcddddccaaaa"
+  - "aaaaacccddcddcccaaaaa"
+  - "aaaaaaacccbcccaaaaaaa"
+  - "aaaaaaaaabcbaaaaaaaaa"
+  - "aaaaaaaaaaaaaaaaaaaaa"
   entities:
   - proto: ADTPoweredShuttleLightCyan
     rot: -1.5707963267948966 rad
@@ -516,3 +517,15 @@
   - proto: WeaponTurretAllHostile
     positions:
     - 16.5,6.5
+  - proto: RailingCornerSmall
+    rot: 1.5707963267948966 rad
+    positions:
+    - 20.5,11.5
+    - 11.5,20.5
+  - proto: RailingCornerSmall
+    rot: 3.141592653589793 rad
+    positions:
+    - 9.5,20.5
+  - proto: RailingCornerSmall
+    positions:
+    - 20.5,9.5

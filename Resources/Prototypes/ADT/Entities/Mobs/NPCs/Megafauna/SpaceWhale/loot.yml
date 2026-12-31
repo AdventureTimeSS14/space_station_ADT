@@ -1,0 +1,349 @@
+- type: Tag
+  id: ADTWhaleFang
+
+- type: Tag
+  id: ADTWhalePlate
+
+- type: Tag
+  id: ADTWhaleHeartScale
+
+- type: Tag
+  id: ADTModsuitGladiator
+
+- type: stack
+  parent: BaseMediumStack
+  id: ADTWhaleScale
+  name: stack-adt-whale-scale
+  icon: { sprite: ADT/Objects/Specific/SpaceWhale/scale.rsi, state: scale_3 }
+  spawn: ADTWhaleScale1
+
+- type: entity
+  parent: BaseItem
+  id: ADTWhaleScale
+  name: whale scale
+  description: Cargo pays well for these.
+  suffix: Full
+  components:
+  - type: Sprite
+    sprite: ADT/Objects/Specific/SpaceWhale/scale.rsi
+    layers:
+    - state: scale_3
+      map: [ "base" ]
+  - type: Item
+    size: Small
+  - type: Appearance
+  - type: Stack
+    stackType: ADTWhaleScale
+    count: 30
+    baseLayer: base
+    layerStates:
+    - scale_1
+    - scale_2
+    - scale_3
+  - type: StackPrice
+    price: 1200
+
+- type: entity
+  parent: ADTWhaleScale
+  id: ADTWhaleScale1
+  suffix: Single
+  components:
+  - type: Sprite
+    layers:
+    - state: scale_1
+      map: [ "base" ]
+  - type: Stack
+    count: 1
+
+- type: stack
+  parent: BaseSmallStack
+  id: ADTWhaleHide
+  name: stack-adt-whale-hide
+  icon: { sprite: ADT/Objects/Specific/SpaceWhale/placeholder.rsi, state: icon }
+  spawn: ADTWhaleHide1
+
+- type: entity
+  parent: BaseItem
+  id: ADTWhaleHide1
+  name: whale hide
+  components:
+  - type: Sprite
+    sprite: ADT/Objects/Specific/SpaceWhale/placeholder.rsi
+    state: icon
+  - type: Item
+    size: Normal
+  - type: Stack
+    stackType: ADTWhaleHide
+    count: 1
+  - type: StackPrice
+    price: 600
+
+- type: entity
+  parent: FoodMeatBase
+  id: ADTFoodMeatWhale
+  name: whale meat
+  components:
+  - type: Tag
+    tags:
+    - Raw
+    - Meat
+  - type: Sprite
+    sprite: ADT/Objects/Specific/SpaceWhale/placeholder.rsi
+    layers:
+    - state: icon
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Protein
+        Quantity: 25
+      - ReagentId: Fat
+        Quantity: 5
+
+- type: entity
+  parent: FoodMeatBase
+  id: ADTFoodMeatWhaleCooked
+  name: whale steak
+  description: Not a tasteless broth at all.
+  components:
+  - type: Tag
+    tags:
+    - Cooked
+    - Meat
+    - Steak
+  - type: Sprite
+    sprite: ADT/Objects/Specific/SpaceWhale/placeholder.rsi
+    layers:
+    - state: icon
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 15
+      - ReagentId: Protein
+        Quantity: 20
+
+- type: adtCookingRecipe
+  id: ADTCookFryMeatWhale
+  method: Fried
+  cookware: Pan
+  ingredients:
+  - id: ADTFoodMeatWhale
+  time: 15
+  result: ADTFoodMeatWhaleCooked
+  group: Basics
+
+- type: entity
+  abstract: true
+  parent: BaseItem
+  id: ADTBaseWhaleArtifact
+  components:
+  - type: Item
+    size: Large
+  - type: GuideHelp
+    guides:
+    - ADTSpaceWhaleLoot
+  - type: StaticPrice
+    price: 5000
+
+- type: entity
+  parent: ADTBaseWhaleArtifact
+  id: ADTWhaleFang
+  name: leviathan fang
+  description: The World Anvil could draw a blade out of it.
+  components:
+  - type: Sprite
+    sprite: ADT/Objects/Specific/SpaceWhale/placeholder.rsi
+    state: icon
+  - type: MeleeWeapon
+    wideAnimationRotation: -135
+    damage:
+      types:
+        Piercing: 12
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+  - type: Tag
+    tags:
+    - ADTWhaleFang
+
+- type: entity
+  parent: ADTBaseWhaleArtifact
+  id: ADTWhalePlate
+  name: leviathan plate
+  description: The World Anvil could shape it into a shield.
+  components:
+  - type: Sprite
+    sprite: ADT/Objects/Specific/SpaceWhale/placeholder.rsi
+    state: icon
+  - type: Tag
+    tags:
+    - ADTWhalePlate
+
+- type: entity
+  parent: ADTBaseWhaleArtifact
+  id: ADTWhaleHeartScale
+  name: leviathan heart scale
+  description: It still beats. The World Anvil could fuse it into the Gladiator MOD.
+  components:
+  - type: Sprite
+    sprite: ADT/Objects/Specific/SpaceWhale/placeholder.rsi
+    state: icon
+  - type: PointLight
+    radius: 1.5
+    energy: 1.2
+    color: "#A895D0"
+  - type: Tag
+    tags:
+    - ADTWhaleHeartScale
+
+- type: entity
+  parent: BaseItem
+  id: ADTGodEaterKatana
+  name: god eater katana
+  description: It will not share your hands with a gun.
+  components:
+  - type: Sprite
+    sprite: ADT/Objects/Weapons/Melee/god_eater_katana.rsi
+    state: icon
+  - type: Item
+    size: Large
+    sprite: ADT/Objects/Weapons/Melee/god_eater_katana.rsi
+    shape:
+    - 0,0,0,3
+  - type: MeleeWeapon
+    wideAnimationRotation: -135
+    attackRate: 1
+    damage:
+      types:
+        Slash: 22
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+  - type: ArmorPenetration
+    penetration: 0.5
+  - type: ADTWhitelistDamage
+    whitelist:
+      components:
+      - Fauna
+    damage:
+      types:
+        Slash: 22
+    examine: adt-god-eater-katana-examine
+  - type: ADTHeldShootBlock
+  - type: ActionGrant
+    actions:
+    - ActionADTGodEaterDash
+  - type: ItemActionGrant
+  - type: DisarmMalus
+  - type: Clothing
+    sprite: ADT/Objects/Weapons/Melee/god_eater_katana.rsi
+    quickEquip: false
+    slots:
+    - Back
+    - Belt
+  - type: Tag
+    tags:
+    - Katana
+  - type: StaticPrice
+    price: 8000
+
+- type: entity
+  parent: BaseAction
+  id: ActionADTGodEaterDash
+  name: Katana lunge
+  components:
+  - type: Action
+    useDelay: 8
+    itemIconStyle: NoItem
+    sound:
+      path: /Audio/Effects/toss.ogg
+  - type: Sprite
+    sprite: ADT/Objects/Weapons/Melee/god_eater_katana.rsi
+    layers:
+    - state: icon
+  - type: TargetAction
+    checkCanAccess: false
+    range: 0
+  - type: WorldTargetAction
+    event: !type:DashActionEvent
+      distance: 5
+      speed: 14
+      emote: null
+
+- type: entity
+  parent: BaseShield
+  id: ADTGodEaterShield
+  name: god eater shield
+  description: Too heavy to run with.
+  components:
+  - type: Sprite
+    sprite: ADT/Objects/Specific/SpaceWhale/placeholder.rsi
+    state: icon
+  - type: Item
+    size: Ginormous
+    inhandVisuals:
+      left:
+      - sprite: ADT/Objects/Weapons/Melee/crusader_shield.rsi
+        state: inhand-left
+        color: "#A078F0"
+      right:
+      - sprite: ADT/Objects/Weapons/Melee/crusader_shield.rsi
+        state: inhand-right
+        color: "#A078F0"
+  - type: ExaminableDamage
+    messages: null
+  - type: Blocking
+    isHasBlockingToggle: false
+    passiveBlockFraction: 0.5
+    activeBlockFraction: 0.5
+    passiveBlockModifier: &godEaterBlock
+      coefficients:
+        Blunt: 0
+        Slash: 0
+        Piercing: 0
+        Heat: 0
+        Cold: 0
+        Shock: 0
+        Caustic: 0
+        Radiation: 0
+    activeBlockModifier: *godEaterBlock
+  - type: HeldSpeedModifier
+    walkModifier: 0.7
+    sprintModifier: 0.7
+  - type: StaticPrice
+    price: 8000
+
+- type: entity
+  parent: ClothingNeckBase
+  id: ADTClothingNeckCloakWhaler
+  name: whaler cloak
+  description: Worn by those who came back.
+  components:
+  - type: Sprite
+    sprite: ADT/Clothing/Neck/Cloaks/whaler.rsi
+  - type: Construction
+    graph: ADTClothingNeckCloakWhaler
+    node: cloak
+  - type: StaticPrice
+    price: 1000
+
+- type: constructionGraph
+  id: ADTClothingNeckCloakWhaler
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: cloak
+      steps:
+      - material: ADTWhaleHide
+        amount: 2
+      - material: ADTWhaleScale
+        amount: 3
+        doAfter: 5
+  - node: cloak
+    entity: ADTClothingNeckCloakWhaler
+
+- type: construction
+  parent: BaseClothing
+  id: ADTClothingNeckCloakWhaler
+  graph: ADTClothingNeckCloakWhaler
+  startNode: start
+  targetNode: cloak

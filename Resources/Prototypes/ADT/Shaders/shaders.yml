@@ -248,3 +248,13 @@
   id: ADTVampireCloakShader
   kind: source
   path: "/Textures/ADT/Shaders/vampire_cloak.swsl"
+
+- type: shader
+  id: ADTPaiHologram
+  kind: source
+  path: "/Textures/ADT/Shaders/pai_hologram.swsl"
+
+- type: shader
+  id: ADTHoloBeam
+  kind: source
+  path: "/Textures/ADT/Shaders/holo_beam.swsl"

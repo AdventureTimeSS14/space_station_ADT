@@ -281,6 +281,26 @@ public sealed class SurgeryOrganRepairTest : GameTest
 
     [Test]
     [RunOnSide(Side.Server)]
+    public void ForeignOrganIsNotRequiredAfterRemoval()
+    {
+        var patient = SSpawn("MobSlimePerson");
+        var functions = SComp<OrganFunctionsComponent>(patient);
+        Assert.That(functions.ExpectedCategories.Contains("Liver"), Is.False);
+
+        var liver = SSpawn("OrganHumanLiver");
+        Assert.That(_body.TryInsertOrgan(patient, liver), Is.True);
+        Assert.That(functions.ExpectedCategories.Contains("Liver"), Is.True);
+
+        Assert.That(_body.TryRemoveOrgan(liver), Is.True);
+        Assert.That(functions.ExpectedCategories.Contains("Liver"), Is.False);
+
+        Assert.That(_organHealth.TryGetOrgan(patient, "Lungs", out var lungs), Is.True);
+        Assert.That(_body.TryRemoveOrgan(lungs.Owner), Is.True);
+        Assert.That(functions.ExpectedCategories.Contains("Lungs"), Is.True);
+    }
+
+    [Test]
+    [RunOnSide(Side.Server)]
     public void MissingLegsSlowDownAndPreventStanding()
     {
         var patient = SSpawn("MobHuman");

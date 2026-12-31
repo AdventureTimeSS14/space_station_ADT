@@ -73,6 +73,9 @@ public sealed class ADTSegmentVisualSystem : EntitySystem
 
     private void OnHandleState(Entity<ADTSegmentComponent> ent, ref AfterAutoHandleStateEvent args)
     {
+        if (ent.Comp.RenderOrder > 0 && TryComp<SpriteComponent>(ent, out var ordered))
+            ordered.RenderOrder = ent.Comp.RenderOrder;
+
         var duration = ent.Comp.StepEnd - ent.Comp.StepStart;
 
         if (_lifting.TryGetValue(ent, out var current))

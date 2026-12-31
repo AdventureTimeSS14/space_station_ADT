@@ -1,6 +1,6 @@
 - type: adtDungeonRoom
   id: LavaDungeonCultRitual
-  size: 14, 14
+  size: 15, 15
   tags:
   - LavaDungeon
   legend:
@@ -15,20 +15,21 @@
     "e":
       tile: FloorMining
   tiles:
-  - "aaaaaabbbaaaaa"
-  - "aaaaaaacaaaaaa"
-  - "aaaaaaacaaaaaa"
-  - "aaaaadcccdaaaa"
-  - "aaaadcdedcdaaa"
-  - "bbaacdddddcaab"
-  - "ebccdedcdecccb"
-  - "bbaacdddddcaab"
-  - "aaaadcdedcdaaa"
-  - "aaaaadcccdaaaa"
-  - "aaaaaaacaaaaaa"
-  - "aaaaaaacaaaaaa"
-  - "aaaaaabbbaaaaa"
-  - "aaaaaabebaaaaa"
+  - "aaaaaabebaaaaaa"
+  - "aaaaaabbbaaaaaa"
+  - "aaaaaaacaaaaaaa"
+  - "aaaaaaacaaaaaaa"
+  - "aaaaadcccdaaaaa"
+  - "aaaadcdedcdaaaa"
+  - "bbaacdddddcaabb"
+  - "ebccdedcdecccbe"
+  - "bbaacdddddcaabb"
+  - "aaaadcdedcdaaaa"
+  - "aaaaadcccdaaaaa"
+  - "aaaaaaacaaaaaaa"
+  - "aaaaaaacaaaaaaa"
+  - "aaaaaabbbaaaaaa"
+  - "aaaaaabebaaaaaa"
   entities:
   - proto: ADTAncientAnimalLeftRibLarge
     positions:
@@ -156,6 +157,11 @@
     - 13.5,1.5
     - 13.5,13.5
     - 1.5,13.5
+  - proto: FloorLavaEntity
+    rot: 3.141592653589793 rad
+    positions:
+    - 7.5,14.5
+    - 14.5,7.5
   decals:
   - id: Basalt1
     color: '#FFFFFFFF'
@@ -216,3 +222,11 @@
     color: '#FFFFFFFF'
     positions:
     - 8,6
+  - id: DirtMedium
+    color: '#FFFFFFFF'
+    positions:
+    - 14,6
+  - id: burnt2
+    color: '#FFFFFFFF'
+    positions:
+    - 6,14

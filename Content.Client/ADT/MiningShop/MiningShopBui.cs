@@ -160,6 +160,7 @@ public sealed class MiningShopBui : BoundUserInterface
         if (!EntMan.TryGetComponent(Owner, out MiningShopComponent? vendor))
             return;
 
+        var soldOutEntries = vendor.SoldOut;
         var counts = new Dictionary<string, int>();
         var order = new List<string>();
 
@@ -205,7 +206,14 @@ public sealed class MiningShopBui : BoundUserInterface
                     disabled = true;
                 }
 
-                uiEntry.Price.Text = $"{entry.Price}P";
+                var soldOut = soldOutEntries.Contains(entry.Id);
+
+                if (soldOut)
+                    disabled = true;
+
+                uiEntry.Price.Text = soldOut
+                    ? Loc.GetString("mining-shop-window-sold-out")
+                    : $"{entry.Price}P";
 
                 uiEntry.Panel.Button.Disabled = disabled;
             }

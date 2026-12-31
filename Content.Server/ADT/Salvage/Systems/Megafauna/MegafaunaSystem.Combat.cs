@@ -173,7 +173,7 @@ public sealed partial class MegafaunaSystem
                 continue;
             }
 
-            if (_transform.GetGrid(uid) != _transform.GetGrid(target))
+            if (!ai.TargetOtherGrids && _transform.GetGrid(uid) != _transform.GetGrid(target))
             {
                 htn.Blackboard.Remove<EntityUid>(TargetKey);
                 ai.LastTarget = null;

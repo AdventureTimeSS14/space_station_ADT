@@ -33,14 +33,14 @@
       - !type:MovementSpeedModifier
         walkSpeedModifier: 0.65
         sprintSpeedModifier: 0.65
-      - !type:GenericStatusEffect
+      - !type:ModifyStatusEffect
         conditions:
         - !type:ReagentCondition
           reagent: ADTUltraChloralHydrate
           min: 3
-        key: ForcedSleep
-        component: ForcedSleeping
-        type: Add
+        effectProto: StatusEffectForcedSleeping
+        time: 3
+        type: Update
       - !type:PopupMessage
         type: Local
         visualType: Small

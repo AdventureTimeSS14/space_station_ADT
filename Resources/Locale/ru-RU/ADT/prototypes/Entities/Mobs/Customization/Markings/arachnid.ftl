@@ -7,3 +7,6 @@ marking-ADTSpiderEyesMulti-spidereyesmulti1 = Верхние
 marking-ADTSpiderEyesMulti-spidereyesmulti2 = Средние верхние
 marking-ADTSpiderEyesMulti-spidereyesmulti3 = Средние нижние
 marking-ADTSpiderEyesMulti-spidereyesmulti4 = Нижние
+
+marking-ADTEyeGlowArachnid = { marking-ADTEyeGlow }
+marking-ADTEyeGlowArachnid-eyes = { marking-ADTEyeGlow }

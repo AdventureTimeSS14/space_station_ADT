@@ -6,3 +6,10 @@ ent-ADTSpaceWhaleSegment = { ent-ADTSpaceLeviathan }
 
 ent-ADTSpaceLeviathanDespawn = { ent-ADTSpaceLeviathan }
     .desc = { ent-ADTSpaceLeviathan.desc }
+
+ent-ADTSpaceLeviathanBoss = { ent-ADTSpaceLeviathan }
+    .desc = { ent-ADTSpaceLeviathan.desc }
+
+ent-ADTSpaceWhaleSpit = плевок пустоты
+
+ent-ADTSpaceWhalePool = слизь пустоты

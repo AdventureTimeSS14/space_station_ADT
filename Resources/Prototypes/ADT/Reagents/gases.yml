@@ -17,15 +17,22 @@
         effectProto: StatusEffectSeeingRainbow
         type: Add
         time: 8
-      - !type:HealthChange
+      - !type:Hallucinate
         conditions:
         - !type:ReagentCondition
           reagent: BZ
-          min: 0.5
-        ignoreResistances: true
-        damage:
-          types:
-            Cellular: 0.005
+          min: 0.25
+        hallucinations: [ SupermatterPack ]
+        type: Update
+        time: 10
+      - !type:AdjustOrganDamage
+        conditions:
+        - !type:ReagentCondition
+          reagent: BZ
+          min: 2.35
+        category: Brain
+        amount: 1.25
+        probability: 0.33
       - !type:PopupMessage
         conditions:
         - !type:ReagentCondition
@@ -46,17 +53,27 @@
           type: [ Slime ]
         walkSpeedModifier: 0.65
         sprintSpeedModifier: 0.65
-      - !type:GenericStatusEffect
+      - !type:ModifyStatusEffect
         conditions:
         - !type:ReagentCondition
           reagent: BZ
           min: 1
+          max: 6
         - !type:MetabolizerTypeCondition
           type: [ Slime ]
-        key: ForcedSleep
-        component: ForcedSleeping
+        effectProto: StatusEffectForcedSleeping
         time: 3
-        type: Add
+        type: Update
+      - !type:ModifyStatusEffect
+        conditions:
+        - !type:ReagentCondition
+          reagent: BZ
+          min: 6
+        - !type:MetabolizerTypeCondition
+          type: [ Slime ]
+        effectProto: StatusEffectForcedSleeping
+        time: 0.5
+        type: Update
 
 - type: reagent
   id: Pluoxium
@@ -116,45 +133,44 @@
       effects:
       - !type:MovementSpeedModifier
         conditions:
-          - !type:ReagentCondition
-            reagent: Nitrium
-            min: 3
+        - !type:ReagentCondition
+          reagent: Nitrium
+          min: 1.17
         walkSpeedModifier: 1.35
         sprintSpeedModifier: 1.35
-      - !type:GenericStatusEffect
+      - !type:ModifyStatusEffect
         conditions:
-          - !type:ReagentCondition
-            reagent: Nitrium
-            min: 6
-        key: Stun
-        time: 3
-        type: Remove
-      - !type:GenericStatusEffect
-        conditions:
-          - !type:ReagentCondition
-            reagent: Nitrium
-            min: 6
-        key: KnockedDown
-        time: 3
-        type: Remove
-      - !type:GenericStatusEffect
-        conditions:
-          - !type:ReagentCondition
-            reagent: Nitrium
-            min: 6
-        key: ForcedSleep
-        component: ForcedSleeping
+        - !type:ReagentCondition
+          reagent: Nitrium
+          min: 2.35
+        effectProto: StatusEffectForcedSleeping
         time: 15
         type: Remove
+      - !type:ModifyStatusEffect
+        conditions:
+        - !type:ReagentCondition
+          reagent: Nitrium
+          min: 2.35
+        effectProto: StatusEffectStimulantsStamina
+        time: 3
+        type: Update
       - !type:HealthChange
         conditions:
-          - !type:ReagentCondition
-            reagent: Nitrium
-            min: 9
+        - !type:ReagentCondition
+          reagent: Nitrium
+          min: 2.35
         ignoreResistances: true
         damage:
           types:
-            Poison: 0.05
+            Poison: 0.15
+      - !type:AdjustOrganDamage
+        conditions:
+        - !type:ReagentCondition
+          reagent: Nitrium
+          min: 3.5
+        category: Lungs
+        amount: 0.45
+        probability: 0.2
 
 - type: reagent
   id: Healium
@@ -168,19 +184,46 @@
   metabolisms:
     Respiration:
       effects:
-      - !type:GenericStatusEffect
+      - !type:Emote
         conditions:
         - !type:ReagentCondition
           reagent: Healium
-          min: 1
-        key: ForcedSleep
-        component: ForcedSleeping
-        type: Add
+          min: 0.05
+        emote: Gasp
+        probability: 0.15
+      - !type:ModifyStatusEffect
+        conditions:
+        - !type:ReagentCondition
+          reagent: Healium
+          min: 0.7
+          max: 1.4
+        effectProto: StatusEffectForcedSleeping
+        time: 4
+        type: Update
+        probability: 0.3
+      - !type:ModifyStatusEffect
+        conditions:
+        - !type:ReagentCondition
+          reagent: Healium
+          min: 1.4
+          max: 6
+        effectProto: StatusEffectForcedSleeping
+        time: 3
+        type: Update
+      - !type:ModifyStatusEffect
+        conditions:
+        - !type:ReagentCondition
+          reagent: Healium
+          min: 6
+        effectProto: StatusEffectForcedSleeping
+        time: 0.5
+        type: Update
       - !type:HealthChange
         conditions:
         - !type:ReagentCondition
           reagent: Healium
-          min: 2
+          min: 1.4
+          max: 4
         ignoreResistances: true
         damage:
           types:
@@ -189,9 +232,21 @@
             Piercing: -0.5
             Heat: -1
             Shock: -1
-            Asphyxiation: -0.5
-            Poison: -0.5
-
+            Poison: -1.8
+      - !type:HealthChange
+        conditions:
+        - !type:ReagentCondition
+          reagent: Healium
+          min: 4
+        ignoreResistances: true
+        damage:
+          types:
+            Blunt: -0.125
+            Slash: -0.125
+            Piercing: -0.125
+            Heat: -0.25
+            Shock: -0.25
+            Poison: -0.45
 
 - type: reagent
   id: Hyper-Noblium

@@ -10,3 +10,5 @@ research-technology-modules-extended = Продвинутые оружейные
 research-technology-advanced-kinetic-modifications = Продвинутые кинетические модификации
 
 research-technology-firing-pins = Боевые пины
+
+research-technology-security-squad-tablet = Планшет отрядов

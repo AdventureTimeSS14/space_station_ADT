@@ -13,3 +13,6 @@ marking-ADTDionaFirefly = Светлячки
 marking-ADTDionaFirefly-dionafirefly = Светлячки
 marking-ADTDionaPollenDust = Облако пыльцы
 marking-ADTDionaPollenDust-dionapollendust = Облако пыльцы
+
+marking-ADTEyeGlowDiona = { marking-ADTEyeGlow }
+marking-ADTEyeGlowDiona-diona = { marking-ADTEyeGlow }

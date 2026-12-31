@@ -105,10 +105,15 @@
 
     - name: LimbPlaced
       label: surgery-node-limb-placed-label
+      packages:
+        - SurgeryPackageLimbCauterizeBoneless
       edges:
         - id: ApplyBoneGel
           label: surgery-edge-limb-bone-gel-first-label
           target: LimbBoneGelled
+          conditions:
+            - !type:BonelessCondition
+              inverted: true
           steps:
             - name: surgery-edge-limb-bone-gel-first-label
               quality: BoneMending
@@ -231,10 +236,15 @@
 
     - name: LimbPlaced
       label: surgery-node-limb-placed-label
+      packages:
+        - SurgeryPackageLimbCauterizeBoneless
       edges:
         - id: ApplyBoneGel
           label: surgery-edge-limb-bone-gel-first-label
           target: LimbBoneGelled
+          conditions:
+            - !type:BonelessCondition
+              inverted: true
           steps:
             - name: surgery-edge-limb-bone-gel-first-label
               quality: BoneMending
@@ -361,10 +371,15 @@
 
     - name: LimbPlaced
       label: surgery-node-limb-placed-label
+      packages:
+        - SurgeryPackageLimbCauterizeBoneless
       edges:
         - id: ApplyBoneGel
           label: surgery-edge-limb-bone-gel-first-label
           target: LimbBoneGelled
+          conditions:
+            - !type:BonelessCondition
+              inverted: true
           steps:
             - name: surgery-edge-limb-bone-gel-first-label
               quality: BoneMending
@@ -491,10 +506,15 @@
 
     - name: LimbPlaced
       label: surgery-node-limb-placed-label
+      packages:
+        - SurgeryPackageLimbCauterizeBoneless
       edges:
         - id: ApplyBoneGel
           label: surgery-edge-limb-bone-gel-first-label
           target: LimbBoneGelled
+          conditions:
+            - !type:BonelessCondition
+              inverted: true
           steps:
             - name: surgery-edge-limb-bone-gel-first-label
               quality: BoneMending
@@ -617,10 +637,15 @@
 
     - name: LimbPlaced
       label: surgery-node-limb-placed-label
+      packages:
+        - SurgeryPackageLimbCauterizeBoneless
       edges:
         - id: ApplyBoneGel
           label: surgery-edge-limb-bone-gel-first-label
           target: LimbBoneGelled
+          conditions:
+            - !type:BonelessCondition
+              inverted: true
           steps:
             - name: surgery-edge-limb-bone-gel-first-label
               quality: BoneMending
@@ -743,10 +768,15 @@
 
     - name: LimbPlaced
       label: surgery-node-limb-placed-label
+      packages:
+        - SurgeryPackageLimbCauterizeBoneless
       edges:
         - id: ApplyBoneGel
           label: surgery-edge-limb-bone-gel-first-label
           target: LimbBoneGelled
+          conditions:
+            - !type:BonelessCondition
+              inverted: true
           steps:
             - name: surgery-edge-limb-bone-gel-first-label
               quality: BoneMending
@@ -873,10 +903,15 @@
 
     - name: LimbPlaced
       label: surgery-node-limb-placed-label
+      packages:
+        - SurgeryPackageLimbCauterizeBoneless
       edges:
         - id: ApplyBoneGel
           label: surgery-edge-limb-bone-gel-first-label
           target: LimbBoneGelled
+          conditions:
+            - !type:BonelessCondition
+              inverted: true
           steps:
             - name: surgery-edge-limb-bone-gel-first-label
               quality: BoneMending
@@ -1003,10 +1038,15 @@
 
     - name: LimbPlaced
       label: surgery-node-limb-placed-label
+      packages:
+        - SurgeryPackageLimbCauterizeBoneless
       edges:
         - id: ApplyBoneGel
           label: surgery-edge-limb-bone-gel-first-label
           target: LimbBoneGelled
+          conditions:
+            - !type:BonelessCondition
+              inverted: true
           steps:
             - name: surgery-edge-limb-bone-gel-first-label
               quality: BoneMending

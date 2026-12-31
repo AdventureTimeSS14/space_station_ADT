@@ -16,3 +16,6 @@ marking-ResomiFluffHead = Резоми Пух на голове
 marking-ResomiFluffHead-fluff_head = Резоми Пух на голове
 marking-ResomiFluffHeadUp = Резоми Пух на голове (верхний)
 marking-ResomiFluffHeadUp-fluff_head_up = Резоми Пух на голове(верхний)
+
+marking-ADTEyeGlowResomi = { marking-ADTEyeGlow }
+marking-ADTEyeGlowResomi-resomi = { marking-ADTEyeGlow }

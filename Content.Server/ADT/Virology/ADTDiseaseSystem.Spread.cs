@@ -241,6 +241,25 @@ public sealed partial class ADTDiseaseSystem
         return true;
     }
 
+    private bool ResistsInfection(EntityUid uid, ADTDisease disease, ADTDiseaseSpread actType, string? zone)
+    {
+        var checks = GetImmunosuppression(uid)?.ProtectionChecks ?? 1;
+        for (var i = 0; i < checks; i++)
+        {
+            if (!CheckVirusProtection(uid, disease, actType, zone))
+                return false;
+        }
+
+        return true;
+    }
+
+    private ADTImmunosuppressionStatusEffectComponent? GetImmunosuppression(EntityUid uid)
+    {
+        return _statusEffects.TryEffectsWithComp<ADTImmunosuppressionStatusEffectComponent>(uid, out var effects)
+            ? effects.First().Comp1
+            : null;
+    }
+
     private bool CheckBitesProtection(EntityUid uid, ADTDisease disease)
     {
         var coefficient = 1f;

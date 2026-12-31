@@ -1,3 +1,4 @@
+using Content.Server.ADT.DeviceLinking;
 using Content.Server.DeviceLinking.Components;
 using Content.Shared.UserInterface;
 using Content.Shared.Access.Systems;
@@ -197,6 +198,7 @@ public sealed partial class SignalTimerSystem : EntitySystem
             _appearanceSystem.SetData(uid, TextScreenVisuals.ScreenText, string.Empty, appearance);
         }
 
+        RaiseLocalEvent(uid, new SignalTimerStartedEvent()); // ADT-Tweak
         _signalSystem.InvokePort(uid, component.StartPort);
     }
 }

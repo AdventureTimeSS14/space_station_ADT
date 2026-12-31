@@ -80,13 +80,15 @@
   - type: SoftCrit
     speedModifier: 0.45
   # ADT-Tweak end
-  - type: Respirator
-    damage:
-      types:
-        Asphyxiation: 1.5 # This makes space and crit more lethal to arachnids.
-    damageRecovery:
-      types:
-        Asphyxiation: -0.5
+# ADT-Tweak-Start
+#  - type: Respirator
+#    damage:
+#      types:
+#        Asphyxiation: 1.5 # This makes space and crit more lethal to arachnids.
+#    damageRecovery:
+#      types:
+#        Asphyxiation: -0.5
+# ADT-Tweak-End
   - type: Sericulture
     productionLength: 2
     entityProduced: MaterialWebSilk1
@@ -154,10 +156,6 @@
     languages:
       GalacticCommon: Speak
       Arachnid: Speak
-  - type: NightVision
-    innate: true
-    shader: ADTModernNightVisionShader
-    effectPrototype: ADTEffectNightVisionLow
   - type: Strength
     femaleBaseLevel: ADTStrengthNormal
   # ADT-Tweak end
@@ -253,6 +251,15 @@
 - type: entity
   parent: [ OrganArachnidVisual, OrganBaseEyes, OrganArachnidInternal ]
   id: OrganArachnidEyes
+  components:
+  # ADT-Tweak-Start
+  - type: OrganGrantComponents
+    components:
+    - type: NightVision
+      innate: true
+      shader: ADTModernNightVisionShader
+      effectPrototype: ADTEffectNightVisionLow
+  # ADT-Tweak-End
 
 - type: entity
   parent: [ OrganBaseTongue, OrganArachnidInternal ]
@@ -269,6 +276,16 @@
 - type: entity
   parent: [ OrganBaseLungs, OrganArachnidInternal, OrganArachnidMetabolizer ]
   id: OrganArachnidLungs
+  components:
+  # ADT-Tweak-Start
+  - type: OrganTraits
+    breathDamage:
+      types:
+        Asphyxiation: 1.5
+    breathRecovery:
+      types:
+        Asphyxiation: -0.5
+  # ADT-Tweak-End
 
 - type: entity
   parent: [ OrganBaseHeart, OrganArachnidInternal, OrganArachnidMetabolizer ]

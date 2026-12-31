@@ -28,7 +28,7 @@ using Robust.Shared.Timing;
 
 namespace Content.Server.ADT.Body;
 
-public sealed class OrganFunctionsSystem : EntitySystem
+public sealed partial class OrganFunctionsSystem : EntitySystem
 {
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private IRobustRandom _random = default!;
@@ -103,16 +103,53 @@ public sealed class OrganFunctionsSystem : EntitySystem
         EnsureComp<OrganTraumaComponent>(args.Target);
 
         var functions = EnsureComp<OrganFunctionsComponent>(args.Target);
-        if (CompOrNull<OrganComponent>(ent)?.Category is { } category)
-            functions.ExpectedCategories.Add(category);
-
         functions.NextUpdate = _timing.CurTime;
+
+        if (HasComp<OrganTraitsComponent>(ent))
+            RefreshTraits(args.Target);
+
+        if (CompOrNull<OrganComponent>(ent)?.Category is not { } category)
+            return;
+
+        functions.ExpectedCategories.Add(category);
+        OnClusterChanged(args.Target, category);
     }
 
     private void OnOrganRemoved(Entity<OrganHealthComponent> ent, ref OrganGotRemovedEvent args)
     {
-        if (TryComp<OrganFunctionsComponent>(args.Target, out var functions))
-            functions.NextUpdate = _timing.CurTime;
+        if (!TryComp<OrganFunctionsComponent>(args.Target, out var functions))
+            return;
+
+        functions.NextUpdate = _timing.CurTime;
+
+        if (!TerminatingOrDeleted(ent))
+            RemComp<ADTIdleMetabolizerComponent>(ent);
+
+        if (HasComp<OrganTraitsComponent>(ent))
+            RefreshTraits(args.Target);
+
+        if (CompOrNull<OrganComponent>(ent)?.Category is not { } category)
+            return;
+
+        ForgetForeignOrgan((args.Target, functions), category);
+        OnClusterChanged(args.Target, category);
+    }
+
+    private void ForgetForeignOrgan(Entity<OrganFunctionsComponent> body, ProtoId<OrganCategoryPrototype> category)
+    {
+        if (!TryComp<InitialBodyComponent>(body, out var initialBody))
+            return;
+
+        var initialOrgans = initialBody.Organs;
+        if (initialOrgans.ContainsKey(category) || _organHealth.TryGetOrgan(body, category, out _))
+            return;
+
+        body.Comp.ExpectedCategories.Remove(category);
+
+        if (category == Heart)
+            body.Comp.HeartAttackStart = null;
+        else if (category == Liver)
+            body.Comp.LiverDamagedTime = TimeSpan.Zero;
     }
 
     private void OnStageChanged(Entity<OrganHealthComponent> ent, ref OrganStageChangedEvent args)
@@ -165,7 +202,7 @@ public sealed class OrganFunctionsSystem : EntitySystem
         if (hasHeart)
         {
             var strain = ent.Comp.DefibrillatorZaps.Count % DefibrillatorStrainPeriod == 0;
-            _organHealth.ChangeDamage((heart.Owner, heart.Comp), strain ? DefibrillatorStrainDamage : DefibrillatorZapDamage);
+            _organHealth.ChangeDamage(ent, Heart, strain ? DefibrillatorStrainDamage : DefibrillatorZapDamage);
         }
 
         if (ent.Comp.HeartAttackStart == null || !hasHeart || heart.Comp.Stage == OrganStage.Failing)
@@ -180,6 +217,8 @@ public sealed class OrganFunctionsSystem : EntitySystem
         base.Update(frameTime);
 
         var now = _timing.CurTime;
+        UpdateHeartClusters(now);
+
         var query = EntityQueryEnumerator<OrganFunctionsComponent>();
         while (query.MoveNext(out var uid, out var comp))
         {
@@ -311,7 +350,12 @@ public sealed class OrganFunctionsSystem : EntitySystem
     private void UpdateLiver(EntityUid body, OrganFunctionsComponent comp)
     {
         if (!comp.ExpectedCategories.Contains(Liver))
+        {
+            if (comp.NaturalDetox)
+                DetoxPoison(body, comp);
+
             return;
+        }
 
         if (!_organHealth.TryGetOrgan(body, Liver, out var liver) || liver.Comp.Stage == OrganStage.Failing)
         {
