@@ -36,6 +36,7 @@ public sealed partial class HitscanBasicRaycastSystem : EntitySystem
         var mapCords = _transform.ToMapCoordinates(args.FromCoordinates);
         var ray = new CollisionRay(mapCords.Position, args.ShotDirection, (int) ent.Comp.CollisionMask);
         var rayCastResults = _physics.IntersectRay(mapCords.MapId, ray, ent.Comp.MaxDistance, shooter, false);
+        rayCastResults = CompensateTrace(ent, args, mapCords, rayCastResults); // ADT-Tweak
 
         // ADT-Tweak BSA start, Adventure Space MIT
         if (HasComp<HitscanPierceComponent>(ent.Owner))
@@ -186,6 +187,7 @@ public sealed partial class HitscanBasicRaycastSystem : EntitySystem
             {
                 Sprites = sprites,
                 Lifetime = vizComp.EffectLifetime, // ADT-Tweak BSA, Adventure Space MIT
+                Shot = CompOrNull<Content.Shared.ADT.Weapons.Ranged.Prediction.ADTHitscanShotComponent>(hitscanUid)?.Shot, // ADT-Tweak
             }, Filter.Pvs(fromCoordinates, entityMan: EntityManager));
         }
     }
