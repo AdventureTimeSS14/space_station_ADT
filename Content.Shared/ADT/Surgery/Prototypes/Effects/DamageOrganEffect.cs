@@ -16,6 +16,8 @@ public sealed partial class DamageOrganEffect : SurgeryStepEffect
 
     public override void Apply(EntityUid patient, EntityUid? surgeon, EntityUid? usedItem, IEntityManager entityManager)
     {
-        entityManager.System<OrganHealthSystem>().ChangeDamage(patient, OrganId, Amount);
+        var health = entityManager.System<OrganHealthSystem>();
+        if (health.TryGetWorstOrgan(patient, OrganId, out var organ))
+            health.ChangeDamage((organ.Owner, organ.Comp), Amount);
     }
 }

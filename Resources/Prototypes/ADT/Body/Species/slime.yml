@@ -26,3 +26,16 @@
     solution:
       maxVol: 50
       reagents: []
+
+- type: entity
+  parent: [ OrganBaseHeart, OrganSlimePersonInternal, OrganSlimePersonMetabolizer ]
+  id: ADTOrganSlimePersonHeart
+  name: slime circulator
+  description: Keeps slime moving through the body.
+  components:
+  - type: Sprite
+    sprite: ADT/Mobs/Species/Slime/organs.rsi
+    layers:
+    - state: heart
+  - type: Metabolizer
+    maxReagents: 6

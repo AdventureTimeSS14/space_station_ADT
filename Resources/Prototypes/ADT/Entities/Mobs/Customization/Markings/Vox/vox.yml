@@ -350,3 +350,16 @@
   sprites:
   - sprite: ADT/Mobs/Customization/Frontier/markingsbundle1.rsi 
     state: voxbelly
+
+- type: marking
+  id: ADTEyeGlowVox
+  bodyPart: Eyes
+  groupWhitelist: [Vox]
+  coloring:
+    default:
+      type:
+        !type:EyeColoring
+  sprites:
+  - sprite: Mobs/Species/Vox/parts.rsi
+    state: eyes
+  shader: unshaded

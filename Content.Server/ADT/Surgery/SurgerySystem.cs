@@ -49,6 +49,7 @@ public sealed partial class SurgerySystem : SharedSurgerySystem
     [Dependency] private ItemToggleSystem _toggle = default!;
     [Dependency] private SharedItemSystem _item = default!;
     [Dependency] private RoboticPartSystem _roboticPart = default!;
+    [Dependency] private BodySystem _body = default!;
     [Dependency] private BloodstreamSystem _bloodstream = default!;
 
     public override void Initialize()

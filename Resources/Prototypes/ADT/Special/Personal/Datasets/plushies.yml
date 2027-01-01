@@ -63,3 +63,15 @@
   values:
     prefix: adt-figurines-plushie-flaio-
     count: 4
+
+- type: localizedDataset
+  id: ADTFigurinesPlushieAsgaric
+  values:
+    prefix: adt-figurines-plushie-asgaric-
+    count: 2
+
+- type: localizedDataset
+  id: ADTFigurinesPlushieVladimir
+  values:
+    prefix: adt-figurines-plushie-vladimir-
+    count: 4

@@ -21,7 +21,6 @@
 - type: startingGear
   id: ADTPathologistGear
   equipment:
-    id: ADTPathologistPDA
     ears: ClothingHeadsetMedical
     belt: BoxFolderClipboard
     pocket1: ADTRubberStampPathologist

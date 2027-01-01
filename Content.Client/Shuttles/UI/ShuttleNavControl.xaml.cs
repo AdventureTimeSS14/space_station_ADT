@@ -282,6 +282,11 @@ public sealed partial class ShuttleNavControl : BaseShuttleControl
             DrawDocks(handle, gUid, curGridToView);
         }
 
+        // ADT-Tweak-Start
+        DrawSafeZones(handle, xform.MapUid, mapPos.Position, worldToShuttle * shuttleToView);
+        DrawRadarBlips(handle, xform.MapID, worldToShuttle * shuttleToView);
+        // ADT-Tweak-End
+
         // If we've set the controlling console, and it's on a different grid
         // to the shuttle itself, then draw an additional marker to help the
         // player determine where they are relative to the shuttle.

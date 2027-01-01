@@ -4,6 +4,9 @@ ent-MagistratPDA = КПК Магистрата
 ent-ADTPathologistPDA = КПК патологоанатома
     .desc = От него веет прохладой.
 
+ent-ADTCoronerPDA = КПК коронера
+    .desc = { ent-ADTPathologistPDA.desc }
+
 ent-ADTRoboticistPDA = КПК робототехника
     .desc = Почему это всё ещё не робот?!
 

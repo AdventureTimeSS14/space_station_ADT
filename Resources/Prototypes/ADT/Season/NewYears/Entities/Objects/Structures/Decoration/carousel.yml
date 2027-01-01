@@ -1,0 +1,196 @@
+- type: entity
+  id: ADTNewYearCarousel
+  name: New Year carousel
+  description: ""
+  suffix: New Year, 9x9
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Clickable
+  - type: Sprite
+    sprite: ADT/Season/NewYears/Structures/Decoration/Carousel/carousel_base.rsi
+    drawdepth: FloorTiles
+    noRot: true
+    layers:
+    - state: base
+    - state: lights
+      map: [ "lights" ]
+      shader: unshaded
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.ADTCarouselVisuals.Riding:
+        lights:
+          True: { state: lights_ride }
+          False: { state: lights }
+  - type: ADTCarousel
+    deck: ADTNewYearCarouselDeck
+    center: ADTNewYearCarouselTree
+    seats:
+    - ADTNewYearCarouselDeerRed
+    - ADTNewYearCarouselDeerGreen
+    - ADTNewYearCarouselDeerBlue
+    - ADTNewYearCarouselDeerGreen
+    - ADTNewYearCarouselDeerRed
+    - ADTNewYearCarouselDeerGreen
+    - ADTNewYearCarouselDeerBlue
+    - ADTNewYearCarouselDeerGreen
+    music:
+      path: /Audio/ADT/Season/NewYear/Carousel/roll_up.ogg
+      params:
+        volume: -6
+        maxDistance: 15
+        referenceDistance: 4
+    startSound:
+      path: /Audio/ADT/Season/Fun/bell.ogg
+    stopSound:
+      path: /Audio/ADT/Season/Fun/bell.ogg
+      params:
+        pitch: 0.85
+    leverSound:
+      path: /Audio/Items/ratchet.ogg
+      params:
+        volume: -4
+
+- type: entity
+  id: ADTNewYearCarouselDeck
+  name: carousel deck
+  description: ""
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: ADT/Season/NewYears/Structures/Decoration/Carousel/carousel_deck.rsi
+    state: deck
+    drawdepth: FloorObjects
+
+- type: entity
+  id: ADTNewYearCarouselTree
+  name: carousel tree
+  description: ""
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Transform
+    anchored: true
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.35
+        density: 100
+        mask:
+        - MachineMask
+        layer:
+        - MidImpassable
+        - LowImpassable
+  - type: Sprite
+    sprite: ADT/Season/NewYears/Structures/Furniture/Tree/christmas_tree.rsi
+    drawdepth: Overdoors
+    noRot: true
+    layers:
+    - state: christmas_tree
+      offset: "0, 1.25"
+    - state: red_mishura
+      offset: "0, 1.25"
+    - state: golden_balls
+      offset: "0, 1.25"
+    - state: shiny_garland
+      offset: "0, 1.25"
+      shader: unshaded
+    - state: golden_star
+      offset: "0, 1.25"
+      shader: unshaded
+    - sprite: ADT/Season/NewYears/Objects/Fun/new_year_present.rsi
+      state: red
+      offset: "-0.55, 0.05"
+    - sprite: ADT/Season/NewYears/Objects/Fun/new_year_present.rsi
+      state: blue
+      offset: "0.55, 0.05"
+    - sprite: ADT/Season/NewYears/Objects/Fun/new_year_present.rsi
+      state: green
+      offset: "-0.05, -0.15"
+  - type: PointLight
+    radius: 6
+    energy: 1.5
+    color: "#FFD9A0"
+    castShadows: false
+  - type: ADTCarouselPart
+
+- type: entity
+  id: ADTNewYearCarouselDeerBase
+  abstract: true
+  name: carousel deer
+  description: ""
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Sprite
+    sprite: ADT/Season/NewYears/Structures/Decoration/Carousel/carousel_deer.rsi
+    state: red
+    drawdepth: BelowMobs
+    noRot: true
+    enableOverrideDir: true
+    overrideDir: East
+    offset: "0, 0.656"
+  - type: Strap
+    position: Stand
+    modifyBuckleDrawDepth: false
+  - type: ADTCarouselPart
+  - type: ADTCarouselSeat
+    pole: ADTNewYearCarouselPole
+
+- type: entity
+  id: ADTNewYearCarouselDeerRed
+  parent: ADTNewYearCarouselDeerBase
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: ADTCarouselSeat
+    pole: ADTNewYearCarouselPoleSnow
+
+- type: entity
+  id: ADTNewYearCarouselDeerGreen
+  parent: ADTNewYearCarouselDeerBase
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    state: green
+
+- type: entity
+  id: ADTNewYearCarouselDeerBlue
+  parent: ADTNewYearCarouselDeerBase
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    state: blue
+  - type: ADTCarouselSeat
+    pole: ADTNewYearCarouselPoleSnow
+
+- type: entity
+  id: ADTNewYearCarouselPole
+  name: carousel pole
+  description: ""
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: ADT/Season/NewYears/Structures/Decoration/Carousel/carousel_pole.rsi
+    state: pole
+    drawdepth: LargeObjects
+    noRot: true
+    enableOverrideDir: true
+    overrideDir: East
+    offset: "0, 1.125"
+
+- type: entity
+  id: ADTNewYearCarouselPoleSnow
+  parent: ADTNewYearCarouselPole
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    state: pole_snow

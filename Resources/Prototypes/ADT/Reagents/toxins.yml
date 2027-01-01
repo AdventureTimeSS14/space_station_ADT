@@ -33,14 +33,14 @@
       - !type:MovementSpeedModifier
         walkSpeedModifier: 0.65
         sprintSpeedModifier: 0.65
-      - !type:GenericStatusEffect
+      - !type:ModifyStatusEffect
         conditions:
         - !type:ReagentCondition
           reagent: ADTUltraChloralHydrate
           min: 3
-        key: ForcedSleep
-        component: ForcedSleeping
-        type: Add
+        effectProto: StatusEffectForcedSleeping
+        time: 3
+        type: Update
       - !type:PopupMessage
         type: Local
         visualType: Small
@@ -128,3 +128,39 @@
           components: [ Zombie ]
           guidebookComponentName: adt-zombie-guidebook-component
           inverted: true
+
+- type: reagent
+  id: ADTFormaldehyde
+  name: reagent-name-adt-formaldehyde
+  group: Toxins
+  desc: reagent-desc-adt-formaldehyde
+  flavor: bitter
+  physicalDesc: reagent-physical-desc-skunky
+  color: "#B44B00"
+  worksOnTheDead: true
+  metabolisms:
+    Bloodstream:
+      effects:
+      - !type:Embalm
+        conditions:
+        - !type:ReagentCondition
+          reagent: ADTFormaldehyde
+          min: 5
+        - !type:MobStateCondition
+          mobstate: Dead
+      - !type:HealthChange
+        conditions:
+        - !type:MobStateCondition
+          mobstate: Dead
+          inverted: true
+        damage:
+          types:
+            Poison: 0.5
+      - !type:AdjustReagent
+        conditions:
+        - !type:MobStateCondition
+          mobstate: Dead
+          inverted: true
+        probability: 0.1
+        reagent: Histamine
+        amount: 10

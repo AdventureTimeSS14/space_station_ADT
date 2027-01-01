@@ -13,6 +13,9 @@ public sealed partial class MiningShopComponent : Component
     public List<MiningShopEntry> OrderList = new();
 
     [DataField, AutoNetworkedField]
+    public List<EntProtoId> SoldOut = new();
+
+    [DataField, AutoNetworkedField]
     public Vector2 MinOffset = new(-0.2f, -0.2f);
 
     [DataField, AutoNetworkedField]

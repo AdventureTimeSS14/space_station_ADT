@@ -1,0 +1,209 @@
+- type: entity
+  id: ADTSpaceWhaleCrackBase
+  abstract: true
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Transform
+    anchored: true
+  - type: Sprite
+    sprite: ADT/Effects/SpaceWhale/cracks.rsi
+    drawdepth: HighFloorObjects
+    loop: false
+  - type: TimedDespawn
+    lifetime: 10
+  - type: Tag
+    tags:
+    - HideContextMenu
+
+- type: entity
+  id: ADTSpaceWhaleCrack1
+  parent: ADTSpaceWhaleCrackBase
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    layers:
+    - state: crack_1
+    - state: crack_1_glow
+      shader: unshaded
+
+- type: entity
+  id: ADTSpaceWhaleCrack2
+  parent: ADTSpaceWhaleCrackBase
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    layers:
+    - state: crack_2
+    - state: crack_2_glow
+      shader: unshaded
+
+- type: entity
+  id: ADTSpaceWhaleCrack3
+  parent: ADTSpaceWhaleCrackBase
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    layers:
+    - state: crack_3
+    - state: crack_3_glow
+      shader: unshaded
+
+- type: entity
+  id: ADTSpaceWhaleDust
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: ADT/Effects/SpaceWhale/dust.rsi
+    drawdepth: Effects
+    noRot: true
+    layers:
+    - state: burst
+  - type: TimedDespawn
+    lifetime: 0.7
+  - type: Tag
+    tags:
+    - HideContextMenu
+
+- type: entity
+  id: ADTSpaceWhaleGore
+  parent: ADTSpaceWhaleDust
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    color: "#9C2F5E"
+
+- type: entity
+  id: ADTSpaceWhaleSpit
+  parent: BaseBullet
+  name: void spit
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: ADT/Effects/SpaceWhale/spit.rsi
+    drawdepth: Effects
+    noRot: true
+    layers:
+    - state: ball
+      shader: unshaded
+  - type: PointLight
+    radius: 5
+    energy: 2
+    color: "#8172B7"
+  - type: Reflective
+    reflective: None
+  - type: Fixtures
+    fixtures:
+      projectile:
+        shape: !type:PhysShapeCircle
+          radius: 0.8
+        hard: false
+        mask:
+        - Impassable
+        - BulletImpassable
+      fly-by:
+        shape: !type:PhysShapeCircle
+          radius: 2.5
+        layer:
+        - Impassable
+        - MidImpassable
+        - HighImpassable
+        - LowImpassable
+        hard: false
+  - type: Projectile
+    impactEffect: null
+    damage:
+      types:
+        Caustic: 5
+    soundHit: null
+  - type: ADTSpaceWhaleSpit
+    radius: 1.6
+    damage:
+      types:
+        Caustic: 25
+        Blunt: 10
+    wallDamageFraction: 0.15
+    structureDamageFraction: 0.3
+    splashPrototype: ADTSpaceWhaleSplash
+    poolPrototype: ADTSpaceWhalePool
+    splashSound:
+      path: /Audio/ADT/Effects/Water/heavy-water-splash.ogg
+
+- type: entity
+  id: ADTSpaceWhaleSplash
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: ADT/Effects/SpaceWhale/spit.rsi
+    drawdepth: Effects
+    noRot: true
+    layers:
+    - state: splash
+      shader: unshaded
+  - type: TimedDespawn
+    lifetime: 0.48
+  - type: Tag
+    tags:
+    - HideContextMenu
+
+- type: entity
+  id: ADTSpaceWhalePool
+  name: void slime
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: ADT/Effects/SpaceWhale/spit.rsi
+    drawdepth: Puddles
+    layers:
+    - state: pool
+      shader: unshaded
+  - type: PointLight
+    radius: 3
+    energy: 1
+    color: "#8172B7"
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape: !type:PhysShapeCircle
+          radius: 1.1
+        density: 1
+        hard: false
+        layer:
+        - MidImpassable
+  - type: DamageContacts
+    damage:
+      types:
+        Caustic: 6
+  - type: TimedDespawn
+    lifetime: 8
+  - type: Tag
+    tags:
+    - HideContextMenu
+
+- type: entity
+  id: ADTSpaceWhaleRift
+  name: void rift
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: ADTRift
+  - type: Sprite
+    sprite: ADT/Effects/SpaceWhale/rift.rsi
+    drawdepth: Effects
+    noRot: true
+    layers:
+    - state: rift
+      shader: unshaded
+  - type: PointLight
+    radius: 9
+    energy: 4
+    color: "#A895D0"
+  - type: ADTRadarBlip
+    color: "#C9B6E6"
+    size: 2.5
+    range: 400
+  - type: TimedDespawn
+    lifetime: 6.5
+  - type: Tag
+    tags:
+    - HideContextMenu

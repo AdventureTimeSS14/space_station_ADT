@@ -1,0 +1,11 @@
+- type: entity
+  abstract: true
+  id: ADTHolopadRoamingBase
+  components:
+  - type: ADTHolopadRoaming
+    range: 5
+    hologramComponents:
+    - type: ADTHoloBeam
+      color: "#65b8e2"
+      size: 0.6, 0.9
+      offset: 0, 0.45

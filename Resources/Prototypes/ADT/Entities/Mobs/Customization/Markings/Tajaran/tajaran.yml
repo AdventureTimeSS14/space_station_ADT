@@ -901,6 +901,10 @@
   id: ADTTajaranEyeGlow
   bodyPart: Eyes
   groupWhitelist: [Tajaran]
+  coloring:
+    default:
+      type:
+        !type:EyeColoring
   sprites:
     - sprite: ADT/Mobs/Customization/Tajaran/tajaran_head.rsi
       state: eyesglow

@@ -325,9 +325,30 @@
         - SurgeryPackageRepairEyes
         - SurgeryPackageScalpCauterize
       edges:
+        - id: PartSlime
+          label: surgery-edge-part-slime-label
+          target: SkullOpen
+          conditions:
+            - !type:BonelessCondition
+          steps:
+            - name: surgery-edge-part-slime-label
+              quality: Retraction
+              successChance: 0.8
+              duration: 3
+              sound:
+                path: /Audio/ADT/Medical/Surgery/retractor1.ogg
+              effects:
+                - !type:DamageEffect
+                  damage:
+                    types:
+                      Bloodloss: 1
+
         - id: SawSkull
           label: surgery-edge-head-saw-skull-label
           target: SkullSawed
+          conditions:
+            - !type:BonelessCondition
+              inverted: true
           steps:
             - name: surgery-edge-head-saw-skull-label
               quality: Sawing
@@ -374,6 +395,8 @@
       label: surgery-node-head-skull-open-label
       packages:
         - SurgeryPackageRepairBrain
+        - SurgeryPackageHeadHeart
+        - SurgeryPackageScalpCauterizeBoneless
       edges:
         - id: OpenSkullCavity
           label: surgery-edge-cavity-open-label
@@ -401,6 +424,9 @@
         - id: UnretractSkull
           target: SkullSawed
           label: surgery-edge-head-unretract-skull-label
+          conditions:
+            - !type:BonelessCondition
+              inverted: true
           steps:
             - name: surgery-edge-head-unretract-skull-label
               quality: Retraction
@@ -418,6 +444,9 @@
           target: SkullOpen
           label: surgery-edge-head-remove-brain-label
           conditions:
+            - !type:OrganCavityCondition
+              organId: Brain
+              cavity: Head
             - !type:OrganPresentCondition
               organId: Brain
           steps:
@@ -440,6 +469,9 @@
           target: SkullOpen
           label: surgery-edge-head-insert-brain-label
           conditions:
+            - !type:OrganCavityCondition
+              organId: Brain
+              cavity: Head
             - !type:OrganPresentCondition
               organId: Brain
               inverted: true
@@ -458,6 +490,9 @@
           target: SkullOpen
           label: surgery-edge-head-lobotomy-label
           conditions:
+            - !type:OrganCavityCondition
+              organId: Brain
+              cavity: Head
             - !type:OrganPresentCondition
               organId: Brain
             - !type:LobotomizedCondition
@@ -501,6 +536,9 @@
           label: surgery-edge-head-extract-mindshield-label
           target: SkullOpen
           conditions:
+            - !type:OrganCavityCondition
+              organId: Brain
+              cavity: Head
             - !type:HasImplantCondition
               include: [ MindShieldImplant, FakeMindShieldImplant ]
           steps:

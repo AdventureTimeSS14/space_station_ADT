@@ -414,3 +414,30 @@
   - type: Tag
     tags:
     - ADTNikoCyrex5386
+
+#Archeron
+- type: entity
+  parent: ADTSponsorClothingNeckBase
+  id: ADTClothingNeckCloakRedArcheron
+  name: red cape
+  description: A beautiful, flowing cape. Too bad it tangles too much on the vegetation.
+  suffix: Personal, Archeron
+  components:
+  - type: Sprite
+    sprite: ADT/Special/Personal/archeron/cape_red.rsi
+    state: icon
+  - type: Clothing
+    sprite: ADT/Special/Personal/archeron/cape_red.rsi
+
+- type: entity
+  parent: ADTSponsorClothingNeckBase
+  id: ADTClothingNeckCloakRedAltArcheron
+  name: short red cape
+  description: A beautiful, flowing cape. Too bad it tangles too much on the vegetation.
+  suffix: Personal, Archeron
+  components:
+  - type: Sprite
+    sprite: ADT/Special/Personal/archeron/cape_red_alt.rsi
+    state: icon
+  - type: Clothing
+    sprite: ADT/Special/Personal/archeron/cape_red_alt.rsi

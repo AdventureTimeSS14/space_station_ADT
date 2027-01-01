@@ -91,7 +91,9 @@ public sealed partial class SurgerySystem
 
     private bool IsPartAccepted(EntityUid patient, SurgeryStepEntry step, EntityUid part)
     {
-        return (!step.Robotic || _roboticPart.IsRobotic(part)) && IsLimbCompatible(patient, part);
+        return (!step.Robotic || _roboticPart.IsRobotic(part))
+               && _body.CanInsertOrgan(patient, part)
+               && IsLimbCompatible(patient, part);
     }
 
     private bool IsLimbCompatible(EntityUid patient, EntityUid limb)

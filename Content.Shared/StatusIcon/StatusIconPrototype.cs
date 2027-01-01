@@ -83,6 +83,9 @@ public partial class StatusIconData : IComparable<StatusIconData>
     // ADT Status icons upd start
     [DataField]
     public bool VisibleToOwner = true;
+
+    [DataField]
+    public Color Color = Color.White;
     // ADT Status icons upd end
 
     public int CompareTo(StatusIconData? other)
