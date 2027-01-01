@@ -28,9 +28,9 @@ ent-ADTClothingUnderwearSocksRabbit = носки с кроликами
 ent-ADTClothingUnderwearSocksBee = носочки с пчёлами
     .desc = Заставь их загудеть от волнения.
 
-ent-ADTClothingUnderwearSocksBlueshield = носки офицера "Синего Щита"
+ent-ADTClothingUnderwearSocksBlueshield = носки офицера синего щита
     .desc = Тёплые носочки Для самого лучшего защитника.
-ent-ADTClothingUnderwearSocksStockingsBlueshield = чулки офицера "Синего Щита"
+ent-ADTClothingUnderwearSocksStockingsBlueshield = чулки офицера синего щита
     .desc = Тёплые чулочки Для самой лучшей защитницы.
 
 ent-ADTClothingUnderwearSocksComfyBlue = синие носки
@@ -72,11 +72,11 @@ ent-ADTClothingUnderwearSocksKneeCaptain = капитанские гольфы
 ent-ADTClothingUnderwearSocksThighCaptain = капитанские чулки
     .desc = Чулки для капитанов станций НТ.
 
-ent-ADTClothingUnderwearSocksCentcom = носки представителей ЦентКом
+ent-ADTClothingUnderwearSocksCentcom = носки представителей Центком
     .desc = Носки для представителей ЦК.
-ent-ADTClothingUnderwearSocksKneeCentcom = гольфы представителей ЦентКом
+ent-ADTClothingUnderwearSocksKneeCentcom = гольфы представителей Центком
     .desc = Гольфы для представителей ЦК.
-ent-ADTClothingUnderwearSocksThighCentcom = чулки представителей ЦентКом
+ent-ADTClothingUnderwearSocksThighCentcom = чулки представителей Центком
     .desc = Чулки для представителей ЦК. Да... Даже некоторые из них носят чулки...
 
 ent-ADTClothingUnderwearSocksCyan = голубые носки
@@ -122,18 +122,18 @@ ent-ADTClothingUnderwearSocksKneeHomelander = гольфы патриота
 ent-ADTClothingUnderwearSocksThighHomelander = чулки патриота
     .desc = Обычные... Патриотичные?.. Чулки.
 
-ent-ADTClothingUnderwearSocksHop = носки Главы Персонала
+ent-ADTClothingUnderwearSocksHop = носки главы персонала
     .desc = Обычные носки для Глав Персонала станций НТ.
-ent-ADTClothingUnderwearSocksKneeHop = гольфы Главы Персонала
+ent-ADTClothingUnderwearSocksKneeHop = гольфы главы персонала
     .desc = Обычные гольфы для Глав Персонала станций НТ.
-ent-ADTClothingUnderwearSocksThighHop = чулки Главы Персонала
+ent-ADTClothingUnderwearSocksThighHop = чулки главы персонала
     .desc = Обычные чулки для Глав Персонала станций НТ.
 
-ent-ADTClothingUnderwearSocksHos= носки Главы Службы Безопасности
+ent-ADTClothingUnderwearSocksHos= носки главы службы безопасности
     .desc = Обычные носки для Глав Службы Безопасности станций НТ.
-ent-ADTClothingUnderwearSocksKneeHos = гольфы Главы Службы Безопасности
+ent-ADTClothingUnderwearSocksKneeHos = гольфы главы службы безопасности
     .desc = Обычные гольфы для Глав Службы Безопасности станций НТ.
-ent-ADTClothingUnderwearSocksThighHos = чулки Главы Службы Безопасности
+ent-ADTClothingUnderwearSocksThighHos = чулки главы службы безопасности
     .desc = Обычные чулки для Глав Службы Безопасности станций НТ.
 
 ent-ADTClothingUnderwearSocksHotpink = ярко-розовые носки

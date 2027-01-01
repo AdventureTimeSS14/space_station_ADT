@@ -1,43 +1,43 @@
-ent-XenobioIDCard = ID карта ксенобиолога
+ent-XenobioIDCard = ID-карта ксенобиолога
     .desc = { ent-IDCardStandard.desc }
 
-ent-MagistratIDCard = ID Магистрата
-    .desc = Серебрянная карта с значком Юриста.
+ent-MagistratIDCard = ID-карта магистрата
+    .desc = Серебряная карта со значком юриста.
 
-ent-ADTPathologistIDCard = ID карта патологоанатома
+ent-ADTPathologistIDCard = ID-карта патологоанатома
     .desc = { ent-IDCardStandard.desc }
 
-ent-ADTCoronerIDCard = ID карта коронера
+ent-ADTCoronerIDCard = ID-карта коронера
     .desc = { ent-ADTPathologistIDCard.desc }
 
-ent-ADTRoboticistIDCard = ID карта робототехника
+ent-ADTRoboticistIDCard = ID-карта робототехника
     .desc = { ent-IDCardStandard.desc }
 
-ent-ADTCorrectionsOfficerIDCard = ID карта надзирателя СБ
+ent-ADTCorrectionsOfficerIDCard = ID-карта надзирателя СБ
     .desc = { ent-IDCardStandard.desc }
 
-ent-ADTBlueShieldOfficerIDCard = ID карта офицера синего щита
+ent-ADTBlueShieldOfficerIDCard = ID-карта офицера синего щита
     .desc = Блестящая карта офицера Синего Щита.
 
-ent-ADTCentcomConsultantIDCard = ID карта консультанта Центком
+ent-ADTCentcomConsultantIDCard = ID-карта консультанта Центком
     .desc = Золотая версия карты для представителей Центрального Командования.
 
-ent-ADTBrigMedicIDCard = ID карта бригмедика
-    .desc = ID карта бриг медика
+ent-ADTBrigMedicIDCard = ID-карта бригмедика
+    .desc = { ent-IDCardStandard.desc }
 
-ent-ADTSpaceSecCadetIDCard = ID карта кадета SPACE SEC
+ent-ADTSpaceSecCadetIDCard = ID-карта кадета SPACE SEC
     .desc = Карта, необходимая для доступа в различные области станции.
-ent-ADTSpaceSecOfficerIDCard = ID карта офицера SPACE SEC
+ent-ADTSpaceSecOfficerIDCard = ID-карта офицера SPACE SEC
     .desc = Карта, необходимая для доступа в различные области станции.
-ent-ADTSpaceSecPilotIDCard = ID карта пилота SPACE SEC
+ent-ADTSpaceSecPilotIDCard = ID-карта пилота SPACE SEC
     .desc = Карта, необходимая для доступа в различные области станции.
-ent-ADTSpaceSecCommanderIDCard = ID карта командира SPACE SEC
+ent-ADTSpaceSecCommanderIDCard = ID-карта командира SPACE SEC
     .desc = Карта, необходимая для доступа в различные области станции.
-ent-ADTSpaceSecServiceIDCard = ID карта сотрудника SPACE SEC
+ent-ADTSpaceSecServiceIDCard = ID-карта сотрудника SPACE SEC
     .desc = Карта, необходимая для доступа в различные области станции.
 
-ent-ADTTraderIDCard = ID карта торговца
-    .desc = ID карта торговца
+ent-ADTTraderIDCard = ID-карта торговца
+    .desc = { ent-IDCardStandard.desc }
     .suffix = { "ТСФ" }
 
 ent-ADTUSSPArmyCard = удостоверение военнослужащего СССП
@@ -49,222 +49,222 @@ ent-ADTUSSPArmyOfficerCard = удостоверение офицера СССП
     .suffix = { "СССП" }
 
 
-ent-ADTBarberIDCard = ID карта парикмахера
+ent-ADTBarberIDCard = ID-карта парикмахера
     .desc = Карта, необходимая для доступа в различные области станции.
 
 
-ent-ADTVisitorIDCard = ID карта посетителя
-    .desc = ID карта посетителя.
+ent-ADTVisitorIDCard = ID-карта посетителя
+    .desc = { ent-IDCardStandard.desc }
 
-ent-ADTTouristIDCard = ID карта туриста
-    .desc = ID карта туриста
+ent-ADTTouristIDCard = ID-карта туриста
+    .desc = { ent-IDCardStandard.desc }
 
-ent-ADTStudentIDCard = ID карта студента
-    .desc = ID карта студента.
+ent-ADTStudentIDCard = ID-карта студента
+    .desc = { ent-IDCardStandard.desc }
 
-ent-ADTMixologistIDCard = ID карта миксолога
-    .desc = ID карта миксолога.
+ent-ADTMixologistIDCard = ID-карта миксолога
+    .desc = { ent-IDCardStandard.desc }
 
-ent-ADTTavernkeepIDCard = ID карта трактирщика
-    .desc = ID карта трактирщика.
+ent-ADTTavernkeepIDCard = ID-карта трактирщика
+    .desc = { ent-IDCardStandard.desc }
 
-ent-ADTBaristaIDCard = ID карта баристы
-    .desc = ID карта баристы.
+ent-ADTBaristaIDCard = ID-карта баристы
+    .desc = { ent-IDCardStandard.desc }
 
-ent-ADTBakerIDCard = ID карта пекаря
-    .desc = ID карта пекаря.
+ent-ADTBakerIDCard = ID-карта пекаря
+    .desc = { ent-IDCardStandard.desc }
 
-ent-ADTButcherIDCard = ID карта мясника
-    .desc = ID карта мясника.
+ent-ADTButcherIDCard = ID-карта мясника
+    .desc = { ent-IDCardStandard.desc }
 
-ent-ADTPizzaioloIDCard = ID карта пиццайоло
-    .desc = ID карта пиццайоло.
+ent-ADTPizzaioloIDCard = ID-карта пиццайоло
+    .desc = { ent-IDCardStandard.desc }
 
-ent-ADTConfectionerIDCard = ID карта кондитера
-    .desc = ID карта кондитера.
+ent-ADTConfectionerIDCard = ID-карта кондитера
+    .desc = { ent-IDCardStandard.desc }
 
-ent-ADTWaiterIDCard = ID карта официанта
-    .desc = ID карта официанта.
+ent-ADTWaiterIDCard = ID-карта официанта
+    .desc = { ent-IDCardStandard.desc }
 
-ent-ADTPracticalNurseIDCard = ID карта фельдшера
-    .desc = ID карта фельдшера.
+ent-ADTPracticalNurseIDCard = ID-карта фельдшера
+    .desc = { ent-IDCardStandard.desc }
 
-ent-ADTResidentIDCard = ID карта ординатора
-    .desc = ID карта ординатора
+ent-ADTResidentIDCard = ID-карта ординатора
+    .desc = { ent-IDCardStandard.desc }
 
-ent-ADTClinicianIDCard = ID карта медика
-    .desc = ID карта медика.
+ent-ADTClinicianIDCard = ID-карта медика
+    .desc = { ent-IDCardStandard.desc }
 
-ent-ADTLifeSupportTechIDCard = ID карта техника жизнеобеспечения
-    .desc = ID карта техника жизнеобеспечения.
+ent-ADTLifeSupportTechIDCard = ID-карта техника жизнеобеспечения
+    .desc = { ent-IDCardStandard.desc }
 
-ent-ADTPlasmaScientistIDCard = ID карта плазмотехнолога
-    .desc = ID карта плазмотехнолога.
+ent-ADTPlasmaScientistIDCard = ID-карта плазмотехнолога
+    .desc = { ent-IDCardStandard.desc }
 
-ent-ADTElectricianIDCard = ID карта электрика
-    .desc = ID карта электрика.
+ent-ADTElectricianIDCard = ID-карта электрика
+    .desc = { ent-IDCardStandard.desc }
 
-ent-ADTMechanicIDCard = ID карта механика
-    .desc = ID карта механика.
+ent-ADTMechanicIDCard = ID-карта механика
+    .desc = { ent-IDCardStandard.desc }
 
-ent-ADTWelderIDCard = ID карта сварщика
-    .desc = ID карта сварщика.
+ent-ADTWelderIDCard = ID-карта сварщика
+    .desc = { ent-IDCardStandard.desc }
 
-ent-ADTPostmanIDCard = ID карта почтальона
-    .desc = ID карта почтальона.
+ent-ADTPostmanIDCard = ID-карта почтальона
+    .desc = { ent-IDCardStandard.desc }
 
-ent-ADTInventoryAssociateIDCard = ID карта кладовщика
-    .desc = ID карта кладовщика.
+ent-ADTInventoryAssociateIDCard = ID-карта кладовщика
+    .desc = { ent-IDCardStandard.desc }
 
-ent-ADTMinerIDCard = ID карта шахтёра
-    .desc = ID карта шахтёра.
+ent-ADTMinerIDCard = ID-карта шахтёра
+    .desc = { ent-IDCardStandard.desc }
 
-ent-ADTLabTechIDCard = ID карта аналитика
-    .desc = ID карта аналитика.
+ent-ADTLabTechIDCard = ID-карта аналитика
+    .desc = { ent-IDCardStandard.desc }
 
-ent-ADTAnomalistIDCard = ID карта аномалиста
-    .desc = ID карта аномалиста.
+ent-ADTAnomalistIDCard = ID-карта аномалиста
+    .desc = { ent-IDCardStandard.desc }
 
-ent-ADTXenoarchIDCard = ID карта ксеноархеолога
-    .desc = ID карта ксеноархеолога.
+ent-ADTXenoarchIDCard = ID-карта ксеноархеолога
+    .desc = { ent-IDCardStandard.desc }
 
-ent-ADTJesterIDCard = ID карта шута
-    .desc = ID карта шута.
+ent-ADTJesterIDCard = ID-карта шута
+    .desc = { ent-IDCardStandard.desc }
 
-ent-ADTFoolIDCard = ID карта дурака
-    .desc = ID карта дурака.
+ent-ADTFoolIDCard = ID-карта дурака
+    .desc = { ent-IDCardStandard.desc }
 
-ent-ADTPerformerIDCard = ID карта исполнителя
-    .desc = ID карта исполнителя.
+ent-ADTPerformerIDCard = ID-карта исполнителя
+    .desc = { ent-IDCardStandard.desc }
 
-ent-ADTConcertmasterIDCard = ID карта концертмейстера
-    .desc = ID карта концертмейстера.
+ent-ADTConcertmasterIDCard = ID-карта концертмейстера
+    .desc = { ent-IDCardStandard.desc }
 
-ent-ADTComposerIDCard = ID карта композитора
-    .desc = ID карта композитора.
+ent-ADTComposerIDCard = ID-карта композитора
+    .desc = { ent-IDCardStandard.desc }
 
-ent-ADTBardIDCard = ID карта барда
-    .desc = ID карта барда.
+ent-ADTBardIDCard = ID-карта барда
+    .desc = { ent-IDCardStandard.desc }
 
-ent-ADTDJIDCard = ID карта диджея
-    .desc = ID карта диджея.
+ent-ADTDJIDCard = ID-карта диджея
+    .desc = { ent-IDCardStandard.desc }
 
-ent-ADTJournalistIDCard = ID карта журналиста
-    .desc = ID карта журналиста.
+ent-ADTJournalistIDCard = ID-карта журналиста
+    .desc = { ent-IDCardStandard.desc }
 
-ent-ADTKaratekaIDCard = ID карта каратиста
-    .desc = ID карта каратиста.
+ent-ADTKaratekaIDCard = ID-карта каратиста
+    .desc = { ent-IDCardStandard.desc }
 
-ent-ADTKickboxerIDCard = ID карта кикбоксера
-    .desc = ID карта кикбоксера.
+ent-ADTKickboxerIDCard = ID-карта кикбоксера
+    .desc = { ent-IDCardStandard.desc }
 
-ent-ADTSavatistIDCard = ID карта саватиста
-    .desc = ID карта саватиста.
+ent-ADTSavatistIDCard = ID-карта саватиста
+    .desc = { ent-IDCardStandard.desc }
 
-ent-ADTHandToHandCombatMasterIDCard = ID карта мастера рукопашного боя
-    .desc = ID карта мастера рукопашного боя.
+ent-ADTHandToHandCombatMasterIDCard = ID-карта мастера рукопашного боя
+    .desc = { ent-IDCardStandard.desc }
 
-ent-ADTMMAFighterIDCard = ID карта бойца ММА
-    .desc = ID карта бойца ММА.
+ent-ADTMMAFighterIDCard = ID-карта бойца ММА
+    .desc = { ent-IDCardStandard.desc }
 
-ent-ADTJudoistIDCard = ID карта дзюдоиста
-    .desc = ID карта дзюдоиста.
+ent-ADTJudoistIDCard = ID-карта дзюдоиста
+    .desc = { ent-IDCardStandard.desc }
 
-ent-ADTCoachIDCard = ID карта тренера
-    .desc = ID карта тренера.
+ent-ADTCoachIDCard = ID-карта тренера
+    .desc = { ent-IDCardStandard.desc }
 
-ent-ADTGladiatorIDCard = ID карта гладиатора
-    .desc = ID карта гладиатора.
+ent-ADTGladiatorIDCard = ID-карта гладиатора
+    .desc = { ent-IDCardStandard.desc }
 
-ent-ADTInvestigatorIDCard = ID карта следователя
-    .desc = ID карта следователя.
+ent-ADTInvestigatorIDCard = ID-карта следователя
+    .desc = { ent-IDCardStandard.desc }
 
-ent-ADTMaidIDCard = ID карта горничной
-    .desc = ID карта горинчной.
+ent-ADTMaidIDCard = ID-карта горничной
+    .desc = { ent-IDCardStandard.desc }
 
-ent-ADTMechAssemblerIDCard = ID карта механосборщика
-    .desc = ID карта механосборщика.
+ent-ADTMechAssemblerIDCard = ID-карта механосборщика
+    .desc = { ent-IDCardStandard.desc }
 
-ent-ADTSheriffIDCard = ID карта шерифа
-    .desc = ID карта шерифа.
+ent-ADTSheriffIDCard = ID-карта шерифа
+    .desc = { ent-IDCardStandard.desc }
 
-ent-ADTLawyerIDCard = ID карта юриста
-    .desc = ID карта юриста.
+ent-ADTLawyerIDCard = ID-карта юриста
+    .desc = { ent-IDCardStandard.desc }
 
-ent-ADTGardenerIDCard = ID карта садовода
-    .desc = ID карта садовода.
+ent-ADTGardenerIDCard = ID-карта садовода
+    .desc = { ent-IDCardStandard.desc }
 
-ent-ADTEcologistIDCard = ID карта эколога
-    .desc = ID карта эколога.
+ent-ADTEcologistIDCard = ID-карта эколога
+    .desc = { ent-IDCardStandard.desc }
 
-ent-ADTMythologistIDCard = ID карта мифолога
-    .desc = ID карта мифолога.
+ent-ADTMythologistIDCard = ID-карта мифолога
+    .desc = { ent-IDCardStandard.desc }
 
-ent-ADTEthnologistIDCard = ID карта этнолога
-    .desc = ID карта этнолога.
+ent-ADTEthnologistIDCard = ID-карта этнолога
+    .desc = { ent-IDCardStandard.desc }
 
-ent-ADTMonkIDCard = ID карта монаха
-    .desc = ID карта монаха.
+ent-ADTMonkIDCard = ID-карта монаха
+    .desc = { ent-IDCardStandard.desc }
 
-ent-ADTExorcistIDCard = ID карта экзорциста
-    .desc = ID карта экзорциста.
+ent-ADTExorcistIDCard = ID-карта экзорциста
+    .desc = { ent-IDCardStandard.desc }
 
-ent-ADTPsychiatristIDCard = ID карта психиатра
-    .desc = ID карта психиатра.
+ent-ADTPsychiatristIDCard = ID-карта психиатра
+    .desc = { ent-IDCardStandard.desc }
 
-ent-ADTPsychotherapistIDCard = ID карта психотерапевта
-    .desc = ID карта психотерапевта.
+ent-ADTPsychotherapistIDCard = ID-карта психотерапевта
+    .desc = { ent-IDCardStandard.desc }
 
-ent-ADTFieldDoctorIDCard = ID карта полевого врача
-    .desc = ID карта полевого врача.
+ent-ADTFieldDoctorIDCard = ID-карта полевого врача
+    .desc = { ent-IDCardStandard.desc }
 
-ent-ADTDoctorIDCard = ID карта доктора
-    .desc = ID карта доктора.
+ent-ADTDoctorIDCard = ID-карта доктора
+    .desc = { ent-IDCardStandard.desc }
 
-ent-ADTTherapistIDCard = ID карта терапевта
-    .desc = ID карта терапевта.
+ent-ADTTherapistIDCard = ID-карта терапевта
+    .desc = { ent-IDCardStandard.desc }
 
-ent-ADTPriestIDCard = ID карта жреца
-    .desc = ID карта жреца.
+ent-ADTPriestIDCard = ID-карта жреца
+    .desc = { ent-IDCardStandard.desc }
 
-ent-ADTShepherdIDCard = ID карта пастора
-    .desc = ID карта пастора.
+ent-ADTShepherdIDCard = ID-карта пастора
+    .desc = { ent-IDCardStandard.desc }
 
-ent-ADTClergymanIDCard = ID карта священнослужителя
-    .desc = ID карта священнослужителя.
+ent-ADTClergymanIDCard = ID-карта священнослужителя
+    .desc = { ent-IDCardStandard.desc }
 
-ent-ADTRDIDCard = ID карта директора исследований
-    .desc = ID карта директора исследований.
+ent-ADTRDIDCard = ID-карта директора исследований
+    .desc = { ent-IDCardStandard.desc }
 
-ent-ADTCMOIDCard = ID карта старшего медицинского офицера
-    .desc = ID карта старшего медицинского офицера.
+ent-ADTCMOIDCard = ID-карта старшего медицинского офицера
+    .desc = { ent-IDCardStandard.desc }
 
-ent-ADTTraumatologistIDCard = ID карта травматолога
-    .desc = ID карта травматолога.
+ent-ADTTraumatologistIDCard = ID-карта травматолога
+    .desc = { ent-IDCardStandard.desc }
 
-ent-ADTSurgeonIDCard = ID карта хирурга
-    .desc = ID карта хирурга.
+ent-ADTSurgeonIDCard = ID-карта хирурга
+    .desc = { ent-IDCardStandard.desc }
 
-ent-ADTIntendantIDCard = ID карта интенданта
-    .desc = ID карта интенданта.
+ent-ADTIntendantIDCard = ID-карта интенданта
+    .desc = { ent-IDCardStandard.desc }
 
-ent-ADTPassagerRDIDCard = ID карта научного руководителя
-        .desc = ID карта научного руководителя.
+ent-ADTPassagerRDIDCard = ID-карта научного руководителя
+        .desc = { ent-IDCardStandard.desc }
 
-ent-ADTCentcomInspectorIDCard = ID карта ревизора центком
-    .desc = ID карта центком ревизора.
+ent-ADTCentcomInspectorIDCard = ID-карта ревизора Центком
+    .desc = { ent-IDCardStandard.desc }
 
-ent-ADTCentcomInquisitorIDCard = ID карта инквизитора
-    .desc = ID карта инквизитора.
+ent-ADTCentcomInquisitorIDCard = ID-карта инквизитора
+    .desc = { ent-IDCardStandard.desc }
 
-ent-ADTCentcomOperatorIDCard = ID карта оператора центком
-    .desc = ID карта центком оператора.
+ent-ADTCentcomOperatorIDCard = ID-карта оператора Центком
+    .desc = { ent-IDCardStandard.desc }
 
-ent-ADTCentcomOfficerIDCard = ID карта офицера Центком
-    .desc = ID карта центком офицера.
+ent-ADTCentcomOfficerIDCard = ID-карта офицера Центком
+    .desc = { ent-IDCardStandard.desc }
 
-ent-ADTSODOfficerIDCard = ID карта ДСО офицера
-    .desc = ID карта ДСО офицера.
+ent-ADTSODOfficerIDCard = ID-карта офицера ДСО
+    .desc = { ent-IDCardStandard.desc }
 
-ent-ADTVirologistIDCard = ID карта вирусолога
+ent-ADTVirologistIDCard = ID-карта вирусолога
     .desc = { ent-IDCardStandard.desc }

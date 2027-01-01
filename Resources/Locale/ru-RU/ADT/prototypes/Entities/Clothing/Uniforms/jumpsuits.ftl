@@ -7,10 +7,10 @@ ent-ADTClothingUniformPathologistSuit = костюм патологоанато�
 ent-ADTClothingUniformPathologistSuitAlt = чёрный костюм патологоанатома
     .desc = Лёгкий комбинезон работника морга. Более угрюмая версия.
 
-ent-ADTClothingUniformJumpsuitBlueshield = комбинезон офицера "Синий Щит"
+ent-ADTClothingUniformJumpsuitBlueshield = комбинезон офицера синего щита
     .desc = Военные штаны и белая рубашка с погонами Офицера "Синего Щита", уже очень скоро она будет окроплена кроваво-алой кровью врагов NT, перепутавших его с охранником продуктового магазина 21-го века.
 
-ent-ADTClothingUniformJumpsuitTurtleneckBlueshield = водолазка офицера "Синий Щит"
+ent-ADTClothingUniformJumpsuitTurtleneckBlueshield = водолазка офицера синего щита
     .desc = Белая удобная водолазка Офицера "Синего Щита" с пришитыми золотыми погонами и ярким именным бейджиком. К сожалению, если вы её наденете, это не будет значить, что вам дадут отпуск.
 
 ent-ADTClothingUniformJumpsuitConsultantCentcom = комбинезон консультанта Центком
@@ -195,13 +195,13 @@ ent-ADTHOSJumpsuitWarm = { ent-ClothingUniformJumpsuitHoSAlt }
 ent-ADTRDJumpsuitWarm = { ent-ClothingUniformJumpsuitResearchDirector }
     .desc = { ent-ClothingUniformJumpsuitResearchDirector.desc }
 
-ent-ADTCapJumpsuitWarm = водолазка Капитана
+ent-ADTCapJumpsuitWarm = водолазка капитана
     .desc = Самая главная водолазка на станции.
 
-ent-ClothingUniformJumpsuitBlueshieldTurtleneck = водолазка Офицера "Синего щита"
+ent-ClothingUniformJumpsuitBlueshieldTurtleneck = водолазка офицера синего щита
     .desc = Белая удобная водолазка Офицера Синего Щита с пришитыми золотыми погонами и ярким именным бейджиком. К сожалению, если вы её наденете, это не будет значить, что вам дадут отпуск.
 
-ent-ADTClothingUniformJumpsuitBrigmedicTurtleneck = водолазка Бригмедика
+ent-ADTClothingUniformJumpsuitBrigmedicTurtleneck = водолазка бригмедика
     .desc = Комфортная и тёплая водолазка. Специально для боевого медика.
 
 ent-ADTSpaceSecUniformCadet = комбинезон кадета SPACE SEC
@@ -218,7 +218,7 @@ ent-ADTSpaceSecUniformOfficer = комбинезон офицера SPACE SEC
 ent-ADTClothingUniformBrigmedicTurtleneck = водолазка бригмедика
     .desc = Удобная и тёплая водолазка ангела-хранителя брига.
 
-ent-ADTClothingUniformInvestigatorSuit = форма следователя Службы Безопасности
+ent-ADTClothingUniformInvestigatorSuit = форма следователя службы безопасности
     .desc = Одежда для того, кто намерен докопаться до сути всех тайн.
     .suffix = { "" }
 
@@ -390,10 +390,10 @@ ent-ADTClothingUniformJumpsuitTuxedoRed = красный смокинг
 ent-ADTClothingUniformJumpsuitTuxedoHell = адский смокинг
     .desc = Стильный и опрятный смокинг с галстуком и красной рубашкой. Демонесса в комплект не входит.
 
-ent-ADTClothingUniformKimanoZero = Кимоно Змея
+ent-ADTClothingUniformKimanoZero = кимоно Змея
     .desc = Стильное кимоно, свободное и удобное.
 
-ent-ADTClothingUniformKimanoArmoredZero = Кимоно Змея
+ent-ADTClothingUniformKimanoArmoredZero = кимоно Змея
     .desc = Стильное кимоно, свободное и удобное, так ещё и с почти незаметными вшитыми бронепластинами 3 класса... Удачи выполнить заказ и получить Хронус
 
 ent-ADTClothingUniformJumpsuitRedVictorianSuit = красный викторианский костюм

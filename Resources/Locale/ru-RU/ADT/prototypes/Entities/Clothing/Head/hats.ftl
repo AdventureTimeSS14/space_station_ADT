@@ -42,7 +42,7 @@ ent-ADTClothingHeadHatsCorrectionsOfficerCapGrey = серая фуражка н�
 ent-ADTClothingHeadHatConsultantCentcomCap = фуражка консультанта Центком
     .desc = Строгая фуражка, всем своим видом показывающая ваш статус блюстителя порядка среди командования станции, удерживающего их в ежовых рукавицах.
 
-ent-ADTClothingHeadHatsInvestigatorCap = фуражка следователя Службы Безопасности
+ent-ADTClothingHeadHatsInvestigatorCap = фуражка следователя службы безопасности
     .desc = Слава NanoTrasen!
     .suffix = { "" }
 

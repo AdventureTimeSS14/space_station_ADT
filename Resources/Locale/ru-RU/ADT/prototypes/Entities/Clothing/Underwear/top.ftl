@@ -52,7 +52,7 @@ ent-ADTClothingUnderwearTopBraLaceRedAlternative = шелковый лифчик
     .desc = Красный, приятный на ощупь лифчик, сделанный из чистого шелка по эскизам семьи Ноло.
     .suffix = { "" }
 
-ent-ADTClothingUnderwearTopBraBlueshield = лифчик офицера "Синего Щита"
+ent-ADTClothingUnderwearTopBraBlueshield = лифчик офицера синего щита
     .desc = Стандартное белье NanoTrasen для офицеров "Синего Щита" женского пола
 
 ent-ADTClothingUnderwearTopMonokiniWhite = верх белого монокини

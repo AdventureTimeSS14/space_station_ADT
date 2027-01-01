@@ -12,5 +12,5 @@ ent-ADTMagazineBoxMagnumLesserAP = коробка патронов (.357 маг�
     .desc = { ent-ADTBaseMagazineBoxMagnumLesser.desc }
 ent-ADTMagazineBoxMagnumHoly = коробка патронов (.357 магнум святые)
     .desc = При виде этой коробки, полной святых патронов, как будто сам Господь шепчет Вам устроить очистку сего места от нечести и еретиков
-ent-ADTMagazineBoxMagnumSilver = коробка патронов (.357 магнум серебрянные)
+ent-ADTMagazineBoxMagnumSilver = коробка патронов (.357 магнум серебряные)
     .desc = Нанотрайзен, в кооперации с священниками, вывели рецепт более доступных пуль для борьбы с нечестью

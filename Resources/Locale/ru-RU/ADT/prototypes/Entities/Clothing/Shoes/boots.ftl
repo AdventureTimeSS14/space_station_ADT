@@ -42,7 +42,7 @@ ent-ADTClothingShoesJackbootsCowboyWhite = подкованные белые к�
 ent-ADTClothingShoesJackbootsCowboyFancy = подкованные модные ковбойские ботинки
     .desc = { ent-ADTClothingShoesJackbootsCowboyBrown.desc }
 
-ent-ADTClothingShoesZero = Сандали Змея
+ent-ADTClothingShoesZero = сандалии Змея
     .desc = Очень удобные сандалии, подходят для бега. Разбежавшись, вы чувствуете дежавю и ваша рука тянется к несуществующим ножнам.
 
 ent-ADTClothingShoesVoxSandals = сандалии вокса

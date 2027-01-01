@@ -1,6 +1,6 @@
-adt-cargo-bounty-cybersun-rifle-feed-systems-description = Оружейная мастерская сравнивает механизмы подачи патронов. Отправьте винтовочные магазины калибра .20. Принимаются любые боеприпасы и пустые магазины. Испытывается сам механизм подачи.
-adt-cargo-bounty-cybersun-close-quarters-feeds-description = Оружейной лаборатории нужны отдельные образцы пистолетных магазинов и магазинов пистолетов-пулемётов. Отправьте стандартные пистолетные магазины калибра .35 и магазины ПП калибра .35.
-adt-cargo-bounty-cybersun-mixed-caliber-feeds-description = Полевой оружейник проверяет оснащение групп с разными видами оружия. Отправьте винтовочные магазины калибра .30 и спидлоадеры .45 Магнум.
+adt-cargo-bounty-cybersun-rifle-feed-systems-description = Оружейная мастерская сравнивает механизмы подачи патронов. Отправьте винтовочные магазины калибра 6.5 мм ТСФ. Принимаются пустые магазины и магазины с любыми подходящими патронами. Испытывается сам механизм подачи.
+adt-cargo-bounty-cybersun-close-quarters-feeds-description = Оружейной лаборатории нужны отдельные образцы пистолетных магазинов и магазинов пистолетов-пулемётов. Отправьте стандартные пистолетные магазины калибра 9х19 мм и магазины ПП калибра 9х19 мм.
+adt-cargo-bounty-cybersun-mixed-caliber-feeds-description = Полевой оружейник проверяет оснащение групп с разными видами оружия. Отправьте винтовочные магазины калибра 7.62х39 мм и спидлоадеры .44 магнум.
 adt-cargo-bounty-cybersun-shotgun-trials-description = Оружейная мастерская готовит испытание дробовиков на выносливость. Отправьте дробовики "Каммерер" и ружейные патроны любого типа.
 adt-cargo-bounty-cybersun-nonlethal-evaluation-description = Испытательная лаборатория сравнивает нелетальные устройства ближнего действия. Отправьте оглушающие дубинки и электрошокеры.
 adt-cargo-bounty-cybersun-remote-trigger-arrays-description = На стенде военной электроники испытывают цепи дистанционного управления. Отправьте воспламенители и сигнальные триггеры как отдельные компоненты.
@@ -9,11 +9,11 @@ adt-cargo-bounty-cybersun-sentry-interfaces-description = Лаборатория
 adt-cargo-bounty-cybersun-receiver-fabrication-description = Мастерской оружейных прототипов нужны незавершённые узлы для примерки. Отправьте модульные ствольные коробки и ружейные приклады отдельными деталями.
 adt-cargo-bounty-cybersun-payload-engineering-description = Оружейная лаборатория собирает контролируемые стенды испытания зарядов. Отправьте взрывные и химические заряды отдельными модулями.
 
-adt-cargo-bounty-cybersun-item-rifle-magazine = Винтовочные магазины .20, снаряжённые или пустые
-adt-cargo-bounty-cybersun-item-pistol-magazine = Стандартные пистолетные магазины .35, снаряжённые или пустые
-adt-cargo-bounty-cybersun-item-smg-magazine = Магазины ПП .35, снаряжённые или пустые
-adt-cargo-bounty-cybersun-item-light-rifle-magazine = Винтовочные магазины, снаряжённые или пустые
-adt-cargo-bounty-cybersun-item-magnum-speedloader = Спидлоадеры, снаряжённые или пустые
+adt-cargo-bounty-cybersun-item-rifle-magazine = Винтовочные магазины 6.5 мм ТСФ, снаряжённые или пустые
+adt-cargo-bounty-cybersun-item-pistol-magazine = Стандартные пистолетные магазины 9х19 мм, снаряжённые или пустые
+adt-cargo-bounty-cybersun-item-smg-magazine = Магазины ПП 9х19 мм, снаряжённые или пустые
+adt-cargo-bounty-cybersun-item-light-rifle-magazine = Винтовочные магазины 7.62х39 мм, снаряжённые или пустые
+adt-cargo-bounty-cybersun-item-magnum-speedloader = Спидлоадеры .44 магнум, снаряжённые или пустые
 adt-cargo-bounty-cybersun-item-kammerer = Дробовики "Каммерер"
 adt-cargo-bounty-cybersun-item-shotgun-shell = Ружейные патроны любого типа
 adt-cargo-bounty-cybersun-item-stunbaton = Оглушающие дубинки

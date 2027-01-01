@@ -4,13 +4,13 @@ ent-ADTClothingUniformPathologistSkirt = юбка-костюм патолого�
 ent-ADTClothingUniformPathologistSkirtAlt = чёрная юбка-костюм патологоанатома
     .desc = Лёгкая юбка-комбинезон для работницы морга. Более угрюмая версия.
 
-ent-ADTClothingUniformJumpskirtBlueshield = юбка-комбинезон офицера "Синий Щит"
+ent-ADTClothingUniformJumpskirtBlueshield = юбка-комбинезон офицера синего щита
     .desc = Юбка и белая рубашка с погонами Офицера "Синий Щит", уже очень скоро она будет окроплена кроваво-алой кровью врагов НТ, перепутавших его с охранником продуктового магазина 21-го века.
 
-ent-ADTClothingUniformJumpskirtTurtleneckBlueshield = юбка-водолазка офицера "Синий Щит"
+ent-ADTClothingUniformJumpskirtTurtleneckBlueshield = юбка-водолазка офицера синего щита
     .desc = Белая удобная водолазка с юбкой для Офицера "Синий Щит" с пришитыми золотыми погонами и ярким именным бейджиком. К сожалению, если вы её наденете, это не будет значить, что вам дадут отпуск.
 
-ent-ADTClothingUniformJumpskirtBlueshieldTacticalMaid = тактическая юбка-костюм офицера "Синий Щит"
+ent-ADTClothingUniformJumpskirtBlueshieldTacticalMaid = тактическая юбка-костюм офицера синего щита
     .desc = Предполагается, что у лучших горничных должны быть дизайнерские костюмы.
 
 ent-ADTClothingUniformJumpskirtCCC = юбка-комбинезон консультанта Центком
@@ -264,7 +264,7 @@ ent-ADTClothingUniformSwimGold = золотой купальник
 ent-ADTClothingUniformSwimWatermelon = арбузный купальник
     .desc = Сочный купальник с принтом арбуза. Чувак, ты только погляди на эти "арбузы"!
 
-ent-ADTClothingUniformSwimCentcom = купальник центкома
+ent-ADTClothingUniformSwimCentcom = купальник Центкома
     .desc = Не отчёт?
 
 ent-ADTClothingUniformSwimPlasma = плазменный купальник

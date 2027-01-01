@@ -1,4 +1,4 @@
-ent-MagistratPDA = КПК Магистрата
+ent-MagistratPDA = КПК магистрата
     .desc = В заметках данного КПК можно найти компромат на каждого из глав.
 
 ent-ADTPathologistPDA = КПК патологоанатома
@@ -15,19 +15,19 @@ ent-ADTBlueshieldOfficerPDA = КПК офицера синего щита
 
 ent-ADTCentcomConsultantPDA = КПК консультанта Центком
 
-ent-ADTCentcomInspectorPDA = КПК Ревизора Центком
+ent-ADTCentcomInspectorPDA = КПК ревизора Центком
     .desc = { ent-CentcomPDA.desc }
 
-ent-ADTCentcomInquisitorPDA = КПК Инквизитора
+ent-ADTCentcomInquisitorPDA = КПК инквизитора
     .desc = { ent-CentcomPDA.desc }
 
-ent-ADTCentcomOperatorPDA = КПК Оператора Центком
+ent-ADTCentcomOperatorPDA = КПК оператора Центком
     .desc = { ent-CentcomPDA.desc }
 
-ent-ADTCentcomOfficerPDA = КПК Офицера Центком
+ent-ADTCentcomOfficerPDA = КПК офицера Центком
     .desc = { ent-CentcomPDA.desc }
 
-ent-ADTSODOfficerPDA = КПК Офицера ДСО
+ent-ADTSODOfficerPDA = КПК офицера ДСО
     .desc = { ent-CentcomPDA.desc }
 
 ent-ADTGhostPDA = КПК призрака

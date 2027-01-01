@@ -100,5 +100,5 @@ ent-ADTClothingMaskClownAbyss = глубоководная клоунская м
 ent-ADTClothingMaskVox = дыхательная маска вокса
     .desc = Анатомическая маска для воксов. Позволяет дышать азотом из баллона, аккуратно облегая клюв. Не пытайтесь натянуть её на человеческое лицо.
 
-ent-ADTClothingCentcomSwatMask = Элитный противогаз центком
+ent-ADTClothingCentcomSwatMask = элитный противогаз Центком
     .desc = Элитный противогаз Центком.

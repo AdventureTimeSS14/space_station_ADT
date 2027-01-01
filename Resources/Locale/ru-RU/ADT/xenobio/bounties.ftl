@@ -11,7 +11,7 @@ bounty-item-metal-extract = Экстракт [color=#595959]МЕТАЛЛИЧЕС
 bounty-item-yellow-extract = Экстракт [color=#ffff1a]ЖЁЛТОГО[/color] слайма
 bounty-item-dark-purple-extract = Экстракт [color=#8e0ff0]ТЁМНО-ФИОЛЕТОВОГО[/color] слайма
 bounty-item-dark-blue-extract = Экстракт [color=#1e8cfa]ТЁМНО-СИНЕГО[/color] слайма
-bounty-item-silver-extract = Экстракт [color=#c4c4c4]СЕРЕБРЯННОГО[/color] слайма
+bounty-item-silver-extract = Экстракт [color=#c4c4c4]СЕРЕБРЯНОГО[/color] слайма
 bounty-item-bluespace-extract = Экстракт [color=#f0f8ff]БЛЮСПЕЙС[/color] слайма
 bounty-item-sepia-extract = Экстракт [color=#704214]СЕПИЯ[/color] слайма
 bounty-item-cerulean-extract = Экстракт [color=#2a52be]ЛАЗУРНОГО[/color] слайма

@@ -32,7 +32,7 @@ ent-ADTClothingHeadHelmetTrueTemplar = шлем крестоносца
 ent-ADTClothingHeadHelmetBlueShield = шлем офицера синего щита
     .desc = Очень прочный шлем, разработанный для корпуса синих щитов.
 
-ent-ADTClothingHeadHelmetCentcomOfficer = шлем офицера центком
+ent-ADTClothingHeadHelmetCentcomOfficer = шлем офицера Центком
     .desc = Очень прочный шлем, разработанный для офицеров Центком.
 
 ent-ADTClothingHeadHelmetAssault = штурмовой шлем с забралом

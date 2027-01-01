@@ -15,7 +15,7 @@ ent-ADTMagazineRifleAR12Uranium = магазин для AR-12 (7.62х39 мм у�
 ent-ADTMagazineRifleAR12Incendiary = магазин для AR-12 (7.62х39 мм зажигательные)
     .desc = Штатный магазин для штурмовой винтовки AR-12 на 35 зажигательных патронов 7.62х39 мм. Несовместим с другими автоматами под тот же патрон.
 
-ent-ADTMagazineRifleBibisSoft = магазин от страйкбольного ПП.
+ent-ADTMagazineRifleBibisSoft = магазин от страйкбольного ПП
     .desc = { ent-ADTMagazineRifleBibis.desc }
     .suffix = { ent-ADTMagazineRifleBibis.suffix }
 
