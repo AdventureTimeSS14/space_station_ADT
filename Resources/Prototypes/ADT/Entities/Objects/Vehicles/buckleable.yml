@@ -1,8 +1,9 @@
-﻿- type: entity
+- type: entity
   id: ADTBaseVehicle
   save: false
   abstract: true
   components:
+  - type: LagCompensation
   - type: AmbientSound
     sound: "/Audio/Effects/Vehicle/vehicleengineidle.ogg"
     range: 10
@@ -276,8 +277,8 @@
     - state: vehicle
       map: ["enum.VehicleVisualLayers.AutoAnimate"]
     noRot: true
-  - type: RandomMetadata
-    descriptionSegments: [DescriptionsATV]
+  # - type: RandomMetadata
+  #   descriptionSegments: [DescriptionsATV]
   - type: MovementSpeedModifier
     baseWalkSpeed: 4.5
     baseSprintSpeed: 7

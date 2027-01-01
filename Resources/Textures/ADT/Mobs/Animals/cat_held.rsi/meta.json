@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from ss220-space/Paradise at commit https://github.com/ss220-space/Paradise/commit/7732755619ca0bef4d593b3b0286d816a1105742, icons/mob/inhands/mobs_lefthand.dmi, icons/mob/inhands/mobs_righthand.dmi, icons/mob/clothing/head.dmi",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "cat-equipped-HELMET",
+      "directions": 4
+    },
+    {
+      "name": "cat-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "cat-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "cat2-equipped-HELMET",
+      "directions": 4
+    },
+    {
+      "name": "cat2-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "cat2-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "kitten-equipped-HELMET",
+      "directions": 4
+    },
+    {
+      "name": "spacecat-equipped-HELMET",
+      "directions": 4
+    },
+    {
+      "name": "spacecat-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "spacecat-inhand-right",
+      "directions": 4
+    }
+  ]
+}

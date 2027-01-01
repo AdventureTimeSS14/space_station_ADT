@@ -81,6 +81,28 @@
   components:
   - type: HumanoidProfile
     species: KoboltSpecies
+  - type: InitialBody
+    organs:
+      Torso: OrganReptilianTorso
+      Head: OrganReptilianHead
+      ArmLeft: OrganReptilianArmLeft
+      ArmRight: OrganReptilianArmRight
+      HandRight: OrganReptilianHandRight
+      HandLeft: OrganReptilianHandLeft
+      LegLeft: OrganReptilianLegLeft
+      LegRight: OrganReptilianLegRight
+      FootLeft: OrganReptilianFootLeft
+      FootRight: OrganReptilianFootRight
+      Brain: OrganReptilianBrain
+      Eyes: ADTOrganKoboltEyes
+      Tongue: OrganReptilianTongue
+      Appendix: OrganReptilianAppendix
+      Ears: OrganReptilianEars
+      Lungs: OrganReptilianLungs
+      Heart: OrganReptilianHeart
+      Stomach: OrganReptilianStomach
+      Liver: OrganReptilianLiver
+      Kidneys: OrganReptilianKidneys
   - type: ScaleVisuals
     scale: 0.85, 0.85
 
@@ -92,6 +114,28 @@
   - ADTAppearanceKobolt
   id: MobKobolt
   components:
+  - type: InitialBody
+    organs:
+      Torso: OrganReptilianTorso
+      Head: OrganReptilianHead
+      ArmLeft: OrganReptilianArmLeft
+      ArmRight: OrganReptilianArmRight
+      HandRight: OrganReptilianHandRight
+      HandLeft: OrganReptilianHandLeft
+      LegLeft: OrganReptilianLegLeft
+      LegRight: OrganReptilianLegRight
+      FootLeft: OrganReptilianFootLeft
+      FootRight: OrganReptilianFootRight
+      Brain: OrganReptilianBrain
+      Eyes: ADTOrganKoboltEyes
+      Tongue: OrganReptilianTongue
+      Appendix: OrganReptilianAppendix
+      Ears: OrganReptilianEars
+      Lungs: OrganReptilianLungs
+      Heart: OrganReptilianHeart
+      Stomach: OrganReptilianStomach
+      Liver: OrganReptilianLiver
+      Kidneys: OrganReptilianKidneys
   - type: ADTBloodType
     species: Kobolt
   - type: MobThresholds
@@ -184,6 +228,14 @@
   - type: Thieving
     stealthy: false
     hideStealthyAlert: true
-  - type: NightVision
-    innate: true
-    effectPrototype: ADTEffectNightVisionMedium
+
+- type: entity
+  parent: OrganReptilianEyes
+  id: ADTOrganKoboltEyes
+  suffix: kobolt
+  components:
+  - type: OrganGrantComponents
+    components:
+    - type: NightVision
+      innate: true
+      effectPrototype: ADTEffectNightVisionMedium

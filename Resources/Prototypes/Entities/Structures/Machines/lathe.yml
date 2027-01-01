@@ -524,6 +524,7 @@
     - SecurityWeapons
     - SecurityDisablers
     # ADT-tweak-start
+    - ADTSecurityDevicesPack
     - ADTMagazineUraniumPack
     - ADTAttachmentPack
     - ADT40mmGrenadePack

@@ -256,6 +256,7 @@ public sealed partial class ShuttleMapControl : BaseShuttleControl
         var viewBox = new Box2(Offset - WorldRangeVector, Offset + WorldRangeVector);
         var viewportObjects = GetViewportMapObjects(matty, mapObjects);
         _viewportExclusions.Clear();
+        DrawSafeZones(handle, matty); // ADT-Tweak
 
         // Draw our FTL range + no FTL zones
         // Do it up here because we want this layered below most things.

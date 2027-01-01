@@ -111,6 +111,9 @@
   components:
   - type: ADTBones
     canBreak: false
+  - type: ADTSurgicalAnatomy
+    closed: true
+    allowedCategories: [ ADTShadowTumor ]
   - type: ADTVirusImmune
     absolute: true
   - type: VisualBody

@@ -1,7 +1,7 @@
 # Placeholder PAIs, aka semi-automatic ghost roles
 
 - type: entity
-  parent: BaseItem
+  parent: [ ADTPaiProjectorBase, BaseItem ] # ADT-Tweak
   id: PersonalAI
   name: personal ai device
   description: Your electronic pal who's fun to be with!
@@ -164,7 +164,7 @@
       - state: base-inhand-right
 
 - type: entity
-  parent: [ PersonalAI, BaseSyndicateContraband]
+  parent: [ ADTPaiProjectorSyndicate, PersonalAI, BaseSyndicateContraband] # ADT-Tweak
   id: SyndicatePersonalAI
   name: syndicate personal ai device
   description: Your Syndicate pal who's fun to be with!

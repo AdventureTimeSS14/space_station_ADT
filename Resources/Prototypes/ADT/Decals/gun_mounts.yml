@@ -1,0 +1,13 @@
+- type: decal
+  id: ADTGunMount
+  tags: ["station", "markings"]
+  sprite:
+    sprite: ADT/Decals/gun_mounts.rsi
+    state: gun
+
+- type: decal
+  id: ADTHarpoonMount
+  tags: ["station", "markings"]
+  sprite:
+    sprite: ADT/Decals/gun_mounts.rsi
+    state: harpoon

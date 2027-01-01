@@ -1,13 +1,14 @@
 using Content.Shared.Weapons.Ranged.Systems;
 using Robust.Shared.Physics.Components;
 using System.Numerics;
+using Content.Shared.Weapons.Ranged.Components;
 using Robust.Shared.Random;
 
 namespace Content.Shared.ADT.Weapons.Ranged.RunAndGunSpreadModifier;
 
 public sealed class RunAndGunSpreadModifierSystem : EntitySystem
 {
-    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private SharedGunSystem _gun = default!;
 
     public override void Initialize()
     {
@@ -25,11 +26,15 @@ public sealed class RunAndGunSpreadModifierSystem : EntitySystem
 
         var dir = args.ToCoordinates.Position - args.FromCoordinates.Position;
 
+        if (!TryComp<GunComponent>(ent, out var gun))
+            return;
+
+        var random = _gun.GetShotRandom((ent, gun));
         var spread = physics.LinearVelocity.Length() * ent.Comp.Modifier / 4;
 
         args.ToCoordinates = args.ToCoordinates.Offset(new Vector2(
-            dir.X * _random.NextFloat(0f, spread) - dir.Y * _random.NextFloat(-spread, spread),
-            dir.Y * _random.NextFloat(0f, spread) + dir.X * _random.NextFloat(-spread, spread)
+            dir.X * random.NextFloat(0f, spread) - dir.Y * random.NextFloat(-spread, spread),
+            dir.Y * random.NextFloat(0f, spread) + dir.X * random.NextFloat(-spread, spread)
         ));
     }
 

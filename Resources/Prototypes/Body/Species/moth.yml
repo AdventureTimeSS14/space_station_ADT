@@ -177,8 +177,6 @@
     # ADT-Tweak-Start
     - type: ADTBloodType
       species: Moth
-    - type: FlashModifier
-      modifier: 2
     - type: OrganTrauma
       flashEyesDamage: 0.65
     # ADT-Tweak-End
@@ -208,7 +206,7 @@
           color: "#808A51"
         Burn:
           sprite: Mobs/Effects/burn_damage.rsi
-    - type: MothAccent
+#    - type: MothAccent # ADT-Tweak
     - type: Vocal
       emoteSounds: MaleMoth # ADT-Tweak
     - type: BodyEmotes
@@ -243,10 +241,6 @@
       scale: 0.90, 0.90
     - type: DashAction
       actionProto: ADTActionDashMoth
-    - type: NightVision
-      innate: true
-      shader: ADTModernNightVisionShaderMedium
-      effectPrototype: ADTEffectNightVisionMedium
     - type: Strength
       baseLevel: ADTStrengthWeak
       maxLevel: ADTStrengthStrong
@@ -360,10 +354,27 @@
 - type: entity
   parent: [OrganMothVisual, OrganBaseEyes, OrganMothInternal]
   id: OrganMothEyes
+  components:
+  # ADT-Tweak-Start
+  - type: OrganGrantComponents
+    components:
+    - type: NightVision
+      innate: true
+      shader: ADTModernNightVisionShaderMedium
+      effectPrototype: ADTEffectNightVisionMedium
+    - type: FlashModifier
+      modifier: 2
+  # ADT-Tweak-End
 
 - type: entity
   parent: [OrganBaseTongue, OrganMothInternal]
   id: OrganMothTongue
+  components:
+  # ADT-Tweak-Start
+  - type: OrganGrantComponents
+    components:
+    - type: MothAccent
+  # ADT-Tweak-End
 
 - type: entity
   parent: [OrganBaseAppendix, OrganMothInternal] # ADT-Tweak: remove OrganSpriteHumanInternal

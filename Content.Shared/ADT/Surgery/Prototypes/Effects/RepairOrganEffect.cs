@@ -17,7 +17,7 @@ public sealed partial class RepairOrganEffect : SurgeryStepEffect
     public override void Apply(EntityUid patient, EntityUid? surgeon, EntityUid? usedItem, IEntityManager entityManager)
     {
         var health = entityManager.System<OrganHealthSystem>();
-        if (!health.TryGetOrgan(patient, OrganId, out var organ))
+        if (!health.TryGetWorstOrgan(patient, OrganId, out var organ))
             return;
 
         if (entityManager.TryGetComponent<CyberOrganComponent>(organ, out var cyber))

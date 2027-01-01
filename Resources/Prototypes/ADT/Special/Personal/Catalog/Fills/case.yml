@@ -560,7 +560,7 @@
     containers:
       storagebase: !type:AllSelector
         children:
-        - id: ADTClothingUniformJumpsuitNikoCyrex5386
+        - id: ADTClothingOuterCoatNikoCyrex5386
         - id: ADTClothingHeadHatNikoCyrex5386
         - id: ADTClothingNeckScarfNikoCyrex5386
         - id: ADTClothingShoesNikoCyrex5386
@@ -570,7 +570,7 @@
   - type: Storage
     maxItemSize: Large
     grid:
-    - 0,0,7,1
+    - 0,0,8,1
     whitelist:
       tags:
       - ADTNikoCyrex5386

@@ -41,6 +41,21 @@
             "name": "plushie_ilumi"
         },
         {
+            "name": "plushie_adelaida"
+        },
+        {
+            "name": "plushie_andrew"
+        },
+        {
+            "name": "plushie_asgaric"
+        },
+        {
+            "name": "plushie_vladimir"
+        },
+        {
+            "name": "plushie_marssept"
+        },
+        {
             "name": "morulu-inhand-left",
             "directions": 4
         },
@@ -58,6 +73,66 @@
         },
         {
             "name": "ilumi-equipped-HELMET",
+            "directions": 4
+        },
+        {
+            "name": "vladimir-inhand-left",
+            "directions": 4
+        },
+        {
+            "name": "vladimir-inhand-right",
+            "directions": 4
+        },
+        {
+            "name": "vladimir-equipped-HELMET",
+            "directions": 4
+        },
+        {
+            "name": "adelaida-inhand-left",
+            "directions": 4
+        },
+        {
+            "name": "adelaida-inhand-right",
+            "directions": 4
+        },
+        {
+            "name": "adelaida-equipped-HELMET",
+            "directions": 4
+        },
+        {
+            "name": "andrew-inhand-left",
+            "directions": 4
+        },
+        {
+            "name": "andrew-inhand-right",
+            "directions": 4
+        },
+        {
+            "name": "andrew-equipped-HELMET",
+            "directions": 4
+        },
+        {
+            "name": "asgaric-inhand-left",
+            "directions": 4
+        },
+        {
+            "name": "asgaric-inhand-right",
+            "directions": 4
+        },
+        {
+            "name": "asgaric-equipped-HELMET",
+            "directions": 4
+        },
+        {
+            "name": "marssept-inhand-left",
+            "directions": 4
+        },
+        {
+            "name": "marssept-inhand-right",
+            "directions": 4
+        },
+        {
+            "name": "marssept-equipped-HELMET",
             "directions": 4
         },
         {
@@ -487,7 +562,7 @@
             "directions": 4
         },
         {
-           "name": "evilsovietbunny-equipped-HELMET",
+            "name": "evilsovietbunny-equipped-HELMET",
             "directions": 4
         },
         {

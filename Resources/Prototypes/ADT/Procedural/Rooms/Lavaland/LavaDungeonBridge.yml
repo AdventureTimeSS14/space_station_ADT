@@ -1,6 +1,6 @@
 - type: adtDungeonRoom
   id: LavaDungeonBridge
-  size: 26, 21
+  size: 27, 22
   tags:
   - LavaDungeon
   legend:
@@ -9,27 +9,28 @@
     "b":
       tile: FloorBrassReebe
   tiles:
-  - "aaaaaaaaaaaaaaaaaaaaaaaaaa"
-  - "aaaaaaaaaaaaaaaaaaaaaaaaaa"
-  - "aaaaaaaaaaaaaaaaaaaaaaaaaa"
-  - "aaaaaaaaaaaaaaaaaaaaaaaaaa"
-  - "aaaaaaaaaaaaaaaaaaaaaaaaaa"
-  - "aaaaaaaaaaaaaaaaaaaaaaaaaa"
-  - "aaaaaaaaaaaaaaaaaaaaaaaaaa"
-  - "aaaaaaaaaaaaaaaaaaaaaaaaaa"
-  - "aaaaaaaaaaaaaaaaaaaaaaaaaa"
-  - "aaaaaaaaabaabaaaaaaaaaaaaa"
-  - "aaaaaaaabbbbbbaaaaaaaaaaaa"
-  - "aaaaaaaaabaabaaaaaaaaaaaaa"
-  - "aaaaaaaaaaaaaaaaaaaaaaaaaa"
-  - "aaaaaaaaaaaaaaaaaaaaaaaaaa"
-  - "aaaaaaaaaaaaaaaaaaaaaaaaaa"
-  - "aaaaaaaaaaaaaaaaaaaaaaaaaa"
-  - "aaaaaaaaaaaaaaaaaaaaaaaaaa"
-  - "aaaaaaaaaaaaaaaaaaaaaaaaaa"
-  - "aaaaaaaaaaaaaaaaaaaaaaaaaa"
-  - "aaaaaaaaaaaaaaaaaaaaaaaaaa"
-  - "aaaaaaaaaaaaaaaaaaaaaaaaaa"
+  - "aaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  - "aaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  - "aaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  - "aaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  - "aaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  - "aaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  - "aaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  - "aaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  - "aaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  - "aaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  - "aaaaaaaaabaabaaaaaaaaaaaaaa"
+  - "aaaaaaaabbbbbbaaaaaaaaaaaaa"
+  - "aaaaaaaaabaabaaaaaaaaaaaaaa"
+  - "aaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  - "aaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  - "aaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  - "aaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  - "aaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  - "aaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  - "aaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  - "aaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  - "aaaaaaaaaaaaaaaaaaaaaaaaaaa"
   entities:
   - proto: Catwalk
     positions:
@@ -447,3 +448,18 @@
     - 9.5,1.5
     - 10.5,1.5
     - 6.5,1.5
+  - proto: FloorLavaEntity
+    positions:
+    - 26.5,6.5
+    - 26.5,4.5
+    - 26.5,7.5
+    - 22.5,21.5
+    - 23.5,21.5
+    - 24.5,21.5
+    - 26.5,17.5
+    - 26.5,16.5
+    - 26.5,15.5
+    - 26.5,14.5
+    - 19.5,21.5
+    - 20.5,21.5
+    - 18.5,21.5

@@ -153,7 +153,6 @@
         200: Dead
     - type: SoftCrit
       speedModifier: 0.45
-    - type: RoarAccent
     - type: Damageable
       damageModifierSet: Tajaran
     - type: Injurable
@@ -221,10 +220,6 @@
       - DoorBumpOpener
       - AnomalyHost
       - ADTCatEmotes
-    - type: NightVision
-      innate: true
-      shader: ADTModernNightVisionShaderStrong
-      effectPrototype: ADTEffectNightVisionStrong
 
 - type: entity
   parent: OrganBaseOrganic
@@ -321,6 +316,10 @@
 - type: entity
   parent: [ OrganBaseTongue, ADTOrganTajaranInternal ]
   id: ADTOrganTajaranTongue
+  components:
+  - type: OrganGrantComponents
+    components:
+    - type: RoarAccent
 
 - type: entity
   parent: [ OrganBaseAppendix, OrganSpriteHumanInternal, ADTOrganTajaranInternal ]
@@ -355,6 +354,12 @@
   id: ADTOrganTajaranEyes
   suffix: tajaran
   components:
+  - type: OrganGrantComponents
+    components:
+    - type: NightVision
+      innate: true
+      shader: ADTModernNightVisionShaderStrong
+      effectPrototype: ADTEffectNightVisionStrong
   - type: VisualOrgan
     data:
       sprite: ADT/Mobs/Species/Tajaran/parts.rsi

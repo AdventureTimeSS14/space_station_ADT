@@ -1,6 +1,7 @@
 using System.Numerics;
 using Content.Shared.ADT.Segmented;
 using Content.Shared.ADT.Segmented.Components;
+using Content.Shared.Damage;
 using Content.Shared.Damage.Systems;
 using Content.Shared.Maps;
 using Content.Shared.Mobs;
@@ -84,25 +85,17 @@ public sealed class ADTSegmentedSystem : EntitySystem
         if (xform.MapUid == null)
             return;
 
+        ExpandEntries(ent.Comp);
+
         EntityUid? chainLeader = null;
 
         for (var i = 0; i < ent.Comp.Segments.Count; i++)
         {
-            var entry = ent.Comp.Segments[i];
-            var segment = Spawn(entry.Proto, xform.Coordinates);
-            var comp = EnsureComp<ADTSegmentComponent>(segment);
+            var segment = SpawnSegment(ent, i, chainLeader ?? ent.Owner, xform.Coordinates);
 
-            comp.Root = ent.Owner;
-            comp.Index = i;
-            comp.Leader = ent.Owner;
-
-            if (entry.Mode == ADTSegmentMode.Chain)
-            {
-                comp.Leader = chainLeader ?? ent.Owner;
+            if (ent.Comp.Segments[i].Mode == ADTSegmentMode.Chain)
                 chainLeader = segment;
-            }
 
-            Dirty(segment, comp);
             ent.Comp.Spawned.Add(segment);
         }
 
@@ -110,6 +103,89 @@ public sealed class ADTSegmentedSystem : EntitySystem
 
         var ev = new ADTSegmentsSpawnedEvent();
         RaiseLocalEvent(ent, ref ev);
+    }
+
+    private EntityUid SpawnSegment(Entity<ADTSegmentedComponent> ent, int index, EntityUid leader, EntityCoordinates coordinates)
+    {
+        var entry = ent.Comp.Segments[index];
+        var segment = Spawn(entry.Proto, coordinates);
+        var comp = EnsureComp<ADTSegmentComponent>(segment);
+
+        comp.Root = ent.Owner;
+        comp.Index = index;
+        comp.Leader = ent.Owner;
+
+        if (entry.Mode == ADTSegmentMode.Chain)
+        {
+            comp.Leader = leader;
+            comp.RenderOrder = (uint) (ent.Comp.Segments.Count - index);
+        }
+
+        Dirty(segment, comp);
+        return segment;
+    }
+
+    public int CountSegments(ADTSegmentedComponent comp)
+    {
+        var count = 0;
+
+        foreach (var spawned in comp.Spawned)
+        {
+            if (spawned is { } segment && !TerminatingOrDeleted(segment))
+                count++;
+        }
+
+        return count;
+    }
+
+    public EntityCoordinates? CutTail(Entity<ADTSegmentedComponent> ent)
+    {
+        for (var i = ent.Comp.Spawned.Count - 1; i >= 0; i--)
+        {
+            if (!TryGetSegment(ent, i, out var segment, out var segmentXform))
+                continue;
+
+            ent.Comp.Spawned[i] = null;
+            QueueDel(segment);
+            return segmentXform.Coordinates;
+        }
+
+        return null;
+    }
+
+    public void Regrow(Entity<ADTSegmentedComponent> ent)
+    {
+        var leader = ent.Owner;
+        var coordinates = Transform(ent).Coordinates;
+
+        for (var i = 0; i < ent.Comp.Spawned.Count; i++)
+        {
+            if (!TryGetSegment(ent, i, out var segment, out var segmentXform))
+            {
+                segment = SpawnSegment(ent, i, leader, coordinates);
+                ent.Comp.Spawned[i] = segment;
+            }
+            else
+            {
+                coordinates = segmentXform.Coordinates;
+            }
+
+            if (ent.Comp.Segments[i].Mode == ADTSegmentMode.Chain)
+                leader = segment;
+        }
+    }
+
+    private static void ExpandEntries(ADTSegmentedComponent comp)
+    {
+        for (var i = 0; i < comp.Segments.Count; i++)
+        {
+            var entry = comp.Segments[i];
+
+            for (; entry.Count > 1; entry.Count--)
+            {
+                comp.Segments.Insert(i + 1, entry);
+            }
+        }
     }
 
     private void OnRootShutdown(Entity<ADTSegmentedComponent> ent, ref ComponentShutdown args)
@@ -183,16 +259,7 @@ public sealed class ADTSegmentedSystem : EntitySystem
             return;
 
         var forwarded = ev.Damage * ev.Modifier;
-        ForwardingSegment = ent.Owner;
-
-        try
-        {
-            _damageable.TryChangeDamage(root, forwarded, origin: args.Origin);
-        }
-        finally
-        {
-            ForwardingSegment = null;
-        }
+        DamageRoot(ent, root, forwarded, args.Origin);
 
         if (!ent.Comp.TakeDamage || TerminatingOrDeleted(ent))
             return;
@@ -206,6 +273,20 @@ public sealed class ADTSegmentedSystem : EntitySystem
         finally
         {
             _selfDamaging = null;
+        }
+    }
+
+    public void DamageRoot(EntityUid segment, EntityUid root, DamageSpecifier damage, EntityUid? origin, bool ignoreResistances = false)
+    {
+        ForwardingSegment = segment;
+
+        try
+        {
+            _damageable.TryChangeDamage(root, damage, ignoreResistances, origin: origin);
+        }
+        finally
+        {
+            ForwardingSegment = null;
         }
     }
 
@@ -269,6 +350,27 @@ public sealed class ADTSegmentedSystem : EntitySystem
                     Place(segment, segmentXform, xform, GetAnchor(ent, i, xform), rotation);
                     break;
             }
+        }
+    }
+
+    public void Shift(Entity<ADTSegmentedComponent> ent, Vector2 delta, TransformComponent xform)
+    {
+        if (delta == Vector2.Zero)
+            return;
+
+        for (var i = 0; i < ent.Comp.Spawned.Count; i++)
+        {
+            if (TryGetSegment(ent, i, out var segment, out var segmentXform) && segmentXform.ParentUid == xform.ParentUid)
+                _transform.SetLocalPosition(segment, segmentXform.LocalPosition + delta, segmentXform);
+        }
+    }
+
+    public void GatherAll(Entity<ADTSegmentedComponent> ent, TransformComponent xform)
+    {
+        for (var i = 0; i < ent.Comp.Spawned.Count; i++)
+        {
+            if (TryGetSegment(ent, i, out var segment, out var segmentXform))
+                Place(segment, segmentXform, xform, xform.LocalPosition, ent.Comp.MoveDirection.ToWorldAngle());
         }
     }
 

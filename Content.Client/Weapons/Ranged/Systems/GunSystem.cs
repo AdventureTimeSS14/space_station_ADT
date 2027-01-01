@@ -120,6 +120,9 @@ public sealed partial class GunSystem : SharedGunSystem
 
     private void OnHitscan(HitscanEvent ev)
     {
+        if (ConsumePredictedHitscan(ev)) // ADT-Tweak
+            return;
+
         // ALL I WANT IS AN ANIMATED EFFECT
 
         // TODO EFFECTS
@@ -139,6 +142,7 @@ public sealed partial class GunSystem : SharedGunSystem
                 continue;
 
             var ent = Spawn(HitscanProto, coords);
+            _predictedHitscanEffects?.Add(ent); // ADT-Tweak
             var sprite = Comp<SpriteComponent>(ent);
 
             var xform = Transform(ent);
@@ -231,6 +235,7 @@ public sealed partial class GunSystem : SharedGunSystem
             Coordinates = GetNetCoordinates(coordinates),
             Gun = GetNetEntity(gun),
             Continuous = _cfg.GetCVar(CCVars.ControlHoldToAttackRanged),
+            LastRealTick = _clientTiming.LastRealTick, // ADT-Tweak
         });
     }
 
@@ -238,6 +243,7 @@ public sealed partial class GunSystem : SharedGunSystem
         EntityCoordinates fromCoordinates, EntityCoordinates toCoordinates, out bool userImpulse, EntityUid? user = null, bool throwItems = false)
     {
         userImpulse = true;
+        PredictShots(gun, ammo, fromCoordinates, toCoordinates, user, throwItems); // ADT-Tweak
 
         // Rather than splitting client / server for every ammo provider it's easier
         // to just delete the spawned entities. This is for programmer sanity despite the wasted perf.

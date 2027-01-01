@@ -2,23 +2,23 @@ ent-ADTAlwaysPoweredShuttleLight = фара шаттла
     .desc = Всегда работающая фара шаттла.
     .suffix = Всегда запитанный
 ent-ADTPoweredShuttleLightEmpty = фара шаттла
-    .desc = Осветительный прибор. Потребляет энергию и излучает свет, если оснащён лампой-трубкой.
+    .desc = Осветительный прибор, крепящийся на стену. Потребляет энергию и излучает свет, если оснащён лампой-трубкой.
     .suffix = Пустой
 ent-ADTPoweredShuttleLight = { ent-ADTPoweredShuttleLightEmpty }
-    .desc = Осветительный прибор. Потребляет энергию и излучает свет, если оснащён лампой-трубкой.
+    .desc = Осветительный прибор, крепящийся на стену. Потребляет энергию и излучает свет, если оснащён лампой-трубкой.
 
 ent-ADTAlwaysPoweredShuttleLightLED = { ent-ADTAlwaysPoweredShuttleLight }
     .suffix = Всегда запитанный, LED, Светодиод
     .desc = { ent-ADTAlwaysPoweredShuttleLight.desc }
 ent-ADTPoweredShuttleLightLED = { ent-ADTPoweredShuttleLight }
-    .desc = Осветительный прибор. Потребляет энергию и излучает свет, если оснащён лампой-трубкой.
+    .desc = Осветительный прибор, крепящийся на стену. Потребляет энергию и излучает свет, если оснащён лампой-трубкой.
     .suffix = LED, Светодиод
 
 ent-ADTAlwaysPoweredShuttleLightSodium = { ent-ADTAlwaysPoweredShuttleLight }
     .suffix = Всегда запитанный, Натриевый
     .desc = { ent-ADTAlwaysPoweredShuttleLight.desc }
 ent-ADTPoweredShuttleLightSodium = { ent-ADTPoweredShuttleLight }
-    .desc = Осветительный прибор. Потребляет энергию и излучает свет, если оснащён лампой-трубкой.
+    .desc = Осветительный прибор, крепящийся на стену. Потребляет энергию и излучает свет, если оснащён лампой-трубкой.
     .suffix = Натриевый
 
 ent-ADTPoweredShuttleLightCyan = { ent-ADTPoweredShuttleLight }

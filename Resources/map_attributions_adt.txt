@@ -1,2 +1,71 @@
-- files: ["ADTMaps/ADTStations/adt_fonarik.yml"]
-  authors: YUM1ch, wins_, Nikiforoid, Mel-ds, Zenit
+- files: ["ADTMaps/ADTStations/adt_aspid.yml"]
+  authors: 
+
+- files: ["ADTMaps/ADTStations/adt_avrite.yml"]
+  authors: 
+
+- files: ["ADTMaps/ADTStations/adt_bagel.yml"]
+  authors: Blenik
+
+- files: ["ADTMaps/ADTStations/adt_barratry.yml"]
+  authors: 
+
+- files: ["ADTMaps/ADTStations/adt_centcomm.yml"]
+  authors: 
+
+- files: ["ADTMaps/ADTStations/adt_cluster.yml"]
+  authors: 
+
+- files: ["ADTMaps/ADTStations/adt_cluster_legacy.yml"]
+  authors: 
+
+- files: ["ADTMaps/ADTStations/adt_cyberiada.yml"]
+  authors: 
+
+- files: ["ADTMaps/ADTStations/adt_fland.yml"]
+  authors: 
+
+- files: ["ADTMaps/ADTStations/adt_gate.yml"]
+  authors: 
+
+- files: ["ADTMaps/ADTStations/adt_gemini.yml"]
+  authors: error_fghc
+
+- files: ["ADTMaps/ADTStations/adt_kerberos.yml"]
+  authors: 
+
+- files: ["ADTMaps/ADTStations/adt_kilo.yml"]
+  authors: 
+
+- files: ["ADTMaps/ADTStations/adt_marathon.yml"]
+  authors: 
+
+- files: ["ADTMaps/ADTStations/adt_meta.yml"]
+  authors: 
+
+- files: ["ADTMaps/ADTStations/adt_origin.yml"]
+  authors: 
+
+- files: ["ADTMaps/ADTStations/adt_packed.yml"]
+  authors: 
+
+- files: ["ADTMaps/ADTStations/adt_pump.yml"]
+  authors: 
+
+- files: ["ADTMaps/ADTStations/adt_reach.yml"]
+  authors: 
+
+- files: ["ADTMaps/ADTStations/adt_saltern.yml"]
+  authors: patrioter
+
+- files: ["ADTMaps/ADTStations/adt_silly.yml"]
+  authors: 
+
+- files: ["ADTMaps/ADTStations/adt_sphere.yml"]
+  authors: patrioter
+
+- files: ["ADTMaps/ADTStations/adt_train.yml"]
+  authors: 
+
+- files: ["ADTMaps/ADTStations/adt_triumph.yml"]
+  authors: error_fghc
