@@ -1,6 +1,7 @@
 using Content.Shared.ADT.Body.Legs;
 using Content.Shared.Body;
 using Content.Shared.Humanoid;
+using Content.Shared.Interaction.Events;
 using Content.Shared.Inventory;
 using Content.Shared.Inventory.Events;
 using Robust.Shared.Timing;
@@ -14,6 +15,7 @@ public sealed partial class LimbLossSystem : EntitySystem
     private const LimbParts BothHands = LimbParts.HandLeft | LimbParts.HandRight;
     private const LimbParts BothFeet = LimbParts.FootLeft | LimbParts.FootRight;
     private const LimbParts ArmParts = LimbParts.ArmLeft | LimbParts.ArmRight;
+    private const LimbParts BothLegs = LimbParts.LegLeft | LimbParts.LegRight;
 
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private InventorySystem _inventory = default!;
@@ -27,6 +29,7 @@ public sealed partial class LimbLossSystem : EntitySystem
         SubscribeLocalEvent<LimbOrganComponent, OrganGotInsertedEvent>(OnGotInserted);
         SubscribeLocalEvent<LimbOrganComponent, OrganGotRemovedEvent>(OnGotRemoved);
         SubscribeLocalEvent<LimbLossComponent, IsEquippingTargetAttemptEvent>(OnEquipAttempt);
+        SubscribeLocalEvent<LimbLossComponent, AttackAttemptEvent>(OnAttackAttempt);
     }
 
     private void OnGotInserted(Entity<LimbOrganComponent> ent, ref OrganGotInsertedEvent args)
@@ -82,6 +85,55 @@ public sealed partial class LimbLossSystem : EntitySystem
             args.Reason = "limb-loss-cannot-equip-shoes";
             args.Cancel();
         }
+    }
+
+    private void OnAttackAttempt(Entity<LimbLossComponent> ent, ref AttackAttemptEvent args)
+    {
+        if (args.Weapon is { } weapon && weapon.Owner != ent.Owner)
+            return;
+
+        if (!HasNoHands(ent))
+            return;
+
+        args.Cancel();
+    }
+
+    public bool HasNoHands(Entity<LimbLossComponent?> ent)
+    {
+        return Resolve(ent, ref ent.Comp, false)
+               && AnyUnusable(ent.Comp, LimbParts.ArmLeft | LimbParts.HandLeft)
+               && AnyUnusable(ent.Comp, LimbParts.ArmRight | LimbParts.HandRight);
+    }
+
+    public bool CanResistGrab(Entity<LimbLossComponent?> ent)
+    {
+        if (!Resolve(ent, ref ent.Comp, false))
+            return true;
+
+        return !HasNoHands(ent) || ((ent.Comp.Missing | ent.Comp.Disabled) & BothLegs) != BothLegs;
+    }
+
+    private static bool AnyUnusable(LimbLossComponent loss, LimbParts parts)
+    {
+        return ((loss.Missing | loss.Disabled) & parts) != 0;
+    }
+
+    public void SetDisabled(EntityUid body, LimbParts disabled)
+    {
+        if (!TryComp<LimbLossComponent>(body, out var loss))
+        {
+            if (disabled == LimbParts.None)
+                return;
+
+            loss = EnsureComp<LimbLossComponent>(body);
+        }
+
+        if (loss.Disabled == disabled)
+            return;
+
+        loss.Disabled = disabled;
+        Dirty(body, loss);
+        _legMobility.RefreshMobility(body);
     }
 
     private static bool AllLost(LimbLossComponent loss, LimbParts parts)

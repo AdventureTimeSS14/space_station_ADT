@@ -307,3 +307,11 @@
   entries:
   - whitelist:
       tags: [ BloodFilter ]
+
+- type: surgeryToolQuality
+  id: NecrosisTreatment
+  name: surgery-quality-necrosis-treatment
+  guidebookIcon: Dropper
+  entries:
+  - reagent: ADTMitocholide
+    reagentAmount: 5

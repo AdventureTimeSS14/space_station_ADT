@@ -1,5 +1,6 @@
 using Content.Shared.ActionBlocker;
 using Content.Shared.ADT.Body.Limbs;
+using Content.Shared.ADT.Body.Necrosis;
 using Content.Shared.Body;
 using Content.Shared.Movement.Events;
 using Content.Shared.Movement.Systems;
@@ -41,7 +42,7 @@ public sealed class LegMobilitySystem : EntitySystem
 
         RefreshMobility(args.Target);
 
-        if (!legs.ForcedDown || CantStand(legs))
+        if (!legs.ForcedDown || CantStand(legs) || TryComp<ADTLimbNecrosisComponent>(ent, out var necrosis) && necrosis.Dead)
             return;
 
         legs.ForcedDown = false;
@@ -76,7 +77,41 @@ public sealed class LegMobilitySystem : EntitySystem
 
     private static bool CantStand(LegMobilityComponent legs)
     {
-        return (legs.Present & (LegParts.LegLeft | LegParts.LegRight)) == 0;
+        return (Usable(legs) & (LegParts.LegLeft | LegParts.LegRight)) == 0;
+    }
+
+    private static LegParts Usable(LegMobilityComponent legs)
+    {
+        return legs.Present & ~legs.Disabled;
+    }
+
+    public void SetDisabled(EntityUid uid, LegParts disabled)
+    {
+        if (!TryComp<LegMobilityComponent>(uid, out var legs) || legs.Disabled == disabled)
+            return;
+
+        var couldStand = !CantStand(legs);
+        legs.Disabled = disabled;
+        Dirty(uid, legs);
+
+        if (couldStand && CantStand(legs))
+        {
+            legs.ForcedDown = true;
+
+            if (HasComp<CrawlerComponent>(uid))
+                _stun.TryKnockdown(uid, null, autoStand: false, drop: false, force: true);
+            else
+                _standing.Down(uid, force: true);
+        }
+        else if (!couldStand && !CantStand(legs) && legs.ForcedDown)
+        {
+            legs.ForcedDown = false;
+
+            if (!RemComp<KnockedDownComponent>(uid))
+                _standing.Stand(uid);
+        }
+
+        RefreshMobility(uid);
     }
 
     private void OnStandAttempt(Entity<LegMobilityComponent> ent, ref StandAttemptEvent args)
@@ -130,10 +165,11 @@ public sealed class LegMobilitySystem : EntitySystem
             return 2;
 
         var count = 0;
-        if ((loss.Missing & LimbParts.ArmLeft) == 0)
+        var unusable = loss.Missing | loss.Disabled;
+        if ((unusable & LimbParts.ArmLeft) == 0)
             count++;
 
-        if ((loss.Missing & LimbParts.ArmRight) == 0)
+        if ((unusable & LimbParts.ArmRight) == 0)
             count++;
 
         return count;
@@ -141,9 +177,10 @@ public sealed class LegMobilitySystem : EntitySystem
 
     private static float Side(LegMobilityComponent legs, LegParts leg, LegParts foot)
     {
-        if ((legs.Present & leg) == 0)
+        var usable = Usable(legs);
+        if ((usable & leg) == 0)
             return legs.MissingLegModifier;
 
-        return (legs.Present & foot) == 0 ? legs.MissingFootModifier : 1f;
+        return (usable & foot) == 0 ? legs.MissingFootModifier : 1f;
     }
 }
