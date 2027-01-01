@@ -10,6 +10,9 @@ namespace Content.Shared.ADT.Clothing;
 public sealed partial class ADTVisionTintComponent : Component
 {
     [DataField]
+    public string Shader = "ColorTint";
+
+    [DataField]
     public Color Color = Color.White;
 
     /// <summary>

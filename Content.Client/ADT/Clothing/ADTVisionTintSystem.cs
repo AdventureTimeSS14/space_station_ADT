@@ -45,6 +45,7 @@ public sealed class ADTVisionTintSystem : EquipmentHudSystem<ADTVisionTintCompon
 
         var comp = args.Components[0];
 
+        _overlay.SetShader(comp.Shader);
         _overlay.TintColor = new Vector3(comp.Color.R, comp.Color.G, comp.Color.B);
         _overlay.TintAmount = comp.Amount;
 

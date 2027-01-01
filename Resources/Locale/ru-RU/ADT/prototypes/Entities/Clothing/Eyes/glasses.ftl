@@ -11,6 +11,9 @@ ent-ADTClothingEyesGlassesMed = медицинские солнцезащитн�
 ent-ADTClothingEyesGlassesPink = розовые очки
     .desc = Не замечай недостатков этого мира.
 
+ent-ADTClothingEyesGlassesGreen = Зеленые очки
+    .desc = Сквозь эти линзы магазин пластинок выглядит совсем иначе. После того как надеваешь их, хочется послушать рок.
+
 ent-ADTClothingEyesGlassesMimicry = мимикрические очки
     .desc = Склизкие на вид очки, по одному виду чувствуется что они сделаны из кого-то...
 
