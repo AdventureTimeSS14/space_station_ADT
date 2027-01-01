@@ -3,6 +3,7 @@
   save: false
   abstract: true
   components:
+  - type: LagCompensation
   - type: AmbientSound
     sound: "/Audio/Effects/Vehicle/vehicleengineidle.ogg"
     range: 10

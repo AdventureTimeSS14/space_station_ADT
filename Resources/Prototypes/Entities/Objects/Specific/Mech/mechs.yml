@@ -5,6 +5,7 @@
   abstract: true
   components:
   - type: MobMover
+  - type: LagCompensation # ADT-Tweak
   - type: Mech
     mechCycleAction: ADTActionMechCycleEquipment # ADT-Tweak
   - type: MechAir

@@ -295,7 +295,10 @@ public abstract class SharedRMCFlamerSystem : EntitySystem
         UpdateAppearance(flamer);
 
         if (_net.IsClient)
+        {
+            PredictFire(reagent.FireEntity, tiles);
             return;
+        }
 
         var chain = Spawn();
         var chainComp = EnsureComp<RMCFlamerChainComponent>(chain);
@@ -305,6 +308,10 @@ public abstract class SharedRMCFlamerSystem : EntitySystem
         chainComp.MaxIntensity = tank.Value.Comp.MaxIntensity;
         chainComp.MaxDuration = tank.Value.Comp.MaxDuration;
         chainComp.FuelPressure = flamer.Comp.CostPer.Int();
+    }
+
+    protected virtual void PredictFire(EntProtoId fire, List<LineTile> tiles)
+    {
     }
 
     public bool TryGetPreviewTiles(
