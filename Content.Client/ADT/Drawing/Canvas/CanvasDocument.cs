@@ -67,7 +67,9 @@ public sealed class CanvasDocument : IDisposable
 
     public event Action? WorkSettled;
 
-    public bool HasPendingWork
+    public event Action? BaseSettled;
+
+    public bool HasPendingBase
     {
         get
         {
@@ -76,6 +78,17 @@ public sealed class CanvasDocument : IDisposable
                 if (tile.Modified || tile.InFlight)
                     return true;
             }
+
+            return false;
+        }
+    }
+
+    public bool HasPendingWork
+    {
+        get
+        {
+            if (HasPendingBase)
+                return true;
 
             foreach (var layer in Layers.Layers)
             {
@@ -643,6 +656,9 @@ public sealed class CanvasDocument : IDisposable
 
         tile.InFlightOperations = Array.Empty<uint>();
         _pending.RemoveAll(o => o.UncommittedTiles.Count == 0);
+
+        if (!HasPendingBase)
+            BaseSettled?.Invoke();
 
         if (!HasPendingWork)
             WorkSettled?.Invoke();

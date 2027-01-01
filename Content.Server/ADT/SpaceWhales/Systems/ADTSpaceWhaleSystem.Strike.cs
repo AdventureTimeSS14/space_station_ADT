@@ -83,8 +83,8 @@ public sealed partial class ADTSpaceWhaleSystem
             ent,
             position,
             whale.StrikeRadius,
-            whale.WallDamageFraction * factor,
-            whale.StructureDamageFraction * factor,
+            (whale.Passing ? whale.BiteWallFraction : whale.WallDamageFraction) * factor,
+            (whale.Passing ? whale.BiteStructureFraction : whale.StructureDamageFraction) * factor,
             whale.Struck);
     }
 

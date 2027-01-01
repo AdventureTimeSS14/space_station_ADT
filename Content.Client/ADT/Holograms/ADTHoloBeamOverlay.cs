@@ -8,7 +8,7 @@ namespace Content.Client.ADT.Holograms;
 
 public sealed class ADTHoloBeamOverlay : Overlay
 {
-    private const float Opacity = 0.14f;
+    private const float Opacity = 0.6f;
     private const float Padding = 0.1f;
     private const float MinLength = 0.05f;
 

@@ -5,6 +5,7 @@ using System.Threading.Tasks;
 using Content.Client.ADT.Drawing.Canvas;
 using Content.Client.ADT.UserData;
 using Robust.Shared.ContentPack;
+using Robust.Shared.Timing;
 using Robust.Shared.Utility;
 using SixLabors.ImageSharp.PixelFormats;
 
@@ -15,8 +16,13 @@ public sealed class CanvasLayerStoreSystem : EntitySystem
     private static readonly ResPath Root = ADTUserData.Root / "canvas" / "layers";
     private const string ManifestName = "layers.txt";
     private const string HiddenName = "hidden.txt";
+    private const string LegacySuffix = ".tmp";
     private const int MaxNameLength = 32;
+    private const int MaxWriteAttempts = 5;
 
+    private static readonly TimeSpan WriteRetryDelay = TimeSpan.FromSeconds(1);
+
+    [Dependency] private readonly IGameTiming _timing = default!;
     [Dependency] private readonly IResourceManager _res = default!;
 
     private readonly List<PendingSave> _saves = new();
@@ -34,6 +40,8 @@ public sealed class CanvasLayerStoreSystem : EntitySystem
         public readonly List<(Guid Owner, int LocalId)> Hidden;
         public Task Task = Task.CompletedTask;
         public List<(int Layer, int Index, byte[] Png)>? Result;
+        public int Attempts;
+        public TimeSpan RetryAt;
 
         public PendingSave(Guid painting, List<LayerSnapshot> layers, List<(Guid Owner, int LocalId)> hidden)
         {
@@ -127,16 +135,7 @@ public sealed class CanvasLayerStoreSystem : EntitySystem
         _deferred.RemoveAll(r => r.Painting == painting);
         _saves.RemoveAll(s => s.Painting == painting);
 
-        try
-        {
-            var dir = DirOf(painting);
-            if (_res.UserData.Exists(dir))
-                _res.UserData.Delete(dir);
-        }
-        catch (Exception e)
-        {
-            Log.Warning($"Failed to delete canvas layers of {painting}: {e.Message}");
-        }
+        DeleteSlots(painting, null);
     }
 
     public override void Update(float frameTime)
@@ -166,13 +165,12 @@ public sealed class CanvasLayerStoreSystem : EntitySystem
 
     private void StartLoad(LoadRequest request)
     {
-        var dir = DirOf(request.Painting);
-        var manifest = dir / ManifestName;
         var stack = request.Stack;
-        LoadHidden(dir / HiddenName, stack);
-
-        if (!_res.UserData.Exists(manifest))
+        if (FindSource(request.Painting) is not { } dir)
             return;
+
+        var manifest = dir / ManifestName;
+        LoadHidden(dir / HiddenName, stack);
 
         try
         {
@@ -206,21 +204,9 @@ public sealed class CanvasLayerStoreSystem : EntitySystem
 
             foreach (var layer in stack.Layers)
             {
-                var layerDir = dir / layer.Id.ToString(CultureInfo.InvariantCulture);
-                if (!_res.UserData.IsDir(layerDir))
-                    continue;
-
-                foreach (var entry in _res.UserData.DirectoryEntries(layerDir))
+                foreach (var (index, path) in FindTiles(request.Painting, dir, layer.Id, request.TileCount))
                 {
-                    if (!entry.EndsWith(".png") ||
-                        !int.TryParse(entry.Substring(0, entry.Length - 4), NumberStyles.Integer, CultureInfo.InvariantCulture, out var index) ||
-                        index < 0 ||
-                        index >= request.TileCount)
-                    {
-                        continue;
-                    }
-
-                    var data = ReadAll(layerDir / entry);
+                    var data = ReadAll(path);
                     var size = request.TileSize(index);
                     var load = new PendingLoad(request.Painting, stack, layer, index);
                     load.Task = Task.Run(() =>
@@ -239,6 +225,97 @@ public sealed class CanvasLayerStoreSystem : EntitySystem
         stack.ClearDirty();
     }
 
+    private Dictionary<int, ResPath> FindTiles(Guid painting, ResPath source, int layer, int tileCount)
+    {
+        var tiles = new Dictionary<int, ResPath>();
+        CollectTiles(source, layer, tileCount, tiles);
+
+        if (source == LegacyOf(painting))
+            CollectTiles(DirOf(painting), layer, tileCount, tiles);
+
+        return tiles;
+    }
+
+    private void CollectTiles(ResPath dir, int layer, int tileCount, Dictionary<int, ResPath> tiles)
+    {
+        var layerDir = dir / layer.ToString(CultureInfo.InvariantCulture);
+        if (!_res.UserData.IsDir(layerDir))
+            return;
+
+        foreach (var entry in _res.UserData.DirectoryEntries(layerDir))
+        {
+            if (!entry.EndsWith(".png") ||
+                !int.TryParse(entry.Substring(0, entry.Length - 4), NumberStyles.Integer, CultureInfo.InvariantCulture, out var index) ||
+                index < 0 ||
+                index >= tileCount)
+            {
+                continue;
+            }
+
+            tiles[index] = layerDir / entry;
+        }
+    }
+
+    private ResPath? FindSource(Guid painting)
+    {
+        var best = -1;
+        foreach (var number in Slots(painting))
+        {
+            if (number > best && _res.UserData.Exists(SlotOf(painting, number) / ManifestName))
+                best = number;
+        }
+
+        if (best >= 0)
+            return SlotOf(painting, best);
+
+        foreach (var dir in new[] { DirOf(painting), LegacyOf(painting) })
+        {
+            if (_res.UserData.Exists(dir / ManifestName))
+                return dir;
+        }
+
+        return null;
+    }
+
+    private List<int> Slots(Guid painting)
+    {
+        var prefix = painting.ToString("N") + "-";
+        var slots = new List<int>();
+        foreach (var entry in _res.UserData.DirectoryEntries(Root))
+        {
+            if (entry.StartsWith(prefix, StringComparison.Ordinal) &&
+                int.TryParse(entry.Substring(prefix.Length), NumberStyles.None, CultureInfo.InvariantCulture, out var number))
+            {
+                slots.Add(number);
+            }
+        }
+
+        return slots;
+    }
+
+    private void DeleteSlots(Guid painting, int? keep)
+    {
+        var dirs = new List<ResPath> { DirOf(painting), LegacyOf(painting) };
+        foreach (var number in Slots(painting))
+        {
+            if (number != keep)
+                dirs.Add(SlotOf(painting, number));
+        }
+
+        foreach (var dir in dirs)
+        {
+            try
+            {
+                if (_res.UserData.Exists(dir))
+                    _res.UserData.Delete(dir);
+            }
+            catch (Exception e)
+            {
+                Log.Warning($"Failed to delete old canvas layers {dir}: {e.Message}");
+            }
+        }
+    }
+
     private void PumpLoads()
     {
         for (var i = _loads.Count - 1; i >= 0; i--)
@@ -250,7 +327,7 @@ public sealed class CanvasLayerStoreSystem : EntitySystem
             _loads.RemoveAt(i);
             var layer = load.Layer;
             if (load.Result is { } pixels &&
-                !layer.UseServerCopy &&
+                (!layer.UseServerCopy || layer.Versions[load.Index] == 0) &&
                 load.Stack.Find(layer.Id) == layer &&
                 !layer.Surface.InStroke &&
                 layer.Surface.TileRevision(load.Index) == load.Revision)
@@ -266,7 +343,7 @@ public sealed class CanvasLayerStoreSystem : EntitySystem
         while (_saves.Count > 0)
         {
             var save = _saves[0];
-            if (!save.Task.IsCompleted)
+            if (!save.Task.IsCompleted || _timing.RealTime < save.RetryAt)
                 return;
 
             _saves.RemoveAt(0);
@@ -276,7 +353,12 @@ public sealed class CanvasLayerStoreSystem : EntitySystem
                 continue;
             }
 
-            Write(save.Painting, save.Layers, save.Hidden, tiles);
+            if (Write(save.Painting, save.Layers, save.Hidden, tiles) || ++save.Attempts >= MaxWriteAttempts)
+                continue;
+
+            save.RetryAt = _timing.RealTime + WriteRetryDelay;
+            _saves.Insert(0, save);
+            return;
         }
     }
 
@@ -330,26 +412,24 @@ public sealed class CanvasLayerStoreSystem : EntitySystem
         }
     }
 
-    private void Write(Guid painting, List<LayerSnapshot> layers, List<(Guid Owner, int LocalId)> hidden,
+    private bool Write(Guid painting, List<LayerSnapshot> layers, List<(Guid Owner, int LocalId)> hidden,
         List<(int Layer, int Index, byte[] Png)> tiles)
     {
-        var dir = DirOf(painting);
-        var temp = Root / (painting.ToString("N") + ".tmp");
-
         try
         {
-            if (_res.UserData.Exists(temp))
-                _res.UserData.Delete(temp);
+            if (layers.Count == 0 && hidden.Count == 0 && FindSource(painting) == null)
+                return true;
 
-            if (layers.Count == 0 && hidden.Count == 0)
+            _res.UserData.CreateDir(Root);
+
+            var number = 1;
+            foreach (var slot in Slots(painting))
             {
-                if (_res.UserData.Exists(dir))
-                    _res.UserData.Delete(dir);
-
-                return;
+                number = Math.Max(number, slot + 1);
             }
 
-            _res.UserData.CreateDir(temp);
+            var dir = SlotOf(painting, number);
+            _res.UserData.CreateDir(dir);
 
             var manifest = new StringBuilder();
             foreach (var layer in layers)
@@ -366,10 +446,15 @@ public sealed class CanvasLayerStoreSystem : EntitySystem
                 manifest.Append('\t');
                 manifest.Append(name);
                 manifest.Append('\n');
-                _res.UserData.CreateDir(temp / layer.Id.ToString(CultureInfo.InvariantCulture));
+                _res.UserData.CreateDir(dir / layer.Id.ToString(CultureInfo.InvariantCulture));
             }
 
-            _res.UserData.WriteAllText(temp / ManifestName, manifest.ToString());
+            foreach (var (layer, index, png) in tiles)
+            {
+                var path = dir / layer.ToString(CultureInfo.InvariantCulture) / (index.ToString(CultureInfo.InvariantCulture) + ".png");
+                using var file = _res.UserData.Open(path, FileMode.Create, FileAccess.Write, FileShare.None);
+                file.Write(png, 0, png.Length);
+            }
 
             var hiddenText = new StringBuilder();
             foreach (var (owner, localId) in hidden)
@@ -380,38 +465,16 @@ public sealed class CanvasLayerStoreSystem : EntitySystem
                 hiddenText.Append('\n');
             }
 
-            _res.UserData.WriteAllText(temp / HiddenName, hiddenText.ToString());
+            _res.UserData.WriteAllText(dir / HiddenName, hiddenText.ToString());
+            _res.UserData.WriteAllText(dir / ManifestName, manifest.ToString());
 
-            var files = new List<ResPath>(tiles.Count);
-            foreach (var (layer, index, png) in tiles)
-            {
-                var path = new ResPath(layer.ToString(CultureInfo.InvariantCulture)) / (index.ToString(CultureInfo.InvariantCulture) + ".png");
-                using var file = _res.UserData.Open(temp / path, FileMode.Create, FileAccess.Write, FileShare.None);
-                file.Write(png, 0, png.Length);
-                files.Add(path);
-            }
-
-            if (_res.UserData.Exists(dir))
-                _res.UserData.Delete(dir);
-
-            _res.UserData.CreateDir(dir);
-            foreach (var layer in layers)
-            {
-                _res.UserData.CreateDir(dir / layer.Id.ToString(CultureInfo.InvariantCulture));
-            }
-
-            foreach (var path in files)
-            {
-                _res.UserData.Rename(temp / path, dir / path);
-            }
-
-            _res.UserData.Rename(temp / HiddenName, dir / HiddenName);
-            _res.UserData.Rename(temp / ManifestName, dir / ManifestName);
-            _res.UserData.Delete(temp);
+            DeleteSlots(painting, number);
+            return true;
         }
         catch (Exception e)
         {
             Log.Error($"Failed to save canvas layers of {painting}: {e}");
+            return false;
         }
     }
 
@@ -457,5 +520,15 @@ public sealed class CanvasLayerStoreSystem : EntitySystem
     private static ResPath DirOf(Guid painting)
     {
         return Root / painting.ToString("N");
+    }
+
+    private static ResPath LegacyOf(Guid painting)
+    {
+        return Root / (painting.ToString("N") + LegacySuffix);
+    }
+
+    private static ResPath SlotOf(Guid painting, int number)
+    {
+        return Root / (painting.ToString("N") + "-" + number.ToString(CultureInfo.InvariantCulture));
     }
 }

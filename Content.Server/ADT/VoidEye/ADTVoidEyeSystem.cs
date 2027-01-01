@@ -1,5 +1,8 @@
 using System.Diagnostics.CodeAnalysis;
 using Content.Shared.Actions;
+using Content.Shared.ADT.MesonVision;
+using Content.Shared.ADT.NightVision;
+using Content.Shared.ADT.ThermalVision;
 using Content.Shared.ADT.VoidEye;
 using Content.Shared.Body;
 using Content.Shared.DoAfter;
@@ -175,7 +178,7 @@ public sealed class ADTVoidEyeSystem : EntitySystem
 
         foreach (var (name, entry) in effect.Components)
         {
-            if (HasComp(user, entry.Component.GetType()))
+            if (HasOwnComponent(user, entry.Component.GetType()))
                 continue;
 
             missing.Add(name, entry);
@@ -184,6 +187,14 @@ public sealed class ADTVoidEyeSystem : EntitySystem
 
         ent.Comp.Granted.Add(effect.Id, granted);
         EntityManager.AddComponents(user, missing);
+    }
+
+    private bool HasOwnComponent(EntityUid user, Type type)
+    {
+        return EntityManager.TryGetComponent(user, type, out var component)
+               && component is not (NightVisionComponent { Innate: false }
+                   or ThermalVisionComponent { Innate: false }
+                   or MesonVisionComponent { Innate: false });
     }
 
     private void Disable(Entity<ADTVoidEyeComponent> ent, ADTVoidEyeEffect effect, EntityUid user)

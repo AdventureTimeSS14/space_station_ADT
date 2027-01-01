@@ -519,7 +519,7 @@ public sealed partial class CanvasSessionSystem : EntitySystem
 
         try
         {
-            if (_pendingSaves.TryGetValue(session.PaintingUid, out var pending))
+            while (_pendingSaves.TryGetValue(session.PaintingUid, out var pending) && !pending.IsCompleted)
             {
                 try
                 {
@@ -654,6 +654,19 @@ public sealed partial class CanvasSessionSystem : EntitySystem
         if (snapshot.Width != session.Width || snapshot.Height != session.Height)
             return "adt-canvas-error-draft-size";
 
+        foreach (var tile in snapshot.Tiles)
+        {
+            if (tile.Key.Layer != CanvasConstants.BaseLayer ||
+                tile.Content.Kind != CanvasTileKind.Blob ||
+                snapshot.Blobs.ContainsKey(tile.Content.Hash))
+            {
+                continue;
+            }
+
+            Log.Error($"Painting {session.PaintingUid} misses blob {tile.Content.Hash} of tile {tile.Key}, opening refused");
+            return "adt-canvas-error-damaged";
+        }
+
         return null;
     }
 
@@ -664,15 +677,8 @@ public sealed partial class CanvasSessionSystem : EntitySystem
             if (tile.Key.Layer != CanvasConstants.BaseLayer || !session.TryGetIndex(tile.Key, out var index))
                 continue;
 
-            var content = tile.Content;
-            if (content.Kind == CanvasTileKind.Blob && !snapshot.Blobs.ContainsKey(content.Hash))
-            {
-                Log.Warning($"Painting {session.PaintingUid} misses blob {content.Hash}, tile {tile.Key} reset");
-                content = CanvasTileContent.Empty;
-            }
-
-            session.Tiles[index].Content = content;
-            session.SavedTiles[index] = content;
+            session.Tiles[index].Content = tile.Content;
+            session.SavedTiles[index] = tile.Content;
         }
 
         foreach (var (hash, data) in snapshot.Blobs)
@@ -854,6 +860,8 @@ public sealed partial class CanvasSessionSystem : EntitySystem
     private async Task SaveAsync(CanvasSession session, List<PaintingTileRecord> tiles,
         Dictionary<CanvasHash, byte[]> newBlobs, long bytes, int changes, Guid owner, Dictionary<Guid, int> contributions)
     {
+        var saved = false;
+
         try
         {
             var locations = await _blobStore.StoreAsync(newBlobs);
@@ -867,6 +875,7 @@ public sealed partial class CanvasSessionSystem : EntitySystem
             }
 
             session.DropUnreferencedBlobs();
+            saved = true;
         }
         catch (Exception e)
         {
@@ -883,6 +892,9 @@ public sealed partial class CanvasSessionSystem : EntitySystem
         {
             session.Saving = false;
             session.NextAutosave = _timing.RealTime + _autosaveInterval;
+
+            if (saved && session.Closed && session.Dirty)
+                Autosave(session);
         }
     }
 

@@ -108,6 +108,9 @@ public sealed partial class ADTSpaceWhaleSystem
         if (whale.Attack is ADTSpaceWhaleAttack.Emerge or ADTSpaceWhaleAttack.Ram or ADTSpaceWhaleAttack.Bite)
             return whale.AttackGrid;
 
+        if (whale.InHyperspace && whale.Passed)
+            return whale.AttackGrid;
+
         if (whale.InHyperspace || !TryGetTargetGrid(ent, out var grid))
             return null;
 
@@ -151,7 +154,7 @@ public sealed partial class ADTSpaceWhaleSystem
         }
 
         if (whale.InHyperspace)
-            return new ADTSpaceWhaleCourse(null, 0f);
+            return new ADTSpaceWhaleCourse(null, whale.Passed && whale.Travelled < whale.CoastUntil ? whale.BiteSpeed : 0f);
 
         if (whale.Travelled < whale.CoastUntil)
             return new ADTSpaceWhaleCourse(null, whale.ChaseSpeed);
