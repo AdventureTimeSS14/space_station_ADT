@@ -62,8 +62,13 @@ public sealed partial class GunComponent : Component
     /// Last time the gun fired.
     /// Used for recoil purposes.
     /// </summary>
-    [DataField]
+    [DataField, AutoNetworkedField] // ADT-Tweak
     public TimeSpan LastFire = TimeSpan.Zero;
+
+    // ADT-Tweak-Start
+    [ViewVariables, AutoNetworkedField]
+    public int ShotNumber;
+    // ADT-Tweak-End
 
     /// <summary>
     /// What the current spread is for shooting. This gets changed every time the gun fires.
