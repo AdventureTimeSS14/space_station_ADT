@@ -92,7 +92,7 @@ public sealed partial class LimbLossSystem : EntitySystem
         if (args.Weapon is { } weapon && weapon.Owner != ent.Owner)
             return;
 
-        if (!HasNoHands(ent))
+        if (!HasNoHands(ent.Owner))
             return;
 
         args.Cancel();

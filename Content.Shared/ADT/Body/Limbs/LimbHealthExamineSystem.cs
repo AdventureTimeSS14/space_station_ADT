@@ -81,7 +81,7 @@ public sealed class LimbHealthExamineSystem : EntitySystem
         Push(args, "adt-limb-health-necrosis", dead);
     }
 
-    private static void Push(HealthBeingExaminedEvent args, string loc, List<string> limbs)
+    private void Push(HealthBeingExaminedEvent args, string loc, List<string> limbs)
     {
         if (limbs.Count == 0)
             return;
