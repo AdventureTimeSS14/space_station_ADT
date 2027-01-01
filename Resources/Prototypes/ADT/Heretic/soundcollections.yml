@@ -1,0 +1,16 @@
+- type: soundCollection
+  id: ShadowDemonPunch
+  files:
+  - /Audio/ADT/Heretic/demon_attack1.ogg
+  - /Audio/Weapons/punch1.ogg
+  - /Audio/Weapons/punch2.ogg
+  - /Audio/Weapons/punch3.ogg
+
+- type: soundCollection
+  id: ShadowDemonLaugh
+  files:
+  - /Audio/ADT/Heretic/hiss/hiss1.ogg
+  - /Audio/ADT/Heretic/hiss/hiss2.ogg
+  - /Audio/ADT/Heretic/hiss/hiss3.ogg
+  - /Audio/ADT/Heretic/hiss/hiss4.ogg
+  - /Audio/ADT/Heretic/hiss/hiss5.ogg

@@ -96,9 +96,6 @@ public sealed partial class LockPortalSystem : EntitySystem
     {
         var subject = args.OtherEntity;
 
-        if (!ShouldCollide(subject))
-            return;
-
         if (TryComp<PortalTimeoutComponent>(subject, out var timeout) && timeout.EnteredPortal != ent)
             RemCompDeferred<PortalTimeoutComponent>(subject);
     }
@@ -129,7 +126,7 @@ public sealed partial class LockPortalSystem : EntitySystem
             var parent = Transform(ent).ParentUid;
 
             if (HasComp<DoorComponent>(parent) && FindRandomDoor(parent) is { } destination)
-                Teleport(subject, ent, destination.AsNullable(), false);
+                Teleport(subject, ent, destination.AsNullable(), IsDoorOccupied(destination.Owner, null));
             return;
         }
 
@@ -213,7 +210,7 @@ public sealed partial class LockPortalSystem : EntitySystem
         _possibleDestinations.Clear();
         while (query.MoveNext(out var uid, out var door, out var body, out var xform))
         {
-            if (IsDoorValid((uid, door, body)) || uid == ourAirlock ||
+            if (!IsDoorValid((uid, door, body)) || uid == ourAirlock ||
                 xform.MapID != ourXform.MapID ||
                 xform.GridUid != ourXform.GridUid)
                 continue;

@@ -112,6 +112,7 @@ namespace Content.Server.Heretic.Ritual;
                 continue;
 
             if (!args.EntityManager.TryGetComponent<MobStateComponent>(look, out var mobstate) // only mobs
+            || mobstate.CurrentState == MobState.Alive
             || OnlyHumanoid && !args.EntityManager.HasComponent<HumanoidProfileComponent>(look) // only humans
             || args.EntityManager.HasComponent<BorgChassisComponent>(look) // no borgs
             || args.EntityManager.HasComponent<SacrificedComponent>(look)

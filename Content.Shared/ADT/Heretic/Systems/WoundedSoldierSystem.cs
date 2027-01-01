@@ -42,7 +42,7 @@ public sealed partial class WoundedSoldierSystem : EntitySystem
 
     private void OnExamine(Entity<WoundedSoldierComponent> ent, ref ExaminedEvent args)
     {
-        args.PushMarkup(Loc.GetString(ent.Comp.ExamineLoc, ("ent", Identity.Entity(ent, EntityManager))));
+        args.PushMarkup(Loc.GetString(ent.Comp.ExamineLoc, ("target", Identity.Entity(ent, EntityManager))));
     }
 
     private void OnDamageModify(Entity<WoundedSoldierComponent> ent, ref DamageModifyEvent args)

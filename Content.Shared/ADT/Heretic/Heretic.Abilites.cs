@@ -266,6 +266,9 @@ public sealed partial class EventHereticSacraments : InstantActionEvent
 
     [DataField]
     public EntProtoId Status = "SacramentsOfPowerStatusEffect";
+
+    [DataField]
+    public double PacifiedFraction = 0.5;
 }
 
 public sealed partial class EventHereticDomainExpansion : InstantActionEvent

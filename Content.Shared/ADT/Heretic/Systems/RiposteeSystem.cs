@@ -113,7 +113,7 @@ public sealed class RiposteeSystem : EntitySystem
 
     private void OnDamageAttempt(Entity<RiposteeComponent> ent, ref BeforeDamageChangedEvent args)
     {
-        if (args.Cancelled || args.Damage.Empty)
+        if (args.Cancelled || args.Damage.Empty || !args.Damage.AnyPositive())
             return;
 
         if (args.Origin == null)
@@ -123,7 +123,7 @@ public sealed class RiposteeSystem : EntitySystem
         OnHarmAttempt(ent, ref harm);
 
         if (harm.Cancelled)
-            args.Damage = new DamageSpecifier();
+            args.Cancelled = true;
     }
 
     private void OnHarmAttempt(Entity<RiposteeComponent> ent, ref BeforeHarmfulActionEvent args)

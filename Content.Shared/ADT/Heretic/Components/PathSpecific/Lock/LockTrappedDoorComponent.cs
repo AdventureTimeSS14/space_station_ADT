@@ -18,7 +18,7 @@ public sealed partial class LockTrappedDoorComponent : Component
     public SoundSpecifier DamageSound = new SoundCollectionSpecifier("ShadowDemonPunch");
 
     [DataField]
-    public SoundSpecifier DeathSound = new SoundPathSpecifier("/Audio/ADT/Heretic/shadowdeath.ogg");
+    public SoundSpecifier DeathSound = new SoundPathSpecifier("/Audio/ADT/Heretic/ark_deathrattle.ogg");
 
     [DataField]
     public SoundSpecifier AggroSound = new SoundCollectionSpecifier("ShadowDemonLaugh");
@@ -39,6 +39,15 @@ public sealed partial class LockTrappedDoorComponent : Component
     public float AggroRange = 1.5f;
 
     [DataField]
+    public float FieldThrowForce = 10f;
+
+    [DataField]
+    public TimeSpan TentacleStunTime = TimeSpan.FromSeconds(3);
+
+    [DataField]
+    public float TentaclePullSpeed = 12f;
+
+    [DataField]
     public TimeSpan GrappleDelay = TimeSpan.FromMilliseconds(300);
 
     [DataField, AutoNetworkedField]
@@ -48,3 +57,6 @@ public sealed partial class LockTrappedDoorComponent : Component
     public SpriteSpecifier JointSprite =
         new SpriteSpecifier.Rsi(new ResPath("ADT/Heretic/Effects/effects.rsi"), "tentacle");
 }
+
+[RegisterComponent, NetworkedComponent]
+public sealed partial class LockTentacleProjectileComponent : Component;

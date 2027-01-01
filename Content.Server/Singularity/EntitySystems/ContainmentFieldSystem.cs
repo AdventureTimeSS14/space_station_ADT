@@ -3,6 +3,7 @@ using Content.Server.Singularity.Events;
 using Content.Shared.Shuttles.Components;
 using Content.Shared.Popups;
 using Content.Shared.Singularity.Components;
+using Content.Shared.Singularity.Events;
 using Content.Shared.Throwing;
 using Robust.Shared.Physics.Components;
 using Robust.Shared.Physics.Events;
@@ -26,6 +27,11 @@ public sealed partial class ContainmentFieldSystem : EntitySystem
     private void HandleFieldCollide(EntityUid uid, ContainmentFieldComponent component, ref StartCollideEvent args)
     {
         var otherBody = args.OtherEntity;
+
+        var ev = new ContainmentFieldThrowEvent(otherBody, uid);
+        RaiseLocalEvent(otherBody, ref ev, true);
+        if (ev.Cancelled)
+            return;
 
         if (component.DestroyGarbage && HasComp<SpaceGarbageComponent>(otherBody))
         {

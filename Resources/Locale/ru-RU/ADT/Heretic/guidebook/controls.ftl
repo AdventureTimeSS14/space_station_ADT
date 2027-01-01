@@ -87,6 +87,7 @@ heretic-guide-tag-IdCard = ID-карта
 heretic-guide-tag-HereticBlade = клинок еретика
 heretic-guide-tag-CodexCicatrix = кодекс цикатрикс
 heretic-guide-tag-Rag = тряпка
+heretic-guide-tag-ClothMade = ткань
 heretic-guide-tag-ADTLighter = зажигалка
 heretic-guide-tag-Flashlight = фонарик
 heretic-guide-tag-ADTPDA = КПК

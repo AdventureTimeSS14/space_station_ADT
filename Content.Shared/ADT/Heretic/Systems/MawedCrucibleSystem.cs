@@ -13,6 +13,7 @@ using Content.Shared.Tag;
 using Content.Shared.UserInterface;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Network;
+using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
 
 namespace Content.Shared.ADT.Heretic.Systems;
@@ -41,6 +42,16 @@ public sealed class MawedCrucibleSystem : EntitySystem
         SubscribeLocalEvent<MawedCrucibleComponent, ExaminedEvent>(OnExamine);
         SubscribeLocalEvent<MawedCrucibleComponent, ActivatableUIOpenAttemptEvent>(OnUiAttempt);
         SubscribeLocalEvent<MawedCrucibleComponent, MawedCrucibleMessage>(OnBrewMessage);
+        SubscribeLocalEvent<MawedCrucibleComponent, ComponentShutdown>(OnShutdown);
+    }
+
+    private void OnShutdown(Entity<MawedCrucibleComponent> ent, ref ComponentShutdown args)
+    {
+        if (!ent.Comp.AlertReady)
+            return;
+
+        ent.Comp.AlertReady = false;
+        UpdateNearbyAlerts(ent, false);
     }
 
     public override void Update(float frameTime)
@@ -54,6 +65,8 @@ public sealed class MawedCrucibleSystem : EntitySystem
         var query = EntityQueryEnumerator<MawedCrucibleComponent, TransformComponent>();
         while (query.MoveNext(out var uid, out var comp, out var xform))
         {
+            UpdateAlertState((uid, comp), xform.Anchored, now);
+
             if (!xform.Anchored || comp.CurrentMass >= comp.MaxMass)
             {
                 comp.NextMassGain = now + comp.MassGainTime;
@@ -71,7 +84,7 @@ public sealed class MawedCrucibleSystem : EntitySystem
 
     private void OnUiAttempt(Entity<MawedCrucibleComponent> ent, ref ActivatableUIOpenAttemptEvent args)
     {
-        if (!Transform(ent).Anchored || ent.Comp.CurrentMass < ent.Comp.MaxMass)
+        if (!Transform(ent).Anchored || ent.Comp.CurrentMass < ent.Comp.BrewMassCost)
             args.Cancel();
     }
 
@@ -84,11 +97,18 @@ public sealed class MawedCrucibleSystem : EntitySystem
             return;
 
         var xform = Transform(ent);
-        if (!xform.Anchored || ent.Comp.CurrentMass < ent.Comp.MaxMass)
+        if (!xform.Anchored || ent.Comp.CurrentMass < ent.Comp.BrewMassCost)
             return;
 
+        if (_timing.CurTime < ent.Comp.NextBrewTime)
+        {
+            _popup.PopupEntity(Loc.GetString("heretic-ability-fail-cooldown"), ent, args.Actor);
+            return;
+        }
+
+        ent.Comp.NextBrewTime = _timing.CurTime + ent.Comp.BrewCooldown;
         Spawn(args.Proto, xform.Coordinates);
-        SetMass(ent, ent.Comp.CurrentMass - 1);
+        SetMass(ent, ent.Comp.CurrentMass - ent.Comp.BrewMassCost);
         _audio.PlayPvs(ent.Comp.BrewSound, ent);
     }
 
@@ -202,16 +222,27 @@ public sealed class MawedCrucibleSystem : EntitySystem
 
     private void SetMass(Entity<MawedCrucibleComponent> ent, int mass)
     {
-        var wasReady = ent.Comp.CurrentMass >= ent.Comp.MaxMass;
-
         ent.Comp.CurrentMass = Math.Clamp(mass, 0, ent.Comp.MaxMass);
         Dirty(ent);
 
         _appearance.SetData(ent, CrucibleVisuals.Empty, ent.Comp.CurrentMass == 0);
+        UpdateAlertState(ent, Transform(ent).Anchored, _timing.CurTime);
+    }
 
-        var ready = ent.Comp.CurrentMass >= ent.Comp.MaxMass;
-        if (ready != wasReady)
-            UpdateNearbyAlerts(ent, ready);
+    private bool IsReady(MawedCrucibleComponent comp, bool anchored, TimeSpan now)
+        => anchored && comp.CurrentMass >= comp.BrewMassCost && now >= comp.NextBrewTime;
+
+    private void UpdateAlertState(Entity<MawedCrucibleComponent> ent, bool anchored, TimeSpan now)
+    {
+        if (_net.IsClient)
+            return;
+
+        var ready = IsReady(ent.Comp, anchored, now);
+        if (ready == ent.Comp.AlertReady)
+            return;
+
+        ent.Comp.AlertReady = ready;
+        UpdateNearbyAlerts(ent, ready);
     }
 
     private void UpdateNearbyAlerts(Entity<MawedCrucibleComponent> ent, bool ready)
@@ -229,8 +260,24 @@ public sealed class MawedCrucibleSystem : EntitySystem
 
             if (ready)
                 _alerts.ShowAlert(mob.Owner, ent.Comp.ReadyAlert, autoRemove: false, showCooldown: false);
-            else
+            else if (!HasOtherReadyCrucible(mob.Owner, ent.Owner, ent.Comp.ReadyAlert))
                 _alerts.ClearAlert(mob.Owner, ent.Comp.ReadyAlert);
         }
+    }
+
+    private bool HasOtherReadyCrucible(EntityUid mob, EntityUid excluded, ProtoId<AlertPrototype> alert)
+    {
+        var mobCoords = Transform(mob).Coordinates;
+        var query = EntityQueryEnumerator<MawedCrucibleComponent, TransformComponent>();
+        while (query.MoveNext(out var uid, out var comp, out var xform))
+        {
+            if (uid == excluded || !comp.AlertReady || !xform.Anchored || comp.ReadyAlert != alert)
+                continue;
+
+            if (_transform.InRange(mobCoords, xform.Coordinates, comp.AlertRange))
+                return true;
+        }
+
+        return false;
     }
 }

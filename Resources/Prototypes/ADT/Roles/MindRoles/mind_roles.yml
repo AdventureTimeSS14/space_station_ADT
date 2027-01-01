@@ -11,6 +11,16 @@
 
 - type: entity
   parent: BaseMindRoleAntag
+  id: MindRoleMoonLunatic
+  name: Moon Lunatic Role
+  components:
+  - type: MindRole
+    antagPrototype: MoonLunatic
+    exclusiveAntag: true
+  - type: MoonLunaticRole
+
+- type: entity
+  parent: BaseMindRoleAntag
   id: MindRoleHeretic
   name: Heretic Role
 #  description: mind-role-initial-infected-description

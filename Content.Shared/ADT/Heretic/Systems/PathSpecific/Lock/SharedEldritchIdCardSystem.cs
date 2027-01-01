@@ -74,6 +74,7 @@ public abstract partial class SharedEldritchIdCardSystem : EntitySystem
             Dirty(ent.Comp.PortalTwo.Value, portalTwoComp);
             ent.Comp.PortalOne = ent.Comp.PortalTwo.Value;
             ent.Comp.PortalTwo = newPortal;
+            Dirty(ent);
             _popup.PopupEntity(Loc.GetString("eldritch-id-card-component-link-two"), args.User, args.User);
             return;
         }
@@ -83,12 +84,13 @@ public abstract partial class SharedEldritchIdCardSystem : EntitySystem
             var newPortal = SpawnAttachedTo(ent.Comp.Portal, Transform(target).Coordinates);
             _transform.SetParent(newPortal, target);
             ent.Comp.PortalOne = newPortal;
+            Dirty(ent);
             var newPortalComp = EnsureComp<LockPortalComponent>(newPortal);
             newPortalComp.Inverted = ent.Comp.Inverted;
-            Dirty(newPortal, newPortalComp);
 
             if (!portalTwoResolved)
             {
+                Dirty(newPortal, newPortalComp);
                 _popup.PopupEntity(Loc.GetString("eldritch-id-card-component-link-one"), args.User, args.User);
                 return;
             }
@@ -97,9 +99,10 @@ public abstract partial class SharedEldritchIdCardSystem : EntitySystem
 
             var portalTwoComp = EnsureComp<LockPortalComponent>(ent.Comp.PortalTwo!.Value);
             portalTwoComp.Inverted = ent.Comp.Inverted;
-            Dirty(ent.Comp.PortalTwo.Value, portalTwoComp);
             newPortalComp.LinkedPortal = ent.Comp.PortalTwo.Value;
             portalTwoComp.LinkedPortal = newPortal;
+            Dirty(newPortal, newPortalComp);
+            Dirty(ent.Comp.PortalTwo.Value, portalTwoComp);
             return;
         }
 
@@ -108,12 +111,13 @@ public abstract partial class SharedEldritchIdCardSystem : EntitySystem
             var newPortal = SpawnAttachedTo(ent.Comp.Portal, Transform(target).Coordinates);
             _transform.SetParent(newPortal, target);
             ent.Comp.PortalTwo = newPortal;
+            Dirty(ent);
             var newPortalComp = EnsureComp<LockPortalComponent>(newPortal);
             newPortalComp.Inverted = ent.Comp.Inverted;
-            Dirty(newPortal, newPortalComp);
 
             if (!portalOneResolved)
             {
+                Dirty(newPortal, newPortalComp);
                 _popup.PopupEntity(Loc.GetString("eldritch-id-card-component-link-one"), args.User, args.User);
                 return;
             }
@@ -122,9 +126,10 @@ public abstract partial class SharedEldritchIdCardSystem : EntitySystem
 
             var portalOneComp = EnsureComp<LockPortalComponent>(ent.Comp.PortalOne!.Value);
             portalOneComp.Inverted = ent.Comp.Inverted;
-            Dirty(ent.Comp.PortalOne.Value, portalOneComp);
             newPortalComp.LinkedPortal = ent.Comp.PortalOne.Value;
             portalOneComp.LinkedPortal = newPortal;
+            Dirty(newPortal, newPortalComp);
+            Dirty(ent.Comp.PortalOne.Value, portalOneComp);
         }
     }
 
@@ -135,7 +140,7 @@ public abstract partial class SharedEldritchIdCardSystem : EntitySystem
 
         var target = args.Target.Value;
 
-        if (_idCard.TryFindIdCard(target, out var victimCard) && victimCard.Owner != args.User)
+        if (target != args.User && _idCard.TryFindIdCard(target, out var victimCard) && victimCard.Owner != ent.Owner && victimCard.Owner != args.User)
         {
             args.Handled = true;
             EatCard(ent, victimCard, args.User);
@@ -236,6 +241,8 @@ public abstract partial class SharedEldritchIdCardSystem : EntitySystem
             var merged = new HashSet<ProtoId<AccessLevelPrototype>>(existing);
             merged.UnionWith(access.Tags);
             _access.TrySetTags(ent, merged);
+            if (access.Groups.Count > 0)
+                _access.TryAddGroups(ent, access.Groups);
         }
 
         _audio.PlayPredicted(ent.Comp.EatSound, Transform(idCard.Owner).Coordinates, user);

@@ -403,6 +403,7 @@
   description: This blade feels cold and faintly resonant. Its surface swims with impossible, fleeting geometries. While held in hand, it slowly knits its wielder's wounds.
   components:
   - type: HereticMagicItem
+    blockNonHereticPickup: true
   - type: Sprite
     sprite: ADT/Heretic/Entities/sword.rsi
     state: icon
@@ -465,6 +466,7 @@
   description: Their success will be yours.
   components:
   - type: HereticMagicItem
+    blockNonHereticPickup: true
   - type: EnvyKnife
   - type: Sprite
     sprite: ADT/Heretic/Entities/envy_knife.rsi

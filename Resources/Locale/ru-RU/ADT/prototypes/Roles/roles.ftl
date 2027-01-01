@@ -1,5 +1,7 @@
 roles-antag-ghoul-name = Гуль
 roles-antag-ghoul-objective = Исполняй приказы своего хозяина.
+roles-antag-moon-lunatic-name = Лунатик
+roles-antag-moon-lunatic-objective = Следуй за своим хозяином Луны и исполняй его волю.
 ghost-role-information-ianhero-name = Молниеносный Иан
 ghost-role-information-ianhero-description = Вы - последняя надежда на спасение станции! Не забывайте выпендриваться, чтобы поддерживать статус самого милого супергероя
 ghost-role-information-ianhero-rules = Вы - супергерой, соответственно действуете в интересах экипажа и своего статуса

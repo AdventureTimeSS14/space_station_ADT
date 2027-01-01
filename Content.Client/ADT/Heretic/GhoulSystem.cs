@@ -4,6 +4,7 @@ using Content.Shared.ADT.Heretic.Components;
 using Content.Shared.Heretic;
 using Content.Shared.Heretic.Components;
 using Content.Client.ADT.Heretic.Systems;
+using Content.Shared.Mobs.Components;
 using Content.Shared.StatusIcon.Components;
 using Robust.Client.Player;
 using Robust.Shared.Prototypes;
@@ -21,6 +22,7 @@ public sealed class GhoulSystem : EntitySystem
 
         // ADT: GetStatusIconsEvent is directed, subscribe per-component
         SubscribeLocalEvent<HereticComponent, GetStatusIconsEvent>(OnGetHereticIcons);
+        SubscribeLocalEvent<MobStateComponent, GetStatusIconsEvent>(OnGetMasterIcons);
         SubscribeLocalEvent<HereticMinionComponent, GetStatusIconsEvent>(OnGetMinionIcons);
     }
 
@@ -28,12 +30,18 @@ public sealed class GhoulSystem : EntitySystem
     {
         if (_player.LocalEntity == ent.Owner)
             args.StatusIcons.Add(HereticStatusIconSystem.HereticIcon);
+    }
 
-        if (_player.LocalEntity is not { } player)
+    private void OnGetMasterIcons(Entity<MobStateComponent> ent, ref GetStatusIconsEvent args)
+    {
+        if (_player.LocalEntity is not { } player ||
+            !TryComp(player, out HereticMinionComponent? minion) ||
+            minion.BoundHeretic != ent.Owner)
             return;
 
-        if (TryComp(player, out HereticMinionComponent? minion) && minion.BoundHeretic == ent.Owner)
-            args.StatusIcons.Add(_prototype.Index(minion.MasterIcon));
+        var icon = _prototype.Index(minion.MasterIcon);
+        if (!args.StatusIcons.Contains(icon))
+            args.StatusIcons.Add(icon);
     }
 
     private void OnGetMinionIcons(Entity<HereticMinionComponent> ent, ref GetStatusIconsEvent args)

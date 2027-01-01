@@ -16,6 +16,9 @@ public sealed partial class FleshSurgeryComponent : Component, ITouchSpell
     public TimeSpan Cooldown { get; set; } = TimeSpan.FromSeconds(20);
 
     [DataField]
+    public float OrganHeal = 100f;
+
+    [DataField]
     public LocId Speech { get; set; } = "heretic-speech-flesh-surgery";
 
     [DataField]

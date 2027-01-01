@@ -69,11 +69,10 @@
     layers:
     - state: tentacle_end
   - type: Projectile
-    deleteOnCollide: false
+    deleteOnCollide: true
     damage:
       types:
         Blunt: 20
-        Slash: 10
   - type: TimedDespawn
     lifetime: 3.0
 

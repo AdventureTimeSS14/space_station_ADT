@@ -3,3 +3,9 @@
   name: roles-antag-ghoul-name
   antagonist: true
   objective: roles-antag-ghoul-objective
+
+- type: antag
+  id: MoonLunatic
+  name: roles-antag-moon-lunatic-name
+  antagonist: true
+  objective: roles-antag-moon-lunatic-objective
