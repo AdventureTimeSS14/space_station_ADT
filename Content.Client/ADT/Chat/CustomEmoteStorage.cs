@@ -82,7 +82,7 @@ public static class CustomEmoteStorage
 
     private static List<CustomEmoteEntry> ToEntries(string raw)
     {
-        return CustomEmoteParser.ParseEntries(raw)
+        return CustomEmoteParser.SplitEntries(raw)
             .Select(e => new CustomEmoteEntry { Trigger = e.Trigger, Emote = e.Emote })
             .ToList();
     }

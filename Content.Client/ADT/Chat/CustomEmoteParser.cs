@@ -21,7 +21,10 @@ public static class CustomEmoteParser
         SharedChatSystem.LocalPrefix,
     };
 
-    public static List<(string Trigger, string Emote)> ParseEntries(string raw)
+    /// <summary>
+    /// Только форма строки, без проверок: то, что игрок написал, всегда сохраняется на диск.
+    /// </summary>
+    public static List<(string Trigger, string Emote)> SplitEntries(string raw)
     {
         var parsed = new List<(string Trigger, string Emote)>();
 
@@ -34,13 +37,25 @@ public static class CustomEmoteParser
             var trigger = line[..sep].Trim();
             var emote = line[(sep + 1)..].Trim();
 
-            if (trigger.Length == 0 || emote.Length == 0 || emote.Length > MaxValueLength)
-                continue;
-
-            if (Array.IndexOf(ChannelPrefixes, emote[0]) >= 0)
+            if (trigger.Length == 0 || emote.Length == 0)
                 continue;
 
             parsed.Add((trigger, emote));
+        }
+
+        return parsed;
+    }
+
+    public static List<(string Trigger, string Emote)> ParseEntries(string raw)
+    {
+        var parsed = new List<(string Trigger, string Emote)>();
+
+        foreach (var entry in SplitEntries(raw))
+        {
+            if (entry.Emote.Length > MaxValueLength || Array.IndexOf(ChannelPrefixes, entry.Emote[0]) >= 0)
+                continue;
+
+            parsed.Add(entry);
         }
 
         return parsed;
