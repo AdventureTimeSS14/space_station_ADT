@@ -767,7 +767,7 @@
     thresholds:
     - trigger:
         !type:DamageTrigger
-        damage: 75
+        damage: 50 # Дебафнутое значение, у укрепленного стола 75
       behaviors:
       - !type:PlaySoundBehavior
         sound:

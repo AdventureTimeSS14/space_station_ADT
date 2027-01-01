@@ -876,7 +876,7 @@
     thresholds:
     - trigger:
         !type:DamageTrigger
-        damage: 15
+        damage: 10 # ADT-Tweak: 15 -> 10
       behaviors:
       - !type:PlaySoundBehavior
         sound:
@@ -917,7 +917,7 @@
     thresholds:
     - trigger:
         !type:DamageTrigger
-        damage: 25
+        damage: 15 # ADT-Tweak: 25 -> 15
       behaviors:
       - !type:PlaySoundBehavior
         sound:
