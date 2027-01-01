@@ -2,6 +2,7 @@
   parent: MarkerBase
   id: ADTBattleShipSpawnerCommanderKMT
   name: KMT commander spawner
+  suffix: ShipBattle, KMT, Spawner
   components:
   - type: Sprite
     sprite: Markers/jobs.rsi
@@ -33,6 +34,7 @@
   parent: ADTBattleShipEventMobBaseKMT
   id: ADTBattleShipMobCommanderKMT
   name: KMT commander
+  suffix: ShipBattle, KMT, Mob
   components:
   - type: RandomHumanoidAppearance
     randomizeName: false
@@ -52,6 +54,7 @@
   parent: MarkerBase
   id: ADTBattleShipSpawnerCaptainKMT
   name: KMT captain spawner
+  suffix: ShipBattle, KMT, Spawner
   components:
   - type: Sprite
     sprite: Markers/jobs.rsi
@@ -83,6 +86,7 @@
   parent: ADTBattleShipEventMobBaseKMT
   id: ADTBattleShipMobCaptainKMT
   name: KMT captain
+  suffix: ShipBattle, KMT, Mob
   components:
   - type: RandomHumanoidAppearance
     randomizeName: false
@@ -102,6 +106,7 @@
   parent: MarkerBase
   id: ADTBattleShipSpawnerExecutionalOfficerKMT
   name: KMT executional officer spawner
+  suffix: ShipBattle, KMT, Spawner
   components:
   - type: Sprite
     sprite: Markers/jobs.rsi
@@ -133,6 +138,7 @@
   parent: ADTBattleShipEventMobBaseKMT
   id: ADTBattleShipMobExecutionalOfficerKMT
   name: KMT executional officer
+  suffix: ShipBattle, KMT, Mob
   components:
   - type: RandomHumanoidAppearance
     randomizeName: false
@@ -152,6 +158,7 @@
   parent: MarkerBase
   id: ADTBattleShipSpawnerChiefGunnerKMT
   name: KMT chief gunner spawner
+  suffix: ShipBattle, KMT, Spawner
   components:
   - type: Sprite
     sprite: Markers/jobs.rsi
@@ -183,6 +190,7 @@
   parent: ADTBattleShipEventMobBaseKMT
   id: ADTBattleShipMobChiefGunnerKMT
   name: KMT chief gunner
+  suffix: ShipBattle, KMT, Mob
   components:
   - type: RandomHumanoidAppearance
     randomizeName: false
@@ -202,6 +210,7 @@
   parent: MarkerBase
   id: ADTBattleShipSpawnerMarineLeutenantKMT
   name: KMT marine lieutenant spawner
+  suffix: ShipBattle, KMT, Spawner
   components:
   - type: Sprite
     sprite: Markers/jobs.rsi
@@ -231,6 +240,7 @@
   parent: ADTBattleShipEventMobBaseKMT
   id: ADTBattleShipMobMarineLeutenantKMT
   name: KMT marine lieutenant
+  suffix: ShipBattle, KMT, Mob
   components:
   - type: RandomHumanoidAppearance
     randomizeName: false
@@ -250,6 +260,7 @@
   parent: MarkerBase
   id: ADTBattleShipSpawnerMarineKMT
   name: KMT marine spawner
+  suffix: ShipBattle, KMT, Spawner
   components:
   - type: Sprite
     sprite: Markers/jobs.rsi
@@ -279,6 +290,7 @@
   parent: ADTBattleShipEventMobBaseKMT
   id: ADTBattleShipMobMarineKMT
   name: KMT marine
+  suffix: ShipBattle, KMT, Mob
   components:
   - type: RandomHumanoidAppearance
     randomizeName: false
@@ -298,6 +310,7 @@
   parent: MarkerBase
   id: ADTBattleShipSpawnerGunnerKMT
   name: KMT gunner spawner
+  suffix: ShipBattle, KMT, Spawner
   components:
   - type: Sprite
     sprite: Markers/jobs.rsi
@@ -329,6 +342,7 @@
   parent: ADTBattleShipEventMobBaseKMT
   id: ADTBattleShipMobGunnerKMT
   name: KMT gunner
+  suffix: ShipBattle, KMT, Mob
   components:
   - type: RandomHumanoidAppearance
     randomizeName: false
@@ -348,6 +362,7 @@
   parent: MarkerBase
   id: ADTBattleShipSpawnerNavigatorKMT
   name: KMT navigator spawner
+  suffix: ShipBattle, KMT, Spawner
   components:
   - type: Sprite
     sprite: Markers/jobs.rsi
@@ -379,6 +394,7 @@
   parent: ADTBattleShipEventMobBaseKMT
   id: ADTBattleShipMobNavigatorKMT
   name: KMT navigator
+  suffix: ShipBattle, KMT, Mob
   components:
   - type: RandomHumanoidAppearance
     randomizeName: false
@@ -398,6 +414,7 @@
   parent: MarkerBase
   id: ADTBattleShipSpawnerPilotKMT
   name: KMT pilot spawner
+  suffix: ShipBattle, KMT, Spawner
   components:
   - type: Sprite
     sprite: Markers/jobs.rsi
@@ -429,6 +446,7 @@
   parent: ADTBattleShipEventMobBaseKMT
   id: ADTBattleShipMobPilotKMT
   name: KMT pilot
+  suffix: ShipBattle, KMT, Mob
   components:
   - type: RandomHumanoidAppearance
     randomizeName: false
@@ -448,6 +466,7 @@
   parent: MarkerBase
   id: ADTBattleShipSpawnerMedicKMT
   name: KMT medic spawner
+  suffix: ShipBattle, KMT, Spawner
   components:
   - type: Sprite
     sprite: Markers/jobs.rsi
@@ -479,6 +498,7 @@
   parent: ADTBattleShipEventMobBaseKMT
   id: ADTBattleShipMobMedicKMT
   name: KMT medic
+  suffix: ShipBattle, KMT, Mob
   components:
   - type: RandomHumanoidAppearance
     randomizeName: false
@@ -498,6 +518,7 @@
   parent: MarkerBase
   id: ADTBattleShipSpawnerEngineerKMT
   name: KMT engineer spawner
+  suffix: ShipBattle, KMT, Spawner
   components:
   - type: Sprite
     sprite: Markers/jobs.rsi
@@ -529,6 +550,7 @@
   parent: ADTBattleShipEventMobBaseKMT
   id: ADTBattleShipMobEngineerKMT
   name: KMT engineer
+  suffix: ShipBattle, KMT, Mob
   components:
   - type: RandomHumanoidAppearance
     randomizeName: false
