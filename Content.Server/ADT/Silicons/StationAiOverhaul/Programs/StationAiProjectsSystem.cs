@@ -27,6 +27,7 @@ public sealed partial class StationAiProjectsSystem : EntitySystem
     {
         base.Initialize();
         InitializeProjectsUi();
+        InitializeHud();
         SubscribeLocalEvent<StationAiBrainComponent, MapInitEvent>(OnBrainInit);
         SubscribeLocalEvent<StationAiProjectsComponent, EntGotRemovedFromContainerMessage>(OnDetached);
         SubscribeLocalEvent<StationAiProjectsComponent, EntGotInsertedIntoContainerMessage>(OnAttached);
@@ -52,6 +53,8 @@ public sealed partial class StationAiProjectsSystem : EntitySystem
 
     private void OnAttached(Entity<StationAiProjectsComponent> ent, ref EntGotInsertedIntoContainerMessage args)
     {
+        ent.Comp.LastHud = null;
+        ent.Comp.HudRequestAnswered = false;
         if (HasComp<StationAiCoreComponent>(args.Container.Owner) && Transform(args.Container.Owner).GridUid is { } grid)
         {
             BindNetwork(ent, _stations.GetOwningStation(grid) ?? grid);
@@ -123,8 +126,13 @@ public sealed partial class StationAiProjectsSystem : EntitySystem
 
     private void OnDetached(Entity<StationAiProjectsComponent> ent, ref EntGotRemovedFromContainerMessage args)
     {
-        if (!TerminatingOrDeleted(ent) && Disconnect(ent, ent.Comp))
+        ent.Comp.LastHud = null;
+        ent.Comp.HudRequestAnswered = false;
+        if (TerminatingOrDeleted(ent))
+            return;
+        if (Disconnect(ent, ent.Comp))
             _effects.RefreshBorgPrograms();
+        SendHud(ent, ent.Comp);
     }
 
     internal bool TryGetGrid(EntityUid brain, out EntityUid grid) => TryGetGrid(brain, out grid, out _);

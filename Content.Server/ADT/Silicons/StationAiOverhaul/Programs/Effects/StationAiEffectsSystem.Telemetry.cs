@@ -1,7 +1,6 @@
 using Content.Server.ADT.Chat;
 using Content.Server.ADT.Language;
 using Content.Server.ADT.TTS;
-using Content.Server.Chat.Managers;
 using Content.Server.Chat.Systems;
 using Content.Server.Destructible;
 using Content.Server.Power.Components;
@@ -26,7 +25,6 @@ public readonly record struct StationAiIntercomTransmitEvent(string Message);
 
 public sealed partial class StationAiEffectsSystem
 {
-    [Dependency] private IChatManager _chatManager = default!;
     [Dependency] private RadioSystem _radio = default!;
 
     private (EntityUid Device, ICommonSession Sender)? _intercomReply;
@@ -70,7 +68,7 @@ public sealed partial class StationAiEffectsSystem
     internal void SendTelemetry(EntityUid brain, string text)
     {
         if (TryComp<ActorComponent>(brain, out var actor))
-            _chatManager.DispatchServerMessage(actor.PlayerSession, text, suppressLog: true);
+            RaiseNetworkEvent(new StationAiHudNoticeEvent(GetNetEntity(brain), text), actor.PlayerSession);
     }
 
     private bool CanListen(EntityUid brain, EntityUid device) =>

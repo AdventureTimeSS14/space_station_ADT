@@ -1,11 +1,10 @@
-﻿using Content.Server.Chat.Managers;
-using Content.Server.ADT.Medical.CrewMonitoring;
+﻿using Content.Server.ADT.Medical.CrewMonitoring;
+using Content.Shared.ADT.Silicons.StationAiOverhaul;
 using Content.Shared.ADT.StationAi;
 using Content.Shared.Chat;
 using Content.Shared.ADT.Medical.CrewMonitoring;
 using Content.Shared.ADT.Medical.SuitSensors;
 using Content.Shared.Mobs.Components;
-using Content.Shared.Popups;
 using Content.Shared.Silicons.StationAi;
 using Content.Shared.Radio;
 using Content.Shared.StationAi;
@@ -21,11 +20,9 @@ public sealed partial class AiEyeTeleportSystem : EntitySystem
 {
     [Dependency] private SharedStationAiSystem _stationAi = default!;
     [Dependency] private ADTSharedSuitSensorSystem _suitSensors = default!;
-    [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private SharedTransformSystem _xforms = default!;
     [Dependency] private INetManager _net = default!;
     [Dependency] private ISharedPlayerManager _player = default!;
-    [Dependency] private IChatManager _chat = default!;
     [Dependency] private IGameTiming _timing = default!;
 
     public override void Initialize()
@@ -66,16 +63,15 @@ public sealed partial class AiEyeTeleportSystem : EntitySystem
         if (failReason == null)
             return;
 
-        SendChatToAi(aiUid, failReason);
+        SendNoticeToAi(aiUid, failReason, warning: true);
     }
 
-    private void SendChatToAi(EntityUid aiUid, string message)
+    private void SendNoticeToAi(EntityUid aiUid, string message, bool warning = false)
     {
         if (!TryComp<ActorComponent>(aiUid, out var actor))
             return;
 
-        var wrappedMessage = $"[font size=20][color=red]{FormattedMessage.EscapeText(message)}[/color][/font]";
-        _chat.ChatMessageToOne(ChatChannel.Server, message, wrappedMessage, aiUid, false, actor.PlayerSession.Channel);
+        RaiseNetworkEvent(new StationAiHudNoticeEvent(GetNetEntity(aiUid), message, warning), actor.PlayerSession);
     }
 
     private bool TryTeleportEye(EntityUid aiUid, EntityUid target, out string? failReason)
@@ -114,7 +110,7 @@ public sealed partial class AiEyeTeleportSystem : EntitySystem
     {
         var eye = core.Comp!.RemoteEntity!.Value;
         _xforms.SetMapCoordinates(eye, _xforms.GetMapCoordinates(target));
-        _popup.PopupEntity(Loc.GetString("ai-eye-teleport-success", ("name", Name(target))), eye, aiUid);
+        SendNoticeToAi(aiUid, Loc.GetString("ai-eye-teleport-success", ("name", Name(target))));
     }
 
     public MsgChatMessage? TryAddRadioEyeLink(EntityUid receiver, MsgChatMessage chatMsg, in RadioReceiveEvent radio)

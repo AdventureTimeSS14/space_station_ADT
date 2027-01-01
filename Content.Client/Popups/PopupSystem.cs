@@ -95,6 +95,11 @@ public sealed partial class PopupSystem : SharedPopupSystem
                 _replayRecording.RecordClientMessage(new PopupCoordinatesEvent(message, type, Timing.CurTick, GetNetCoordinates(coordinates), 0));
         }
 
+        // ADT-Tweak start
+        if (TryHandlePopupMessage(message, type, entity, cursor: false))
+            return;
+        // ADT-Tweak end
+
         var popupData = new WorldPopupData(message, type, coordinates, entity);
         if (_aliveWorldLabels.TryGetValue(popupData, out var existingLabel))
         {
@@ -121,6 +126,11 @@ public sealed partial class PopupSystem : SharedPopupSystem
 
         if (recordReplay && _replayRecording.IsRecording)
             _replayRecording.RecordClientMessage(new PopupCursorEvent(message, type, Timing.CurTick));
+
+        // ADT-Tweak start
+        if (TryHandlePopupMessage(message, type, null, cursor: true))
+            return;
+        // ADT-Tweak end
 
         var popupData = new CursorPopupData(message, type);
         if (_aliveCursorLabels.TryGetValue(popupData, out var existingLabel))

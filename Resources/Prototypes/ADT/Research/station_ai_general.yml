@@ -4,8 +4,8 @@
   branch: General
   name: adt-ai-project-cooling
   icon:
-    sprite: ADT/Interface/AI/projects.rsi
-    state: cooling
+    sprite: Interface/Actions/actions_borg.rsi
+    state: extinguisher-module
   cost: 2250
   modifiers:
     Cooling: 10
@@ -16,8 +16,8 @@
   branch: General
   name: adt-ai-project-science
   icon:
-    sprite: ADT/Interface/AI/projects.rsi
-    state: research_boost
+    sprite: Interface/Misc/research_disciplines.rsi
+    state: experimental
   cost: 2500
   ram: 8
   toggle: true
@@ -30,8 +30,8 @@
   branch: General
   name: adt-ai-project-induction
   icon:
-    sprite: ADT/Interface/AI/projects.rsi
-    state: induction
+    sprite: Objects/Misc/stock_parts.rsi
+    state: capacitor
   cost: 1500
   modifiers:
     ChargeAcceleration: 0.25
@@ -42,8 +42,8 @@
   branch: General
   name: adt-ai-project-charge-borg
   icon:
-    sprite: ADT/Interface/AI/projects.rsi
-    state: charge_borg
+    sprite: Objects/Power/power_cells.rsi
+    state: high
   cost: 2500
   requires: Induction
   recharge: 1500
@@ -55,8 +55,8 @@
   branch: General
   name: adt-ai-project-charge-apc
   icon:
-    sprite: ADT/Interface/AI/projects.rsi
-    state: charge_apc
+    sprite: Objects/Power/power_cells.rsi
+    state: hyper
   cost: 2500
   requires: Induction
   recharge: 1500
@@ -68,8 +68,8 @@
   branch: General
   name: adt-ai-project-shock
   icon:
-    sprite: ADT/Interface/AI/projects.rsi
-    state: shock
+    sprite: Interface/Actions/actions_ai.rsi
+    state: door_overcharge_on
   cost: 3000
   requires: Induction
   recharge: 2000
@@ -82,8 +82,8 @@
   branch: General
   name: adt-ai-project-mining
   icon:
-    sprite: ADT/Interface/AI/projects.rsi
-    state: mining
+    sprite: Interface/Actions/actions_borg.rsi
+    state: mining-module
   cost: 2000
   toggle: true
   modifiers:
@@ -95,8 +95,8 @@
   branch: General
   name: adt-ai-project-rack-efficiency
   icon:
-    sprite: ADT/Interface/AI/projects.rsi
-    state: rack_efficiency
+    sprite: Structures/Machines/server.rsi
+    state: server
   cost: 1000
   requires: Cooling
   modifiers:
@@ -109,8 +109,8 @@
   branch: General
   name: adt-ai-project-reserve-cells
   icon:
-    sprite: ADT/Interface/AI/projects.rsi
-    state: reserve_cells
+    sprite: Objects/Power/power_cells.rsi
+    state: hyper
   cost: 1450
   requires: Cooling
   modifiers:
@@ -124,8 +124,8 @@
   branch: General
   name: adt-ai-project-heat-sink
   icon:
-    sprite: ADT/Interface/AI/projects.rsi
-    state: heat_sink
+    sprite: Interface/Actions/actions_borg.rsi
+    state: extinguisher-module
   cost: 1400
   requires: Cooling
   modifiers:
@@ -139,8 +139,8 @@
   branch: General
   name: adt-ai-project-science-yield
   icon:
-    sprite: ADT/Interface/AI/projects.rsi
-    state: science_yield
+    sprite: Interface/Misc/research_disciplines.rsi
+    state: experimental
   cost: 950
   requires: ResearchBoost
   modifiers:
@@ -153,8 +153,8 @@
   branch: General
   name: adt-ai-project-mining-yield
   icon:
-    sprite: ADT/Interface/AI/projects.rsi
-    state: mining_yield
+    sprite: Interface/Actions/actions_borg.rsi
+    state: adv-mining-module
   cost: 850
   requires: Mining
   modifiers:
@@ -167,8 +167,8 @@
   branch: General
   name: adt-ai-project-science-fallback
   icon:
-    sprite: ADT/Interface/AI/projects.rsi
-    state: science_fallback
+    sprite: Objects/Specific/Research/researchdisk.rsi
+    state: icon
   cost: 550
   requires: Mining
   toggle: true
@@ -182,8 +182,8 @@
   branch: General
   name: adt-ai-project-cpu-scheduler
   icon:
-    sprite: ADT/Interface/AI/projects.rsi
-    state: cpu_scheduler
+    sprite: Objects/Misc/stock_parts.rsi
+    state: rom1
   cost: 600
   requires: GridInventory
   toggle: true
@@ -197,8 +197,8 @@
   branch: General
   name: adt-ai-project-project-acceleration
   icon:
-    sprite: ADT/Interface/AI/projects.rsi
-    state: project_acceleration
+    sprite: Objects/Misc/stock_parts.rsi
+    state: rom2
   cost: 900
   requires: GridInventory
   modifiers:
@@ -210,8 +210,8 @@
   branch: General
   name: adt-ai-project-auto-recharge
   icon:
-    sprite: ADT/Interface/AI/projects.rsi
-    state: auto_recharge
+    sprite: Objects/Misc/stock_parts.rsi
+    state: adv_capacitor
   cost: 850
   requires: Induction
   toggle: true
@@ -225,8 +225,8 @@
   branch: General
   name: adt-ai-project-induction-capacity
   icon:
-    sprite: ADT/Interface/AI/projects.rsi
-    state: induction_capacity
+    sprite: Objects/Misc/stock_parts.rsi
+    state: super_capacitor
   cost: 1150
   requires: Induction
   modifiers:
@@ -239,8 +239,8 @@
   branch: General
   name: adt-ai-project-borg-pulse
   icon:
-    sprite: ADT/Interface/AI/projects.rsi
-    state: borg_pulse
+    sprite: Objects/Power/power_cells.rsi
+    state: high
   cost: 1450
   requires: Induction
   modifiers:
@@ -254,8 +254,8 @@
   branch: General
   name: adt-ai-project-shock-radius
   icon:
-    sprite: ADT/Interface/AI/projects.rsi
-    state: shock_radius
+    sprite: Interface/Actions/actions_ai.rsi
+    state: door_overcharge_on
   cost: 700
   requires: Shock
   toggle: true
@@ -269,8 +269,8 @@
   branch: General
   name: adt-ai-project-intrusion-alert
   icon:
-    sprite: ADT/Interface/AI/projects.rsi
-    state: intrusion_alert
+    sprite: Objects/Misc/proximity_sensor.rsi
+    state: icon
   cost: 600
   requires: Shock
   toggle: true
@@ -284,8 +284,8 @@
   branch: General
   name: adt-ai-project-grid-inventory
   icon:
-    sprite: ADT/Interface/AI/projects.rsi
-    state: grid_inventory
+    sprite: Interface/Actions/actions_ai.rsi
+    state: mass_scanner
   cost: 600
   modifiers:
     GridInventory: 1
@@ -299,8 +299,8 @@
   branch: General
   name: adt-ai-project-atmosvision
   icon:
-    sprite: ADT/Interface/AI/projects.rsi
-    state: atmos_vision
+    sprite: ADT/Interface/Actions/action_ai.rsi
+    state: atmos_alerts
   cost: 1000
   ram: 1
   toggle: true
@@ -312,8 +312,8 @@
   branch: General
   name: adt-ai-project-powervision
   icon:
-    sprite: ADT/Interface/AI/projects.rsi
-    state: power_vision
+    sprite: Interface/Actions/actions_borg.rsi
+    state: node-scanner-module
   cost: 1600
   ram: 2
   toggle: true
@@ -327,8 +327,8 @@
   branch: General
   name: adt-ai-project-emergencylighting
   icon:
-    sprite: ADT/Interface/AI/projects.rsi
-    state: emergency_lighting
+    sprite: Interface/Actions/actions_ai.rsi
+    state: camera_light
   cost: 1200
   requires: PowerVision
   recharge: 300
@@ -342,8 +342,8 @@
   branch: General
   name: adt-ai-project-dispatchbot
   icon:
-    sprite: ADT/Interface/AI/projects.rsi
-    state: dispatch_bot
+    sprite: Interface/Actions/actions_borg.rsi
+    state: xenoborg-control-computer
   cost: 1500
   recharge: 200
   action: ADTActionAiDispatchBot
@@ -356,8 +356,8 @@
   branch: General
   name: adt-ai-project-medicalwatch
   icon:
-    sprite: ADT/Interface/AI/projects.rsi
-    state: medical_watch
+    sprite: Interface/Actions/actions_ai.rsi
+    state: crew_monitor
   cost: 1600
   ram: 1
   toggle: true

@@ -127,6 +127,7 @@ public sealed partial class StationAiProjectsSystem
             {
                 if (data.Connected)
                     _borgProgramsDirty |= Disconnect(brain, data);
+                SendHud(brain, data);
                 continue;
             }
 
@@ -254,6 +255,7 @@ public sealed partial class StationAiProjectsSystem
             data.Faults = pool.Faults;
             data.PeakTemperature = pool.PeakTemperature;
             data.Load = pool.Load;
+            SendHud(brain, data);
 
             if (_ui.IsUiOpen(brain, ProjectsKey, brain))
             {

@@ -9,7 +9,7 @@
     priority: -9
     itemIconStyle: BigAction
   - type: Sprite
-    sprite: ADT/Interface/Actions/station_ai.rsi # ADT-Tweak
+    sprite: Interface/Actions/actions_ai.rsi
     layers:
     - state: ai_core
   - type: InstantAction
@@ -26,7 +26,7 @@
     itemIconStyle: NoItem
     useDelay: 0.5
   - type: Sprite
-    sprite: ADT/Interface/Actions/station_ai.rsi # ADT-Tweak
+    sprite: Interface/Actions/actions_ai.rsi
     layers:
     - state: state_laws
   - type: InstantAction

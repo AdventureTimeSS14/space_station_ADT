@@ -17,7 +17,6 @@ public sealed partial class StationAiExtensionComponent : Component
     public EntityUid? SpeechCamera;
     public TimeSpan NextSpeech;
     public EntityCoordinates? BotDestination;
-    public readonly Dictionary<EntityUid, bool> Tracked = new();
     public readonly Dictionary<EntityUid, (float Damage, MobState State, TimeSpan Timestamp)> Patients = new();
     public EntityUid? MonitoringGrid;
     public readonly HashSet<EntityUid> MonitoringServers = new();

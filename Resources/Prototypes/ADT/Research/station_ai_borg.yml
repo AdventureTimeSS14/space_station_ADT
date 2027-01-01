@@ -4,8 +4,8 @@
   branch: Borg
   name: adt-ai-project-maintenance
   icon:
-    sprite: ADT/Interface/AI/projects.rsi
-    state: borg_maintenance
+    sprite: Interface/Actions/actions_borg.rsi
+    state: tool-module
   cost: 2500
   modifiers:
     BorgDamageScan: 1
@@ -19,8 +19,8 @@
   branch: Borg
   name: adt-ai-project-unlock
   icon:
-    sprite: ADT/Interface/AI/projects.rsi
-    state: unlock_borg
+    sprite: Interface/Actions/actions_ai.rsi
+    state: unbolt_door
   cost: 2500
   requires: BorgMaintenance
   recharge: 2500
@@ -32,8 +32,8 @@
   branch: Borg
   name: adt-ai-project-reset
   icon:
-    sprite: ADT/Interface/AI/projects.rsi
-    state: reset_borg
+    sprite: Interface/Actions/actions_ai.rsi
+    state: state_laws
   cost: 2500
   requires: BorgMaintenance
   recharge: 2500
@@ -45,8 +45,8 @@
   branch: Borg
   name: adt-ai-project-borg-efficiency
   icon:
-    sprite: ADT/Interface/AI/projects.rsi
-    state: borg_efficiency
+    sprite: Interface/Actions/actions_borg.rsi
+    state: adv-tools-module
   cost: 2500
   ram: 1
   requires: BorgMaintenance
@@ -60,8 +60,8 @@
   branch: Borg
   name: adt-ai-project-borg-inductive-feed
   icon:
-    sprite: ADT/Interface/AI/projects.rsi
-    state: borg_inductive_feed
+    sprite: Objects/Misc/stock_parts.rsi
+    state: capacitor
   cost: 1200
   requires: BorgEfficiency
   modifiers:
@@ -75,8 +75,8 @@
   branch: Borg
   name: adt-ai-project-borg-reserve-mode
   icon:
-    sprite: ADT/Interface/AI/projects.rsi
-    state: borg_reserve_mode
+    sprite: Objects/Power/power_cells.rsi
+    state: medium
   cost: 1100
   requires: BorgEfficiency
   modifiers:
@@ -90,8 +90,8 @@
   branch: Borg
   name: adt-ai-project-borg-tool-control
   icon:
-    sprite: ADT/Interface/AI/projects.rsi
-    state: borg_tool_control
+    sprite: Interface/Actions/actions_borg.rsi
+    state: tool-module
   cost: 800
   requires: BorgMaintenance
   modifiers:
@@ -105,8 +105,8 @@
   branch: Borg
   name: adt-ai-project-borgvision
   icon:
-    sprite: ADT/Interface/AI/projects.rsi
-    state: borg_vision
+    sprite: Interface/Actions/actions_borg.rsi
+    state: xenoborg-eye-module
   cost: 2500
   requires: BorgMaintenance
   ram: 3
@@ -120,8 +120,8 @@
   branch: Borg
   name: adt-ai-project-borgtelemetry
   icon:
-    sprite: ADT/Interface/AI/projects.rsi
-    state: borg_telemetry
+    sprite: Interface/Actions/actions_borg.rsi
+    state: diagnosis-module
   cost: 1300
   requires: BorgMaintenance
   ram: 1
@@ -136,8 +136,8 @@
   branch: Borg
   name: adt-ai-project-borgextramodule
   icon:
-    sprite: ADT/Interface/AI/projects.rsi
-    state: borg_extra_module
+    sprite: Interface/Actions/actions_borg.rsi
+    state: xenoborg-module-module
   cost: 2000
   requires: BorgMaintenance
   modifiers:
@@ -149,8 +149,8 @@
   branch: Borg
   name: adt-ai-project-borgmagboots
   icon:
-    sprite: ADT/Interface/AI/projects.rsi
-    state: borg_magboots
+    sprite: Clothing/Shoes/Boots/magboots.rsi
+    state: icon
   cost: 1400
   requires: BorgMaintenance
   ram: 1
@@ -164,8 +164,8 @@
   branch: Borg
   name: adt-ai-project-borgstrongarms
   icon:
-    sprite: ADT/Interface/AI/projects.rsi
-    state: borg_strong_arms
+    sprite: Interface/Actions/actions_borg.rsi
+    state: construction-module
   cost: 1600
   requires: BorgMaintenance
   modifiers:
@@ -177,8 +177,8 @@
   branch: Borg
   name: adt-ai-project-borgcompute
   icon:
-    sprite: ADT/Interface/AI/projects.rsi
-    state: borg_compute
+    sprite: Objects/Misc/stock_parts.rsi
+    state: rom2
   cost: 2200
   requires: BorgMaintenance
   ram: 2

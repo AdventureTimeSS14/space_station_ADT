@@ -4,8 +4,8 @@
   branch: Core
   name: adt-ai-project-camera
   icon:
-    sprite: ADT/Interface/AI/projects.rsi
-    state: camera_speed
+    sprite: Structures/Wallmounts/camera.rsi
+    state: camera
   cost: 250
   modifiers:
     CameraCooldownReduction: 0.5
@@ -18,8 +18,8 @@
   branch: Core
   name: adt-ai-project-medical
   icon:
-    sprite: ADT/Interface/AI/projects.rsi
-    state: medical_hud
+    sprite: Interface/Actions/actions_borg.rsi
+    state: diagnosis-module
   cost: 1000
   ram: 1
   toggle: true
@@ -30,8 +30,8 @@
   branch: Core
   name: adt-ai-project-examine
   icon:
-    sprite: ADT/Interface/AI/projects.rsi
-    state: examine
+    sprite: Interface/Actions/actions_borg.rsi
+    state: adv-diagnosis-module
   cost: 4000
   ram: 4
   requires: MedicalHud
@@ -43,8 +43,8 @@
   branch: Core
   name: adt-ai-project-compression
   icon:
-    sprite: ADT/Interface/AI/projects.rsi
-    state: compression
+    sprite: Objects/Misc/stock_parts.rsi
+    state: hdd1
   cost: 2250
   toggle: true
 
@@ -54,8 +54,8 @@
   branch: Core
   name: adt-ai-project-firewall
   icon:
-    sprite: ADT/Interface/AI/projects.rsi
-    state: firewall
+    sprite: Objects/Tools/access_configurator.rsi
+    state: icon
   cost: 1500
   ram: 2
   toggle: true
@@ -66,8 +66,8 @@
   branch: Core
   name: adt-ai-project-broadcast-cooldown
   icon:
-    sprite: ADT/Interface/AI/projects.rsi
-    state: holo_broadcast
+    sprite: Interface/Actions/actions_ai.rsi
+    state: comms_console
   cost: 500
   modifiers:
     HolopadBroadcastCooldownReduction: 0.5
@@ -78,8 +78,8 @@
   branch: Core
   name: adt-ai-project-intercom
   icon:
-    sprite: ADT/Interface/AI/projects.rsi
-    state: intercom
+    sprite: Structures/Wallmounts/intercom.rsi
+    state: base
   cost: 350
   requires: CameraSpeed
   modifiers:
@@ -94,8 +94,8 @@
   branch: Core
   name: adt-ai-project-intercom-range
   icon:
-    sprite: ADT/Interface/AI/projects.rsi
-    state: intercom_range
+    sprite: Objects/Misc/stock_parts.rsi
+    state: subspace_transmitter
   cost: 1450
   requires: Intercom
   modifiers:
@@ -109,8 +109,8 @@
   branch: Core
   name: adt-ai-project-scan-blackouts
   icon:
-    sprite: ADT/Interface/AI/projects.rsi
-    state: scan_blackouts
+    sprite: Interface/Actions/actions_borg.rsi
+    state: node-scanner-module
   cost: 1600
   requires: CameraSpeed
   modifiers:
@@ -125,8 +125,8 @@
   branch: Core
   name: adt-ai-project-compression-gain
   icon:
-    sprite: ADT/Interface/AI/projects.rsi
-    state: compression_gain
+    sprite: Objects/Misc/stock_parts.rsi
+    state: hdd2
   cost: 1100
   requires: Compression
   modifiers:
@@ -139,8 +139,8 @@
   branch: Core
   name: adt-ai-project-memory-computing
   icon:
-    sprite: ADT/Interface/AI/projects.rsi
-    state: memory_computing
+    sprite: Objects/Misc/stock_parts.rsi
+    state: rom1
   cost: 2250
   toggle: true
   ram: 3
@@ -153,8 +153,8 @@
   branch: Core
   name: adt-ai-project-memory-computing-upgrade
   icon:
-    sprite: ADT/Interface/AI/projects.rsi
-    state: memory_computing_upgrade
+    sprite: Objects/Misc/stock_parts.rsi
+    state: rom2
   cost: 1100
   requires: MemoryComputing
   modifiers:
@@ -167,8 +167,8 @@
   branch: Core
   name: adt-ai-project-broadcast-duration
   icon:
-    sprite: ADT/Interface/AI/projects.rsi
-    state: broadcast_duration
+    sprite: Objects/Misc/stock_parts.rsi
+    state: subspace_amplifier
   cost: 1100
   requires: BroadcastCooldown
   modifiers:
@@ -176,32 +176,15 @@
     DeliveryReceipt: 1
 
 - type: aiProject
-  id: MotionTracking
-  number: 140
-  branch: Core
-  name: adt-ai-project-motiontracking
-  icon:
-    sprite: ADT/Interface/AI/projects.rsi
-    state: motion_tracking
-  cost: 1000
-  requires: MedicalHud
-  ram: 2
-  toggle: true
-  action: ADTActionAiMotionTracking
-  sensorDisplay: true
-  modifiers:
-    MotionTrackingLimit: 8
-
-- type: aiProject
   id: ThreatRecognition
   number: 141
   branch: Core
   name: adt-ai-project-threatrecognition
   icon:
-    sprite: ADT/Interface/AI/projects.rsi
-    state: threat_recognition
+    sprite: Interface/Actions/actions_borg.rsi
+    state: xenoborg-eye-module
   cost: 1800
-  requires: MotionTracking
+  requires: MedicalHud
   ram: 2
   toggle: true
   sensorDisplay: true
@@ -212,8 +195,8 @@
   branch: Core
   name: adt-ai-project-coreoverdrive
   icon:
-    sprite: ADT/Interface/AI/projects.rsi
-    state: core_overdrive
+    sprite: Structures/Machines/server.rsi
+    state: server-on
   cost: 1800
   requires: MemoryComputing
   recharge: 600
@@ -228,8 +211,8 @@
   branch: Core
   name: adt-ai-project-computebank
   icon:
-    sprite: ADT/Interface/AI/projects.rsi
-    state: compute_bank
+    sprite: Objects/Misc/stock_parts.rsi
+    state: hdd2
   cost: 1500
   requires: MemoryComputing
   ram: 2
@@ -242,8 +225,8 @@
   branch: Core
   name: adt-ai-project-lawhistory
   icon:
-    sprite: ADT/Interface/AI/projects.rsi
-    state: law_history
+    sprite: Interface/Actions/actions_ai.rsi
+    state: state_laws
   cost: 800
   ram: 1
   toggle: true
@@ -257,8 +240,8 @@
   branch: Core
   name: adt-ai-project-cameraspeech
   icon:
-    sprite: ADT/Interface/AI/projects.rsi
-    state: camera_speech
+    sprite: Interface/Actions/actions_ai.rsi
+    state: comms_console
   cost: 900
   requires: CameraSpeed
   ram: 1
@@ -273,8 +256,8 @@
   branch: Core
   name: adt-ai-project-dormancy
   icon:
-    sprite: ADT/Interface/AI/projects.rsi
-    state: dormancy
+    sprite: Interface/Actions/actions_ai.rsi
+    state: ai_core
   cost: 1600
   requires: Firewall
   recharge: 600
@@ -288,8 +271,8 @@
   branch: Core
   name: adt-ai-project-backupcore
   icon:
-    sprite: ADT/Interface/AI/projects.rsi
-    state: backup_core
+    sprite: Interface/Actions/actions_ai.rsi
+    state: ai_core
   cost: 3000
   requires: Dormancy
   ram: 2

@@ -12,6 +12,8 @@ public sealed partial class StationAiProjectsComponent : Component
     public IReadOnlyDictionary<AiModifier, float> Modifiers => _modifiers;
 
     public AiProjectResources? LastResources;
+    public StationAiHudUpdateEvent? LastHud;
+    public bool HudRequestAnswered;
     public readonly Dictionary<AiProjectId, AiProjectView> LastViews = new();
     public bool Connected => ConnectedGrid != null;
     public EntityUid? ConnectedGrid;

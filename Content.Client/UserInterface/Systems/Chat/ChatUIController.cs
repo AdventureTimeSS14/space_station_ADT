@@ -249,8 +249,10 @@ public sealed partial class ChatUIController : UIController
     {
         SetMainChat(true);
 
-        var viewportContainer = UIManager.ActiveScreen!.FindControl<LayoutContainer>("ViewportContainer");
-        SetSpeechBubbleRoot(viewportContainer);
+        // ADT-Tweak start
+        if (UIManager.ActiveScreen is InGameScreen screen)
+            SetSpeechBubbleRoot(screen.ViewportRoot);
+        // ADT-Tweak end
 
         SetChatWindowOpacity(_config.GetCVar(CCVars.ChatWindowOpacity));
     }
@@ -372,41 +374,19 @@ public sealed partial class ChatUIController : UIController
         _config.SaveToFile();
     }
 
-    private void FocusChat()
-    {
-        foreach (var chat in _chats)
-        {
-            if (!chat.Main)
-                continue;
-
-            chat.Focus();
-            break;
-        }
-    }
+    // ADT-Tweak start
+    private void FocusChat() => MainChat?.Focus();
 
     private void FocusChannel(ChatSelectChannel channel)
     {
-        foreach (var chat in _chats)
-        {
-            if (!chat.Main)
-                continue;
-
-            chat.Focus(channel);
-            break;
-        }
+        MainChat?.Focus(channel);
     }
 
     private void CycleChatChannel(bool forward)
     {
-        foreach (var chat in _chats)
-        {
-            if (!chat.Main)
-                continue;
-
-            chat.CycleChatChannel(forward);
-            break;
-        }
+        MainChat?.CycleChatChannel(forward);
     }
+    // ADT-Tweak end
 
     private void StateChanged(StateChangedEventArgs args)
     {
@@ -752,12 +732,7 @@ public sealed partial class ChatUIController : UIController
 
         (var prefixChannel, text, var _) = SplitInputContents(text);
 
-        // ADT-Tweak start
-        if (prefixChannel != ChatSelectChannel.None)
-            channel = prefixChannel;
-        else if (channel == ChatSelectChannel.Radio)
-            text = box.ChatInput.ChannelSelector.PrefixRadioMessage(text);
-        // ADT-Tweak end
+        PrepareAdtChatMessage(box, ref channel, prefixChannel, ref text); // ADT-Tweak
 
         // Check if message is longer than the character limit
         if (text.Length > MaxMessageLength)
@@ -768,24 +743,10 @@ public sealed partial class ChatUIController : UIController
             return;
         }
 
-        // ADT-Tweak-Start
-        /*
-        if (prefixChannel != ChatSelectChannel.None)
-            channel = prefixChannel;
-        else if (channel == ChatSelectChannel.Radio)
-        {
-            // radio must have prefix as it goes through the say command.
-            text = $";{text}";
-        }
-        */
-
-        if (TrySendEmoteMode(box, channel, text))
+        if (TrySendAdtChatMessage(box, channel, text)) // ADT-Tweak
             return;
 
-        if (TrySendCustomEmote(box, channel, text))
-            return;
         _manager.SendMessage(text, channel);
-        // ADT-Tweak-End
     }
 
     private void OnDamageForceSay(DamageForceSayEvent ev, EntitySessionEventArgs _)

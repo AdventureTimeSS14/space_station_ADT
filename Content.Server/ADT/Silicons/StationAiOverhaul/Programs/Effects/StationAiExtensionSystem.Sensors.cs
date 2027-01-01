@@ -53,22 +53,6 @@ public sealed partial class StationAiExtensionSystem
         args.Multiplier *= 1f - _projects.Modifier(ent, AiModifier.CameraCooldownReduction);
     }
 
-    public bool ToggleTracking(EntityUid brain, StationAiExtensionComponent data, EntityUid target)
-    {
-        if (!_projects.IsRunning(brain, AiProjectId.MotionTracking) || TerminatingOrDeleted(target) ||
-            (!data.Tracked.ContainsKey(target) && !_effects.Visible(brain, target)))
-            return false;
-        if (!data.Tracked.Remove(target))
-        {
-            if (data.Tracked.Count >= Comp<StationAiProjectsComponent>(brain).Modifier(AiModifier.MotionTrackingLimit))
-                return false;
-            data.Tracked[target] = true;
-        }
-        SyncTracked(brain, data);
-        _effects.SendTelemetry(brain, Loc.GetString("adt-ai-watch-changed", ("target", target)));
-        return true;
-    }
-
     private void OnMonitorWatch(Entity<StationAiBrainComponent> ent, ref StationAiMonitorWatchMessage msg)
     {
         if (msg.Actor != ent.Owner || msg.UiKey is not ADTCrewMonitoringUIKey.Key ||
@@ -76,10 +60,7 @@ public sealed partial class StationAiExtensionSystem
             !TryGetEntity(msg.Target, out var target))
             return;
         var data = EnsureComp<StationAiExtensionComponent>(ent);
-        if (msg.Medical)
-            TogglePatient(ent, data, target.Value);
-        else
-            ToggleTracking(ent, data, target.Value);
+        TogglePatient(ent, data, target.Value);
     }
 
     private bool TryGetReport(StationAiExtensionComponent data, EntityUid patient, out ADTSuitSensorStatus report)
@@ -187,8 +168,6 @@ public sealed partial class StationAiExtensionSystem
             if (!enabled)
                 data.Patients.Clear();
         }
-        if (id == AiProjectId.MotionTracking && !enabled)
-            data.Tracked.Clear();
     }
 
     internal void UpdateSensors(EntityUid brain, StationAiExtensionComponent data, StationAiProjectsComponent projects)
@@ -203,7 +182,6 @@ public sealed partial class StationAiExtensionSystem
         var powerRange = online ? projects.Modifier(AiModifier.PowerVisionRange) : 0f;
         var powerVision = powerRange > 0;
         var atmosVision = Enabled(AiProjectId.AtmosVision);
-        var canTrack = Enabled(AiProjectId.MotionTracking);
         var canWatchHealth = Enabled(AiProjectId.MedicalWatch);
         var borgTelemetry = online && projects.Modifier(AiModifier.BorgTelemetry) > 0;
         if (canWatchHealth)
@@ -216,33 +194,28 @@ public sealed partial class StationAiExtensionSystem
             _alerts.ShowAlert(brain, "ADTAtmosVision");
 
         if (!data.Dormant && (online || !projects.Connected) &&
-            !recognize && !powerVision && !atmosVision && !canTrack && !canWatchHealth && !borgTelemetry)
+            !recognize && !powerVision && !atmosVision && !canWatchHealth && !borgTelemetry)
         {
             RemComp<StationAiSensorDisplayComponent>(brain);
             return;
         }
 
         var threats = recognize ? ReadThreats(brain) : EmptyIfNeeded(display.Threats);
-        if (canTrack)
-            UpdateTracking(brain, data);
         foreach (var target in data.Patients.Keys)
         {
             if (TerminatingOrDeleted(target))
                 data.Patients.Remove(target);
         }
 
-        if (display.Tracked.Count != data.Tracked.Count)
-            SyncTracked(brain, data);
         if (display.Patients.Count != data.Patients.Count)
             SyncPatients(brain, data);
         var cables = powerVision ? ReadCables(brain, powerRange) : EmptyIfNeeded(display.Cables);
         if (display.PowerVision == powerVision && display.Atmosphere == atmosphere &&
-            display.CanTrack == canTrack && display.CanWatchHealth == canWatchHealth && display.BorgTelemetry == borgTelemetry &&
+            display.CanWatchHealth == canWatchHealth && display.BorgTelemetry == borgTelemetry &&
             display.Threats.SequenceEqual(threats) && display.Cables.SequenceEqual(cables))
             return;
 
         display.Cables = cables;
-        display.CanTrack = canTrack;
         display.CanWatchHealth = canWatchHealth;
         display.BorgTelemetry = borgTelemetry;
         display.Threats = threats;
@@ -263,30 +236,6 @@ public sealed partial class StationAiExtensionSystem
         }
         threats.Sort((a, b) => a.Id.CompareTo(b.Id));
         return threats;
-    }
-
-    private void UpdateTracking(EntityUid brain, StationAiExtensionComponent data)
-    {
-        foreach (var (target, wasVisible) in data.Tracked)
-        {
-            if (TerminatingOrDeleted(target))
-            {
-                data.Tracked.Remove(target);
-                continue;
-            }
-            var visible = _effects.Visible(brain, target);
-            if (visible == wasVisible)
-                continue;
-            data.Tracked[target] = visible;
-            _effects.SendTelemetry(brain, Loc.GetString(visible ? "adt-ai-watch-visible" : "adt-ai-watch-lost", ("target", Name(target))));
-        }
-    }
-
-    private void SyncTracked(EntityUid brain, StationAiExtensionComponent data)
-    {
-        var display = EnsureComp<StationAiSensorDisplayComponent>(brain);
-        display.Tracked = data.Tracked.Keys.Where(uid => !TerminatingOrDeleted(uid)).Select(uid => GetNetEntity(uid)).ToList();
-        Dirty(brain, display);
     }
 
     private void SyncPatients(EntityUid brain, StationAiExtensionComponent data)

@@ -9,9 +9,7 @@
     itemIconStyle: NoItem
     useDelay: 0.5
   - type: Sprite
-    sprite: ADT/Interface/Actions/station_ai.rsi
-    layers:
-    - state: place_borg_marker
+    texture: Interface/VerbIcons/drop.svg.192dpi.png
   - type: TargetAction
     checkCanAccess: false
     range: 0
@@ -29,9 +27,7 @@
     itemIconStyle: NoItem
     useDelay: 0.3
   - type: Sprite
-    sprite: ADT/Interface/Actions/station_ai.rsi
-    layers:
-    - state: cycle_borg_marker_color
+    texture: Interface/VerbIcons/refresh.svg.192dpi.png
   - type: InstantAction
     event: !type:ADTCycleBorgMarkerColorEvent
 
@@ -46,8 +42,6 @@
     itemIconStyle: NoItem
     useDelay: 1
   - type: Sprite
-    sprite: ADT/Interface/Actions/station_ai.rsi
-    layers:
-    - state: clear_borg_markers
+    texture: Interface/VerbIcons/delete.svg.192dpi.png
   - type: InstantAction
     event: !type:ADTClearBorgMarkersEvent

@@ -1,0 +1,8 @@
+<hud:StationAiGameScreen
+    xmlns="https://spacestation14.io"
+    xmlns:hud="clr-namespace:Content.Client.ADT.Silicons.StationAiOverhaul.Hud"
+    VerticalExpand="False"
+    VerticalAlignment="Bottom"
+    HorizontalAlignment="Center">
+    <hud:StationAiHud Name="Terminal" Access="Public" HorizontalExpand="True" VerticalExpand="True"/>
+</hud:StationAiGameScreen>

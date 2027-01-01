@@ -26,13 +26,9 @@ adt-ai-law-change = [{ $time }] Было: { $old }
     Стало: { $new }
 adt-ai-backup-transferred = ИИ перенесён в резервное ядро: { $target }.
 adt-ai-watch-changed = Наблюдение изменено: { $target }.
-adt-ai-watch-visible = Цель появилась в камерах: { $target }.
-adt-ai-watch-lost = Цель пропала из камер: { $target }.
 adt-ai-patient-alert = Состояние сотрудника ухудшилось: { $target }.
 adt-ai-watch-health = Здоровье
-adt-ai-watch-camera = Камеры
 adt-ai-watch-health-hint = Включить или отключить наблюдение за здоровьем.
-adt-ai-watch-camera-hint = Сообщать о появлении в камерах и потере обзора.
 adt-ai-atmos-alert-description = Состояние воздуха в точке ока ИИ.
 adt-ai-atmos-vacuum = Нет атмосферы.
 adt-ai-atmos-reading = Давление: { $pressure } кПа

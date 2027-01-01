@@ -26,13 +26,9 @@ adt-ai-law-change = [{ $time }] Before: { $old }
     After: { $new }
 adt-ai-backup-transferred = AI transferred to the backup core: { $target }.
 adt-ai-watch-changed = Watch updated: { $target }.
-adt-ai-watch-visible = Target entered camera coverage: { $target }.
-adt-ai-watch-lost = Target left camera coverage: { $target }.
 adt-ai-patient-alert = Crew condition worsened: { $target }.
 adt-ai-watch-health = Health
-adt-ai-watch-camera = Cameras
 adt-ai-watch-health-hint = Toggle health monitoring.
-adt-ai-watch-camera-hint = Report entering or leaving camera coverage.
 adt-ai-atmos-alert-description = Air conditions at the AI eye.
 adt-ai-atmos-vacuum = No atmosphere.
 adt-ai-atmos-reading = Pressure: { $pressure } kPa

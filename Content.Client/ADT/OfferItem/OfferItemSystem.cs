@@ -1,3 +1,4 @@
+using Content.Client.UserInterface.Screens;
 using Content.Shared.ADT.OfferItem;
 using Content.Shared.ADT.CCVar;
 using Content.Shared.Alert;
@@ -129,11 +130,12 @@ public sealed class OfferItemSystem : SharedOfferItemSystem
 
     private bool EnsureRoot()
     {
-        if (_ui.ActiveScreen?.FindControl<LayoutContainer>("ViewportContainer") is not { } viewport)
+        if (_ui.ActiveScreen is not InGameScreen screen)
         {
             ClearIcon();
             return false;
         }
+        var viewport = screen.ViewportRoot;
 
         if (_root?.Parent == viewport)
             return true;

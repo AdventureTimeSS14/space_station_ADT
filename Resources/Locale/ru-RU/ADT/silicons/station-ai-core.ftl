@@ -45,11 +45,6 @@ adt-ai-scan-no-batteries = Батарей нет
 adt-ai-scan-battery = Батарей { $count }, минимальный заряд { $value } %
 adt-ai-scan-load = ЛКП подают { $supplied } Вт из { $load } Вт
 adt-ai-scan-voltages = Кабели ВН { $hv }, СН { $mv }, НН { $lv }
-adt-ai-project-motiontracking = Контроль перемещения
-adt-ai-project-motiontracking-description = Отслеживает до { $MotionTrackingLimit } целей одновременно. Сообщает, когда цель попадает в поле зрения камер или покидает его.
-ent-ADTActionAiMotionTracking = { adt-ai-project-motiontracking }
-    .desc = Выберите цель, чтобы начать или прекратить наблюдение за её перемещением.
-
 adt-ai-project-threatrecognition = Распознавание оружия
 adt-ai-project-threatrecognition-description = Выделяет носителей оружия в руках, на спине, поясе и креплении костюма.
 

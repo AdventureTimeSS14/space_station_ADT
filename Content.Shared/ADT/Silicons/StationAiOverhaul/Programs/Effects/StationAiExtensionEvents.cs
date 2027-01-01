@@ -29,10 +29,9 @@ public enum StationAiExtensionUiKey : byte { Key }
 public enum StationAiExtensionCommand : byte { Spend, Speak, Dispatch, Wake }
 
 [Serializable, NetSerializable]
-public sealed class StationAiMonitorWatchMessage(NetEntity target, bool medical) : BoundUserInterfaceMessage
+public sealed class StationAiMonitorWatchMessage(NetEntity target) : BoundUserInterfaceMessage
 {
     public readonly NetEntity Target = target;
-    public readonly bool Medical = medical;
 }
 
 [Serializable, NetSerializable]
@@ -78,10 +77,8 @@ public sealed partial class StationAiSensorDisplayComponent : Component
     [AutoNetworkedField] public bool PowerVision;
     [AutoNetworkedField] public bool Dormant;
     [AutoNetworkedField] public string Atmosphere = "";
-    [AutoNetworkedField] public bool CanTrack;
     [AutoNetworkedField] public bool CanWatchHealth;
     [AutoNetworkedField] public bool BorgTelemetry;
-    [AutoNetworkedField] public List<NetEntity> Tracked = new();
     [AutoNetworkedField] public List<NetEntity> Patients = new();
 }
 

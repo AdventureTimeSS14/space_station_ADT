@@ -52,6 +52,7 @@ internal sealed partial class AiProjectRow : ContainerButton
         _lastView = view;
         Status.Text = AiProjectPanel.GetStatus(view, Definition);
         Status.SetOnlyStyleClass(view.Running || view.Allocation > 0 ? StyleClass.LabelKeyText : StyleClass.LabelSubText);
+        Status.AddStyleClass(AiProjectsStyle.StyleClassPanel);
     }
 
     private static string ProjectDescription(AiProjectDefinition def)

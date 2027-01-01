@@ -45,11 +45,6 @@ adt-ai-scan-no-batteries = No batteries
 adt-ai-scan-battery = Batteries { $count }, lowest charge { $value }%
 adt-ai-scan-load = APCs supply { $supplied } W of { $load } W requested
 adt-ai-scan-voltages = Cables HV { $hv }, MV { $mv }, LV { $lv }
-adt-ai-project-motiontracking = Movement watch
-adt-ai-project-motiontracking-description = Watch up to { $MotionTrackingLimit } targets. Report when they enter or leave camera coverage.
-ent-ADTActionAiMotionTracking = { adt-ai-project-motiontracking }
-    .desc = Select a target to start or stop tracking its movement.
-
 adt-ai-project-threatrecognition = Weapon recognition
 adt-ai-project-threatrecognition-description = Highlight people carrying weapons in their hands, on their back, belt or suit mount. Pockets and bags remain concealed.
 

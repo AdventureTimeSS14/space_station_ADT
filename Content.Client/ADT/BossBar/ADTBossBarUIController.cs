@@ -1,4 +1,5 @@
 using Content.Client.Gameplay;
+using Content.Client.UserInterface.Screens;
 using Content.Client.UserInterface.Systems.Gameplay;
 using Content.Shared.ADT.BossBar;
 using Robust.Client.UserInterface.Controllers;
@@ -38,8 +39,9 @@ public sealed class ADTBossBarUIController : UIController, IOnStateExited<Gamepl
 
     private void Attach()
     {
-        if (UIManager.ActiveScreen?.FindControl<LayoutContainer>("ViewportContainer") is not { } viewport)
+        if (UIManager.ActiveScreen is not InGameScreen screen)
             return;
+        var viewport = screen.ViewportRoot;
 
         _holder ??= new BoxContainer
         {

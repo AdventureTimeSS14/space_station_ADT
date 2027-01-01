@@ -84,18 +84,11 @@ public sealed partial class StationAiExtensionSystem : EntitySystem
 
     private void OnTarget(Entity<StationAiBrainComponent> ent, ref StationAiExtensionTargetEvent args)
     {
-        if (args.Handled || !_projects.IsRunning(ent, args.Project) || !_effects.Visible(ent, args.Target))
+        if (args.Handled || args.Project != AiProjectId.MedicalWatch ||
+            !_projects.IsRunning(ent, args.Project) || !_effects.Visible(ent, args.Target))
             return;
         var data = EnsureComp<StationAiExtensionComponent>(ent);
-        switch (args.Project)
-        {
-            case AiProjectId.MotionTracking:
-                args.Handled = ToggleTracking(ent, data, args.Target);
-                break;
-            case AiProjectId.MedicalWatch:
-                args.Handled = TogglePatient(ent, data, args.Target);
-                break;
-        }
+        args.Handled = TogglePatient(ent, data, args.Target);
     }
 
     private void OnWorld(Entity<StationAiBrainComponent> ent, ref StationAiExtensionWorldEvent args)

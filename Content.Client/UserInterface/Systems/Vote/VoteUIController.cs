@@ -21,6 +21,11 @@ public sealed partial class VoteUIController : UIController
 
     private void OnScreenLoad()
     {
+        // ADT-Tweak start
+        if (TrySetStationAiPopupContainer())
+            return;
+        // ADT-Tweak end
+
         switch (UIManager.ActiveScreen)
         {
             case DefaultGameScreen game:

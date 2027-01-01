@@ -40,7 +40,7 @@ public sealed class ADTCrewMonitoringBoundUserInterface : BoundUserInterface
         _menu.OnRescan = () => SendMessage(new ADTCrewMonitoringRescanMessage());
         _menu.OnResetSensors = () => SendMessage(new ADTCrewMonitoringResetSensorsMessage());
         _menu.OnAiEyeTeleport = target => SendMessage(new ADTCrewMonitoringAiEyeTeleportMessage(target));
-        _menu.OnAiWatch = (target, medical) => SendMessage(new StationAiMonitorWatchMessage(target, medical));
+        _menu.OnAiWatch = target => SendMessage(new StationAiMonitorWatchMessage(target));
         //ADT-Tweak End
     }
 

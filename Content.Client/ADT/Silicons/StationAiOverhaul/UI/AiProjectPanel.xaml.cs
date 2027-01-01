@@ -175,6 +175,7 @@ public sealed partial class AiProjectPanel : BoxContainer
         {
             var label = new Label { Text = Loc.GetString(key), Margin = new Thickness(0, 6, 0, 2) };
             label.AddStyleClass(StyleClass.LabelHeading);
+            AiProjectsStyle.Apply(label);
             Links.AddChild(label);
         }
 
@@ -188,6 +189,7 @@ public sealed partial class AiProjectPanel : BoxContainer
                 RectClipContent = true,
             };
             button.AddStyleClass("Link");
+            AiProjectsStyle.Apply(button);
             button.OnPressed += _ =>
             {
                 Search.Text = string.Empty;

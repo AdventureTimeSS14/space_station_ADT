@@ -113,6 +113,11 @@ namespace Content.Client.Gameplay
 
         private void LoadMainScreen()
         {
+            // ADT-Tweak start
+            if (TryLoadStationAiScreen())
+                return;
+            // ADT-Tweak end
+
             var screenTypeString = _configurationManager.GetCVar(CCVars.UILayout);
             if (!Enum.TryParse(screenTypeString, out ScreenType screenType))
             {

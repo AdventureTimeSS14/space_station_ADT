@@ -63,7 +63,6 @@ public sealed class StationAiExtensionWindow : FancyWindow
 
     public StationAiExtensionWindow()
     {
-        ((Control) this).Stylesheet = AiProjectsStyle.Create(UserInterfaceManager);
         HeaderClass = StyleClass.PanelDark;
         HelpGuidebookIds = new() { "ADTStationAi" };
         Title = Loc.GetString("adt-ai-systems-title");
@@ -128,6 +127,7 @@ public sealed class StationAiExtensionWindow : FancyWindow
                 OnCommand?.Invoke(new StationAiExtensionMessage(StationAiExtensionCommand.Dispatch, target: bot));
         };
         _wake.OnPressed += _ => OnCommand?.Invoke(new StationAiExtensionMessage(StationAiExtensionCommand.Wake));
+        AiProjectsStyle.Apply(this);
     }
 
     internal sealed class ProjectPage(AiProjectId project, Func<StationAiExtensionState, bool> available) : PanelContainer
@@ -270,6 +270,7 @@ public sealed class StationAiExtensionWindow : FancyWindow
             if (id == _selectedBot)
                 button.Pressed = true;
             button.AddStyleClass("Link");
+            AiProjectsStyle.Apply(button);
             button.OnPressed += _ => _selectedBot = id;
             _bots.AddChild(button);
         }

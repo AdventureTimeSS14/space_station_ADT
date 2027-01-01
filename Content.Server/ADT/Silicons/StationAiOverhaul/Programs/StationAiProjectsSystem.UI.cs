@@ -66,6 +66,8 @@ public sealed partial class StationAiProjectsSystem
     {
         foreach (var (brain, member) in data.Network.Brains)
         {
+            if (member.Connected)
+                SendHud(brain, member);
             if (member.Connected && _ui.IsUiOpen(brain, ProjectsKey, brain))
                 SendProjects(brain, member);
         }
@@ -108,21 +110,9 @@ public sealed partial class StationAiProjectsSystem
 
     private void AddProjectChanges(StationAiProjectsComponent data, bool full, ref AiProjectsUpdateMessage? message)
     {
-        var researchRate = WorkRate(data, false);
-        var rechargeRate = WorkRate(data, true);
         foreach (var (id, state) in data.Projects)
         {
-            var def = Catalog[id];
-            var recharging = state.Researched && def.Recharge > 0;
-            var progress = state.Researched && !recharging ? def.Cost : state.Progress;
-            if (recharging && SharesBorgRecharge(data, id))
-                progress = Battery(data, id).Progress;
-
-            var unlocked = Unlocked(data, def);
-            var view = new AiProjectView(id, progress, recharging ? def.Recharge : def.Cost,
-                unlocked, state.Researched, state.Running, recharging ? Battery(data, id).Charges : 0,
-                state.Allocation, state.Priority, CanAllocate(data, def, unlocked), data.Capacity(id),
-                recharging ? rechargeRate : researchRate);
+            var view = GetProjectView(data, id, state);
             if (!full && data.LastViews.GetValueOrDefault(id) == view)
                 continue;
 
@@ -130,5 +120,19 @@ public sealed partial class StationAiProjectsSystem
             message.Projects.Add(view);
             data.LastViews[id] = view;
         }
+    }
+
+    private AiProjectView GetProjectView(StationAiProjectsComponent data, AiProjectId id, AiProjectProgress state)
+    {
+        var def = Catalog[id];
+        var recharging = state.Researched && def.Recharge > 0;
+        var progress = state.Researched && !recharging ? def.Cost : state.Progress;
+        if (recharging && SharesBorgRecharge(data, id))
+            progress = Battery(data, id).Progress;
+
+        var unlocked = Unlocked(data, def);
+        return new AiProjectView(id, progress, recharging ? def.Recharge : def.Cost,
+            unlocked, state.Researched, state.Running, recharging ? Battery(data, id).Charges : 0,
+            state.Allocation, state.Priority, CanAllocate(data, def, unlocked), data.Capacity(id), WorkRate(data, recharging));
     }
 }

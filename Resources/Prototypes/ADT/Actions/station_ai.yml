@@ -6,7 +6,7 @@
   - type: Action
     itemIconStyle: BigAction
   - type: Sprite
-    sprite: ADT/Interface/Actions/station_ai.rsi
+    sprite: Interface/Actions/actions_ai.rsi
     layers:
     - state: manifest
   - type: InstantAction
@@ -21,11 +21,11 @@
     keywords: [ "AI", "console", "interface" ]
     priority: -9
   - type: Sprite
-    sprite: ADT/Interface/Actions/station_ai.rsi
+    sprite: Interface/Actions/actions_ai.rsi
     layers:
     - state: mass_scanner
       map: ["enum.ActionVisuals.Icon"]
-    - state: mass_scanner_on
+    - state: mass_scanner
       map: ["enum.ActionVisuals.IconToggled"]
       visible: false
   - type: InstantAction
@@ -40,11 +40,11 @@
     keywords: [ "AI", "console", "interface" ]
     priority: -8
   - type: Sprite
-    sprite: ADT/Interface/Actions/station_ai.rsi
+    sprite: Interface/Actions/actions_ai.rsi
     layers:
     - state: crew_monitor
       map: ["enum.ActionVisuals.Icon"]
-    - state: crew_monitor_on
+    - state: crew_monitor
       map: ["enum.ActionVisuals.IconToggled"]
       visible: false
   - type: InstantAction
@@ -59,11 +59,11 @@
     keywords: [ "AI", "console", "interface" ]
     priority: -7
   - type: Sprite
-    sprite: ADT/Interface/Actions/station_ai.rsi
+    sprite: Interface/Actions/actions_ai.rsi
     layers:
     - state: station_records
       map: ["enum.ActionVisuals.Icon"]
-    - state: station_records_on
+    - state: station_records
       map: ["enum.ActionVisuals.IconToggled"]
       visible: false
   - type: InstantAction
@@ -78,11 +78,11 @@
     keywords: [ "AI", "console", "interface" ]
     priority: -6
   - type: Sprite
-    sprite: ADT/Interface/Actions/station_ai.rsi
+    sprite: ADT/Interface/Actions/action_ai.rsi
     layers:
     - state: comms_console
       map: ["enum.ActionVisuals.Icon"]
-    - state: comms_console_on
+    - state: comms_console
       map: ["enum.ActionVisuals.IconToggled"]
       visible: false
   - type: InstantAction
@@ -97,11 +97,11 @@
     keywords: [ "AI", "console", "interface" ]
     priority: -5
   - type: Sprite
-    sprite: ADT/Interface/Actions/station_ai.rsi
+    sprite: ADT/Interface/Actions/action_ai.rsi
     layers:
     - state: atmos_alerts
       map: ["enum.ActionVisuals.Icon"]
-    - state: atmos_alerts_on
+    - state: atmos_alerts
       map: ["enum.ActionVisuals.IconToggled"]
       visible: false
   - type: InstantAction
@@ -116,11 +116,11 @@
     keywords: [ "AI", "console", "interface" ]
     priority: -9
   - type: Sprite
-    sprite: ADT/Interface/Actions/station_ai.rsi
+    sprite: Interface/Actions/actions_ai.rsi
     layers:
-    - state: return_to_ai
+    - state: ai_core
       map: ["enum.ActionVisuals.Icon"]
-    - state: return_to_ai_on
+    - state: ai_core
       map: ["enum.ActionVisuals.IconToggled"]
       visible: false
   - type: InstantAction
@@ -135,11 +135,11 @@
     keywords: [ "AI", "console", "interface" ]
     priority: -9
   - type: Sprite
-    sprite: ADT/Interface/Actions/station_ai.rsi
+    sprite: Mobs/Silicon/chassis.rsi
     layers:
-    - state: remote_devices
+    - state: robot
       map: ["enum.ActionVisuals.Icon"]
-    - state: remote_devices_on
+    - state: robot
       map: ["enum.ActionVisuals.IconToggled"]
       visible: false
   - type: InstantAction
@@ -152,11 +152,11 @@
     keywords: [ "AI", "console", "interface" ]
     priority: -4
   - type: Sprite
-    sprite: ADT/Interface/Actions/station_ai.rsi
+    sprite: ADT/Misc/program_icons.rsi
     layers:
     - state: nanochat
       map: ["enum.ActionVisuals.Icon"]
-    - state: nanochat_on
+    - state: nanochat
       map: ["enum.ActionVisuals.IconToggled"]
       visible: false
   - type: InstantAction
@@ -169,9 +169,9 @@
     keywords: [ "AI", "projects", "upgrades" ]
     priority: -3
   - type: Sprite
-    sprite: ADT/Interface/Actions/station_ai.rsi
+    sprite: Objects/Specific/Research/researchdisk.rsi
     layers:
-    - state: projects
+    - state: icon
   - type: InstantAction
     event: !type:ToggleIntrinsicUIEvent { key: enum.StationAiProgramUiKey.Projects }
 
@@ -189,9 +189,9 @@
   id: ADTActionAiShock
   components:
   - type: Sprite
-    sprite: ADT/Interface/Actions/station_ai.rsi
+    sprite: Interface/Actions/actions_ai.rsi
     layers:
-    - state: shock
+    - state: door_overcharge_on
   - type: InstantAction
     event: !type:StationAiShockEvent
 
@@ -209,9 +209,9 @@
   id: ADTActionAiInduction
   components:
   - type: Sprite
-    sprite: ADT/Interface/Actions/station_ai.rsi
+    sprite: Objects/Power/power_cells.rsi
     layers:
-    - state: induction
+    - state: high
   - type: EntityTargetAction
     event: !type:StationAiInductionEvent
 
@@ -220,9 +220,9 @@
   id: ADTActionAiUnlockBorg
   components:
   - type: Sprite
-    sprite: ADT/Interface/Actions/station_ai.rsi
+    sprite: Interface/Actions/actions_ai.rsi
     layers:
-    - state: unlock_borg
+    - state: unbolt_door
   - type: EntityTargetAction
     event: !type:StationAiUnlockBorgEvent
     whitelist:
@@ -234,9 +234,9 @@
   id: ADTActionAiResetBorg
   components:
   - type: Sprite
-    sprite: ADT/Interface/Actions/station_ai.rsi
+    sprite: Interface/Actions/actions_ai.rsi
     layers:
-    - state: reset_borg
+    - state: state_laws
   - type: EntityTargetAction
     event: !type:StationAiResetBorgEvent
     whitelist:
@@ -248,9 +248,9 @@
   id: ADTActionAiIntercom
   components:
   - type: Sprite
-    sprite: ADT/Interface/Actions/station_ai.rsi
+    sprite: Structures/Wallmounts/intercom.rsi
     layers:
-    - state: intercom
+    - state: base
   - type: EntityTargetAction
     event: !type:StationAiIntercomEvent
     whitelist:
@@ -264,32 +264,20 @@
   - type: Action
     useDelay: 3
   - type: Sprite
-    sprite: ADT/Interface/Actions/station_ai.rsi
+    sprite: Interface/Actions/actions_borg.rsi
     layers:
-    - state: power_scan
+    - state: node-scanner-module
   - type: EntityTargetAction
     event: !type:StationAiPowerScanEvent
-
-- type: entity
-  parent: ADTBaseAiTargetProgramAction
-  id: ADTActionAiMotionTracking
-  components:
-  - type: Sprite
-    sprite: ADT/Interface/Actions/station_ai.rsi
-    layers:
-    - state: motion_tracking
-  - type: EntityTargetAction
-    event: !type:StationAiExtensionTargetEvent
-      project: MotionTracking
 
 - type: entity
   parent: ADTBaseAiProgramAction
   id: ADTActionAiCoreOverdrive
   components:
   - type: Sprite
-    sprite: ADT/Interface/Actions/station_ai.rsi
+    sprite: Structures/Machines/server.rsi
     layers:
-    - state: core_overdrive
+    - state: server-on
   - type: InstantAction
     event: !type:StationAiExtensionActionEvent
       project: CoreOverdrive
@@ -299,9 +287,9 @@
   id: ADTActionAiComputeBank
   components:
   - type: Sprite
-    sprite: ADT/Interface/Actions/station_ai.rsi
+    sprite: Objects/Misc/stock_parts.rsi
     layers:
-    - state: compute_bank
+    - state: hdd2
   - type: InstantAction
     event: !type:StationAiExtensionActionEvent
       project: ComputeBank
@@ -311,9 +299,9 @@
   id: ADTActionAiLawHistory
   components:
   - type: Sprite
-    sprite: ADT/Interface/Actions/station_ai.rsi
+    sprite: Interface/Actions/actions_ai.rsi
     layers:
-    - state: law_history
+    - state: state_laws
   - type: InstantAction
     event: !type:StationAiExtensionActionEvent
       project: LawHistory
@@ -323,9 +311,9 @@
   id: ADTActionAiCameraSpeech
   components:
   - type: Sprite
-    sprite: ADT/Interface/Actions/station_ai.rsi
+    sprite: Interface/Actions/actions_ai.rsi
     layers:
-    - state: camera_speech
+    - state: comms_console
   - type: WorldTargetAction
     event: !type:StationAiExtensionWorldEvent
       project: CameraSpeech
@@ -336,9 +324,9 @@
   id: ADTActionAiDormancy
   components:
   - type: Sprite
-    sprite: ADT/Interface/Actions/station_ai.rsi
+    sprite: Interface/Actions/actions_ai.rsi
     layers:
-    - state: dormancy
+    - state: ai_core
   - type: InstantAction
     event: !type:StationAiExtensionActionEvent
       project: Dormancy
@@ -348,9 +336,9 @@
   id: ADTActionAiEmergencyLighting
   components:
   - type: Sprite
-    sprite: ADT/Interface/Actions/station_ai.rsi
+    sprite: Interface/Actions/actions_ai.rsi
     layers:
-    - state: emergency_lighting
+    - state: camera_light
   - type: WorldTargetAction
     event: !type:StationAiExtensionWorldEvent
       project: EmergencyLighting
@@ -360,9 +348,9 @@
   id: ADTActionAiDispatchBot
   components:
   - type: Sprite
-    sprite: ADT/Interface/Actions/station_ai.rsi
+    sprite: Interface/Actions/actions_borg.rsi
     layers:
-    - state: dispatch_bot
+    - state: xenoborg-control-computer
   - type: WorldTargetAction
     event: !type:StationAiExtensionWorldEvent
       project: DispatchBot
@@ -372,9 +360,9 @@
   id: ADTActionAiMedicalWatch
   components:
   - type: Sprite
-    sprite: ADT/Interface/Actions/station_ai.rsi
+    sprite: Interface/Actions/actions_ai.rsi
     layers:
-    - state: medical_watch
+    - state: crew_monitor
   - type: EntityTargetAction
     event: !type:StationAiExtensionTargetEvent
       project: MedicalWatch
