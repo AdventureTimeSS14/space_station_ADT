@@ -1,5 +1,6 @@
 using Robust.Shared.Map;
 using Robust.Shared.Serialization;
+using Robust.Shared.Timing; // ADT-Tweak
 
 namespace Content.Shared.Weapons.Ranged.Events;
 
@@ -29,4 +30,6 @@ public sealed class RequestShootEvent : EntityEventArgs
     /// If true, the gun will continue firing until a stop event is sent from the client.
     /// </summary>
     public bool Continuous;
+
+    public GameTick LastRealTick; // ADT-Tweak
 }

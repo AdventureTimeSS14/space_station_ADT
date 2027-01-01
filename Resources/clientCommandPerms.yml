@@ -87,7 +87,12 @@
     - toggledecals
     - showwallmounts
     - showaccessreaders
-    - fuckrules # ADT-Tweak
+    # ADT-Tweak start
+    - fuckrules
+    - "areas:save"
+    - "areas:load"
+    - showareas
+    # ADT-Tweak end
 
 - Flags: QUERY
   Commands:

@@ -412,6 +412,7 @@ public abstract partial class SharedGunSystem : EntitySystem
             }
             gun.Comp.BurstActivated = false;
             gun.Comp.BurstShotsCount = 0;
+            DirtyBurst(gun); // ADT-Tweak
             gun.Comp.NextFire = TimeSpan.FromSeconds(Math.Max(lastFire.TotalSeconds + SafetyNextFire, gun.Comp.NextFire.TotalSeconds));
             return false;
         }
@@ -441,6 +442,7 @@ public abstract partial class SharedGunSystem : EntitySystem
 
             gun.Comp.BurstActivated = false;
             gun.Comp.BurstShotsCount = 0;
+            DirtyBurst(gun); // ADT-Tweak
             gun.Comp.NextFire += TimeSpan.FromSeconds(gun.Comp.BurstCooldown);
 
             // Play empty gun sounds if relevant
@@ -473,6 +475,7 @@ public abstract partial class SharedGunSystem : EntitySystem
                 gun.Comp.BurstActivated = false;
                 gun.Comp.BurstShotsCount = 0;
             }
+            DirtyBurst(gun); // ADT-Tweak
         }
         var shotEv = new GunShotEvent(user, ev.Ammo, fromCoordinates, toCoordinates.Value); // ADT TWEAK
         RaiseLocalEvent(gun, ref shotEv); //ADT tweak
@@ -736,6 +739,7 @@ public abstract partial class SharedGunSystem : EntitySystem
         // ADT-Tweak start BSA, Adventure Space MIT
         public List<(NetCoordinates coordinates, Angle angle, SpriteSpecifier Sprite, float Distance)> Sprites = new();
         public float Lifetime;
+        public Content.Shared.ADT.Weapons.Ranged.Prediction.ADTGunShotId? Shot;
         // ADT-Tweak end BSA, Adventure Space MIT
     }
 
