@@ -163,3 +163,16 @@
   sprites:
   - sprite: ADT/Mobs/Customization/Drask/Body.rsi
     state: tentacles_many
+
+- type: marking
+  id: ADTEyeGlowDrask
+  bodyPart: Eyes
+  groupWhitelist: [Drask]
+  coloring:
+    default:
+      type:
+        !type:EyeColoring
+  sprites:
+  - sprite: ADT/Mobs/Species/Drask/parts.rsi
+    state: eyes
+  shader: unshaded

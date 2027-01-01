@@ -4,6 +4,7 @@ using Content.Shared.Actions;
 using Content.Shared.Popups;
 using Content.Shared.ADT.Actions.Events;
 using Content.Shared.ADT.Chat;
+using Content.Shared.ADT.PAI.Components;
 
 namespace Content.Shared.Speech.EntitySystems;
 
@@ -39,7 +40,7 @@ public sealed partial class EmotesMenuSystem : EntitySystem
         if (!ProtoMan.Resolve(msg.ProtoId, out var proto) || proto.ChatTriggers.Count == 0)
             return;
 
-        _chat.TryEmoteWithChat(player.Value, msg.ProtoId);
+        _chat.TryEmoteWithChat(GetEmoteSource(player.Value), msg.ProtoId); // ADT-Tweak
     }
 
     // ADT-Tweak-Start
@@ -85,7 +86,15 @@ public sealed partial class EmotesMenuSystem : EntitySystem
         if (ev.ProtoId.Id.Length == 0)
             return;
 
-        ev.Handled = _chat.TryEmoteWithChat(ev.Performer, ev.ProtoId);
+        ev.Handled = _chat.TryEmoteWithChat(GetEmoteSource(ev.Performer), ev.ProtoId);
+    }
+
+    private EntityUid GetEmoteSource(EntityUid player)
+    {
+        if (TryComp<ADTPaiProjectorComponent>(player, out var projector) && projector.Hologram is { } hologram && Exists(hologram))
+            return hologram;
+
+        return player;
     }
     // ADT-Tweak-End
 }

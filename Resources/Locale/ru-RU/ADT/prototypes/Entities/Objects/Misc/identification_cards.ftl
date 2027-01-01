@@ -7,6 +7,9 @@ ent-MagistratIDCard = ID Магистрата
 ent-ADTPathologistIDCard = ID карта патологоанатома
     .desc = { ent-IDCardStandard.desc }
 
+ent-ADTCoronerIDCard = ID карта коронера
+    .desc = { ent-ADTPathologistIDCard.desc }
+
 ent-ADTRoboticistIDCard = ID карта робототехника
     .desc = { ent-IDCardStandard.desc }
 
