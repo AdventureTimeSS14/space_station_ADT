@@ -45,7 +45,7 @@ public sealed partial class CustomEmotesWindow : FancyWindow
 
         var conflicts = CustomEmoteParser.FindConflicts(emotes, replacements);
         var valid = CustomEmoteParser.Parse(emotes, conflicts).Count;
-        var validReplacements = CustomEmoteParser.ParseReplacements(replacements, conflicts).Count;
+        var validReplacements = CustomEmoteParser.BuildReplacements(replacements, conflicts).Values.Count;
         var bad = CustomEmoteParser.CountInvalidLines(emotes)
             + CustomEmoteParser.CountInvalidLines(replacements)
             + CustomEmoteParser.CountConflictLines(emotes, conflicts)

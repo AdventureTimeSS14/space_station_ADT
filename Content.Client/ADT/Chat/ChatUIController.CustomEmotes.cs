@@ -23,7 +23,9 @@ public sealed partial class ChatUIController
 
     private List<(Regex Regex, string Value)> _customEmotes = new();
 
-    private List<(Regex Regex, string Value)> _customReplacements = new();
+    private Regex? _replacementRegex;
+
+    private Dictionary<string, string> _replacementValues = new();
 
     private string _customEmotesRaw = string.Empty;
 
@@ -41,7 +43,7 @@ public sealed partial class ChatUIController
     {
         var conflicts = CustomEmoteParser.FindConflicts(_customEmotesRaw, _customReplacementsRaw);
         _customEmotes = CustomEmoteParser.Parse(_customEmotesRaw, conflicts);
-        _customReplacements = CustomEmoteParser.ParseReplacements(_customReplacementsRaw, conflicts);
+        (_replacementRegex, _replacementValues) = CustomEmoteParser.BuildReplacements(_customReplacementsRaw, conflicts);
     }
 
     public bool UpdateCustomEmotes(string newEmotes, string newReplacements)
@@ -78,17 +80,16 @@ public sealed partial class ChatUIController
         _customEmotesWindow.OpenCentered();
     }
 
-    private bool ApplyCustomReplacements(ChatSelectChannel channel, ref string text)
+    private string ApplyCustomReplacements(ChatSelectChannel channel, string text)
     {
-        if (_customReplacements.Count == 0 || (channel & ReplacementChannels) == 0)
-            return true;
+        if (_replacementRegex is null || (channel & ReplacementChannels) == 0)
+            return text;
 
-        return CustomEmoteParser.TryApplyReplacements(
-            _customReplacements,
+        return CustomEmoteParser.ApplyReplacements(
+            _replacementRegex,
+            _replacementValues,
             text,
-            CustomEmoteParser.BodyStart(channel, text),
-            MaxMessageLength,
-            out text);
+            CustomEmoteParser.BodyStart(channel, text));
     }
 
     private bool TrySendCustomEmote(ChatBox box, ChatSelectChannel channel, string text)

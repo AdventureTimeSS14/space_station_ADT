@@ -769,7 +769,9 @@ public sealed partial class ChatUIController : UIController
         }
 
         // ADT-Tweak-Start
-        if (!ApplyCustomReplacements(prefixChannel == 0 ? channel : prefixChannel, ref text))
+        text = ApplyCustomReplacements(prefixChannel == 0 ? channel : prefixChannel, text);
+
+        if (text.Length > MaxMessageLength)
         {
             box.AddLine(
                 Loc.GetString("chat-manager-max-message-length", ("maxMessageLength", MaxMessageLength)),
