@@ -100,3 +100,6 @@ marking-ADTScarsVoxClawTorso-claw_torso = Шрам от когтя
 marking-ADTScarsVoxClawTorso = Шрам от когтя
 marking-ADTVoxFootSpinesLeft = Вокс, шипы на стопе (Левая)
 marking-ADTVoxFootSpinesRight = Вокс, шипы на стопе (Правая)
+
+marking-ADTEyeGlowVox = { marking-ADTEyeGlow }
+marking-ADTEyeGlowVox-eyes = { marking-ADTEyeGlow }

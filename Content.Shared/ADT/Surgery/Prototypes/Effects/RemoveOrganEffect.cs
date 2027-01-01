@@ -1,3 +1,4 @@
+using Content.Shared.ADT.Body.OrganHealth;
 using Content.Shared.Body;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization;
@@ -13,6 +14,12 @@ public sealed partial class RemoveOrganEffect : SurgeryStepEffect
     public override void Apply(EntityUid patient, EntityUid? surgeon, EntityUid? usedItem, IEntityManager entityManager)
     {
         var body = entityManager.System<BodySystem>();
+
+        if (entityManager.System<OrganHealthSystem>().TryGetWorstOrgan(patient, OrganId, out var worst))
+        {
+            body.TryRemoveOrgan(worst.Owner);
+            return;
+        }
 
         foreach (var organ in body.EnumerateOrgans<OrganComponent>(patient))
         {

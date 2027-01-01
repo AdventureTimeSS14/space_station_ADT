@@ -1,6 +1,6 @@
 - type: adtDungeonRoom
   id: LavaDungeonPride
-  size: 6, 16
+  size: 7, 39
   tags:
   - LavaDungeon
   legend:
@@ -8,118 +8,416 @@
       tile: Plating
     "b":
       tile: FloorWhiteDiagonalMini
+    "c":
+      tile: FloorAstroIce
+    "d":
+      tile: ADTFloorRedWoodChessBroken
+    "e":
+      tile: PlatingDamaged
+    "f":
+      tile: ADTFloorRedWoodParquetBroken
+    "g":
+      tile: ADTFloorDigitalRed
+    "h":
+      tile: FloorShuttleRed
   tiles:
-  - "aaaaaa"
-  - "aaaaaa"
-  - "aaaaaa"
-  - "abaaab"
-  - "abbabb"
-  - "abbbbb"
-  - "abbbbb"
-  - "abbbbb"
-  - "abbbbb"
-  - "abbbbb"
-  - "abbbbb"
-  - "abbbbb"
-  - "abbbbb"
-  - "abbbbb"
-  - "abbbbb"
-  - "aaaaaa"
+  - "aaaaaaa"
+  - "aaaaaaa"
+  - "aaaaaaa"
+  - "abaaaba"
+  - "abbabba"
+  - "abbbbba"
+  - "abbbbba"
+  - "abbbbba"
+  - "abbbbba"
+  - "abbbbba"
+  - "abbbbba"
+  - "abbbbba"
+  - "abbbbba"
+  - "abbbbba"
+  - "abbbbba"
+  - "aaaaaaa"
+  - "accccca"
+  - "accccca"
+  - "accccca"
+  - "accccca"
+  - "accccca"
+  - "accccca"
+  - "accccca"
+  - "accccca"
+  - "accccca"
+  - "accccca"
+  - "aaaaaaa"
+  - "adddeea"
+  - "addeeea"
+  - "addeeea"
+  - "addeefa"
+  - "adegefa"
+  - "addeffa"
+  - "adddffa"
+  - "agddefa"
+  - "ageeeea"
+  - "aeeeeea"
+  - "ahhhhha"
+  - "aaaaaaa"
   entities:
   - proto: ADTSoundGenGhostSingAmbient
     positions:
-    - 2.5,3.5
-    - 4.5,5.5
+    - 2.5,26.5
+    - 4.5,28.5
   - proto: ADTSoundGenLaugh
     rot: 3.141592653589793 rad
     positions:
-    - 3.5,7.5
-    - 5.5,11.5
+    - 3.5,30.5
+    - 5.5,34.5
   - proto: ADTSoundGenLaugh2
     rot: 3.141592653589793 rad
     positions:
-    - 2.5,9.5
-    - 1.5,11.5
+    - 2.5,32.5
+    - 1.5,34.5
   - proto: AlwaysPoweredlightBlue
     rot: -1.5707963267948966 rad
     positions:
-    - 5.5,7.5
-    - 5.5,10.5
-    - 5.5,1.5
-    - 5.5,4.5
+    - 5.5,30.5
+    - 5.5,33.5
+    - 5.5,24.5
+    - 5.5,27.5
   - proto: AlwaysPoweredlightBlue
     rot: 1.5707963267948966 rad
     positions:
-    - 1.5,4.5
-    - 1.5,7.5
-    - 1.5,10.5
-    - 1.5,1.5
+    - 1.5,27.5
+    - 1.5,30.5
+    - 1.5,33.5
+    - 1.5,24.5
   - proto: FloorLavaEntity
     rot: 3.141592653589793 rad
     positions:
-    - 1.5,15.5
-    - 0.5,15.5
-    - 0.5,14.5
-    - 5.5,15.5
+    - 1.5,38.5
+    - 0.5,38.5
+    - 0.5,37.5
+    - 5.5,38.5
   - proto: Mirror
     rot: 1.5707963267948966 rad
     positions:
-    - 0.5,1.5
-    - 0.5,2.5
-    - 0.5,3.5
-    - 0.5,4.5
-    - 0.5,5.5
-    - 0.5,6.5
-    - 0.5,7.5
-    - 0.5,8.5
-    - 0.5,9.5
-    - 0.5,10.5
-    - 0.5,11.5
-    - 0.5,12.5
+    - 0.5,24.5
+    - 0.5,25.5
+    - 0.5,26.5
+    - 0.5,27.5
+    - 0.5,28.5
+    - 0.5,29.5
+    - 0.5,30.5
+    - 0.5,31.5
+    - 0.5,32.5
+    - 0.5,33.5
+    - 0.5,34.5
+    - 0.5,35.5
   - proto: Mirror
     positions:
-    - 3.5,11.5
+    - 3.5,34.5
   - proto: MirrorShield
     positions:
-    - 3.4958,10.607
+    - 3.4958,33.607
   - proto: SilverDoor
     positions:
-    - 3.5,0.5
+    - 3.5,23.5
   - proto: WallDiamond
     rot: 3.141592653589793 rad
     positions:
+    - 0.5,31.5
+    - 0.5,29.5
+    - 0.5,28.5
+    - 0.5,27.5
+    - 0.5,25.5
+    - 0.5,23.5
+    - 0.5,24.5
+    - 0.5,26.5
+    - 0.5,30.5
+    - 2.5,23.5
+    - 1.5,23.5
+    - 5.5,23.5
+    - 4.5,23.5
+    - 0.5,32.5
+    - 0.5,33.5
+    - 5.5,36.5
+    - 4.5,36.5
+    - 4.5,35.5
+    - 3.5,35.5
+    - 3.5,34.5
+    - 2.5,35.5
+    - 2.5,36.5
+    - 1.5,36.5
+    - 0.5,36.5
+    - 0.5,35.5
+    - 0.5,34.5
+    - 3.5,36.5
+    - 2.5,37.5
+    - 3.5,37.5
+    - 4.5,37.5
+    - 3.5,38.5
+    - 1.5,37.5
+    - 2.5,38.5
+    - 4.5,38.5
+    - 5.5,37.5
+  - proto: ADTFoodFrozenSundae
+    positions:
+    - 1.4142,18.0591
+    - 2.1408,20.1216
+  - proto: ADTNarsieRuneRed
+    rot: -1.5707963267948966 rad
+    positions:
+    - 3.5,7.5
+  - proto: ADTSofaRedLeftSide
+    rot: -1.5707963267948966 rad
+    positions:
+    - 5.5,8.5
+  - proto: ADTSofaRedMiddle
+    rot: -1.5707963267948966 rad
+    positions:
+    - 5.5,7.5
+  - proto: ADTSofaRedRightSide
+    rot: -1.5707963267948966 rad
+    positions:
+    - 5.5,6.5
+  - proto: ADTSoundGenLaugh
+    rot: 3.141592653589793 rad
+    positions:
+    - 3.5,21.5
+  - proto: ADTSoundGenWomanLaugh
+    rot: 3.141592653589793 rad
+    positions:
+    - 2.5,15.5
+    - 4.5,18.5
+    - 1.5,20.5
+  - proto: ADTSpawnAbomination
+    rot: -1.5707963267948966 rad
+    positions:
+    - 5.5,2.5
+    - 5.5,5.5
+  - proto: ADTSpawnAbomination
+    positions:
+    - 2.5,5.5
+    - 4.5,9.5
+    - 1.5,11.5
+  - proto: ADTmarbleManDamage
+    rot: -1.5707963267948966 rad
+    positions:
+    - 5.5,22.5
+    - 5.5,21.5
+    - 5.5,20.5
+    - 5.5,19.5
+    - 5.5,18.5
+    - 5.5,17.5
+    - 5.5,16.5
+    - 5.5,15.5
+    - 5.5,14.5
+    - 5.5,13.5
+  - proto: ADTmarbleManDamage
+    rot: 1.5707963267948966 rad
+    positions:
+    - 1.5,13.5
+    - 1.5,14.5
+    - 1.5,15.5
+    - 1.5,16.5
+    - 1.5,17.5
+    - 1.5,18.5
+    - 1.5,19.5
+    - 1.5,20.5
+    - 1.5,21.5
+    - 1.5,22.5
+  - proto: ADTmarbleManDamage
+    positions:
+    - 2.5,22.5
+    - 4.5,22.5
+  - proto: AltarConvertRed
+    rot: -1.5707963267948966 rad
+    positions:
+    - 2.5,11.5
+    - 4.5,11.5
+  - proto: AlwaysPoweredLightExterior
+    rot: -1.5707963267948966 rad
+    positions:
+    - 5.5,21.5
+    - 5.5,14.5
+  - proto: AlwaysPoweredLightExterior
+    rot: 1.5707963267948966 rad
+    positions:
+    - 1.5,21.5
+    - 1.5,14.5
+  - proto: CandleRedInfinite
+    rot: 1.5707963267948966 rad
+    positions:
+    - 2.9007,6.3121
+    - 2.0804,7.6949
+    - 3.2757,8.7965
+    - 4.7757,8.1402
+    - 4.471,6.6168
+  - proto: CrystalGrey
+    rot: -1.5707963267948966 rad
+    positions:
+    - 4.5,4.5
+    - 1.5,8.5
+    - 5.5,11.5
+    - 1.5,2.5
+  - proto: FloorLavaEntity
+    rot: 1.5707963267948966 rad
+    positions:
+    - 0.5,0.5
+    - 6.5,0.5
+    - 5.5,0.5
+    - 4.5,0.5
+    - 2.5,0.5
+    - 1.5,0.5
+  - proto: FloorLavaEntity
+    rot: 3.141592653589793 rad
+    positions:
+    - 6.5,38.5
+    - 6.5,37.5
+  - proto: FoodFrozenFreezy
+    positions:
+    - 2.0002,21.8904
+    - 4.4142,19.8982
+    - 2.258,16.7107
+    - 4.6252,14.5904
+  - proto: FoodFrozenPopsicleJumbo
+    positions:
+    - 4.9299,21.7388
+  - proto: FoodFrozenSandwich
+    positions:
+    - 4.5549,18.4106
+  - proto: FoodFrozenSandwichStrawberry
+    positions:
+    - 3.5236,15.8325
+  - proto: FoodPieFrosty
+    positions:
+    - 1.5549,14.3091
+    - 5.4924,17.4028
+  - proto: FoodPieFrostySlice
+    positions:
+    - 1.7424,18.7622
+    - 4.6955,20.9419
+  - proto: Mirror
+    rot: -1.5707963267948966 rad
+    positions:
+    - 6.5,35.5
+    - 6.5,34.5
+    - 6.5,33.5
+    - 6.5,32.5
+    - 6.5,31.5
+    - 6.5,30.5
+    - 6.5,29.5
+    - 6.5,28.5
+    - 6.5,27.5
+    - 6.5,26.5
+    - 6.5,25.5
+    - 6.5,24.5
+  - proto: PuddleBlood
+    rot: -1.5707963267948966 rad
+    positions:
+    - 3.5,7.5
+    - 1.5,10.5
+  - proto: PuddleBlood
+    rot: 1.5707963267948966 rad
+    positions:
+    - 5.5,2.5
+  - proto: PuddleBlood
+    rot: 3.141592653589793 rad
+    positions:
+    - 1.5,3.5
+  - proto: PuddleBloodSmall
+    rot: -1.5707963267948966 rad
+    positions:
+    - 4.5,4.5
+  - proto: PuddleBloodSmall
+    rot: 1.5707963267948966 rad
+    positions:
+    - 5.5,7.5
+  - proto: SilverDoor
+    rot: 3.141592653589793 rad
+    positions:
+    - 3.5,12.5
+    - 3.5,1.5
+  - proto: SpawnMobWatcherIcewing
+    positions:
+    - 1.5,18.5
+    - 5.5,21.5
+    - 5.5,15.5
+    - 1.5,13.5
+  - proto: TableFancyRed
+    rot: 1.5707963267948966 rad
+    positions:
+    - 5.5,5.5
+    - 5.5,3.5
+    - 5.5,4.5
+    - 5.5,2.5
+    - 4.5,2.5
+  - proto: WallDiamond
+    rot: 3.141592653589793 rad
+    positions:
+    - 6.5,23.5
+    - 6.5,24.5
+    - 6.5,26.5
+    - 6.5,28.5
+    - 6.5,29.5
+    - 6.5,30.5
+    - 6.5,31.5
+    - 6.5,32.5
+    - 6.5,25.5
+    - 6.5,27.5
+    - 6.5,33.5
+    - 6.5,34.5
+    - 6.5,35.5
+    - 6.5,36.5
+  - proto: WallDiamond
+    positions:
+    - 0.5,21.5
+    - 0.5,22.5
+    - 0.5,20.5
+    - 0.5,19.5
+    - 0.5,18.5
+    - 0.5,17.5
+    - 0.5,16.5
+    - 0.5,15.5
+    - 0.5,14.5
+    - 0.5,13.5
+    - 6.5,13.5
+    - 6.5,19.5
+    - 6.5,22.5
+    - 6.5,21.5
+    - 6.5,20.5
+    - 6.5,18.5
+    - 6.5,17.5
+    - 6.5,16.5
+    - 6.5,15.5
+    - 6.5,14.5
+    - 0.5,12.5
+    - 1.5,12.5
+    - 2.5,12.5
+    - 4.5,12.5
+    - 5.5,12.5
+    - 6.5,12.5
+    - 0.5,11.5
+    - 0.5,10.5
+    - 0.5,9.5
     - 0.5,8.5
+    - 0.5,7.5
     - 0.5,6.5
     - 0.5,5.5
     - 0.5,4.5
-    - 0.5,2.5
-    - 0.5,0.5
-    - 0.5,1.5
     - 0.5,3.5
-    - 0.5,7.5
-    - 2.5,0.5
-    - 1.5,0.5
-    - 5.5,0.5
-    - 4.5,0.5
-    - 0.5,9.5
-    - 0.5,10.5
-    - 5.5,13.5
-    - 4.5,13.5
-    - 4.5,12.5
-    - 3.5,12.5
-    - 3.5,11.5
-    - 2.5,12.5
-    - 2.5,13.5
-    - 1.5,13.5
-    - 0.5,13.5
-    - 0.5,12.5
-    - 0.5,11.5
-    - 3.5,13.5
-    - 2.5,14.5
-    - 3.5,14.5
-    - 4.5,14.5
-    - 3.5,15.5
-    - 1.5,14.5
-    - 2.5,15.5
-    - 4.5,15.5
-    - 5.5,14.5
+    - 0.5,2.5
+    - 0.5,1.5
+    - 6.5,2.5
+    - 6.5,1.5
+    - 6.5,11.5
+    - 6.5,10.5
+    - 6.5,9.5
+    - 6.5,8.5
+    - 6.5,7.5
+    - 6.5,6.5
+    - 6.5,5.5
+    - 6.5,4.5
+    - 6.5,3.5
+    - 5.5,1.5
+    - 4.5,1.5
+    - 1.5,1.5
+    - 2.5,1.5

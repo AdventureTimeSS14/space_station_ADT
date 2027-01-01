@@ -10,8 +10,10 @@ using Content.Shared.Body.Components;
 using Content.Shared.Chat;
 using Content.Shared.Chat.Prototypes;
 using Content.Shared.Damage;
+using Content.Shared.Damage.Prototypes;
 using Content.Shared.Damage.Systems;
 using Content.Shared.Eye.Blinding.Systems;
+using Content.Shared.FixedPoint;
 using Content.Shared.Jittering;
 using Content.Shared.Medical;
 using Content.Shared.Mobs.Components;
@@ -26,7 +28,7 @@ using Robust.Shared.Timing;
 
 namespace Content.Server.ADT.Body;
 
-public sealed class OrganFunctionsSystem : EntitySystem
+public sealed partial class OrganFunctionsSystem : EntitySystem
 {
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private IRobustRandom _random = default!;
@@ -73,22 +75,12 @@ public sealed class OrganFunctionsSystem : EntitySystem
     private const float DamagedStomachVomitChance = 0.02f;
     private const float DamagedEarsRingingChance = 0.04f;
     private const float EarsRingingSeverity = 2.5f;
-    private const float LiverVomitChance = 0.15f;
-    private const float LiverCollateralDamage = 0.6f;
-    private static readonly TimeSpan LiverVomitingStage = TimeSpan.FromSeconds(60);
-    private static readonly TimeSpan LiverCollateralStage = TimeSpan.FromSeconds(120);
-    private static readonly TimeSpan LiverCriticalStage = TimeSpan.FromSeconds(180);
 
-    private static readonly ProtoId<OrganCategoryPrototype>[] LiverCollateralOrgans = { "Heart", "Lungs", "Stomach", "Eyes", "Ears" };
+    private static readonly ProtoId<DamageTypePrototype> PoisonType = "Poison";
 
     private static readonly DamageSpecifier ArrhythmiaDamage = Asphyxiation(1);
     private static readonly DamageSpecifier HeartAttackDamage = Asphyxiation(3);
     private static readonly DamageSpecifier HeartStoppedDamage = Asphyxiation(8);
-    private static readonly DamageSpecifier DamagedLiverDamage = Poison(0.6f);
-    private static readonly DamageSpecifier FailingLiverDamage = Poison(2);
-    private static readonly DamageSpecifier CriticalLiverDamage = Poison(3);
-    private static readonly DamageSpecifier DamagedKidneysDamage = Poison(0.4f);
-    private static readonly DamageSpecifier FailingKidneysDamage = Poison(1);
 
     public override void Initialize()
     {
@@ -111,16 +103,53 @@ public sealed class OrganFunctionsSystem : EntitySystem
         EnsureComp<OrganTraumaComponent>(args.Target);
 
         var functions = EnsureComp<OrganFunctionsComponent>(args.Target);
-        if (CompOrNull<OrganComponent>(ent)?.Category is { } category)
-            functions.ExpectedCategories.Add(category);
-
         functions.NextUpdate = _timing.CurTime;
+
+        if (HasComp<OrganTraitsComponent>(ent))
+            RefreshTraits(args.Target);
+
+        if (CompOrNull<OrganComponent>(ent)?.Category is not { } category)
+            return;
+
+        functions.ExpectedCategories.Add(category);
+        OnClusterChanged(args.Target, category);
     }
 
     private void OnOrganRemoved(Entity<OrganHealthComponent> ent, ref OrganGotRemovedEvent args)
     {
-        if (TryComp<OrganFunctionsComponent>(args.Target, out var functions))
-            functions.NextUpdate = _timing.CurTime;
+        if (!TryComp<OrganFunctionsComponent>(args.Target, out var functions))
+            return;
+
+        functions.NextUpdate = _timing.CurTime;
+
+        if (!TerminatingOrDeleted(ent))
+            RemComp<ADTIdleMetabolizerComponent>(ent);
+
+        if (HasComp<OrganTraitsComponent>(ent))
+            RefreshTraits(args.Target);
+
+        if (CompOrNull<OrganComponent>(ent)?.Category is not { } category)
+            return;
+
+        ForgetForeignOrgan((args.Target, functions), category);
+        OnClusterChanged(args.Target, category);
+    }
+
+    private void ForgetForeignOrgan(Entity<OrganFunctionsComponent> body, ProtoId<OrganCategoryPrototype> category)
+    {
+        if (!TryComp<InitialBodyComponent>(body, out var initialBody))
+            return;
+
+        var initialOrgans = initialBody.Organs;
+        if (initialOrgans.ContainsKey(category) || _organHealth.TryGetOrgan(body, category, out _))
+            return;
+
+        body.Comp.ExpectedCategories.Remove(category);
+
+        if (category == Heart)
+            body.Comp.HeartAttackStart = null;
+        else if (category == Liver)
+            body.Comp.LiverDamagedTime = TimeSpan.Zero;
     }
 
     private void OnStageChanged(Entity<OrganHealthComponent> ent, ref OrganStageChangedEvent args)
@@ -173,7 +202,7 @@ public sealed class OrganFunctionsSystem : EntitySystem
         if (hasHeart)
         {
             var strain = ent.Comp.DefibrillatorZaps.Count % DefibrillatorStrainPeriod == 0;
-            _organHealth.ChangeDamage((heart.Owner, heart.Comp), strain ? DefibrillatorStrainDamage : DefibrillatorZapDamage);
+            _organHealth.ChangeDamage(ent, Heart, strain ? DefibrillatorStrainDamage : DefibrillatorZapDamage);
         }
 
         if (ent.Comp.HeartAttackStart == null || !hasHeart || heart.Comp.Stage == OrganStage.Failing)
@@ -188,6 +217,8 @@ public sealed class OrganFunctionsSystem : EntitySystem
         base.Update(frameTime);
 
         var now = _timing.CurTime;
+        UpdateHeartClusters(now);
+
         var query = EntityQueryEnumerator<OrganFunctionsComponent>();
         while (query.MoveNext(out var uid, out var comp))
         {
@@ -203,13 +234,11 @@ public sealed class OrganFunctionsSystem : EntitySystem
             UpdateSenses((uid, comp));
 
             if (!alive)
-            {
-                comp.LiverFailingSince = null;
                 continue;
-            }
 
             UpdateHeart((uid, comp), now);
-            UpdateFiltration(uid, comp);
+            UpdateLiver(uid, comp);
+            UpdateKidneys(uid, comp);
             UpdateStomach(uid, comp);
             UpdateEars(uid, comp);
             UpdateLungs(uid, comp);
@@ -318,47 +347,99 @@ public sealed class OrganFunctionsSystem : EntitySystem
         _damageable.TryChangeDamage(ent.Owner, damage, ignoreResistances: true, interruptsDoAfters: false);
     }
 
-    private void UpdateFiltration(EntityUid body, OrganFunctionsComponent comp)
+    private void UpdateLiver(EntityUid body, OrganFunctionsComponent comp)
     {
-        var liverStage = GetCategoryStage(body, comp, Liver);
-        var liver = liverStage switch
+        if (!comp.ExpectedCategories.Contains(Liver))
         {
-            OrganStage.Damaged => DamagedLiverDamage,
-            OrganStage.Failing => FailingLiverDamage,
-            _ => null,
-        };
+            if (comp.NaturalDetox)
+                DetoxPoison(body, comp);
 
-        if (liverStage == OrganStage.Failing)
-        {
-            comp.LiverFailingSince ??= _timing.CurTime;
-            var failing = _timing.CurTime - comp.LiverFailingSince.Value;
-
-            if (failing >= LiverCriticalStage)
-                liver = CriticalLiverDamage;
-
-            if (failing >= LiverVomitingStage && _random.Prob(LiverVomitChance))
-                _vomit.Vomit(body);
-
-            if (failing >= LiverCollateralStage)
-                _organHealth.ChangeDamage(body, _random.Pick(LiverCollateralOrgans), LiverCollateralDamage, OrganKind.Organic);
+            return;
         }
+
+        if (!_organHealth.TryGetOrgan(body, Liver, out var liver) || liver.Comp.Stage == OrganStage.Failing)
+        {
+            ChangePoison(body, comp.FailingLiverPoison);
+            return;
+        }
+
+        if (liver.Comp.Kind == OrganKind.Organic && liver.Comp.Stage == OrganStage.Damaged)
+            comp.LiverDamagedTime += comp.UpdateInterval;
         else
+            comp.LiverDamagedTime = TimeSpan.Zero;
+
+        if (comp.LiverDamagedTime >= comp.CirrhosisDelay)
         {
-            comp.LiverFailingSince = null;
+            ChangePoison(body, comp.CirrhosisPoison);
+            _organHealth.ChangeDamage((liver.Owner, liver.Comp), comp.CirrhosisLiverDamage);
+            return;
         }
 
-        if (liver != null)
-            _damageable.TryChangeDamage(body, liver, ignoreResistances: true, interruptsDoAfters: false);
+        DetoxPoison(body, comp);
+    }
 
-        var kidneys = GetCategoryStage(body, comp, Kidneys) switch
+    private void DetoxPoison(EntityUid body, OrganFunctionsComponent comp)
+    {
+        if (HasComp<PendingZombieComponent>(body))
+            return;
+
+        var poison = _damageable.GetAllDamage(body).DamageDict.GetValueOrDefault(PoisonType);
+        if (poison <= FixedPoint2.Zero)
+            return;
+
+        var active = poison >= comp.LiverActiveDetoxThreshold && poison < comp.LiverOverwhelmedThreshold;
+        ChangePoison(body, active ? -comp.LiverActiveDetox : -comp.LiverDetox);
+    }
+
+    private void UpdateKidneys(EntityUid body, OrganFunctionsComponent comp)
+    {
+        if (!comp.ExpectedCategories.Contains(Kidneys))
+            return;
+
+        var multiplier = GetKidneyFailure(body);
+        if (multiplier <= 0f)
+            return;
+
+        var poison = CountKidneyLoad(body, comp) * comp.KidneyPoisonPerReagent * multiplier;
+        if (poison > 0f)
+            ChangePoison(body, Math.Min(poison, comp.KidneyMaxPoison));
+    }
+
+    private float GetKidneyFailure(EntityUid body)
+    {
+        if (!_organHealth.TryGetOrgan(body, Kidneys, out var kidneys) || kidneys.Comp.Stage == OrganStage.Failing)
+            return 1f;
+
+        var health = 1f - kidneys.Comp.Damage / kidneys.Comp.MaxDamage;
+        return health switch
         {
-            OrganStage.Damaged => DamagedKidneysDamage,
-            OrganStage.Failing => FailingKidneysDamage,
-            _ => null,
+            >= 0.75f => 0f,
+            >= 0.5f => 0.05f,
+            >= 0.25f => 0.2f,
+            _ => 0.5f,
         };
+    }
 
-        if (kidneys != null)
-            _damageable.TryChangeDamage(body, kidneys, ignoreResistances: true, interruptsDoAfters: false);
+    private int CountKidneyLoad(EntityUid body, OrganFunctionsComponent comp)
+    {
+        if (!TryComp<BloodstreamComponent>(body, out var blood) || blood.BloodSolution is not { } solution)
+            return 0;
+
+        var count = 0;
+        foreach (var (reagent, _) in solution.Comp.Solution.Contents)
+        {
+            if (comp.KidneySafeReagents.Contains(reagent.Prototype) || OverdoseLiverSystem.IsBloodReagent(blood, reagent.Prototype))
+                continue;
+
+            count++;
+        }
+
+        return count;
+    }
+
+    private void ChangePoison(EntityUid body, float amount)
+    {
+        _damageable.TryChangeDamage(body, Poison(amount), ignoreResistances: true, interruptsDoAfters: false);
     }
 
     private void UpdateStomach(EntityUid body, OrganFunctionsComponent comp)

@@ -93,3 +93,16 @@
   sprites:
   - sprite: ADT/Mobs/Customization/Human/horse.rsi
     state: tail_horse
+
+- type: marking
+  id: ADTEyeGlow
+  bodyPart: Eyes
+  groupWhitelist: [Human, Reptilian, Slime]
+  coloring:
+    default:
+      type:
+        !type:EyeColoring
+  sprites:
+  - sprite: Mobs/Customization/eyes.rsi
+    state: eyes
+  shader: unshaded

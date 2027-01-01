@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Sprited by Inconnu(discord:inconnu1337)",
+  "size": {
+    "x": 17,
+    "y": 13
+  },
+  "states": [
+    {
+      "name": "head"
+    },
+    {
+      "name": "segment"
+    }
+  ]
+}

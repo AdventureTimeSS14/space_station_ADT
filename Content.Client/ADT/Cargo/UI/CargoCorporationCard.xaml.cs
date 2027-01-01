@@ -8,7 +8,6 @@ using Robust.Client.Graphics;
 using Robust.Client.UserInterface.Controls;
 using Robust.Client.UserInterface.XAML;
 using Robust.Shared.Prototypes;
-using Robust.Shared.Utility;
 
 namespace Content.Client.ADT.Cargo.UI;
 
@@ -18,12 +17,16 @@ public sealed partial class CargoCorporationCard : PanelContainer
     private readonly IPrototypeManager _prototypes;
     private readonly SpriteSystem _sprites;
     private readonly Dictionary<ProtoId<CargoProductPrototype>, CargoProductPrototype> _products = new();
-    private readonly Dictionary<ProtoId<CargoProductPrototype>, (BoxContainer Control, ADTCargoProductRow Row)> _rows = new();
+    private readonly Dictionary<ProtoId<CargoProductPrototype>, ADTCargoProductRow> _rows = new();
     private readonly Dictionary<int, (Label Heading, Label Status)> _groups = new();
     private IReadOnlyDictionary<ProtoId<CargoCorporationPrototype>, int> _reputation =
         new Dictionary<ProtoId<CargoCorporationPrototype>, int>();
-    private List<(ProtoId<CargoProductPrototype> Id, int Level)>? _catalogue;
+    private IReadOnlyDictionary<ProtoId<CargoProductPrototype>, int> _costs =
+        new Dictionary<ProtoId<CargoProductPrototype>, int>();
     private IReadOnlySet<string> _completedPromotions = new HashSet<string>();
+    private CargoCorporationPrototype _corporation = default!;
+    private List<(ProtoId<CargoProductPrototype> Id, int Level)>? _builtCatalogue;
+    private int _level;
 
     public event Action<ADTCargoProductRow>? OnProductSelected;
 
@@ -36,7 +39,12 @@ public sealed partial class CargoCorporationCard : PanelContainer
         ReputationProgress.BackgroundStyleBoxOverride = new StyleBoxFlat { BackgroundColor = Palettes.Navy.BackgroundDark };
         ReputationProgress.ForegroundStyleBoxOverride = new StyleBoxFlat { BackgroundColor = Color.FromHex("#62584A") };
         ProgressText.FontColorOverride = Color.FromHex("#F4F7FC");
-        ProductsToggle.OnToggled += args => ProductGroups.Visible = args.Pressed;
+        ProductsToggle.OnToggled += args =>
+        {
+            ProductGroups.Visible = args.Pressed;
+            if (args.Pressed && !Disposed)
+                EnsureProductsBuilt();
+        };
     }
 
     public void UpdateState(
@@ -46,10 +54,13 @@ public sealed partial class CargoCorporationCard : PanelContainer
         IReadOnlyDictionary<ProtoId<CargoProductPrototype>, int> costs,
         IReadOnlySet<string> completedPromotions)
     {
+        _corporation = corporation;
         _reputation = reputation;
+        _costs = costs;
         _completedPromotions = completedPromotions;
         var points = reputation.TryGetValue(corporation.ID, out var current) ? current : corporation.InitialReputation;
         var level = corporation.GetEffectiveLevel(points, completedPromotions);
+        _level = level;
         var maxLevel = corporation.MaxLevel;
         CorporationIcon.Texture = _sprites.Frame0(corporation.Icon);
         CorporationName.Text = Loc.GetString(corporation.Name);
@@ -87,29 +98,41 @@ public sealed partial class CargoCorporationCard : PanelContainer
         Description.Text = Loc.GetString(corporation.Description);
         ProductsToggle.Text = Loc.GetString("adt-cargo-reputation-card-products", ("count", catalogue.Count));
 
+        if (ProductGroups.Visible)
+            EnsureProductsBuilt();
+    }
+
+    private void EnsureProductsBuilt()
+    {
+        var catalogue = _products.Values
+            .OrderBy(product => product.RequiredReputationLevel)
+            .ThenBy(product => product.Name, StringComparer.CurrentCultureIgnoreCase)
+            .ToList();
         var signature = catalogue.Select(product => ((ProtoId<CargoProductPrototype>) product.ID, product.RequiredReputationLevel)).ToList();
-        if (_catalogue == null || !_catalogue.SequenceEqual(signature))
+        if (_builtCatalogue == null || !_builtCatalogue.SequenceEqual(signature))
         {
-            _catalogue = signature;
-            RebuildProducts(catalogue, costs);
+            _builtCatalogue = signature;
+            RebuildProducts(catalogue);
         }
 
+        UpdateProducts();
+        UpdateGroupLabels();
+    }
+
+    private void UpdateGroupLabels()
+    {
         foreach (var (requiredLevel, labels) in _groups)
         {
             labels.Heading.Text = Loc.GetString("adt-cargo-reputation-unlock-level",
-                ("level", requiredLevel), ("reputation", corporation.GetThreshold(requiredLevel)));
+                ("level", requiredLevel), ("reputation", _corporation.GetThreshold(requiredLevel)));
             labels.Heading.ToolTip = labels.Heading.Text;
-            labels.Status.Text = Loc.GetString(level >= requiredLevel
+            labels.Status.Text = Loc.GetString(_level >= requiredLevel
                 ? "adt-cargo-reputation-group-unlocked"
                 : "adt-cargo-reputation-group-locked");
         }
-
-        UpdateProducts(costs);
     }
 
-    private void RebuildProducts(
-        List<CargoProductPrototype> catalogue,
-        IReadOnlyDictionary<ProtoId<CargoProductPrototype>, int> costs)
+    private void RebuildProducts(List<CargoProductPrototype> catalogue)
     {
         ProductGroups.RemoveAllChildren();
         _rows.Clear();
@@ -141,64 +164,32 @@ public sealed partial class CargoCorporationCard : PanelContainer
             foreach (var product in group)
             {
                 ProtoId<CargoProductPrototype> id = product.ID;
-                var cost = costs.TryGetValue(id, out var price) ? price : product.Cost;
-                var control = CargoReputationUi.CreateProductControl(product, cost, _sprites,
-                    CargoReputationUi.GetLockReason(product, _reputation, _prototypes, _completedPromotions), _prototypes, out var row);
+                var cost = _costs.TryGetValue(id, out var price) ? price : product.Cost;
+                var row = CargoReputationUi.CreateProductControl(product, cost, _sprites,
+                    CargoReputationUi.GetLockReason(product, _reputation, _prototypes, _completedPromotions),
+                    _prototypes, _reputation, _completedPromotions);
                 row.MainButton.OnPressed += _ =>
                 {
                     if (!_products.TryGetValue(id, out var currentProduct) ||
                         CargoReputationUi.GetLockReason(currentProduct, _reputation, _prototypes, _completedPromotions) != null)
                         return;
 
-                    row.Product = currentProduct;
                     OnProductSelected?.Invoke(row);
                 };
-                _rows.Add(id, (control, row));
-                ProductGroups.AddChild(control);
+                _rows.Add(id, row);
+                ProductGroups.AddChild(row);
             }
         }
     }
 
-    private void UpdateProducts(IReadOnlyDictionary<ProtoId<CargoProductPrototype>, int> costs)
+    private void UpdateProducts()
     {
-        foreach (var (id, entry) in _rows)
+        foreach (var (id, row) in _rows)
         {
             var product = _products[id];
-            var row = entry.Row;
-            var cost = costs.TryGetValue(id, out var price) ? price : product.Cost;
+            var cost = _costs.TryGetValue(id, out var price) ? price : product.Cost;
             var lockReason = CargoReputationUi.GetLockReason(product, _reputation, _prototypes, _completedPromotions);
-            var reputationText = CargoReputationUi.GetReputationText(product, _reputation, _prototypes, _completedPromotions);
-            var supplierCategory = Loc.GetString("adt-cargo-supply-supplier-category",
-                ("supplier", CargoReputationUi.GetSupplierName(product, _prototypes)),
-                ("category", string.IsNullOrWhiteSpace(product.Category)
-                    ? Loc.GetString("adt-cargo-supply-category-unspecified")
-                    : Loc.GetString(product.Category)));
-            var tooltip = string.Join("\n", new[]
-            {
-                product.Name,
-                product.Description,
-                supplierCategory,
-                CargoReputationUi.GetAccessText(product, _prototypes),
-                reputationText,
-                lockReason,
-            }.Where(text => !string.IsNullOrWhiteSpace(text)));
-
-            row.Product = product;
-            row.ProductName.ToolTip = tooltip;
-            row.SupplierLabel.Text = CargoReputationUi.GetSupplierAbbreviation(product, _prototypes);
-            row.SupplierLabel.ToolTip = CargoReputationUi.GetSupplierName(product, _prototypes);
-            row.PriceLabel.Text = Loc.GetString("cargo-console-menu-points-amount", ("amount", cost));
-            row.MainButton.Disabled = lockReason != null;
-            row.MainButton.ToolTip = lockReason ?? tooltip;
-            row.ReputationText.Text = reputationText;
-            row.ReputationText.ToolTip = reputationText;
-            row.ReputationBadge.Visible = lockReason != null;
-            row.ReputationBadge.ToolTip = lockReason;
-            row.LockReasonText.Visible = lockReason != null;
-            row.LockReasonText.SetMessage(FormattedMessage.FromUnformatted(lockReason ?? string.Empty));
-            row.LockReasonText.ToolTip = lockReason;
-            row.ToolTip = tooltip;
-            entry.Control.ToolTip = tooltip;
+            CargoReputationUi.UpdateProductControl(row, product, cost, lockReason, _prototypes, _reputation, _completedPromotions);
         }
     }
 }

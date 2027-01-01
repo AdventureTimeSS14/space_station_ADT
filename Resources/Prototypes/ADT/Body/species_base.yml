@@ -11,11 +11,19 @@
   components:
   - type: OrganTrauma
     hypoxiaBrainDamage: 0.1
-    poisonThreshold: 60
+    poisonThreshold: 80
     poisonOrganDamage: 0.1
     radiationOrganDamage: 0.1
     overdoseLiverDamage: 0.1
     flashEyesDamage: 0.4
+  - type: ADTOrganImmunity
+    ignoredCategories: [ Brain ]
+    severeDamage:
+      types:
+        Poison: 1
+    failedDamage:
+      types:
+        Poison: 2
   - type: MobState
   - type: OfferItem
   - type: RadiationPopup

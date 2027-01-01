@@ -174,16 +174,17 @@ public sealed partial class SocialInteractionSystem
 
     private void Display(EntityUid user, EntityUid target, string key, bool hidden,
         SoundSpecifier? sound, Func<string, string, string> format, EntityUid? soundSource = null,
-        int? targetRange = null)
+        int? targetRange = null, EntityUid? source = null)
     {
         if (!TryComp<ActorComponent>(user, out var sender))
             return;
 
+        var speaker = source ?? user;
         var rules = Rules;
         var prefix = hidden && rules.HiddenPrefixes.Count != 0 ? Loc.GetString(_random.Pick(rules.HiddenPrefixes)) + " " : string.Empty;
         string TextFor(EntityUid viewer)
         {
-            var from = Identity.Name(user, EntityManager, viewer);
+            var from = Identity.Name(speaker, EntityManager, viewer);
             return prefix + format(from, user == target ? from : Identity.Name(target, EntityManager, viewer));
         }
 
@@ -197,7 +198,7 @@ public sealed partial class SocialInteractionSystem
 
             var plain = viewer == user ? senderText : TextFor(viewer);
             var wrapped = Loc.GetString("adt-social-chat", ("message", FormattedMessage.EscapeText(plain)));
-            _chatManager.ChatMessageToOne(ChatChannel.Emotes, plain, wrapped, user, false,
+            _chatManager.ChatMessageToOne(ChatChannel.Emotes, plain, wrapped, speaker, false,
                 session.Channel, author: sender.PlayerSession.UserId);
         }
 

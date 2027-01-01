@@ -8,6 +8,7 @@ public sealed class SocialPanelEui(SocialInteractionSystem system, EntityUid use
 {
     public readonly EntityUid User = user;
     public readonly EntityUid Target = target;
+    public EntityUid EmoteSource = user;
     public TimeSpan NextRefresh;
     public TimeSpan? ScheduledAt;
     public bool RefreshRequested;

@@ -556,11 +556,15 @@ namespace Content.Client.Options.UI.Tabs
             public KeyControl(KeyRebindTab parent, BoundKeyFunction function)
             {
                 Function = function;
-                var name = new Label
+                var name = new RichTextLabel // ADT-Tweak
                 {
                     Text = Loc.GetString(
                         $"ui-options-function-{CaseConversion.PascalToKebab(function.FunctionName)}"),
                     HorizontalExpand = true,
+                    // ADT-Tweak-Start
+                    MaxWidth = NameMaxWidth,
+                    VerticalAlignment = VAlignment.Center,
+                    // ADT-Tweak-End
                     HorizontalAlignment = HAlignment.Left
                 };
 
@@ -617,7 +621,7 @@ namespace Content.Client.Options.UI.Tabs
 
                 Button.OnKeyBindDown += ButtonOnOnKeyBindDown;
 
-                MinSize = new Vector2(200, 0);
+                MinSize = new Vector2(BindButtonWidth, 0); // ADT-Tweak
             }
 
             protected override void EnteredTree()

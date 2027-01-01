@@ -1,5 +1,6 @@
 using System.Linq;
 using Content.Shared.ADT.Emoting;
+using Content.Shared.ADT.PAI.Components;
 using Content.Shared.Bed.Sleep;
 using Content.Shared.Body;
 using Content.Shared.Emoting;
@@ -60,7 +61,7 @@ public sealed partial class SocialInteractionSystem
     private void ScheduleNextCheck(SocialPanelEui panel)
     {
         panel.NextRefresh = _timing.CurTime + Rules.CheckInterval;
-        if (panel.User != panel.Target)
+        if (panel.User != panel.Target || HasComp<ADTPaiProjectorComponent>(panel.User))
             ScheduleCheck(panel, panel.NextRefresh);
     }
 
@@ -134,7 +135,7 @@ public sealed partial class SocialInteractionSystem
 
     private bool TryRefreshPanel(SocialPanelEui panel)
     {
-        if (!panel.RefreshRequested)
+        if (!panel.RefreshRequested && panel.EmoteSource == GetEmoteSource(panel.User))
             return _interaction.InRangeAndAccessible(panel.User, panel.Target, _panelRange);
 
         panel.RefreshRequested = false;

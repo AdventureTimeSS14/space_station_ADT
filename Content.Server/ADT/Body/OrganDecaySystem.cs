@@ -31,16 +31,16 @@ public sealed class OrganDecaySystem : EntitySystem
         var query = EntityQueryEnumerator<OrganHealthComponent, OrganComponent>();
         while (query.MoveNext(out var uid, out var health, out var organ))
         {
-            if (organ.Body is { } body && !HasComp<RottingComponent>(body))
+            if (organ.Body is { } body && (!HasComp<RottingComponent>(body) || HasComp<EmbalmedComponent>(body)))
                 continue;
 
-            if (health.Kind != OrganKind.Organic || health.DecayRate <= 0f || health.Stage == OrganStage.Failing)
+            if (health.Kind != OrganKind.Organic || health.DecayRate <= 0f || health.Rotten)
                 continue;
 
             if (!CanDecay(uid))
                 continue;
 
-            _organHealth.ChangeDamage((uid, health), health.MaxDamage * health.DecayRate * seconds);
+            _organHealth.Rot((uid, health), health.MaxDamage * health.DecayRate * seconds);
         }
     }
 

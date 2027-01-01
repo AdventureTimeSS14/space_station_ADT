@@ -165,6 +165,11 @@
     minPlayers: 20
   - type: LoadMapRule
     mapPath: /Maps/ADTMaps/Nonstation/nukeplanet_adt.yml # ADT-Tweak
+  # ADT-Tweak-Start
+  - type: AntagSquadRule
+    squad: ADTSquadNukeops
+    leaders: [ NukeopsCommander ]
+  # ADT-Tweak-End
   - type: AntagSelection
     antags:
     - !type:FixedAntagCount
@@ -356,7 +361,7 @@
     minPlayers: 20
     delay:
       min: 600
-      max: 900
+      max: 600 # ADT-Tweak
   - type: ZombieRule
     # ADT-Tweak-Start
     crisisStages:

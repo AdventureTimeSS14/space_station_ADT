@@ -72,6 +72,7 @@
   id: MobDiona
   name: Urist McPlants
   components:
+  - type: AddictionImmune # ADT-Tweak
   - type: ADTBones # ADT-Tweak
     canBreak: false
   # ADT-Tweak start
@@ -88,13 +89,15 @@
   - type: TryCatchBreath
     doAfterTime: 8
   # ADT-Tweak end
-  - type: Respirator
-    damage:
-      types:
-        Asphyxiation: 0.5
-    damageRecovery:
-      types:
-        Asphyxiation: -1.0
+# ADT-Tweak-Start
+#  - type: Respirator
+#    damage:
+#      types:
+#        Asphyxiation: 0.5
+#    damageRecovery:
+#      types:
+#        Asphyxiation: -1.0
+# ADT-Tweak-End
   - type: Satiation
     satiations:
       Hunger:
@@ -297,6 +300,12 @@
   parent: [ OrganBaseLungs, OrganDionaInternal, OrganDionaMetabolizer ]
   id: OrganDionaLungs
   components:
+  # ADT-Tweak-Start
+  - type: OrganTraits
+    breathDamage:
+      types:
+        Asphyxiation: 0.5
+  # ADT-Tweak-End
   - type: Sprite
     layers:
     - state: lungs

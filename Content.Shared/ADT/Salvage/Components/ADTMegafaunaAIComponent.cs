@@ -40,6 +40,9 @@ public sealed partial class ADTMegafaunaAIComponent : Component
     public bool AdjacentOnlyOnGrid;
 
     [DataField]
+    public bool TargetOtherGrids;
+
+    [DataField]
     public bool DecideWhileInactive = true;
 
     [DataField]

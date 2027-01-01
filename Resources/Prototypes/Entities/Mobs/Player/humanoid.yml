@@ -533,6 +533,8 @@
   parent: EventHumanoidCentcomm
   components:
     # ADT-Tweak-Start
+    - type: SquadJoinOnSpawn
+      squad: ADTSquadERT
     - type: ADTVirusImmune
       absolute: true
     - type: ZombieImmune

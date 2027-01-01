@@ -132,6 +132,7 @@ loadout-group-patholog-jumpsuit = Патологоанатом, комбинез
 loadout-group-patholog-outerclothing = Патологоанатом, верхняя одежда
 loadout-group-patholog-shoes = Патологоанатом, обувь
 loadout-group-patholog-backpack = Патологоанатом, рюкзак
+loadout-group-patholog-id-adt = Патологоанатом, ID
 loadout-group-medical-belt-adt = Врач, пояс
 loadout-group-medical-intern-id-adt = Интерн, ID
 # Wildcards
@@ -163,3 +164,4 @@ loadout-group-adt-virologist-jumpsuit = Вирусолог, комбинезон
 loadout-group-adt-virologist-outerclothing = Вирусолог, верхняя одежда
 loadout-group-adt-virologist-backpack = Вирусолог, сумка
 loadout-group-adt-virologist-belt = Вирусолог, пояс
+adt-loadout-painting-whitelist-restriction = Этот предмет доступен только игрокам из вайтлиста рисования.

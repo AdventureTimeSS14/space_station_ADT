@@ -333,7 +333,10 @@ public sealed partial class RevenantSystem
                 continue;
 
             //randomly opens some lockers and such.
-            _entityStorage.OpenStorage(ent, args.Performer);
+            // ADT-Tweak-Start
+            if (HasComp<EntityStorageComponent>(ent))
+                _entityStorage.OpenStorage(ent, args.Performer);
+            // ADT-Tweak-End
 
             //chucks shit
             if (_itemQuery.HasComp(ent) &&

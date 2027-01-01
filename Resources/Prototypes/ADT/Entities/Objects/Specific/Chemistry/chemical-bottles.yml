@@ -281,6 +281,19 @@
       - ReagentId: ADTFormalin
         Quantity: 15
 
+- type: entity
+  id: ADTFormaldehydeBottle
+  name: formaldehyde bottle
+  parent: ADTGlassBottle
+  description: A small bottle with formaldehyde.
+  components:
+  - type: Solution
+    solution:
+      maxVol: 30
+      reagents:
+      - ReagentId: ADTFormaldehyde
+        Quantity: 30
+
 #стеклянные обычные
 - type: entity
   id: ADTObjectsSpecificArithrazineChemistryBottle
@@ -496,4 +509,16 @@
       maxVol: 30
       reagents:
       - ReagentId: ADTSilverSulfadiazinePatch
+        Quantity: 30
+
+- type: entity
+  id: ADTHominizineChemistryBottle
+  name: hominizine bottle
+  parent: BaseChemistryEmptyBottle
+  components:
+  - type: Solution
+    solution:
+      maxVol: 30
+      reagents:
+      - ReagentId: ADTHominizine
         Quantity: 30

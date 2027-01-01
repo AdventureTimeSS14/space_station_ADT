@@ -1,6 +1,7 @@
 using System.Linq;
 using System.Numerics;
 using Content.Client.ADT.Physics;
+using Content.IntegrationTests.Fixtures;
 using Content.IntegrationTests.Pair;
 using Content.Shared.ADT.CCVar;
 using Content.Shared.Mind;
@@ -21,7 +22,7 @@ using Robust.Shared.Physics.Systems;
 namespace Content.IntegrationTests.Tests.ADT.Physics;
 
 [TestFixture]
-public sealed class ContactCullingTest
+public sealed class ContactCullingTest : GameTest
 {
     private const int TestLayer = 1 << 30;
 
@@ -79,7 +80,7 @@ public sealed class ContactCullingTest
     [Test]
     public async Task UnpredictedPairIsCulledOnlyOnClient()
     {
-        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Connected = true });
+        var pair = Pair;
         await SetCulling(pair, true);
         var (a, b, _) = await SpawnOverlappingPair(pair);
 
@@ -89,14 +90,12 @@ public sealed class ContactCullingTest
             Assert.That(ClientContact(pair, a, b), Is.False);
             Assert.That(pair.Client.EntMan.System<ContactCullingSystem>().Culled, Is.GreaterThan(0));
         });
-
-        await pair.CleanReturnAsync();
     }
 
     [Test]
     public async Task DisablingCullingRestoresContacts()
     {
-        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Connected = true });
+        var pair = Pair;
         await SetCulling(pair, true);
         var (a, b, _) = await SpawnOverlappingPair(pair);
 
@@ -111,14 +110,12 @@ public sealed class ContactCullingTest
 
         var (c, d, _) = await SpawnOverlappingPair(pair);
         await pair.Client.WaitPost(() => Assert.That(ClientContact(pair, c, d), Is.False));
-
-        await pair.CleanReturnAsync();
     }
 
     [Test]
     public async Task LocalEntityPairIsKept()
     {
-        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Connected = true });
+        var pair = Pair;
         await SetCulling(pair, true);
         var (a, b, _) = await SpawnOverlappingPair(pair);
 
@@ -133,14 +130,12 @@ public sealed class ContactCullingTest
         await pair.RunTicksSync(10);
 
         await pair.Client.WaitPost(() => Assert.That(ClientContact(pair, a, b), Is.True));
-
-        await pair.CleanReturnAsync();
     }
 
     [Test]
     public async Task PredictedMobPairIsKept()
     {
-        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Connected = true });
+        var pair = Pair;
         await SetCulling(pair, true);
         var map = await pair.CreateTestMap();
 
@@ -176,14 +171,12 @@ public sealed class ContactCullingTest
             Assert.That(pair.Client.EntMan.GetComponent<PhysicsComponent>(cMob).Predict, Is.True);
             Assert.That(ClientContact(pair, mob, sensor), Is.True);
         });
-
-        await pair.CleanReturnAsync();
     }
 
     [Test]
     public async Task PulledBodyPairIsKept()
     {
-        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Connected = true });
+        var pair = Pair;
         await SetCulling(pair, true);
         var map = await pair.CreateTestMap();
 
@@ -220,14 +213,12 @@ public sealed class ContactCullingTest
             Assert.That(pair.Client.EntMan.GetComponent<PhysicsComponent>(cCrate).Predict, Is.True);
             Assert.That(ClientContact(pair, crate, sensor), Is.True);
         });
-
-        await pair.CleanReturnAsync();
     }
 
     [Test]
     public async Task TurnstilePairIsKept()
     {
-        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Connected = true });
+        var pair = Pair;
         await SetCulling(pair, true);
         var map = await pair.CreateTestMap();
 
@@ -249,14 +240,12 @@ public sealed class ContactCullingTest
 
         await pair.Server.WaitPost(() => Assert.That(ServerContact(pair, turnstile, body), Is.True));
         await pair.Client.WaitPost(() => Assert.That(ClientContact(pair, turnstile, body), Is.True));
-
-        await pair.CleanReturnAsync();
     }
 
     [Test]
     public async Task ClientSideEntityPairIsKept()
     {
-        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Connected = true });
+        var pair = Pair;
         await SetCulling(pair, true);
         var (a, _, map) = await SpawnOverlappingPair(pair);
 
@@ -275,14 +264,12 @@ public sealed class ContactCullingTest
             Assert.That(contacts, Does.Contain(clientSide));
             pair.Client.EntMan.DeleteEntity(clientSide);
         });
-
-        await pair.CleanReturnAsync();
     }
 
     [Test]
     public async Task PlayerIsStillBlockedByWallWithPrediction()
     {
-        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Connected = true });
+        var pair = Pair;
         await SetCulling(pair, true);
         var map = await pair.CreateTestMap();
 
@@ -342,7 +329,5 @@ public sealed class ContactCullingTest
             Assert.That(clientX, Is.LessThan(3.0f), "Игрок прошёл сквозь стену на клиенте");
             Assert.That(clientX, Is.EqualTo(serverX).Within(0.05f), "Предсказание разошлось с сервером");
         });
-
-        await pair.CleanReturnAsync();
     }
 }

@@ -106,6 +106,7 @@ public sealed partial class SocialInteractionSystem
         public bool CarryOnly;
         public bool Blacklisted;
         public bool CanAct;
+        public bool CanEmote;
         public SocialRequirement UserParts;
         public SocialRequirement TargetParts;
         public SocialPanelComponent? Partner;
@@ -149,7 +150,9 @@ public sealed partial class SocialInteractionSystem
         var playerTarget = HasComp<ActorComponent>(target);
         context.Blacklisted = !playerTarget && IsExcludedNpc(target);
         context.UserParts = GetCapabilities(user);
-        context.CanAct = !context.Blacklisted && _blocker.CanEmote(user);
+        var source = GetEmoteSource(user);
+        context.CanEmote = !context.Blacklisted && _blocker.CanEmote(source);
+        context.CanAct = source == user ? context.CanEmote : !context.Blacklisted && _blocker.CanEmote(user);
         if (!context.CanAct)
             return true;
 
@@ -200,23 +203,24 @@ public sealed partial class SocialInteractionSystem
     private void RefreshPanel(SocialPanelEui panel, SocialPanelComponent comp, in InteractionContext context)
     {
         var state = panel.BeginRefresh();
+        panel.EmoteSource = GetEmoteSource(panel.User);
         state.Self = context.Self;
         state.UserName = Identity.Name(panel.User, EntityManager, panel.User);
         state.TargetName = state.Self ? state.UserName : Identity.Name(panel.Target, EntityManager, panel.User);
         state.Blacklisted = context.Blacklisted;
         state.ReactionParts = context.UserParts & (SocialRequirement.Tail | SocialRequirement.Wings);
+        if (state.Self && context.CanEmote)
+        {
+            var speech = CompOrNull<SpeechComponent>(panel.EmoteSource);
+            foreach (var emote in _emotes)
+            {
+                if (CanUseEmote(panel.EmoteSource, emote, speech))
+                    state.Emotes.Add(emote.ID);
+            }
+        }
+
         if (context.CanAct)
         {
-            if (state.Self)
-            {
-                var speech = CompOrNull<SpeechComponent>(panel.User);
-                foreach (var emote in _emotes)
-                {
-                    if (CanUseEmote(panel.User, emote, speech))
-                        state.Emotes.Add(emote.ID);
-                }
-            }
-
             var showGestures = _hasGestureActions && !context.CarryOnly && context.InReach &&
                 TryGetGestureState(context.User, context.Target, out state.Gestures);
             foreach (var action in _actions)
@@ -254,19 +258,21 @@ public sealed partial class SocialInteractionSystem
     private bool TrySelect(in InteractionContext context, SocialPanelComponent comp, string key, out Selection selection)
     {
         selection = default;
-        if (!context.CanAct)
-            return false;
-
         if (key.StartsWith(SocialPanelState.EmotePrefix, StringComparison.Ordinal))
         {
-            if (!context.Self || !ProtoMan.TryIndex<EmotePrototype>(key[SocialPanelState.EmotePrefix.Length..], out var emote) ||
+            var source = GetEmoteSource(context.User);
+            if (!context.Self || !context.CanEmote ||
+                !ProtoMan.TryIndex<EmotePrototype>(key[SocialPanelState.EmotePrefix.Length..], out var emote) ||
                 !IsPanelEmote(emote) ||
-                !CanUseEmote(context.User, emote, CompOrNull<SpeechComponent>(context.User)))
+                !CanUseEmote(source, emote, CompOrNull<SpeechComponent>(source)))
                 return false;
 
             selection = new Selection(Emote: emote);
             return true;
         }
+
+        if (!context.CanAct)
+            return false;
 
         var own = key.StartsWith(SocialPanelState.OwnPrefix, StringComparison.Ordinal);
         if (own || key.StartsWith(SocialPanelState.PartnerPrefix, StringComparison.Ordinal))

@@ -29,4 +29,7 @@ public sealed partial record MiningShopEntry
 
     [DataField]
     public uint? Price;
+
+    [DataField]
+    public int? RoundLimit;
 }

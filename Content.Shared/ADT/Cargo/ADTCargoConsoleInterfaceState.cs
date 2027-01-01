@@ -20,7 +20,7 @@ public sealed class ADTCargoConsoleInterfaceState : BoundUserInterfaceState
     public HashSet<string> CompletedPromotions;
     public List<ADTCargoBountyData> AcceptedBounties;
 
-    public TimeSpan NextSkipTime;
+    public TimeSpan NextFreezeTime;
 
     public ADTCargoConsoleInterfaceState(
         string name,
@@ -32,7 +32,7 @@ public sealed class ADTCargoConsoleInterfaceState : BoundUserInterfaceState
         Dictionary<ProtoId<CargoProductPrototype>, int>? productCosts = null,
         Dictionary<ProtoId<CargoCorporationPrototype>, int>? reputation = null,
         List<ADTCargoBountyData>? acceptedBounties = null,
-        TimeSpan nextSkipTime = default,
+        TimeSpan nextFreezeTime = default,
         HashSet<string>? completedPromotions = null)
     {
         Name = name;
@@ -45,6 +45,6 @@ public sealed class ADTCargoConsoleInterfaceState : BoundUserInterfaceState
         Reputation = reputation ?? new();
         CompletedPromotions = completedPromotions ?? new();
         AcceptedBounties = acceptedBounties ?? new();
-        NextSkipTime = nextSkipTime;
+        NextFreezeTime = nextFreezeTime;
     }
 }
