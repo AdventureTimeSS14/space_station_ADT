@@ -24,7 +24,7 @@
       type: Local
       visualType: Small
       messages: [ adt-disease-appendicitis-ache ]
-      probability: 0.02
+      probability: 0.04
   - minStage: 4
     maxStage: 4
     effects:
@@ -32,4 +32,4 @@
       type: Local
       visualType: LargeCaution
       messages: [ adt-disease-appendicitis-swelling ]
-      probability: 0.05
+      probability: 0.10
