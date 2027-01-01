@@ -68,7 +68,7 @@
 
     # filter
     - node: filterAlt1
-      entity: GasFilterAlt1
+      entity: ADTGasFilterAlt1
       edges:
       - to: start
         conditions:
@@ -84,7 +84,7 @@
           doAfter: 1
 
     - node: filterAlt2
-      entity: GasFilterAlt2
+      entity: ADTGasFilterAlt2
       edges:
       - to: start
         conditions:
@@ -100,7 +100,7 @@
           doAfter: 1
 
     - node: filterflippedAlt1
-      entity: GasFilterFlippedAlt1
+      entity: ADTGasFilterFlippedAlt1
       edges:
       - to: start
         conditions:
@@ -116,7 +116,7 @@
           doAfter: 1
 
     - node: filterflippedAlt2
-      entity: GasFilterFlippedAlt2
+      entity: ADTGasFilterFlippedAlt2
       edges:
       - to: start
         conditions:
@@ -133,7 +133,7 @@
 
     # Mixer
     - node: mixerAlt1
-      entity: GasMixerAlt1
+      entity: ADTGasMixerAlt1
       edges:
       - to: start
         conditions:
@@ -149,7 +149,7 @@
           doAfter: 1
 
     - node: mixerAlt2
-      entity: GasMixerAlt2
+      entity: ADTGasMixerAlt2
       edges:
       - to: start
         conditions:
@@ -165,7 +165,7 @@
           doAfter: 1
 
     - node: mixerflippedAlt1
-      entity: GasMixerFlippedAlt1
+      entity: ADTGasMixerFlippedAlt1
       edges:
       - to: start
         conditions:
@@ -181,7 +181,7 @@
           doAfter: 1
 
     - node: mixerflippedAlt2
-      entity: GasMixerFlippedAlt2
+      entity: ADTGasMixerFlippedAlt2
       edges:
       - to: start
         conditions:
@@ -197,7 +197,7 @@
           doAfter: 1
 
     - node: pneumaticvalveAlt1
-      entity: PressureControlledValveAlt1
+      entity: ADTPressureControlledValveAlt1
       edges:
       - to: start
         conditions:
@@ -213,7 +213,7 @@
           doAfter: 1
 
     - node: pneumaticvalveAlt2
-      entity: PressureControlledValveAlt2
+      entity: ADTPressureControlledValveAlt2
       edges:
       - to: start
         conditions:

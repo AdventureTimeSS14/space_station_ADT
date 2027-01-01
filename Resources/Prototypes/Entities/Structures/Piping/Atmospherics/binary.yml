@@ -457,8 +457,8 @@
     - type: AtmosPipeLayers # ADT tweak start
       alternativePrototypes:
         Primary: GasPort
-        Secondary: GasPortAlt1
-        Tertiary: GasPortAlt2 # ADT tweak end
+        Secondary: ADTGasPortAlt1
+        Tertiary: ADTGasPortAlt2 # ADT tweak end
       spriteRsiPaths: {}
     - type: Appearance
     - type: PipeColorVisuals
@@ -510,8 +510,8 @@
     - type: AtmosPipeLayers # ADT tweak start
       alternativePrototypes:
         Primary: GasDualPortVentPump
-        Secondary: GasDualPortVentPumpAlt1
-        Tertiary: GasDualPortVentPumpAlt2 # ADT tweak end
+        Secondary: ADTGasDualPortVentPumpAlt1
+        Tertiary: ADTGasDualPortVentPumpAlt2 # ADT tweak end
       spriteRsiPaths: {}
     - type: GenericVisualizer
       visuals:

@@ -50,8 +50,8 @@
     - type: AtmosPipeLayers # ADT tweak start
       alternativePrototypes:
         Primary: GasFilter
-        Secondary: GasFilterAlt1
-        Tertiary: GasFilterAlt2 # ADT tweak end
+        Secondary: ADTGasFilterAlt1
+        Tertiary: ADTGasFilterAlt2 # ADT tweak end
     - type: Appearance
     - type: GenericVisualizer
       visuals:
@@ -120,8 +120,8 @@
   - type: AtmosPipeLayers # ADT tweak start
     alternativePrototypes:
       Primary: GasFilterFlipped
-      Secondary: GasFilterFlippedAlt1
-      Tertiary: GasFilterFlippedAlt2 # ADT tweak end
+      Secondary: ADTGasFilterFlippedAlt1
+      Tertiary: ADTGasFilterFlippedAlt2 # ADT tweak end
   - type: Flippable
     mirrorEntity: GasFilter
   - type: Appearance
@@ -182,8 +182,8 @@
     - type: AtmosPipeLayers # ADT tweak start
       alternativePrototypes:
         Primary: GasMixer
-        Secondary: GasMixerAlt1
-        Tertiary: GasMixerAlt2 # ADT tweak end
+        Secondary: ADTGasMixerAlt1
+        Tertiary: ADTGasMixerAlt2 # ADT tweak end
     - type: Appearance
     - type: GenericVisualizer
       visuals:
@@ -249,8 +249,8 @@
   - type: AtmosPipeLayers # ADT tweak start
     alternativePrototypes:
       Primary: GasMixerFlipped
-      Secondary: GasMixerFlippedAlt1
-      Tertiary: GasMixerFlippedAlt2 # ADT tweak end
+      Secondary: ADTGasMixerFlippedAlt1
+      Tertiary: ADTGasMixerFlippedAlt2 # ADT tweak end
   - type: Appearance
   - type: GenericVisualizer
     visuals:
@@ -330,8 +330,8 @@
     - type: AtmosPipeLayers # ADT tweak start
       alternativePrototypes:
         Primary: PressureControlledValve
-        Secondary: PressureControlledValveAlt1
-        Tertiary: PressureControlledValveAlt2 # ADT tweak end
+        Secondary: ADTPressureControlledValveAlt1
+        Tertiary: ADTPressureControlledValveAlt2 # ADT tweak end
     - type: Appearance
     - type: GenericVisualizer
       visuals:

@@ -53,7 +53,7 @@
         doAfter: 1
 
   - node: ventpumpAlt1
-    entity: GasVentPumpAlt1
+    entity: ADTGasVentPumpAlt1
     edges:
     - to: start
       conditions:
@@ -71,7 +71,7 @@
         doAfter: 1
 
   - node: ventpumpAlt2
-    entity: GasVentPumpAlt2
+    entity: ADTGasVentPumpAlt2
     edges:
     - to: start
       conditions:
@@ -89,7 +89,7 @@
         doAfter: 1
 
   - node: passiveventAlt1
-    entity: GasPassiveVentAlt1
+    entity: ADTGasPassiveVentAlt1
     edges:
     - to: start
       conditions:
@@ -107,7 +107,7 @@
         doAfter: 1
 
   - node: passiveventAlt2
-    entity: GasPassiveVentAlt2
+    entity: ADTGasPassiveVentAlt2
     edges:
     - to: start
       conditions:
@@ -125,7 +125,7 @@
         doAfter: 1
 
   - node: ventscrubberAlt1
-    entity: GasVentScrubberAlt1
+    entity: ADTGasVentScrubberAlt1
     edges:
     - to: start
       conditions:
@@ -143,7 +143,7 @@
         doAfter: 1
 
   - node: ventscrubberAlt2
-    entity: GasVentScrubberAlt2
+    entity: ADTGasVentScrubberAlt2
     edges:
     - to: start
       conditions:
@@ -161,7 +161,7 @@
         doAfter: 1
 
   - node: outletinjectorAlt1
-    entity: GasOutletInjectorAlt1
+    entity: ADTGasOutletInjectorAlt1
     edges:
     - to: start
       conditions:
@@ -177,7 +177,7 @@
         doAfter: 1
 
   - node: outletinjectorAlt2
-    entity: GasOutletInjectorAlt2
+    entity: ADTGasOutletInjectorAlt2
     edges:
     - to: start
       conditions:

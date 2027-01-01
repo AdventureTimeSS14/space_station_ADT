@@ -1,11 +1,59 @@
+# region construction base
+- type: entity
+  abstract: true
+  parent: GasPipeLayerAlt1
+  id: ADTGasUnaryAlt1
+  components:
+  - type: Construction
+    graph: ADTGasUnary
+
+- type: entity
+  abstract: true
+  parent: GasPipeLayerAlt2
+  id: ADTGasUnaryAlt2
+  components:
+  - type: Construction
+    graph: ADTGasUnary
+
+- type: entity
+  abstract: true
+  parent: GasPipeLayerAlt1
+  id: ADTGasBinaryAlt1
+  components:
+  - type: Construction
+    graph: ADTGasBinary
+
+- type: entity
+  abstract: true
+  parent: GasPipeLayerAlt2
+  id: ADTGasBinaryAlt2
+  components:
+  - type: Construction
+    graph: ADTGasBinary
+
+- type: entity
+  abstract: true
+  parent: GasPipeLayerAlt1
+  id: ADTGasTrinaryAlt1
+  components:
+  - type: Construction
+    graph: ADTGasTrinary
+
+- type: entity
+  abstract: true
+  parent: GasPipeLayerAlt2
+  id: ADTGasTrinaryAlt2
+  components:
+  - type: Construction
+    graph: ADTGasTrinary
+
 # region unary
 - type: entity
-  parent: [GasPipeLayerAlt1, GasVentPump]
-  id: GasVentPumpAlt1
+  parent: [ADTGasUnaryAlt1, GasVentPump]
+  id: ADTGasVentPumpAlt1
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
-    drawdepth: FloorObjects
     sprite: Structures/Piping/Atmospherics/vent.rsi
     layers:
       - sprite: Structures/Piping/Atmospherics/pipe_alt1.rsi
@@ -14,12 +62,11 @@
       - state: vent_off
         map: [ "enabled", "enum.SubfloorLayers.FirstLayer" ]
   - type: Construction
-    graph: ADTGasUnary
     node: ventpumpAlt1
 
 - type: entity
-  parent: [GasPipeLayerAlt2, GasVentPump]
-  id: GasVentPumpAlt2
+  parent: [ADTGasUnaryAlt2, GasVentPump]
+  id: ADTGasVentPumpAlt2
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
@@ -31,16 +78,14 @@
       - state: vent_off
         map: [ "enabled", "enum.SubfloorLayers.FirstLayer" ]
   - type: Construction
-    graph: ADTGasUnary
     node: ventpumpAlt2
 
 - type: entity
-  parent: [GasPipeLayerAlt1, GasPassiveVent]
-  id: GasPassiveVentAlt1
+  parent: [ADTGasUnaryAlt1, GasPassiveVent]
+  id: ADTGasPassiveVentAlt1
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
-    drawdepth: FloorObjects
     sprite: Structures/Piping/Atmospherics/vent.rsi
     layers:
       - sprite: Structures/Piping/Atmospherics/pipe_alt1.rsi
@@ -49,12 +94,11 @@
       - state: vent_passive
         map: [ "enum.SubfloorLayers.FirstLayer" ]
   - type: Construction
-    graph: ADTGasUnary
     node: passiveventAlt1
 
 - type: entity
-  parent: [GasPipeLayerAlt2, GasPassiveVent]
-  id: GasPassiveVentAlt2
+  parent: [ADTGasUnaryAlt2, GasPassiveVent]
+  id: ADTGasPassiveVentAlt2
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
@@ -66,16 +110,14 @@
       - state: vent_passive
         map: [ "enum.SubfloorLayers.FirstLayer" ]
   - type: Construction
-    graph: ADTGasUnary
     node: passiveventAlt2
 
 - type: entity
-  parent: [GasPipeLayerAlt1, GasVentScrubber]
-  id: GasVentScrubberAlt1
+  parent: [ADTGasUnaryAlt1, GasVentScrubber]
+  id: ADTGasVentScrubberAlt1
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
-    drawdepth: FloorObjects
     sprite: Structures/Piping/Atmospherics/scrubber.rsi
     layers:
       - sprite: Structures/Piping/Atmospherics/pipe_alt1.rsi
@@ -84,12 +126,11 @@
       - state: scrub_off
         map: [ "enabled", "enum.SubfloorLayers.FirstLayer" ]
   - type: Construction
-    graph: ADTGasUnary
     node: ventscrubberAlt1
 
 - type: entity
-  parent: [GasPipeLayerAlt2, GasVentScrubber]
-  id: GasVentScrubberAlt2
+  parent: [ADTGasUnaryAlt2, GasVentScrubber]
+  id: ADTGasVentScrubberAlt2
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
@@ -101,16 +142,14 @@
       - state: scrub_off
         map: [ "enabled", "enum.SubfloorLayers.FirstLayer" ]
   - type: Construction
-    graph: ADTGasUnary
     node: ventscrubberAlt2
 
 - type: entity
-  parent: [GasPipeLayerAlt1, GasOutletInjector]
-  id: GasOutletInjectorAlt1
+  parent: [ADTGasUnaryAlt1, GasOutletInjector]
+  id: ADTGasOutletInjectorAlt1
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
-    drawdepth: FloorObjects
     sprite: Structures/Piping/Atmospherics/outletinjector.rsi
     layers:
       - sprite: Structures/Piping/Atmospherics/pipe_alt1.rsi
@@ -123,12 +162,11 @@
         map: [ "enum.LightLayers.Unshaded" ]
         color: "#990000"
   - type: Construction
-    graph: ADTGasUnary
     node: outletinjectorAlt1
 
 - type: entity
-  parent: [GasPipeLayerAlt2, GasOutletInjector]
-  id: GasOutletInjectorAlt2
+  parent: [ADTGasUnaryAlt2, GasOutletInjector]
+  id: ADTGasOutletInjectorAlt2
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
@@ -144,13 +182,12 @@
         map: [ "enum.LightLayers.Unshaded" ]
         color: "#990000"
   - type: Construction
-    graph: ADTGasUnary
     node: outletinjectorAlt2
 
 # region binary
 - type: entity
-  parent: [GasPipeLayerAlt1, GasPort]
-  id: GasPortAlt1
+  parent: [ADTGasBinaryAlt1, GasPort]
+  id: ADTGasPortAlt1
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
@@ -162,12 +199,11 @@
       - state: gasCanisterPort
         map: [ "enum.SubfloorLayers.FirstLayer", "enabled" ]
   - type: Construction
-    graph: ADTGasBinary
     node: portAlt1
 
 - type: entity
-  parent: [GasPipeLayerAlt2, GasPort]
-  id: GasPortAlt2
+  parent: [ADTGasBinaryAlt2, GasPort]
+  id: ADTGasPortAlt2
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
@@ -179,12 +215,11 @@
       - state: gasCanisterPort
         map: [ "enum.SubfloorLayers.FirstLayer", "enabled" ]
   - type: Construction
-    graph: ADTGasBinary
     node: portAlt2
 
 - type: entity
-  parent: [GasPipeLayerAlt1, GasDualPortVentPump]
-  id: GasDualPortVentPumpAlt1
+  parent: [ADTGasBinaryAlt1, GasDualPortVentPump]
+  id: ADTGasDualPortVentPumpAlt1
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
@@ -197,12 +232,11 @@
       - state: vent_off
         map: [ "enabled", "enum.SubfloorLayers.FirstLayer" ]
   - type: Construction
-    graph: ADTGasBinary
     node: dualportventpumpAlt1
 
 - type: entity
-  parent: [GasPipeLayerAlt2, GasDualPortVentPump]
-  id: GasDualPortVentPumpAlt2
+  parent: [ADTGasBinaryAlt2, GasDualPortVentPump]
+  id: ADTGasDualPortVentPumpAlt2
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
@@ -215,13 +249,12 @@
       - state: vent_off
         map: [ "enabled", "enum.SubfloorLayers.FirstLayer" ]
   - type: Construction
-    graph: ADTGasBinary
     node: dualportventpumpAlt2
 
 # region trinary
 - type: entity
-  parent: [GasPipeLayerAlt1, GasFilter]
-  id: GasFilterAlt1
+  parent: [ADTGasTrinaryAlt1, GasFilter]
+  id: ADTGasFilterAlt1
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
@@ -233,14 +266,13 @@
       - state: gasFilter
         map: [ "enum.SubfloorLayers.FirstLayer", "enabled" ]
   - type: Flippable
-    mirrorEntity: GasFilterFlippedAlt1
+    mirrorEntity: ADTGasFilterFlippedAlt1
   - type: Construction
-    graph: ADTGasTrinary
     node: filterAlt1
 
 - type: entity
-  parent: [GasPipeLayerAlt2, GasFilter]
-  id: GasFilterAlt2
+  parent: [ADTGasTrinaryAlt2, GasFilter]
+  id: ADTGasFilterAlt2
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
@@ -252,14 +284,13 @@
       - state: gasFilter
         map: [ "enum.SubfloorLayers.FirstLayer", "enabled" ]
   - type: Flippable
-    mirrorEntity: GasFilterFlippedAlt2
+    mirrorEntity: ADTGasFilterFlippedAlt2
   - type: Construction
-    graph: ADTGasTrinary
     node: filterAlt2
 
 - type: entity
-  parent: [GasPipeLayerAlt1, GasFilterFlipped]
-  id: GasFilterFlippedAlt1
+  parent: [ADTGasTrinaryAlt1, GasFilterFlipped]
+  id: ADTGasFilterFlippedAlt1
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
@@ -271,14 +302,13 @@
       - state: gasFilterF
         map: [ "enum.SubfloorLayers.FirstLayer", "enabled" ]
   - type: Flippable
-    mirrorEntity: GasFilterAlt1
+    mirrorEntity: ADTGasFilterAlt1
   - type: Construction
-    graph: ADTGasTrinary
     node: filterflippedAlt1
 
 - type: entity
-  parent: [GasPipeLayerAlt2, GasFilterFlipped]
-  id: GasFilterFlippedAlt2
+  parent: [ADTGasTrinaryAlt2, GasFilterFlipped]
+  id: ADTGasFilterFlippedAlt2
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
@@ -290,14 +320,13 @@
       - state: gasFilterF
         map: [ "enum.SubfloorLayers.FirstLayer", "enabled" ]
   - type: Flippable
-    mirrorEntity: GasFilterAlt2
+    mirrorEntity: ADTGasFilterAlt2
   - type: Construction
-    graph: ADTGasTrinary
     node: filterflippedAlt2
 
 - type: entity
-  parent: [GasPipeLayerAlt1, GasMixer]
-  id: GasMixerAlt1
+  parent: [ADTGasTrinaryAlt1, GasMixer]
+  id: ADTGasMixerAlt1
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
@@ -309,14 +338,13 @@
       - state: gasMixer
         map: [ "enum.SubfloorLayers.FirstLayer", "enabled" ]
   - type: Flippable
-    mirrorEntity: GasMixerFlippedAlt1
+    mirrorEntity: ADTGasMixerFlippedAlt1
   - type: Construction
-    graph: ADTGasTrinary
     node: mixerAlt1
 
 - type: entity
-  parent: [GasPipeLayerAlt2, GasMixer]
-  id: GasMixerAlt2
+  parent: [ADTGasTrinaryAlt2, GasMixer]
+  id: ADTGasMixerAlt2
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
@@ -328,14 +356,13 @@
       - state: gasMixer
         map: [ "enum.SubfloorLayers.FirstLayer", "enabled" ]
   - type: Flippable
-    mirrorEntity: GasMixerFlippedAlt2
+    mirrorEntity: ADTGasMixerFlippedAlt2
   - type: Construction
-    graph: ADTGasTrinary
     node: mixerAlt2
 
 - type: entity
-  parent: [GasPipeLayerAlt1, GasMixerFlipped]
-  id: GasMixerFlippedAlt1
+  parent: [ADTGasTrinaryAlt1, GasMixerFlipped]
+  id: ADTGasMixerFlippedAlt1
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
@@ -347,14 +374,13 @@
       - state: gasMixerF
         map: [ "enum.SubfloorLayers.FirstLayer", "enabled" ]
   - type: Flippable
-    mirrorEntity: GasMixerAlt1
+    mirrorEntity: ADTGasMixerAlt1
   - type: Construction
-    graph: ADTGasTrinary
     node: mixerflippedAlt1
 
 - type: entity
-  parent: [GasPipeLayerAlt2, GasMixerFlipped]
-  id: GasMixerFlippedAlt2
+  parent: [ADTGasTrinaryAlt2, GasMixerFlipped]
+  id: ADTGasMixerFlippedAlt2
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
@@ -366,14 +392,13 @@
       - state: gasMixerF
         map: [ "enum.SubfloorLayers.FirstLayer", "enabled" ]
   - type: Flippable
-    mirrorEntity: GasMixerAlt2
+    mirrorEntity: ADTGasMixerAlt2
   - type: Construction
-    graph: ADTGasTrinary
     node: mixerflippedAlt2
 
 - type: entity
-  parent: [GasPipeLayerAlt1, PressureControlledValve]
-  id: PressureControlledValveAlt1
+  parent: [ADTGasTrinaryAlt1, PressureControlledValve]
+  id: ADTPressureControlledValveAlt1
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
@@ -385,12 +410,11 @@
       - state: off
         map: [ "enum.SubfloorLayers.FirstLayer", "enabled" ]
   - type: Construction
-    graph: ADTGasTrinary
     node: pneumaticvalveAlt1
 
 - type: entity
-  parent: [GasPipeLayerAlt2, PressureControlledValve]
-  id: PressureControlledValveAlt2
+  parent: [ADTGasTrinaryAlt2, PressureControlledValve]
+  id: ADTPressureControlledValveAlt2
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
@@ -402,5 +426,4 @@
       - state: off
         map: [ "enum.SubfloorLayers.FirstLayer", "enabled" ]
   - type: Construction
-    graph: ADTGasTrinary
     node: pneumaticvalveAlt2

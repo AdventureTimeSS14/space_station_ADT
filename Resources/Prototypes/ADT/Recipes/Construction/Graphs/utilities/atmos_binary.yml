@@ -32,7 +32,7 @@
 
     # connector port
     - node: portAlt1
-      entity: GasPortAlt1
+      entity: ADTGasPortAlt1
       edges:
       - to: start
         conditions:
@@ -48,7 +48,7 @@
           doAfter: 1
 
     - node: portAlt2
-      entity: GasPortAlt2
+      entity: ADTGasPortAlt2
       edges:
       - to: start
         conditions:
@@ -65,7 +65,7 @@
 
     # dual port vent
     - node: dualportventpumpAlt1
-      entity: GasDualPortVentPumpAlt1
+      entity: ADTGasDualPortVentPumpAlt1
       edges:
       - to: start
         conditions:
@@ -83,7 +83,7 @@
           doAfter: 1
 
     - node: dualportventpumpAlt2
-      entity: GasDualPortVentPumpAlt2
+      entity: ADTGasDualPortVentPumpAlt2
       edges:
       - to: start
         conditions:

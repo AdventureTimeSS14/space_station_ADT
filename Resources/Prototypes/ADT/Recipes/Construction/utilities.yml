@@ -29,7 +29,7 @@
 # region Alt gas utitities
 # region Unary
 - type: construction
-  id: GasVentPumpAlt1
+  id: ADTGasVentPumpAlt1
   hide: true
   graph: ADTGasUnary
   startNode: start
@@ -41,11 +41,11 @@
   - !type:NoUnstackableInTile
   alternativePrototypes:
   - GasVentPump
-  - GasVentPumpAlt1
-  - GasVentPumpAlt2
+  - ADTGasVentPumpAlt1
+  - ADTGasVentPumpAlt2
 
 - type: construction
-  id: GasVentPumpAlt2
+  id: ADTGasVentPumpAlt2
   hide: true
   graph: ADTGasUnary
   startNode: start
@@ -57,11 +57,11 @@
   - !type:NoUnstackableInTile
   alternativePrototypes:
   - GasVentPump
-  - GasVentPumpAlt1
-  - GasVentPumpAlt2
+  - ADTGasVentPumpAlt1
+  - ADTGasVentPumpAlt2
 
 - type: construction
-  id: GasPassiveVentAlt1
+  id: ADTGasPassiveVentAlt1
   hide: true
   graph: ADTGasUnary
   startNode: start
@@ -73,11 +73,11 @@
   - !type:NoUnstackableInTile
   alternativePrototypes:
   - GasPassiveVent
-  - GasPassiveVentAlt1
-  - GasPassiveVentAlt2
+  - ADTGasPassiveVentAlt1
+  - ADTGasPassiveVentAlt2
 
 - type: construction
-  id: GasPassiveVentAlt2
+  id: ADTGasPassiveVentAlt2
   hide: true
   graph: ADTGasUnary
   startNode: start
@@ -89,11 +89,11 @@
   - !type:NoUnstackableInTile
   alternativePrototypes:
   - GasPassiveVent
-  - GasPassiveVentAlt1
-  - GasPassiveVentAlt2
+  - ADTGasPassiveVentAlt1
+  - ADTGasPassiveVentAlt2
 
 - type: construction
-  id: GasVentScrubberAlt1
+  id: ADTGasVentScrubberAlt1
   hide: true
   graph: ADTGasUnary
   startNode: start
@@ -105,11 +105,11 @@
   - !type:NoUnstackableInTile
   alternativePrototypes:
   - GasVentScrubber
-  - GasVentScrubberAlt1
-  - GasVentScrubberAlt2
+  - ADTGasVentScrubberAlt1
+  - ADTGasVentScrubberAlt2
 
 - type: construction
-  id: GasVentScrubberAlt2
+  id: ADTGasVentScrubberAlt2
   hide: true
   graph: ADTGasUnary
   startNode: start
@@ -121,11 +121,11 @@
   - !type:NoUnstackableInTile
   alternativePrototypes:
   - GasVentScrubber
-  - GasVentScrubberAlt1
-  - GasVentScrubberAlt2
+  - ADTGasVentScrubberAlt1
+  - ADTGasVentScrubberAlt2
 
 - type: construction
-  id: GasOutletInjectorAlt1
+  id: ADTGasOutletInjectorAlt1
   hide: true
   graph: ADTGasUnary
   startNode: start
@@ -137,11 +137,11 @@
   - !type:NoUnstackableInTile
   alternativePrototypes:
   - GasOutletInjector
-  - GasOutletInjectorAlt1
-  - GasOutletInjectorAlt2
+  - ADTGasOutletInjectorAlt1
+  - ADTGasOutletInjectorAlt2
 
 - type: construction
-  id: GasOutletInjectorAlt2
+  id: ADTGasOutletInjectorAlt2
   hide: true
   graph: ADTGasUnary
   startNode: start
@@ -153,13 +153,13 @@
   - !type:NoUnstackableInTile
   alternativePrototypes:
   - GasOutletInjector
-  - GasOutletInjectorAlt1
-  - GasOutletInjectorAlt2
+  - ADTGasOutletInjectorAlt1
+  - ADTGasOutletInjectorAlt2
 
 # region binary
 
 - type: construction
-  id: GasPortAlt1
+  id: ADTGasPortAlt1
   hide: true
   graph: ADTGasBinary
   startNode: start
@@ -171,11 +171,11 @@
     - !type:NoUnstackableInTile
   alternativePrototypes:
   - GasPort
-  - GasPortAlt1
-  - GasPortAlt2
+  - ADTGasPortAlt1
+  - ADTGasPortAlt2
 
 - type: construction
-  id: GasPortAlt2
+  id: ADTGasPortAlt2
   hide: true
   graph: ADTGasBinary
   startNode: start
@@ -187,11 +187,11 @@
     - !type:NoUnstackableInTile
   alternativePrototypes:
   - GasPort
-  - GasPortAlt1
-  - GasPortAlt2
+  - ADTGasPortAlt1
+  - ADTGasPortAlt2
 
 - type: construction
-  id: GasDualPortVentPumpAlt1
+  id: ADTGasDualPortVentPumpAlt1
   hide: true
   graph: ADTGasBinary
   startNode: start
@@ -203,11 +203,11 @@
     - !type:NoUnstackableInTile
   alternativePrototypes:
   - GasDualPortVentPump
-  - GasDualPortVentPumpAlt1
-  - GasDualPortVentPumpAlt2
+  - ADTGasDualPortVentPumpAlt1
+  - ADTGasDualPortVentPumpAlt2
 
 - type: construction
-  id: GasDualPortVentPumpAlt2
+  id: ADTGasDualPortVentPumpAlt2
   hide: true
   graph: ADTGasBinary
   startNode: start
@@ -219,13 +219,13 @@
     - !type:NoUnstackableInTile
   alternativePrototypes:
   - GasDualPortVentPump
-  - GasDualPortVentPumpAlt1
-  - GasDualPortVentPumpAlt2
+  - ADTGasDualPortVentPumpAlt1
+  - ADTGasDualPortVentPumpAlt2
 
 # region trinary
 
 - type: construction
-  id: GasFilterAlt1
+  id: ADTGasFilterAlt1
   hide: true
   graph: ADTGasTrinary
   startNode: start
@@ -233,16 +233,16 @@
   category: construction-category-atmospherics
   placementMode: AlignAtmosPipeLayers
   canBuildInImpassable: false
-  mirror: GasFilterFlippedAlt1
+  mirror: ADTGasFilterFlippedAlt1
   conditions:
     - !type:NoUnstackableInTile
   alternativePrototypes:
   - GasFilter
-  - GasFilterAlt1
-  - GasFilterAlt2
+  - ADTGasFilterAlt1
+  - ADTGasFilterAlt2
 
 - type: construction
-  id: GasFilterAlt2
+  id: ADTGasFilterAlt2
   hide: true
   graph: ADTGasTrinary
   startNode: start
@@ -250,16 +250,16 @@
   category: construction-category-atmospherics
   placementMode: AlignAtmosPipeLayers
   canBuildInImpassable: false
-  mirror: GasFilterFlippedAlt2
+  mirror: ADTGasFilterFlippedAlt2
   conditions:
     - !type:NoUnstackableInTile
   alternativePrototypes:
   - GasFilter
-  - GasFilterAlt1
-  - GasFilterAlt2
+  - ADTGasFilterAlt1
+  - ADTGasFilterAlt2
 
 - type: construction
-  id: GasFilterFlippedAlt1
+  id: ADTGasFilterFlippedAlt1
   hide: true
   graph: ADTGasTrinary
   startNode: start
@@ -267,16 +267,16 @@
   category: construction-category-atmospherics
   placementMode: AlignAtmosPipeLayers
   canBuildInImpassable: false
-  mirror: GasFilterAlt1
+  mirror: ADTGasFilterAlt1
   conditions:
     - !type:NoUnstackableInTile
   alternativePrototypes:
   - GasFilterFlipped
-  - GasFilterFlippedAlt1
-  - GasFilterFlippedAlt2
+  - ADTGasFilterFlippedAlt1
+  - ADTGasFilterFlippedAlt2
 
 - type: construction
-  id: GasFilterFlippedAlt2
+  id: ADTGasFilterFlippedAlt2
   hide: true
   graph: ADTGasTrinary
   startNode: start
@@ -284,16 +284,16 @@
   category: construction-category-atmospherics
   placementMode: AlignAtmosPipeLayers
   canBuildInImpassable: false
-  mirror: GasFilterAlt2
+  mirror: ADTGasFilterAlt2
   conditions:
     - !type:NoUnstackableInTile
   alternativePrototypes:
   - GasFilterFlipped
-  - GasFilterFlippedAlt1
-  - GasFilterFlippedAlt2
+  - ADTGasFilterFlippedAlt1
+  - ADTGasFilterFlippedAlt2
 
 - type: construction
-  id: GasMixerAlt1
+  id: ADTGasMixerAlt1
   hide: true
   graph: ADTGasTrinary
   startNode: start
@@ -301,16 +301,16 @@
   category: construction-category-atmospherics
   placementMode: AlignAtmosPipeLayers
   canBuildInImpassable: false
-  mirror: GasMixerFlippedAlt1
+  mirror: ADTGasMixerFlippedAlt1
   conditions:
     - !type:NoUnstackableInTile
   alternativePrototypes:
   - GasMixer
-  - GasMixerAlt1
-  - GasMixerAlt2
+  - ADTGasMixerAlt1
+  - ADTGasMixerAlt2
 
 - type: construction
-  id: GasMixerAlt2
+  id: ADTGasMixerAlt2
   hide: true
   graph: ADTGasTrinary
   startNode: start
@@ -318,16 +318,16 @@
   category: construction-category-atmospherics
   placementMode: AlignAtmosPipeLayers
   canBuildInImpassable: false
-  mirror: GasMixerFlippedAlt2
+  mirror: ADTGasMixerFlippedAlt2
   conditions:
     - !type:NoUnstackableInTile
   alternativePrototypes:
   - GasMixer
-  - GasMixerAlt1
-  - GasMixerAlt2
+  - ADTGasMixerAlt1
+  - ADTGasMixerAlt2
 
 - type: construction
-  id: GasMixerFlippedAlt1
+  id: ADTGasMixerFlippedAlt1
   hide: true
   graph: ADTGasTrinary
   startNode: start
@@ -335,16 +335,16 @@
   category: construction-category-atmospherics
   placementMode: AlignAtmosPipeLayers
   canBuildInImpassable: false
-  mirror: GasMixerAlt1
+  mirror: ADTGasMixerAlt1
   conditions:
     - !type:NoUnstackableInTile
   alternativePrototypes:
   - GasMixerFlipped
-  - GasMixerFlippedAlt1
-  - GasMixerFlippedAlt2
+  - ADTGasMixerFlippedAlt1
+  - ADTGasMixerFlippedAlt2
 
 - type: construction
-  id: GasMixerFlippedAlt2
+  id: ADTGasMixerFlippedAlt2
   hide: true
   graph: ADTGasTrinary
   startNode: start
@@ -352,16 +352,16 @@
   category: construction-category-atmospherics
   placementMode: AlignAtmosPipeLayers
   canBuildInImpassable: false
-  mirror: GasMixerAlt2
+  mirror: ADTGasMixerAlt2
   conditions:
     - !type:NoUnstackableInTile
   alternativePrototypes:
   - GasMixerFlipped
-  - GasMixerFlippedAlt1
-  - GasMixerFlippedAlt2
+  - ADTGasMixerFlippedAlt1
+  - ADTGasMixerFlippedAlt2
 
 - type: construction
-  id: PressureControlledValveAlt1
+  id: ADTPressureControlledValveAlt1
   hide: true
   graph: ADTGasTrinary
   startNode: start
@@ -373,11 +373,11 @@
     - !type:NoUnstackableInTile
   alternativePrototypes:
   - PressureControlledValve
-  - PressureControlledValveAlt1
-  - PressureControlledValveAlt2
+  - ADTPressureControlledValveAlt1
+  - ADTPressureControlledValveAlt2
 
 - type: construction
-  id: PressureControlledValveAlt2
+  id: ADTPressureControlledValveAlt2
   hide: true
   graph: ADTGasTrinary
   startNode: start
@@ -389,5 +389,5 @@
     - !type:NoUnstackableInTile
   alternativePrototypes:
   - PressureControlledValve
-  - PressureControlledValveAlt1
-  - PressureControlledValveAlt2
+  - ADTPressureControlledValveAlt1
+  - ADTPressureControlledValveAlt2
