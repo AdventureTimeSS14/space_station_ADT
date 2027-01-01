@@ -18,7 +18,7 @@ namespace Content.Server.Entry
             "PdaBorderColor",
             "InventorySlots",
             "LightFade",
-            "DarkFlashlight",
+            "DarkFlashlight", // ADT-Tweak
             "HolidayRsiSwap",
             "OptionsVisualizer",
             "AnomalyScannerScreen",

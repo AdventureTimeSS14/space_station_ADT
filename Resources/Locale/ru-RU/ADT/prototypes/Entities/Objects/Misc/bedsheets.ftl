@@ -60,4 +60,4 @@ ent-ADTDoubleBedsheetYellow = жёлтое двойное одеяло
     .desc = { ent-ADTDoubleBedsheetBase.desc }
 
 ent-ADTBedsheetImprovised = самодельное покрывало
-    .desc = Сшито из двух кусков ткани. Кривая, до ужаса, но выполняет свою функцию.
+    .desc = Сшито из двух кусков ткани. Кривое до ужаса, но выполняет свою функцию.

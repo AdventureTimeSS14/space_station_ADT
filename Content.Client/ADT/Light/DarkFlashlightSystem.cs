@@ -23,6 +23,10 @@ public sealed class DarkFlashlightSystem : EntitySystem
     }
 }
 
+/// <summary>
+/// Рисует конус затемнения, не изменяя освещение мира.
+/// <see cref="PointLightComponent"/> определяет, включён ли фонарик, а также направление и радиус конуса.
+/// </summary>
 public sealed class DarkFlashlightOverlay(IEntityManager entities) : Overlay
 {
     public override OverlaySpace Space => OverlaySpace.WorldSpaceBelowFOV;
