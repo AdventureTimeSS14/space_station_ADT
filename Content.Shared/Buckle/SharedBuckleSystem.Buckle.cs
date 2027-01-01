@@ -155,7 +155,7 @@ public abstract partial class SharedBuckleSystem
         // ADT Vehicles end
 
         var delta = (xform.LocalPosition - strapComp.BuckleOffset).LengthSquared();
-        if (delta > 1e-5)
+        if (delta > 1e-5 && !TryKeepSeat(buckle, strapComp, xform)) // ADT-Tweak
             Unbuckle(buckle, (strapUid, strapComp), null);
     }
 

@@ -33,6 +33,10 @@
     ears: ClothingHeadsetMedical
     eyes: ADTClothingEyesGlassesMedChem
     pocket1: AdvancedJetInjector
+  storage:
+    back:
+    - MonkeyCube
+    - ADTHominizineChemistryBottle
 - type: chameleonOutfit
   id: ADTSeniorPhysicianChameleonOutfit
   job: ADTSeniorPhysician

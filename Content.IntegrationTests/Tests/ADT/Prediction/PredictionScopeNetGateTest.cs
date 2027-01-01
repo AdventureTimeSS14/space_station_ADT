@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Content.IntegrationTests.Fixtures;
 using Content.IntegrationTests.Pair;
 using Content.Shared.ADT.CCVar;
 using Content.Shared.Metabolism;
@@ -10,7 +11,7 @@ using Robust.Shared.GameObjects;
 namespace Content.IntegrationTests.Tests.ADT.Prediction;
 
 [TestFixture]
-public sealed class PredictionScopeNetGateTest
+public sealed class PredictionScopeNetGateTest : GameTest
 {
     private static List<EntityUid> Metabolizers(IEntityManager entMan, EntityUid root)
     {
@@ -35,7 +36,7 @@ public sealed class PredictionScopeNetGateTest
     [Test]
     public async Task HiddenStateArrivesOnAttach()
     {
-        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Connected = true });
+        var pair = Pair;
         var server = pair.Server;
         var client = pair.Client;
         var map = await pair.CreateTestMap();
@@ -106,13 +107,12 @@ public sealed class PredictionScopeNetGateTest
 
             server.EntMan.DeleteEntity(mob);
         });
-        await pair.CleanReturnAsync();
     }
 
     [Test]
     public async Task DisablingScopeReleasesHiddenState()
     {
-        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Connected = true });
+        var pair = Pair;
         var server = pair.Server;
         var client = pair.Client;
         var map = await pair.CreateTestMap();
@@ -179,6 +179,5 @@ public sealed class PredictionScopeNetGateTest
 
             server.EntMan.DeleteEntity(mob);
         });
-        await pair.CleanReturnAsync();
     }
 }

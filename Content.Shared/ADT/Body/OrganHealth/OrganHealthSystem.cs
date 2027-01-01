@@ -1,3 +1,4 @@
+using Content.Shared.ADT.Surgery.Components;
 using Content.Shared.Body;
 using Content.Shared.Damage.Components;
 using Content.Shared.Examine;
@@ -53,17 +54,62 @@ public sealed class OrganHealthSystem : EntitySystem
 
     public bool TryGetOrgan(EntityUid body, ProtoId<OrganCategoryPrototype> category, out Entity<OrganHealthComponent> organ)
     {
+        return TryPickOrgan(body, category, false, out organ);
+    }
+
+    public bool TryGetWorstOrgan(EntityUid body, ProtoId<OrganCategoryPrototype> category, out Entity<OrganHealthComponent> organ)
+    {
+        return TryPickOrgan(body, category, true, out organ);
+    }
+
+    private bool TryPickOrgan(EntityUid body, ProtoId<OrganCategoryPrototype> category, bool worst, out Entity<OrganHealthComponent> organ)
+    {
+        organ = default;
+        OrganHealthComponent? picked = null;
+
         foreach (var candidate in _body.EnumerateOrgans<OrganHealthComponent>(body))
         {
             if (candidate.Comp1.Category != category)
                 continue;
 
+            if (picked != null)
+            {
+                var difference = CompareDamage(candidate.Comp2, picked);
+                if (worst ? difference <= 0 : difference >= 0)
+                    continue;
+            }
+
+            picked = candidate.Comp2;
             organ = (candidate.Owner, candidate.Comp2);
-            return true;
         }
 
-        organ = default;
-        return false;
+        return picked != null;
+    }
+
+    private static int CompareDamage(OrganHealthComponent first, OrganHealthComponent second)
+    {
+        var stage = first.Stage.CompareTo(second.Stage);
+        return stage != 0 ? stage : (first.Damage / first.MaxDamage).CompareTo(second.Damage / second.MaxDamage);
+    }
+
+    public int CountMissing(EntityUid body, ProtoId<OrganCategoryPrototype> category)
+    {
+        var missing = 1;
+        if (TryComp<ADTSurgicalAnatomyComponent>(body, out var anatomy) && anatomy.OrganCounts.TryGetValue(category, out var count))
+            missing = count;
+
+        foreach (var organ in _body.EnumerateOrgans<OrganComponent>(body))
+        {
+            if (organ.Comp1.Category == category)
+                missing--;
+        }
+
+        return Math.Max(0, missing);
+    }
+
+    public bool HasRoom(EntityUid body, ProtoId<OrganCategoryPrototype> category)
+    {
+        return CountMissing(body, category) > 0;
     }
 
     public bool ChangeDamage(Entity<OrganHealthComponent?> organ, float amount, OrganKind? kind = null)
@@ -84,7 +130,36 @@ public sealed class OrganHealthSystem : EntitySystem
 
     public bool ChangeDamage(EntityUid body, ProtoId<OrganCategoryPrototype> category, float amount, OrganKind? kind = null)
     {
-        return TryGetOrgan(body, category, out var organ) && ChangeDamage((organ.Owner, organ.Comp), amount, kind);
+        if (amount <= 0f)
+            return TryGetWorstOrgan(body, category, out var worst) && ChangeDamage((worst.Owner, worst.Comp), amount, kind);
+
+        var targets = new List<Entity<OrganHealthComponent?>>();
+        foreach (var organ in _body.EnumerateOrgans<OrganHealthComponent>(body))
+        {
+            if (organ.Comp1.Category != category
+                || kind != null && organ.Comp2.Kind != kind
+                || organ.Comp2.Stage == OrganStage.Failing)
+                continue;
+
+            targets.Add((organ.Owner, organ.Comp2));
+        }
+
+        var changed = false;
+        foreach (var target in targets)
+        {
+            changed |= ChangeDamage(target, amount / targets.Count);
+        }
+
+        return changed;
+    }
+
+    public void Rot(Entity<OrganHealthComponent?> organ, float amount)
+    {
+        if (!Resolve(organ, ref organ.Comp, false))
+            return;
+
+        ChangeDamage(organ, amount);
+        organ.Comp.Rotten = organ.Comp.Stage == OrganStage.Failing;
     }
 
     public void SetOperated(Entity<OrganHealthComponent?> organ, bool operated)
@@ -111,6 +186,9 @@ public sealed class OrganHealthSystem : EntitySystem
         organ.Comp.Stage = GetStage(organ.Comp);
         if (organ.Comp.Stage == OrganStage.Healthy)
             organ.Comp.Operated = false;
+
+        if (organ.Comp.Stage != OrganStage.Failing)
+            organ.Comp.Rotten = false;
 
         Dirty(organ);
 

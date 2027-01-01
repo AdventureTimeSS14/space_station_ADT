@@ -1,14 +1,13 @@
+using System.IO;
 using Content.Shared.ADT.CCVar;
 using Content.Shared.ADT.Language;
 using Content.Shared.ADT.TTS;
 using Content.Shared.Chat;
 using Content.Shared.Radio;
 using Robust.Client.Audio;
-using Robust.Client.ResourceManagement;
 using Robust.Shared.Audio;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Configuration;
-using Robust.Shared.ContentPack;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
@@ -18,15 +17,12 @@ namespace Content.Client.ADT.TTS;
 public sealed class TTSSystem : EntitySystem
 {
     [Dependency] private IConfigurationManager _cfg = default!;
-    [Dependency] private IResourceManager _res = default!;
+    [Dependency] private IAudioManager _audioManager = default!;
     [Dependency] private AudioSystem _audio = default!;
     [Dependency] private ISharedPlayerManager _playerManager = default!;
 
     private ISawmill _sawmill = default!;
-    private static readonly MemoryContentRoot ContentRoot = new();
     private static readonly ResPath Prefix = ResPath.Root / "TTS";
-
-    private static bool _contentRootAdded;
 
     private const float WhisperFade = 4f;
     private const float MinimalVolume = -10f;
@@ -43,12 +39,6 @@ public sealed class TTSSystem : EntitySystem
 
     public override void Initialize()
     {
-        if (!_contentRootAdded)
-        {
-            _contentRootAdded = true;
-            _res.AddRoot(Prefix, ContentRoot);
-        }
-
         _sawmill = Logger.GetSawmill("tts");
         _cfg.OnValueChanged(ADTCCVars.TTSVolume, OnTtsVolumeChanged, true);
         _cfg.OnValueChanged(ADTCCVars.TTSEnabled, OnTtsEnabledChanged, true);
@@ -116,41 +106,36 @@ public sealed class TTSSystem : EntitySystem
 
         _sawmill.Verbose($"Play TTS audio {ev.Data.Length} bytes from {ev.SourceUid} entity");
 
-        var filePath = new ResPath($"{_fileIdx++}.ogg");
-        ContentRoot.AddOrUpdateFile(filePath, ev.Data);
-
-        try
+        EntityUid? source = null;
+        if (ev.SourceUid != null)
         {
-            var audioResource = new AudioResource();
-            audioResource.Load(IoCManager.Instance!, Prefix / filePath);
-
-            var audioParams = AudioParams.Default
-                .WithVolume(AdjustVolume(gain, ev.IsWhisper))
-                .WithMaxDistance(AdjustDistance(ev.IsWhisper));
-
-            var soundSpecifier = new ResolvedPathSpecifier(Prefix / filePath);
-
-            if (ev.SourceUid != null)
-            {
-                if (!TryGetEntity(ev.SourceUid.Value, out var sourceUid))
-                    return;
-
-                _audio.PlayEntity(audioResource.AudioStream, sourceUid.Value, soundSpecifier, audioParams);
+            if (!TryGetEntity(ev.SourceUid.Value, out source))
                 return;
-            }
-
-            if (ev.Kind == TTSKind.Preview)
-                _audio.Stop(_previewStream);
-
-            var stream = _audio.PlayGlobal(audioResource.AudioStream, soundSpecifier, audioParams);
-
-            if (ev.Kind == TTSKind.Preview)
-                _previewStream = stream?.Entity;
         }
-        finally
+
+        var path = Prefix / $"{_fileIdx++}.ogg";
+        using var data = new MemoryStream(ev.Data, false);
+        var audioStream = _audioManager.LoadAudioOggVorbis(data, path.ToString());
+
+        var audioParams = AudioParams.Default
+            .WithVolume(AdjustVolume(gain, ev.IsWhisper))
+            .WithMaxDistance(AdjustDistance(ev.IsWhisper));
+
+        var soundSpecifier = new ResolvedPathSpecifier(path);
+
+        if (source != null)
         {
-            ContentRoot.RemoveFile(filePath);
+            _audio.PlayEntity(audioStream, source.Value, soundSpecifier, audioParams);
+            return;
         }
+
+        if (ev.Kind == TTSKind.Preview)
+            _audio.Stop(_previewStream);
+
+        var stream = _audio.PlayGlobal(audioStream, soundSpecifier, audioParams);
+
+        if (ev.Kind == TTSKind.Preview)
+            _previewStream = stream?.Entity;
     }
 
     private float GetRadioGain(ProtoId<RadioChannelPrototype>? channel)

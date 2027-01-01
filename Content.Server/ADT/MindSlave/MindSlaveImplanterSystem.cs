@@ -9,6 +9,7 @@ using Content.Shared.ADT.MindSlave.Components;
 using Content.Shared.Chat;
 using Content.Shared.Database;
 using Content.Shared.DoAfter;
+using Content.Shared.Forensics.Systems;
 using Content.Shared.IdentityManagement;
 using Content.Shared.Implants;
 using Content.Shared.Implants.Components;
@@ -44,6 +45,7 @@ public sealed class MindSlaveImplanterSystem : EntitySystem
     [Dependency] private ISharedPlayerManager _player = default!;
     [Dependency] private SharedSubdermalImplantSystem _subdermalImplant = default!;
     [Dependency] private SharedHereticSystem _hereticSystem = default!;
+    [Dependency] private ForensicsSystem _forensics = default!;
 
     /// <summary>
     /// Subscribes to <see cref="AfterInteractEvent"/> and <see cref="MindSlaveImplantDoAfterEvent"/>.
@@ -142,6 +144,7 @@ public sealed class MindSlaveImplanterSystem : EntitySystem
         }
 
         _subdermalImplant.ForceImplant(target, (implant, implantComp));
+        _forensics.TransferDna(uid, target);
 
         var masterName = Identity.Name(user, EntityManager);
 

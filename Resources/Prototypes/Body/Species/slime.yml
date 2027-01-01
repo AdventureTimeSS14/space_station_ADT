@@ -80,6 +80,16 @@
       Brain: OrganSlimePersonCore
       Eyes: OrganSlimePersonEyes
       Lungs: OrganSlimePersonLungs
+      # ADT-Tweak-Start
+      Heart: ADTOrganSlimePersonHeart
+    relationships:
+      Torso: [Head, ArmLeft, ArmRight, LegLeft, LegRight, Brain, Lungs, Heart]
+      Head: [Eyes]
+      ArmLeft: [HandLeft]
+      ArmRight: [HandRight]
+      LegLeft: [FootLeft]
+      LegRight: [FootRight]
+      # ADT-Tweak-End
   - type: HumanoidProfile
     species: SlimePerson
 
@@ -93,6 +103,19 @@
   - type: AddictionImmune # ADT-Tweak
   - type: ADTBones # ADT-Tweak
     canBreak: false
+  # ADT-Tweak-Start
+  - type: ADTSurgicalAnatomy
+    boneless: true
+    cavities:
+      Brain: Chest
+    organNames:
+      Brain: surgery-console-organ-slime-core
+      Heart: surgery-console-organ-slime-circulator
+  - type: ADTLimbRegrowth
+    action: ADTActionRegrowLimb
+    sound:
+      path: /Audio/Voice/Slime/slime_squish.ogg
+  # ADT-Tweak-End
   # ADT-Tweak start
   - type: SoftCrit
     speedModifier: 0.45
@@ -193,14 +216,16 @@
     spawned:
     - id: FoodMeatSlime
       amount: 5
-  - type: Respirator
-    damage:
-      types:
-        Asphyxiation: 0.2
-    damageRecovery:
-      types:
-        Asphyxiation: -1.0
-    maxSaturation: 15
+# ADT-Tweak-Start
+#  - type: Respirator
+#    damage:
+#      types:
+#        Asphyxiation: 0.2
+#    damageRecovery:
+#      types:
+#        Asphyxiation: -1.0
+#    maxSaturation: 15
+# ADT-Tweak-End
   # ADT-Tweak start
   - type: Tag
     tags:
@@ -307,7 +332,7 @@
   - type: Metabolizer
     maxReagents: 6
     metabolizerTypes: [ Slime ]
-    stages: [ Digestion, Bloodstream, Metabolites ]
+    stages: [ Digestion, Metabolites ] # ADT-Tweak
   # ADT-Tweak start
   - type: Sprite
     sprite: Mobs/Species/Slime/organs.rsi
@@ -332,3 +357,13 @@
   components:
   - type: Lung
     alert: LowNitrogen
+  # ADT-Tweak-Start
+  - type: OrganTraits
+    breathDamage:
+      types:
+        Asphyxiation: 0.2
+    breathRecovery:
+      types:
+        Asphyxiation: -1.0
+    maxSaturation: 15
+  # ADT-Tweak-End

@@ -1,0 +1,169 @@
+- type: adtWoundKind
+  id: ADTWoundSlash
+  name: adt-wound-kind-slash
+  source: Melee
+  damageTypes: [ Slash ]
+  variantCount: 4
+  variants:
+  - KitchenKnife
+  - CombatKnife
+  - SurvivalKnife
+  - ButchCleaver
+  - Cutlass
+  - Katana
+  - Claymore
+  - KukriKnife
+  - Machete
+  - CaptainSabre
+  - FireAxe
+  - ShardGlass
+  - Scalpel
+  - Shiv
+  - ReinforcedShiv
+
+- type: adtWoundKind
+  id: ADTWoundPierce
+  name: adt-wound-kind-pierce
+  source: Melee
+  damageTypes: [ Piercing ]
+  variantCount: 4
+  variants:
+  - Spear
+  - SpearReinforced
+  - Screwdriver
+  - Drill
+  - Pickaxe
+  - Wirecutter
+  - ThrowingKnife
+  - ThrowingStar
+
+- type: adtWoundKind
+  id: ADTWoundBlunt
+  name: adt-wound-kind-blunt
+  source: Melee
+  damageTypes: [ Blunt ]
+  variantCount: 4
+  variants:
+  - Crowbar
+  - Wrench
+  - BaseBallBat
+  - ToolboxEmergency
+  - ToolboxMechanical
+  - ToolboxElectrical
+  - FireExtinguisher
+  - Truncheon
+  - Stunbaton
+  - RollingPin
+  - Cane
+  - Sledgehammer
+  - Shovel
+
+- type: adtWoundKind
+  id: ADTWoundMeleeEnergy
+  name: adt-wound-kind-melee-energy
+  source: Melee
+  damageTypes: [ Heat, Cold, Shock, Caustic, Radiation, Poison, Cellular, Holy ]
+  priority: 1
+  variantCount: 4
+  variants:
+  - EnergySword
+  - EnergyDagger
+  - EnergyCutlass
+  - EnergySwordDouble
+  - Welder
+  - WelderIndustrial
+  - WelderMini
+  nameOverrides:
+    EnergySword: adt-wound-weapon-energy-sword
+    CyborgEnergySword: adt-wound-weapon-energy-sword
+    EnergyDagger: adt-wound-weapon-energy-dagger
+
+- type: adtWoundKind
+  id: ADTWoundFirearm
+  name: adt-wound-kind-firearm
+  source: Ranged
+  damageTypes: [ Piercing, Blunt, Slash, Ballistic ]
+  priority: 1
+  variantCount: 4
+  variants:
+  - WeaponPistolMk58
+  - WeaponPistolViper
+  - WeaponPistolCobra
+  - WeaponRevolverDeckard
+  - WeaponRevolverInspector
+  - WeaponRevolverPython
+  - WeaponSubMachineGunC20r
+  - WeaponSubMachineGunDrozd
+  - WeaponSubMachineGunVector
+  - WeaponSubMachineGunWt550
+  - WeaponRifleAk
+  - WeaponRifleLecter
+  - WeaponShotgunKammerer
+  - WeaponShotgunEnforcer
+  - WeaponShotgunDoubleBarreled
+  - WeaponShotgunSawn
+  - WeaponShotgunBulldog
+  - WeaponSniperMosin
+  - WeaponSniperHristov
+  - WeaponLightMachineGunL6
+
+- type: adtWoundKind
+  id: ADTWoundRangedEnergy
+  name: adt-wound-kind-ranged-energy
+  source: Ranged
+  damageTypes: [ Heat, Cold, Shock, Caustic, Radiation, Poison, Cellular, Holy ]
+  variantCount: 4
+  variants:
+  - WeaponLaserCarbine
+  - WeaponLaserGun
+  - WeaponMakeshiftLaser
+  - WeaponAntiqueLaser
+  - WeaponAdvancedLaser
+  - WeaponPulsePistol
+  - WeaponXrayCannon
+  - WeaponLaserCannon
+
+- type: adtWoundKind
+  id: ADTWoundUnarmed
+  name: adt-wound-kind-unarmed
+  source: Unarmed
+  damageTypes: [ Blunt, Slash, Piercing ]
+  variantCount: 4
+  variantsLabel: adt-autopsy-variants-species
+  speciesVariants: true
+
+- type: adtWoundKind
+  id: ADTWoundCreature
+  name: adt-wound-kind-creature
+  source: Creature
+  variantCount: 4
+  variantsLabel: adt-autopsy-variants-creature
+  variants:
+  - MobCarp
+  - MobBearSpace
+  - MobGiantSpider
+  - MobSpiderSpace
+  - MobCobraSpace
+  - MobPurpleSnake
+  - MobKangarooSpace
+  - MobRatKing
+  - MobRatServant
+  - MobTick
+  - MobXeno
+  - MobGoose
+  - MobMonkey
+  - MobAdultSlimesBlue
+  - MobGoliath
+  - MobDragon
+
+- type: adtWoundKind
+  id: ADTWoundExplosion
+  name: adt-wound-kind-explosion
+  source: Explosion
+  showHits: false
+
+- type: adtWoundKind
+  id: ADTWoundEnvironment
+  name: adt-wound-kind-environment
+  source: Environment
+  showHits: false

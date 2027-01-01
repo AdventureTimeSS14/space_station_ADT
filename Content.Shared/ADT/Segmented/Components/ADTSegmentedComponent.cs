@@ -59,6 +59,9 @@ public sealed partial class ADTSegmentEntry
     public float Spacing = 1f;
 
     [DataField]
+    public int Count = 1;
+
+    [DataField]
     public float LeashDistance = 4f;
 }
 

@@ -1,7 +1,7 @@
 - type: securityIcon
   id: SecurityIcon
   abstract: true
-  priority: 3
+  priority: 4 # ADT-Tweak
   offset: 1
   locationPreference: Left # Corvax-TypingIndicator
   isShaded: true

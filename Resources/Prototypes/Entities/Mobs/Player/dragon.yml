@@ -210,6 +210,10 @@
         Cold: -2
     spawnCarpsAction: ActionRiseFish
     roarAction: ActionDragonRoar
+  - type: SquadJoinOnSpawn
+    squad: ADTSquadDragon
+    leader: true
+    scope: Own
 # ADT-Tweak-end
   - type: GhostRole
     mindRoles:

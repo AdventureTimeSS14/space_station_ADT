@@ -182,7 +182,7 @@ public abstract partial class SharedGunSystem : EntitySystem
         }
         // ADT Content end
 
-        gun.Comp.ShootCoordinates = GetCoordinates(msg.Coordinates);
+        gun.Comp.ShootCoordinates = AimMountedGun(gun, GetCoordinates(msg.Coordinates)); // ADT-Tweak
         gun.Comp.Target = GetEntity(msg.Target);
         AttemptShoot(user.Value, gun);
         if (msg.Continuous)
@@ -225,6 +225,9 @@ public abstract partial class SharedGunSystem : EntitySystem
         gun = default;
 
         // ADT-Tweak-Start
+        if (TryGetMountedGun(entity, out gun))
+            return true;
+
         if (TryComp<MechPilotComponent>(entity, out var mechPilot))
         {
             if (HasComp<MechControlLockedComponent>(entity))

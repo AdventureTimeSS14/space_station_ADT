@@ -9,4 +9,10 @@ public abstract partial class SharedStationAiSystem
         ent.Comp.VisionNetwork = visionNetwork;
         Dirty(ent.Owner, ent.Comp);
     }
+
+    public void SetVisionRange(Entity<StationAiVisionComponent> ent, float range)
+    {
+        ent.Comp.Range = range;
+        Dirty(ent.Owner, ent.Comp);
+    }
 }

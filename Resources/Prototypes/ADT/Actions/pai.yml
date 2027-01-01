@@ -27,3 +27,48 @@
     - state: avionics-systems
   - type: InstantAction
     event: !type:PAIConsoleActionEvent
+
+- type: entity
+  parent: BaseMentalAction
+  id: ADTActionPaiToggleHoloform
+  name: Toggle Holoform
+  description: Project yourself from your card, or return to it.
+  components:
+  - type: Action
+    itemIconStyle: NoItem
+  - type: Sprite
+    sprite: ADT/Interface/Actions/pai.rsi
+    layers:
+    - state: pai_holoform
+  - type: InstantAction
+    event: !type:ADTPaiToggleHoloformEvent
+
+- type: entity
+  parent: BaseMentalAction
+  id: ADTActionPaiChooseChassis
+  name: Choose Holochassis
+  description: Pick what your hologram looks like.
+  components:
+  - type: Action
+    itemIconStyle: NoItem
+  - type: Sprite
+    sprite: ADT/Interface/Actions/pai.rsi
+    layers:
+    - state: pai_chassis
+  - type: InstantAction
+    event: !type:ADTPaiChooseChassisEvent
+
+- type: entity
+  parent: BaseMentalAction
+  id: ADTActionPaiToggleRest
+  name: Rest
+  description: Curl up, or get back on your feet.
+  components:
+  - type: Action
+    itemIconStyle: NoItem
+  - type: Sprite
+    sprite: ADT/Interface/Actions/pai.rsi
+    layers:
+    - state: pai_rest
+  - type: InstantAction
+    event: !type:ADTPaiToggleRestEvent

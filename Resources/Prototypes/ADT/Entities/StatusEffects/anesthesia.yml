@@ -7,3 +7,20 @@
   parent: MobStatusEffectDebuff
   id: StatusEffectWeaklyAnesthetized
   name: weakly anesthetized
+
+- type: entity
+  parent: MobStatusEffectDebuff
+  id: ADTStatusEffectImmunosuppressed
+  name: immunosuppressed
+  components:
+  - type: ADTImmunosuppressionStatusEffect
+    protectionChecks: 2
+    stageMultiplier: 2
+    rottenOrganMultiplier: 3
+  - type: DamageModifierStatusEffect
+    modifiers:
+      coefficients:
+        Poison: 1.2
+  - type: HemophiliaStatusEffect
+    bleedReductionMultiplier: 0.7
+    bleedAmountMultiplier: 1

@@ -1,0 +1,17 @@
+- type: guideEntry
+  id: ADTSpaceWhale
+  name: guide-entry-adt-space-whale
+  text: "/ServerInfo/ADT/Guidebook/SpaceWhale/SpaceWhale.xml"
+  children:
+  - ADTSpaceWhaleFight
+  - ADTSpaceWhaleLoot
+
+- type: guideEntry
+  id: ADTSpaceWhaleFight
+  name: guide-entry-adt-space-whale-fight
+  text: "/ServerInfo/ADT/Guidebook/SpaceWhale/Fight.xml"
+
+- type: guideEntry
+  id: ADTSpaceWhaleLoot
+  name: guide-entry-adt-space-whale-loot
+  text: "/ServerInfo/ADT/Guidebook/SpaceWhale/Loot.xml"

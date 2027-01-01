@@ -90,7 +90,7 @@
 
 - type: entity
   name: shuttle light
-  description: "A light fixture. Draws power and produces light when equipped with a light tube."
+  description: "A wall-mounted light fixture. Draws power and produces light when equipped with a light tube."
   id: ADTPoweredShuttleLightEmpty
   suffix: Empty
   parent: ADTAlwaysPoweredShuttleLight
@@ -143,7 +143,7 @@
 
 - type: entity
   id: ADTPoweredShuttleLight
-  description: "A light fixture. Draws power and produces light when equipped with a light tube."
+  description: "A wall-mounted light fixture. Draws power and produces light when equipped with a light tube."
   suffix: ""
   parent: ADTPoweredShuttleLightEmpty
   components:
@@ -182,7 +182,7 @@
 
 - type: entity
   id: ADTPoweredShuttleLightLED
-  description: "A light fixture. Draws power and produces light when equipped with a light tube."
+  description: "A wall-mounted light fixture. Draws power and produces light when equipped with a light tube."
   suffix: LED
   parent: ADTPoweredShuttleLight
   components:
@@ -216,7 +216,7 @@
 
 - type: entity
   id: ADTPoweredShuttleLightSodium
-  description: "A light fixture. Draws power and produces light when equipped with a light tube."
+  description: "A wall-mounted light fixture. Draws power and produces light when equipped with a light tube."
   suffix: Sodium
   parent: ADTPoweredShuttleLight
   components:
