@@ -32,25 +32,36 @@ public sealed class ADTMineralSystem : SharedADTMineralSystem
 
     private void OnMapInit(Entity<ADTMineralComponent> ent, ref MapInitEvent args)
     {
+        if (ent.Comp.MaxHardness == ent.Comp.Hardness)
+            return;
+
         ent.Comp.MaxHardness = ent.Comp.Hardness;
         Dirty(ent);
+    }
 
-        if (TryComp<ADTMineralOreComponent>(ent, out var mineralOre) && mineralOre.FixedAmount > 0)
+    public void EnsureOreAmount(ADTMineralComponent comp, EntityUid uid)
+    {
+        if (comp.OreRolled)
+            return;
+
+        comp.OreRolled = true;
+
+        if (TryComp<ADTMineralOreComponent>(uid, out var mineralOre) && mineralOre.FixedAmount > 0)
         {
-            ent.Comp.OreAmount = mineralOre.FixedAmount;
+            comp.OreAmount = mineralOre.FixedAmount;
             return;
         }
 
-        if (ent.Comp.OreAmount > 0)
+        if (comp.OreAmount > 0)
             return;
 
-        if (TryGetCaveAmount(ent, out var amount))
+        if (TryGetCaveAmount(uid, out var amount))
         {
-            ent.Comp.OreAmount = amount;
+            comp.OreAmount = amount;
             return;
         }
 
-        ent.Comp.OreAmount = _random.Next(1, 3) + Math.Max(0, ent.Comp.Hardness - 1);
+        comp.OreAmount = _random.Next(1, 3) + Math.Max(0, comp.MaxHardness - 1);
     }
 
     private bool TryGetCaveAmount(EntityUid uid, out int amount)
@@ -130,6 +141,7 @@ public sealed class ADTMineralSystem : SharedADTMineralSystem
         if (!_prototype.TryIndex(oreId, out OrePrototype? ore) || ore.OreEntity is not { } oreEntity)
             return;
 
+        EnsureOreAmount(ent.Comp, ent);
         var amount = ent.Comp.OreAmount;
         if (byExplosion && !mineralOre.NoExplosionBonus)
             amount += ent.Comp.ExplosionBonus;

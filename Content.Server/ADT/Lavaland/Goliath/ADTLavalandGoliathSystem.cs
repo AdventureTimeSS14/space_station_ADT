@@ -326,10 +326,12 @@ public sealed class ADTLavalandGoliathSystem : EntitySystem
             return;
 
         if (TryComp<ADTLavalandGoliathComponent>(ent, out var goliath)
-            && TryComp<ADTMineralComponent>(args.OtherEntity, out var mineral)
-            && mineral.OreAmount < goliath.MaxMineralAmount)
+            && TryComp<ADTMineralComponent>(args.OtherEntity, out var mineral))
         {
-            mineral.OreAmount++;
+            _mineral.EnsureOreAmount(mineral, args.OtherEntity);
+
+            if (mineral.OreAmount < goliath.MaxMineralAmount)
+                mineral.OreAmount++;
         }
 
         EndRun(ent);
