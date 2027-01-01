@@ -15,8 +15,6 @@ namespace Content.Client.ADT.Paint
 {
     public sealed class PaintedVisualizerSystem : VisualizerSystem<ColorPaintedComponent>
     {
-        [Dependency] private SharedAppearanceSystem _appearance = default!;
-        [Dependency] private IPrototypeManager _protoMan = default!;
         [Dependency] private ItemSystem _item = default!;
 
         private readonly Dictionary<EntityUid, Dictionary<Layer, PaintedLayer>> _paintedLayers = new();
@@ -24,8 +22,7 @@ namespace Content.Client.ADT.Paint
         private readonly record struct PaintedLayer(
             Color OriginalColor,
             Color AppliedColor,
-            ShaderInstance? AppliedShader,
-            ProtoId<ShaderPrototype>? ShaderPrototype);
+            ShaderInstance? AppliedShader);
 
         public override void Initialize()
         {
@@ -66,17 +63,17 @@ namespace Content.Client.ADT.Paint
 
         private void UpdatePaint(EntityUid uid, ColorPaintedComponent component, SpriteComponent sprite)
         {
-            if (!_appearance.TryGetData<bool>(uid, PaintVisuals.Painted, out var painted) || !painted)
+            if (!AppearanceSystem.TryGetData<bool>(uid, PaintVisuals.Painted, out var painted) || !painted)
                 return;
 
-            var shader = _protoMan.Index<ShaderPrototype>(component.ShaderName).Instance();
+            var shader = ProtoMan.Index<ShaderPrototype>(component.ShaderName).Instance();
             if (!_paintedLayers.TryGetValue(uid, out var originals))
             {
                 _paintedLayers[uid] = originals = new();
             }
             else
             {
-                var currentLayers = new HashSet<ISpriteLayer>(sprite.AllLayers);
+                var currentLayers = new HashSet<Layer>(sprite.LayerData);
                 foreach (var layer in originals.Keys)
                 {
                     if (!currentLayers.Contains(layer))
@@ -84,31 +81,30 @@ namespace Content.Client.ADT.Paint
                 }
             }
 
-            foreach (var spriteLayer in sprite.AllLayers)
+            foreach (var layer in sprite.LayerData)
             {
-                if (spriteLayer is not Layer layer || layer.CopyToShaderParameters != null)
+                if (layer.CopyToShaderParameters != null)
                     continue;
 
-                var wasPainted = originals.TryGetValue(layer, out var original)
-                    && layer.Shader == original.AppliedShader
-                    && layer.ShaderPrototype == original.ShaderPrototype;
+                var hasPaintColor = originals.TryGetValue(layer, out var original)
+                    && layer.Color == original.AppliedColor;
+                var canSetShader = layer.ShaderPrototype == null
+                    && (layer.Shader == null || layer.Shader == original.AppliedShader);
 
-                if (!HasStandardLightingShader(layer) &&
-                    (layer.ShaderPrototype != null || (layer.Shader != null && !wasPainted)))
+                if (!canSetShader && !HasStandardLightingShader(layer))
                 {
-                    originals.Remove(layer);
+                    if (!hasPaintColor)
+                        originals.Remove(layer);
+
                     continue;
                 }
 
-                var originalColor = wasPainted && layer.Color == original.AppliedColor
-                    ? original.OriginalColor
-                    : layer.Color;
-
-                if (layer.ShaderPrototype == null)
+                if (canSetShader)
                     layer.Shader = shader;
 
-                originals[layer] = new PaintedLayer(originalColor, component.Color, layer.Shader, layer.ShaderPrototype);
-                layer.Color = component.Color;
+                var originalColor = hasPaintColor ? original.OriginalColor : layer.Color;
+                originals[layer] = new PaintedLayer(originalColor, component.Color, canSetShader ? shader : null);
+                SpriteSystem.LayerSetColor(layer, component.Color);
             }
         }
 
@@ -137,8 +133,11 @@ namespace Content.Client.ADT.Paint
             foreach (var revealed in revealedLayers)
             {
                 if (DisplacementMapHelper.IsDisplacementKey(revealed) ||
-                    !sprite.LayerMapTryGet(revealed, out var index) || sprite[index] is not Layer layer ||
-                    layer.CopyToShaderParameters != null)
+                    !SpriteSystem.LayerMapTryGet((wearer, sprite), revealed, out var index, false))
+                    continue;
+
+                var layer = sprite.LayerData[index];
+                if (layer.CopyToShaderParameters != null)
                     continue;
 
                 string? shader = component.ShaderName;
@@ -159,7 +158,7 @@ namespace Content.Client.ADT.Paint
                 if (shader != null)
                     sprite.LayerSetShader(index, shader);
 
-                sprite.LayerSetColor(index, component.Color);
+                SpriteSystem.LayerSetColor(layer, component.Color);
             }
         }
 
@@ -172,17 +171,17 @@ namespace Content.Client.ADT.Paint
 
             if (originals != null && TryComp(uid, out SpriteComponent? sprite))
             {
-                foreach (var spriteLayer in sprite.AllLayers)
+                foreach (var layer in sprite.LayerData)
                 {
-                    if (spriteLayer is not Layer layer || !originals.TryGetValue(layer, out var original) ||
-                        layer.Shader != original.AppliedShader || layer.ShaderPrototype != original.ShaderPrototype)
+                    if (!originals.TryGetValue(layer, out var original))
                         continue;
 
-                    if (original.ShaderPrototype == null)
+                    if (original.AppliedShader != null && layer.ShaderPrototype == null &&
+                        layer.Shader == original.AppliedShader)
                         layer.Shader = null;
 
                     if (layer.Color == original.AppliedColor)
-                        layer.Color = original.OriginalColor;
+                        SpriteSystem.LayerSetColor(layer, original.OriginalColor);
                 }
             }
 
