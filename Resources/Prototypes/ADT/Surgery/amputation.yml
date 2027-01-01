@@ -47,6 +47,9 @@
               duration: 3
               sound:
                 path: /Audio/ADT/Medical/Surgery/hemostat1.ogg
+              effects:
+                - !type:StopBleedingEffect
+                  popup: surgery-effect-bleeders-clamped
 
     - name: BleedersClamped
       label: surgery-node-limb-bleeders-clamped-label
@@ -121,6 +124,9 @@
         - id: Saw
           label: surgery-edge-limb-saw-label
           target: Amputated
+          conditions:
+            - !type:BonelessCondition
+              inverted: true
           steps:
             - name: surgery-edge-limb-saw-label
               quality: Sawing
@@ -133,6 +139,28 @@
                   damage:
                     types:
                       Piercing: 4
+                      Bloodloss: 3
+          effects:
+            - !type:RemoveOrganEffect
+              organId: ArmLeft
+
+        - id: CutSlime
+          label: surgery-edge-limb-cut-slime-label
+          target: Amputated
+          conditions:
+            - !type:BonelessCondition
+          steps:
+            - name: surgery-edge-limb-cut-slime-label
+              quality: Incision
+              successChance: 0.7
+              duration: 5
+              sound:
+                path: /Audio/ADT/Medical/Surgery/scalpel2.ogg
+              effects:
+                - !type:DamageEffect
+                  damage:
+                    types:
+                      Slash: 4
                       Bloodloss: 3
           effects:
             - !type:RemoveOrganEffect
@@ -157,10 +185,15 @@
 
     - name: LimbPlaced
       label: surgery-node-limb-placed-label
+      packages:
+        - SurgeryPackageLimbCauterizeBoneless
       edges:
         - id: ApplyBoneGel
           label: surgery-edge-limb-bone-gel-first-label
           target: LimbBoneGelled
+          conditions:
+            - !type:BonelessCondition
+              inverted: true
           steps:
             - name: surgery-edge-limb-bone-gel-first-label
               quality: BoneMending
@@ -225,6 +258,9 @@
               duration: 3
               sound:
                 path: /Audio/ADT/Medical/Surgery/hemostat1.ogg
+              effects:
+                - !type:StopBleedingEffect
+                  popup: surgery-effect-bleeders-clamped
 
     - name: BleedersClamped
       label: surgery-node-limb-bleeders-clamped-label
@@ -299,6 +335,9 @@
         - id: Saw
           label: surgery-edge-limb-saw-label
           target: Amputated
+          conditions:
+            - !type:BonelessCondition
+              inverted: true
           steps:
             - name: surgery-edge-limb-saw-label
               quality: Sawing
@@ -311,6 +350,28 @@
                   damage:
                     types:
                       Piercing: 4
+                      Bloodloss: 3
+          effects:
+            - !type:RemoveOrganEffect
+              organId: ArmRight
+
+        - id: CutSlime
+          label: surgery-edge-limb-cut-slime-label
+          target: Amputated
+          conditions:
+            - !type:BonelessCondition
+          steps:
+            - name: surgery-edge-limb-cut-slime-label
+              quality: Incision
+              successChance: 0.7
+              duration: 5
+              sound:
+                path: /Audio/ADT/Medical/Surgery/scalpel2.ogg
+              effects:
+                - !type:DamageEffect
+                  damage:
+                    types:
+                      Slash: 4
                       Bloodloss: 3
           effects:
             - !type:RemoveOrganEffect
@@ -335,10 +396,15 @@
 
     - name: LimbPlaced
       label: surgery-node-limb-placed-label
+      packages:
+        - SurgeryPackageLimbCauterizeBoneless
       edges:
         - id: ApplyBoneGel
           label: surgery-edge-limb-bone-gel-first-label
           target: LimbBoneGelled
+          conditions:
+            - !type:BonelessCondition
+              inverted: true
           steps:
             - name: surgery-edge-limb-bone-gel-first-label
               quality: BoneMending
@@ -403,6 +469,9 @@
               duration: 3
               sound:
                 path: /Audio/ADT/Medical/Surgery/hemostat1.ogg
+              effects:
+                - !type:StopBleedingEffect
+                  popup: surgery-effect-bleeders-clamped
 
     - name: BleedersClamped
       label: surgery-node-limb-bleeders-clamped-label
@@ -449,6 +518,9 @@
         - id: Saw
           label: surgery-edge-limb-saw-label
           target: Amputated
+          conditions:
+            - !type:BonelessCondition
+              inverted: true
           steps:
             - name: surgery-edge-limb-saw-label
               quality: Sawing
@@ -456,6 +528,28 @@
               duration: 4
               sound:
                 path: /Audio/ADT/Medical/Surgery/saw.ogg
+              effects:
+                - !type:DamageEffect
+                  damage:
+                    types:
+                      Piercing: 3
+                      Bloodloss: 3
+          effects:
+            - !type:RemoveOrganEffect
+              organId: HandLeft
+
+        - id: CutSlime
+          label: surgery-edge-limb-cut-slime-label
+          target: Amputated
+          conditions:
+            - !type:BonelessCondition
+          steps:
+            - name: surgery-edge-limb-cut-slime-label
+              quality: Incision
+              successChance: 0.7
+              duration: 4
+              sound:
+                path: /Audio/ADT/Medical/Surgery/scalpel2.ogg
               effects:
                 - !type:DamageEffect
                   damage:
@@ -485,10 +579,15 @@
 
     - name: LimbPlaced
       label: surgery-node-limb-placed-label
+      packages:
+        - SurgeryPackageLimbCauterizeBoneless
       edges:
         - id: ApplyBoneGel
           label: surgery-edge-limb-bone-gel-first-label
           target: LimbBoneGelled
+          conditions:
+            - !type:BonelessCondition
+              inverted: true
           steps:
             - name: surgery-edge-limb-bone-gel-first-label
               quality: BoneMending
@@ -553,6 +652,9 @@
               duration: 3
               sound:
                 path: /Audio/ADT/Medical/Surgery/hemostat1.ogg
+              effects:
+                - !type:StopBleedingEffect
+                  popup: surgery-effect-bleeders-clamped
 
     - name: BleedersClamped
       label: surgery-node-limb-bleeders-clamped-label
@@ -599,6 +701,9 @@
         - id: Saw
           label: surgery-edge-limb-saw-label
           target: Amputated
+          conditions:
+            - !type:BonelessCondition
+              inverted: true
           steps:
             - name: surgery-edge-limb-saw-label
               quality: Sawing
@@ -606,6 +711,28 @@
               duration: 4
               sound:
                 path: /Audio/ADT/Medical/Surgery/saw.ogg
+              effects:
+                - !type:DamageEffect
+                  damage:
+                    types:
+                      Piercing: 3
+                      Bloodloss: 3
+          effects:
+            - !type:RemoveOrganEffect
+              organId: HandRight
+
+        - id: CutSlime
+          label: surgery-edge-limb-cut-slime-label
+          target: Amputated
+          conditions:
+            - !type:BonelessCondition
+          steps:
+            - name: surgery-edge-limb-cut-slime-label
+              quality: Incision
+              successChance: 0.7
+              duration: 4
+              sound:
+                path: /Audio/ADT/Medical/Surgery/scalpel2.ogg
               effects:
                 - !type:DamageEffect
                   damage:
@@ -635,10 +762,15 @@
 
     - name: LimbPlaced
       label: surgery-node-limb-placed-label
+      packages:
+        - SurgeryPackageLimbCauterizeBoneless
       edges:
         - id: ApplyBoneGel
           label: surgery-edge-limb-bone-gel-first-label
           target: LimbBoneGelled
+          conditions:
+            - !type:BonelessCondition
+              inverted: true
           steps:
             - name: surgery-edge-limb-bone-gel-first-label
               quality: BoneMending
@@ -703,6 +835,9 @@
               duration: 3
               sound:
                 path: /Audio/ADT/Medical/Surgery/hemostat1.ogg
+              effects:
+                - !type:StopBleedingEffect
+                  popup: surgery-effect-bleeders-clamped
 
     - name: BleedersClamped
       label: surgery-node-limb-bleeders-clamped-label
@@ -748,6 +883,9 @@
         - id: Saw
           label: surgery-edge-limb-saw-label
           target: Amputated
+          conditions:
+            - !type:BonelessCondition
+              inverted: true
           steps:
             - name: surgery-edge-limb-saw-label
               quality: Sawing
@@ -760,6 +898,28 @@
                   damage:
                     types:
                       Piercing: 4
+                      Bloodloss: 3
+          effects:
+            - !type:RemoveOrganEffect
+              organId: LegLeft
+
+        - id: CutSlime
+          label: surgery-edge-limb-cut-slime-label
+          target: Amputated
+          conditions:
+            - !type:BonelessCondition
+          steps:
+            - name: surgery-edge-limb-cut-slime-label
+              quality: Incision
+              successChance: 0.7
+              duration: 5
+              sound:
+                path: /Audio/ADT/Medical/Surgery/scalpel2.ogg
+              effects:
+                - !type:DamageEffect
+                  damage:
+                    types:
+                      Slash: 4
                       Bloodloss: 3
           effects:
             - !type:RemoveOrganEffect
@@ -784,10 +944,15 @@
 
     - name: LimbPlaced
       label: surgery-node-limb-placed-label
+      packages:
+        - SurgeryPackageLimbCauterizeBoneless
       edges:
         - id: ApplyBoneGel
           label: surgery-edge-limb-bone-gel-first-label
           target: LimbBoneGelled
+          conditions:
+            - !type:BonelessCondition
+              inverted: true
           steps:
             - name: surgery-edge-limb-bone-gel-first-label
               quality: BoneMending
@@ -852,6 +1017,9 @@
               duration: 3
               sound:
                 path: /Audio/ADT/Medical/Surgery/hemostat1.ogg
+              effects:
+                - !type:StopBleedingEffect
+                  popup: surgery-effect-bleeders-clamped
 
     - name: BleedersClamped
       label: surgery-node-limb-bleeders-clamped-label
@@ -897,6 +1065,9 @@
         - id: Saw
           label: surgery-edge-limb-saw-label
           target: Amputated
+          conditions:
+            - !type:BonelessCondition
+              inverted: true
           steps:
             - name: surgery-edge-limb-saw-label
               quality: Sawing
@@ -909,6 +1080,28 @@
                   damage:
                     types:
                       Piercing: 4
+                      Bloodloss: 3
+          effects:
+            - !type:RemoveOrganEffect
+              organId: LegRight
+
+        - id: CutSlime
+          label: surgery-edge-limb-cut-slime-label
+          target: Amputated
+          conditions:
+            - !type:BonelessCondition
+          steps:
+            - name: surgery-edge-limb-cut-slime-label
+              quality: Incision
+              successChance: 0.7
+              duration: 5
+              sound:
+                path: /Audio/ADT/Medical/Surgery/scalpel2.ogg
+              effects:
+                - !type:DamageEffect
+                  damage:
+                    types:
+                      Slash: 4
                       Bloodloss: 3
           effects:
             - !type:RemoveOrganEffect
@@ -933,10 +1126,15 @@
 
     - name: LimbPlaced
       label: surgery-node-limb-placed-label
+      packages:
+        - SurgeryPackageLimbCauterizeBoneless
       edges:
         - id: ApplyBoneGel
           label: surgery-edge-limb-bone-gel-first-label
           target: LimbBoneGelled
+          conditions:
+            - !type:BonelessCondition
+              inverted: true
           steps:
             - name: surgery-edge-limb-bone-gel-first-label
               quality: BoneMending
@@ -1001,6 +1199,9 @@
               duration: 3
               sound:
                 path: /Audio/ADT/Medical/Surgery/hemostat1.ogg
+              effects:
+                - !type:StopBleedingEffect
+                  popup: surgery-effect-bleeders-clamped
 
     - name: BleedersClamped
       label: surgery-node-limb-bleeders-clamped-label
@@ -1047,6 +1248,9 @@
         - id: Saw
           label: surgery-edge-limb-saw-label
           target: Amputated
+          conditions:
+            - !type:BonelessCondition
+              inverted: true
           steps:
             - name: surgery-edge-limb-saw-label
               quality: Sawing
@@ -1054,6 +1258,28 @@
               duration: 4
               sound:
                 path: /Audio/ADT/Medical/Surgery/saw.ogg
+              effects:
+                - !type:DamageEffect
+                  damage:
+                    types:
+                      Piercing: 3
+                      Bloodloss: 3
+          effects:
+            - !type:RemoveOrganEffect
+              organId: FootLeft
+
+        - id: CutSlime
+          label: surgery-edge-limb-cut-slime-label
+          target: Amputated
+          conditions:
+            - !type:BonelessCondition
+          steps:
+            - name: surgery-edge-limb-cut-slime-label
+              quality: Incision
+              successChance: 0.7
+              duration: 4
+              sound:
+                path: /Audio/ADT/Medical/Surgery/scalpel2.ogg
               effects:
                 - !type:DamageEffect
                   damage:
@@ -1083,10 +1309,15 @@
 
     - name: LimbPlaced
       label: surgery-node-limb-placed-label
+      packages:
+        - SurgeryPackageLimbCauterizeBoneless
       edges:
         - id: ApplyBoneGel
           label: surgery-edge-limb-bone-gel-first-label
           target: LimbBoneGelled
+          conditions:
+            - !type:BonelessCondition
+              inverted: true
           steps:
             - name: surgery-edge-limb-bone-gel-first-label
               quality: BoneMending
@@ -1151,6 +1382,9 @@
               duration: 3
               sound:
                 path: /Audio/ADT/Medical/Surgery/hemostat1.ogg
+              effects:
+                - !type:StopBleedingEffect
+                  popup: surgery-effect-bleeders-clamped
 
     - name: BleedersClamped
       label: surgery-node-limb-bleeders-clamped-label
@@ -1197,6 +1431,9 @@
         - id: Saw
           label: surgery-edge-limb-saw-label
           target: Amputated
+          conditions:
+            - !type:BonelessCondition
+              inverted: true
           steps:
             - name: surgery-edge-limb-saw-label
               quality: Sawing
@@ -1204,6 +1441,28 @@
               duration: 4
               sound:
                 path: /Audio/ADT/Medical/Surgery/saw.ogg
+              effects:
+                - !type:DamageEffect
+                  damage:
+                    types:
+                      Piercing: 3
+                      Bloodloss: 3
+          effects:
+            - !type:RemoveOrganEffect
+              organId: FootRight
+
+        - id: CutSlime
+          label: surgery-edge-limb-cut-slime-label
+          target: Amputated
+          conditions:
+            - !type:BonelessCondition
+          steps:
+            - name: surgery-edge-limb-cut-slime-label
+              quality: Incision
+              successChance: 0.7
+              duration: 4
+              sound:
+                path: /Audio/ADT/Medical/Surgery/scalpel2.ogg
               effects:
                 - !type:DamageEffect
                   damage:
@@ -1233,10 +1492,15 @@
 
     - name: LimbPlaced
       label: surgery-node-limb-placed-label
+      packages:
+        - SurgeryPackageLimbCauterizeBoneless
       edges:
         - id: ApplyBoneGel
           label: surgery-edge-limb-bone-gel-first-label
           target: LimbBoneGelled
+          conditions:
+            - !type:BonelessCondition
+              inverted: true
           steps:
             - name: surgery-edge-limb-bone-gel-first-label
               quality: BoneMending

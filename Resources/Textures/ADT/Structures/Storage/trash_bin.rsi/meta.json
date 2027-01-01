@@ -1,0 +1,23 @@
+{
+    "version": 1,
+    "license": "CC-BY-SA-3.0",
+    "copyright": "sprited by mutemaid (Discord/GitHub, Pinterest: Mute_Maid)",
+    "size": {
+        "x": 32,
+        "y": 32
+    },
+    "states": [
+        {
+            "name": "standing"
+        },
+        {
+            "name": "standing-full"
+        },
+        {
+            "name": "fallen"
+        },
+        {
+            "name": "fallen-full"
+        }
+    ]
+}

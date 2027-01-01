@@ -57,6 +57,22 @@ public sealed partial class ADTWorldAnvilRecipe
 
     [DataField]
     public LocId Message = "adt-world-anvil-forged";
+
+    [DataField]
+    public List<ADTWorldAnvilPart> Parts = new();
+}
+
+[DataDefinition]
+public sealed partial class ADTWorldAnvilPart
+{
+    [DataField(required: true)]
+    public EntityWhitelist Whitelist = new();
+
+    [DataField(required: true)]
+    public LocId MissingMessage;
+
+    [DataField]
+    public List<string> EmptyContainers = new();
 }
 
 [Serializable, NetSerializable]

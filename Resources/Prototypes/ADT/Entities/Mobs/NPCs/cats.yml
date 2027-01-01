@@ -1,0 +1,53 @@
+- type: entity
+  abstract: true
+  id: ADTHoldableCat
+  components:
+  - type: Item
+    size: Normal
+    sprite: ADT/Mobs/Animals/cat_held.rsi
+    heldPrefix: cat
+  - type: Clothing
+    quickEquip: false
+    sprite: ADT/Mobs/Animals/cat_held.rsi
+    equippedPrefix: cat
+    slots:
+    - HEAD
+  - type: CanEscapeInventory
+    baseResistTime: 2
+
+- type: entity
+  abstract: true
+  parent: ADTHoldableCat
+  id: ADTHoldableCatCalico
+  components:
+  - type: Item
+    heldPrefix: cat2
+  - type: Clothing
+    equippedPrefix: cat2
+
+- type: entity
+  abstract: true
+  parent: ADTHoldableCat
+  id: ADTHoldableCatKitten
+  components:
+  - type: Item
+    size: Small
+    heldPrefix: cat2
+  - type: Clothing
+    equippedPrefix: kitten
+
+- type: entity
+  abstract: true
+  parent: ADTHoldableCat
+  id: ADTHoldableCatSpace
+  components:
+  - type: Item
+    heldPrefix: spacecat
+  - type: Clothing
+    equippedPrefix: spacecat
+
+- type: entity
+  abstract: true
+  id: ADTUnholdableCat
+  components:
+  - type: ADTPickupBlocked

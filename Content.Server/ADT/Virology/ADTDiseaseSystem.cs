@@ -181,6 +181,9 @@ public sealed partial class ADTDiseaseSystem : EntitySystem
         else if (proto.IsVirus && HasReagent(ent, Spaceacillin))
             prob /= 2f;
 
+        if (GetImmunosuppression(ent) is { } suppression)
+            prob *= suppression.StageMultiplier;
+
         if (!ev.Forced && !_random.Prob(Math.Clamp(prob, 0f, 100f) / 100f))
             return;
 
@@ -382,7 +385,7 @@ public sealed partial class ADTDiseaseSystem : EntitySystem
         if (!IsInfectable(uid, proto))
             return false;
 
-        if (protectionCheck && proto.IsVirus && CheckVirusProtection(uid, disease, actType, zone))
+        if (protectionCheck && proto.IsVirus && ResistsInfection(uid, disease, actType, zone))
             return false;
 
         return true;

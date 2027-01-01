@@ -1,0 +1,55 @@
+- type: entity
+  abstract: true
+  parent: BaseItem
+  id: ADTBaseShuttleVoucher
+  name: shuttle voucher
+  components:
+  - type: Sprite
+    sprite: ADT/Objects/Specific/Salvage/voucher.rsi
+    state: icon
+  - type: Item
+    size: Tiny
+
+- type: entity
+  parent: ADTBaseShuttleVoucher
+  id: ADTShuttleVoucherSwift
+  name: Swift shuttle voucher
+  description: Fast and cramped. No hardsuits on board.
+  components:
+  - type: Sprite
+    color: "#9BE3FF"
+  - type: ADTShuttleVoucher
+    shuttle: /Maps/ADTMaps/Shuttles/Salvage/swift.yml
+    travelTime: 15
+    callSound: &call
+      path: /Audio/Machines/chime.ogg
+    denySound: &deny
+      path: /Audio/Machines/custom_deny.ogg
+
+- type: entity
+  parent: ADTBaseShuttleVoucher
+  id: ADTShuttleVoucherHarpooner
+  name: Harpooner shuttle voucher
+  description: Built for a crew of three hunters.
+  components:
+  - type: Sprite
+    color: "#FFC46B"
+  - type: ADTShuttleVoucher
+    shuttle: /Maps/ADTMaps/Shuttles/Salvage/harpooner.yml
+    travelTime: 20
+    callSound: *call
+    denySound: *deny
+
+- type: entity
+  parent: ADTBaseShuttleVoucher
+  id: ADTShuttleVoucherCachalot
+  name: Cachalot shuttle voucher
+  description: Slow, but armoured.
+  components:
+  - type: Sprite
+    color: "#C9A6FF"
+  - type: ADTShuttleVoucher
+    shuttle: /Maps/ADTMaps/Shuttles/Salvage/cachalot.yml
+    travelTime: 30
+    callSound: *call
+    denySound: *deny

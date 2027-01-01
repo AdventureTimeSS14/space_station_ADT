@@ -1,20 +1,39 @@
 {
   "version": 1,
   "license": "CC-BY-SA-3.0",
-  "copyright": "Sprited by Leguia(151045370229555200) on discord for Goobstation",
+  "copyright": "Sprited by Leguia(151045370229555200) on discord for Goobstation, maw by Inconnu(discord: inconnu1337)",
   "size": {
-        "x": 96,
-        "y": 96
+    "x": 96,
+    "y": 96
   },
   "states": [
-      {
-          "name": "head"
-      },
-      {
-          "name": "segment"
-      },
-      {
-          "name": "overlay"
-      }
+    {
+      "name": "head"
+    },
+    {
+      "name": "segment"
+    },
+    {
+      "name": "overlay"
+    },
+    {
+      "name": "maw",
+      "delays": [
+        [
+          0.09,
+          0.09,
+          0.09,
+          0.09,
+          0.09,
+          0.09
+        ]
+      ]
+    },
+    {
+      "name": "wound"
+    },
+    {
+      "name": "wound-head"
+    }
   ]
 }

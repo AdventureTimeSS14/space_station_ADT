@@ -22,7 +22,7 @@ public sealed partial class OrganDamagedCondition : SurgeryStepCondition
 
     public override bool Check(EntityUid patient, IEntityManager entityManager)
     {
-        if (!entityManager.System<OrganHealthSystem>().TryGetOrgan(patient, OrganId, out var organ))
+        if (!entityManager.System<OrganHealthSystem>().TryGetWorstOrgan(patient, OrganId, out var organ))
             return false;
 
         if (entityManager.TryGetComponent<CyberOrganComponent>(organ, out var cyber) && cyber.Decaying)

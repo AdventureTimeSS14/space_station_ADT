@@ -1,3 +1,4 @@
+using Content.Server.ADT.Squads;
 using Content.Server.Chat.Systems;
 using Content.Server.NPC;
 using Content.Server.NPC.Systems;
@@ -104,7 +105,10 @@ public sealed partial class DragonRiftSystem : EntitySystem
 
                 // Set mob's follow target to the dragon
                 if (comp.Dragon != null)
+                {
                     _npc.SetBlackboard(ent, NPCBlackboard.FollowTarget, new EntityCoordinates(comp.Dragon.Value, Vector2.Zero));
+                    RaiseLocalEvent(comp.Dragon.Value, new DragonRiftMobSpawnedEvent(ent));
+                }
                 // ADT-Tweak-end
             }
         }

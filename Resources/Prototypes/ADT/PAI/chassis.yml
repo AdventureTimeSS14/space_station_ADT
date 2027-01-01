@@ -1,0 +1,140 @@
+- type: adtPaiChassis
+  id: ADTPaiBat
+  name: adt-pai-chassis-bat
+  category: adt-pai-chassis-category-wild
+  state: bat
+  restState: bat_rest
+
+- type: adtPaiChassis
+  id: ADTPaiButterfly
+  name: adt-pai-chassis-butterfly
+  category: adt-pai-chassis-category-small
+  state: butterfly
+  restState: butterfly_rest
+
+- type: adtPaiChassis
+  id: ADTPaiCat
+  name: adt-pai-chassis-cat
+  category: adt-pai-chassis-category-pets
+  state: cat
+  restState: cat_rest
+  heldPrefix: cat
+
+- type: adtPaiChassis
+  id: ADTPaiChicken
+  name: adt-pai-chassis-chicken
+  category: adt-pai-chassis-category-birds
+  state: chicken
+  movingState: chicken_moving
+  restState: chicken_rest
+
+- type: adtPaiChassis
+  id: ADTPaiCorgi
+  name: adt-pai-chassis-corgi
+  category: adt-pai-chassis-category-pets
+  state: corgi
+  restState: corgi_rest
+
+- type: adtPaiChassis
+  id: ADTPaiCrow
+  name: adt-pai-chassis-crow
+  category: adt-pai-chassis-category-birds
+  state: crow
+  movingState: crow_moving
+  restState: crow_rest
+  heldPrefix: crow
+
+- type: adtPaiChassis
+  id: ADTPaiDuffel
+  name: adt-pai-chassis-duffel
+  category: adt-pai-chassis-category-other
+  state: duffel
+  restState: duffel_rest
+  heldPrefix: duffel
+
+- type: adtPaiChassis
+  id: ADTPaiFox
+  name: adt-pai-chassis-fox
+  category: adt-pai-chassis-category-wild
+  state: fox
+  restState: fox_rest
+
+- type: adtPaiChassis
+  id: ADTPaiFrog
+  name: adt-pai-chassis-frog
+  category: adt-pai-chassis-category-small
+  state: frog
+  movingState: frog_moving
+  restState: frog_rest
+  heldPrefix: frog
+
+- type: adtPaiChassis
+  id: ADTPaiHawk
+  name: adt-pai-chassis-hawk
+  category: adt-pai-chassis-category-birds
+  state: hawk
+  restState: hawk_rest
+
+- type: adtPaiChassis
+  id: ADTPaiKitten
+  name: adt-pai-chassis-kitten
+  category: adt-pai-chassis-category-pets
+  state: kitten
+  restState: kitten_rest
+  heldPrefix: cat
+
+- type: adtPaiChassis
+  id: ADTPaiLizard
+  name: adt-pai-chassis-lizard
+  category: adt-pai-chassis-category-wild
+  state: lizard
+  restState: lizard_rest
+
+- type: adtPaiChassis
+  id: ADTPaiMonkey
+  name: adt-pai-chassis-monkey
+  category: adt-pai-chassis-category-wild
+  state: monkey
+  restState: monkey_rest
+  heldPrefix: monkey
+
+- type: adtPaiChassis
+  id: ADTPaiMouse
+  name: adt-pai-chassis-mouse
+  category: adt-pai-chassis-category-small
+  state: mouse
+  restState: mouse_rest
+  heldPrefix: mouse
+
+- type: adtPaiChassis
+  id: ADTPaiPuppy
+  name: adt-pai-chassis-puppy
+  category: adt-pai-chassis-category-pets
+  state: puppy
+  restState: puppy_rest
+  heldPrefix: puppy
+
+- type: adtPaiChassis
+  id: ADTPaiRabbit
+  name: adt-pai-chassis-rabbit
+  category: adt-pai-chassis-category-pets
+  state: rabbit
+  restState: rabbit_rest
+  heldPrefix: rabbit
+
+- type: adtPaiChassis
+  id: ADTPaiRepairbot
+  name: adt-pai-chassis-repairbot
+  category: adt-pai-chassis-category-other
+  state: repairbot
+  movingState: repairbot_moving
+  restState: repairbot_rest
+  heldPrefix: repairbot
+
+- type: adtPaiChassis
+  id: ADTPaiSpider
+  name: adt-pai-chassis-spider
+  category: adt-pai-chassis-category-small
+  state: spider
+  restState: spider_rest
+  heldPrefix: spider

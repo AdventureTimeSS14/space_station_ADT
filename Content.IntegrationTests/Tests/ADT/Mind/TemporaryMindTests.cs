@@ -1,6 +1,7 @@
 using System.Linq;
 using Content.Server.ADT.Mind;
 using Content.Shared.ADT.Mind;
+using Content.IntegrationTests.Fixtures;
 using Content.IntegrationTests.Pair;
 using Content.Server.GameTicking;
 using Content.Shared.Ghost;
@@ -16,8 +17,16 @@ using Robust.Shared.Player;
 namespace Content.IntegrationTests.Tests.ADT.Mind;
 
 [TestFixture]
-public sealed partial class TemporaryMindTests
+public sealed partial class TemporaryMindTests : GameTest
 {
+    public override PoolSettings PoolSettings => new()
+    {
+        DummyTicker = false,
+        Connected = true,
+        Dirty = true,
+        InLobby = true,
+    };
+
     // ADT: test body prototype — ghostOnShutdown is set declaratively because
     // integration tests are not allowed to write to MindContainerComponent directly (RA0002).
     [TestPrototypes]
@@ -32,7 +41,7 @@ public sealed partial class TemporaryMindTests
     [Test]
     public async Task SwapAndRestoreAsGhost()
     {
-        await using var pair = await SetupPair();
+        var pair = await SetupPair();
         var ctx = await SetupContext(pair);
 
         await pair.Server.WaitPost(() =>
@@ -81,14 +90,12 @@ public sealed partial class TemporaryMindTests
             Assert.That(ctx.EntMan.Deleted(disposableMind) || ctx.EntMan.IsQueuedForDeletion(disposableMind));
             Assert.That(!ctx.EntMan.HasComponent<TemporaryMindComponent>(ctx.NewBody));
         });
-
-        await pair.CleanReturnAsync();
     }
 
     [Test]
     public async Task SwapAndRestoreToOriginalBody()
     {
-        await using var pair = await SetupPair();
+        var pair = await SetupPair();
         var ctx = await SetupContext(pair);
 
         await pair.Server.WaitPost(() =>
@@ -114,14 +121,12 @@ public sealed partial class TemporaryMindTests
             Assert.That(ctx.MindSys.GetMind(ctx.Player.UserId), Is.EqualTo(ctx.OrigMindId));
             Assert.That(!ctx.EntMan.HasComponent<TemporaryMindComponent>(ctx.NewBody));
         });
-
-        await pair.CleanReturnAsync();
     }
 
     [Test]
     public async Task OriginalBodyDeletedFallsBackToGhost()
     {
-        await using var pair = await SetupPair();
+        var pair = await SetupPair();
         var ctx = await SetupContext(pair);
 
         await pair.Server.WaitPost(() =>
@@ -159,19 +164,11 @@ public sealed partial class TemporaryMindTests
             Assert.That(origMind.UserId, Is.EqualTo(ctx.Player.UserId));
             Assert.That(ctx.MindSys.GetMind(ctx.Player.UserId), Is.EqualTo(ctx.OrigMindId));
         });
-
-        await pair.CleanReturnAsync();
     }
 
-    private static async Task<TestPair> SetupPair()
+    private async Task<TestPair> SetupPair()
     {
-        var pair = await PoolManager.GetServerClient(new PoolSettings
-        {
-            DummyTicker = false,
-            Connected = true,
-            Dirty = true,
-            InLobby = true,
-        });
+        var pair = Pair;
 
         var ticker = pair.Server.System<GameTicker>();
         await pair.Server.WaitPost(() =>

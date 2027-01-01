@@ -16,7 +16,7 @@
             damage:
               types:
                 Heat: 1
-          - !type:CauterizeEffect
+          - !type:StopBleedingEffect
 
 - type: surgeryEdgePackage
   id: SurgeryPackageLimbStumpCauterize
@@ -36,7 +36,7 @@
             damage:
               types:
                 Heat: 1
-          - !type:CauterizeEffect
+          - !type:StopBleedingEffect
 
 - type: surgeryEdgePackage
   id: SurgeryPackageAbdomenCauterize
@@ -56,7 +56,7 @@
             damage:
               types:
                 Heat: 1
-          - !type:CauterizeEffect
+          - !type:StopBleedingEffect
 
 - type: surgeryEdgePackage
   id: SurgeryPackageChestCauterize
@@ -76,7 +76,7 @@
             damage:
               types:
                 Heat: 1
-          - !type:CauterizeEffect
+          - !type:StopBleedingEffect
 
 - type: surgeryEdgePackage
   id: SurgeryPackageScalpCauterize
@@ -96,4 +96,70 @@
             damage:
               types:
                 Heat: 5
-          - !type:CauterizeEffect
+          - !type:StopBleedingEffect
+
+- type: surgeryEdgePackage
+  id: SurgeryPackageChestCauterizeBoneless
+  edges:
+  - id: CauterizeBoneless
+    label: surgery-edge-chest-cauterize-label
+    target: ChestClosed
+    conditions:
+    - !type:BonelessCondition
+    steps:
+    - name: surgery-edge-chest-cauterize-label
+      quality: Cautery
+      successChance: 0.85
+      duration: 3
+      sound:
+        path: /Audio/ADT/Medical/Surgery/cautery2.ogg
+      effects:
+      - !type:DamageEffect
+        damage:
+          types:
+            Heat: 1
+      - !type:StopBleedingEffect
+
+- type: surgeryEdgePackage
+  id: SurgeryPackageScalpCauterizeBoneless
+  edges:
+  - id: CauterizeBoneless
+    label: surgery-edge-head-cauterize-label
+    target: ScalpClosed
+    conditions:
+    - !type:BonelessCondition
+    steps:
+    - name: surgery-edge-head-cauterize-label
+      quality: Cautery
+      successChance: 0.85
+      duration: 3
+      sound:
+        path: /Audio/ADT/Medical/Surgery/cautery2.ogg
+      effects:
+      - !type:DamageEffect
+        damage:
+          types:
+            Heat: 1
+      - !type:StopBleedingEffect
+
+- type: surgeryEdgePackage
+  id: SurgeryPackageLimbCauterizeBoneless
+  edges:
+  - id: CauterizeBoneless
+    label: surgery-edge-limb-cauterize-label
+    target: Attached
+    conditions:
+    - !type:BonelessCondition
+    steps:
+    - name: surgery-edge-limb-cauterize-label
+      quality: Cautery
+      successChance: 0.85
+      duration: 3
+      sound:
+        path: /Audio/ADT/Medical/Surgery/cautery2.ogg
+      effects:
+      - !type:DamageEffect
+        damage:
+          types:
+            Heat: 1
+      - !type:StopBleedingEffect

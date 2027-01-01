@@ -16,3 +16,6 @@ reagent-name-adt-experimentor-slime-toxin = мутационный токсин 
 reagent-desc-adt-experimentor-slime-toxin = Токсин вызывает незаразную болезнь, которая превращает носителя в слайма.
 reagent-name-adt-experimentor-nanomachines = наномашины
 reagent-desc-adt-experimentor-nanomachines = Микроскопические роботы постепенно заменяют живые ткани механическими деталями.
+
+reagent-name-adt-formaldehyde = формальдегид
+reagent-desc-adt-formaldehyde = Ядовитый консервант, которым бальзамируют трупы.

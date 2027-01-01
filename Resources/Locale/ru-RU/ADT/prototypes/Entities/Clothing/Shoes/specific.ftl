@@ -33,3 +33,6 @@ ent-ADTClothingShoesChameleonNoSound = чёрные туфли
 ent-ADTClothingShoesChameleonSuper = { ent-ADTClothingShoesChameleonNoSound }
     .desc = { ent-ADTClothingShoesChameleonNoSound.desc }
     .suffix = Бесшумные, Нескользящие, Хамелеон
+
+ent-ADTClothingShoesIceSkates = коньки
+    .desc = Пора вставать на коньки! С такими лезвиями лёд не проблема.

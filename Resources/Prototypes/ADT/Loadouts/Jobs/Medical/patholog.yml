@@ -67,3 +67,14 @@
   id: PathologShoes
   equipment:
     shoes: ClothingShoesColorBlue
+
+# PDA
+- type: loadout
+  id: ADTPathologistPDA
+  equipment:
+    id: ADTPathologistPDA
+
+- type: loadout
+  id: ADTCoronerPDA
+  equipment:
+    id: ADTCoronerPDA

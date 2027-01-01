@@ -1,0 +1,80 @@
+- type: securityIcon
+  id: ADTSecuritySquadNumber
+  abstract: true
+  priority: 3
+  locationPreference: Left
+  layer: Mod
+  offsetHorizontal: -4
+  isShaded: true
+
+- type: securityIcon
+  parent: ADTSecuritySquadNumber
+  id: ADTSecuritySquadNumber1
+  color: "#FFD83A"
+  icon:
+    sprite: /Textures/ADT/Interface/Misc/squad_numbers.rsi
+    state: "1"
+
+- type: securityIcon
+  parent: ADTSecuritySquadNumber
+  id: ADTSecuritySquadNumber2
+  color: "#4FC3FF"
+  icon:
+    sprite: /Textures/ADT/Interface/Misc/squad_numbers.rsi
+    state: "2"
+
+- type: securityIcon
+  parent: ADTSecuritySquadNumber
+  id: ADTSecuritySquadNumber3
+  color: "#6EE05A"
+  icon:
+    sprite: /Textures/ADT/Interface/Misc/squad_numbers.rsi
+    state: "3"
+
+- type: securityIcon
+  parent: ADTSecuritySquadNumber
+  id: ADTSecuritySquadNumber4
+  color: "#FF8C2E"
+  icon:
+    sprite: /Textures/ADT/Interface/Misc/squad_numbers.rsi
+    state: "4"
+
+- type: securityIcon
+  parent: ADTSecuritySquadNumber
+  id: ADTSecuritySquadNumber5
+  color: "#C77DFF"
+  icon:
+    sprite: /Textures/ADT/Interface/Misc/squad_numbers.rsi
+    state: "5"
+
+- type: securityIcon
+  parent: ADTSecuritySquadNumber
+  id: ADTSecuritySquadNumber6
+  color: "#FF7FC0"
+  icon:
+    sprite: /Textures/ADT/Interface/Misc/squad_numbers.rsi
+    state: "6"
+
+- type: securityIcon
+  parent: ADTSecuritySquadNumber
+  id: ADTSecuritySquadNumber7
+  color: "#3FE0C5"
+  icon:
+    sprite: /Textures/ADT/Interface/Misc/squad_numbers.rsi
+    state: "7"
+
+- type: securityIcon
+  parent: ADTSecuritySquadNumber
+  id: ADTSecuritySquadNumber8
+  color: "#FFFFFF"
+  icon:
+    sprite: /Textures/ADT/Interface/Misc/squad_numbers.rsi
+    state: "8"
+
+- type: securityIcon
+  parent: ADTSecuritySquadNumber
+  id: ADTSecuritySquadNumber9
+  color: "#FF5A4D"
+  icon:
+    sprite: /Textures/ADT/Interface/Misc/squad_numbers.rsi
+    state: "9"

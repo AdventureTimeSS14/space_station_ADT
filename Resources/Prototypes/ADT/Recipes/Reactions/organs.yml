@@ -9,3 +9,13 @@
       amount: 1
   products:
     ADTMitocholide: 3
+
+- type: reaction
+  id: ADTCyclosporine
+  reactants:
+    Phalanximine:
+      amount: 1
+    Diethylamine:
+      amount: 1
+  products:
+    ADTCyclosporine: 2

@@ -69,6 +69,36 @@
       message: adt-world-anvil-reforged
       startSound:
         path: /Audio/ADT/Lavaland/anvil_end.ogg
+    - whitelist:
+        tags:
+        - ADTWhaleFang
+      result: ADTGodEaterKatana
+      cost: 10
+      delay: 10
+      message: adt-world-anvil-forged-katana
+    - whitelist:
+        tags:
+        - ADTWhalePlate
+      result: ADTGodEaterShield
+      cost: 10
+      delay: 10
+      message: adt-world-anvil-forged-shield
+    - whitelist:
+        tags:
+        - ADTWhaleHeartScale
+      parts:
+      - whitelist:
+          tags:
+          - ADTModsuitGladiator
+        missingMessage: adt-world-anvil-missing-gladiator
+        emptyContainers:
+        - mod-modules-container
+        - storagebase
+        - cell_slot
+      result: ADTClothingModsuitBackLeviathan
+      cost: 10
+      delay: 10
+      message: adt-world-anvil-forged-leviathan
 
 - type: entity
   id: ADTWorldAnvilRoomMarker

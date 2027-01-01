@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Sprited by Inconnu(discord: inconnu1337)",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "icon"
+    },
+    {
+      "name": "glow",
+      "delays": [
+        [
+          1.8,
+          0.06,
+          0.08,
+          0.06,
+          0.9,
+          0.9
+        ]
+      ]
+    }
+  ]
+}

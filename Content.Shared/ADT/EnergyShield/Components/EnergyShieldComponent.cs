@@ -19,6 +19,9 @@ public sealed partial class EnergyShieldComponent : Component
     [DataField]
     public TimeSpan RechargeTime = TimeSpan.FromSeconds(15);
 
+    [DataField]
+    public TimeSpan EmpDisableTime = TimeSpan.FromSeconds(30);
+
     [DataField(customTypeSerializer: typeof(TimeOffsetSerializer)), AutoPausedField]
     public TimeSpan? NextRechargeTime;
 

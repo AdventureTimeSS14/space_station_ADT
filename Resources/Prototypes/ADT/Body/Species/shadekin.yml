@@ -289,8 +289,6 @@
         Blunt: 2
         Slash: 3
         Piercing: 1
-  - type: FlashModifier
-    modifier: 2
   - type: Shadekin
   - type: Vocal
     emoteSounds: MaleShadekin
@@ -320,10 +318,6 @@
     - AnomalyHost
     - ADTIgnoreChokeSpeechBlocking
     - ADTShadekinEmotes
-  - type: NightVision
-    innate: true
-    shader: ADTModernNightVisionShaderMedium
-    effectPrototype: ADTEffectNightVisionMediumShadekin
 
 - type: entity
   parent: OrganBaseOrganic
@@ -459,6 +453,14 @@
   id: ADTOrganShadekinEyes
   suffix: shadekin
   components:
+  - type: OrganGrantComponents
+    components:
+    - type: NightVision
+      innate: true
+      shader: ADTModernNightVisionShaderMedium
+      effectPrototype: ADTEffectNightVisionMediumShadekin
+    - type: FlashModifier
+      modifier: 2
   - type: VisualOrgan
     data:
       sprite: ADT/Mobs/Species/Shadekin/parts.rsi

@@ -1,10 +1,30 @@
 - type: surgeryEdgePackage
   id: SurgeryPackageRepairChestOrgans
   edges:
+  - id: FilterBlood
+    target: ChestOpen
+    label: surgery-edge-filter-blood-label
+    steps:
+    - name: surgery-step-filter-blood
+      quality: BloodFiltering
+      successChance: 0.9
+      duration: 6
+      sound:
+        path: /Audio/ADT/Medical/Surgery/hemostat1.ogg
+      failureEffects:
+      - !type:DamageEffect
+        damage:
+          types:
+            Poison: 5
+    effects:
+    - !type:FilterBloodEffect
   - id: RepairHeart
     target: ChestOpen
     label: surgery-edge-repair-heart-label
     conditions:
+    - !type:OrganCavityCondition
+      organId: Heart
+      cavity: Chest
     - !type:OrganDamagedCondition
       organId: Heart
       minDamagePercent: 0.2
@@ -41,6 +61,9 @@
     target: ChestOpen
     label: surgery-edge-repair-heart-mechanic-label
     conditions:
+    - !type:OrganCavityCondition
+      organId: Heart
+      cavity: Chest
     - !type:OrganDamagedCondition
       organId: Heart
       minStage: Bruised
@@ -357,6 +380,9 @@
     target: SkullOpen
     label: surgery-edge-repair-brain-label
     conditions:
+    - !type:OrganCavityCondition
+      organId: Brain
+      cavity: Head
     - !type:OrganDamagedCondition
       organId: Brain
       minDamagePercent: 0.2
