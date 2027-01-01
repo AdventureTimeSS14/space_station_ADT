@@ -6,6 +6,7 @@
   placement:
     mode: SnapgridCenter
   components:
+  - type: GravityAffected
   - type: Transform
     anchored: true
   - type: Physics
@@ -65,6 +66,7 @@
   placement:
     mode: SnapgridCenter
   components:
+  - type: GravityAffected
   - type: Transform
     anchored: true
   - type: Physics
