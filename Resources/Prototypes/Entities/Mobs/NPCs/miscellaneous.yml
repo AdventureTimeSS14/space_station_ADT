@@ -48,7 +48,6 @@
       tags:
         - FootstepSound
     - type: BatteryAmmoProvider
-      examinable: false # ADT-Tweak
       proto: RedLightLaser
       fireCost: 50
     - type: BatterySelfRecharger

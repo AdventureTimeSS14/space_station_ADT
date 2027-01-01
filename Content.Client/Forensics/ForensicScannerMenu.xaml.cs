@@ -17,7 +17,7 @@ public sealed partial class ForensicScannerMenu : DefaultWindow
     {
         RobustXamlLoader.Load(this);
         IoCManager.InjectDependencies(this);
-        InitializeCopying(); // ADT-Tweak
+        NameButton.OnPressed += _ => CopyText(NameLabel.Text); // ADT-Tweak
     }
 
     protected override void FrameUpdate(FrameEventArgs args)
@@ -32,7 +32,13 @@ public sealed partial class ForensicScannerMenu : DefaultWindow
 
     public void Update(ForensicScannerComponent scanner)
     {
-        if (!TryUpdateCopyableDiagnostics(scanner)) // ADT-Tweak
+        // ADT-Tweak-Start
+        Diagnostics.RemoveAllChildren();
+        var hasData = !string.IsNullOrEmpty(scanner.LastScannedName);
+        NoData.Visible = !hasData;
+        NameButton.Visible = hasData;
+        // ADT-Tweak-End
+        if (!hasData)
         {
             Print.Disabled = true;
             Clear.Disabled = true;
@@ -44,5 +50,6 @@ public sealed partial class ForensicScannerMenu : DefaultWindow
         Clear.Disabled = false;
 
         NameLabel.Text = scanner.LastScannedName;
+        AddDiagnostics(scanner); // ADT-Tweak
     }
 }

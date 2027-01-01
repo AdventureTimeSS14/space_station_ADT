@@ -28,8 +28,15 @@ public abstract partial class SharedGunSystem
 
     private void OnBatteryExamine(Entity<BatteryAmmoProviderComponent> ent, ref ExaminedEvent args)
     {
-        if (ent.Comp.Examinable && args.IsInDetailsRange) // ADT-Tweak
-            args.PushMarkup(Loc.GetString("gun-battery-examine", ("color", AmmoExamineColor), ("count", ent.Comp.Shots)));
+        // ADT-Tweak-Start
+        if (!args.IsInDetailsRange || !ent.Comp.Examinable || ent.Comp.FireCost <= 0)
+            return;
+
+        if (TryComp<GunComponent>(ent, out var gun) && !gun.ShowExamineText)
+            return;
+        // ADT-Tweak-End
+
+        args.PushMarkup(Loc.GetString("gun-battery-examine", ("color", AmmoExamineColor), ("count", ent.Comp.Shots)));
     }
 
     private void OnBatteryDamageExamine(Entity<BatteryAmmoProviderComponent> ent, ref DamageExamineEvent args)

@@ -21,9 +21,8 @@
         <ContainerButton Name="NameButton" Visible="False">
             <Label Name="NameLabel" Align="Center" />
         </ContainerButton>
-        <BoxContainer Name="Diagnostics" Orientation="Vertical">
-            <Label Text="{Loc forensic-scanner-interface-no-data}" />
-        </BoxContainer>
+        <Label Name="NoData" Text="{Loc forensic-scanner-interface-no-data}" />
+        <BoxContainer Name="Diagnostics" Orientation="Vertical" SeparationOverride="0" />
         <!-- ADT-Tweak-End -->
     </BoxContainer>
 </DefaultWindow>

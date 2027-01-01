@@ -22,7 +22,6 @@
     rootTask:
       task: SimpleRangedHostileCompound
   - type: BatteryAmmoProvider
-    examinable: false # ADT-Tweak
     proto: RedLaser
     fireCost: 62.5
   - type: Battery

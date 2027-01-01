@@ -44,19 +44,25 @@ public sealed class ADTBackDrawSystem : EntitySystem
         if (session?.AttachedEntity is not { Valid: true } uid || !Exists(uid))
             return;
 
-        if (!_blocker.CanInteract(uid, null))
-            return;
-
         if (!TryComp<HandsComponent>(uid, out var hands) || hands.ActiveHandId is null)
             return;
 
-        if (_hands.GetActiveItem((uid, hands)) is { } held)
-        {
-            Stow(uid, hands, held);
+        var held = _hands.GetActiveItem((uid, hands));
+        if (!_blocker.CanInteract(uid, held))
             return;
-        }
 
-        Draw(uid, hands);
+        if (held is { } item)
+            Stow(uid, hands, item);
+        else
+            Draw(uid, hands);
+    }
+
+    private ItemSlot? GetChargingSlot(EntityUid item)
+    {
+        if (!TryComp<ChargerComponent>(item, out var charger) || !charger.Portable)
+            return null;
+
+        return _itemSlots.TryGetSlot(item, charger.SlotId, out var slot) ? slot : null;
     }
 
     private void Draw(EntityUid uid, HandsComponent hands)
@@ -66,9 +72,7 @@ public sealed class ADTBackDrawSystem : EntitySystem
             if (!_inventory.TryGetSlotEntity(uid, slot, out var item))
                 continue;
 
-            if (TryComp<ChargerComponent>(item, out var charger) && charger.Portable &&
-                _itemSlots.TryGetSlot(item.Value, charger.SlotId, out var chargingSlot) &&
-                chargingSlot.Item is { } weapon)
+            if (GetChargingSlot(item.Value) is { Item: { } weapon } chargingSlot)
             {
                 if (!_itemSlots.CanEject(item.Value, chargingSlot, uid, popup: uid))
                     return;
@@ -107,12 +111,8 @@ public sealed class ADTBackDrawSystem : EntitySystem
         foreach (var slot in BackSlots)
         {
             if (!_inventory.TryGetSlotEntity(uid, slot, out var item) ||
-                !TryComp<ChargerComponent>(item, out var charger) || !charger.Portable ||
-                !_itemSlots.TryGetSlot(item.Value, charger.SlotId, out var chargingSlot) || chargingSlot.HasItem)
+                GetChargingSlot(item.Value) is not { HasItem: false } chargingSlot)
                 continue;
-
-            if (!_blocker.CanInteract(uid, held) || !_hands.CanDropHeld(uid, hands.ActiveHandId!))
-                return;
 
             if (_itemSlots.TryInsertFromHand(item.Value, chargingSlot, (uid, hands), excludeUserAudio: true))
                 return;
@@ -132,7 +132,9 @@ public sealed class ADTBackDrawSystem : EntitySystem
             if (!_inventory.CanEquip(uid, held, slot, out _))
                 continue;
 
-            _hands.TryDrop((uid, hands), hands.ActiveHandId!);
+            if (!_hands.TryDrop((uid, hands), held))
+                return;
+
             _inventory.TryEquip(uid, held, slot, predicted: true, checkDoafter: true);
             return;
         }
