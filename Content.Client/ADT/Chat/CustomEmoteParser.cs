@@ -11,7 +11,7 @@ public static class CustomEmoteParser
 {
     private const char Separator = '=';
 
-    public const int MaxValueLength = 256;
+    public const int MaxValueLength = 1000; // chat.max_message_length
 
     private static readonly char[] ChannelPrefixes =
     {
@@ -103,7 +103,9 @@ public static class CustomEmoteParser
         if (start >= text.Length)
             return text;
 
-        return text[..start] + regex.Replace(text[start..], match => values[match.Value]);
+        return text[..start] + regex.Replace(
+            text[start..],
+            match => values.TryGetValue(match.Value, out var value) ? value : match.Value);
     }
 
     public static HashSet<string> FindConflicts(string emotes, string replacements)
