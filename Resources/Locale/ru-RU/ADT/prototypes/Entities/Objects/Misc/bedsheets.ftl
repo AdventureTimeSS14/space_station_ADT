@@ -58,3 +58,6 @@ ent-ADTDoubleBedsheetWiz = двойное одеяло волшебника
     .desc = Зачаровано магией для волшебной ночи. Даже светится!
 ent-ADTDoubleBedsheetYellow = жёлтое двойное одеяло
     .desc = { ent-ADTDoubleBedsheetBase.desc }
+
+ent-ADTBedsheetImprovised = самодельное покрывало
+    .desc = Сшито из двух кусков ткани. Кривая, до ужаса, но выполняет свою функцию.

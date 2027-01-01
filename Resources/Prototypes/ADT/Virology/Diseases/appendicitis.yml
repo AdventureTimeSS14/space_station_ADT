@@ -1,0 +1,35 @@
+- type: adtDisease
+  id: ADTDiseaseAppendicitis
+  parent: ADTBaseVirus
+  name: adt-disease-appendicitis
+  description: adt-disease-appendicitis-desc
+  cureText: adt-disease-appendicitis-cure
+  curedMessage: null
+  curable: false
+  noVaccine: true
+  virusHealResistant: true
+  announce: false
+  spread: NonContagious
+  infectivity: 0
+  severity: Dangerous
+  maxStages: 5
+  minStageDuration: 300
+  stageProb: 2
+  discoveryThreshold: 0.8
+  stages:
+  - minStage: 3
+    maxStage: 3
+    effects:
+    - !type:PopupMessage
+      type: Local
+      visualType: Small
+      messages: [ adt-disease-appendicitis-ache ]
+      probability: 0.02
+  - minStage: 4
+    maxStage: 4
+    effects:
+    - !type:PopupMessage
+      type: Local
+      visualType: LargeCaution
+      messages: [ adt-disease-appendicitis-swelling ]
+      probability: 0.05

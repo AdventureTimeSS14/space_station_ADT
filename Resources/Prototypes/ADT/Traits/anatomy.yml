@@ -1,0 +1,193 @@
+- type: traitCategory
+  id: ADTMissingLimbs
+  name: trait-category-adt-missing-limbs
+  priority: 11
+  maxTraits: 2
+  accentColor: "#94a3b8"
+  defaultExpanded: true
+
+- type: traitCategory
+  id: ADTCyberOrgans
+  name: trait-category-adt-cyber-organs
+  priority: 12
+  accentColor: "#22d3ee"
+  defaultExpanded: true
+
+- type: trait
+  id: ADTMissingArmLeft
+  name: trait-adt-missing-left-arm
+  description: trait-adt-missing-arm-desc
+  category: ADTMissingLimbs
+  departmentBlacklist: [ Security, Command ]
+  jobBlacklist: [ ADTBlueShieldOfficer ]
+  conflicts: [ ADTMissingHandLeft ]
+  effects:
+  - !type:MissingLimbEffect
+    limb: ArmLeft
+
+- type: trait
+  id: ADTMissingHandLeft
+  name: trait-adt-missing-left-hand
+  description: trait-adt-missing-hand-desc
+  category: ADTMissingLimbs
+  departmentBlacklist: [ Security, Command ]
+  jobBlacklist: [ ADTBlueShieldOfficer ]
+  conflicts: [ ADTMissingArmLeft ]
+  effects:
+  - !type:MissingLimbEffect
+    limb: HandLeft
+
+- type: trait
+  id: ADTMissingLegLeft
+  name: trait-adt-missing-left-leg
+  description: trait-adt-missing-leg-desc
+  category: ADTMissingLimbs
+  departmentBlacklist: [ Security, Command ]
+  jobBlacklist: [ ADTBlueShieldOfficer ]
+  conflicts: [ ADTMissingFootLeft ]
+  effects:
+  - !type:MissingLimbEffect
+    limb: LegLeft
+
+- type: trait
+  id: ADTMissingFootLeft
+  name: trait-adt-missing-left-foot
+  description: trait-adt-missing-foot-desc
+  category: ADTMissingLimbs
+  departmentBlacklist: [ Security, Command ]
+  jobBlacklist: [ ADTBlueShieldOfficer ]
+  conflicts: [ ADTMissingLegLeft ]
+  effects:
+  - !type:MissingLimbEffect
+    limb: FootLeft
+
+- type: trait
+  id: ADTMissingArmRight
+  name: trait-adt-missing-right-arm
+  description: trait-adt-missing-arm-desc
+  category: ADTMissingLimbs
+  departmentBlacklist: [ Security, Command ]
+  jobBlacklist: [ ADTBlueShieldOfficer ]
+  conflicts: [ ADTMissingHandRight ]
+  effects:
+  - !type:MissingLimbEffect
+    limb: ArmRight
+
+- type: trait
+  id: ADTMissingHandRight
+  name: trait-adt-missing-right-hand
+  description: trait-adt-missing-hand-desc
+  category: ADTMissingLimbs
+  departmentBlacklist: [ Security, Command ]
+  jobBlacklist: [ ADTBlueShieldOfficer ]
+  conflicts: [ ADTMissingArmRight ]
+  effects:
+  - !type:MissingLimbEffect
+    limb: HandRight
+
+- type: trait
+  id: ADTMissingLegRight
+  name: trait-adt-missing-right-leg
+  description: trait-adt-missing-leg-desc
+  category: ADTMissingLimbs
+  departmentBlacklist: [ Security, Command ]
+  jobBlacklist: [ ADTBlueShieldOfficer ]
+  conflicts: [ ADTMissingFootRight ]
+  effects:
+  - !type:MissingLimbEffect
+    limb: LegRight
+
+- type: trait
+  id: ADTMissingFootRight
+  name: trait-adt-missing-right-foot
+  description: trait-adt-missing-foot-desc
+  category: ADTMissingLimbs
+  departmentBlacklist: [ Security, Command ]
+  jobBlacklist: [ ADTBlueShieldOfficer ]
+  conflicts: [ ADTMissingLegRight ]
+  effects:
+  - !type:MissingLimbEffect
+    limb: FootRight
+
+- type: trait
+  id: ADTCyberHeart
+  name: trait-adt-cyber-heart
+  description: trait-adt-cyber-organ-desc
+  category: ADTCyberOrgans
+  speciesBlacklist: [ IPC, Diona, SlimePerson, NovakidSpecies ]
+  effects:
+  - !type:CyberOrganEffect
+    replacement: ADTOrganCyberHeart
+
+- type: trait
+  id: ADTCyberLungs
+  name: trait-adt-cyber-lungs
+  description: trait-adt-cyber-organ-desc
+  category: ADTCyberOrgans
+  speciesBlacklist: [ IPC, Diona, SlimePerson, NovakidSpecies, Vox ]
+  effects:
+  - !type:CyberOrganEffect
+    replacement: ADTOrganCyberLungs
+
+- type: trait
+  id: ADTCyberLiver
+  name: trait-adt-cyber-liver
+  description: trait-adt-cyber-organ-desc
+  category: ADTCyberOrgans
+  speciesBlacklist: [ IPC, Diona, SlimePerson, NovakidSpecies ]
+  effects:
+  - !type:CyberOrganEffect
+    replacement: ADTOrganCyberLiver
+
+- type: trait
+  id: ADTCyberKidneys
+  name: trait-adt-cyber-kidneys
+  description: trait-adt-cyber-organ-desc
+  category: ADTCyberOrgans
+  speciesBlacklist: [ IPC, Diona, SlimePerson, NovakidSpecies ]
+  effects:
+  - !type:CyberOrganEffect
+    replacement: ADTOrganCyberKidneys
+
+- type: trait
+  id: ADTCyberStomach
+  name: trait-adt-cyber-stomach
+  description: trait-adt-cyber-organ-desc
+  category: ADTCyberOrgans
+  speciesBlacklist: [ IPC, Diona, SlimePerson, NovakidSpecies ]
+  effects:
+  - !type:CyberOrganEffect
+    replacement: ADTOrganCyberStomach
+
+- type: trait
+  id: ADTCyberEyes
+  name: trait-adt-cyber-eyes
+  description: trait-adt-cyber-organ-desc
+  category: ADTCyberOrgans
+  speciesBlacklist: [ IPC, Diona, SlimePerson, NovakidSpecies ]
+  effects:
+  - !type:CyberOrganEffect
+    replacement: ADTOrganCyberEyes
+
+- type: trait
+  id: ADTCyberEars
+  name: trait-adt-cyber-ears
+  description: trait-adt-cyber-organ-desc
+  category: ADTCyberOrgans
+  speciesBlacklist: [ IPC, Diona, SlimePerson, NovakidSpecies ]
+  effects:
+  - !type:CyberOrganEffect
+    replacement: ADTOrganCyberEars
+
+- type: trait
+  id: ADTAppendicitis
+  name: trait-adt-appendicitis
+  description: trait-adt-appendicitis-desc
+  category: Disabilities
+  speciesBlacklist: [ IPC, Diona, SlimePerson, NovakidSpecies ]
+  effects:
+  - !type:ApplyEntityEffectsTrait
+    effects:
+    - !type:ADTContractDisease
+      disease: ADTDiseaseAppendicitis
+      probability: 0.5

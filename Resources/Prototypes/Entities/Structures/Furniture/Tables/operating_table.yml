@@ -7,8 +7,13 @@
   components:
   - type: Sprite
     sprite: ADT/Structures/Furniture/Tables/optable.rsi
-    state: surgery_table
+    layers:
+    - state: surgery_table
+    - state: holder_generic
+      map: [ "enum.ADTOperatingTableVisuals.Tank" ]
+      visible: false
     noRot: true
+  - type: Appearance
   - type: Icon
     sprite: ADT/Structures/Furniture/Tables/optable.rsi
     state: surgery_table
@@ -16,6 +21,16 @@
   - type: Machine
     board: ADTOperatingTableMachineCircuitboard
   - type: ADTOperatingTableInternals
+    tankStates:
+      OxygenTank: holder_oxygen
+      NitrogenTank: holder_oxygen_fr
+      PlasmaTank: holder_oxygen_f
+      NitrousOxideTank: holder_anesthetic
+      EmergencyOxygenTank: holder_emergency
+      EmergencyNitrogenTank: holder_emergency_engi
+      ExtendedEmergencyNitrogenTank: holder_emergency_engi
+      DoubleEmergencyNitrogenTank: holder_emergency_engi
+      EmergencyFunnyOxygenTank: holder_emergency_clown
   - type: ItemSlots
     slots:
       tank:

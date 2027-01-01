@@ -27,7 +27,7 @@
                   damage:
                     types:
                       Slash: 5
-                      Bloodloss: 10
+                      Bloodloss: 1
 
     - name: AbdomenIncised
       label: surgery-node-abdomen-incised-label
@@ -67,7 +67,7 @@
                 - !type:DamageEffect
                   damage:
                     types:
-                      Bloodloss: 10
+                      Bloodloss: 1
 
     - name: AbdomenSkinRetracted
       label: surgery-node-abdomen-skin-retracted-label
@@ -88,7 +88,7 @@
                 - !type:DamageEffect
                   damage:
                     types:
-                      Bloodloss: 10
+                      Bloodloss: 1
 
     - name: AbdomenOpen
       label: surgery-node-abdomen-open-label
@@ -200,7 +200,7 @@
                 - !type:DamageEffect
                   damage:
                     types:
-                      Bloodloss: 5
+                      Bloodloss: 1
 
         - id: RemoveStomach
           target: AbdomenOpen
@@ -223,7 +223,7 @@
                 - !type:DamageEffect
                   damage:
                     types:
-                      Bloodloss: 10
+                      Bloodloss: 1
           effects:
             - !type:RemoveOrganEffect
               organId: Stomach
@@ -267,7 +267,7 @@
                 - !type:DamageEffect
                   damage:
                     types:
-                      Bloodloss: 10
+                      Bloodloss: 1
           effects:
             - !type:RemoveOrganEffect
               organId: Liver
@@ -311,7 +311,7 @@
                 - !type:DamageEffect
                   damage:
                     types:
-                      Bloodloss: 10
+                      Bloodloss: 1
           effects:
             - !type:RemoveOrganEffect
               organId: Kidneys
@@ -351,7 +351,7 @@
                 - !type:DamageEffect
                   damage:
                     types:
-                      Bloodloss: 10
+                      Bloodloss: 1
           effects:
             - !type:RemoveOrganEffect
               organId: Appendix

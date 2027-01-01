@@ -29,6 +29,7 @@
     - id: SpaceEmperorSpawn # ADT Tweak
     - id: CargoCategorySurgeEvent # ADT Tweak
     - id: ADTDiseaseOutbreak # ADT-Tweak
+    - id: ADTAppendicitisEvent # ADT-Tweak
 
 - type: entityTable
   id: BasicAntagEventsTable

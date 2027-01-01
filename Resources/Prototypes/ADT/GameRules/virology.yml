@@ -38,3 +38,20 @@
   - type: ADTDiseaseOutbreakRule
     infectAtStart: false
     minAnnounceSeverity: Minor
+
+- type: entity
+  parent: BaseGameRule
+  id: ADTAppendicitisEvent
+  components:
+  - type: StationEvent
+    weight: 2
+    minimumPlayers: 5
+    earliestStart: 5
+    maxOccurrences: 1
+    duration: 1
+  - type: ADTDiseaseOutbreakRule
+    announce: false
+    advanceChance: 0
+    asymptomaticCarrier: false
+    diseases:
+    - ADTDiseaseAppendicitis

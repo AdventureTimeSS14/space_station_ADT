@@ -7,6 +7,7 @@ using Content.Client.Lobby.UI;
 using Content.Client.Players.PlayTimeTracking;
 using Content.Client.Station;
 using Content.Shared.ADT.Language;
+using Content.Shared.ADT.Traits.Effects;
 using Content.Shared.CCVar;
 using Content.Shared.Clothing;
 using Content.Shared.GameTicking;
@@ -52,7 +53,7 @@ public sealed partial class LobbyUIController : UIController, IOnStateEntered<Lo
     private CharacterSetupGui? _characterSetup;
     private HumanoidProfileEditor? _profileEditor;
     private CharacterSetupGuiSavePanel? _savePanel;
-    private CharacterSetupWindow? _characterSetupWindow; // ADT-Tweak 
+    private CharacterSetupWindow? _characterSetupWindow; // ADT-Tweak
 
     /// <summary>
     /// This is the characher preview panel in the chat. This should only update if their character updates.
@@ -163,7 +164,7 @@ public sealed partial class LobbyUIController : UIController, IOnStateEntered<Lo
     public void OnStateExited(LobbyState state)
     {
         PreviewPanel?.SetLoaded(false);
-        _characterSetupWindow?.Close(); // ADT-Tweak 
+        _characterSetupWindow?.Close(); // ADT-Tweak
         _profileEditor?.Dispose();
         _characterSetup?.Dispose();
 
@@ -242,7 +243,7 @@ public sealed partial class LobbyUIController : UIController, IOnStateEntered<Lo
             lobbyGui.SwitchState(LobbyGui.LobbyGuiState.Default);
         }
 
-        _characterSetupWindow?.Close(); // ADT-Tweak 
+        _characterSetupWindow?.Close(); // ADT-Tweak
     }
 
     private void OpenSavePanel()
@@ -562,6 +563,7 @@ public sealed partial class LobbyUIController : UIController, IOnStateEntered<Lo
         {
             var dummy = _prototypeManager.Index(humanoid.Species).DollPrototype;
             dummyEnt = EntityManager.SpawnEntity(dummy, MapCoordinates.Nullspace);
+            MissingLimbEffect.ApplyPreview(EntityManager, _prototypeManager, dummyEnt, humanoid); // ADT-Tweak
             _visualBody.ApplyProfileTo(dummyEnt, humanoid);
         }
         else

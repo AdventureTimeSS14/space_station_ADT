@@ -283,3 +283,20 @@
   components:
   - type: Sprite
     state: double_sheetyellow
+
+- type: entity
+  id: ADTBedsheetImprovised
+  parent: BedsheetBase
+  name: improvised blanket
+  description: A few pieces of cloth stitched together. The seams are crooked, but it keeps you warm.
+  components:
+  - type: Sprite
+    sprite: ADT/Objects/Misc/clothing_drapes.rsi
+    state: clothing_drapes
+  - type: Item
+    sprite: Clothing/Neck/Bedsheets/white.rsi
+  - type: Clothing
+    sprite: Clothing/Neck/Bedsheets/white.rsi
+  - type: Construction
+    graph: ADTBedsheetImprovised
+    node: blanket

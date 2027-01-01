@@ -1,0 +1,13 @@
+- type: constructionGraph
+  id: ADTBedsheetImprovised
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: blanket
+      steps:
+      - material: Cloth
+        amount: 2
+        doAfter: 3
+  - node: blanket
+    entity: ADTBedsheetImprovised

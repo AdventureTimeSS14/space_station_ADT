@@ -61,6 +61,7 @@ public sealed partial class ADTDiseaseSystem : EntitySystem
         InitializeSpread();
         InitializeBlood();
         InitializeAdvance();
+        SubscribeLocalEvent<ADTDiseaseCarrierComponent, OrganRemovedFromEvent>(OnAppendixRemoved);
 
         SubscribeLocalEvent<ADTDiseaseCarrierComponent, RejuvenateEvent>(OnRejuvenate);
         SubscribeLocalEvent<ADTDiseaseCarrierComponent, PolymorphedEvent>(OnPolymorphed);
@@ -165,6 +166,12 @@ public sealed partial class ADTDiseaseSystem : EntitySystem
             return;
         }
 
+        if (disease.Prototype == Appendicitis && disease.Stage == disease.MaxStages)
+        {
+            RuptureAppendix(ent, disease);
+            return;
+        }
+
         ApplyStageEffects(ent, disease, proto);
     }
 
@@ -173,6 +180,9 @@ public sealed partial class ADTDiseaseSystem : EntitySystem
         var ev = new ADTDiseaseStageIncreaseAttemptEvent(disease);
         RaiseLocalEvent(ent, ref ev);
         if (ev.Cancelled)
+            return;
+
+        if (!ev.Forced && _timing.CurTime < disease.NextStageTime)
             return;
 
         var prob = disease.StageProb;
@@ -185,6 +195,8 @@ public sealed partial class ADTDiseaseSystem : EntitySystem
             return;
 
         disease.Stage = Math.Min(disease.Stage + 1, disease.MaxStages);
+        if (proto.MinStageDuration > TimeSpan.Zero)
+            disease.NextStageTime = _timing.CurTime + proto.MinStageDuration;
         if (!disease.Discovered && disease.Stage >= (int) Math.Ceiling(disease.MaxStages * proto.DiscoveryThreshold))
         {
             disease.Discovered = true;
@@ -390,6 +402,9 @@ public sealed partial class ADTDiseaseSystem : EntitySystem
 
     public bool IsInfectable(EntityUid uid, ADTDiseasePrototype proto)
     {
+        if (proto.ID == Appendicitis && FindAppendix(uid) == null)
+            return false;
+
         if (proto.NotInfectable != null && _whitelist.IsWhitelistPass(proto.NotInfectable, uid))
             return false;
 
@@ -429,7 +444,11 @@ public sealed partial class ADTDiseaseSystem : EntitySystem
             RefreshAdvance(copy, updateProperties: false);
 
         if (_proto.TryIndex(copy.Prototype, out var contractedProto))
+        {
+            if (contractedProto.MinStageDuration > TimeSpan.Zero)
+                copy.NextStageTime = _timing.CurTime + contractedProto.MinStageDuration;
             BindMaster(uid, copy, contractedProto);
+        }
 
         UpdateBloodData(uid);
         RaiseDiseasesChanged(uid);

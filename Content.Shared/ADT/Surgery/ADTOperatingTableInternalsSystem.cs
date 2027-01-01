@@ -7,11 +7,14 @@ using Content.Shared.Inventory;
 using Content.Shared.Popups;
 using Content.Shared.Verbs;
 using Robust.Shared.Containers;
+using Robust.Shared.Prototypes;
 
 namespace Content.Shared.ADT.Surgery;
 
 public sealed class ADTOperatingTableInternalsSystem : EntitySystem
 {
+    [Dependency] private SharedAppearanceSystem _appearance = default!;
+    [Dependency] private IPrototypeManager _prototypes = default!;
     [Dependency] private ItemSlotsSystem _itemSlots = default!;
     [Dependency] private InventorySystem _inventory = default!;
     [Dependency] private SharedContainerSystem _container = default!;
@@ -24,7 +27,39 @@ public sealed class ADTOperatingTableInternalsSystem : EntitySystem
 
         SubscribeLocalEvent<ADTOperatingTableInternalsComponent, GetVerbsEvent<AlternativeVerb>>(OnGetVerbs);
         SubscribeLocalEvent<ADTOperatingTableInternalsComponent, UnstrappedEvent>(OnUnstrapped);
+        SubscribeLocalEvent<ADTOperatingTableInternalsComponent, ComponentStartup>(OnStartup);
+        SubscribeLocalEvent<ADTOperatingTableInternalsComponent, EntInsertedIntoContainerMessage>(OnInserted);
         SubscribeLocalEvent<ADTOperatingTableInternalsComponent, EntRemovedFromContainerMessage>(OnRemoved);
+    }
+
+    private void OnStartup(Entity<ADTOperatingTableInternalsComponent> ent, ref ComponentStartup args)
+    {
+        UpdateTankVisual(ent, _itemSlots.GetItemOrNull(ent.Owner, ent.Comp.TankSlot));
+    }
+
+    private void OnInserted(Entity<ADTOperatingTableInternalsComponent> ent, ref EntInsertedIntoContainerMessage args)
+    {
+        if (args.Container.ID == ent.Comp.TankSlot)
+            UpdateTankVisual(ent, args.Entity);
+    }
+
+    private void UpdateTankVisual(Entity<ADTOperatingTableInternalsComponent> ent, EntityUid? tank)
+    {
+        var state = tank == null ? string.Empty : "holder_generic";
+        if (tank is { } item && MetaData(item).EntityPrototype is { } prototype)
+        {
+            // Filled tanks inherit the holder of their closest matching base tank.
+            foreach (var (id, _) in _prototypes.EnumerateAllParents<EntityPrototype>(prototype.ID, includeSelf: true))
+            {
+                if (!ent.Comp.TankStates.TryGetValue(id, out var mapped))
+                    continue;
+
+                state = mapped;
+                break;
+            }
+        }
+
+        _appearance.SetData(ent.Owner, ADTOperatingTableVisuals.Tank, state);
     }
 
     private void OnGetVerbs(Entity<ADTOperatingTableInternalsComponent> ent, ref GetVerbsEvent<AlternativeVerb> args)
@@ -150,7 +185,11 @@ public sealed class ADTOperatingTableInternalsSystem : EntitySystem
 
     private void OnRemoved(Entity<ADTOperatingTableInternalsComponent> ent, ref EntRemovedFromContainerMessage args)
     {
-        if (args.Container.ID != ent.Comp.TankSlot || ent.Comp.Patient is not { } patient)
+        if (args.Container.ID != ent.Comp.TankSlot)
+            return;
+
+        UpdateTankVisual(ent, null);
+        if (ent.Comp.Patient is not { } patient)
             return;
 
         if (TryComp<InternalsComponent>(patient, out var internals) && internals.GasTankEntity == args.Entity)
