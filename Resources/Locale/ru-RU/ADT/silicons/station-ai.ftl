@@ -88,8 +88,6 @@ adt-ai-research-temperature = До { $value } °C
 adt-ai-research-load = Нагрузка { $value } Вт
 adt-ai-research-paused = Пауза
 
-ent-ADTActionAiBroadcast = Экстренное голооповещение
-    .desc = Передайте сообщение через свободные голопады вашей сетки.
 ent-ADTActionAiShock = Защитный разряд
     .desc = Ударьте током всех живых существ рядом с вашим ядром.
 ent-ADTActionAiInduction = Индукционная зарядка
@@ -99,11 +97,6 @@ ent-ADTActionAiUnlockBorg = Разблокировать борга
 ent-ADTActionAiResetBorg = Сбросить модель борга
     .desc = Извлеките модули и разрешите подключённому боргу выбрать новую модель.
 
-adt-ai-broadcast-hint = Текст экстренного оповещения
-adt-ai-broadcast-send = Передать
-adt-ai-broadcast-failed = Нет свободных работающих голопадов.
-adt-ai-broadcast-no-language = Вы не знаете языка, на котором можно говорить через голопады.
-adt-ai-broadcast-sent = Оповещение передано.
 adt-ai-induction-failed = Проверьте запас зарядов и исследование для этой цели.
 adt-ai-service-failed = Проверьте запас зарядов, состояние борга и связь с ИИ.
 adt-ai-borg-unlocked = ИИ разблокировал ваше шасси.

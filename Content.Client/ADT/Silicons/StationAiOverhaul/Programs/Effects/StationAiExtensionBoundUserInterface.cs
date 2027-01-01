@@ -50,7 +50,7 @@ public sealed class StationAiExtensionWindow : FancyWindow
     private readonly LineEdit _input = new()
     {
         HorizontalExpand = true,
-        IsValid = StationAiProgramInputMessage.IsValidInput,
+        IsValid = StationAiProgramInput.IsValidInput,
         PlaceHolder = Loc.GetString("adt-ai-camera-speech-hint"),
     };
     private readonly RichTextLabel _laws = new() { HorizontalExpand = true };

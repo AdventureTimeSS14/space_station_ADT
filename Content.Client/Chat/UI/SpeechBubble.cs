@@ -98,7 +98,6 @@ namespace Content.Client.Chat.UI
         {
             IoCManager.InjectDependencies(this);
             _senderEntity = senderEntity;
-            _broadcastProjection = message.BroadcastProjection; // ADT-Tweak
             _transformSystem = _entityManager.System<SharedTransformSystem>();
 
             // Use text clipping so new messages don't overlap old ones being pushed up.
@@ -123,7 +122,6 @@ namespace Content.Client.Chat.UI
             base.FrameUpdate(args);
 
             var timeLeft = (float)(_deathTime - _timing.RealTime).TotalSeconds;
-            timeLeft = AdtBroadcastTimeLeft(timeLeft); // ADT-Tweak
             if (_entityManager.Deleted(_senderEntity) || timeLeft <= 0)
             {
                 // Timer spawn to prevent concurrent modification exception.
@@ -191,7 +189,6 @@ namespace Content.Client.Chat.UI
         /// </summary>
         public void FadeNow()
         {
-            StopAdtBroadcast(); // ADT-Tweak
             if (_deathTime > _timing.RealTime)
             {
                 _deathTime = _timing.RealTime + FadeTime;

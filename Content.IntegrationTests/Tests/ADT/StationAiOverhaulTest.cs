@@ -14,6 +14,9 @@ using Content.Server.Radio.EntitySystems;
 using Content.Server.Research.Systems;
 using Content.Server.Station.Systems;
 using Content.Server.Temperature.Systems;
+using Content.Server.Telephone;
+using Content.Shared.Access.Components;
+using Content.Shared.Access.Systems;
 using Content.Shared.ADT.Construction;
 using Content.Shared.ADT.Construction.Events;
 using Content.Shared.ADT.Medical.SuitSensors;
@@ -26,6 +29,7 @@ using Content.Shared.Damage.Systems;
 using Content.Shared.Destructible;
 using Content.Shared.Emp;
 using Content.Shared.Inventory;
+using Content.Shared.Holopad;
 using Content.Shared.Movement.Components;
 using Content.Shared.Power;
 using Content.Shared.Power.EntitySystems;
@@ -36,6 +40,7 @@ using Content.Shared.Silicons.Borgs.Components;
 using Content.Shared.Silicons.StationAi;
 using Content.Shared.Storage;
 using Content.Shared.Temperature.Components;
+using Content.Shared.Telephone;
 using Content.Shared.Tests;
 using Content.Shared.Wires;
 using Robust.Shared.Containers;
@@ -306,6 +311,121 @@ public sealed class StationAiOverhaulTest : GameTest
     #endregion
 
     #region Управление и связь
+
+    private EntityUid CreateBroadcastPad(int x)
+    {
+        var pad = SpawnPowered("Holopad", At(x));
+        SEntMan.System<AccessReaderSystem>().SetActive(SEntity<AccessReaderComponent>(pad), false);
+        return pad;
+    }
+
+    private void StartBroadcast(EntityUid pad, EntityUid user)
+    {
+        var message = new HolopadStartBroadcastMessage { Actor = user };
+        SEntMan.EventBus.RaiseLocalEvent(pad, message);
+    }
+
+    [TestCase(false, 180)]
+    [TestCase(true, 90)]
+    public async Task EmergencyBroadcastCooldownUsesAiResearchOnEveryHolopad(bool researched, int seconds)
+    {
+        await Server.WaitAssertion(() =>
+        {
+            var brain = CreateAi(0, out var core);
+            var first = CreateBroadcastPad(1);
+            var second = CreateBroadcastPad(2);
+            _projects.Update(1);
+            var data = SComp<StationAiProjectsComponent>(brain);
+            data.Projects[AiProjectId.BroadcastCooldown].Researched = researched;
+            data.RebuildModifiers();
+            var definition = _projects.Catalog[AiProjectId.BroadcastCooldown];
+            Assert.That(definition.Action, Is.Null);
+            Assert.That(definition.Recharge, Is.Zero);
+            Assert.That(definition.Toggle, Is.False);
+            Assert.That(SProtoMan.HasIndex<EntityPrototype>("ADTActionAiBroadcast"), Is.False);
+
+            StartBroadcast(first, brain);
+
+            Assert.That(SComp<TelephoneComponent>(core).LinkedTelephones, Is.EquivalentTo(new[] { first, second }));
+            foreach (var pad in new[] { core, first, second })
+            {
+                var holopad = SComp<HolopadComponent>(pad);
+                Assert.That(holopad.ControlLockoutCoolDownEndTime - SGameTiming.CurTime, Is.EqualTo(TimeSpan.FromSeconds(seconds)));
+                Assert.That(holopad.ControlLockoutEndTime - SGameTiming.CurTime, Is.EqualTo(holopad.ControlLockoutDuration));
+                Assert.That(holopad.ControlLockoutCoolDown, Is.EqualTo(TimeSpan.FromSeconds(180)));
+            }
+        });
+    }
+
+    [Test]
+    public async Task EmergencyBroadcastCooldownDoesNotApplyToCrew()
+    {
+        await Server.WaitAssertion(() =>
+        {
+            var brain = CreateAi(0, out _);
+            var first = CreateBroadcastPad(1);
+            var second = CreateBroadcastPad(2);
+            var person = SSpawnAtPosition("MobHuman", At(1));
+            _projects.Update(1);
+            var data = SComp<StationAiProjectsComponent>(brain);
+            data.Projects[AiProjectId.BroadcastCooldown].Researched = true;
+            data.RebuildModifiers();
+
+            StartBroadcast(first, person);
+
+            Assert.That(SComp<TelephoneComponent>(first).LinkedTelephones, Does.Contain(second));
+            foreach (var pad in new[] { first, second })
+                Assert.That(SComp<HolopadComponent>(pad).ControlLockoutCoolDownEndTime - SGameTiming.CurTime,
+                    Is.EqualTo(TimeSpan.FromSeconds(180)));
+        });
+    }
+
+    [Test]
+    public async Task EmergencyBroadcastRejectsAnotherBroadcastDuringTheReducedCooldown()
+    {
+        await Server.WaitAssertion(() =>
+        {
+            var brain = CreateAi(0, out var core);
+            var pad = CreateBroadcastPad(1);
+            _projects.Update(1);
+            var data = SComp<StationAiProjectsComponent>(brain);
+            data.Projects[AiProjectId.BroadcastCooldown].Researched = true;
+            data.RebuildModifiers();
+            StartBroadcast(pad, brain);
+            var end = SComp<HolopadComponent>(pad).ControlLockoutCoolDownEndTime;
+            SEntMan.System<TelephoneSystem>().TerminateTelephoneCalls(SEntity<TelephoneComponent>(core));
+
+            StartBroadcast(pad, brain);
+
+            Assert.That(SComp<TelephoneComponent>(core).LinkedTelephones, Is.Empty);
+            Assert.That(SComp<HolopadComponent>(pad).ControlLockoutCoolDownEndTime, Is.EqualTo(end));
+        });
+    }
+
+    [Test]
+    public async Task BroadcastProtectionExtendsTheNativeControlLockout()
+    {
+        await Server.WaitAssertion(() =>
+        {
+            var brain = CreateAi(0, out var core);
+            var pad = CreateBroadcastPad(1);
+            _projects.Update(1);
+            var data = SComp<StationAiProjectsComponent>(brain);
+            data.Projects[AiProjectId.BroadcastCooldown].Researched = true;
+            var extension = SProtoMan.Index<AiProjectDefinition>("BroadcastDuration");
+            data.Projects[extension.Number].Researched = true;
+            data.RebuildModifiers();
+
+            StartBroadcast(pad, brain);
+
+            foreach (var uid in new[] { core, pad })
+            {
+                var holopad = SComp<HolopadComponent>(uid);
+                Assert.That(holopad.ControlLockoutEndTime - SGameTiming.CurTime, Is.EqualTo(TimeSpan.FromSeconds(100)));
+                Assert.That(holopad.ControlLockoutCoolDownEndTime - SGameTiming.CurTime, Is.EqualTo(TimeSpan.FromSeconds(90)));
+            }
+        });
+    }
 
     private static void CheckEyeInput(IEntityManager entities, EntityUid brain, EntityUid eye, bool remote)
     {

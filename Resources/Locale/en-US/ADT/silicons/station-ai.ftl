@@ -52,8 +52,6 @@ adt-ai-research-temperature = Peak { $value } °C
 adt-ai-research-load = Load { $value } W
 adt-ai-research-paused = Paused
 
-ent-ADTActionAiBroadcast = Emergency holopad broadcast
-    .desc = Send a message via idle holopads on your grid.
 ent-ADTActionAiShock = Defensive discharge
     .desc = Shock all living creatures near your core.
 ent-ADTActionAiInduction = Induction charging
@@ -63,11 +61,6 @@ ent-ADTActionAiUnlockBorg = Unlock cyborg
 ent-ADTActionAiResetBorg = Reset cyborg model
     .desc = Eject the modules and allow a linked cyborg to choose a new model.
 
-adt-ai-broadcast-hint = Emergency message
-adt-ai-broadcast-send = Send
-adt-ai-broadcast-failed = No working holopads are available.
-adt-ai-broadcast-no-language = You don’t speak a language the holopads can transmit.
-adt-ai-broadcast-sent = Message transmitted.
 adt-ai-induction-failed = Check your charges and research for this target. Select a cyborg or APC with a partially discharged battery in camera view.
 adt-ai-service-failed = Check your charges, the cyborg’s status and its AI link.
 adt-ai-borg-unlocked = The AI unlocked your chassis.

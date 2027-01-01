@@ -65,9 +65,6 @@ internal sealed partial class AiProjectRow : ContainerButton
             case AiProjectId.Shock:
                 args.Add(("radius", AiProjects.ShockRadius));
                 break;
-            case AiProjectId.HoloBroadcast:
-                args.Add(("seconds", AiProjects.BroadcastSeconds));
-                break;
             case AiProjectId.ComputeBank:
                 args.Add(("capacity", AiProjects.ReserveCapacity));
                 break;

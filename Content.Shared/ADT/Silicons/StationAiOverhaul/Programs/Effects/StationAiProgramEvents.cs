@@ -15,21 +15,16 @@ public sealed partial class StationAiInductionEvent : EntityTargetActionEvent;
 public sealed partial class StationAiUnlockBorgEvent : EntityTargetActionEvent;
 public sealed partial class StationAiResetBorgEvent : EntityTargetActionEvent;
 public sealed partial class StationAiShockEvent : InstantActionEvent;
-public sealed partial class StationAiBroadcastEvent : InstantActionEvent;
 
 [Serializable, NetSerializable]
 public enum StationAiProgramUiKey : byte
 {
-    Broadcast,
-    Projects,
+    Projects = 1,
 }
 
-[Serializable, NetSerializable]
-public sealed class StationAiProgramInputMessage(string text) : BoundUserInterfaceMessage
+public static class StationAiProgramInput
 {
     public const int MaxAnnouncementLength = 256;
-
-    public readonly string Text = text;
 
     public static bool IsValidInput(string value) =>
         value.Length <= MaxAnnouncementLength && !value.Any(char.IsControl);

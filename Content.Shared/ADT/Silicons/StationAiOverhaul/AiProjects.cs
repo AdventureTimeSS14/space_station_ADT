@@ -22,7 +22,7 @@ public enum AiProjectId : byte
     BorgMaintenance = 15,
     UnlockBorg = 16,
     ResetBorg = 17,
-    HoloBroadcast = 18,
+    BroadcastCooldown = 18,
     Mining = 21,
     BorgEfficiency = 23,
     Intercom = 59,
@@ -127,6 +127,7 @@ public enum AiModifier : byte
     DormantIdleLoad,
     LightingDuration,
     BotOrderTimeout,
+    HolopadBroadcastCooldownReduction,
 }
 
 [Prototype("aiProject")]
@@ -159,7 +160,6 @@ public static class AiProjects
     public const int ShockRadius = 2;
     public const int ShockDamage = 30;
     public const float ShockSeconds = 4f;
-    public const int BroadcastSeconds = 15;
     public const float ReserveCapacity = 6000f;
 
     public static float WorkPerSecond(float cpu, int allocation, float rate) => cpu * allocation / 100f * rate;

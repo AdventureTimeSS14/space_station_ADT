@@ -61,16 +61,16 @@
   toggle: true
 
 - type: aiProject
-  id: HoloBroadcast
+  id: BroadcastCooldown
   number: 18
   branch: Core
-  name: adt-ai-project-broadcast
+  name: adt-ai-project-broadcast-cooldown
   icon:
     sprite: ADT/Interface/AI/projects.rsi
     state: holo_broadcast
   cost: 500
-  recharge: 250
-  action: ADTActionAiBroadcast
+  modifiers:
+    HolopadBroadcastCooldownReduction: 0.5
 
 - type: aiProject
   id: Intercom
@@ -170,7 +170,7 @@
     sprite: ADT/Interface/AI/projects.rsi
     state: broadcast_duration
   cost: 1100
-  requires: HoloBroadcast
+  requires: BroadcastCooldown
   modifiers:
     BroadcastDuration: 10
     DeliveryReceipt: 1

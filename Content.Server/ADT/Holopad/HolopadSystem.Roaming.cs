@@ -3,7 +3,6 @@ using Content.Server.ADT.Holopad;
 using Content.Server.Chat.Systems;
 using Content.Server.Power.EntitySystems;
 using Content.Shared.ADT.Holograms;
-using Content.Shared.ADT.Silicons.StationAiOverhaul;
 using Content.Shared.Chat;
 using Content.Shared.Examine;
 using Content.Shared.Holopad;
@@ -189,7 +188,7 @@ public sealed partial class HolopadSystem
         var query = EntityQueryEnumerator<ADTHolopadRoamingComponent, HolopadComponent, TelephoneComponent>();
         while (query.MoveNext(out var uid, out _, out var holopad, out var telephone))
         {
-            if (uid == ent.Comp.Holopad || HasComp<StationAiCoreComponent>(uid) || HasComp<StationAiBroadcastComponent>(uid))
+            if (uid == ent.Comp.Holopad || HasComp<StationAiCoreComponent>(uid))
                 continue;
 
             if (_telephoneSystem.IsTelephoneEngaged((uid, telephone)) || IsHolopadControlLocked((uid, holopad), ent.Comp.User))

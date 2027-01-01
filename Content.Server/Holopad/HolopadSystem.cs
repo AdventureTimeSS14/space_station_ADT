@@ -3,6 +3,7 @@ using Content.Server.Popups;
 using Content.Server.Power.EntitySystems;
 using Content.Server.Telephone;
 using Content.Shared.Access.Systems;
+using Content.Shared.ADT.Holopad; // ADT-Tweak
 using Content.Shared.Audio;
 using Content.Shared.Chat;
 using Content.Shared.Chat.TypingIndicator;
@@ -776,18 +777,24 @@ public sealed partial class HolopadSystem : SharedHolopadSystem
         // so we only need to sync all the holograms once
         LinkHolopadToUser(source, user);
 
+        // ADT-Start
+        var linkedHolopads = GetLinkedHolopads(source);
+        var broadcast = new HolopadBroadcastStartedEvent(source.Comp.ControlLockoutCoolDown, source.Comp.ControlLockoutDuration, linkedHolopads.Count);
+        RaiseLocalEvent(user, ref broadcast);
+        // ADT-End
+
         // Lock out the controls of all involved holopads for a set duration
         source.Comp.ControlLockoutOwner = user;
-        source.Comp.ControlLockoutEndTime = _timing.CurTime + source.Comp.ControlLockoutDuration;
-        source.Comp.ControlLockoutCoolDownEndTime = _timing.CurTime + source.Comp.ControlLockoutCoolDown;
+        source.Comp.ControlLockoutEndTime = _timing.CurTime + broadcast.ControlLockout; // ADT-Tweak
+        source.Comp.ControlLockoutCoolDownEndTime = _timing.CurTime + broadcast.Cooldown; // ADT-Tweak
 
         Dirty(source);
 
-        foreach (var receiver in GetLinkedHolopads(source))
+        foreach (var receiver in linkedHolopads) // ADT-Tweak
         {
             receiver.Comp.ControlLockoutOwner = user;
-            receiver.Comp.ControlLockoutEndTime = _timing.CurTime + source.Comp.ControlLockoutDuration;
-            receiver.Comp.ControlLockoutCoolDownEndTime = _timing.CurTime + source.Comp.ControlLockoutCoolDown;
+            receiver.Comp.ControlLockoutEndTime = _timing.CurTime + broadcast.ControlLockout; // ADT-Tweak
+            receiver.Comp.ControlLockoutCoolDownEndTime = _timing.CurTime + broadcast.Cooldown; // ADT-Tweak
 
             Dirty(receiver);
         }

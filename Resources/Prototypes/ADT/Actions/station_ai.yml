@@ -186,17 +186,6 @@
 
 - type: entity
   parent: ADTBaseAiProgramAction
-  id: ADTActionAiBroadcast
-  components:
-  - type: Sprite
-    sprite: ADT/Interface/Actions/station_ai.rsi
-    layers:
-    - state: broadcast
-  - type: InstantAction
-    event: !type:StationAiBroadcastEvent
-
-- type: entity
-  parent: ADTBaseAiProgramAction
   id: ADTActionAiShock
   components:
   - type: Sprite

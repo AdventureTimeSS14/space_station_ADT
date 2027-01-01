@@ -388,7 +388,7 @@ public sealed partial class StationAiExtensionSystem
     {
         if (!TryComp<StationAiExtensionComponent>(brain, out var data) || data.SpeechCamera is not { } camera ||
             !CanUseSpeaker(brain, camera) || data.NextSpeech > _timing.CurTime || !_blocker.CanSpeak(brain) || string.IsNullOrWhiteSpace(text) ||
-            !StationAiProgramInputMessage.IsValidInput(text) || _effects.BroadcastLanguage(brain) is not { } language)
+            !StationAiProgramInput.IsValidInput(text) || _effects.BroadcastLanguage(brain) is not { } language)
             return false;
         var broadcast = new ChatSystem.VoiceBroadcast(_chat, text.Trim(), Name(brain), language);
         var cooldown = Comp<StationAiProjectsComponent>(brain).Modifier(AiModifier.SpeechCooldown);
