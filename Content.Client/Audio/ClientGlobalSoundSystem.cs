@@ -1,4 +1,5 @@
-﻿using Content.Shared.Audio;
+﻿using Content.Shared.ADT.Audio;
+using Content.Shared.Audio;
 using Content.Shared.CCVar;
 using Content.Shared.GameTicking;
 using Robust.Shared.Audio;
@@ -12,6 +13,7 @@ public sealed partial class ClientGlobalSoundSystem : SharedGlobalSoundSystem
 {
     [Dependency] private IConfigurationManager _cfg = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private ContentAudioSystem _contentAudio = default!;   // ADT-Tweak
 
     // Admin music
     private bool _adminAudioEnabled = true;
@@ -33,6 +35,7 @@ public sealed partial class ClientGlobalSoundSystem : SharedGlobalSoundSystem
         Subs.CVar(_cfg, CCVars.EventMusicEnabled, ToggleStationEventMusic, true);
 
         SubscribeNetworkEvent<GameGlobalSoundEvent>(PlayGameSound);
+        SubscribeNetworkEvent<StopGlobalSoundsEvent>(StopGlobalSounds); // ADT-Tweak
     }
 
     private void OnRoundRestart(RoundRestartCleanupEvent ev)
@@ -114,4 +117,17 @@ public sealed partial class ClientGlobalSoundSystem : SharedGlobalSoundSystem
         }
         _eventAudio.Clear();
     }
+
+    // ADT-Tweak-start
+    private void StopGlobalSounds(StopGlobalSoundsEvent soundEvent)
+    {
+        foreach (var stream in _adminAudio)
+        {
+            _contentAudio.FadeOut(stream, duration: soundEvent.Duration);
+        }
+
+        _adminAudio.Clear();
+    }
+
+    // ADT-Tweak-end
 }
