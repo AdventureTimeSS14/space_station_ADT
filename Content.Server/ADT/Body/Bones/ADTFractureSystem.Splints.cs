@@ -84,7 +84,7 @@ public sealed partial class ADTFractureSystem
         var args = new DoAfterArgs(EntityManager, user, delay, new ADTSplintDoAfterEvent(GetNetEntity(organ)), ent, target, ent)
         {
             BreakOnMove = true,
-            BreakOnDamage = true,
+            BreakOnWeightlessMove = false,
             NeedHand = true,
             BreakOnHandChange = true,
         };
@@ -123,6 +123,7 @@ public sealed partial class ADTFractureSystem
         var args = new DoAfterArgs(EntityManager, user, SplintRemoveDelay, new ADTSplintRemoveDoAfterEvent(GetNetEntity(organ)), body, body)
         {
             BreakOnMove = true,
+            BreakOnWeightlessMove = false,
             NeedHand = true,
         };
 

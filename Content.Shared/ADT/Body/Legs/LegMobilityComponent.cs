@@ -9,6 +9,9 @@ public sealed partial class LegMobilityComponent : Component
     [DataField, AutoNetworkedField]
     public LegParts Present;
 
+    [DataField, AutoNetworkedField]
+    public LegParts Disabled;
+
     [DataField]
     public float MissingLegModifier = 0.5f;
 

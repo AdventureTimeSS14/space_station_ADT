@@ -11,6 +11,7 @@ popup-grab-hard-others = { CAPITALIZE($puller) } крепко схватил { C
 popup-grab-suffocate-others = { CAPITALIZE($puller) } начинает душить { CAPITALIZE($target) }!
 popup-grab-no-others = { CAPITALIZE($puller) } отпустил { CAPITALIZE($target) }.
 popup-grab-release-too-soon = Вы ещё устали после предыдущей попытки.
+popup-grab-release-no-limbs = Вы не можете выбраться без конечностей..?
 popup-grab-release-fail-self = Вы пытаетесь вырваться.
 popup-grab-release-success-self = Вы вырвались из захвата!
 popup-grab-release-success-puller = { CAPITALIZE($target) } вырвался!

@@ -42,3 +42,7 @@
 - type: surgeryCategory
   id: SurgeryCategoryShrapnelRemoval
   name: surgery-category-shrapnel-removal-name
+
+- type: surgeryCategory
+  id: SurgeryCategoryNecrosis
+  name: surgery-category-necrosis-name

@@ -232,6 +232,7 @@ surgery-quality-bone-setting = Вправление кости
 surgery-quality-bone-mending = Сращивание кости
 surgery-quality-organ-manipulation = Работа с органами
 surgery-quality-draping = Подготовка к операции
+surgery-quality-necrosis-treatment = Обработка митохолидом
 
 surgery-tool-examine-qualities = Хирургическое применение: [color=lightblue]{ $qualities }[/color]
 surgery-tool-examine-current = Текущий режим: [color=lightblue]{ $qualities }[/color]
@@ -459,3 +460,17 @@ adt-limb-regrowth-hungry = Вы слишком голодны, чтобы отр
 
 adt-heart-cluster-two = Сердца сбиваются с ритма, вам не хватает воздуха!
 adt-heart-cluster-one = Последнее сердце едва справляется, вы задыхаетесь!
+
+surgery-category-necrosis-name = Восстановление мёртвых тканей
+surgery-graph-necrosis-arm-left-name = Восстановление тканей левой руки
+surgery-graph-necrosis-arm-right-name = Восстановление тканей правой руки
+surgery-graph-necrosis-hand-left-name = Восстановление тканей левой кисти
+surgery-graph-necrosis-hand-right-name = Восстановление тканей правой кисти
+surgery-graph-necrosis-leg-left-name = Восстановление тканей левой ноги
+surgery-graph-necrosis-leg-right-name = Восстановление тканей правой ноги
+surgery-graph-necrosis-foot-left-name = Восстановление тканей левой ступни
+surgery-graph-necrosis-foot-right-name = Восстановление тканей правой ступни
+surgery-edge-necrosis-excise-label = Иссечение мёртвых тканей
+surgery-edge-necrosis-treat-label = Обработка тканей митохолидом
+surgery-node-necrosis-excised-label = Мёртвые ткани иссечены
+surgery-node-necrosis-restored-label = Ткани восстановлены
