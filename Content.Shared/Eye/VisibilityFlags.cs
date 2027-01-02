@@ -21,5 +21,6 @@ namespace Content.Shared.Eye
         Hallucination = 1 << 11, // ADT-Tweak
         VampireShadow = 1 << 12, // ADT-Tweak
         ShuttleCloak = 1 << 13, // ADT-Tweak
+        Cult = 1 << 14, // ADT-Tweak
     }
 }

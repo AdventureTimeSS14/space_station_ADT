@@ -112,6 +112,9 @@ public sealed class AreasCommand : ToolshedCommand
                 Spawn(areaProto, coordinates);
                 spawned++;
             }
+
+            areaGrid.Areas.Clear();
+            EntityManager.Dirty(gridId, areaGrid);
         }
 
         ctx.WriteLine($"Spawned {spawned} area entities on {mapId}.");
