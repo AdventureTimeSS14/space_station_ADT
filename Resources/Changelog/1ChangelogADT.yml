@@ -19394,3 +19394,10 @@ Entries:
     id: 2263
     pr_number: 3926
     time: '2027-01-02T00:38:51Z'
+  - author: FriendlyOne
+    changes:
+      - {message: 'Рецепт синт крови требует перемешивание ложкой, а не центрифугу',
+        type: Tweak}
+    id: 2264
+    pr_number: 3924
+    time: '2027-01-02T00:39:35Z'
