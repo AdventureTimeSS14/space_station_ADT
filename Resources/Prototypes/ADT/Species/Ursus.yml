@@ -3,8 +3,8 @@
   name: species-name-ursus
   roundStart: true
   prototype: MobUrsus
-  minHeight: 0.952
-  maxHeight: 1.12
+  minHeight: 0.95
+  maxHeight: 1.16
   baseHeight: 210
   defaultSkinTone: "#964B00"
   dollPrototype: ADTAppearanceUrsus
@@ -24,7 +24,7 @@
   - Получают на 15% меньше урона ушибами.
   - Получают на 20% меньше урона порезами.
   special:
-  - Имеют нестандартные возрастные рамки (Молодые 20-35, Зрелые 36-50, Старые 51-80).
+  - Имеют нестандартные возрастные рамки (Молодые 20-37, Зрелые 38-70, Старые 71-100).
   - Изначально оба пола имеют прекрасное телосложение, хорошо поддающееся тренировкам.
   cons:
   - Имеют повышенную трату калорий в организме (примерно в 5.5 раз).
@@ -34,9 +34,9 @@
   - GalacticCommon
   - Urs
   minAge: 20
-  maxAge: 80
-  oldAge: 51
-  youngAge: 36
+  maxAge: 100
+  oldAge: 71
+  youngAge: 38
   defaultSoundsBySex:
   - MaleUrsus
   - FemaleUrsus

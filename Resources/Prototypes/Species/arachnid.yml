@@ -16,6 +16,10 @@
   minHeight: 0.98
   maxHeight: 1.15
   baseHeight: 170
+  minAge: 18
+  maxAge: 90
+  youngAge: 30
+  oldAge: 60
   shortDesc: species-short-desc-spider
   pros:
   - Наносят 7 проникающего урона в ближнем бою.
