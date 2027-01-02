@@ -3,7 +3,7 @@
   name: species-name-novakid
   roundStart: true
   prototype: MobNovakid
-  minHeight: 0.8
+  minHeight: 0.85
   maxHeight: 1.1
   baseHeight: 150
   defaultSkinTone: "#34a223"

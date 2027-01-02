@@ -7,7 +7,7 @@
   dollPrototype: AppearanceSlimePerson
   skinColoration: Hues
   # ADT start
-  minHeight: 0.85
+  minHeight: 0.9
   maxHeight: 1.12
   baseHeight: 180
   maxAge: 280

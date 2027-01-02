@@ -4,8 +4,8 @@
   roundStart: true
   prototype: MobResomi
   minHeight: 0.85
-  maxHeight: 1.1
-  baseHeight: 70
+  maxHeight: 1.05
+  baseHeight: 80
   shortDesc: species-short-desc-resomi
   defaultSkinTone: "#faf7f7"
   maleFirstNames: names_resomi_male

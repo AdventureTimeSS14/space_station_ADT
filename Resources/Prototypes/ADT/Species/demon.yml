@@ -3,9 +3,9 @@
   name: species-name-demon
   roundStart: true
   prototype: MobDemon
-  minHeight: 0.85
+  minHeight: 0.9
   maxHeight: 1.12
-  baseHeight: 180
+  baseHeight: 185
   shortDesc: species-short-desc-demon
   defaultSkinTone: "#34a223"
   dollPrototype: ADTAppearanceDemon
