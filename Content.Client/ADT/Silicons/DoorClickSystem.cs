@@ -1,18 +1,17 @@
 using Content.Shared.ADT.Silicons;
-using Content.Shared.Doors.Components;
-using Content.Shared.Electrocution;
 using Content.Shared.Input;
 using Content.Shared.Interaction;
-using Content.Shared.Silicons.Borgs.Components;
 using Content.Shared.Silicons.StationAi;
 using Robust.Client.Player;
 using Robust.Shared.Input.Binding;
 using static Robust.Shared.Input.Binding.PointerInputCmdHandler;
 
 namespace Content.Client.ADT.Silicons;
-public sealed class DoorClickSystem : EntitySystem
+
+public sealed partial class DoorClickSystem : EntitySystem
 {
     [Dependency] private IPlayerManager _player = default!;
+    [Dependency] private SharedStationAiSystem _ai = default!;
 
     public override void Initialize()
     {
@@ -37,46 +36,10 @@ public sealed class DoorClickSystem : EntitySystem
 
     private bool TryDoorClick(in PointerInputCmdArgs args, DoorClickAction action)
     {
-        if (!args.EntityUid.IsValid() || !Exists(args.EntityUid))
-            return false;
-
-        if (_player.LocalEntity is not { } player ||
-            (!HasComp<StationAiHeldComponent>(player) && !HasComp<BorgChassisComponent>(player)))
-            return false;
-
-        if (!HasComp<DoorComponent>(args.EntityUid))
+        if (_player.LocalEntity is not { } player || !_ai.TryDoorClick(player, args.EntityUid, action))
             return false;
 
         RaiseNetworkEvent(new DoorClickEvent(GetNetEntity(args.EntityUid), action));
-
-        switch (action)
-        {
-            case DoorClickAction.EmergencyAccess:
-                RaiseLocalEvent(args.EntityUid,
-                    new StationAiEmergencyAccessEvent
-                    {
-                        User = player,
-                        EmergencyAccess = !TryComp(args.EntityUid, out AirlockComponent? airlock) || !airlock.EmergencyAccess,
-                    });
-                break;
-            case DoorClickAction.Bolt:
-                RaiseLocalEvent(args.EntityUid,
-                    new StationAiBoltEvent
-                    {
-                        User = player,
-                        Bolted = !TryComp(args.EntityUid, out DoorBoltComponent? bolt) || !bolt.BoltsDown,
-                    });
-                break;
-            case DoorClickAction.Electrify:
-                RaiseLocalEvent(args.EntityUid,
-                    new StationAiElectrifiedEvent
-                    {
-                        User = player,
-                        Electrified = !TryComp(args.EntityUid, out ElectrifiedComponent? electrified) || !electrified.Enabled,
-                    });
-                break;
-        }
-
         return true;
     }
 }

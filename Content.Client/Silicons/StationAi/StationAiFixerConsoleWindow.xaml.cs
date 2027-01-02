@@ -52,6 +52,7 @@ public sealed partial class StationAiFixerConsoleWindow : FancyWindow
         EjectButton.OnButtonDown += _ => OnSendStationAiFixerConsoleMessage(StationAiFixerConsoleAction.Eject);
         RepairButton.OnButtonDown += _ => OnSendStationAiFixerConsoleMessage(StationAiFixerConsoleAction.Repair);
         PurgeButton.OnButtonDown += _ => OnOpenConfirmationDialog();
+        InitializeLawReset(); // ADT-Tweak
 
         CancelButton.Label.HorizontalAlignment = HAlignment.Left;
         EjectButton.Label.HorizontalAlignment = HAlignment.Left;
@@ -144,6 +145,7 @@ public sealed partial class StationAiFixerConsoleWindow : FancyWindow
             _currentPortrait = portrait;
         }
 
+        UpdateLawReset(ent, ref statusColor); // ADT-Tweak
         StationAiStatus.PanelOverride = new StyleBoxFlat
         {
             BackgroundColor = statusColor,

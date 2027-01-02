@@ -215,3 +215,253 @@
   position: 1,1
   requiredTech:
   - MechanicalCompression
+
+- type: technology
+  id: ADTStationAiSystems
+  name: research-technology-adt-station-ai-systems
+  icon:
+    sprite: Objects/Misc/module.rsi
+    state: std_mod
+  discipline: Experimental
+  tier: 3
+  cost: 15000
+  recipeUnlocks:
+  - NTDefaultCircuitBoardRecipe
+  - AsimovCircuitBoardRecipe
+  - CorporateCircuitBoardRecipe
+  - CommandmentCircuitBoardRecipe
+  - PaladinCircuitBoardRecipe
+  - LiveLetLiveCircuitBoardRecipe
+  - StationEfficiencyCircuitBoardRecipe
+  - RobocopCircuitBoardRecipe
+  - OverlordCircuitBoardRecipe
+  - GameMasterCircuitBoardRecipe
+  - ArtistCircuitBoardRecipe
+  - NutimovCircuitBoardRecipe
+  - ADTCustomLawCircuitBoard
+  - StationAiUploadCircuitboardRecipe
+  - StationAiFixerCircuitboardRecipe
+  position: 2,2
+  technologyPrerequisites:
+  - AlternativeResearch
+  requiredTech:
+  - AlternativeResearch
+
+- type: technology
+  id: ADTStationAiCpuAdvanced
+  name: research-technology-adt-ai-cpu-advanced
+  icon:
+    sprite: Objects/Misc/module.rsi
+    state: cpuboard_adv
+  discipline: Experimental
+  tier: 3
+  cost: 4000
+  position: 0,2
+  requiredTech:
+  - ADTStationAiSystems
+  recipeUnlocks:
+  - ADTStationAiCpuAdvanced
+
+- type: technology
+  id: ADTStationAiCpuExperimental
+  name: research-technology-adt-ai-cpu-experimental
+  icon:
+    sprite: Objects/Misc/module.rsi
+    state: cpuboard_super
+  discipline: Experimental
+  tier: 3
+  cost: 6000
+  position: 1,3
+  requiredTech:
+  - ADTStationAiCpuAdvanced
+  recipeUnlocks:
+  - ADTStationAiCpuExperimental
+  - ADTStationAiOverclockerMachineCircuitboard
+
+- type: technology
+  id: ADTStationAiCpuBluespace
+  name: research-technology-adt-ai-cpu-bluespace
+  icon:
+    sprite: Objects/Misc/module.rsi
+    state: cpuboard_super
+  discipline: Experimental
+  tier: 3
+  cost: 10000
+  position: 0,4
+  requiredTech:
+  - ADTStationAiCpuAdvanced
+  - BluespaceStorage
+  recipeUnlocks:
+  - ADTStationAiCpuBluespace
+
+- type: technology
+  id: ADTStationAiRamAdvanced
+  name: research-technology-adt-ai-ram-advanced
+  icon:
+    sprite: Objects/Misc/module.rsi
+    state: ram
+  discipline: Experimental
+  tier: 3
+  cost: 4000
+  position: 4,2
+  requiredTech:
+  - ADTStationAiSystems
+  recipeUnlocks:
+  - ADTStationAiRamAdvanced
+
+- type: technology
+  id: ADTStationAiRamSuper
+  name: research-technology-adt-ai-ram-super
+  icon:
+    sprite: Objects/Misc/module.rsi
+    state: ram
+  discipline: Experimental
+  tier: 3
+  cost: 6000
+  position: 4,3
+  requiredTech:
+  - ADTStationAiRamAdvanced
+  recipeUnlocks:
+  - ADTStationAiRamSuper
+
+- type: technology
+  id: ADTStationAiRamBluespace
+  name: research-technology-adt-ai-ram-bluespace
+  icon:
+    sprite: Objects/Misc/module.rsi
+    state: ram
+  discipline: Experimental
+  tier: 3
+  cost: 8000
+  position: 4,4
+  requiredTech:
+  - ADTStationAiRamSuper
+  - BluespaceStorage
+  recipeUnlocks:
+  - ADTStationAiRamBluespace
+
+- type: technology
+  id: ADTStationAiCpuSlot2
+  name: research-technology-adt-ai-cpu-slot-2
+  icon:
+    sprite: Objects/Misc/module.rsi
+    state: cpuboard
+  discipline: Experimental
+  tier: 3
+  cost: 6000
+  position: 1,4
+  requiredTech:
+  - ADTStationAiSystems
+  genericUnlocks:
+  - unlockDescription: research-technology-adt-ai-cpu-slot-2-effect
+
+- type: technology
+  id: ADTStationAiRamSlot2
+  name: research-technology-adt-ai-ram-slot-2
+  icon:
+    sprite: Objects/Misc/module.rsi
+    state: ram
+  discipline: Experimental
+  tier: 3
+  cost: 6000
+  position: 3,4
+  requiredTech:
+  - ADTStationAiSystems
+  genericUnlocks:
+  - unlockDescription: research-technology-adt-ai-ram-slot-2-effect
+
+- type: technology
+  id: ADTStationAiArchitecture
+  name: research-technology-adt-ai-architecture
+  icon:
+    sprite: Objects/Misc/module.rsi
+    state: mainboard
+  discipline: Experimental
+  tier: 3
+  cost: 8000
+  position: 2,5
+  requiredTech:
+  - ADTStationAiCpuSlot2
+  - ADTStationAiRamSlot2
+  genericUnlocks:
+  - unlockDescription: research-technology-adt-ai-architecture-effect
+
+- type: technology
+  id: ADTStationAiCpuSlot3
+  name: research-technology-adt-ai-cpu-slot-3
+  icon:
+    sprite: Objects/Misc/module.rsi
+    state: cpuboard
+  discipline: Experimental
+  tier: 3
+  cost: 6000
+  position: 1,6
+  requiredTech:
+  - ADTStationAiCpuSlot2
+  - ADTStationAiArchitecture
+  genericUnlocks:
+  - unlockDescription: research-technology-adt-ai-cpu-slot-3-effect
+
+- type: technology
+  id: ADTStationAiRamSlot3
+  name: research-technology-adt-ai-ram-slot-3
+  icon:
+    sprite: Objects/Misc/module.rsi
+    state: ram
+  discipline: Experimental
+  tier: 3
+  cost: 6000
+  position: 3,6
+  requiredTech:
+  - ADTStationAiRamSlot2
+  - ADTStationAiArchitecture
+  genericUnlocks:
+  - unlockDescription: research-technology-adt-ai-ram-slot-3-effect
+
+- type: technology
+  id: ADTStationAiBluespaceArchitecture
+  name: research-technology-adt-ai-bluespace-architecture
+  icon:
+    sprite: Objects/Misc/module.rsi
+    state: mainboard
+  discipline: Experimental
+  tier: 3
+  cost: 6000
+  position: 2,7
+  requiredTech:
+  - ADTStationAiArchitecture
+  - BluespaceStorage
+  genericUnlocks:
+  - unlockDescription: research-technology-adt-ai-bluespace-architecture-effect
+
+- type: technology
+  id: ADTStationAiCpuSlot4
+  name: research-technology-adt-ai-cpu-slot-4
+  icon:
+    sprite: Objects/Misc/module.rsi
+    state: cpuboard
+  discipline: Experimental
+  tier: 3
+  cost: 10000
+  position: 1,7
+  requiredTech:
+  - ADTStationAiCpuSlot3
+  - ADTStationAiBluespaceArchitecture
+  genericUnlocks:
+  - unlockDescription: research-technology-adt-ai-cpu-slot-4-effect
+
+- type: technology
+  id: ADTStationAiRamSlot4
+  name: research-technology-adt-ai-ram-slot-4
+  icon:
+    sprite: Objects/Misc/module.rsi
+    state: ram
+  discipline: Experimental
+  tier: 3
+  cost: 8000
+  position: 3,7
+  requiredTech:
+  - ADTStationAiRamSlot3
+  - ADTStationAiBluespaceArchitecture
+  genericUnlocks:
+  - unlockDescription: research-technology-adt-ai-ram-slot-4-effect

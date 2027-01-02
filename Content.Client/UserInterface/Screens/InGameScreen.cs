@@ -1,14 +1,13 @@
 using System.Numerics;
 using Content.Client.UserInterface.Systems.Chat.Widgets;
 using Robust.Client.UserInterface;
-using Robust.Client.UserInterface.Controls;
 
 namespace Content.Client.UserInterface.Screens;
 
 /// <summary>
 ///     Screens that are considered to be 'in-game'.
 /// </summary>
-public abstract class InGameScreen : UIScreen
+public abstract partial class InGameScreen : UIScreen // ADT-Tweak
 {
     public Action<Vector2>? OnChatResized;
 

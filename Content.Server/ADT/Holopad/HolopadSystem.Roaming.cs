@@ -102,6 +102,9 @@ public sealed partial class HolopadSystem
 
     private void StartRoaming(Entity<HolopadComponent> holopad, Entity<StationAiCoreComponent?> core, EntityUid user)
     {
+        if (HasComp<ADTHolopadRoamingComponent>(holopad))
+            _stationAiSystem.SwitchRemoteEntityMode(core, true);
+
         if (core.Comp?.RemoteEntity is not { } eye || !TryProjectRoaming(holopad, core, eye, user))
             _stationAiSystem.SwitchRemoteEntityMode(core, false);
     }

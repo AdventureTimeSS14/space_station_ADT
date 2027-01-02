@@ -1,4 +1,3 @@
-using Content.Shared.Containers.ItemSlots;
 using Robust.Shared.GameStates;
 
 namespace Content.Shared.ADT.Wires.Components;
@@ -16,4 +15,7 @@ public sealed partial class ItemSlotsRequirePanelComponent : Component
     /// </summary>
     [DataField]
     public Dictionary<string, bool> Slots = new();
+
+    [DataField]
+    public bool? Default;
 }

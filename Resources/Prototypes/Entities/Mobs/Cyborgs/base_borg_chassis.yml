@@ -407,6 +407,8 @@
   # ADT-Tweak start
   - type: BorgFlashStun
     stunDuration: 4
+  - type: GibOnTrigger
+    keysIn: [timer]
   - type: DeviceNetwork
     deviceNetId: Wired
     transmitFrequencyId: SurveillanceCamera

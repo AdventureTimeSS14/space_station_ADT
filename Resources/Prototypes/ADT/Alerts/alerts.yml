@@ -317,3 +317,11 @@
     state: icon
   name: alerts-adt-apnea-name
   description: alerts-adt-apnea-desc
+
+- type: alert
+  id: ADTAtmosVision
+  icons:
+  - sprite: /Textures/ADT/Interface/Actions/action_ai.rsi
+    state: atmos_alerts
+  name: adt-ai-project-atmosvision
+  description: adt-ai-atmos-alert-description

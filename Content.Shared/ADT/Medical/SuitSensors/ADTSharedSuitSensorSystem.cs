@@ -28,20 +28,21 @@ namespace Content.Shared.ADT.Medical.SuitSensors;
 
 public abstract class ADTSharedSuitSensorSystem : EntitySystem
 {
-    // [Dependency] private readonly SharedStationSystem _stationSystem = default!;
-    [Dependency] private readonly MobStateSystem _mobStateSystem = default!;
-    [Dependency] private readonly SharedPopupSystem _popupSystem = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly MobThresholdSystem _mobThresholdSystem = default!;
-    [Dependency] private readonly SharedInteractionSystem _interactionSystem = default!;
-    [Dependency] private readonly SharedDoAfterSystem _doAfterSystem = default!;
-    [Dependency] private readonly ActionBlockerSystem _actionBlocker = default!;
-    [Dependency] private readonly IPrototypeManager _proto = default!;
-    [Dependency] private readonly InventorySystem _inventory = default!;
-    [Dependency] private readonly SharedIdCardSystem _idCardSystem = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly DamageableSystem _damageableSystem = default!;
+    // [Dependency] private SharedStationSystem _stationSystem = default!;
+    [Dependency] private MobStateSystem _mobStateSystem = default!;
+    [Dependency] private SharedPopupSystem _popupSystem = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private MobThresholdSystem _mobThresholdSystem = default!;
+    [Dependency] private SharedInteractionSystem _interactionSystem = default!;
+    [Dependency] private SharedDoAfterSystem _doAfterSystem = default!;
+    [Dependency] private ActionBlockerSystem _actionBlocker = default!;
+    [Dependency] private IPrototypeManager _proto = default!;
+    [Dependency] private InventorySystem _inventory = default!;
+    [Dependency] private SharedContainerSystem _containers = default!;
+    [Dependency] private SharedIdCardSystem _idCardSystem = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private DamageableSystem _damageableSystem = default!;
 
     // ADT-Tweak Start - New Monitor: wearer -> OnMob sensor index
     /// <summary>
@@ -414,6 +415,39 @@ public abstract class ADTSharedSuitSensorSystem : EntitySystem
         }
     }
 
+    private Entity<ADTSuitSensorComponent>? GetActiveOnMobSensor(EntityUid wearer)
+    {
+        if (_onMobSensorsByWearer.TryGetValue(wearer, out var uid) &&
+            TryComp<ADTSuitSensorComponent>(uid, out var sensor) && sensor.Mode != ADTSuitSensorMode.SensorOff)
+            return (uid, sensor);
+
+        return null;
+    }
+
+    public bool HasCoordinatesSensor(EntityUid wearer)
+    {
+        if (!HasComp<MobStateComponent>(wearer))
+            return false;
+
+        if (GetActiveOnMobSensor(wearer) is { } builtIn)
+            return builtIn.Comp.Mode == ADTSuitSensorMode.SensorCords && !IsPaused(builtIn.Owner);
+
+        if (!TryComp<ContainerManagerComponent>(wearer, out var manager))
+            return false;
+
+        foreach (var container in _containers.GetAllContainers(wearer, manager))
+        {
+            foreach (var item in container.ContainedEntities)
+            {
+                if (TryComp<ADTSuitSensorComponent>(item, out var sensor) && sensor.User == wearer &&
+                    sensor.Mode == ADTSuitSensorMode.SensorCords && !IsPaused(item))
+                    return true;
+            }
+        }
+
+        return false;
+    }
+
     /// <summary>
     /// Attempts to get full <see cref="ADTSuitSensorStatus"/> from the <see cref="ADTSuitSensorComponent"/>
     /// </summary>
@@ -430,14 +464,8 @@ public abstract class ADTSharedSuitSensorSystem : EntitySystem
         // ADT-Tweak Start - New Monitor: prefer active OnMob sensor over uniform
         // Prefer an *active* OnMob sensor over the uniform. An Off OnMob sensor
         // must not silence the jumpsuit, or that wearer vanishes from monitors.
-        if (!sensor.OnMob &&
-            sensor.User != null &&
-            _onMobSensorsByWearer.TryGetValue(sensor.User.Value, out var onMobUid) &&
-            TryComp(onMobUid, out ADTSuitSensorComponent? onMob) &&
-            onMob.Mode != ADTSuitSensorMode.SensorOff)
-        {
+        if (!sensor.OnMob && sensor.User is { } wearer && GetActiveOnMobSensor(wearer) != null)
             return null;
-        }
 
         // The wearer is the source of truth for position. Clothing can be inside
         // containers and neither the clothing nor the wearer has to be on a grid.

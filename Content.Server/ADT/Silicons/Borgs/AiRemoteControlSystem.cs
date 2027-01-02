@@ -81,6 +81,7 @@ public sealed class AiRemoteControlSystem : SharedAiRemoteControlSystem
         SubscribeLocalEvent<AiRemoteControllerComponent, GetVerbsEvent<AlternativeVerb>>(OnGetVerbs);
         SubscribeLocalEvent<AiRemoteControllerComponent, DestructionEventArgs>(OnBorgDestroyed);
         SubscribeLocalEvent<AiRemoteControllerComponent, MobStateChangedEvent>(OnBorgMobStateChanged);
+        SubscribeLocalEvent<ADTBorgFrozenComponent, ComponentInit>(OnBorgFrozen);
         SubscribeLocalEvent<AiRemoteControllerComponent, ContainerIsRemovingAttemptEvent>(OnBrainRemoving);
         SubscribeLocalEvent<StationAiBrainComponent, MobStateChangedEvent>(OnAiMobStateChanged);
         SubscribeLocalEvent<StationAiHeldComponent, RemoteDeviceActionMessage>(OnUiRemoteAction);
@@ -195,7 +196,7 @@ public sealed class AiRemoteControlSystem : SharedAiRemoteControlSystem
         if (CompOrNull<ADTBorgAiLinkComponent>(device) is { AiLinkEnabled: false })
             return RemoteDeviceStatus.LinkSevered;
 
-        if (_mobState.IsIncapacitated(device))
+        if (_mobState.IsIncapacitated(device) || HasComp<ADTBorgFrozenComponent>(device))
             return RemoteDeviceStatus.Incapacitated;
 
         if (IsHacked(device))
@@ -226,6 +227,23 @@ public sealed class AiRemoteControlSystem : SharedAiRemoteControlSystem
     private bool IsRemoteDevice(EntityUid device)
     {
         return IsStationBorg(device) || HasComp<AiRemoteControllerComponent>(device);
+    }
+
+    public bool CanServiceBorg(EntityUid device)
+    {
+        return IsStationBorg(device) && !IsHacked(device) && !_mobState.IsDead(device) &&
+               CompOrNull<ADTBorgAiLinkComponent>(device) is { AiLinkEnabled: true } &&
+               CompOrNull<AiRemoteControllerComponent>(device)?.AiHolder == null &&
+               _borg.TryGetBorgBrain(device, out var brain) && !TerminatingOrDeleted(brain);
+    }
+
+    public bool CanReceiveBorgPrograms(EntityUid device)
+    {
+        return IsStationBorg(device) && !_mobState.IsDead(device) &&
+               HasComp<ADTBorgAiLinkComponent>(device) && _lawSystem.CanSyncLaws(device) &&
+               _borg.TryGetBorgBrain(device, out var brain) && !TerminatingOrDeleted(brain) &&
+               HasComp<SiliconLawProviderComponent>(brain) &&
+               !_emag.CheckFlag(device, EmagType.Interaction) && !_emag.CheckFlag(brain, EmagType.Interaction);
     }
 
     private bool IsStationBorg(EntityUid device)
@@ -359,6 +377,12 @@ public sealed class AiRemoteControlSystem : SharedAiRemoteControlSystem
 
         controller.PreviouslyTransmitterChannels = null;
         controller.PreviouslyActiveRadioChannels = null;
+    }
+
+    private void OnBorgFrozen(Entity<ADTBorgFrozenComponent> entity, ref ComponentInit args)
+    {
+        if (CompOrNull<AiRemoteControllerComponent>(entity)?.AiHolder != null)
+            ReturnToAi(entity.Owner);
     }
 
     private void OnBorgDestroyed(Entity<AiRemoteControllerComponent> entity, ref DestructionEventArgs args)

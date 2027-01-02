@@ -20,9 +20,9 @@ public sealed class RoboticsConsoleBoundUserInterface : BoundUserInterface
         _window = this.CreateWindow<RoboticsConsoleWindow>();
         _window.SetEntity(Owner);
 
-        _window.OnDisablePressed += address =>
+        _window.OnDisablePressed += (address, freeze) => // ADT-Tweak
         {
-            SendMessage(new RoboticsConsoleDisableMessage(address));
+            SendMessage(new RoboticsConsoleDisableMessage(address, freeze)); // ADT-Tweak
         };
         _window.OnDestroyPressed += address =>
         {

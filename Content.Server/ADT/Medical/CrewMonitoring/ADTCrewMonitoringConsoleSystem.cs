@@ -74,7 +74,7 @@ public sealed class ADTCrewMonitoringConsoleSystem : EntitySystem
         SubscribeLocalEvent<ADTCrewMonitoringConsoleComponent, ADTCrewMonitoringRescanMessage>(OnRescan);
         SubscribeLocalEvent<ADTCrewMonitoringConsoleComponent, ADTCrewMonitoringResetSensorsMessage>(OnResetSensors);
         SubscribeLocalEvent<ADTCrewMonitoringServerComponent, EntityTerminatingEvent>(OnServerTerminating);
-        SubscribeLocalEvent<ADTCrewMonitoringServerComponent, ADTCrewMonitoringServerUpdateEvent>(OnServerUpdate);
+        SubscribeLocalEvent<ADTCrewMonitoringConsoleComponent, ADTCrewMonitoringServerUpdateEvent>(OnServerUpdate);
         // ADT-Tweak End
     }
 
@@ -160,7 +160,6 @@ public sealed class ADTCrewMonitoringConsoleSystem : EntitySystem
         if (!component.HasScanned)
             return;
 
-        // Drop the console's retained view immediately so the UI goes empty until
         component.ConnectedSensors = new();
 
         // Always wipe the selected server even if unpowered / out of range, otherwise a
@@ -169,37 +168,16 @@ public sealed class ADTCrewMonitoringConsoleSystem : EntitySystem
             !Deleted(selectedUid) &&
             TryComp<ADTCrewMonitoringServerComponent>(selectedUid, out var selectedServer))
         {
-            selectedServer.SensorStatus.Clear();
-            selectedServer.LastSensorSnapshot.Clear();
-            selectedServer.SnapshotDirty = true;
+            ResetReports(selectedServer);
         }
         else
         {
-            var query = EntityQueryEnumerator<ADTCrewMonitoringServerComponent>();
-            while (query.MoveNext(out var serverUid, out var server))
+            foreach (var entry in component.CachedServers)
             {
-                if (!IsServerInRange(uid, serverUid))
-                    continue;
-
-                if (server.SubscriberConsoles.Count == 0 || !server.SubscriberConsoles.Contains(uid))
-                {
-                    var known = false;
-                    foreach (var entry in component.CachedServers)
-                    {
-                        if (TryGetEntity(entry.NetEntity, out var knownUid) && knownUid == serverUid)
-                        {
-                            known = true;
-                            break;
-                        }
-                    }
-
-                    if (!known)
-                        continue;
-                }
-
-                server.SensorStatus.Clear();
-                server.LastSensorSnapshot.Clear();
-                server.SnapshotDirty = true;
+                if (TryGetEntity(entry.NetEntity, out var serverUid) &&
+                    TryComp<ADTCrewMonitoringServerComponent>(serverUid.Value, out var server) &&
+                    IsServerInRange(uid, serverUid.Value))
+                    ResetReports(server);
             }
         }
 
@@ -227,6 +205,13 @@ public sealed class ADTCrewMonitoringConsoleSystem : EntitySystem
 
         PopulateNavMapsForConsole(uid, component);
         UpdateUserInterface(uid, component);
+    }
+
+    private static void ResetReports(ADTCrewMonitoringServerComponent server)
+    {
+        server.SensorStatus.Clear();
+        server.LastSensorSnapshot.Clear();
+        server.SnapshotDirty = true;
     }
 
     private void OnSelectServer(EntityUid uid, ADTCrewMonitoringConsoleComponent component, ADTCrewMonitoringSelectServerMessage args)
@@ -558,7 +543,7 @@ public sealed class ADTCrewMonitoringConsoleSystem : EntitySystem
 
         foreach (var consoleUid in subscribers)
         {
-            if (!TryComp<ADTCrewMonitoringConsoleComponent>(consoleUid, out var console))
+            if (!TryComp<ADTCrewMonitoringConsoleComponent>(consoleUid, out var console) || console.SelectedServerUid != uid)
                 continue;
 
             console.SelectedServerUid = null;
@@ -570,31 +555,14 @@ public sealed class ADTCrewMonitoringConsoleSystem : EntitySystem
     }
 
     private void OnServerUpdate(
-        Entity<ADTCrewMonitoringServerComponent> server,
+        Entity<ADTCrewMonitoringConsoleComponent> console,
         ref ADTCrewMonitoringServerUpdateEvent args)
     {
-        List<EntityUid>? staleSubscribers = null;
-        foreach (var consoleUid in server.Comp.SubscriberConsoles)
-        {
-            if (Deleted(consoleUid) ||
-                !HasComp<ADTCrewMonitoringConsoleComponent>(consoleUid))
-            {
-                (staleSubscribers ??= new()).Add(consoleUid);
-                continue;
-            }
-
-            args.Delivered |= ReceiveServerUpdate(
-                consoleUid,
-                server.Owner,
-                server.Comp,
-                args.Snapshot);
-        }
-
-        if (staleSubscribers == null)
-            return;
-
-        foreach (var stale in staleSubscribers)
-            _crewServers.RemoveSubscriber(server.Comp, stale);
+        args.Delivered |= ReceiveServerUpdate(
+            console.Owner,
+            args.Server.Owner,
+            args.Server.Comp,
+            args.Snapshot);
     }
 
     public bool ReceiveServerUpdate(

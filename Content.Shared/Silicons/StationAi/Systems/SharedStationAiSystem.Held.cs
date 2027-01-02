@@ -174,6 +174,9 @@ public abstract partial class SharedStationAiSystem
         // ADT Tweak start
         if (HasComp<DoorComponent>(args.Target))
             return;
+
+        if (HasComp<BorgChassisComponent>(args.User) && !_interaction.CanBorgInteract(args.User, args.Target))
+            return;
         // ADT Tweak end
 
         var user = args.User;

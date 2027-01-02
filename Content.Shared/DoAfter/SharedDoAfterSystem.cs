@@ -269,7 +269,7 @@ public abstract partial class SharedDoAfterSystem : EntitySystem
         // ADT Heretic
         if (args.MultiplyDelay)
         {
-            var delayMultiplierEv = new Content.Shared.ADT.Heretic.Common.GetDoAfterDelayMultiplierEvent();
+            var delayMultiplierEv = new GetDoAfterDelayMultiplierEvent(action: args.Event);
             RaiseLocalEvent(args.User, delayMultiplierEv);
             args.Delay *= delayMultiplierEv.Multiplier;
         }

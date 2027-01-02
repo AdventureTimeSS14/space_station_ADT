@@ -10,7 +10,6 @@ using Content.Shared.PowerCell;
 using Content.Shared.Roles;
 using Content.Shared.Silicons.Borgs;
 using Content.Shared.Trigger.Systems;
-using Robust.Shared.Containers;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
@@ -25,7 +24,6 @@ public sealed partial class BorgSystem : SharedBorgSystem
     [Dependency] private DeviceNetworkSystem _deviceNetwork = default!;
     [Dependency] private TriggerSystem _trigger = default!;
     [Dependency] private MobStateSystem _mobState = default!;
-    [Dependency] private SharedContainerSystem _container = default!;
     [Dependency] private SharedBatterySystem _battery = default!;
     [Dependency] private EmagSystem _emag = default!;
     [Dependency] private MobThresholdSystem _mobThresholdSystem = default!;

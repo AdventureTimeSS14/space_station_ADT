@@ -1,11 +1,11 @@
 using System.Diagnostics.CodeAnalysis;
 using Content.Shared.ADT.Body.Prosthesis;
-using Content.Shared.ADT.Heretic.Common;
 using Content.Shared.Body;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Components;
 using Content.Shared.Damage.Prototypes;
 using Content.Shared.Damage.Systems;
+using Content.Shared.DoAfter;
 using Content.Shared.FixedPoint;
 using Content.Shared.Hands;
 using Content.Shared.Hands.Components;

@@ -73,7 +73,7 @@ public sealed partial class BorgTransponderComponent : Component
     public bool FakeDisabling;
 
     /// <summary>
-    /// Pretend that the borg has no brain inserted.
+    /// Report a frozen chassis without locking the emagged borg. ADT-Tweak
     /// </summary>
     [DataField]
     public bool FakeDisabled;

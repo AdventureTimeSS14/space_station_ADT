@@ -43,7 +43,7 @@ public abstract partial class SharedRadioDeviceSystem : EntitySystem
     private void OnMicrophoneInit(Entity<RadioMicrophoneComponent> ent, ref ComponentInit args)
     {
         if (ent.Comp.Enabled)
-            EnsureComp<ActiveListenerComponent>(ent).Range = ent.Comp.ListenRange;
+            EnsureComp<ActiveListenerComponent>(ent).Range = GetMicrophoneListenRange(ent); // ADT-Tweak 
         else
             RemCompDeferred<ActiveListenerComponent>(ent);
     }
@@ -130,7 +130,7 @@ public abstract partial class SharedRadioDeviceSystem : EntitySystem
 
         _appearance.SetData(ent, RadioDeviceVisuals.Broadcasting, ent.Comp.Enabled);
         if (ent.Comp.Enabled)
-            EnsureComp<ActiveListenerComponent>(ent).Range = ent.Comp.ListenRange;
+            EnsureComp<ActiveListenerComponent>(ent).Range = GetMicrophoneListenRange((ent.Owner, ent.Comp)); // ADT-Tweak 
         else
             RemCompDeferred<ActiveListenerComponent>(ent);
     }
@@ -291,7 +291,7 @@ public abstract partial class SharedRadioDeviceSystem : EntitySystem
             args.Component.Channels.Select(p => new ProtoId<RadioChannelPrototype>(p)).ToList();
 
         var channel = args.Component.DefaultChannel;
-        if (ent.Comp.CurrentChannel != null && ent.Comp.SupportedChannels.Contains(ent.Comp.CurrentChannel.Value))
+        if (ent.Comp.CurrentChannel != null && SupportsIntercomChannel(ent, ent.Comp.CurrentChannel.Value)) // ADT-Tweak 
             channel = ent.Comp.CurrentChannel;
 
         SetIntercomChannel(ent, channel);
@@ -326,7 +326,7 @@ public abstract partial class SharedRadioDeviceSystem : EntitySystem
             return;
 
         if (!ProtoMan.HasIndex<RadioChannelPrototype>(args.Channel) ||
-            !ent.Comp.SupportedChannels.Contains(args.Channel))
+            !CanSelectIntercomChannel(ent, args.Actor, args.Channel)) // ADT-Tweak 
             return;
 
         SetIntercomChannel(ent, args.Channel);
@@ -364,6 +364,7 @@ public abstract partial class SharedRadioDeviceSystem : EntitySystem
             }
         }
 
+        RefreshIntercomDevices(ent); // ADT-Tweak 
         Dirty(ent);
     }
 }

@@ -1,10 +1,11 @@
 using Content.Shared.Chat;
+using Content.Shared.Radio;
 using Robust.Client.UserInterface.Controls;
 using static Robust.Client.UserInterface.Controls.BaseButton;
 
 namespace Content.Client.UserInterface.Systems.Chat.Controls;
 
-public sealed class ChannelSelectorPopup : Popup
+public sealed partial class ChannelSelectorPopup : Popup // ADT-Tweak 
 {
     // order in which the channels show up in the channel selector
     public static readonly ChatSelectChannel[] ChannelSelectorOrder =
@@ -25,7 +26,7 @@ public sealed class ChannelSelectorPopup : Popup
     private readonly Dictionary<ChatSelectChannel, ChannelSelectorItemButton> _selectorStates = new();
     private readonly ChatUIController _chatUIController;
 
-    public event Action<ChatSelectChannel>? Selected;
+    public event Action<ChatSelectChannel, RadioChannelPrototype?>? Selected; // ADT-Tweak 
 
     public ChannelSelectorPopup()
     {
@@ -91,6 +92,7 @@ public sealed class ChannelSelectorPopup : Popup
             }
         }
 
+        AddIntercomChannel(channels); // ADT-Tweak 
         var isPreferredAvailable = IsPreferredAvailable();
         if (!wasPreferredAvailable && isPreferredAvailable)
         {
@@ -109,9 +111,9 @@ public sealed class ChannelSelectorPopup : Popup
         Select(button.Channel);
     }
 
-    private void Select(ChatSelectChannel channel)
+    private void Select(ChatSelectChannel channel, RadioChannelPrototype? radio = null) // ADT-Intercom
     {
-        Selected?.Invoke(channel);
+        Selected?.Invoke(channel, radio); // ADT-Tweak 
     }
 
     protected override void Dispose(bool disposing)

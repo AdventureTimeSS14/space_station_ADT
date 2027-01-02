@@ -13,7 +13,7 @@ public sealed partial class ChatUIController
 {
     private void TryPlayHighlightSound(ChatMessage msg, bool playHighlightSound)
     {
-        if (!playHighlightSound)
+        if (!playHighlightSound || msg.HideChat)
             return;
 
         if (_player.LocalEntity is { } localEntity && _ent.GetEntity(msg.SenderEntity) == localEntity)

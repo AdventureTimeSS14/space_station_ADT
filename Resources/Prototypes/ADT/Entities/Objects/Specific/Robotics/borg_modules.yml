@@ -442,6 +442,7 @@
           - SlimeExtract
           tags:
           - MonkeyCube
+          - ADTXenobiologyItem
   - type: BorgModuleIcon
     icon: { sprite: ADT/Interface/Actions/actions_borg.rsi, state: xenobio-module }
 
@@ -472,6 +473,7 @@
           - SlimeExtract
           tags:
           - MonkeyCube
+          - ADTXenobiologyItem
   - type: BorgModuleIcon
     icon: { sprite: ADT/Interface/Actions/actions_borg.rsi, state: advancedxenobio-module }
 

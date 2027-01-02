@@ -79,20 +79,19 @@ public sealed partial class ChatSystem
     {
         var lang = language != null ? ProtoMan.Index(language.Value) : _language.GetCurrentLanguage(source);  // ADT-Tweak
 
+        // ADT-Tweak start
+        var broadcast = channel == ChatChannel.Local && _voiceBroadcast?.Source == source ? _voiceBroadcast : null;
+        var sender = broadcast?.Anchor ?? source;
+        var conditions = lang.Conditions;
+        // ADT-Tweak end
+
         foreach (var (session, data) in GetRecipients(source, VoiceRange))
         {
             // ADT-Tweak-Start
             if (!TryGetListener(session, data, out var listener))
                 continue;
-            
 
-            var condition = true;
-            foreach (var item in lang.Conditions.Where(x => x.RaiseOnListener))
-            {
-                if (!item.Condition(listener, source, EntityManager))
-                    condition = false;
-            }
-            if (!condition && !ignoreLanguage)
+            if (!ignoreLanguage && !MeetsListenerConditions(conditions, listener, source))
                 continue;
             // ADT-Tweak-End
 
@@ -101,7 +100,16 @@ public sealed partial class ChatSystem
                 continue;
             var entHideChat = entRange == MessageRangeCheckResult.HideChat;
 
-            // ADT-Tweak-Start
+            // ADT-Tweak start
+            void Send(string plain, string wrapped, bool obscured = false)
+            {
+                if (!entHideChat && broadcast is { } active)
+                    active.Group.Add(session, sender, plain, wrapped, obscured, active.Projection);
+                else
+                    _chatManager.ChatMessageToOne(channel, plain, wrapped, sender, entHideChat, session.Channel,
+                        author: author, broadcastProjection: broadcast?.Projection);
+            }
+
             if (checkVisibility && !data.Observer && !HasLineOfSight(listener, source, ignoreWalls: ignoreWalls))
             {
                 if (wrappedUnknownMessage != null)
@@ -116,32 +124,40 @@ public sealed partial class ChatSystem
 
                     if (listener != source && _deafness.TryGetDeafenedMessage(listener, unknownPlain, out var deafenedUnknown))
                     {
-                        _chatManager.ChatMessageToOne(channel, deafenedUnknown, deafenedUnknown, source, entHideChat, session.Channel, author: author);
+                        Send(deafenedUnknown, deafenedUnknown, obscured: true);
                         continue;
                     }
 
-                    _chatManager.ChatMessageToOne(channel, unknownPlain, unknownWrapped, source, entHideChat, session.Channel, author: author);
+                    Send(unknownPlain, unknownWrapped, obscured: true);
                 }
                 continue;
             }
 
             if (listener != source && _deafness.TryGetDeafenedMessage(listener, message, out var deafened))
             {
-                _chatManager.ChatMessageToOne(channel, deafened, deafened, source, entHideChat, session.Channel, author: author);
+                Send(deafened, deafened);
                 continue;
             }
 
             if (!ignoreLanguage && !_language.CanUnderstand(listener, lang))
             {
-                _chatManager.ChatMessageToOne(channel, languageMessage ?? message, wrappedLanguageMessage, source, entHideChat, session.Channel, author: author);
+                Send(languageMessage ?? message, wrappedLanguageMessage);
                 continue;
             }
-            // ADT-Tweak-End
 
-            _chatManager.ChatMessageToOne(channel, message, wrappedMessage, source, entHideChat, session.Channel, author: author);
+            Send(message, wrappedMessage);
+            // ADT-Tweak end
         }
 
-        _replay.RecordServerMessage(new ChatMessage(channel, message, wrappedMessage, GetNetEntity(source), null, MessageRangeHideChatForReplay(range)));
+        // ADT-Tweak start
+        var hideInReplay = MessageRangeHideChatForReplay(range) || broadcast?.Group.RecordedInReplay == true;
+        _replay.RecordServerMessage(new ChatMessage(channel, message, wrappedMessage, GetNetEntity(sender), null, hideInReplay)
+        {
+            BroadcastProjection = broadcast?.Projection,
+        });
+        if (broadcast is { } sent)
+            sent.Group.RecordedInReplay = true;
+        // ADT-Tweak end
     }
 
     /// <summary>

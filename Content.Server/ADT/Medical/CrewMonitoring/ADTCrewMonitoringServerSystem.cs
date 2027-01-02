@@ -1,7 +1,7 @@
 ﻿using System.Numerics;
-using Content.Server.ADT.Medical.CrewMonitoring;
 using Content.Server.ADT.Medical.SuitSensors;
 using Content.Server.DeviceNetwork.Components;
+using System.Linq;
 using Content.Shared.ADT.Medical.SuitSensors;
 using Robust.Shared.Map;
 using Robust.Shared.Random;
@@ -9,7 +9,6 @@ using Content.Server.DeviceNetwork.Systems;
 using Content.Server.Power.Components;
 using Content.Shared.DeviceNetwork.Components;
 using Content.Shared.ADT.Medical.CrewMonitoring;
-using Content.Shared.ADT.Medical.SuitSensors;
 using Robust.Shared.Timing;
 
 namespace Content.Server.ADT.Medical.CrewMonitoring;
@@ -17,7 +16,6 @@ namespace Content.Server.ADT.Medical.CrewMonitoring;
 public sealed class ADTCrewMonitoringServerSystem : EntitySystem
 {
     // ADT-Tweak Start - New Monitor: publish/subscriber fields
-    // [Dependency] private readonly ADTSuitSensorSystem _sensors = default!;
     [Dependency] private readonly IGameTiming _gameTiming = default!;
     [Dependency] private readonly DeviceNetworkSystem _deviceNetwork = default!;
     [Dependency] private readonly SharedTransformSystem _transform = default!;
@@ -54,14 +52,17 @@ public sealed class ADTCrewMonitoringServerSystem : EntitySystem
     /// <summary>
     /// Registers a console as listening to this server. Enables global sensor reporting on first subscriber.
     /// </summary>
-    public void AddSubscriber(ADTCrewMonitoringServerComponent server, EntityUid consoleUid)
+    public void AddSubscriber(ADTCrewMonitoringServerComponent server, EntityUid consoleUid,
+        CrewMonitoringSubscription source = CrewMonitoringSubscription.Console)
     {
-        if (!server.SubscriberConsoles.Add(consoleUid))
+        var current = server.Subscribers.GetValueOrDefault(consoleUid);
+        if ((current & source) != 0)
             return;
 
-        if (server.SubscriberConsoles.Count == 1)
+        if (server.Subscribers.Count == 0)
             _serversWithSubscribers++;
 
+        server.Subscribers[consoleUid] = current | source;
         server.SnapshotDirty = true;
     }
 
@@ -193,12 +194,21 @@ public sealed class ADTCrewMonitoringServerSystem : EntitySystem
     /// <summary>
     /// Unregisters a console. Idles the server (and may stop global sensor reporting) when none remain.
     /// </summary>
-    public void RemoveSubscriber(ADTCrewMonitoringServerComponent server, EntityUid consoleUid)
+    public void RemoveSubscriber(ADTCrewMonitoringServerComponent server, EntityUid consoleUid,
+        CrewMonitoringSubscription source = CrewMonitoringSubscription.Console)
     {
-        if (!server.SubscriberConsoles.Remove(consoleUid))
+        if (!server.Subscribers.TryGetValue(consoleUid, out var current))
             return;
 
-        if (server.SubscriberConsoles.Count != 0)
+        var remaining = current & ~source;
+        if (remaining != 0 && !TerminatingOrDeleted(consoleUid))
+        {
+            server.Subscribers[consoleUid] = remaining;
+            return;
+        }
+
+        server.Subscribers.Remove(consoleUid);
+        if (server.Subscribers.Count != 0)
             return;
 
         _serversWithSubscribers = Math.Max(0, _serversWithSubscribers - 1);
@@ -213,7 +223,7 @@ public sealed class ADTCrewMonitoringServerSystem : EntitySystem
         if (server.SubscriberConsoles.Count == 0)
             return;
 
-        server.SubscriberConsoles.Clear();
+        server.Subscribers.Clear();
         _serversWithSubscribers = Math.Max(0, _serversWithSubscribers - 1);
         EnterIdle(server);
     }
@@ -307,10 +317,21 @@ public sealed class ADTCrewMonitoringServerSystem : EntitySystem
                 }
             }
 
-            var update = new ADTCrewMonitoringServerUpdateEvent(snapshot);
-            RaiseLocalEvent(uid, ref update);
+            var delivered = false;
+            foreach (var subscriber in server.SubscriberConsoles.ToArray())
+            {
+                if (TerminatingOrDeleted(subscriber))
+                {
+                    RemoveSubscriber(server, subscriber);
+                    continue;
+                }
 
-            if (update.Delivered && sendFullSnapshot)
+                var update = new ADTCrewMonitoringServerUpdateEvent((uid, server), snapshot);
+                RaiseLocalEvent(subscriber, ref update, broadcast: false);
+                delivered |= update.Delivered;
+            }
+
+            if (delivered && sendFullSnapshot)
                 server.SnapshotDirty = false;
         }
     }
@@ -371,7 +392,7 @@ public sealed class ADTCrewMonitoringServerSystem : EntitySystem
 
         component.SensorStatus.Clear();
         component.LastSensorSnapshot.Clear();
-        component.SubscriberConsoles.Clear();
+        component.Subscribers.Clear();
         component.ReferenceFrame = null;
     }
     // ADT-Tweak End

@@ -1,5 +1,4 @@
-﻿using System.Numerics;
-using Content.Client.ADT.Chat.Controls;
+﻿using Content.Client.ADT.Chat.Controls;
 using Content.Shared.Chat;
 using Content.Shared.Input;
 using Robust.Client.UserInterface.Controls;
@@ -7,7 +6,7 @@ using Robust.Client.UserInterface.Controls;
 namespace Content.Client.UserInterface.Systems.Chat.Controls;
 
 [Virtual]
-public class ChatInputBox : PanelContainer
+public partial class ChatInputBox : PanelContainer
 {
     public const string StyleClassChatPanel = "ChatPanel";
     public const string StyleClassChatLineEdit = "ChatLineEdit";
@@ -50,15 +49,7 @@ public class ChatInputBox : PanelContainer
         Container.AddChild(Input);
 
         // ADT-Tweak start
-        SearchButton = new Button
-        {
-            Name = "SearchButton",
-            Text = "🔍",
-            ToolTip = Loc.GetString("hud-adt-chat-search-button-tooltip"),
-            StyleClasses = { StyleClassChatFilterOptionButton },
-            MinSize = new Vector2(28, 0)
-        };
-        SearchButton.OnPressed += _ => OnSearchButtonPressed?.Invoke();
+        SearchButton = CreateSearchButton();
         Container.AddChild(SearchButton);
         // ADT-Tweak end
 

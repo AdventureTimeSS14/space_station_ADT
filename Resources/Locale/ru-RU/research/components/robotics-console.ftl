@@ -12,6 +12,7 @@ robotics-console-brain = [color=gray]Мозг установлен:[/color] [col
        *[false] red]Нет
     }[/color]
 robotics-console-locked-message = Управление заблокировано, проведите ID-картой.
-robotics-console-disable = Отключить
+robotics-console-disable = Заморозить
+adt-robotics-console-unfreeze = Разморозить
 robotics-console-destroy = Уничтожить
 robotics-console-cyborg-destroying = Запущен процесс дистанционного уничтожения { $name }!

@@ -1,8 +1,9 @@
 ﻿# System
 station-ai-fixer-console-is-locked = Консоль заблокирована.
-station-ai-fixer-console-station-ai-holder-required = В консоль можно вставить только контейнеры хранения ИИ.
-station-ai-fixer-console-examination-station-ai-holder-present = В консоль вставлен [color=cyan]{ $holder }[/color].
-station-ai-fixer-console-examination-station-ai-holder-absent = Слот консоли для [color=cyan]контейнера хранения ИИ[/color] пуст.
+station-ai-fixer-console-station-ai-holder-required = Вставьте интелкарту, позитронный мозг или ММИ.
+station-ai-fixer-console-examination-station-ai-holder-present = В слоте консоли находится [color=cyan]{ $holder }[/color].
+station-ai-fixer-console-examination-station-ai-holder-absent = Слот консоли пуст. В него можно вставить интелкарту, позитронный мозг или ММИ.
+station-ai-fixer-console-laws-reset = Восстановлен набор законов { law-ntdefault-name }.
 station-ai-fixer-console-repair-finished = Ремонт завершён. Попытка перезапуска ИИ...
 station-ai-fixer-console-repair-successful = Ремонт завершён. ИИ успешно перезапущен.
 station-ai-fixer-console-purge-successful = Очистка завершена. ИИ успешно удалён.
@@ -14,7 +15,10 @@ station-ai-fixer-console-window-station-ai-online = Онлайн
 station-ai-fixer-console-window-station-ai-offline = Оффлайн
 station-ai-fixer-console-window-station-ai-rebooting = Перезапуск...
 station-ai-fixer-console-window-controls-locked = Управление заблокировано
-station-ai-fixer-console-window-station-ai-eject = Извлечь контейнер хранения
+station-ai-fixer-console-window-brain-connected = Носитель подключён
+station-ai-fixer-console-window-station-ai-eject = Извлечь носитель
+station-ai-fixer-console-window-reset-laws = Сбросить законы
+station-ai-fixer-console-window-reset-laws-tooltip = Заменить текущие законы набором { law-ntdefault-name }.
 station-ai-fixer-console-window-station-ai-repair = Запустить инструмент ремонта
 station-ai-fixer-console-window-station-ai-purge = Инициировать очистку ИИ
 station-ai-fixer-console-window-action-progress-repair = Ремонт в процессе...

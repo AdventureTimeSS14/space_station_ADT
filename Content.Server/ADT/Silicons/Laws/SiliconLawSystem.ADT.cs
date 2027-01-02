@@ -17,6 +17,9 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Server.Silicons.Laws;
 
+[ByRefEvent]
+public readonly record struct SiliconLawsChangedEvent;
+
 public sealed partial class SiliconLawSystem
 {
     private static readonly ProtoId<NpcFactionPrototype> NanoTrasenFaction = "NanoTrasen";
@@ -63,7 +66,6 @@ public sealed partial class SiliconLawSystem
         if (component.Subverted)
         {
             component.Subverted = false;
-            Dirty(uid, component);
 
             if (TryGetSiliconMind(uid, out var mindId))
                 RemoveSubvertedSiliconRole(mindId);
@@ -94,6 +96,9 @@ public sealed partial class SiliconLawSystem
 
     private void SynchronizeLinkedLaws(EntityUid provider, List<SiliconLaw> laws)
     {
+        var changed = new SiliconLawsChangedEvent();
+        RaiseLocalEvent(provider, ref changed, broadcast: false);
+
         if (TryComp<StationAiHeldComponent>(provider, out var held))
         {
             UpdateBorgsNTLaws(laws);
@@ -136,5 +141,7 @@ public sealed partial class SiliconLawSystem
             component.Lawset = new SiliconLawset();
 
         component.Lawset.Laws = newLaws.Select(law => law.ShallowClone()).ToList();
+        var changed = new SiliconLawsChangedEvent();
+        RaiseLocalEvent(target, ref changed, broadcast: false);
     }
 }

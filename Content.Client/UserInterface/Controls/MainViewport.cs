@@ -56,6 +56,11 @@ namespace Content.Client.UserInterface.Controls
             var verticalFit = _cfg.GetCVar(CCVars.ViewportVerticalFit);
             var filterMode = _cfg.GetCVar(CCVars.ViewportScalingFilterMode);
 
+            // ADT-Tweak start
+            if (TryConfigureStationAiViewport(renderScaleUp, filterMode)) 
+                return;
+            // ADT-Tweak end
+
             if (stretch)
             {
                 var snapFactor = CalcSnappingFactor();

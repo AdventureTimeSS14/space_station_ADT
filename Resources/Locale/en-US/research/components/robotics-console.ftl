@@ -14,7 +14,8 @@ robotics-console-brain = [color=gray]Brain installed:[/color] [color={$brain ->
 }[/color]
 
 robotics-console-locked-message = Controls locked, swipe ID.
-robotics-console-disable = Disable
+robotics-console-disable = Freeze
+adt-robotics-console-unfreeze = Unfreeze
 robotics-console-destroy = Destroy
 
 robotics-console-cyborg-destroying = {$name} is being remotely detonated!

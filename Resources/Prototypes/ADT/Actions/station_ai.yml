@@ -161,3 +161,194 @@
       visible: false
   - type: InstantAction
     event: !type:StationAiNanoChatActionEvent
+
+- type: entity
+  id: ActionStationAiProjects
+  components:
+  - type: Action
+    keywords: [ "AI", "projects", "upgrades" ]
+    priority: -3
+  - type: Sprite
+    sprite: Objects/Specific/Research/researchdisk.rsi
+    layers:
+    - state: icon
+  - type: InstantAction
+    event: !type:ToggleIntrinsicUIEvent { key: enum.StationAiProgramUiKey.Projects }
+
+- type: entity
+  abstract: true
+  parent: BaseMentalAction
+  id: ADTBaseAiProgramAction
+  components:
+  - type: Action
+    itemIconStyle: NoItem
+    useDelay: 0.5
+
+- type: entity
+  parent: ADTBaseAiProgramAction
+  id: ADTActionAiShock
+  components:
+  - type: Sprite
+    sprite: Interface/Actions/actions_ai.rsi
+    layers:
+    - state: door_overcharge_on
+  - type: InstantAction
+    event: !type:StationAiShockEvent
+
+- type: entity
+  abstract: true
+  parent: ADTBaseAiProgramAction
+  id: ADTBaseAiTargetProgramAction
+  components:
+  - type: TargetAction
+    checkCanAccess: false
+    range: 0
+
+- type: entity
+  parent: ADTBaseAiTargetProgramAction
+  id: ADTActionAiInduction
+  components:
+  - type: Sprite
+    sprite: Objects/Power/power_cells.rsi
+    layers:
+    - state: high
+  - type: EntityTargetAction
+    event: !type:StationAiInductionEvent
+
+- type: entity
+  parent: ADTBaseAiTargetProgramAction
+  id: ADTActionAiUnlockBorg
+  components:
+  - type: Sprite
+    sprite: Interface/Actions/actions_ai.rsi
+    layers:
+    - state: unbolt_door
+  - type: EntityTargetAction
+    event: !type:StationAiUnlockBorgEvent
+    whitelist:
+      components:
+      - BorgChassis
+
+- type: entity
+  parent: ADTBaseAiTargetProgramAction
+  id: ADTActionAiResetBorg
+  components:
+  - type: Sprite
+    sprite: Interface/Actions/actions_ai.rsi
+    layers:
+    - state: state_laws
+  - type: EntityTargetAction
+    event: !type:StationAiResetBorgEvent
+    whitelist:
+      components:
+      - BorgChassis
+
+- type: entity
+  parent: ADTBaseAiTargetProgramAction
+  id: ADTActionAiPowerScan
+  components:
+  - type: Action
+    useDelay: 3
+  - type: Sprite
+    sprite: Interface/Actions/actions_borg.rsi
+    layers:
+    - state: node-scanner-module
+  - type: EntityTargetAction
+    event: !type:StationAiPowerScanEvent
+
+- type: entity
+  parent: ADTBaseAiProgramAction
+  id: ADTActionAiCoreOverdrive
+  components:
+  - type: Sprite
+    sprite: Structures/Machines/server.rsi
+    layers:
+    - state: server-on
+  - type: InstantAction
+    event: !type:StationAiExtensionActionEvent
+      project: CoreOverdrive
+
+- type: entity
+  parent: ADTBaseAiProgramAction
+  id: ADTActionAiComputeBank
+  components:
+  - type: Sprite
+    sprite: Objects/Misc/stock_parts.rsi
+    layers:
+    - state: hdd2
+  - type: InstantAction
+    event: !type:StationAiExtensionActionEvent
+      project: ComputeBank
+
+- type: entity
+  parent: ADTBaseAiProgramAction
+  id: ADTActionAiLawHistory
+  components:
+  - type: Sprite
+    sprite: Interface/Actions/actions_ai.rsi
+    layers:
+    - state: state_laws
+  - type: InstantAction
+    event: !type:StationAiExtensionActionEvent
+      project: LawHistory
+
+- type: entity
+  parent: ADTBaseAiTargetProgramAction
+  id: ADTActionAiCameraSpeech
+  components:
+  - type: Sprite
+    sprite: Interface/Actions/actions_ai.rsi
+    layers:
+    - state: comms_console
+  - type: WorldTargetAction
+    event: !type:StationAiExtensionWorldEvent
+      project: CameraSpeech
+      radius: 3
+
+- type: entity
+  parent: ADTBaseAiProgramAction
+  id: ADTActionAiDormancy
+  components:
+  - type: Sprite
+    sprite: Interface/Actions/actions_ai.rsi
+    layers:
+    - state: ai_core
+  - type: InstantAction
+    event: !type:StationAiExtensionActionEvent
+      project: Dormancy
+
+- type: entity
+  parent: ADTBaseAiTargetProgramAction
+  id: ADTActionAiEmergencyLighting
+  components:
+  - type: Sprite
+    sprite: Interface/Actions/actions_ai.rsi
+    layers:
+    - state: camera_light
+  - type: WorldTargetAction
+    event: !type:StationAiExtensionWorldEvent
+      project: EmergencyLighting
+
+- type: entity
+  parent: ADTBaseAiTargetProgramAction
+  id: ADTActionAiDispatchBot
+  components:
+  - type: Sprite
+    sprite: Interface/Actions/actions_borg.rsi
+    layers:
+    - state: xenoborg-control-computer
+  - type: WorldTargetAction
+    event: !type:StationAiExtensionWorldEvent
+      project: DispatchBot
+
+- type: entity
+  parent: ADTBaseAiTargetProgramAction
+  id: ADTActionAiMedicalWatch
+  components:
+  - type: Sprite
+    sprite: Interface/Actions/actions_ai.rsi
+    layers:
+    - state: crew_monitor
+  - type: EntityTargetAction
+    event: !type:StationAiExtensionTargetEvent
+      project: MedicalWatch

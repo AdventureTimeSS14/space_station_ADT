@@ -1,4 +1,3 @@
-using Content.Shared.ADT.Areas;
 using Content.Shared.Power.EntitySystems;
 using Content.Shared.StationAi;
 using Robust.Shared.Map.Components;
@@ -30,8 +29,6 @@ public sealed partial class StationAiVisionSystem : EntitySystem
     private readonly HashSet<Entity<StationAiVisionComponent>> _seeds = new();
     private readonly HashSet<Vector2i> _viewportTiles = new();
 
-private EntityQuery<AreaGridComponent> _areaGridQuery;
-
     // Dummy set
     private readonly HashSet<Vector2i> _singleTiles = new();
 
@@ -47,8 +44,6 @@ private EntityQuery<AreaGridComponent> _areaGridQuery;
     public override void Initialize()
     {
         base.Initialize();
-
-_areaGridQuery = GetEntityQuery<AreaGridComponent>(); // ADT-tweak
 
         _seedJob = new()
         {
@@ -67,7 +62,8 @@ _areaGridQuery = GetEntityQuery<AreaGridComponent>(); // ADT-tweak
     /// <summary>
     /// Returns whether a tile is accessible based on vision.
     /// </summary>
-    public bool IsAccessible(Entity<BroadphaseComponent, MapGridComponent> grid, Vector2i tile, float expansionSize = 8.5f, bool fastPath = false)
+    public bool IsAccessible(Entity<BroadphaseComponent, MapGridComponent> grid, Vector2i tile,
+        float expansionSize = 8.5f, bool fastPath = false, string? visionNetwork = null) // ADT-Tweak
     {
         _viewportTiles.Clear();
         _opaque.Clear();
@@ -79,9 +75,7 @@ _areaGridQuery = GetEntityQuery<AreaGridComponent>(); // ADT-tweak
         _seedJob.Grid = (grid.Owner, grid.Comp2);
         _seedJob.ExpandedBounds = expandedBounds;
         _parallel.ProcessNow(_seedJob);
-        _job.Data.Clear();
-        FastPath = fastPath;
-
+        /* // ADT-Tweak start
         foreach (var seed in _seeds)
         {
             if (!seed.Comp.Enabled)
@@ -98,6 +92,12 @@ _areaGridQuery = GetEntityQuery<AreaGridComponent>(); // ADT-tweak
 
         if (_seeds.Count == 0)
             return false;
+        */
+
+        CollectActiveSeeds(visionNetwork, fastPath);
+        if (_job.Data.Count == 0)
+            return false;
+        // ADT-Tweak end
 
         // Skip occluders step if we're just doing range checks.
         if (!fastPath)
@@ -114,6 +114,8 @@ _areaGridQuery = GetEntityQuery<AreaGridComponent>(); // ADT-tweak
             }
         }
 
+        // ADT-Tweak start
+        /*
         for (var i = _job.Vis1.Count; i < _job.Data.Count; i++)
         {
             _job.Vis1.Add(new Dictionary<Vector2i, int>());
@@ -128,6 +130,12 @@ _areaGridQuery = GetEntityQuery<AreaGridComponent>(); // ADT-tweak
         _parallel.ProcessNow(_job, _job.Data.Count);
 
         return _job.VisibleTiles.Contains(tile);
+        */
+
+        _singleTiles.Clear();
+        RunVisionJob(grid, _singleTiles);
+        return _singleTiles.Contains(tile);
+        // ADT-Tweak end
     }
 
     private bool IsOccluded(Entity<BroadphaseComponent, MapGridComponent> grid, Vector2i tile)
@@ -166,15 +174,13 @@ _areaGridQuery = GetEntityQuery<AreaGridComponent>(); // ADT-tweak
         var enlargedLocalAabb = invMatrix.TransformBox(worldBounds.Enlarged(expansionSize));
         _seedJob.ExpandedBounds = enlargedLocalAabb;
         _parallel.ProcessNow(_seedJob);
+        // ADT-Tweak start
+        /*
         _job.Data.Clear();
         FastPath = false;
-
+        
         foreach (var seed in _seeds)
         {
-            // ADT-Tweak start
-            if (seed.Comp.VisionNetwork != visionNetwork)
-                continue;
-            // ADT-Tweak end
 
             if (!seed.Comp.Enabled)
                 continue;
@@ -187,20 +193,18 @@ _areaGridQuery = GetEntityQuery<AreaGridComponent>(); // ADT-tweak
 
             _job.Data.Add(seed);
         }
+        
+        CollectActiveSeeds(visionNetwork);
 
-        // ADT-Tweak start
-        if (visionNetwork != null && _areaGridQuery.TryComp(grid.Owner, out var areaGrid))
-        {
-            foreach (var (tile, area) in areaGrid.Areas)
-            {
-                if (area.Id == visionNetwork)
-                    visibleTiles.Add(tile);
-            }
-        }
-        // ADT-Tweak end
+        AddNetworkArea(grid.Owner, visionNetwork, visibleTiles);
+        */
 
-        if (_seeds.Count == 0)
+        CollectActiveSeeds(visionNetwork, fastPath: false);
+        AddNetworkArea(grid, localAabb, visionNetwork, visibleTiles);
+
+        if (_job.Data.Count == 0)
             return;
+        // ADT-Tweak end
 
         // Get viewport tiles
         var tileEnumerator = _maps.GetLocalTilesIntersecting(grid, grid, localAabb, ignoreEmpty: false);
@@ -228,8 +232,13 @@ _areaGridQuery = GetEntityQuery<AreaGridComponent>(); // ADT-tweak
             }
         }
 
-        // Wait for seed job here
+        // ADT-Tweak start
+        RunVisionJob(grid, visibleTiles);
+    }
 
+    private void RunVisionJob(Entity<BroadphaseComponent, MapGridComponent> grid, HashSet<Vector2i> visibleTiles)
+    {
+        // ADT-Tweak end
         for (var i = _job.Vis1.Count; i < _job.Data.Count; i++)
         {
             _job.Vis1.Add(new Dictionary<Vector2i, int>());

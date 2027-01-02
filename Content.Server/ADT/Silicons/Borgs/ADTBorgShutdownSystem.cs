@@ -1,16 +1,20 @@
 using Content.Shared.ADT.Silicons.Borgs.Components;
 using Content.Shared.Light;
 using Content.Shared.Light.Components;
+using Content.Shared.Movement.Pulling.Systems;
 using Content.Shared.Silicons.Borgs;
 using Content.Shared.Silicons.Borgs.Components;
+using Content.Shared.Stunnable;
 using Robust.Shared.Timing;
 
 namespace Content.Server.ADT.Silicons.Borgs;
 
-public sealed class ADTBorgShutdownSystem : EntitySystem
+public sealed partial class ADTBorgShutdownSystem : EntitySystem
 {
     [Dependency] private SharedBorgSystem _borg = default!;
     [Dependency] private SharedHandheldLightSystem _handheldLight = default!;
+    [Dependency] private PullingSystem _pulling = default!;
+    [Dependency] private SharedStunSystem _stun = default!;
     [Dependency] private IGameTiming _timing = default!;
 
     public override void Initialize()
@@ -18,7 +22,9 @@ public sealed class ADTBorgShutdownSystem : EntitySystem
         base.Initialize();
 
         SubscribeLocalEvent<ADTBorgShutdownComponent, ComponentStartup>(OnStartup);
-        SubscribeLocalEvent<ADTBorgShutdownComponent, ComponentShutdown>(OnShutdown);
+        SubscribeLocalEvent<ADTBorgShutdownComponent, ComponentRemove>(OnRemove);
+        SubscribeLocalEvent<ADTBorgFrozenComponent, ComponentStartup>(OnStartup);
+        SubscribeLocalEvent<ADTBorgFrozenComponent, ComponentRemove>(OnRemove);
     }
 
     public bool TryShutdown(EntityUid uid, TimeSpan duration)
@@ -38,22 +44,31 @@ public sealed class ADTBorgShutdownSystem : EntitySystem
         return true;
     }
 
-    private void OnStartup(Entity<ADTBorgShutdownComponent> ent, ref ComponentStartup args)
+    private void OnStartup(EntityUid uid, Component component, ComponentStartup args)
     {
-        if (TryComp<BorgChassisComponent>(ent, out var chassis))
-            _borg.SetActive((ent.Owner, chassis), false);
+        if (TryComp<BorgChassisComponent>(uid, out var chassis))
+            _borg.SetActive((uid, chassis), false);
 
-        if (TryComp<HandheldLightComponent>(ent, out var light) && light.Activated)
-            _handheldLight.TurnOff((ent.Owner, light), false);
+        if (TryComp<HandheldLightComponent>(uid, out var light) && light.Activated)
+            _handheldLight.TurnOff((uid, light), false);
+
+        if (component is ADTBorgFrozenComponent)
+        {
+            _pulling.StopAllPulls(uid, stopPullable: false);
+            EnsureComp<StunnedComponent>(uid);
+        }
     }
 
-    private void OnShutdown(Entity<ADTBorgShutdownComponent> ent, ref ComponentShutdown args)
+    private void OnRemove(EntityUid uid, Component component, ComponentRemove args)
     {
-        if (TerminatingOrDeleted(ent))
+        if (TerminatingOrDeleted(uid))
             return;
 
-        if (TryComp<BorgChassisComponent>(ent, out var chassis))
-            _borg.TryActivate((ent.Owner, chassis));
+        if (component is ADTBorgFrozenComponent)
+            _stun.TryUnstun(uid);
+
+        if (TryComp<BorgChassisComponent>(uid, out var chassis))
+            _borg.TryActivate((uid, chassis));
     }
 
     public override void Update(float frameTime)

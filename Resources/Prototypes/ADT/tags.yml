@@ -894,6 +894,9 @@
 
 # XENOBIO - START
 - type: Tag
+  id: ADTXenobiologyItem
+
+- type: Tag
   id: XenobiologyGreyExtract
 
 - type: Tag

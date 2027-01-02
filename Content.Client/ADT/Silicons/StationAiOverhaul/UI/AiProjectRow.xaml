@@ -1,0 +1,9 @@
+<ContainerButton xmlns="https://spacestation14.io"
+                 ToggleMode="True" HorizontalExpand="True" MinHeight="38">
+    <BoxContainer Margin="12 1" SeparationOverride="10" MouseFilter="Ignore">
+        <Label Name="Number" Access="Internal" MinWidth="36" StyleClasses="LabelSubText" VerticalAlignment="Center" MouseFilter="Ignore"/>
+        <TextureRect Name="Icon" Access="Internal" SetSize="24 24" Stretch="KeepCentered" VerticalAlignment="Center" MouseFilter="Ignore"/>
+        <Label Name="Title" Access="Internal" HorizontalExpand="True" ClipText="True" VerticalAlignment="Center" MouseFilter="Ignore"/>
+        <Label Name="Status" Access="Internal" MinWidth="120" Align="Right" VerticalAlignment="Center" MouseFilter="Ignore"/>
+    </BoxContainer>
+</ContainerButton>

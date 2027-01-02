@@ -1,0 +1,64 @@
+<LayoutContainer xmlns="https://spacestation14.io"
+ xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+ xmlns:hud="clr-namespace:Content.Client.ADT.Silicons.StationAiOverhaul.Hud"
+ xmlns:menu="clr-namespace:Content.Client.UserInterface.Systems.MenuBar.Widgets"
+ xmlns:chat="clr-namespace:Content.Client.UserInterface.Systems.Chat.Widgets"
+ xmlns:actions="clr-namespace:Content.Client.UserInterface.Systems.Actions.Widgets"
+ xmlns:alerts="clr-namespace:Content.Client.UserInterface.Systems.Alerts.Widgets"
+ xmlns:hotbar="clr-namespace:Content.Client.UserInterface.Systems.Hotbar.Widgets"
+ xmlns:inventory="clr-namespace:Content.Client.UserInterface.Systems.Inventory.Widgets"
+ xmlns:ghost="clr-namespace:Content.Client.UserInterface.Systems.Ghost.Widgets">
+ <SplitContainer Name="ScreenContainer" Access="Public" HorizontalExpand="True" VerticalExpand="True" SplitWidth="0" StretchDirection="TopLeft">
+  <BoxContainer Name="Desktop" Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True" SeparationOverride="4">
+   <PanelContainer Name="Header">
+    <BoxContainer Margin="12 8" SeparationOverride="12">
+     <Label Name="Identity" HorizontalExpand="True" ClipText="True" StyleClasses="LabelHeading" VerticalAlignment="Center"/>
+     <Label Name="StationAlert" StyleClasses="LabelSubText" VerticalAlignment="Center" ToolTip="{Loc 'adt-ai-terminal-alert-waiting'}"/>
+     <Label Name="Clock" Text="00:00:00" StyleClasses="AiMono" VerticalAlignment="Center"/>
+    </BoxContainer>
+   </PanelContainer>
+   <hud:StationAiWorkspace Name="Workspace" Access="Public" HorizontalExpand="True" VerticalExpand="True" SplitWidth="4">
+    <LayoutContainer Name="SidebarPane" MinWidth="240" InheritChildMeasure="False">
+    <PanelContainer Name="Sidebar">
+     <BoxContainer Orientation="Vertical" Margin="10" SeparationOverride="6">
+      <BoxContainer><Label Text="{Loc 'adt-ai-terminal-subsystems'}" StyleClasses="LabelHeading" HorizontalExpand="True"/><Button Name="Collapse" Text="−" ToolTip="{Loc 'adt-ai-terminal-collapse'}" MuteSounds="True"/></BoxContainer>
+      <LineEdit Name="ActionSearch" PlaceHolder="{Loc 'adt-ai-terminal-search'}"/>
+      <ScrollContainer Name="ActionScroll" VerticalExpand="True" HScrollEnabled="False"><BoxContainer Name="ActionList" Orientation="Vertical" SeparationOverride="2"/></ScrollContainer>
+      <Label Name="Empty" Text="{Loc 'adt-ai-terminal-actions-loading'}" StyleClasses="LabelSubText"/>
+      <PanelContainer StyleClasses="LowDivider" SetHeight="1"/>
+      <BoxContainer><Label Text="{Loc 'adt-ai-terminal-cpu'}" StyleClasses="AiMono" HorizontalExpand="True"/><Label Name="CpuText" StyleClasses="AiMono"/></BoxContainer>
+      <ProgressBar Name="CpuBar" MaxValue="100" SetHeight="4"/>
+      <BoxContainer><Label Text="{Loc 'adt-ai-terminal-memory'}" StyleClasses="AiMono" HorizontalExpand="True"/><Label Name="RamText" StyleClasses="AiMono"/></BoxContainer>
+      <ProgressBar Name="RamBar" MaxValue="1" SetHeight="4"/>
+      <PanelContainer StyleClasses="LowDivider" SetHeight="1" Margin="0 3"/>
+      <Label Text="{Loc 'adt-ai-terminal-research'}" StyleClasses="LabelHeading"/>
+      <ScrollContainer Name="ResearchScroll" HScrollEnabled="False" MinHeight="60" MaxHeight="150"><BoxContainer Name="ResearchList" Orientation="Vertical" SeparationOverride="8"/></ScrollContainer>
+      <RichTextLabel Name="ResearchEmpty" Text="{Loc 'adt-ai-terminal-research-empty'}" StyleClasses="LabelSubText"/>
+      <Button Name="OpenProjects" Text="{Loc 'adt-ai-terminal-open-projects'}" MuteSounds="True"/>
+     </BoxContainer>
+    </PanelContainer>
+    </LayoutContainer>
+    <PanelContainer Name="ViewportFrame" MinWidth="192" HorizontalExpand="True" VerticalExpand="True">
+      <LayoutContainer Name="ViewportContainer" Access="Public" HorizontalExpand="True" VerticalExpand="True" RectClipContent="True" InheritChildMeasure="False">
+       <controls:MainViewport Name="MainViewport" FillViewport="True"/>
+       <ghost:GhostGui Name="Ghost"/>
+       <LayoutContainer Visible="False">
+        <inventory:InventoryGui Name="Inventory"/>
+        <hotbar:HotbarGui Name="Hotbar"/>
+        <actions:ActionsBar Name="Actions"/>
+       </LayoutContainer>
+       <alerts:AlertsUI Name="Alerts"/>
+       <BoxContainer Name="Notifications" Orientation="Vertical" SetWidth="270" SeparationOverride="5" MouseFilter="Ignore"/>
+       <BoxContainer Name="VoteMenu" Access="Public" Orientation="Vertical"/>
+      </LayoutContainer>
+    </PanelContainer>
+   </hud:StationAiWorkspace>
+  </BoxContainer>
+  <PanelContainer Name="ChatRail" MinWidth="300">
+   <BoxContainer Orientation="Vertical" Margin="10" SeparationOverride="10">
+    <menu:GameTopMenuBar Name="TopBar" HorizontalExpand="True"/>
+    <chat:ChatBox Name="Chat" StyleClasses="ChatOutput" VerticalExpand="True" HorizontalExpand="True" MinSize="0 0"/>
+   </BoxContainer>
+  </PanelContainer>
+ </SplitContainer>
+</LayoutContainer>

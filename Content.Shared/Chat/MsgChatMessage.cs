@@ -8,7 +8,7 @@ using Robust.Shared.Utility;
 namespace Content.Shared.Chat
 {
     [Serializable, NetSerializable]
-    public sealed class ChatMessage
+    public sealed partial class ChatMessage // ADT-Tweak
     {
         public ChatChannel Channel;
 
@@ -65,6 +65,7 @@ namespace Content.Shared.Chat
             MessageColorOverride = copyFrom.MessageColorOverride;
             AudioPath = copyFrom.AudioPath;
             AudioVolume = copyFrom.AudioVolume;
+            BroadcastProjection = copyFrom.BroadcastProjection; // ADT-Tweak
             Read = copyFrom.Read;
         }
     }

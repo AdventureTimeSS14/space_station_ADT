@@ -1,0 +1,103 @@
+<BoxContainer xmlns="https://spacestation14.io"
+              Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True" SeparationOverride="0">
+    <PanelContainer StyleClasses="PanelDark">
+        <BoxContainer Orientation="Vertical" Margin="16 10 16 12" SeparationOverride="10">
+            <BoxContainer SeparationOverride="32">
+                <BoxContainer HorizontalExpand="True" SeparationOverride="12">
+                    <Label Name="ProcessorLabel" StyleClasses="LabelHeading" VerticalAlignment="Center"/>
+                    <ProgressBar Name="ProcessorUsage" HorizontalExpand="True" SetHeight="4" VerticalAlignment="Center"/>
+                </BoxContainer>
+                <BoxContainer HorizontalExpand="True" SeparationOverride="12">
+                    <Label Name="MemoryLabel" StyleClasses="LabelHeading" VerticalAlignment="Center"/>
+                    <ProgressBar Name="MemoryUsage" HorizontalExpand="True" SetHeight="4" VerticalAlignment="Center"/>
+                </BoxContainer>
+            </BoxContainer>
+            <BoxContainer SeparationOverride="6">
+                <Label Text="{Loc 'adt-ai-research-cpu-science'}" VerticalAlignment="Center"/>
+                <SpinBox Name="SciencePercent" Access="Internal" MinWidth="100" SeparationOverride="2"/>
+                <Label Text="%" StyleClasses="LabelSubText" VerticalAlignment="Center" Margin="0 0 12 0"/>
+                <Label Text="{Loc 'adt-ai-research-cpu-cargo'}" VerticalAlignment="Center"/>
+                <SpinBox Name="CargoPercent" Access="Internal" MinWidth="100" SeparationOverride="2"/>
+                <Label Text="%" StyleClasses="LabelSubText" VerticalAlignment="Center" Margin="0 0 12 0"/>
+                <Label Name="AiPercent" Access="Internal" VerticalAlignment="Center"/>
+                <Label Name="CpuLimit" Access="Internal" StyleClasses="LabelSubText" VerticalAlignment="Center" Margin="12 0"/>
+                <Control HorizontalExpand="True"/>
+                <Button Name="ApplyCpu" Access="Internal" Text="{Loc 'adt-ai-research-apply'}" StyleClasses="Primary" Disabled="True"/>
+            </BoxContainer>
+            <RichTextLabel Name="Telemetry" StyleClasses="LabelSubText" Visible="False"/>
+        </BoxContainer>
+    </PanelContainer>
+    <PanelContainer StyleClasses="LowDivider"/>
+    <BoxContainer VerticalExpand="True" SeparationOverride="0">
+        <BoxContainer Orientation="Vertical" HorizontalExpand="True" SizeFlagsStretchRatio="3" SeparationOverride="4" Margin="8 8 8 0">
+            <BoxContainer SeparationOverride="2">
+                <LineEdit Name="Search" Access="Internal" HorizontalExpand="True" PlaceHolder="{Loc 'adt-ai-research-search'}"/>
+                <Button Name="ClearSearch" Access="Internal" SetWidth="28" Text="×" ToolTip="{Loc 'adt-ai-research-clear'}" Disabled="True" Margin="0 0 6 0"/>
+                <Button Name="All" Access="Internal" ToggleMode="True" StyleClasses="Filter" Text="{Loc 'adt-ai-research-filter-all'}"/>
+                <Button Name="Available" Access="Internal" ToggleMode="True" StyleClasses="Filter" Text="{Loc 'adt-ai-research-filter-available'}"/>
+                <Button Name="Active" Access="Internal" ToggleMode="True" StyleClasses="Filter" Text="{Loc 'adt-ai-research-filter-active'}"/>
+                <Button Name="Completed" Access="Internal" ToggleMode="True" StyleClasses="Filter" Text="{Loc 'adt-ai-research-filter-complete'}"/>
+            </BoxContainer>
+            <Control VerticalExpand="True">
+                <TabContainer Name="Branches" Access="Internal" VerticalExpand="True"/>
+                <Label Name="Empty" Access="Internal" Text="{Loc 'adt-ai-research-empty'}" StyleClasses="LabelSubText" Align="Center" VerticalAlignment="Center" Visible="False"/>
+            </Control>
+        </BoxContainer>
+        <PanelContainer StyleClasses="LowDivider"/>
+        <PanelContainer StyleClasses="PanelDark" VerticalExpand="True" HorizontalExpand="True" MinWidth="350" SizeFlagsStretchRatio="2">
+            <ScrollContainer Name="Details" Access="Internal" HScrollEnabled="False" ReserveScrollbarSpace="True" HorizontalExpand="True" VerticalExpand="True">
+                <BoxContainer Name="DetailsBody" Orientation="Vertical" SeparationOverride="12" Margin="16 14 12 16">
+                    <BoxContainer SeparationOverride="12">
+                        <TextureRect Name="Preview" Access="Internal" SetSize="48 48" TextureScale="2 2" Stretch="KeepCentered" VerticalAlignment="Center"/>
+                        <BoxContainer Orientation="Vertical" HorizontalExpand="True" VerticalAlignment="Center" SeparationOverride="4">
+                            <RichTextLabel Name="ProjectName" StyleClasses="LabelHeading"/>
+                            <Label Name="ProjectType" Access="Internal" StyleClasses="LabelSubText"/>
+                        </BoxContainer>
+                    </BoxContainer>
+                    <PanelContainer StyleClasses="LowDivider"/>
+                    <RichTextLabel Name="Description" Access="Internal"/>
+                    <Label Name="ChargeCount" StyleClasses="LabelKeyText"/>
+                    <RichTextLabel Name="SharedCharge" Text="{Loc 'adt-ai-research-shared-charge'}" StyleClasses="LabelSubText"/>
+                    <BoxContainer Name="Work" Access="Internal" Orientation="Vertical" SeparationOverride="4">
+                        <BoxContainer SeparationOverride="10">
+                            <Label Name="ProgressText" Access="Internal" HorizontalExpand="True" VAlign="Center"/>
+                            <Label Name="TimeLeft" Access="Internal" HorizontalExpand="True" Align="Right" VAlign="Center" StyleClasses="LabelSubText"/>
+                        </BoxContainer>
+                        <BoxContainer SeparationOverride="12">
+                            <ProgressBar Name="Progress" Access="Internal" HorizontalExpand="True" SetHeight="5" VerticalAlignment="Center"/>
+                            <Label Name="ProgressPercent" Access="Internal" MinWidth="52" Align="Right" StyleClasses="LabelKeyText" VAlign="Center"/>
+                        </BoxContainer>
+                    </BoxContainer>
+                    <BoxContainer Name="AllocationRow" Access="Internal" Orientation="Vertical" SeparationOverride="6">
+                        <BoxContainer Orientation="Horizontal" SeparationOverride="8">
+                            <Label Text="{Loc 'adt-ai-research-allocation'}" VerticalAlignment="Center" HorizontalExpand="True"/>
+                            <Label Name="AllocationLabel" MinWidth="52" Align="Right" StyleClasses="LabelKeyText"/>
+                        </BoxContainer>
+                        <BoxContainer Orientation="Horizontal" SeparationOverride="2">
+                            <Button Name="Less" Access="Internal" HorizontalExpand="True" Text="−1"/>
+                            <Button Name="Quarter" Access="Internal" HorizontalExpand="True" Text="25 %"/>
+                            <Button Name="Half" Access="Internal" HorizontalExpand="True" Text="50 %"/>
+                            <Button Name="ThreeQuarters" HorizontalExpand="True" Text="75 %"/>
+                            <Button Name="More" Access="Internal" HorizontalExpand="True" Text="+1"/>
+                        </BoxContainer>
+                        <BoxContainer Orientation="Horizontal" SeparationOverride="4" MinHeight="34">
+                            <Button Name="ApplyAllocation" StyleClasses="Primary" Access="Internal" HorizontalExpand="True" Text="{Loc 'adt-ai-research-apply'}"/>
+                            <Button Name="AllocateFree" Access="Internal" HorizontalExpand="True" Text="{Loc 'adt-ai-research-all'}"/>
+                            <Button Name="Pause" Access="Internal" HorizontalExpand="True" Text="{Loc 'adt-ai-research-pause'}"/>
+                        </BoxContainer>
+                    </BoxContainer>
+                    <BoxContainer Name="ProgramRow" Access="Internal" Orientation="Vertical" SeparationOverride="8">
+                        <Button Name="Toggle" StyleClasses="Primary" Access="Internal" MinHeight="34"/>
+                        <BoxContainer Name="PriorityRow" Orientation="Horizontal" SeparationOverride="2" ToolTip="{Loc 'adt-ai-research-priority-help'}">
+                            <Label Text="{Loc 'adt-ai-research-priority'}" VerticalAlignment="Center" HorizontalExpand="True"/>
+                            <Button Name="Low" SetWidth="44" Text="1" ToggleMode="True"/>
+                            <Button Name="Normal" SetWidth="44" Text="2" ToggleMode="True"/>
+                            <Button Name="High" Access="Internal" SetWidth="44" Text="3" ToggleMode="True"/>
+                        </BoxContainer>
+                    </BoxContainer>
+                    <BoxContainer Name="Links" Access="Internal" Orientation="Vertical" SeparationOverride="4"/>
+                </BoxContainer>
+            </ScrollContainer>
+        </PanelContainer>
+    </BoxContainer>
+</BoxContainer>

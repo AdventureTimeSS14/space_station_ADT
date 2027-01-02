@@ -39,3 +39,13 @@
   parent: [ BaseCircuitboardRecipe, BaseServiceMachineRecipeCategory ]
   id: ADTBookPrinterMachineCircuitboard
   result: ADTBookPrinterMachineCircuitboard
+
+- type: latheRecipe
+  parent: [BaseCircuitboardRecipe, BaseResearchMachineRecipeCategory]
+  id: ADTStationAiServerMachineCircuitboard
+  result: ADTStationAiServerMachineCircuitboard
+
+- type: latheRecipe
+  parent: [BaseGoldCircuitboardRecipe, BaseResearchMachineRecipeCategory]
+  id: ADTStationAiOverclockerMachineCircuitboard
+  result: ADTStationAiOverclockerMachineCircuitboard

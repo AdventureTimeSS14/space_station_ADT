@@ -101,6 +101,10 @@
         type: StationAiInfoBoundUserInterface
       enum.StationAiNanoChatUiKey.Key:
         type: StationAiNanoChatBoundUserInterface
+      enum.StationAiProgramUiKey.Projects:
+        type: AiProjectsBoundUserInterface
+      enum.StationAiExtensionUiKey.Key:
+        type: StationAiExtensionBoundUserInterface
     # ADT End
   - type: IntrinsicUI
     uis:
@@ -117,6 +121,8 @@
         toggleAction: ActionStationAiAtmosphericAlerts
       enum.RemoteDevicesUiKey.Key:
         toggleAction: ADTActionOpenRemoteDevicesMenu
+      enum.StationAiProgramUiKey.Projects:
+        toggleAction: ActionStationAiProjects
   - type: AtmosAlertsComputer
   - type: StationAiInfo
   - type: StationAiNanoChat

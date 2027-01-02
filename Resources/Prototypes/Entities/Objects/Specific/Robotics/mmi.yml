@@ -26,6 +26,7 @@
     laws: NTDefault
   - type: SiliconLawBound
   - type: IonStormTarget
+  - type: InputMover
   # ADT-Tweak end
   - type: BlockMovement
   - type: Examiner
@@ -100,6 +101,7 @@
       stopSearchVerbText: positronic-brain-stop-searching-verb-text
       stopSearchVerbPopup: positronic-brain-stopped-searching
       job: Borg
+    - type: InputMover # ADT-Tweak
     - type: BlockMovement
     - type: Examiner
     - type: BorgBrain

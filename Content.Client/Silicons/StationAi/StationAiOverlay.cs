@@ -104,12 +104,17 @@ public sealed partial class StationAiOverlay : Overlay
             var lookups = _entManager.System<EntityLookupSystem>();
             var xforms = _entManager.System<SharedTransformSystem>();
 
+            // ADT-Tweak start
+            /*
             if (_accumulator <= 0f)
             {
                 _accumulator = MathF.Max(0f, _accumulator + _updateRate);
                 _visibleTiles.Clear();
                 _entManager.System<StationAiVisionSystem>().GetView((gridUid, broadphase, grid), worldBounds, _visibleTiles, visionNetwork: visionNetwork); // ADT-Tweak
             }
+            */
+            UpdateCameraView((gridUid, broadphase, grid), worldBounds, visionNetwork);
+            // ADT-Tweak end
 
             var gridMatrix = xforms.GetWorldMatrix(gridUid);
             var matty =  Matrix3x2.Multiply(gridMatrix, invMatrix);
@@ -132,6 +137,10 @@ public sealed partial class StationAiOverlay : Overlay
             () =>
             {
                 worldHandle.SetTransform(invMatrix);
+                // ADT-Tweak start
+                if (BorgMode)
+                    return;
+                // ADT-Tweak end
                 var shader = _proto.Index(_activeShader).Instance();
                 worldHandle.UseShader(shader);
                 worldHandle.DrawRect(worldBounds, Color.White);
@@ -169,6 +178,7 @@ public sealed partial class StationAiOverlay : Overlay
 
     protected override void DisposeBehavior()
     {
+        _cfg.UnsubValueChanged(CCVars.DisableAiStatic, OnAiStaticChanged); // ADT-Tweak
         _resources.Dispose();
 
         base.DisposeBehavior();

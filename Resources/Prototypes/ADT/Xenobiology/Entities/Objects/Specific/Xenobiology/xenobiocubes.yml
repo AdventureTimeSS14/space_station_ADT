@@ -38,25 +38,27 @@
     - id: SlimeCube
   - type: Sprite
     state: wrapper
+  - type: Tag
+    tags:
+    - ADTXenobiologyItem
 
 - type: entity
-  parent: BaseWrappedCube
+  parent: SlimeCubeWrapped
   name: syndicate slime cube wrapped
   id: SlimeCubeWrappedSyndie
-  description: Unwrap this to get a slime cube.
   components:
-    - type: SpawnItemsOnUse
-      items:
-        - id: SlimeCube
-    - type: Sprite
-      sprite: _Goobstation/Objects/Misc/syndiecubes.rsi
-      state: wrapper
+  - type: Sprite
+    sprite: _Goobstation/Objects/Misc/syndiecubes.rsi
 
 - type: entity
   parent: RehydratableAnimalCube
   id: SlimeCube
   name: slime cube
   components:
+    - type: Tag
+      tags:
+      - Meat
+      - ADTXenobiologyItem
     - type: Rehydratable
       possibleSpawns:
         - MobSlimeXenobioBabyGrey

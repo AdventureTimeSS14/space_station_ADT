@@ -3,7 +3,7 @@ using Content.Shared.Chat;
 
 namespace Content.Client.UserInterface.Systems.Chat.Controls;
 
-public sealed class ChannelSelectorButton : ChatPopupButton<ChannelSelectorPopup>
+public sealed partial class ChannelSelectorButton : ChatPopupButton<ChannelSelectorPopup> // ADT-Intercom
 {
     public event Action<ChatSelectChannel>? OnChannelSelect;
 
@@ -32,23 +32,7 @@ public sealed class ChannelSelectorButton : ChatPopupButton<ChannelSelectorPopup
             new Vector2(SizeBox.Width, SelectorDropdownOffset));
     }
 
-    private void OnChannelSelected(ChatSelectChannel channel)
-    {
-        Select(channel);
-    }
-
-    public void Select(ChatSelectChannel channel)
-    {
-        if (Popup.Visible)
-        {
-            Popup.Close();
-        }
-
-        if (SelectedChannel == channel)
-            return;
-        SelectedChannel = channel;
-        OnChannelSelect?.Invoke(channel);
-    }
+    public void Select(ChatSelectChannel channel) => OnChannelSelected(channel, null); // ADT-Intercom
 
     public static string ChannelSelectorName(ChatSelectChannel channel)
     {

@@ -1,6 +1,7 @@
 ﻿using Content.Client.ADT.Medical.CrewMonitoring;
 using Content.Client.PDA;
 using Content.Shared.ADT.Medical.CrewMonitoring;
+using Content.Shared.ADT.Silicons.StationAiOverhaul;
 using Robust.Client.UserInterface;
 
 namespace Content.Client.ADT.Medical.CrewMonitoring;
@@ -39,8 +40,11 @@ public sealed class ADTCrewMonitoringBoundUserInterface : BoundUserInterface
         _menu.OnRescan = () => SendMessage(new ADTCrewMonitoringRescanMessage());
         _menu.OnResetSensors = () => SendMessage(new ADTCrewMonitoringResetSensorsMessage());
         _menu.OnAiEyeTeleport = target => SendMessage(new ADTCrewMonitoringAiEyeTeleportMessage(target));
+        _menu.OnAiWatch = target => SendMessage(new StationAiMonitorWatchMessage(target));
         //ADT-Tweak End
     }
+
+    internal void UpdateAiWatch(StationAiSensorDisplayComponent? display) => _menu?.UpdateAiWatch(display);
 
     protected override void UpdateState(BoundUserInterfaceState state)
     {

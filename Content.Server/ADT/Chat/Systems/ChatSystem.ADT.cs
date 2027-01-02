@@ -1,4 +1,3 @@
-using System.Linq;
 using Content.Server.ADT.Chat;
 using Content.Shared.ADT.Language;
 using Content.Shared.Chat;
@@ -11,6 +10,68 @@ namespace Content.Server.Chat.Systems;
 
 public sealed partial class ChatSystem
 {
+    private (EntityUid Source, EntityUid Anchor, NetEntity? Projection, VoiceBroadcast Group)? _voiceBroadcast;
+
+    internal sealed class VoiceBroadcast(ChatSystem chat, string text, string name, LanguagePrototype language, bool persistent = false)
+    {
+        private readonly Dictionary<ICommonSession, Line> _lines = new();
+        private readonly record struct Line(EntityUid Source, string Message, string Wrapped, bool Obscured, NetEntity? Projection);
+
+        public bool RecordedInReplay;
+
+        public void Speak(EntityUid source, EntityUid anchor)
+        {
+            var previous = chat._voiceBroadcast;
+            chat._voiceBroadcast = (source, anchor, persistent ? chat.GetNetEntity(source) : null, this);
+            try
+            {
+                chat.TrySendInGameICMessage(source, text, InGameICChatType.Speak, ChatTransmitRange.GhostRangeLimit,
+                    hideLog: true, nameOverride: name, checkRadioPrefix: false, ignoreActionBlocker: true, language: language);
+            }
+            finally
+            {
+                chat._voiceBroadcast = previous;
+            }
+        }
+
+        public void Add(ICommonSession session, EntityUid source, string message, string wrapped, bool obscured, NetEntity? projection)
+        {
+            var line = new Line(source, message, wrapped, obscured, projection);
+            if (_lines.TryAdd(session, line))
+                return;
+
+            var previous = _lines[session];
+            if (previous.Obscured && !obscured)
+            {
+                _lines[session] = line;
+                line = previous;
+            }
+
+            Send(session, line, true);
+        }
+
+        public void Flush()
+        {
+            foreach (var (session, line) in _lines)
+                Send(session, line, false);
+        }
+
+        private void Send(ICommonSession session, Line line, bool hideChat) =>
+            chat._chatManager.ChatMessageToOne(ChatChannel.Local, line.Message, line.Wrapped, line.Source, hideChat,
+                session.Channel, broadcastProjection: line.Projection);
+    }
+
+    private bool MeetsListenerConditions(ILanguageCondition[] conditions, EntityUid listener, EntityUid source)
+    {
+        foreach (var condition in conditions)
+        {
+            if (condition.RaiseOnListener && !condition.Condition(listener, source, EntityManager))
+                return false;
+        }
+
+        return true;
+    }
+
     public static bool TryGetListener(ICommonSession session, ICChatRecipientData data, out EntityUid listener)
     {
         if (data.Listener is { Valid: true } custom)
@@ -96,6 +157,7 @@ public sealed partial class ChatSystem
                             string wrappedLanguageMessage, string wrappedobfuscatedLanguageMessage, string wrappedUnknownLanguageMessage)
     {
         var lang = ProtoMan.Index(language);
+        var conditions = lang.Conditions;
 
         foreach (var (session, data) in GetWhisperRecipients(source, WhisperClearRange, WhisperMuffledRange))
         {
@@ -105,13 +167,7 @@ public sealed partial class ChatSystem
             if (!data.Observer && !HasLineOfSight(listener, source, WhisperMuffledRange))
                 continue;
 
-            bool condition = true;
-            foreach (var item in lang.Conditions.Where(x => x.RaiseOnListener))
-            {
-                if (!item.Condition(listener, source, EntityManager))
-                    condition = false;
-            }
-            if (!condition)
+            if (!MeetsListenerConditions(conditions, listener, source))
                 continue;
 
             if (MessageRangeCheck(session, data, range) != MessageRangeCheckResult.Full)

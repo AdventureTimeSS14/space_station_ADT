@@ -20,7 +20,7 @@ public sealed partial class RoboticsConsoleWindow : FancyWindow
     private readonly LockSystem _lock;
     private readonly SpriteSystem _sprite;
 
-    public Action<string>? OnDisablePressed;
+    public Action<string, bool>? OnDisablePressed; // ADT-Tweak
     public Action<string>? OnDestroyPressed;
 
     private string? _selected;
@@ -55,7 +55,8 @@ public sealed partial class RoboticsConsoleWindow : FancyWindow
         // these won't throw since buttons are only visible if a borg is selected
         DisableButton.OnPressed += _ =>
         {
-            OnDisablePressed?.Invoke(_selected!);
+            if (_selected is { } address && _cyborgs.TryGetValue(address, out var data)) // ADT-Tweak
+                OnDisablePressed?.Invoke(address, !data.Frozen);
         };
         DestroyButton.OnPressed += _ =>
         {
@@ -79,16 +80,6 @@ public sealed partial class RoboticsConsoleWindow : FancyWindow
         // clear invalid selection
         if (_selected is {} selected && !_cyborgs.ContainsKey(selected))
             _selected = null;
-
-        // ADT-Tweak-AiRemoteControl-Start
-        var isAiControllable = false;
-
-        if (_selected != null)
-        {
-            _cyborgs.TryGetValue(_selected, out var data);
-            isAiControllable = data.IsAiControllable;
-        }
-        // ADT-Tweak-AiRemoteControl-End
 
         var hasCyborgs = _cyborgs.Count > 0;
         NoCyborgs.Visible = !hasCyborgs;
@@ -158,8 +149,10 @@ public sealed partial class RoboticsConsoleWindow : FancyWindow
         text.AddMarkupOrThrow(Loc.GetString("robotics-console-modules", ("count", data.ModuleCount)));
         BorgInfo.SetMessage(text);
 
-        // how the turntables
-        DisableButton.Disabled = !_allowBorgControl || !(data.HasBrain && data.CanDisable);
+        // ADT-Tweak start
+        DisableButton.Text = Loc.GetString(data.Frozen ? "adt-robotics-console-unfreeze" : "robotics-console-disable");
+        DisableButton.Disabled = !_allowBorgControl || !data.CanDisable;
+        // ADT-Tweak end
         DestroyButton.Disabled = !_allowBorgControl;
     }
 

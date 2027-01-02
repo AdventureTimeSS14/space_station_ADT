@@ -443,3 +443,34 @@
     stackRequirements:
       Steel: 5
       Glass: 5
+
+- type: entity
+  parent: BaseMachineCircuitboard
+  id: ADTStationAiServerMachineCircuitboard
+  name: AI server cabinet machine board
+  components:
+  - type: Sprite
+    state: science
+  - type: MachineBoard
+    prototype: ADTStationAiServer
+    partRequirements:
+      Capacitor: 2
+      MatterBin: 2
+    stackRequirements:
+      Glass: 2
+      Cable: 5
+
+- type: entity
+  parent: BaseMachineCircuitboard
+  id: ADTStationAiOverclockerMachineCircuitboard
+  name: AI processor test bench machine board
+  components:
+  - type: Sprite
+    state: science
+  - type: MachineBoard
+    prototype: ADTStationAiOverclocker
+    partRequirements:
+      Capacitor: 1
+    stackRequirements:
+      Glass: 2
+      Cable: 5
