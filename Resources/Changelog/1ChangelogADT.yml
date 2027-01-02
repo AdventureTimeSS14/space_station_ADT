@@ -19408,3 +19408,10 @@ Entries:
     id: 2265
     pr_number: 3911
     time: '2027-01-02T08:52:07Z'
+  - author: FriendlyOne
+    changes:
+      - {message: Добавлена укрепленная стойка, type: Add}
+      - {message: Под стойками(не столами) больше нельзя пролезать, type: Tweak}
+    id: 2266
+    pr_number: 3896
+    time: '2027-01-02T17:22:21Z'
