@@ -1,10 +1,13 @@
 using Content.Shared.ActionBlocker;
+using Content.Shared.Containers.ItemSlots;
 using Content.Shared.Hands.Components;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Input;
 using Content.Shared.Inventory;
 using Content.Shared.Popups;
+using Content.Shared.Power.Components;
 using Content.Shared.Storage;
+using Robust.Shared.Audio.Systems;
 using Robust.Shared.Input.Binding;
 using Robust.Shared.Player;
 
@@ -18,6 +21,8 @@ public sealed class ADTBackDrawSystem : EntitySystem
     [Dependency] private InventorySystem _inventory = default!;
     [Dependency] private SharedHandsSystem _hands = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private ItemSlotsSystem _itemSlots = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
 
     public override void Initialize()
     {
@@ -39,19 +44,25 @@ public sealed class ADTBackDrawSystem : EntitySystem
         if (session?.AttachedEntity is not { Valid: true } uid || !Exists(uid))
             return;
 
-        if (!_blocker.CanInteract(uid, null))
-            return;
-
         if (!TryComp<HandsComponent>(uid, out var hands) || hands.ActiveHandId is null)
             return;
 
-        if (_hands.GetActiveItem((uid, hands)) is { } held)
-        {
-            Stow(uid, hands, held);
+        var held = _hands.GetActiveItem((uid, hands));
+        if (!_blocker.CanInteract(uid, held))
             return;
-        }
 
-        Draw(uid, hands);
+        if (held is { } item)
+            Stow(uid, hands, item);
+        else
+            Draw(uid, hands);
+    }
+
+    private ItemSlot? GetChargingSlot(EntityUid item)
+    {
+        if (!TryComp<ChargerComponent>(item, out var charger) || !charger.Portable)
+            return null;
+
+        return _itemSlots.TryGetSlot(item, charger.SlotId, out var slot) ? slot : null;
     }
 
     private void Draw(EntityUid uid, HandsComponent hands)
@@ -60,6 +71,19 @@ public sealed class ADTBackDrawSystem : EntitySystem
         {
             if (!_inventory.TryGetSlotEntity(uid, slot, out var item))
                 continue;
+
+            if (GetChargingSlot(item.Value) is { Item: { } weapon } chargingSlot)
+            {
+                if (!_itemSlots.CanEject(item.Value, chargingSlot, uid, popup: uid))
+                    return;
+
+                // TryEjectToHands may drop the weapon on a failed pickup.
+                if (_hands.TryPickup(uid, weapon, handsComp: hands) &&
+                    _hands.GetActiveItem((uid, hands)) == weapon)
+                    _audio.PlayPredicted(chargingSlot.EjectSound, item.Value, uid);
+
+                return;
+            }
 
             if (HasComp<StorageComponent>(item))
                 continue;
@@ -86,13 +110,31 @@ public sealed class ADTBackDrawSystem : EntitySystem
     {
         foreach (var slot in BackSlots)
         {
+            if (!_inventory.TryGetSlotEntity(uid, slot, out var item) ||
+                GetChargingSlot(item.Value) is not { HasItem: false } chargingSlot)
+                continue;
+
+            if (_itemSlots.TryInsertFromHand(item.Value, chargingSlot, (uid, hands), excludeUserAudio: true))
+                return;
+
+            if (_hands.GetActiveItem((uid, hands)) != held)
+            {
+                _hands.TryPickup(uid, held, handsComp: hands);
+                return;
+            }
+        }
+
+        foreach (var slot in BackSlots)
+        {
             if (_inventory.TryGetSlotEntity(uid, slot, out _))
                 continue;
 
             if (!_inventory.CanEquip(uid, held, slot, out _))
                 continue;
 
-            _hands.TryDrop((uid, hands), hands.ActiveHandId!);
+            if (!_hands.TryDrop((uid, hands), held))
+                return;
+
             _inventory.TryEquip(uid, held, slot, predicted: true, checkDoafter: true);
             return;
         }

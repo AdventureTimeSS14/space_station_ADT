@@ -37,7 +37,7 @@
     allowSmartEquip: true
     slots:
       charger_slot:
-        ejectOnInteract: true
+        ejectOnInteract: false # ADT-Tweak
         whitelist:
           components:
           - BatteryAmmoProvider

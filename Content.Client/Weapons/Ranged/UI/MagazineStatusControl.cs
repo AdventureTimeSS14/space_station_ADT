@@ -12,33 +12,36 @@ namespace Content.Client.Weapons.Ranged.UI;
 /// <seealso cref="GunSystem"/>
 public sealed partial class MagazineStatusControl : PollingItemStatusControl<MagazineStatusControl.Data>
 {
-    private readonly Entity<BallisticAmmoProviderComponent> _parent;
+    // ADT-Tweak-Start
+    private readonly Func<Data> _pollData;
+    private readonly string _localizationKey;
     private readonly RichTextLabel _label;
 
     public MagazineStatusControl(Entity<BallisticAmmoProviderComponent> parent)
+        : this(() => new Data(parent.Comp.Count, parent.Comp.Capacity), "magazine-status-rounds")
     {
-        _parent = parent;
+    }
+
+    internal MagazineStatusControl(Func<Data> pollData, string localizationKey)
+    {
+        _pollData = pollData;
+        _localizationKey = localizationKey;
         _label = new RichTextLabel { StyleClasses = { StyleClass.ItemStatus } };
         AddChild(_label);
+        Update(default);
     }
 
-    protected override Data PollData()
-    {
-        var ammoProvider = _parent.Comp;
-        var currentRounds = ammoProvider.Count;
-        var maxRounds = ammoProvider.Capacity;
-
-        return new Data(currentRounds, maxRounds);
-    }
+    protected override Data PollData() => _pollData();
 
     protected override void Update(in Data data)
     {
-        var markup = Loc.GetString("magazine-status-rounds",
+        var markup = Loc.GetString(_localizationKey,
             ("current", data.CurrentRounds),
             ("max", data.MaxRounds));
 
         _label.SetMarkup(markup);
     }
+    // ADT-Tweak-End
 
     public readonly record struct Data(int CurrentRounds, int MaxRounds);
 }

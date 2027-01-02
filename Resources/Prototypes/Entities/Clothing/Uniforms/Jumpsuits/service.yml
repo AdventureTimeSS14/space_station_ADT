@@ -260,7 +260,7 @@
   - type: Unremoveable
 
 - type: entity
-  parent: [ClothingUniformBase, ClothingUniformFoldableBase] #ADT-Tweak: ClothingUniformFoldableBase
+  parent: [ClothingUniformBase, ClothingUniformFoldableBase, ADTClothingUniformCoordinatesBase] #ADT-Tweak: ClothingUniformFoldableBase
   id: ClothingUniformJumpsuitLawyerRed
   name: red lawyer suit
   description: A flashy red suit worn by lawyers and show-offs.
@@ -271,7 +271,7 @@
     sprite: Clothing/Uniforms/Jumpsuits/Service/lawyerred.rsi
 
 - type: entity
-  parent: [ClothingUniformBase, ClothingUniformFoldableBase] #ADT-Tweak: ClothingUniformFoldableBase
+  parent: [ClothingUniformBase, ClothingUniformFoldableBase, ADTClothingUniformCoordinatesBase] #ADT-Tweak: ClothingUniformFoldableBase
   id: ClothingUniformJumpsuitLawyerBlue
   name: blue lawyer suit
   description: A flashy blue suit worn by lawyers and show-offs.
@@ -282,7 +282,7 @@
     sprite: Clothing/Uniforms/Jumpsuits/Service/lawyerblue.rsi
 
 - type: entity
-  parent: [ClothingUniformBase, ClothingUniformFoldableBase] #ADT-Tweak: ClothingUniformFoldableBase
+  parent: [ClothingUniformBase, ClothingUniformFoldableBase, ADTClothingUniformCoordinatesBase] #ADT-Tweak: ClothingUniformFoldableBase
   id: ClothingUniformJumpsuitLawyerBlack
   name: black lawyer suit
   description: A subtle black suit worn by lawyers and gangsters.
@@ -293,7 +293,7 @@
     sprite: Clothing/Uniforms/Jumpsuits/Service/lawyerblack.rsi
 
 - type: entity
-  parent: ClothingUniformBase
+  parent: [ClothingUniformBase, ADTClothingUniformCoordinatesBase] # ADT-Tweak
   id: ClothingUniformJumpsuitLawyerPurple
   name: purple lawyer suit
   description: A stylish purple piece worn by lawyers and show people.
@@ -304,7 +304,7 @@
     sprite: Clothing/Uniforms/Jumpsuits/Service/lawyerpurple.rsi
 
 - type: entity
-  parent: [ClothingUniformBase, ClothingUniformFoldableBase] #ADT-Tweak: ClothingUniformFoldableBase
+  parent: [ClothingUniformBase, ClothingUniformFoldableBase, ADTClothingUniformCoordinatesBase] #ADT-Tweak: ClothingUniformFoldableBase
   id: ClothingUniformJumpsuitLawyerGood
   name: good lawyer's suit
   description: A tacky suit perfect for a CRIMINAL lawyer!

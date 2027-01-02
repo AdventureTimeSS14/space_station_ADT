@@ -5,6 +5,7 @@ using Content.Client.Resources;
 using Content.Client.Stylesheets;
 using Content.Client.Weapons.Ranged.Components;
 using Content.Client.Weapons.Ranged.ItemStatus;
+using Content.Client.Weapons.Ranged.UI;
 using Robust.Client.Animations;
 using Robust.Client.Graphics;
 using Robust.Client.UserInterface;
@@ -19,7 +20,12 @@ public sealed partial class GunSystem
         RefreshControl(ent);
 
         if (ent.Comp.Control != null)
-            args.Controls.Add(ent.Comp.Control);
+        {
+            // ADT-Tweak-Start
+            var label = args.Controls.FindIndex(static control => control is MagazineStatusControl);
+            args.Controls.Insert(label < 0 ? args.Controls.Count : label, ent.Comp.Control);
+            // ADT-Tweak-End
+        }
     }
 
     /// <summary>
@@ -127,7 +133,7 @@ public sealed partial class GunSystem
             HorizontalExpand = true;
             VerticalAlignment = Control.VAlignment.Center;
 
-            AddChild(new BoxContainer
+            AddChild(new AmmoStatusRow // ADT-Tweak
             {
                 Orientation = BoxContainer.LayoutOrientation.Horizontal,
                 Children =
@@ -195,7 +201,7 @@ public sealed partial class GunSystem
             HorizontalExpand = true;
             VerticalAlignment = Control.VAlignment.Center;
 
-            AddChild(new BoxContainer
+            AddChild(new AmmoStatusRow // ADT-Tweak
             {
                 Orientation = BoxContainer.LayoutOrientation.Horizontal,
                 HorizontalExpand = true,

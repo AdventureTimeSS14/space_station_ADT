@@ -44,7 +44,7 @@
     sprite: Corvax/Clothing/Uniforms/Jumpskirt/schoolskirt.rsi
 
 - type: entity
-  parent: ClothingUniformSkirtBase #ADT-Tweak
+  parent: [ClothingUniformSkirtBase, ADTClothingUniformCoordinatesBase] #ADT-Tweak
   id: ClothingUniformJumpskirtCapTurtleneck
   name: captain's turtleneck
   description: True captain's turtleneck.
@@ -55,7 +55,7 @@
       sprite: Corvax/Clothing/Uniforms/Jumpskirt/cap_turtleneck.rsi
 
 - type: entity
-  parent: ClothingUniformSkirtBase #ADT-Tweak
+  parent: [ClothingUniformSkirtBase, ADTClothingUniformCoordinatesBase] #ADT-Tweak
   id: ClothingUniformJumpskirtHoPTurtleneck
   name: head of personal's turtleneck
   description: It's Head of Personal's turtleneck.
@@ -66,7 +66,7 @@
       sprite: Corvax/Clothing/Uniforms/Jumpskirt/hop_turtleneck.rsi
 
 - type: entity
-  parent: [ClothingUniformSkirtBase, ClothingUniformFoldableBase] #ADT-Tweak
+  parent: [ClothingUniformSkirtBase, ClothingUniformFoldableBase, ADTClothingUniformCoordinatesBase] #ADT-Tweak
   id: ClothingUniformJumpskirtHoSBlack
   name: head of security's black skirt
   description: It's Head of Security's black skirt.
@@ -77,7 +77,7 @@
       sprite: Corvax/Clothing/Uniforms/Jumpskirt/hos_black.rsi
 
 - type: entity
-  parent: [ClothingUniformSkirtBase, ClothingUniformFoldableBase] #ADT-Tweak
+  parent: [ClothingUniformSkirtBase, ClothingUniformFoldableBase, ADTClothingUniformCoordinatesBase] #ADT-Tweak
   id: ClothingUniformJumpskirtRDClassical
   name: research director's classical skirt
   description: It's Research Director's classical skirt.
@@ -88,7 +88,7 @@
       sprite: Corvax/Clothing/Uniforms/Jumpskirt/rd_classical.rsi
 
 - type: entity
-  parent: ClothingUniformSkirtBase
+  parent: [ClothingUniformSkirtBase, ADTClothingUniformCoordinatesBase] # ADT-Tweak
   id: ClothingUniformJumpskirtPilot
   name: pilot skirt
   description: Security pilot skirt.

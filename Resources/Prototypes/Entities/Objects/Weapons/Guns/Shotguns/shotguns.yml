@@ -77,6 +77,7 @@
   - type: CustomSpriteAmmoCounter
     loadedAmmoSprite: Interface/ItemStatus/Shotgun_Shells/not_spent.png
     spentAmmoSprite: Interface/ItemStatus/Shotgun_Shells/spent.png
+    numberOfRows: 1 # ADT-Tweak
   - type: GunRequiresWield #remove when inaccuracy on spreads is fixed
   - type: Gun
     fireRate: 2

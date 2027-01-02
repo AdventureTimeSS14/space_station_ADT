@@ -157,7 +157,7 @@
     - WhitelistChameleon
 
 - type: entity
-  parent: [ClothingUniformSkirtBase, ClothingUniformFoldableBase] #ADT-Tweak: ClothingUniformFoldableBase
+  parent: [ClothingUniformSkirtBase, ClothingUniformFoldableBase, ADTClothingUniformCoordinatesBase] #ADT-Tweak: ClothingUniformFoldableBase
   id: ClothingUniformJumpskirtLawyerRed
   name: red lawyer suitskirt
   description: A flashy red suitskirt worn by lawyers and show-offs.
@@ -168,7 +168,7 @@
     sprite: Clothing/Uniforms/Jumpskirts/Service/lawyerred.rsi
 
 - type: entity
-  parent: [ClothingUniformSkirtBase, ClothingUniformFoldableBase] #ADT-Tweak: ClothingUniformFoldableBase
+  parent: [ClothingUniformSkirtBase, ClothingUniformFoldableBase, ADTClothingUniformCoordinatesBase] #ADT-Tweak: ClothingUniformFoldableBase
   id: ClothingUniformJumpskirtLawyerBlue
   name: blue lawyer suitskirt
   description: A flashy blue suitskirt worn by lawyers and show-offs.
@@ -179,7 +179,7 @@
     sprite: Clothing/Uniforms/Jumpskirts/Service/lawyerblue.rsi
 
 - type: entity
-  parent: [ClothingUniformSkirtBase, ClothingUniformFoldableBase] #ADT-Tweak: ClothingUniformFoldableBase
+  parent: [ClothingUniformSkirtBase, ClothingUniformFoldableBase, ADTClothingUniformCoordinatesBase] #ADT-Tweak: ClothingUniformFoldableBase
   id: ClothingUniformJumpskirtLawyerBlack
   name: black lawyer suitskirt
   description: A subtle black suitskirt worn by lawyers and gangsters.
@@ -190,7 +190,7 @@
     sprite: Clothing/Uniforms/Jumpskirts/Service/lawyerblack.rsi
 
 - type: entity
-  parent: ClothingUniformSkirtBase
+  parent: [ClothingUniformSkirtBase, ADTClothingUniformCoordinatesBase] # ADT-Tweak
   id: ClothingUniformJumpskirtLawyerPurple
   name: purple lawyer suitskirt
   description: A stylish purple piece worn by lawyers and show people.
@@ -201,7 +201,7 @@
     sprite: Clothing/Uniforms/Jumpskirts/Service/lawyerpurple.rsi
 
 - type: entity
-  parent: [ClothingUniformSkirtBase, ClothingUniformFoldableBase] #ADT-Tweak: ClothingUniformFoldableBase
+  parent: [ClothingUniformSkirtBase, ClothingUniformFoldableBase, ADTClothingUniformCoordinatesBase] #ADT-Tweak: ClothingUniformFoldableBase
   id: ClothingUniformJumpskirtLawyerGood
   name: good lawyer's suitskirt
   description: A tacky suitskirt perfect for a CRIMINAL lawyer!

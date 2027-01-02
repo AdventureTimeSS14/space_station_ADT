@@ -56,6 +56,7 @@
       maxCharge: 1000
       startingCharge: 1000
     - type: Gun
+      showExamineText: false # ADT-Tweak
       fireRate: 1
       useKey: false
       selectedMode: SemiAuto
