@@ -13,6 +13,13 @@ namespace Content.Shared.Emoting;
 [Serializable, NetSerializable, DataDefinition] public sealed partial class AnimationJumpEmoteEvent : EntityEventArgs { }
 [Serializable, NetSerializable, DataDefinition] public sealed partial class AnimationDanceEmoteEvent : EntityEventArgs { }
 
+[Serializable, NetSerializable]
+public sealed class PrivateEmoteAnimationEvent(NetEntity user, ProtoId<EmotePrototype> emote) : EntityEventArgs
+{
+    public readonly NetEntity User = user;
+    public readonly ProtoId<EmotePrototype> Emote = emote;
+}
+
 [RegisterComponent, NetworkedComponent] public sealed partial class AnimatedEmotesComponent : Component
 {
     [DataField] public ProtoId<EmotePrototype>? Emote;

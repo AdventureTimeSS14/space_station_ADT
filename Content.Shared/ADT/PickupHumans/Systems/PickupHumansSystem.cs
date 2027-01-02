@@ -3,14 +3,11 @@ using Content.Shared.ActionBlocker;
 using Content.Shared.ADT.Components.PickupHumans;
 using Content.Shared.ADT.IPC;
 using Content.Shared.ADT.Shadekin;
-using Content.Shared.Alert;
 using Content.Shared.Buckle.Components;
 using Content.Shared.Climbing.Events;
 using Content.Shared.DoAfter;
 using Content.Shared.Hands;
 using Content.Shared.Hands.EntitySystems;
-using Content.Shared.Input;
-using Content.Shared.Interaction;
 using Content.Shared.Interaction.Events;
 using Content.Shared.Inventory.VirtualItem;
 using Content.Shared.Mobs;
@@ -21,24 +18,21 @@ using Content.Shared.Movement.Pulling.Events;
 using Content.Shared.Movement.Pulling.Systems;
 using Content.Shared.Movement.Systems;
 using Content.Shared.Popups;
+using Content.Shared.Rotation;
 using Content.Shared.Standing;
-using Content.Shared.Verbs;
 using Robust.Shared.Containers;
-using Robust.Shared.Input.Binding;
 using Robust.Shared.Map;
 using Robust.Shared.Network;
 using Robust.Shared.Physics;
 using Robust.Shared.Physics.Components;
 using Robust.Shared.Physics.Systems;
-using Robust.Shared.Player;
 using Robust.Shared.Serialization;
 
 namespace Content.Shared.ADT.Systems.PickupHumans;
 
-public sealed class PickupHumansSystem : EntitySystem
+public sealed partial class PickupHumansSystem : EntitySystem
 {
     [Dependency] private ActionBlockerSystem _actionBlocker = default!;
-    [Dependency] private AlertsSystem _alerts = default!;
     [Dependency] private INetManager _net = default!;
     [Dependency] private MovementSpeedModifierSystem _movementSpeed = default!;
     [Dependency] private PullingSystem _pulling = default!;
@@ -47,6 +41,7 @@ public sealed class PickupHumansSystem : EntitySystem
     [Dependency] private SharedHandsSystem _hands = default!;
     [Dependency] private SharedPhysicsSystem _physics = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private SharedAppearanceSystem _appearance = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private SharedVirtualItemSystem _virtualItem = default!;
     [Dependency] private StandingStateSystem _standing = default!;
@@ -54,10 +49,6 @@ public sealed class PickupHumansSystem : EntitySystem
     public override void Initialize()
     {
         base.Initialize();
-
-        SubscribeLocalEvent<PickupHumansComponent, GetVerbsEvent<AlternativeVerb>>(OnGetVerbs);
-        SubscribeLocalEvent<PickupHumansComponent, InteractHandEvent>(OnInteractHand);
-        SubscribeLocalEvent<PickupHumansComponent, PickupHumansDoAfterEvent>(OnPickupDoAfter);
 
         SubscribeLocalEvent<PickupingHumansComponent, ComponentStartup>(OnCarrierStartup);
         SubscribeLocalEvent<PickupingHumansComponent, ComponentShutdown>(OnCarrierShutdown);
@@ -81,18 +72,6 @@ public sealed class PickupHumansSystem : EntitySystem
         SubscribeLocalEvent<TakenHumansComponent, MoveInputEvent>(OnCarriedMoveInput);
         SubscribeLocalEvent<TakenHumansComponent, EscapingDoAfterEvent>(OnEscapeDoAfter);
         SubscribeLocalEvent<TakenHumansComponent, EntityTerminatingEvent>(OnCarriedTerminating);
-
-        CommandBinds.Builder
-            .Bind(ContentKeyFunctions.PickupHumans,
-                InputCmdHandler.FromDelegate(ToggleReadyMode, handle: false))
-            .Register<PickupHumansSystem>();
-    }
-
-    public override void Shutdown()
-    {
-        base.Shutdown();
-
-        CommandBinds.Unregister<PickupHumansSystem>();
     }
 
     public void DropCarriedBy(EntityUid carrier)
@@ -120,7 +99,7 @@ public sealed class PickupHumansSystem : EntitySystem
         Drop((carried, carriedComp));
     }
 
-    public bool CanPickup(EntityUid carrier, EntityUid carried, bool showPopup)
+    public bool CanPickup(EntityUid carrier, EntityUid carried, bool showPopup, int minimumHands = 0)
     {
         if (carrier == carried)
         {
@@ -142,7 +121,8 @@ public sealed class PickupHumansSystem : EntitySystem
         if (_container.IsEntityInContainer(carrier) || _container.IsEntityInContainer(carried))
             return false;
 
-        if (_standing.IsDown(carrier))
+        if (_standing.IsDown(carrier) || TryComp<BuckleComponent>(carried, out var buckle) && buckle.Buckled ||
+            !_actionBlocker.CanInteract(carrier, carried))
             return false;
 
         if (!HasComp<SiliconComponent>(carrier) && HasComp<SiliconComponent>(carried))
@@ -153,7 +133,7 @@ public sealed class PickupHumansSystem : EntitySystem
             return false;
         }
 
-        if (_hands.CountFreeHands(carrier) < carriedComp.HandsRequired)
+        if (!_hands.ActiveHandIsEmpty(carrier) || _hands.CountFreeHands(carrier) < Math.Max(carriedComp.HandsRequired, minimumHands))
         {
             if (showPopup)
                 PopupTo(Loc.GetString("popup-hands-required"), carrier);
@@ -164,107 +144,15 @@ public sealed class PickupHumansSystem : EntitySystem
         return true;
     }
 
-    private void ToggleReadyMode(ICommonSession? session)
+    public bool Pickup(EntityUid carrier, EntityUid carried, int minimumHands = 0, bool faceToFace = false)
     {
-        if (session?.AttachedEntity is not { Valid: true } uid)
-            return;
-
-        if (!TryComp<PickupHumansComponent>(uid, out var comp))
-            return;
-
-        SetReadyMode((uid, comp), !comp.InReadyPickupHumansMod);
-    }
-
-    private void SetReadyMode(Entity<PickupHumansComponent> ent, bool value)
-    {
-        if (ent.Comp.InReadyPickupHumansMod == value)
-            return;
-
-        ent.Comp.InReadyPickupHumansMod = value;
-        Dirty(ent);
-
-        if (value)
-            _alerts.ShowAlert(ent.Owner, ent.Comp.PickupHumansAlert);
-        else
-            _alerts.ClearAlert(ent.Owner, ent.Comp.PickupHumansAlert);
-    }
-
-    private void OnGetVerbs(Entity<PickupHumansComponent> ent, ref GetVerbsEvent<AlternativeVerb> args)
-    {
-        if (!args.CanInteract || !args.CanAccess)
-            return;
-
-        var user = args.User;
-        var target = ent.Owner;
-
-        if (!CanPickup(user, target, false))
-            return;
-
-        args.Verbs.Add(new AlternativeVerb
-        {
-            Act = () =>
-            {
-                StartPickupDoAfter(user, target);
-            },
-            Text = Loc.GetString("verb-pickup"),
-            Priority = 1,
-        });
-    }
-
-    private void OnInteractHand(Entity<PickupHumansComponent> ent, ref InteractHandEvent args)
-    {
-        if (args.Handled)
-            return;
-
-        if (!TryComp<PickupHumansComponent>(args.User, out var userComp) || !userComp.InReadyPickupHumansMod)
-            return;
-
-        SetReadyMode((args.User, userComp), false);
-
-        args.Handled = StartPickupDoAfter(args.User, ent.Owner);
-    }
-
-    private bool StartPickupDoAfter(EntityUid carrier, EntityUid carried)
-    {
-        if (!TryComp<PickupHumansComponent>(carried, out var carriedComp))
-            return false;
-
-        if (!CanPickup(carrier, carried, true))
-            return false;
-
-        var doAfter = new DoAfterArgs(EntityManager, carrier, carriedComp.PickupTime, new PickupHumansDoAfterEvent(), carried, target: carried)
-        {
-            BreakOnMove = true,
-            BreakOnDamage = true,
-            NeedHand = true,
-        };
-
-        if (!_doAfter.TryStartDoAfter(doAfter))
-            return false;
-
-        PopupTo(Loc.GetString("popup-pickup-interact", ("target", carried)), carrier);
-        PopupTo(Loc.GetString("popup-pickup-interact-target", ("user", carrier)), carried);
-
-        return true;
-    }
-
-    private void OnPickupDoAfter(Entity<PickupHumansComponent> ent, ref PickupHumansDoAfterEvent args)
-    {
-        if (args.Handled || args.Cancelled)
-            return;
-
-        args.Handled = Pickup(args.Args.User, ent.Owner);
-    }
-
-    public bool Pickup(EntityUid carrier, EntityUid carried)
-    {
-        if (!CanPickup(carrier, carried, true))
+        if (!CanPickup(carrier, carried, true, minimumHands))
             return false;
 
         if (_net.IsClient)
             return true;
 
-        var handsRequired = Comp<PickupHumansComponent>(carried).HandsRequired;
+        var handsRequired = Math.Max(Comp<PickupHumansComponent>(carried).HandsRequired, minimumHands);
 
         StopPulling(carrier);
         StopPulling(carried);
@@ -291,6 +179,11 @@ public sealed class PickupHumansSystem : EntitySystem
         _standing.Down(carried, playSound: false, dropHeldItems: false);
 
         _transform.SetCoordinates(carried, new EntityCoordinates(carrier, Vector2.Zero));
+        if (faceToFace)
+        {
+            _transform.SetLocalRotation(carried, Angle.FromDegrees(180));
+            _appearance.SetData(carried, RotationVisuals.RotationState, RotationState.Vertical);
+        }
 
         if (TryComp<PhysicsComponent>(carried, out var physics))
         {
@@ -357,6 +250,8 @@ public sealed class PickupHumansSystem : EntitySystem
         _transform.AttachToGridOrMap(carried.Owner);
 
         _standing.Stand(carried);
+        if (_standing.IsDown(carried.Owner))
+            _appearance.SetData(carried.Owner, RotationVisuals.RotationState, RotationState.Horizontal);
         _actionBlocker.UpdateCanMove(carried);
     }
 
@@ -439,7 +334,7 @@ public sealed class PickupHumansSystem : EntitySystem
             return;
         }
 
-        var doAfter = new DoAfterArgs(EntityManager, ent.Owner, comp.PickupTime, new EscapingDoAfterEvent(), ent.Owner, target: ent.Comp.Carrier)
+        var doAfter = new DoAfterArgs(EntityManager, ent.Owner, comp.EscapeTime, new EscapingDoAfterEvent(), ent.Owner, target: ent.Comp.Carrier)
         {
             BreakOnMove = false,
             BreakOnDamage = false,
@@ -532,11 +427,6 @@ public sealed class PickupHumansSystem : EntitySystem
 
         args.ModifySpeed(ent.Comp.WalkSpeedModifier, ent.Comp.SprintSpeedModifier);
     }
-}
-
-[Serializable, NetSerializable]
-public sealed partial class PickupHumansDoAfterEvent : SimpleDoAfterEvent
-{
 }
 
 [Serializable, NetSerializable]

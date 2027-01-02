@@ -154,14 +154,6 @@
   maxSeverity: 5
 
 - type: alert
-  id: ADTPickupHumans
-  icons:
-  - sprite: /Textures/ADT/Alerts/pickup_entity.rsi
-    state: take_entity
-  name: alerts-pickup-name
-  description: alerts-pickup-desc
-
-- type: alert
   id: ADTColdDrask
   category: Temperature
   icons:

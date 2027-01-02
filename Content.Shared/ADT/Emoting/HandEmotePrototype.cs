@@ -2,24 +2,21 @@ using Content.Shared.Humanoid.Prototypes;
 using Content.Shared.Whitelist;
 using Robust.Shared.Audio;
 using Robust.Shared.Prototypes;
-using Robust.Shared.Utility;
+using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototype.Array;
 
 namespace Content.Shared.ADT.Emoting;
 
-[Prototype("handEmote")]
-public sealed partial class HandEmotePrototype : IPrototype
+[Prototype]
+public sealed partial class HandEmotePrototype : IPrototype, IInheritingPrototype
 {
     [IdDataField]
     public string ID { get; private set; } = default!;
 
-    [DataField(required: true)]
-    public LocId Name;
+    [ParentDataField(typeof(AbstractPrototypeIdArraySerializer<HandEmotePrototype>))]
+    public string[]? Parents { get; private set; }
 
-    [DataField(required: true)]
-    public SpriteSpecifier Icon = default!;
-
-    [DataField]
-    public int Priority;
+    [AbstractDataField, NeverPushInheritance]
+    public bool Abstract { get; private set; }
 
     [DataField]
     public EntProtoId? Effect;
@@ -54,12 +51,9 @@ public sealed partial class HandEmotePrototype : IPrototype
     [DataField]
     public bool RequiresConsent = true;
 
-    [DataField]
-    public bool Fallback;
+    [DataField, NeverPushInheritance]
+    public Dictionary<ProtoId<SpeciesPrototype>, ProtoId<HandEmotePrototype>> Variants = new();
 
     [DataField]
     public EntityWhitelist? TargetWhitelist;
-
-    [DataField]
-    public List<ProtoId<SpeciesPrototype>>? TargetSpecies;
 }

@@ -19,6 +19,7 @@ public sealed partial class HumanoidCharacterAppearance
     {
         HumanoidVisualLayers.Special,
         HumanoidVisualLayers.Tail,
+        HumanoidVisualLayers.Wings,
         HumanoidVisualLayers.TailOverlay,
         HumanoidVisualLayers.Chest,
         HumanoidVisualLayers.Head,

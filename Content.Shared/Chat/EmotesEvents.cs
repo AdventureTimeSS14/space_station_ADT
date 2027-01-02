@@ -45,6 +45,7 @@ public record struct EmoteEvent(NetEntity Source, EmotePrototype Emote)
     /// If this message has already been "handled" by a previous system.
     /// </summary>
     public bool Handled;
+    public bool SoundOverridden; // ADT-Tweak
 }
 
 /// <summary>

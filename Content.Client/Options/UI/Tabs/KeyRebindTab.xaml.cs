@@ -199,13 +199,13 @@ namespace Content.Client.Options.UI.Tabs
             AddButton(ContentKeyFunctions.AltActivateItemInWorld);
             AddButton(ContentKeyFunctions.Drop);
             AddButton(ContentKeyFunctions.ExamineEntity);
+            AddButton(ContentKeyFunctions.OpenSocialPanel); // ADT-Tweak
             AddButton(ContentKeyFunctions.SwapHands);
             AddButton(ContentKeyFunctions.SwapHandsReverse);
             AddButton(ContentKeyFunctions.MoveStoredItem);
             AddButton(ContentKeyFunctions.RotateStoredItem);
             AddButton(ContentKeyFunctions.SaveItemLocation);
             AddButton(ContentKeyFunctions.OfferItem); // ADT-Tweak
-            AddButton(ContentKeyFunctions.PickupHumans); // ADT-Tweak
             AddButton(ContentKeyFunctions.Resist); // ADT-Tweak
             AddButton(ContentKeyFunctions.Unbuckle); // ADT-Tweak
             AddButton(ContentKeyFunctions.DrawBackItem); // ADT-Tweak

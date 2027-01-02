@@ -1,7 +1,7 @@
 using Content.Client.Gameplay;
 using Content.Client.UserInterface.Controls;
 using Content.Shared.ADT.CCVar; // ADT Radial menu settings
-using Content.Shared.ADT.Chat;
+using Content.Shared.ADT.Interactions; // ADT-Tweak
 using Content.Shared.Chat;
 using Content.Shared.Chat.Prototypes;
 using Content.Shared.Input;
@@ -47,7 +47,7 @@ public sealed partial class EmotesUIController : UIController, IOnStateChanged<G
     {
         CommandBinds.Builder
             .Bind(ContentKeyFunctions.OpenEmotesMenu,
-                InputCmdHandler.FromDelegate(_ => ToggleEmotesMenu(false)))
+                InputCmdHandler.FromDelegate(_ => ToggleSocialPanel())) // ADT-Tweak
             .Register<EmotesUIController>();
     }
 
@@ -121,7 +121,7 @@ public sealed partial class EmotesUIController : UIController, IOnStateChanged<G
 
     private void ActionButtonPressed(BaseButton.ButtonEventArgs args)
     {
-        ToggleEmotesMenu(true);
+        ToggleSocialPanel(); // ADT-Tweak
     }
 
     private void OnWindowClosed()
@@ -203,7 +203,7 @@ public sealed partial class EmotesUIController : UIController, IOnStateChanged<G
 
     // ADT-Tweak-Start
     private void HandleAlternativeRadialButtonClick(EmotePrototype emote)
-        => EntityManager.RaisePredictiveEvent(new RequestBindEmoteMessage(emote.ID));
+        => _interactions.ToggleEmoteBind(SocialPanelState.EmotePrefix + emote.ID);
     // ADT-Tweak-End
 
     private void HandleRadialButtonClick(EmotePrototype prototype)

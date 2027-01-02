@@ -2,6 +2,8 @@ using System.Linq;
 using System.Numerics;
 using Content.Client.Actions;
 using Content.Client.ADT.Actions;
+using Content.Client.ADT.Interactions; // ADT-Tweak
+using Content.Shared.Speech.EntitySystems; // ADT-Tweak
 using Content.Client.Construction;
 using Content.Client.Mapping;
 using Content.Client.Gameplay;
@@ -57,6 +59,7 @@ public sealed partial class ActionUIController : UIController, IOnStateChanged<G
     [UISystemDependency] private readonly TargetOutlineSystem? _targetOutline = default;
     [UISystemDependency] private readonly ADT.Heretic.StopTargetingSystem? _stopTargeting = default;
     [UISystemDependency] private readonly ADTActionOrderSystem? _orderSystem = default;
+    [UISystemDependency] private readonly SocialInteractionSystem? _social = default;
 
     // ADT-Tweak-Start
     private bool IsMapping => _stateManager.CurrentState is MappingState;
@@ -610,6 +613,14 @@ public sealed partial class ActionUIController : UIController, IOnStateChanged<G
     {
         if (args.Function == EngineKeyFunctions.UIRightClick)
         {
+            // ADT-Tweak start
+            if (button.Action is { } bound && EntityManager.GetComponent<MetaDataComponent>(bound.Owner).EntityPrototype?.ID == EmotesMenuSystem.EmoteBindActionProtoId.Id)
+            {
+                _social?.UnbindEmote(bound.Owner);
+                args.Handle();
+                return;
+            }
+            // ADT-Tweak end
             SetAction(button, null);
             args.Handle();
             return;
@@ -944,7 +955,7 @@ public sealed partial class ActionUIController : UIController, IOnStateChanged<G
             return null;
         }
 
-        if (proto.ID == MappingEntityAction.Id)
+        if (proto.ID == MappingEntityAction.Id || proto.ID == EmotesMenuSystem.EmoteBindActionProtoId.Id)
             return null;
 
         return proto.ID;

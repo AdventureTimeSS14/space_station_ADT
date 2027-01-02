@@ -1,0 +1,19 @@
+chat-emote-name-flip = Flip
+chat-emote-name-spin = Spin
+chat-emote-name-jump = Jump
+chat-emote-name-workout = Work out
+chat-emote-name-adt-celecern-ear-flick = Flick an ear
+chat-emote-name-adt-rumble = Rumble
+
+chat-emote-msg-flip = does a flip!
+chat-emote-msg-spin = spins around!
+chat-emote-msg-jump = jumps!
+chat-emote-msg-spit = spits.
+chat-emote-msg-coo = coos.
+chat-emote-msg-pop = makes a popping sound.
+chat-emote-msg-bubbles = bubbles.
+chat-emote-msg-deathgasp-ipc = freezes and crumples to the ground as { POSS-ADJ($entity) } screen cracks and goes dark...
+chat-emote-msg-wurble = rumbles.
+chat-emote-msg-purse = flattens { POSS-ADJ($entity) } ears.
+chat-emote-msg-flap-wings = flaps { POSS-ADJ($entity) } wings.
+chat-emote-msg-fiery-sounds = crackles like a fire.

@@ -97,6 +97,8 @@
       shader: unshaded
     - map: [ "enum.HumanoidVisualLayers.HeadTop" ]
       shader: unshaded
+    - map: [ "enum.HumanoidVisualLayers.Wings" ] # ADT-Tweak
+      shader: unshaded
     - map: [ "enum.HumanoidVisualLayers.Tail" ]
       shader: unshaded
     - map: [ "enum.HumanoidVisualLayers.TailOverlay" ]

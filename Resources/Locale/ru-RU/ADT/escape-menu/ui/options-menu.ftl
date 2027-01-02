@@ -16,7 +16,6 @@ ui-options-show-offer-mode-indicators = Показывать индикатор 
 ui-options-function-toggle-crawling = Переключить ползание
 ui-options-function-open-languages-menu = Открыть меню выбора языка
 ui-options-function-offer-item = Передать что-либо
-ui-options-function-pickup-humans = Переключить режим подбора игроков
 ui-options-function-resist = Сопротивляться
 ui-options-function-draw-back-item = Снять предмет со спины
 ui-options-function-toggle-posing = Переключить режим позирования

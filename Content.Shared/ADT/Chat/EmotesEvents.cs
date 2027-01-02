@@ -1,15 +1,32 @@
-using Content.Shared.Chat.Prototypes;
-using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization;
 
 namespace Content.Shared.ADT.Chat;
 
 /// <summary>
-/// Sent by the client when requesting the server to bind a specific emote (selected via right-click in the emote
-/// radial menu) to a new quick action on the player.
+/// Toggles a quick action when the player right-clicks an emote in their social panel.
 /// </summary>
 [Serializable, NetSerializable]
-public sealed class RequestBindEmoteMessage(ProtoId<EmotePrototype> protoId) : EntityEventArgs
+public sealed class RequestBindEmoteMessage(string key, bool hidden = false, bool visibilityOnly = false) : EntityEventArgs
 {
-    public readonly ProtoId<EmotePrototype> ProtoId = protoId;
+    public readonly string Key = key;
+    public readonly bool Hidden = hidden;
+    public readonly bool VisibilityOnly = visibilityOnly;
+}
+
+[Serializable, NetSerializable]
+public sealed class UnbindEmoteMessage(NetEntity action) : EntityEventArgs
+{
+    public readonly NetEntity Action = action;
+}
+
+[ByRefEvent]
+public record struct GetEmoteTemplateEvent(string EmoteId)
+{
+    public string? Template;
+}
+
+[ByRefEvent]
+public record struct ManualEmoteAttemptEvent
+{
+    public bool Cancelled;
 }

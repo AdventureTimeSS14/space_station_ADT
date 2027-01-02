@@ -17,6 +17,7 @@ public sealed partial class AnimatedEmotesSystem : SharedAnimatedEmotesSystem
     [Dependency] private readonly IPrototypeManager _prot = default!;
     [Dependency] private readonly IGameTiming _timing = default!;
 
+    internal const string EmoteAnimationKey = "emoteAnimKeyId";
     private static readonly TimeSpan MaxEmoteAge = TimeSpan.FromSeconds(2);
 
     public override void Initialize()
@@ -24,13 +25,14 @@ public sealed partial class AnimatedEmotesSystem : SharedAnimatedEmotesSystem
         base.Initialize();
 
         SubscribeLocalEvent<AnimatedEmotesComponent, ComponentHandleState>(OnHandleState);
+        SubscribeNetworkEvent<PrivateEmoteAnimationEvent>(OnPrivateEmote);
 
         SubscribeLocalEvent<AnimatedEmotesComponent, AnimationFlipEmoteEvent>(OnFlip);
         SubscribeLocalEvent<AnimatedEmotesComponent, AnimationSpinEmoteEvent>(OnSpin);
         SubscribeLocalEvent<AnimatedEmotesComponent, AnimationJumpEmoteEvent>(OnJump);
     }
 
-    public void PlayEmote(EntityUid uid, Animation anim, string animationKey = "emoteAnimKeyId")
+    public void PlayEmote(EntityUid uid, Animation anim, string animationKey = EmoteAnimationKey)
     {
         if (_anim.HasRunningAnimation(uid, animationKey))
             return;
@@ -50,10 +52,18 @@ public sealed partial class AnimatedEmotesSystem : SharedAnimatedEmotesSystem
         if (!isNew || _timing.CurTime - state.EmoteTime > MaxEmoteAge)
             return;
 
-        if (!_prot.TryIndex<EmotePrototype>(state.Emote, out var emote))
-            return;
+        PlayEmoteAnimation(uid, state.Emote);
+    }
 
-        if (emote.Event != null)
+    private void OnPrivateEmote(PrivateEmoteAnimationEvent args)
+    {
+        if (TryGetEntity(args.User, out var user))
+            PlayEmoteAnimation(user.Value, args.Emote);
+    }
+
+    private void PlayEmoteAnimation(EntityUid uid, ProtoId<EmotePrototype>? id)
+    {
+        if (_prot.TryIndex<EmotePrototype>(id, out var emote) && emote.Event != null)
             RaiseLocalEvent(uid, emote.Event);
     }
 

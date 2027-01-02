@@ -87,14 +87,16 @@ public sealed partial class CluwneSystem : EntitySystem
     /// </summary>
     private void OnEmote(Entity<CluwneComponent> ent, ref EmoteEvent args)
     {
-        if (args.Handled)
+        // ADT-Tweak start
+        if (!ent.Comp.RandomEmote || args.Handled && !args.SoundOverridden)
             return;
 
-        if (!ent.Comp.RandomEmote)
-            return;
-
-        ProtoMan.TryIndex(ent.Comp.EmoteSoundsId, out var emoteSounds);
-        args.Handled = _chat.TryPlayEmoteSound(ent.Owner, emoteSounds, args.Emote);
+        if (!args.SoundOverridden)
+        {
+            ProtoMan.TryIndex(ent.Comp.EmoteSoundsId, out var emoteSounds);
+            args.Handled = _chat.TryPlayEmoteSound(ent.Owner, emoteSounds, args.Emote);
+        }
+        // ADT-Tweak end
 
         if (_robustRandom.Prob(ent.Comp.GiggleRandomChance))
         {

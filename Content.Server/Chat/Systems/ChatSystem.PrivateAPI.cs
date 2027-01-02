@@ -1,5 +1,6 @@
 using System.Linq;
 using Content.Shared.ADT.CCVar; // ADT-Tweak
+using Content.Shared.ADT.Interactions; // ADT-Tweak
 using Content.Shared.ADT.Language; // ADT-Tweak
 using Content.Server.ADT.Chat; // ADT-Tweak
 using Content.Shared.Chat;
@@ -192,7 +193,8 @@ public sealed partial class ChatSystem
         bool hideLog = false,
         bool checkEmote = true,
         bool ignoreActionBlocker = false,
-        NetUserId? author = null
+        NetUserId? author = null,
+        bool customTemplate = false // ADT-Tweak
         )
     {
         // ADT-Tweak-Start: после чатсана текст может стать пустым — не шлём эмоут из одного имени
@@ -207,17 +209,27 @@ public sealed partial class ChatSystem
         var ent = Identity.Entity(source, EntityManager);
         string name = FormattedMessage.EscapeText(nameOverride ?? Name(ent));
 
-        // Emotes use Identity.Name, since it doesn't actually involve your voice at all.
-        var wrappedMessage = Loc.GetString("chat-manager-entity-me-wrap-message",
-            ("entityName", name),
-            ("entity", ent),
-            ("message", FormattedMessage.RemoveMarkupOrThrow(action)));
+        // ADT-Tweak start
+        var template = customTemplate ? action : null;
+        if (checkEmote && !TryEmoteChatInput(source, action, author != null, out template))
+            return;
 
-        // ADT-Tweak-Start
-        if (checkEmote)
-            TryEmoteChatInput(source, action);
+        string wrappedMessage;
+        if (template != null)
+        {
+            var identity = nameOverride ?? Name(ent);
+            action = CustomInteraction.Format(template, identity, identity);
+            wrappedMessage = Loc.GetString("adt-social-chat", ("message", FormattedMessage.EscapeText(action)));
+        }
+        else
+        {
+            wrappedMessage = Loc.GetString("chat-manager-entity-me-wrap-message",
+                ("entityName", name),
+                ("entity", ent),
+                ("message", FormattedMessage.RemoveMarkupOrThrow(action)));
+        }
         SendInVoiceRange(ChatChannel.Emotes, action, wrappedMessage, wrappedMessage, source, range, author, ignoreLanguage: true);
-        // ADT-Tweak-End
+        // ADT-Tweak end
         if (!hideLog)
             if (name != Name(source))
                 _adminLogger.Add(LogType.Chat, LogImpact.Low, $"Emote from {source} as {name}: {action}");

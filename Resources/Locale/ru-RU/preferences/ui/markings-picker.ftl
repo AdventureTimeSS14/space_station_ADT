@@ -58,7 +58,7 @@ markings-organ-Eyes = Глаза
 
 markings-layer-Special = Специальное
 markings-layer-Tail = Хвост
-markings-layer-Tail-Moth = Крылья
+markings-layer-Wings = Крылья
 markings-layer-Hair = Причёска
 markings-layer-FacialHair = Лицевая растительность
 markings-layer-UndergarmentTop = Нижнее бельё (верх)

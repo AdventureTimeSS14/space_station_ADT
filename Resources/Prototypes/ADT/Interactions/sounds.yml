@@ -1,0 +1,44 @@
+- type: adtSocialSound
+  id: Hug
+  name: adt-social-sound-hug
+  sound: { path: /Audio/Effects/thudswoosh.ogg }
+
+- type: adtSocialSound
+  id: Purr
+  name: adt-social-sound-purr
+  sound: { path: /Audio/ADT/Felinid/cat_purr1.ogg }
+
+- type: adtSocialSound
+  id: PurrSoft
+  name: adt-social-sound-purr-soft
+  sound: { path: /Audio/Corvax/Effects/Tajaran/purr.ogg }
+
+- type: adtSocialSound
+  id: Snap
+  name: adt-social-sound-snap
+  sound: { path: /Audio/Effects/Emotes/snap1.ogg }
+
+- type: adtSocialSound
+  id: Slap
+  name: adt-social-sound-slap
+  sound: { path: /Audio/Effects/Emotes/clap-single.ogg }
+
+- type: adtSocialSound
+  id: TailSlap
+  name: adt-social-sound-tail
+  sound: { path: /Audio/ADT/Misc/slap_secondary.ogg }
+
+- type: adtSocialSound
+  id: Whistle
+  name: adt-social-sound-whistle
+  sound: { collection: Whistles }
+
+- type: adtSocialSound
+  id: Applause
+  name: adt-social-sound-applause
+  sound: { path: /Audio/Effects/Emotes/clap1.ogg }
+
+- type: adtSocialSound
+  id: Salute
+  name: adt-social-sound-salute
+  sound: { path: /Audio/Effects/Emotes/salute.ogg }

@@ -204,7 +204,10 @@ public sealed partial class MarkingManager
         {
             for (var i = markings.Count - 1; i >= 0; i--)
             {
-                if (!TryGetMarking(markings[i], out var marking) || !layers.Contains(marking.BodyPart))
+                // ADT-Tweak start
+                if (!TryGetMarking(markings[i], out var marking) || !layers.Contains(marking.BodyPart) ||
+                    markingSet == HumanoidVisualLayers.Tail && marking.BodyPart == HumanoidVisualLayers.Wings)
+                // ADT-Tweak end
                     markings.RemoveAt(i);
             }
 

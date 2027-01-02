@@ -4,6 +4,9 @@ namespace Content.Shared.ADT.CCVar;
 
 public sealed partial class ADTCCVars
 {
+    public static readonly CVarDef<int> CustomInteractionLimit =
+        CVarDef.Create("adt.custom_interaction_limit", 50, CVar.SERVER | CVar.REPLICATED);
+
     /// <summary>
     /// Whether or not to spawn space whales if the entity is too far away from the station
     /// </summary>
