@@ -3,6 +3,7 @@ using Content.Goobstation.Shared.LightDetection.Components;
 using Content.Server.ADT.Hallucinations.Systems;
 using Content.Server.Atmos.Components;
 using Content.Server.Atmos.EntitySystems;
+using Content.Server.Shuttles.Systems;
 using Content.Shared.ADT.Cult;
 using Content.Shared.ADT.Grab;
 using Content.Shared.Atmos.Components;
@@ -10,7 +11,6 @@ using Content.Shared.Chat;
 using Content.Shared.EntityEffects.Effects.StatusEffects;
 using Content.Shared.Humanoid;
 using Content.Shared.Interaction;
-using Content.Shared.Item;
 using Content.Shared.Light.Components;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Physics;
@@ -31,6 +31,7 @@ public sealed partial class ADTCultSystem
     [Dependency] private AtmosphereSystem _atmosphere = default!;
     [Dependency] private MapLoaderSystem _mapLoader = default!;
     [Dependency] private SchizophreniaSystem _schizophrenia = default!;
+    [Dependency] private ShuttleSystem _shuttle = default!;
 
     private const int GodPhraseCount = 12;
 
@@ -60,6 +61,8 @@ public sealed partial class ADTCultSystem
         var heaven = grids.First();
         cult.Comp.Heaven = heaven;
         RemComp<ImplicitRoofComponent>(heaven);
+        _shuttle.Disable(heaven);
+        _transform.SetLocalRotation(heaven, Angle.Zero);
 
         var atmosphere = EnsureComp<GridAtmosphereComponent>(heaven);
         EnsureComp<GasTileOverlayComponent>(heaven);
@@ -145,24 +148,27 @@ public sealed partial class ADTCultSystem
     private void OnStationPortalCollide(Entity<ADTCultStationPortalComponent> ent, ref StartCollideEvent args)
     {
         var other = args.OtherEntity;
-        var isMob = HasComp<MobStateComponent>(other);
-
-        if (!isMob && !HasComp<ItemComponent>(other) || GetStationDestination() is not { } target)
+        if (!HasComp<MobStateComponent>(other) || GetStationDestination() is not { } target)
             return;
-
-        if (!isMob)
-        {
-            _transform.SetCoordinates(other, target);
-            return;
-        }
 
         CultTeleport(other, target, GrabStage.Soft, out var companion);
 
         if (HasComp<HumanoidProfileComponent>(other))
-            Stun.TryUpdateParalyzeDuration(other, ent.Comp.Paralyze);
+            ParalyzeByPortal(other, ent.Comp.Paralyze);
 
         if (companion is { } mob)
-            Stun.TryUpdateParalyzeDuration(mob, ent.Comp.Paralyze);
+            ParalyzeByPortal(mob, ent.Comp.Paralyze);
+    }
+
+    private void ParalyzeByPortal(EntityUid uid, TimeSpan duration)
+    {
+        if (IsCultist(uid))
+        {
+            Stun.TryKnockdown(uid, duration, drop: false);
+            return;
+        }
+
+        Stun.TryUpdateParalyzeDuration(uid, duration);
     }
 
     public void UpdatePassiveFavor(Entity<ADTCultRuleComponent> cult)

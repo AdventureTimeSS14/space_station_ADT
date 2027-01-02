@@ -318,7 +318,7 @@ public sealed partial class ADTCultSystem : SharedADTCultSystem
         if (_mind.TryGetMind(uid, out var mindId, out var mind))
         {
             if (!_role.MindHasRole<ADTCultistRoleComponent>(mindId))
-                _role.MindAddRole(mindId, cult.Comp.MindRole.Id, mind, true);
+                _role.MindAddRole(mindId, leader ? cult.Comp.LeaderMindRole : cult.Comp.MindRole, mind, true);
 
             cult.Comp.Minds.Add(mindId);
             EnsureObjectives(cult);

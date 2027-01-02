@@ -131,7 +131,13 @@ public sealed partial class ADTCultRuleComponent : Component
     public EntProtoId MindRole = "MindRoleADTCultist";
 
     [DataField]
+    public EntProtoId LeaderMindRole = "MindRoleADTCultLeader";
+
+    [DataField]
     public ProtoId<AntagSpecifierPrototype> Specifier = "ADTCultist";
+
+    [DataField]
+    public ProtoId<AntagSpecifierPrototype> LeaderSpecifier = "ADTCultLeader";
 
     [DataField]
     public ProtoId<LanguagePrototype> Language = "ADTCultCollectiveMind";

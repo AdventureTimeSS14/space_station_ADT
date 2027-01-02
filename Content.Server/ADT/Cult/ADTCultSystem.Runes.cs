@@ -364,12 +364,13 @@ public sealed partial class ADTCultSystem
             return;
 
         var known = GetTeleportRunes(cult, ent).Select(rune => rune.Comp.TeleportId!).Distinct().ToList();
-        var prompt = known.Count == 0
-            ? Loc.GetString("adt-cult-rune-id-prompt")
-            : Loc.GetString("adt-cult-rune-id-prompt-known", ("ids", string.Join(", ", known)));
+        var hint = known.Count == 0
+            ? Loc.GetString("adt-cult-rune-id-hint")
+            : Loc.GetString("adt-cult-rune-id-hint-known", ("ids", string.Join(", ", known)));
+        Popup.PopupEntity(hint, user, user, PopupType.Large);
 
         var uid = ent.Owner;
-        _dialog.OpenDialog(actor.PlayerSession, Loc.GetString("adt-cult-rune-id-title"), prompt, (string id) =>
+        _dialog.OpenDialog(actor.PlayerSession, Loc.GetString("adt-cult-rune-id-title"), Loc.GetString("adt-cult-rune-id-prompt"), (string id) =>
         {
             id = id.Trim();
 

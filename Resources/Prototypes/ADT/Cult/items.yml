@@ -136,6 +136,19 @@
   - type: ADTCultBlade
 
 - type: entity
+  parent: BaseKnife
+  id: ADTCultRitualKnife
+  name: ritual knife
+  description: The unearthly energies that once powered this blade are now dormant.
+  components:
+  - type: Sprite
+    sprite: ADT/Cult/ritual_knife.rsi
+    state: icon
+  - type: Item
+    size: Tiny
+    sprite: Objects/Weapons/Melee/kitchen_knife.rsi
+
+- type: entity
   parent: BaseShield
   id: ADTCultMirrorShield
   name: mirror shield

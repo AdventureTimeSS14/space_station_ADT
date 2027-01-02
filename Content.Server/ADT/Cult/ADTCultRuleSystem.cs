@@ -47,14 +47,7 @@ public sealed class ADTCultRuleSystem : GameRuleSystem<ADTCultRuleComponent>
 
     private void OnAntagSelected(Entity<ADTCultRuleComponent> ent, ref AfterAntagEntitySelectedEvent args)
     {
-        var hasLeader = false;
-        var query = EntityQueryEnumerator<ADTCultistComponent>();
-        while (query.MoveNext(out _, out var cultist))
-        {
-            hasLeader |= cultist.Leader;
-        }
-
-        _cult.MakeCultist(args.EntityUid, !hasLeader, true);
+        _cult.MakeCultist(args.EntityUid, ent.Comp.LeaderSpecifier == args.Def, true);
     }
 
     protected override void AppendRoundEndText(EntityUid uid, ADTCultRuleComponent comp, GameRuleComponent rule, ref RoundEndTextAppendEvent args)

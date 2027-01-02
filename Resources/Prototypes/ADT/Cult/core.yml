@@ -20,7 +20,9 @@
     antags:
     - !type:FixedAntagCount
       proto: ADTCultist
-      count: 3
+      count: 2
+    - !type:FixedAntagCount
+      proto: ADTCultLeader
 
 - type: antag
   id: ADTCultist
@@ -28,6 +30,24 @@
   antagonist: true
   setPreference: true
   objective: roles-antag-adt-cultist-objective
+  guides: [ ADTCult ]
+  tags:
+  - OnStation
+  - Roundstart
+  requirements:
+  - !type:OverallPlaytimeRequirement
+    time: 108000 # 30h
+
+- type: antag
+  id: ADTCultLeader
+  name: roles-antag-adt-cult-leader-name
+  antagonist: true
+  setPreference: true
+  objective: roles-antag-adt-cult-leader-objective
+  guides: [ ADTCult ]
+  tags:
+  - OnStation
+  - Roundstart
   requirements:
   - !type:OverallPlaytimeRequirement
     time: 108000 # 30h
@@ -43,6 +63,27 @@
     roleType: TeamAntagonist
   - type: ADTCultistRole
   - type: GhostVisibleAntag
+
+- type: entity
+  parent: MindRoleADTCultist
+  id: MindRoleADTCultLeader
+  name: Cult Leader Role
+  components:
+  - type: MindRole
+    antagPrototype: ADTCultLeader
+    exclusiveAntag: true
+    roleType: TeamAntagonist
+
+- type: antagSpecifier
+  parent: RestrictedAntag
+  id: ADTCultLeader
+  prefRoles: [ ADTCultLeader ]
+  blacklist:
+    components:
+    - AntagImmune
+    - Chaplain
+  mindRoles:
+  - MindRoleADTCultLeader
 
 - type: antagSpecifier
   parent: RestrictedAntag

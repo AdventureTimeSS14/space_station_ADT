@@ -3082,7 +3082,7 @@ entities:
     - type: Transform
       pos: 6.34,1.53
       parent: 2
-- proto: RitualDagger
+- proto: ADTCultRitualKnife
   entities:
   - uid: 574
     components:
