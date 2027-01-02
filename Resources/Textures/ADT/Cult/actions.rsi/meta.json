@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from TauCetiClassic at https://github.com/TauCetiStation/TauCetiClassic/tree/90c8ac555e311e1428cfe6284c6a62b5166d02cf (icons/hud/actions.dmi)",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "eminence_teleport"
+    },
+    {
+      "name": "eminence_reinforce"
+    },
+    {
+      "name": "eminence_avoid"
+    },
+    {
+      "name": "eminence_rally"
+    },
+    {
+      "name": "research"
+    },
+    {
+      "name": "abscond"
+    },
+    {
+      "name": "warp_down"
+    },
+    {
+      "name": "del_runes"
+    },
+    {
+      "name": "cult_comms"
+    },
+    {
+      "name": "rune"
+    },
+    {
+      "name": "cult_door"
+    },
+    {
+      "name": "summonsoulstone"
+    },
+    {
+      "name": "cultforcewall"
+    }
+  ]
+}

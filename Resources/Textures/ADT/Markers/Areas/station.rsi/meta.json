@@ -1,7 +1,7 @@
 {
     "version": 1,
     "license": "CC-BY-SA-3.0",
-    "copyright": "Taken from tgstation at https://github.com/tgstation/tgstation/blob/a47835a04f3c88216ca1516ec4082a009c5f3451/icons/area/areas_station.dmi. anchor, newsroom, substation, evac_lounge, evac_hall, ranch, vault modified by @deltanedas (github). loot_room by @aineias1",
+    "copyright": "Taken from tgstation at https://github.com/tgstation/tgstation/blob/a47835a04f3c88216ca1516ec4082a009c5f3451/icons/area/areas_station.dmi. anchor, newsroom, substation, evac_lounge, evac_hall, ranch, vault modified by @deltanedas (github). loot_room by @aineias1. bso, artifact, anomaly, salvage, ame, reporter, cryosleep, hall_north, hall_south, hall_east, hall_west made for Adventure Time SS14 from the font and palette of the same file.",
     "size": {
         "x": 32,
         "y": 32
@@ -12,6 +12,210 @@
         },
         {
             "name": "kitchen"
+        },
+        {
+            "name": "bridge"
+        },
+        {
+            "name": "captain"
+        },
+        {
+            "name": "hop"
+        },
+        {
+            "name": "bso"
+        },
+        {
+            "name": "meeting"
+        },
+        {
+            "name": "vault"
+        },
+        {
+            "name": "eva"
+        },
+        {
+            "name": "gateway"
+        },
+        {
+            "name": "ai_core"
+        },
+        {
+            "name": "ai_upload"
+        },
+        {
+            "name": "ai_satellite"
+        },
+        {
+            "name": "security"
+        },
+        {
+            "name": "brig"
+        },
+        {
+            "name": "perma_brig"
+        },
+        {
+            "name": "armory"
+        },
+        {
+            "name": "warden"
+        },
+        {
+            "name": "hos"
+        },
+        {
+            "name": "detective"
+        },
+        {
+            "name": "interrogation"
+        },
+        {
+            "name": "law"
+        },
+        {
+            "name": "courtroom"
+        },
+        {
+            "name": "checkpoint"
+        },
+        {
+            "name": "medbay"
+        },
+        {
+            "name": "chemistry"
+        },
+        {
+            "name": "surgery"
+        },
+        {
+            "name": "cryonics"
+        },
+        {
+            "name": "morgue"
+        },
+        {
+            "name": "cmo"
+        },
+        {
+            "name": "psychology"
+        },
+        {
+            "name": "virology"
+        },
+        {
+            "name": "science"
+        },
+        {
+            "name": "rnd"
+        },
+        {
+            "name": "robotics"
+        },
+        {
+            "name": "artifact"
+        },
+        {
+            "name": "anomaly"
+        },
+        {
+            "name": "server"
+        },
+        {
+            "name": "rd"
+        },
+        {
+            "name": "cargo"
+        },
+        {
+            "name": "cargo_bay"
+        },
+        {
+            "name": "qm"
+        },
+        {
+            "name": "salvage"
+        },
+        {
+            "name": "engineering"
+        },
+        {
+            "name": "engine"
+        },
+        {
+            "name": "ame"
+        },
+        {
+            "name": "smes"
+        },
+        {
+            "name": "atmos"
+        },
+        {
+            "name": "ce"
+        },
+        {
+            "name": "grav_gen"
+        },
+        {
+            "name": "telecoms"
+        },
+        {
+            "name": "tech_vault"
+        },
+        {
+            "name": "bar"
+        },
+        {
+            "name": "botany"
+        },
+        {
+            "name": "janitor"
+        },
+        {
+            "name": "library"
+        },
+        {
+            "name": "theater"
+        },
+        {
+            "name": "reporter"
+        },
+        {
+            "name": "dorms"
+        },
+        {
+            "name": "cryosleep"
+        },
+        {
+            "name": "recreation"
+        },
+        {
+            "name": "tool_storage"
+        },
+        {
+            "name": "disposals"
+        },
+        {
+            "name": "arrivals"
+        },
+        {
+            "name": "evac"
+        },
+        {
+            "name": "hall_central"
+        },
+        {
+            "name": "hall_north"
+        },
+        {
+            "name": "hall_south"
+        },
+        {
+            "name": "hall_east"
+        },
+        {
+            "name": "hall_west"
         }
     ]
 }

@@ -1,0 +1,161 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from TauCetiClassic at https://github.com/TauCetiStation/TauCetiClassic/tree/90c8ac555e311e1428cfe6284c6a62b5166d02cf (icons/effects/uristrunes.dmi), composed the same way as in code/game/magic/Uristrunes.dm",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "heaven",
+      "delays": [
+        [
+          1.0,
+          0.4,
+          0.3,
+          0.2,
+          0.6,
+          0.2,
+          0.2,
+          0.2
+        ]
+      ]
+    },
+    {
+      "name": "from_heaven",
+      "delays": [
+        [
+          1.0,
+          0.4,
+          0.3,
+          0.2,
+          0.6,
+          0.2,
+          0.2,
+          0.2
+        ]
+      ]
+    },
+    {
+      "name": "teleport",
+      "delays": [
+        [
+          1.0,
+          0.4,
+          0.3,
+          0.2,
+          0.6,
+          0.2,
+          0.2,
+          0.2
+        ]
+      ]
+    },
+    {
+      "name": "capture",
+      "delays": [
+        [
+          1.0,
+          0.4,
+          0.3,
+          0.2,
+          0.6,
+          0.2,
+          0.2,
+          0.2
+        ]
+      ]
+    },
+    {
+      "name": "beacon",
+      "delays": [
+        [
+          1.0,
+          0.4,
+          0.3,
+          0.2,
+          0.6,
+          0.2,
+          0.2,
+          0.2
+        ]
+      ]
+    },
+    {
+      "name": "future",
+      "delays": [
+        [
+          1.0,
+          0.4,
+          0.3,
+          0.2,
+          0.6,
+          0.2,
+          0.2,
+          0.2
+        ]
+      ]
+    },
+    {
+      "name": "item_teleport",
+      "delays": [
+        [
+          1.0,
+          0.4,
+          0.3,
+          0.2,
+          0.6,
+          0.2,
+          0.2,
+          0.2
+        ]
+      ]
+    },
+    {
+      "name": "wall",
+      "delays": [
+        [
+          1.0,
+          0.4,
+          0.3,
+          0.2,
+          0.6,
+          0.2,
+          0.2,
+          0.2
+        ]
+      ]
+    },
+    {
+      "name": "blood_boil",
+      "delays": [
+        [
+          1.0,
+          0.4,
+          0.3,
+          0.2,
+          0.6,
+          0.2,
+          0.2,
+          0.2
+        ]
+      ]
+    },
+    {
+      "name": "charge_pylons",
+      "delays": [
+        [
+          1.0,
+          0.4,
+          0.3,
+          0.2,
+          0.6,
+          0.2,
+          0.2,
+          0.2
+        ]
+      ]
+    }
+  ]
+}

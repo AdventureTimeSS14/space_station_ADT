@@ -1,0 +1,110 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from TauCetiClassic at https://github.com/TauCetiStation/TauCetiClassic/tree/90c8ac555e311e1428cfe6284c6a62b5166d02cf (icons/effects/blood.dmi, icons/effects/drip.dmi, icons/mob/robots.dmi), recoloured",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "mfloor1"
+    },
+    {
+      "name": "mfloor2"
+    },
+    {
+      "name": "mfloor3"
+    },
+    {
+      "name": "mfloor4"
+    },
+    {
+      "name": "mfloor5"
+    },
+    {
+      "name": "mfloor6"
+    },
+    {
+      "name": "mfloor7"
+    },
+    {
+      "name": "gib1"
+    },
+    {
+      "name": "gib2"
+    },
+    {
+      "name": "gib3"
+    },
+    {
+      "name": "gib4"
+    },
+    {
+      "name": "gib5"
+    },
+    {
+      "name": "gibup1"
+    },
+    {
+      "name": "gibdown1"
+    },
+    {
+      "name": "gibleg"
+    },
+    {
+      "name": "gibarm"
+    },
+    {
+      "name": "gibmid1"
+    },
+    {
+      "name": "gibmid2"
+    },
+    {
+      "name": "gibmid3"
+    },
+    {
+      "name": "gibbearcore"
+    },
+    {
+      "name": "drip1"
+    },
+    {
+      "name": "drip2"
+    },
+    {
+      "name": "drip3"
+    },
+    {
+      "name": "drip4"
+    },
+    {
+      "name": "drip5"
+    },
+    {
+      "name": "robot_gib1"
+    },
+    {
+      "name": "robot_gib2"
+    },
+    {
+      "name": "robot_gib3"
+    },
+    {
+      "name": "robot_gib4"
+    },
+    {
+      "name": "robot_gib5"
+    },
+    {
+      "name": "robot_gib6"
+    },
+    {
+      "name": "robot_gibarm"
+    },
+    {
+      "name": "robot_gibleg"
+    }
+  ]
+}

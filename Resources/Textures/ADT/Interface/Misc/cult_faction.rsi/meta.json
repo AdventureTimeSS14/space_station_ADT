@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from TauCetiClassic at https://github.com/TauCetiStation/TauCetiClassic/tree/90c8ac555e311e1428cfe6284c6a62b5166d02cf (icons/hud/hud.dmi)",
+  "size": {
+    "x": 9,
+    "y": 11
+  },
+  "states": [
+    {
+      "name": "cultist"
+    },
+    {
+      "name": "leader"
+    }
+  ]
+}
