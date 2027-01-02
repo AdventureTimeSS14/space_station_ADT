@@ -25,3 +25,369 @@
   category: construction-category-storage
   placementMode: SnapgridCenter
   objectType: Structure
+
+# region Alt gas utitities
+# region Unary
+- type: construction
+  id: ADTGasVentPumpAlt1
+  hide: true
+  graph: ADTGasUnary
+  startNode: start
+  targetNode: ventpumpAlt1
+  category: construction-category-atmospherics
+  placementMode: AlignAtmosPipeLayers
+  canBuildInImpassable: false
+  conditions:
+  - !type:NoUnstackableInTile
+  alternativePrototypes:
+  - GasVentPump
+  - ADTGasVentPumpAlt1
+  - ADTGasVentPumpAlt2
+
+- type: construction
+  id: ADTGasVentPumpAlt2
+  hide: true
+  graph: ADTGasUnary
+  startNode: start
+  targetNode: ventpumpAlt2
+  category: construction-category-atmospherics
+  placementMode: AlignAtmosPipeLayers
+  canBuildInImpassable: false
+  conditions:
+  - !type:NoUnstackableInTile
+  alternativePrototypes:
+  - GasVentPump
+  - ADTGasVentPumpAlt1
+  - ADTGasVentPumpAlt2
+
+- type: construction
+  id: ADTGasPassiveVentAlt1
+  hide: true
+  graph: ADTGasUnary
+  startNode: start
+  targetNode: passiveventAlt1
+  category: construction-category-atmospherics
+  placementMode: AlignAtmosPipeLayers
+  canBuildInImpassable: false
+  conditions:
+  - !type:NoUnstackableInTile
+  alternativePrototypes:
+  - GasPassiveVent
+  - ADTGasPassiveVentAlt1
+  - ADTGasPassiveVentAlt2
+
+- type: construction
+  id: ADTGasPassiveVentAlt2
+  hide: true
+  graph: ADTGasUnary
+  startNode: start
+  targetNode: passiveventAlt2
+  category: construction-category-atmospherics
+  placementMode: AlignAtmosPipeLayers
+  canBuildInImpassable: false
+  conditions:
+  - !type:NoUnstackableInTile
+  alternativePrototypes:
+  - GasPassiveVent
+  - ADTGasPassiveVentAlt1
+  - ADTGasPassiveVentAlt2
+
+- type: construction
+  id: ADTGasVentScrubberAlt1
+  hide: true
+  graph: ADTGasUnary
+  startNode: start
+  targetNode: ventscrubberAlt1
+  category: construction-category-atmospherics
+  placementMode: AlignAtmosPipeLayers
+  canBuildInImpassable: false
+  conditions:
+  - !type:NoUnstackableInTile
+  alternativePrototypes:
+  - GasVentScrubber
+  - ADTGasVentScrubberAlt1
+  - ADTGasVentScrubberAlt2
+
+- type: construction
+  id: ADTGasVentScrubberAlt2
+  hide: true
+  graph: ADTGasUnary
+  startNode: start
+  targetNode: ventscrubberAlt2
+  category: construction-category-atmospherics
+  placementMode: AlignAtmosPipeLayers
+  canBuildInImpassable: false
+  conditions:
+  - !type:NoUnstackableInTile
+  alternativePrototypes:
+  - GasVentScrubber
+  - ADTGasVentScrubberAlt1
+  - ADTGasVentScrubberAlt2
+
+- type: construction
+  id: ADTGasOutletInjectorAlt1
+  hide: true
+  graph: ADTGasUnary
+  startNode: start
+  targetNode: outletinjectorAlt1
+  category: construction-category-atmospherics
+  placementMode: AlignAtmosPipeLayers
+  canBuildInImpassable: false
+  conditions:
+  - !type:NoUnstackableInTile
+  alternativePrototypes:
+  - GasOutletInjector
+  - ADTGasOutletInjectorAlt1
+  - ADTGasOutletInjectorAlt2
+
+- type: construction
+  id: ADTGasOutletInjectorAlt2
+  hide: true
+  graph: ADTGasUnary
+  startNode: start
+  targetNode: outletinjectorAlt2
+  category: construction-category-atmospherics
+  placementMode: AlignAtmosPipeLayers
+  canBuildInImpassable: false
+  conditions:
+  - !type:NoUnstackableInTile
+  alternativePrototypes:
+  - GasOutletInjector
+  - ADTGasOutletInjectorAlt1
+  - ADTGasOutletInjectorAlt2
+
+# region binary
+
+- type: construction
+  id: ADTGasPortAlt1
+  hide: true
+  graph: ADTGasBinary
+  startNode: start
+  targetNode: portAlt1
+  category: construction-category-atmospherics
+  placementMode: AlignAtmosPipeLayers
+  canBuildInImpassable: false
+  conditions:
+    - !type:NoUnstackableInTile
+  alternativePrototypes:
+  - GasPort
+  - ADTGasPortAlt1
+  - ADTGasPortAlt2
+
+- type: construction
+  id: ADTGasPortAlt2
+  hide: true
+  graph: ADTGasBinary
+  startNode: start
+  targetNode: portAlt2
+  category: construction-category-atmospherics
+  placementMode: AlignAtmosPipeLayers
+  canBuildInImpassable: false
+  conditions:
+    - !type:NoUnstackableInTile
+  alternativePrototypes:
+  - GasPort
+  - ADTGasPortAlt1
+  - ADTGasPortAlt2
+
+- type: construction
+  id: ADTGasDualPortVentPumpAlt1
+  hide: true
+  graph: ADTGasBinary
+  startNode: start
+  targetNode: dualportventpumpAlt1
+  category: construction-category-atmospherics
+  placementMode: AlignAtmosPipeLayers
+  canBuildInImpassable: false
+  conditions:
+    - !type:NoUnstackableInTile
+  alternativePrototypes:
+  - GasDualPortVentPump
+  - ADTGasDualPortVentPumpAlt1
+  - ADTGasDualPortVentPumpAlt2
+
+- type: construction
+  id: ADTGasDualPortVentPumpAlt2
+  hide: true
+  graph: ADTGasBinary
+  startNode: start
+  targetNode: dualportventpumpAlt2
+  category: construction-category-atmospherics
+  placementMode: AlignAtmosPipeLayers
+  canBuildInImpassable: false
+  conditions:
+    - !type:NoUnstackableInTile
+  alternativePrototypes:
+  - GasDualPortVentPump
+  - ADTGasDualPortVentPumpAlt1
+  - ADTGasDualPortVentPumpAlt2
+
+# region trinary
+
+- type: construction
+  id: ADTGasFilterAlt1
+  hide: true
+  graph: ADTGasTrinary
+  startNode: start
+  targetNode: filterAlt1
+  category: construction-category-atmospherics
+  placementMode: AlignAtmosPipeLayers
+  canBuildInImpassable: false
+  mirror: ADTGasFilterFlippedAlt1
+  conditions:
+    - !type:NoUnstackableInTile
+  alternativePrototypes:
+  - GasFilter
+  - ADTGasFilterAlt1
+  - ADTGasFilterAlt2
+
+- type: construction
+  id: ADTGasFilterAlt2
+  hide: true
+  graph: ADTGasTrinary
+  startNode: start
+  targetNode: filterAlt2
+  category: construction-category-atmospherics
+  placementMode: AlignAtmosPipeLayers
+  canBuildInImpassable: false
+  mirror: ADTGasFilterFlippedAlt2
+  conditions:
+    - !type:NoUnstackableInTile
+  alternativePrototypes:
+  - GasFilter
+  - ADTGasFilterAlt1
+  - ADTGasFilterAlt2
+
+- type: construction
+  id: ADTGasFilterFlippedAlt1
+  hide: true
+  graph: ADTGasTrinary
+  startNode: start
+  targetNode: filterflippedAlt1
+  category: construction-category-atmospherics
+  placementMode: AlignAtmosPipeLayers
+  canBuildInImpassable: false
+  mirror: ADTGasFilterAlt1
+  conditions:
+    - !type:NoUnstackableInTile
+  alternativePrototypes:
+  - GasFilterFlipped
+  - ADTGasFilterFlippedAlt1
+  - ADTGasFilterFlippedAlt2
+
+- type: construction
+  id: ADTGasFilterFlippedAlt2
+  hide: true
+  graph: ADTGasTrinary
+  startNode: start
+  targetNode: filterflippedAlt2
+  category: construction-category-atmospherics
+  placementMode: AlignAtmosPipeLayers
+  canBuildInImpassable: false
+  mirror: ADTGasFilterAlt2
+  conditions:
+    - !type:NoUnstackableInTile
+  alternativePrototypes:
+  - GasFilterFlipped
+  - ADTGasFilterFlippedAlt1
+  - ADTGasFilterFlippedAlt2
+
+- type: construction
+  id: ADTGasMixerAlt1
+  hide: true
+  graph: ADTGasTrinary
+  startNode: start
+  targetNode: mixerAlt1
+  category: construction-category-atmospherics
+  placementMode: AlignAtmosPipeLayers
+  canBuildInImpassable: false
+  mirror: ADTGasMixerFlippedAlt1
+  conditions:
+    - !type:NoUnstackableInTile
+  alternativePrototypes:
+  - GasMixer
+  - ADTGasMixerAlt1
+  - ADTGasMixerAlt2
+
+- type: construction
+  id: ADTGasMixerAlt2
+  hide: true
+  graph: ADTGasTrinary
+  startNode: start
+  targetNode: mixerAlt2
+  category: construction-category-atmospherics
+  placementMode: AlignAtmosPipeLayers
+  canBuildInImpassable: false
+  mirror: ADTGasMixerFlippedAlt2
+  conditions:
+    - !type:NoUnstackableInTile
+  alternativePrototypes:
+  - GasMixer
+  - ADTGasMixerAlt1
+  - ADTGasMixerAlt2
+
+- type: construction
+  id: ADTGasMixerFlippedAlt1
+  hide: true
+  graph: ADTGasTrinary
+  startNode: start
+  targetNode: mixerflippedAlt1
+  category: construction-category-atmospherics
+  placementMode: AlignAtmosPipeLayers
+  canBuildInImpassable: false
+  mirror: ADTGasMixerAlt1
+  conditions:
+    - !type:NoUnstackableInTile
+  alternativePrototypes:
+  - GasMixerFlipped
+  - ADTGasMixerFlippedAlt1
+  - ADTGasMixerFlippedAlt2
+
+- type: construction
+  id: ADTGasMixerFlippedAlt2
+  hide: true
+  graph: ADTGasTrinary
+  startNode: start
+  targetNode: mixerflippedAlt2
+  category: construction-category-atmospherics
+  placementMode: AlignAtmosPipeLayers
+  canBuildInImpassable: false
+  mirror: ADTGasMixerAlt2
+  conditions:
+    - !type:NoUnstackableInTile
+  alternativePrototypes:
+  - GasMixerFlipped
+  - ADTGasMixerFlippedAlt1
+  - ADTGasMixerFlippedAlt2
+
+- type: construction
+  id: ADTPressureControlledValveAlt1
+  hide: true
+  graph: ADTGasTrinary
+  startNode: start
+  targetNode: pneumaticvalveAlt1
+  category: construction-category-atmospherics
+  placementMode: AlignAtmosPipeLayers
+  canBuildInImpassable: false
+  conditions:
+    - !type:NoUnstackableInTile
+  alternativePrototypes:
+  - PressureControlledValve
+  - ADTPressureControlledValveAlt1
+  - ADTPressureControlledValveAlt2
+
+- type: construction
+  id: ADTPressureControlledValveAlt2
+  hide: true
+  graph: ADTGasTrinary
+  startNode: start
+  targetNode: pneumaticvalveAlt2
+  category: construction-category-atmospherics
+  placementMode: AlignAtmosPipeLayers
+  canBuildInImpassable: false
+  conditions:
+    - !type:NoUnstackableInTile
+  alternativePrototypes:
+  - PressureControlledValve
+  - ADTPressureControlledValveAlt1
+  - ADTPressureControlledValveAlt2
