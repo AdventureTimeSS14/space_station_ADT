@@ -15,7 +15,7 @@
   id: ADTSyntheticBloodOxygen
   priority: 1
   requiredMixerCategories:
-  - Centrifuge
+  - Stir
   reactants:
     Blood:
       amount: 1
@@ -28,7 +28,7 @@
   id: ADTSyntheticBloodNitrogen
   priority: 1
   requiredMixerCategories:
-  - Centrifuge
+  - Stir
   reactants:
     AmmoniaBlood:
       amount: 1

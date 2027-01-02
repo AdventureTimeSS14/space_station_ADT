@@ -1,0 +1,991 @@
+- type: surgeryGraph
+  id: SurgeryNecrosisArmLeft
+  category: SurgeryCategoryNecrosis
+  kindPart: ArmLeft
+  name: surgery-graph-necrosis-arm-left-name
+  location: surgery-location-arm-left
+  startNode: Attached
+  nodes:
+    - name: Attached
+      label: surgery-node-limb-attached-label
+      edges:
+        - id: Cut
+          label: surgery-edge-limb-cut-label
+          target: Cut
+          conditions:
+            - !type:NecroticLimbCondition
+              organId: ArmLeft
+            - !type:ClothingCondition
+              inverted: true
+              slots: [ jumpsuit, outerClothing ]
+          steps:
+            - name: surgery-edge-limb-cut-label
+              quality: Incision
+              successChance: 0.85
+              duration: 3
+              sound:
+                path: /Audio/ADT/Medical/Surgery/scalpel1.ogg
+              effects:
+                - !type:DamageEffect
+                  damage:
+                    types:
+                      Slash: 3
+                      Bloodloss: 4
+
+    - name: Cut
+      label: surgery-node-limb-cut-label
+      packages:
+        - SurgeryPackageLimbCauterize
+      edges:
+        - id: ClampBleeders
+          label: surgery-edge-limb-clamp-bleeders-label
+          target: BleedersClamped
+          steps:
+            - name: surgery-edge-limb-clamp-bleeders-label
+              quality: Clamping
+              successChance: 0.8
+              duration: 3
+              sound:
+                path: /Audio/ADT/Medical/Surgery/hemostat1.ogg
+              effects:
+                - !type:StopBleedingEffect
+                  popup: surgery-effect-bleeders-clamped
+
+    - name: BleedersClamped
+      label: surgery-node-limb-bleeders-clamped-label
+      packages:
+        - SurgeryPackageLimbCauterize
+      edges:
+        - id: RetractSkin
+          label: surgery-edge-limb-retract-skin-label
+          target: SkinRetracted
+          steps:
+            - name: surgery-edge-limb-retract-skin-label
+              quality: Retraction
+              successChance: 0.8
+              duration: 3
+              sound:
+                path: /Audio/ADT/Medical/Surgery/retractor1.ogg
+              effects:
+                - !type:DamageEffect
+                  damage:
+                    types:
+                      Bloodloss: 1
+
+    - name: SkinRetracted
+      label: surgery-node-limb-skin-retracted-label
+      packages:
+        - SurgeryPackageLimbCauterize
+      edges:
+        - id: FixDeadTissue
+          label: surgery-edge-necrosis-excise-label
+          target: DeadTissueExcised
+          conditions:
+            - !type:NecroticLimbCondition
+              organId: ArmLeft
+          steps:
+            - name: surgery-edge-necrosis-excise-label
+              quality: Incision
+              successChance: 0.85
+              duration: 1.6
+              sound:
+                path: /Audio/ADT/Medical/Surgery/scalpel1.ogg
+              failureEffects:
+                - !type:DamageEffect
+                  damage:
+                    types:
+                      Slash: 3
+
+    - name: DeadTissueExcised
+      label: surgery-node-necrosis-excised-label
+      packages:
+        - SurgeryPackageLimbCauterize
+      edges:
+        - id: TreatNecrosis
+          label: surgery-edge-necrosis-treat-label
+          target: TissueRestored
+          steps:
+            - name: surgery-edge-necrosis-treat-label
+              quality: NecrosisTreatment
+              successChance: 0.85
+              duration: 2.4
+              effects:
+                - !type:ConsumeToolReagentEffect
+                  reagent: ADTMitocholide
+                  amount: 5
+          effects:
+            - !type:ReviveLimbEffect
+              organId: ArmLeft
+
+    - name: TissueRestored
+      label: surgery-node-necrosis-restored-label
+      packages:
+        - SurgeryPackageLimbCauterize
+
+- type: surgeryGraph
+  id: SurgeryNecrosisArmRight
+  category: SurgeryCategoryNecrosis
+  kindPart: ArmRight
+  name: surgery-graph-necrosis-arm-right-name
+  location: surgery-location-arm-right
+  startNode: Attached
+  nodes:
+    - name: Attached
+      label: surgery-node-limb-attached-label
+      edges:
+        - id: Cut
+          label: surgery-edge-limb-cut-label
+          target: Cut
+          conditions:
+            - !type:NecroticLimbCondition
+              organId: ArmRight
+            - !type:ClothingCondition
+              inverted: true
+              slots: [ jumpsuit, outerClothing ]
+          steps:
+            - name: surgery-edge-limb-cut-label
+              quality: Incision
+              successChance: 0.85
+              duration: 3
+              sound:
+                path: /Audio/ADT/Medical/Surgery/scalpel1.ogg
+              effects:
+                - !type:DamageEffect
+                  damage:
+                    types:
+                      Slash: 3
+                      Bloodloss: 4
+
+    - name: Cut
+      label: surgery-node-limb-cut-label
+      packages:
+        - SurgeryPackageLimbCauterize
+      edges:
+        - id: ClampBleeders
+          label: surgery-edge-limb-clamp-bleeders-label
+          target: BleedersClamped
+          steps:
+            - name: surgery-edge-limb-clamp-bleeders-label
+              quality: Clamping
+              successChance: 0.8
+              duration: 3
+              sound:
+                path: /Audio/ADT/Medical/Surgery/hemostat1.ogg
+              effects:
+                - !type:StopBleedingEffect
+                  popup: surgery-effect-bleeders-clamped
+
+    - name: BleedersClamped
+      label: surgery-node-limb-bleeders-clamped-label
+      packages:
+        - SurgeryPackageLimbCauterize
+      edges:
+        - id: RetractSkin
+          label: surgery-edge-limb-retract-skin-label
+          target: SkinRetracted
+          steps:
+            - name: surgery-edge-limb-retract-skin-label
+              quality: Retraction
+              successChance: 0.8
+              duration: 3
+              sound:
+                path: /Audio/ADT/Medical/Surgery/retractor1.ogg
+              effects:
+                - !type:DamageEffect
+                  damage:
+                    types:
+                      Bloodloss: 1
+
+    - name: SkinRetracted
+      label: surgery-node-limb-skin-retracted-label
+      packages:
+        - SurgeryPackageLimbCauterize
+      edges:
+        - id: FixDeadTissue
+          label: surgery-edge-necrosis-excise-label
+          target: DeadTissueExcised
+          conditions:
+            - !type:NecroticLimbCondition
+              organId: ArmRight
+          steps:
+            - name: surgery-edge-necrosis-excise-label
+              quality: Incision
+              successChance: 0.85
+              duration: 1.6
+              sound:
+                path: /Audio/ADT/Medical/Surgery/scalpel1.ogg
+              failureEffects:
+                - !type:DamageEffect
+                  damage:
+                    types:
+                      Slash: 3
+
+    - name: DeadTissueExcised
+      label: surgery-node-necrosis-excised-label
+      packages:
+        - SurgeryPackageLimbCauterize
+      edges:
+        - id: TreatNecrosis
+          label: surgery-edge-necrosis-treat-label
+          target: TissueRestored
+          steps:
+            - name: surgery-edge-necrosis-treat-label
+              quality: NecrosisTreatment
+              successChance: 0.85
+              duration: 2.4
+              effects:
+                - !type:ConsumeToolReagentEffect
+                  reagent: ADTMitocholide
+                  amount: 5
+          effects:
+            - !type:ReviveLimbEffect
+              organId: ArmRight
+
+    - name: TissueRestored
+      label: surgery-node-necrosis-restored-label
+      packages:
+        - SurgeryPackageLimbCauterize
+
+- type: surgeryGraph
+  id: SurgeryNecrosisHandLeft
+  category: SurgeryCategoryNecrosis
+  kindPart: HandLeft
+  name: surgery-graph-necrosis-hand-left-name
+  location: surgery-location-hand-left
+  startNode: Attached
+  nodes:
+    - name: Attached
+      label: surgery-node-limb-attached-label
+      edges:
+        - id: Cut
+          label: surgery-edge-limb-cut-label
+          target: Cut
+          conditions:
+            - !type:NecroticLimbCondition
+              organId: HandLeft
+            - !type:ClothingCondition
+              inverted: true
+              slots: [ gloves ]
+          steps:
+            - name: surgery-edge-limb-cut-label
+              quality: Incision
+              successChance: 0.85
+              duration: 3
+              sound:
+                path: /Audio/ADT/Medical/Surgery/scalpel1.ogg
+              effects:
+                - !type:DamageEffect
+                  damage:
+                    types:
+                      Slash: 3
+                      Bloodloss: 4
+
+    - name: Cut
+      label: surgery-node-limb-cut-label
+      packages:
+        - SurgeryPackageLimbCauterize
+      edges:
+        - id: ClampBleeders
+          label: surgery-edge-limb-clamp-bleeders-label
+          target: BleedersClamped
+          steps:
+            - name: surgery-edge-limb-clamp-bleeders-label
+              quality: Clamping
+              successChance: 0.8
+              duration: 3
+              sound:
+                path: /Audio/ADT/Medical/Surgery/hemostat1.ogg
+              effects:
+                - !type:StopBleedingEffect
+                  popup: surgery-effect-bleeders-clamped
+
+    - name: BleedersClamped
+      label: surgery-node-limb-bleeders-clamped-label
+      packages:
+        - SurgeryPackageLimbCauterize
+      edges:
+        - id: RetractSkin
+          label: surgery-edge-limb-retract-skin-label
+          target: SkinRetracted
+          steps:
+            - name: surgery-edge-limb-retract-skin-label
+              quality: Retraction
+              successChance: 0.8
+              duration: 3
+              sound:
+                path: /Audio/ADT/Medical/Surgery/retractor1.ogg
+              effects:
+                - !type:DamageEffect
+                  damage:
+                    types:
+                      Bloodloss: 1
+
+    - name: SkinRetracted
+      label: surgery-node-limb-skin-retracted-label
+      packages:
+        - SurgeryPackageLimbCauterize
+      edges:
+        - id: FixDeadTissue
+          label: surgery-edge-necrosis-excise-label
+          target: DeadTissueExcised
+          conditions:
+            - !type:NecroticLimbCondition
+              organId: HandLeft
+          steps:
+            - name: surgery-edge-necrosis-excise-label
+              quality: Incision
+              successChance: 0.85
+              duration: 1.6
+              sound:
+                path: /Audio/ADT/Medical/Surgery/scalpel1.ogg
+              failureEffects:
+                - !type:DamageEffect
+                  damage:
+                    types:
+                      Slash: 3
+
+    - name: DeadTissueExcised
+      label: surgery-node-necrosis-excised-label
+      packages:
+        - SurgeryPackageLimbCauterize
+      edges:
+        - id: TreatNecrosis
+          label: surgery-edge-necrosis-treat-label
+          target: TissueRestored
+          steps:
+            - name: surgery-edge-necrosis-treat-label
+              quality: NecrosisTreatment
+              successChance: 0.85
+              duration: 2.4
+              effects:
+                - !type:ConsumeToolReagentEffect
+                  reagent: ADTMitocholide
+                  amount: 5
+          effects:
+            - !type:ReviveLimbEffect
+              organId: HandLeft
+
+    - name: TissueRestored
+      label: surgery-node-necrosis-restored-label
+      packages:
+        - SurgeryPackageLimbCauterize
+
+- type: surgeryGraph
+  id: SurgeryNecrosisHandRight
+  category: SurgeryCategoryNecrosis
+  kindPart: HandRight
+  name: surgery-graph-necrosis-hand-right-name
+  location: surgery-location-hand-right
+  startNode: Attached
+  nodes:
+    - name: Attached
+      label: surgery-node-limb-attached-label
+      edges:
+        - id: Cut
+          label: surgery-edge-limb-cut-label
+          target: Cut
+          conditions:
+            - !type:NecroticLimbCondition
+              organId: HandRight
+            - !type:ClothingCondition
+              inverted: true
+              slots: [ gloves ]
+          steps:
+            - name: surgery-edge-limb-cut-label
+              quality: Incision
+              successChance: 0.85
+              duration: 3
+              sound:
+                path: /Audio/ADT/Medical/Surgery/scalpel1.ogg
+              effects:
+                - !type:DamageEffect
+                  damage:
+                    types:
+                      Slash: 3
+                      Bloodloss: 4
+
+    - name: Cut
+      label: surgery-node-limb-cut-label
+      packages:
+        - SurgeryPackageLimbCauterize
+      edges:
+        - id: ClampBleeders
+          label: surgery-edge-limb-clamp-bleeders-label
+          target: BleedersClamped
+          steps:
+            - name: surgery-edge-limb-clamp-bleeders-label
+              quality: Clamping
+              successChance: 0.8
+              duration: 3
+              sound:
+                path: /Audio/ADT/Medical/Surgery/hemostat1.ogg
+              effects:
+                - !type:StopBleedingEffect
+                  popup: surgery-effect-bleeders-clamped
+
+    - name: BleedersClamped
+      label: surgery-node-limb-bleeders-clamped-label
+      packages:
+        - SurgeryPackageLimbCauterize
+      edges:
+        - id: RetractSkin
+          label: surgery-edge-limb-retract-skin-label
+          target: SkinRetracted
+          steps:
+            - name: surgery-edge-limb-retract-skin-label
+              quality: Retraction
+              successChance: 0.8
+              duration: 3
+              sound:
+                path: /Audio/ADT/Medical/Surgery/retractor1.ogg
+              effects:
+                - !type:DamageEffect
+                  damage:
+                    types:
+                      Bloodloss: 1
+
+    - name: SkinRetracted
+      label: surgery-node-limb-skin-retracted-label
+      packages:
+        - SurgeryPackageLimbCauterize
+      edges:
+        - id: FixDeadTissue
+          label: surgery-edge-necrosis-excise-label
+          target: DeadTissueExcised
+          conditions:
+            - !type:NecroticLimbCondition
+              organId: HandRight
+          steps:
+            - name: surgery-edge-necrosis-excise-label
+              quality: Incision
+              successChance: 0.85
+              duration: 1.6
+              sound:
+                path: /Audio/ADT/Medical/Surgery/scalpel1.ogg
+              failureEffects:
+                - !type:DamageEffect
+                  damage:
+                    types:
+                      Slash: 3
+
+    - name: DeadTissueExcised
+      label: surgery-node-necrosis-excised-label
+      packages:
+        - SurgeryPackageLimbCauterize
+      edges:
+        - id: TreatNecrosis
+          label: surgery-edge-necrosis-treat-label
+          target: TissueRestored
+          steps:
+            - name: surgery-edge-necrosis-treat-label
+              quality: NecrosisTreatment
+              successChance: 0.85
+              duration: 2.4
+              effects:
+                - !type:ConsumeToolReagentEffect
+                  reagent: ADTMitocholide
+                  amount: 5
+          effects:
+            - !type:ReviveLimbEffect
+              organId: HandRight
+
+    - name: TissueRestored
+      label: surgery-node-necrosis-restored-label
+      packages:
+        - SurgeryPackageLimbCauterize
+
+- type: surgeryGraph
+  id: SurgeryNecrosisLegLeft
+  category: SurgeryCategoryNecrosis
+  kindPart: LegLeft
+  name: surgery-graph-necrosis-leg-left-name
+  location: surgery-location-leg-left
+  startNode: Attached
+  nodes:
+    - name: Attached
+      label: surgery-node-limb-attached-label
+      edges:
+        - id: Cut
+          label: surgery-edge-limb-cut-label
+          target: Cut
+          conditions:
+            - !type:NecroticLimbCondition
+              organId: LegLeft
+            - !type:ClothingCondition
+              inverted: true
+              slots: [ jumpsuit, outerClothing ]
+          steps:
+            - name: surgery-edge-limb-cut-label
+              quality: Incision
+              successChance: 0.85
+              duration: 3
+              sound:
+                path: /Audio/ADT/Medical/Surgery/scalpel1.ogg
+              effects:
+                - !type:DamageEffect
+                  damage:
+                    types:
+                      Slash: 3
+                      Bloodloss: 4
+
+    - name: Cut
+      label: surgery-node-limb-cut-label
+      packages:
+        - SurgeryPackageLimbCauterize
+      edges:
+        - id: ClampBleeders
+          label: surgery-edge-limb-clamp-bleeders-label
+          target: BleedersClamped
+          steps:
+            - name: surgery-edge-limb-clamp-bleeders-label
+              quality: Clamping
+              successChance: 0.8
+              duration: 3
+              sound:
+                path: /Audio/ADT/Medical/Surgery/hemostat1.ogg
+              effects:
+                - !type:StopBleedingEffect
+                  popup: surgery-effect-bleeders-clamped
+
+    - name: BleedersClamped
+      label: surgery-node-limb-bleeders-clamped-label
+      packages:
+        - SurgeryPackageLimbCauterize
+      edges:
+        - id: RetractSkin
+          label: surgery-edge-limb-retract-skin-label
+          target: SkinRetracted
+          steps:
+            - name: surgery-edge-limb-retract-skin-label
+              quality: Retraction
+              successChance: 0.8
+              duration: 3
+              sound:
+                path: /Audio/ADT/Medical/Surgery/retractor1.ogg
+              effects:
+                - !type:DamageEffect
+                  damage:
+                    types:
+                      Bloodloss: 1
+
+    - name: SkinRetracted
+      label: surgery-node-limb-skin-retracted-label
+      packages:
+        - SurgeryPackageLimbCauterize
+      edges:
+        - id: FixDeadTissue
+          label: surgery-edge-necrosis-excise-label
+          target: DeadTissueExcised
+          conditions:
+            - !type:NecroticLimbCondition
+              organId: LegLeft
+          steps:
+            - name: surgery-edge-necrosis-excise-label
+              quality: Incision
+              successChance: 0.85
+              duration: 1.6
+              sound:
+                path: /Audio/ADT/Medical/Surgery/scalpel1.ogg
+              failureEffects:
+                - !type:DamageEffect
+                  damage:
+                    types:
+                      Slash: 3
+
+    - name: DeadTissueExcised
+      label: surgery-node-necrosis-excised-label
+      packages:
+        - SurgeryPackageLimbCauterize
+      edges:
+        - id: TreatNecrosis
+          label: surgery-edge-necrosis-treat-label
+          target: TissueRestored
+          steps:
+            - name: surgery-edge-necrosis-treat-label
+              quality: NecrosisTreatment
+              successChance: 0.85
+              duration: 2.4
+              effects:
+                - !type:ConsumeToolReagentEffect
+                  reagent: ADTMitocholide
+                  amount: 5
+          effects:
+            - !type:ReviveLimbEffect
+              organId: LegLeft
+
+    - name: TissueRestored
+      label: surgery-node-necrosis-restored-label
+      packages:
+        - SurgeryPackageLimbCauterize
+
+- type: surgeryGraph
+  id: SurgeryNecrosisLegRight
+  category: SurgeryCategoryNecrosis
+  kindPart: LegRight
+  name: surgery-graph-necrosis-leg-right-name
+  location: surgery-location-leg-right
+  startNode: Attached
+  nodes:
+    - name: Attached
+      label: surgery-node-limb-attached-label
+      edges:
+        - id: Cut
+          label: surgery-edge-limb-cut-label
+          target: Cut
+          conditions:
+            - !type:NecroticLimbCondition
+              organId: LegRight
+            - !type:ClothingCondition
+              inverted: true
+              slots: [ jumpsuit, outerClothing ]
+          steps:
+            - name: surgery-edge-limb-cut-label
+              quality: Incision
+              successChance: 0.85
+              duration: 3
+              sound:
+                path: /Audio/ADT/Medical/Surgery/scalpel1.ogg
+              effects:
+                - !type:DamageEffect
+                  damage:
+                    types:
+                      Slash: 3
+                      Bloodloss: 4
+
+    - name: Cut
+      label: surgery-node-limb-cut-label
+      packages:
+        - SurgeryPackageLimbCauterize
+      edges:
+        - id: ClampBleeders
+          label: surgery-edge-limb-clamp-bleeders-label
+          target: BleedersClamped
+          steps:
+            - name: surgery-edge-limb-clamp-bleeders-label
+              quality: Clamping
+              successChance: 0.8
+              duration: 3
+              sound:
+                path: /Audio/ADT/Medical/Surgery/hemostat1.ogg
+              effects:
+                - !type:StopBleedingEffect
+                  popup: surgery-effect-bleeders-clamped
+
+    - name: BleedersClamped
+      label: surgery-node-limb-bleeders-clamped-label
+      packages:
+        - SurgeryPackageLimbCauterize
+      edges:
+        - id: RetractSkin
+          label: surgery-edge-limb-retract-skin-label
+          target: SkinRetracted
+          steps:
+            - name: surgery-edge-limb-retract-skin-label
+              quality: Retraction
+              successChance: 0.8
+              duration: 3
+              sound:
+                path: /Audio/ADT/Medical/Surgery/retractor1.ogg
+              effects:
+                - !type:DamageEffect
+                  damage:
+                    types:
+                      Bloodloss: 1
+
+    - name: SkinRetracted
+      label: surgery-node-limb-skin-retracted-label
+      packages:
+        - SurgeryPackageLimbCauterize
+      edges:
+        - id: FixDeadTissue
+          label: surgery-edge-necrosis-excise-label
+          target: DeadTissueExcised
+          conditions:
+            - !type:NecroticLimbCondition
+              organId: LegRight
+          steps:
+            - name: surgery-edge-necrosis-excise-label
+              quality: Incision
+              successChance: 0.85
+              duration: 1.6
+              sound:
+                path: /Audio/ADT/Medical/Surgery/scalpel1.ogg
+              failureEffects:
+                - !type:DamageEffect
+                  damage:
+                    types:
+                      Slash: 3
+
+    - name: DeadTissueExcised
+      label: surgery-node-necrosis-excised-label
+      packages:
+        - SurgeryPackageLimbCauterize
+      edges:
+        - id: TreatNecrosis
+          label: surgery-edge-necrosis-treat-label
+          target: TissueRestored
+          steps:
+            - name: surgery-edge-necrosis-treat-label
+              quality: NecrosisTreatment
+              successChance: 0.85
+              duration: 2.4
+              effects:
+                - !type:ConsumeToolReagentEffect
+                  reagent: ADTMitocholide
+                  amount: 5
+          effects:
+            - !type:ReviveLimbEffect
+              organId: LegRight
+
+    - name: TissueRestored
+      label: surgery-node-necrosis-restored-label
+      packages:
+        - SurgeryPackageLimbCauterize
+
+- type: surgeryGraph
+  id: SurgeryNecrosisFootLeft
+  category: SurgeryCategoryNecrosis
+  kindPart: FootLeft
+  name: surgery-graph-necrosis-foot-left-name
+  location: surgery-location-foot-left
+  startNode: Attached
+  nodes:
+    - name: Attached
+      label: surgery-node-limb-attached-label
+      edges:
+        - id: Cut
+          label: surgery-edge-limb-cut-label
+          target: Cut
+          conditions:
+            - !type:NecroticLimbCondition
+              organId: FootLeft
+            - !type:ClothingCondition
+              inverted: true
+              slots: [ shoes, socks ]
+          steps:
+            - name: surgery-edge-limb-cut-label
+              quality: Incision
+              successChance: 0.85
+              duration: 3
+              sound:
+                path: /Audio/ADT/Medical/Surgery/scalpel1.ogg
+              effects:
+                - !type:DamageEffect
+                  damage:
+                    types:
+                      Slash: 3
+                      Bloodloss: 4
+
+    - name: Cut
+      label: surgery-node-limb-cut-label
+      packages:
+        - SurgeryPackageLimbCauterize
+      edges:
+        - id: ClampBleeders
+          label: surgery-edge-limb-clamp-bleeders-label
+          target: BleedersClamped
+          steps:
+            - name: surgery-edge-limb-clamp-bleeders-label
+              quality: Clamping
+              successChance: 0.8
+              duration: 3
+              sound:
+                path: /Audio/ADT/Medical/Surgery/hemostat1.ogg
+              effects:
+                - !type:StopBleedingEffect
+                  popup: surgery-effect-bleeders-clamped
+
+    - name: BleedersClamped
+      label: surgery-node-limb-bleeders-clamped-label
+      packages:
+        - SurgeryPackageLimbCauterize
+      edges:
+        - id: RetractSkin
+          label: surgery-edge-limb-retract-skin-label
+          target: SkinRetracted
+          steps:
+            - name: surgery-edge-limb-retract-skin-label
+              quality: Retraction
+              successChance: 0.8
+              duration: 3
+              sound:
+                path: /Audio/ADT/Medical/Surgery/retractor1.ogg
+              effects:
+                - !type:DamageEffect
+                  damage:
+                    types:
+                      Bloodloss: 1
+
+    - name: SkinRetracted
+      label: surgery-node-limb-skin-retracted-label
+      packages:
+        - SurgeryPackageLimbCauterize
+      edges:
+        - id: FixDeadTissue
+          label: surgery-edge-necrosis-excise-label
+          target: DeadTissueExcised
+          conditions:
+            - !type:NecroticLimbCondition
+              organId: FootLeft
+          steps:
+            - name: surgery-edge-necrosis-excise-label
+              quality: Incision
+              successChance: 0.85
+              duration: 1.6
+              sound:
+                path: /Audio/ADT/Medical/Surgery/scalpel1.ogg
+              failureEffects:
+                - !type:DamageEffect
+                  damage:
+                    types:
+                      Slash: 3
+
+    - name: DeadTissueExcised
+      label: surgery-node-necrosis-excised-label
+      packages:
+        - SurgeryPackageLimbCauterize
+      edges:
+        - id: TreatNecrosis
+          label: surgery-edge-necrosis-treat-label
+          target: TissueRestored
+          steps:
+            - name: surgery-edge-necrosis-treat-label
+              quality: NecrosisTreatment
+              successChance: 0.85
+              duration: 2.4
+              effects:
+                - !type:ConsumeToolReagentEffect
+                  reagent: ADTMitocholide
+                  amount: 5
+          effects:
+            - !type:ReviveLimbEffect
+              organId: FootLeft
+
+    - name: TissueRestored
+      label: surgery-node-necrosis-restored-label
+      packages:
+        - SurgeryPackageLimbCauterize
+
+- type: surgeryGraph
+  id: SurgeryNecrosisFootRight
+  category: SurgeryCategoryNecrosis
+  kindPart: FootRight
+  name: surgery-graph-necrosis-foot-right-name
+  location: surgery-location-foot-right
+  startNode: Attached
+  nodes:
+    - name: Attached
+      label: surgery-node-limb-attached-label
+      edges:
+        - id: Cut
+          label: surgery-edge-limb-cut-label
+          target: Cut
+          conditions:
+            - !type:NecroticLimbCondition
+              organId: FootRight
+            - !type:ClothingCondition
+              inverted: true
+              slots: [ shoes, socks ]
+          steps:
+            - name: surgery-edge-limb-cut-label
+              quality: Incision
+              successChance: 0.85
+              duration: 3
+              sound:
+                path: /Audio/ADT/Medical/Surgery/scalpel1.ogg
+              effects:
+                - !type:DamageEffect
+                  damage:
+                    types:
+                      Slash: 3
+                      Bloodloss: 4
+
+    - name: Cut
+      label: surgery-node-limb-cut-label
+      packages:
+        - SurgeryPackageLimbCauterize
+      edges:
+        - id: ClampBleeders
+          label: surgery-edge-limb-clamp-bleeders-label
+          target: BleedersClamped
+          steps:
+            - name: surgery-edge-limb-clamp-bleeders-label
+              quality: Clamping
+              successChance: 0.8
+              duration: 3
+              sound:
+                path: /Audio/ADT/Medical/Surgery/hemostat1.ogg
+              effects:
+                - !type:StopBleedingEffect
+                  popup: surgery-effect-bleeders-clamped
+
+    - name: BleedersClamped
+      label: surgery-node-limb-bleeders-clamped-label
+      packages:
+        - SurgeryPackageLimbCauterize
+      edges:
+        - id: RetractSkin
+          label: surgery-edge-limb-retract-skin-label
+          target: SkinRetracted
+          steps:
+            - name: surgery-edge-limb-retract-skin-label
+              quality: Retraction
+              successChance: 0.8
+              duration: 3
+              sound:
+                path: /Audio/ADT/Medical/Surgery/retractor1.ogg
+              effects:
+                - !type:DamageEffect
+                  damage:
+                    types:
+                      Bloodloss: 1
+
+    - name: SkinRetracted
+      label: surgery-node-limb-skin-retracted-label
+      packages:
+        - SurgeryPackageLimbCauterize
+      edges:
+        - id: FixDeadTissue
+          label: surgery-edge-necrosis-excise-label
+          target: DeadTissueExcised
+          conditions:
+            - !type:NecroticLimbCondition
+              organId: FootRight
+          steps:
+            - name: surgery-edge-necrosis-excise-label
+              quality: Incision
+              successChance: 0.85
+              duration: 1.6
+              sound:
+                path: /Audio/ADT/Medical/Surgery/scalpel1.ogg
+              failureEffects:
+                - !type:DamageEffect
+                  damage:
+                    types:
+                      Slash: 3
+
+    - name: DeadTissueExcised
+      label: surgery-node-necrosis-excised-label
+      packages:
+        - SurgeryPackageLimbCauterize
+      edges:
+        - id: TreatNecrosis
+          label: surgery-edge-necrosis-treat-label
+          target: TissueRestored
+          steps:
+            - name: surgery-edge-necrosis-treat-label
+              quality: NecrosisTreatment
+              successChance: 0.85
+              duration: 2.4
+              effects:
+                - !type:ConsumeToolReagentEffect
+                  reagent: ADTMitocholide
+                  amount: 5
+          effects:
+            - !type:ReviveLimbEffect
+              organId: FootRight
+
+    - name: TissueRestored
+      label: surgery-node-necrosis-restored-label
+      packages:
+        - SurgeryPackageLimbCauterize

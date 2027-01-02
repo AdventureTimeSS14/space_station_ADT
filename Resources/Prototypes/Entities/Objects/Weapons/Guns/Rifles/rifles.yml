@@ -128,9 +128,9 @@
           - ADTAttachmentAntiLyingWarrior
   - type: AttachableHolderVisuals
     offsets:
-      rmc-aslot-underbarrel: 0.25, -0.125
+      rmc-aslot-underbarrel: 0.25, 0
       rmc-aslot-rail: 0, 0
-      rmc-aslot-barrel: 0.96875, 0
+      rmc-aslot-barrel: 0.96875, 0.0625
 # ADT-tweak end
   - type: ContainerContainer
     containers:

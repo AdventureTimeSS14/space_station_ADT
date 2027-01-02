@@ -1,7 +1,10 @@
 using System.Linq;
 using Content.Shared.ADT.Surgery.Components;
 using Content.Shared.ADT.Surgery.Prototypes;
+using Content.Shared.Chemistry.EntitySystems;
+using Content.Shared.Chemistry.Reagent;
 using Content.Shared.Examine;
+using Content.Shared.FixedPoint;
 using Content.Shared.Item.ItemToggle;
 using Content.Shared.Nutrition.Components;
 using Content.Shared.Temperature;
@@ -17,6 +20,7 @@ public sealed class SurgeryToolQualitySystem : EntitySystem
     [Dependency] private SharedToolSystem _tool = default!;
     [Dependency] private EntityWhitelistSystem _whitelist = default!;
     [Dependency] private ItemToggleSystem _toggle = default!;
+    [Dependency] private SharedSolutionContainerSystem _solution = default!;
 
     public override void Initialize()
     {
@@ -113,6 +117,31 @@ public sealed class SurgeryToolQualitySystem : EntitySystem
                 return false;
         }
 
+        if (entry.Reagent is { } reagent && GetReagentQuantity(item, reagent) < entry.ReagentAmount)
+            return false;
+
         return true;
+    }
+
+    public FixedPoint2 GetReagentQuantity(EntityUid item, ProtoId<ReagentPrototype> reagent)
+    {
+        var total = FixedPoint2.Zero;
+        foreach (var (_, solution) in _solution.EnumerateSolutions(item))
+        {
+            total += solution.Comp.Solution.GetTotalPrototypeQuantity(reagent);
+        }
+
+        return total;
+    }
+
+    public void ConsumeReagent(EntityUid item, ProtoId<ReagentPrototype> reagent, FixedPoint2 amount)
+    {
+        foreach (var (_, solution) in _solution.EnumerateSolutions(item))
+        {
+            if (amount <= FixedPoint2.Zero)
+                return;
+
+            amount -= _solution.RemoveReagent(solution, reagent.Id, amount);
+        }
     }
 }

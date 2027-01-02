@@ -1,5 +1,6 @@
 using Content.Shared.ADT.Body.OrganGrant;
 using Content.Shared.Body;
+using Content.Shared.Traits.Assorted;
 using Robust.Shared.Prototypes;
 
 namespace Content.Server.ADT.Body;
@@ -30,7 +31,7 @@ public sealed class OrganGrantComponentsSystem : EntitySystem
                 tracker.Sources[name] = sources;
             }
 
-            if (sources.Count == 0 && !HasComp(body, entry.Component.GetType()))
+            if (sources.Count == 0 && !HasComp(body, entry.Component.GetType()) && !IsSuppressed(body, entry))
             {
                 EntityManager.AddComponents(body, new ComponentRegistry { { name, entry } });
                 tracker.Owned.Add(name);
@@ -38,6 +39,21 @@ public sealed class OrganGrantComponentsSystem : EntitySystem
 
             sources.Add(ent.Owner);
         }
+    }
+
+    private bool IsSuppressed(EntityUid body, EntityPrototype.ComponentRegistryEntry entry)
+    {
+        if (!TryComp<AccentlessComponent>(body, out var accentless))
+            return false;
+
+        var type = entry.Component.GetType();
+        foreach (var removed in accentless.RemovedAccents.Values)
+        {
+            if (removed.Component.GetType() == type)
+                return true;
+        }
+
+        return false;
     }
 
     private void OnRemoved(Entity<OrganGrantComponentsComponent> ent, ref OrganGotRemovedEvent args)

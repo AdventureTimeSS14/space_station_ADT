@@ -8,6 +8,9 @@ public sealed partial class LimbLossComponent : Component
 {
     [DataField, AutoNetworkedField]
     public LimbParts Missing;
+
+    [DataField, AutoNetworkedField]
+    public LimbParts Disabled;
 }
 
 [Flags, Serializable, NetSerializable]

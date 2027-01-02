@@ -1,3 +1,4 @@
+using System.Linq;
 using Content.Client.ADT.Drawing.Canvas;
 using Content.Client.ADT.Drawing.Sync;
 using Content.Client.ADT.Drawing.UI;
@@ -19,8 +20,10 @@ public sealed class CanvasEaselBoundUserInterface : BoundUserInterface
     private CanvasSubmitWindow? _submit;
     private CanvasEaselBoundUserInterfaceState? _state;
     private CanvasDocument? _submitDocument;
+    private CanvasDocument? _finishDocument;
     private (string Title, string Description)? _pendingSubmit;
     private (string Title, string Description)? _flushSubmit;
+    private bool _finishing;
     private bool _disposing;
 
     public CanvasEaselBoundUserInterface(EntityUid owner, Enum uiKey) : base(owner, uiKey)
@@ -86,7 +89,7 @@ public sealed class CanvasEaselBoundUserInterface : BoundUserInterface
         if (_drawing == null)
         {
             _drawing = new DrawingWindow(session.Document, false);
-            _drawing.FinishPressed += () => SendMessage(new CanvasEaselCloseSessionMessage());
+            _drawing.FinishPressed += OnFinishPressed;
             _drawing.SubmitPressed += OpenSubmit;
             _drawing.OnClose += OnDrawingClosed;
             _drawing.Canvas.Collaboration = session.Collaboration;
@@ -134,6 +137,42 @@ public sealed class CanvasEaselBoundUserInterface : BoundUserInterface
         SendMessage(new CanvasEaselLeaveMessage());
     }
 
+    private void OnFinishPressed()
+    {
+        ClearPendingSubmit();
+
+        if (_session is not { Error: null } session)
+        {
+            SendMessage(new CanvasEaselCloseSessionMessage());
+            return;
+        }
+
+        _finishing = true;
+        _sync.RequestFlush(session.Painting);
+        RefreshSession();
+    }
+
+    private void FinishWhenSaved(CanvasSyncSession session)
+    {
+        if (!session.Document.HasPendingBase)
+        {
+            OnBaseSettled();
+            return;
+        }
+
+        if (_finishDocument != null)
+            return;
+
+        _finishDocument = session.Document;
+        _finishDocument.BaseSettled += OnBaseSettled;
+    }
+
+    private void OnBaseSettled()
+    {
+        ClearPendingSubmit();
+        SendMessage(new CanvasEaselCloseSessionMessage());
+    }
+
     private void OpenSubmit()
     {
         if (_submit != null)
@@ -167,7 +206,16 @@ public sealed class CanvasEaselBoundUserInterface : BoundUserInterface
 
     private void OnFlushReady(CanvasSyncSession session)
     {
-        if (session != _session || _flushSubmit is not { } submit)
+        if (session != _session)
+            return;
+
+        if (_finishing)
+        {
+            FinishWhenSaved(session);
+            return;
+        }
+
+        if (_flushSubmit is not { } submit)
             return;
 
         _flushSubmit = null;
@@ -214,12 +262,17 @@ public sealed class CanvasEaselBoundUserInterface : BoundUserInterface
         if (_submitDocument != null)
             _submitDocument.WorkSettled -= OnWorkSettled;
 
-        if (_flushSubmit != null && _session != null)
+        if (_finishDocument != null)
+            _finishDocument.BaseSettled -= OnBaseSettled;
+
+        if ((_flushSubmit != null || _finishing) && _session != null)
             _sync.CancelFlush(_session.Painting);
 
         _submitDocument = null;
+        _finishDocument = null;
         _pendingSubmit = null;
         _flushSubmit = null;
+        _finishing = false;
     }
 
     private void OnLayerSyncFailed(CanvasSyncSession session, string message)
@@ -249,6 +302,12 @@ public sealed class CanvasEaselBoundUserInterface : BoundUserInterface
 
         if (session.Error != null)
         {
+            if (_finishing)
+            {
+                ClearPendingSubmit();
+                SendMessage(new CanvasEaselCloseSessionMessage());
+            }
+
             _drawing.SetSessionStatus(Loc.GetString(session.Error), true);
             return;
         }
@@ -262,15 +321,27 @@ public sealed class CanvasEaselBoundUserInterface : BoundUserInterface
             return;
         }
 
+        if (_finishing)
+        {
+            _drawing.SetSessionStatus(Loc.GetString("adt-canvas-session-finishing"), true);
+            return;
+        }
+
+        if (state == null || state.Participants.All(p => p.User != _player.LocalSession?.UserId))
+        {
+            _drawing.SetSessionStatus(Loc.GetString("adt-canvas-session-connecting"), true);
+            return;
+        }
+
         if (session.Flushing && role != CanvasRole.Host)
         {
-            _drawing.SetSessionStatus(Loc.GetString("adt-canvas-session-flushing", ("name", state?.HostName ?? "?")), true);
+            _drawing.SetSessionStatus(Loc.GetString("adt-canvas-session-flushing", ("name", state.HostName ?? "?")), true);
             return;
         }
 
         if (role == CanvasRole.Viewer)
         {
-            _drawing.SetSessionStatus(Loc.GetString("adt-canvas-session-viewer", ("name", state?.HostName ?? "?")), true);
+            _drawing.SetSessionStatus(Loc.GetString("adt-canvas-session-viewer", ("name", state.HostName ?? "?")), true);
             return;
         }
 

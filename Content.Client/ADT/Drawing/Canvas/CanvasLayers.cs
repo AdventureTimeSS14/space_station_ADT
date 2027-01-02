@@ -139,14 +139,6 @@ public sealed class CanvasLayer : IDisposable
         Synced[index] = Surface.TileRevision(index);
     }
 
-    public void MarkAllSynced()
-    {
-        for (var i = 0; i < Synced.Length; i++)
-        {
-            MarkSynced(i);
-        }
-    }
-
     public void Dispose()
     {
         Surface.Dispose();
@@ -363,9 +355,8 @@ public sealed class CanvasLayerStack : IDisposable
                 else if (manifest && !layer.Registered)
                 {
                     layer.UseServerCopy = true;
-                    layer.Surface.ReleaseAll();
+                    layer.SyncPending = true;
                     layer.PendingStrokes.Clear();
-                    layer.MarkAllSynced();
                 }
             }
             else

@@ -44,8 +44,8 @@
     maxSpeed: 45
     orbitSpeed: 18
     orbitPadding: 12
-    attackCooldown: 6
-    enragedCooldown: 4
+    attackCooldown: 5
+    enragedCooldown: 3
     enrageFraction: 0.5
     attackWeights:
       Emerge: 3
@@ -137,13 +137,14 @@
     biteRiftDelay: 1.2
     biteRiftOffset: 12
     biteWindup: 5
-    biteReserve: 3
+    biteReserve: 5
     biteDistance: 20
     biteSpeed: 25
     biteRadius: 4
     biteWallFraction: 0.5
     biteStructureFraction: 0.7
     bitePush: 4
+    biteCoast: 45
   - type: ADTBossBar
     sprite: /Textures/ADT/Interface/BossBar/space_whale.rsi
     segments: 9
@@ -282,7 +283,7 @@
   - type: MobThresholds
     thresholds:
       0: Alive
-      5000: Dead
+      7000: Dead
   - type: ContentEye
     maxZoom: 1.5,1.5
     targetZoom: 1.5,1.5

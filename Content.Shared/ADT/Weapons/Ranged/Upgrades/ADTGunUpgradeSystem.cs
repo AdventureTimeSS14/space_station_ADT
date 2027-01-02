@@ -355,6 +355,41 @@ public sealed class ADTGunUpgradeSystem : EntitySystem
 
         return ent.Comp.MaxModCapacity - used;
     }
+
+    public float GetLifetimeMultiplier(EntityUid gun, int index, int count)
+    {
+        var multiplier = 1f;
+        if (!TryComp<ADTUpgradeableGunComponent>(gun, out var upgradeable))
+            return multiplier;
+
+        foreach (var upgrade in GetUpgrades((gun, upgradeable)))
+        {
+            if (TryComp<ADTGunUpgradeRangeComponent>(upgrade, out var range))
+                multiplier *= GetVolleyCoefficient(upgrade, range.Coefficient, index, count);
+        }
+
+        return multiplier;
+    }
+
+    public float GetVolleyEfficiency(EntityUid upgrade, int index, int count)
+    {
+        if (count <= 1 || index <= 0)
+            return 1f;
+
+        var last = 0.2f;
+
+        if (TryComp<ADTGunUpgradeComponent>(upgrade, out var comp))
+            last = Math.Clamp(comp.VolleyFalloff, 0f, 1f);
+
+        var step = index / (float)(count - 1);
+        return 1f - (1f - last) * step;
+    }
+
+    public float GetVolleyCoefficient(EntityUid upgrade, float coefficient, int index, int count)
+    {
+        var scaled = 1f + (coefficient - 1f) * GetVolleyEfficiency(upgrade, index, count);
+        return MathF.Max(scaled, 0f);
+    }
 }
 
 [Serializable, NetSerializable]

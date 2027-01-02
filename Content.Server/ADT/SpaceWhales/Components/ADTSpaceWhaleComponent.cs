@@ -328,7 +328,7 @@ public sealed partial class ADTSpaceWhaleComponent : Component
     public TimeSpan BiteWindup = TimeSpan.FromSeconds(5);
 
     [DataField]
-    public TimeSpan BiteReserve = TimeSpan.FromSeconds(3);
+    public TimeSpan BiteReserve = TimeSpan.FromSeconds(5);
 
     [DataField]
     public float BiteDistance = 20f;
@@ -347,6 +347,9 @@ public sealed partial class ADTSpaceWhaleComponent : Component
 
     [DataField]
     public float BitePush = 4f;
+
+    [DataField]
+    public float BiteCoast = 45f;
 
     [DataField]
     public LocId BiteLine = "adt-space-whale-bite-line";
@@ -476,6 +479,12 @@ public sealed partial class ADTSpaceWhaleComponent : Component
 
     [ViewVariables]
     public bool Executing;
+
+    [ViewVariables]
+    public bool Passing;
+
+    [ViewVariables]
+    public bool Passed;
 
     [ViewVariables]
     public int StepsLeft;

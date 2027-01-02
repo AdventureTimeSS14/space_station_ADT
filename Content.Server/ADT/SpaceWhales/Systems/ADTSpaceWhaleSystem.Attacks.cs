@@ -172,6 +172,8 @@ public sealed partial class ADTSpaceWhaleSystem
         ent.Comp.AttackStart = _timing.CurTime;
         ent.Comp.NextStep = _timing.CurTime;
         ent.Comp.Executing = false;
+        ent.Comp.Passing = false;
+        ent.Comp.Passed = false;
         ent.Comp.Overshooting = false;
     }
 
@@ -184,6 +186,7 @@ public sealed partial class ADTSpaceWhaleSystem
 
         whale.Attack = ADTSpaceWhaleAttack.None;
         whale.Executing = false;
+        whale.Passing = false;
         whale.StepsLeft = 0;
         whale.Struck.Clear();
 
@@ -218,6 +221,9 @@ public sealed partial class ADTSpaceWhaleSystem
                 break;
             case ADTSpaceWhaleAttack.Spit:
                 UpdateSpit(ent, xform);
+                break;
+            case ADTSpaceWhaleAttack.Bite when whale.Passing:
+                UpdatePass(ent, xform);
                 break;
             case ADTSpaceWhaleAttack.Ram:
             case ADTSpaceWhaleAttack.Bite:
@@ -451,6 +457,7 @@ public sealed partial class ADTSpaceWhaleSystem
     {
         var whale = ent.Comp;
         Crash(ent, grid, nose, whale.RamRadius, whale.WallDamageFraction, whale.StructureDamageFraction, whale.RamPush);
+        FinishAttack(ent);
     }
 
     private void Crash(
@@ -485,8 +492,6 @@ public sealed partial class ADTSpaceWhaleSystem
 
             _stun.TryUpdateParalyzeDuration(rider, whale.RamStun);
         }
-
-        FinishAttack(ent);
     }
 
     private void CollectRiders(EntityUid grid)

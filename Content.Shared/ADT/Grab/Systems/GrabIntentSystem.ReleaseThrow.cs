@@ -1,3 +1,4 @@
+using Content.Shared.ADT.Body.Limbs;
 using Content.Shared.ADT.Grab;
 using Content.Shared.ADT.Hands;
 using Content.Shared.Hands;
@@ -14,6 +15,8 @@ namespace Content.Shared.ADT.Grab;
 
 public sealed partial class GrabIntentSystem
 {
+    [Dependency] private LimbLossSystem _limbLoss = default!;
+
     #region Release/Throw Initialization
 
     private void InitializeReleaseAndThrowEvents()
@@ -60,6 +63,17 @@ public sealed partial class GrabIntentSystem
 
         if (!TryComp<GrabbableComponent>(pullableUid, out var grabbable))
             return true;
+
+        if (TryComp<GrabIntentComponent>(pullerUid, out var grabIntent)
+            && grabIntent.GrabStage != GrabStage.No
+            && !_limbLoss.CanResistGrab(pullableUid))
+        {
+            _popup.PopupPredicted(Loc.GetString("popup-grab-release-no-limbs"),
+                pullableUid,
+                pullableUid,
+                PopupType.SmallCaution);
+            return false;
+        }
 
         var releaseAttempt = GrabRelease((pullableUid, grabbable));
         switch (releaseAttempt)

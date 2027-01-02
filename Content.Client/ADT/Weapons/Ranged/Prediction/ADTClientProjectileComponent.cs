@@ -54,6 +54,9 @@ public sealed partial class ADTClientProjectileComponent : Component
     public float Damping;
 
     [ViewVariables]
+    public float FlightTime;
+
+    [ViewVariables]
     public bool Confirmed;
 
     [ViewVariables]
