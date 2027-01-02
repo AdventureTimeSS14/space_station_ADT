@@ -24,3 +24,4 @@ adt-hand-emotes-pet-others = { CAPITALIZE($user) } гладит { $target } по
 
 adt-hand-emotes-left-hanging = Ваш жест остался без ответа!
 adt-hand-emotes-get-closer = Подойдите ближе.
+adt-hand-emotes-no-hands = Вам нечем это сделать.

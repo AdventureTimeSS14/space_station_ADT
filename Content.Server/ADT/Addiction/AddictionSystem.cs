@@ -340,6 +340,9 @@ public sealed class AddictionSystem : EntitySystem
 
     private void OnGetReagentEffects(EntityUid uid, AddictionComponent comp, ref GetReagentEffectsEvent args)
     {
+        if (HasComp<AddictionImmuneComponent>(uid))
+            return;
+
         var resolved = ResolveKind(args.Reagent);
         if (resolved.Kind is not { } kind || !_proto.TryIndex(kind, out var proto))
             return;

@@ -1,5 +1,5 @@
 - type: entity
-  parent: BaseStructureDynamic
+  parent: [BaseStructureDynamic, BaseDeployFoldable]
   id: ADTEasel
   name: easel
   description: A wooden stand for canvases. Put a canvas on it and start painting.
@@ -9,16 +9,24 @@
     noRot: true
     layers:
     - state: icon
+      map: ["unfoldedLayer"]
+    - state: folded
+      map: ["foldedLayer"]
+      visible: false
     - sprite: ADT/Objects/Fun/canvas.rsi
       state: large
       map: ["canvas"]
       visible: false
-  - type: Appearance
+  - type: Item
+    size: Normal
+  - type: Foldable
+    canFoldInsideContainer: true
   - type: CanvasEasel
   - type: ItemSlots
     slots:
       canvas:
         name: adt-canvas-easel-slot
+        priority: 3
         whitelist:
           components:
           - CanvasItem
@@ -58,3 +66,33 @@
     tags:
     - Structure
     - Wooden
+
+- type: entity
+  parent: ADTEasel
+  id: ADTEaselFolded
+  suffix: folded
+  components:
+  - type: Sprite
+    sprite: ADT/Structures/Furniture/easel.rsi
+    noRot: true
+    layers:
+    - state: icon
+      map: ["unfoldedLayer"]
+      visible: false
+    - state: folded
+      map: ["foldedLayer"]
+    - sprite: ADT/Objects/Fun/canvas.rsi
+      state: large
+      map: ["canvas"]
+      visible: false
+  - type: Foldable
+    folded: true
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,0.45,0.45"
+        density: 60
+        mask:
+        - MachineMask

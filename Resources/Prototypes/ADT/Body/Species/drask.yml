@@ -118,6 +118,8 @@
   id: MobDrask
   name: Urist McDrask
   components:
+  - type: ADTBones
+    fragility: 0.8
   - type: Strength
     baseLevel: ADTStrengthIdeal
     femaleBaseLevel: ADTStrengthIdeal

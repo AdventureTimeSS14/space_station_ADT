@@ -1,0 +1,5 @@
+- type: soundCollection
+  id: ADTZombieSpit
+  files:
+  - /Audio/Weapons/Xeno/alien_spitacid.ogg
+  - /Audio/ADT/Zombies/alien_spitacid2.ogg

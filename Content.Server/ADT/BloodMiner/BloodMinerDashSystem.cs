@@ -1,21 +1,19 @@
+using Content.Server.ADT.Salvage.Systems;
 using Content.Shared.ADT.BloodMiner;
 using Content.Shared.Mobs.Systems;
-using Content.Shared.Physics;
 using Content.Shared.Throwing;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Map;
-using Robust.Shared.Physics;
-using Robust.Shared.Physics.Systems;
 using Robust.Shared.Timing;
 
 namespace Content.Server.ADT.BloodMiner;
 
 public sealed class BloodMinerDashSystem : EntitySystem
 {
+    [Dependency] private ADTMegafaunaChargeSystem _charge = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private MobStateSystem _mobState = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
-    [Dependency] private SharedPhysicsSystem _physics = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private ThrowingSystem _throwing = default!;
 
@@ -43,11 +41,7 @@ public sealed class BloodMinerDashSystem : EntitySystem
         if (dashDistance < 1f)
             return false;
 
-        var ray = new CollisionRay(origin.Position, direction, (int)CollisionGroup.Impassable);
-        foreach (var result in _physics.IntersectRay(origin.MapId, ray, dashDistance, ent.Owner, false))
-        {
-            dashDistance = Math.Min(dashDistance, result.Distance - 0.5f);
-        }
+        dashDistance = _charge.GetClearDistance(ent, origin, direction, dashDistance, 0.5f);
 
         if (dashDistance < 1f)
             return false;

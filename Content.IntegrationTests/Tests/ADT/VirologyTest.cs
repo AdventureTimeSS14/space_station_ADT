@@ -117,6 +117,32 @@ public sealed class VirologyTest : GameTest
     }
 
     [Test]
+    public async Task AdvanceLimit()
+    {
+        var map = await Pair.CreateTestMap();
+
+        await Pair.Server.WaitAssertion(() =>
+        {
+            var mob = SEntMan.SpawnEntity("MobHuman", map.GridCoords);
+
+            var first = _disease.CreateAdvance(new List<ProtoId<ADTSymptomPrototype>> { "Cough" });
+            var second = _disease.CreateAdvance(new List<ProtoId<ADTSymptomPrototype>> { "Fever" });
+            var ordinary = ADTDisease.FromPrototype(SProtoMan.Index<ADTDiseasePrototype>("ADTDiseaseMagnitis"));
+
+            var contracted = _disease.Contract(mob, first);
+            Assert.That(contracted, Is.Not.Null, "Заражение первым advance вирусом не сработало.");
+            Assert.That(_disease.Contract(mob, second), Is.Null, "Лимит advance вирусов не сработал.");
+            Assert.That(_disease.Contract(mob, ordinary), Is.Not.Null, "Лимит advance вирусов заблокировал обычную болезнь.");
+
+            _disease.CureAdvance(mob);
+            Assert.That(_disease.HasDisease(mob, "ADTDiseaseMagnitis"), "CureAdvance вылечил обычную болезнь.");
+            Assert.That(_disease.Contract(mob, second), Is.Not.Null, "Заражение advance вирусом после CureAdvance не сработало.");
+
+            SEntMan.DeleteEntity(mob);
+        });
+    }
+
+    [Test]
     public async Task AdvanceProperties()
     {
         await Pair.Server.WaitAssertion(() =>
@@ -430,7 +456,7 @@ public sealed class VirologyTest : GameTest
         var previous = 1;
         for (var tick = 0; tick < 6; tick++)
         {
-            await Pair.RunSeconds(2.5f);
+            await Pair.RunSeconds(1.5f);
 
             await Pair.Server.WaitAssertion(() =>
             {
