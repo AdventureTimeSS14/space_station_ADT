@@ -1,0 +1,167 @@
+- type: entity
+  abstract: true
+  id: ADTBaseEffectCult
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: ADT/Cult/effects.rsi
+    drawdepth: Effects
+  - type: EffectVisuals
+  - type: AnimationPlayer
+
+- type: entity
+  parent: ADTBaseEffectCult
+  id: ADTEffectCultSparks
+  components:
+  - type: TimedDespawn
+    lifetime: 1.2
+  - type: Sprite
+    layers:
+    - state: bloodsparkles
+      shader: unshaded
+
+- type: entity
+  parent: ADTBaseEffectCult
+  id: ADTEffectCultBloodIn
+  components:
+  - type: TimedDespawn
+    lifetime: 1.2
+  - type: Sprite
+    layers:
+    - state: bloodin
+
+- type: entity
+  parent: ADTBaseEffectCult
+  id: ADTEffectCultBloodOut
+  components:
+  - type: TimedDespawn
+    lifetime: 1.2
+  - type: Sprite
+    layers:
+    - state: bloodout
+
+- type: entity
+  parent: ADTBaseEffectCult
+  id: ADTEffectCultCapture
+  components:
+  - type: TimedDespawn
+    lifetime: 3
+  - type: Sprite
+    sprite: ADT/Cult/runes.rsi
+    layers:
+    - state: capture
+      shader: unshaded
+      color: "#ff4040"
+  - type: PointLight
+    radius: 2
+    energy: 2
+    color: "#ff2020"
+
+- type: entity
+  id: ADTEffectCultIllumination
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: ADT/Cult/effects.rsi
+    drawdepth: Effects
+    layers:
+    - state: religion_pulse
+      shader: unshaded
+      scale: 0.4, 0.4
+      offset: 0.35, 0.35
+      color: "#ffe0a0b0"
+  - type: PointLight
+    radius: 7
+    energy: 3
+    color: "#ffe9c0"
+  - type: TimedDespawn
+    lifetime: 300
+
+- type: entity
+  id: ADTCultBeam
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: /Textures/Effects/lightning.rsi
+    drawdepth: Effects
+    layers:
+    - state: lightning_1
+      shader: unshaded
+      color: "#ff2020"
+  - type: Physics
+  - type: Beam
+  - type: TimedDespawn
+    lifetime: 1.5
+  - type: Tag
+    tags:
+    - HideContextMenu
+
+- type: entity
+  id: ADTEffectCultFutureWall
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: ADT/Cult/Walls/runed_anim.rsi
+    drawdepth: WallTops
+    layers:
+    - state: full
+
+- type: entity
+  id: ADTEffectCultFutureFloor
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: ADT/Cult/lava.rsi
+    drawdepth: FloorTiles
+    layers:
+    - state: lava
+
+- type: entity
+  abstract: true
+  id: ADTBaseEffectCultCommand
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: ADT/Cult/actions.rsi
+    drawdepth: Overlays
+    noRot: true
+  - type: Visibility
+    layer: 16384
+  - type: TimedDespawn
+    lifetime: 30
+
+- type: entity
+  parent: ADTBaseEffectCultCommand
+  id: ADTEffectCultCommandRally
+  components:
+  - type: Sprite
+    layers:
+    - state: eminence_rally
+      shader: unshaded
+
+- type: entity
+  parent: ADTBaseEffectCultCommand
+  id: ADTEffectCultCommandRegroup
+  components:
+  - type: Sprite
+    layers:
+    - state: eminence_rally
+      shader: unshaded
+
+- type: entity
+  parent: ADTBaseEffectCultCommand
+  id: ADTEffectCultCommandAvoid
+  components:
+  - type: Sprite
+    layers:
+    - state: eminence_avoid
+      shader: unshaded
+
+- type: entity
+  parent: ADTBaseEffectCultCommand
+  id: ADTEffectCultCommandReinforce
+  components:
+  - type: Sprite
+    layers:
+    - state: eminence_reinforce
+      shader: unshaded

@@ -1,0 +1,813 @@
+- type: adtCultRite
+  id: Sacrifice
+  order: 0
+  name: adt-cult-rite-sacrifice-name
+  description: adt-cult-rite-sacrifice-description
+  invocation: adt-cult-rite-sacrifice-invocation
+  favor: 50
+  duration: 5
+  canTalisman: false
+  effects:
+  - !type:ADTCultSacrificeRite
+
+- type: adtCultRite
+  id: Convert
+  order: 1
+  name: adt-cult-rite-convert-name
+  description: adt-cult-rite-convert-description
+  invocation: adt-cult-rite-convert-invocation
+  favor: 100
+  duration: 10
+  canTalisman: false
+  effects:
+  - !type:ADTCultConvertRite
+    favor: 300
+
+- type: adtCultRite
+  id: Narsie
+  order: 2
+  name: adt-cult-rite-narsie-name
+  description: adt-cult-rite-narsie-description
+  invocation: adt-cult-rite-narsie-invocation
+  favor: 2000
+  duration: 120
+  canTalisman: false
+  needsNarsieObjective: true
+  confirmation: adt-cult-rite-narsie-confirmation
+  pedestals:
+  - name: adt-cult-pedestal-arm-right
+    icon:
+      sprite: /Textures/Mobs/Species/Human/parts.rsi
+      state: r_arm
+    organ: ArmRight
+    amount: 3
+  - name: adt-cult-pedestal-arm-left
+    icon:
+      sprite: /Textures/Mobs/Species/Human/parts.rsi
+      state: l_arm
+    organ: ArmLeft
+    amount: 3
+  - name: adt-cult-pedestal-head
+    icon:
+      sprite: /Textures/Mobs/Species/Human/parts.rsi
+      state: head_m
+    organ: Head
+    amount: 3
+  - name: adt-cult-pedestal-apple
+    icon:
+      sprite: /Textures/Objects/Specific/Hydroponics/apple.rsi
+      state: produce
+    prototypes: [ FoodApple ]
+  effects:
+  - !type:ADTCultNarsieRite
+    members: 4
+
+- type: adtCultRite
+  id: Emp
+  order: 3
+  name: adt-cult-rite-emp-name
+  description: adt-cult-rite-emp-description
+  invocation: adt-cult-rite-emp-invocation
+  favor: 200
+  duration: 5
+  aspects:
+    Arsus: 2
+  effects:
+  - !type:ADTCultEmpRite
+    range: 5
+
+- type: adtCultRite
+  id: Drain
+  order: 4
+  name: adt-cult-rite-drain-name
+  description: adt-cult-rite-drain-description
+  invocation: adt-cult-rite-drain-invocation
+  favor: 100
+  duration: 1
+  aspects:
+    Obscurum: 1
+    Salutis: 1
+  effects:
+  - !type:ADTCultDrainRite
+    minDrain: 10
+    maxDrain: 25
+
+- type: adtCultRite
+  id: Raise
+  order: 5
+  name: adt-cult-rite-raise-name
+  description: adt-cult-rite-raise-description
+  invocation: adt-cult-rite-raise-invocation
+  favor: 300
+  duration: 10
+  canTalisman: false
+  aspects:
+    Obscurum: 2
+    Salutis: 1
+  effects:
+  - !type:ADTCultRaiseRite
+    targetFavor: 300
+
+- type: adtCultRite
+  id: Homunculus
+  order: 6
+  name: adt-cult-rite-homunculus-name
+  description: adt-cult-rite-homunculus-description
+  invocation: adt-cult-rite-homunculus-invocation
+  favor: 150
+  duration: 1
+  aspects:
+    Partum: 2
+    Spiritus: 1
+  effects:
+  - !type:ADTCultHomunculusRite
+    prototype: ADTCultHomunculusRift
+
+- type: adtCultRite
+  id: Acolyte
+  order: 7
+  name: adt-cult-rite-acolyte-name
+  description: adt-cult-rite-acolyte-description
+  invocation: adt-cult-rite-acolyte-invocation
+  favor: 300
+  duration: 20
+  aspects:
+    Chaos: 1
+    Spiritus: 1
+    Metallum: 1
+  effects:
+  - !type:ADTCultSummonAcolyteRite
+
+- type: adtCultRite
+  id: Brainswap
+  order: 8
+  name: adt-cult-rite-brainswap-name
+  description: adt-cult-rite-brainswap-description
+  invocation: adt-cult-rite-brainswap-invocation
+  favor: 300
+  duration: 18
+  canTalisman: false
+  aspects:
+    Chaos: 1
+    Obscurum: 2
+  effects:
+  - !type:ADTCultBrainswapRite
+    minDamage: 2
+    maxDamage: 10
+
+- type: adtCultRite
+  id: Aura
+  order: 9
+  name: adt-cult-rite-aura-name
+  description: adt-cult-rite-aura-description
+  invocation: adt-cult-rite-aura-invocation
+  favor: 300
+  duration: 15
+  canTalisman: false
+  aspects:
+    Chaos: 2
+    Salutis: 2
+  effects:
+  - !type:ADTCultAuraRite
+    health: 30
+    reactivation: 60
+    recharge: 150
+
+- type: adtCultRite
+  id: UpgradeTome
+  order: 10
+  name: adt-cult-rite-upgrade-tome-name
+  description: adt-cult-rite-upgrade-tome-description
+  invocation: adt-cult-rite-upgrade-tome-invocation
+  favor: 150
+  duration: 5
+  aspects:
+    Telum: 2
+    Arsus: 1
+  effects:
+  - !type:ADTCultSwapItemsRite
+    multiplyByPower: true
+    range: 0.7
+    items:
+      ADTCultTome: ADTCultTomeUpgraded
+
+- type: adtCultRite
+  id: Talisman
+  order: 11
+  name: adt-cult-rite-talisman-name
+  description: adt-cult-rite-talisman-description
+  invocation: adt-cult-rite-talisman-invocation
+  favor: 150
+  duration: 10
+  aspects:
+    Mortem: 1
+  effects:
+  - !type:ADTCultSpawnRite
+    prototypes: [ ADTCultTalisman ]
+
+- type: adtCultRite
+  id: Soulstone
+  order: 12
+  name: adt-cult-rite-soulstone-name
+  description: adt-cult-rite-soulstone-description
+  invocation: adt-cult-rite-soulstone-invocation
+  favor: 150
+  duration: 5
+  aspects:
+    Partum: 2
+  effects:
+  - !type:ADTCultSpawnRite
+    prototypes: [ ADTCultSoulstone ]
+
+- type: adtCultRite
+  id: Shell
+  order: 13
+  name: adt-cult-rite-shell-name
+  description: adt-cult-rite-shell-description
+  invocation: adt-cult-rite-shell-invocation
+  favor: 50
+  duration: 5
+  aspects:
+    Spiritus: 1
+  effects:
+  - !type:ADTCultSpawnRite
+    prototypes: [ ADTCultConstructShell ]
+
+- type: adtCultRite
+  id: Portal
+  order: 14
+  name: adt-cult-rite-portal-name
+  description: adt-cult-rite-portal-description
+  invocation: adt-cult-rite-portal-invocation
+  favor: 1100
+  duration: 60
+  canTalisman: false
+  aspects:
+    Partum: 2
+    Mortem: 1
+  pedestals:
+  - name: adt-cult-pedestal-cable
+    icon:
+      sprite: /Textures/Objects/Tools/cable-coils.rsi
+      state: coillv-30
+    stack: Cable
+    amount: 3
+  - name: adt-cult-pedestal-steel
+    icon:
+      sprite: /Textures/Objects/Materials/Sheets/metal.rsi
+      state: steel
+    stack: Steel
+    amount: 10
+  - name: adt-cult-pedestal-leg-left
+    icon:
+      sprite: /Textures/Mobs/Species/Human/parts.rsi
+      state: l_leg
+    organ: LegLeft
+  - name: adt-cult-pedestal-scanner
+    icon:
+      sprite: /Textures/ADT/Objects/Misc/stock_parts.rsi
+      state: scan_module
+    prototypes: [ ScanningModuleStockPart, AdvancedScanningModuleStockPart, PhasicScanningModuleStockPart, TriphasicScanningModuleStockPart, QuantumScanningModuleStockPart ]
+    amount: 2
+  - name: adt-cult-pedestal-capacitor
+    icon:
+      sprite: /Textures/ADT/Objects/Misc/stock_parts.rsi
+      state: capacitor
+    prototypes: [ CapacitorStockPart, AdvancedCapacitorStockPart, SuperCapacitorStockPart, QuantumCapacitorStockPart, BluespaceCapacitorStockPart ]
+    amount: 2
+  - name: adt-cult-pedestal-laser
+    icon:
+      sprite: /Textures/ADT/Objects/Misc/stock_parts.rsi
+      state: micro_laser
+    prototypes: [ MicroLaserStockPart, HighPowerMicroLaserStockPart, UltraHighPowerMicroLaserStockPart, QuadUltraMicroLaserStockPart, QuantumMicroLaserStockPart ]
+    amount: 2
+  effects:
+  - !type:ADTCultPortalRite
+    portal: ADTCultPortal
+
+- type: adtCultRite
+  id: Skeleton
+  order: 15
+  name: adt-cult-rite-skeleton-name
+  description: adt-cult-rite-skeleton-description
+  invocation: adt-cult-rite-skeleton-invocation
+  favor: 200
+  duration: 30
+  canTalisman: false
+  aspects:
+    Partum: 2
+    Salutis: 1
+  pedestals:
+  - name: adt-cult-pedestal-arm-right
+    icon:
+      sprite: /Textures/Mobs/Species/Human/parts.rsi
+      state: r_arm
+    organ: ArmRight
+  - name: adt-cult-pedestal-arm-left
+    icon:
+      sprite: /Textures/Mobs/Species/Human/parts.rsi
+      state: l_arm
+    organ: ArmLeft
+  - name: adt-cult-pedestal-leg-left
+    icon:
+      sprite: /Textures/Mobs/Species/Human/parts.rsi
+      state: l_leg
+    organ: LegLeft
+  - name: adt-cult-pedestal-leg-right
+    icon:
+      sprite: /Textures/Mobs/Species/Human/parts.rsi
+      state: r_leg
+    organ: LegRight
+  effects:
+  - !type:ADTCultSkeletonRite
+
+- type: adtCultRite
+  id: Blind
+  order: 16
+  name: adt-cult-rite-blind-name
+  description: adt-cult-rite-blind-description
+  invocation: adt-cult-rite-blind-invocation
+  favor: 75
+  duration: 5
+  aspects:
+    Chaos: 1
+    Mortem: 1
+  effects:
+  - !type:ADTCultAfflictionRite
+    kind: Blind
+    effects:
+      ADTStatusEffectBlurryVision: 1
+      StatusEffectBlindness: 0.5
+    range: 7
+    totalSeconds: 90
+    minSeconds: 5
+    maxSeconds: 30
+    permanentChance: 0.05
+    permanent:
+    - type: PermanentBlindness
+      blindness: 4
+
+- type: adtCultRite
+  id: Deaf
+  order: 17
+  name: adt-cult-rite-deaf-name
+  description: adt-cult-rite-deaf-description
+  invocation: adt-cult-rite-deaf-invocation
+  favor: 50
+  duration: 5
+  aspects:
+    Chaos: 1
+    Spiritus: 1
+  effects:
+  - !type:ADTCultAfflictionRite
+    kind: Deaf
+    range: 7
+    totalSeconds: 120
+    minSeconds: 5
+    maxSeconds: 120
+    permanentChance: 0.05
+    victimSound: /Audio/ADT/Cult/ear_ring_single.ogg
+    permanent:
+    - type: DeafTrait
+
+- type: adtCultRite
+  id: Stun
+  order: 18
+  name: adt-cult-rite-stun-name
+  description: adt-cult-rite-stun-description
+  invocation: adt-cult-rite-stun-invocation
+  favor: 150
+  duration: 5
+  aspects:
+    Chaos: 1
+    Obscurum: 1
+  effects:
+  - !type:ADTCultAfflictionRite
+    kind: Stun
+    effects:
+      StatusEffectStutter: 1
+      StatusEffectScrambled: 1
+    range: 2
+    totalSeconds: 12
+
+- type: adtCultRite
+  id: Food
+  order: 19
+  name: adt-cult-rite-food-name
+  description: adt-cult-rite-food-description
+  invocation: adt-cult-rite-food-invocation
+  favor: 300
+  duration: 30
+  steps: 6
+  aspects:
+    Fames: 1
+  effects:
+  - !type:ADTCultSpawnRite
+    prototypes: [ RandomSnacks, RandomDrinkBottle, RandomDrinkGlass, RandomFoodMeal, RandomFoodSingle, RandomFoodBakedSingle ]
+    amount: 4
+    minExtra: 2
+    maxExtra: 5
+    stepChance: 0.5
+    flash: true
+    sound: /Audio/Machines/phasein.ogg
+
+- type: adtCultRite
+  id: Prayer
+  order: 20
+  name: adt-cult-rite-prayer-name
+  description: adt-cult-rite-prayer-description
+  invocation: adt-cult-rite-prayer-invocation
+  duration: 120
+  steps: 9
+  aspects:
+    Salutis: 1
+  effects:
+  - !type:ADTCultPrayerRite
+    favor: 15
+    range: 2
+    healing:
+      types:
+        Blunt: -5
+        Slash: -5
+        Piercing: -5
+        Heat: -5
+        Cold: -5
+        Shock: -5
+        Poison: -15
+        Asphyxiation: -15
+
+- type: adtCultRite
+  id: Honk
+  order: 21
+  name: adt-cult-rite-honk-name
+  description: adt-cult-rite-honk-description
+  invocation: adt-cult-rite-honk-invocation
+  favor: 200
+  duration: 60
+  steps: 7
+  aspects:
+    Rabidus: 1
+  effects:
+  - !type:ADTCultHonkRite
+
+- type: adtCultRite
+  id: Animation
+  order: 22
+  name: adt-cult-rite-animation-name
+  description: adt-cult-rite-animation-description
+  invocation: adt-cult-rite-animation-invocation
+  favor: 80
+  duration: 50
+  steps: 5
+  aspects:
+    Partum: 1
+    Telum: 1
+  effects:
+  - !type:ADTCultAnimationRite
+    components:
+    - type: InputMover
+    - type: MobMover
+    - type: MovementSpeedModifier
+    - type: HTN
+      rootTask:
+        task: SimpleHostileCompound
+    - type: CombatMode
+    - type: MeleeWeapon
+      animation: WeaponArcPunch
+      wideAnimation: WeaponArcPunch
+      altDisarm: false
+      soundHit: /Audio/Weapons/smash.ogg
+      range: 1.2
+      angle: 0
+      damage:
+        types:
+          Blunt: 8
+    - type: NpcFactionMember
+      factions:
+      - ADTCult
+    - type: NoSlip
+    - type: MovementAlwaysTouching
+    - type: CanMoveInAir
+    - type: Damageable
+      damageModifierSet: ManifestedSpirit
+    - type: Injurable
+      damageContainer: ManifestedSpirit
+    - type: Destructible
+      thresholds:
+      - trigger:
+          !type:DamageTrigger
+          damage: 50
+        behaviors:
+        - !type:DoActsBehavior
+          acts: [ "Destruction" ]
+    - type: Physics
+      bodyType: KinematicController
+
+- type: adtCultRite
+  id: Spook
+  order: 23
+  name: adt-cult-rite-spook-name
+  description: adt-cult-rite-spook-description
+  invocation: adt-cult-rite-spook-invocation
+  favor: 100
+  duration: 20
+  steps: 8
+  aspects:
+    Obscurum: 1
+  effects:
+  - !type:ADTCultSpookRite
+    range: 4
+    duration: 10
+
+- type: adtCultRite
+  id: Illuminate
+  order: 24
+  name: adt-cult-rite-illuminate-name
+  description: adt-cult-rite-illuminate-description
+  invocation: adt-cult-rite-illuminate-invocation
+  favor: 200
+  duration: 30
+  steps: 8
+  aspects:
+    Lux: 1
+  effects:
+  - !type:ADTCultIlluminateRite
+    range: 3
+
+- type: adtCultRite
+  id: ReviveAnimal
+  order: 25
+  name: adt-cult-rite-revive-animal-name
+  description: adt-cult-rite-revive-animal-description
+  invocation: adt-cult-rite-revive-animal-invocation
+  favor: 150
+  duration: 30
+  steps: 8
+  canTalisman: false
+  aspects:
+    Partum: 1
+    Salutis: 1
+  effects:
+  - !type:ADTCultReviveAnimalRite
+
+- type: adtCultRite
+  id: Synth
+  order: 26
+  name: adt-cult-rite-synth-name
+  description: adt-cult-rite-synth-description
+  invocation: adt-cult-rite-synth-invocation
+  favor: 700
+  duration: 50
+  steps: 4
+  canTalisman: false
+  consent: adt-cult-rite-synth-consent
+  aspects:
+    Arsus: 1
+  effects:
+  - !type:ADTCultSynthRite
+
+- type: adtCultRite
+  id: Voluntary
+  order: 27
+  name: adt-cult-rite-voluntary-name
+  description: adt-cult-rite-voluntary-description
+  invocation: adt-cult-rite-voluntary-invocation
+  duration: 25
+  steps: 9
+  canTalisman: false
+  consent: adt-cult-rite-voluntary-consent
+  aspects:
+    Mortem: 1
+  effects:
+  - !type:ADTCultSacrificeRite
+    voluntary: true
+
+- type: adtCultRite
+  id: Clown
+  order: 28
+  name: adt-cult-rite-clown-name
+  description: adt-cult-rite-clown-description
+  invocation: adt-cult-rite-clown-invocation
+  favor: 500
+  duration: 25
+  steps: 4
+  canTalisman: false
+  consent: adt-cult-rite-clown-consent
+  aspects:
+    Rabidus: 1
+    Chaos: 1
+  effects:
+  - !type:ADTCultClownRite
+
+- type: adtCultRite
+  id: Banana
+  order: 29
+  name: adt-cult-rite-banana-name
+  description: adt-cult-rite-banana-description
+  invocation: adt-cult-rite-banana-invocation
+  favor: 75
+  duration: 10
+  steps: 7
+  aspects:
+    Rabidus: 1
+    Chaos: 1
+  effects:
+  - !type:ADTCultSpawnRite
+    prototypes: [ FoodBanana ]
+    rare: ADTCultHonkBanana
+    rareChance: 0.2
+    flash: true
+    sound: /Audio/Machines/phasein.ogg
+
+- type: adtCultRite
+  id: BananaOre
+  order: 30
+  name: adt-cult-rite-banana-ore-name
+  description: adt-cult-rite-banana-ore-description
+  invocation: adt-cult-rite-banana-ore-invocation
+  favor: 150
+  duration: 50
+  steps: 7
+  aspects:
+    Rabidus: 1
+    Metallum: 1
+  effects:
+  - !type:ADTCultSpawnRite
+    prototypes: [ BananiumOre1 ]
+    doubleChance: 0.2
+    sacrifice:
+      tags:
+      - Banana
+    flash: true
+    sound: /Audio/Machines/phasein.ogg
+
+- type: adtCultRite
+  id: Animal
+  order: 31
+  name: adt-cult-rite-animal-name
+  description: adt-cult-rite-animal-description
+  invocation: adt-cult-rite-animal-invocation
+  favor: 150
+  duration: 60
+  steps: 6
+  aspects:
+    Partum: 1
+  effects:
+  - !type:ADTCultSpawnRite
+    prototypes: [ MobCorgiPuppy, MobGoat, MobCorgi, MobCat, MobParrot, MobFox, MobPossum, MobHamster, MobSloth, MobPig, MobCrab, MobCow, MobChicken, MobDuckMallard, MobGoose, MobLizard, MobMouse, MobMonkey, MobSlimesPet ]
+    ghostRoleName: adt-cult-familiar-name
+    ghostRoleDescription: adt-cult-familiar-description
+    flash: true
+
+- type: adtCultRite
+  id: Sword
+  order: 32
+  name: adt-cult-rite-sword-name
+  description: adt-cult-rite-sword-description
+  invocation: adt-cult-rite-sword-invocation
+  favor: 100
+  duration: 40
+  steps: 9
+  aspects:
+    Telum: 1
+  effects:
+  - !type:ADTCultSpawnRite
+    prototypes: [ ADTCultClaymore ]
+    flash: true
+
+- type: adtCultRite
+  id: TalismanSlow
+  order: 33
+  name: adt-cult-rite-talisman-slow-name
+  description: adt-cult-rite-talisman-slow-description
+  invocation: adt-cult-rite-talisman-slow-invocation
+  favor: 200
+  duration: 70
+  aspects:
+    Metallum: 1
+  effects:
+  - !type:ADTCultSpawnRite
+    prototypes: [ ADTCultTalisman ]
+
+- type: adtCultRite
+  id: Devaluation
+  order: 34
+  name: adt-cult-rite-devaluation-name
+  description: adt-cult-rite-devaluation-description
+  invocation: adt-cult-rite-devaluation-invocation
+  favor: 150
+  duration: 50
+  steps: 8
+  aspects:
+    Lucrum: 1
+  effects:
+  - !type:ADTCultSwapItemsRite
+    money: true
+    items:
+      SpaceCash: SpaceCash
+      SpaceCash10: SpaceCash
+      SpaceCash100: SpaceCash
+      SpaceCash500: SpaceCash
+      SpaceCash1000: SpaceCash
+
+- type: adtCultRite
+  id: Upgrade
+  order: 35
+  name: adt-cult-rite-upgrade-name
+  description: adt-cult-rite-upgrade-description
+  invocation: adt-cult-rite-upgrade-invocation
+  favor: 200
+  duration: 50
+  steps: 6
+  aspects:
+    Progressus: 1
+  effects:
+  - !type:ADTCultSwapItemsRite
+    items:
+      CapacitorStockPart: AdvancedCapacitorStockPart
+      AdvancedCapacitorStockPart: SuperCapacitorStockPart
+      SuperCapacitorStockPart: QuantumCapacitorStockPart
+      QuantumCapacitorStockPart: BluespaceCapacitorStockPart
+      ScanningModuleStockPart: AdvancedScanningModuleStockPart
+      AdvancedScanningModuleStockPart: PhasicScanningModuleStockPart
+      PhasicScanningModuleStockPart: TriphasicScanningModuleStockPart
+      TriphasicScanningModuleStockPart: QuantumScanningModuleStockPart
+      MicroServoStockPart: NanoServoStockPart
+      NanoServoStockPart: PicoServoStockPart
+      PicoServoStockPart: FemtoServoStockPart
+      FemtoServoStockPart: QuantumServoStockPart
+      MicroLaserStockPart: HighPowerMicroLaserStockPart
+      HighPowerMicroLaserStockPart: UltraHighPowerMicroLaserStockPart
+      UltraHighPowerMicroLaserStockPart: QuadUltraMicroLaserStockPart
+      QuadUltraMicroLaserStockPart: QuantumMicroLaserStockPart
+      MatterBinStockPart: AdvancedMatterBinStockPart
+      AdvancedMatterBinStockPart: SuperMatterBinStockPart
+      SuperMatterBinStockPart: BluespaceMatterBinStockPart
+      BluespaceMatterBinStockPart: QuantumMatterBinStockPart
+
+- type: adtCultRite
+  id: Charge
+  order: 36
+  name: adt-cult-rite-charge-name
+  description: adt-cult-rite-charge-description
+  invocation: adt-cult-rite-charge-invocation
+  favor: 400
+  duration: 10
+  steps: 4
+  aspects:
+    Arsus: 1
+    Salutis: 1
+  effects:
+  - !type:ADTCultChargeRite
+    range: 3
+
+- type: adtCultRite
+  id: SongHymn
+  order: 37
+  name: adt-cult-rite-song-hymn-name
+  description: adt-cult-rite-song-hymn-description
+  duration: 10
+  aspects:
+    Salutis: 1
+  effects:
+  - !type:ADTCultSongRite
+    kind: Hymn
+
+- type: adtCultRite
+  id: SongLife
+  order: 38
+  name: adt-cult-rite-song-life-name
+  description: adt-cult-rite-song-life-description
+  favor: 400
+  duration: 10
+  aspects:
+    Lux: 1
+  effects:
+  - !type:ADTCultSongRite
+    kind: Life
+
+- type: adtCultRite
+  id: SongPain
+  order: 39
+  name: adt-cult-rite-song-pain-name
+  description: adt-cult-rite-song-pain-description
+  favor: 400
+  duration: 10
+  aspects:
+    Mortem: 1
+  effects:
+  - !type:ADTCultSongRite
+    kind: Pain
+
+- type: adtCultRite
+  id: SongLullaby
+  order: 40
+  name: adt-cult-rite-song-lullaby-name
+  description: adt-cult-rite-song-lullaby-description
+  favor: 200
+  duration: 10
+  aspects:
+    Spiritus: 1
+  effects:
+  - !type:ADTCultSongRite
+    kind: Lullaby

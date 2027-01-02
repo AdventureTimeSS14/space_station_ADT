@@ -1,0 +1,78 @@
+- type: reagent
+  id: ADTCultUnholyWater
+  name: reagent-name-adt-cult-unholy-water
+  desc: reagent-desc-adt-cult-unholy-water
+  physicalDesc: reagent-physical-desc-opaque
+  group: Special
+  flavor: bitter
+  color: "#5b1530"
+  evaporationSpeed: 0.3
+  metabolisms:
+    Bloodstream:
+      effects:
+      - !type:HealthChange
+        conditions:
+        - !type:ADTCultistCondition
+        damage:
+          types:
+            Blunt: -0.5
+            Slash: -0.5
+            Heat: -0.5
+      - !type:HealthChange
+        conditions:
+        - !type:ADTCultistCondition
+          inverted: true
+        damage:
+          types:
+            Poison: 0.2
+      - !type:Jitter
+        conditions:
+        - !type:ADTCultistCondition
+          inverted: true
+      - !type:ModifyStatusEffect
+        conditions:
+        - !type:ADTCultistCondition
+          inverted: true
+        - !type:ReagentCondition
+          reagent: ADTCultUnholyWater
+          min: 15
+        probability: 0.15
+        effectProto: StatusEffectForcedSleeping
+        time: 20
+  tileReactions:
+  - !type:ADTCultConsecrateTileReaction
+
+- type: reagent
+  id: ADTCultEctoplasm
+  name: reagent-name-adt-cult-ectoplasm
+  desc: reagent-desc-adt-cult-ectoplasm
+  physicalDesc: reagent-physical-desc-opaque
+  group: Special
+  flavor: bitter
+  color: "#b0f0d0"
+  metabolisms:
+    Bloodstream:
+      effects:
+      - !type:HealthChange
+        damage:
+          types:
+            Poison: 0.5
+
+- type: reagent
+  id: ADTCultPoisonWine
+  name: reagent-name-adt-cult-poison-wine
+  desc: reagent-desc-adt-cult-poison-wine
+  physicalDesc: reagent-physical-desc-strong-smelling
+  group: Special
+  flavor: shittywine
+  color: "#50101c"
+  metabolisms:
+    Bloodstream:
+      effects:
+      - !type:HealthChange
+        damage:
+          types:
+            Poison: 2
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectWoozy
+        time: 4

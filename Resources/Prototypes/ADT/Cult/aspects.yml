@@ -1,0 +1,267 @@
+- type: adtCultAspect
+  id: Mortem
+  name: adt-cult-aspect-mortem
+  description: adt-cult-aspect-mortem-description
+  color: "#c04040"
+  icon:
+    sprite: /Textures/ADT/Cult/aspects.rsi
+    state: death
+  offerings:
+  - !type:ADTCultReagentOffering
+    reagents: [ Blood, InsectBlood, CopperBlood, AmmoniaBlood, Slime ]
+    valuePerUnit: 1
+  - !type:ADTCultOrganOffering
+    categories: [ ArmLeft, ArmRight, LegLeft, LegRight, HandLeft, HandRight, FootLeft, FootRight, Head ]
+    value: 50
+  - !type:ADTCultOrganOffering
+    categories: [ Brain ]
+    value: 100
+  - !type:ADTCultOrganOffering
+    categories: [ Heart, Lungs, Liver, Stomach, Kidneys, Eyes ]
+    value: 30
+  - !type:ADTCultWhitelistOffering
+    whitelist:
+      tags:
+      - Meat
+    value: 25
+
+- type: adtCultAspect
+  id: Progressus
+  name: adt-cult-aspect-progressus
+  description: adt-cult-aspect-progressus-description
+  color: "#b070ff"
+  icon:
+    sprite: /Textures/ADT/Cult/aspects.rsi
+    state: science
+  offerings:
+  - !type:ADTCultResearchOffering
+    multiplier: 0.03
+  - !type:ADTCultWhitelistOffering
+    whitelist:
+      components:
+      - TechnologyDisk
+    value: 60
+  - !type:ADTCultWhitelistOffering
+    whitelist:
+      components:
+      - AnomalyCore
+      - XenoArtifact
+    value: 200
+
+- type: adtCultAspect
+  id: Fames
+  name: adt-cult-aspect-fames
+  description: adt-cult-aspect-fames-description
+  color: "#c78a4a"
+  icon:
+    sprite: /Textures/ADT/Cult/aspects.rsi
+    state: food
+  offerings:
+  - !type:ADTCultReagentOffering
+    reagents: [ Nutriment, Protein, Vitamin, Sugar ]
+    valuePerUnit: 2.5
+    requireEdible: true
+
+- type: adtCultAspect
+  id: Telum
+  name: adt-cult-aspect-telum
+  description: adt-cult-aspect-telum-description
+  color: "#9a9a9a"
+  icon:
+    sprite: /Textures/ADT/Cult/aspects.rsi
+    state: weapon
+  offerings:
+  - !type:ADTCultWeaponOffering
+    gunValue: 150
+    blacklist:
+      components:
+      - ADTCultWeapon
+
+- type: adtCultAspect
+  id: Metallum
+  name: adt-cult-aspect-metallum
+  description: adt-cult-aspect-metallum-description
+  color: "#a08060"
+  icon:
+    sprite: /Textures/ADT/Cult/aspects.rsi
+    state: resources
+  offerings:
+  - !type:ADTCultWhitelistOffering
+    whitelist:
+      components:
+      - Material
+    value: 5
+    perStack: true
+
+- type: adtCultAspect
+  id: Partum
+  name: adt-cult-aspect-partum
+  description: adt-cult-aspect-partum-description
+  color: "#a080b0"
+  icon:
+    sprite: /Textures/ADT/Cult/aspects.rsi
+    state: spawn
+
+- type: adtCultAspect
+  id: Salutis
+  name: adt-cult-aspect-salutis
+  description: adt-cult-aspect-salutis-description
+  color: "#60e060"
+  icon:
+    sprite: /Textures/ADT/Cult/aspects.rsi
+    state: rescue
+
+- type: adtCultAspect
+  id: Spiritus
+  name: adt-cult-aspect-spiritus
+  description: adt-cult-aspect-spiritus-description
+  color: "#7080e0"
+  icon:
+    sprite: /Textures/ADT/Cult/aspects.rsi
+    state: mystic
+
+- type: adtCultAspect
+  id: Arsus
+  name: adt-cult-aspect-arsus
+  description: adt-cult-aspect-arsus-description
+  color: "#50e0e0"
+  icon:
+    sprite: /Textures/ADT/Cult/aspects.rsi
+    state: tech
+  offerings:
+  - !type:ADTCultBatteryOffering
+    multiplier: 0.1
+    max: 300
+  - !type:ADTCultWhitelistOffering
+    whitelist:
+      components:
+      - MachinePart
+    value: 25
+  - !type:ADTCultWhitelistOffering
+    whitelist:
+      components:
+      - MachineBoard
+      - ComputerBoard
+      - DoorElectronics
+    value: 30
+
+- type: adtCultAspect
+  id: Chaos
+  name: adt-cult-aspect-chaos
+  description: adt-cult-aspect-chaos-description
+  color: "#ff9030"
+  icon:
+    sprite: /Textures/ADT/Cult/aspects.rsi
+    state: chaos
+
+- type: adtCultAspect
+  id: Rabidus
+  name: adt-cult-aspect-rabidus
+  description: adt-cult-aspect-rabidus-description
+  color: "#c0c040"
+  icon:
+    sprite: /Textures/ADT/Cult/aspects.rsi
+    state: wacky
+  offerings:
+  - !type:ADTCultWhitelistOffering
+    whitelist:
+      tags:
+      - BananaPeel
+    value: 30
+  - !type:ADTCultStackOffering
+    stacks: [ Bananium ]
+    value: 60
+  - !type:ADTCultStackOffering
+    stacks: [ BananiumOre ]
+    value: 50
+
+- type: adtCultAspect
+  id: Obscurum
+  name: adt-cult-aspect-obscurum
+  description: adt-cult-aspect-obscurum-description
+  color: "#707070"
+  lightGain: Dark
+  icon:
+    sprite: /Textures/ADT/Cult/aspects.rsi
+    state: obscure
+
+- type: adtCultAspect
+  id: Lux
+  name: adt-cult-aspect-lux
+  description: adt-cult-aspect-lux-description
+  color: "#ffd050"
+  lightGain: Light
+  icon:
+    sprite: /Textures/ADT/Cult/aspects.rsi
+    state: light
+
+- type: adtCultAspect
+  id: Lucrum
+  name: adt-cult-aspect-lucrum
+  description: adt-cult-aspect-lucrum-description
+  color: "#40a070"
+  icon:
+    sprite: /Textures/ADT/Cult/aspects.rsi
+    state: greed
+  offerings:
+  - !type:ADTCultPriceOffering
+    multiplier: 0.05
+
+- type: adtCultSect
+  id: Blood
+  order: 0
+  name: adt-cult-sect-blood
+  description: adt-cult-sect-blood-description
+  greeting: adt-cult-sect-blood-greeting
+  aspects:
+    Mortem: 1
+    Salutis: 1
+    Chaos: 1
+    Spiritus: 1
+    Partum: 2
+
+- type: adtCultSect
+  id: Rescue
+  order: 1
+  name: adt-cult-sect-rescue
+  description: adt-cult-sect-rescue-description
+  greeting: adt-cult-sect-rescue-greeting
+  aspects:
+    Metallum: 1
+    Salutis: 1
+    Chaos: 1
+    Spiritus: 1
+    Obscurum: 2
+
+- type: adtCultSect
+  id: Darkness
+  order: 2
+  name: adt-cult-sect-darkness
+  description: adt-cult-sect-darkness-description
+  greeting: adt-cult-sect-darkness-greeting
+  aspects:
+    Obscurum: 3
+    Telum: 2
+    Arsus: 1
+
+- type: adtCultSect
+  id: Sound
+  order: 3
+  name: adt-cult-sect-sound
+  description: adt-cult-sect-sound-description
+  greeting: adt-cult-sect-sound-greeting
+  aspects:
+    Salutis: 1
+    Lux: 1
+    Mortem: 1
+    Spiritus: 1
+    Partum: 1
+    Chaos: 1
+
+- type: adtCultSect
+  id: Custom
+  order: 4
+  name: adt-cult-sect-custom
+  description: adt-cult-sect-custom-description
+  greeting: adt-cult-sect-custom-greeting
+  customAspects: 6

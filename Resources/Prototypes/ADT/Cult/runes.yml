@@ -1,0 +1,147 @@
+- type: entity
+  abstract: true
+  id: ADTBaseCultRune
+  name: blood
+  description: ""
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Physics
+    bodyType: Static
+    canCollide: false
+  - type: Sprite
+    sprite: ADT/Cult/runes.rsi
+    drawdepth: FloorTiles
+  - type: ADTCultRuneDisguise
+
+- type: entity
+  parent: ADTBaseCultRune
+  id: ADTCultRuneHeaven
+  suffix: Cult, Heaven
+  components:
+  - type: Sprite
+    layers:
+    - state: heaven
+  - type: ADTCultRune
+    kind: Heaven
+    runeName: adt-cult-rune-heaven
+    singleUse: true
+    fromHeavenRune: ADTCultRuneFromHeaven
+
+- type: entity
+  parent: ADTBaseCultRune
+  id: ADTCultRuneFromHeaven
+  suffix: Cult, FromHeaven
+  components:
+  - type: Sprite
+    layers:
+    - state: from_heaven
+  - type: ADTCultRune
+    kind: FromHeaven
+    runeName: adt-cult-rune-from-heaven
+    singleUse: true
+
+- type: entity
+  parent: ADTBaseCultRune
+  id: ADTCultRuneTeleport
+  suffix: Cult, Teleport
+  components:
+  - type: Sprite
+    layers:
+    - state: teleport
+  - type: ADTCultRune
+    kind: Teleport
+    runeName: adt-cult-rune-teleport
+    singleUse: true
+
+- type: entity
+  parent: ADTBaseCultRune
+  id: ADTCultRuneCapture
+  suffix: Cult, Capture
+  components:
+  - type: Sprite
+    layers:
+    - state: capture
+  - type: ADTCultRune
+    kind: Capture
+    runeName: adt-cult-rune-capture
+    singleUse: true
+    spawnedPrototype: ADTCultStatueCapture
+
+- type: entity
+  parent: ADTBaseCultRune
+  id: ADTCultRuneBeacon
+  suffix: Cult, Beacon
+  components:
+  - type: Sprite
+    layers:
+    - state: beacon
+  - type: ADTCultRune
+    kind: Beacon
+    runeName: adt-cult-rune-beacon
+
+- type: entity
+  parent: ADTBaseCultRune
+  id: ADTCultRuneFuture
+  suffix: Cult, Future
+  components:
+  - type: Sprite
+    layers:
+    - state: future
+  - type: ADTCultRune
+    kind: Future
+    runeName: adt-cult-rune-future
+
+- type: entity
+  parent: ADTBaseCultRune
+  id: ADTCultRuneItemTeleport
+  suffix: Cult, ItemTeleport
+  components:
+  - type: Sprite
+    layers:
+    - state: item_teleport
+  - type: ADTCultRune
+    kind: ItemTeleport
+    runeName: adt-cult-rune-item-teleport
+
+- type: entity
+  parent: ADTBaseCultRune
+  id: ADTCultRuneWall
+  suffix: Cult, Wall
+  components:
+  - type: Sprite
+    layers:
+    - state: wall
+  - type: ADTCultRune
+    kind: Wall
+    runeName: adt-cult-rune-wall
+    spawnedPrototype: ADTCultForceWall
+
+- type: entity
+  parent: ADTBaseCultRune
+  id: ADTCultRuneBloodBoil
+  suffix: Cult, BloodBoil
+  components:
+  - type: Sprite
+    layers:
+    - state: blood_boil
+  - type: ADTCultRune
+    kind: BloodBoil
+    runeName: adt-cult-rune-blood-boil
+
+- type: entity
+  parent: ADTBaseCultRune
+  id: ADTCultRuneChargePylons
+  suffix: Cult, ChargePylons
+  components:
+  - type: Sprite
+    layers:
+    - state: charge_pylons
+  - type: ADTCultRune
+    kind: ChargePylons
+    runeName: adt-cult-rune-charge-pylons
+

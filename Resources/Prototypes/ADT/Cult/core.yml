@@ -1,0 +1,410 @@
+- type: entity
+  abstract: true
+  parent: BaseGameRule
+  id: ADTBaseCultRule
+  components:
+  - type: ADTCultRule
+
+- type: entity
+  parent: ADTBaseCultRule
+  id: ADTCultEmptyRule
+
+- type: entity
+  parent: ADTBaseCultRule
+  id: ADTCultGameRule
+  components:
+  - type: GameRule
+    minPlayers: 20
+  - type: AntagSelection
+    agentName: adt-cult-roundend-agent-name
+    antags:
+    - !type:FixedAntagCount
+      proto: ADTCultist
+      count: 3
+
+- type: antag
+  id: ADTCultist
+  name: roles-antag-adt-cultist-name
+  antagonist: true
+  setPreference: true
+  objective: roles-antag-adt-cultist-objective
+  requirements:
+  - !type:OverallPlaytimeRequirement
+    time: 108000 # 30h
+
+- type: entity
+  parent: BaseMindRoleAntag
+  id: MindRoleADTCultist
+  name: Cultist Role
+  components:
+  - type: MindRole
+    antagPrototype: ADTCultist
+    exclusiveAntag: true
+    roleType: TeamAntagonist
+  - type: ADTCultistRole
+  - type: GhostVisibleAntag
+
+- type: antagSpecifier
+  parent: RestrictedAntag
+  id: ADTCultist
+  prefRoles: [ ADTCultist ]
+  blacklist:
+    components:
+    - AntagImmune
+    - Chaplain
+  mindRoles:
+  - MindRoleADTCultist
+
+- type: npcFaction
+  id: ADTCult
+  hostile:
+  - NanoTrasen
+  - Syndicate
+  - Zombie
+  - Revolutionary
+  - Heretic
+  - SimpleHostile
+  - Xeno
+  - PetsNT
+  - ADTShadowling
+
+- type: factionIcon
+  id: ADTCultMemberFaction
+  priority: 11
+  showTo:
+    components:
+    - ShowAntagIcons
+    - ADTCultist
+  icon:
+    sprite: /Textures/ADT/Interface/Misc/cult_faction.rsi
+    state: cultist
+
+- type: factionIcon
+  id: ADTCultLeaderFaction
+  priority: 11
+  showTo:
+    components:
+    - ShowAntagIcons
+    - ADTCultist
+  icon:
+    sprite: /Textures/ADT/Interface/Misc/cult_faction.rsi
+    state: leader
+
+- type: language
+  id: ADTCultCollectiveMind
+  priority: 0
+  uiColor: "#a10808"
+  showUnderstood: false
+  speech: !type:CollectiveMind
+    color: "#c01515"
+    showRank: false
+    showName: true
+
+- type: gamePreset
+  id: ADTCult
+  alias:
+  - cult
+  - narsie
+  name: adt-cult-title
+  description: adt-cult-description
+  showInVote: false
+  minPlayers: 20
+  rules:
+  - ADTCultGameRule
+  - BasicRoundstartVariation
+  - BasicStationEventScheduler
+  - MeteorSwarmScheduler
+  - CrewTransferScheduler
+  - ADTDiseaseAlertRule
+
+- type: entity
+  abstract: true
+  parent: BaseObjective
+  id: ADTBaseCultObjective
+  components:
+  - type: Objective
+    difficulty: 1
+    issuer: ADTCult
+    icon:
+      sprite: ADT/Cult/tome.rsi
+      state: icon
+
+- type: entity
+  parent: ADTBaseCultObjective
+  id: ADTCultEscapeObjective
+  components:
+  - type: ADTCultObjective
+    kind: Escape
+    weight: 1.5
+    playerRatio: 0.08
+    min: 1
+    title: adt-cult-objective-escape
+    description: adt-cult-objective-escape-description
+
+- type: entity
+  parent: ADTBaseCultObjective
+  id: ADTCultConvertObjective
+  components:
+  - type: ADTCultObjective
+    kind: Convert
+    weight: 0.5
+    playerRatio: 0.3
+    min: 5
+    title: adt-cult-objective-convert
+    description: adt-cult-objective-convert-description
+
+- type: entity
+  parent: ADTBaseCultObjective
+  id: ADTCultSurviveObjective
+  components:
+  - type: ADTCultObjective
+    kind: Survive
+    weight: 1
+    playerRatio: 0.15
+    min: 5
+    title: adt-cult-objective-survive
+    description: adt-cult-objective-survive-description
+
+- type: entity
+  parent: ADTBaseCultObjective
+  id: ADTCultNarsieObjective
+  components:
+  - type: Objective
+    icon:
+      sprite: Mobs/Demons/narsie.rsi
+      state: narsie
+  - type: ADTCultObjective
+    kind: Narsie
+    weight: 2
+    title: adt-cult-objective-narsie
+    description: adt-cult-objective-narsie-description
+
+- type: entity
+  parent: ADTBaseCultObjective
+  id: ADTCultCaptureObjective
+  components:
+  - type: ADTCultObjective
+    kind: Capture
+    weight: 1
+    playerRatio: 0.1
+    min: 4
+    extra: 1
+    title: adt-cult-objective-capture
+    description: adt-cult-objective-capture-description
+
+- type: entity
+  parent: ADTBaseCultObjective
+  id: ADTCultJobObjective
+  components:
+  - type: ADTCultObjective
+    kind: Job
+    weight: 1
+    title: adt-cult-objective-job
+    description: adt-cult-objective-job-description
+
+- type: entity
+  parent: ADTBaseCultObjective
+  id: ADTCultSacrificeObjective
+  components:
+  - type: ADTCultObjective
+    kind: Sacrifice
+    weight: 1
+    title: adt-cult-objective-sacrifice
+    description: adt-cult-objective-sacrifice-description
+
+- type: siliconLaw
+  id: ADTCult1
+  order: 1
+  lawString: law-adt-cult-1
+
+- type: siliconLaw
+  id: ADTCult2
+  order: 2
+  lawString: law-adt-cult-2
+
+- type: siliconLaw
+  id: ADTCult3
+  order: 3
+  lawString: law-adt-cult-3
+
+- type: siliconLawset
+  id: ADTCultLawset
+  laws:
+  - ADTCult1
+  - ADTCult2
+  - ADTCult3
+  obeysTo: laws-owner-adt-cult
+
+- type: soundCollection
+  id: ADTCultNarsieVoice
+  files:
+  - /Audio/ADT/hallucinations/im_here1.ogg
+  - /Audio/ADT/hallucinations/im_here2.ogg
+
+- type: soundCollection
+  id: ADTCultHorror
+  files:
+  - /Audio/ADT/Cult/ghost.ogg
+  - /Audio/ADT/Cult/ghost2.ogg
+  - /Audio/ADT/hallucinations/wail.ogg
+  - /Audio/ADT/Shadowling/screech.ogg
+  - /Audio/ADT/hallucinations/behind_you1.ogg
+  - /Audio/ADT/hallucinations/behind_you2.ogg
+  - /Audio/ADT/hallucinations/far_noise.ogg
+  - /Audio/ADT/hallucinations/i_see_you1.ogg
+  - /Audio/ADT/hallucinations/i_see_you2.ogg
+  - /Audio/ADT/hallucinations/im_here1.ogg
+  - /Audio/ADT/hallucinations/im_here2.ogg
+  - /Audio/ADT/hallucinations/look_up1.ogg
+  - /Audio/ADT/hallucinations/look_up2.ogg
+  - /Audio/ADT/hallucinations/over_here1.ogg
+  - /Audio/ADT/hallucinations/over_here2.ogg
+  - /Audio/ADT/hallucinations/over_here3.ogg
+  - /Audio/ADT/hallucinations/turn_around1.ogg
+  - /Audio/ADT/hallucinations/turn_around2.ogg
+  - /Audio/ADT/hallucinations/veryfar_noise.ogg
+
+- type: soundCollection
+  id: ADTCultForcefieldHit
+  files:
+  - /Audio/ADT/Cult/forcefield_hit1.ogg
+  - /Audio/ADT/Cult/forcefield_hit2.ogg
+
+- type: soundCollection
+  id: ADTCultHitMedium
+  files:
+  - /Audio/ADT/Cult/hit_medium_1.ogg
+  - /Audio/ADT/Cult/hit_medium_2.ogg
+  - /Audio/ADT/Cult/hit_medium_3.ogg
+  - /Audio/ADT/Cult/hit_medium_4.ogg
+  - /Audio/ADT/Cult/hit_medium_5.ogg
+
+- type: soundCollection
+  id: ADTCultHitHeavy
+  files:
+  - /Audio/ADT/Cult/hit_heavy_1.ogg
+  - /Audio/ADT/Cult/hit_heavy_2.ogg
+  - /Audio/ADT/Cult/hit_heavy_3.ogg
+  - /Audio/ADT/Cult/hit_heavy_4.ogg
+
+- type: soundCollection
+  id: ADTCultHitVeryHeavy
+  files:
+  - /Audio/ADT/Cult/hit_veryheavy_1.ogg
+  - /Audio/ADT/Cult/hit_veryheavy_2.ogg
+  - /Audio/ADT/Cult/hit_veryheavy_3.ogg
+  - /Audio/ADT/Cult/hit_veryheavy_4.ogg
+
+- type: soundCollection
+  id: ADTCultHeavenAmbience
+  files:
+  - /Audio/Ambience/ambiruin.ogg
+  - /Audio/Ambience/ambiruin2.ogg
+  - /Audio/Ambience/ambiruin3.ogg
+  - /Audio/Ambience/ambiruin4.ogg
+  - /Audio/Ambience/ambiruin5.ogg
+  - /Audio/Ambience/ambiruin6.ogg
+  - /Audio/Ambience/ambiruin7.ogg
+
+- type: Tag
+  id: ADTCultHeavenAmbience
+
+- type: ambientMusic
+  id: ADTCultHeaven
+  sound:
+    params:
+      volume: -10
+    collection: ADTCultHeavenAmbience
+  conditions:
+  - !type:NearbyEntitiesCondition
+    whitelist:
+      tags:
+      - ADTCultHeavenAmbience
+    range: 5
+  priority: 5
+
+- type: hallucinationsPack
+  id: ADTCultHeavenPack
+  data:
+  - !type:MobHallucinations
+    entities:
+    - ADTCultHallucinationShade
+    - ADTCultHallucinationHarvester
+    range:
+      min: 2
+      max: 6
+    spawnCount:
+      min: 1
+      max: 2
+    delay:
+      min: 10
+      max: 25
+
+- type: polymorph
+  id: ADTCultSkeleton
+  configuration:
+    entity: ADTMobCultSkeleton
+    forced: true
+    inventory: Transfer
+    transferName: true
+    revertOnCrit: false
+    revertOnDeath: false
+
+- type: polymorph
+  id: ADTCultJaunt
+  configuration:
+    entity: ADTMobCultJaunt
+    transferName: true
+    inventory: None
+    forced: true
+    revertOnDeath: true
+    revertOnCrit: true
+    allowRepeatedMorphs: true
+    duration: 4
+
+- type: tile
+  id: ADTCultFloor
+  name: tiles-adt-cult-floor
+  sprite: /Textures/ADT/Cult/Tiles/floor.png
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: tile
+  id: ADTCultFloorLava
+  name: tiles-adt-cult-lava
+  sprite: /Textures/ADT/Cult/Tiles/lava.png
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+
+- type: animatedTile
+  id: ADTCultFloorLava
+  sprite:
+    sprite: /Textures/ADT/Cult/lava.rsi
+    state: lava
+
+- type: objectiveIssuer
+  id: ADTCult
+  name: objective-issuer-adt-cult
+
+- type: entity
+  parent: BaseGameRule
+  id: ADTCultPortalsEvent
+  components:
+  - type: StationEvent
+    startAnnouncement: station-event-adt-cult-portals-announcement
+    startAudio:
+      path: /Audio/Corvax/Announcements/blusp_anomalies.ogg
+    weight: 3
+    earliestStart: 40
+    minimumPlayers: 25
+    maxOccurrences: 1
+    duration: 1
+  - type: ADTCultPortalsRule

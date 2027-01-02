@@ -1,0 +1,8 @@
+- type: decal
+  id: ADTCultSigil
+  tags: ["markings"]
+  defaultCleanable: false
+  defaultSnap: true
+  sprite:
+    sprite: ADT/Cult/decals.rsi
+    state: sigil

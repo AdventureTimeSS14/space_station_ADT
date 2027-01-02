@@ -1,0 +1,443 @@
+- type: adtCultProduct
+  id: ADTCultRuneHeaven
+  category: Rune
+  order: 0
+  name: adt-cult-rune-heaven
+  icon:
+    sprite: /Textures/ADT/Cult/runes.rsi
+    state: heaven
+  entity: ADTCultRuneHeaven
+
+- type: adtCultProduct
+  id: ADTCultRuneCapture
+  category: Rune
+  order: 1
+  name: adt-cult-rune-capture
+  icon:
+    sprite: /Textures/ADT/Cult/runes.rsi
+    state: capture
+  entity: ADTCultRuneCapture
+
+- type: adtCultProduct
+  id: ADTCultRuneBeacon
+  category: Rune
+  order: 2
+  name: adt-cult-rune-beacon
+  icon:
+    sprite: /Textures/ADT/Cult/runes.rsi
+    state: beacon
+  entity: ADTCultRuneBeacon
+
+- type: adtCultProduct
+  id: ADTCultRuneFuture
+  category: Rune
+  order: 3
+  name: adt-cult-rune-future
+  icon:
+    sprite: /Textures/ADT/Cult/runes.rsi
+    state: future
+  entity: ADTCultRuneFuture
+
+- type: adtCultProduct
+  id: ADTCultRuneTeleport
+  category: Rune
+  order: 4
+  name: adt-cult-rune-teleport
+  icon:
+    sprite: /Textures/ADT/Cult/runes.rsi
+    state: teleport
+  entity: ADTCultRuneTeleport
+
+- type: adtCultProduct
+  id: ADTCultRuneItemTeleport
+  category: Rune
+  order: 5
+  name: adt-cult-rune-item-teleport
+  icon:
+    sprite: /Textures/ADT/Cult/runes.rsi
+    state: item_teleport
+  entity: ADTCultRuneItemTeleport
+
+- type: adtCultProduct
+  id: ADTCultRuneWall
+  category: Rune
+  order: 6
+  name: adt-cult-rune-wall
+  icon:
+    sprite: /Textures/ADT/Cult/runes.rsi
+    state: wall
+  entity: ADTCultRuneWall
+
+- type: adtCultProduct
+  id: ADTCultRuneBloodBoil
+  category: Rune
+  order: 7
+  name: adt-cult-rune-blood-boil
+  icon:
+    sprite: /Textures/ADT/Cult/runes.rsi
+    state: blood_boil
+  entity: ADTCultRuneBloodBoil
+
+- type: adtCultProduct
+  id: ADTCultRuneChargePylons
+  category: Rune
+  order: 8
+  name: adt-cult-rune-charge-pylons
+  icon:
+    sprite: /Textures/ADT/Cult/runes.rsi
+    state: charge_pylons
+  entity: ADTCultRuneChargePylons
+
+- type: adtCultProduct
+  id: ADTCultBuildWall
+  category: Building
+  order: 9
+  name: adt-cult-build-wall
+  icon:
+    sprite: /Textures/ADT/Cult/Walls/runed_anim.rsi
+    state: full
+  entity: ADTWallCultRunedAnimated
+  refundFavor: 10
+
+- type: adtCultProduct
+  id: ADTCultBuildFloor
+  category: Building
+  order: 10
+  name: adt-cult-build-floor
+  icon:
+    sprite: /Textures/ADT/Cult/lava.rsi
+    state: lava
+  tile: ADTCultFloor
+
+- type: adtCultProduct
+  id: ADTCultBuildAltar
+  category: Building
+  order: 11
+  name: adt-cult-build-altar
+  icon:
+    sprite: /Textures/ADT/Cult/structures.rsi
+    state: altar
+  entity: ADTCultAltar
+  favor: 150
+  piety: 50
+  refundFavor: 50
+
+- type: adtCultProduct
+  id: ADTCultBuildPedestal
+  category: Building
+  order: 12
+  name: adt-cult-build-pedestal
+  icon:
+    sprite: /Textures/ADT/Cult/structures.rsi
+    state: pedestal
+  entity: ADTCultPedestal
+
+- type: adtCultProduct
+  id: ADTCultBuildPylon
+  category: Building
+  order: 13
+  name: adt-cult-build-pylon
+  icon:
+    sprite: /Textures/ADT/Cult/structures.rsi
+    state: pylon
+  entity: ADTCultPylon
+  favor: 200
+  refundFavor: 50
+
+- type: adtCultProduct
+  id: ADTCultBuildDoor
+  category: Building
+  order: 14
+  name: adt-cult-build-door
+  icon:
+    sprite: /Textures/ADT/Cult/structures.rsi
+    state: door
+  entity: ADTCultDoor
+
+- type: adtCultProduct
+  id: ADTCultBuildTechTable
+  category: Building
+  order: 15
+  name: adt-cult-build-tech-table
+  icon:
+    sprite: /Textures/ADT/Cult/structures.rsi
+    state: techaltar
+  entity: ADTCultTechTable
+  favor: 50
+  piety: 150
+  refundFavor: 50
+  refundPiety: 20
+
+- type: adtCultProduct
+  id: ADTCultBuildForge
+  category: Building
+  order: 16
+  name: adt-cult-build-forge
+  icon:
+    sprite: /Textures/ADT/Cult/structures.rsi
+    state: forge_inactive
+  entity: ADTCultForge
+  favor: 50
+  piety: 50
+  refundFavor: 50
+
+- type: adtCultProduct
+  id: ADTCultBuildTortureTable
+  category: Building
+  order: 17
+  name: adt-cult-build-torture-table
+  icon:
+    sprite: /Textures/ADT/Cult/structures.rsi
+    state: torture_table
+  entity: ADTCultTortureTable
+
+- type: adtCultProduct
+  id: ADTCultForgeTome
+  category: Forge
+  order: 18
+  name: adt-cult-forge-tome
+  icon:
+    sprite: /Textures/ADT/Cult/tome.rsi
+    state: icon
+  entity: ADTCultTome
+  favor: 50
+
+- type: adtCultProduct
+  id: ADTCultForgeArmor
+  category: Forge
+  order: 19
+  name: adt-cult-forge-armor
+  icon:
+    sprite: /Textures/ADT/Cult/robes.rsi
+    state: icon
+  entity: ADTClothingBackpackCultArmor
+  favor: 200
+  piety: 10
+
+- type: adtCultProduct
+  id: ADTCultForgeBlade
+  category: Forge
+  order: 20
+  name: adt-cult-forge-blade
+  icon:
+    sprite: /Textures/ADT/Cult/blade.rsi
+    state: icon
+  entity: ADTCultBlade
+  favor: 100
+
+- type: adtCultProduct
+  id: ADTCultForgeBlindfold
+  category: Forge
+  order: 21
+  name: adt-cult-forge-blindfold
+  icon:
+    sprite: /Textures/Clothing/Eyes/Misc/blindfold.rsi
+    state: icon
+  entity: ADTClothingEyesCultBlindfold
+  favor: 120
+  piety: 30
+
+- type: adtCultProduct
+  id: ADTCultForgeSpaceArmor
+  category: Forge
+  order: 22
+  name: adt-cult-forge-space-armor
+  icon:
+    sprite: /Textures/ADT/Cult/armor.rsi
+    state: icon
+  entity: ADTClothingBackpackCultSpaceArmor
+  favor: 300
+  piety: 20
+
+- type: adtCultProduct
+  id: ADTCultForgeStone
+  category: Forge
+  order: 23
+  name: adt-cult-forge-stone
+  icon:
+    sprite: /Textures/ADT/Cult/stone.rsi
+    state: icon
+  entity: ADTCultStone
+  favor: 100
+  piety: 50
+
+- type: adtCultProduct
+  id: ADTCultTechMemorizeRune
+  category: Tech
+  order: 24
+  name: adt-cult-tech-memorize-rune
+  icon:
+    sprite: /Textures/ADT/Cult/actions.rsi
+    state: rune
+  tech: MemorizeRune
+  favor: 300
+  piety: 230
+
+- type: adtCultProduct
+  id: ADTCultTechReusableRunes
+  category: Tech
+  order: 25
+  name: adt-cult-tech-reusable-runes
+  icon:
+    sprite: /Textures/ADT/Cult/runes.rsi
+    state: heaven
+  tech: ReusableRunes
+  favor: 600
+  piety: 50
+
+- type: adtCultProduct
+  id: ADTCultTechCooldown
+  category: Tech
+  order: 26
+  name: adt-cult-tech-cooldown
+  icon:
+    sprite: /Textures/ADT/Cult/runes.rsi
+    state: teleport
+  tech: CooldownReduction
+  favor: 330
+  piety: 130
+
+- type: adtCultProduct
+  id: ADTCultTechBuild
+  category: Tech
+  order: 27
+  name: adt-cult-tech-build
+  icon:
+    sprite: /Textures/ADT/Cult/structures.rsi
+    state: forge_active
+  tech: BuildEverywhere
+  favor: 400
+  piety: 100
+
+- type: adtCultProduct
+  id: ADTCultTechMirrorShield
+  category: Tech
+  order: 28
+  name: adt-cult-tech-mirror-shield
+  icon:
+    sprite: /Textures/ADT/Cult/mirror_shield.rsi
+    state: icon
+  tech: MirrorShield
+  favor: 200
+  piety: 50
+
+- type: adtCultProduct
+  id: ADTCultTechMoreRunes
+  category: Tech
+  order: 29
+  name: adt-cult-tech-more-runes
+  icon:
+    sprite: /Textures/ADT/Cult/runes.rsi
+    state: capture
+  tech: MoreRunes
+  favor: 300
+  piety: 80
+
+- type: adtCultProduct
+  id: ADTCultTechPylons
+  category: Tech
+  order: 30
+  name: adt-cult-tech-pylons
+  icon:
+    sprite: /Textures/ADT/Cult/structures.rsi
+    state: pylon_glow
+  tech: ImprovedPylons
+  favor: 300
+  piety: 80
+
+- type: adtCultReaction
+  id: HolyWater
+  name: adt-cult-reaction-holy-water
+  icon:
+    sprite: /Textures/ADT/Cult/aspects.rsi
+    state: rescue
+  to: Holywater
+  aspects:
+    Salutis: 1
+
+- type: adtCultReaction
+  id: UnholyWater
+  name: adt-cult-reaction-unholy-water
+  icon:
+    sprite: /Textures/ADT/Cult/aspects.rsi
+    state: obscure
+  to: ADTCultUnholyWater
+  aspects:
+    Obscurum: 1
+
+- type: adtCultReaction
+  id: Blood
+  name: adt-cult-reaction-blood
+  icon:
+    sprite: /Textures/ADT/Cult/aspects.rsi
+    state: death
+  to: Blood
+  favorPerUnit: 2
+  aspects:
+    Mortem: 1
+
+- type: adtCultReaction
+  id: Ectoplasm
+  name: adt-cult-reaction-ectoplasm
+  icon:
+    sprite: /Textures/ADT/Cult/aspects.rsi
+    state: mystic
+  to: ADTCultEctoplasm
+  favorPerUnit: 2
+  aspects:
+    Spiritus: 1
+
+- type: adtCultReaction
+  id: Gold
+  name: adt-cult-reaction-gold
+  icon:
+    sprite: /Textures/ADT/Cult/aspects.rsi
+    state: greed
+  to: Gold
+  favorPerUnit: 10
+  aspects:
+    Lucrum: 2
+
+- type: adtCultReaction
+  id: Silver
+  name: adt-cult-reaction-silver
+  icon:
+    sprite: /Textures/ADT/Cult/aspects.rsi
+    state: greed
+  to: Silver
+  favorPerUnit: 2
+  aspects:
+    Lucrum: 1
+
+- type: adtCultReaction
+  id: Sugar
+  name: adt-cult-reaction-sugar
+  icon:
+    sprite: /Textures/ADT/Cult/aspects.rsi
+    state: food
+  to: Sugar
+  aspects:
+    Fames: 1
+
+- type: adtCultReaction
+  id: Wine
+  name: adt-cult-reaction-wine
+  icon:
+    sprite: /Textures/ADT/Cult/aspects.rsi
+    state: food
+  to: Wine
+  aspects:
+    Fames: 1
+    Salutis: 1
+
+- type: adtCultReaction
+  id: PoisonWine
+  name: adt-cult-reaction-poison-wine
+  icon:
+    sprite: /Textures/ADT/Cult/aspects.rsi
+    state: chaos
+  to: ADTCultPoisonWine
+  favorPerUnit: 5
+  aspects:
+    Fames: 1
+    Obscurum: 1

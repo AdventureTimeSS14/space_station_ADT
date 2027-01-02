@@ -1557,10 +1557,14 @@
         - !type:ChaplainCondition
       - !type:ADTHolyDamage
         amount: 2
+      - !type:ADTCultPurge
+        probability: 0.1
     Bloodstream:
       effects:
       - !type:ADTHolyDamage
         amount: 2
+      - !type:ADTCultPurge
+        probability: 0.1
       # ADT-Tweak-End
   reactiveEffects:
     Extinguish:
@@ -1580,6 +1584,10 @@
     amount: 1
   tileReactions:
   - !type:ExtinguishTileReaction { }
+  # ADT-Tweak-Start
+  - !type:ADTCultConsecrateTileReaction
+    aspect: Salutis
+  # ADT-Tweak-End
 
 - type: reagent
   id: Pyrazine

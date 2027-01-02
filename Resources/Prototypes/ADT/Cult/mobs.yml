@@ -1,0 +1,1123 @@
+- type: damageModifierSet
+  id: ADTCultConstruct
+  coefficients:
+    Cold: 0
+    Asphyxiation: 0
+    Bloodloss: 0
+    Poison: 0
+    Radiation: 0
+    Cellular: 0
+
+- type: damageModifierSet
+  id: ADTCultHomunculus
+  coefficients:
+    Blunt: 1.6
+    Slash: 1.6
+    Piercing: 1.6
+    Heat: 1.6
+
+- type: entity
+  abstract: true
+  parent: [ BaseSimpleMob, MobCombat ]
+  id: ADTBaseMobConstruct
+  components:
+  - type: InputMover
+  - type: MobMover
+  - type: Input
+    context: "human"
+  - type: ContentEye
+  - type: Eye
+  - type: Sprite
+    sprite: ADT/Cult/constructs.rsi
+    drawdepth: Mobs
+    noRot: true
+  - type: Physics
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.35
+        density: 120
+        mask:
+        - MobMask
+        layer:
+        - MobLayer
+  - type: MobState
+    allowedStates:
+    - Alive
+    - Dead
+  - type: Damageable
+    damageModifierSet: ADTCultConstruct
+  - type: Injurable
+    damageContainer: BiologicalMetaphysical
+  - type: NpcFactionMember
+    factions:
+    - ADTCult
+  - type: MindContainer
+  - type: ComplexInteraction
+  - type: MovementAlwaysTouching
+  - type: CanMoveInAir
+  - type: NoSlip
+  - type: Puller
+    needsHands: false
+  - type: Speech
+    speechVerb: Ghost
+  - type: TypingIndicator
+    proto: alien
+  - type: LanguageSpeaker
+    languages:
+      GalacticCommon: Speak
+      ADTCultCollectiveMind: Speak
+  - type: Tag
+    tags:
+    - DoorBumpOpener
+    - StunImmune
+    - FootstepSound
+  - type: HolyAffected
+  - type: AntagImmune
+  - type: ADTCultist
+  - type: ADTCultServant
+  - type: ADTCultConstruct
+
+- type: entity
+  parent: ADTBaseMobConstruct
+  id: ADTMobConstructJuggernaut
+  name: juggernaut
+  description: A possessed suit of armour driven by the will of the restless dead.
+  components:
+  - type: Sprite
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base" ]
+      state: juggernaut
+    - state: glow_juggernaut
+      shader: unshaded
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      200: Dead
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 200
+      behaviors:
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          Ectoplasm:
+            min: 1
+            max: 1
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 2
+    baseSprintSpeed: 2.6
+  - type: MeleeWeapon
+    altDisarm: false
+    angle: 0
+    animation: WeaponArcClaw
+    soundHit:
+      collection: ADTCultHitVeryHeavy
+    damage:
+      types:
+        Blunt: 22
+        Structural: 22
+  - type: ActionGrant
+    actions:
+    - ADTActionConstructForceWallLesser
+  - type: ADTCultAura
+    health: 80
+    maxHealth: 80
+    reactivationTime: 5
+    rechargeTime: 6
+  - type: Reflect
+    reflectProb: 0.6
+    reflects:
+    - Energy
+
+- type: entity
+  parent: ADTBaseMobConstruct
+  id: ADTMobConstructWraith
+  name: wraith
+  description: A wicked shell with blades, guided by a bound spirit.
+  components:
+  - type: Sprite
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base" ]
+      state: wraith
+    - state: glow_wraith
+      shader: unshaded
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      75: Dead
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 75
+      behaviors:
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          Ectoplasm:
+            min: 1
+            max: 1
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 3.5
+    baseSprintSpeed: 5.2
+  - type: MeleeWeapon
+    altDisarm: false
+    angle: 0
+    animation: WeaponArcClaw
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+    damage:
+      types:
+        Slash: 18
+        Structural: 18
+  - type: ActionGrant
+    actions:
+    - ADTActionConstructPhaseShift
+  - type: ADTCultAura
+    health: 20
+    maxHealth: 20
+    reactivationTime: 5
+    rechargeTime: 3
+
+- type: entity
+  parent: ADTBaseMobConstruct
+  id: ADTMobConstructArtificer
+  name: artificer
+  description: A bulbous construct that builds and maintains the armies of Nar'Sie.
+  components:
+  - type: Sprite
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base" ]
+      state: artificer
+    - state: glow_artificer
+      shader: unshaded
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      50: Dead
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 50
+      behaviors:
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          Ectoplasm:
+            min: 1
+            max: 1
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 3
+    baseSprintSpeed: 4.4
+  - type: MeleeWeapon
+    altDisarm: false
+    angle: 0
+    animation: WeaponArcClaw
+    soundHit:
+      collection: ADTCultHitMedium
+    damage:
+      types:
+        Slash: 8
+        Structural: 8
+  - type: ActionGrant
+    actions:
+    - ADTActionConstructShell
+    - ADTActionConstructSoulstone
+    - ADTActionConstructWall
+    - ADTActionConstructDoor
+    - ADTActionConstructFloor
+  - type: ADTCultConstruct
+    mendAmount: 10
+  - type: ShowHealthBars
+    damageContainers:
+    - Biological
+    - BiologicalMetaphysical
+  - type: ADTCultAura
+    health: 20
+    maxHealth: 20
+    reactivationTime: 5
+    rechargeTime: 3
+
+- type: entity
+  parent: ADTBaseMobConstruct
+  id: ADTMobConstructProteon
+  name: proteon
+  description: A quick and brittle weapon of the cult.
+  components:
+  - type: Sprite
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base" ]
+      state: proteon
+    - state: glow_proteon
+      shader: unshaded
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      35: Dead
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 35
+      behaviors:
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          Ectoplasm:
+            min: 1
+            max: 1
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 3.5
+    baseSprintSpeed: 5
+  - type: MeleeWeapon
+    altDisarm: false
+    angle: 0
+    animation: WeaponArcClaw
+    soundHit:
+      collection: ADTCultHitHeavy
+    damage:
+      types:
+        Slash: 20
+        Structural: 20
+  - type: ADTCultAura
+    health: 20
+    maxHealth: 20
+    reactivationTime: 5
+    rechargeTime: 3
+  - type: ThermalVision
+    color: "#a10808"
+
+- type: entity
+  parent: ADTBaseMobConstruct
+  id: ADTMobConstructHarvester
+  name: harvester
+  description: The harbinger of Nar'Sie. Stone parts before it.
+  components:
+  - type: Sprite
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base" ]
+      state: harvester
+    - state: glow_harvester
+      shader: unshaded
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      60: Dead
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 60
+      behaviors:
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          Ectoplasm:
+            min: 1
+            max: 1
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 3.2
+    baseSprintSpeed: 4.6
+  - type: MeleeWeapon
+    altDisarm: false
+    angle: 0
+    animation: WeaponArcClaw
+    soundHit:
+      path: /Audio/Weapons/slash.ogg
+    damage:
+      types:
+        Slash: 15
+        Structural: 15
+  - type: ActionGrant
+    actions:
+    - ADTActionConstructConvert
+    - ADTActionConstructSmoke
+  - type: ADTCultAura
+    health: 20
+    maxHealth: 20
+    reactivationTime: 5
+    rechargeTime: 3
+  - type: ADTCultConstruct
+    severChance: 0.2
+  - type: ADTCultWallPass
+
+- type: entity
+  parent: ADTBaseMobConstruct
+  id: ADTMobConstructBehemoth
+  name: behemoth
+  description: The pinnacle of occult technology.
+  components:
+  - type: Sprite
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base" ]
+      state: juggernaut
+    - state: glow_juggernaut
+      shader: unshaded
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      30: Dead
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 30
+      behaviors:
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          Ectoplasm:
+            min: 1
+            max: 1
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 1.4
+    baseSprintSpeed: 1.8
+  - type: MeleeWeapon
+    altDisarm: false
+    angle: 0
+    animation: WeaponArcClaw
+    soundHit:
+      collection: ADTCultHitHeavy
+    damage:
+      types:
+        Blunt: 40
+        Structural: 40
+  - type: ADTCultAura
+    health: 500
+    maxHealth: 500
+    reactivationTime: 30
+    rechargeTime: 10
+
+- type: entity
+  parent: ADTBaseMobConstruct
+  id: ADTMobConstructHellKnight
+  name: hell knight
+  description: A knight who has already died once.
+  components:
+  - type: Sprite
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base" ]
+      state: hell_knight
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      75: Dead
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 75
+      behaviors:
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          Ectoplasm:
+            min: 1
+            max: 1
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 2.8
+    baseSprintSpeed: 3.8
+  - type: MeleeWeapon
+    altDisarm: false
+    angle: 0
+    animation: WeaponArcClaw
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+    damage:
+      types:
+        Slash: 20
+        Structural: 20
+  - type: ActionGrant
+    actions:
+    - ADTActionConstructPhaseShift
+  - type: ADTCultAura
+    health: 20
+    maxHealth: 20
+    reactivationTime: 5
+    rechargeTime: 3
+
+- type: entity
+  parent: ADTBaseMobConstruct
+  id: ADTMobConstructEnvoy
+  name: envoy of death
+  description: It came for someone in particular.
+  components:
+  - type: Sprite
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base" ]
+      state: envoy_of_death
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      75: Dead
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 75
+      behaviors:
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          Ectoplasm:
+            min: 1
+            max: 1
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 3
+    baseSprintSpeed: 4.2
+  - type: MeleeWeapon
+    altDisarm: false
+    angle: 0
+    animation: WeaponArcClaw
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+    damage:
+      types:
+        Slash: 18
+        Structural: 18
+  - type: ActionGrant
+    actions:
+    - ADTActionConstructPhaseShift
+  - type: ADTCultAura
+    health: 20
+    maxHealth: 20
+    reactivationTime: 5
+    rechargeTime: 3
+
+- type: entity
+  parent: ADTBaseMobConstruct
+  id: ADTMobConstructFirewraith
+  name: fire wraith
+  description: An ominous demon wrapped in flame.
+  components:
+  - type: Sprite
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base" ]
+      state: firewraith
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      75: Dead
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 75
+      behaviors:
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          Ectoplasm:
+            min: 1
+            max: 1
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 3
+    baseSprintSpeed: 4.2
+  - type: MeleeWeapon
+    altDisarm: false
+    angle: 0
+    animation: WeaponArcClaw
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+    damage:
+      types:
+        Heat: 12
+        Structural: 12
+  - type: ActionGrant
+    actions:
+    - ActionFireball
+  - type: ADTCultAura
+    health: 20
+    maxHealth: 20
+    reactivationTime: 5
+    rechargeTime: 3
+
+- type: entity
+  parent: ADTBaseMobConstruct
+  id: ADTMobConstructFireJuggernaut
+  name: fire juggernaut
+  description: The armour is red hot.
+  components:
+  - type: Sprite
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base" ]
+      state: firejuggernaut
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      200: Dead
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 200
+      behaviors:
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          Ectoplasm:
+            min: 1
+            max: 1
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 2
+    baseSprintSpeed: 2.8
+  - type: MeleeWeapon
+    altDisarm: false
+    angle: 0
+    animation: WeaponArcClaw
+    soundHit:
+      collection: ADTCultHitVeryHeavy
+    damage:
+      types:
+        Heat: 16
+        Structural: 16
+  - type: ActionGrant
+    actions:
+    - ADTActionConstructForceWallLesser
+  - type: ADTCultAura
+    health: 80
+    maxHealth: 80
+    reactivationTime: 5
+    rechargeTime: 6
+
+- type: entity
+  parent: ADTBaseMobConstruct
+  id: ADTMobConstructPain
+  name: pain
+  description: It suffers, and it wants you to suffer too.
+  components:
+  - type: Sprite
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base" ]
+      state: pain
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      200: Dead
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 200
+      behaviors:
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          Ectoplasm:
+            min: 1
+            max: 1
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 1.6
+    baseSprintSpeed: 2
+  - type: MeleeWeapon
+    altDisarm: false
+    angle: 0
+    animation: WeaponArcClaw
+    soundHit:
+      collection: ADTCultHitVeryHeavy
+    damage:
+      types:
+        Slash: 14
+        Structural: 14
+  - type: ActionGrant
+    actions:
+    - ADTActionConstructSmoke
+  - type: ADTCultAura
+    health: 80
+    maxHealth: 80
+    reactivationTime: 5
+    rechargeTime: 6
+
+- type: entity
+  parent: ADTBaseMobConstruct
+  id: ADTMobConstructGolem
+  name: golem
+  description: Stone that learned to hate.
+  components:
+  - type: Sprite
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base" ]
+      state: golem
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      200: Dead
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 200
+      behaviors:
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          Ectoplasm:
+            min: 1
+            max: 1
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 1.8
+    baseSprintSpeed: 2.2
+  - type: MeleeWeapon
+    altDisarm: false
+    angle: 0
+    animation: WeaponArcClaw
+    soundHit:
+      collection: ADTCultHitVeryHeavy
+    damage:
+      types:
+        Blunt: 28
+        Structural: 28
+  - type: ADTCultAura
+    health: 80
+    maxHealth: 80
+    reactivationTime: 5
+    rechargeTime: 6
+
+- type: entity
+  parent: ADTBaseMobConstruct
+  id: ADTMobConstructSummoner
+  name: summoner
+  description: It calls, and something always answers.
+  components:
+  - type: Sprite
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base" ]
+      state: summoner
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      50: Dead
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 50
+      behaviors:
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          Ectoplasm:
+            min: 1
+            max: 1
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 3.2
+    baseSprintSpeed: 4.6
+  - type: MeleeWeapon
+    altDisarm: false
+    angle: 0
+    animation: WeaponArcClaw
+    soundHit:
+      collection: ADTCultHitMedium
+    damage:
+      types:
+        Slash: 14
+        Structural: 14
+  - type: ActionGrant
+    actions:
+    - ADTActionConstructForceWall
+    - ADTActionConstructSmoke
+    - ADTActionConstructShell
+  - type: ADTCultAura
+    health: 20
+    maxHealth: 20
+    reactivationTime: 5
+    rechargeTime: 3
+
+- type: entity
+  parent: ADTBaseMobConstruct
+  id: ADTMobConstructFireArtificer
+  name: fire tower
+  description: A walking brazier.
+  components:
+  - type: Sprite
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base" ]
+      state: fireartificer
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      50: Dead
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 50
+      behaviors:
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          Ectoplasm:
+            min: 1
+            max: 1
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 2.4
+    baseSprintSpeed: 3.4
+  - type: MeleeWeapon
+    altDisarm: false
+    angle: 0
+    animation: WeaponArcClaw
+    soundHit:
+      collection: ADTCultHitMedium
+    damage:
+      types:
+        Heat: 8
+        Structural: 8
+  - type: ActionGrant
+    actions:
+    - ActionFireball
+    - ADTActionConstructWall
+  - type: ADTCultAura
+    health: 20
+    maxHealth: 20
+    reactivationTime: 5
+    rechargeTime: 3
+
+- type: entity
+  parent: ADTBaseMobConstruct
+  id: ADTMobConstructNecrophage
+  name: necrophage
+  description: It smells of an open grave.
+  components:
+  - type: Sprite
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base" ]
+      state: necrophage
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      90: Dead
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 90
+      behaviors:
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          Ectoplasm:
+            min: 1
+            max: 1
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 2.8
+    baseSprintSpeed: 3.8
+  - type: MeleeWeapon
+    altDisarm: false
+    angle: 0
+    animation: WeaponArcClaw
+    soundHit:
+      path: /Audio/Weapons/slash.ogg
+    damage:
+      types:
+        Slash: 15
+        Structural: 15
+  - type: ActionGrant
+    actions:
+    - ADTActionConstructSmoke
+  - type: ADTCultAura
+    health: 20
+    maxHealth: 20
+    reactivationTime: 5
+    rechargeTime: 3
+
+- type: entity
+  parent: ADTBaseMobConstruct
+  id: ADTMobConstructFireHarvester
+  name: burning harbinger
+  description: Everything it touches turns to ash.
+  components:
+  - type: Sprite
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base" ]
+      state: fireharvester
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      60: Dead
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 60
+      behaviors:
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          Ectoplasm:
+            min: 1
+            max: 1
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 3.2
+    baseSprintSpeed: 4.4
+  - type: MeleeWeapon
+    altDisarm: false
+    angle: 0
+    animation: WeaponArcClaw
+    soundHit:
+      path: /Audio/Weapons/slash.ogg
+    damage:
+      types:
+        Heat: 15
+        Structural: 15
+  - type: ActionGrant
+    actions:
+    - ADTActionConstructConvert
+    - ActionFireball
+  - type: ADTCultAura
+    health: 20
+    maxHealth: 20
+    reactivationTime: 5
+    rechargeTime: 3
+
+- type: entity
+  parent: ADTBaseMobConstruct
+  id: ADTMobConstructBoneshaper
+  name: boneshaper
+  description: It builds from what is left of you.
+  components:
+  - type: Sprite
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base" ]
+      state: boneshaper
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      60: Dead
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 60
+      behaviors:
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          Ectoplasm:
+            min: 1
+            max: 1
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 3
+    baseSprintSpeed: 4.2
+  - type: MeleeWeapon
+    altDisarm: false
+    angle: 0
+    animation: WeaponArcClaw
+    soundHit:
+      path: /Audio/Weapons/slash.ogg
+    damage:
+      types:
+        Slash: 15
+        Structural: 15
+  - type: ActionGrant
+    actions:
+    - ADTActionConstructConvert
+    - ADTActionConstructWall
+    - ADTActionConstructSoulstone
+  - type: ADTCultAura
+    health: 20
+    maxHealth: 20
+    reactivationTime: 5
+    rechargeTime: 3
+
+- type: entity
+  parent: ADTBaseMobConstruct
+  id: ADTMobCultShade
+  name: shade
+  description: A bound spirit.
+  components:
+  - type: Sprite
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base" ]
+      state: shade
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      50: Dead
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 50
+      behaviors:
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          Ectoplasm:
+            min: 1
+            max: 1
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 3
+    baseSprintSpeed: 4.5
+  - type: MeleeWeapon
+    altDisarm: false
+    angle: 0
+    animation: WeaponArcClaw
+    damage:
+      types:
+        Slash: 8
+        Structural: 8
+  - type: ADTCultShade
+
+- type: entity
+  parent: MobHuman
+  id: ADTMobCultHomunculus
+  name: homunculus
+  description: The body does not quite remember how to be a human.
+  components:
+  - type: RandomHumanoidAppearance
+    randomizeName: false
+  - type: Damageable
+    damageModifierSet: ADTCultHomunculus
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 2
+    baseSprintSpeed: 3.4
+  - type: ADTCultServant
+  - type: ADTCultHomunculus
+
+- type: entity
+  parent: MobSkeletonPerson
+  id: ADTMobCultSkeleton
+  suffix: Cult
+  components:
+  - type: ADTCultServant
+
+- type: entity
+  parent: BaseMobJaunt
+  id: ADTMobCultJaunt
+  components:
+  - type: ADTCultist
+  - type: Eye
+    drawFov: false
+    visMask:
+    - Normal
+    - Ghost
+  - type: Sprite
+    sprite: ADT/Cult/constructs.rsi
+    layers:
+    - state: shade
+      shader: unshaded
+      color: "#ff3030a0"
+  - type: MovementSpeedModifier
+    baseSprintSpeed: 7
+    baseWalkSpeed: 5
+
+- type: entity
+  parent: [ Incorporeal, BaseMob ]
+  id: ADTMobCultEminence
+  name: the Eminence
+  description: The chosen leader of the servants of Nar'Sie.
+  components:
+  - type: Input
+    context: "ghost"
+  - type: InputMover
+  - type: Sprite
+    sprite: ADT/Cult/structures.rsi
+    drawdepth: Ghosts
+    noRot: true
+    overrideContainerOcclusion: true
+    layers:
+    - state: eminence
+      shader: unshaded
+  - type: Eye
+    drawFov: false
+  - type: ContentEye
+    maxZoom: 1.44,1.44
+  - type: Visibility
+    layer: 16384
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 5
+    baseSprintSpeed: 8
+  - type: MindContainer
+  - type: Actions
+  - type: DoAfter
+  - type: NoSlip
+  - type: NpcFactionMember
+    factions:
+    - ADTCult
+  - type: Speech
+    speechVerb: Ghost
+  - type: LanguageSpeaker
+    languages:
+      ADTCultCollectiveMind: Speak
+  - type: AntagImmune
+  - type: ADTCultist
+  - type: ADTCultServant
+  - type: ADTCultEminence
+    removedEffects:
+    - StatusEffectStunned
+    - StatusEffectKnockdown
+    - StatusEffectBlindness
+    - StatusEffectForcedSleeping
+    - StatusEffectDrowsiness
+    - StatusEffectDrunk
+    - StatusEffectSlowdown
+    - StatusEffectStutter
+    - StatusEffectWoozy
+    - ADTStatusEffectBlurryVision
+  - type: ADTCultTome
+    buildCooldown: 10
+    dismantleCooldown: 10
+    runeCooldown: 10
+    scribeTime: 0.1
+    costMultiplier: 1.5
+    onlyTerritory: true
+  - type: ActionGrant
+    actions:
+    - ADTActionEminenceHelp
+    - ADTActionEminenceCommand
+    - ADTActionEminenceTome
+    - ADTActionEminenceAltar
+    - ADTActionEminenceStation
+    - ADTActionEminenceFollow
+    - ADTActionEminenceResearch
+    - ADTActionEminenceErase
+
+- type: entity
+  parent: ADTBaseEntityHallucination
+  id: ADTCultHallucinationShade
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Mobs
+    sprite: ADT/Cult/constructs.rsi
+    layers:
+    - state: shade
+  - type: TimedDespawn
+    lifetime: 15
+
+- type: entity
+  parent: ADTBaseEntityHallucination
+  id: ADTCultHallucinationHarvester
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Mobs
+    sprite: ADT/Cult/constructs.rsi
+    layers:
+    - state: harvester
+  - type: TimedDespawn
+    lifetime: 15

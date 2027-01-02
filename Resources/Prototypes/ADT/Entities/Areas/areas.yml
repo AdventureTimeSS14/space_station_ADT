@@ -50,3 +50,615 @@
     - sprite: Objects/Specific/Chapel/bible.rsi
       state: icon
   - type: HolyArea
+
+- type: entity
+  parent: AreaBase
+  id: ADTAreaBridge
+  name: bridge
+  components:
+  - type: Sprite
+    sprite: ADT/Markers/Areas/station.rsi
+    state: bridge
+
+- type: entity
+  parent: AreaBase
+  id: ADTAreaCaptain
+  name: captain's quarters
+  components:
+  - type: Sprite
+    sprite: ADT/Markers/Areas/station.rsi
+    state: captain
+
+- type: entity
+  parent: AreaBase
+  id: ADTAreaHeadOfPersonnel
+  name: head of personnel's office
+  components:
+  - type: Sprite
+    sprite: ADT/Markers/Areas/station.rsi
+    state: hop
+
+- type: entity
+  parent: AreaBase
+  id: ADTAreaBlueshieldOfficer
+  name: blueshield officer's office
+  components:
+  - type: Sprite
+    sprite: ADT/Markers/Areas/station.rsi
+    state: bso
+
+- type: entity
+  parent: AreaBase
+  id: ADTAreaMeetingRoom
+  name: meeting room
+  components:
+  - type: Sprite
+    sprite: ADT/Markers/Areas/station.rsi
+    state: meeting
+
+- type: entity
+  parent: AreaBase
+  id: ADTAreaVault
+  name: vault
+  components:
+  - type: Sprite
+    sprite: ADT/Markers/Areas/station.rsi
+    state: vault
+
+- type: entity
+  parent: AreaBase
+  id: ADTAreaEVA
+  name: EVA storage
+  components:
+  - type: Sprite
+    sprite: ADT/Markers/Areas/station.rsi
+    state: eva
+
+- type: entity
+  parent: AreaBase
+  id: ADTAreaGateway
+  name: gateway
+  components:
+  - type: Sprite
+    sprite: ADT/Markers/Areas/station.rsi
+    state: gateway
+
+- type: entity
+  parent: AreaBase
+  id: ADTAreaAICore
+  name: AI core
+  components:
+  - type: Sprite
+    sprite: ADT/Markers/Areas/station.rsi
+    state: ai_core
+
+- type: entity
+  parent: AreaBase
+  id: ADTAreaAIUpload
+  name: AI upload
+  components:
+  - type: Sprite
+    sprite: ADT/Markers/Areas/station.rsi
+    state: ai_upload
+
+- type: entity
+  parent: AreaBase
+  id: ADTAreaAISatellite
+  name: AI satellite
+  components:
+  - type: Sprite
+    sprite: ADT/Markers/Areas/station.rsi
+    state: ai_satellite
+
+- type: entity
+  parent: AreaBase
+  id: ADTAreaSecurity
+  name: security department
+  components:
+  - type: Sprite
+    sprite: ADT/Markers/Areas/station.rsi
+    state: security
+
+- type: entity
+  parent: AreaBase
+  id: ADTAreaBrig
+  name: brig
+  components:
+  - type: Sprite
+    sprite: ADT/Markers/Areas/station.rsi
+    state: brig
+
+- type: entity
+  parent: AreaBase
+  id: ADTAreaPermaBrig
+  name: permanent brig
+  components:
+  - type: Sprite
+    sprite: ADT/Markers/Areas/station.rsi
+    state: perma_brig
+
+- type: entity
+  parent: AreaBase
+  id: ADTAreaArmory
+  name: armory
+  components:
+  - type: Sprite
+    sprite: ADT/Markers/Areas/station.rsi
+    state: armory
+
+- type: entity
+  parent: AreaBase
+  id: ADTAreaWarden
+  name: warden's office
+  components:
+  - type: Sprite
+    sprite: ADT/Markers/Areas/station.rsi
+    state: warden
+
+- type: entity
+  parent: AreaBase
+  id: ADTAreaHeadOfSecurity
+  name: head of security's office
+  components:
+  - type: Sprite
+    sprite: ADT/Markers/Areas/station.rsi
+    state: hos
+
+- type: entity
+  parent: AreaBase
+  id: ADTAreaDetective
+  name: detective's office
+  components:
+  - type: Sprite
+    sprite: ADT/Markers/Areas/station.rsi
+    state: detective
+
+- type: entity
+  parent: AreaBase
+  id: ADTAreaInterrogation
+  name: interrogation room
+  components:
+  - type: Sprite
+    sprite: ADT/Markers/Areas/station.rsi
+    state: interrogation
+
+- type: entity
+  parent: AreaBase
+  id: ADTAreaLaw
+  name: law office
+  components:
+  - type: Sprite
+    sprite: ADT/Markers/Areas/station.rsi
+    state: law
+
+- type: entity
+  parent: AreaBase
+  id: ADTAreaCourtroom
+  name: courtroom
+  components:
+  - type: Sprite
+    sprite: ADT/Markers/Areas/station.rsi
+    state: courtroom
+
+- type: entity
+  parent: AreaBase
+  id: ADTAreaSecurityCheckpoint
+  name: security checkpoint
+  components:
+  - type: Sprite
+    sprite: ADT/Markers/Areas/station.rsi
+    state: checkpoint
+
+- type: entity
+  parent: AreaBase
+  id: ADTAreaMedbay
+  name: medbay
+  components:
+  - type: Sprite
+    sprite: ADT/Markers/Areas/station.rsi
+    state: medbay
+
+- type: entity
+  parent: AreaBase
+  id: ADTAreaChemistry
+  name: chemistry
+  components:
+  - type: Sprite
+    sprite: ADT/Markers/Areas/station.rsi
+    state: chemistry
+
+- type: entity
+  parent: AreaBase
+  id: ADTAreaSurgery
+  name: surgery
+  components:
+  - type: Sprite
+    sprite: ADT/Markers/Areas/station.rsi
+    state: surgery
+
+- type: entity
+  parent: AreaBase
+  id: ADTAreaCryonics
+  name: cryonics
+  components:
+  - type: Sprite
+    sprite: ADT/Markers/Areas/station.rsi
+    state: cryonics
+
+- type: entity
+  parent: AreaBase
+  id: ADTAreaMorgue
+  name: morgue
+  components:
+  - type: Sprite
+    sprite: ADT/Markers/Areas/station.rsi
+    state: morgue
+
+- type: entity
+  parent: AreaBase
+  id: ADTAreaChiefMedicalOfficer
+  name: chief medical officer's office
+  components:
+  - type: Sprite
+    sprite: ADT/Markers/Areas/station.rsi
+    state: cmo
+
+- type: entity
+  parent: AreaBase
+  id: ADTAreaPsychology
+  name: psychologist's office
+  components:
+  - type: Sprite
+    sprite: ADT/Markers/Areas/station.rsi
+    state: psychology
+
+- type: entity
+  parent: AreaBase
+  id: ADTAreaVirology
+  name: virology
+  components:
+  - type: Sprite
+    sprite: ADT/Markers/Areas/station.rsi
+    state: virology
+
+- type: entity
+  parent: AreaBase
+  id: ADTAreaScience
+  name: science department
+  components:
+  - type: Sprite
+    sprite: ADT/Markers/Areas/station.rsi
+    state: science
+
+- type: entity
+  parent: AreaBase
+  id: ADTAreaRND
+  name: research and development
+  components:
+  - type: Sprite
+    sprite: ADT/Markers/Areas/station.rsi
+    state: rnd
+
+- type: entity
+  parent: AreaBase
+  id: ADTAreaRobotics
+  name: robotics
+  components:
+  - type: Sprite
+    sprite: ADT/Markers/Areas/station.rsi
+    state: robotics
+
+- type: entity
+  parent: AreaBase
+  id: ADTAreaArtifactLab
+  name: artifact lab
+  components:
+  - type: Sprite
+    sprite: ADT/Markers/Areas/station.rsi
+    state: artifact
+
+- type: entity
+  parent: AreaBase
+  id: ADTAreaAnomaly
+  name: anomaly lab
+  components:
+  - type: Sprite
+    sprite: ADT/Markers/Areas/station.rsi
+    state: anomaly
+
+- type: entity
+  parent: AreaBase
+  id: ADTAreaResearchServer
+  name: research server room
+  components:
+  - type: Sprite
+    sprite: ADT/Markers/Areas/station.rsi
+    state: server
+
+- type: entity
+  parent: AreaBase
+  id: ADTAreaResearchDirector
+  name: research director's office
+  components:
+  - type: Sprite
+    sprite: ADT/Markers/Areas/station.rsi
+    state: rd
+
+- type: entity
+  parent: AreaBase
+  id: ADTAreaCargo
+  name: cargo office
+  components:
+  - type: Sprite
+    sprite: ADT/Markers/Areas/station.rsi
+    state: cargo
+
+- type: entity
+  parent: AreaBase
+  id: ADTAreaCargoBay
+  name: cargo bay
+  components:
+  - type: Sprite
+    sprite: ADT/Markers/Areas/station.rsi
+    state: cargo_bay
+
+- type: entity
+  parent: AreaBase
+  id: ADTAreaQuartermaster
+  name: quartermaster's office
+  components:
+  - type: Sprite
+    sprite: ADT/Markers/Areas/station.rsi
+    state: qm
+
+- type: entity
+  parent: AreaBase
+  id: ADTAreaSalvage
+  name: salvage
+  components:
+  - type: Sprite
+    sprite: ADT/Markers/Areas/station.rsi
+    state: salvage
+
+- type: entity
+  parent: AreaBase
+  id: ADTAreaEngineering
+  name: engineering department
+  components:
+  - type: Sprite
+    sprite: ADT/Markers/Areas/station.rsi
+    state: engineering
+
+- type: entity
+  parent: AreaBase
+  id: ADTAreaEngine
+  name: engine
+  components:
+  - type: Sprite
+    sprite: ADT/Markers/Areas/station.rsi
+    state: engine
+
+- type: entity
+  parent: AreaBase
+  id: ADTAreaAME
+  name: AME
+  components:
+  - type: Sprite
+    sprite: ADT/Markers/Areas/station.rsi
+    state: ame
+
+- type: entity
+  parent: AreaBase
+  id: ADTAreaPowerBank
+  name: SMES bank
+  components:
+  - type: Sprite
+    sprite: ADT/Markers/Areas/station.rsi
+    state: smes
+
+- type: entity
+  parent: AreaBase
+  id: ADTAreaAtmospherics
+  name: atmospherics
+  components:
+  - type: Sprite
+    sprite: ADT/Markers/Areas/station.rsi
+    state: atmos
+
+- type: entity
+  parent: AreaBase
+  id: ADTAreaChiefEngineer
+  name: chief engineer's office
+  components:
+  - type: Sprite
+    sprite: ADT/Markers/Areas/station.rsi
+    state: ce
+
+- type: entity
+  parent: AreaBase
+  id: ADTAreaGravityGenerator
+  name: gravity generator
+  components:
+  - type: Sprite
+    sprite: ADT/Markers/Areas/station.rsi
+    state: grav_gen
+
+- type: entity
+  parent: AreaBase
+  id: ADTAreaTelecoms
+  name: telecommunications
+  components:
+  - type: Sprite
+    sprite: ADT/Markers/Areas/station.rsi
+    state: telecoms
+
+- type: entity
+  parent: AreaBase
+  id: ADTAreaTechVault
+  name: tech vault
+  components:
+  - type: Sprite
+    sprite: ADT/Markers/Areas/station.rsi
+    state: tech_vault
+
+- type: entity
+  parent: AreaBase
+  id: ADTAreaBar
+  name: bar
+  components:
+  - type: Sprite
+    sprite: ADT/Markers/Areas/station.rsi
+    state: bar
+
+- type: entity
+  parent: AreaBase
+  id: ADTAreaBotany
+  name: botany
+  components:
+  - type: Sprite
+    sprite: ADT/Markers/Areas/station.rsi
+    state: botany
+
+- type: entity
+  parent: AreaBase
+  id: ADTAreaJanitor
+  name: janitor's closet
+  components:
+  - type: Sprite
+    sprite: ADT/Markers/Areas/station.rsi
+    state: janitor
+
+- type: entity
+  parent: AreaBase
+  id: ADTAreaLibrary
+  name: library
+  components:
+  - type: Sprite
+    sprite: ADT/Markers/Areas/station.rsi
+    state: library
+
+- type: entity
+  parent: AreaBase
+  id: ADTAreaTheater
+  name: theater
+  components:
+  - type: Sprite
+    sprite: ADT/Markers/Areas/station.rsi
+    state: theater
+
+- type: entity
+  parent: AreaBase
+  id: ADTAreaReporter
+  name: newsroom
+  components:
+  - type: Sprite
+    sprite: ADT/Markers/Areas/station.rsi
+    state: reporter
+
+- type: entity
+  parent: AreaBase
+  id: ADTAreaDorms
+  name: dormitory
+  components:
+  - type: Sprite
+    sprite: ADT/Markers/Areas/station.rsi
+    state: dorms
+
+- type: entity
+  parent: AreaBase
+  id: ADTAreaCryosleep
+  name: cryosleep
+  components:
+  - type: Sprite
+    sprite: ADT/Markers/Areas/station.rsi
+    state: cryosleep
+
+- type: entity
+  parent: AreaBase
+  id: ADTAreaRecreation
+  name: recreation area
+  components:
+  - type: Sprite
+    sprite: ADT/Markers/Areas/station.rsi
+    state: recreation
+
+- type: entity
+  parent: AreaBase
+  id: ADTAreaToolStorage
+  name: tool storage
+  components:
+  - type: Sprite
+    sprite: ADT/Markers/Areas/station.rsi
+    state: tool_storage
+
+- type: entity
+  parent: AreaBase
+  id: ADTAreaDisposals
+  name: disposals
+  components:
+  - type: Sprite
+    sprite: ADT/Markers/Areas/station.rsi
+    state: disposals
+
+- type: entity
+  parent: AreaBase
+  id: ADTAreaArrivals
+  name: arrivals
+  components:
+  - type: Sprite
+    sprite: ADT/Markers/Areas/station.rsi
+    state: arrivals
+
+- type: entity
+  parent: AreaBase
+  id: ADTAreaEvac
+  name: evacuation
+  components:
+  - type: Sprite
+    sprite: ADT/Markers/Areas/station.rsi
+    state: evac
+
+- type: entity
+  parent: AreaBase
+  id: ADTAreaHallCentral
+  name: central hallway
+  components:
+  - type: Sprite
+    sprite: ADT/Markers/Areas/station.rsi
+    state: hall_central
+
+- type: entity
+  parent: AreaBase
+  id: ADTAreaHallNorth
+  name: north hallway
+  components:
+  - type: Sprite
+    sprite: ADT/Markers/Areas/station.rsi
+    state: hall_north
+
+- type: entity
+  parent: AreaBase
+  id: ADTAreaHallSouth
+  name: south hallway
+  components:
+  - type: Sprite
+    sprite: ADT/Markers/Areas/station.rsi
+    state: hall_south
+
+- type: entity
+  parent: AreaBase
+  id: ADTAreaHallEast
+  name: east hallway
+  components:
+  - type: Sprite
+    sprite: ADT/Markers/Areas/station.rsi
+    state: hall_east
+
+- type: entity
+  parent: AreaBase
+  id: ADTAreaHallWest
+  name: west hallway
+  components:
+  - type: Sprite
+    sprite: ADT/Markers/Areas/station.rsi
+    state: hall_west

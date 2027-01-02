@@ -1,0 +1,165 @@
+- type: entity
+  abstract: true
+  id: ADTBaseCultGore
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Clickable
+  - type: Sprite
+    sprite: ADT/Cult/gore.rsi
+    drawdepth: FloorObjects
+    layers:
+    - state: mfloor1
+      map: [ "enum.DamageStateVisualLayers.Base" ]
+
+- type: entity
+  parent: ADTBaseCultGore
+  id: ADTCultGoreBlood
+  name: blood
+  suffix: Cult
+  components:
+  - type: Sprite
+    layers:
+    - state: mfloor1
+      map: [ "enum.DamageStateVisualLayers.Base" ]
+  - type: RandomSprite
+    available:
+    - enum.DamageStateVisualLayers.Base:
+        mfloor1: ""
+        mfloor2: ""
+        mfloor3: ""
+        mfloor4: ""
+        mfloor5: ""
+        mfloor6: ""
+        mfloor7: ""
+
+- type: entity
+  parent: ADTBaseCultGore
+  id: ADTCultGoreDrip
+  name: blood drips
+  suffix: Cult
+  components:
+  - type: Sprite
+    layers:
+    - state: drip1
+      map: [ "enum.DamageStateVisualLayers.Base" ]
+  - type: RandomSprite
+    available:
+    - enum.DamageStateVisualLayers.Base:
+        drip1: ""
+        drip2: ""
+        drip3: ""
+        drip4: ""
+        drip5: ""
+
+- type: entity
+  parent: ADTBaseCultGore
+  id: ADTCultGoreGibs
+  name: remains
+  suffix: Cult
+  components:
+  - type: Sprite
+    layers:
+    - state: gib1
+      map: [ "enum.DamageStateVisualLayers.Base" ]
+  - type: RandomSprite
+    available:
+    - enum.DamageStateVisualLayers.Base:
+        gib1: ""
+        gib2: ""
+        gib3: ""
+        gib4: ""
+        gib5: ""
+        gibup1: ""
+
+- type: entity
+  parent: ADTBaseCultGore
+  id: ADTCultGoreGibsLow
+  name: remains
+  suffix: Cult
+  components:
+  - type: Sprite
+    layers:
+    - state: gib1
+      map: [ "enum.DamageStateVisualLayers.Base" ]
+  - type: RandomSprite
+    available:
+    - enum.DamageStateVisualLayers.Base:
+        gib1: ""
+        gib2: ""
+        gib3: ""
+        gib4: ""
+        gib5: ""
+        gibdown1: ""
+
+- type: entity
+  parent: ADTBaseCultGore
+  id: ADTCultGoreGibsLimb
+  name: remains
+  suffix: Cult
+  components:
+  - type: Sprite
+    layers:
+    - state: gibleg
+      map: [ "enum.DamageStateVisualLayers.Base" ]
+  - type: RandomSprite
+    available:
+    - enum.DamageStateVisualLayers.Base:
+        gibleg: ""
+        gibarm: ""
+
+- type: entity
+  parent: ADTBaseCultGore
+  id: ADTCultGoreGibsCore
+  name: remains
+  suffix: Cult
+  components:
+  - type: Sprite
+    layers:
+    - state: gibmid1
+      map: [ "enum.DamageStateVisualLayers.Base" ]
+  - type: RandomSprite
+    available:
+    - enum.DamageStateVisualLayers.Base:
+        gibmid1: ""
+        gibmid2: ""
+        gibmid3: ""
+        gibbearcore: ""
+
+- type: entity
+  parent: ADTBaseCultGore
+  id: ADTCultGoreRobot
+  name: robot debris
+  suffix: Cult
+  components:
+  - type: Sprite
+    layers:
+    - state: robot_gib1
+      map: [ "enum.DamageStateVisualLayers.Base" ]
+  - type: RandomSprite
+    available:
+    - enum.DamageStateVisualLayers.Base:
+        robot_gib1: ""
+        robot_gib2: ""
+        robot_gib3: ""
+        robot_gib4: ""
+        robot_gib5: ""
+        robot_gib6: ""
+
+- type: entity
+  parent: ADTBaseCultGore
+  id: ADTCultGoreRobotLimb
+  name: robot debris
+  suffix: Cult
+  components:
+  - type: Sprite
+    layers:
+    - state: robot_gibarm
+      map: [ "enum.DamageStateVisualLayers.Base" ]
+  - type: RandomSprite
+    available:
+    - enum.DamageStateVisualLayers.Base:
+        robot_gibarm: ""
+        robot_gibleg: ""

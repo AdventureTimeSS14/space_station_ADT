@@ -1,0 +1,871 @@
+- type: entity
+  abstract: true
+  parent: BaseStructure
+  id: ADTBaseCultStructure
+  components:
+  - type: Anchorable
+  - type: InteractionOutline
+  - type: Sprite
+    sprite: ADT/Cult/structures.rsi
+    noRot: true
+  - type: Damageable
+    damageModifierSet: Metallic
+  - type: Injurable
+    damageContainer: StructuralInorganic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 300
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: ADTCultHardStructure
+  - type: MeleeSound
+    soundGroups:
+      Brute:
+        path: /Audio/ADT/Cult/hit_statue.ogg
+      Burn:
+        path: /Audio/Items/welder.ogg
+
+- type: entity
+  abstract: true
+  id: ADTBaseCultTableFixture
+  components:
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,0.45,0.45"
+        density: 55
+        mask:
+        - TableMask
+        layer:
+        - TableLayer
+
+- type: entity
+  abstract: true
+  parent: WallCult
+  id: ADTBaseWallCult
+  components:
+  - type: ADTCultBarrier
+
+- type: entity
+  parent: ADTBaseWallCult
+  id: ADTWallCult
+  suffix: Cult
+  components:
+  - type: Sprite
+    sprite: ADT/Cult/Walls/wall.rsi
+  - type: Icon
+    sprite: ADT/Cult/Walls/wall.rsi
+
+- type: entity
+  parent: ADTBaseWallCult
+  id: ADTWallCultRuned
+  suffix: Cult, Runes
+  components:
+  - type: Sprite
+    sprite: ADT/Cult/Walls/runed.rsi
+  - type: Icon
+    sprite: ADT/Cult/Walls/runed.rsi
+
+- type: entity
+  parent: ADTBaseWallCult
+  id: ADTWallCultRunedAnimated
+  suffix: Cult, Animated Runes
+  components:
+  - type: Sprite
+    sprite: ADT/Cult/Walls/runed_anim.rsi
+  - type: Icon
+    sprite: ADT/Cult/Walls/runed_anim.rsi
+
+- type: entity
+  parent: BaseMaterialDoor
+  id: ADTCultDoor
+  name: runed door
+  description: The door is warm to the touch.
+  components:
+  - type: Sprite
+    sprite: ADT/Cult/structures.rsi
+    layers:
+    - state: door
+      map: [ "enum.DoorVisualLayers.Base" ]
+  - type: Door
+    bumpOpen: true
+    clickOpen: true
+    canCrush: false
+    closedSpriteState: door
+    openSpriteState: door_open
+    openingSpriteState: door_opening
+    closingSpriteState: door_closing
+    openingAnimationTime: 0.6
+    closingAnimationTime: 0.6
+    openSound:
+      path: /Audio/Effects/stonedoor_openclose.ogg
+    closeSound:
+      path: /Audio/Effects/stonedoor_openclose.ogg
+  - type: ADTCultDoor
+  - type: PointLight
+    radius: 2
+    energy: 0.8
+    color: "#990000"
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 300
+      behaviors:
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          SheetSteel1:
+            min: 2
+            max: 2
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+
+- type: entity
+  parent: [ ADTBaseCultTableFixture, ADTBaseCultStructure ]
+  id: ADTCultAltar
+  name: altar of death
+  description: The stone is stained so deeply that no one will ever wash it off.
+  components:
+  - type: Sprite
+    drawdepth: HighFloorObjects
+    layers:
+    - state: altar
+      map: [ "enum.ADTCultStructureLayers.Base" ]
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.ADTCultStructureVisuals.Active:
+        enum.ADTCultStructureLayers.Base:
+          True: { state: altar_blood }
+          False: { state: altar }
+  - type: PlaceableSurface
+  - type: Strap
+    position: Down
+    rotation: -90
+    buckleOnInteractHand: false
+  - type: ADTCultAltar
+  - type: ADTCultHolyTile
+  - type: LightDetection
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 600
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+
+- type: entity
+  parent: [ ADTBaseCultTableFixture, ADTBaseCultStructure ]
+  id: ADTCultPedestal
+  name: pedestal
+  description: A monolith of unknown stone with unreadable runes.
+  components:
+  - type: Sprite
+    layers:
+    - state: pedestal
+      map: [ "enum.ADTCultStructureLayers.Base" ]
+  - type: Appearance
+  - type: PlaceableSurface
+  - type: ADTCultPedestal
+  - type: ADTCultPedestalDisplay
+
+- type: entity
+  parent: [ ADTBaseCultTableFixture, ADTBaseCultStructure ]
+  id: ADTCultPylon
+  name: pylon
+  description: A floating crystal that hums with energy.
+  components:
+  - type: Sprite
+    layers:
+    - state: pylon
+      map: [ "enum.ADTCultStructureLayers.Base" ]
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.ADTCultStructureVisuals.Active:
+        enum.ADTCultStructureLayers.Base:
+          True: { state: pylon_glow }
+          False: { state: pylon }
+  - type: PointLight
+    radius: 6
+    energy: 1.5
+    color: "#ff9595"
+  - type: ADTCultPylon
+    healing:
+      types:
+        Blunt: -0.4
+        Slash: -0.4
+        Piercing: -0.4
+        Heat: -0.4
+        Cold: -0.4
+        Shock: -0.4
+        Poison: -0.2
+        Asphyxiation: -1
+        Bloodloss: -0.4
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 150
+      behaviors:
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          ADTCultPylonPlatform:
+            min: 1
+            max: 1
+          SheetSteel1:
+            min: 1
+            max: 1
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+
+- type: entity
+  parent: BaseStructure
+  id: ADTCultPylonPlatform
+  name: pylon platform
+  description: The crystal is gone.
+  components:
+  - type: Sprite
+    sprite: ADT/Cult/structures.rsi
+    state: pylon_platform
+    drawdepth: FloorObjects
+  - type: Physics
+    canCollide: false
+  - type: Damageable
+  - type: Injurable
+    damageContainer: StructuralInorganic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 50
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+
+- type: entity
+  parent: BaseWeaponTurretIndestructible
+  id: ADTCultPylonCharged
+  name: charged pylon
+  description: The crystal watches you.
+  components:
+  - type: Sprite
+    sprite: ADT/Cult/structures.rsi
+    noRot: true
+    layers:
+    - state: pylon_glow
+      shader: unshaded
+  - type: PointLight
+    radius: 6
+    energy: 2.5
+    color: "#ff3030"
+  - type: NpcFactionMember
+    factions:
+    - ADTCult
+  - type: Gun
+    fireRate: 1
+    projectileSpeed: 18
+    selectedMode: FullAuto
+    availableModes:
+    - FullAuto
+    soundGunshot:
+      path: /Audio/ADT/Cult/pylon_laser.ogg
+  - type: BasicEntityAmmoProvider
+    proto: ADTBulletCultLaser
+  - type: ADTCultChargedPylon
+  - type: ADTCultHardStructure
+  - type: Damageable
+    damageModifierSet: Metallic
+  - type: Injurable
+    damageContainer: StructuralInorganic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 150
+      behaviors:
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          ADTCultPylonPlatform:
+            min: 1
+            max: 1
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+
+- type: entity
+  parent: BaseBulletTrigger
+  id: ADTBulletCultLaser
+  name: blood beam
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: Objects/Weapons/Guns/Projectiles/projectiles_tg.rsi
+    layers:
+    - state: omnilaser_greyscale
+      shader: unshaded
+      color: "#ff2020"
+  - type: Projectile
+    impactEffect: BulletImpactEffectOrangeDisabler
+    damage:
+      types:
+        Heat: 8
+    soundHit:
+      collection: MeatLaserImpact
+  - type: PointLight
+    radius: 2
+    color: "#ff3030"
+
+- type: entity
+  parent: ADTBaseCultStructure
+  id: ADTCultTechTable
+  name: scientific altar
+  description: A bloodstained altar dedicated to Nar'Sie.
+  components:
+  - type: Sprite
+    layers:
+    - state: techaltar
+  - type: Appearance
+  - type: PointLight
+    radius: 3
+    energy: 1.5
+    color: "#a03030"
+  - type: ADTCultTechTable
+
+- type: entity
+  parent: ADTBaseCultStructure
+  id: ADTCultForge
+  name: daemon forge
+  description: The weapons of Nar'Sie's armies are born here.
+  components:
+  - type: Sprite
+    layers:
+    - state: forge_inactive
+      map: [ "enum.ADTCultStructureLayers.Base" ]
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.ADTCultStructureVisuals.Active:
+        enum.ADTCultStructureLayers.Base:
+          True: { state: forge_active }
+          False: { state: forge_inactive }
+  - type: PointLight
+    radius: 3
+    energy: 1.5
+    color: "#cc9338"
+  - type: ADTCultForge
+
+- type: entity
+  parent: [ ADTBaseCultTableFixture, ADTBaseCultStructure ]
+  id: ADTCultTortureTable
+  name: torture table
+  description: The straps are worn through by those who tried to leave.
+  components:
+  - type: Sprite
+    drawdepth: HighFloorObjects
+    layers:
+    - state: torture_table
+      map: [ "enum.ADTCultStructureLayers.Base" ]
+    - state: torture_restraints
+      map: [ "charged" ]
+      visible: false
+      shader: unshaded
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.ADTCultStructureVisuals.Active:
+        charged:
+          True: { visible: true }
+          False: { visible: false }
+  - type: PlaceableSurface
+  - type: OperatingTable
+  - type: Strap
+    position: Down
+    rotation: -90
+    buckleOnInteractHand: false
+  - type: ADTCultTortureTable
+
+- type: entity
+  parent: ADTBaseCultStructure
+  id: ADTCultTomeDesk
+  name: desk
+  description: A desk covered in arcane manuscripts. Looking at the text makes your skin crawl.
+  components:
+  - type: Sprite
+    layers:
+    - state: tomealtar
+  - type: PointLight
+    radius: 3
+    energy: 1.5
+    color: "#cc9338"
+
+- type: entity
+  parent: ADTBaseCultStructure
+  id: ADTCultStatue
+  name: statue of the sighted
+  description: There is no face under the hood.
+  components:
+  - type: Sprite
+    layers:
+    - state: shell
+      map: [ "enum.ADTCultStructureLayers.Base" ]
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.ADTCultStructureVisuals.Active:
+        enum.ADTCultStructureLayers.Base:
+          True: { state: shell_glow }
+          False: { state: shell }
+  - type: ADTCultStatue
+
+- type: entity
+  parent: ADTCultStatue
+  id: ADTCultStatueGargoyle
+  name: statue of a gargoyle
+  description: You could swear it was facing the other way.
+  components:
+  - type: Sprite
+    layers:
+    - state: gargoyle
+      map: [ "enum.ADTCultStructureLayers.Base" ]
+  - type: GenericVisualizer
+    visuals:
+      enum.ADTCultStructureVisuals.Active:
+        enum.ADTCultStructureLayers.Base:
+          True: { state: gargoyle_glow }
+          False: { state: gargoyle }
+
+- type: entity
+  parent: ADTCultStatueGargoyle
+  id: ADTCultStatueCapture
+  description: The stone shudders, and the station changes around it.
+  suffix: Capture
+  components:
+  - type: Anchorable
+    flags:
+    - None
+  - type: ADTCultCapture
+  - type: Damageable
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 80
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+
+- type: entity
+  parent: ADTBaseCultStructure
+  id: ADTCultStationPortal
+  name: portal to the past
+  description: A thought that is not yours tells you to enter. You will return, but not where you expect.
+  components:
+  - type: Anchorable
+    flags:
+    - None
+  - type: Sprite
+    drawdepth: Effects
+    layers:
+    - state: portal
+      shader: unshaded
+  - type: Fixtures
+    fixtures:
+      portalFixture:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.3,-0.3,0.3,0.3"
+        density: 100
+        mask:
+        - FullTileMask
+        layer:
+        - WallLayer
+        hard: false
+  - type: PointLight
+    radius: 4
+    energy: 2
+    color: "#ff69b4"
+  - type: Destructible
+    thresholds: [ ]
+  - type: ADTCultStationPortal
+
+- type: entity
+  parent: ADTBaseCultStructure
+  id: ADTCultPortal
+  name: terrifying portal
+  description: Something on the other side is waiting for a vacant shell.
+  components:
+  - type: Anchorable
+    flags:
+    - None
+  - type: Sprite
+    drawdepth: Effects
+    layers:
+    - state: portal
+      shader: unshaded
+  - type: Physics
+    canCollide: false
+  - type: PointLight
+    radius: 4
+    energy: 2
+    color: "#ff69b4"
+  - type: Destructible
+    thresholds: [ ]
+  - type: GhostRole
+    name: adt-cult-portal-role
+    description: adt-cult-portal-role-description
+    rules: ghost-role-information-antagonist-rules
+    mindRoles:
+    - MindRoleADTCultist
+  - type: ADTCultPortal
+    constructs:
+      ADTMobConstructHarvester: 70
+      ADTMobConstructWraith: 50
+      ADTMobConstructJuggernaut: 30
+      ADTMobConstructProteon: 40
+      ADTMobConstructArtificer: 50
+      ADTMobConstructBehemoth: 1
+    holidayConstructs:
+      ADTMobConstructHellKnight: 50
+      ADTMobConstructEnvoy: 45
+      ADTMobConstructFirewraith: 40
+      ADTMobConstructFireJuggernaut: 30
+      ADTMobConstructPain: 25
+      ADTMobConstructGolem: 20
+      ADTMobConstructSummoner: 35
+      ADTMobConstructFireArtificer: 40
+      ADTMobConstructNecrophage: 25
+      ADTMobConstructFireHarvester: 25
+      ADTMobConstructBoneshaper: 25
+
+- type: entity
+  parent: ADTCultPortal
+  id: ADTCultPortalEvent
+  suffix: Event
+  components:
+  - type: ADTCultPortal
+    spawns: 3
+    activeTime: 600
+    extendInterval: 120
+    constructs:
+      ADTMobConstructWraith: 50
+      ADTMobConstructJuggernaut: 50
+      ADTMobConstructProteon: 40
+      ADTMobConstructArtificer: 30
+      ADTMobConstructHarvester: 10
+      ADTMobConstructBehemoth: 1
+
+- type: entity
+  parent: ADTCultPortal
+  id: ADTCultPortalMassive
+  suffix: Nar'Sie
+  components:
+  - type: ADTCultPortal
+    bound: false
+
+- type: entity
+  parent: ADTBaseCultStructure
+  id: ADTCultSpire
+  name: eminence spire
+  description: The obelisk is empty. It waits for the one who will lead.
+  components:
+  - type: Anchorable
+    flags:
+    - None
+  - type: Sprite
+    sprite: ADT/Cult/spire.rsi
+    offset: 0, 0.45
+    layers:
+    - state: spire
+  - type: PointLight
+    radius: 4
+    energy: 1.5
+    color: "#c02020"
+  - type: ADTCultSpire
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 1500
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+
+- type: entity
+  parent: ADTBaseCultStructure
+  id: ADTCultConstructShell
+  name: empty shell
+  description: A wicked machine. It is inactive.
+  components:
+  - type: Sprite
+    layers:
+    - state: construct_shell
+  - type: ADTCultShell
+
+- type: entity
+  id: ADTCultForceWall
+  name: blood shield
+  description: Cells woven together into a barrier.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Clickable
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.5,-0.5,0.5,0.5"
+        mask:
+        - SpecialWallLayer
+        layer:
+        - SpecialWallLayer
+  - type: Airtight
+  - type: Sprite
+    sprite: ADT/Cult/effects.rsi
+    drawdepth: Effects
+    layers:
+    - state: cultshield
+      shader: unshaded
+
+- type: entity
+  parent: ADTCultForceWall
+  id: ADTCultForceWallTemporary
+  suffix: Temporary
+  components:
+  - type: TimedDespawn
+    lifetime: 20
+
+- type: entity
+  parent: BaseWall
+  id: ADTWallCultHeaven
+  name: cult wall
+  suffix: Cult, Heaven, Indestructible
+  components:
+  - type: Sprite
+    sprite: ADT/Cult/Walls/runed_anim.rsi
+  - type: Icon
+    sprite: ADT/Cult/Walls/runed_anim.rsi
+  - type: IconSmooth
+    key: walls
+    base: cult
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.5,-0.5,0.5,0.5"
+        mask:
+        - FullTileMask
+        layer:
+        - WallLayer
+        - GhostImpassable
+
+- type: entity
+  id: ADTCultLavaGlow
+  name: lava glow
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: TileEmission
+    range: 0.5
+    color: "#9C660E"
+  - type: Tag
+    tags:
+    - ADTCultHeavenAmbience
+
+- type: entity
+  parent: ClosetSteelBase
+  id: ADTCultHeavenCloset
+  name: clothing storage
+  description: Someone still hangs their clothes here.
+  components:
+  - type: Appearance
+  - type: EntityStorageVisuals
+    stateBaseClosed: cabinet
+    stateDoorOpen: cabinet_open
+    stateDoorClosed: cabinet_door
+  - type: EntityStorage
+    closeSound:
+      path: /Audio/Effects/woodenclosetclose.ogg
+    openSound:
+      path: /Audio/Effects/woodenclosetopen.ogg
+  - type: Paintable
+    group: null
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: ADTClothingOuterHoodieNecromancer
+        - id: ADTClothingBackpackCult
+
+- type: entity
+  abstract: true
+  parent: BaseStructure
+  id: ADTBaseCultAnomaly
+  components:
+  - type: Anchorable
+    flags:
+    - None
+  - type: InteractionOutline
+  - type: Sprite
+    sprite: ADT/Cult/structures.rsi
+    noRot: true
+  - type: Physics
+    canCollide: false
+  - type: ADTCultAnomaly
+
+- type: entity
+  parent: ADTBaseCultAnomaly
+  id: ADTCultAnomalySpace
+  name: abyss in space
+  description: You're pretty sure the abyss is staring back.
+  components:
+  - type: Sprite
+    state: space
+
+- type: entity
+  parent: ADTBaseCultAnomaly
+  id: ADTCultAnomalyTime
+  name: abyss in time
+  description: A billion gazes turn to you when you look into the emptiness.
+  components:
+  - type: Sprite
+    state: hole
+  - type: PointLight
+    radius: 3
+    energy: 3
+    color: "#550314"
+
+- type: entity
+  parent: ADTBaseCultAnomaly
+  id: ADTCultAnomalyOrb
+  name: orb
+  description: A strange circle.
+  components:
+  - type: Sprite
+    state: summoning_orb
+
+- type: entity
+  parent: ADTBaseCultAnomaly
+  id: ADTCultAnomalyShell
+  name: cursed shell
+  description: It looks at you.
+  components:
+  - type: Sprite
+    state: shuttlecurse
+  - type: PointLight
+    radius: 2
+    energy: 2
+    color: "#6d1616"
+
+- type: entity
+  parent: MarkerBase
+  id: ADTCultHomunculusRift
+  name: bleeding rift
+  description: A shape is trying to form in the blood.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: ADT/Cult/effects.rsi
+    layers:
+    - state: religion_pulse
+      shader: unshaded
+  - type: PointLight
+    radius: 2
+    energy: 2
+    color: "#ff2020"
+  - type: GhostRole
+    name: adt-cult-homunculus-role
+    description: adt-cult-homunculus-role-description
+    rules: ghost-role-information-antagonist-rules
+    mindRoles:
+    - MindRoleADTCultist
+  - type: GhostRoleMobSpawner
+    prototype: ADTMobCultHomunculus
+  - type: ADTCultHomunculusRift
+
+- type: entity
+  id: ADTCultHolyTile
+  name: consecrated ground
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Transform
+    anchored: true
+  - type: Physics
+    bodyType: Static
+    canCollide: false
+  - type: Sprite
+    sprite: ADT/Cult/effects.rsi
+    drawdepth: FloorTiles
+    layers:
+    - state: religion_pulse
+      color: "#ffffff30"
+  - type: ADTCultHolyTile
+  - type: LightDetection
+  - type: TimedDespawn
+    lifetime: 900
+
+- type: entity
+  id: ADTCultNarsieOmen
+  name: bleeding tear
+  description: Something is looking for a way in.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: ADT/Cult/structures.rsi
+    scale: 3, 3
+    drawdepth: Effects
+    layers:
+    - state: portal
+      shader: unshaded
+      color: "#ff2020"
+  - type: PointLight
+    radius: 12
+    energy: 6
+    color: "#ff1010"
+  - type: ADTCultNarsieOmen
+
+- type: entity
+  parent: MobNarsieBase
+  id: ADTCultNarsieSpawn
+  suffix: Cult, Spawn
+  components:
+  - type: Sprite
+    layers:
+    - state: spawn
+      shader: unshaded
+  - type: TimedDespawn
+    lifetime: 3.5
+  - type: SpawnOnDespawn
+    prototype: ADTCultNarsie
+
+- type: entity
+  parent: MobNarsieBase
+  id: ADTCultNarsie
+  suffix: Cult
+  components:
+  - type: PointLight
+    radius: 15
+    energy: 5
+    color: "#a00000"
+  - type: Physics
+    bodyType: Kinematic
+    bodyStatus: InAir
+    canCollide: false
+  - type: MovementIgnoreGravity
+  - type: WarpPoint
+    follow: true
+    location: location-nar-sie
+  - type: ADTCultNarsie

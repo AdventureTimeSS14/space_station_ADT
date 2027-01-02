@@ -1,0 +1,363 @@
+- type: entity
+  parent: BaseAction
+  id: ADTActionCultMemorizeRune
+  name: memorize rune
+  description: Remember one rune so you can draw it without a tome.
+  components:
+  - type: Action
+    itemIconStyle: BigAction
+    useDelay: 1
+  - type: Sprite
+    sprite: ADT/Cult/actions.rsi
+    layers:
+    - state: rune
+  - type: InstantAction
+    event: !type:ADTCultMemorizeRuneEvent
+
+- type: entity
+  parent: BaseAction
+  id: ADTActionCultScribeRune
+  name: rune
+  description: Draw the memorized rune.
+  components:
+  - type: Action
+    itemIconStyle: BigAction
+    useDelay: 60
+  - type: Sprite
+    sprite: ADT/Cult/actions.rsi
+    layers:
+    - state: rune
+  - type: InstantAction
+    event: !type:ADTCultScribeMemorizedEvent
+
+- type: entity
+  parent: BaseAction
+  id: ADTActionCultMirrorShield
+  name: mirror shield
+  description: The blade calls a shield into your free hand.
+  components:
+  - type: Action
+    itemIconStyle: BigAction
+    useDelay: 120
+  - type: Sprite
+    sprite: ADT/Cult/mirror_shield.rsi
+    layers:
+    - state: icon
+  - type: InstantAction
+    event: !type:ADTCultSummonShieldEvent
+
+- type: entity
+  parent: BaseAction
+  id: ADTActionConstructForceWall
+  name: blood shield
+  description: Raise a wall of blood in front of you.
+  components:
+  - type: Action
+    itemIconStyle: BigAction
+    useDelay: 30
+  - type: Sprite
+    sprite: ADT/Cult/actions.rsi
+    layers:
+    - state: cultforcewall
+  - type: InstantAction
+    event: !type:ADTCultConstructSpawnEvent
+      prototype: ADTCultForceWallTemporary
+      inFront: true
+      line: 1
+      sound: /Audio/Magic/forcewall.ogg
+
+- type: entity
+  parent: BaseAction
+  id: ADTActionConstructForceWallLesser
+  name: lesser blood shield
+  description: Raise a small wall of blood in front of you.
+  components:
+  - type: Action
+    itemIconStyle: BigAction
+    useDelay: 30
+  - type: Sprite
+    sprite: ADT/Cult/actions.rsi
+    layers:
+    - state: cultforcewall
+  - type: InstantAction
+    event: !type:ADTCultConstructSpawnEvent
+      prototype: ADTCultForceWallTemporary
+      inFront: true
+      sound: /Audio/Items/welder.ogg
+
+- type: entity
+  parent: BaseAction
+  id: ADTActionConstructShell
+  name: summon shell
+  description: Create an empty construct shell.
+  components:
+  - type: Action
+    itemIconStyle: BigAction
+    useDelay: 180
+  - type: Sprite
+    sprite: ADT/Cult/structures.rsi
+    layers:
+    - state: construct_shell
+  - type: InstantAction
+    event: !type:ADTCultConstructSpawnEvent
+      sound: /Audio/Items/welder.ogg
+      prototype: ADTCultConstructShell
+      inFront: true
+
+- type: entity
+  parent: BaseAction
+  id: ADTActionConstructSoulstone
+  name: summon soulstone
+  description: Pull a soulstone out of the void.
+  components:
+  - type: Action
+    itemIconStyle: BigAction
+    useDelay: 300
+  - type: Sprite
+    sprite: ADT/Cult/actions.rsi
+    layers:
+    - state: summonsoulstone
+  - type: InstantAction
+    event: !type:ADTCultConstructSpawnEvent
+      sound: /Audio/Items/welder.ogg
+      prototype: ADTCultSoulstone
+
+- type: entity
+  parent: BaseAction
+  id: ADTActionConstructWall
+  name: summon wall
+  description: Raise a cult wall.
+  components:
+  - type: Action
+    itemIconStyle: BigAction
+    useDelay: 10
+  - type: Sprite
+    sprite: ADT/Cult/Walls/runed.rsi
+    layers:
+    - state: full
+  - type: InstantAction
+    event: !type:ADTCultConstructSpawnEvent
+      sound: /Audio/Items/welder.ogg
+      prototype: ADTWallCultRuned
+      inFront: true
+
+- type: entity
+  parent: BaseAction
+  id: ADTActionConstructDoor
+  name: summon door
+  description: Raise a cult door.
+  components:
+  - type: Action
+    itemIconStyle: BigAction
+    useDelay: 40
+  - type: Sprite
+    sprite: ADT/Cult/actions.rsi
+    layers:
+    - state: cult_door
+  - type: InstantAction
+    event: !type:ADTCultConstructSpawnEvent
+      sound: /Audio/Items/welder.ogg
+      prototype: ADTCultDoor
+      inFront: true
+
+- type: entity
+  parent: BaseAction
+  id: ADTActionConstructFloor
+  name: summon floor
+  description: Cover the ground with cult plating.
+  components:
+  - type: Action
+    itemIconStyle: BigAction
+    useDelay: 2
+  - type: Sprite
+    sprite: ADT/Cult/lava.rsi
+    layers:
+    - state: lava
+  - type: InstantAction
+    event: !type:ADTCultConstructSpawnEvent
+      sound: /Audio/Items/welder.ogg
+      prototype: ADTEffectCultSparks
+      tile: ADTCultFloor
+
+- type: entity
+  parent: BaseAction
+  id: ADTActionConstructConvert
+  name: area conversion
+  description: Reshape everything around you to please Nar'Sie.
+  components:
+  - type: Action
+    itemIconStyle: BigAction
+    useDelay: 25
+  - type: Sprite
+    sprite: ADT/Cult/effects.rsi
+    layers:
+    - state: religion_pulse
+  - type: InstantAction
+    event: !type:ADTCultConvertAreaEvent
+      range: 2
+
+- type: entity
+  parent: BaseAction
+  id: ADTActionConstructSmoke
+  name: paralyzing smoke
+  description: Release a sleeping mist.
+  components:
+  - type: Action
+    itemIconStyle: BigAction
+    useDelay: 20
+  - type: Sprite
+    sprite: ADT/Cult/effects.rsi
+    layers:
+    - state: bloodout
+  - type: InstantAction
+    event: !type:ADTCultSmokeEvent
+      duration: 6
+      spread: 12
+
+- type: entity
+  parent: BaseAction
+  id: ADTActionEminenceHelp
+  name: eminence knowledge
+  description: Recall what you are capable of.
+  components:
+  - type: Action
+    itemIconStyle: BigAction
+    useDelay: 1
+  - type: Sprite
+    sprite: ADT/Cult/actions.rsi
+    layers:
+    - state: cult_comms
+  - type: InstantAction
+    event: !type:ADTCultEminenceHelpEvent
+
+- type: entity
+  parent: BaseAction
+  id: ADTActionEminenceAltar
+  name: move to altar
+  description: Appear at one of your altars.
+  components:
+  - type: Action
+    itemIconStyle: BigAction
+    useDelay: 3
+  - type: Sprite
+    sprite: ADT/Cult/actions.rsi
+    layers:
+    - state: abscond
+  - type: InstantAction
+    event: !type:ADTCultEminenceAltarEvent
+
+- type: entity
+  parent: BaseAction
+  id: ADTActionEminenceStation
+  name: move to station
+  description: Appear at a random rune outside of Heaven.
+  components:
+  - type: Action
+    itemIconStyle: BigAction
+    useDelay: 3
+  - type: Sprite
+    sprite: ADT/Cult/actions.rsi
+    layers:
+    - state: warp_down
+  - type: InstantAction
+    event: !type:ADTCultEminenceStationEvent
+
+- type: entity
+  parent: BaseAction
+  id: ADTActionEminenceTome
+  name: use tome
+  description: Build and draw runes in the areas you control.
+  components:
+  - type: Action
+    itemIconStyle: BigAction
+    useDelay: 1
+  - type: Sprite
+    sprite: ADT/Cult/strange_tome.rsi
+    layers:
+    - state: icon
+  - type: InstantAction
+    event: !type:ADTCultEminenceTomeEvent
+
+- type: entity
+  parent: BaseAction
+  id: ADTActionEminenceResearch
+  name: forbid or allow research
+  description: Decide who may study at the scientific altar.
+  components:
+  - type: Action
+    itemIconStyle: BigAction
+    useDelay: 5
+  - type: Sprite
+    sprite: ADT/Cult/actions.rsi
+    layers:
+    - state: research
+  - type: InstantAction
+    event: !type:ADTCultEminenceResearchEvent
+
+- type: entity
+  parent: BaseAction
+  id: ADTActionEminenceErase
+  name: erase runes
+  description: Erase every rune you have drawn.
+  components:
+  - type: Action
+    itemIconStyle: BigAction
+    useDelay: 5
+  - type: Sprite
+    sprite: ADT/Cult/actions.rsi
+    layers:
+    - state: del_runes
+  - type: InstantAction
+    event: !type:ADTCultEminenceEraseEvent
+
+- type: entity
+  parent: BaseAction
+  id: ADTActionEminenceFollow
+  name: move to acolyte
+  description: Appear next to one of your followers.
+  components:
+  - type: Action
+    itemIconStyle: BigAction
+    useDelay: 3
+  - type: Sprite
+    sprite: ADT/Cult/actions.rsi
+    layers:
+    - state: eminence_teleport
+  - type: InstantAction
+    event: !type:ADTCultEminenceFollowEvent
+
+- type: entity
+  parent: BaseAction
+  id: ADTActionEminenceCommand
+  name: give command
+  description: Point at a place and rally the cult. Followers nearby rise to their feet.
+  components:
+  - type: Action
+    itemIconStyle: BigAction
+    useDelay: 2
+  - type: Sprite
+    sprite: ADT/Cult/actions.rsi
+    layers:
+    - state: eminence_rally
+  - type: TargetAction
+    range: 60
+    checkCanAccess: false
+  - type: WorldTargetAction
+    event: !type:ADTCultEminenceCommandEvent
+
+- type: entity
+  parent: BaseActionPolymorph
+  id: ADTActionConstructPhaseShift
+  name: phase shift
+  description: Step out of the world for a moment.
+  components:
+  - type: Action
+    useDelay: 40
+    itemIconStyle: BigAction
+  - type: Sprite
+    sprite: ADT/Cult/constructs.rsi
+    layers:
+    - state: shadowstep_out
+  - type: InstantAction
+    event: !type:PolymorphActionEvent
+      protoId: ADTCultJaunt

@@ -5,6 +5,13 @@
   - type: DamageBonusHoly #HW
   - type: ForTheWorthy
   - type: HolyDamage
+  - type: ADTCultPurger
+  - type: PointLight
+    enabled: false
+    radius: 2.5
+    energy: 2
+    color: "#fff0a0"
+    netsync: true
 
 - type: entity
   parent: ClothingHandsBase
@@ -52,7 +59,11 @@
     size: Huge
     shape:
     - 0,0,1,3
+  - type: ADTCultPurger
+    glow: false
   - type: PointLight
+    enabled: true
+    energy: 1
     color: Cyan
     radius: 1.5
     softness: 3
@@ -437,7 +448,11 @@
     size: Huge
     shape:
     - 0,0,1,3
+  - type: ADTCultPurger
+    glow: false
   - type: PointLight
+    enabled: true
+    energy: 1
     color: "#ff0000"
     radius: 1.5
     softness: 3
