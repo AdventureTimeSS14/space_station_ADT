@@ -113,8 +113,11 @@ public sealed partial class RadioSystem : SharedRadioSystem
             return;
 
         var language = _language.GetCurrentLanguage(messageSource);
-        if (language.LanguageType is not Generic gen)
+        // ADT-Tweak-Start
+        var gen = language.LanguageType;
+        if (!_language.IsSpokenLanguage(gen))
             return;
+        // ADT-Tweak-End
 
         // var name = TryComp(messageSource, out VoiceMaskComponent? mask) && mask.Enabled
         //     ? mask.VoiceName
@@ -158,9 +161,11 @@ public sealed partial class RadioSystem : SharedRadioSystem
             : message;
 
         content = ADTSpeechStress.Strip(content); // ADT-Tweak
+        var plainContent = content; // ADT-Tweak: stripped text shared with TTS
 
         // ADT Languages start
-        var languageEncodedContent = _language.ObfuscateMessage(messageSource, content, gen.Replacement, gen.ObfuscateSyllables, gen.ReplaceEntireMessage);
+        var plainObfuscatedContent = _language.ObfuscateLanguageMessage(messageSource, plainContent, gen);
+        var languageEncodedContent = plainObfuscatedContent;
 
         if (gen.Color != null)
         {
@@ -275,7 +280,7 @@ public sealed partial class RadioSystem : SharedRadioSystem
         }
 
         // ADT-Tweak-Start
-        var ttsEv = new RadioSpokeEvent(messageSource, message, channel, ttsReceivers, language);
+        var ttsEv = new RadioSpokeEvent(messageSource, message, channel, ttsReceivers, language, plainObfuscatedContent);
         RaiseLocalEvent(ref ttsEv);
         // ADT-Tweak-End
 

@@ -35,7 +35,8 @@ public sealed partial class TTSSystem
         if (!_prototypeManager.TryIndex<TTSVoicePrototype>(voiceEv.VoiceId, out var protoVoice))
             return;
 
-        if (args.Language.LanguageType is not Generic gen)
+        var gen = args.Language.LanguageType;
+        if (!_language.IsSpokenLanguage(gen))
             return;
 
         var needed = new bool[VariantCount];
@@ -70,7 +71,7 @@ public sealed partial class TTSSystem
             texts[(int)TTSVariant.Clear] = args.Message;
 
         if (needed[(int)TTSVariant.Foreign])
-            texts[(int)TTSVariant.Foreign] = Obfuscate(args.Source, args.Message, gen);
+            texts[(int)TTSVariant.Foreign] = args.ObfuscatedMessage ?? Obfuscate(args.Source, args.Message, gen);
 
         Speak(
             args.Source,

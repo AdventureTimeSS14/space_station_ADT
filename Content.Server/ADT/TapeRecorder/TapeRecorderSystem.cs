@@ -87,7 +87,7 @@ public sealed class TapeRecorderSystem : SharedTapeRecorderSystem
         if (!TryGetTapeCassette(ent, out var cassette))
             return;
 
-        if (_language.GetCurrentLanguage(args.Source).LanguageType is not Generic gen)
+        if (!_language.IsSpokenLanguage(_language.GetCurrentLanguage(args.Source).LanguageType))
             return;
 
         // TODO: Handle "Someone" when whispering from far away, needs chat refactor
@@ -154,10 +154,11 @@ public sealed class TapeRecorderSystem : SharedTapeRecorderSystem
             var time = TimeSpan.FromSeconds((double) message.Timestamp);
 
             var language = message.Language ?? _language.Universal;
-            if (_proto.Index(language).LanguageType is not Generic gen)
+            var gen = _proto.Index(language).LanguageType;
+            if (!_language.IsSpokenLanguage(gen))
                 return;
 
-            var languagedMessage = _language.CanUnderstand(uid, language) ? message.Message : _language.ObfuscateMessage(uid, message.Message, gen.Replacement, gen.ObfuscateSyllables, gen.ReplaceEntireMessage);
+            var languagedMessage = _language.CanUnderstand(uid, language) ? message.Message : _language.ObfuscateLanguageMessage(uid, message.Message, gen);
 
             text.AppendLine(Loc.GetString("tape-recorder-print-message-text",
                 ("time", time.ToString(@"hh\:mm\:ss")),

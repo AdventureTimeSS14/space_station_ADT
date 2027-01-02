@@ -145,7 +145,8 @@ public sealed partial class TTSSystem : EntitySystem
 
     private void HandleSay(EntityUid uid, string message, string speaker, LanguagePrototype language, string? effect)
     {
-        if (language.LanguageType is not Generic gen)
+        var gen = language.LanguageType;
+        if (!_language.IsSpokenLanguage(gen))
             return;
 
         var needed = new bool[VariantCount];
@@ -192,7 +193,8 @@ public sealed partial class TTSSystem : EntitySystem
 
     private void HandleWhisper(EntityUid uid, string message, string obfMessage, string speaker, LanguagePrototype language, string? effect)
     {
-        if (language.LanguageType is not Generic gen)
+        var gen = language.LanguageType;
+        if (!_language.IsSpokenLanguage(gen))
             return;
 
         // TODO: Check obstacles
@@ -323,9 +325,9 @@ public sealed partial class TTSSystem : EntitySystem
         }
     }
 
-    private string Obfuscate(EntityUid uid, string message, Generic gen)
+    private string Obfuscate(EntityUid uid, string message, ILanguageType gen)
     {
-        return _language.ObfuscateMessage(uid, message, gen.Replacement, gen.ObfuscateSyllables, gen.ReplaceEntireMessage);
+        return _language.ObfuscateLanguageMessage(uid, message, gen);
     }
 
     private Task<byte[]?> GenerateTTS(string text, string speaker, string? effect = null)

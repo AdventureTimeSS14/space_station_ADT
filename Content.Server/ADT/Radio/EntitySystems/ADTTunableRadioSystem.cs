@@ -218,7 +218,8 @@ public sealed class ADTTunableRadioSystem : EntitySystem
 
     public void Broadcast(Entity<ADTTunableRadioComponent> transmitter, EntityUid speaker, string message, LanguagePrototype language)
     {
-        if (language.LanguageType is not Generic generic)
+        var generic = language.LanguageType;
+        if (!_language.IsSpokenLanguage(generic))
             return;
 
         if (_jammer.ShouldCancel(transmitter, transmitter.Comp.Frequency))
@@ -313,7 +314,7 @@ public sealed class ADTTunableRadioSystem : EntitySystem
         Entity<ADTTunableRadioComponent> transmitter,
         EntityUid speaker,
         string message,
-        Generic generic,
+        ILanguageType generic,
         HashSet<ICommonSession> understood,
         HashSet<ICommonSession> foreign)
     {
@@ -344,12 +345,10 @@ public sealed class ADTTunableRadioSystem : EntitySystem
         if (foreign.Count == 0)
             return;
 
-        var obfuscated = _language.ObfuscateMessage(
+        var obfuscated = _language.ObfuscateLanguageMessage(
             speaker,
             FormattedMessage.EscapeText(message),
-            generic.Replacement,
-            generic.ObfuscateSyllables,
-            generic.ReplaceEntireMessage);
+            generic);
 
         var wrappedForeign = WrapChat(transmitter, name, frequency, obfuscated, generic);
         _chatManager.ChatMessageToMany(
@@ -362,7 +361,7 @@ public sealed class ADTTunableRadioSystem : EntitySystem
             foreign.Select(session => session.Channel));
     }
 
-    private string WrapChat(Entity<ADTTunableRadioComponent> transmitter, string name, string frequency, string content, Generic generic)
+    private string WrapChat(Entity<ADTTunableRadioComponent> transmitter, string name, string frequency, string content, ILanguageType generic)
     {
         if (generic.Color != null)
             content = $"[color={generic.Color.Value.ToHex()}]{content}[/color]";
