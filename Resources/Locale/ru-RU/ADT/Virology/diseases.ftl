@@ -320,3 +320,10 @@ adt-disease-agent-zombie = ромероловый вирус
 adt-disease-zombie = Зомби-вирус
 adt-disease-zombie-desc = Вирус, который убивает носителя и поднимает его тело.
 adt-disease-zombie-cure = сыворотка из ПанД.Е.М.И.К
+
+adt-disease-appendicitis = Аппендицит
+adt-disease-appendicitis-desc = Аппендикс постепенно вздувается. При разрыве вызывает кровотечение и отравление. Не передаётся другим членам экипажа.
+adt-disease-appendicitis-cure = хирургическое удаление аппендикса
+adt-disease-appendicitis-ache = Справа внизу живота что-то неприятно покалывает.
+adt-disease-appendicitis-swelling = Нижнюю часть живота распирает. Боль справа становится всё сильнее!
+adt-disease-appendicitis-rupture = В животе что-то лопнуло! Вас пронзает резкая боль!

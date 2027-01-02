@@ -65,6 +65,7 @@
   - HarmonicaInstrument
   - SynthesizerInstrument
   # instrument-end
+  - ADTVehicleWheelchairFolded
   - ADTEaselFolded
   - ADTCanvasSmall
   - ADTCanvasLarge

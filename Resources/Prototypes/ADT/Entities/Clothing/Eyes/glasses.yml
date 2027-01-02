@@ -55,6 +55,20 @@
     price: 25
 
 - type: entity
+  parent: ADTClothingEyesGlassesPink
+  id: ADTClothingEyesGlassesGreen
+  name: green glasses
+  components:
+  - type: Sprite
+    sprite: ADT/Clothing/Eyes/Glasses/green_glasses.rsi
+  - type: Clothing
+    sprite: ADT/Clothing/Eyes/Glasses/green_glasses.rsi
+  - type: ADTVisionTint
+    shader: ADTGreenGlasses
+    color: "#ACFC04"
+    amount: 1
+
+- type: entity
   parent: ClothingEyesBase
   id: ADTClothingEyesGlassesMed
   name: medical sunglasses

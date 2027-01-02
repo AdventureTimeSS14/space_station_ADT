@@ -17,6 +17,9 @@ public sealed partial class ADTDiseaseOutbreakRuleComponent : Component
     public bool InfectAtStart = true;
 
     [DataField]
+    public bool AsymptomaticCarrier = true;
+
+    [DataField]
     public bool Announce = true;
 
     [DataField]

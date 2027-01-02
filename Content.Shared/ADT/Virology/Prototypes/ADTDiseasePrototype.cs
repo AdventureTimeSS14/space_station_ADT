@@ -41,6 +41,9 @@ public sealed partial class ADTDiseasePrototype : IPrototype, IInheritingPrototy
     public float StageProb = 2f;
 
     [DataField]
+    public TimeSpan MinStageDuration;
+
+    [DataField]
     public float? DeadStageProb;
 
     [DataField]

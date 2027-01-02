@@ -64,7 +64,7 @@ public sealed class ADTDiseaseOutbreakRule : StationEventSystem<ADTDiseaseOutbre
             if (disease.IsAdvance)
                 _disease.CureAdvance(candidate);
 
-            if (_disease.Contract(candidate, disease, isCarrier: true) != null)
+            if (_disease.Contract(candidate, disease, isCarrier: component.AsymptomaticCarrier) != null)
                 return;
         }
     }

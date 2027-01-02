@@ -9,6 +9,33 @@
 	"states": [
 		{
 			"name": "surgery_table"
+		},
+		{
+			"name": "holder_oxygen"
+		},
+		{
+			"name": "holder_generic"
+		},
+		{
+			"name": "holder_anesthetic"
+		},
+		{
+			"name": "holder_emergency"
+		},
+		{
+			"name": "holder_emergency_engi"
+		},
+		{
+			"name": "holder_oxygen_f"
+		},
+		{
+			"name": "holder_oxygen_fr"
+		},
+		{
+			"name": "holder_emergency_clown"
+		},
+		{
+			"name": "holder_anesthetic_warning"
 		}
 	]
 }

@@ -1,3 +1,9 @@
+- type: loadout
+  id: ADTVehicleWheelchairFolded
+  storage:
+    back:
+    - ADTVehicleWheelchairFolded
+
 # Instruments
 - type: loadout
   id: AcousticGuitarInstrument

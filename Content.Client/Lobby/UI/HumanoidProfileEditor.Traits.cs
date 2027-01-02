@@ -51,7 +51,7 @@ public sealed partial class HumanoidProfileEditor
 
         TrimLanguages();
 
-        SetDirty();
+        ReloadPreview(); // ADT-Tweak
         RefreshTraits();
         RefreshLanguages(); // ADT-Tweak: лимит языков зависит от выбранных трайтов (Полиглот)
     }
@@ -71,10 +71,10 @@ public sealed partial class HumanoidProfileEditor
         {
             if (Profile.Languages.Count <= max)
                 break;
-    
+
             if (required.Contains(lang))
                 continue;
-    
+
             Profile = Profile.WithoutLanguage(lang);
         }
     }

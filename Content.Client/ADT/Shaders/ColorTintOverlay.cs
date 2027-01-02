@@ -20,7 +20,8 @@ public class ColorTintOverlay : Overlay
 
     public override bool RequestScreenTexture => true;
     public override OverlaySpace Space => OverlaySpace.WorldSpace;
-    private readonly ShaderInstance _shader;
+    private ShaderInstance _shader;
+    private ProtoId<ShaderPrototype> _shaderId = ColorTintShader;
 
     /// <summary>
     ///     The color to tint the screen to as RGB on a scale of 0-1.
@@ -39,7 +40,18 @@ public class ColorTintOverlay : Overlay
     {
         IoCManager.InjectDependencies(this);
 
-        _shader = _prototype.Index(ColorTintShader).InstanceUnique();
+        _shader = _prototype.Index(_shaderId).InstanceUnique();
+    }
+
+    public void SetShader(ProtoId<ShaderPrototype> id)
+    {
+        if (_shaderId == id)
+            return;
+
+        var shader = _prototype.Index(id).InstanceUnique();
+        _shader.Dispose();
+        _shader = shader;
+        _shaderId = id;
     }
 
     protected override void Draw(in OverlayDrawArgs args)

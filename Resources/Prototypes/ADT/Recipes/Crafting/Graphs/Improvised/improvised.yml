@@ -277,3 +277,11 @@
   targetNode: makeshift_tank_ready
   category: construction-category-weapons
   objectType: Item
+
+- type: construction
+  id: ADTBedsheetImprovised
+  graph: ADTBedsheetImprovised
+  startNode: start
+  targetNode: blanket
+  category: construction-category-misc
+  objectType: Item

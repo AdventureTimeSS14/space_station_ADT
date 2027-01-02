@@ -1,0 +1,25 @@
+trait-category-adt-missing-limbs = Отсутствующие конечности
+trait-category-adt-cyber-organs = Киберорганы
+trait-adt-cyber-organ-desc = Базовая модель. Уязвима к ЭМИ и требует ремонта при повреждении.
+trait-adt-missing-left-arm = Без левой руки
+trait-adt-missing-left-hand = Без левой кисти
+trait-adt-missing-left-leg = Без левой ноги
+trait-adt-missing-left-foot = Без левой стопы
+trait-adt-missing-right-arm = Без правой руки
+trait-adt-missing-right-hand = Без правой кисти
+trait-adt-missing-right-leg = Без правой ноги
+trait-adt-missing-right-foot = Без правой стопы
+trait-adt-missing-arm-desc = Рука отсутствует вместе с кистью. В ней нельзя держать предметы.
+trait-adt-missing-hand-desc = Кисть отсутствует. Рука сохраняется, но держать в ней предметы нельзя.
+trait-adt-missing-leg-desc = Нога отсутствует вместе со стопой. Передвигаться будет сложнее.
+trait-adt-missing-foot-desc = Стопа отсутствует. Нога сохраняется, но передвигаться будет сложнее.
+trait-adt-cyber-heart = Киберсердце
+trait-adt-cyber-lungs = Киберлёгкие
+trait-adt-cyber-liver = Киберпечень
+trait-adt-cyber-kidneys = Киберпочки
+trait-adt-cyber-stomach = Кибержелудок
+trait-adt-cyber-eyes = Киберглаза
+trait-adt-cyber-ears = Киберуши
+
+trait-adt-appendicitis = Аппендицит
+trait-adt-appendicitis-desc = С вероятностью 50% вы начнёте смену с аппендицитом. Он долго себя не выдаёт. Если вовремя не удалить воспалённый аппендикс, он лопнет.

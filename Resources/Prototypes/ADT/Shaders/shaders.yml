@@ -5,6 +5,11 @@
   path: "/Textures/ADT/Shaders/color_tint.swsl"
 
 - type: shader
+  id: ADTGreenGlasses
+  kind: source
+  path: "/Textures/ADT/Shaders/green_glasses.swsl"
+
+- type: shader
   id: SandevistanVision
   kind: source
   path: "/Textures/ADT/Shaders/sandevistan_vision.swsl"

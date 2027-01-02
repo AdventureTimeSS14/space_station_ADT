@@ -1,0 +1,40 @@
+light_mode unshaded;
+
+uniform sampler2D SCREEN_TEXTURE;
+uniform lowp vec3 tint_color;
+uniform lowp float tint_amount;
+
+highp float luminanceAt(highp vec2 uv)
+{
+    return dot(zTextureSpec(SCREEN_TEXTURE, uv).rgb, vec3(0.2126, 0.7152, 0.0722));
+}
+
+void fragment()
+{
+    highp vec2 uv = FRAGCOORD.xy * SCREEN_PIXEL_SIZE;
+    highp vec4 source = zTextureSpec(SCREEN_TEXTURE, uv);
+    highp float light = dot(source.rgb, vec3(0.2126, 0.7152, 0.0722));
+    highp float tone = sqrt(max(light, 0.0));
+
+    highp vec2 dx = vec2(SCREEN_PIXEL_SIZE.x, 0.0);
+    highp vec2 dy = vec2(0.0, SCREEN_PIXEL_SIZE.y);
+    highp float brightest = max(max(luminanceAt(uv + dx), luminanceAt(uv - dx)),
+                                max(luminanceAt(uv + dy), luminanceAt(uv - dy)));
+
+    highp float shadow = 1.0 - smoothstep(0.26, 0.46, tone);
+    highp vec3 ink = vec3(0.005, 0.004, 0.005) * smoothstep(0.0, 0.12, tone);
+
+    highp vec3 printColor = mix(ink, vec3(1.0), smoothstep(0.25, 0.75, tone));
+    highp float chroma = max(source.r, max(source.g, source.b)) - min(source.r, min(source.g, source.b));
+    highp float accent = smoothstep(0.08, 0.24, tone) * shadow;
+    accent *= mix(0.08, 0.48, smoothstep(0.03, 0.22, chroma));
+    highp vec3 green = zFromSrgb(vec4(tint_color, 1.0)).rgb;
+    highp float strength = smoothstep(0.01, 0.40, accent);
+    printColor = mix(printColor, green, strength);
+
+    highp vec2 pixel = floor(FRAGCOORD.xy);
+    highp vec2 cell = fract(vec2(pixel.x + pixel.y, pixel.x - pixel.y) / 8.0) - 0.5;
+    highp float radius = mix(0.16, 0.27, strength);
+    highp float dots = 1.0 - smoothstep(radius - 0.09, radius + 0.09, length(cell));
+    COLOR = vec4(mix(source.rgb, printColor, tint_amount), source.a);
+}

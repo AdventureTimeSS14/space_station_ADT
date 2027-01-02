@@ -7,3 +7,15 @@
   components:
     - type: MindFlush
       range: 7
+
+- type: entity
+  parent: FlashlightLantern
+  id: ADTDarkFlashlight
+  name: darklight
+  description: Casts a cone of darkness. NanoTrasen's latest invention!
+  components:
+  - type: DarkFlashlight
+  - type: PointLight
+    energy: 0
+  - type: Sprite
+    color: "#000000"
