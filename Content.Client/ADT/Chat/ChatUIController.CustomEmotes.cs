@@ -11,31 +11,54 @@ using Robust.Shared.Utility;
 namespace Content.Client.UserInterface.Systems.Chat;
 
 /// <summary>
-/// Пользовательские замены текста на эмоуты.
+/// Пользовательские замены текста на эмоуты и автозамены слов.
 /// </summary>
 public sealed partial class ChatUIController
 {
     [Dependency] private readonly IResourceManager _resources = default!;
     [Dependency] private readonly ISerializationManager _serialization = default!;
 
-    private List<(Regex Regex, string Emote)> _customEmotes = new();
+    private const ChatSelectChannel ReplacementChannels =
+        ChatSelectChannel.Local | ChatSelectChannel.Whisper | ChatSelectChannel.Radio | ChatSelectChannel.Emotes;
+
+    private List<(Regex Regex, string Value)> _customEmotes = new();
+
+    private Regex? _replacementRegex;
+
+    private Dictionary<string, string> _replacementValues = new();
 
     private string _customEmotesRaw = string.Empty;
+
+    private string _customReplacementsRaw = string.Empty;
 
     private CustomEmotesWindow? _customEmotesWindow;
 
     private void InitializeCustomEmotes()
     {
-        _customEmotesRaw = CustomEmoteStorage.Load(_resources, _serialization, _sawmill);
-        _customEmotes = CustomEmoteParser.Parse(_customEmotesRaw);
+        (_customEmotesRaw, _customReplacementsRaw) = CustomEmoteStorage.Load(_resources, _serialization, _sawmill);
+        ReparseCustomEmotes();
     }
 
-    public bool UpdateCustomEmotes(string newEmotes)
+    private void ReparseCustomEmotes()
+    {
+        var conflicts = CustomEmoteParser.FindConflicts(_customEmotesRaw, _customReplacementsRaw);
+        _customEmotes = CustomEmoteParser.Parse(_customEmotesRaw, conflicts);
+        (_replacementRegex, _replacementValues) = CustomEmoteParser.BuildReplacements(_customReplacementsRaw, conflicts);
+    }
+
+    public bool UpdateCustomEmotes(string newEmotes, string newReplacements)
     {
         _customEmotesRaw = newEmotes;
-        var saved = CustomEmoteStorage.Save(_resources, _serialization, _sawmill, newEmotes);
+        _customReplacementsRaw = newReplacements;
 
-        _customEmotes = CustomEmoteParser.Parse(newEmotes);
+        var saved = CustomEmoteStorage.Save(
+            _resources,
+            _serialization,
+            _sawmill,
+            newEmotes,
+            newReplacements);
+
+        ReparseCustomEmotes();
         return saved;
     }
 
@@ -53,8 +76,20 @@ public sealed partial class ChatUIController
             _customEmotesWindow.OnApply += UpdateCustomEmotes;
         }
 
-        _customEmotesWindow.SetEntries(_customEmotesRaw);
+        _customEmotesWindow.SetEntries(_customEmotesRaw, _customReplacementsRaw);
         _customEmotesWindow.OpenCentered();
+    }
+
+    private string ApplyCustomReplacements(ChatSelectChannel channel, string text)
+    {
+        if (_replacementRegex is null || (channel & ReplacementChannels) == 0)
+            return text;
+
+        return CustomEmoteParser.ApplyReplacements(
+            _replacementRegex,
+            _replacementValues,
+            text,
+            CustomEmoteParser.BodyStart(channel, text));
     }
 
     private bool TrySendCustomEmote(ChatBox box, ChatSelectChannel channel, string text)

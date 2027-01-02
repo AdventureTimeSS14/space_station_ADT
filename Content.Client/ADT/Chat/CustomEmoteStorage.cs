@@ -11,17 +11,20 @@ using YamlDotNet.RepresentationModel;
 namespace Content.Client.ADT.Chat;
 
 /// <summary>
-/// Пользовательские эмоуты лежат в аппдате: /ADT/custom_emotes.yml.
-/// Окно настройки работает со строками "триггер=эмоут", на диске они хранятся парами.
+/// Пользовательские эмоуты и автозамены лежат в аппдате: /ADT/custom_emotes.yml.
+/// Окно настройки работает со строками "триггер=значение", на диске они хранятся парами.
 /// </summary>
 public static class CustomEmoteStorage
 {
     private static readonly ResPath SavePath = ADTUserData.Root / "custom_emotes.yml";
 
-    public static string Load(IResourceManager resources, ISerializationManager serialization, ISawmill sawmill)
+    public static (string Emotes, string Replacements) Load(
+        IResourceManager resources,
+        ISerializationManager serialization,
+        ISawmill sawmill)
     {
         if (!resources.UserData.Exists(SavePath))
-            return string.Empty;
+            return (string.Empty, string.Empty);
 
         try
         {
@@ -33,12 +36,12 @@ public static class CustomEmoteStorage
                 yaml.Documents[0].RootNode.ToDataNode(),
                 notNullableOverride: true);
 
-            return string.Join('\n', data.Emotes.Select(e => $"{e.Trigger}={e.Emote}"));
+            return (Join(data.Emotes), Join(data.Replacements));
         }
         catch (Exception e)
         {
             sawmill.Error($"Failed to load custom emotes: {e}");
-            return string.Empty;
+            return (string.Empty, string.Empty);
         }
     }
 
@@ -46,13 +49,13 @@ public static class CustomEmoteStorage
         IResourceManager resources,
         ISerializationManager serialization,
         ISawmill sawmill,
-        string raw)
+        string emotes,
+        string replacements)
     {
         var data = new CustomEmoteData
         {
-            Emotes = CustomEmoteParser.ParseEntries(raw)
-                .Select(e => new CustomEmoteEntry { Trigger = e.Trigger, Emote = e.Emote })
-                .ToList(),
+            Emotes = ToEntries(emotes),
+            Replacements = ToEntries(replacements),
         };
 
         try
@@ -71,6 +74,18 @@ public static class CustomEmoteStorage
             return false;
         }
     }
+
+    private static string Join(List<CustomEmoteEntry> entries)
+    {
+        return string.Join('\n', entries.Select(e => $"{e.Trigger}={e.Emote}"));
+    }
+
+    private static List<CustomEmoteEntry> ToEntries(string raw)
+    {
+        return CustomEmoteParser.SplitEntries(raw)
+            .Select(e => new CustomEmoteEntry { Trigger = e.Trigger, Emote = e.Emote })
+            .ToList();
+    }
 }
 
 [DataDefinition]
@@ -78,6 +93,9 @@ public sealed partial class CustomEmoteData
 {
     [DataField]
     public List<CustomEmoteEntry> Emotes = new();
+
+    [DataField]
+    public List<CustomEmoteEntry> Replacements = new();
 }
 
 [DataDefinition]
