@@ -128,6 +128,15 @@
             - material: Steel
               amount: 1
               doAfter: 1
+        # ADT-Tweak-Start
+        - to: ADTCounterReinforced
+          steps:
+            - material: Plasteel
+              amount: 1
+              doAfter: 1
+            - tool: Welding
+              doAfter: 3
+        # ADT-Tweak-End
 
 
     - node: Table
@@ -427,6 +436,22 @@
           steps:
             - tool: Anchoring
               doAfter: 1
+
+    # ADT-Tweak-Start
+    - node: ADTCounterReinforced
+      entity: ADTTableCounterReinforced
+      edges:
+        - to: CounterMetalFrame
+          completed:
+            - !type:SpawnPrototype
+              prototype: SheetPlasteel1
+              amount: 1
+          steps:
+            - tool: Welding
+              doAfter: 3
+            - tool: Anchoring
+              doAfter: 1
+    # ADT-Tweak-End
 
     - node: CounterWood
       entity: TableCounterWood
