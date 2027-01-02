@@ -1,0 +1,28 @@
+- type: entity
+  abstract: true
+  parent: MobHuman
+  id: ADTBattleShipEventMobBase
+  components:
+  - type: GhostTakeoverAvailable
+  - type: IdBind
+  - type: FriendlyFire
+    enabled: true
+  - type: FriendlyFireToggleable
+
+- type: entity
+  abstract: true
+  parent: ADTBattleShipEventMobBase
+  id: ADTBattleShipEventMobBaseTSF
+  components:
+  - type: NpcFactionMember
+    factions:
+    - TSF
+
+- type: entity
+  abstract: true
+  parent: ADTBattleShipEventMobBase
+  id: ADTBattleShipEventMobBaseKMT
+  components:
+  - type: NpcFactionMember
+    factions:
+    - KMT

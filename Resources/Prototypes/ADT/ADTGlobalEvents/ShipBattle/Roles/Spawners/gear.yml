@@ -1,0 +1,11 @@
+- type: startingGear
+  id: ADTBattleShipEventGunnerTSFGear
+  parent: ADTBattleShipGunnerTSFGear
+  equipment:
+    id: ADTShipBattleDogtagGunnerTSF
+
+- type: startingGear
+  id: ADTBattleShipEventGunnerKMTGear
+  parent: ADTBattleShipGunnerKMTGear
+  equipment:
+    id: ADTShipBattleDogtagGunnerKMT

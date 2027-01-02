@@ -1,0 +1,567 @@
+- type: entity
+  parent: MarkerBase
+  id: ADTBattleShipSpawnerCommanderTSF
+  name: TSF commander spawner
+  suffix: ShipBattle, TSF, Spawner
+  components:
+  - type: Sprite
+    sprite: Markers/jobs.rsi
+    layers:
+    - state: green
+    - sprite: Mobs/Species/Human/parts.rsi
+      state: full
+    - sprite: ADT/ADTGlobalEvents/ShipBattle/Clothing/Uniforms/Jumpsuit/commander_tsf.rsi
+      state: equipped-INNERCLOTHING
+    - sprite: ADT/ADTGlobalEvents/ShipBattle/Clothing/Shoes/magboots_officer.rsi
+      state: equipped-FEET
+    - sprite: ADT/ADTGlobalEvents/ShipBattle/Clothing/Hands/Gloves/gunner_white.rsi
+      state: equipped-HAND
+    - sprite: ADT/ADTGlobalEvents/ShipBattle/Clothing/Belt/warbelt_black.rsi
+      state: equipped-BELT
+    - sprite: ADT/ADTGlobalEvents/ShipBattle/Clothing/OuterClothing/Hardsuits/commander_tsf.rsi
+      state: equipped-OUTERCLOTHING
+    - sprite: ADT/ADTGlobalEvents/ShipBattle/Clothing/Back/Backpacks/backpack_jet_tsf.rsi
+      state: equipped-BACKPACK
+    - sprite: Clothing/Ears/Headsets/base.rsi
+      state: equipped-EARS
+    - sprite: ADT/ADTGlobalEvents/ShipBattle/Clothing/Head/Hats/commander_tsf.rsi
+      state: equipped-HELMET
+  - type: ConditionalSpawner
+    prototypes:
+    - ADTBattleShipMobCommanderTSF
+
+- type: entity
+  parent: ADTBattleShipEventMobBaseTSF
+  id: ADTBattleShipMobCommanderTSF
+  name: TSF commander
+  suffix: ShipBattle, TSF, Mob
+  components:
+  - type: RandomHumanoidAppearance
+    randomizeName: false
+    sex: Male
+    nameSegments:
+    - NamesFirstMale
+    nameFormat: name-format-ADTBattleShipCommander
+  - type: GhostRole
+    name: ghost-role-information-ADTBattleShipCommanderTSF-name
+    description: job-description-commander-tsf
+    rules: ghost-role-information-ADTBattleShipTSF-rules
+    job: ADTBattleShipCommanderTSF
+  - type: Loadout
+    prototypes: [ ADTBattleShipCommanderTSFGear ]
+
+- type: entity
+  parent: MarkerBase
+  id: ADTBattleShipSpawnerCaptainTSF
+  name: TSF captain spawner
+  suffix: ShipBattle, TSF, Spawner
+  components:
+  - type: Sprite
+    sprite: Markers/jobs.rsi
+    layers:
+    - state: green
+    - sprite: Mobs/Species/Human/parts.rsi
+      state: full
+    - sprite: ADT/ADTGlobalEvents/ShipBattle/Clothing/Uniforms/Jumpsuit/captain_tsf.rsi
+      state: equipped-INNERCLOTHING
+    - sprite: ADT/ADTGlobalEvents/ShipBattle/Clothing/Shoes/magboots_officer.rsi
+      state: equipped-FEET
+    - sprite: ADT/ADTGlobalEvents/ShipBattle/Clothing/Hands/Gloves/gunner_white.rsi
+      state: equipped-HAND
+    - sprite: ADT/ADTGlobalEvents/ShipBattle/Clothing/Belt/warbelt_black.rsi
+      state: equipped-BELT
+    - sprite: ADT/ADTGlobalEvents/ShipBattle/Clothing/OuterClothing/Hardsuits/captain_tsf.rsi
+      state: equipped-OUTERCLOTHING
+    - sprite: ADT/ADTGlobalEvents/ShipBattle/Clothing/Back/Backpacks/backpack_jet_tsf.rsi
+      state: equipped-BACKPACK
+    - sprite: Clothing/Ears/Headsets/base.rsi
+      state: equipped-EARS
+    - sprite: ADT/ADTGlobalEvents/ShipBattle/Clothing/Head/Hats/captain_tsf.rsi
+      state: equipped-HELMET
+  - type: ConditionalSpawner
+    prototypes:
+    - ADTBattleShipMobCaptainTSF
+
+- type: entity
+  parent: ADTBattleShipEventMobBaseTSF
+  id: ADTBattleShipMobCaptainTSF
+  name: TSF captain
+  suffix: ShipBattle, TSF, Mob
+  components:
+  - type: RandomHumanoidAppearance
+    randomizeName: false
+    sex: Male
+    nameSegments:
+    - NamesFirstMale
+    nameFormat: name-format-ADTBattleShipCaptain
+  - type: GhostRole
+    name: ghost-role-information-ADTBattleShipCaptainTSF-name
+    description: job-description-captain-tsf
+    rules: ghost-role-information-ADTBattleShipTSF-rules
+    job: ADTBattleShipCaptainTSF
+  - type: Loadout
+    prototypes: [ ADTBattleShipCaptainTSFGear ]
+
+- type: entity
+  parent: MarkerBase
+  id: ADTBattleShipSpawnerExecutionalOfficerTSF
+  name: TSF executional officer spawner
+  suffix: ShipBattle, TSF, Spawner
+  components:
+  - type: Sprite
+    sprite: Markers/jobs.rsi
+    layers:
+    - state: green
+    - sprite: Mobs/Species/Human/parts.rsi
+      state: full
+    - sprite: ADT/ADTGlobalEvents/ShipBattle/Clothing/Uniforms/Jumpsuit/exofficer_tsf.rsi
+      state: equipped-INNERCLOTHING
+    - sprite: ADT/ADTGlobalEvents/ShipBattle/Clothing/Shoes/magboots_officer.rsi
+      state: equipped-FEET
+    - sprite: ADT/ADTGlobalEvents/ShipBattle/Clothing/Hands/Gloves/gunner_white.rsi
+      state: equipped-HAND
+    - sprite: ADT/ADTGlobalEvents/ShipBattle/Clothing/Belt/warbelt_black.rsi
+      state: equipped-BELT
+    - sprite: ADT/ADTGlobalEvents/ShipBattle/Clothing/OuterClothing/Hardsuits/exofficer_tsf.rsi
+      state: equipped-OUTERCLOTHING
+    - sprite: ADT/ADTGlobalEvents/ShipBattle/Clothing/Back/Backpacks/backpack_jet_tsf.rsi
+      state: equipped-BACKPACK
+    - sprite: Clothing/Ears/Headsets/base.rsi
+      state: equipped-EARS
+    - sprite: ADT/ADTGlobalEvents/ShipBattle/Clothing/Head/Hats/exofficer_tsf.rsi
+      state: equipped-HELMET
+  - type: ConditionalSpawner
+    prototypes:
+    - ADTBattleShipMobExecutionalOfficerTSF
+
+- type: entity
+  parent: ADTBattleShipEventMobBaseTSF
+  id: ADTBattleShipMobExecutionalOfficerTSF
+  name: TSF executional officer
+  suffix: ShipBattle, TSF, Mob
+  components:
+  - type: RandomHumanoidAppearance
+    randomizeName: false
+    sex: Male
+    nameSegments:
+    - NamesFirstMale
+    nameFormat: name-format-ADTBattleShipExecutionalOfficer
+  - type: GhostRole
+    name: ghost-role-information-ADTBattleShipExecutionalOfficerTSF-name
+    description: job-description-executional-officer-tsf
+    rules: ghost-role-information-ADTBattleShipTSF-rules
+    job: ADTBattleShipExecutionalOfficerTSF
+  - type: Loadout
+    prototypes: [ ADTBattleShipExecutionalOfficerTSFGear ]
+
+- type: entity
+  parent: MarkerBase
+  id: ADTBattleShipSpawnerChiefGunnerTSF
+  name: TSF chief gunner spawner
+  suffix: ShipBattle, TSF, Spawner
+  components:
+  - type: Sprite
+    sprite: Markers/jobs.rsi
+    layers:
+    - state: green
+    - sprite: Mobs/Species/Human/parts.rsi
+      state: full
+    - sprite: ADT/ADTGlobalEvents/ShipBattle/Clothing/Uniforms/Jumpsuit/chiefgunner_tsf.rsi
+      state: equipped-INNERCLOTHING
+    - sprite: ADT/ADTGlobalEvents/ShipBattle/Clothing/Shoes/magboots_officer.rsi
+      state: equipped-FEET
+    - sprite: ADT/ADTGlobalEvents/ShipBattle/Clothing/Hands/Gloves/gunner_white.rsi
+      state: equipped-HAND
+    - sprite: ADT/ADTGlobalEvents/ShipBattle/Clothing/Belt/warbelt_black.rsi
+      state: equipped-BELT
+    - sprite: ADT/ADTGlobalEvents/ShipBattle/Clothing/OuterClothing/Hardsuits/chiefgunner_tsf.rsi
+      state: equipped-OUTERCLOTHING
+    - sprite: ADT/ADTGlobalEvents/ShipBattle/Clothing/Back/Backpacks/backpack_jet_tsf.rsi
+      state: equipped-BACKPACK
+    - sprite: Clothing/Ears/Headsets/base.rsi
+      state: equipped-EARS
+    - sprite: ADT/ADTGlobalEvents/ShipBattle/Clothing/Head/Hats/gunner_tsf.rsi
+      state: equipped-HELMET
+  - type: ConditionalSpawner
+    prototypes:
+    - ADTBattleShipMobChiefGunnerTSF
+
+- type: entity
+  parent: ADTBattleShipEventMobBaseTSF
+  id: ADTBattleShipMobChiefGunnerTSF
+  name: TSF chief gunner
+  suffix: ShipBattle, TSF, Mob
+  components:
+  - type: RandomHumanoidAppearance
+    randomizeName: false
+    sex: Male
+    nameSegments:
+    - NamesFirstMale
+    nameFormat: name-format-ADTBattleShipChiefGunner
+  - type: GhostRole
+    name: ghost-role-information-ADTBattleShipChiefGunnerTSF-name
+    description: job-description-chief-gunnner-tsf
+    rules: ghost-role-information-ADTBattleShipTSF-rules
+    job: ADTBattleShipChiefGunnerTSF
+  - type: Loadout
+    prototypes: [ ADTBattleShipChiefGunnerTSFGear ]
+
+- type: entity
+  parent: MarkerBase
+  id: ADTBattleShipSpawnerMarineLeutenantTSF
+  name: TSF marine lieutenant spawner
+  suffix: ShipBattle, TSF, Spawner
+  components:
+  - type: Sprite
+    sprite: Markers/jobs.rsi
+    layers:
+    - state: green
+    - sprite: Mobs/Species/Human/parts.rsi
+      state: full
+    - sprite: ADT/ADTGlobalEvents/ShipBattle/Clothing/Uniforms/Jumpsuit/marine_leutenant_tsf.rsi
+      state: equipped-INNERCLOTHING
+    - sprite: ADT/ADTGlobalEvents/ShipBattle/Clothing/Shoes/magboots_officer.rsi
+      state: equipped-FEET
+    - sprite: ADT/ADTGlobalEvents/ShipBattle/Clothing/Hands/Gloves/gunner_white.rsi
+      state: equipped-HAND
+    - sprite: ADT/ADTGlobalEvents/ShipBattle/Clothing/Belt/warbelt_black.rsi
+      state: equipped-BELT
+    - sprite: ADT/ADTGlobalEvents/ShipBattle/Clothing/OuterClothing/Hardsuits/marine_leutenant_tsf.rsi
+      state: equipped-OUTERCLOTHING
+    - sprite: ADT/ADTGlobalEvents/ShipBattle/Clothing/Back/Backpacks/backpack_jet_tsf.rsi
+      state: equipped-BACKPACK
+    - sprite: Clothing/Ears/Headsets/base.rsi
+      state: equipped-EARS
+  - type: ConditionalSpawner
+    prototypes:
+    - ADTBattleShipMobMarineLeutenantTSF
+
+- type: entity
+  parent: ADTBattleShipEventMobBaseTSF
+  id: ADTBattleShipMobMarineLeutenantTSF
+  name: TSF marine lieutenant
+  suffix: ShipBattle, TSF, Mob
+  components:
+  - type: RandomHumanoidAppearance
+    randomizeName: false
+    sex: Male
+    nameSegments:
+    - NamesFirstMale
+    nameFormat: name-format-ADTBattleShipMarineLeutenant
+  - type: GhostRole
+    name: ghost-role-information-ADTBattleShipMarineLeutenantTSF-name
+    description: job-description-marine-leutenant-tsf
+    rules: ghost-role-information-ADTBattleShipTSF-rules
+    job: ADTBattleShipMarineLeutenantTSF
+  - type: Loadout
+    prototypes: [ ADTBattleShipMarineLeutenantTSFGear ]
+
+- type: entity
+  parent: MarkerBase
+  id: ADTBattleShipSpawnerMarineTSF
+  name: TSF marine spawner
+  suffix: ShipBattle, TSF, Spawner
+  components:
+  - type: Sprite
+    sprite: Markers/jobs.rsi
+    layers:
+    - state: green
+    - sprite: Mobs/Species/Human/parts.rsi
+      state: full
+    - sprite: ADT/ADTGlobalEvents/ShipBattle/Clothing/Uniforms/Jumpsuit/marine_tsf.rsi
+      state: equipped-INNERCLOTHING
+    - sprite: ADT/ADTGlobalEvents/ShipBattle/Clothing/Shoes/magboots.rsi
+      state: equipped-FEET
+    - sprite: Clothing/Hands/Gloves/combat.rsi
+      state: equipped-HAND
+    - sprite: ADT/ADTGlobalEvents/ShipBattle/Clothing/Belt/warbelt_black.rsi
+      state: equipped-BELT
+    - sprite: ADT/ADTGlobalEvents/ShipBattle/Clothing/OuterClothing/Hardsuits/marine_tsf.rsi
+      state: equipped-OUTERCLOTHING
+    - sprite: ADT/ADTGlobalEvents/ShipBattle/Clothing/Back/Backpacks/backpack_jet_tsf.rsi
+      state: equipped-BACKPACK
+    - sprite: Clothing/Ears/Headsets/base.rsi
+      state: equipped-EARS
+  - type: ConditionalSpawner
+    prototypes:
+    - ADTBattleShipMobMarineTSF
+
+- type: entity
+  parent: ADTBattleShipEventMobBaseTSF
+  id: ADTBattleShipMobMarineTSF
+  name: TSF marine
+  suffix: ShipBattle, TSF, Mob
+  components:
+  - type: RandomHumanoidAppearance
+    randomizeName: false
+    sex: Male
+    nameSegments:
+    - NamesFirstMale
+    nameFormat: name-format-ADTBattleShipMarine
+  - type: GhostRole
+    name: ghost-role-information-ADTBattleShipMarineTSF-name
+    description: job-description-marine-tsf
+    rules: ghost-role-information-ADTBattleShipTSF-rules
+    job: ADTBattleShipMarineTSF
+  - type: Loadout
+    prototypes: [ ADTBattleShipMarineTSFGear ]
+
+- type: entity
+  parent: MarkerBase
+  id: ADTBattleShipSpawnerGunnerTSF
+  name: TSF gunner spawner
+  suffix: ShipBattle, TSF, Spawner
+  components:
+  - type: Sprite
+    sprite: Markers/jobs.rsi
+    layers:
+    - state: green
+    - sprite: Mobs/Species/Human/parts.rsi
+      state: full
+    - sprite: ADT/ADTGlobalEvents/ShipBattle/Clothing/Uniforms/Jumpsuit/gunner_tsf.rsi
+      state: equipped-INNERCLOTHING
+    - sprite: ADT/ADTGlobalEvents/ShipBattle/Clothing/Shoes/magboots.rsi
+      state: equipped-FEET
+    - sprite: ADT/ADTGlobalEvents/ShipBattle/Clothing/Hands/Gloves/gunner_black.rsi
+      state: equipped-HAND
+    - sprite: ADT/ADTGlobalEvents/ShipBattle/Clothing/Belt/warbelt_black.rsi
+      state: equipped-BELT
+    - sprite: ADT/ADTGlobalEvents/ShipBattle/Clothing/OuterClothing/Hardsuits/gunner_tsf.rsi
+      state: equipped-OUTERCLOTHING
+    - sprite: ADT/ADTGlobalEvents/ShipBattle/Clothing/Back/Backpacks/backpack_jet_tsf.rsi
+      state: equipped-BACKPACK
+    - sprite: Clothing/Ears/Headsets/base.rsi
+      state: equipped-EARS
+    - sprite: ADT/ADTGlobalEvents/ShipBattle/Clothing/Head/Hats/gunner_tsf.rsi
+      state: equipped-HELMET
+  - type: ConditionalSpawner
+    prototypes:
+    - ADTBattleShipMobGunnerTSF
+
+- type: entity
+  parent: ADTBattleShipEventMobBaseTSF
+  id: ADTBattleShipMobGunnerTSF
+  name: TSF gunner
+  suffix: ShipBattle, TSF, Mob
+  components:
+  - type: RandomHumanoidAppearance
+    randomizeName: false
+    sex: Male
+    nameSegments:
+    - NamesFirstMale
+    nameFormat: name-format-ADTBattleShipGunner
+  - type: GhostRole
+    name: ghost-role-information-ADTBattleShipGunnerTSF-name
+    description: job-description-gunner-tsf
+    rules: ghost-role-information-ADTBattleShipTSF-rules
+    job: ADTBattleShipGunnerTSF
+  - type: Loadout
+    prototypes: [ ADTBattleShipEventGunnerTSFGear ]
+
+- type: entity
+  parent: MarkerBase
+  id: ADTBattleShipSpawnerNavigatorTSF
+  name: TSF navigator spawner
+  suffix: ShipBattle, TSF, Spawner
+  components:
+  - type: Sprite
+    sprite: Markers/jobs.rsi
+    layers:
+    - state: green
+    - sprite: Mobs/Species/Human/parts.rsi
+      state: full
+    - sprite: ADT/ADTGlobalEvents/ShipBattle/Clothing/Uniforms/Jumpsuit/gunner_tsf.rsi
+      state: equipped-INNERCLOTHING
+    - sprite: ADT/ADTGlobalEvents/ShipBattle/Clothing/Shoes/magboots.rsi
+      state: equipped-FEET
+    - sprite: ADT/ADTGlobalEvents/ShipBattle/Clothing/Hands/Gloves/gunner_black.rsi
+      state: equipped-HAND
+    - sprite: ADT/ADTGlobalEvents/ShipBattle/Clothing/Belt/warbelt_black.rsi
+      state: equipped-BELT
+    - sprite: ADT/ADTGlobalEvents/ShipBattle/Clothing/OuterClothing/Hardsuits/navigator_tsf.rsi
+      state: equipped-OUTERCLOTHING
+    - sprite: ADT/ADTGlobalEvents/ShipBattle/Clothing/Back/Backpacks/backpack_jet_tsf.rsi
+      state: equipped-BACKPACK
+    - sprite: Clothing/Ears/Headsets/base.rsi
+      state: equipped-EARS
+    - sprite: ADT/ADTGlobalEvents/ShipBattle/Clothing/Head/Hats/gunner_tsf.rsi
+      state: equipped-HELMET
+  - type: ConditionalSpawner
+    prototypes:
+    - ADTBattleShipMobNavigatorTSF
+
+- type: entity
+  parent: ADTBattleShipEventMobBaseTSF
+  id: ADTBattleShipMobNavigatorTSF
+  name: TSF navigator
+  suffix: ShipBattle, TSF, Mob
+  components:
+  - type: RandomHumanoidAppearance
+    randomizeName: false
+    sex: Male
+    nameSegments:
+    - NamesFirstMale
+    nameFormat: name-format-ADTBattleShipNavigator
+  - type: GhostRole
+    name: ghost-role-information-ADTBattleShipNavigatorTSF-name
+    description: job-description-navigator-tsf
+    rules: ghost-role-information-ADTBattleShipTSF-rules
+    job: ADTBattleShipNavigatorTSF
+  - type: Loadout
+    prototypes: [ ADTBattleShipNavigatorTSFGear ]
+
+- type: entity
+  parent: MarkerBase
+  id: ADTBattleShipSpawnerPilotTSF
+  name: TSF pilot spawner
+  suffix: ShipBattle, TSF, Spawner
+  components:
+  - type: Sprite
+    sprite: Markers/jobs.rsi
+    layers:
+    - state: green
+    - sprite: Mobs/Species/Human/parts.rsi
+      state: full
+    - sprite: ADT/ADTGlobalEvents/ShipBattle/Clothing/Uniforms/Jumpsuit/gunner_tsf.rsi
+      state: equipped-INNERCLOTHING
+    - sprite: ADT/ADTGlobalEvents/ShipBattle/Clothing/Shoes/magboots.rsi
+      state: equipped-FEET
+    - sprite: ADT/ADTGlobalEvents/ShipBattle/Clothing/Hands/Gloves/gunner_black.rsi
+      state: equipped-HAND
+    - sprite: ADT/ADTGlobalEvents/ShipBattle/Clothing/Belt/warbelt_black.rsi
+      state: equipped-BELT
+    - sprite: ADT/ADTGlobalEvents/ShipBattle/Clothing/OuterClothing/Hardsuits/pilot_tsf.rsi
+      state: equipped-OUTERCLOTHING
+    - sprite: ADT/ADTGlobalEvents/ShipBattle/Clothing/Back/Backpacks/backpack_jet_tsf.rsi
+      state: equipped-BACKPACK
+    - sprite: ADT/Clothing/Eyes/Glasses/meson.rsi
+      state: equipped-EYES
+    - sprite: Clothing/Ears/Headsets/base.rsi
+      state: equipped-EARS
+  - type: ConditionalSpawner
+    prototypes:
+    - ADTBattleShipMobPilotTSF
+
+- type: entity
+  parent: ADTBattleShipEventMobBaseTSF
+  id: ADTBattleShipMobPilotTSF
+  name: TSF pilot
+  suffix: ShipBattle, TSF, Mob
+  components:
+  - type: RandomHumanoidAppearance
+    randomizeName: false
+    sex: Male
+    nameSegments:
+    - NamesFirstMale
+    nameFormat: name-format-ADTBattleShipPilot
+  - type: GhostRole
+    name: ghost-role-information-ADTBattleShipPilotTSF-name
+    description: job-description-pilot-tsf
+    rules: ghost-role-information-ADTBattleShipTSF-rules
+    job: ADTBattleShipPilotTSF
+  - type: Loadout
+    prototypes: [ ADTBattleShipPilotTSFGear ]
+
+- type: entity
+  parent: MarkerBase
+  id: ADTBattleShipSpawnerMedicTSF
+  name: TSF medic spawner
+  suffix: ShipBattle, TSF, Spawner
+  components:
+  - type: Sprite
+    sprite: Markers/jobs.rsi
+    layers:
+    - state: green
+    - sprite: Mobs/Species/Human/parts.rsi
+      state: full
+    - sprite: ADT/ADTGlobalEvents/ShipBattle/Clothing/Uniforms/Jumpsuit/medic_tsf.rsi
+      state: equipped-INNERCLOTHING
+    - sprite: ADT/ADTGlobalEvents/ShipBattle/Clothing/Shoes/magboots.rsi
+      state: equipped-FEET
+    - sprite: Clothing/Hands/Gloves/nitrile.rsi
+      state: equipped-HAND
+    - sprite: Clothing/Belt/medical.rsi
+      state: equipped-BELT
+    - sprite: ADT/ADTGlobalEvents/ShipBattle/Clothing/OuterClothing/Hardsuits/medic_tsf.rsi
+      state: equipped-OUTERCLOTHING
+    - sprite: ADT/ADTGlobalEvents/ShipBattle/Clothing/Back/Backpacks/backpack_jet.rsi
+      state: equipped-BACKPACK
+    - sprite: Clothing/Eyes/Hud/med.rsi
+      state: equipped-EYES
+    - sprite: Clothing/Ears/Headsets/base.rsi
+      state: equipped-EARS
+  - type: ConditionalSpawner
+    prototypes:
+    - ADTBattleShipMobMedicTSF
+
+- type: entity
+  parent: ADTBattleShipEventMobBaseTSF
+  id: ADTBattleShipMobMedicTSF
+  name: TSF medic
+  suffix: ShipBattle, TSF, Mob
+  components:
+  - type: RandomHumanoidAppearance
+    randomizeName: false
+    sex: Male
+    nameSegments:
+    - NamesFirstMale
+    nameFormat: name-format-ADTBattleShipMedic
+  - type: GhostRole
+    name: ghost-role-information-ADTBattleShipMedicTSF-name
+    description: job-description-medic-tsf
+    rules: ghost-role-information-ADTBattleShipTSF-rules
+    job: ADTBattleShipMedicTSF
+  - type: Loadout
+    prototypes: [ ADTBattleShipMedicTSFGear ]
+
+- type: entity
+  parent: MarkerBase
+  id: ADTBattleShipSpawnerEngineerTSF
+  name: TSF engineer spawner
+  suffix: ShipBattle, TSF, Spawner
+  components:
+  - type: Sprite
+    sprite: Markers/jobs.rsi
+    layers:
+    - state: green
+    - sprite: Mobs/Species/Human/parts.rsi
+      state: full
+    - sprite: ADT/ADTGlobalEvents/ShipBattle/Clothing/Uniforms/Jumpsuit/engineer_tsf.rsi
+      state: equipped-INNERCLOTHING
+    - sprite: ADT/ADTGlobalEvents/ShipBattle/Clothing/Shoes/magboots.rsi
+      state: equipped-FEET
+    - sprite: Clothing/Hands/Gloves/combat.rsi
+      state: equipped-HAND
+    - sprite: Clothing/Belt/utility.rsi
+      state: equipped-BELT
+    - sprite: ADT/ADTGlobalEvents/ShipBattle/Clothing/OuterClothing/Hardsuits/engineer_tsf.rsi
+      state: equipped-OUTERCLOTHING
+    - sprite: ADT/ADTGlobalEvents/ShipBattle/Clothing/Back/Backpacks/backpack_jet.rsi
+      state: equipped-BACKPACK
+    - sprite: ADT/Clothing/Eyes/Glasses/meson.rsi
+      state: equipped-EYES
+    - sprite: Clothing/Ears/Headsets/base.rsi
+      state: equipped-EARS
+  - type: ConditionalSpawner
+    prototypes:
+    - ADTBattleShipMobEngineerTSF
+
+- type: entity
+  parent: ADTBattleShipEventMobBaseTSF
+  id: ADTBattleShipMobEngineerTSF
+  name: TSF engineer
+  suffix: ShipBattle, TSF, Mob
+  components:
+  - type: RandomHumanoidAppearance
+    randomizeName: false
+    sex: Male
+    nameSegments:
+    - NamesFirstMale
+    nameFormat: name-format-ADTBattleShipEngineer
+  - type: GhostRole
+    name: ghost-role-information-ADTBattleShipEngineerTSF-name
+    description: job-description-engineer-tsf
+    rules: ghost-role-information-ADTBattleShipTSF-rules
+    job: ADTBattleShipEngineerTSF
+  - type: Loadout
+    prototypes: [ ADTBattleShipEngineerTSFGear ]
