@@ -10,7 +10,7 @@ ent-ADTRPDBluespace = блюспейс РРТ
     .desc = Блюспейс-улучшенный раскладчик труб, позволяющий устанавливать трубы на расстоянии.
     .suffix = Блюспейс
 
-ent-ADTRazor = Машинка для стрижки
+ent-ADTRazor = машинка для стрижки
     .desc = Ха-ха, эта машинка делаёт брбрбрбрбр.
 
 ent-ADTSupermatterScalpel = скальпель
@@ -32,6 +32,6 @@ ent-ADTRNDInducerBattery = { ent-ADTEngiInducer }
     .desc = { ent-ADTEngiInducer.desc }
     .suffix = Батарея, РНД
 
-ent-ADTFultonDeathSquad = Скоростной фултон
+ent-ADTFultonDeathSquad = скоростной фултон
     .desc = Фултон, быстро переносящий использующего на маяк.
     .suffix = Эскадрон Смерти

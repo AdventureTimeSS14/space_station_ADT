@@ -13,7 +13,7 @@ ent-ADTClothingNeckNewMekkaCloak = накидка Новой Мекки
     .desc = Зеленая накидка, очень удобная в носке. Скреплена застёжкой на шее.
     .suffix = { "Новая Мекка" }
 
-ent-ADTClothingNeckHoPAltCloak = торжественный плащ Главы Персонала
+ent-ADTClothingNeckHoPAltCloak = торжественный плащ главы персонала
     .desc = Плащ Главы Персонала для особых случаев
     .suffix = { "" }
 ent-ClothingCloakAtmosian = плащ атмосианина
@@ -63,7 +63,7 @@ ent-ADTClothingCaptainShoulder = наплечная мантия капитан�
 ent-ADTClothingAdmiralShoulder = плащ капитана-адмирала
     .desc = Массивный синий плащ с золотой окантовкой. Его вручают капитанам, которые прошли через многое... BIG CAP.
 
-ent-ADTClothingCloakInvestigator = плащ следователя Службы Безопасности
+ent-ADTClothingCloakInvestigator = плащ следователя службы безопасности
     .desc = От одного только вида этого плаща преступников бросает в дрожь.
 
 ent-ADTClothingNeckCloakSecondBlueshield = плащ офицера синего щита

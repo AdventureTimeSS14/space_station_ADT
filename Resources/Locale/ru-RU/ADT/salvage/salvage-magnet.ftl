@@ -6,7 +6,7 @@ ADT-variant-salvage-magnet-resources =
         [OreSalt] Соль
         [OreGold] Золотая руда
         [OreDiamond] Алмазная руда
-        [OreSilver] Серебрянная руда
+        [OreSilver] Серебряная руда
         [OrePlasma] Плазмовая руда
         [OreUranium] Урановая руда
         [OreArtifactFragment] Фрагменты артефактов

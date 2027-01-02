@@ -72,10 +72,10 @@ ent-ADTClothingUnderwearBottomPantiesLaceRedAlternative = шелковые тр�
     .desc = Красные, приятные на ощупь трусы, сделанные из чистого шелка по эскизам семьи Ноло.
     .suffix = { "" }
 
-ent-ADTClothingUnderwearBottomBoxersBlueshield = трусы офицера "Синего Щита"
+ent-ADTClothingUnderwearBottomBoxersBlueshield = трусы офицера синего щита
     .desc = Стандартное белье NanoTrasen для офицеров "Синего Щита"
 
-ent-ADTClothingUnderwearBottomPantiesBlueshield = трусы офицера "Синего Щита"
+ent-ADTClothingUnderwearBottomPantiesBlueshield = трусы офицера синего щита
     .desc = Стандартное белье NanoTrasen для офицеров "Синего Щита" женского пола
 
 ent-ADTClothingUnderwearBottomMonokiniBlack = низ черного монокини

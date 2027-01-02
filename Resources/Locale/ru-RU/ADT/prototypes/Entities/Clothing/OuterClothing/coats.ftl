@@ -33,30 +33,30 @@ ent-ADTClothingOuterGraySweatshirtTop = серая толстовка-топка
 ent-ADTClothingOuterBlackSweatshirtTop = чёрная толстовка-топка
     .desc = Стильная чёрная толстовка-топка. Производства компании "Modeling Agency Dar-Vaxed".
 
-ent-ADTClothingOuterCoatBrigmedicWB = ветровка Бригмедика
+ent-ADTClothingOuterCoatBrigmedicWB = ветровка бригмедика
     .desc = Надежная ветровка врача брига, защита от любого космического ветра.
 
-ent-ADTClothingOuterCoatInvestigator = бушлат следователя Службы безопасности
+ent-ADTClothingOuterCoatInvestigator = бушлат следователя службы безопасности
     .desc = Один вид этого бушлата повышает вероятность чистосердечного признания подозреваемого на 50%.
     .suffix = { "" }
 
 ent-ClothingOuterAtmosianBomberJacket = куртка-бомбер атмосианина
     .desc = Плотная, поношенная куртка-бомбер атмосианина.
 
-ent-ADTClothingOuterCoatCentCom = пальто ЦентКом
+ent-ADTClothingOuterCoatCentCom = пальто Центком
     .desc = Зеленое пальто с золотыми вставками. На спине выгравирована золотая буква N. Такое пальто явно носят только важные чины Nanotrasen.
 
-ent-ADTClothingOuterCoatCCC = пальто консультанта ЦентКом
+ent-ADTClothingOuterCoatCCC = пальто консультанта Центком
     .desc = Тёмно-серое пальто с золотыми вставками. На спине выгравирована золотая буква N. Такое пальто явно носят только важные чины Nanotrasen.
 
 ent-ADTClothingOuterCoatTrader = бомбер торговца
     .desc = Куртка-бомбер торговцев ТСФ
     .suffix = { "ТСФ" }
 
-ent-ADTClothingOuterCoatLabcoatCMOHike = походный халат Главного врача
+ent-ADTClothingOuterCoatLabcoatCMOHike = походный халат главного врача
     .desc = Частично открытый халат. Не сковывает движения.
 
-ent-ADTClothingOuterCoatLabcoatCMOHikeOpened = походный халат Главного врача
+ent-ADTClothingOuterCoatLabcoatCMOHikeOpened = походный халат главного врача
     .desc = Частично открытый халат. Не сковывает движения.
     .suffix = {"Раскрытый"}
 

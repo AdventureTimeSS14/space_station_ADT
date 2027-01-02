@@ -1,8 +1,8 @@
-ent-ClothingHeadsetMagistrat = Гарнитура магистрата
+ent-ClothingHeadsetMagistrat = гарнитура магистрата
     .desc = Переговоры особой важности происходят по этой гарнитуре.
-ent-ClothingHeadsetLawyer = Гарнитура юриста
+ent-ClothingHeadsetLawyer = гарнитура юриста
     .desc = Обычная гарнитура юриста.
-ent-ClothingHeadsetIAA = Гарнитура Агента Внутренних Дел
+ent-ClothingHeadsetIAA = гарнитура агента внутренних дел
     .desc = Переговоры о нарушениях СРП происходят по этой гарнитуре.
 
 ent-ADTClothingHeadsetBlueshield = гарнитура офицера синего щита

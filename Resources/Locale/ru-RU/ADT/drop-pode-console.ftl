@@ -1,2 +1,2 @@
-ent-ComputerDropPodSyndicate = Консоль развертывания drop-pod
+ent-ComputerDropPodSyndicate = консоль развёртывания drop-pod
     .desc = Консоль синдиката для выбора радиомаяка и запуска десантной капсулы на станции.

@@ -40,7 +40,7 @@ ent-ADTClothingHeadHatChainSaw = голова демона-бензопилы
     .suffix = Хеллоуин
     .desc = Весь ад содрогается от его рева, даже демоны помнят его после перерождения!
 
-ent-ADTClothingHeadHatHornsSollux = Рога тролля
+ent-ADTClothingHeadHatHornsSollux = рога тролля
     .suffix = Хеллоуин
     .desc = Я в нем выгляжу глуп0.
 

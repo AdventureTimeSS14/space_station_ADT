@@ -1,4 +1,4 @@
-ent-ADTClothingBeltSheathOCK = сабельные ножны ЦентКом
+ent-ADTClothingBeltSheathOCK = сабельные ножны Центком
     .desc = Это зелёные ножны которые выдают только лучшим из ЦК. Ходят слухи что сабля в них может уменьшать зарплату.
 
 ent-ADTClothingBeltBlackSuspenders = чёрные подтяжки

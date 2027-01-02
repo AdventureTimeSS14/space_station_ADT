@@ -1,10 +1,10 @@
-ent-ADTEncryptionKeyLawyer = Ключ шифрования юридического отдела.
+ent-ADTEncryptionKeyLawyer = ключ шифрования юридического отдела
     .desc = Переговоры особой важности происходят по этой частоте.
 
 ent-ADTEncryptionKeySpaceSec = ключ шифрования SPACE SEC
     .desc = Ключ шифрования, используемый малоизвестной корпорацией.
 
-ent-ADTEncryptionKeyTSF = Ключ шифрования ТСФ
+ent-ADTEncryptionKeyTSF = ключ шифрования ТСФ
     .desc = Ключ шифрования войск ТСФ с доступом к их стандартным частотам.
     .suffix = { "ТСФ" }
 

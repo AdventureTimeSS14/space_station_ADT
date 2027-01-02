@@ -6,5 +6,5 @@ ptl-examine-spesos = Содержит [color=yellow]{ $spesos } кредитов
 ptl-interact-spesos = Печатает сохранённые кредиты.
 ptl-enabled = включен
 ptl-disabled = выключен
-ent-ADTMachinePowerTransmissionLaser = Лазерный передатчик энергии
+ent-ADTMachinePowerTransmissionLaser = лазерный передатчик энергии
     .desc = Пересылает энергию через лазерный луч в обработчики энерги. Просто вставьте его в сеть и приходите завтра за пачкой кредитов (если энергия есть в сети). Также, не рекомендуем вставать на пути лазера.

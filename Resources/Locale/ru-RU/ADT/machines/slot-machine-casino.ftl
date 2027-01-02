@@ -1,4 +1,4 @@
-ent-ADTMachineSlotMachineCasino = Слот-машина
+ent-ADTMachineSlotMachineCasino = слот-машина
    .desc = 90% игроков уходят перед крупным выигрышем.
 
 slotmachine-casino-title = Слот-машина

@@ -1,4 +1,4 @@
-ent-ADTDrinkFlaskArmy = Армейская Фляга
+ent-ADTDrinkFlaskArmy = армейская фляга
     .desc = Довольно качественная фляга.
 
 ent-ADTDrinkFlaskDV = фляга Dar-Vaxed

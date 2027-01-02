@@ -332,50 +332,50 @@ ent-ADTCardScQueenOfSpadesSyndicate = { ent-ADTCardBase }
 ent-ADTCardScKingOfSpadesSyndicate = { ent-ADTCardBase }
 ent-ADTCardScJokerSyndicate = { ent-ADTCardBase }
 
-ent-ADTFunCasinoChipBase = Фишка 1$
+ent-ADTFunCasinoChipBase = фишка 1$
     .desc = Кусочек пластика для казино с цифрой "1" на нем.
     .suffix = { "Карты" }
 
-ent-ADTFunCasinoChip5 = Фишка 5$
+ent-ADTFunCasinoChip5 = фишка 5$
     .desc = Кусочек пластика для казино с цифрой "5" на нем.
     .suffix = { "Карты" }
 
-ent-ADTFunCasinoChip10 = Фишка 10$
+ent-ADTFunCasinoChip10 = фишка 10$
     .desc = Кусочек пластика для казино с цифрой "10" на нем.
     .suffix = { "Карты" }
 
-ent-ADTFunCasinoChip50 = Фишка 50$
+ent-ADTFunCasinoChip50 = фишка 50$
     .desc = Кусочек пластика для казино с цифрой "50" на нем.
     .suffix = { "Карты" }
 
-ent-ADTFunCasinoChip100 = Фишка 100$
+ent-ADTFunCasinoChip100 = фишка 100$
     .desc = Кусочек пластика для казино с цифрой "100" на нем.
     .suffix = { "Карты" }
 
-ent-ADTFunDealerChip = Фишка дилера
+ent-ADTFunDealerChip = фишка дилера
     .desc = Кусочек пластика для казино с надписью "Дилер" на нем.
     .suffix = { "Карты" }
 
-ent-ADTFunCasinoChip1stack = Фишка 1$
+ent-ADTFunCasinoChip1stack = фишка 1$
     .desc = Кусочек пластика для казино с цифрой "1" на нем.
     .suffix = { "Карты" }
 
-ent-ADTFunCasinoChip5stack = Фишка 5$
+ent-ADTFunCasinoChip5stack = фишка 5$
     .desc = Кусочек пластика для казино с цифрой "5" на нем.
     .suffix = { "Карты" }
 
-ent-ADTFunCasinoChip10stack = Фишка 10$
+ent-ADTFunCasinoChip10stack = фишка 10$
     .desc = Кусочек пластика для казино с цифрой "10" на нем.
     .suffix = { "Карты" }
 
-ent-ADTFunCasinoChip50stack = Фишка 50$
+ent-ADTFunCasinoChip50stack = фишка 50$
     .desc = Кусочек пластика для казино с цифрой "50" на нем.
     .suffix = { "Карты" }
 
-ent-ADTFunCasinoChip100stack = Фишка 100$
+ent-ADTFunCasinoChip100stack = фишка 100$
     .desc = Кусочек пластика для казино с цифрой "100" на нем.
     .suffix = { "Карты" }
 
-ent-ADTFunPokerBox = Набор для игры в покер
+ent-ADTFunPokerBox = набор для игры в покер
     .desc = Стильный пластиковый чемоданчик с колодой карт и покерными фишками.
     .suffix = { "Карты" }

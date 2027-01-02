@@ -34,5 +34,5 @@ ent-ADTClothingBackpackWinRAR = рюкзак WinRAR
 ent-ADTClothingBackpackMinigun = рюкзак с боеприпасами от минигана
     .desc = Рюкзак с боеприпасами 7,62 мм c возможностью запитки самого минигана.
 
-ent-ADTClothingDeathSquadBackpack = рюкзак Эскадрона Смерти
+ent-ADTClothingDeathSquadBackpack = рюкзак эскадрона смерти
     .desc = Пространственный рюкзак Эскадрона Смерти с множеством отделений.

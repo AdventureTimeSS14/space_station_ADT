@@ -7,7 +7,7 @@ ent-ADTSpawnPointRoboticist = робототехник
 ent-SpawnADTBlueShieldOfficer = офицер синего щита
     .desc = { ent-SpawnPointJobBase.desc }
 
-ent-SpawnADTCentcomConsultant = консультант центком
+ent-SpawnADTCentcomConsultant = консультант Центком
     .desc = { ent-SpawnPointJobBase.desc }
 
 ent-SpawnADTBrigMedic = бригмедик
