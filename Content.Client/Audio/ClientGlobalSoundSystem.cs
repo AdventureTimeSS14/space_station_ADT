@@ -18,6 +18,7 @@ public sealed partial class ClientGlobalSoundSystem : SharedGlobalSoundSystem
     // Admin music
     private bool _adminAudioEnabled = true;
     private List<EntityUid?> _adminAudio = new(1);
+    private List<EntityUid?> _fadingAdminAudio = new(1);    // ADT-Tweak
 
     // Event sounds (e.g. nuke timer)
     private bool _eventAudioEnabled = true;
@@ -134,7 +135,11 @@ public sealed partial class ClientGlobalSoundSystem : SharedGlobalSoundSystem
         {
             foreach (var stream in _adminAudio)
             {
+                if (_fadingAdminAudio.Contains(stream) || stream == null)
+                    continue;
+
                 _contentAudio.FadeOut(stream, duration: soundEvent.Duration);
+                _fadingAdminAudio.Add(stream);
             }
         }
     }
