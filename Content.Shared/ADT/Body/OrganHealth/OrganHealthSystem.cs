@@ -1,3 +1,4 @@
+using Content.Shared.ADT.Body.Necrosis;
 using Content.Shared.ADT.Surgery.Components;
 using Content.Shared.Body;
 using Content.Shared.Damage.Components;
@@ -10,6 +11,7 @@ namespace Content.Shared.ADT.Body.OrganHealth;
 public sealed class OrganHealthSystem : EntitySystem
 {
     [Dependency] private BodySystem _body = default!;
+    [Dependency] private ADTLimbNecrosisSystem _necrosis = default!;
 
     public override void Initialize()
     {
@@ -33,6 +35,8 @@ public sealed class OrganHealthSystem : EntitySystem
             SetDamage((organ.Owner, organ.Comp2), 0f);
             SetOperated((organ.Owner, organ.Comp2), false);
         }
+
+        _necrosis.ReviveAll(ent.Owner);
     }
 
     private void OnExamined(Entity<OrganHealthComponent> ent, ref ExaminedEvent args)

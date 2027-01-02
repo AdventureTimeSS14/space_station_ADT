@@ -131,6 +131,7 @@
     canSplint: true
   - type: LimbOrgan # ADT-Tweak
     part: ArmLeft
+  - type: ADTLimbNecrosis # ADT-Tweak
   - type: Sprite
     state: l_arm
   - type: VisualOrgan
@@ -158,6 +159,7 @@
     canSplint: true
   - type: LimbOrgan # ADT-Tweak
     part: ArmRight
+  - type: ADTLimbNecrosis # ADT-Tweak
   - type: Sprite
     state: r_arm
   - type: VisualOrgan
@@ -184,6 +186,7 @@
     canSplint: true
   - type: LimbOrgan # ADT-Tweak
     part: HandLeft
+  - type: ADTLimbNecrosis # ADT-Tweak
   - type: HandOrgan
     handID: left
     data:
@@ -214,6 +217,7 @@
     canSplint: true
   - type: LimbOrgan # ADT-Tweak
     part: HandRight
+  - type: ADTLimbNecrosis # ADT-Tweak
   - type: HandOrgan
     handID: right
     data:
@@ -245,6 +249,7 @@
     canSplint: true
   - type: LimbOrgan # ADT-Tweak
     part: LegLeft
+  - type: ADTLimbNecrosis # ADT-Tweak
   - type: LegOrgan # ADT-Tweak
     part: LegLeft
   - type: Sprite
@@ -274,6 +279,7 @@
     canSplint: true
   - type: LimbOrgan # ADT-Tweak
     part: LegRight
+  - type: ADTLimbNecrosis # ADT-Tweak
   - type: LegOrgan # ADT-Tweak
     part: LegRight
   - type: Sprite
@@ -302,6 +308,7 @@
     canSplint: true
   - type: LimbOrgan # ADT-Tweak
     part: FootLeft
+  - type: ADTLimbNecrosis # ADT-Tweak
   - type: LegOrgan # ADT-Tweak
     part: FootLeft
   - type: Sprite
@@ -330,6 +337,7 @@
     canSplint: true
   - type: LimbOrgan # ADT-Tweak
     part: FootRight
+  - type: ADTLimbNecrosis # ADT-Tweak
   - type: LegOrgan # ADT-Tweak
     part: FootRight
   - type: Sprite

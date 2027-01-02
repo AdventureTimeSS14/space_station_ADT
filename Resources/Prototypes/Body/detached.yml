@@ -16,6 +16,9 @@
   - type: InputMover
   # ADT-Tweak start
   - type: ADTDetachedLimb
+  - type: Sprite
+    enableOverrideDir: true
+    overrideDir: South
   - type: Physics
     bodyType: KinematicController
   # ADT-Tweak end

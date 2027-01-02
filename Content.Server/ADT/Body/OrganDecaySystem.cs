@@ -1,4 +1,5 @@
 using Content.Shared.ADT.Atmos.Miasma;
+using Content.Shared.ADT.Body;
 using Content.Shared.ADT.Body.OrganHealth;
 using Content.Shared.Atmos.Rotting;
 using Content.Shared.Body;
@@ -31,7 +32,9 @@ public sealed class OrganDecaySystem : EntitySystem
         var query = EntityQueryEnumerator<OrganHealthComponent, OrganComponent>();
         while (query.MoveNext(out var uid, out var health, out var organ))
         {
-            if (organ.Body is { } body && (!HasComp<RottingComponent>(body) || HasComp<EmbalmedComponent>(body)))
+            if (organ.Body is { } body
+                && !HasComp<ADTDetachedLimbComponent>(body)
+                && (!HasComp<RottingComponent>(body) || HasComp<EmbalmedComponent>(body)))
                 continue;
 
             if (health.Kind != OrganKind.Organic || health.DecayRate <= 0f || health.Rotten)

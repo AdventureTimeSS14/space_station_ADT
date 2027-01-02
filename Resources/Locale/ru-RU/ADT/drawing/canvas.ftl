@@ -44,6 +44,7 @@ adt-canvas-error-player-limit = Вы уже рисуете на другом х�
 adt-canvas-error-not-owner = Это чужая работа.
 adt-canvas-error-draft-missing = Черновик не найден или уже недоступен.
 adt-canvas-error-draft-size = Размер черновика не совпадает с холстом.
+adt-canvas-error-damaged = Часть картины не загрузилась с сервера. Холст не открыт, чтобы не стереть рисунок. Сообщите администрации.
 
 adt-canvas-sync-loading = Загрузка холста: {$loaded}/{$total}
 adt-canvas-sync-error-corrupt = Часть холста повреждена, рисование остановлено.
@@ -80,6 +81,8 @@ adt-canvas-session-confirm = Точно?
 adt-canvas-session-leave = Выйти из соавторов
 adt-canvas-session-leave-wait = Подождите, пока сохранятся последние штрихи.
 adt-canvas-session-revert = Откатить к сохранению
+adt-canvas-session-connecting = Подождите, пока идет подключение к хосту.
+adt-canvas-session-finishing = Подождите, пока сохранятся последние изменения.
 adt-canvas-session-viewer = Вы смотрите, как рисует {$name}. Попроситесь в соавторы, чтобы рисовать вместе.
 
 adt-canvas-join-blocked = Хост уже трижды отказал вам, до конца смены заявки на этот холст закрыты.

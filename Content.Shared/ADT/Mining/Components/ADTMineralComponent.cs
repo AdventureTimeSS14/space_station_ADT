@@ -18,6 +18,9 @@ public sealed partial class ADTMineralComponent : Component
     [DataField]
     public int OreAmount;
 
+    [ViewVariables]
+    public bool OreRolled;
+
     [DataField]
     public int ExplosionBonus = 2;
 
