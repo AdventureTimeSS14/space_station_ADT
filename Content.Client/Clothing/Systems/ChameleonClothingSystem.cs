@@ -27,6 +27,7 @@ public sealed partial class ChameleonClothingSystem : SharedChameleonClothingSys
     private void HandleState(EntityUid uid, ChameleonClothingComponent component, ref AfterAutoHandleStateEvent args)
     {
         UpdateVisuals(uid, component);
+        RefreshAdtPaint(uid); // ADT-Tweak
     }
 
     protected override void UpdateSprite(EntityUid uid, EntityPrototype proto)

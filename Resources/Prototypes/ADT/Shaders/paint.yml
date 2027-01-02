@@ -1,0 +1,13 @@
+- type: shader
+  id: ADTDisplacedGreyscale
+  kind: source
+  path: "/Textures/ADT/Shaders/displacement_greyscale.swsl"
+  params:
+    displacementSize: 127
+
+- type: shader
+  id: ADTDisplacedGreyscaleUnshaded
+  kind: source
+  path: "/Textures/ADT/Shaders/displacement_greyscale_unshaded.swsl"
+  params:
+    displacementSize: 127
