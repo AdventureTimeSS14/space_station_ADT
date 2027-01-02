@@ -150,6 +150,7 @@ public sealed partial class ADTSpaceWhaleSystem : EntitySystem
         whale.Surfaces.Clear();
         whale.Struck.Clear();
         whale.CoastUntil = 0f;
+        whale.Passed = false;
         whale.OrbitSide = 0f;
         whale.Coil = 0f;
     }
@@ -169,7 +170,7 @@ public sealed partial class ADTSpaceWhaleSystem : EntitySystem
             return;
         }
 
-        if (whale.Attack == ADTSpaceWhaleAttack.Emerge)
+        if (whale.Attack == ADTSpaceWhaleAttack.Emerge || whale.Passing)
             return;
 
         if (hull is not { } grid)
@@ -183,10 +184,12 @@ public sealed partial class ADTSpaceWhaleSystem : EntitySystem
         if (whale.Executing && grid == whale.AttackGrid && whale.Attack is ADTSpaceWhaleAttack.Ram or ADTSpaceWhaleAttack.Bite)
         {
             if (whale.Attack == ADTSpaceWhaleAttack.Bite)
+            {
                 HitBite(ent, grid, coordinates);
-            else
-                HitRam(ent, grid, coordinates);
+                return;
+            }
 
+            HitRam(ent, grid, coordinates);
             PassThrough(whale, grid);
             return;
         }

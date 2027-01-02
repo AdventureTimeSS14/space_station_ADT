@@ -22,7 +22,7 @@ public abstract partial class BaseEntityHighlightOverlay : BaseVisionOverlay
     public override bool RequestScreenTexture => false;
     public readonly HashSet<Type> IgnoredComponents = new();
 
-    private readonly List<(SpriteComponent.Layer Layer, ShaderInstance? Shader, Color Color)> _clearedLayers = new();
+    private readonly List<(int Index, SpriteComponent.Layer Layer, ShaderInstance? Shader, Color Color, bool Unshaded)> _clearedLayers = new();
     private readonly HashSet<SpriteComponent.Layer> _displacedLayers = new();
     private readonly List<ShaderInstance> _displacedShaders = new();
     private int _usedDisplacedShaders;
@@ -86,16 +86,27 @@ public abstract partial class BaseEntityHighlightOverlay : BaseVisionOverlay
 
         PrepareDisplacedLayers(sprite);
 
+        var hasDisplaced = _displacedLayers.Count > 0;
+        var index = -1;
+
         foreach (var spriteLayer in sprite.AllLayers)
         {
+            index++;
+
             if (spriteLayer is not SpriteComponent.Layer layer || _displacedLayers.Contains(layer))
                 continue;
 
-            if (layer.Shader == null && layer.Color.Equals(Color.White))
+            if (!hasDisplaced && layer.Shader == null && layer.Color.Equals(Color.White))
                 continue;
 
-            _clearedLayers.Add((layer, layer.Shader, layer.Color));
-            layer.Shader = null;
+            var unshaded = hasDisplaced && layer.Shader == null && layer.ShaderPrototype == SpriteSystem.UnshadedId;
+            _clearedLayers.Add((index, layer, layer.Shader, layer.Color, unshaded));
+
+            if (unshaded)
+                sprite.LayerSetShader(index, _shader);
+            else
+                layer.Shader = hasDisplaced ? _shader : null;
+
             layer.Color = Color.White;
         }
     }
@@ -113,7 +124,7 @@ public abstract partial class BaseEntityHighlightOverlay : BaseVisionOverlay
             if (sprite[parameters.LayerKey] is not SpriteComponent.Layer { Shader: not null } layer || !_displacedLayers.Add(layer))
                 continue;
 
-            _clearedLayers.Add((layer, layer.Shader, layer.Color));
+            _clearedLayers.Add((-1, layer, layer.Shader, layer.Color, false));
             layer.Shader = GetDisplacedShader();
             layer.Color = Color.White;
         }
@@ -135,9 +146,13 @@ public abstract partial class BaseEntityHighlightOverlay : BaseVisionOverlay
     {
         sprite.Color = _savedSpriteColor;
 
-        foreach (var (layer, shader, color) in _clearedLayers)
+        foreach (var (index, layer, shader, color, unshaded) in _clearedLayers)
         {
-            layer.Shader = shader;
+            if (unshaded)
+                sprite.LayerSetShader(index, SpriteSystem.UnshadedId.Id);
+            else
+                layer.Shader = shader;
+
             layer.Color = color;
         }
 

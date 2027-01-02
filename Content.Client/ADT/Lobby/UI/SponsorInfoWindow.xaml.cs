@@ -51,6 +51,7 @@ public sealed partial class SponsorInfoWindow : DefaultWindow
     private const float ValueRatio = 2f;
     private const int DaysInMonth = 30;
     private int _rowIndex;
+    private Content.Client.ADT.Sponsors.UI.SponsorColorsWindow? _colorsWindow;
 
     public bool HasSponsor { get; private set; }
     public SponsorInfo? SponsorInfo { get; private set; }
@@ -74,7 +75,14 @@ public sealed partial class SponsorInfoWindow : DefaultWindow
 
         ButtonSponsorColors.OnPressed += _ =>
         {
-            new Content.Client.ADT.Sponsors.UI.SponsorColorsWindow(_adtSponsors).OpenCentered();
+            if (_colorsWindow is { IsOpen: true })
+            {
+                _colorsWindow.MoveToFront();
+                return;
+            }
+
+            _colorsWindow = new Content.Client.ADT.Sponsors.UI.SponsorColorsWindow(_adtSponsors);
+            _colorsWindow.OpenCentered();
         };
 
         _adtSponsors.Updated += UpdateSponsorInfo;

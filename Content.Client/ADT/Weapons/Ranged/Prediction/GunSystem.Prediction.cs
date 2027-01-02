@@ -41,7 +41,8 @@ public sealed partial class GunSystem
         MapCoordinates From,
         EntityUid Parent,
         Vector2 AimDirection,
-        Vector2 Direction);
+        Vector2 Direction,
+        int ProjectileCount);
 
     private sealed record PendingHitscan(ADTGunShotId Shot, TimeSpan Expires, int SpriteCount, MapCoordinates End, List<EntityUid> Effects);
 
@@ -78,31 +79,48 @@ public sealed partial class GunSystem
             ? gridUid
             : _maps.GetMapOrInvalid(from.MapId);
 
-        var shot = new PredictedShot(gun, shooter, fromCoordinates, from, parent, direction.Normalized(), recoilDirection);
+        var shot = new PredictedShot(gun, shooter, fromCoordinates, from, parent, direction.Normalized(), recoilDirection, GetProjectileCount(ammo));
         var projectileIndex = 0;
         var hitscanIndex = 0;
 
         foreach (var (ent, shootable) in ammo)
         {
-            switch (shootable)
+            if (shootable is HitscanAmmoComponent)
             {
-                case CartridgeAmmoComponent cartridge:
-                    if (!cartridge.Spent)
-                        PredictAmmo(shot, cartridge.Prototype, ref projectileIndex);
+                if (ent != null)
+                    PredictHitscan(shot, ent.Value, hitscanIndex++);
 
-                    break;
-                case AmmoComponent:
-                    if (ent != null && MetaData(ent.Value).EntityPrototype is { } prototype)
-                        PredictAmmo(shot, prototype.ID, ref projectileIndex);
-
-                    break;
-                case HitscanAmmoComponent:
-                    if (ent != null)
-                        PredictHitscan(shot, ent.Value, hitscanIndex++);
-
-                    break;
+                continue;
             }
+
+            if (GetProjectilePrototype(ent, shootable) is { } prototype)
+                PredictAmmo(shot, prototype, ref projectileIndex);
         }
+    }
+
+    private EntProtoId? GetProjectilePrototype(EntityUid? ent, IShootable shootable)
+    {
+        if (shootable is CartridgeAmmoComponent { Spent: false } cartridge)
+            return cartridge.Prototype;
+
+        if (shootable is AmmoComponent and not CartridgeAmmoComponent && ent is { } uid && Prototype(uid) is { } prototype)
+            return prototype.ID;
+
+        return null;
+    }
+
+    private int GetProjectileCount(List<(EntityUid? Entity, IShootable Shootable)> ammo)
+    {
+        var count = 0;
+        foreach (var (ent, shootable) in ammo)
+        {
+            if (GetProjectilePrototype(ent, shootable) is not { } id || !ProtoMan.TryIndex(id, out var prototype))
+                continue;
+
+            count += prototype.TryComp<ProjectileSpreadComponent>(out var spread, Factory) ? Math.Max(1, spread.Count) : 1;
+        }
+
+        return count;
     }
 
     private bool MayMisfire(Entity<GunComponent> gun, EntityUid shooter)
@@ -167,7 +185,7 @@ public sealed partial class GunSystem
             EnsureComp<ADTPreciseProjectileTargetComponent>(uid);
 
         SetPredictedTarget(uid, shot);
-        _projectilePrediction.Launch(uid, prototype, shot.Gun, index, fixture, shooterPosition, localDirection, shot.Gun.Comp.ProjectileSpeedModified);
+        _projectilePrediction.Launch(uid, prototype, shot.Gun, index, shot.ProjectileCount, fixture, shooterPosition, localDirection, shot.Gun.Comp.ProjectileSpeedModified);
     }
 
     private void SetPredictedTarget(EntityUid projectile, PredictedShot shot)

@@ -32,6 +32,7 @@ public sealed class ADTGunUpgradeEffectsSystem : EntitySystem
     [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] private MobStateSystem _mobState = default!;
     [Dependency] private ADTResonatorSystem _resonator = default!;
+    [Dependency] private ADTGunUpgradeSystem _upgrades = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
 
     public override void Initialize()
@@ -82,7 +83,7 @@ public sealed class ADTGunUpgradeEffectsSystem : EntitySystem
             if (!TryComp<TimedDespawnComponent>(bolts[i], out var despawn))
                 continue;
 
-            despawn.Lifetime *= GetVolleyCoefficient(ent.Owner, ent.Comp.Coefficient, i, bolts.Count);
+            despawn.Lifetime *= _upgrades.GetVolleyCoefficient(ent.Owner, ent.Comp.Coefficient, i, bolts.Count);
         }
     }
 
@@ -95,7 +96,7 @@ public sealed class ADTGunUpgradeEffectsSystem : EntitySystem
             if (!TryComp<PressureDamageModifyComponent>(bolts[i], out var pressure))
                 continue;
 
-            var coefficient = GetVolleyCoefficient(ent.Owner, ent.Comp.Coefficient, i, bolts.Count);
+            var coefficient = _upgrades.GetVolleyCoefficient(ent.Owner, ent.Comp.Coefficient, i, bolts.Count);
             pressure.ProjDamage = MathF.Min(pressure.ProjDamage * coefficient, 1f);
         }
     }
@@ -133,7 +134,7 @@ public sealed class ADTGunUpgradeEffectsSystem : EntitySystem
             var comp = EnsureComp<ADTProjectileRepeaterComponent>(bolts[i]);
             comp.Gun = args.Gun;
 
-            var efficiency = GetVolleyEfficiency(ent.Owner, i, bolts.Count);
+            var efficiency = _upgrades.GetVolleyEfficiency(ent.Owner, i, bolts.Count);
             comp.HitCoefficient = Math.Clamp(1f - (1f - ent.Comp.HitCoefficient) * efficiency, 0f, 1f);
         }
     }
@@ -146,7 +147,7 @@ public sealed class ADTGunUpgradeEffectsSystem : EntitySystem
         {
             var comp = EnsureComp<ADTProjectileDeathSyphonComponent>(bolts[i]);
             comp.Upgrade = ent.Owner;
-            comp.Efficiency = GetVolleyEfficiency(ent.Owner, i, bolts.Count);
+            comp.Efficiency = _upgrades.GetVolleyEfficiency(ent.Owner, i, bolts.Count);
         }
     }
 
@@ -297,26 +298,6 @@ public sealed class ADTGunUpgradeEffectsSystem : EntitySystem
         RemCompDeferred<ADTSyphonMarkComponent>(ent);
     }
 
-    private float GetVolleyEfficiency(EntityUid upgrade, int index, int count)
-    {
-        if (count <= 1 || index <= 0)
-            return 1f;
-
-        var last = 0.2f;
-
-        if (TryComp<ADTGunUpgradeComponent>(upgrade, out var comp))
-            last = Math.Clamp(comp.VolleyFalloff, 0f, 1f);
-
-        var step = index / (float)(count - 1);
-        return 1f - (1f - last) * step;
-    }
-
-    private float GetVolleyCoefficient(EntityUid upgrade, float coefficient, int index, int count)
-    {
-        var scaled = 1f + (coefficient - 1f) * GetVolleyEfficiency(upgrade, index, count);
-        return MathF.Max(scaled, 0f);
-    }
-
     private float[] GetVolleyWeights(EntityUid upgrade, int count, out float total)
     {
         var weights = new float[count];
@@ -324,7 +305,7 @@ public sealed class ADTGunUpgradeEffectsSystem : EntitySystem
 
         for (var i = 0; i < count; i++)
         {
-            weights[i] = GetVolleyEfficiency(upgrade, i, count);
+            weights[i] = _upgrades.GetVolleyEfficiency(upgrade, i, count);
             total += weights[i];
         }
 

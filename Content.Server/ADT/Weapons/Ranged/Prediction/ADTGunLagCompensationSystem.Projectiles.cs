@@ -92,7 +92,7 @@ public sealed partial class ADTGunLagCompensationSystem
         var query = EntityQueryEnumerator<ADTCompensatedProjectileComponent, ProjectileComponent, PhysicsComponent, TransformComponent>();
         while (query.MoveNext(out var uid, out var comp, out var projectile, out var body, out var xform))
         {
-            if (comp.Finished || EntityManager.IsQueuedForDeletion(uid))
+            if (comp.Finished || IsExpended(uid, projectile))
                 continue;
 
             if (HasStopped(comp, projectile, body))
@@ -113,6 +113,11 @@ public sealed partial class ADTGunLagCompensationSystem
         }
 
         _placed.Clear();
+    }
+
+    private bool IsExpended(EntityUid uid, ProjectileComponent projectile)
+    {
+        return projectile.ProjectileSpent && EntityManager.IsQueuedForDeletion(uid);
     }
 
     private static bool HasStopped(ADTCompensatedProjectileComponent comp, ProjectileComponent projectile, PhysicsComponent body)
@@ -216,10 +221,10 @@ public sealed partial class ADTGunLagCompensationSystem
     private void ResumeFlight(EntityUid uid, float frameTime)
     {
         if (TerminatingOrDeleted(uid)
-            || EntityManager.IsQueuedForDeletion(uid)
             || !TryComp<ADTCompensatedProjectileComponent>(uid, out var comp)
             || comp.Placed is not { } target
             || !_projectileQuery.TryComp(uid, out var projectile)
+            || IsExpended(uid, projectile)
             || !_physicsQuery.TryComp(uid, out var body))
         {
             return;

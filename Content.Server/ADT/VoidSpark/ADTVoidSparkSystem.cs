@@ -1,6 +1,7 @@
 using Content.Server.EUI;
 using Content.Server.Ghost;
 using Content.Shared.Administration.Systems;
+using Content.Shared.ADT.Destructible;
 using Content.Shared.ADT.VoidSpark;
 using Content.Shared.Buckle;
 using Content.Shared.Damage;
@@ -55,6 +56,7 @@ public sealed class ADTVoidSparkSystem : EntitySystem
         SubscribeLocalEvent<ADTVoidSparkComponent, ADTVoidSparkUseDoAfterEvent>(OnUseDoAfter);
         SubscribeLocalEvent<ADTVoidSparkBearerComponent, MobStateChangedEvent>(OnMobStateChanged);
         SubscribeLocalEvent<ADTVoidSparkBearerComponent, DestructionAttemptEvent>(OnDestructionAttempt);
+        SubscribeLocalEvent<ADTVoidSparkBearerComponent, ADTBurnBodyAttemptEvent>(OnBurnBodyAttempt);
         SubscribeLocalEvent<ADTVoidSparkEmberComponent, DestructionEventArgs>(OnEmberDestroyed);
         SubscribeLocalEvent<ADTVoidSparkEmberComponent, ExaminedEvent>(OnEmberExamined);
     }
@@ -129,6 +131,13 @@ public sealed class ADTVoidSparkSystem : EntitySystem
     private void OnDestructionAttempt(Entity<ADTVoidSparkBearerComponent> ent, ref DestructionAttemptEvent args)
     {
         args.Cancel();
+        ent.Comp.GibPrevented = true;
+        QueueIgnite(ent);
+    }
+
+    private void OnBurnBodyAttempt(Entity<ADTVoidSparkBearerComponent> ent, ref ADTBurnBodyAttemptEvent args)
+    {
+        args.Cancelled = true;
         ent.Comp.GibPrevented = true;
         QueueIgnite(ent);
     }

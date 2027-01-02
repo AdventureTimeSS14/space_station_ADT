@@ -93,6 +93,8 @@ namespace Content.Server.Heretic.Ritual;
         _proto = IoCManager.Resolve<IPrototypeManager>();
         _log = IoCManager.Resolve<ILogManager>();
 
+        var mobState = args.EntityManager.System<MobStateSystem>();
+
         uids = new();
 
         var hereticComp = args.Mind.Comp;
@@ -112,6 +114,7 @@ namespace Content.Server.Heretic.Ritual;
                 continue;
 
             if (!args.EntityManager.TryGetComponent<MobStateComponent>(look, out var mobstate) // only mobs
+            || !mobState.IsIncapacitated(look, mobstate)
             || OnlyHumanoid && !args.EntityManager.HasComponent<HumanoidProfileComponent>(look) // only humans
             || args.EntityManager.HasComponent<BorgChassisComponent>(look) // no borgs
             || args.EntityManager.HasComponent<SacrificedComponent>(look)

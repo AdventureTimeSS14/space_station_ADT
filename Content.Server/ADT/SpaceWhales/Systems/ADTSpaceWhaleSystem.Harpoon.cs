@@ -97,7 +97,8 @@ public sealed partial class ADTSpaceWhaleSystem
 
         var whale = ent.Comp;
 
-        if (whale.Attack is ADTSpaceWhaleAttack.Spit or ADTSpaceWhaleAttack.Bite
+        if (whale.Attack == ADTSpaceWhaleAttack.Spit
+            || whale.Attack == ADTSpaceWhaleAttack.Bite && !whale.Passing
             || whale.Attack == ADTSpaceWhaleAttack.Ram && !whale.Executing)
             FinishAttack(ent);
 

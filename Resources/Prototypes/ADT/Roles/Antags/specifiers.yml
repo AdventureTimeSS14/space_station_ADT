@@ -5,6 +5,7 @@
   blacklist:
     components:
     - CommandStaff
+    - AntagImmune
   components:
   - type: HolyAffected
     minPower: 5

@@ -4,6 +4,7 @@ using Content.Shared.ADT.CCVar;
 using Content.Shared.ADT.Crawling.Components;
 using Content.Shared.ADT.Damage;
 using Content.Shared.ADT.Weapons.Ranged.Prediction;
+using Content.Shared.ADT.Weapons.Ranged.Upgrades;
 using Content.Shared.CCVar;
 using Content.Shared.Friction;
 using Content.Shared.Mobs.Components;
@@ -12,6 +13,7 @@ using Content.Shared.Weapons.Misc;
 using Content.Shared.Weapons.Ranged.Components;
 using Robust.Client.GameObjects;
 using Robust.Client.Timing;
+using Robust.Shared;
 using Robust.Shared.Configuration;
 using Robust.Shared.Map;
 using Robust.Shared.Network;
@@ -20,12 +22,14 @@ using Robust.Shared.Physics.Components;
 using Robust.Shared.Physics.Dynamics;
 using Robust.Shared.Physics.Systems;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Spawners;
 using PhysicsTransform = Robust.Shared.Physics.Transform;
 
 namespace Content.Client.ADT.Weapons.Ranged.Prediction;
 
 public sealed partial class ADTProjectilePredictionSystem : EntitySystem
 {
+    [Dependency] private ADTGunUpgradeSystem _upgrades = default!;
     [Dependency] private ADTHitPredictionSystem _hitPrediction = default!;
     [Dependency] private ADTProjectileSweepSystem _sweep = default!;
     [Dependency] private EntityLookupSystem _lookup = default!;
@@ -123,6 +127,7 @@ public sealed partial class ADTProjectilePredictionSystem : EntitySystem
         EntityPrototype prototype,
         Entity<GunComponent> gun,
         int index,
+        int count,
         Fixture fixture,
         Vector2 shooterPosition,
         Vector2 direction,
@@ -148,8 +153,32 @@ public sealed partial class ADTProjectilePredictionSystem : EntitySystem
         comp.AngleOffset = Comp<ProjectileComponent>(uid).Angle;
         comp.Radius = _sweep.GetRadius(fixture);
         comp.Damping = _cfg.GetCVar(CCVars.AirFriction) * (prototype.TryComp<TileFrictionModifierComponent>(out var friction, Factory) ? friction.Modifier : 1f);
+        comp.FlightTime = GetFlightTime(prototype, _upgrades.GetLifetimeMultiplier(gun, index, count));
 
         _transform.SetLocalRotationNoLerp(uid, direction.ToWorldAngle() + comp.AngleOffset, xform);
+    }
+
+    private float GetFlightTime(EntityPrototype prototype, float multiplier)
+    {
+        if (!prototype.TryComp<TimedDespawnComponent>(out var despawn, Factory))
+            return MaxLifetime;
+
+        var lifetime = despawn.Lifetime * multiplier;
+        if (lifetime >= MaxLifetime)
+            return MaxLifetime;
+
+        var tick = (float) _timing.TickPeriod.TotalSeconds;
+        var ticks = 0;
+
+        do
+        {
+            lifetime -= tick;
+            ticks++;
+        }
+        while (lifetime > 0f);
+
+        var substeps = MathF.Ceiling(_cfg.GetCVar(CVars.TargetMinimumTickrate) / (float) _timing.TickRate);
+        return (ticks - 1f / substeps) * tick;
     }
 
     private void RemoveRejected(EntityUid gun, int number, int index)
@@ -313,6 +342,9 @@ public sealed partial class ADTProjectilePredictionSystem : EntitySystem
         var comp = ent.Comp1;
         var ticks = Math.Max(0L, (long) _timing.LastRealTick.Value - comp.StartRealTick.Value);
         var elapsed = (float) (_timing.TickPeriod * ticks + _timing.TickRemainder).TotalSeconds;
+        var expired = elapsed >= comp.FlightTime;
+        elapsed = MathF.Min(elapsed, comp.FlightTime);
+
         if (comp.Damping > 0f)
             elapsed = (1f - MathF.Exp(-comp.Damping * elapsed)) / comp.Damping;
 
@@ -329,15 +361,24 @@ public sealed partial class ADTProjectilePredictionSystem : EntitySystem
         if (TryFindHit(ent, position, out var hitPosition, out var target))
         {
             position = hitPosition;
-            comp.Stopped = true;
-            comp.StopDistance = (position - comp.Origin).Length();
-            Hide(ent.Owner);
+            Stop((ent.Owner, comp), position);
             PredictHit(comp, ent.Owner, target, position);
+        }
+        else if (expired)
+        {
+            Stop((ent.Owner, comp), position);
         }
 
         comp.LastPosition = position;
         _transform.SetLocalPositionNoLerp(ent.Owner, position, ent.Comp2);
         _transform.SetLocalRotationNoLerp(ent.Owner, velocity.ToWorldAngle() + comp.AngleOffset, ent.Comp2);
+    }
+
+    private void Stop(Entity<ADTClientProjectileComponent> ent, Vector2 position)
+    {
+        ent.Comp.Stopped = true;
+        ent.Comp.StopDistance = (position - ent.Comp.Origin).Length();
+        Hide(ent.Owner);
     }
 
     private bool TryFindHit(Entity<ADTClientProjectileComponent, TransformComponent> ent, Vector2 position, out Vector2 hitPosition, out EntityUid target)

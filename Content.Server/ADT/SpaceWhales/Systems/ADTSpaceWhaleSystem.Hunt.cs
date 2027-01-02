@@ -432,6 +432,12 @@ public sealed partial class ADTSpaceWhaleSystem
         if (!TryComp<MapGridComponent>(whale.AttackGrid, out var grid))
             return new ADTSpaceWhaleCourse(null, 0f);
 
+        if (whale.Passing)
+        {
+            var (start, end) = GetRunPoints(whale);
+            return new ADTSpaceWhaleCourse(end + Vector2.Normalize(end - start) * ExitLead - xform.LocalPosition, whale.BiteSpeed);
+        }
+
         var heading = GetHeading(whale.AttackGrid);
         var offset = GetGridCenter((whale.AttackGrid, grid)) - xform.LocalPosition;
 
@@ -447,9 +453,51 @@ public sealed partial class ADTSpaceWhaleSystem
         var whale = ent.Comp;
 
         Crash(ent, grid, nose, whale.BiteRadius, whale.BiteWallFraction, whale.BiteStructureFraction, whale.BitePush);
+        StartPass(ent, grid, nose);
 
         if (whale.Prey is { } prey && !TerminatingOrDeleted(prey))
             SpeakTo(ent, whale.BiteLine, prey);
+    }
+
+    private void StartPass(Entity<ADTSpaceWhaleComponent> ent, EntityUid grid, MapCoordinates nose)
+    {
+        var whale = ent.Comp;
+
+        if (!TryComp<MapGridComponent>(grid, out var comp))
+        {
+            FinishAttack(ent);
+            return;
+        }
+
+        var matrix = _transform.GetInvWorldMatrix(grid);
+        var direction = Vector2.Normalize(Vector2.TransformNormal(whale.Direction, matrix));
+        var start = Vector2.Transform(nose.Position - whale.Direction * whale.HeadReach, matrix);
+        var bounds = comp.LocalAABB;
+        var reach = (Math.Abs(direction.X) * bounds.Width + Math.Abs(direction.Y) * bounds.Height) / 2f;
+        var length = Vector2.Dot(bounds.Center - start, direction) + reach + whale.HeadReach;
+
+        whale.Passing = true;
+        whale.AttackStart = _timing.CurTime;
+        whale.RunStart = start;
+        whale.RunEnd = start + direction * Math.Max(length, whale.BreachDistance);
+
+        OpenSurface(whale, grid, whale.RunStart, whale.RunEnd);
+        SetCharging(ent, false);
+    }
+
+    private void UpdatePass(Entity<ADTSpaceWhaleComponent> ent, TransformComponent xform)
+    {
+        var whale = ent.Comp;
+        var position = Vector2.Transform(xform.LocalPosition, _transform.GetInvWorldMatrix(whale.AttackGrid));
+        var run = whale.RunEnd - whale.RunStart;
+        var length = run.Length();
+
+        if (Vector2.Dot(position - whale.RunStart, run / length) < length)
+            return;
+
+        whale.Passed = true;
+        whale.CoastUntil = whale.Travelled + whale.BiteCoast;
+        FinishAttack(ent);
     }
 
     private Vector2 GetHeading(EntityUid grid)

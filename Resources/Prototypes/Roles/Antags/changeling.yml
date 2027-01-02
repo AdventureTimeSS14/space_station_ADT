@@ -21,6 +21,7 @@
   blacklist:
     components:
     - Silicon
+    - AntagImmune # ADT-Tweak
     tags:
     - ChangelingBlacklist
   # ADT-Tweak-End

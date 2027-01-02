@@ -33,7 +33,7 @@ void fragment() {
 
     highp float beam = 1.0 - smoothstep(0.94, 1.0, abs(across));
     highp float outline = smoothstep(0.82, 0.94, abs(across)) * clamp(along * 2.0, 0.0, 1.0);
-    highp float falloff = mix(1.0, 0.35, clamp(along, 0.0, 1.0));
+    highp float falloff = mix(1.0, 0.6, clamp(along, 0.0, 1.0));
 
     highp float phase = fract(cell.x * 1.6 - TIME * 0.7);
     highp float bands = smoothstep(0.0, 0.1, phase) * (1.0 - smoothstep(0.1, 0.35, phase));
