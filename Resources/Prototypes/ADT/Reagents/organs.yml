@@ -22,3 +22,35 @@
         - !type:ReagentCondition
           reagent: ADTMitocholide
           min: 10
+
+- type: reagent
+  id: ADTCyclosporine
+  name: reagent-name-adt-cyclosporine
+  desc: reagent-desc-adt-cyclosporine
+  group: Medicine
+  physicalDesc: reagent-physical-desc-translucent
+  flavor: medicine
+  color: "#d8e3a0"
+  metabolisms:
+    Bloodstream:
+      metabolismRate: 0.05
+      effects:
+      - !type:ModifyStatusEffect
+        effectProto: ADTStatusEffectImmunosuppressed
+        time: 5
+        type: Update
+      - !type:AdjustOrganDamage
+        category: Kidneys
+        amount: 0.2
+        conditions:
+        - !type:ReagentCondition
+          reagent: ADTCyclosporine
+          min: 25
+      - !type:HealthChange
+        conditions:
+        - !type:ReagentCondition
+          reagent: ADTCyclosporine
+          min: 25
+        damage:
+          types:
+            Poison: 0.5

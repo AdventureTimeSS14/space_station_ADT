@@ -1,0 +1,20 @@
+{
+    "version": 1,
+    "license": "CC-BY-SA-3.0",
+    "copyright": "Sprited by discord:sadboiiiiiiiiiiiiiiiiiiiii",
+    "size": {
+        "x": 32,
+        "y": 32
+    },
+    "states": [
+        {
+            "name": "snowman",
+            "directions": 4
+        },
+        {
+            "name": "snowman_small",
+            "directions": 4
+        }
+    ]
+}
+

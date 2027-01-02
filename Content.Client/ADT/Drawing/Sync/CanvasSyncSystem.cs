@@ -21,7 +21,7 @@ public sealed class CanvasSyncSystem : EntitySystem
     private const int MaxDecodes = 2;
 
     private static readonly TimeSpan MaxCommitDelay = TimeSpan.FromSeconds(3);
-    private static readonly TimeSpan DetachTimeout = TimeSpan.FromSeconds(10);
+    private static readonly TimeSpan DetachTimeout = TimeSpan.FromSeconds(60);
     private static readonly TimeSpan RetryDelay = TimeSpan.FromSeconds(1);
     private static readonly TimeSpan LayerSaveInterval = TimeSpan.FromSeconds(30);
     private static readonly TimeSpan LayerMetaInterval = TimeSpan.FromMilliseconds(150);

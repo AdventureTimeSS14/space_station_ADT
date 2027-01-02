@@ -67,6 +67,7 @@ surgery-node-limb-amputated-label = Ампутировано
 surgery-node-limb-cauterized-label = Прижжено
 surgery-edge-limb-cut-label = Осуществление надреза
 surgery-edge-limb-saw-label = Распил кости
+surgery-edge-limb-cut-slime-label = Отсечение конечности
 surgery-edge-limb-cauterize-label = Завершение операции
 
 ## Пришивание конечностей
@@ -121,6 +122,9 @@ surgery-edge-chest-retract-ribcage-label = Раздвижение грудной
 surgery-edge-chest-apply-bone-gel-first-label = Нанесение костного геля
 surgery-node-chest-open-label = Грудь открыта
 surgery-edge-chest-unretract-ribcage-label = Опускание грудной клетки
+surgery-edge-part-slime-label = Раздвижение слизи
+surgery-edge-chest-remove-core-label = Извлечение ядра
+surgery-edge-chest-insert-core-label = Установка ядра
 surgery-edge-chest-remove-heart-label = Извлечение сердца
 surgery-edge-chest-insert-heart-label = Установка сердца
 surgery-edge-chest-remove-lungs-label = Извлечение лёгких
@@ -228,6 +232,7 @@ surgery-quality-bone-setting = Вправление кости
 surgery-quality-bone-mending = Сращивание кости
 surgery-quality-organ-manipulation = Работа с органами
 surgery-quality-draping = Подготовка к операции
+surgery-quality-necrosis-treatment = Обработка митохолидом
 
 surgery-tool-examine-qualities = Хирургическое применение: [color=lightblue]{ $qualities }[/color]
 surgery-tool-examine-current = Текущий режим: [color=lightblue]{ $qualities }[/color]
@@ -292,6 +297,9 @@ surgery-console-organ-stomach = Желудок
 surgery-console-organ-eyes = Глаза
 surgery-console-organ-ears = Уши
 surgery-console-organ-tongue = Язык
+surgery-console-organ-slime-core = Ядро
+surgery-console-organ-slime-circulator = Циркулятор
+surgery-console-organ-rejection = Отторжение { $value }%
 surgery-console-organ-cyber = [кибер]
 surgery-console-organ-missing = Отсутствует
 surgery-console-organ-condition-excellent = Отлично
@@ -307,6 +315,9 @@ surgery-step-repair-eyes-1 = Лечение тканей глаза
 surgery-edge-repair-brain-label = Операция на мозге
 surgery-step-repair-brain-1 = Иссечение повреждённых тканей мозга
 surgery-step-repair-brain-2 = Остановка кровоизлияния
+surgery-edge-repair-core-label = Операция на ядре
+surgery-step-repair-core-1 = Иссечение повреждённых участков ядра
+surgery-step-repair-core-2 = Стягивание разрывов ядра
 surgery-edge-abdomen-tend-brute-label = Обработка механических повреждений
 surgery-step-abdomen-tend-brute-1 = Сшивание разорванных тканей
 surgery-step-abdomen-tend-brute-2 = Прижигание швов
@@ -431,3 +442,35 @@ surgery-quality-blood-filtering = Фильтрация крови
 surgery-edge-filter-blood-label = Очистить кровь от реагентов
 surgery-step-filter-blood = Отфильтровать кровь
 surgery-effect-blood-filtered = Вы чувствуете, как кровь очищается, и голова проясняется.
+
+adt-unstable-shell-leak = { CAPITALIZE($target) } шипит!
+adt-unstable-shell-sealed = { CAPITALIZE($target) } перестает шипеть.
+adt-unstable-shell-burst = { CAPITALIZE($target) } раздувается и ослепительно светится!
+
+adt-organ-rejection-mild = Вас знобит. Вы чувствуете странное недомогание.
+adt-organ-rejection-severe = Вас мучает сильный жар, сопровождающийся нарастающей болью.
+adt-organ-rejection-failed = Вас охватил сильный жар. Ваше состояние стремительно ухудшается.
+adt-organ-rejection-limb-lost = Вы чувствуете резкую боль. Ваш организм больше не может поддерживать работу ({ $organ })!
+adt-organ-rejection-accepted = Жар постепенно спадает. Вы начинаете чувствовать себя лучше.
+
+adt-limb-regrowth-nothing = Все конечности на месте.
+adt-limb-regrowth-start = { CAPITALIZE($target) } стягивает слизь к культе.
+adt-limb-regrowth-finish = { CAPITALIZE($target) } отращивает новую конечность.
+adt-limb-regrowth-hungry = Вы слишком голодны, чтобы отрастить конечность.
+
+adt-heart-cluster-two = Сердца сбиваются с ритма, вам не хватает воздуха!
+adt-heart-cluster-one = Последнее сердце едва справляется, вы задыхаетесь!
+
+surgery-category-necrosis-name = Восстановление мёртвых тканей
+surgery-graph-necrosis-arm-left-name = Восстановление тканей левой руки
+surgery-graph-necrosis-arm-right-name = Восстановление тканей правой руки
+surgery-graph-necrosis-hand-left-name = Восстановление тканей левой кисти
+surgery-graph-necrosis-hand-right-name = Восстановление тканей правой кисти
+surgery-graph-necrosis-leg-left-name = Восстановление тканей левой ноги
+surgery-graph-necrosis-leg-right-name = Восстановление тканей правой ноги
+surgery-graph-necrosis-foot-left-name = Восстановление тканей левой ступни
+surgery-graph-necrosis-foot-right-name = Восстановление тканей правой ступни
+surgery-edge-necrosis-excise-label = Иссечение мёртвых тканей
+surgery-edge-necrosis-treat-label = Обработка тканей митохолидом
+surgery-node-necrosis-excised-label = Мёртвые ткани иссечены
+surgery-node-necrosis-restored-label = Ткани восстановлены

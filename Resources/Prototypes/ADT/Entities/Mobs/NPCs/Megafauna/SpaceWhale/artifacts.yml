@@ -1,0 +1,234 @@
+- type: entity
+  parent: OrganBase
+  id: ADTOrganVoidEye
+  name: void eye
+  description: It is looking for a new skull.
+  components:
+  - type: Sprite
+    sprite: ADT/Objects/Specific/SpaceWhale/void_eye.rsi
+    layers:
+    - state: icon
+    - state: glow
+      shader: unshaded
+  - type: Item
+    size: Small
+  - type: Tag
+    tags: []
+  - type: UserInterface
+    interfaces:
+      enum.ADTVoidEyeUiKey.Key:
+        type: ADTVoidEyeBoundUserInterface
+  - type: ADTVoidEye
+    effects:
+    - id: Medical
+      name: adt-void-eye-effect-medical
+      icon:
+        sprite: Clothing/Eyes/Hud/med.rsi
+        state: icon
+      components:
+      - type: ShowHealthBars
+      - type: ShowHealthIcons
+    - id: Security
+      name: adt-void-eye-effect-security
+      icon:
+        sprite: Clothing/Eyes/Hud/sec.rsi
+        state: icon
+      components:
+      - type: ShowJobIcons
+      - type: ShowMindShieldIcons
+      - type: ShowCriminalRecordIcons
+      - type: ShowContrabandDetails
+    - id: Satiation
+      name: adt-void-eye-effect-satiation
+      icon:
+        sprite: Clothing/Eyes/Hud/beergoggles.rsi
+        state: icon
+      components:
+      - type: ShowSatiationIcons
+        shownTypes:
+        - Hunger
+        - Thirst
+    - id: Chemistry
+      name: adt-void-eye-effect-chemistry
+      icon:
+        sprite: Clothing/Eyes/Glasses/science.rsi
+        state: icon
+      components:
+      - type: SolutionScanner
+    - id: Night
+      name: adt-void-eye-effect-night
+      icon:
+        sprite: ADT/Clothing/Eyes/Glasses/advanced_nightvision.rsi
+        state: icon
+      components:
+      - type: NightVision
+        innate: true
+        effectPrototype: ADTEffectNightVisionDevice
+    - id: Thermal
+      name: adt-void-eye-effect-thermal
+      icon:
+        sprite: Clothing/Eyes/Glasses/thermal.rsi
+        state: icon
+      components:
+      - type: ThermalVision
+        innate: true
+        highlightOnly: true
+    - id: Meson
+      name: adt-void-eye-effect-meson
+      icon:
+        sprite: Clothing/Eyes/Glasses/meson.rsi
+        state: icon
+      components:
+      - type: MesonVision
+        innate: true
+    - id: Protection
+      name: adt-void-eye-effect-protection
+      icon:
+        sprite: Clothing/Eyes/Glasses/sunglasses.rsi
+        state: icon
+      components:
+      - type: FlashImmunity
+      - type: EyeProtection
+  - type: StaticPrice
+    price: 5000
+
+- type: entity
+  parent: BaseAction
+  id: ActionADTVoidEye
+  name: Void eye
+  components:
+  - type: Action
+    itemIconStyle: NoItem
+  - type: Sprite
+    sprite: ADT/Objects/Specific/SpaceWhale/void_eye.rsi
+    layers:
+    - state: icon
+    - state: glow
+  - type: InstantAction
+    event: !type:ADTVoidEyeActionEvent
+
+- type: entity
+  parent: BaseItem
+  id: ADTVoidSpark
+  name: void spark
+  description: Take it into yourself, and death will have to come twice.
+  components:
+  - type: Sprite
+    sprite: ADT/Objects/Specific/SpaceWhale/void_spark.rsi
+    layers:
+    - state: icon
+      shader: unshaded
+  - type: Item
+    size: Small
+  - type: PointLight
+    radius: 2
+    energy: 1.5
+    color: "#A895D0"
+  - type: ADTVoidSpark
+    ember: ADTVoidSparkEmber
+    useSound:
+      path: /Audio/ADT/Heretic/voidblink.ogg
+  - type: StaticPrice
+    price: 5000
+
+- type: entity
+  id: ADTVoidSparkEmber
+  name: void spark
+  description: Someone refused to die here.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Sprite
+    sprite: ADT/Objects/Specific/SpaceWhale/void_spark.rsi
+    drawdepth: Mobs
+    noRot: true
+    layers:
+    - state: ember
+      shader: unshaded
+  - type: PointLight
+    radius: 4
+    energy: 3
+    color: "#A895D0"
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape: !type:PhysShapeCircle
+          radius: 0.35
+        density: 100
+        hard: true
+        layer:
+        - BulletImpassable
+  - type: Damageable
+  - type: Injurable
+    damageContainer: StructuralInorganic
+  - type: ExplosionResistance
+    damageCoefficient: 0.3
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 400
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: GlassBreak
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: ADTVoidSparkEmber
+    rebirthDelay: 10
+    healthFraction: 0.5
+    effects:
+      ADTStatusEffectVoidSparkResolve: 30
+      ADTStatusEffectVoidSparkRebirth: 8
+    rebirthEffect: ADTVoidSparkRebirthEffect
+    igniteSound:
+      path: /Audio/ADT/Heretic/voidblink.ogg
+      params:
+        pitch: 0.7
+        volume: 4
+    rebirthSound:
+      path: /Audio/ADT/Hierophant/wand_teleport.ogg
+      params:
+        volume: 4
+
+- type: entity
+  id: ADTVoidSparkRebirthEffect
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: ADT/Objects/Specific/SpaceWhale/void_spark.rsi
+    drawdepth: Effects
+    noRot: true
+    loop: false
+    layers:
+    - state: burst
+      shader: unshaded
+  - type: PointLight
+    radius: 6
+    energy: 5
+    color: "#C9B6E6"
+  - type: TimedDespawn
+    lifetime: 0.7
+  - type: Tag
+    tags:
+    - HideContextMenu
+
+- type: entity
+  parent: MobStatusEffectBase
+  id: ADTStatusEffectVoidSparkResolve
+  name: void resolve
+  components:
+  - type: IgnoreSlowOnDamage
+
+- type: entity
+  parent: MobStatusEffectBase
+  id: ADTStatusEffectVoidSparkRebirth
+  name: void rebirth
+  components:
+  - type: GrantComponentsStatusEffect
+    components:
+    - type: Godmode
+    - type: Pacified

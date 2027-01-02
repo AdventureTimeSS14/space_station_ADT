@@ -261,7 +261,7 @@ public sealed partial class PopupSystem : SharedPopupSystem
     private void OnPopupEntityEvent(PopupEntityEvent ev)
     {
         var instance = new PopupEntityEvent.PredictionInstance(ev.Message, ev.Type, ev.Tick, ev.Uid);
-        if (_predictionInstances.Remove(instance))
+        if (_predictionInstances.Remove(instance) || RemovePredictedDamagePopup(instance)) // ADT-Tweak
             return;
 
         var entity = GetEntity(ev.Uid);

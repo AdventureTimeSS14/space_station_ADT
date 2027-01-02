@@ -1626,6 +1626,11 @@
     energy: 1.4
     color: "#F1E5AC"
     castShadows: false
+  - type: Tag
+    tags:
+    - Payload
+    - ClothMade
+    - ADTNikoCyrex5386
 
 - type: entity
   parent: BasePlushie
@@ -1847,3 +1852,190 @@
     soundHit: *PlushieHealerSound
   - type: Edible
     useSound: *PlushieHealerSound
+
+#SosiskaVTeste
+- type: entity
+  parent: BasePlushie
+  id: ADTPlushieSosiskaVTeste
+  name: plushie Elena
+  description: You’re looking at the plush toy... and the plush toy is awkwardly looking away.
+  suffix: Personal, SosiskaVTeste
+  components:
+  - type: Sprite
+    sprite: ADT/Special/Personal/SosiskaVTeste/toy.rsi
+    state: icon
+
+#ASGARIC12345
+- type: entity
+  parent: BasePlushie
+  id: ADTPlushieAsgaric
+  name: Plushie Asgaric
+  description: Plushie Asgaric
+  suffix: Personal, ASGARIC12345
+  components:
+  - type: Sprite
+    sprite: ADT/Special/Personal/toys.rsi
+    state: plushie_asgaric
+  - type: Item
+    sprite: ADT/Special/Personal/toys.rsi
+    inhandVisuals:
+      left:
+      - state: asgaric-inhand-left
+      right:
+      - state: asgaric-inhand-right
+  - type: Clothing
+    quickEquip: false
+    sprite: ADT/Special/Personal/toys.rsi
+    slots:
+    - HEAD
+    clothingVisuals:
+      head:
+      - state: asgaric-equipped-HELMET
+        offset: "0, 0.1875"
+  - type: EmitSoundOnUse
+    handle: false
+    sound: null
+  - type: TriggerOnUse
+  - type: Speech
+    speechSounds: Squeak
+  - type: SpeakOnTrigger
+    pack: ADTFigurinesPlushieAsgaric
+  - type: TTS
+    voice: vesemir
+
+#JamesClark
+- type: entity
+  parent: BasePlushie
+  id: ADTPlushieVladimir
+  name: Plushie Vladimir
+  description: Plushie Vladimir
+  suffix: Personal, JamesClark
+  components:
+  - type: Sprite
+    sprite: ADT/Special/Personal/toys.rsi
+    state: plushie_vladimir
+  - type: Item
+    sprite: ADT/Special/Personal/toys.rsi
+    inhandVisuals:
+      left:
+      - state: vladimir-inhand-left
+      right:
+      - state: vladimir-inhand-right
+  - type: Clothing
+    quickEquip: false
+    sprite: ADT/Special/Personal/toys.rsi
+    slots:
+    - HEAD
+    clothingVisuals:
+      head:
+      - state: vladimir-equipped-HELMET
+        offset: "0, 0.125"
+  - type: EmitSoundOnUse
+    handle: false
+    sound: null
+  - type: TriggerOnUse
+  - type: Speech
+    speechSounds: Squeak
+  - type: SpeakOnTrigger
+    pack: ADTFigurinesPlushieVladimir
+  - type: TTS
+    voice: barni
+
+#CyanWai
+- type: entity
+  parent: BasePlushie
+  id: ADTPlushieAdelaida
+  name: plushka Ada
+  description: plushka Ada
+  suffix: Personal, CyanWai
+  components:
+  - type: Sprite
+    sprite: ADT/Special/Personal/toys.rsi
+    state: plushie_adelaida
+  - type: Item
+    sprite: ADT/Special/Personal/toys.rsi
+    inhandVisuals:
+      left:
+      - state: adelaida-inhand-left
+      right:
+      - state: adelaida-inhand-right
+  - type: Clothing
+    quickEquip: false
+    sprite: ADT/Special/Personal/toys.rsi
+    slots:
+    - HEAD
+    clothingVisuals:
+      head:
+      - state: adelaida-equipped-HELMET
+        offset: "0, 0.21875"
+  - type: EmitSoundOnUse
+    sound: &AdaGoatSound
+      path: /Audio/Animals/goat_bah.ogg
+  - type: EmitSoundOnLand
+    sound: *AdaGoatSound
+  - type: EmitSoundOnActivate
+    sound: *AdaGoatSound
+  - type: EmitSoundOnTrigger
+    sound: *AdaGoatSound
+  - type: EmitSoundOnCollide
+    sound: *AdaGoatSound
+  - type: MeleeWeapon
+    soundHit: *AdaGoatSound
+  - type: Edible
+    useSound: *AdaGoatSound
+
+#Bioray
+- type: entity
+  parent: BasePlushie
+  id: ADTPlushieMarsSept
+  name: plushka Mars Sept
+  description: plushka Mars Sept
+  suffix: Personal, Bioray
+  components:
+  - type: Sprite
+    sprite: ADT/Special/Personal/toys.rsi
+    state: plushie_marssept
+  - type: Item
+    sprite: ADT/Special/Personal/toys.rsi
+    inhandVisuals:
+      left:
+      - state: marssept-inhand-left
+      right:
+      - state: marssept-inhand-right
+  - type: Clothing
+    quickEquip: false
+    sprite: ADT/Special/Personal/toys.rsi
+    slots:
+    - HEAD
+    clothingVisuals:
+      head:
+      - state: marssept-equipped-HELMET
+        offset: "0, 0.15625"
+
+#Bubblbek840
+- type: entity
+  parent: BasePlushie
+  id: ADTPlushieAndrewWak
+  name: plushka Andrew Wak
+  description: plushka Andrew Wak
+  suffix: Personal, Bubblbek840
+  components:
+  - type: Sprite
+    sprite: ADT/Special/Personal/toys.rsi
+    state: plushie_andrew
+  - type: Item
+    sprite: ADT/Special/Personal/toys.rsi
+    inhandVisuals:
+      left:
+      - state: andrew-inhand-left
+      right:
+      - state: andrew-inhand-right
+  - type: Clothing
+    quickEquip: false
+    sprite: ADT/Special/Personal/toys.rsi
+    slots:
+    - HEAD
+    clothingVisuals:
+      head:
+      - state: andrew-equipped-HELMET
+        offset: "0, 0.125"

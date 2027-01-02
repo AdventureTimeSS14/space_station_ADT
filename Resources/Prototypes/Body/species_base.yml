@@ -23,6 +23,7 @@
     reference: MobHuman
   - type: Strength
     femaleBaseLevel: ADTStrengthWeak
+  - type: ADTWoundRecord
   # ADT-Tweak end
   - type: DamageVisuals
     thresholds: [ 10, 20, 30, 50, 70, 100 ]
@@ -209,6 +210,14 @@
     radiationOrganDamage: 0.1
     overdoseLiverDamage: 0.1
     flashEyesDamage: 0.4
+  - type: ADTOrganImmunity
+    ignoredCategories: [ Brain ]
+    severeDamage:
+      types:
+        Poison: 1
+    failedDamage:
+      types:
+        Poison: 2
   - type: TryCatchBreath
     doAfterTime: 6
     trySound: /Audio/ADT/Alerts/CatchBreath/catch-breath-try.ogg

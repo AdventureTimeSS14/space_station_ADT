@@ -14,6 +14,9 @@ public sealed partial class ADTSegmentComponent : Component
     [ViewVariables]
     public int Index;
 
+    [ViewVariables, AutoNetworkedField]
+    public uint RenderOrder;
+
     [DataField]
     public float DamageModifier = 1f;
 

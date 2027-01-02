@@ -3,12 +3,18 @@ using Content.Shared.ADT.Body.Bones;
 using Content.Shared.Body;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Components;
+using Content.Shared.Throwing;
 
 namespace Content.Server.ADT.Body.Bones;
 
 public sealed partial class ADTFractureSystem
 {
     [Dependency] private DetachableOrganSystem _detachableOrgan = default!;
+    [Dependency] private ThrowingSystem _throwing = default!;
+
+    private const float DismemberThrowMinDistance = 1.5f;
+    private const float DismemberThrowMaxDistance = 4f;
+    private const float DismemberThrowSpeed = 8f;
 
     private void TryExplosionDismember(Entity<ADTBonesComponent> ent, DamageSpecifier brute)
     {
@@ -48,10 +54,17 @@ public sealed partial class ADTFractureSystem
             if (count <= 0)
                 break;
 
-            if (_detachableOrgan.Detach(bone.Owner) == null)
+            if (_detachableOrgan.Detach(bone.Owner) is not { } limb)
                 continue;
 
+            ThrowDetachedLimb(limb);
             count--;
         }
+    }
+
+    private void ThrowDetachedLimb(EntityUid limb)
+    {
+        var direction = _random.NextAngle().ToVec() * _random.NextFloat(DismemberThrowMinDistance, DismemberThrowMaxDistance);
+        _throwing.TryThrow(limb, direction, DismemberThrowSpeed, recoil: false, playSound: false);
     }
 }

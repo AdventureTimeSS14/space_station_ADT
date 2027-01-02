@@ -5,7 +5,7 @@ ent-ADTTableRedWood = красный деревянный стол
     .desc = Деревянный стол с красивой скатертью.
 
 ent-ADTTableWhiteWood = белый деревянный стол
-    .desc = { ent-ADTTableRed }
+    .desc = Не подносите к нему огонь. Говорят, он легко горит.
 
 ent-ADTTableRoundPlastic = пластиковый круглый столик
     .desc = Круглый столик, сделанный из пластика.
@@ -46,3 +46,6 @@ ent-ADTTableReinforcedUraniumGlass = стол из уранового броне
 ent-ADTTableRoulette = игровой стол с рулеткой
     .desc = Смотри не проиграй свою зарплату.
 
+
+ent-ADTTableCounterReinforced = укреплённая стойка
+    .desc = Лист пластали на металлической стойке. Очень прочная.

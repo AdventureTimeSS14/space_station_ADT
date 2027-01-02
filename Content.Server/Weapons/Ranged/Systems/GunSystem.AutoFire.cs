@@ -29,7 +29,7 @@ public sealed partial class GunSystem
 
                 AttemptShoot((uid, gun));
             }
-            else if (gun.BurstActivated)
+            else if (gun.BurstActivated && !_lagCompensation.WaitsForRequest(uid, gun)) // ADT-Tweak
             {
                 var parent = TransformSystem.GetParentUid(uid);
                 if (HasComp<DamageableComponent>(parent))

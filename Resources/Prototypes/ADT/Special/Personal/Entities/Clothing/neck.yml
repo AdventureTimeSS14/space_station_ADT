@@ -398,3 +398,46 @@
     sprite: ADT/Special/Personal/Misirable/misirable_cloak.rsi
   - type: Clothing
     sprite: ADT/Special/Personal/Misirable/misirable_cloak.rsi
+
+#Cyrex5386
+- type: entity
+  parent: ADTSponsorClothingNeckBase
+  id: ADTClothingNeckScarfNikoCyrex5386
+  name: long commemorative scarf
+  description: A long, soft, and pleasant-to-the-touch scarf that you just want to wrap yourself in and never take off.
+  suffix: Personal, Cyrex5386
+  components:
+  - type: Sprite
+    sprite: ADT/Special/Personal/Cyrex5386/scarf.rsi
+  - type: Clothing
+    sprite: ADT/Special/Personal/Cyrex5386/scarf.rsi
+  - type: Tag
+    tags:
+    - ADTNikoCyrex5386
+
+#Archeron
+- type: entity
+  parent: ADTSponsorClothingNeckBase
+  id: ADTClothingNeckCloakRedArcheron
+  name: red cape
+  description: A beautiful, flowing cape. Too bad it tangles too much on the vegetation.
+  suffix: Personal, Archeron
+  components:
+  - type: Sprite
+    sprite: ADT/Special/Personal/archeron/cape_red.rsi
+    state: icon
+  - type: Clothing
+    sprite: ADT/Special/Personal/archeron/cape_red.rsi
+
+- type: entity
+  parent: ADTSponsorClothingNeckBase
+  id: ADTClothingNeckCloakRedAltArcheron
+  name: short red cape
+  description: A beautiful, flowing cape. Too bad it tangles too much on the vegetation.
+  suffix: Personal, Archeron
+  components:
+  - type: Sprite
+    sprite: ADT/Special/Personal/archeron/cape_red_alt.rsi
+    state: icon
+  - type: Clothing
+    sprite: ADT/Special/Personal/archeron/cape_red_alt.rsi

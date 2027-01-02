@@ -36,10 +36,14 @@
 - type: entity
   parent: [AirSensorVoxBase, GasVentPump]
   id: GasVentPumpVox
+  placement: # ADT tweak start
+    mode: SnapgridCenter # ADT tweak end
 
 - type: entity
   parent: [AirSensorVoxBase, GasVentScrubber]
   id: GasVentScrubberVox
+  placement: # ADT tweak start
+    mode: SnapgridCenter # ADT tweak end
   components:
   - type: GasVentScrubber
     wideNet: true # Air alarm with auto mode overrides filters with hardcoded defaults so default to widenet

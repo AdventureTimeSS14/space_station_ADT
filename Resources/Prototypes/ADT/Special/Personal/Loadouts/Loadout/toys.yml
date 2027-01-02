@@ -291,3 +291,10 @@
   storage:
     back:
     - ADTPlushieHealer
+
+- type: loadout
+  sponsorOnly: true
+  id: ADTPlushieSosiskaVTeste
+  storage:
+    back:
+    - ADTPlushieSosiskaVTeste

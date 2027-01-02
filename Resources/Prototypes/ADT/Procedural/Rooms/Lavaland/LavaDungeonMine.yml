@@ -1,6 +1,6 @@
 - type: adtDungeonRoom
   id: LavaDungeonMine
-  size: 12, 8
+  size: 13, 9
   tags:
   - LavaDungeon
   legend:
@@ -13,14 +13,15 @@
     "d":
       tile: FloorElevatorShaft
   tiles:
-  - "aaaabcbbbbcc"
-  - "caadddadccbc"
-  - "cbaaaaacccdb"
-  - "cccdaaaccddd"
-  - "cbbcaaaccddb"
-  - "cbcddcdcacaa"
-  - "cbbbcbbbaaac"
-  - "ccccccccccaa"
+  - "aaaccccccccca"
+  - "aaaabcbbbbcca"
+  - "caadddadccbca"
+  - "cbaaaaacccdba"
+  - "cccdaaaccdddd"
+  - "cbbcaaaccddba"
+  - "cbcddcdcacaaa"
+  - "cbbbcbbbaaaca"
+  - "ccccccccccaaa"
   entities:
   - proto: ADTSpawnMobPRandomLavaland
     positions:
@@ -297,6 +298,37 @@
     - 2.5,2.5
     - 2.5,3.5
     - 2.5,4.5
+  - proto: ADTBasalt
+    positions:
+    - 1.5,8.5
+  - proto: ADTBasaltGold
+    positions:
+    - 0.5,8.5
+    - 12.5,2.5
+  - proto: APCBasic
+    positions:
+    - 4.5,8.5
+  - proto: CableApcExtension
+    positions:
+    - 4.5,8.5
+  - proto: CableMV
+    positions:
+    - 4.5,8.5
+  - proto: WallPlastitanium
+    positions:
+    - 3.5,8.5
+    - 4.5,8.5
+    - 5.5,8.5
+    - 6.5,8.5
+    - 8.5,8.5
+    - 7.5,8.5
+    - 9.5,8.5
+    - 10.5,8.5
+    - 11.5,8.5
+  - proto: WallPlastitaniumDiagonal
+    rot: 3.141592653589793 rad
+    positions:
+    - 12.5,3.5
   decals:
   - id: DirtHeavy
     color: '#FFFFFFFF'

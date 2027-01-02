@@ -106,7 +106,8 @@ public sealed partial class BlockingSystem : EntitySystem
 
     private void OnGetActions(Entity<BlockingComponent> entity, ref GetItemActionsEvent args)
     {
-        args.AddAction(ref entity.Comp.BlockingToggleActionEntity, entity.Comp.BlockingToggleAction);
+        if (entity.Comp.IsHasBlockingToggle) // ADT-Tweak
+            args.AddAction(ref entity.Comp.BlockingToggleActionEntity, entity.Comp.BlockingToggleAction);
     }
 
 private void OnToggleAction(Entity<BlockingComponent> entity, ref ToggleActionEvent args)
@@ -394,7 +395,7 @@ private void OnToggleAction(Entity<BlockingComponent> entity, ref ToggleActionEv
     private void AppendCoefficients(DamageModifierSet modifiers, FormattedMessage msg)
     {
         //ADT-Tweak-Start
-        if (modifiers == null)
+        if (modifiers == null || AbsorbsEverything(modifiers))
             return;
 
         var types = new List<ProtoId<DamageTypePrototype>>(modifiers.Coefficients.Keys);

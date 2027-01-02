@@ -182,7 +182,7 @@ public abstract partial class SharedGunSystem : EntitySystem
         }
         // ADT Content end
 
-        gun.Comp.ShootCoordinates = GetCoordinates(msg.Coordinates);
+        gun.Comp.ShootCoordinates = AimMountedGun(gun, GetCoordinates(msg.Coordinates)); // ADT-Tweak
         gun.Comp.Target = GetEntity(msg.Target);
         AttemptShoot(user.Value, gun);
         if (msg.Continuous)
@@ -225,6 +225,9 @@ public abstract partial class SharedGunSystem : EntitySystem
         gun = default;
 
         // ADT-Tweak-Start
+        if (TryGetMountedGun(entity, out gun))
+            return true;
+
         if (TryComp<MechPilotComponent>(entity, out var mechPilot))
         {
             if (HasComp<MechControlLockedComponent>(entity))
@@ -409,6 +412,7 @@ public abstract partial class SharedGunSystem : EntitySystem
             }
             gun.Comp.BurstActivated = false;
             gun.Comp.BurstShotsCount = 0;
+            DirtyBurst(gun); // ADT-Tweak
             gun.Comp.NextFire = TimeSpan.FromSeconds(Math.Max(lastFire.TotalSeconds + SafetyNextFire, gun.Comp.NextFire.TotalSeconds));
             return false;
         }
@@ -438,6 +442,7 @@ public abstract partial class SharedGunSystem : EntitySystem
 
             gun.Comp.BurstActivated = false;
             gun.Comp.BurstShotsCount = 0;
+            DirtyBurst(gun); // ADT-Tweak
             gun.Comp.NextFire += TimeSpan.FromSeconds(gun.Comp.BurstCooldown);
 
             // Play empty gun sounds if relevant
@@ -470,6 +475,7 @@ public abstract partial class SharedGunSystem : EntitySystem
                 gun.Comp.BurstActivated = false;
                 gun.Comp.BurstShotsCount = 0;
             }
+            DirtyBurst(gun); // ADT-Tweak
         }
         var shotEv = new GunShotEvent(user, ev.Ammo, fromCoordinates, toCoordinates.Value); // ADT TWEAK
         RaiseLocalEvent(gun, ref shotEv); //ADT tweak
@@ -733,6 +739,7 @@ public abstract partial class SharedGunSystem : EntitySystem
         // ADT-Tweak start BSA, Adventure Space MIT
         public List<(NetCoordinates coordinates, Angle angle, SpriteSpecifier Sprite, float Distance)> Sprites = new();
         public float Lifetime;
+        public Content.Shared.ADT.Weapons.Ranged.Prediction.ADTGunShotId? Shot;
         // ADT-Tweak end BSA, Adventure Space MIT
     }
 

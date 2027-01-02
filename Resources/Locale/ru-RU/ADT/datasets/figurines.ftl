@@ -101,3 +101,11 @@ adt-figurines-plushie-flaio-2 = Какой сегодня красивый ко�
 
 adt-figurines-plushie-flaio-3 = Еще одна дверь, еще один вопрос..
 adt-figurines-plushie-flaio-4 = Руки прочь!
+
+adt-figurines-plushie-asgaric-1 = Бееее!
+adt-figurines-plushie-asgaric-2 = Хауди!
+
+adt-figurines-plushie-vladimir-1 = Горе побеждённым!
+adt-figurines-plushie-vladimir-2 = Всё будет, а чего не было - то обязательно произойдёт.
+adt-figurines-plushie-vladimir-3 = О монолит!
+adt-figurines-plushie-vladimir-4 = Лишь-бы всё пошло по плану...

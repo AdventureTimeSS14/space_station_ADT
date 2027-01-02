@@ -132,6 +132,7 @@ loadout-group-patholog-jumpsuit = Патологоанатом, комбинез
 loadout-group-patholog-outerclothing = Патологоанатом, верхняя одежда
 loadout-group-patholog-shoes = Патологоанатом, обувь
 loadout-group-patholog-backpack = Патологоанатом, рюкзак
+loadout-group-patholog-id-adt = Патологоанатом, ID
 loadout-group-medical-belt-adt = Врач, пояс
 loadout-group-medical-intern-id-adt = Интерн, ID
 # Wildcards

@@ -92,11 +92,11 @@
       FootLeft: OrganHumanFootLeft
       FootRight: OrganHumanFootRight
       Brain: OrganHumanBrain
-      Eyes: OrganHumanEyes
-      Tongue: OrganHumanTongue
+      Eyes: ADTOrganFelinidEyes
+      Tongue: ADTOrganFelinidTongue
       Appendix: OrganHumanAppendix
       Ears: OrganHumanEars
-      Lungs: OrganHumanLungs
+      Lungs: ADTOrganFelinidLungs
       Heart: ADTOrganFelinidHeart
       Stomach: ADTOrganFelinidStomach
       Liver: OrganHumanLiver
@@ -121,13 +121,6 @@
   - type: Strength
     baseLevel: ADTStrengthWeak
     maxLevel: ADTStrengthStrong
-  - type: Respirator
-    damage:
-      types:
-        Asphyxiation: 1.9
-    damageRecovery:
-      types:
-        Asphyxiation: -1.9
   - type: Vocal
     wilhelm: "/Audio/ADT/Felinid/cat_wilhelm.ogg"
     emoteSounds: MaleFelinid
@@ -214,7 +207,6 @@
     spawned:
       - id: FoodMeat
       - id: ClothingHeadHatCatEars
-  - type: NyaAccent
   - type: LanguageSpeaker
     languages:
       GalacticCommon: Speak
@@ -226,10 +218,6 @@
     - DoorBumpOpener
     - AnomalyHost
     - ADTCatEmotes
-  - type: NightVision
-    innate: true
-    shader: ADTModernNightVisionShader
-    effectPrototype: ADTEffectNightVisionLow
 
 - type: entity
   parent: OrganBaseOrganic
@@ -302,3 +290,37 @@
       tags:
       - Meat
     isSpecialDigestibleExclusive: false
+
+- type: entity
+  parent: OrganHumanEyes
+  id: ADTOrganFelinidEyes
+  suffix: felinid
+  components:
+  - type: OrganGrantComponents
+    components:
+    - type: NightVision
+      innate: true
+      shader: ADTModernNightVisionShader
+      effectPrototype: ADTEffectNightVisionLow
+
+- type: entity
+  parent: OrganHumanTongue
+  id: ADTOrganFelinidTongue
+  suffix: felinid
+  components:
+  - type: OrganGrantComponents
+    components:
+    - type: NyaAccent
+
+- type: entity
+  parent: OrganHumanLungs
+  id: ADTOrganFelinidLungs
+  suffix: felinid
+  components:
+  - type: OrganTraits
+    breathDamage:
+      types:
+        Asphyxiation: 1.9
+    breathRecovery:
+      types:
+        Asphyxiation: -1.9

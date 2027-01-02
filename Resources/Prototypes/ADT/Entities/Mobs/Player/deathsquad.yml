@@ -18,6 +18,9 @@
   id: ADTMobDeathSquadBase
   abstract: true
   components:
+  - type: SquadJoinOnSpawn
+    squad: ADTSquadDeathSquad
+    leader: false
   - type: GhostRole
     name: ghost-role-information-Death-Squad-name
     description: ghost-role-information-Death-Squad-description
@@ -283,6 +286,9 @@
   id: ADTMobDeathSquadCommandos
   parent: ADTMobDeathSquadBase
   components:
+  - type: SquadJoinOnSpawn
+    squad: ADTSquadDeathSquad
+    leader: true
   - type: Loadout
     prototypes: [ ADTDeathSquadGearCommandos ]
     roleLoadout: [ RoleSurvivalEVA ]

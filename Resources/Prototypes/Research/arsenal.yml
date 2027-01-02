@@ -12,7 +12,11 @@
   recipeUnlocks:
   - WeaponProtoKineticAccelerator
   - ShuttleGunKineticCircuitboard
-  position: 0,0 # ADT Research Console Rework
+  # ADT-Tweak-Start
+  position: 0,0
+  requiredTech:
+  - ADTSecuritySquadTablet
+  # ADT-Tweak-End
 
 - type: technology
   id: DraconicMunitions

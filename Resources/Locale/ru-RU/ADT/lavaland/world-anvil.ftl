@@ -1,6 +1,11 @@
 adt-world-anvil-examine-charges = Доступно ковочных зарядов: { $charges }.
 adt-world-anvil-heated = Вы кладёте топливо на Кузню и смотрите, как оно плавится. Теперь она достаточно нагрета для { $charges } ковочных зарядов.
 adt-world-anvil-too-cold = Мировая Кузня недостаточно нагрета для использования!
+adt-world-anvil-too-cold-cost = Нужно зарядов { $cost }, но в Кузне только { $charges }.
+adt-world-anvil-missing-gladiator = Рядом с Кузней должен лежать МОД "Гладиатор".
+adt-world-anvil-forged-katana = Клык раскаляется добела и вытягивается в клинок.
+adt-world-anvil-forged-shield = Пластина звенит под молотом и принимает форму щита.
+adt-world-anvil-forged-leviathan = Сердечная чешуя врастает в броню "Гладиатора" и начинает пульсировать.
 adt-world-anvil-busy = Кто-то уже использует Мировую Кузню!
 adt-world-anvil-forged = Вы искусно выковали из грубого плазменного магмита комплект улучшений.
 adt-world-anvil-reforged = Вы успешно переплавили детали улучшений. Теперь они снова раскалены и готовы к использованию.

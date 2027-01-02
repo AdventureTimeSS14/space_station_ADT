@@ -2,6 +2,7 @@ using Content.Server.Administration.Logs;
 using Content.Server.Destructible;
 using Content.Server.Effects;
 using Content.Server.Weapons.Ranged.Systems;
+using Content.Shared.ADT.Weapons.Ranged.Prediction; // ADT-Tweak
 using Content.Shared.Camera;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Components;
@@ -20,7 +21,7 @@ public sealed partial class ProjectileSystem : SharedProjectileSystem
     [Dependency] private ColorFlashEffectSystem _color = default!;
     [Dependency] private DamageableSystem _damageableSystem = default!;
     [Dependency] private DestructibleSystem _destructibleSystem = default!;
-    [Dependency] private GunSystem _guns = default!;
+    [Dependency] private SharedADTHitPredictionSystem _hitPrediction = default!; // ADT-Tweak
     [Dependency] private SharedCameraRecoilSystem _sharedCameraRecoil = default!;
 
     public override void Initialize()
@@ -47,7 +48,7 @@ public sealed partial class ProjectileSystem : SharedProjectileSystem
         }
 
         // ADT TornadoTech Tweak Start
-        var hitAttempt = new ProjectileHitAttemptEvent(component.Damage, target, component.Shooter);
+        var hitAttempt = new ProjectileHitAttemptEvent(component.Damage, target, component.Shooter, uid);
         RaiseLocalEvent(target, hitAttempt);
         if (hitAttempt.Cancelled)
             return;
@@ -71,7 +72,7 @@ public sealed partial class ProjectileSystem : SharedProjectileSystem
         {
             if (!Deleted(target))
             {
-                _color.RaiseEffect(Color.Red, new List<EntityUid> { target }, Filter.Pvs(target, entityManager: EntityManager));
+                _color.RaiseEffect(Color.Red, new List<EntityUid> { target }, _hitPrediction.WithoutShooter(uid, Filter.Pvs(target, entityManager: EntityManager))); // ADT-Tweak
             }
 
             _adminLogger.Add(LogType.BulletHit,
@@ -87,18 +88,20 @@ public sealed partial class ProjectileSystem : SharedProjectileSystem
 
         if (!Deleted(target))
         {
-            _guns.PlayImpactSound(target, damage, component.SoundHit, component.ForceSound);
+            _hitPrediction.PlayImpactSound(uid, target, damage, component.SoundHit, component.ForceSound); // ADT-Tweak
 
             if (!args.OurBody.LinearVelocity.IsLengthZero())
                 _sharedCameraRecoil.KickCamera(target, args.OurBody.LinearVelocity.Normalized());
         }
+
+        _hitPrediction.ConfirmHit(uid, target, damage); // ADT-Tweak
 
         if (component.DeleteOnCollide && component.ProjectileSpent)
             QueueDel(uid);
 
         if (component.ImpactEffect != null && TryComp(uid, out TransformComponent? xform))
         {
-            RaiseNetworkEvent(new ImpactEffectEvent(component.ImpactEffect, GetNetCoordinates(xform.Coordinates)), Filter.Pvs(xform.Coordinates, entityMan: EntityManager));
+            RaiseNetworkEvent(new ImpactEffectEvent(component.ImpactEffect, GetNetCoordinates(xform.Coordinates)), _hitPrediction.WithoutShooter(uid, Filter.Pvs(xform.Coordinates, entityMan: EntityManager))); // ADT-Tweak
         }
     }
 

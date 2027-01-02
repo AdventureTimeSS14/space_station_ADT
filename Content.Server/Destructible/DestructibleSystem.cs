@@ -80,7 +80,7 @@ public sealed partial class DestructibleSystem : SharedDestructibleSystem
 
         foreach (var threshold in comp.Thresholds)
         {
-            if (Triggered(threshold, (uid, args.Damageable)))
+            if (Triggered(threshold, (uid, args.Damageable)) && CanBurnBody(uid, threshold)) // ADT-Tweak
             {
                 RaiseLocalEvent(uid, new DamageThresholdReached(comp, threshold), true);
 

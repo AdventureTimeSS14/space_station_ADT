@@ -1,0 +1,14 @@
+- type: entity
+  id: ADTActionRegrowLimb
+  name: Regrow limb
+  description: Regrow a lost limb at the cost of nutrition.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Action
+    useDelay: 5
+  - type: Sprite
+    sprite: Mobs/Species/Slime/parts.rsi
+    layers:
+    - state: l_arm
+  - type: InstantAction
+    event: !type:ADTRegrowLimbActionEvent

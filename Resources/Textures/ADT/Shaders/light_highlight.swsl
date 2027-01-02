@@ -1,11 +1,28 @@
+uniform sampler2D displacementMap;
+uniform highp vec4 displacementUV;
+uniform highp float displacementSize;
+uniform highp float useDisplacement;
+
 uniform highp float MinBrightness;
 uniform highp float Saturation;
 
 const highp vec3 cHighlight = vec3(1.0, 0.13, 0.09);
 
+highp vec4 sampleSprite(highp vec2 uv, highp vec2 quadUv, highp vec2 pixelSize)
+{
+    if (useDisplacement < 0.5)
+        return zTexture(uv);
+
+    highp vec4 displacementSample = texture2D(displacementMap, mix(displacementUV.xy, displacementUV.zw, quadUv));
+    highp vec2 displacementValue = (displacementSample.xy - vec2(128.0 / 255.0)) / (1.0 - 128.0 / 255.0);
+    highp vec4 tex = zTexture(uv + displacementValue * pixelSize * displacementSize * vec2(1.0, -1.0));
+    tex.a *= displacementSample.a;
+    return tex;
+}
+
 void fragment()
 {
-    highp vec4 tex = zTexture(UV);
+    highp vec4 tex = sampleSprite(UV, UV2, TEXTURE_PIXEL_SIZE);
 
     highp float luma = dot(tex.rgb, vec3(0.2126, 0.7152, 0.0722));
     highp float shade = mix(clamp(MinBrightness, 0.0, 1.0), 1.0, clamp(luma, 0.0, 1.0));
