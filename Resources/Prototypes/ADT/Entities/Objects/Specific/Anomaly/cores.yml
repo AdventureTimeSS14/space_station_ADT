@@ -82,3 +82,209 @@
   parent: [ ADTBaseAnomalyCoreHW, BaseAnomalyInertCore ]
   id: ADTAnomalyCoreHWInert
   suffix: HW, Inert
+
+- type: entity
+  parent: BaseItem
+  id: ADTBaseExperimentorRelic
+  abstract: true
+  components:
+  - type: ExperimentorRelic
+  - type: Sprite
+    sprite: ADT/Objects/Specific/Research/experimentor_relics.rsi
+    layers:
+    - state: shock_kit
+      map: [relic]
+  - type: RandomSprite
+    available:
+    - relic:
+        shock_kit: ""
+        armor-igniter-analyzer: ""
+        infra-igniter0: ""
+        infra-igniter1: ""
+        radio-multitool: ""
+        prox-radio1: ""
+        radio-radio: ""
+        timer-multitool0: ""
+        radio-igniter-tank: ""
+  - type: Item
+    sprite: Objects/Tools/multitool.rsi
+
+- type: entity
+  parent: ADTBaseExperimentorRelic
+  id: ADTExperimentorRelic
+  name: strange object
+  description: A jumble of modules. The E.X.P.E.R.I-MENTOR might reveal its purpose.
+
+- type: entity
+  parent: ADTBaseExperimentorRelic
+  id: ADTExperimentorTeleporter
+  name: strange teleporter
+  description: Keep it in your hand until it stops vibrating. The destination is unpredictable.
+  components:
+  - type: ExperimentorRelic
+    kind: Teleporter
+  - type: TriggerOnUse
+  - type: TimerTrigger
+    keyOut: relic
+    examinable: false
+    popup: adt-experimentor-relic-vibrate
+  - type: RandomTimerTrigger
+    min: 1
+    max: 3
+  - type: RandomTeleport
+    radius:
+      min: 1
+      max: 8
+    teleportAttempts: 1
+    forceSafeTeleport: false
+  - type: UseDelay
+    delay: 10
+
+- type: entity
+  parent: BaseItem
+  id: ADTExperimentorPerfectMix
+  name: perfect mix
+  description: This beaker never runs dry. It pours ten units of the same liquid at a time.
+  components:
+  - type: ExperimentorRelic
+    kind: PerfectMix
+  - type: Sprite
+    sprite: ADT/Objects/Specific/Research/experimentor_relics.rsi
+    state: perfect-mix
+  - type: Item
+    sprite: ADT/Objects/Specific/Research/experimentor_relics.rsi
+    heldPrefix: mix
+  - type: Solution
+    id: mix
+    solution:
+      maxVol: 10
+      canReact: false
+  - type: DrainableSolution
+    solution: mix
+  - type: SolutionTransfer
+    transferAmount: 10
+    canReceive: false
+
+- type: entity
+  parent: ADTBaseExperimentorRelic
+  id: ADTExperimentorRapidDupe
+  name: rapid duplicator
+  description: Contact with an active anomaly turns this device into one to three strange objects.
+  components:
+  - type: ExperimentorRelic
+    kind: RapidDupe
+
+- type: entity
+  parent: ADTBaseExperimentorRelic
+  id: ADTExperimentorExplosive
+  name: volatile relic
+  description: Once activated, it explodes after ten seconds.
+  components:
+  - type: ExperimentorRelic
+    kind: Explosive
+  - type: TriggerOnUse
+  - type: TimerTrigger
+    delay: 10
+    popup: adt-experimentor-relic-heat
+    beepSound: /Audio/Effects/beep1.ogg
+  - type: PopupOnTrigger
+    keysIn: [timer]
+    text: adt-experimentor-relic-exploded
+    popupType: MediumCaution
+  - type: ExplodeOnTrigger
+    keysIn: [timer]
+  - type: Explosive
+    explosionType: Default
+    maxIntensity: 10
+    intensitySlope: 3
+    totalIntensity: 120
+    canCreateVacuum: false
+
+- type: entity
+  parent: ADTBaseExperimentorRelic
+  id: ADTBaseExperimentorActiveRelic
+  abstract: true
+  components:
+  - type: TriggerOnUse
+    keyOut: relic
+  - type: UseDelay
+
+- type: entity
+  parent: ADTBaseExperimentorActiveRelic
+  id: ADTExperimentorPetSpray
+  name: pet spray
+  description: Releases up to three creatures of one species. The device may break on use.
+  components:
+  - type: ExperimentorRelic
+    kind: PetSpray
+    animals: [MobBearSpace, MobBee, MobCarp, MobXenoDrone, MobButterfly, MobCorgi]
+  - type: UseDelay
+    delay: 60
+
+- type: entity
+  parent: ADTExperimentorPetSpray
+  id: ADTExperimentorPetSprayWild
+  name: unstable pet spray
+  description: Releases up to twenty-five animals. Some are hostile. The device may break on use.
+  components:
+  - type: ExperimentorRelic
+    kind: PetSprayWild
+    animals: [MobParrot, MobButterfly, MobCat, MobCorgi, MobCrab, MobFox, MobLizard, MobMouse, MobCorgiPuppy, MobBearSpace, MobBee, MobCarp]
+
+- type: entity
+  parent: ADTBaseExperimentorActiveRelic
+  id: ADTExperimentorFloofCannon
+  name: floof cannon
+  description: Launches a small animal in a puff of smoke.
+  components:
+  - type: ExperimentorRelic
+    kind: FloofCannon
+    animals: [MobMouse, MobLizard, MobButterfly, MobCorgiPuppy, MobCatKitten]
+  - type: EmitSoundOnTrigger
+    keysIn: [relic]
+    sound: /Audio/Animals/fox_squeak.ogg
+
+- type: entity
+  parent: ADTBaseExperimentorActiveRelic
+  id: ADTExperimentorFlash
+  name: flash relic
+  description: Detonates a flashbang at your feet as soon as you activate it.
+  components:
+  - type: ExperimentorRelic
+    kind: Grenade
+    grenade: GrenadeFlashBang
+
+- type: entity
+  parent: ADTBaseExperimentorActiveRelic
+  id: ADTExperimentorClean
+  name: cleaning relic
+  description: Detonates a cleaning grenade at your feet as soon as you activate it.
+  components:
+  - type: ExperimentorRelic
+    kind: Grenade
+    grenade: CleanerGrenade
+
+- type: entity
+  parent: ADTBaseExperimentorActiveRelic
+  id: ADTExperimentorReplica
+  name: unstable replicator
+  description: Produces five to ten temporary copies. The copies cannot replicate or be researched.
+  components:
+  - type: ExperimentorRelic
+    kind: Replica
+  - type: EmitSoundOnTrigger
+    keysIn: [relic]
+    sound: /Audio/Effects/pop.ogg
+    positional: true
+
+- type: entity
+  parent: ADTBaseExperimentorRelic
+  id: ADTExperimentorTemporaryRelic
+  categories: [HideSpawnMenu]
+  name: unstable copy
+  description: A short-lived copy of a strange object. It will disappear within ten seconds.
+  components:
+  - type: ExperimentorRelic
+    kind: Temporary
+  - type: TimedDespawn
+    lifetime: 10

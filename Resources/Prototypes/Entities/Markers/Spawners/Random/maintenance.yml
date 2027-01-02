@@ -246,6 +246,7 @@
       - id: Shovel
       - id: Welder
       - id: GasAnalyzer
+      - id: ADTExperimentorRelic # ADT
       - id: SprayPainter
       - id: Flare
       - id: Beaker

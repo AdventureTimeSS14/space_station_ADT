@@ -23,3 +23,87 @@
         tags:
           - ADTSteelSheet
 
+- type: entity
+  id: ADTExperimentor
+  parent: [ BaseMachinePowered, ConstructibleMachine, BaseConstructibleMachineDestructible ]
+  name: E.X.P.E.R.I-MENTOR
+  description: Studies the technology in items and automatically connects to the station's R&D server.
+  components:
+  - type: Experimentor
+    discoveries:
+    - ADTExperimentorTeleporter
+    - ADTExperimentorExplosive
+    - ADTExperimentorPetSprayWild
+    - ADTExperimentorReplica
+    - ADTExperimentorFloofCannon
+    - ADTExperimentorFlash
+    - ADTExperimentorClean
+    minerals:
+    - MaterialDiamond
+    - IngotGold
+    - SheetGlass
+    - SheetSteel
+    - SheetPlasma
+    - IngotSilver
+    - ADTSheetCopper
+    - SheetUranium
+    - ADTSheetZinc
+    - MaterialBananium
+  - type: Machine
+    board: ADTExperimentorMachineCircuitboard
+  - type: ResearchClient
+  - type: Transform
+    anchored: true
+  - type: ApcPowerReceiver
+    powerLoad: 150
+  - type: ItemSlots
+    slots:
+      sample:
+        name: adt-experimentor-slot
+        swap: false
+        disableEject: true
+        ejectOnBreak: true
+        whitelist:
+          components:
+          - Item
+  - type: ContainerContainer
+    containers:
+      machine_board: !type:Container
+      machine_parts: !type:Container
+      sample: !type:ContainerSlot
+  - type: ActivatableUI
+    key: enum.ExperimentorUiKey.Key
+  - type: ActivatableUIRequiresPower
+  - type: ActivatableUIRequiresPanel
+    requireOpen: false
+  - type: UserInterface
+    interfaces:
+      enum.ExperimentorUiKey.Key:
+        type: ExperimentorBoundUserInterface
+  - type: WiresPanel
+  - type: WiresVisuals
+  - type: Sprite
+    sprite: ADT/Structures/Machines/experimentor.rsi
+    offset: 0.5,0
+    noRot: true
+    layers:
+    - state: idle
+      map: ["enum.ExperimentorVisuals.Status"]
+    - state: off
+      map: ["enum.PowerDeviceVisualLayers.Powered"]
+    - state: panel
+      map: ["enum.WiresVisualLayers.MaintenancePanel"]
+      visible: false
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.ExperimentorVisuals.Status:
+        enum.ExperimentorVisuals.Status:
+          Idle: { state: idle }
+          Loading: { state: loading }
+          Unloading: { state: unloading }
+          Working: { state: working }
+      enum.PowerDeviceVisuals.Powered:
+        enum.PowerDeviceVisualLayers.Powered:
+          True: { visible: false }
+          False: { visible: true }

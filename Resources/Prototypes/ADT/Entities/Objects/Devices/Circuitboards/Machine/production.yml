@@ -443,3 +443,18 @@
     stackRequirements:
       Steel: 5
       Glass: 5
+
+- type: entity
+  id: ADTExperimentorMachineCircuitboard
+  parent: BaseMachineCircuitboard
+  name: E.X.P.E.R.I-MENTOR machine board
+  description: A printed circuit board for an E.X.P.E.R.I-MENTOR.
+  components:
+  - type: Sprite
+    state: science
+  - type: MachineBoard
+    prototype: ADTExperimentor
+    partRequirements:
+      ScanningModule: 1
+      Servo: 2
+      MicroLaser: 2

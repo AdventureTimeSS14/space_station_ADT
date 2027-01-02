@@ -42,3 +42,13 @@
     inventory: Drop
     revertOnCrit: false
     revertOnDeath: false
+
+- type: polymorph
+  id: ADTVirusRobot
+  configuration:
+    entity: MobIPC
+    forced: true
+    transferName: true
+    inventory: Drop
+    revertOnCrit: false
+    revertOnDeath: false

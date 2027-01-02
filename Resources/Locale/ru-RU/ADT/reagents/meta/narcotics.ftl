@@ -9,3 +9,6 @@ reagent-desc-ketamine = Диссоциативный анестетик. Отд�
 
 reagent-name-liminalium = лиминалий
 reagent-desc-liminalium = Кристаллический наркотик, вызывающий лиминальные галлюцинации.
+
+reagent-name-adt-psilocybin = псилоцибин
+reagent-desc-adt-psilocybin = Психоактивное вещество из грибов. Искажает зрение, вызывает дрожь и заикание.

@@ -39,3 +39,8 @@
   parent: [ BaseCircuitboardRecipe, BaseServiceMachineRecipeCategory ]
   id: ADTBookPrinterMachineCircuitboard
   result: ADTBookPrinterMachineCircuitboard
+
+- type: latheRecipe
+  parent: [ BaseCircuitboardRecipe, BaseResearchMachineRecipeCategory ]
+  id: ADTExperimentorMachineCircuitboard
+  result: ADTExperimentorMachineCircuitboard

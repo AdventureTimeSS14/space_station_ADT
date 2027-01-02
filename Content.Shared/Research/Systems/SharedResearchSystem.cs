@@ -51,19 +51,24 @@ public abstract partial class SharedResearchSystem : EntitySystem
         if (!Resolve(uid, ref component, false))
             return new List<TechnologyPrototype>();
 
+        // ADT Research Console Rework start
         var availableTechnologies = new List<TechnologyPrototype>();
-        var disciplineTiers = GetDisciplineTiers(component);
         foreach (var tech in ProtoMan.EnumeratePrototypes<TechnologyPrototype>())
         {
-            if (IsTechnologyAvailable(component, tech, disciplineTiers))
+            if (IsTechnologyAvailable(component, tech))
                 availableTechnologies.Add(tech);
         }
 
         return availableTechnologies;
     }
 
-    public bool IsTechnologyAvailable(TechnologyDatabaseComponent component, TechnologyPrototype tech, Dictionary<string, int>? disciplineTiers = null)
+    public bool IsTechnologyAvailable(TechnologyDatabaseComponent component, TechnologyPrototype tech)
     {
+        if (tech.Hidden || !component.SupportedDisciplines.Contains(tech.Discipline) ||
+            component.UnlockedTechnologies.Contains(tech.ID))
+            return false;
+
+        /*
         disciplineTiers ??= GetDisciplineTiers(component);
 
         if (tech.Hidden)
@@ -77,24 +82,24 @@ public abstract partial class SharedResearchSystem : EntitySystem
 
         if (component.UnlockedTechnologies.Contains(tech.ID))
             return false;
-
+        
         // foreach (var prereq in tech.TechnologyPrerequisites) // ADT Commented
         // {
         //     if (!component.UnlockedTechnologies.Contains(prereq))
         //         return false;
         // }
+        */
 
-        // ADT Research Console Rework start
         foreach (var prereq in tech.RequiredTech)
         {
             if (!component.UnlockedTechnologies.Contains(prereq))
                 return false;
         }
-        // ADT Research Console Rework end
 
         return true;
     }
 
+    /*
     public Dictionary<string, int> GetDisciplineTiers(TechnologyDatabaseComponent component)
     {
         var tiers = new Dictionary<string, int>();
@@ -110,9 +115,16 @@ public abstract partial class SharedResearchSystem : EntitySystem
     {
         return GetHighestDisciplineTier(component, ProtoMan.Index<TechDisciplinePrototype>(disciplineId));
     }
+    */
 
     public int GetHighestDisciplineTier(TechnologyDatabaseComponent component, TechDisciplinePrototype techDiscipline)
     {
+        var total = ProtoMan.EnumeratePrototypes<TechnologyPrototype>()
+            .Count(tech => tech.Discipline == techDiscipline.ID && !tech.Hidden);
+        if (total == 0)
+            return 0;
+
+        /*
         var allTech = ProtoMan.EnumeratePrototypes<TechnologyPrototype>()
             .Where(p => p.Discipline == techDiscipline.ID && !p.Hidden).ToList();
         var allUnlocked = new List<TechnologyPrototype>();
@@ -123,12 +135,12 @@ public abstract partial class SharedResearchSystem : EntitySystem
                 continue;
             allUnlocked.Add(proto);
         }
+        */
 
-        // ADT Research Console Rework start
-        var percentage = (float)component.UnlockedTechnologies
-            .Where(x => ProtoMan.Index<TechnologyPrototype>(x).Discipline == techDiscipline.ID) // ADT-Tweak
-            .Count() / (float)allTech.Count * 100f;
-
+        var unlocked = component.UnlockedTechnologies
+            .Count(id => ProtoMan.Index(id).Discipline == techDiscipline.ID);
+        return Math.Min(100, (int) ((float) unlocked / total * 100f));
+        /*
         // var tier = 2; //tier 1 is always given
 
         // // todo this might break if you have hidden technologies. i'm not sure
@@ -156,7 +168,8 @@ public abstract partial class SharedResearchSystem : EntitySystem
 
         // return tier - 1;
         return (int)Math.Clamp(percentage, 0, 100);
-        // ADT Research Console Rework ent
+        */
+        // ADT Research Console Rework end
     }
 
     public FormattedMessage GetTechnologyDescription(

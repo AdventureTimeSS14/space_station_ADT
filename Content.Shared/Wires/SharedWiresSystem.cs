@@ -103,7 +103,7 @@ public abstract partial class SharedWiresSystem : EntitySystem
 
     private void OnGetVerbs(Entity<WiresPanelComponent> ent, ref GetVerbsEvent<AlternativeVerb> args)
     {
-        if (!IsPanelOpen(ent.Owner))
+        if (!IsPanelOpen(ent.Owner) || !UI.HasUi(ent.Owner, WiresUiKey.Key)) // ADT-Tweak
             return;
 
         if (!CanInteractWithOwnPanel(ent.Owner, args.User)) // ADT-Tweak

@@ -126,3 +126,54 @@
     effects:
     - !type:Polymorph
       prototype: ADTVirusSlime
+
+- type: adtDisease
+  id: ADTDiseaseRobotTransformation
+  parent: ADTBaseTransformation
+  endsOnTransformationTo: MobIPC
+  name: adt-disease-robot-transformation
+  description: adt-disease-robot-transformation-desc
+  agent: adt-disease-agent-robot
+  cures:
+  - Copper
+  cureProb: 5
+  severity: Biohazard
+  stages:
+  - minStage: 2
+    maxStage: 2
+    effects:
+    - !type:PopupMessage
+      type: Local
+      visualType: MediumCaution
+      messages: [ adt-disease-robot-joints, adt-disease-robot-beep ]
+      probability: 0.1
+  - minStage: 3
+    maxStage: 3
+    effects:
+    - !type:PopupMessage
+      type: Local
+      visualType: MediumCaution
+      messages: [ adt-disease-robot-joints, adt-disease-robot-motion ]
+      probability: 0.1
+    - !type:ADTDiseaseSpeak
+      messages: [ adt-disease-robot-beep, adt-disease-robot-buzz ]
+      probability: 0.08
+    - !type:ModifyStatusEffect
+      effectProto: StatusEffectStunned
+      time: 4
+      probability: 0.04
+  - minStage: 4
+    maxStage: 4
+    effects:
+    - !type:PopupMessage
+      type: Local
+      visualType: MediumCaution
+      messages: [ adt-disease-robot-motion, adt-disease-robot-skin ]
+      probability: 0.1
+    - !type:ADTDiseaseSpeak
+      messages: [ adt-disease-robot-buzz, adt-disease-robot-help ]
+      probability: 0.2
+  - minStage: 5
+    effects:
+    - !type:Polymorph
+      prototype: ADTVirusRobot

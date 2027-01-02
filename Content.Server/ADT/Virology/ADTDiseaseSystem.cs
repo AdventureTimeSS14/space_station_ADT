@@ -531,6 +531,10 @@ public sealed partial class ADTDiseaseSystem : EntitySystem
             from.Comp.Diseases.Remove(disease);
             EndSymptoms(from.Owner, disease);
 
+            if (disease.Stage == disease.MaxStages && _proto.TryIndex(disease.Prototype, out var proto) &&
+                proto.EndsOnTransformationTo is { } result && Prototype(to)?.ID == result.Id)
+                continue;
+
             foreach (var existing in target.Diseases.Where(d => IsReplacedBy(d, disease)).ToList())
             {
                 target.Diseases.Remove(existing);

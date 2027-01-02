@@ -95,7 +95,7 @@ public sealed partial class ResearchSystem
 
     private void UpdateClientInterface(EntityUid uid, ResearchClientComponent? component = null)
     {
-        if (!Resolve(uid, ref component, false))
+        if (!Resolve(uid, ref component, false) || !_uiSystem.HasUi(uid, ResearchClientUiKey.Key)) // ADT-Tweak
             return;
 
         TryGetClientServer(uid, out _, out var serverComponent, component);
