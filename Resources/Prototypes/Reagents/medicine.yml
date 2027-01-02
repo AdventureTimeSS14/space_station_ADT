@@ -1515,6 +1515,10 @@
         - !type:MetabolizerTypeCondition
           type: [ Vampire ]
           inverted: true
+        - !type:HasComponentCondition
+          components: [ ADTDevilStatus, Vampire ]
+          guidebookComponentName: adt-devil-role-name
+          invert: true
         # ADT-Tweak end
         damage:
           types:

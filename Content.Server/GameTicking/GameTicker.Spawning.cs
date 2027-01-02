@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.Linq;
 using System.Numerics;
+using Content.Server.ADT.Devil;
 using Content.Server.Administration.Managers;
 using Content.Server.Administration.Systems;
 using Content.Server.GameTicking.Events;
@@ -366,6 +367,11 @@ namespace Content.Server.GameTicking
 
         public void Respawn(ICommonSession player)
         {
+            // ADT-Tweak-Start
+            if (EntityManager.System<ADTDevilSystem>().IsSoulClaimed(player))
+                return;
+            // ADT-Tweak-End
+
             _mind.WipeMind(player);
             _adminLogger.Add(LogType.Respawn, LogImpact.Medium, $"Player {player} was respawned.");
 

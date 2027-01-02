@@ -1,0 +1,41 @@
+conjurer-window-title = Призыв предметов
+conjurer-window-search = Поиск по названию или ID
+conjurer-window-loading = Каталог загружается.
+conjurer-window-empty = Ничего не найдено.
+conjurer-window-nothing-selected = Выберите предмет из списка.
+conjurer-window-spawn-hand = Призвать в руку
+conjurer-window-spawn-nearby = Призвать рядом
+conjurer-window-kind-item = Предмет
+conjurer-window-kind-structure = Объект
+conjurer-window-info-cost = { $kind }, стоимость { $cost }
+conjurer-window-cost = { $amount } { $currency }
+conjurer-window-unlimited = без ограничений
+conjurer-window-status = Активно { $alive } из { $maxAlive }, всего призвано { $total } из { $maxTotal }.
+conjurer-window-cooldown = Перезарядка { $seconds } с.
+
+conjurer-category-all = Всё
+conjurer-category-items = Предметы
+conjurer-category-clothing = Одежда
+conjurer-category-food = Еда
+conjurer-category-weapons = Оружие
+conjurer-category-tools = Инструменты
+conjurer-category-structures = Объекты
+
+conjurer-fail-generic = Не получается ничего призвать.
+conjurer-fail-mode = Этим способом призывать нельзя.
+conjurer-fail-cooldown = Силы ещё не восстановились.
+conjurer-fail-cannot = Сейчас вы не можете ничего призвать.
+conjurer-fail-forbidden = Это нельзя призвать.
+conjurer-fail-total = Вы исчерпали запас призывов.
+conjurer-fail-alive = Слишком много призванных вещей существует одновременно.
+conjurer-fail-prototype = Таких вещей уже призвано слишком много.
+conjurer-fail-hands = Это не получится призвать в руку.
+conjurer-fail-space = Рядом нет свободного места.
+conjurer-fail-payment = Не хватает средств на призыв.
+conjurer-fail-loading = Каталог ещё загружается, попробуйте чуть позже.
+conjurer-fail-group-cooldown = Такие вещи пока нельзя призывать снова.
+conjurer-fail-group-total = Вы исчерпали запас призывов для таких вещей.
+conjurer-fail-group-alive = Такая вещь уже призвана, и вторую получить нельзя.
+
+conjurer-window-group = { $group } одновременно { $alive } из { $maxAlive }, всего { $total } из { $maxTotal }.
+conjurer-group-valuables = Ценные вещи

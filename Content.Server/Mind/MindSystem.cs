@@ -1,3 +1,4 @@
+using Content.Server.ADT.Devil;
 using Content.Server.Administration.Logs;
 using Content.Server.GameTicking;
 using Content.Server.Ghost;
@@ -177,6 +178,11 @@ public sealed partial class MindSystem : SharedMindSystem
 
         if (entity == mind.OwnedEntity)
             return;
+
+        // ADT-Tweak-Start
+        if (entity != null && !HasComp<GhostComponent>(entity) && EntityManager.System<ADTDevilSystem>().IsSoulClaimed(mindId))
+            return;
+        // ADT-Tweak-End
 
         Dirty(mindId, mind);
         MindContainerComponent? component = null;

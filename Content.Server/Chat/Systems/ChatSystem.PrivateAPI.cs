@@ -1,6 +1,7 @@
 using System.Linq;
 using Content.Shared.ADT.CCVar; // ADT-Tweak
 using Content.Shared.ADT.Language; // ADT-Tweak
+using Content.Server.ADT.Devil;
 using Content.Server.ADT.Chat; // ADT-Tweak
 using Content.Shared.Chat;
 using Content.Shared.Database;
@@ -274,6 +275,11 @@ public sealed partial class ChatSystem
         }
 
         _chatManager.ChatMessageToMany(ChatChannel.Dead, message, wrappedMessage, source, hideChat, true, clients.ToList(), author: player.UserId);
+
+        // ADT-Tweak-Start
+        if (!hideChat)
+            EntityManager.System<ADTDevilSystem>().RelayDeadChat(source, message, wrappedMessage);
+        // ADT-Tweak-End
 
         // ADT-Tweak-Start
         if (_configurationManager.GetCVar(ADTCCVars.ChatFilterAdminAlertEnable))

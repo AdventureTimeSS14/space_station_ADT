@@ -129,6 +129,7 @@
   description: secret-description
   rules:
     - Secret
+    - ADTDevilRoundstart # ADT-Tweak
 
 - type: gamePreset
   id: Sandbox
@@ -140,6 +141,7 @@
   maxPlayers: 5
   rules:
     - Sandbox
+    - ADTDevilRoundstart # ADT-Tweak
 
 - type: gamePreset
   id: Traitor

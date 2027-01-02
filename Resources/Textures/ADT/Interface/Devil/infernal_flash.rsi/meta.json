@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "license": "CC0-1.0",
+  "copyright": "Original effect for Adventure Time SS14",
+  "size": {
+    "x": 80,
+    "y": 80
+  },
+  "states": [
+    {
+      "name": "burst",
+      "delays": [
+        [
+          0.045,
+          0.045,
+          0.055,
+          0.065,
+          0.075,
+          0.085,
+          0.09,
+          0.1,
+          0.12
+        ]
+      ]
+    }
+  ]
+}
