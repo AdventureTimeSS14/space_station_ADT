@@ -1,4 +1,5 @@
 ﻿using Content.Server.Station.Systems;
+using Content.Shared.ADT.Audio;
 using Content.Shared.Audio;
 using Robust.Shared.Audio;
 using Robust.Shared.Audio.Systems;
@@ -63,4 +64,12 @@ public sealed partial class ServerGlobalSoundSystem : SharedGlobalSoundSystem
         var filter = GetStationAndPvs(source);
         RaiseNetworkEvent(msg, filter);
     }
+
+    // ADT-Tweak-start
+    public void StopAdminGlobal(Filter playerFilter, float duration)
+    {
+        var msg = new StopGlobalSoundsEvent(duration);
+        RaiseNetworkEvent(msg, playerFilter);
+    }
+    // ADT-Tweak-end
 }

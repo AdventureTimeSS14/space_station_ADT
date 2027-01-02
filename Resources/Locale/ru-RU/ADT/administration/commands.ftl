@@ -172,3 +172,7 @@ hallucinate-command-success = Применён пак галлюцинаций {
 add-as-hallucination-command-description = Добавляет указанной сущности другую сущность как галлюцинацию.
 add-as-hallucination-command-help-text = Использование: { $command } <uid цели> <uid галлюцинации>
 add-as-hallucination-command-success = Сущность { $added } теперь является галлюцинацией сущности { $target }.
+
+# Команда: stopglobalsounds
+stop-global-sounds-command-description = Останавливает все глобальные звуки для выбранного игрока или для каждого подключённого игрока, если не выбран конкретный.
+stop-global-sounds-command-help = stopglobalsounds <длительность затихания> [user 1] ... [user n]

@@ -1,4 +1,5 @@
-﻿using Content.Shared.Audio;
+﻿using Content.Shared.ADT.Audio;
+using Content.Shared.Audio;
 using Content.Shared.CCVar;
 using Content.Shared.GameTicking;
 using Robust.Shared.Audio;
@@ -12,10 +13,12 @@ public sealed partial class ClientGlobalSoundSystem : SharedGlobalSoundSystem
 {
     [Dependency] private IConfigurationManager _cfg = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private ContentAudioSystem _contentAudio = default!;   // ADT-Tweak
 
     // Admin music
     private bool _adminAudioEnabled = true;
     private List<EntityUid?> _adminAudio = new(1);
+    private List<EntityUid?> _fadingAdminAudio = new(1);    // ADT-Tweak
 
     // Event sounds (e.g. nuke timer)
     private bool _eventAudioEnabled = true;
@@ -33,6 +36,7 @@ public sealed partial class ClientGlobalSoundSystem : SharedGlobalSoundSystem
         Subs.CVar(_cfg, CCVars.EventMusicEnabled, ToggleStationEventMusic, true);
 
         SubscribeNetworkEvent<GameGlobalSoundEvent>(PlayGameSound);
+        SubscribeNetworkEvent<StopGlobalSoundsEvent>(StopGlobalSounds); // ADT-Tweak
     }
 
     private void OnRoundRestart(RoundRestartCleanupEvent ev)
@@ -114,4 +118,31 @@ public sealed partial class ClientGlobalSoundSystem : SharedGlobalSoundSystem
         }
         _eventAudio.Clear();
     }
+
+    // ADT-Tweak-start
+    private void StopGlobalSounds(StopGlobalSoundsEvent soundEvent)
+    {
+        if (soundEvent.Duration <= 0)
+        {
+            foreach (var stream in _adminAudio)
+            {
+                _audio.Stop(stream);
+            }
+
+            _adminAudio.Clear();
+        }
+        else
+        {
+            foreach (var stream in _adminAudio)
+            {
+                if (_fadingAdminAudio.Contains(stream) || stream == null)
+                    continue;
+
+                _contentAudio.FadeOut(stream, duration: soundEvent.Duration);
+                _fadingAdminAudio.Add(stream);
+            }
+        }
+    }
+
+    // ADT-Tweak-end
 }
