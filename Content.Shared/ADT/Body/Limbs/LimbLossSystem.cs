@@ -89,7 +89,9 @@ public sealed partial class LimbLossSystem : EntitySystem
 
     private void OnAttackAttempt(Entity<LimbLossComponent> ent, ref AttackAttemptEvent args)
     {
-        if (args.Weapon is { } weapon && weapon.Owner != ent.Owner)
+        if (args.Weapon is { } weapon
+            && weapon.Owner != ent.Owner
+            && (!_inventory.TryGetSlotEntity(ent.Owner, GlovesSlot, out var gloves) || gloves != weapon.Owner))
             return;
 
         if (!HasNoHands(ent.Owner))

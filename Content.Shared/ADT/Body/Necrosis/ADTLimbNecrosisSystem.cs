@@ -6,6 +6,7 @@ using Content.Shared.Body;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Humanoid;
 using Content.Shared.Popups;
+using Content.Shared.Rejuvenate;
 using Content.Shared.Storage.Components;
 using Robust.Shared.Containers;
 using Robust.Shared.Network;
@@ -44,6 +45,7 @@ public sealed class ADTLimbNecrosisSystem : EntitySystem
         var after = new[] { typeof(HandOrganSystem), typeof(LegMobilitySystem), typeof(LimbLossSystem) };
         SubscribeLocalEvent<ADTLimbNecrosisComponent, OrganGotInsertedEvent>(OnInserted, after: after);
         SubscribeLocalEvent<ADTLimbNecrosisComponent, OrganGotRemovedEvent>(OnRemoved, after: after);
+        SubscribeLocalEvent<ADTLimbNecrosisComponent, RejuvenateEvent>(OnLimbRejuvenate);
     }
 
     public override void Update(float frameTime)
@@ -182,6 +184,23 @@ public sealed class ADTLimbNecrosisSystem : EntitySystem
 
         var profile = visual.Profile with { SkinColor = skin };
         _visualBody.ApplyProfiles(body, new Dictionary<ProtoId<OrganCategoryPrototype>, OrganProfileData> { [category] = profile });
+    }
+
+    private void OnLimbRejuvenate(Entity<ADTLimbNecrosisComponent> ent, ref RejuvenateEvent args)
+    {
+        ent.Comp.Germs = 0f;
+        Revive(ent);
+    }
+
+    public void ReviveAll(EntityUid body)
+    {
+        foreach (var organ in _body.EnumerateOrgans<ADTLimbNecrosisComponent>(body))
+        {
+            organ.Comp2.Germs = 0f;
+            Revive((organ.Owner, organ.Comp2));
+        }
+
+        RefreshDisabled(body);
     }
 
     private void OnInserted(Entity<ADTLimbNecrosisComponent> ent, ref OrganGotInsertedEvent args)
