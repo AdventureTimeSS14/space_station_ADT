@@ -49,6 +49,32 @@
   - type: PhysicalComposition
     materialComposition:
       Steel: 75
+  #ADT-Tweak-Start
+  - type: EmitSoundOnPickup
+    sound:
+      path: /Audio/ADT/Entities/metalcan_pickup.ogg
+      params:
+        pitch: 0.7
+        variation: 0.025
+  - type: EmitSoundOnDrop
+    sound:
+      path: /Audio/ADT/Entities/metalcan_drop.ogg
+      params:
+        pitch: 0.7
+        variation: 0.025
+  - type: EmitSoundOnLand
+    sound:
+      path: /Audio/ADT/Entities/metalcan_land.ogg
+      params:
+        pitch: 0.7
+        variation: 0.025
+  - type: EmitSoundOnCollide
+    sound:
+      path: /Audio/ADT/Entities/metalcan_collide.ogg
+      params:
+        pitch: 0.7
+        variation: 0.025
+  #ADT-Tweak-End
 
 - type: entity
   parent: [DrinkBaseMaterialPorcelain, SolutionNormal, DrinkBase]
@@ -148,6 +174,32 @@
     mixerType: None
     reactionTypes:
     - Shake
+  #ADT-Tweak-Start
+  - type: EmitSoundOnPickup
+    sound:
+      path: /Audio/ADT/Entities/metalcan_pickup.ogg
+      params:
+        pitch: 0.9
+        variation: 0.025
+  - type: EmitSoundOnDrop
+    sound:
+      path: /Audio/ADT/Entities/metalcan_drop.ogg
+      params:
+        pitch: 0.9
+        variation: 0.025
+  - type: EmitSoundOnLand
+    sound:
+      path: /Audio/ADT/Entities/metalcan_land.ogg
+      params:
+        pitch: 0.9
+        variation: 0.025
+  - type: EmitSoundOnCollide
+    sound:
+      path: /Audio/ADT/Entities/metalcan_collide.ogg
+      params:
+        pitch: 0.9
+        variation: 0.025
+  #ADT-Tweak-End
 
 - type: entity
   parent: DrinkShaker
@@ -190,6 +242,36 @@
   - type: PhysicalComposition
     materialComposition:
       Steel: 20
+  #ADT-Tweak-Start
+  - type: EmitSoundOnPickup
+    sound:
+      path: /Audio/ADT/Entities/metalcan_pickup.ogg
+      params:
+        pitch: 1.2
+        variation: 0.025
+        volume: -4
+  - type: EmitSoundOnDrop
+    sound:
+      path: /Audio/ADT/Entities/metalcan_drop.ogg
+      params:
+        pitch: 1.2
+        variation: 0.025
+        volume: -2
+  - type: EmitSoundOnLand
+    sound:
+      path: /Audio/ADT/Entities/metalcan_land.ogg
+      params:
+        pitch: 1.2
+        variation: 0.025
+        volume: -2
+  - type: EmitSoundOnCollide
+    sound:
+      path: /Audio/ADT/Entities/metalcan_collide.ogg
+      params:
+        pitch: 1.2
+        variation: 0.025
+        volume: -4
+  #ADT-Tweak-End
 
 - type: entity
   parent: [DrinkBaseMaterialStrongMetal, SolutionNormal, DrinkBase, DrinkVisualsFill]
@@ -206,6 +288,20 @@
     inHandsMaxFillLevels: 2
   - type: FitsInDispenser
     solution: drink
+  #ADT-Tweak-Start
+  - type: EmitSoundOnPickup
+    sound:
+      path: /Audio/ADT/Entities/bottleglass_pickup.ogg
+      params:
+        volume: -1
+        variation: 0.025
+  - type: EmitSoundOnDrop
+    sound:
+      path: /Audio/ADT/Entities/bottleglass_drop.ogg
+      params:
+        volume: -5
+        variation: 0.025
+  #ADT-Tweak-End
 
 # Weird empty shakes
 

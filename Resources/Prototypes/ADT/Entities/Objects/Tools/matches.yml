@@ -57,3 +57,23 @@
       storagebase:
         id: Matchstick
         amount: 12
+  - type: EmitSoundOnPickup
+    sound:
+      path: /Audio/ADT/Entities/ammobox_pickup.ogg
+      params:
+        pitch: 1.2
+        volume: 1
+        variation: 0.025
+  - type: EmitSoundOnDrop
+    sound:
+      path: /Audio/ADT/Entities/ammobox_drop.ogg
+      params:
+        pitch: 1.2
+        volume: 1
+        variation: 0.025
+  - type: EmitSoundOnLand
+    sound:
+      path: /Audio/Items/matchbox_drop.ogg
+      params:
+        volume: 1
+        variation: 0.025

@@ -210,6 +210,18 @@
     - entity_storage
   - type: Paintable
     group: null
+  #ADT-Tweak-Start
+  - type: EntityStorage
+    closeSound:
+      path: /Audio/ADT/Entities/fridge_close.ogg
+    openSound:
+      path: /Audio/ADT/Entities/fridge_open.ogg
+  - type: AmbientSound
+    volume: 1
+    range: 3
+    sound:
+      path: /Audio/ADT/Ambience/Objects/fridge_hum.ogg
+  #ADT-Tweak-End
 
 - type: entity
   id: LockerFreezer

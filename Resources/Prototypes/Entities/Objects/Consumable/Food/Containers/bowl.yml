@@ -74,6 +74,20 @@
   - type: Tag
     tags:
     - Trash
+  #ADT-Tweak-Start
+  - type: EmitSoundOnPickup
+    sound:
+      path: /Audio/ADT/Entities/utensilceramic_pickup.ogg
+      params:
+        variation: 0.025
+        volume: 1
+  - type: EmitSoundOnDrop
+    sound:
+      path: /Audio/ADT/Entities/utensilceramic_drop.ogg
+      params:
+        variation: 0.025
+        volume: 1
+  #ADT-Tweak-End
 
 - type: entity
   parent: BaseItem

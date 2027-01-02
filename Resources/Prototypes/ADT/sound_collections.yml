@@ -23,3 +23,9 @@
   - "/Audio/ADT/Novakid/novakid_laugh03.ogg"
   - "/Audio/ADT/Novakid/novakid_laugh04.ogg"
   - "/Audio/ADT/Novakid/novakid_laugh05.ogg"
+
+- type: soundCollection
+  id: ADTBeachBallDrop
+  files:
+  - "/Audio/ADT/Entities/sportsball_drop1.ogg"
+  - "/Audio/ADT/Entities/sportsball_drop2.ogg"

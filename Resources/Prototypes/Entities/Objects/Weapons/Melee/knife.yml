@@ -74,6 +74,26 @@
         - ItemMask
         restitution: 0.3
         friction: 0.2
+  #ADT-Tweak-Start
+  - type: EmitSoundOnPickup
+    sound:
+      path: /Audio/ADT/Entities/utensilmetal_pickup.ogg
+      params:
+        pitch: 0.9
+        variation: 0.025
+  - type: EmitSoundOnDrop
+    sound:
+      path: /Audio/ADT/Entities/utensilmetal_drop.ogg
+      params:
+        pitch: 0.9
+        variation: 0.025
+  - type: EmitSoundOnLand
+    sound:
+      path: /Audio/ADT/Entities/utensilmetal_land.ogg
+      params:
+        pitch: 0.9
+        variation: 0.025
+  #ADT-Tweak-End
 
 - type: entity
   name: butcher's cleaver
@@ -115,6 +135,32 @@
         - ItemMask
         restitution: 0.3
         friction: 0.2
+  #ADT-Tweak-Start
+  - type: EmitSoundOnPickup
+    sound:
+      path: /Audio/ADT/Entities/utensilmetal_pickup.ogg
+      params:
+        pitch: 0.9
+        variation: 0.025
+  - type: EmitSoundOnDrop
+    sound:
+      path: /Audio/ADT/Entities/utensilmetal_drop.ogg
+      params:
+        pitch: 0.9
+        variation: 0.025
+  - type: EmitSoundOnLand
+    sound:
+      path: /Audio/ADT/Entities/utensilmetal_land.ogg
+      params:
+        pitch: 0.9
+        variation: 0.025
+  - type: EmitSoundOnCollide
+    sound:
+      path: /Audio/ADT/Entities/utensilmetal_drop.ogg
+      params:
+        pitch: 0.9
+        variation: 0.025
+  #ADT-Tweak-End
 
 - type: entity
   name: combat knife

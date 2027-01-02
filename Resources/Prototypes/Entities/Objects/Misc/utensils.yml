@@ -50,6 +50,28 @@
     damage:
       types:
         Piercing: 5
+  #ADT-Tweak-Start
+  - type: EmitSoundOnPickup
+    sound:
+      path: /Audio/ADT/Entities/utensilmetal_pickup.ogg
+      params:
+        variation: 0.025
+  - type: EmitSoundOnDrop
+    sound:
+      path: /Audio/ADT/Entities/utensilmetal_drop.ogg
+      params:
+        variation: 0.025
+  - type: EmitSoundOnLand
+    sound:
+      path: /Audio/ADT/Entities/utensilmetal_land.ogg
+      params:
+        variation: 0.025
+  - type: EmitSoundOnCollide
+    sound:
+      path: /Audio/ADT/Entities/utensilmetal_drop.ogg
+      params:
+        variation: 0.025
+  #ADT-Tweak-End
 
 - type: entity
   parent: UtensilBasePlastic
@@ -92,6 +114,28 @@
     timeToMix: 0.5
     reactionTypes:
     - Stir
+  #ADT-Tweak-Start
+  - type: EmitSoundOnPickup
+    sound:
+      path: /Audio/ADT/Entities/utensilmetal_pickup.ogg
+      params:
+        variation: 0.025
+  - type: EmitSoundOnDrop
+    sound:
+      path: /Audio/ADT/Entities/utensilmetal_drop.ogg
+      params:
+        variation: 0.025
+  - type: EmitSoundOnLand
+    sound:
+      path: /Audio/ADT/Entities/utensilmetal_land.ogg
+      params:
+        variation: 0.025
+  - type: EmitSoundOnCollide
+    sound:
+      path: /Audio/ADT/Entities/utensilmetal_drop.ogg
+      params:
+        variation: 0.025
+  #ADT-Tweak-End
 
 - type: entity
   parent: UtensilBasePlastic
@@ -175,3 +219,25 @@
         Blunt: 2
   - type: Shovel
     speedModifier: 0.05 # nah
+  #ADT-Tweak-Start
+  - type: EmitSoundOnPickup
+    sound:
+      path: /Audio/ADT/Entities/utensilmetal_pickup.ogg
+      params:
+        variation: 0.025
+  - type: EmitSoundOnDrop
+    sound:
+      path: /Audio/ADT/Entities/utensilmetal_drop.ogg
+      params:
+        variation: 0.025
+  - type: EmitSoundOnLand
+    sound:
+      path: /Audio/ADT/Entities/utensilmetal_land.ogg
+      params:
+        variation: 0.025
+  - type: EmitSoundOnCollide
+    sound:
+      path: /Audio/ADT/Entities/utensilmetal_drop.ogg
+      params:
+        variation: 0.025
+  #ADT-Tweak-End

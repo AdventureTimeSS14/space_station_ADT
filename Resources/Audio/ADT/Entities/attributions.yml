@@ -44,3 +44,98 @@
   license: "CC-BY-SA-3.0"
   copyright: "Sounds taken from https://github.com/tgstation/tgstation"
   source: "https://github.com/tgstation/tgstation"
+
+- files: ["metalcan_pickup.ogg"]
+  license: "CC0-1.0"
+  copyright: "Original sound made by ValentinPetiteau on freesound.org, final edits by orange6775 (discord)"
+  source: "https://freesound.org/people/ValentinPetiteau/sounds/624490/"
+
+- files: ["metalcan_drop.ogg"]
+  license: "CC0-1.0"
+  copyright: "Original sound made by Ayavaron on freesound.org, final edits by orange6775 (discord)"
+  source: "https://freesound.org/people/Ayavaron/sounds/126486/"
+
+- files: ["metalcan_collide.ogg"]
+  license: "CC0-1.0"
+  copyright: "Original sound made by CoolSounds4000 on freesound.org, final edits by orange6775 (discord)"
+  source: "https://freesound.org/people/CoolSounds4000/sounds/747454/"
+
+- files: ["metalcan_land.ogg"]
+  license: "CC0-1.0"
+  copyright: "Original sound made by Kraftaggregat on freesound.org, final edits by orange6775 (discord)"
+  source: "https://freesound.org/people/Kraftaggregat/sounds/735891/"
+
+- files:
+  - sportsball_drop1.ogg
+  - sportsball_drop2.ogg
+  license: "CC0-1.0"
+  copyright: "Original sound made by cb9382 on freesound.org, final edits by orange6775 (discord)"
+  source: "https://freesound.org/people/cb9382/sounds/873899/"
+
+- files:
+  - utensilmetal_pickup.ogg
+  - utensilmetal_drop.ogg
+  license: "CC0-1.0"
+  copyright: "Original sound made by martinimeniscus on freesound.org, final edits by orange6775 (discord)"
+  source: "https://freesound.org/people/martinimeniscus/sounds/199454/"
+
+- files: ["utensilmetal_land.ogg"]
+  license: "CC0-1.0"
+  copyright: "Original sound made by Teaganbear on freesound.org, final edits by orange6775 (discord)"
+  source: "https://freesound.org/people/Teaganbear/sounds/672565/"
+
+- files: ["bottleglass_drop.ogg"]
+  license: "CC-BY-4.0"
+  copyright: "Original sound made by __bernicetredoux on freesound.org, final edits by orange6775 (discord)"
+  source: "https://freesound.org/people/__bernicetredoux/sounds/655297/"
+
+- files: ["bottleglass_pickup.ogg"]
+  license: "CC-BY-4.0"
+  copyright: "Original sound made by nicklas3799 on freesound.org, final edits by orange6775 (discord)"
+  source: "https://freesound.org/people/nicklas3799/sounds/467365/"
+
+- files:
+  - fridge_open.ogg
+  - fridge_close.ogg
+  license: "CC0-1.0"
+  copyright: "Original sound made by mincedbeats on freesound.org, final edits by orange6775 (discord)"
+  source: "https://freesound.org/people/mincedbeats/sounds/593987/"
+
+- files: ["utensilceramic_pickup.ogg"]
+  license: "CC0-1.0"
+  copyright: "Original sound made by Paris77 on freesound.org, final edits by orange6775 (discord)"
+  source: "https://freesound.org/people/Paris77/sounds/487768/"
+
+- files: ["utensilceramic_drop.ogg"]
+  license: "CC0-1.0"
+  copyright: "Original sound made by OwlStorm on freesound.org, final edits by orange6775 (discord)"
+  source: "https://freesound.org/people/OwlStorm/sounds/209008/"
+
+- files: ["clothing_drop.ogg"]
+  license: "CC0-1.0"
+  copyright: "Original sound made by OwlStorm on freesound.org, final edits by orange6775 (discord)"
+  source: "https://freesound.org/people/OwlStorm/sounds/320144/"
+
+- files: ["clothing_pickup.ogg"]
+  license: "CC0-1.0"
+  copyright: "Original sound made by OwlStorm on freesound.org, final edits by orange6775 (discord)"
+  source: "https://freesound.org/people/OwlStorm/sounds/320141/"
+
+- files: ["bottleplastic_land.ogg"]
+  license: "CC-BY-NC-4.0"
+  copyright: "Original sound made by Rancidbulldog on freesound.org, final edits by orange6775 (discord)"
+  source: "https://freesound.org/people/Rancidbulldog/sounds/765387/"
+
+- files:
+  - bottleplastic_drop.ogg
+  - bottleplastic_pickup.ogg
+  license: "CC-BY-NC-4.0"
+  copyright: "Original sound made by Didi0508 on freesound.org, final edits by orange6775 (discord)"
+  source: "https://freesound.org/people/Didi0508/sounds/542087/"
+
+- files:
+  - book_drop.ogg
+  - book_pickup.ogg
+  license: "CC0-1.0"
+  copyright: "Original sound made by eZZin on freesound.org, final edits by orange6775 (discord)"
+  source: "https://freesound.org/people/eZZin/sounds/641757/"

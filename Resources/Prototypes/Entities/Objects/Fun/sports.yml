@@ -40,6 +40,14 @@
     sprite: Objects/Fun/Balls/basketball.rsi
   - type: TileFrictionModifier
     modifier: 0.5
+  #ADT-Tweak-Start
+  - type: EmitSoundOnLand
+    sound:
+      collection: ADTBeachBallDrop
+  - type: EmitSoundOnCollide
+    sound:
+      collection: ADTBeachBallDrop
+  #ADT-Tweak-End
 
 - type: entity
   parent: [ BaseItem, BaseSportsBall ]
@@ -63,6 +71,14 @@
   - type: Item
     size: Small
     sprite: Objects/Fun/Balls/football.rsi
+  #ADT-Tweak-Start
+  - type: EmitSoundOnLand
+    sound:
+      collection: ADTBeachBallDrop
+  - type: EmitSoundOnCollide
+    sound:
+      collection: ADTBeachBallDrop
+  #ADT-Tweak-End
 
 - type: entity
   parent: [ BaseItem, BaseSportsBall ]
@@ -123,6 +139,14 @@
     sprite: Objects/Fun/Balls/beach_ball.rsi
   - type: TileFrictionModifier
     modifier: 0.05
+  #ADT-Tweak-Start
+  - type: EmitSoundOnLand
+    sound:
+      collection: ADTBeachBallDrop
+  - type: EmitSoundOnCollide
+    sound:
+      collection: ADTBeachBallDrop
+  #ADT-Tweak-End
 
 - type: entity
   parent: BeachBall
