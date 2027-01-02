@@ -19415,3 +19415,14 @@ Entries:
     id: 2266
     pr_number: 3896
     time: '2027-01-02T17:22:21Z'
+  - author: Filo
+    changes:
+      - {message: что добавили, type: Add}
+      - {message: что убрали, type: Remove}
+      - {message: что подправили, type: Tweak}
+      - {message: что исправили, type: Fix}
+      - {message: 'Были изменены размеры и возраст рас и под более лорные, учитывая
+          уточнения лороведов.', type: Tweak}
+    id: 2267
+    pr_number: 3861
+    time: '2027-01-02T18:07:46Z'
