@@ -333,6 +333,7 @@
     - type: Absorbent
       pickupAmount: 15
       useAbsorberSolution: true
+    - type: ADTDrawFromDrainable # ADT-Tweak
     - type: Construction
       graph: Rag
       node: rag
