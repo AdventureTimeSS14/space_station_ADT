@@ -64,8 +64,6 @@ public enum AiModifier : byte
     BorgDoorScan,
     Intercom,
     IntercomRange,
-    VoicePrint,
-    SoundBearing,
     ScanBlackouts,
     RackEfficiency,
     HeatRecovery,

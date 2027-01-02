@@ -10,8 +10,6 @@ public sealed partial class StationAiIntercomComponent : Component
 {
     public static readonly ProtoId<RadioChannelPrototype> Channel = "ADTAiPrivate";
     public override bool SendOnlyToOwner => true;
-    public EntityUid Device;
 }
 
-public sealed partial class StationAiIntercomEvent : EntityTargetActionEvent;
 public sealed partial class StationAiPowerScanEvent : EntityTargetActionEvent;

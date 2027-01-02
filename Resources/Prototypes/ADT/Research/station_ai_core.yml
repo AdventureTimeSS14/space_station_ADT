@@ -83,10 +83,7 @@
   cost: 350
   requires: CameraSpeed
   modifiers:
-    Intercom: 6
-  toggle: true
-  ram: 1
-  action: ADTActionAiIntercom
+    Intercom: 1
 
 - type: aiProject
   id: IntercomRange
@@ -100,8 +97,6 @@
   requires: Intercom
   modifiers:
     IntercomRange: 3
-    VoicePrint: 1
-    SoundBearing: 1
 
 - type: aiProject
   id: ScanBlackouts

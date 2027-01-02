@@ -8,33 +8,24 @@ public sealed partial class ChatUIController
 {
     internal RadioChannelPrototype? IntercomChannel { get; private set; }
 
-    internal void UpdateIntercomChannel(EntityUid? owner = null, bool connected = false)
+    internal void UpdateIntercomChannel()
     {
-        if (owner != null && owner != _player.LocalEntity)
+        var available = EntityManager.TryGetComponent<StationAiIntercomComponent>(_player.LocalEntity, out var access) &&
+            access.LifeStage is ComponentLifeStage.Starting or ComponentLifeStage.Running;
+        if (available == (IntercomChannel != null))
             return;
 
-        if (owner == null)
-            connected = EntityManager.HasComponent<StationAiIntercomComponent>(_player.LocalEntity);
-
-        if (connected == (IntercomChannel != null))
-            return;
-
-        IntercomChannel = connected ? _prototypeManager.Index(StationAiIntercomComponent.Channel) : null;
-        if (!connected)
+        IntercomChannel = available ? _prototypeManager.Index(StationAiIntercomComponent.Channel) : null;
+        if (!available)
         {
             foreach (var chat in _chats)
             {
-                var input = chat.ChatInput;
-                if (input.ChannelSelector.SelectedRadio == null)
-                    continue;
-
-                if (!string.IsNullOrWhiteSpace(input.Input.Text) && SplitInputContents(input.Input.Text).chatChannel == ChatSelectChannel.None)
-                    input.Input.Text = input.ChannelSelector.PrefixRadioMessage(input.Input.Text);
-                input.ChannelSelector.Select(MapLocalIfGhost(ChatSelectChannel.Local));
+                var selector = chat.ChatInput.ChannelSelector;
+                if (selector.SelectedRadio is { } radio && radio.ID == StationAiIntercomComponent.Channel)
+                    selector.Select(MapLocalIfGhost(ChatSelectChannel.Local));
             }
         }
 
-        if (owner != null)
-            SelectableChannelsChanged?.Invoke(SelectableChannels);
+        SelectableChannelsChanged?.Invoke(SelectableChannels);
     }
 }

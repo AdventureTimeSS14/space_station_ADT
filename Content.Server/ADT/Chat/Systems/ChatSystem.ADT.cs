@@ -1,11 +1,8 @@
 using Content.Server.ADT.Chat;
-using Content.Server.ADT.Silicons.StationAiOverhaul;
 using Content.Shared.ADT.Language;
-using Content.Shared.ADT.Silicons.StationAiOverhaul;
 using Content.Shared.Chat;
 using Content.Shared.Ghost;
 using Content.Shared.Ghost.Components;
-using Content.Shared.Radio;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
 
@@ -14,19 +11,6 @@ namespace Content.Server.Chat.Systems;
 public sealed partial class ChatSystem
 {
     private (EntityUid Source, EntityUid Anchor, NetEntity? Projection, VoiceBroadcast Group)? _voiceBroadcast;
-
-    private bool TryTransmitIntercom(EntityUid source, RadioChannelPrototype? channel, AlternativeSpeechEvent speech)
-    {
-        if (channel == null || channel.ID != StationAiIntercomComponent.Channel)
-            return false;
-
-        if (speech.Type == InGameICChatType.Speak && !string.IsNullOrWhiteSpace(speech.Message))
-        {
-            var transmission = new StationAiIntercomTransmitEvent(speech.Message);
-            RaiseLocalEvent(source, ref transmission);
-        }
-        return true;
-    }
 
     internal sealed class VoiceBroadcast(ChatSystem chat, string text, string name, LanguagePrototype language, bool persistent = false)
     {

@@ -7,9 +7,9 @@ public sealed partial class ChannelSelectorPopup
 {
     private Button? _intercom;
 
-    private void AddIntercomChannel()
+    private void AddIntercomChannel(ChatSelectChannel channels)
     {
-        if (_chatUIController.IntercomChannel is not { } radio)
+        if ((channels & ChatSelectChannel.Radio) == 0 || _chatUIController.IntercomChannel is not { } radio)
             return;
 
         if (_intercom == null)
@@ -20,6 +20,7 @@ public sealed partial class ChannelSelectorPopup
             {
                 if (_chatUIController.IntercomChannel is not { } channel)
                     return;
+
                 _chatUIController.HandleEmoteModeSelectorPressed(ChatSelectChannel.Radio);
                 Select(ChatSelectChannel.Radio, channel);
             };

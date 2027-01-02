@@ -1,11 +1,11 @@
 using Content.Shared.Chat;
-using Content.Shared.Radio; // ADT-Tweak
+using Content.Shared.Radio;
 using Robust.Client.UserInterface.Controls;
 using static Robust.Client.UserInterface.Controls.BaseButton;
 
 namespace Content.Client.UserInterface.Systems.Chat.Controls;
 
-public sealed partial class ChannelSelectorPopup : Popup // ADT-Tweak
+public sealed partial class ChannelSelectorPopup : Popup // ADT-Tweak 
 {
     // order in which the channels show up in the channel selector
     public static readonly ChatSelectChannel[] ChannelSelectorOrder =
@@ -26,7 +26,7 @@ public sealed partial class ChannelSelectorPopup : Popup // ADT-Tweak
     private readonly Dictionary<ChatSelectChannel, ChannelSelectorItemButton> _selectorStates = new();
     private readonly ChatUIController _chatUIController;
 
-    public event Action<ChatSelectChannel, RadioChannelPrototype?>? Selected; // ADT-Tweak
+    public event Action<ChatSelectChannel, RadioChannelPrototype?>? Selected; // ADT-Tweak 
 
     public ChannelSelectorPopup()
     {
@@ -89,13 +89,10 @@ public sealed partial class ChannelSelectorPopup : Popup // ADT-Tweak
             else if (selector.IsHidden)
             {
                 _channelSelectorHBox.AddChild(selector);
-                // ADT-Tweak start
-                if (channel == ChatSelectChannel.Radio)
-                    AddIntercomChannel();
-                // ADT-Tweak end
             }
         }
 
+        AddIntercomChannel(channels); // ADT-Tweak 
         var isPreferredAvailable = IsPreferredAvailable();
         if (!wasPreferredAvailable && isPreferredAvailable)
         {
@@ -114,10 +111,10 @@ public sealed partial class ChannelSelectorPopup : Popup // ADT-Tweak
         Select(button.Channel);
     }
 
-    // ADT-Tweak start
-    private void Select(ChatSelectChannel channel, RadioChannelPrototype? radio = null) =>
-        Selected?.Invoke(channel, radio);
-    // ADT-Tweak end
+    private void Select(ChatSelectChannel channel, RadioChannelPrototype? radio = null) // ADT-Intercom
+    {
+        Selected?.Invoke(channel, radio); // ADT-Tweak 
+    }
 
     protected override void Dispose(bool disposing)
     {

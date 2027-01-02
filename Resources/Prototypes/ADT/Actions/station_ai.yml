@@ -245,20 +245,6 @@
 
 - type: entity
   parent: ADTBaseAiTargetProgramAction
-  id: ADTActionAiIntercom
-  components:
-  - type: Sprite
-    sprite: Structures/Wallmounts/intercom.rsi
-    layers:
-    - state: base
-  - type: EntityTargetAction
-    event: !type:StationAiIntercomEvent
-    whitelist:
-      components:
-      - Intercom
-
-- type: entity
-  parent: ADTBaseAiTargetProgramAction
   id: ADTActionAiPowerScan
   components:
   - type: Action

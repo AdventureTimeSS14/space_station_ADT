@@ -17,6 +17,7 @@ using Content.Shared.Silicons.Borgs.Components;
 using Content.Shared.Silicons.StationAi;
 using Robust.Shared.Containers;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Player;
 
 namespace Content.Server.ADT.Silicons.StationAiOverhaul;
 
@@ -57,10 +58,17 @@ public sealed partial class StationAiEffectsSystem : EntitySystem
         SubscribeLocalEvent<StationAiBrainComponent, StationAiUnlockBorgEvent>(OnUnlockBorg);
         SubscribeLocalEvent<StationAiBrainComponent, StationAiResetBorgEvent>(OnResetBorg);
         SubscribeLocalEvent<StationAiBrainComponent, StationAiShockEvent>(OnShock);
+        SubscribeLocalEvent<StationAiBrainComponent, StationAiPowerScanEvent>(OnPowerScan);
         InitializeSensors();
         InitializeDiagnostics();
-        InitializeTelemetry();
+        InitializeIntercom();
         InitializeBorgExtensions();
+    }
+
+    internal void SendTelemetry(EntityUid brain, string text)
+    {
+        if (TryComp<ActorComponent>(brain, out var actor))
+            RaiseNetworkEvent(new StationAiHudNoticeEvent(GetNetEntity(brain), text), actor.PlayerSession);
     }
 
     internal void SetProgram(EntityUid brain, AiProjectDefinition def, bool enabled)
@@ -69,8 +77,6 @@ public sealed partial class StationAiEffectsSystem : EntitySystem
             return;
 
         var id = def.Number;
-        if (!enabled && id == AiProjectId.Intercom)
-            RemComp<StationAiIntercomComponent>(brain);
         if (id == AiProjectId.LawHistory)
             _extensions.UpdateLawHistory(brain, enabled);
         if (def.SensorDisplay)

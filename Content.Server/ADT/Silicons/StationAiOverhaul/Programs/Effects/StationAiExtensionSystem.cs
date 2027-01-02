@@ -39,7 +39,7 @@ public sealed partial class StationAiExtensionSystem : EntitySystem
 
     internal void RefreshExtensions()
     {
-        _effects.UpdateIntercomLinks();
+        _effects.RefreshIntercoms();
         _effects.UpdatePerimeter();
         UpdateStationEffects();
         var brains = EntityQueryEnumerator<StationAiExtensionComponent, StationAiProjectsComponent>();

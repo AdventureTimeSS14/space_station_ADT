@@ -17,9 +17,9 @@ adt-ai-project-firewall-description = Doubles the time it takes to download the 
 adt-ai-project-broadcast-cooldown = Emergency broadcast cooldown
 adt-ai-project-broadcast-cooldown-description = Reduces the cooldown of holopad emergency broadcasts by { $HolopadBroadcastCooldownReductionPercent }%.
 adt-ai-project-intercom = Intercom
-adt-ai-project-intercom-description = Select an intercom to hear speech within { $Intercom } m. Reply on the { adt-ai-intercom-channel } channel.
-adt-ai-project-intercom-range = Voice analysis
-adt-ai-project-intercom-range-description = Extends reception by { $IntercomRange } m. Shows the speaker’s name and position relative to the intercom.
+adt-ai-project-intercom-description = Adds { adt-ai-intercom-channel } to intercom settings and the AI’s chat channels. Only the AI can select this frequency. Nearby speech reaches the AI at the intercom’s normal range. Only the AI receives the radio copy. The AI can reply through intercoms tuned to this frequency.
+adt-ai-project-intercom-range = Intercom range
+adt-ai-project-intercom-range-description = Extends the microphone range of intercoms tuned to { adt-ai-intercom-channel } by { $IntercomRange } m.
 adt-ai-project-scan-blackouts = Power diagnostics
 adt-ai-project-scan-blackouts-description = Shows unpowered devices, APC load, lowest battery charge and cable counts within { $ScanBlackouts } m.
 adt-ai-project-compression-gain = Dense compression
@@ -27,18 +27,11 @@ adt-ai-project-compression-gain-description = Compression adds another { $Compre
 adt-ai-project-broadcast-duration = Broadcast control protection
 adt-ai-project-broadcast-duration-description = Extends broadcast control protection by { $BroadcastDuration } s. Shows the number of connected holopads.
 
-ent-ADTActionAiIntercom = Connect to intercom
-    .desc = Select a powered intercom in camera view. Select it again to disconnect.
 ent-ADTActionAiPowerScan = Scan power grid
     .desc = Select an object in camera view to check nearby power.
 
 adt-ai-telemetry-unavailable = The target is outside camera coverage on this grid.
-adt-ai-intercom-started = Intercom connected.
-adt-ai-intercom-stopped = Intercom disconnected.
-adt-ai-intercom-failed = Select a working, powered intercom in camera view.
-adt-ai-intercom-lost = Intercom connection lost.
-adt-ai-intercom-channel = AI intercom
-adt-ai-intercom-bearing = { $speaker } · ΔX { $x }, ΔY { $y }
+adt-ai-intercom-channel = AI private
 
 adt-ai-scan-blackouts = Unpowered devices { $count }
 adt-ai-scan-no-batteries = No batteries

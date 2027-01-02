@@ -3,12 +3,15 @@
 using System;
 using System.Linq;
 using System.Numerics;
+using Content.Client.UserInterface.Systems.Chat;
+using Content.Client.UserInterface.Systems.Chat.Widgets;
 using Content.IntegrationTests.Fixtures;
 using Content.IntegrationTests.Fixtures.Attributes;
 using Content.IntegrationTests.Tests.Atmos;
 using Content.IntegrationTests.Tests.Helpers;
 using Content.IntegrationTests.Tests.Interaction;
 using Content.Server.ADT.Silicons.StationAiOverhaul;
+using Content.Server.Chat.Systems;
 using Content.Server.Power.Components;
 using Content.Server.Radio.EntitySystems;
 using Content.Server.Research.Systems;
@@ -23,6 +26,7 @@ using Content.Shared.ADT.Medical.SuitSensors;
 using Content.Shared.ADT.Silicons.StationAiOverhaul;
 using Content.Shared.Atmos;
 using Content.Shared.Cargo.Components;
+using Content.Shared.Chat;
 using Content.Shared.Containers.ItemSlots;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Systems;
@@ -34,17 +38,24 @@ using Content.Shared.Movement.Components;
 using Content.Shared.Power;
 using Content.Shared.Power.EntitySystems;
 using Content.Shared.Radio;
+using Content.Shared.Radio.Components;
+using Content.Shared.Radio.EntitySystems;
 using Content.Shared.Research.Components;
 using Content.Shared.Silicons.Borgs;
 using Content.Shared.Silicons.Borgs.Components;
 using Content.Shared.Silicons.StationAi;
+using Content.Shared.Speech.Components;
+using Content.Shared.Speech.EntitySystems;
 using Content.Shared.Storage;
 using Content.Shared.Temperature.Components;
 using Content.Shared.Telephone;
 using Content.Shared.Tests;
 using Content.Shared.Wires;
+using Robust.Client.UserInterface;
+using Robust.Client.UserInterface.Controls;
 using Robust.Shared.Containers;
 using Robust.Shared.GameObjects;
+using Robust.Shared.Input;
 using Robust.Shared.Map;
 using Robust.Shared.Maths;
 using Robust.Shared.Prototypes;
@@ -482,6 +493,272 @@ public sealed class StationAiOverhaulTest : GameTest
     }
 
     internal sealed class RadioListenerSystem : TestListenerSystem<RadioReceiveEvent>;
+
+    [Test]
+    public async Task PrivateIntercomChatChannelAppearsAfterResearchAndClearsWhenDisconnected()
+    {
+        EntityUid brain = default;
+        EntityUid? previous = null;
+        ChatBox chat = null!;
+        Button privateChannel = null!;
+        await Server.WaitPost(() =>
+        {
+            brain = CreateAi(0, out _);
+            previous = ServerSession!.AttachedEntity;
+            Server.PlayerMan.SetAttachedEntity(ServerSession, brain);
+            _projects.Update(1);
+        });
+        try
+        {
+            await Pair.RunTicksSync(10);
+            await Client.WaitAssertion(() =>
+            {
+                chat = new ChatBox();
+                var controller = Client.ResolveDependency<IUserInterfaceManager>().GetUIController<ChatUIController>();
+                Assert.That(controller.IntercomChannel, Is.Null);
+            });
+            await Server.WaitPost(() =>
+            {
+                var data = SComp<StationAiProjectsComponent>(brain);
+                data.Projects[AiProjectId.Intercom].Researched = true;
+                data.RebuildModifiers();
+                _projects.Update(1);
+            });
+            await Pair.RunTicksSync(10);
+            await Client.WaitAssertion(() =>
+            {
+                var controller = Client.ResolveDependency<IUserInterfaceManager>().GetUIController<ChatUIController>();
+                Assert.That(controller.IntercomChannel?.ID, Is.EqualTo(StationAiIntercomComponent.Channel.Id));
+                var selector = chat.ChatInput.ChannelSelector;
+                selector.Popup.SetChannels(ChatSelectChannel.Local | ChatSelectChannel.Radio);
+                privateChannel = selector.Popup.Children.Single().Children.OfType<Button>()
+                    .Single(button => button.Text?.Contains(controller.IntercomChannel!.LocalizedName) == true);
+            });
+            foreach (var state in new[] { BoundKeyState.Down, BoundKeyState.Up })
+            {
+                await Client.DoGuiEvent(privateChannel, new GUIBoundKeyEventArgs(EngineKeyFunctions.UIClick,
+                    state, default, default, Vector2.Zero, Vector2.Zero));
+            }
+            await Client.WaitAssertion(() =>
+            {
+                var selector = chat.ChatInput.ChannelSelector;
+                Assert.That(selector.SelectedRadio?.ID, Is.EqualTo(StationAiIntercomComponent.Channel.Id));
+                var channel = CProtoMan.Index(StationAiIntercomComponent.Channel);
+                Assert.That(selector.PrefixRadioMessage("Reply"), Is.EqualTo($":{channel.KeyCode} Reply"));
+                selector.Select(ChatSelectChannel.Radio);
+                Assert.That(selector.SelectedRadio, Is.Null);
+                Assert.That(selector.PrefixRadioMessage("Common"), Is.EqualTo(";Common"));
+            });
+            foreach (var state in new[] { BoundKeyState.Down, BoundKeyState.Up })
+            {
+                await Client.DoGuiEvent(privateChannel, new GUIBoundKeyEventArgs(EngineKeyFunctions.UIClick,
+                    state, default, default, Vector2.Zero, Vector2.Zero));
+            }
+            await Server.WaitPost(() =>
+            {
+                var containers = SEntMan.System<SharedContainerSystem>();
+                Assert.That(containers.TryRemoveFromContainer(brain), Is.True);
+                _projects.Update(1);
+            });
+            await Pair.RunTicksSync(10);
+            await Client.WaitAssertion(() =>
+            {
+                var controller = Client.ResolveDependency<IUserInterfaceManager>().GetUIController<ChatUIController>();
+                Assert.That(controller.IntercomChannel, Is.Null);
+                Assert.That(chat.ChatInput.ChannelSelector.SelectedRadio, Is.Null);
+            });
+        }
+        finally
+        {
+            await Client.WaitPost(() => chat?.Dispose());
+            await Server.WaitPost(() => Server.PlayerMan.SetAttachedEntity(ServerSession!, previous));
+        }
+    }
+
+    [TestCase(false)]
+    [TestCase(true)]
+    public async Task PrivateIntercomAiCanReplyWithoutTelecomAfterResearch(bool upgraded)
+    {
+        await Server.WaitAssertion(() =>
+        {
+            CreateStation();
+            var brain = CreateAi(0, out _);
+            var intercom = SEntity<IntercomComponent>(SpawnPowered("IntercomCommon", At(2)));
+            var common = SpawnPowered("IntercomCommon", At(1));
+            var otherStation = SEntMan.Spawn("ADTAiTestStation", TestMap!.MapCoords);
+            var otherIntercom = SEntity<IntercomComponent>(SpawnPowered("IntercomCommon", AddGrid(otherStation)));
+            var person = SSpawnAtPosition("MobHuman", At(1));
+            SEntMan.EnsureComponent<ActiveRadioComponent>(person).ReceiveAllChannels = true;
+            _projects.Update(1);
+            var data = SComp<StationAiProjectsComponent>(brain);
+            data.Projects[AiProjectId.Intercom].Researched = true;
+            if (upgraded)
+            {
+                ProtoId<AiProjectDefinition> rangeProject = "IntercomRange";
+                data.Projects[SProtoMan.Index(rangeProject).Number].Researched = true;
+            }
+            data.RebuildModifiers();
+            _projects.Update(1);
+            var channel = SProtoMan.Index(StationAiIntercomComponent.Channel);
+            Assert.That(SComp<IntrinsicRadioTransmitterComponent>(brain).Channels, Does.Contain(StationAiIntercomComponent.Channel));
+            Assert.That(SEntMan.HasComponent<TelecomExemptComponent>(brain), Is.False);
+            foreach (var target in new[] { intercom, otherIntercom })
+            {
+                var select = new SelectIntercomChannelMessage(channel.ID) { Actor = brain };
+                SEntMan.EventBus.RaiseLocalEvent(target, select);
+                var speaker = new ToggleIntercomSpeakerMessage(true) { Actor = brain };
+                SEntMan.EventBus.RaiseLocalEvent(target, speaker);
+            }
+            foreach (var uid in new[] { intercom.Owner, otherIntercom.Owner, common, person })
+                SEntMan.EnsureComponent<TestListenerComponent>(uid);
+            var listener = SEntMan.System<RadioListenerSystem>();
+            SEntMan.System<ChatSystem>().TrySendInGameICMessage(brain, $":{channel.KeyCode} Intercom reply", InGameICChatType.Speak,
+                ChatTransmitRange.Normal);
+            Assert.That(listener.GetEvents(intercom).Single().Message, Does.Contain("Intercom reply"));
+            foreach (var uid in new[] { otherIntercom.Owner, common, person })
+                Assert.That(listener.GetEvents(uid), Is.Empty);
+
+            listener.Clear(intercom);
+            var radio = SEntMan.System<RadioSystem>();
+            radio.SendRadioMessage(person, "Forged reply", channel, person);
+            Assert.That(listener.GetEvents(intercom), Is.Empty);
+
+            SEntMan.System<SharedPowerReceiverSystem>().SetNeedsPower(intercom, true);
+            SComp<ApcPowerReceiverComponent>(intercom).Powered = false;
+            radio.SendRadioMessage(brain, "Unpowered speaker", channel, brain);
+            Assert.That(listener.GetEvents(intercom), Is.Empty);
+        });
+    }
+
+    [Test]
+    public async Task PrivateIntercomChannelRequiresPassiveResearchAndAiActor()
+    {
+        await Server.WaitAssertion(() =>
+        {
+            var brain = CreateAi(0, out _);
+            var person = SSpawnAtPosition("MobHuman", At(1));
+            var intercom = SEntity<IntercomComponent>(SpawnPowered("IntercomCommon", At(2)));
+            var devices = SEntMan.System<SharedRadioDeviceSystem>();
+            var channel = StationAiIntercomComponent.Channel;
+            _projects.Update(1);
+            Assert.That(devices.GetIntercomChannels(intercom, brain), Does.Not.Contain(channel));
+
+            var denied = new SelectIntercomChannelMessage(channel) { Actor = brain };
+            SEntMan.EventBus.RaiseLocalEvent(intercom, denied);
+            Assert.That(intercom.Comp.CurrentChannel, Is.Not.EqualTo(channel));
+
+            var data = SComp<StationAiProjectsComponent>(brain);
+            data.Projects[AiProjectId.Intercom].Researched = true;
+            data.RebuildModifiers();
+            _projects.Update(1);
+            Assert.That(data.Projects[AiProjectId.Intercom].Running, Is.False);
+            Assert.That(devices.GetIntercomChannels(intercom, brain), Does.Contain(channel));
+            Assert.That(devices.GetIntercomChannels(intercom, person), Does.Not.Contain(channel));
+
+            denied = new SelectIntercomChannelMessage(channel) { Actor = person };
+            SEntMan.EventBus.RaiseLocalEvent(intercom, denied);
+            Assert.That(intercom.Comp.CurrentChannel, Is.Not.EqualTo(channel));
+
+            var selected = new SelectIntercomChannelMessage(channel) { Actor = brain };
+            SEntMan.EventBus.RaiseLocalEvent(intercom, selected);
+            Assert.That(intercom.Comp.CurrentChannel, Is.EqualTo(channel));
+            Assert.That(SComp<RadioMicrophoneComponent>(intercom).BroadcastChannel, Is.EqualTo(channel));
+            SEntMan.System<EncryptionKeySystem>().UpdateChannels(intercom, SComp<EncryptionKeyHolderComponent>(intercom));
+            Assert.That(intercom.Comp.CurrentChannel, Is.EqualTo(channel));
+
+            var speaker = new ToggleIntercomSpeakerMessage(true) { Actor = brain };
+            SEntMan.EventBus.RaiseLocalEvent(intercom, speaker);
+            Assert.That(SComp<ActiveRadioComponent>(intercom).Channels, Is.EquivalentTo(new[] { channel }));
+            selected = new SelectIntercomChannelMessage("Common") { Actor = person };
+            SEntMan.EventBus.RaiseLocalEvent(intercom, selected);
+            Assert.That(SComp<ActiveRadioComponent>(intercom).Channels, Is.EquivalentTo(new ProtoId<RadioChannelPrototype>[] { "Common" }));
+        });
+    }
+
+    [Test]
+    public async Task PrivateIntercomRelaysOnlyToAiOnItsStation()
+    {
+        await Server.WaitAssertion(() =>
+        {
+            CreateStation();
+            var brain = CreateAi(0, out _);
+            var otherStation = SEntMan.Spawn("ADTAiTestStation", TestMap!.MapCoords);
+            var otherCoords = AddGrid(otherStation);
+            var otherCore = SpawnPowered("PlayerStationAiEmpty", otherCoords);
+            var otherBrain = SSpawnAtPosition("StationAiBrain", otherCoords);
+            InsertBrain(otherBrain, otherCore);
+            var person = SSpawnAtPosition("MobHuman", At(1));
+            var intercom = SEntity<IntercomComponent>(SpawnPowered("IntercomCommon", At(2)));
+            var receiver = SSpawnAtPosition(null, At(1));
+            SEntMan.AddComponent<ActiveRadioComponent>(receiver).ReceiveAllChannels = true;
+            foreach (var uid in new[] { brain, otherBrain })
+            {
+                var data = SComp<StationAiProjectsComponent>(uid);
+                data.Projects[AiProjectId.Intercom].Researched = true;
+            }
+            _projects.Update(1);
+            foreach (var uid in new[] { brain, otherBrain })
+                SComp<StationAiProjectsComponent>(uid).RebuildModifiers();
+            _projects.Update(1);
+
+            foreach (var uid in new[] { brain, otherBrain, person, intercom.Owner, receiver })
+                SEntMan.EnsureComponent<TestListenerComponent>(uid);
+            var listener = SEntMan.System<RadioListenerSystem>();
+            var select = new SelectIntercomChannelMessage(StationAiIntercomComponent.Channel) { Actor = brain };
+            SEntMan.EventBus.RaiseLocalEvent(intercom, select);
+            var microphone = new ToggleIntercomMicMessage(true) { Actor = brain };
+            SEntMan.EventBus.RaiseLocalEvent(intercom, microphone);
+
+            SEntMan.System<ListeningSystem>().PingListeners(person, "Private intercom speech", null);
+
+            Assert.That(listener.GetEvents(brain).Single().Message, Is.EqualTo("Private intercom speech"));
+            foreach (var uid in new[] { otherBrain, person, intercom.Owner, receiver })
+                Assert.That(listener.GetEvents(uid), Is.Empty);
+
+            listener.Clear(brain);
+            SEntMan.System<SharedPowerReceiverSystem>().SetNeedsPower(intercom, true);
+            SComp<ApcPowerReceiverComponent>(intercom).Powered = false;
+            SEntMan.System<ListeningSystem>().PingListeners(person, "Unpowered intercom", null);
+            Assert.That(listener.GetEvents(brain), Is.Empty);
+        });
+    }
+
+    [TestCase(false, 2)]
+    [TestCase(true, 5)]
+    public async Task PrivateIntercomRangeUsesNativeMicrophoneAndResearchBonus(bool upgraded, int range)
+    {
+        await Server.WaitAssertion(() =>
+        {
+            var brain = CreateAi(0, out _);
+            var person = SSpawnAtPosition("MobHuman", At(6));
+            var intercom = SEntity<IntercomComponent>(SpawnPowered("IntercomCommon", At(2)));
+            _projects.Update(1);
+            var data = SComp<StationAiProjectsComponent>(brain);
+            data.Projects[AiProjectId.Intercom].Researched = true;
+            if (upgraded)
+            {
+                ProtoId<AiProjectDefinition> rangeProject = "IntercomRange";
+                data.Projects[SProtoMan.Index(rangeProject).Number].Researched = true;
+            }
+            data.RebuildModifiers();
+            _projects.Update(1);
+
+            SEntMan.EnsureComponent<TestListenerComponent>(brain);
+            var listener = SEntMan.System<RadioListenerSystem>();
+            var select = new SelectIntercomChannelMessage(StationAiIntercomComponent.Channel) { Actor = brain };
+            SEntMan.EventBus.RaiseLocalEvent(intercom, select);
+            var microphone = new ToggleIntercomMicMessage(true) { Actor = brain };
+            SEntMan.EventBus.RaiseLocalEvent(intercom, microphone);
+            Assert.That(SComp<ActiveListenerComponent>(intercom).Range, Is.EqualTo(range));
+            Assert.That(SComp<RadioMicrophoneComponent>(intercom).ListenRange, Is.EqualTo(2));
+            SEntMan.System<ListeningSystem>().PingListeners(person, "Speech four tiles away", null);
+            Assert.That(listener.Count(brain), Is.EqualTo(upgraded ? 1 : 0));
+
+            select = new SelectIntercomChannelMessage("Common") { Actor = brain };
+            SEntMan.EventBus.RaiseLocalEvent(intercom, select);
+            Assert.That(SComp<ActiveListenerComponent>(intercom).Range, Is.EqualTo(2));
+        });
+    }
 
     [Test]
     public async Task BinaryRadioWorksWithoutTelecommunicationsServer()

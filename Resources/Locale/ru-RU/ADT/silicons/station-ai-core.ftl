@@ -17,9 +17,9 @@ adt-ai-project-firewall-description = Выгрузка ИИ на карту за
 adt-ai-project-broadcast-cooldown = Перезарядка трансляции
 adt-ai-project-broadcast-cooldown-description = Сокращает перезарядку экстренной трансляции голопадов на { $HolopadBroadcastCooldownReductionPercent } %.
 adt-ai-project-intercom = Интерком
-adt-ai-project-intercom-description = Выберите интерком, чтобы слышать речь в радиусе { $Intercom } м. Ответьте через канал { adt-ai-intercom-channel }.
-adt-ai-project-intercom-range = Анализ речи
-adt-ai-project-intercom-range-description = Увеличивает радиус приёма на { $IntercomRange } м.
+adt-ai-project-intercom-description = Добавляет { adt-ai-intercom-channel } в настройки интеркома и каналы чата ИИ. Только ИИ может выбрать эту частоту. ИИ может отвечать через интеркомы на этой частоте.
+adt-ai-project-intercom-range = Радиус интеркома
+adt-ai-project-intercom-range-description = Увеличивает радиус микрофона интеркомов на частоте { adt-ai-intercom-channel } на { $IntercomRange } м.
 adt-ai-project-scan-blackouts = Проверка питания
 adt-ai-project-scan-blackouts-description = Показывает обесточенные устройства, нагрузку ЛКП, минимальный заряд батарей и число кабелей в радиусе { $ScanBlackouts } м.
 adt-ai-project-compression-gain = Плотное сжатие
@@ -27,18 +27,11 @@ adt-ai-project-compression-gain-description = Сжатие даёт ещё { $Co
 adt-ai-project-broadcast-duration = Защита трансляции
 adt-ai-project-broadcast-duration-description = Продлевает защиту управления трансляцией на { $BroadcastDuration } с. Показывает число подключённых голопадов.
 
-ent-ADTActionAiIntercom = Подключиться к интеркому
-    .desc = Выберите интерком с питанием в поле зрения камер. Выберите его повторно, чтобы отключиться.
 ent-ADTActionAiPowerScan = Проверить питание
     .desc = Выберите объект в поле зрения камер, чтобы проверить питание рядом с ним.
 
 adt-ai-telemetry-unavailable = Камеры не видят цель на этой локации.
-adt-ai-intercom-started = Связь с интеркомом установлена.
-adt-ai-intercom-stopped = Связь с интеркомом прервана.
-adt-ai-intercom-failed = Выберите исправный интерком с питанием в поле зрения камер.
-adt-ai-intercom-lost = Связь с интеркомом потеряна.
-adt-ai-intercom-channel = Интерком ИИ
-adt-ai-intercom-bearing = { $speaker } ΔX { $x }, ΔY { $y }
+adt-ai-intercom-channel = Связь ИИ
 
 adt-ai-scan-blackouts = Без питания { $count }
 adt-ai-scan-no-batteries = Батарей нет

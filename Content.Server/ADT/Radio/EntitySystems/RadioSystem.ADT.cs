@@ -1,33 +1,31 @@
 using Content.Server.ADT.Language;
+using Content.Shared.ADT.Silicons.StationAiOverhaul;
 using Content.Shared.ADT.Language;
-using Content.Shared.ADT.TTS;
-using Content.Shared.Chat;
 using Content.Shared.Radio;
+using Content.Shared.Radio.Components;
 using Content.Shared.Silicons.StationAi;
 using Content.Shared.Speech;
 using Robust.Shared.Random;
-using Robust.Shared.Utility;
 
 namespace Content.Server.Radio.EntitySystems;
 
 public sealed partial class RadioSystem
 {
-    internal RadioReceiveEvent CreateDirectedMessage(EntityUid source, RadioChannelPrototype channel,
-        LanguagePrototype language, Generic gen, string name, string message, EntityUid? speaker = null)
-    {
-        var speech = _chat.GetSpeechVerb(speaker ?? source, message);
-        var content = FormattedMessage.EscapeText(ADTSpeechStress.Strip(message));
-        if (gen.Color is { } color)
-            content = $"[color={color.ToHex()}]{content}[/color]";
+    private bool IsTelecomExempt(EntityUid source, RadioChannelPrototype channel) =>
+        _exemptQuery.HasComp(source) ||
+        channel.ID == StationAiIntercomComponent.Channel && HasComp<StationAiBrainComponent>(source);
 
-        var verbs = gen.GetSpeechVerbs(message, speech);
-        var escapedName = FormattedMessage.EscapeText(name);
-        var wrapped = WrapRadioMessage(channel, gen, speech, escapedName, verbs, content, gen.FontSize);
-        var chat = new MsgChatMessage { Message = new ChatMessage(ChatChannel.Radio, message, wrapped, GetNetEntity(source), null) };
-        return new RadioReceiveEvent(message, source, channel, source, chat, chat, language)
-        {
-            Speaker = HasComp<StationAiHeldComponent>(source) ? (name, escapedName) : null,
-        };
+    private bool CanReceiveChannel(EntityUid receiver, ActiveRadioComponent radio, RadioChannelPrototype channel)
+    {
+        if (radio.ReceiveAllChannels)
+            return true;
+
+        if (!radio.Channels.Contains(channel.ID))
+            return false;
+
+        return !TryComp<IntercomComponent>(receiver, out var intercom) ||
+            intercom.SupportedChannels.Contains(channel.ID) ||
+            channel.ID == StationAiIntercomComponent.Channel && intercom.CurrentChannel == channel.ID;
     }
 
     private string WrapRadioMessage(RadioChannelPrototype channel, Generic gen, SpeechVerbPrototype speech,
