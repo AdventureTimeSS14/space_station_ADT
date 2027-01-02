@@ -121,12 +121,22 @@ public sealed partial class ClientGlobalSoundSystem : SharedGlobalSoundSystem
     // ADT-Tweak-start
     private void StopGlobalSounds(StopGlobalSoundsEvent soundEvent)
     {
-        foreach (var stream in _adminAudio)
+        if (soundEvent.Duration <= 0)
         {
-            _contentAudio.FadeOut(stream, duration: soundEvent.Duration);
-        }
+            foreach (var stream in _adminAudio)
+            {
+                _audio.Stop(stream);
+            }
 
-        _adminAudio.Clear();
+            _adminAudio.Clear();
+        }
+        else
+        {
+            foreach (var stream in _adminAudio)
+            {
+                _contentAudio.FadeOut(stream, duration: soundEvent.Duration);
+            }
+        }
     }
 
     // ADT-Tweak-end
