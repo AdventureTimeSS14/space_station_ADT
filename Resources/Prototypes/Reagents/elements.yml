@@ -79,6 +79,7 @@
           #ADT-Tweak-Start
         - !type:MetabolizerTypeCondition
           type: [ Vox ]
+          inverted: true
           #ADT-Tweak-End
         damage:
           types:
