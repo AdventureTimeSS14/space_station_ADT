@@ -1,0 +1,8 @@
+- type: entity
+  parent: SurveillanceCameraWirelessRouterBase
+  id: ADTSurveillanceCameraWirelessRouterSecurity
+  name: security camera router
+  suffix: Security
+  components:
+    - type: SurveillanceCameraRouter
+      subnetFrequency: ADTSurveillanceCameraSecurityWireless

@@ -1,4 +1,5 @@
 using Content.Shared.DeviceNetwork;
+using Content.Shared.ADT.Bodycam;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization;
 
@@ -11,7 +12,12 @@ public sealed class SurveillanceCameraMonitorUiState(NetEntity? activeCamera,
     HashSet<ProtoId<DeviceFrequencyPrototype>> subnets,
     string activeAddress,
     ProtoId<DeviceFrequencyPrototype>? activeSubnet,
-    Dictionary<string, string> cameras
+    Dictionary<string, string> cameras,
+    // ADT-Tweak-Start
+    bool supportsBodycams = false,
+    List<BodycamContact>? bodycams = null,
+    int bodycamRevision = 0
+    // ADT-Tweak-End
 ) : BoundUserInterfaceState
 {
     // The active camera on the monitor. If this is null, the part of the UI
@@ -29,6 +35,12 @@ public sealed class SurveillanceCameraMonitorUiState(NetEntity? activeCamera,
 
     // Known cameras, by address and name.
     public Dictionary<string, string> Cameras { get; } = cameras;
+
+    // ADT-Tweak-Start
+    public int BodycamRevision { get; } = bodycamRevision;
+    public bool SupportsBodycams { get; } = supportsBodycams;
+    public List<BodycamContact> Bodycams { get; } = bodycams ?? new();
+    // ADT-Tweak-End
 }
 
 [Serializable, NetSerializable]

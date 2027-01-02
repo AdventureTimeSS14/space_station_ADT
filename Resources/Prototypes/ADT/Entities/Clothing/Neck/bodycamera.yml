@@ -16,13 +16,21 @@
     - neck
   - type: DeviceNetwork
     deviceNetId: Wireless
-    receiveFrequencyId: SurveillanceCameraSecurity
+    receiveFrequencyId: ADTSurveillanceCameraSecurityWireless
     transmitFrequencyId: SurveillanceCamera
   - type: SurveillanceCamera
+    active: false
     networkSet: true
     nameSet: true
   - type: ActiveListener
     range: 3
+  - type: SurveillanceCameraMicrophone
+    range: 3
+    blacklist:
+      components:
+      - SurveillanceCamera
+      - SurveillanceCameraMonitor
+      - RadioSpeaker
   - type: Eye
   - type: WirelessNetworkConnection
     range: 100

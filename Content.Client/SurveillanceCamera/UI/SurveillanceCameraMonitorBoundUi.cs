@@ -1,4 +1,5 @@
 using Content.Client.Eye;
+using Content.Shared.ADT.Bodycam;
 using Content.Shared.DeviceNetwork;
 using Content.Shared.SurveillanceCamera;
 using Robust.Client.UserInterface;
@@ -35,6 +36,7 @@ public sealed class SurveillanceCameraMonitorBoundUserInterface : BoundUserInter
         _window.SubnetRefresh += OnSubnetRefresh;
         _window.CameraSwitchTimer += OnCameraSwitchTimer;
         _window.CameraDisconnect += OnCameraDisconnect;
+        _window.BodycamReady += Update<SurveillanceCameraMonitorUiState>; // ADT-Tweak
 
         var xform = EntMan.GetComponent<TransformComponent>(Owner);
         var gridUid = xform.GridUid;
@@ -73,6 +75,15 @@ public sealed class SurveillanceCameraMonitorBoundUserInterface : BoundUserInter
         SendMessage(new SurveillanceCameraDisconnectMessage());
     }
 
+    // ADT-Tweak-Start
+    protected override void ReceiveMessage(BoundUserInterfaceMessage message)
+    {
+        base.ReceiveMessage(message);
+        if (message is BodycamContactsMessage update)
+            _window?.SetBodycamContacts(update.Revision, update.Contacts);
+    }
+    // ADT-Tweak-End
+
     protected override void UpdateState(BoundUserInterfaceState state)
     {
         if (_window == null || state is not SurveillanceCameraMonitorUiState cast)
@@ -81,10 +92,23 @@ public sealed class SurveillanceCameraMonitorBoundUserInterface : BoundUserInter
         }
 
         var active = EntMan.GetEntity(cast.ActiveCamera);
+        // ADT-Tweak-Start
+        _window.PendingBodycam = null;
+        if (cast.SupportsBodycams)
+        {
+            _window.SetBodycamContacts(cast.BodycamRevision, cast.Bodycams);
+            if (cast.ActiveSubnet == BodycamNetwork.Subnet && cast.ActiveCamera != null
+                && !EntMan.TryGetComponent<EyeComponent>(active, out _))
+            {
+                _window.PendingBodycam = cast.ActiveCamera;
+                active = null;
+            }
+        }
+        // ADT-Tweak-End
 
         if (active == null)
         {
-            _window.UpdateState(null, cast.Subnets, cast.ActiveAddress, cast.ActiveSubnet, cast.Cameras);
+            _window.UpdateState(null, cast.Subnets, cast.ActiveAddress, cast.ActiveSubnet, cast.Cameras, cast.SupportsBodycams); // ADT-Tweak
 
             if (_currentCamera != null)
             {
@@ -109,8 +133,10 @@ public sealed class SurveillanceCameraMonitorBoundUserInterface : BoundUserInter
 
             if (EntMan.TryGetComponent<EyeComponent>(active, out var eye))
             {
-                _window.UpdateState(eye.Eye, cast.Subnets, cast.ActiveAddress, cast.ActiveSubnet, cast.Cameras);
+                _window.UpdateState(eye.Eye, cast.Subnets, cast.ActiveAddress, cast.ActiveSubnet, cast.Cameras, cast.SupportsBodycams); // ADT-Tweak
             }
+            else if (cast.SupportsBodycams) // ADT-Tweak
+                _window.UpdateState(null, cast.Subnets, cast.ActiveAddress, cast.ActiveSubnet, cast.Cameras, true);
         }
     }
 

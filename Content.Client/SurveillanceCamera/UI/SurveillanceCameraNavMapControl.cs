@@ -1,5 +1,6 @@
 using Content.Client.Pinpointer.UI;
 using Content.Client.Resources;
+using Content.Shared.ADT.Bodycam;
 using Content.Shared.DeviceNetwork;
 using Content.Shared.SurveillanceCamera.Components;
 using Robust.Client.Graphics;
@@ -26,7 +27,7 @@ public sealed partial class SurveillanceCameraNavMapControl : NavMapControl
 
     private string _activeCameraAddress = string.Empty;
     private HashSet<ProtoId<DeviceFrequencyPrototype>> _availableSubnets = [];
-    private (Dictionary<NetEntity, CameraMarker> Cameras, string ActiveAddress, HashSet<ProtoId<DeviceFrequencyPrototype>> AvailableSubnets) _lastState;
+    private (EntityUid? Grid, Dictionary<NetEntity, CameraMarker>? Cameras, string ActiveAddress, HashSet<ProtoId<DeviceFrequencyPrototype>> AvailableSubnets) _lastState; // ADT-Tweak
 
     public bool EnableCameraSelection { get; set; }
 
@@ -71,10 +72,10 @@ public sealed partial class SurveillanceCameraNavMapControl : NavMapControl
     {
         base.UpdateNavMap();
 
-        if (MapUid is null || !_entityManager.TryGetComponent<SurveillanceCameraMapComponent>(MapUid, out var mapComp))
-            return;
-
-        var currentState = (mapComp.Cameras, _activeCameraAddress, _availableSubnets);
+        // ADT-Tweak-Start
+        _entityManager.TryGetComponent<SurveillanceCameraMapComponent>(MapUid, out var mapComp);
+        var currentState = (MapUid, mapComp?.Cameras, _activeCameraAddress, _availableSubnets);
+        // ADT-Tweak-End
         if (_lastState.Equals(currentState))
             return;
 
@@ -82,19 +83,29 @@ public sealed partial class SurveillanceCameraNavMapControl : NavMapControl
         UpdateCameraMarkers(mapComp);
     }
 
-    private void UpdateCameraMarkers(SurveillanceCameraMapComponent mapComp)
+    // ADT-Tweak-Start
+    private void UpdateCameraMarkers(SurveillanceCameraMapComponent? mapComp)
     {
         TrackedEntities.Clear();
 
-        if (MapUid is null)
+        if (MapUid is not { } grid)
             return;
 
+        if (mapComp != null)
+            AppendStaticCameraMarkers(mapComp, grid);
+
+        AppendBodycamMarkers(grid);
+    }
+
+    private void AppendStaticCameraMarkers(SurveillanceCameraMapComponent mapComp, EntityUid grid)
+    {
+        // ADT-Tweak-End
         foreach (var (netEntity, marker) in mapComp.Cameras)
         {
-            if (!marker.Visible || !_availableSubnets.Contains(marker.Subnet))
+            if (!marker.Visible || marker.Subnet == BodycamNetwork.Subnet || !_availableSubnets.Contains(marker.Subnet)) // ADT-Tweak
                 continue;
 
-            var coords = new EntityCoordinates(MapUid.Value, marker.Position);
+            var coords = new EntityCoordinates(grid, marker.Position); // ADT-Tweak
 
             Texture texture;
             Color color;

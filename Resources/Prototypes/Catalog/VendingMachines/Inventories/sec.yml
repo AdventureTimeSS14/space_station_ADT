@@ -26,7 +26,9 @@
         ClothingEyesEyepatchHudSecurity: 2
         ClothingBeltSecurityWebbing: 5
         RadioHandheldSecurity: 5
-        ADTClothingNeckBodyCamera: 3 #ADT-tweak
+        ADTClothingNeckBodyCamera: # ADT-Tweak
+          amount: 9
+          price: 50
   # security officers need to follow a diet regimen!
   contrabandInventory:
     WeaponMeleeNeedle: 2
